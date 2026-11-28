@@ -92,6 +92,12 @@ test('no page doubles a word like "cameras cameras" (SR-520 bug 2026-11-28)', ()
   for (const [route, html] of pages) assert.ok(!/\bcameras cameras\b/i.test(html.replace(/<[^>]+>/g, '  ')), `${route}: "cameras cameras"`); // two spaces: text from two separate tags never joins into a match
 });
 
+test('road intro names agencies only, never a dataset title like "WSDOT: highway cameras" (I-5 review 2026-11-28)', () => {
+  const p = pages.get('/roads/i-5/').replace(/<[^>]+>/g, '').match(/\d+ cameras from [^.]*/)[0];
+  assert.ok(!p.split(' are listed')[0].includes(':'), p);
+  assert.match(p, /from Caltrans, .* and Washington State Department of Transportation are listed/);
+});
+
 test('Texas (Austin) page says City of Austin cameras only in its title and heading', () => {
   const html = pages.get('/cameras/united-states/texas/');
   assert.match(titleOf(html), /City of Austin/);

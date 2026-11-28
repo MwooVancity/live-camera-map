@@ -192,7 +192,7 @@ test('built road pages: one per curated road plus the hub, counts equal countsBy
     assert.ok(!isNoindex(html), `${route} should be indexable`);
     const n = byRoad[road];
     assert.ok(new RegExp(`${road} traffic cameras in driving order, [A-Za-z, ]+, United States: ${n} official links`).test(html), `${route}: title count`);
-    assert.ok(new RegExp(`<p>${n} [^<]*cameras are listed on ${road} in [A-Za-z, ]+, United States:`).test(html), `${route}: intro count`);
+    assert.ok(new RegExp(`<p>${n} cameras from [^<]* are listed on ${road} in [A-Za-z, ]+, United States:`).test(html), `${route}: intro count`);
     const cams = section(html, 'cameras');
     assert.ok(cams.includes(`data-count="${n}"`), `${route}: data-count`);
     assert.equal((cams.match(/<li data-camera=/g) || []).length, n, `${route}: list length`);

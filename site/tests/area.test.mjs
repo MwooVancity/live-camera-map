@@ -135,7 +135,7 @@ test('Los Angeles: roads say "in Los Angeles" and "on the whole road" with the r
   assert.equal(Number(m[2]), cameras.filter((c) => c.road === 'I-405').length);
   assert.equal(Number(m[1]), cameras.filter((c) => c.road === 'I-405' && c.city === 'Los Angeles').length);
   assert.ok(Number(m[2]) > Number(m[1]));
-  assert.ok(pages.get('/roads/i-405/').includes(`${m[2]} Caltrans cameras are listed on I-405`));
+  assert.ok(pages.get('/roads/i-405/').includes(`${m[2]} cameras from Caltrans are listed on I-405`));
 });
 test('one region per page: California greater-area blocks never name DriveBC and BC ones never name Caltrans', () => {
   for (const [route, html] of pages) {

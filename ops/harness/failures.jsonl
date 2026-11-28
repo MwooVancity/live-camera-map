@@ -4,3 +4,4 @@
 {"date":"2026-11-28","owner":"(SR-520 page review)","mistake":"road page printed 'cameras cameras'","guard":"site/tests/city-roads.test.mjs:no cameras cameras"}
 {"date":"2026-11-28","owner":"(I-5 page review)","mistake":"unit note repeated after every road weather number and humidity read '% 16'","guard":"site/tests/city-roads.test.mjs:rwisVal humidity 16%"}
 {"date":"2026-11-28","owner":"Ok trim it","mistake":"prompt hook printed ~4 KB of rules on every message","guard":"ops/harness/harness.test.mjs:hook output under 600 chars"}
+{"date":"2026-11-28","owner":"(I-5 desktop review)","mistake":"road intro glued dataset titles: \"WSDOT: highway cameras are listed\"","guard":"site/tests/city-roads.test.mjs:road intro names agencies only"}

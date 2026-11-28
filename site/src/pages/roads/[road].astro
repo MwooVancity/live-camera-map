@@ -26,7 +26,9 @@ const states = [...new Map([...here].sort((a, b) => a.lat - b.lat).map((c) => [c
 const stateText = states.map(([, n]) => n.replace(/ State$/, '')).join(', ');
 const srcs = [...new Set(here.map((c) => c.sourceId))].map((id) => sources.find((s) => s.id === id));
 const source = { name: srcs.map((s) => s.name).join('; ') };
-const agencyText = srcs.map((s) => s.id === 'caltrans' ? 'Caltrans' : s.name).join(', ');
+// ponytail: agency only, the dataset title after ":" is dropped ("WSDOT: highway cameras" read as glued text)
+const agencies = srcs.map((s) => s.id === 'caltrans' ? 'Caltrans' : s.name.split(':')[0].trim());
+const agencyText = agencies.length > 1 ? `${agencies.slice(0, -1).join(', ')} and ${agencies.at(-1)}` : agencies[0];
 const registryDate = states.map(([r]) => registryDateOf(r)).sort().at(-1);
 
 const cities = curatedCities(cameras);
@@ -58,7 +60,7 @@ const axisText = ord.northish ? 'south to north' : 'west to east';
 ---
 <Base title={`${road} traffic cameras in driving order, ${stateText}, United States: ${n} official links | ${SITE_NAME}`} description={`${n} ${agencyText} traffic cameras on ${road} in driving order for each direction, with the closures, chain controls and message signs on the road linked to their nearest cameras.`} route={`/roads/${slug}/`} crumbs={[{ name: 'Roads', route: '/roads/' }, { name: road, route: `/roads/${slug}/` }]} noindex={!isIndexable(n)}>
   <h1>{road} traffic cameras</h1>
-  <p>{n} {agencyText.replace(/ cameras$/i, "")} cameras are listed on {road} in {stateText}, United States: {ord.groups.map((g, i) => <>{i > 0 && ', '}<a href={`#${dirId(g)}`}>{g.cams.length} {g.label === 'Direction not recorded' ? 'with no direction recorded' : g.label.toLowerCase()}</a></>)}. Each name below is a link to the official source, not a picture. Part of <a href="/roads/">traffic cameras by road</a>; <a href="/guides/how-to-read-a-road-page/">how to read this page</a>.</p>
+  <p>{n} cameras from {agencyText} are listed on {road} in {stateText}, United States: {ord.groups.map((g, i) => <>{i > 0 && ', '}<a href={`#${dirId(g)}`}>{g.cams.length} {g.label === 'Direction not recorded' ? 'with no direction recorded' : g.label.toLowerCase()}</a></>)}. Each name below is a link to the official source, not a picture. Part of <a href="/roads/">traffic cameras by road</a>; <a href="/guides/how-to-read-a-road-page/">how to read this page</a>.</p>
   <p><strong>Do not use this page while driving.</strong></p>
   <p><a class="cta" href="/map/">Open the map</a></p>
 
