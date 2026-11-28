@@ -31,6 +31,7 @@ test('restricted files and events/ are removed; headers, 404, robots and camera 
   assert.equal(JSON.parse(readFileSync(join(f.out, 'api/military-installations'), 'utf8')).unavailable, true);
   assert.ok(h.split('\n').every((l) => l.length <= 2000), 'Cloudflare Pages line limit');
   assert.match(h, /\/api\/cctv\/sources\n {2}Content-Type: application\/json/);
+  assert.match(h, /\/assets\/\*\n {2}Cache-Control: public, max-age=31536000, immutable/, 'hashed GEV bundles cached a year (repeat visits)');
   assert.match(readFileSync(join(f.out, 'robots.txt'), 'utf8'), /Disallow: \//);
   assert.ok(existsSync(join(f.out, '404.html')));
   assert.equal(JSON.parse(readFileSync(join(f.out, 'api/cctv/sources'), 'utf8')).sources.length, 1);
