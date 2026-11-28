@@ -23,7 +23,7 @@ const near = buildEntries(cameras).filter((e) => e.kind === 'city' || e.kind ===
 <Base title={`Traffic camera map | ${SITE_NAME}`} description={`Map of ${traffic} traffic cameras${rivers} in ${list}. Each camera links to its official source. Browse by region or city below.`} route="/map/" crumbs={[{ name: 'Map', route: '/map/' }]}>
   <h1>Traffic camera map</h1>
   {embed
-    ? <iframe class="map" title="Traffic camera map" src={embed + defaultGevHash} sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy"></iframe>
+    ? <div class="map-wrap"><iframe class="map" title="Traffic camera map" src={embed + defaultGevHash} sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy"></iframe><div class="map-loading" id="map-loading" role="status"><p><strong>Loading the 3D globe</strong></p><p id="map-loading-text">About 5 to 10 seconds on a fast connection. While you wait, search a city or road at the top, or <a href="/cameras/">browse cameras by country</a>.</p></div></div>
     : <p class="meta">The map engine is not deployed yet. The lists below work now.</p>}
   {embed && <p><a href={raw.split(/[?#]/)[0] + defaultGevHash} rel="noopener">Open the full-screen map with its camera panel and layer list</a>. Its own search finds coordinates and a handful of big cities only; for any other place use the search box at the top of this page. Some of its layers and data-library entries need a server we do not run yet and do not load.</p>}
   <p>We list {traffic} official traffic camera links{rivers} in {list}, and the map shows their locations (a few without a secure link are in the lists only). Selecting a camera sends you to the official source; we do not display camera pictures. The same cameras are listed below as plain links, so you can browse without the map: start with <a href="/cameras/">all camera countries</a>, a country, a region, or a city.</p>
@@ -47,6 +47,12 @@ const near = buildEntries(cameras).filter((e) => e.kind === 'city' || e.kind ===
     import { parseMapParams, gevHash, nearest } from '../../lib/map-params.mjs';
     const p = parseMapParams(location.search);
     const frame = document.querySelector('iframe.map');
+    // ponytail: frame 'load' = scripts done; the globe paints ~1 s later, so hide after a short delay. No signal from inside the cross-origin frame.
+    const cover = document.getElementById('map-loading');
+    if (frame && cover) {
+      frame.addEventListener('load', () => setTimeout(() => cover.remove(), 1500), { once: true });
+      setTimeout(() => { const t = document.getElementById('map-loading-text'); if (t) t.innerHTML = 'Still loading. A slow connection can take 30 seconds or more. The <a href="/cameras/">camera lists</a> have every camera without the globe.'; }, 20000);
+    }
     if (p && frame) {
       // The engine reads its camera from the share hash (#v=2&lat=&lon=&alt=); the iframe keeps its ?embed=1 address.
       frame.src = frame.getAttribute('src').split('#')[0] + gevHash(p);
