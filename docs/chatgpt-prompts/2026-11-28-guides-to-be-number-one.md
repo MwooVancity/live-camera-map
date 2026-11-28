@@ -54,3 +54,12 @@ My recommendation: B first (task guides carrying our own health data), with a fe
 
 ## 9. GAP CHECK
 GAP CHECK before you answer: list what is MISSING from my situation or this prompt that would change your answer (facts, numbers, files, constraints, risks, alternatives, and the questions an expert reviewer would ask me first), ranked by how much each would change your verdict. For each item say how I can check it. Name the assumption in my prompt most likely to be wrong. If nothing is missing, say 'nothing missing' and list what you checked. Do not fill gaps with guesses.
+
+---
+## ADDENDUM (round 2, 2026-11-28)
+OWNER SAID (verbatim): "ok. ask it for the library of helpful guides too"
+
+Now give the FULL library of helpful guides for worldtrafficcameras.com, not just a top 5: every guide worth building, grouped: (a) finding cameras, (b) reading a camera / why it is broken, (c) trip and road conditions, (d) weather, mountain passes, chains, (e) borders, (f) map how-to, (g) per-country / per-agency how-tos, (h) safety and legal (e.g. not while driving), (i) privacy of public cameras. Existing 9 guides (do not duplicate): how to read "last checked" status; what link-out only means; how Caltrans cameras work; what live road conditions mean; how to read a road page; how DriveBC cameras work; Caltrans chain controls R-1/R-2/R-3; Caltrans lane closures; what to do if a camera link is dead. Our 31 sources include Georgia 511, Caltrans, Taiwan THB, Iowa DOT, WSDOT, ODOT TripCheck, DriveBC, Hong Kong, Norway Vegvesen, Austin, Finland Digitraffic, TfL JamCams, Quebec, TxDOT, Iceland, Maryland CHART, Montreal, DelDOT, Madrid, Toronto, Tallinn, NSW, Calgary, Japan MLIT river cameras, Luxembourg CITA, A22 Brenner.
+For each guide: title, search intent, why it beats existing results (information gain), which of OUR data it uses, screenshots needed (only as proof of a step; our UI only, never a camera picture). Then a "do not build" list (thin, duplicate, or needs data we do not hold), with the reason. Table per group, then the top 10 in build order.
+
+GAP CHECK before you answer: list what is MISSING from my situation or this prompt that would change your answer (facts, numbers, files, constraints, risks, alternatives, and the questions an expert reviewer would ask me first), ranked by how much each would change your verdict. For each item say how I can check it. Name the assumption in my prompt most likely to be wrong. If nothing is missing, say 'nothing missing' and list what you checked. Do not fill gaps with guesses.
