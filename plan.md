@@ -6,7 +6,7 @@ Older detail: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-ful
 2. WAITING search data: guides 11 to 26 (docs/decisions/2026-11-28-guides-to-be-number-one.md).
 4. WAITING server: 813 parity gaps, Data Library hosts, Directions.
 6. WAITING feed: Estonia road page is an old cached copy on the live site (its feed times out; search-blocked). Never merge the 558 views; tfl and taiwanwra keep their last good rows.
-1. WAITING deploy 46278752834, then the 18:47 UTC scheduled one (email fix, browser edge cases): read the GEV terminal UI live, phone and desktop. Do not dispatch a deploy while one is queued: each replaced run can email the owner. Then WAITING 2026-11-30 fresh ChatGPT screenshot review.
+1. WAITING next scheduled production and staging deploys (staging hit its 32 min limit, now 75): read live, run edge test; jobs, not runs, tell red. Do not dispatch while one is queued. Then WAITING 2026-11-30 fresh ChatGPT screenshot review.
 3. WAITING 2026-11-30: show the new pages with screenshots to a fresh ChatGPT (upload limit). First pages to index: /, /roads/i-5/, /cameras/finland/finland/, /cameras/united-kingdom/london/, /cameras/united-states/california/los-angeles/. Positions: docs/chatgpt-prompts/2026-11-29-go-live-readiness.md.
 7. WAITING search data (minute-fresh, needs a browser fetch; few places each): I-10 truck parking (6 sites), Hong Kong journey times; Orange County times cut (fake positions). WAITING go-live: reliability history, refresh interval, incident to camera.
 8. WAITING search data: border, agency, ferry, hazard pages, Photon, Queensland, Kentucky, Spanish.

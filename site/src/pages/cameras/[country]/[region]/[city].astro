@@ -69,7 +69,7 @@ const guides = isCA
   <div class="deck">
   <div class="side panel">
   <h2>Context</h2>
-  <dl class="tiles"><div><dt>Cameras</dt><dd>{n}</dd></div><div><dt>Roads</dt><dd>{roads.length}</dd></div>{hb && <><div><dt>Links answered</dt><dd>{hb.counts.reachable}</dd></div><div><dt>Not working</dt><dd>{hb.counts.unavailable}</dd></div><div><dt>No result</dt><dd>{hb.counts.unknown}</dd></div><div><dt>Last check UTC</dt><dd>{hb.asof.slice(11, 16)}</dd></div></>}</dl>
+  <dl class="tiles"><div><dt>Cameras</dt><dd>{n}</dd></div><div><dt>Roads</dt><dd>{roads.length}</dd></div>{hb && <><div><dt>Links answered</dt><dd>{hb.counts.reachable}</dd></div>{hb.counts.stale > 0 && <div><dt>Old picture</dt><dd>{hb.counts.stale}</dd></div>}<div><dt>Not working</dt><dd>{hb.counts.unavailable}</dd></div><div><dt>No result</dt><dd>{hb.counts.unknown}</dd></div><div><dt>Last check UTC</dt><dd>{hb.asof.slice(5, 16).replace('T', ' ')}</dd></div></>}</dl>
   <p>{n} {info.agency} cameras are listed near {city} on {roads.length} road{roads.length === 1 ? '' : 's'}: {feeds.still || 0} still-image and {feeds.video || 0} video feeds. Each name below is a link to the official {info.agency} source, not a picture. Part of <a href={regionRoute(region)}>{regionName} traffic cameras</a>, {country.countryName}.</p>
   <p class="notice">Do not use this page while driving.</p>
   </div>

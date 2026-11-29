@@ -62,7 +62,7 @@ const near = buildEntries(cameras).filter((e) => e.kind === 'city' || e.kind ===
       frame.src = frame.getAttribute('src').split('#')[0] + gevHash(p);
     } else if (p) {
       const here = document.getElementById('map-here');
-      document.getElementById('map-here-pos').textContent = `Position: ${p.lat}, ${p.lon}. The map engine is not deployed yet; these are the nearest pages.`;
+      document.getElementById('map-here-pos').textContent = `Position: ${p.lat}, ${p.lon}. ${frame ? 'This browser cannot draw the globe' : 'The map engine is not deployed yet'}; these are the nearest pages.`;
       const ul = document.getElementById('map-here-near');
       for (const { i, km } of nearest(JSON.parse(document.getElementById('map-near').textContent), p)) {
         const li = document.createElement('li'), a = document.createElement('a');

@@ -85,3 +85,17 @@ test('browser users: skip link, search keys, dock never over the globe, low wind
   assert.match(map, /cannot draw the 3D globe/); assert.match(map, /<noscript><style>\.map-wrap/);
   assert.match(base, /'on-map'/);
 });
+
+// Code review 2026-11-29: each line fails on the code before the fix.
+test('review fixes: dated check time, old pictures counted, autofill keys, no-WebGL wording, honest viewport label, print', () => {
+  const src = (f) => readFileSync(resolve(root, 'site/src/' + f), 'utf8');
+  for (const f of ['pages/cameras/[country]/[region]/[city].astro', 'pages/cameras/[country]/[region]/index.astro', 'pages/roads/[road].astro']) {
+    assert.ok(!src(f).includes('asof.slice(11, 16)}</dd>'), f + ': time without its date');
+    assert.ok(src(f).includes('hb.counts.stale > 0'), f + ': tiles must add up');
+  }
+  assert.ok(!src('pages/status/index.astro').includes('asof.slice(11, 16)}</dd>'));
+  assert.ok(src('layouts/Base.astro').includes('if (!e.key) return;'));
+  assert.ok(src('pages/map/index.astro').includes("frame ? 'This browser cannot draw the globe'"));
+  assert.ok(src('components/Scope.astro').includes('inside.length === pts.length'));
+  assert.ok(src('styles/terminal.css').includes('.row > .more { display: block; }'));
+});

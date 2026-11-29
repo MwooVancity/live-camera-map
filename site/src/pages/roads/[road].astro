@@ -66,7 +66,7 @@ import CameraListTools from '../../components/CameraListTools.astro';
   <div class="deck two">
   <div class="side panel">
   <h2>Context</h2>
-  <dl class="tiles"><div><dt>Cameras</dt><dd>{n}</dd></div><div><dt>States</dt><dd>{states.length}</dd></div>{hb && <><div><dt>Links answered</dt><dd>{hb.counts.reachable}</dd></div><div><dt>Not working</dt><dd>{hb.counts.unavailable}</dd></div><div><dt>No result</dt><dd>{hb.counts.unknown}</dd></div><div><dt>Last check UTC</dt><dd>{hb.asof.slice(11, 16)}</dd></div></>}</dl>
+  <dl class="tiles"><div><dt>Cameras</dt><dd>{n}</dd></div><div><dt>States</dt><dd>{states.length}</dd></div>{hb && <><div><dt>Links answered</dt><dd>{hb.counts.reachable}</dd></div>{hb.counts.stale > 0 && <div><dt>Old picture</dt><dd>{hb.counts.stale}</dd></div>}<div><dt>Not working</dt><dd>{hb.counts.unavailable}</dd></div><div><dt>No result</dt><dd>{hb.counts.unknown}</dd></div><div><dt>Last check UTC</dt><dd>{hb.asof.slice(5, 16).replace('T', ' ')}</dd></div></>}</dl>
   <p>{n} cameras from {agencyText} are listed on {road} in {stateText}, United States: {ord.groups.map((g, i) => <>{i > 0 && ', '}<a href={`#${dirId(g)}`}>{g.cams.length} {g.label === 'Direction not recorded' ? 'with no direction recorded' : g.label.toLowerCase()}</a></>)}. Each name below is a link to the official source, not a picture. Part of <a href="/roads/">traffic cameras by road</a>; <a href="/guides/how-to-read-a-road-page/">how to read this page</a>.</p>
   <p class="notice">Do not use this page while driving.</p>
   <p><a href="/map/">Open the map</a></p>

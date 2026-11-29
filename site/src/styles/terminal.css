@@ -152,6 +152,7 @@ main a, main button, main summary, main select, main input { scroll-margin-botto
 @media print {
   :root { color-scheme: light; }
   body, body > footer:not(#x), main section[data-block], main .panel, main table, .tiles > div { background: #fff !important; color: #000 !important; box-shadow: none !important; }
-  main *, body > footer:not(#x) *, nav.crumbs:not(#x) * { color: #000 !important; }
+  .row > .more { display: block; }
+  main *, body > header:not(#x) *, body > footer:not(#x) *, nav.crumbs:not(#x) * { color: #000 !important; }
   #site-search, #tabs, .filters, .scope .cta, .jump, .skip, [data-camera-list] button { display: none !important; }
 }

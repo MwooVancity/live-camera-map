@@ -16,14 +16,15 @@ const xy = globe ? pts.map((c) => ortho(c.lat, c.lon)).filter(Boolean) : pts.map
 // the circle holds 97% of the cameras; a far outlier is left outside instead of shrinking everything
 const r = globe ? 1 : [...xy].map(([x, y]) => Math.hypot(x, y)).sort((a, b) => a - b)[Math.max(0, Math.ceil(xy.length * 0.97) - 1)] || 0.01;
 const s = (globe ? 190 : 176) / r;
-const dots = new Set(xy.filter(([x, y]) => Math.hypot(x, y) <= r * 1.06).map(([x, y]) => `M${Math.round(200 + x * s)} ${Math.round(200 + y * s)}h0`));
+const inside = xy.filter(([x, y]) => Math.hypot(x, y) <= r * 1.06);
+const dots = new Set(inside.map(([x, y]) => `M${Math.round(200 + x * s)} ${Math.round(200 + y * s)}h0`));
 const km = Math.round(r * 2 * 111);
 const ns = (v, p, n) => `${Math.abs(v).toFixed(2)}${v >= 0 ? p : n}`;
 const size = globe ? 3 : pts.length > 800 ? 4 : pts.length > 150 ? 6 : 9;
 ---
 {pts.length >= 3 && (
   <div class="scope">
-    <svg viewBox="0 0 400 400" width="400" height="400" role="img" aria-label={globe ? `${xy.length} of our ${pts.length} camera positions on the globe, seen from above the North Atlantic` : `Positions of the ${pts.length} cameras for ${place}, north at the top, about ${km} km across`}>
+    <svg viewBox="0 0 400 400" width="400" height="400" role="img" aria-label={globe ? `${xy.length} of our ${pts.length} camera positions on the globe, seen from above the North Atlantic` : `Positions of ${inside.length === pts.length ? 'the' : `${inside.length} of the`} ${pts.length} cameras for ${place}, north at the top, about ${km} km across`}>
       <g fill="none" stroke="#00d4ff" stroke-opacity=".16">{globe ? <><circle cx="200" cy="200" r="190" /><path d={grid} /></> : <><circle cx="200" cy="200" r="66" /><circle cx="200" cy="200" r="132" /><circle cx="200" cy="200" r="196" /><path d="M200 8v384M8 200h384" /></>}</g>
       <path d={[...dots].join('')} fill="none" stroke="#36dcff" stroke-opacity=".85" stroke-width={size} stroke-linecap="round" />
       {!globe && <text x="200" y="26" text-anchor="middle" fill="#e8eaed" font-size="15" font-family="var(--font-mono)">N</text>}

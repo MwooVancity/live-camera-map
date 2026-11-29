@@ -16,7 +16,7 @@ jobs:
   deploy:
     continue-on-error: true # no failure email (owner 2026-11-29); ops/harness/ci-state.mjs reports it at the next prompt
     runs-on: ubuntu-latest
-    timeout-minutes: 32
+    timeout-minutes: 75 # 32 was hit on 2026-11-29 07:58 UTC (run cancelled, nothing published)
     env:
       PUBLIC_SITE_URL: https://mwoovancity.github.io/live-camera-map
       PUBLIC_BASE_PATH: /live-camera-map

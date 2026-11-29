@@ -132,6 +132,7 @@ const ld = JSON.stringify({
     initSearchUi(document.getElementById('site-search'));
     // Same keys as GEV (Ctrl K) plus "/"; never while typing in a field.
     addEventListener('keydown', (e) => {
+      if (!e.key) return; // browser autofill sends keydown without a key
       const t = e.target as HTMLElement, typing = t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);
       if (!((e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey) || (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey))) return;
       const box = document.querySelector<HTMLInputElement>('#hero-search-box, #site-search-box');

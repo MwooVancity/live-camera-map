@@ -419,11 +419,16 @@ test('no failure emails: every workflow job has continue-on-error, deploys are n
     assert.ok(heads.length, f);
     for (const h of heads) assert.match(jobs.slice(h.index).split('\n')[1], /^    continue-on-error: true/, f + ' ' + h[1]);
   }
-  const r = (name, conclusion, completed_at) => ({ name, conclusion, completed_at });
-  assert.deepEqual(failedJobs([r('a', 'failure', '2026-01-01'), r('a', 'success', '2026-01-02'), r('b', 'failure', '2026-01-03'), r('c', null, null)]), ['b']);
-  assert.deepEqual(failedJobs([r('a', 'success', '2026-01-01'), r('a', 'failure', '2026-01-02')]), ['a']);
+  const suite = (w, at, conclusion, min = 5, status = 'COMPLETED') => ({ createdAt: at, status, workflowRun: { workflow: { name: w } }, checkRuns: { nodes: [{ name: 'deploy', conclusion, startedAt: '2026-01-01T00:00:00Z', completedAt: new Date(Date.parse('2026-01-01T00:00:00Z') + min * 60000).toISOString() }] } });
+  const ans = (...commits) => ({ data: { repository: { ref: { target: { history: { nodes: commits.map((nodes) => ({ checkSuites: { nodes } })) } } } } } });
+  assert.deepEqual(failedJobs(ans([suite('staging', '3', 'SUCCESS'), suite('production', '2', 'FAILURE')])), ['production/deploy'], 'a green staging deploy must not hide a red production deploy');
+  assert.deepEqual(failedJobs(ans([suite('tests', '5', 'SUCCESS')], [suite('production', '2', 'FAILURE')])), ['production/deploy'], 'a failure on an older commit still counts after a push');
+  assert.deepEqual(failedJobs(ans([suite('p', '3', 'SUCCESS')], [suite('p', '2', 'FAILURE')])), [], 'a later green run clears it');
+  assert.deepEqual(failedJobs(ans([suite('p', '3', null, 0, 'IN_PROGRESS')], [suite('p', '2', 'FAILURE')])), ['p/deploy'], 'a run under way does not clear it');
+  assert.deepEqual(failedJobs(ans([suite('s', '2', 'CANCELLED', 32)])), ['s/deploy'], 'the time limit counts');
+  assert.deepEqual(failedJobs(ans([suite('p', '3', 'CANCELLED', 0)], [suite('p', '2', 'FAILURE')])), ['p/deploy'], 'a replaced run that never started decides nothing');
   const file = join(mkdtempSync(join(tmpdir(), 'ci-')), 'x.json');
-  assert.match(ciLine(1e12, () => JSON.stringify({ check_runs: [r('deploy', 'failure', '2026')] }), file), /GITHUB RED.*deploy/);
+  assert.match(ciLine(1e12, () => JSON.stringify(ans([suite('production', '2', 'FAILURE')])), file), /GITHUB RED.*production\/deploy/);
   assert.match(ciLine(1e12 + 1000, () => { throw new Error('must use the cache'); }, file), /deploy/);
   assert.equal(ciLine(1e12 + 9e6, () => { throw new Error('offline'); }, file), '');
   assert.match(readFileSync(new URL('./hook-prompt.mjs', import.meta.url), 'utf8'), /ciLine/);
