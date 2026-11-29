@@ -407,3 +407,24 @@ test('tracked .md files outside packets and archive never grow past 84 (files ma
   const files = execFileSync('git', ['ls-files', '--', '*.md'], { cwd: fileURLToPath(root), encoding: 'utf8' }).split(/\r?\n/).filter((f) => f && !/^(gev|docs\/archive|docs\/chatgpt-prompts)\//.test(f));
   assert.ok(files.length > 0 && files.length <= 84, files.length + ' .md files: put the text in plan.md instead');
 });
+
+// Owner 2026-11-29: 138 failure emails in 2.5 days. No workflow may end "failed"; failures are read by the prompt hook instead.
+import { failedJobs, ciLine } from './ci-state.mjs';
+import { readdirSync as lsDir } from 'node:fs';
+test('no failure emails: every workflow job has continue-on-error, deploys are not skipped past a failed gate, and the prompt hook reports red jobs', () => {
+  const dir = new URL('../../.github/workflows/', import.meta.url);
+  for (const f of lsDir(dir)) {
+    const y = readFileSync(new URL(f, dir), 'utf8').replaceAll('\r\n', '\n'), jobs = y.slice(y.indexOf('\njobs:'));
+    const heads = [...jobs.matchAll(/^  ([\w-]+):\s*$/gm)];
+    assert.ok(heads.length, f);
+    for (const h of heads) assert.match(jobs.slice(h.index).split('\n')[1], /^    continue-on-error: true/, f + ' ' + h[1]);
+  }
+  const r = (name, conclusion, completed_at) => ({ name, conclusion, completed_at });
+  assert.deepEqual(failedJobs([r('a', 'failure', '2026-01-01'), r('a', 'success', '2026-01-02'), r('b', 'failure', '2026-01-03'), r('c', null, null)]), ['b']);
+  assert.deepEqual(failedJobs([r('a', 'success', '2026-01-01'), r('a', 'failure', '2026-01-02')]), ['a']);
+  const file = join(mkdtempSync(join(tmpdir(), 'ci-')), 'x.json');
+  assert.match(ciLine(1e12, () => JSON.stringify({ check_runs: [r('deploy', 'failure', '2026')] }), file), /GITHUB RED.*deploy/);
+  assert.match(ciLine(1e12 + 1000, () => { throw new Error('must use the cache'); }, file), /deploy/);
+  assert.equal(ciLine(1e12 + 9e6, () => { throw new Error('offline'); }, file), '');
+  assert.match(readFileSync(new URL('./hook-prompt.mjs', import.meta.url), 'utf8'), /ciLine/);
+});

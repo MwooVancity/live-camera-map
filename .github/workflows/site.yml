@@ -12,6 +12,7 @@ permissions:
   contents: read
 jobs:
   site:
+    continue-on-error: true # no failure email (owner 2026-11-29); ops/harness/ci-state.mjs reports it at the next prompt
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

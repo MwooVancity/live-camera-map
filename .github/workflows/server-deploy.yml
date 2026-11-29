@@ -17,6 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
+    continue-on-error: true # no failure email (owner 2026-11-29); ops/harness/ci-state.mjs reports it at the next prompt
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:

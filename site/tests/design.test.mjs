@@ -72,3 +72,16 @@ test('every built page has the GEV shell; home, region, city and road pages have
   }
   assert.ok(n > 80, String(n));
 });
+
+// Owner 2026-11-29: "edge cases browser vs terminal for our users too". Measured in real Chrome that day; these keep the fixes.
+test('browser users: skip link, search keys, dock never over the globe, low windows, print, no WebGL, no JavaScript', () => {
+  const css = readFileSync(resolve(root, 'site/src/styles/terminal.css'), 'utf8');
+  assert.match(base, /class="skip" href="#main"/); assert.match(base, /<main id="main" tabindex="-1">/);
+  assert.match(base, /ctrlKey \|\| e\.metaKey/); assert.match(base, /INPUT\|TEXTAREA\|SELECT/, '"/" is not stolen while typing');
+  assert.match(css, /min-height: 501px\)[^{]*\{\s*body:not\(\.on-map\) #site-search \{ position: fixed/);
+  assert.match(css, /scroll-padding: 16px 0 110px/);
+  assert.match(css, /@media print/);
+  const map = readFileSync(resolve(root, 'site/src/pages/map/index.astro'), 'utf8');
+  assert.match(map, /cannot draw the 3D globe/); assert.match(map, /<noscript><style>\.map-wrap/);
+  assert.match(base, /'on-map'/);
+});

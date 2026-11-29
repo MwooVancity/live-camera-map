@@ -28,6 +28,7 @@ const near = buildEntries(cameras).filter((e) => e.kind === 'city' || e.kind ===
     : <p class="meta">The map engine is not deployed yet. The lists below work now.</p>}
   {embed && <p>The full-screen map adds a camera panel and a layer list. Its own search finds coordinates and a handful of big cities only; for any other place use the search box at the top of this page. Some of its layers and data-library entries need a server we do not run yet and do not load.</p>}
   <p>We list {traffic} official traffic camera links{rivers} in {list}, and the map shows their locations (a few without a secure link are in the lists only). Selecting a camera sends you to the official source; we do not display camera pictures. The same cameras are listed below as plain links, so you can browse without the map: start with <a href="/cameras/">all camera countries</a>, a country, a region, or a city.</p>
+  <noscript><style>.map-wrap{display:none}</style><p>The 3D globe needs JavaScript. The <a href="/cameras/">camera lists</a> and <a href="/roads/">road lists</a> work without it.</p></noscript>
   <section id="map-here" hidden>
     <h2>Map position</h2>
     <p id="map-here-pos"></p>
@@ -50,11 +51,13 @@ const near = buildEntries(cameras).filter((e) => e.kind === 'city' || e.kind ===
     const frame = document.querySelector('iframe.map');
     // ponytail: frame 'load' fires before GEV draws (a grey box showed after 1.5 s on the live site 2026-11-28), so wait 5 s. No signal from inside the cross-origin frame.
     const cover = document.getElementById('map-loading');
-    if (frame && cover) {
+    let gl = null; try { const cv = document.createElement('canvas'); gl = cv.getContext('webgl2') || cv.getContext('webgl'); } catch { /* none */ }
+    if (frame && !gl) { frame.removeAttribute('src'); if (cover?.firstElementChild) cover.firstElementChild.textContent = 'No 3D globe in this browser'; const t = document.getElementById('map-loading-text'); document.querySelector('.map-wrap')?.classList.add('no-globe'); if (t) t.innerHTML = 'This browser cannot draw the 3D globe (WebGL is off or missing). The <a href="/cameras/">camera lists</a> and <a href="/roads/">road lists</a> work without it.'; }
+    if (frame && cover && gl) {
       frame.addEventListener('load', () => setTimeout(() => cover.remove(), 5000), { once: true });
       setTimeout(() => { const t = document.getElementById('map-loading-text'); if (t) t.innerHTML = 'Still loading. A slow connection can take 30 seconds or more. The <a href="/cameras/">camera lists</a> have every camera without the globe.'; }, 20000);
     }
-    if (p && frame) {
+    if (p && frame && gl) {
       // The engine reads its camera from the share hash (#v=2&lat=&lon=&alt=); the iframe keeps its ?embed=1 address.
       frame.src = frame.getAttribute('src').split('#')[0] + gevHash(p);
     } else if (p) {

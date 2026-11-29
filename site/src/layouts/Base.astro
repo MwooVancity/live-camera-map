@@ -91,7 +91,8 @@ const ld = JSON.stringify({
     :global(.map-loading) { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:16px; background:var(--bg, #0b0d10); border:1px solid var(--line); }
   </style>
 </head>
-<body>
+<body class={route === '/map/' ? 'on-map' : undefined}>
+  <a class="skip" href="#main">Skip to content</a>
   <header>
     <a class="brand" href="/" aria-label={SITE_NAME}>{SITE_NAME.replace(/ \S+$/, '')}&nbsp;<b>{SITE_NAME.split(' ').at(-1)}</b></a>
     <a href="/map/" aria-current={route === '/map/' ? 'page' : undefined}>Map</a>
@@ -107,7 +108,7 @@ const ld = JSON.stringify({
       <noscript>Search needs JavaScript. <a href="/cameras/">Cameras by place</a> <a href="/roads/">Cameras by road</a></noscript>
     </div>}
   </header>
-  <main>
+  <main id="main" tabindex="-1">
     {crumbs.length > 0 && (
       <nav class="crumbs" aria-label="Breadcrumb">
         {trail.map((c, i) => (<>{i > 0 && ' / '}{i < trail.length - 1 ? <a href={c.route}>{c.name}</a> : <span>{c.name}</span>}</>))}
@@ -129,6 +130,13 @@ const ld = JSON.stringify({
   <script>
     import { initSearchUi } from '../lib/search-ui.mjs';
     initSearchUi(document.getElementById('site-search'));
+    // Same keys as GEV (Ctrl K) plus "/"; never while typing in a field.
+    addEventListener('keydown', (e) => {
+      const t = e.target as HTMLElement, typing = t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);
+      if (!((e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey) || (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey))) return;
+      const box = document.querySelector<HTMLInputElement>('#hero-search-box, #site-search-box');
+      if (box && !box.closest('[hidden]')) { e.preventDefault(); box.focus(); box.select(); }
+    });
   </script>
 </body>
 </html>

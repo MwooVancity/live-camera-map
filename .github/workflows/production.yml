@@ -18,6 +18,7 @@ env:
   PUBLIC_SITE_URL: https://godseyeview.ca
 jobs:
   configured:
+    continue-on-error: true # no failure email (owner 2026-11-29); ops/harness/ci-state.mjs reports it at the next prompt
     runs-on: ubuntu-latest
     timeout-minutes: 2
     outputs:
@@ -30,10 +31,11 @@ jobs:
         run: |
           if [ -n "$T" ] && [ -n "$A" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "ok=false" >> "$GITHUB_OUTPUT"; echo "Cloudflare secrets not set: production deploy skipped (see plan.md owner to-do)."; fi
   deploy:
+    continue-on-error: true # no failure email (owner 2026-11-29); ops/harness/ci-state.mjs reports it at the next prompt
     needs: configured
     if: needs.configured.outputs.ok == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75 # 45 was nearly reached on 2026-11-29 (feeds 5 min, health 15 min, site tests 15 to 20 min)
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4

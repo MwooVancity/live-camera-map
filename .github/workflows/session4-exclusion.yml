@@ -15,6 +15,7 @@ permissions:
   contents: read
 jobs:
   unit:
+    continue-on-error: true # no failure email (owner 2026-11-29); ops/harness/ci-state.mjs reports it at the next prompt
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -24,6 +25,7 @@ jobs:
       - name: 'Exclusion unit test (node:test, no Docker)'
         run: node --test tests/exclusion/exclusion.test.mjs
   proxy-proof:
+    continue-on-error: true # no failure email (owner 2026-11-29); ops/harness/ci-state.mjs reports it at the next prompt
     needs: unit
     runs-on: ubuntu-latest
     steps:
