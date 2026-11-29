@@ -1,0 +1,34 @@
+---
+// The GEV round viewport with our camera positions: one SVG path, no tiles, no script, no request. Opens the same spot on the globe.
+// Beats Argos by: shows where a page's cameras are before any map loads.
+import { mapUrl } from '../lib/search-index.mjs';
+const { cams, place, globe = false } = Astro.props;
+const pts = cams.filter((c) => Number.isFinite(c.lat) && Number.isFinite(c.lon));
+const mid = (a) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
+const lat = globe ? 42 : mid(pts.map((c) => c.lat)), lon = globe ? -50 : mid(pts.map((c) => c.lon));
+const k = Math.cos((lat * Math.PI) / 180);
+const rad = (d) => (d * Math.PI) / 180;
+// globe: orthographic projection, the far side is dropped; [x, y] on a unit circle
+const ortho = (la, lo) => { const a = rad(la), b = rad(lo - lon), c = rad(lat); return Math.sin(c) * Math.sin(a) + Math.cos(c) * Math.cos(a) * Math.cos(b) < 0 ? null : [Math.cos(a) * Math.sin(b), -(Math.cos(c) * Math.sin(a) - Math.sin(c) * Math.cos(a) * Math.cos(b))]; };
+const line = (f) => { let d = '', pen = false; for (let t = 0; t <= 72; t++) { const p = ortho(...f(t)); if (!p) { pen = false; continue; } d += `${pen ? 'L' : 'M'}${(200 + p[0] * 190).toFixed(0)} ${(200 + p[1] * 190).toFixed(0)}`; pen = true; } return d; };
+const grid = !globe ? '' : [-60, -30, 0, 30, 60].map((la) => line((t) => [la, t * 5 - 180])).join('') + [...Array(12)].map((_, i) => line((t) => [t * 2.5 - 90, i * 30 - 180])).join('');
+const xy = globe ? pts.map((c) => ortho(c.lat, c.lon)).filter(Boolean) : pts.map((c) => [(c.lon - lon) * k, lat - c.lat]);
+// the circle holds 97% of the cameras; a far outlier is left outside instead of shrinking everything
+const r = globe ? 1 : [...xy].map(([x, y]) => Math.hypot(x, y)).sort((a, b) => a - b)[Math.max(0, Math.ceil(xy.length * 0.97) - 1)] || 0.01;
+const s = (globe ? 190 : 176) / r;
+const dots = new Set(xy.filter(([x, y]) => Math.hypot(x, y) <= r * 1.06).map(([x, y]) => `M${Math.round(200 + x * s)} ${Math.round(200 + y * s)}h0`));
+const km = Math.round(r * 2 * 111);
+const ns = (v, p, n) => `${Math.abs(v).toFixed(2)}${v >= 0 ? p : n}`;
+const size = globe ? 3 : pts.length > 800 ? 4 : pts.length > 150 ? 6 : 9;
+---
+{pts.length >= 3 && (
+  <div class="scope">
+    <svg viewBox="0 0 400 400" width="400" height="400" role="img" aria-label={globe ? `${xy.length} of our ${pts.length} camera positions on the globe, seen from above the North Atlantic` : `Positions of the ${pts.length} cameras for ${place}, north at the top, about ${km} km across`}>
+      <g fill="none" stroke="#00d4ff" stroke-opacity=".16">{globe ? <><circle cx="200" cy="200" r="190" /><path d={grid} /></> : <><circle cx="200" cy="200" r="66" /><circle cx="200" cy="200" r="132" /><circle cx="200" cy="200" r="196" /><path d="M200 8v384M8 200h384" /></>}</g>
+      <path d={[...dots].join('')} fill="none" stroke="#36dcff" stroke-opacity=".85" stroke-width={size} stroke-linecap="round" />
+      {!globe && <text x="200" y="26" text-anchor="middle" fill="#e8eaed" font-size="15" font-family="var(--font-mono)">N</text>}
+    </svg>
+    <p class="hud">{globe ? <span>{`${pts.length} CAMERAS`}</span> : <><span>{`${ns(lat, 'N', 'S')} ${ns(lon, 'E', 'W')}`}</span><span>{`${km} KM ACROSS`}</span></>}</p>
+    <a class="cta" href={globe ? '/map/' : mapUrl(lat, lon)}>Open on the globe</a>
+  </div>
+)}

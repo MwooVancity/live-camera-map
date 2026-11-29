@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Scope from '../components/Scope.astro';
 import { SITE_URL, SITE_NAME } from '../config.mjs';
 import { cameras, countsBy, registryDate, loadedDistricts, splitCount, riverTail } from '../lib/data.mjs';
 import { mapUrl } from '../lib/search-index.mjs';
@@ -40,6 +41,13 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
 <Base title={`Free official traffic camera directory | ${SITE_NAME}`} description={`Free traffic camera directory: ${traffic} official traffic camera links${rivers} in ${nCountries} countries. No account, no quota, no ad before a camera. Each links to its official source.`} route="/" noSearch ld2={{ '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/' }}>
   <section class="hero">
     <h1>Free official traffic cameras</h1>
+    <div class="deck">
+    <div class="side panel"><h2>Worldwide now</h2>
+    <dl class="tiles"><div><dt>Traffic cameras</dt><dd>{traffic}</dd></div><div><dt>Countries</dt><dd>{nCountries}</dd></div><div><dt>Official sources</dt><dd>{sourcesN}</dd></div><div><dt>Link checked</dt><dd>{total - unchecked}</dd></div></dl>
+    <p><strong>{traffic}</strong> official traffic camera links{rivers} in <strong>{nCountries}</strong> countries{unchecked > 0 ? <>; our link check covers {total - unchecked} of them, and {unchecked} have no check result (<a href="/status/">see status</a>)</> : <>, each one checked by us</>}. No account, no pictures copied: every name goes to the official source.</p>
+    <p class="stats"><span>List updated {registryDate}</span><span>{sourcesN} official sources</span>{healthOk && <span>Health checked every few hours</span>}</p>
+    </div>
+    <div class="mid">
     <div id="hero-search" class="search hero-search" role="search" style="max-width:36rem;margin:12px 0 16px">
       <form hidden>
         <label class="sr" for="hero-search-box">Search cities, roads and places</label>
@@ -49,9 +57,13 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
       </form>
       <noscript>Search needs JavaScript. <a href="/cameras/">Cameras by place</a> <a href="/roads/">Cameras by road</a></noscript>
     </div>
-    <p class="lead"><strong>{traffic}</strong> official traffic camera links{rivers} in <strong>{nCountries}</strong> countries{unchecked > 0 ? <>; our link check covers {total - unchecked} of them, and {unchecked} have no check result (<a href="/status/">see status</a>)</> : <>, each one checked by us</>}. No account, no pictures copied: every name goes to the official source.</p>
-    <p class="stats"><span>List updated {registryDate}</span><span>{sourcesN} official sources</span>{healthOk && <span>Health checked every few hours</span>}</p>
+    <Scope cams={cameras} place="the world" globe />
     <p class="actions"><a class="cta" href="/map/">Open the map</a> <a class="cta2" href="/cameras/">Browse all cameras</a> <button type="button" id="near-btn" class="cta2" hidden>Cameras near me</button></p>
+    </div>
+    <div class="side panel"><h2 id="countries">Traffic cameras by country</h2>
+    <ul class="plain">{countryList.map((c) => <li><a href={countryRoute(c)}>{countryName(c)} <span class="n">{byCountry[c]}</span></a></li>)}</ul>
+    </div>
+    </div>
     <div id="near" aria-live="polite" hidden><p id="near-msg" class="meta"></p><ul id="near-list"></ul></div>
     <script type="application/json" id="near-data" set:html={JSON.stringify(near).replace(/</g, '\\u003c')}></script>
   </section>
@@ -59,8 +71,6 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
     <summary>Where the counts come from</summary>
     <p>{SITE_NAME} lists {traffic} traffic cameras{rivers} in {list}, each one a link to the official source ({regions.map((r) => `${regionName(r)}: ${byRegion[r]}${r === 'california' ? ` from Caltrans districts ${loadedDistricts.join(', ')}` : ` from ${regionInfo(r).agency}`}`).join('; ')}). We show where the cameras are, which roads they cover and when our list was last updated{registryDate ? ` (${registryDate})` : ''}. We do not copy camera pictures.</p>
   </details>
-  <h2>Traffic cameras by country</h2>
-  <ul class="chips">{countryList.map((c) => <li><a href={countryRoute(c)}>{countryName(c)}</a> <span class="n">{byCountry[c]}</span></li>)}</ul>
   <h2>Traffic cameras by city</h2>
   <div class="city-groups">
     {groups.map((g) => (
@@ -102,11 +112,11 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
 </Base>
 <style>
   .hero { padding: 28px 0 8px; }
-  .hero h1 { font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.01em; }
+  .hero h1 { font-size: clamp(1.5rem, 4.6vw, 2.5rem); line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.01em; }
   .lead { font-size: 1.2rem; max-width: 40em; }
   .stats { display: flex; flex-wrap: wrap; gap: 8px 10px; padding: 0; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mut); }
   .stats span { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .actions { justify-content: center; margin-top: 14px; display: flex; flex-wrap: wrap; gap: 12px; }
   .cta2 { display: inline-block; padding: 10px 18px; border: 1px solid var(--cta); border-radius: 6px; color: var(--cta); text-decoration: none; font-weight: 600; }
   .city-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 8px 32px; }
   .city-groups h3 { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mut); margin: 20px 0 6px; font-weight: 400; }

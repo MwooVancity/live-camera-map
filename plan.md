@@ -6,7 +6,7 @@ Older detail: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-ful
 2. WAITING search data: guides 11 to 26 (docs/decisions/2026-11-28-guides-to-be-number-one.md).
 4. WAITING server: 813 parity gaps, Data Library hosts, Directions.
 6. WAITING feed: Estonia road page is an old cached copy on the live site (its feed times out; search-blocked). Never merge the 558 views; tfl and taiwanwra keep their last good rows.
-1. NOW: whole site looks and works like the GEV terminal (owner 2026-11-29; model: photocraft.im follows the PhotoCraft repo). Steps: look at both, zip GEV UI and our site for ChatGPT, mock home + region + city + road, compare screenshots, roll out, deploy (46267627263 failed on an old weather test, fixed, not deployed).
+1. NOW: GEV terminal UI is built on every page type (owner 2026-11-29). Verify live after the deploy; then guides, status, sources, /cameras/ hub and country pages get decks; fresh ChatGPT screenshot review 2026-11-30.
 3. WAITING 2026-11-30: show the new pages with screenshots to a fresh ChatGPT (upload limit). First pages to index: /, /roads/i-5/, /cameras/finland/finland/, /cameras/united-kingdom/london/, /cameras/united-states/california/los-angeles/. Positions: docs/chatgpt-prompts/2026-11-29-go-live-readiness.md.
 7. WAITING search data (minute-fresh, needs a browser fetch; few places each): I-10 truck parking (6 sites), Hong Kong journey times; Orange County times cut (fake positions). WAITING go-live: reliability history, refresh interval, incident to camera.
 8. WAITING search data: border, agency, ferry, hazard pages, Photon, Queensland, Kentucky, Spanish.

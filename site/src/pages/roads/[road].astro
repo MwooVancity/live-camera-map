@@ -1,4 +1,5 @@
 ---
+import Scope from '../../components/Scope.astro';
 import AltCams from '../../components/AltCams.astro';
 import Base from '../../layouts/Base.astro';
 import RoadBlock from '../../components/RoadBlock.astro';
@@ -61,14 +62,23 @@ import CameraListTools from '../../components/CameraListTools.astro';
 ---
 <Base title={`${road} traffic cameras in driving order: ${stateText} | ${SITE_NAME}`} description={`${n} ${agencyText} traffic cameras on ${road} in driving order for each direction, with the closures, chain controls and message signs on the road linked to their nearest cameras.`} route={`/roads/${slug}/`} crumbs={[{ name: 'Roads', route: '/roads/' }, { name: road, route: `/roads/${slug}/` }]} noindex={!isIndexable(n)}>
   <h1>{road} traffic cameras</h1>
+  <p class="jump"><a href="#camera-list">Camera list</a>{live.length > 0 && <a href="#alerts">Alerts</a>}</p>
+  <div class="deck two">
+  <div class="side panel">
+  <h2>Context</h2>
+  <dl class="tiles"><div><dt>Cameras</dt><dd>{n}</dd></div><div><dt>States</dt><dd>{states.length}</dd></div>{hb && <><div><dt>Links answered</dt><dd>{hb.counts.reachable}</dd></div><div><dt>Not working</dt><dd>{hb.counts.unavailable}</dd></div><div><dt>No result</dt><dd>{hb.counts.unknown}</dd></div><div><dt>Last check UTC</dt><dd>{hb.asof.slice(11, 16)}</dd></div></>}</dl>
   <p>{n} cameras from {agencyText} are listed on {road} in {stateText}, United States: {ord.groups.map((g, i) => <>{i > 0 && ', '}<a href={`#${dirId(g)}`}>{g.cams.length} {g.label === 'Direction not recorded' ? 'with no direction recorded' : g.label.toLowerCase()}</a></>)}. Each name below is a link to the official source, not a picture. Part of <a href="/roads/">traffic cameras by road</a>; <a href="/guides/how-to-read-a-road-page/">how to read this page</a>.</p>
-  <p><strong>Do not use this page while driving.</strong></p>
-  <p><a class="cta" href="/map/">Open the map</a></p>
+  <p class="notice">Do not use this page while driving.</p>
+  <p><a href="/map/">Open the map</a></p>
+  </div>
+  <Scope cams={here} place={road} />
+  </div>
 
+  <div id="alerts"></div>
   {live.map((b) => <RoadBlock b={b} />)}
 
   <section data-block="cameras" data-basis="registry" data-count={n} data-source={source.name} data-asof={registryDate}>
-    <h2>All {n} cameras on {road}, in estimated driving order</h2>
+    <h2 id="camera-list">All {n} cameras on {road}, in estimated driving order</h2>
     <details><summary>How driving order is estimated</summary><p class="meta">Driving order is estimated from camera positions along the road: each direction is ordered by position along the road's main line (we draw the line of best fit through its cameras), because agency mileposts do not run on one scale (Caltrans postmiles restart at every county line). On a winding stretch the order can be off.</p></details>
     {hb && <><p class="meta">Reachable means the official link answered; it does not say the picture is recent.</p><details><summary>What each status word means</summary><p class="meta">Status words. {statusWords()}</p></details></>}
     <CameraListTools n={n} hb={hb} dirs={ord.groups.map((g) => [dirId(g), g.label])} />

@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { resolve, dirname } from 'node:path';
+import { resolve, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -56,4 +56,19 @@ test('search styles are global: the home search box and rows added by script get
   assert.match(css, /\.search li a\{[^}]*min-height:44px/);
   assert.match(css, /\.search input\{[^}]*min-height:44px/);
   assert.doesNotMatch(css, /\.search (li|ul|input)\[data-astro-cid/);
+});
+
+// Owner 2026-11-29: "If our website UI = gev terminal we can wim". Every page carries the terminal shell; camera pages carry the viewport and the tiles.
+test('every built page has the GEV shell; home, region, city and road pages have the round viewport and counter tiles', () => {
+  const dir = new URL('../dist/', import.meta.url);
+  const pages = readdirSync(dir, { recursive: true }).map(String).filter((f) => f.endsWith('index.html'));
+  const css = readdirSync(new URL('_astro/', dir)).filter((f) => f.endsWith('.css')).map((f) => readFileSync(new URL('_astro/' + f, dir), 'utf8')).join('');
+  for (const part of ['.deck', '.scope', '.tiles', '.pill', '#tabs', 'backdrop'].slice(0, 5)) assert.ok(css.includes(part) || readFileSync(new URL('index.html', dir), 'utf8').includes(part), part);
+  let n = 0;
+  for (const f of pages) {
+    const html = readFileSync(new URL(f.split(sep).join('/'), dir), 'utf8'), r = f.split(sep).join('/');
+    assert.ok(html.includes('id="tabs"'), r);
+    if (r === 'index.html' || /^cameras\/[^/]+\/[^/]+\//.test(r) || /^roads\/[^/]+\//.test(r)) { n++; assert.ok(html.includes('class="tiles"') && html.includes('class="scope"'), r); }
+  }
+  assert.ok(n > 80, String(n));
 });

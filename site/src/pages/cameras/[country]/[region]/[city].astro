@@ -1,7 +1,7 @@
 ---
 import AltCams from '../../../../components/AltCams.astro';
 import { sharedCheckText, signText } from '../../../../lib/health.mjs';
-import DotMap from '../../../../components/DotMap.astro';
+import Scope from '../../../../components/Scope.astro';
 import CameraListTools from '../../../../components/CameraListTools.astro';
 import Base from '../../../../layouts/Base.astro';
 import { SITE_NAME } from '../../../../config.mjs';
@@ -65,12 +65,24 @@ const guides = isCA
 ---
 <Base title={`${city} traffic cameras: ${n} official links | ${SITE_NAME}`} description={`${n} ${info.agency} traffic cameras near ${city}, ${regionName}, on ${roads.length} road${roads.length === 1 ? '' : 's'}${top ? `, mostly ${top}` : ''}. Official links, last updated ${regionDate}.`} route={cityRoute(region, city)} crumbs={[{ name: 'All cameras', route: '/cameras/' }, { name: country.countryName, route: countryRoute(country.countrySlug) }, { name: regionName, route: regionRoute(region) }, { name: city, route: cityRoute(region, city) }]} noindex={!isIndexable(n)}>
   <h1>{city} traffic cameras</h1>
-  <p>{n} {info.agency} cameras are listed near {city} on {roads.length} road{roads.length === 1 ? '' : 's'}: {feeds.still || 0} still-image and {feeds.video || 0} video feeds.{hb && ` At the last check ${hb.counts.reachable} links answered and ${hb.counts.unavailable} did not work.`} Each name below is a link to the official {info.agency} source, not a picture. Part of <a href={regionRoute(region)}>{regionName} traffic cameras</a>, {country.countryName}.</p>
-  <p><strong>Do not use this page while driving.</strong></p>
-
-  {live.map((b) => <LiveBlock b={b} city={city} />)}
+  <p class="jump"><a href="#camera-list">Camera list</a>{live.length > 0 && <a href={`#b-${live[0].id}`}>Alerts</a>}</p>
+  <div class="deck">
+  <div class="side panel">
+  <h2>Context</h2>
+  <dl class="tiles"><div><dt>Cameras</dt><dd>{n}</dd></div><div><dt>Roads</dt><dd>{roads.length}</dd></div>{hb && <><div><dt>Links answered</dt><dd>{hb.counts.reachable}</dd></div><div><dt>Not working</dt><dd>{hb.counts.unavailable}</dd></div><div><dt>No result</dt><dd>{hb.counts.unknown}</dd></div><div><dt>Last check UTC</dt><dd>{hb.asof.slice(11, 16)}</dd></div></>}</dl>
+  <p>{n} {info.agency} cameras are listed near {city} on {roads.length} road{roads.length === 1 ? '' : 's'}: {feeds.still || 0} still-image and {feeds.video || 0} video feeds. Each name below is a link to the official {info.agency} source, not a picture. Part of <a href={regionRoute(region)}>{regionName} traffic cameras</a>, {country.countryName}.</p>
+  <p class="notice">Do not use this page while driving.</p>
+  </div>
+  <Scope cams={here} place={city} />
+  <div class="side panel">
+  <h2>Roads</h2>
 
   {[roads.slice(0, FIRST_ROADS), roads.slice(FIRST_ROADS)].map((part, i) => { const chips = <ul class="road-chips" aria-label={i ? 'More roads' : 'Cameras by road'}>{part.map(([r, k]) => { const pg = roadsHere.some(([x]) => x === r); return <li><a href={pg ? `/roads/${roadSlug(r)}/` : n > 8 ? `${cityRoute(region, city)}?road=${encodeURIComponent(r)}#camera-list` : '#camera-list'}>{r} ({k})</a></li>; })}</ul>; return part.length === 0 ? null : i ? <details><summary>All other roads ({part.length})</summary>{chips}</details> : chips; })}
+
+  </div>
+  </div>
+
+  {live.map((b) => <div id={`b-${b.id}`}><LiveBlock b={b} city={city} /></div>)}
 
   <section data-block="cameras" data-basis="registry" data-count={n} data-source={source.name} data-asof={regionDate}>
     <h2 id="camera-list">All {n} cameras</h2>
@@ -84,7 +96,6 @@ const guides = isCA
     </ul>
   </section>
 
-  <DotMap cams={here} place={city} />
   <p><a class="cta" href="/map/">Open the map</a></p>
 
   <section data-block="coverage" data-basis="registry" data-source={source.name} data-asof={regionDate}>
