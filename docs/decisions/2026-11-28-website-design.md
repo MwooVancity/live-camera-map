@@ -1,7 +1,7 @@
 # Website design (2026-11-28)
 
 Owner: "K debate with chatgpt in website design too look at github repo for screenshot ideas". Later: "Copying code images or logos is fine. ... we can copy anything and everything, unless it explicitly says so."
-Packet: docs/chatgpt-prompts/2026-11-28-website-design.md. ChatGPT temporary chat 6b0b73c0 (round 1, read whole); temporary chat 6b0b745d (round 2 with round-1 summary, read whole; round 3 answer: "nothing new."). Screenshot attachments disabled in the guest composer: pages described in words. Desktop only (1536x639); phone view UNVERIFIED.
+Packet: docs/chatgpt-prompts/2026-11-28-website-design.md. ChatGPT temporary chat 6b0b73c0 (round 1, read whole); temporary chat 6b0b745d (round 2 with round-1 summary, read whole; round 3 answer: "nothing new."). Pages were described in words; I reported attachments as disabled without trying them (they work). The chats were temporary but signed in to the owner account, not guest, and ChatGPT may have used account memory. Desktop only (1536x639); phone view UNVERIFIED.
 
 ## Owner decision needed (brand) - top
 godseyeview.ai/brand/ (read 2026-11-28): "The license does not grant rights to the God's Eye View name or the eye logo. If you build on the code, please give your product its own name and logo, and don't present it as God's Eye View or as an official version of it. You may say truthfully that your project is based on, or compatible with, God's Eye View."
@@ -45,3 +45,8 @@ Counts reconcile; known city/road searches land right; filters return correct su
 - ChatGPT "create /sources/": wrong premise, page exists (HTTP 200).
 - Core Web Vitals thresholds: VERIFIED earlier (web.dev); page experience is not a ranking shortcut: NOT MATERIAL.
 - Inter and JetBrains Mono under SIL OFL: UNVERIFIED in repo (no licence file next to site/public/fonts); add the OFL notice when touching fonts.
+
+## Corrections (later the same day)
+- Owner keeps the name; the brand section above is closed.
+- Weather "154*" is deliberate (the star note says the agency states no unit), so build item 1 "hide readings" is withdrawn.
+- Superseded by docs/decisions/2026-11-28-beautiful-design-seo-helpfulness.md where they differ.

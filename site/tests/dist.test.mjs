@@ -474,7 +474,7 @@ test('city filters: a city with more than 8 cameras has the filter form and one 
     const m = html.match(/data-block="cameras"[^>]*data-count="(\d+)"/);
     if (!m) continue;
     const n = Number(m[1]);
-    const block = html.slice(html.indexOf('data-block="cameras"'), html.indexOf('<h2>Nearby places'));
+    const block = html.slice(html.indexOf('data-block="cameras"'), html.indexOf('</section>', html.indexOf('data-block="cameras"')));
     const rows = (block.match(/<li>/g) || []).length;
     assert.equal(rows, n, `${r}: ${rows} rows for ${n} cameras (the filter only hides rows, it never removes them)`);
     assert.equal(html.includes('<form class="filters"'), n > 8, `${r}: filter form present only above 8 cameras`);

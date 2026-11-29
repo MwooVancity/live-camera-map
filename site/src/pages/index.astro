@@ -31,16 +31,17 @@ const unchecked = neverChecked(cameras);
 const healthOk = loadHealth() !== null;
 const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
 ---
-<Base title={`Free live traffic cameras: ${traffic} official links, no sign-in | ${SITE_NAME}`} description={`Free traffic camera directory: ${traffic} official traffic camera links${rivers} in ${nCountries} countries. No account, no quota, no ad before a camera. Each links to its official source.`} route="/">
+<Base title={`Free live traffic cameras: ${traffic} official links, no sign-in | ${SITE_NAME}`} description={`Free traffic camera directory: ${traffic} official traffic camera links${rivers} in ${nCountries} countries. No account, no quota, no ad before a camera. Each links to its official source.`} route="/" noSearch>
   <section class="hero">
     <h1>Free live traffic cameras</h1>
     <div id="hero-search" class="search hero-search" role="search" style="max-width:36rem;margin:12px 0 16px">
       <form hidden>
         <label class="sr" for="hero-search-box">Search cities, roads and places</label>
-        <input id="hero-search-box" type="search" placeholder="Search a city, road or highway (e.g. Seattle, I-5)" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hero-search-list" aria-autocomplete="list" style="font-size:1.15rem;min-height:52px" />
+        <input id="hero-search-box" type="search" placeholder="Search a city or highway" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hero-search-list" aria-autocomplete="list" style="font-size:1.15rem;min-height:52px" />
         <ul id="hero-search-list" role="listbox" aria-label="Search results" hidden></ul>
         <div class="sr" role="status" aria-live="polite"></div>
       </form>
+      <noscript>Search needs JavaScript. <a href="/cameras/">Cameras by place</a> <a href="/roads/">Cameras by road</a></noscript>
     </div>
     <p class="lead"><strong>{traffic}</strong> official traffic camera links{rivers} in <strong>{nCountries}</strong> countries{unchecked > 0 ? <>; our link check covers {total - unchecked} of them, and {unchecked} cannot be checked (<a href="/status/">see status</a>)</> : <>, each one checked by us</>}. No account, no pictures copied: every name goes to the official source.</p>
     <p class="stats"><span>List updated {registryDate}</span><span>{sourcesN} official sources</span>{healthOk && <span>Health checked every few hours</span>}</p>

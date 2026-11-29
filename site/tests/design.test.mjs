@@ -38,6 +38,11 @@ test('WCAG AA contrast (4.5:1) for every text pair the theme uses', () => {
   for (const [name, a, b] of pairs) assert.ok(contrast(a, b) >= 4.5, `${name} is ${contrast(a, b).toFixed(2)}:1`);
 });
 
+test('field borders are at least 3:1 (WCAG 1.4.11); the old #1f2a33 fails', () => {
+  for (const s of [v('bg'), v('panel')]) { assert.ok(contrast(v('field'), s) >= 3); assert.ok(contrast('#1f2a33', s) < 3); }
+  assert.match(base, /:global\(\.search input\), :global\(\.filters input\) \{[^}]*var\(--field\)/);
+});
+
 test('phone header: nav links, search and buttons keep 44 px touch targets (measured 390 px: header 109 px, all targets 44, no sideways scroll)', () => {
   const phone = /@media \(max-width:600px\)\s*\{([^}]*\{[^}]*\}[^}]*)+\}/.exec(base)?.[0] ?? '';
   assert.match(phone, /header a \{[^}]*min-height:44px/, 'header links under 600 px');

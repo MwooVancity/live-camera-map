@@ -68,11 +68,11 @@ const axisText = ord.northish ? 'south to north' : 'west to east';
 
   <section data-block="cameras" data-basis="registry" data-count={n} data-source={source.name} data-asof={registryDate}>
     <h2>All {n} cameras on {road}, in estimated driving order</h2>
-    <p class="meta">Driving order is estimated from camera positions along the road: each direction is ordered by position along the road's main line (we draw the line of best fit through its cameras), because agency mileposts do not run on one scale (Caltrans postmiles restart at every county line). On a winding stretch the order can be off.</p>
-    {hb && <p class="meta">Status words. {statusWords()}</p>}
+    <details><summary>How driving order is estimated</summary><p class="meta">Driving order is estimated from camera positions along the road: each direction is ordered by position along the road's main line (we draw the line of best fit through its cameras), because agency mileposts do not run on one scale (Caltrans postmiles restart at every county line). On a winding stretch the order can be off.</p></details>
+    {hb && <><p class="meta">Reachable means the official link answered; it does not say the picture is recent.</p><details><summary>What each status word means</summary><p class="meta">Status words. {statusWords()}</p></details></>}
     {ord.groups.map((g) => (<>
       <h3 id={dirId(g)}>{g.label} ({g.cams.length})</h3>
-      <ol>{g.cams.map(({ camera: c }) => (
+      <ol data-road-list>{g.cams.map(({ camera: c }) => (
         <li data-camera={c.id}><a href={c.officialUrl} rel="noopener" title={c.name}>{cleanLabel(c)}</a> <span class="meta">{[c.feedType === 'still' ? 'still image' : 'video'].filter(Boolean).join(', ')}.</span>{hb && <> <span class="meta" data-status={hb.statusOf(c.id)} title={`${MEANING[hb.statusOf(c.id)]}${hb.record(c.id)?.lastChecked ? '; last checked ' + when(hb.record(c.id).lastChecked) : ''}`}>Status: {hb.statusOf(c.id)}.</span>{hb.checkedText(c.id) && <span class="meta"> {hb.checkedText(c.id)}.</span>}<AltCams c={c} pool={here} hb={hb} /></>}</li>
       ))}</ol>
     </>))}

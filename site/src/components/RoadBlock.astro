@@ -22,8 +22,10 @@ const kmText = (km) => (km < 0.1 ? 'under 0.1' : km.toFixed(1));
     <ul>{b.items.map((i) => <li data-event="sign">{where(i)}: <strong>{i.text}</strong>. <span class="meta">Message set {i.messageLocal || 'time not given'} Pacific. A sign can keep an old message.</span> <span class="meta">Nearest cameras: {i.nearest.map((n, k) => <>{k > 0 && ', '}<a data-nearest href={n.camera.officialUrl} rel="noopener" title={n.camera.name}>{cleanLabel(n.camera)}</a> ({kmText(n.km)} km)</>)}.</span></li>)}</ul>
   )}
   {b.id === 'road-weather' && (<>
+    <details><summary>Show {total} weather station readings</summary>
     <ul>{b.items.map((i) => <li>{where(i)}{i.locationName && i.place ? ` (${i.locationName})` : ''}: {[val(i.airTemp, 'air temperature'), val(i.surfaceTemp, 'road surface temperature'), val(i.windAvg, 'wind'), val(i.windGust, 'gust'), val(i.visibility, 'visibility'), val(i.humidity, 'humidity %')].filter(Boolean).join(', ')}. <span class="meta">Read {i.recordedAt.slice(0, 16).replace('T', ' ')} UTC.</span></li>)}</ul>
     <p class="meta">* Caltrans does not state the units of these readings in its RWIS documentation, so we show the numbers exactly as reported and do not guess a unit.</p>
+    </details>
   </>)}
   {b.id === 'wildfires' && <WildfireList b={b} />}
   {b.id === 'weather-alerts' && (<>

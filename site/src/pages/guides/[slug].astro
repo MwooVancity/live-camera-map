@@ -25,7 +25,7 @@ const roads = guide.region ? [] : curatedRoads(caCams).slice(0, 3);
 const byRoad = countsBy(caCams, 'road');
 const others = GUIDES.filter((g) => g.slug !== guide.slug);
 ---
-<Base title={`${guide.title} | ${SITE_NAME}`} description={sections[0].p[0].slice(0, 155)} route={`/guides/${guide.slug}/`} crumbs={[{ name: guide.title, route: `/guides/${guide.slug}/` }]}>
+<Base title={`${guide.title} | ${SITE_NAME}`} description={sections[0].p[0].slice(0, 155)} route={`/guides/${guide.slug}/`} crumbs={[{ name: 'Guides', route: '/guides/' }, { name: guide.title, route: `/guides/${guide.slug}/` }]}>
   <h1>{guide.title}</h1>
   {sections.map((s) => (<><h2>{s.h}</h2>{s.p.map((t) => <p>{t}</p>)}</>))}
   <p class="meta">Written {guide.date}.</p>

@@ -66,6 +66,19 @@ const guides = isCA
 
   {live.map((b) => <LiveBlock b={b} city={city} />)}
 
+  {roads.length > 0 && <ul class="road-chips" aria-label="Cameras by road">{roads.map(([r, k]) => { const pg = roadsHere.some(([x]) => x === r); return <li><a href={pg ? `/roads/${roadSlug(r)}/` : n > 8 ? `${cityRoute(region, city)}?road=${encodeURIComponent(r)}#camera-list` : '#camera-list'}>{r} ({k})</a></li>; })}</ul>}
+
+  <section data-block="cameras" data-basis="registry" data-count={n} data-source={source.name} data-asof={regionDate}>
+    <h2 id="camera-list">All {n} cameras</h2>
+    {hb && <><p class="meta">Reachable means the official link answered; it does not say the picture is recent.</p><details><summary>What each status word means</summary><p class="meta">Status words. {statusWords()}</p></details></>}
+    <CameraListTools n={n} roads={roads} hb={hb} />
+    <ul data-camera-list>
+      {sorted.map((c) => (
+        <li><a href={c.officialUrl} rel="noopener" title={c.name}>{cleanLabel(c)}</a> <span class="meta">{[c.road, c.direction, c.feedType === 'still' ? 'still image' : 'video'].filter(Boolean).join(', ')}.</span>{c.locationText && <span class="meta"> {c.locationText}</span>}{hb && <> <span class="meta" data-status={hb.statusOf(c.id)} title={`${MEANING[hb.statusOf(c.id)]}${hb.record(c.id)?.lastChecked ? '; last checked ' + when(hb.record(c.id).lastChecked) : ''}`}>Status: {hb.statusOf(c.id)}.</span>{hb.checkedText(c.id) && <span class="meta"> {hb.checkedText(c.id)}.</span>}<AltCams c={c} pool={regionCams} hb={hb} /></>}</li>
+      ))}
+    </ul>
+  </section>
+
   <section data-block="coverage" data-basis="registry" data-source={source.name} data-asof={regionDate}>
     <h2>Roads covered</h2>
     <ul class="cols">{roads.map(([r, k]) => <li>{r}: {k} camera{k === 1 ? '' : 's'} ({Object.entries(countsBy(here.filter((c) => c.road === r), 'direction')).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])).map(([d, q]) => `${q} ${d}`).join(', ') || `no ${dirWord} recorded`}).</li>)}</ul>
@@ -100,17 +113,6 @@ const guides = isCA
         : <p>Not checked yet. We have not run our camera checker, so we do not know which of these {n} links work today. See <a href="/guides/how-to-read-last-checked-status/">how to read these statuses</a> for what the checks will report.</p>}
     </section>
   )}
-
-  <section data-block="cameras" data-basis="registry" data-count={n} data-source={source.name} data-asof={regionDate}>
-    <h2>All {n} cameras</h2>
-    {hb && <p class="meta">Status words. {statusWords()}</p>}
-    <CameraListTools n={n} roads={roads} hb={hb} />
-    <ul data-camera-list>
-      {sorted.map((c) => (
-        <li><a href={c.officialUrl} rel="noopener" title={c.name}>{cleanLabel(c)}</a> <span class="meta">{[c.road, c.direction, c.feedType === 'still' ? 'still image' : 'video'].filter(Boolean).join(', ')}.</span>{c.locationText && <span class="meta"> {c.locationText}</span>}{hb && <> <span class="meta" data-status={hb.statusOf(c.id)} title={`${MEANING[hb.statusOf(c.id)]}${hb.record(c.id)?.lastChecked ? '; last checked ' + when(hb.record(c.id).lastChecked) : ''}`}>Status: {hb.statusOf(c.id)}.</span>{hb.checkedText(c.id) && <span class="meta"> {hb.checkedText(c.id)}.</span>}<AltCams c={c} pool={regionCams} hb={hb} /></>}</li>
-      ))}
-    </ul>
-  </section>
 
   <h2>Nearby places</h2>
   <ul>{related.map((p) => <li><a href={cityRoute(p.region, p.city)}>{p.city} traffic cameras</a> ({p.n})</li>)}</ul>
