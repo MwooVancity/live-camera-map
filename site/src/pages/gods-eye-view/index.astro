@@ -17,12 +17,15 @@ const list = countriesWithPages(cameras).sort((a, b) => by[b] - by[a]);
     <tbody>
       <tr><td>Camera positions with a link to the source</td><td>Works</td><td>From our own directory, not the project's camera list</td></tr>
       <tr><td>Camera pictures on the globe</td><td>Not shown</td><td>We link to the owner and copy no pictures</td></tr>
-      <tr><td>Satellites, rocket launches, storms, wind, fires, shipwrecks, whale sightings, drone airspace</td><td>Copied when the map is built</td><td>Can be hours old; a copy that fails our check is left out</td></tr>
-      <tr><td>Flights, ships, weather radar, transit, rail, news</td><td>Not available</td><td>Needs a server or a key we do not run, or terms we cannot meet</td></tr>
+      <tr><td>Earthquakes, disaster alerts (GDACS), natural events (NASA EONET), US weather alerts, air quality</td><td>Worked</td><td>Read in your browser from the source</td></tr>
+      <tr><td>Satellites, launches, active fires, fire perimeters, storms, wind, shipwrecks, restricted airspace</td><td>Worked</td><td>Mostly copied when the map is built, so it can be hours old</td></tr>
+      <tr><td>Data centers, dams, mapped installations</td><td>Worked</td><td>Bundled with the map</td></tr>
+      <tr><td>Street-level photos, NASA recent imagery, sea marks, ski pistes, directions</td><td>Switched on, result not confirmed</td><td>They need a zoom, a drawn box or a click we did not finish testing</td></tr>
+      <tr><td>Flights, ships, rain radar, clouds, lightning, transit, rail, bike share, news, radio, wildlife, submarine cables, mapped plate-reader cameras</td><td>Not available</td><td>Needs a server or a key we do not run, or terms we cannot meet</td></tr>
       <tr><td>Google photorealistic 3D buildings, voice assistant</td><td>Not available</td><td>Needs your own keys in your own copy</td></tr>
     </tbody>
   </table>
-  <p class="meta">Written 2026-11-28 from our build settings. A layer can also fail because its own source is down.</p>
+  <p class="meta">Each switch was tried once on 2026-11-28. A layer can fail later because its own source is down.</p>
   <h2>Our copy or your own?</h2>
   <p>Use this one to look at cameras and the open layers without setting anything up. Run your own copy if you want the parts marked not available: the code is free, and the project's own notes say which keys and data terms apply. Its README calls it a foundation for exploration and learning, not a hardened production service.</p>
   <h2>Where the project lives</h2>
