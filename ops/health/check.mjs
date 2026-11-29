@@ -41,6 +41,7 @@ export const CONFIG = { concurrency: 6, hostDelayMs: 100, maxRequests: 14000, bu
     // "Unavailable" signs served with 200, found by identical sizes across cameras and LOOKED AT one by one on 2026-11-28: Georgia "STREAM NOT AVAILABLE" (98), Washington (40), Hong Kong "No Service" (43),
     // Toronto (15), Tallinn (10), DriveBC black frame (10). The Caltrans sign carries a clock, so its size moves between about 16,775 and 16,856 bytes (477 cameras; 9 of 9 looked at in the range were the sign).
     // ponytail: a live Caltrans picture can fall in that range by chance (about 1 in 100 of those marked); a content check would need a whole picture per camera.
+    'tarktee-cameras': { skip: 'link-is-a-web-page' },
     caltrans: { placeholders: [{ contentType: 'image/jpeg', minLength: 16770, maxLength: 16860 }] },
     // GEV camera packs default to no request; the ones whose picture host was read and tested on 2026-11-28 are overridden below.
     ...Object.fromEntries(GEV_PACKS.map((p) => [p.sourceId, { skip: 'picture-host-not-reviewed' }])),

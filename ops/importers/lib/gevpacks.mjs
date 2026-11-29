@@ -24,7 +24,7 @@ export const GEV_PACKS = [
     attribution: 'City of Tallinn — ristmikud.tallinn.ee', hosts: ['ristmikud.tallinn.ee'] },
   { sourceId: 'tarktee-cameras', loader: 'loadTarkteeSourcesFromDatex', min: 100, permId: 'transpordiamet-tarktee',
     region: { slug: 'estonia-roads', name: 'Estonia roads' }, country: EE, agency: 'Transpordiamet (Tarktee)', host: 'tarktee.transpordiamet.ee', what: 'road weather cameras',
-    attribution: 'Transpordiamet / Tarktee — tarktee.transpordiamet.ee', hosts: ['tarktee.transpordiamet.ee'] },
+    attribution: 'Transpordiamet / Tarktee — tarktee.transpordiamet.ee', hosts: ['tarktee.transpordiamet.ee'], link: 'https://tarktee.transpordiamet.ee/' }, // GEV's picture names carry a timestamp (17_202611290446.jpg): a stored link opens one old picture, so link the agency site
   { sourceId: 'catalonia-transit', loader: 'loadCataloniaSourcesFromOpenData', min: 20, permId: 'servei-catal-de-tr-nsit-ajuntament-de-barcelona-ajuntament-de-terrassa',
     region: { slug: 'catalonia', name: 'Catalonia' }, country: { countryCode: 'ES', countrySlug: 'spain', countryName: 'Spain' }, agency: 'Servei Català de Trànsit', host: 'the operator named on each camera', what: 'traffic cameras',
     attribution: 'Servei Català de Trànsit; partner-supplied cameras also name their owner', hosts: ['mct.gencat.cat', 'emap.terrassa.cat'] },

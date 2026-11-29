@@ -12,7 +12,7 @@ const sources = j('data/camera-registry/sources.json');
 const list = (x) => (Array.isArray(x) ? x : x.sources || x.cameras);
 const ids = [...new Set(list(cams).map((c) => c.sourceId))];
 // Sources that run on the default health pace on purpose (large, polite default is fine): name each with its reason.
-const DEFAULT_PACE = { caltrans: 'Caltrans publishes no limit and its default 100 ms pace was reviewed with the 3,263-camera import' };
+const DEFAULT_PACE = {}; // caltrans left 2026-11-28: it has its own entry now (unavailable-sign size), same default 100 ms pace (Caltrans publishes no limit)
 
 test('every source with cameras has a sources.json row, a country for each of its regions, and a health pace (own entry or a named default)', () => {
   const srcRows = new Set(list(sources).map((s) => s.id));
