@@ -20,6 +20,12 @@
       "required": false
     },
     {
+      "id": "fi-roads",
+      "script": "fi-roads.mjs",
+      "timeoutSec": 240,
+      "required": false
+    },
+    {
       "id": "drivebc-events",
       "script": "drivebc.mjs",
       "args": [

@@ -145,7 +145,7 @@ export function gate(dist, pagesMd = '', now = new Date()) {
 
   // 3b) reader-first rules on city and road pages: a driving notice; conditions (closures, chain controls, signs, weather) above the camera list;
   // no "never run" text beside real health markers; the four status words defined before the first marker and no freshness claim; road jump links resolve
-  const CONDITION_BLOCKS = ['road-conditions', 'message-signs', 'bc-events', 'road-weather', 'forecast', 'weather-alerts'];
+  const CONDITION_BLOCKS = ['road-conditions', 'message-signs', 'bc-events', 'road-weather', 'forecast', 'weather-alerts', 'fi-roads'];
   const blockAt = (html, id) => html.search(new RegExp(`data-block=["']${id}["']`));
   for (const route of [...cities, ...roads]) {
     const html = pages.get(route).html;

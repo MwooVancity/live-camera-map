@@ -7,7 +7,7 @@ Older detail: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-ful
 4. WAITING server: 813 parity gaps, Data Library hosts, Directions.
 6. WAITING feed: Estonia road page is an old cached copy on the live site (its feed times out; search-blocked). Never merge the 558 views; tfl and taiwanwra keep their last good rows.
 3. NOW, go-live gate from the fresh review: check 50 random cameras per source (right place, opens); indexable URL list for 3 to 5 first pages; show the new pages with screenshots to a fresh ChatGPT (upload limit resets 2026-11-30).
-7. NOW, licence row first: Finland icy-road forecast and signs, I-10 truck parking, Orange County times, Hong Kong journey times, London disruptions; then reliability history, refresh interval, incident to camera.
+7. NOW, licence row first: I-10 truck parking, Orange County times, Hong Kong journey times, London disruptions; then reliability history, refresh interval, incident to camera.
 8. WAITING search data: border, agency, ferry, hazard pages, Photon, Queensland, Kentucky, Spanish.
 9. WAITING go-live: HSTS, real phone, mobile speed, Rich Results Test, licence expiry 2027-05-21.
 10. WAITING go-live: free listings (awesome-lists, OSM wiki), owner posts; Gemini info-gain run when its limit resets.

@@ -9,6 +9,8 @@ import { usableItems, usableNws, isFresh, SOURCE_IDS, MAX_AGE_MIN } from '../../
 import { roadSlug } from '../../../ops/importers/lib/registry.mjs';
 import { WILDFIRE_SOURCE_ID, WILDFIRE_MAX_AGE_MIN, SOURCE_LABEL, DATASET_URL, usableWildfire, wildfiresNear } from '../../../ops/importers/lib/wildfire.mjs';
 
+import { FI_ID, FI_MAX_AGE_MIN, CONDITIONS } from '../../../ops/importers/fi-roads.mjs';
+
 export const BUILT_AT = new Date().toISOString(); // when this build started: the 'page built' time on every live block
 export const RADIUS_KM = 15; // a road item counts as "near" a city when within this of the city's camera centroid
 export const MAX_ROWS = 15; // rows shown per list; the heading count is the full count
@@ -79,8 +81,23 @@ function wildfireBlocks(live, now, points, title, onRoad = false) {
   return [{ id: 'wildfires', title, onRoad, items: all.slice(0, WILDFIRE_ROWS), more: Math.max(0, all.length - WILDFIRE_ROWS), source: SOURCE_LABEL, attribution: String(row.attribution || '').replace(/^"|"$/g, ''), link: DATASET_URL, asof: doc.generatedAt, maxAgeMin: WILDFIRE_MAX_AGE_MIN }];
 }
 
+// Finland: the road authority's observed and forecast condition of the road section at each camera. ids = the cameras of the page; onlyBad keeps
+// rows that are icy or snowy in any step (a region page lists those first). Omitted when the licence row is closed or the file is over 4 h old.
+export const SEVERITY = { ICE: 4, PARTLY_ICY: 3, SNOW: 2, SLUSH: 2, FROST: 1 };
+export function fiRoads(cams, { onlyBad = false, title }, live = loadLive(), now = new Date()) {
+  const row = live.rows.get(FI_ID), doc = live.doc('fi-roads');
+  if (!isEnabled(row, now) || !doc || !Array.isArray(doc.items) || !isFresh(doc.generatedAt, FI_MAX_AGE_MIN, now)) return [];
+  const by = new Map(cams.map((c) => [c.id, c]));
+  const all = doc.items.filter((i) => i && by.has(i.cameraId) && Array.isArray(i.steps) && i.steps.length && i.steps.every((s) => CONDITIONS[s.condition]))
+    .map((i) => ({ ...i, camera: by.get(i.cameraId), worst: Math.max(...i.steps.map((s) => SEVERITY[s.condition] || 0)), nowSev: SEVERITY[i.steps[0].condition] || 0 }));
+  const items = (onlyBad ? all.filter((i) => i.worst >= 2) : all).sort((a, b) => b.nowSev - a.nowSev || b.worst - a.worst || a.road.localeCompare(b.road, undefined, { numeric: true }) || a.cameraId.localeCompare(b.cameraId));
+  if (!items.length) return [];
+  return [{ id: 'fi-roads', title, items, checked: all.length, source: row.name.replace(/ \(.*$/, ''), attribution: row.attribution, link: 'https://www.digitraffic.fi/en/road-traffic/', asof: doc.generatedAt, maxAgeMin: FI_MAX_AGE_MIN }];
+}
+
 // Blocks for one city. c = {lat, lon, slug, region?}. Returns only blocks that passed every gate, in display order.
 export function cityBlocks(c, live = loadLive(), now = new Date()) {
+  if (c.region === 'finland') return fiRoads(c.cams || [], { title: 'Road condition now and forecast' }, live, now);
   if (c.region && c.region !== 'california') return c.region === 'british-columbia' ? bcBlocks(c, live, now) : [];
   const out = [];
   const meta = (feeds, asofs) => metaOf(live, now, feeds, asofs);

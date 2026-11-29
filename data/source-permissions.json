@@ -8864,6 +8864,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "fintraffic-forecast-sections",
+      "name": "Fintraffic road condition forecast sections (tie.digitraffic.fi)",
+      "section": "Live conditions feeds (read by ops/importers/fi-roads.mjs)",
+      "folder": "",
+      "licence": "CC BY 4.0: \"Fintraffic's open data is licensed under the Creative Commons 4.0 By license. It gives the right to distribute, remix, tweak, and build upon our data, even commercially, as long as you credit the source for the original creation.\" (https://www.digitraffic.fi/en/terms-of-service/, read 2026-11-29)",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "quoted text: CC BY 4.0, commercial use named",
+      "attribution": "Source: Fintraffic / digitraffic.fi, license CC 4.0 BY; we keep only the road section at each camera",
+      "provenance": "https://www.digitraffic.fi/en/terms-of-service/ ; https://tie.digitraffic.fi/api/weather/v2/forecast-sections/forecasts",
+      "reviewedAt": "2026-11-29",
+      "reviewedBy": "claude-doc-read",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Fintraffic's open data is licensed under the Creative Commons 4.0 By license. It gives the right to distribute, remix, tweak, and build upon our data, even commercially, as long as you credit the source for the original creation.",
+        "url": "https://www.digitraffic.fi/en/terms-of-service/"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      },
+      "enabled": true
     }
   ]
 }
