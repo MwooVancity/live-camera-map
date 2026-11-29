@@ -40,3 +40,77 @@ Procedure: archive section 9 and docs/chatgpt-prompts/TEMPLATE.md. Older rows: a
 ## Finished, moved from plan.md 2026-11-29
 1. DONE: batches 1 and 2 live; map opens no card on load (a group click still opens the nearest). Human-testing 8 (phone map now starts 337 px down), 10 (Save on region lists, 3,829 buttons on Georgia) and 11 (signs detected) checked live 2026-11-29.
 3. DONE: GitHub checks green 2026-11-28; health.yml waits for the server by design.
+
+## plan.md and CLAUDE.md before the 2026-11-29 trim
+
+### Plan: God's Eye View (godseyeview.ca)
+
+The only plan and to-do file, under 5 KB, lines under 400 characters. Task detail, same item numbers: docs/archive/plan-2026-11-28-sweep.md (SWEEP). Older sections: docs/archive/plan-2026-11-28-full.md.
+
+#### Next (top to bottom; the Stop hook reads this heading)
+2. WAITING search data: guides 11 to 26 (docs/decisions/2026-11-28-guides-to-be-number-one.md). 18 guides live or queued; no demand evidence for the rest (prove with the first ones). Owner may overrule.
+4. WAITING server: parity audit has 0 unreviewed rows (2,282 in the map, 49 in the site, 1,356 excluded, 813 gaps); Data Library hosts, Directions. Layers: list on /gods-eye-view/ tested 2026-11-29. ALPR off (FlockHopper terms say nothing on third-party tile use). GEV icons DECIDED no: not licensed to us. Ski pistes not looked at.
+5. WAITING deploy of 3cebd4b: Cameras: sign wording and /status/ sign column built; check them live after the next deploy (about 690 expected). Daily per-source count cut: nobody reads it. Never merge the 558 views. tfl and taiwanwra keep their last good rows.
+6. WAITING deploy of 3cebd4b: Pages: check the deploy with the region wording fix live (Georgia, Baton Rouge, King County, Medellin no longer say "unchecked"). Georgia page: 27,606 page elements, check speed on a phone. Estonia road cameras: page 404 until the feed answers at import.
+7. WAITING go-live: After go-live, licence row first, on existing pages (round 3): Finland icy-road forecast, Finland signs, I-10 truck parking, Orange County times, Hong Kong journey times, London disruptions. Then reliability history, refresh interval, incident to camera.
+8. WAITING search data: Cut by round 3 unless search data asks: border, agency, ferry, hazard pages, Photon, lead mining, parity refreshes. Waiting for search data: Queensland, Kentucky, Spanish.
+9. WAITING deploy of 3cebd4b: check live the noindex headers on pages.dev and the old domain, and the narrow CSP. Staging already noindex and robots-blocked. At launch: HSTS, real phone, mobile speed (PageSpeed quota was used up 2026-11-29), Rich Results Test, licence expiry 2027-05-21.
+10. WAITING go-live: draft free listings (awesome-lists by stars, OSM wiki), owner posts; one Gemini info-gain run when its limit resets.
+11. OWNER: five old worktrees hold uncommitted edits, delete? Other history docs stay where links point.
+12. WAITING server or keys: Ontario, WSDOT, BK-1, BD-1, CCTV-NOSWITCH, /api/route throttle, proxy CSP, rehearsals, then live layers. SWEEP 12.
+
+#### 1. OWNER ONLY
+- Say "go live". Buy the server last. Roll the Cloudflare token pasted in chat earlier, if not done.
+- Keys by `gh secret set NAME --repo MwooVancity/live-camera-map` (Ontario 511, WSDOT). Sign-ups: Georgia, Utah, Alaska, Wisconsin, Sweden, Oregon TTIP, 511NY, Arizona, Ohio, AFDC.
+- Email forwarding for contact@godseyeview.ca. Iowa DOT indemnity clause. Stop the staging schedule?
+- Before ads: licence rows, Cesium credit, Esri imagery, OSM tiles. Optional: OpenSky, docs/argos-hands-on-checklist.md.
+- Name God's Eye View kept 2026-11-28 against godseyeview.ai/brand's request; footer says not official.
+
+#### 2. STATUS
+- Live, noindex: godseyeview.ca; worldtrafficcameras.com dropped, still attached in Cloudflare. Google and Bing verified. Deploy: `gh workflow run production.yml --ref main`.
+- 2026-11-26: 24,382 cameras, 31 sources, 15 countries, about 5,370 never checkable. Counts: `node ops/status-counts.mjs`.
+- Map: 7.5 MB; splash still up at 10 s on this laptop once. Phone not tested.
+
+#### 4 and 6. STRATEGY AND PAGE RULES
+Answer better than Argos, then pass its traffic (Ahrefs, Oct 2026: 494K, mostly brand). .ca is a Canada signal: measure US ranking after go-live. Page rules: ops/harness/page-gate.mjs and archive section 6. Open-Meteo is restricted.
+
+#### 9. DEBATE LOG (ChatGPT every plan-changing round; Gemini when available; older rows in SWEEP and the archive)
+| Date | Asked | Outcome (file) |
+|---|---|---|
+| 2026-11-28 | Beautiful design, SEO, helpfulness (ChatGPT and Gemini, 3 rounds, both "nothing new") | PROMPT: docs/chatgpt-prompts/2026-11-28-beautiful-design-seo-helpfulness.md. MISSING: phone, speed and search demand UNKNOWN; full row in SWEEP. |
+| 2026-11-29 | Info-gain round 3 (ChatGPT 4 replies, last "nothing new"; signed-in temporary chat; Gemini limit) | PROMPT: docs/chatgpt-prompts/2026-11-29-info-gain-round3.md (decision at end). 7 data blocks after go-live, items 5 to 8 cut. MISSING: demand, phone, road joins UNKNOWN; feeds fresh VERIFIED(fetched by the agent). |
+
+
+### CLAUDE.md: God's Eye View (godseyeview.ca)
+
+Read `plan.md` first ("## Next" list on top; a turn ends only when it is done, blocked on the owner, or the owner asked a question). Full pre-trim rules with every dated owner quote: `docs/archive/CLAUDE-2026-11-28-before-trim.md`. Rules that a test can check live in `ops/harness/rules.mjs`; this file keeps only what a test cannot check. A new owner correction goes in `ops/harness/failures.jsonl` with a test, not a new paragraph here.
+
+#### Goal
+Free, search-first world traffic-camera directory plus the GEV map at /map/. Beat argosatlas.com, godsviewai.com and godseyeview.space on helpfulness and information gain; pass Argos traffic (Search Console vs Ahrefs, ~500k visits/month). Before building a page or block, one line "Beats Argos by: ...", else do not build it. Floor: everything GEV and Argos Maps do. Never call a feature "blocked": give it a next action in plan.md.
+
+#### Hard rules
+- **Link-out only.** No image embed, proxy or cache unless `sources.json` permission is `allowed`; only Mike sets `allowed` (data/owner-approvals.json).
+- **Licences.** Every source ships with a row in data/source-permissions.json quoting its terms. Public free data with no terms = use it with credit, remove same day if asked. Off only if terms say paid, non-commercial, no reuse or written permission needed. If GEV's own data notes say a source is usable, use it (quote GEV). No permission emails. Unknown commercial use = disabled. OpenSky OFF until written commercial permission. TeleGeography never ships or is reachable.
+- **gev/ is immutable.** Never edit, delete, rename, reformat or patch it. Check: in gev/, `git status --porcelain` empty and `git rev-parse HEAD` = ops/upstream-base.txt. Upstream edit needed = stop, explain, offer an external workaround. A hidden button is not a disabled feature: the route must be unreachable too. Never weaken GEV security or strip proxy headers.
+- **Argos:** copy ideas, page types, fields and UX freely; never their prose, code, images, logos or brand. Claude does not browse argosatlas.com (robots.txt disallows ClaudeBot). Other public sites: polite pace, obey robots.txt, stop on 403 or bot check, raw captures only in gitignored research-private/.
+- **Noindex stays** until Mike says "go live" in chat. Never set LAUNCH=live or remove noindex/robots Disallow on silence or a green deploy.
+- **Secrets:** never commit; `.env` gitignored, keep `.env.example` current. Owner stores keys with one Run line: `gh secret set NAME --repo MwooVancity/live-camera-map`.
+- **Data safety:** never overwrite a good health.json with an empty or partial one; a 200 is not proof (check content-type, HTML error pages fail); bulk endpoints before per-camera requests; respect rate limits; registry text goes in via textContent, never as HTML.
+- **No** database, backend server for the site, or mass page generation. Regional pages need 3+ cameras; only curated pages are indexed.
+
+#### Working style
+- Mike is a solo non-coder. Hands off: do every step allowed, no questions with a sensible default. Ask only for passwords, CAPTCHAs, payment, accepting terms, go live, or an irreversible step. Batch those into one short request.
+- **Proof:** before saying a page, map or feature works, use the live build in a real browser and look at desktop and phone screenshots. Tests and curl do not count. Say what could not be tried.
+- **ChatGPT** (Chrome guest/temporary chat) for plan-changing decisions and big reviews, not small lookups. Save the packet first as docs/chatgpt-prompts/YYYY-MM-DD-slug.md from TEMPLATE.md (owner's exact words, facts with sources, evidence, question, GAP CHECK block); read the whole reply; verify claims; log in plan.md section 9 with PROMPT: and MISSING: (harness test enforces). Gemini on "Deeper analysis" when available.
+- **Info-gain debate:** each page type goes through ChatGPT rounds until a round where nobody names anything new that is helpful, true and sourced.
+- **HARD RULE: one plan.** Every task and decision goes in plan.md the moment it is found, one line. No new .md files (hook and harness test refuse them); only ChatGPT packets in docs/chatgpt-prompts/ (decision text goes at the packet's end) and docs/archive/. Subagents get this rule too.
+- plan.md: trim as much as possible after every batch (5 KB, 400 characters a line, harness test); cut text goes to docs/archive/, nothing deleted.
+- Commit and push after every batch. Pre-commit runs the site tests (~6-8 min). Deploy: `gh workflow run production.yml --ref main`.
+- End each task with: what changed, what was verified, what is unverified.
+
+#### Stack and commands
+Astro static site in site/, GEV map in an iframe, JSON data in git (data/camera-registry/cameras.json, sources.json), health checks in GitHub Actions (ops/health/check.mjs), Cloudflare Pages. Node 22+ (GEV needs Node 24). `npm run dev | build | validate | import:<source>`. Run GEV locally in the Terminal panel: `npm --prefix gev run dev -- --port 5173 --host 127.0.0.1` (the Bash hook blocks write verbs mentioning gev/).
+
+#### Data conventions
+Camera ids stable, prefixed by source (`ontario-511-123`). Source ids kebab-case. Dates ISO 8601 UTC. Coordinates decimal degrees, lat -90..90, lon -180..180. Site name and URL only in site/src/config.mjs.
+

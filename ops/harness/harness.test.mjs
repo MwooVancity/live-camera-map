@@ -346,11 +346,22 @@ test('B8 control: an own-origin image and a plain style attribute still pass', (
   assert.deepStrictEqual(gate(site({ city: (c, b) => page(b + '<img src="/logo.svg" alt="x"><div style="color:red">x</div>') }), md), []);
 });
 
-test('plan.md stays trimmed: 5,120 bytes and 400 characters a line, same as the global Stop hook (owner 2026-11-28 "trim planmd as much as possible"); the old 37 KB plan fails', () => {
-  const size = (f) => Buffer.byteLength(readFileSync(new URL(f, import.meta.url)));
-  assert.ok(size('../../plan.md') <= 5120);
-  assert.ok(readFileSync(new URL('../../plan.md', import.meta.url), 'utf8').split(/\r?\n/).every((l) => l.length <= 400));
-  assert.ok(size('../../docs/archive/plan-2026-11-28-full.md') > 8192);
+// Commit gate for both files (owner 2026-11-29: "a hard rule enforced"). Smaller than the global Stop hook on purpose.
+const LIMITS = { 'plan.md': 4096, 'CLAUDE.md': 5120 };
+export const trimErrors = (name, text) => {
+  const lines = text.split(/\r?\n/), out = [], n = Buffer.byteLength(text.replaceAll('\r\n', '\n'));
+  if (n > LIMITS[name]) out.push(name + ' is ' + n + ' bytes, limit ' + LIMITS[name]);
+  if (lines.some((l) => l.length > 400)) out.push(name + ' has a line over 400 characters');
+  if (name === 'plan.md' && lines.some((l) => /^\s*(\d+[a-z]?\.|[-*])\s+(\[x\]\s*)?[*_~`]*(DONE|LIVE|CLOSED|DECIDED|FIXED|SHIPPED)\b/i.test(l) || /^\s*[-*\d.]+\s+\[x\]/i.test(l) || /^#+ (Done|Finished|Completed)\b/i.test(l))) out.push(name + ' keeps a finished item');
+  const long = lines.map((l) => l.trim()).filter((l) => l.length > 40 && !/^\|[-|]+$/.test(l));
+  if (new Set(long).size !== long.length) out.push(name + ' repeats a line');
+  return out;
+};
+test('plan.md and CLAUDE.md stay trimmed; too big, long line, finished item, repeated line each fail', () => {
+  for (const f of Object.keys(LIMITS)) assert.deepEqual(trimErrors(f, readFileSync(new URL('../../' + f, import.meta.url), 'utf8')), []);
+  for (const bad of ['x\n'.repeat(2100), 'y'.repeat(401), '1. DONE: a', '2. **Fixed** b', '- [x] c', '## Done', ('z'.repeat(50) + '\n').repeat(2)]) assert.equal(trimErrors('plan.md', bad).length, 1, bad.slice(0, 20));
+  assert.equal(trimErrors('CLAUDE.md', 'x\n'.repeat(2600)).length, 1);
+  assert.deepEqual(trimErrors('plan.md', '1. WAITING deploy: read the page, then mark DONE'), []);
 });
 
 // 2026-11-28: the open items sat under '## NOW' while the keep-going Stop hook (~/.claude/hooks/plan-gate.mjs) reads '## Next', so it saw 0 items.
