@@ -9,6 +9,7 @@ import { usableItems, usableNws, isFresh, SOURCE_IDS, MAX_AGE_MIN } from '../../
 import { roadSlug } from '../../../ops/importers/lib/registry.mjs';
 import { WILDFIRE_SOURCE_ID, WILDFIRE_MAX_AGE_MIN, SOURCE_LABEL, DATASET_URL, usableWildfire, wildfiresNear } from '../../../ops/importers/lib/wildfire.mjs';
 
+import { TFL_ID, TFL_MAX_AGE_MIN, SEVERITIES } from '../../../ops/importers/tfl-roads.mjs';
 import { FI_ID, FI_MAX_AGE_MIN, CONDITIONS } from '../../../ops/importers/fi-roads.mjs';
 
 export const BUILT_AT = new Date().toISOString(); // when this build started: the 'page built' time on every live block
@@ -93,6 +94,16 @@ export function fiRoads(cams, { onlyBad = false, title }, live = loadLive(), now
   const items = (onlyBad ? all.filter((i) => i.worst >= 2) : all).sort((a, b) => b.nowSev - a.nowSev || b.worst - a.worst || a.road.localeCompare(b.road, undefined, { numeric: true }) || a.cameraId.localeCompare(b.cameraId));
   if (!items.length) return [];
   return [{ id: 'fi-roads', title, items, checked: all.length, source: row.name.replace(/ \(.*$/, ''), attribution: row.attribution, link: 'https://www.digitraffic.fi/en/road-traffic/', asof: doc.generatedAt, maxAgeMin: FI_MAX_AGE_MIN }];
+}
+
+// London: TfL's active road disruptions that have a listed camera within 1 km, most severe first; ended ones drop out again at build time.
+export function tflRoads(cams, live = loadLive(), now = new Date()) {
+  const row = live.rows.get(TFL_ID), doc = live.doc('tfl-roads');
+  if (!isEnabled(row, now) || !doc || !Array.isArray(doc.items) || !isFresh(doc.generatedAt, TFL_MAX_AGE_MIN, now)) return [];
+  const items = doc.items.filter((i) => i && SEVERITIES.includes(i.severity) && !(i.end && Date.parse(i.end) < new Date(now).getTime()))
+    .map((i) => ({ ...i, nearest: nearestCameras(i, cams, 2).filter((n) => n.km <= 1) })).filter((i) => i.nearest.length)
+    .sort((a, b) => SEVERITIES.indexOf(a.severity) - SEVERITIES.indexOf(b.severity) || Number(b.closure) - Number(a.closure) || a.id.localeCompare(b.id));
+  return items.length ? [{ id: 'tfl-roads', title: 'Road disruptions with a camera within 1 km', items, source: row.name.replace(/ \(.*$/, ''), attribution: row.attribution, link: 'https://tfl.gov.uk/traffic/status/', asof: doc.generatedAt, maxAgeMin: TFL_MAX_AGE_MIN }] : [];
 }
 
 // Blocks for one city. c = {lat, lon, slug, region?}. Returns only blocks that passed every gate, in display order.

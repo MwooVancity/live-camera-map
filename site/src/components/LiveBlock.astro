@@ -3,7 +3,7 @@
 import { MAX_ROWS, BUILT_AT, SEVERITY } from '../lib/live.mjs';
 import WildfireList from './WildfireList.astro';
 import { CONDITIONS as FI_WORDS } from '../../../ops/importers/fi-roads.mjs';
-import { rwisVal } from '../lib/labels.mjs';
+import { cleanLabel, rwisVal } from '../lib/labels.mjs';
 const { b, city } = Astro.props;
 const total = b.id === 'road-conditions' ? b.lcs.length + b.cc.length : b.items.length;
 const km = (i) => `${i.km < 1 ? '<1' : Math.round(i.km)} km from ${city}`;
@@ -37,6 +37,10 @@ const more = (n) => (n > MAX_ROWS ? n - MAX_ROWS : 0);
     const local = (t) => new Date(t).toLocaleString('en-GB', { timeZone: 'Europe/Helsinki', weekday: 'short', hour: '2-digit', minute: '2-digit' });
     const tab = (rows) => <table><thead><tr><th>Camera and road section</th><th>Now, {local(times[0])}</th>{times.length > 2 && <th>Worst by {local(times.at(-2))}</th>}{times.length > 1 && <th>At {local(times.at(-1))}</th>}</tr></thead><tbody>{rows.map((i) => <tr><td><a href={i.camera.officialUrl} rel="noopener" title={i.camera.name}>{i.camera.name.replaceAll('_', ' ')}</a><br /><span class="meta">{i.section}</span></td><td>{word(at(i, times[0]))}</td>{times.length > 2 && <td>{word(worst(times.slice(1, -1).map((t) => at(i, t))))}</td>}{times.length > 1 && <td>{word(at(i, times.at(-1)))}</td>}</tr>)}</tbody></table>;
     return <><p>Road surface and road temperature at the section beside each camera, Finnish time. A forecast can be wrong; check the road authority before driving.</p>{tab(b.items.slice(0, MAX_ROWS))}{b.items.length > MAX_ROWS && <details><summary>All other rows ({b.items.length - MAX_ROWS})</summary>{tab(b.items.slice(MAX_ROWS))}</details>}</>;
+  })()}
+  {b.id === 'tfl-roads' && (() => {
+    const list = (rows) => <ul>{rows.map((i) => <li><strong>{i.severity}{i.closure ? ', closure' : ''}:</strong> {i.text} <span class="meta">{i.category}{i.end ? `; until ${i.end.slice(0, 10)}` : ''}{i.updated ? `; TfL updated it ${i.updated.slice(0, 16).replace('T', ' ')} UTC` : ''}. Nearest cameras: {i.nearest.map((n, k) => <>{k > 0 && ', '}<a href={n.camera.officialUrl} rel="noopener" title={n.camera.name}>{cleanLabel(n.camera)}</a> ({n.km < 0.1 ? 'under 0.1' : n.km.toFixed(1)} km)</>)}.</span></li>)}</ul>;
+    return <>{list(b.items.slice(0, 3))}{b.items.length > 3 && <details><summary>All other disruptions ({b.items.length - 3})</summary>{list(b.items.slice(3))}</details>}</>;
   })()}
   {b.id === 'wildfires' && <WildfireList b={b} place={city} />}
   {b.id === 'forecast' && (

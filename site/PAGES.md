@@ -151,6 +151,7 @@ Each block is a server-rendered `<section data-block data-source data-asof>` wit
 - `road-conditions` (max age 15 min) Beats Argos by: shows only closures in effect now plus chain controls, each with its own distance from the city, delay and end time from Caltrans, instead of a flat statewide list.
 - `message-signs` (15 min) Beats Argos by: the exact sign wording with the time the message was set, and a warning that a sign can keep an old message, so an old message is never passed off as current.
 - `fi-roads` (240 min) Beats Argos by: at each Finnish camera, the road authority's observed surface (ice, snow, frost) and road temperature and its 2 to 12 hour forecast, icy rows first; hidden when older than 4 hours.
+- `tfl-roads` (240 min) Beats Argos by: London road works and closures from TfL, most severe first, each with the nearest official cameras; hidden when older than 4 hours.
 - `road-weather` (60 min) Beats Argos by: stations on the nearby roads with the reading time, in real units (fog visibility, road surface temperature) read from the standard Caltrans uses; stations that stopped reporting are dropped.
 - `forecast` (180 min) Beats Argos by: the next 48 hours from the National Weather Service on the same page as the cameras and road data, with source link and fetch time.
 - `weather-alerts` (180 min) Beats Argos by: official active alerts for the city point beside the road conditions, hidden when none are active rather than shown as an empty box.

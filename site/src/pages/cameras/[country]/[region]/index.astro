@@ -6,7 +6,7 @@ import { SITE_NAME } from '../../../../config.mjs';
 import { countryOf } from '../../../../../../ops/importers/lib/registry.mjs';
 import { cameras, countsBy, registryDateOf, sourceOf, loadedDistricts, failedDistricts, bcReport } from '../../../../lib/data.mjs';
 import LiveBlock from '../../../../components/LiveBlock.astro';
-import { feedStatus, FEEDS_BY_REGION, fiRoads } from '../../../../lib/live.mjs';
+import { feedStatus, FEEDS_BY_REGION, fiRoads, tflRoads } from '../../../../lib/live.mjs';
 import { regionsWithPages, curatedPlaces, creditLine, cityRoute, regionRoute, countryRoute, isIndexable, regionIsIndexable, GUIDES, regionInfo } from '../../../../lib/pages.mjs';
 import { cleanLabel, SHARED_LINK_NOTE } from '../../../../lib/labels.mjs';
 import { corridorsOfRegion } from '../../../../lib/corridors.mjs';
@@ -38,6 +38,7 @@ const when = (iso) => iso.slice(0, 16).replace('T', ' ') + ' UTC';
 const roadCounts = Object.entries(countsBy(regionCams, 'road')).filter(([r]) => r).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 const FIRST = 8;
 const fi = region === 'finland' ? fiRoads(regionCams, { onlyBad: true, title: 'Icy or snowy roads at cameras, now and in the next 12 hours' }) : [];
+const london = info.sourceId === 'tfl-jamcams' ? tflRoads(regionCams) : [];
 const guides = isCA ? GUIDES.slice(0, 3) : [GUIDES.find((g) => g.slug === info.guide), ...GUIDES.filter((g) => ['how-to-read-last-checked-status', 'camera-link-is-dead'].includes(g.slug))].filter(Boolean);
 ---
 <Base title={`${regionName} traffic cameras: ${total} official links | ${SITE_NAME}`} description={`${total} ${regionName} traffic cameras linked to the official source${cities.length ? ', by city' : ''}, with coverage and last update date.`} route={regionRoute(region)} crumbs={[{ name: 'All cameras', route: '/cameras/' }, { name: country.countryName, route: countryRoute(country.countrySlug) }, { name: regionName, route: regionRoute(region) }]} noindex={!regionIsIndexable(cameras, region)}>
@@ -52,6 +53,7 @@ const guides = isCA ? GUIDES.slice(0, 3) : [GUIDES.find((g) => g.slug === info.g
   </details>
   {info.credit && <p class="meta">{creditLine(source)}</p>}
   {fi.map((b) => <><p class="meta">{b.items.length} of {b.checked} camera road sections are icy, snowy or slushy now or in the forecast; the other {b.checked - b.items.length} are dry, moist, wet or frosty.</p><LiveBlock b={b} city={regionName} /></>)}
+  {london.map((b) => <LiveBlock b={b} city={regionName} />)}
   {cities.length > 0 && <section data-block="cities" data-basis="registry" data-source={source.name} data-asof={regionDate}>
     <h2>Cities with the most cameras</h2>
     <ul class="cols">{(info.listAll ? cities.slice(0, FIRST) : cities).map((p) => <li><a href={cityRoute(region, p.city)}>{p.city} traffic cameras</a> ({p.n})</li>)}</ul>

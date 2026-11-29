@@ -750,6 +750,31 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "tfl-road-disruptions",
+      "name": "TfL road disruptions (api.tfl.gov.uk/Road/all/Disruption)",
+      "section": "Live conditions feeds (read by ops/importers/tfl-roads.mjs)",
+      "folder": "",
+      "licence": "TfL transport data service licence: \"Exploit the Information commercially and non-commercially for example, by combining it with other Information, or by including it in Your own product or application\" (https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service, read to its end 2026-11-29). Conditions: the attribution statements, no logos, at most 500 calls a minute.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "quoted text: commercial use named",
+      "attribution": "Powered by TfL Open Data. Contains OS data © Crown copyright and database rights 2016 and Geomni UK Map data © and database rights [2019]",
+      "provenance": "https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service ; https://api.tfl.gov.uk/Road/all/Disruption",
+      "reviewedAt": "2026-11-29",
+      "reviewedBy": "claude-doc-read",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Exploit the Information commercially and non-commercially for example, by combining it with other Information, or by including it in Your own product or application",
+        "url": "https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }

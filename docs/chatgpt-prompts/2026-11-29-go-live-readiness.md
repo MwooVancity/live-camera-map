@@ -57,3 +57,6 @@ ChatGPT temporary chat, Think on, signed-in free account, told to ignore memory.
 - Gate it proposes: rights per page, 50 random cameras per source checked, first camera within one screen after filters on a real phone, 4 of 5 testers find a camera in 20 s, then 3 to 5 pages first, 60 days of Search Console.
 - Where it says we can win: cross-state I-5 list, cameras by road, name and status. Where never: "live right now" with pictures.
 MISSING: rights per source UNKNOWN (beyond data/source-permissions.json); 50-camera sample UNKNOWN; demand UNKNOWN; real phone and testers UNKNOWN; robots and headers VERIFIED(read live 2026-11-29 earlier); indexable URL list UNKNOWN; globe running cost UNKNOWN.
+
+## Position sample (2026-11-29, after the reply)
+50 random cameras per source (all 13 of A22, all 36 of Catalonia), 1,499 in total, against OpenStreetMap: a public road within 300 m for 1,497. No road: one Maryland (39.2969, -79.3648) and one WSDOT camera. Where the source names a road, the named road was there for all but Calgary 3, Luxembourg 3, Digitraffic 1, Georgia 2 (express-lane codes), Hong Kong 6, Iowa 1 (I-380 drawn as US 218), Toronto 1; Georgia, Hong Kong and Iowa read: name differences. Not checked: that the picture shows that road (pictures are not opened), and links beyond the 3-hourly check.

@@ -32,6 +32,7 @@ jobs:
           tests/conditions/mn-wzdx.test.mjs
           tests/conditions/wildfire.test.mjs
           tests/conditions/fi-roads.test.mjs
+          tests/conditions/tfl-roads.test.mjs
           tests/licensing/evidence.test.mjs
           tests/observability/observability.test.mjs
           tests/parity/gev-parity.test.mjs
