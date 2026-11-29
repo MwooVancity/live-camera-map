@@ -72,6 +72,53 @@ export const GUIDE_BODY = {
       'Our lists are copied on a schedule, so the agency can know something we do not. For a decision that matters, such as a mountain pass in snow, open the agency page and follow what it says. We never tell you that a road is safe or open.',
     ] },
   ],
+  'mountain-pass-snow-cameras': () => [
+    { h: 'Official rules first', p: [
+      'A camera shows snow. It does not show whether chains are required. Where we have the California feed, chain controls in effect are listed above the cameras on road and city pages, with the level as Caltrans states it. For other states and countries, open the agency page for that pass.',
+    ] },
+    { h: 'Read a pass camera', p: [
+      'Check the time on the picture first: an old picture of a dry road is worse than none. Then look at the wheel tracks and the edges, because a plowed lane can look clear while the shoulders are deep in snow. A white or blurred picture may be fog, snow on the lens or darkness, and it tells you nothing about the surface.',
+      'Look at cameras on both sides of the summit. Search for the road and follow the cameras in order; one clear camera in a valley says nothing about the top.',
+    ] },
+    { h: 'What we do not say', p: [
+      'We do not rate a pass as safe, open or free of ice. A picture cannot show thin ice. Conditions change between our copies of the agency data, so read the agency page again just before you leave, and do not use this site while driving.',
+    ] },
+  ],
+  'is-the-road-really-closed': () => [
+    { h: 'The notice decides', p: [
+      'If an agency lists a closure, treat the road as closed there, even when a camera shows traffic. The camera may stand before the closed part, face another direction or show an old picture. A closure can also cover one lane, one ramp or only some hours, so read the whole notice.',
+    ] },
+    { h: 'No notice is not proof', p: [
+      'A page with no closure listed does not mean the road is open. We may have no usable feed for that road, the feed may have been too old to show, or the agency may not have posted it yet.',
+    ] },
+    { h: 'How to compare them', p: [
+      'On California road pages each listed closure names its nearest cameras. Open one, check the time on the picture and its direction, then compare with the place in the notice. An empty road in the picture can mean a closure, a quiet hour or a frozen image.',
+      'When they disagree, use the agency page or its phone line. We copy the notices on a schedule and cannot confirm them.',
+    ] },
+  ],
+  'use-the-3d-globe': () => [
+    { h: 'What you see', p: [
+      'The map page shows camera positions on a globe built with the open-source God\'s Eye View project. A numbered circle is a group of cameras. Press it to fly closer and split the group; keep going until you see single cameras, then press one to open its card. The card links to the official source and shows no picture from us.',
+    ] },
+    { h: 'After you press a group', p: [
+      'The map may open the card of the camera nearest the middle of the new view. You did not choose that one: close it with the cross, or press the camera you want.',
+    ] },
+    { h: 'When the lists are better', p: [
+      'The globe is a large download, so on a slow connection or an old phone use the search box and the city and road pages instead. They list the same cameras as plain text links and need no globe. A few cameras without a secure link are in the lists only.',
+      'Some layers of the original project need a server that we do not run, and they do not load here.',
+    ] },
+  ],
+  'traffic-or-river-camera': () => [
+    { h: 'Why both are here', p: [
+      'Some agencies publish cameras that watch rivers, drains and dams rather than roads. We list those from Japan and Taiwan because they can show flooding near a road, and we count them apart from traffic cameras in our totals.',
+    ] },
+    { h: 'How to tell them apart', p: [
+      'On our pages, look at the source named on the region page: the Japanese and Taiwanese river services are named as river cameras there. A river camera usually names a river, a bank or a kilometre along the river, not a road number.',
+    ] },
+    { h: 'How to use a river camera', p: [
+      'It shows the water at one spot at the time of the picture. It does not measure the level and it does not say whether a road is flooded. For warnings, use the official flood or weather service of that country.',
+    ] },
+  ],
   'what-link-out-only-means': (x) => [
     { h: 'The short version', p: [
       'Every camera on this site is a link to the official source. We show the name, road, direction and place. We do not show the picture, a thumbnail or the video.',

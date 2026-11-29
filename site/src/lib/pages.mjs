@@ -47,6 +47,10 @@ export const GUIDES = [
   { slug: 'cameras-near-you', title: 'How to find traffic cameras near you', date: '2026-11-28' },
   { slug: 'camera-black-or-frozen', title: 'Why a traffic camera is black, frozen or old', date: '2026-11-28' },
   { slug: 'check-roads-before-you-drive', title: 'How to check the road before you drive', date: '2026-11-28' },
+  { slug: 'mountain-pass-snow-cameras', title: 'How to check a mountain pass for snow', date: '2026-11-28' },
+  { slug: 'is-the-road-really-closed', title: 'Is the road really closed? Camera against notice', date: '2026-11-28' },
+  { slug: 'use-the-3d-globe', title: 'How to find cameras on the 3D globe', date: '2026-11-28' },
+  { slug: 'traffic-or-river-camera', title: 'Traffic camera or river camera?', date: '2026-11-28' },
   { slug: 'camera-link-is-dead', title: 'What to do if a camera link is dead', date: '2026-11-22' },
 ];
 

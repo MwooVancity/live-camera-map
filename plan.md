@@ -3,8 +3,8 @@
 The only plan and to-do file, under 5 KB, lines under 400 characters. Task detail, same item numbers: docs/archive/plan-2026-11-28-sweep.md (SWEEP). Older sections: docs/archive/plan-2026-11-28-full.md.
 
 ## Next (top to bottom; the Stop hook reads this heading)
-1. Live check: design batches 1 and 2, no camera card on /map/ before a click. Then docs/human-testing-2026-11-26.md findings 5 to 13.
-2. Guides: 4 of the top 10 built; next pass snow, 3D globe, cameras on the globe, is the road closed, East Asia, identify you; then /gods-eye-view/ and 11 to 26 (docs/decisions/2026-11-28-guides-to-be-number-one.md).
+1. Batches 1 and 2 live and checked 2026-11-28 (390 px frame: header 109, Seattle first row 1,495, I-5 first row 2,381: check against the 1,800 heading limit). Map opens no card on load; after a group click the engine still opens the nearest one. Then docs/human-testing-2026-11-26.md findings 5 to 13.
+2. Guides: 9 of the top 10 covered by 8 pages (two globe guides joined). Left: identify you (needs agency statements as sources); then /gods-eye-view/ and 11 to 26 (docs/decisions/2026-11-28-guides-to-be-number-one.md).
 3. GitHub checks green again 2026-11-28 (c5c9a61). Open: dead alarm: health.yml never runs.
 4. Map layers to test, Data Library blocked hosts, GEV icons, parity audit complete:false. SWEEP 4.
 5. Cameras: never merge the 558 numbered views. Detect MLIT and 511GA placeholders. tfl (403) and taiwanwra imports. Map feed 24,375 vs 24,382, then a per-city count gate.
