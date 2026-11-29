@@ -245,19 +245,20 @@ export const ROAD_REGIONS = ['california', 'oregon', 'washington-state'];
 export const roadCams = (cams) => cams.filter((c) => ROAD_REGIONS.includes(c.regionSlug));
 // WA routes need WA_ROAD_MIN cameras: a 3-camera route page (no direction, no live data in WSDOT's list) is mostly template text and fails the near-duplicate gate.
 export const WA_ROAD_MIN = 20;
+// ranked by places, not views: two cameras on one pole must not push another road's page out
 function topRoads(cams, region, limit, min = MIN_CAMERAS) {
   const by = new Map();
   for (const c of cams) {
     if (c.regionSlug !== region) continue;
     const k = roadSlug(c.road);
     if (!k) continue;
-    const e = by.get(k) || { n: 0, spell: {} };
-    e.n++; e.spell[c.road] = (e.spell[c.road] || 0) + 1;
+    const e = by.get(k) || { n: 0, spell: {}, at: new Set() };
+    e.n++; e.at.add(`${c.lat.toFixed(4)},${c.lon.toFixed(4)},${c.direction}`); e.spell[c.road] = (e.spell[c.road] || 0) + 1;
     by.set(k, e);
   }
   return [...by.values()].filter((e) => e.n >= min)
-    .map((e) => ({ n: e.n, road: Object.entries(e.spell).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0] }))
-    .sort((a, b) => b.n - a.n || a.road.localeCompare(b.road)).slice(0, limit).map((e) => e.road);
+    .map((e) => ({ n: e.n, places: e.at.size, road: Object.entries(e.spell).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0] }))
+    .sort((a, b) => b.places - a.places || b.n - a.n || a.road.localeCompare(b.road)).slice(0, limit).map((e) => e.road);
 }
 export function curatedRoads(cams, limit = 10) {
   const all = roadCams(cams), out = new Map();

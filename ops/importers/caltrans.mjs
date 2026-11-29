@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { normalizeCaltrans, dedupe, countsBy, readJsonOrNull } from './lib/registry.mjs';
+import { distKm } from '../../site/src/lib/geo.mjs';
 import { commitSource } from './lib/runner.mjs';
 import { isEnabled } from '../../tests/licensing/gate.mjs';
 
@@ -26,6 +27,14 @@ export async function fetchDistrict(nn, tries = 4) {
   throw err;
 }
 
+// The feed files Ventura and Gorman cameras under Los Angeles (over 90 km away): a city far from the middle of its own cameras is not trusted.
+export const CITY_KM = 60;
+export function clearFarCities(cams, drop = {}) {
+  const mid = (a) => a.sort((x, y) => x - y)[Math.floor(a.length / 2)], at = new Map();
+  for (const city of new Set(cams.map((c) => c.city).filter(Boolean))) { const l = cams.filter((c) => c.city === city); if (l.length >= 5) at.set(city, [mid(l.map((c) => c.lat)), mid(l.map((c) => c.lon))]); }
+  return cams.map((c) => { const m = at.get(c.city); if (!m || distKm(c.lat, c.lon, m[0], m[1]) <= CITY_KM) return c; drop.farCity = (drop.farCity || 0) + 1; return { ...c, city: null }; });
+}
+
 // fetcher(nn) -> parsed JSON or throws. Returns {written, reason, report}.
 export async function run({ fetcher = fetchDistrict, outDir = OUT_DIR, now = new Date().toISOString(), allowPartial = false, perms = loadPerms(), log = console.log } = {}) {
   if (!isEnabled(perms.find((s) => s.id === 'caltrans-cwwp2-dot-ca-gov'), new Date(now))) { log('NOT WRITTEN: licence closed'); return { written: false, reason: 'licence closed', report: null }; }
@@ -41,7 +50,7 @@ export async function run({ fetcher = fetchDistrict, outDir = OUT_DIR, now = new
     } catch (e) { perDistrict[nn] = { ok: false, error: String(e.message || e) }; }
     log(`d${nn}: ${JSON.stringify(perDistrict[nn])}`);
   }
-  const cams = dedupe(all, drop);
+  const cams = clearFarCities(dedupe(all, drop, true), drop);
   const failed = districts.filter((nn) => !perDistrict[nn].ok);
   const report = { generatedAt: now, perDistrict, dropped: drop, total: cams.length, failedDistricts: failed, byCity: countsBy(cams, 'city') };
   const existing = Array.isArray(readJsonOrNull(join(outDir, 'cameras.json'))); // a partial run may only create the first file

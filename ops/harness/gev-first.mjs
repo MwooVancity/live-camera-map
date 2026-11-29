@@ -65,6 +65,8 @@ export function touchesUi(tool, input, read = (f) => (existsSync(f) ? readFileSy
     const s = read(f) || read(resolve(ROOT, f));
     if (s && isUi(s) && /writeFile|appendFile|createWriteStream|open\(.*['"][wa]|sed\s+-i/.test(s)) return true;
   }
+  // cd into the interface folder, then a write to a bare file name
+  if (/\bcd\s+["']?\S*site[\\/]src[\\/](?:pages|layouts|components|styles|scripts)/i.test(c) && c.split(/&&|;|\n/).some((p) => /\.(?:astro|css|ts|js|mjs)\b/.test(p) && WRITES.test(p.replace(/2?>\s*\/dev\/null|2>&1/g, '')))) return true;
   return texts.some((t) => t.split(/&&|;|\n/).some((part) => isUi(part) && WRITES.test(part.replace(/2?>\s*\/dev\/null|2>&1/g, ''))));
 }
 

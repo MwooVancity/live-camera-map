@@ -63,3 +63,8 @@ test('wired: the edit hook, the commit hook, and a hook path that works from any
   assert.match(t('.githooks/commit-msg'), /gev-first\.mjs commit/);
   for (const h of Object.values(JSON.parse(t('.claude/settings.json')).hooks).flat()) for (const x of h.hooks) assert.match(x.command, /\$CLAUDE_PROJECT_DIR/);
 });
+import { touchesUi as touches2 } from './gev-first.mjs';
+test('cd into the interface folder and a write there is an interface edit; a read is not', () => {
+  assert.equal(touches2('Bash', { command: 'cd site/src/layouts && sed -i s/a/b/ Base.astro' }), true);
+  assert.equal(touches2('Bash', { command: 'cd site/src/layouts && cat Base.astro' }), false);
+});

@@ -73,10 +73,11 @@ export function normalizeCaltrans(raw, district, lastSeen, drop = {}) {
   };
 }
 
-export function dedupe(cams, drop = {}) {
+// One pole can hold two cameras looking opposite ways (178 in Caltrans, read 2026-11-29): byLink keeps both (Caltrans; the other lists were not checked).
+export function dedupe(cams, drop = {}, byLink = false) {
   const ids = new Set(), keys = new Set(), out = [];
   for (const c of cams) {
-    const k = [c.lat.toFixed(4), c.lon.toFixed(4), c.road, c.direction].join('|');
+    const k = [c.lat.toFixed(4), c.lon.toFixed(4), c.road, c.direction, ...(byLink ? [c.officialUrl] : [])].join('|');
     if (ids.has(c.id)) { drop.dupId = (drop.dupId || 0) + 1; continue; }
     if (keys.has(k)) { drop.dupLocation = (drop.dupLocation || 0) + 1; continue; }
     ids.add(c.id); keys.add(k); out.push(c);

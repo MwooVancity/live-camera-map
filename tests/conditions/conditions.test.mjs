@@ -268,3 +268,11 @@ test('hunt: the 15-minute feeds are fetched again right before every deployed bu
     assert.ok(!/ops\/health\/check|npm test/.test(y.slice(k, b)), f + ': nothing slow between the refresh and the build');
   }
 });
+import { dedupe } from '../../ops/importers/lib/registry.mjs';
+import { clearFarCities } from '../../ops/importers/caltrans.mjs';
+test('hunt: two cameras on one pole both stay, a repeated link does not; a far city is cleared', () => {
+  const c = (id, officialUrl, lat = 34) => ({ id, officialUrl, lat, lon: -118, road: 'I-5', direction: 'North', city: 'A' });
+  assert.deepEqual(dedupe([c('1', 'u1'), c('2', 'u2'), c('3', 'u1')], {}, true).map((x) => x.id), ['1', '2']);
+  const l = clearFarCities([c('1', 'a'), c('2', 'b'), c('3', 'c'), c('4', 'd'), c('5', 'e', 35)]);
+  assert.deepEqual(l.map((x) => x.city), ['A', 'A', 'A', 'A', null]);
+});
