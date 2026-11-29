@@ -27,14 +27,20 @@ const others = GUIDES.filter((g) => g.slug !== guide.slug);
 ---
 <Base title={`${guide.title} | ${SITE_NAME}`} description={sections[0].p[0].slice(0, 155)} route={`/guides/${guide.slug}/`} crumbs={[{ name: 'Guides', route: '/guides/' }, { name: guide.title, route: `/guides/${guide.slug}/` }]}>
   <h1>{guide.title}</h1>
+  <div class="deck read">
+  <div class="panel">
   {sections.map((s) => (<><h2>{s.h}</h2>{s.p.map((t) => <p>{t}</p>)}</>))}
   <p class="meta">Written {guide.date}.</p>
+  </div>
+  <div class="side panel">
   <h2>See it on a real page</h2>
   <ul>{places.map((p) => <li><a href={cityRoute(p.region, p.city)}>{p.city} traffic cameras</a> ({p.n})</li>)}</ul>
   {roads.length > 0 && <><h2>Road pages</h2>
   <ul>{roads.map((r) => <li><a href={`/roads/${roadSlug(r)}/`}>{r} traffic cameras</a> ({byRoad[r]})</li>)}</ul>
   <p><a href="/roads/">All roads</a></p></>}
   <p><a class="cta" href="/map/">Open the map</a></p>
+  </div>
+  </div>
   <h2>More guides</h2>
   <ul>{others.map((g) => <li><a href={`/guides/${g.slug}/`}>{g.title}</a></li>)}</ul>
 </Base>

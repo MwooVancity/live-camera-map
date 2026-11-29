@@ -75,6 +75,8 @@ main td { padding: 8px 12px 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 
 .deck .side > p { margin: 8px 0; }
 @media (min-width: 1000px) { .deck { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr) minmax(0, 20rem); } }
 @media (min-width: 1000px) { .deck.two { grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); } }
+@media (min-width: 1000px) { .deck.read { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); } .tiles.wide { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.deck.read > .panel:first-child { padding: 18px 22px 22px; }
 .scope { position: relative; text-align: center; }
 .scope svg { display: block; width: min(100%, 30rem); height: auto; margin: 0 auto; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 212, 255, 0.28), 0 0 60px rgba(0, 212, 255, 0.12), inset 0 0 80px #000; background: radial-gradient(circle, #0d1a22 0 55%, #07090f 100%); }
 .scope .hud { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 18px; margin: 10px 0; font: 0.8rem/1.6 var(--font-mono); letter-spacing: 0.1em; color: #5fd6ea; }
@@ -134,3 +136,9 @@ main .deck .side ul.plain .n { font: 0.86rem var(--font-mono); color: #9fb0ba; }
 }
 body > footer:not(#x) { margin-top: 2.5rem; padding: 14px 18px; font-size: 0.88rem; }
 @media (max-width: 84rem) { body > footer:not(#x) { border-radius: 0; border-left: 0; border-right: 0; } }
+main .scope p.hud { max-width: none; }
+body > header:not(#x) a.brand b { margin-left: -0.9em; }
+main dl:not(.tiles) { display: grid; grid-template-columns: minmax(6.5rem, 12rem) minmax(0, 1fr); gap: 0 14px; margin: 6px 0 18px; padding: 8px 14px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; }
+main dl:not(.tiles) dt, main dl:not(.tiles) dd { padding: 7px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+main dl:not(.tiles) dt { font: 0.76rem/1.4 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: #a3b3bc; }
+main dl:not(.tiles) dd { margin: 0; overflow-wrap: anywhere; }
