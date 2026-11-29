@@ -219,3 +219,14 @@ test('signCount counts only current unavailable signs', () => {
     c: { status: 'unavailable', reason: 'placeholder-signature', lastChecked: old } } };
   assert.equal(signCount([{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'd' }], health, now), 1);
 });
+
+import { CONFIG as CHECK } from '../../ops/health/check.mjs';
+import { regionInfo } from '../src/lib/pages.mjs';
+import { readFileSync as rf } from 'node:fs';
+test('a region page says "unknown by design" only when its source is really never checked (Georgia said it while checked, 2026-11-29)', () => {
+  const j = JSON.parse(rf(new URL('../../data/camera-registry/cameras.json', import.meta.url), 'utf8'));
+  for (const r of new Set((j.cameras || j).map((c) => c.regionSlug))) {
+    const i = regionInfo(r);
+    if (/unknown by design|live status is not checked|not checked whether/i.test((i?.caveats || []).join(' '))) assert.ok(CHECK.perSource[i.sourceId]?.skip, r + ' is checked but says it is not');
+  }
+});
