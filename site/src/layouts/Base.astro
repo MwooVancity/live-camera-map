@@ -47,7 +47,7 @@ const ld = JSON.stringify({
     :global(h1) { font-size:clamp(1.75rem,5vw,2.5rem); line-height:1.15; font-weight:600; } :global(h2) { margin-top:2rem; font-size:1.375rem; line-height:1.3; font-weight:600; } :global(h3) { font-size:1.125rem; }
     :global(button), :global(select) { font: inherit; min-height: 44px; padding: 6px 12px; } /* thumb-sized controls on phones: Save buttons, filters */
     :global(table) { display:block; max-width:100%; overflow-x:auto; border-collapse:collapse; } /* wide tables scroll inside their own box, never the page */
-    :global(th), :global(td) { padding:4px 10px 4px 0; text-align:left; vertical-align:top; }
+    :global(th), :global(td) { padding:4px 10px 4px 0; text-align:left; vertical-align:top; overflow-wrap:break-word; } :global(td:first-child) { min-width:7rem; } /* break-word, not the section's 'anywhere': headings were cut letter by letter on a phone */
     :global(.filters) { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin:12px 0; }
     :global(.filters label) { display:flex; flex-direction:column; gap:4px; font-size:0.9rem; }
     :global([data-road-list]) { content-visibility:auto; contain-intrinsic-size:auto calc(var(--n, 10) * 71px); } :global([hidden]) { display:none !important; }

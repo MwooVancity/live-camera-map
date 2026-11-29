@@ -114,3 +114,5 @@ Astro static site in site/, GEV map in an iframe, JSON data in git (data/camera-
 #### Data conventions
 Camera ids stable, prefixed by source (`ontario-511-123`). Source ids kebab-case. Dates ISO 8601 UTC. Coordinates decimal degrees, lat -90..90, lon -180..180. Site name and URL only in site/src/config.mjs.
 
+
+- 2026-11-29: bb773fe live and checked: status sign column (845 signs), region wording, recording guide 200, noindex headers on pages.dev and old domain, CSP.
