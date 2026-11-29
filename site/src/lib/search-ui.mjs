@@ -21,12 +21,14 @@ export function initSearchUi(root, fetchFn = (...a) => fetch(...a), wait = setTi
     [...list.children].forEach((li, k) => { li.setAttribute('aria-selected', String(k === i)); li.classList.toggle('on', k === i); });
     if (i >= 0) box.setAttribute('aria-activedescendant', list.children[i].id); else box.removeAttribute('aria-activedescendant');
   };
-  const close = () => { list.hidden = true; box.setAttribute('aria-expanded', 'false'); mark(-1); };
+  const close = () => { items = []; seq++; clearTimeout(timer); list.hidden = true; box.setAttribute('aria-expanded', 'false'); mark(-1); };
   const show = (res) => {
     items = res; list.replaceChildren();
     res.forEach((e, k) => {
       const li = document.createElement('li'), a = document.createElement('a'), b = document.createElement('strong'), s = document.createElement('span');
-      li.id = `${list.id || 'sr'}-${k}`; // per-list ids: the home page has a second search box li.setAttribute('role', 'option'); a.href = withBase(base, e.url);
+      li.id = `${list.id || 'sr'}-${k}`;
+      // per-list ids: the home page has a second search box
+      li.setAttribute('role', 'option'); a.href = withBase(base, e.url);
       b.textContent = e.name; s.textContent = ` ${KIND_LABEL[e.kind] || e.kind} · ${e.region}, ${e.country}`;
       a.append(b, s); li.append(a); list.append(li);
     });
@@ -34,18 +36,22 @@ export function initSearchUi(root, fetchFn = (...a) => fetch(...a), wait = setTi
     list.hidden = false; box.setAttribute('aria-expanded', 'true'); mark(-1);
     say(res.length ? `${res.length} results` : 'No results. Try a city, road or region name.');
   };
-  const run = () => {
+  const open = (e) => location.assign(withBase(base, e.url));
+  const run = (go = false) => {
+    clearTimeout(timer);
     const mine = ++seq, q = box.value;
     if (!q.trim()) { close(); say(''); return; }
-    loader.query(q).then((r) => { if (mine === seq) show(r); }, () => { if (mine === seq) { close(); say('Search could not load. Use the links.'); } });
+    loader.query(q).then((r) => { if (mine !== seq) return; show(r); if (go === true && r[0]) open(r[0]); }, () => { if (mine === seq) { close(); say('Search could not load. Use the links.'); } });
   };
   box.addEventListener('focus', () => { loader.focus().catch(() => say('Search could not load. Use the links.')); }); // the ONLY thing that starts a download
-  box.addEventListener('input', () => { clearTimeout(timer); timer = wait(run, DEBOUNCE_MS); });
+  box.addEventListener('input', () => { items = []; mark(-1); seq++; clearTimeout(timer); timer = wait(run, DEBOUNCE_MS); } /* an old answer must never be opened for new words */);
   box.addEventListener('keydown', (ev) => {
     if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); mark(nextIndex(active, ev.key, items.length)); }
-    else if (ev.key === 'Enter') { ev.preventDefault(); const e = items[active >= 0 ? active : 0]; if (e) location.assign(withBase(base, e.url)); }
+    else if (ev.key === 'Enter') { ev.preventDefault(); const e = items[active >= 0 ? active : 0]; if (e) open(e); else run(true); }
     else if (ev.key === 'Escape') { close(); box.value = ''; say(''); }
   });
   form.addEventListener('submit', (ev) => ev.preventDefault());
+  // the list closes when the visitor moves on (a click on a result keeps it until the link opens)
+  if (typeof document !== 'undefined' && document.addEventListener && root.contains) for (const t of ['pointerdown', 'focusin']) document.addEventListener(t, (ev) => { if (!list.hidden && !root.contains(ev.target)) close(); });
   return { loader };
 }

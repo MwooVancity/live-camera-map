@@ -19,7 +19,7 @@ const near = [...cells.values()].map((l) => { const at = centreOf(l);
   // the cell's biggest city with a page: a plain list that loads at once; otherwise the map at that spot
   const tally = new Map(); for (const c of l) if (paged.has(c.regionSlug + '|' + c.city)) tally.set(c.city, (tally.get(c.city) || 0) + 1);
   const top = [...tally].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0];
-  return top ? [`${top[0]} traffic cameras`, cityRoute(l[0].regionSlug, top[0]), +at.lat.toFixed(3), +at.lon.toFixed(3)] : [`${l.length} cameras in ${l[0].regionName} (open on the map)`, mapUrl(at.lat, at.lon), +at.lat.toFixed(3), +at.lon.toFixed(3)]; });
+  return top ? [`${top[0]} traffic cameras`, cityRoute(l[0].regionSlug, top[0]), +at.lat.toFixed(3), +at.lon.toFixed(3)] : [`${l.length} camera${l.length === 1 ? '' : 's'} in ${l[0].regionName} (open on the map)`, mapUrl(at.lat, at.lon), +at.lat.toFixed(3), +at.lon.toFixed(3)]; });
 const regions = regionsWithPages(cameras);
 const byRegion = countsBy(cameras, 'region');
 const regionName = (slug) => cameras.find((c) => c.regionSlug === slug).regionName;
@@ -34,8 +34,9 @@ const countryList = countriesWithPages(cameras).sort((a, b) => byCountry[b] - by
 const nCountries = Object.keys(countsBy(cameras, 'country')).length;
 import { loadHealth, neverChecked, cityHealth } from '../lib/health.mjs';
 // same unknown count as /status/ (the two pages once said 19,008 and 19,006)
-const unchecked = cityHealth(cameras, loadHealth()).block?.counts.unknown ?? neverChecked(cameras);
-const healthOk = loadHealth() !== null;
+const check = cityHealth(cameras, loadHealth()).block; // null = no check, or one too old to show: then nothing is claimed
+const unchecked = check?.counts.unknown ?? neverChecked(cameras);
+const healthOk = Boolean(check);
 const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
 ---
 <Base title={`Free official traffic camera directory | ${SITE_NAME}`} description={`Free traffic camera directory: ${traffic} official traffic camera links${rivers} in ${nCountries} countries. No account, no quota, no ad before a camera. Each links to its official source.`} route="/" noSearch ld2={{ '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/' }}>
@@ -43,8 +44,8 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
     <h1>Free official traffic cameras</h1>
     <div class="deck">
     <div class="side panel"><h2>Worldwide now</h2>
-    <dl class="tiles"><div><dt>Traffic cameras</dt><dd>{traffic}</dd></div><div><dt>Countries</dt><dd>{nCountries}</dd></div><div><dt>Official sources</dt><dd>{sourcesN}</dd></div><div><dt>Link checked</dt><dd>{total - unchecked}</dd></div></dl>
-    <p><strong>{traffic}</strong> official traffic camera links{rivers} in <strong>{nCountries}</strong> countries{unchecked > 0 ? <>; our link check covers {total - unchecked} of them, and {unchecked} have no check result (<a href="/status/">see status</a>)</> : <>, each one checked by us</>}. No account, no pictures copied: every name goes to the official source.</p>
+    <dl class="tiles"><div><dt>Traffic cameras</dt><dd>{traffic}</dd></div><div><dt>Countries</dt><dd>{nCountries}</dd></div><div><dt>Official sources</dt><dd>{sourcesN}</dd></div>{check && <div><dt>Link checked</dt><dd>{total - unchecked}</dd></div>}</dl>
+    <p><strong>{traffic}</strong> official traffic camera links{rivers} in <strong>{nCountries}</strong> countries{!check ? '' : unchecked > 0 ? <>; our link check covers {total - unchecked} of them, and {unchecked} have no check result (<a href="/status/">see status</a>)</> : <>, each one checked by us</>}. No account, no pictures copied: every name goes to the official source.</p>
     <p class="stats"><span>List updated {registryDate}</span><span>{sourcesN} official sources</span>{healthOk && <span>Health checked every few hours</span>}</p>
     </div>
     <div class="mid">
@@ -60,7 +61,7 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
     <Scope cams={cameras} place="the world" globe />
     <p class="actions"><a class="cta" href="/map/">Open the map</a> <a class="cta2" href="/cameras/">Browse all cameras</a> <button type="button" id="near-btn" class="cta2" hidden>Cameras near me</button></p>
     </div>
-    <div class="side panel"><h2 id="countries">Traffic cameras by country</h2>
+    <div class="side panel"><h2 id="countries">Cameras by country</h2>
     <ul class="plain">{countryList.map((c) => <li><a href={countryRoute(c)}>{countryName(c)} <span class="n">{byCountry[c]}</span></a></li>)}</ul>
     </div>
     </div>

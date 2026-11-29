@@ -30,7 +30,7 @@ test('alternatives: up to 3 nearest reachable on the same road and direction, ne
   const pool = [down, cam('a', 34.3), cam('b', 34.1), cam('c', 34.2), cam('e', 34.4), cam('x', 34.01, 'I-10'), cam('s', 34.02, 'I-5', 'South'), cam('u', 34.05)];
   const st = { u: 'unavailable' };
   const got = alternatives(down, pool, (id) => st[id] || 'reachable');
-  assert.deepEqual(got.map((x) => x.camera.id), ['b', 'c', 'a']);
+  assert.deepEqual(got.map((x) => x.camera.id), ['b', 'c'], 'a camera 33 km away is not nearby');
   assert.ok(got[0].km > 10 && got[0].km < 12);
 });
 test('alternatives: no road = none; no direction = any direction on the road', () => {

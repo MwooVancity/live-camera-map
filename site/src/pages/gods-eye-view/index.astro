@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { SITE_NAME } from '../../config.mjs';
-import { cameras, countsBy, splitCount, riverTail, registryDate } from '../../lib/data.mjs';
+import { cameras, countsBy, splitCount, riverTail, registryDate, camWord } from '../../lib/data.mjs';
+import { countryOf } from '../../../../ops/importers/lib/registry.mjs';
 import { countriesWithPages, countryName, countryRoute } from '../../lib/pages.mjs';
 const { traffic } = splitCount(cameras);
 const by = countsBy(cameras, 'country');
@@ -39,6 +40,6 @@ const list = countriesWithPages(cameras).sort((a, b) => by[b] - by[a]);
   </ul>
   <p>The map can lag on a slow connection or an old phone. The camera lists below need no globe. See <a href="/guides/use-the-3d-globe/">how to find cameras on the 3D globe</a>.</p>
   <h2>Cameras by country</h2>
-  <ul class="cols">{list.map((c) => <li><a href={countryRoute(c)}>{countryName(c)} traffic cameras</a> ({by[c]})</li>)}</ul>
+  <ul class="cols">{list.map((c) => <li><a href={countryRoute(c)}>{countryName(c)} {camWord(cameras.filter((x) => countryOf(x.regionSlug)?.countrySlug === c))}</a> ({by[c]})</li>)}</ul>
   <p class="meta">Counts from our camera list, newest record {registryDate}.</p>
 </Base>

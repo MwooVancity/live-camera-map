@@ -60,8 +60,9 @@ export function gate(dist, pagesMd = '', now = new Date()) {
 
   // 1) link-out only
   for (const [route, p] of pages) {
-    for (const m of p.html.matchAll(/<(img|video|source|iframe|embed|object)\s[^>]*?(?:src|srcset|data)=["']([^"']+)["']/gi)) {
-      const url = m[2];
+    // every tag of these kinds whole (a quoted > does not end it), then each of its address attributes, quoted or not
+    for (const t of p.html.matchAll(/<(img|video|source|iframe|embed|object|picture)\b((?:"[^"]*"|'[^']*'|[^>"'])*)>/gi)) for (const a of t[2].matchAll(/(?:^|\s)(?:src|srcset|data|poster)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/gi)) {
+      const m = t, url = a[1] ?? a[2] ?? a[3];
       if (CAMERA_HOSTS.some((h) => url.includes(h)) || isCameraHost(url) || (m[1].toLowerCase() === 'img' && /cctv|\/camera\//i.test(url))) errors.push(`${route}: camera media on page (${m[1]} ${url.slice(0, 60)}) breaks link-out only`);
       if (m[1].toLowerCase() === 'video') errors.push(`${route}: <video> tag breaks link-out only`);
     }
@@ -69,6 +70,8 @@ export function gate(dist, pagesMd = '', now = new Date()) {
 
   // 1b) a CSS url() in a style attribute is a way to show a picture without an <img> (B8)
   for (const [route, p] of pages) for (const m of p.html.matchAll(/\sstyle=["']([^"']*url\([^"']*)["']/gi)) errors.push(`${route}: style attribute uses url( (${m[1].slice(0, 60)}) breaks link-out only`);
+
+  for (const [route, p] of pages) for (const s of p.html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) for (const m of s[1].matchAll(/url\(\s*["']?([^"')]+)/gi)) if (CAMERA_HOSTS.some((h) => m[1].includes(h)) || isCameraHost(m[1])) errors.push(`${route}: <style> loads ${m[1].slice(0, 60)}, which breaks link-out only`);
 
   // 2) silo: reachability and depth from /
   const depth = new Map([['/', 0]]);

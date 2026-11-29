@@ -91,7 +91,7 @@ test('failing fixtures: each defect is caught', () => {
 
 test('the self-hosted proxy cache rule does not touch this site\'s paths', () => {
   const nginx = readFileSync(new URL('../../ops/proxy/nginx.allowlist.conf', import.meta.url), 'utf8');
-  const rule = nginx.match(/map \$uri \$cache_ctl \{[\s\S]*?\n  \}/)[0];
+  const rule = nginx.match(/map "\$upstream_status \$uri" \$cache_ctl \{[\s\S]*?\n  \}/)[0];
   assert.ok(!/_astro|fonts|\/data\//.test(rule), 'proxy cache map names only the map engine /assets/ files');
 });
 

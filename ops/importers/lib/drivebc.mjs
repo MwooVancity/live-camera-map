@@ -4,6 +4,7 @@
 // the picture address is kept only as the link-out target (officialUrl).
 // Beats Argos by: every BC camera is a licensed-list record with its own id, an honest place label (see bcPlace) and the
 // same health check as California; BC road events carry their own source and timestamp and hide when stale.
+import { unescapeXml } from './hongkong.mjs';
 export const BC_BOUNDS = { latMin: 48.2, latMax: 60.0, lonMin: -139.1, lonMax: -114.0 };
 export const BC_LICENCE_TITLE = 'Open Government Licence - British Columbia'; // CKAN license_title the importer insists on
 export const CKAN_PACKAGE_URL = 'https://catalogue.data.gov.bc.ca/api/3/action/package_show?id=bc-highwaycams';
@@ -80,7 +81,7 @@ export function normalizeDriveBc(raw, lastSeen, drop = {}) {
     regionName: 'British Columbia',
     lat, lon,
     feedType: 'still',
-    ...(s(raw.caption) ? { locationText: s(raw.caption).replace(/\s+/g, ' ').slice(0, 300) } : {}), // DriveBC's own caption: where the camera is
+    ...(s(raw.caption) ? { locationText: unescapeXml(s(raw.caption)).replace(/\s+/g, ' ').slice(0, 300) } : {}), // DriveBC's own caption: where the camera is
     officialUrl: img, // link-out target only; never fetched for its bytes beyond a header check by the health checker
     officialUrlLastVerified: null,
     lastSeen,
@@ -122,7 +123,7 @@ export function parseOpen511(e, now, drop = {}) {
     area: Array.isArray(e.areas) && e.areas[0] ? s(e.areas[0].name) || null : null,
     eventType: s(e.event_type) || null, severity: s(e.severity) || null, headline: s(e.headline) || null, text,
     lat, lon, endLat: pts.length > 1 ? last[1] : null, endLon: pts.length > 1 ? last[0] : null,
-    start: spans[0].start, end: spans[0].end, endIndefinite: !spans[0].end, updated: isoUtc(e.updated),
+    start: (live || spans[0]).start, end: (live || spans[0]).end, endIndefinite: !(live || spans[0]).end, updated: isoUtc(e.updated),
     active: Boolean(live), closed: s(r.state) === 'CLOSED',
   };
 }

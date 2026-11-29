@@ -69,7 +69,7 @@ export function removeWorktree(agent, { repo = ROOT, force = false, log = consol
   log(`removed ${dir} and branch ${branchOf(agent)}`);
 }
 
-export function changedFiles(repo, base, agent) { return git(repo, 'diff', '--name-only', `${base}...${branchOf(agent)}`).split('\n').filter(Boolean); }
+export function changedFiles(repo, base, agent) { return git(repo, 'diff', '--name-only', '--no-renames', `${base}...${branchOf(agent)}`).split('\n').filter(Boolean); }
 
 export function mergeWorktree(agent, { repo = ROOT, suite = ['sh', '.githooks/pre-commit'], allowShared = false, log = console.log } = {}) {
   okId(agent);
@@ -86,7 +86,7 @@ export function mergeWorktree(agent, { repo = ROOT, suite = ['sh', '.githooks/pr
   try { git(dir, 'rebase', base); } catch (e) { try { git(dir, 'rebase', '--abort'); } catch { /* none */ } throw new Error(`rebase onto ${base} failed: resolve in ${dir}\n${e.stderr || e.message}`); }
   // A19: ownership is checked on the rebased branch, and only the commit recorded here is merged (a later commit was never checked).
   const tip = git(repo, 'rev-parse', branchOf(agent));
-  const after = git(repo, 'diff', '--name-only', `${base}...${tip}`).split('\n').filter(Boolean);
+  const after = git(repo, 'diff', '--name-only', '--no-renames', `${base}...${tip}`).split('\n').filter(Boolean);
   refuse(after);
   const t0 = Date.now();
   const r = spawnSync(suite[0], suite.slice(1), { cwd: dir, env: { ...cleanEnv(), PRECOMMIT_CHANGED_FILES: after.join('\n') || ' ' }, encoding: 'utf8' });

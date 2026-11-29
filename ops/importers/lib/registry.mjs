@@ -62,7 +62,7 @@ export function normalizeCaltrans(raw, district, lastSeen, drop = {}) {
     name: s(L.locationName),
     road: s(L.route) + s(L.routeSuffix),
     direction: s(L.direction),
-    city: cleanCity(L.nearbyPlace) || null, // county is NOT trusted; city only from nearbyPlace
+    city: /^not reported$/i.test(s(L.nearbyPlace)) ? null : cleanCity(L.nearbyPlace) || null, // county is NOT trusted; city only from nearbyPlace
     regionSlug: 'california',
     regionName: 'California',
     lat, lon,

@@ -28,7 +28,8 @@ export function usableNws(doc, now = new Date()) {
   const f = doc && doc.forecast, a = doc && doc.alerts;
   return {
     periods: f && Array.isArray(f.periods) && isFresh(f.fetchedAt, MAX_AGE_MIN['nws-forecast'], now) ? f.periods : [],
-    alerts: a && Array.isArray(a.items) && isFresh(a.fetchedAt, MAX_AGE_MIN['nws-alerts'], now) ? a.items : [],
+    // a Test or Exercise message is not a warning; an alert past its own end is over even when the file is fresh
+    alerts: a && Array.isArray(a.items) && isFresh(a.fetchedAt, MAX_AGE_MIN['nws-alerts'], now) ? a.items.filter((x) => x && (!x.status || x.status === 'Actual') && !(Date.parse(x.ends || x.expires) < new Date(now).getTime())) : [],
   };
 }
 
@@ -66,6 +67,7 @@ export function parseLcs(raw, nn, now, drop) {
   const start = iso(T.closureStartEpoch), end = iso(T.closureEndEpoch), indefinite = String(T.isClosureEndIndefinite).toLowerCase() === 'true';
   const t = new Date(now).getTime();
   const lanes = nr(z.lanesClosed);
+  const code = (k) => String(z[`code${k}`] && z[`code${k}`][`isCode${k}`]).toLowerCase() === 'true'; // 1098 = work ended, 1022 = cancelled (seen in the live feed 2026-11-29: 10 and 4 of 4,155 in district 7)
   return {
     id: `ca-lcs-d${pad(nn)}-${str(c.index)}`, district: pad(nn), road: str(b.beginRoute) + str(b.beginRouteSuffix),
     direction: nr(c.location.travelFlowDirection), place: nr(b.beginNearbyPlace), county: nr(b.beginCounty),
@@ -75,7 +77,7 @@ export function parseLcs(raw, nn, now, drop) {
     totalLanes: num(z.totalExistingLanes), estimatedDelay: nr(z.estimatedDelay),
     text: [nr(z.typeOfClosure) && `${str(z.typeOfClosure)} closure`, lanes && `lanes ${lanes} closed`, nr(z.typeOfWork)].filter(Boolean).join('; '),
     start, end, endIndefinite: indefinite,
-    active: Boolean(start) && Date.parse(start) <= t && (indefinite || (Boolean(end) && Date.parse(end) >= t)),
+    active: !code('1098') && !code('1022') && Boolean(start) && Date.parse(start) <= t && (indefinite || (Boolean(end) && Date.parse(end) >= t)),
   };
 }
 

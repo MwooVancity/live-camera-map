@@ -36,8 +36,8 @@ export async function run({ fetcher = fetchDistrict, outDir = OUT_DIR, now = new
       if (!j || !Array.isArray(j.data)) throw new Error('no data array');
       const n0 = all.length;
       for (const raw of j.data) { const c = normalizeCaltrans(raw, nn, now, drop); if (c) all.push(c); }
-      perDistrict[nn] = { ok: j.data.length > 0, raw: j.data.length, kept: all.length - n0 };
-      if (j.data.length === 0) perDistrict[nn].error = 'empty';
+      perDistrict[nn] = { ok: all.length > n0, raw: j.data.length, kept: all.length - n0 };
+      if (all.length === n0) perDistrict[nn].error = j.data.length ? 'no usable camera' : 'empty'; // a district whose every row is refused must not delete its cameras
     } catch (e) { perDistrict[nn] = { ok: false, error: String(e.message || e) }; }
     log(`d${nn}: ${JSON.stringify(perDistrict[nn])}`);
   }

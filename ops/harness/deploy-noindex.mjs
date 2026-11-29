@@ -7,16 +7,17 @@ import { fileURLToPath } from 'node:url';
 // Owner 2026-11-29: go live is the last step, after the server and a fresh ChatGPT yes. LAUNCH=live alone is refused.
 // data/go-live.json: { "owner": exact words, "date": "YYYY-MM-DD", "serverUrl": "https://...", "packet": "docs/chatgpt-prompts/....md" }
 // The packet must hold the reviewer's own line "VERDICT: GO".
-export function goLiveProblems(root, launch) {
+export function goLiveProblems(root, launch, now = new Date()) {
   if (launch !== 'live') return [];
   let g;
   try { g = JSON.parse(readFileSync(join(root, 'data/go-live.json'), 'utf8')); } catch { return ['data/go-live.json is missing or unreadable']; }
   const p = [];
-  if (!g || !/go live/i.test(g.owner || '')) p.push('no owner words saying go live');
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(g?.date || '')) p.push('no date');
+  if (!g || !/^\W*go live\W*$/i.test(g.owner || '')) p.push('no owner words saying go live');
+  const days = (now - Date.parse(g?.date)) / 86400000;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(g?.date || '') || !(days > -1.5 && days < 14)) p.push('no date in the last 14 days');
   if (!/^https:\/\/\S+$/.test(g?.serverUrl || '')) p.push('no server address');
   const f = g?.packet || '';
-  if (!/^docs\/chatgpt-prompts\/[\w.-]+\.md$/.test(f) || !existsSync(join(root, f)) || !/^VERDICT: GO\s*$/m.test(readFileSync(join(root, f), 'utf8'))) p.push('no ChatGPT packet with the line VERDICT: GO');
+  if (!/^docs\/chatgpt-prompts\/[\w.-]+\.md$/.test(f) || !existsSync(join(root, f)) || (readFileSync(join(root, f), 'utf8').match(/^VERDICT:.*$/gm) || []).at(-1)?.trim() !== 'VERDICT: GO') p.push('no ChatGPT packet whose last VERDICT line is GO');
   return p;
 }
 

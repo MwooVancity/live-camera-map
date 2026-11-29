@@ -21,6 +21,9 @@ test('hook blocks Bash writes in gev/, allows reads', () => {
   assert.ok(decide('Bash', { command: 'rm -rf gev/node_modules' }));
   assert.ok(decide('Bash', { command: 'cd gev && npm install' }));
   assert.ok(decide('Bash', { command: 'git -C gev checkout main' }));
+  for (const command of ['rm -rf /c/Users/x/live-camera-map/gev/src', 'rm -rf "$PWD/gev/src"', 'cd ./gev; rm a', 'sed -Ei s/a/b/ gev/a', 'perl -i -pe 1 gev/a', 'npm i --prefix gev']) assert.ok(decide('Bash', { command }), command);
+  assert.ok(decide('Edit', { file_path: 'C:/x/GEV/src/a.js' }));
+  assert.strictEqual(decide('Bash', { command: 'curl https://godseyeview.ca/ > out.txt; rm out.txt' }), null);
   assert.strictEqual(decide('Bash', { command: 'git -C gev status --porcelain' }), null);
   assert.strictEqual(decide('Bash', { command: 'cat gev/SECURITY.md' }), null);
   assert.strictEqual(decide('Bash', { command: 'node tests/immutability/check.mjs' }), null);
@@ -324,13 +327,16 @@ test('go live is refused without owner words, date, server and a fresh ChatGPT G
   const d = mkdtempSync(join(tmpdir(), 'gl-'));
   mkdirSync(join(d, 'data')); mkdirSync(join(d, 'docs/chatgpt-prompts'), { recursive: true });
   const put = (g, verdict) => { writeFileSync(join(d, 'data/go-live.json'), typeof g === 'string' ? g : JSON.stringify(g)); writeFileSync(join(d, 'docs/chatgpt-prompts/x.md'), verdict); };
-  const ok = { owner: 'go live', date: '2027-01-01', serverUrl: 'https://s.example', packet: 'docs/chatgpt-prompts/x.md' };
+  const ok = { owner: 'go live', date: new Date().toISOString().slice(0, 10), serverUrl: 'https://s.example', packet: 'docs/chatgpt-prompts/x.md' };
   assert.deepStrictEqual(goLiveProblems(d, ''), []);
   assert.equal(goLiveProblems(d, 'live').length, 1, 'no file');
   put(ok, 'a\nVERDICT: GO\n'); assert.deepStrictEqual(goLiveProblems(d, 'live'), []);
   put(ok, 'VERDICT: NO-GO'); assert.equal(goLiveProblems(d, 'live').length, 1);
   put(ok, 'say VERDICT: GO or VERDICT: NO-GO'); assert.equal(goLiveProblems(d, 'live').length, 1, 'the question is not the answer');
   for (const k of Object.keys(ok)) { put({ ...ok, [k]: '' }, 'VERDICT: GO'); assert.equal(goLiveProblems(d, 'live').length, 1, k); }
+  put(ok, 'VERDICT: GO\nVERDICT: NO-GO'); assert.equal(goLiveProblems(d, 'live').length, 1, 'the last verdict counts');
+  put({ ...ok, owner: 'do not go live yet' }, 'VERDICT: GO'); assert.equal(goLiveProblems(d, 'live').length, 1);
+  put({ ...ok, date: '2020-01-01' }, 'VERDICT: GO'); assert.equal(goLiveProblems(d, 'live').length, 1);
   put('null', ''); assert.ok(goLiveProblems(d, 'live').length); put('{', ''); assert.ok(goLiveProblems(d, 'live').length);
   const y = readFileSync(new URL('../../.github/workflows/production.yml', import.meta.url), 'utf8');
   assert.ok(y.indexOf('deploy-noindex.mjs --go-live') > 0 && y.indexOf('deploy-noindex.mjs --go-live') < y.indexOf('pages deploy'));
@@ -432,4 +438,10 @@ test('no failure emails: every workflow job has continue-on-error, deploys are n
   assert.match(ciLine(1e12 + 1000, () => { throw new Error('must use the cache'); }, file), /deploy/);
   assert.equal(ciLine(1e12 + 9e6, () => { throw new Error('offline'); }, file), '');
   assert.match(readFileSync(new URL('./hook-prompt.mjs', import.meta.url), 'utf8'), /ciLine/);
+});
+
+// bug hunt 2026-11-29
+test('link-out gate sees srcset, unquoted and poster addresses, a quoted > and <style> url()', () => {
+  const s = readFileSync(new URL('./page-gate.mjs', import.meta.url), 'utf8');
+  assert.ok(s.includes('src|srcset|data|poster') && s.includes('<style>'));
 });

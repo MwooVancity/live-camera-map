@@ -17,6 +17,9 @@ import { isEnabled } from '../../tests/licensing/gate.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const REG_DIR = join(ROOT, 'data', 'camera-registry');
 export const loadPerms = () => JSON.parse(readFileSync(join(ROOT, 'data', 'source-permissions.json'), 'utf8')).sources;
+// Packs GEV ships as a file: their rows are as old as the pinned copy, not as new as this run (date in ops/upstream-base.txt).
+const BUNDLED = new Set(['mlit-river', 'montreal-osm-cameras']);
+const SNAPSHOT = `${readFileSync(join(ROOT, 'ops', 'upstream-base.txt'), 'utf8').match(/\d{4}-\d{2}-\d{2}/)[0]}T00:00:00.000Z`;
 const CAPPED = ['TALLINN', 'TARKTEE', 'DELDOT', 'KINGCOUNTY', 'TXDOT', 'WSDOT', 'VEGVESEN', 'CATALONIA', 'QUEBEC'];
 
 // The real loader: GEV's own module for that pack. Returns raw catalog rows (GEV loaders answer [] when their download fails).
@@ -58,7 +61,7 @@ export async function runCameras({ packs = GEV_PACKS, load = gevLoad, fetchText 
     const seen = new Set((Array.isArray(registry) ? registry : []).filter((c) => c && c.sourceId !== p.sourceId).map((c) => urlKey(c.officialUrl)));
     const taken = new Set(seen), drop = {}, cams = [];
     for (const r of rows) {
-      let c = p.loader === 'odot' ? normalizeOdot(r, now, drop, seen) : normalizeGev(p, r, now, drop, seen);
+      let c = p.loader === 'odot' ? normalizeOdot(r, now, drop, seen) : normalizeGev(p, r, BUNDLED.has(p.sourceId) ? SNAPSHOT : now, drop, seen);
       if (c && p.loader === 'odot' && taken.has(urlKey(c.officialUrl))) { drop.dupUrl = (drop.dupUrl || 0) + 1; c = null; }
       if (c) cams.push(c);
     }

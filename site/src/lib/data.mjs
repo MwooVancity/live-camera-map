@@ -29,6 +29,8 @@ export const failedDistricts = Object.entries(report.perDistrict).filter(([, v])
 // River cameras (sources.json names them "river cameras": MLIT Japan, Taiwan WRA) watch rivers, not roads, so every headline counts them apart.
 const RIVER = new Set(sources.filter((s) => /river cameras/i.test(s.name)).map((s) => s.id));
 export const isRiver = (c) => RIVER.has(c.sourceId);
+// What a count of these cameras may be called.
+export const camWord = (list) => { const r = list.filter(isRiver).length; return !r ? 'traffic cameras' : r === list.length ? 'river cameras' : 'traffic and river cameras'; };
 export const splitCount = (list) => { const river = list.filter(isRiver).length; return { traffic: list.length - river, river }; };
 // " and 1054 river cameras" or '': the one tail every headline appends after its traffic count.
 export const riverTail = (list) => { const r = splitCount(list).river; return r ? ` and ${r} river camera${r === 1 ? '' : 's'}` : ''; };

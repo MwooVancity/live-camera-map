@@ -24,7 +24,7 @@ if [ ! -f /etc/docker/daemon.json ] && [ -d /etc/docker ]; then
   systemctl restart docker || true
 fi
 if [ -d /etc/cron.weekly ] && [ ! -f /etc/cron.weekly/wtc-docker-prune ]; then
-  printf '#!/bin/sh\ndocker image prune -af --filter until=168h >/dev/null 2>&1\ndocker builder prune -af --filter until=168h >/dev/null 2>&1\n' > /etc/cron.weekly/wtc-docker-prune
+  printf '#!/bin/sh\ndocker image prune -f --filter until=168h >/dev/null 2>&1\ndocker builder prune -af --filter until=168h >/dev/null 2>&1\n' > /etc/cron.weekly/wtc-docker-prune
   chmod +x /etc/cron.weekly/wtc-docker-prune
 fi
 # Firewall: only SSH comes in (the tunnel dials out; 8080 is loopback-only). Docker's loopback publish is not affected.
@@ -45,11 +45,16 @@ git -C gev checkout --quiet "$base"
 printf 'GEV_ALLOWED_HOSTS=%s\nGEV_EMBED_FRAME_ANCESTORS=%s\nGEV_IMAGE_TAG=current\n' "$host" "$origin" > ops/deploy/.env
 
 # Keep the running image for rollback (runbook "Rollback").
-docker image inspect gev-pinned:current >/dev/null 2>&1 && docker tag gev-pinned:current gev-pinned:previous
+old="$(docker image inspect gev-pinned:current --format '{{.Id}}' 2>/dev/null || true)"
 # Free keys (AISSTREAM_API_KEY, FIRMS_MAP_KEY, MAPILLARY_CLIENT_TOKEN) and TUNNEL_TOKEN arrive as environment variables
 # from the deploy workflow (`sudo -E`); compose reads them from the environment, so they are never written to disk here.
 profile=""; [ -n "${TUNNEL_TOKEN:-}" ] && profile="--profile tunnel"
 docker compose -f ops/deploy/docker-compose.yml $profile up -d --build --wait --wait-timeout 600
+# The proxy rules are a mounted file: a running nginx keeps the old ones (and gev's old address) until it is recreated.
+docker compose -f ops/deploy/docker-compose.yml $profile up -d --no-deps --force-recreate --wait --wait-timeout 120 proxy
+# Only a healthy deploy of a NEW image moves the rollback copy; a re-run of the same image must not overwrite it.
+new="$(docker image inspect gev-pinned:current --format '{{.Id}}')"
+if [ -n "$old" ] && [ "$old" != "$new" ]; then docker tag "$old" gev-pinned:previous; fi
 echo "UP: http://127.0.0.1:8080 serves $host"
 docker stats --no-stream --format '{{.Name}} {{.MemUsage}} {{.CPUPerc}}' || true
 df -h / | tail -1

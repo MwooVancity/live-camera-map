@@ -39,10 +39,10 @@ test('the real registry: every export row has a licence and attribution, and cou
   const cams = Array.isArray(c) ? c : c.cameras, srcs = Array.isArray(s) ? s : s.sources;
   const { rows, skipped } = buildRows(cams, srcs, {}, perms);
   console.log(`export rows ${rows.length}, skipped ${JSON.stringify(skipped)}`);
-  assert.ok(rows.every((r) => r.licence && r.attribution && r.official_url));
+  assert.ok(rows.every((r) => r.licence && !/^no licen[cs]e/i.test(r.licence) && r.attribution && r.official_url));
   // The independently computed eligible set (A5): eligible camera, an OPEN gate row for its source, and a licence label (or the Caltrans fallback row) with an attribution.
   const open = new Set(srcs.map((x) => x.id).filter((id) => isEnabled(perms.find((p) => p.id === (PERMISSION_ROW[id] || id)), new Date())));
-  const labelled = new Set(srcs.filter((x) => (x.license && x.license !== 'unverified') || GATE_FALLBACK[x.id]).filter((x) => x.attribution || GATE_FALLBACK[x.id]).map((x) => x.id));
+  const labelled = new Set(srcs.filter((x) => (x.license && x.license !== 'unverified' && !/^no licen[cs]e/i.test(x.license)) || GATE_FALLBACK[x.id]).filter((x) => x.attribution || GATE_FALLBACK[x.id]).map((x) => x.id));
   const expected = cams.filter((x) => eligibility(x).directory_eligible && open.has(x.sourceId) && labelled.has(x.sourceId)).length;
   assert.equal(rows.length, expected);
   assert.ok(rows.length > 0);

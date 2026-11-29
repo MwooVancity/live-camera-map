@@ -68,6 +68,12 @@
       "reason": "Bhote Koshi event pack CC BY-NC 4.0, mustNotShip (belt and braces: /events/ is no longer allowlisted at all)"
     },
     {
+      "id": "deny-vite-id-paths",
+      "pattern": "^/@id/(?!__x00__)",
+      "probe": "/@id/src/data/local_data/telegeography_submarine_cables/cable-geo.json?import",
+      "reason": "Vite dev answers /@id/<file path> with that file, which walked around every deny rule (bug hunt 2026-11-29); only virtual modules (__x00__) are needed"
+    },
+    {
       "id": "deny-built-restricted-data",
       "pattern": "^/assets/(cable-geo|landing-point-geo|ucs_satellites|imaging_sensors|cctv_ground_heights|ucsSatellites|imagingSensors)-[A-Za-z0-9_-]{8}[.](json|js)",
       "probe": "/assets/cable-geo-AAAAAAAA.json",
@@ -306,7 +312,7 @@
     },
     {
       "id": "celestrak",
-      "pattern": "^/api/celestrak(-satcat)?(\\?.*)?$",
+      "pattern": "^/api/celestrak(-satcat)?(/[a-z0-9-]+)?(\\?.*)?$",
       "probe": "/api/celestrak",
       "expect": [
         200,
@@ -355,7 +361,7 @@
     },
     {
       "id": "weather",
-      "pattern": "^/api/(weather|weather/manifest|weather/tile|weather/image|wind/manifest|wind/grid)(\\?.*)?$",
+      "pattern": "^/api/(weather|weather/manifest|weather/tile|weather/image|wind/manifest|wind/grid(/[A-Za-z0-9_.-]+)?)(\\?.*)?$",
       "probe": "/api/weather",
       "expect": [
         200,
@@ -371,7 +377,7 @@
     },
     {
       "id": "weather-manifest",
-      "pattern": "^/api/(weather|weather/manifest|weather/tile|weather/image|wind/manifest|wind/grid)(\\?.*)?$",
+      "pattern": "^/api/(weather|weather/manifest|weather/tile|weather/image|wind/manifest|wind/grid(/[A-Za-z0-9_.-]+)?)(\\?.*)?$",
       "probe": "/api/weather/manifest",
       "expect": [
         200,
@@ -384,7 +390,7 @@
     },
     {
       "id": "wind-manifest",
-      "pattern": "^/api/(weather|weather/manifest|weather/tile|weather/image|wind/manifest|wind/grid)(\\?.*)?$",
+      "pattern": "^/api/(weather|weather/manifest|weather/tile|weather/image|wind/manifest|wind/grid(/[A-Za-z0-9_.-]+)?)(\\?.*)?$",
       "probe": "/api/wind/manifest",
       "expect": [
         200,

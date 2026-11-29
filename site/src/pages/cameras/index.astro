@@ -2,7 +2,7 @@
 import Scope from '../../components/Scope.astro';
 import Base from '../../layouts/Base.astro';
 import { SITE_NAME } from '../../config.mjs';
-import { cameras, countsBy, registryDate, sourceOf, splitCount, riverTail } from '../../lib/data.mjs';
+import { cameras, countsBy, registryDate, sourceOf, splitCount, riverTail, camWord } from '../../lib/data.mjs';
 import { countryOf } from '../../../../ops/importers/lib/registry.mjs';
 import { regionsWithPages, countriesWithPages, countryName, countryRoute, regionRoute, isIndexable, regionInfo } from '../../lib/pages.mjs';
 const total = cameras.length;
@@ -12,6 +12,7 @@ const byRegion = countsBy(cameras, 'region');
 const regions = regionsWithPages(cameras);
 const countries = countriesWithPages(cameras);
 const byCountry = countsBy(cameras, 'country');
+const wordOf = (slug) => camWord(cameras.filter((c) => countryOf(c.regionSlug)?.countrySlug === slug));
 countries.sort((a, b) => byCountry[b] - byCountry[a]); // most cameras first, like the home page
 const nameOf = (slug) => cameras.find((c) => c.regionSlug === slug).regionName;
 const sourceNames = regions.map((r) => (sourceOf(regionInfo(r).sourceId) || {}).name).filter(Boolean).join('; ');
@@ -28,7 +29,7 @@ const sourceNames = regions.map((r) => (sourceOf(regionInfo(r).sourceId) || {}).
   </div>
   <section data-block="regions" data-basis="registry" data-source={sourceNames} data-asof={registryDate}>
     <h2>Countries and regions</h2>
-    <ul>{countries.map((c) => <li><a href={countryRoute(c)}>{countryName(c)} traffic cameras</a> ({byCountry[c]}): {regions.filter((r) => countryOf(r).countrySlug === c).map((r, i) => <>{i > 0 && ', '}<a href={regionRoute(r)}>{nameOf(r)}</a> ({byRegion[r]})</>)}</li>)}</ul>
+    <ul>{countries.map((c) => <li><a href={countryRoute(c)}>{countryName(c)} {wordOf(c)}</a> ({byCountry[c]}): {regions.filter((r) => countryOf(r).countrySlug === c).map((r, i) => <>{i > 0 && ', '}<a href={regionRoute(r)}>{nameOf(r)}</a> ({byRegion[r]})</>)}</li>)}</ul>
   </section>
   <p><a href="/map/">Open the map</a></p>
 </Base>

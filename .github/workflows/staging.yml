@@ -49,6 +49,9 @@ jobs:
           if [ -f data/health/health.json ]; then cp data/health/health.json site/public/health.json; else echo "no health.json to publish"; fi
       - run: npm ci
         working-directory: site
+      - name: Refresh the 15-minute feeds right before the build (closures, chain controls, signs, BC events; fetched at the start they were always too old and never shown)
+        continue-on-error: true
+        run: node ops/importers/run-all.mjs --only=caltrans-conditions,drivebc-events
       - name: Build with the staging URL
         run: npm run build
         working-directory: site

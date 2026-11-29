@@ -238,7 +238,7 @@ test('levels built: 1 world hub, one country hub per country, one region hub per
     for (const [region, c] of Object.entries(REGION_COUNTRY)) {
       if (c.countrySlug !== country || !hubRegions.includes(region)) continue;
       assert.ok(html.includes(`href="/cameras/${country}/${region}/"`), `${country} does not link ${region}`);
-      assert.ok(new RegExp(`${cb(cameras.filter((x) => x.regionSlug === region), 'region')[region]} (river cameras \\(they watch rivers, not roads\\)|cameras) on `).test(html), `${country}: ${region} count in text`);
+      assert.ok(new RegExp(`${cb(cameras.filter((x) => x.regionSlug === region), 'region')[region]} (river cameras \\(they watch rivers, not roads\\)|cameras) (on|from) `).test(html), `${country}: ${region} count in text`);
     }
   }
   const world = pages.get('/cameras/');

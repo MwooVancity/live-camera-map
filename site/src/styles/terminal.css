@@ -40,7 +40,7 @@ main summary:hover { color: var(--fg); }
 /* rows: camera lists and every link list */
 main ul:not([class]):not([role]), main ul.cols, main .city-groups ul { list-style: none; padding: 0; margin: 6px 0; }
 main ul.cols { columns: 2 17rem; column-gap: 18px; }
-main ul:not([class]):not([role]) > li, main ul.cols > li, main .city-groups li { padding: 9px 10px; border: 0; border-radius: 8px; margin: 0; }
+main ul:not([class]):not([role]):not([data-camera-list]) > li, main ul.cols > li, main .city-groups li { padding: 9px 10px; border: 0; border-radius: 8px; margin: 0; }
 main ul:not([class]):not([role]) > li:hover, main ul.cols > li:hover, main .city-groups li:hover, main [data-camera-list] > li:hover, main [data-road-list] > li:hover { background: rgba(255, 255, 255, 0.04); }
 main ul:not([class]):not([role]) > li > a:first-child, main ul.cols > li > a:first-child, main .city-groups li > a, main [data-camera-list] > li > a:first-child, main [data-road-list] > li > a:first-child { color: var(--fg); font-weight: 600; text-decoration: none; }
 main ul > li > a:first-child:hover, main ol > li > a:first-child:hover { color: var(--cta); text-decoration: underline; }

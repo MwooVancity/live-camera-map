@@ -3,6 +3,7 @@
 Older detail: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-full.md.
 
 ## Next (top to bottom; the Stop hook reads this heading)
+14. WAITING next hunt: Caltrans `dedupe` may drop 178 real cameras at one pole (check by link); two cameras filed under Los Angeles far away; BC events with only recurring times dropped; /api/firms and /api/mapillary/status not in proxy; GEV-first hook misses `cd` edits.
 2. WAITING search data: guides 11 to 26 (docs/decisions/2026-11-28-guides-to-be-number-one.md).
 4. WAITING server: 813 parity gaps, Data Library hosts, Directions.
 6. WAITING feed: Estonia road page is an old cached copy on the live site (its feed times out; search-blocked). Never merge the 558 views; tfl and taiwanwra keep their last good rows.

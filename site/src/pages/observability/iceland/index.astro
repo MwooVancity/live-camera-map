@@ -42,7 +42,7 @@ const osmDate = (r.osm.dataTimestamp || r.osm.queriedAt || '').slice(0, 10);
     <p><strong>Observed.</strong> {r.method.observed}</p>
     <p><strong>Not claimed.</strong> {r.method.notClaimed}</p>
     <p>Cameras left out: {r.camerasExcluded.notEligible} failed the link or coordinate checks, {r.camerasExcluded.noMetadata} came from a source whose licence record does not allow publishing its list, {r.camerasExcluded.outsideCountryBox} had coordinates outside Iceland. Query run {r.osm.queriedAt.slice(0, 10)} against OpenStreetMap through the Overpass API:</p>
-    <pre>{r.osm.query}</pre>
+    <pre style="white-space:pre-wrap;overflow-wrap:anywhere">{r.osm.query}</pre>
   </section>
   <section data-block="observability-credit" data-basis="registry" data-source="OpenStreetMap contributors, Icelandic Road and Coastal Administration" data-asof={r.cameraAsOf} data-count="2">
     <h2>Credit</h2>

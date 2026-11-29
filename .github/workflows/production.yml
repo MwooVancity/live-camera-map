@@ -79,7 +79,7 @@ jobs:
           # Used only at build time by the fire snapshot; it never reaches the browser.
           FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
         run: |
-          (cd gev && npm ci --no-audit --no-fund && GEV_DIR="$PWD" npx vite build --config ../ops/deploy/gev-static.vite.config.mjs)
+          (cd gev && env -u FIRMS_MAP_KEY -u MAPILLARY_CLIENT_TOKEN npm ci --no-audit --no-fund && GEV_DIR="$PWD" npx vite build --config ../ops/deploy/gev-static.vite.config.mjs)
           node tests/immutability/check.mjs
           node ops/deploy/build-static-map.mjs gev "$RUNNER_TEMP/map-dist"
           echo "dir=$RUNNER_TEMP/map-dist" >> "$GITHUB_OUTPUT"
@@ -102,6 +102,9 @@ jobs:
           command: pages deploy ${{ steps.mapbuild.outputs.dir }} --project-name=worldtrafficcameras-map --branch=main
       - run: npm ci
         working-directory: site
+      - name: Refresh the 15-minute feeds right before the test build (closures, chain controls, signs, BC events; fetched at the start they were always too old and never shown)
+        continue-on-error: true
+        run: node ops/importers/run-all.mjs --only=caltrans-conditions,drivebc-events
       - name: Build and test the normal site (the tests expect the indexable build)
         run: |
           npm run build
@@ -109,6 +112,9 @@ jobs:
         working-directory: site
       - run: node ops/harness/page-gate.mjs site/dist site/PAGES.md
       - run: node --test tests/parity/parity.test.mjs tests/parity/argos-maps.test.mjs tests/parity/no-argos-in-site.test.mjs
+      - name: Refresh the 15-minute feeds right before the build that is uploaded (closures, chain controls, signs, BC events; fetched at the start they were always too old and never shown)
+        continue-on-error: true
+        run: node ops/importers/run-all.mjs --only=caltrans-conditions,drivebc-events
       - name: Build the site to deploy (hidden from search unless the repository variable LAUNCH is exactly live; GitHub's == ignores case, so the shell compares it)
         env:
           LAUNCH: ${{ vars.LAUNCH }}

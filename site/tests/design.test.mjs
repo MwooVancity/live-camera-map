@@ -86,6 +86,11 @@ test('browser users: skip link, search keys, dock never over the globe, low wind
   assert.match(base, /'on-map'/);
 });
 
+// Whole-project bug hunt 2026-11-29: a comment on one line had eaten the code that made every search result a link.
+test('no line comment is followed by code on the same line in shipped scripts', () => {
+  for (const f of ['lib/search-ui.mjs', 'lib/search-core.mjs', 'scripts/saved.ts']) for (const l of readFileSync(resolve(root, 'site/src/' + f), 'utf8').split('\n')) assert.ok(!/\/\/ .*[;)]\s*[\w.]+\(.*\);?\s*[\w.]+ = /.test(l) && !/\/\/ .*\.setAttribute\(/.test(l), f + ': ' + l.slice(0, 120));
+});
+
 // Code review 2026-11-29: each line fails on the code before the fix.
 test('review fixes: dated check time, old pictures counted, autofill keys, no-WebGL wording, honest viewport label, print', () => {
   const src = (f) => readFileSync(resolve(root, 'site/src/' + f), 'utf8');

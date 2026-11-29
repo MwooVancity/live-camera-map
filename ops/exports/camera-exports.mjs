@@ -37,7 +37,8 @@ export function buildRows(cams, sources, health = {}, perms = [], now = new Date
     if (metaClosed.has(c.sourceId)) { skipped.noMetadata++; continue; }
     const s = src.get(c.sourceId);
     const licence = s && s.license && s.license !== 'unverified' ? s.license : '';
-    if (!licence || !s.attribution) { skipped.noLicence++; continue; }
+    if (!licence || (alsoOpen.size === 0 && /^no licen[cs]e/i.test(licence)) || !s.attribution) // "No licence or terms found" is a label, not a licence (downloads only; the map passes alsoOpen and keeps owner-approved link-only sources)
+      { skipped.noLicence++; continue; }
     const h = health[c.id] || {};
     rows.push({ camera_id: c.id, name: c.name, road: c.road, direction: c.direction, country: (countryOf(c.regionSlug) || {}).countrySlug || '', region: c.regionName, city: c.city || '', lat: c.lat, lon: c.lon, source_id: c.sourceId, source_name: s.name, official_url: c.officialUrl, link_class: e.link_class, first_seen: c.firstSeen || '', last_seen: c.lastSeen || '', health_status: effectiveStatus(h, new Date(now).getTime(), asofMs), health_last_checked: h.lastChecked || '', licence, attribution: s.attribution });
   }

@@ -27,6 +27,7 @@ const regionName = here[0].regionName;
 const byCity = countsBy(regionCams, 'city'); // counted inside the region: one place name in two regions never merges
 const n = byCity[city];
 const roads = Object.entries(countsBy(here, 'road')).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+const onRoads = roads.length ? ` on ${roads.length} road${roads.length === 1 ? '' : 's'}` : ''; // no road field in the list: say nothing, never "0 roads"
 const noRoad = n - roads.reduce((s, r) => s + r[1], 0);
 const feeds = countsBy(here, 'feedType');
 const source = sourceOf(info.sourceId);
@@ -63,14 +64,14 @@ const guides = isCA
   ? [['how-caltrans-cameras-work', 'How Caltrans traffic cameras work'], ['how-to-read-last-checked-status', 'How to read "last checked" status'], ['camera-link-is-dead', 'What to do if a camera link is dead'], ['what-live-road-conditions-mean', 'What the live road conditions mean']]
   : [...(info.guide ? [[info.guide, `How ${regionName} (${info.agency}) traffic cameras work`]] : []), ['how-to-read-last-checked-status', 'How to read "last checked" status'], ['camera-link-is-dead', 'What to do if a camera link is dead']];
 ---
-<Base title={`${city} traffic cameras: ${n} official links | ${SITE_NAME}`} description={`${n} ${info.agency} traffic cameras near ${city}, ${regionName}, on ${roads.length} road${roads.length === 1 ? '' : 's'}${top ? `, mostly ${top}` : ''}. Official links, last updated ${regionDate}.`} route={cityRoute(region, city)} crumbs={[{ name: 'All cameras', route: '/cameras/' }, { name: country.countryName, route: countryRoute(country.countrySlug) }, { name: regionName, route: regionRoute(region) }, { name: city, route: cityRoute(region, city) }]} noindex={!isIndexable(n)}>
+<Base title={`${city} traffic cameras: ${n} official links | ${SITE_NAME}`} description={`${n} ${info.agency} traffic cameras near ${city}, ${regionName}${onRoads && `,${onRoads}`}${top ? `, mostly ${top}` : ''}. Official links, last updated ${regionDate}.`} route={cityRoute(region, city)} crumbs={[{ name: 'All cameras', route: '/cameras/' }, { name: country.countryName, route: countryRoute(country.countrySlug) }, { name: regionName, route: regionRoute(region) }, { name: city, route: cityRoute(region, city) }]} noindex={!isIndexable(n)}>
   <h1>{city} traffic cameras</h1>
   <p class="jump"><a href="#camera-list">Camera list</a>{live.length > 0 && <a href={`#b-${live[0].id}`}>Alerts</a>}</p>
   <div class="deck">
   <div class="side panel">
   <h2>Context</h2>
-  <dl class="tiles"><div><dt>Cameras</dt><dd>{n}</dd></div><div><dt>Roads</dt><dd>{roads.length}</dd></div>{hb && <><div><dt>Links answered</dt><dd>{hb.counts.reachable}</dd></div>{hb.counts.stale > 0 && <div><dt>Old picture</dt><dd>{hb.counts.stale}</dd></div>}<div><dt>Not working</dt><dd>{hb.counts.unavailable}</dd></div><div><dt>No result</dt><dd>{hb.counts.unknown}</dd></div><div><dt>Last check UTC</dt><dd>{hb.asof.slice(5, 16).replace('T', ' ')}</dd></div></>}</dl>
-  <p>{n} {info.agency} cameras are listed near {city} on {roads.length} road{roads.length === 1 ? '' : 's'}: {feeds.still || 0} still-image and {feeds.video || 0} video feeds. Each name below is a link to the official {info.agency} source, not a picture. Part of <a href={regionRoute(region)}>{regionName} traffic cameras</a>, {country.countryName}.</p>
+  <dl class="tiles"><div><dt>Cameras</dt><dd>{n}</dd></div>{roads.length > 0 && <div><dt>Roads</dt><dd>{roads.length}</dd></div>}{hb && <><div><dt>Links answered</dt><dd>{hb.counts.reachable}</dd></div>{hb.counts.stale > 0 && <div><dt>Old picture</dt><dd>{hb.counts.stale}</dd></div>}<div><dt>Not working</dt><dd>{hb.counts.unavailable}</dd></div><div><dt>No result</dt><dd>{hb.counts.unknown}</dd></div><div><dt>Last check UTC</dt><dd>{hb.asof.slice(5, 16).replace('T', ' ')}</dd></div></>}</dl>
+  <p>{n} {info.agency} cameras are listed near {city}{onRoads}: {feeds.still || 0} still-image and {feeds.video || 0} video feeds. Each name below is a link to the official {info.agency} source, not a picture. Part of <a href={regionRoute(region)}>{regionName} traffic cameras</a>, {country.countryName}.</p>
   <p class="notice">Do not use this page while driving.</p>
   </div>
   <Scope cams={here} place={city} />
@@ -110,7 +111,7 @@ const guides = isCA
   {ga.within > ga.exact && (
     <section data-block="greater-area" data-basis="registry" data-within={ga.within} data-source={source.name} data-asof={regionDate}>
       <h2>Greater {city}: {ga.within} cameras within {ga.km} km</h2>
-      <p>{ga.exact} are listed under {city} by name and the other {ga.within - ga.exact} are in {plural(ga.towns.length, 'nearby town')}{ga.noTown > 0 ? ` or have no named place (${ga.noTown})` : ''}. A camera is filed under the place its own record names, so cameras just outside {city} are not in its exact count. "Near {city}" means within {ga.km} km of the centre of the {ga.exact} {city} cameras, the average of their positions.</p>
+      <p>{ga.exact} are listed under {city} by name and {ga.within - ga.exact} more {ga.within - ga.exact === 1 ? 'is' : 'are'} close by: {[ga.towns.length > 0 && `${ga.within - ga.exact - ga.noTown} in ${plural(ga.towns.length, 'nearby town')}`, ga.noTown > 0 && `${ga.noTown} with no named place`].filter(Boolean).join(', ')}. A camera is filed under the place its own record names, so cameras just outside {city} are not in its exact count. "Near {city}" means within {ga.km} km of the centre of the {ga.exact} {city} cameras, the average of their positions.</p>
       {ga.towns.length > 0 && <ul class="cols">{ga.towns.map((t) => <li>{pageOf.has(t.town) ? <a href={cityRoute(region, t.town)}>{t.town}</a> : t.town}: {plural(t.n, 'camera')} ({t.roads.slice(0, 4).join(', ') || 'no road recorded'}).</li>)}</ul>}
       {unnamedShown.length > 0 && <><p>The {plural(ga.noTown, 'camera')} with no named place, nearest first:</p>
       <ul>{unnamedShown.map((x) => <li><a href={x.camera.officialUrl} rel="noopener" title={x.camera.name}>{cleanLabel(x.camera)}</a> <span class="meta">{[x.camera.road, x.camera.direction].filter(Boolean).join(', ')}; {x.km < 1 ? 'under 1' : Math.round(x.km)} km in a straight line from the centre.</span></li>)}</ul>

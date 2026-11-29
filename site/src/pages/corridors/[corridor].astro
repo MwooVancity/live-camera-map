@@ -49,7 +49,7 @@ const plural = (k, one, many) => `${k} ${k === 1 ? one : many}`;
 
   <section data-block="credit" data-basis="registry" data-source={sources.map((s) => s.name).join('; ')} data-asof={asof}>
     <h2>Source and credit</h2>
-    <ul>{sources.map((s) => <li>{s.name}: {plural(s.n, 'camera', 'cameras')}. {s.attribution}. Licence on record: {s.licence}.</li>)}</ul>
+    <ul>{sources.map((s) => <li>{s.name}: {plural(s.n, 'camera', 'cameras')}. {s.attribution.replace(/\.$/, '')}. Licence on record: {s.licence.replace(/\.$/, '')}.</li>)}</ul>
     <p class="meta">Registry date {asof}. This page lists links to the agency's own camera pages and says nothing about road conditions.</p>
   </section>
 

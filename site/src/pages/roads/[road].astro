@@ -134,7 +134,7 @@ import CameraListTools from '../../components/CameraListTools.astro';
     if (h1 && storageWorks()) {
       const url = location.pathname, label = (h1.textContent || '').trim();
       const b = document.createElement('button'); b.type = 'button';
-      const paint = () => { const on = isSaved(url); b.textContent = on ? 'Road saved' : 'Save this road'; b.setAttribute('aria-pressed', String(on)); };
+      const paint = () => { const on = isSaved(url, label); b.textContent = on ? 'Road saved' : 'Save this road'; b.setAttribute('aria-pressed', String(on)); };
       b.addEventListener('click', () => { toggleSaved({ url, label, place: 'Road page' }); paint(); });
       paint(); h1.after(b);
     }

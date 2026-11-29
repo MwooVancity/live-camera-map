@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { SITE_NAME } from '../../config.mjs';
 import { cameras, countsBy, registryDate, report, bcReport, loadedDistricts, failedDistricts } from '../../lib/data.mjs';
-import { GUIDES, curatedPlaces, curatedRoads, cityRoute } from '../../lib/pages.mjs';
+import { GUIDES, curatedPlaces, curatedRoads, roadCams, cityRoute } from '../../lib/pages.mjs';
 import { GUIDE_BODY } from '../../lib/guides.mjs';
 import { roadSlug } from '../../../../ops/importers/lib/registry.mjs';
 import { loadHealth, HEALTH_MAX_AGE_H } from '../../lib/health.mjs';
@@ -22,7 +22,7 @@ const sections = GUIDE_BODY[guide.slug]({ healthAsof: fresh ? hf.generatedAt : n
 const region = guide.region || 'california';
 const places = curatedPlaces(cameras).filter((p) => p.region === region).slice(0, 3);
 const roads = guide.region ? [] : curatedRoads(caCams).slice(0, 3);
-const byRoad = countsBy(caCams, 'road');
+const byRoad = countsBy(roadCams(cameras), 'road'); // the same count the road page shows
 const others = GUIDES.filter((g) => g.slug !== guide.slug);
 ---
 <Base title={`${guide.title} | ${SITE_NAME}`} description={sections[0].p[0].slice(0, 155)} route={`/guides/${guide.slug}/`} crumbs={[{ name: 'Guides', route: '/guides/' }, { name: guide.title, route: `/guides/${guide.slug}/` }]}>

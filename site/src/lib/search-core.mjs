@@ -26,6 +26,13 @@ export const roadNorm = (road) => roadKeys(normalize(road))[0] || normalize(road
 
 export const decode = (row, country) => ({ id: row[0], kind: row[1], name: row[2], norm: row[3], region: row[4], road: row[5], lat: row[6], lon: row[7], url: row[8], country: row[9] ?? country });
 
+// "los angeles, ca", "seattle washington", "london uk": the words after the place may name its region or country, in full or by these codes.
+const CODES = { ca: 'california', wa: 'washington', or: 'oregon', tx: 'texas', ga: 'georgia', ia: 'iowa', la: 'louisiana', md: 'maryland', de: 'delaware', mn: 'minnesota', bc: 'british columbia', qc: 'quebec', nsw: 'new south wales', uk: 'united kingdom', england: 'united kingdom', usa: 'united states', us: 'united states' };
+const HAN = /\p{Script=Han}/u; // written without spaces: a word may stand anywhere in the name
+const contexts = new Map();
+const contextOf = (region, country) => { const k = region + '|' + country; if (!contexts.has(k)) contexts.set(k, ' ' + normalize(region + ' ' + country)); return contexts.get(k); };
+const nameHas = (n, t) => (' ' + n).includes(' ' + t) || (HAN.test(t) && n.includes(t));
+
 // sets = [{ rows, country }]. Prefix and word-start matching only. Returns at most max decoded entries, never the same id twice.
 export function search(sets, query, max = MAX_RESULTS) {
   const q = normalize(query);
@@ -37,13 +44,14 @@ export function search(sets, query, max = MAX_RESULTS) {
     if (n === q || (isRoad && keys.includes(n))) tier = 0;
     else if (n.startsWith(q) && (!keys.length || isRoad || n[q.length] === ' ')) tier = 1; // prefix of the whole name (for a road query on a non-road row: only at a word end)
     else if (isRoad && keys.some((k) => n.startsWith(k))) tier = 2; // partial digits: 'interstate 4' -> I-405
-    else if (keys.length ? keys.some((k) => (' ' + n + ' ').includes(' ' + k + ' ')) : toks.every((t) => (' ' + n).includes(' ' + t))) tier = 3; // a road query matches the whole road designation as words ('i 80' never 'i 805'); any other query: every typed word starts some word of the name
+    else if (keys.length ? keys.some((k) => (' ' + n + ' ').includes(' ' + k + ' ')) : toks.every((t) => nameHas(n, t))) tier = 3; // a road query matches the whole road designation as words ('i 80' never 'i 805'); any other query: every typed word starts some word of the name
+    else if (!keys.length && toks.length > 1 && nameHas(n, toks[0]) && toks.every((t) => nameHas(n, t) || contextOf(r[4], r[9] ?? country).includes(' ' + (CODES[t] || t)))) tier = 4; // first word in the name, the rest in the name, region or country
     else continue;
     if (seen.has(r[0])) continue;
     seen.add(r[0]);
     hits.push({ tier, rank: KIND_RANK[r[1]] ?? 9, r, country });
   }
-  hits.sort((a, b) => (a.tier ? 1 : 0) - (b.tier ? 1 : 0) || a.rank - b.rank || a.tier - b.tier || a.r[3].length - b.r[3].length || (a.r[2] < b.r[2] ? -1 : a.r[2] > b.r[2] ? 1 : 0) || (a.r[0] < b.r[0] ? -1 : 1));
+  hits.sort((a, b) => (a.tier === 4 ? 2 : a.tier ? 1 : 0) - (b.tier === 4 ? 2 : b.tier ? 1 : 0) || a.rank - b.rank || a.tier - b.tier || a.r[3].length - b.r[3].length || (a.r[2] < b.r[2] ? -1 : a.r[2] > b.r[2] ? 1 : 0) || (a.r[0] < b.r[0] ? -1 : 1));
   return hits.slice(0, max).map((h) => decode(h.r, h.country));
 }
 
@@ -72,7 +80,9 @@ export function createLoader(fetchFn, base = '/search/') {
     // ponytail: a query the place index cannot answer reads every camera-name shard once (about 0.9 MB gzip); a name-word index if that grows
     if (!res.length) need = manifest.shards.filter((s) => !shards.has(skey(s)));
     if (!need.length) return res;
-    await Promise.all(need.map(shard));
+    // A tab left open across a deploy asks for files the new build replaced: keep what was found and read the manifest again next time.
+    const failed = (await Promise.allSettled(need.map(shard))).find((x) => x.status === 'rejected');
+    if (failed) { started = null; if (!res.length) throw failed.reason; }
     res = search(sets(), q);
     return res;
   };

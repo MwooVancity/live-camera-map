@@ -35,6 +35,7 @@ jobs:
           done
           docker logs gev 2>&1 | tail -15
       - name: Scenario A probe (proxy container, public visitor)
+        shell: bash # with pipefail, so tee cannot hide a failed probe
         run: node tests/security/probe.mjs http://127.0.0.1:8080 map.example.test scenarioA | tee scenarioA.txt
       # Scenario B: GEV port published on the host (a host-side proxy or tunnel would connect like this).
       - name: Scenario B probe (host-published port, gateway-trusted?)

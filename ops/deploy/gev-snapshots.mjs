@@ -51,7 +51,7 @@ export function problemWith({ status, body, headers = {} }, text = false) {
   if (!body) return 'empty';
   if (Buffer.byteLength(body) > MAX_FILE_BYTES) return 'too large for the host';
   if (Buffer.isBuffer(body)) return '';
-  if (text) return '';
+  if (text) return /^\s*</.test(body) ? 'a web page, not data' : '';
   let j; try { j = JSON.parse(body); } catch { return 'not JSON'; }
   if (j.stale === true || j.unavailable === true || j.error) return 'stale, unavailable or an error';
   return '';

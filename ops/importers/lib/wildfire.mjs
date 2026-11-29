@@ -55,12 +55,14 @@ export function parseFeature(f, drop = {}) {
     acres: fin(p.attr_IncidentSize), percentContained: pc !== null && pc >= 0 && pc <= 100 ? pc : null,
     discoveryDate: iso(p.attr_FireDiscoveryDateTime), updatedAt: iso(p.poly_DateCurrent),
     lat: r4((Math.min(...lats) + Math.max(...lats)) / 2), lon: r4((Math.min(...lons) + Math.max(...lons)) / 2), // middle of the bounding box
-    ring: sampleRing(pts),
+    ring: sampleRing(pts), ...(f.geometry.type === 'Polygon' || f.geometry.coordinates.length === 1 ? { onePiece: true } : {}),
   };
 }
 
 // Nearest ring point of an incident to a point, km (null when the incident has no ring).
-export const edgeKm = (inc, lat, lon) => (Array.isArray(inc.ring) && inc.ring.length ? Math.min(...inc.ring.map(([a, b]) => distKm(lat, lon, a, b))) : null);
+// Inside a one-piece fire = 0 km (a fire of several pieces has its points mixed, so inside cannot be told).
+const inside = (r, lat, lon) => r.reduce((on, [a, b], i) => { const [c, d] = r[(i + r.length - 1) % r.length]; return (b > lon) !== (d > lon) && lat < ((c - a) * (lon - b)) / (d - b) + a ? !on : on; }, false);
+export const edgeKm = (inc, lat, lon) => (Array.isArray(inc.ring) && inc.ring.length ? inc.onePiece && inside(inc.ring, lat, lon) ? 0 : Math.min(...inc.ring.map(([a, b]) => distKm(lat, lon, a, b))) : null);
 
 // Incidents whose nearest ring point is within km of ANY of the points ([{lat, lon}]), nearest first. km on each = that distance.
 export function wildfiresNear(items, points, km = NEAR_FIRE_KM) {

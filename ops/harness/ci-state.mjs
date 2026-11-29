@@ -6,8 +6,8 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const CACHE = resolve(dirname(fileURLToPath(import.meta.url)), '../logs/ci-state.json');
-// The last 25 commits, not only the newest: a deploy takes an hour and main moves on meanwhile.
-const QUERY = 'query={repository(owner:"MwooVancity",name:"live-camera-map"){ref(qualifiedName:"refs/heads/main"){target{... on Commit{history(first:25){nodes{checkSuites(last:20){nodes{createdAt status workflowRun{workflow{name}} checkRuns(last:6){nodes{name conclusion startedAt completedAt}}}}}}}}}}}';
+// The last 10 commits, 100 suites each: a deploy takes an hour while main moves on, and about 88 scheduled suites a day pile up on the newest commit.
+const QUERY = 'query={repository(owner:"MwooVancity",name:"live-camera-map"){ref(qualifiedName:"refs/heads/main"){target{... on Commit{history(first:10){nodes{checkSuites(last:100){nodes{createdAt status workflowRun{workflow{name}} checkRuns(last:6){nodes{name conclusion startedAt completedAt}}}}}}}}}}}';
 
 const MINUTE = 60000;
 const ranFor = (c) => Date.parse(c.completedAt) - Date.parse(c.startedAt);

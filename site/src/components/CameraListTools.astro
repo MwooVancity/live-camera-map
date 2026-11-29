@@ -17,6 +17,7 @@ const { n, roads = [], hb, dirs = [] } = Astro.props;
 )}
 
 <script>
+  import { normalize } from '../lib/search-core.mjs';
   import { isSaved, toggleSaved, storageWorks } from '../scripts/saved';
   // Save buttons: only when this browser lets us keep a list.
   if (storageWorks()) {
@@ -24,7 +25,7 @@ const { n, roads = [], hb, dirs = [] } = Astro.props;
     for (const li of document.querySelectorAll<HTMLElement>('[data-camera-list] > li')) {
       const a = li.querySelector('a'); if (!a) continue;
       const b = document.createElement('button'); b.type = 'button';
-      const paint = () => { const on = isSaved(a.href); b.textContent = on ? 'Saved' : 'Save'; b.setAttribute('aria-pressed', String(on)); };
+      const paint = () => { const on = isSaved(a.href, a.textContent || ''); b.textContent = on ? 'Saved' : 'Save'; b.setAttribute('aria-pressed', String(on)); };
       b.addEventListener('click', () => { toggleSaved({ url: a.href, label: a.textContent || '', place }); paint(); });
       paint(); li.append(' ', b);
     }
@@ -46,8 +47,8 @@ const { n, roads = [], hb, dirs = [] } = Astro.props;
         const meta = (li.querySelector('.meta')?.textContent || '').trim();
         const feed = /(^| )video\.?$/.test(meta) ? 'video' : 'still';
         const status = li.querySelector('[data-status]')?.getAttribute('data-status') || '';
-        const name = (li.querySelector('a')?.getAttribute('title') || '').toLowerCase();
-        const ok = (!want.text || name.includes(want.text.trim().toLowerCase())) && (!want.road || meta.startsWith(want.road + ',') || meta.startsWith(want.road + '.')) && (!want.feed || feed === want.feed) && (!want.status || status === want.status) && (!want.dir || li.closest('[data-road-list]')?.getAttribute('data-dir') === want.dir);
+        const link = li.querySelector('a'), name = normalize(`${link?.textContent || ''} ${link?.getAttribute('title') || ''}`); // the name on screen and the agency's own
+        const ok = (!want.text || name.includes(normalize(want.text))) && (!want.road || meta.startsWith(want.road + ',') || meta.startsWith(want.road + '.')) && (!want.feed || feed === want.feed) && (!want.status || status === want.status) && (!want.dir || li.closest('[data-road-list]')?.getAttribute('data-dir') === want.dir);
         li.hidden = !ok; if (ok) shown++;
       }
       for (const g of groups) { const none = [...g.children].every((x) => (x as HTMLElement).hidden); g.hidden = none; const h = g.previousElementSibling as HTMLElement | null; if (h?.tagName === 'H3') h.hidden = none; }

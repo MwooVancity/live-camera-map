@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { SITE_NAME } from '../../config.mjs';
-import { cameras, countsBy, splitCount, riverTail } from '../../lib/data.mjs';
+import { cameras, countsBy, splitCount, riverTail, camWord } from '../../lib/data.mjs';
 const { traffic } = splitCount(cameras);
 const rivers = riverTail(cameras);
 import { countryOf } from '../../../../ops/importers/lib/registry.mjs';
@@ -10,6 +10,8 @@ import { buildEntries } from '../../lib/search-index.mjs';
 import { curatedPlaces, regionsWithPages, countriesWithPages, countryName, countryRoute, regionRoute, cityRoute, GUIDES } from '../../lib/pages.mjs';
 
 // Iframe src always ends in ?embed=1; empty env means the engine is not deployed yet.
+const wordOf = (slug) => camWord(cameras.filter((c) => countryOf(c.regionSlug)?.countrySlug === slug));
+const regionWord = (slug) => camWord(cameras.filter((c) => c.regionSlug === slug));
 const raw = (import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim();
 const embed = raw ? raw.split(/[?#]/)[0] + '?embed=1' : '';
 const places = curatedPlaces(cameras);
@@ -36,9 +38,9 @@ const near = buildEntries(cameras).filter((e) => e.kind === 'city' || e.kind ===
   </section>
   <script type="application/json" id="map-near" set:html={JSON.stringify(near).replace(/</g, '\\u003c')}></script>
   <h2>Countries</h2>
-  <ul>{countriesWithPages(cameras).map((c) => <li><a href={countryRoute(c)}>{countryName(c)} traffic cameras</a> ({countsBy(cameras, 'country')[c]})</li>)}</ul>
+  <ul>{countriesWithPages(cameras).map((c) => <li><a href={countryRoute(c)}>{countryName(c)} {wordOf(c)}</a> ({countsBy(cameras, 'country')[c]})</li>)}</ul>
   <h2>Regions</h2>
-  <ul>{regionsWithPages(cameras).map((r) => <li><a href={regionRoute(r)}>{regionName(r)} traffic cameras</a> ({byRegion[r]})</li>)}</ul>
+  <ul>{regionsWithPages(cameras).map((r) => <li><a href={regionRoute(r)}>{regionName(r).replace(/ rivers$/, '')} {regionWord(r)}</a> ({byRegion[r]})</li>)}</ul>
   <h2>Cities</h2>
   <ul class="cols">{places.map((p) => <li><a href={cityRoute(p.region, p.city)}>{p.city} traffic cameras</a> ({p.n})</li>)}</ul>
   <h2>Roads</h2>

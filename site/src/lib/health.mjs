@@ -26,11 +26,12 @@ export const statusWords = () => `${STATUSES.map((s) => `${s[0].toUpperCase()}${
 // Up to n nearest cameras that our check found reachable, on the same road and, when this camera records a direction,
 // the same direction: [{ camera, km }], nearest first. No road recorded = none (we cannot say it is the same road).
 // ponytail: linear scan per down camera; fine while only unavailable cameras ask.
+export const ALT_KM = 25; // "nearby": a long road has cameras hundreds of km apart
 export function alternatives(c, pool, statusOf, n = 3) {
   if (!c.road) return [];
   return pool.filter((o) => o.id !== c.id && o.road === c.road && (!c.direction || o.direction === c.direction) && statusOf(o.id) === 'reachable')
     .map((camera) => ({ camera, km: distKm(c.lat, c.lon, camera.lat, camera.lon) }))
-    .sort((a, b) => a.km - b.km || a.camera.id.localeCompare(b.camera.id)).slice(0, n);
+    .filter((x) => x.km <= ALT_KM).sort((a, b) => a.km - b.km || a.camera.id.localeCompare(b.camera.id)).slice(0, n);
 }
 // The one sentence about our link check, derived from cityHealth's result so it can never say "never run" beside real markers.
 export const linkCheckText = ({ block, reason }) => (block ? `Link check by us: last run ${block.asof.slice(0, 16).replace('T', ' ')} UTC.`

@@ -121,9 +121,7 @@ test('circuit breaker: after 25 transport failures the rest of the source is unk
   const cams = Array.from({ length: 40 }, (_, i) => cam(i));
   const r = await go(cams, { config: { concurrency: 1, retries: 0 } });
   const st = cams.map((c, i) => r.rec(i).status);
-  assert.equal(st.filter((s) => s === 'unavailable').length, 25);
-  assert.equal(st.filter((s) => s === 'unknown').length, 15);
-  assert.ok(!st.slice(25).includes('unavailable'));
+  assert.equal(st.filter((s) => s === 'unknown').length, 40, 'a dead host says nothing about its cameras, the first 25 included');
   assert.equal(r.doc.perSource.t.circuitOpen, true);
   assert.equal(seen.length, 25, 'no request after the breaker opened');
   assert.equal(r.partial, true);
@@ -567,4 +565,16 @@ test('known unavailable signs are unavailable; a picture one byte outside the si
   const src = readFileSync(new URL('../../ops/health/check.mjs', import.meta.url), 'utf8');
   const keys = [...src.slice(src.indexOf('perSource: {'), src.indexOf('} };', src.indexOf('perSource: {'))).matchAll(/^    '?([a-z0-9-]+)'?: \{/gm)].map((m) => m[1]);
   assert.ok(keys.length > 10); assert.equal(new Set(keys).size, keys.length, 'a source listed twice loses its first row');
+});
+
+test('one blocked source (over 20% of the run) keeps its previous records and does not hold back the others', async () => {
+  handler = (req, res) => (req.url.startsWith('/blk') ? (res.writeHead(403), res.end()) : sendJpeg(res));
+  const blk = Array.from({ length: 10 }, (_, i) => cam(i, `/blk${i}.jpg`, 'blk')), ok = Array.from({ length: 10 }, (_, i) => cam(i, `/ok${i}.jpg`, 'ok'));
+  const at = new Date(Date.now() - 3600000).toISOString(), was = { status: 'reachable', lastChecked: at };
+  const r = await go([...blk, ...ok], { previous: { cameras: { [blk[0].id]: was } } });
+  assert.equal(r.name, 'health.json');
+  assert.deepEqual(r.doc.cameras[blk[0].id], was);
+  assert.equal(r.doc.cameras[blk[1].id].status, 'unknown', 'no previous record: unknown, never invented');
+  assert.equal(r.doc.perSource.ok.reachable, 10);
+  assert.equal(r.doc.perSource.blk.history.length, 0, 'carried records add no point to the measured rate');
 });

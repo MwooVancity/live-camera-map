@@ -177,7 +177,7 @@ export async function run(opts) {
     try { new URL(c.officialUrl); } catch { return { ...unknownRec(c, 'bad-url'), status: 'unavailable', reason: 'bad-url', unknownReason: undefined, lastChecked: stamp }; }
     try { o = await observe(c.officialUrl, ctx); } catch (e) { if (e instanceof Limit) { if (e.reason === 'cap') state.hit = state.hit || 'cap'; else src.timedOut = true; src.skipped++; return unknownRec(c, e.reason === 'cap' ? 'request-cap' : 'time-budget'); } throw e; }
     const k = classify(c.officialUrl, o, { staleHours: src.staleHours, minBytes: cfg.minBytes, needValidators: src.needValidators, zeroLengthHead: ps(src.id).zeroLengthHead, placeholders: ps(src.id).placeholders }, now());
-    if (k.transient) { if (++src.consec >= cfg.breakerAt) src.open = true; } else src.consec = 0;
+    if (k.transient) { src.run.push(c); if (++src.consec >= cfg.breakerAt) src.open = true; } else { src.consec = 0; src.run = []; }
     const p = prev[c.id] || {}, ok = k.status === 'reachable' || k.status === 'stale';
     const changed = ok && k.fingerprint && k.fingerprint !== p.fingerprint;
     const lm = Date.parse(o.lastModified || '');
@@ -193,7 +193,7 @@ export async function run(opts) {
   }
 
   await Promise.all([...bySource].map(async ([id, list]) => {
-    const src = perSource[id] = { id, total: list.length, requests: 0, skipped: 0, consec: 0, open: false, staleHours: (cfg.perSource && cfg.perSource[id] && cfg.perSource[id].staleHours) || cfg.staleHours, skip: (cfg.perSource && cfg.perSource[id] && cfg.perSource[id].skip) || null, needValidators: Boolean(cfg.perSource && cfg.perSource[id] && cfg.perSource[id].needValidators) };
+    const src = perSource[id] = { id, total: list.length, requests: 0, skipped: 0, consec: 0, run: [], open: false, staleHours: (cfg.perSource && cfg.perSource[id] && cfg.perSource[id].staleHours) || cfg.staleHours, skip: (cfg.perSource && cfg.perSource[id] && cfg.perSource[id].skip) || null, needValidators: Boolean(cfg.perSource && cfg.perSource[id] && cfg.perSource[id].needValidators) };
     // Skipped sources send nothing (every camera unknown by design). Others: the oldest-checked quota first, the rest carried forward.
     const ordered = src.skip ? list : oldestFirst(list, prev), n = src.skip ? list.length : Math.min(ordered.length, plan[id].quota);
     const ctx = ctxFor(src), queue = ordered.slice(0, n);
@@ -203,7 +203,13 @@ export async function run(opts) {
     const conc = (cfg.perSource && cfg.perSource[id] && cfg.perSource[id].concurrency) || cfg.concurrency;
     await Promise.all(Array.from({ length: conc }, async () => { for (let c; (c = queue.shift());) rec[c.id] = await checkOne(c, src, ctx); }));
     src.ms = Date.now() - t0;
+    // The failures that opened the breaker say the host is down, not that these cameras are: unknown like the rest of the source.
+    if (src.open) for (const c of src.run) if (rec[c.id].status === 'unavailable') rec[c.id] = unknownRec(c, 'circuit-breaker');
   }));
+
+  // One large source failing must not hold back every other source: its cameras keep their previous record (age limit in carry), the rest is published.
+  const live = [...bySource].filter(([id]) => !perSource[id].skip).map(([id, l]) => { const tried = l.filter((c) => !deferredIds.has(c.id)), lost = tried.filter((c) => rec[c.id].status === 'unknown'); return { id, tried: tried.length, lost, failed: lost.length > cfg.maxUnknownShare * tried.length }; }).filter((x) => x.tried);
+  if (live.some((x) => !x.failed) && !state.hit && live.reduce((n, x) => n + x.lost.length, 0) > cfg.maxUnknownShare * live.reduce((n, x) => n + x.tried, 0)) for (const x of live.filter((y) => y.failed)) { perSource[x.id].keptPrevious = x.lost.length; for (const c of x.lost) rec[c.id] = carry(c); }
 
   const total = cams.length, cameras = {};
   for (const c of cams) cameras[c.id] = rec[c.id];
@@ -212,7 +218,7 @@ export async function run(opts) {
     const n = Object.fromEntries(STATUSES.map((x) => [x, 0]));
     for (const c of bySource.get(id)) n[cameras[c.id].status]++;
     const dn = bySource.get(id).filter((c) => deferredIds.has(c.id)).length;
-    summary[id] = { total: s.total, ...n, requests: s.requests, ms: s.ms ?? 0, circuitOpen: s.open, ...(s.timedOut ? { timedOut: true } : {}), staleHours: s.staleHours, scheduled: s.skip ? 0 : s.scheduled, carriedForward: dn, cycleRuns: plan[id].runs, cycleHours: plan[id].hours, cycle: cycleText(id, s.skip ? null : plan[id], cfg.maxCheckAgeH), ...(s.skip ? { skipped: s.skip } : {}) };
+    summary[id] = { total: s.total, ...n, requests: s.requests, ms: s.ms ?? 0, circuitOpen: s.open, ...(s.timedOut ? { timedOut: true } : {}), staleHours: s.staleHours, scheduled: s.skip ? 0 : s.scheduled, carriedForward: dn, ...(s.keptPrevious ? { keptPrevious: s.keptPrevious } : {}), cycleRuns: plan[id].runs, cycleHours: plan[id].hours, cycle: cycleText(id, s.skip ? null : plan[id], cfg.maxCheckAgeH), ...(s.skip ? { skipped: s.skip } : {}) };
   }
   const skippedIds = new Set(cams.filter((c) => perSource[c.sourceId].skip).map((c) => c.id)); // never probed on purpose: not a failure of this run
   // Failures only: breaker, budget, cap and survived-429. A camera this run never scheduled (carried forward, or never checked yet) is not a failure;
@@ -231,9 +237,11 @@ export async function run(opts) {
   // show a measured answer rate. Only a run that is ok adds a point; a source with nothing checked adds none (no invented 100 percent).
   for (const [id, s] of Object.entries(summary)) {
     const old = Array.isArray(opts.previous?.perSource?.[id]?.history) ? opts.previous.perSource[id].history : [];
-    const checked = (s.reachable || 0) + (s.stale || 0) + (s.unavailable || 0);
+    const n = Object.fromEntries(STATUSES.map((x) => [x, 0]));
+    for (const c of bySource.get(id)) if (!deferredIds.has(c.id)) n[cameras[c.id].status]++; // only cameras asked in THIS run
+    const checked = n.reachable + n.stale + n.unavailable;
     const h = old.slice(-(HISTORY - 1));
-    if (runOk && checked > 0) h.push({ t: stamp, ok: (s.reachable || 0) + (s.stale || 0), n: checked });
+    if (runOk && checked > 0) h.push({ t: stamp, ok: n.reachable + n.stale, n: checked });
     s.history = runOk && checked > 0 ? h : old.slice(-HISTORY);
   }
   const doc = { generatedAt: stamp, runOk, requests: state.requests, elapsedMs: Date.now() - t0, staleHours: cfg.staleHours, maxCheckAgeHours: cfg.maxCheckAgeH, perSource: summary, cameras };

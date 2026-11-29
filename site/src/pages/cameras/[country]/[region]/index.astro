@@ -4,7 +4,7 @@ import CameraListTools from '../../../../components/CameraListTools.astro';
 import Base from '../../../../layouts/Base.astro';
 import { SITE_NAME } from '../../../../config.mjs';
 import { countryOf } from '../../../../../../ops/importers/lib/registry.mjs';
-import { cameras, countsBy, registryDateOf, sourceOf, loadedDistricts, failedDistricts, bcReport } from '../../../../lib/data.mjs';
+import { cameras, countsBy, registryDateOf, sourceOf, loadedDistricts, failedDistricts, bcReport, camWord } from '../../../../lib/data.mjs';
 import Scope from '../../../../components/Scope.astro';
 import LiveBlock from '../../../../components/LiveBlock.astro';
 import { feedStatus, FEEDS_BY_REGION, fiRoads, tflRoads } from '../../../../lib/live.mjs';
@@ -35,6 +35,7 @@ const unnamed = total - named;
 const sorted = [...regionCams].sort((a, b) => a.road.localeCompare(b.road) || a.direction.localeCompare(b.direction) || a.name.localeCompare(b.name));
 const hres = cityHealth(regionCams, loadHealth());
 const hb = hres.block;
+const word = camWord(regionCams), shown = regionName.replace(/ rivers$/, ''); // a river region is never called traffic
 const when = (iso) => iso.slice(0, 16).replace('T', ' ') + ' UTC';
 const roadCounts = Object.entries(countsBy(regionCams, 'road')).filter(([r]) => r).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 const FIRST = 8;
@@ -42,17 +43,17 @@ const fi = region === 'finland' ? fiRoads(regionCams, { onlyBad: true, title: 'I
 const london = info.sourceId === 'tfl-jamcams' ? tflRoads(regionCams) : [];
 const guides = isCA ? GUIDES.slice(0, 3) : [GUIDES.find((g) => g.slug === info.guide), ...GUIDES.filter((g) => ['how-to-read-last-checked-status', 'camera-link-is-dead'].includes(g.slug))].filter(Boolean);
 ---
-<Base title={`${regionName} traffic cameras: ${total} official links | ${SITE_NAME}`} description={`${total} ${regionName} traffic cameras linked to the official source${cities.length ? ', by city' : ''}, with coverage and last update date.`} route={regionRoute(region)} crumbs={[{ name: 'All cameras', route: '/cameras/' }, { name: country.countryName, route: countryRoute(country.countrySlug) }, { name: regionName, route: regionRoute(region) }]} noindex={!regionIsIndexable(cameras, region)}>
-  <h1>{regionName} traffic cameras</h1>
+<Base title={`${shown} ${word}: ${total} official links | ${SITE_NAME}`} description={`${total} ${shown} ${word} linked to the official source${cities.length ? ', by city' : ''}, with coverage and last update date.`} route={regionRoute(region)} crumbs={[{ name: 'All cameras', route: '/cameras/' }, { name: country.countryName, route: countryRoute(country.countrySlug) }, { name: regionName, route: regionRoute(region) }]} noindex={!regionIsIndexable(cameras, region)}>
+  <h1>{shown} {word}</h1>
   {(info.listAll || fi.length > 0 || london.length > 0) && <p class="jump">{info.listAll && <a href="#camera-list">Camera list</a>}{(fi.length > 0 || london.length > 0) && <a href="#alerts">Road alerts</a>}</p>}
   <div class="deck">
   <div class="side panel">
   <h2>Context</h2>
-  <dl class="tiles"><div><dt>Cameras</dt><dd>{total}</dd></div><div><dt>Roads</dt><dd>{roadCounts.length}</dd></div>{hb && <><div><dt>Links answered</dt><dd>{hb.counts.reachable}</dd></div>{hb.counts.stale > 0 && <div><dt>Old picture</dt><dd>{hb.counts.stale}</dd></div>}<div><dt>Not working</dt><dd>{hb.counts.unavailable}</dd></div><div><dt>No result</dt><dd>{hb.counts.unknown}</dd></div><div><dt>Last check UTC</dt><dd>{hb.asof.slice(5, 16).replace('T', ' ')}</dd></div></>}</dl>
+  <dl class="tiles"><div><dt>Cameras</dt><dd>{total}</dd></div>{roadCounts.length > 0 && <div><dt>Roads</dt><dd>{roadCounts.length}</dd></div>}{hb && <><div><dt>Links answered</dt><dd>{hb.counts.reachable}</dd></div>{hb.counts.stale > 0 && <div><dt>Old picture</dt><dd>{hb.counts.stale}</dd></div>}<div><dt>Not working</dt><dd>{hb.counts.unavailable}</dd></div><div><dt>No result</dt><dd>{hb.counts.unknown}</dd></div><div><dt>Last check UTC</dt><dd>{hb.asof.slice(5, 16).replace('T', ' ')}</dd></div></>}</dl>
   <p class="meta">Part of <a href={countryRoute(country.countrySlug)}>{country.countryName} traffic cameras</a>.</p>
   {isCA
     ? <p>{total} cameras in {allCities} named places, from Caltrans districts {loadedDistricts.join(', ')}. {failedDistricts.length > 0 ? `Districts ${failedDistricts.join(', ')} did not load in the last import, so this list is partial.` : 'All districts loaded in the last import.'}</p>
-    : <p>{total} cameras on {roadCounts.length} roads. Each name is a link to the official {info.agency} source, not a picture. List imported {regionDate}.{info.short ? ` ${info.short}` : ''}</p>}
+    : <p>{total} cameras{roadCounts.length === 0 ? '; their list names no road' : ` on ${roadCounts.length} road${roadCounts.length === 1 ? '' : 's'}`}. Each name is a link to the official {info.agency} source, not a picture. List imported {regionDate}.{info.short ? ` ${info.short}` : ''}</p>}
   <details data-about-list><summary>About this list: source, licence and limits</summary>
   {!isCA && <p>From the {info.agency} {info.list} ({source.license}), imported {regionDate}. {info.placeText({ named, places: allCities, unnamed, total })}{bcReport && region === 'british-columbia' && bcReport.dropped ? ` We left out ${bcReport.dropped.dupLocation || 0} entries that repeated another camera's position, road and direction.` : ''}</p>}
   {(info.caveats || []).map((c) => <p class="meta">{c}</p>)}

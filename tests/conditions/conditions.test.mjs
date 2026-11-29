@@ -227,3 +227,44 @@ test('the User-Agent is the generic string only', () => {
   assert.match(src, /UA = 'NearbyCams-build'/);
   assert.doesNotMatch(src, /@[a-z0-9-]+\.[a-z]{2,}/i); // no email anywhere in the importer code
 });
+
+// ---- whole-project bug hunt 2026-11-29: each fails on the code before the fix
+import { parseOpen511 } from '../../ops/importers/lib/drivebc.mjs';
+import { parseFeature, edgeKm } from '../../ops/importers/lib/wildfire.mjs';
+import { normalizeCaltrans } from '../../ops/importers/lib/registry.mjs';
+test('hunt: a cancelled or finished Caltrans closure is not active', () => {
+  const at = (codes) => parseLcs({ lcs: { index: 'X', location: { begin: { beginLongitude: '-118.39', beginLatitude: '33.94', beginRoute: 'SR-1' } }, closure: { closureTimestamp: { closureStartEpoch: '1795377600', closureEndEpoch: '1795406400', isClosureEndIndefinite: 'false' }, ...codes } } }, '07', new Date(1795387082000), {}).active;
+  assert.equal(at({ code1098: { isCode1098: 'false' } }), true);
+  assert.equal(at({ code1098: { isCode1098: 'true' } }), false);
+  assert.equal(at({ code1022: { isCode1022: 'true' } }), false);
+});
+test('hunt: test alerts and alerts past their end are not shown', () => {
+  const f = (o) => usableNws({ alerts: { fetchedAt: NOW.toISOString(), items: [{ event: 'x', ...o }] } }, NOW).alerts.length;
+  assert.equal(f({ status: 'Actual', expires: '2026-11-23T00:00:00Z' }), 1);
+  assert.equal(f({ status: 'Test', expires: '2026-11-23T00:00:00Z' }), 0);
+  assert.equal(f({ status: 'Actual', expires: '2026-11-22T22:00:00Z', ends: null }), 0);
+  assert.equal(f({ status: 'Actual', expires: '2026-11-22T22:00:00Z', ends: '2026-11-23T00:00:00Z' }), 1, 'the event goes on after the message expires');
+});
+test('hunt: a BC event shows the interval that is live, not the first one', () => {
+  const e = parseOpen511({ id: 'a/DBC-1', status: 'ACTIVE', geography: { type: 'Point', coordinates: [-123, 50] }, description: 'x', schedule: { intervals: ['2026-11-01T10:00/2026-11-01T20:00', '2026-11-22T10:00/2026-11-22T23:00'] } }, NOW, {});
+  assert.equal(e.active, true); assert.equal(e.end, '2026-11-22T23:00:00.000Z');
+});
+test('hunt: a camera inside a fire is 0 km from it; a fire of several pieces still gives an edge distance', () => {
+  const ring = Array.from({ length: 400 }, (_, i) => [-120 + Math.cos((i / 400) * 2 * Math.PI) * 0.6, 38 + Math.sin((i / 400) * 2 * Math.PI) * 0.5]);
+  const p = { properties: { poly_IncidentName: 'Big' } };
+  assert.equal(edgeKm(parseFeature({ ...p, geometry: { type: 'Polygon', coordinates: [ring] } }), 38, -120), 0);
+  assert.ok(edgeKm(parseFeature({ ...p, geometry: { type: 'Polygon', coordinates: [ring] } }), 39, -120) > 40);
+  assert.ok(edgeKm(parseFeature({ ...p, geometry: { type: 'MultiPolygon', coordinates: [[ring], [ring]] } }), 38, -120) > 40);
+});
+test('hunt: "Not Reported" is not a city; a district with no usable camera is a failed district', () => {
+  const c = normalizeCaltrans({ cctv: { index: '1', inService: 'true', location: { latitude: '33', longitude: '-118', route: 'I-5', nearbyPlace: 'Not Reported' }, imageData: { static: { currentImageURL: 'https://cwwp2.dot.ca.gov/a.jpg' } } } }, '07', NOW.toISOString(), {});
+  assert.equal(c.city, null);
+  assert.match(readFileSync(resolve(here, '../../ops/importers/caltrans.mjs'), 'utf8'), /ok: all\.length > n0/);
+});
+test('hunt: the 15-minute feeds are fetched again right before every deployed build', () => {
+  for (const [f, build] of [['production', 'npm run build -- --outDir dist-deploy'], ['staging', 'name: Build with the staging URL']]) {
+    const y = readFileSync(resolve(here, `../../.github/workflows/${f}.yml`), 'utf8'), b = y.indexOf(build), k = y.lastIndexOf('--only=caltrans-conditions,drivebc-events', b);
+    assert.ok(b > 0 && k > 0, f);
+    assert.ok(!/ops\/health\/check|npm test/.test(y.slice(k, b)), f + ': nothing slow between the refresh and the build');
+  }
+});

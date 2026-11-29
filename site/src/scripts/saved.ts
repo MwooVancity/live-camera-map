@@ -15,12 +15,13 @@ function write(list: Saved[]): boolean {
   try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, MAX))); return true; } catch { return false; }
 }
 export const storageWorks = (): boolean => { try { localStorage.setItem(KEY + '-t', '1'); localStorage.removeItem(KEY + '-t'); return true; } catch { return false; } };
-export const isSaved = (url: string) => readSaved().some((s) => s.url === url);
+// Some agencies give hundreds of cameras one shared link, so a saved camera is its link AND its name.
+export const isSaved = (url: string, label: string) => readSaved().some((s) => s.url === url && s.label === label);
 export function toggleSaved(item: Omit<Saved, 'savedAt'>): boolean {
   const list = readSaved();
-  const i = list.findIndex((s) => s.url === item.url);
+  const i = list.findIndex((s) => s.url === item.url && s.label === item.label);
   if (i >= 0) list.splice(i, 1); else if (OKURL.test(item.url)) list.unshift({ ...item, savedAt: new Date().toISOString() });
   write(list);
   return i < 0;
 }
-export const removeSaved = (url: string) => write(readSaved().filter((s) => s.url !== url));
+export const removeSaved = (url: string, label: string) => write(readSaved().filter((s) => s.url !== url || s.label !== label));

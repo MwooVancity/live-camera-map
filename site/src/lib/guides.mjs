@@ -189,7 +189,7 @@ export const GUIDE_BODY = {
   ],
   'how-to-read-a-road-page': () => [
     { h: 'What a road page is', p: [
-      'A road page lists every camera on one road, grouped by direction, then the lane closures, chain controls and message signs on that road, each with the cameras closest to it. Each camera name is a link to the official Caltrans source. We do not show the picture.',
+      'A road page lists every camera on one road, grouped by direction, then the lane closures, chain controls and message signs on that road, each with the cameras closest to it. Each camera name is a link to the official source (Caltrans, ODOT or WSDOT). We do not show the picture.',
     ] },
     { h: 'Why the order is by position, not by milepost', p: [
       'Cameras are listed in driving order: northbound and eastbound run from the start of the road, southbound and westbound run the other way. We work the order out from where each camera is. We draw the straight line of best fit through the cameras of the road and sort each direction by position along it.',

@@ -14,7 +14,7 @@ const more = (n) => (n > MAX_ROWS ? n - MAX_ROWS : 0);
 <section data-block={b.id} data-source={b.source} data-asof={b.asof} data-rows={total}>
   <h2>{b.title} ({total})</h2>
   {b.id === 'road-conditions' && (<>
-    {b.lcs.length > 0 && <><h3>Lane closures in effect now ({b.lcs.length})</h3>
+    {b.lcs.length > 0 && <><h3>Lane closures in effect or scheduled at {b.asof.slice(11, 16)} UTC ({b.lcs.length})</h3>
       <ul>{b.lcs.slice(0, MAX_ROWS).map((i) => <li>{where(i)}: {i.text}{i.estimatedDelay ? `, estimated delay ${i.estimatedDelay}` : ''}. <span class="meta">{km(i)}; ends {i.endIndefinite ? 'no set end' : (i.end || 'not stated').slice(0, 16).replace('T', ' ') + ' UTC'}.</span></li>)}</ul>
       {more(b.lcs.length) > 0 && <p class="meta">and {more(b.lcs.length)} more closures within {Math.round(Math.max(...b.lcs.map((i) => i.km)))} km.</p>}</>}
     {b.cc.length > 0 && <><h3>Chain controls in effect ({b.cc.length})</h3>
