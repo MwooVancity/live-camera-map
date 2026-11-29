@@ -204,3 +204,9 @@ test('a shared check time is printed once only when every row has the same one',
   assert.equal(sharedCheckText(['a', '']), '');
   assert.equal(sharedCheckText([]), '');
 });
+
+import { signText } from '../src/lib/health.mjs';
+test('only a matched sign gets the sign wording', () => {
+  assert.match(signText({ reason: 'placeholder-signature' }), /unavailable.*matched by size/);
+  for (const r of [{ reason: 'http-404' }, {}, null, undefined]) assert.equal(signText(r), '');
+});

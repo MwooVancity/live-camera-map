@@ -1,6 +1,6 @@
 ---
 import AltCams from '../../../../components/AltCams.astro';
-import { sharedCheckText } from '../../../../lib/health.mjs';
+import { sharedCheckText, signText } from '../../../../lib/health.mjs';
 import DotMap from '../../../../components/DotMap.astro';
 import CameraListTools from '../../../../components/CameraListTools.astro';
 import Base from '../../../../layouts/Base.astro';
@@ -81,7 +81,7 @@ const guides = isCA
     {sharedTime && <p class="meta" data-shared-time>Every link on this page: {sharedTime}.</p>}
     <ul data-camera-list style={`--n:${n}`}>
       {sorted.map((c) => (
-        <li><a href={c.officialUrl} rel="noopener" title={c.name}>{cleanLabel(c)}</a> <span class="meta">{[c.road, c.direction, c.feedType === 'still' ? 'still image' : 'video'].filter(Boolean).join(', ')}.</span>{c.locationText && <span class="meta"> {c.locationText}</span>}{c.sharedLink && <span class="meta" data-shared-link> Link {SHARED_LINK_NOTE}.</span>}{hb && <> <span class="meta" data-status={hb.statusOf(c.id)} title={`${MEANING[hb.statusOf(c.id)]}${hb.record(c.id)?.lastChecked ? '; last checked ' + when(hb.record(c.id).lastChecked) : ''}`}>Status: {hb.statusOf(c.id)}.</span>{!sharedTime && hb.checkedText(c.id) && <span class="meta"> {hb.checkedText(c.id)}.</span>}<AltCams c={c} pool={regionCams} hb={hb} /></>}</li>
+        <li><a href={c.officialUrl} rel="noopener" title={c.name}>{cleanLabel(c)}</a> <span class="meta">{[c.road, c.direction, c.feedType === 'still' ? 'still image' : 'video'].filter(Boolean).join(', ')}.</span>{c.locationText && <span class="meta"> {c.locationText}</span>}{c.sharedLink && <span class="meta" data-shared-link> Link {SHARED_LINK_NOTE}.</span>}{hb && <> <span class="meta" data-status={hb.statusOf(c.id)} title={`${MEANING[hb.statusOf(c.id)]}${hb.record(c.id)?.lastChecked ? '; last checked ' + when(hb.record(c.id).lastChecked) : ''}`}>Status: {hb.statusOf(c.id)}.{hb.statusOf(c.id) === 'unavailable' && signText(hb.record(c.id))}</span>{!sharedTime && hb.checkedText(c.id) && <span class="meta"> {hb.checkedText(c.id)}.</span>}<AltCams c={c} pool={regionCams} hb={hb} /></>}</li>
       ))}
     </ul>
   </section>

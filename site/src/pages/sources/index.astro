@@ -29,7 +29,7 @@ const isUrl = (u) => /^https?:\/\//.test(u || '');
         <dl>
           <dt>Cameras listed</dt><dd>{n}</dd>
           <dt>Official documentation</dt><dd>{isUrl(s.api?.docsUrl) ? <a href={s.api.docsUrl} rel="nofollow noopener">open the publisher page</a> : 'not recorded'}</dd>
-          <dt>Licence</dt><dd>{s.license && s.license !== 'unverified' ? s.license : 'unverified'}</dd>
+          <dt>Licence</dt><dd>{s.license && s.license !== 'unverified' ? s.license : row?.enabled ? 'no licence stated by the source; listed as links only, by the site owner\'s recorded decision' : 'unverified'}</dd>
           <dt>Licence sentence</dt>
           <dd>{!row ? 'licence evidence not recorded' : mp?.quote ? <>&ldquo;{noUrl(mp.quote)}&rdquo;{isUrl(mp.url) && <> (<a href={mp.url} rel="nofollow noopener">source</a>)</>}</> : 'no licence sentence recorded'}. Our record of it: {mp?.status ?? 'none'}{row ? `, terms read ${row.reviewedAt}` : ''}.</dd>
           <dt>Pictures</dt><dd>Not shown: link-out only. Picture permission on record: {row?.imagePermission?.status ?? 'not recorded'}.</dd>

@@ -8,7 +8,7 @@ import { curatedRoads, curatedCities, curatedPlaces, slugify, cityRoute as cityR
 import { roadSlug } from '../../../../ops/importers/lib/registry.mjs';
 import { orderAlongRoad, relatedRoads, nearestCities, roadCoverage } from '../../lib/roads.mjs';
 import { roadBlocks, loadLive, NEAR_KM } from '../../lib/live.mjs';
-import { loadHealth, cityHealth, linkCheckText, statusWords, MEANING } from '../../lib/health.mjs';
+import { loadHealth, cityHealth, linkCheckText, statusWords, MEANING, signText } from '../../lib/health.mjs';
 import { cleanLabel } from '../../lib/labels.mjs';
 
 export function getStaticPaths() {
@@ -75,7 +75,7 @@ import CameraListTools from '../../components/CameraListTools.astro';
     {ord.groups.map((g) => (<>
       <h3 id={dirId(g)}>{g.label} ({g.cams.length})</h3>
       <ol data-road-list data-dir={dirId(g)} style={`--n:${g.cams.length}`}>{g.cams.map(({ camera: c }) => (
-        <li data-camera={c.id}><a href={c.officialUrl} rel="noopener" title={c.name}>{cleanLabel(c)}</a> <span class="meta">{[c.feedType === 'still' ? 'still image' : 'video'].filter(Boolean).join(', ')}.</span>{hb && <> <span class="meta" data-status={hb.statusOf(c.id)} title={`${MEANING[hb.statusOf(c.id)]}${hb.record(c.id)?.lastChecked ? '; last checked ' + when(hb.record(c.id).lastChecked) : ''}`}>Status: {hb.statusOf(c.id)}.</span>{hb.checkedText(c.id) && <span class="meta"> {hb.checkedText(c.id)}.</span>}<AltCams c={c} pool={here} hb={hb} /></>}</li>
+        <li data-camera={c.id}><a href={c.officialUrl} rel="noopener" title={c.name}>{cleanLabel(c)}</a> <span class="meta">{[c.feedType === 'still' ? 'still image' : 'video'].filter(Boolean).join(', ')}.</span>{hb && <> <span class="meta" data-status={hb.statusOf(c.id)} title={`${MEANING[hb.statusOf(c.id)]}${hb.record(c.id)?.lastChecked ? '; last checked ' + when(hb.record(c.id).lastChecked) : ''}`}>Status: {hb.statusOf(c.id)}.{hb.statusOf(c.id) === 'unavailable' && signText(hb.record(c.id))}</span>{hb.checkedText(c.id) && <span class="meta"> {hb.checkedText(c.id)}.</span>}<AltCams c={c} pool={here} hb={hb} /></>}</li>
       ))}</ol>
     </>))}
   </section>

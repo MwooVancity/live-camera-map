@@ -40,7 +40,7 @@ test('C2: the home page does not say every camera is checked while some sources 
   assert.ok(n > 0, 'quebec, nsw, taiwan, a22, louisiana are skipped by the checker');
   const home = pages.get('/');
   assert.ok(!/each one checked by us/.test(home));
-  assert.ok(home.includes(`${n} cannot be checked`));
+  assert.ok(home.includes(`${n} have no check result`));
 });
 
 test('C7: a saved entry without savedAt or place does not blank the list', async () => {

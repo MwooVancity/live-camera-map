@@ -79,3 +79,6 @@ export const answered = (h) => { const a = Array.isArray(h) ? h.filter((x) => x 
 
 // One check time for a whole list, or '' when rows differ or any row has none.
 export const sharedCheckText = (texts) => (texts.length && texts[0] && texts.every((t) => t === texts[0]) ? texts[0] : '');
+
+// Why a link is unavailable when the server answered with a fixed "unavailable" picture.
+export const signText = (record) => (record?.reason === 'placeholder-signature' ? ' The link answers with the agency\'s "unavailable" sign (matched by size).' : '');

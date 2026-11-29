@@ -31,8 +31,9 @@ const agencies = regions.map((r) => regionInfo(r).agency).join(' and ');
 const byCountry = countsBy(cameras, 'country');
 const countryList = countriesWithPages(cameras).sort((a, b) => byCountry[b] - byCountry[a]); // most cameras first
 const nCountries = Object.keys(countsBy(cameras, 'country')).length;
-import { loadHealth, neverChecked } from '../lib/health.mjs';
-const unchecked = neverChecked(cameras);
+import { loadHealth, neverChecked, cityHealth } from '../lib/health.mjs';
+// same unknown count as /status/ (the two pages once said 19,008 and 19,006)
+const unchecked = cityHealth(cameras, loadHealth()).block?.counts.unknown ?? neverChecked(cameras);
 const healthOk = loadHealth() !== null;
 const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
 ---
@@ -48,7 +49,7 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
       </form>
       <noscript>Search needs JavaScript. <a href="/cameras/">Cameras by place</a> <a href="/roads/">Cameras by road</a></noscript>
     </div>
-    <p class="lead"><strong>{traffic}</strong> official traffic camera links{rivers} in <strong>{nCountries}</strong> countries{unchecked > 0 ? <>; our link check covers {total - unchecked} of them, and {unchecked} cannot be checked (<a href="/status/">see status</a>)</> : <>, each one checked by us</>}. No account, no pictures copied: every name goes to the official source.</p>
+    <p class="lead"><strong>{traffic}</strong> official traffic camera links{rivers} in <strong>{nCountries}</strong> countries{unchecked > 0 ? <>; our link check covers {total - unchecked} of them, and {unchecked} have no check result (<a href="/status/">see status</a>)</> : <>, each one checked by us</>}. No account, no pictures copied: every name goes to the official source.</p>
     <p class="stats"><span>List updated {registryDate}</span><span>{sourcesN} official sources</span>{healthOk && <span>Health checked every few hours</span>}</p>
     <p class="actions"><a class="cta" href="/map/">Open the map</a> <a class="cta2" href="/cameras/">Browse all cameras</a> <button type="button" id="near-btn" class="cta2" hidden>Cameras near me</button></p>
     <div id="near" aria-live="polite" hidden><p id="near-msg" class="meta"></p><ul id="near-list"></ul></div>
