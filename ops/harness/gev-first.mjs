@@ -1,6 +1,6 @@
 // GEV first (owner 2026-11-29: "Figure out thr proper harness so we always check gev").
 // 1) Before any edit of a page, layout, component, stylesheet or page script: in the last 2 hours of THIS session GEV's own interface code was read
-//    AND GEV was seen on screen (a screenshot taken on the running map). Scripts run from the shell are opened and checked too.
+//    OR GEV was seen on screen (a screenshot taken on the running map). Scripts run from the shell are opened and checked too.
 // 2) A commit that touches those files needs a line  GEV: <file under gev/> | <exact text in that file that is followed>
 // Used by hook-pretool.mjs (edits) and .githooks/commit-msg (commits). Cannot see: whether the result really looks like GEV; a person judges that.
 import { readFileSync, existsSync, openSync, readSync, closeSync, fstatSync } from 'node:fs';
@@ -18,7 +18,7 @@ const GEV_CODE = /gev[\\/]+(?:src[\\/]+(?:ui|styles|hud|layers|layerPanel)|docs[
 const GEV_LIVE = /worldtrafficcameras-map\.pages\.dev|(?:127\.0\.0\.1|localhost):5173|godseyeview\.ca\/map/i;
 const READERS = new Set(['Read', 'Grep', 'Bash', 'PowerShell']);
 
-// lines = transcript JSONL lines. Returns what is still missing: [] | ['code'] | ['screen'] | both.
+// lines = transcript JSONL lines. Returns [] when one look was made, else both words.
 export function missingLook(lines, now = Date.now()) {
   const pending = new Map();
   let code = false, screen = false;
@@ -37,7 +37,7 @@ export function missingLook(lines, now = Date.now()) {
       if (/claude-in-chrome|Claude_Browser/.test(u.name) && /"type":"image"/.test(out) && GEV_LIVE.test(out)) screen = true;
     }
   }
-  return [...(code ? [] : ['code']), ...(screen ? [] : ['screen'])];
+  return code || screen ? [] : ['code', 'screen']; // owner 2026-11-29: "Either repo or terminal"
 }
 
 // Last 40 MB of the transcript (it can be 200 MB; two hours fit).
@@ -73,7 +73,7 @@ export function editVerdict(j) {
   let miss;
   try { miss = missingLook(tailLines(j.transcript_path)); } catch { return 'GEV first: the session record could not be read, so a look at GEV cannot be confirmed. Interface edit refused.'; }
   if (!miss.length) return null;
-  return `GEV first: before changing a page, ${miss.map((m) => (m === 'code' ? 'READ how GEV does it (gev/src/ui, gev/src/ui/styles or gev/docs)' : 'LOOK at it: open the live GEV map in Chrome and take a screenshot')).join(' and ')} in this session (last 2 hours).`;
+  return `GEV first: before changing a page, ${miss.map((m) => (m === 'code' ? 'READ how GEV does it (gev/src/ui, gev/src/ui/styles or gev/docs)' : 'LOOK at it: open the live GEV map in Chrome and take a screenshot')).join(' or ')} in this session (last 2 hours).`;
 }
 
 // Commit message check. read(path) returns file text or null.

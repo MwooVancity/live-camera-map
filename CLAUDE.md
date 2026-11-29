@@ -19,6 +19,7 @@ Free, search-first world traffic-camera directory plus the GEV map at /map/. Bea
 - **No** database, backend server for the site, or mass page generation. Regional pages need 3+ cameras; only curated pages are indexed.
 
 ## Working style
+- **HARD RULE: GEV first.** Before any page, style or wording change: read the GEV repo (gev/src/ui, gev/docs) or open the running GEV. The whole site looks and works like the GEV terminal. Gate: ops/harness/gev-first.mjs.
 - **ChatGPT** (Chrome guest/temporary chat) for plan-changing decisions and big reviews, not small lookups. Save the packet first as docs/chatgpt-prompts/YYYY-MM-DD-slug.md from TEMPLATE.md (owner's exact words, facts with sources, evidence, question, GAP CHECK block); read the whole reply; verify claims; log in plan.md section 9 with PROMPT: and MISSING: (harness test enforces).
   Gemini on "Deeper analysis" when available.
 - **Info-gain debate:** each page type goes through ChatGPT rounds until a round where nobody names anything new that is helpful, true and sourced.

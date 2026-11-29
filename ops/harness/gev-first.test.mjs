@@ -13,19 +13,19 @@ const code = (o) => call('Bash', { command: 'cat gev/src/ui/styles/entity-card.c
 const pic = (url = 'https://worldtrafficcameras-map.pages.dev/#v=2') => [{ type: 'text', text: 'Available tabs: ' + url }, { type: 'image', source: {} }];
 const screen = (o, url) => call('mcp__claude-in-chrome__computer', { action: 'screenshot' }, pic(url), o);
 
-test('both looks inside two hours are needed', () => {
+test('one look inside two hours is enough, repo or running GEV; none is refused', () => {
   assert.deepEqual(missingLook([], now), ['code', 'screen']);
-  assert.deepEqual(missingLook(code(), now), ['screen']);
-  assert.deepEqual(missingLook(screen(), now), ['code']);
+  assert.deepEqual(missingLook(code(), now), []);
+  assert.deepEqual(missingLook(screen(), now), []);
   assert.deepEqual(missingLook([...code(), ...screen()], now), []);
 });
 test('not a look: refused call, older than two hours, future, empty read, another site, no picture, other gev files, garbage lines', () => {
   assert.deepEqual(missingLook([...code({ err: true }), ...screen({ err: true })], now), ['code', 'screen']);
   assert.deepEqual(missingLook([...code({ min: 121 }), ...screen({ min: 121 })], now), ['code', 'screen']);
-  assert.deepEqual(missingLook([...code({ min: -60 }), ...screen()], now), ['code']);
+  assert.deepEqual(missingLook(code({ min: -60 }), now), ['code', 'screen']);
   assert.deepEqual(missingLook(call('Bash', { command: 'cat gev/src/ui/x.css' }, ''), now), ['code', 'screen']);
-  assert.deepEqual(missingLook([...code(), ...screen({}, 'https://godseyeview.ca/cameras/')], now), ['screen']);
-  assert.deepEqual(missingLook([...code(), ...call('mcp__claude-in-chrome__navigate', {}, [{ type: 'text', text: 'worldtrafficcameras-map.pages.dev' }])], now), ['screen']);
+  assert.deepEqual(missingLook(screen({}, 'https://godseyeview.ca/cameras/'), now), ['code', 'screen']);
+  assert.deepEqual(missingLook([...call('mcp__claude-in-chrome__navigate', {}, [{ type: 'text', text: 'worldtrafficcameras-map.pages.dev' }])], now), ['code', 'screen']);
   assert.deepEqual(missingLook(call('Bash', { command: 'git -C gev rev-parse HEAD; cat gev/package.json' }, LONG), now), ['code', 'screen']);
   assert.deepEqual(missingLook(['{', 'null', '{"message":{"content":"x"}}'], now), ['code', 'screen']);
 });
