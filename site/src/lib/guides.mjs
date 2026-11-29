@@ -119,6 +119,21 @@ export const GUIDE_BODY = {
       'It shows the water at one spot at the time of the picture. It does not measure the level and it does not say whether a road is flooded. For warnings, use the official flood or weather service of that country.',
     ] },
   ],
+  'can-traffic-cameras-identify-you': () => [
+    { h: 'It depends on the agency', p: [
+      'There is no single answer. These are three agencies whose own pages we read on 2026-11-28. They can change, so check the agency that runs the camera you care about.',
+      'Washington State (wsdot.wa.gov, State route imagery collection): says it neither keeps nor records video from its intersection and freeway cameras, so it cannot supply footage of a crash.',
+      'Oregon (tripcheck.com, Frequently Asked Questions): says each picture is overwritten by the next and is not archived, partly for privacy. It keeps one last-daylight picture for a while after sunset.',
+      'Iowa (iowadot.gov, Request a Traffic Camera Video Recording): records video and keeps it for seven days, and has a form to ask for a copy. Not every camera there records.',
+    ] },
+    { h: 'A speed camera is a different thing', p: [
+      'A public traffic camera shows the road to drivers. A speed camera is built to photograph a vehicle and its plate. Washington runs both: its work zone speed cameras take the plate of a vehicle over the limit (wsdot.wa.gov, Work Zone Speed Camera Program). Speed cameras are not in our lists.',
+    ] },
+    { h: 'What we do and do not do', p: [
+      'We store no pictures and have no recordings, so we cannot help find a car, a person or a crash. If you need footage, ask the agency that owns the camera as soon as you can, because some keep it for days and some never keep it.',
+      'We offer no tool to read plates or recognise faces, and we will not add one.',
+    ] },
+  ],
   'what-link-out-only-means': (x) => [
     { h: 'The short version', p: [
       'Every camera on this site is a link to the official source. We show the name, road, direction and place. We do not show the picture, a thumbnail or the video.',

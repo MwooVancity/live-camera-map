@@ -26,3 +26,13 @@
 /health.json
   ! Cache-Control
   Cache-Control: public, max-age=300, must-revalidate
+
+# Same files on other addresses stay out of search, before and after go-live (developers.cloudflare.com/pages/configuration/headers/).
+https://worldtrafficcameras.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://worldtrafficcameras.com/*
+  X-Robots-Tag: noindex
+
+https://www.worldtrafficcameras.com/*
+  X-Robots-Tag: noindex

@@ -156,3 +156,14 @@ test('Mapillary: no token, no redirects; with one, z11-13 go to Mapillary and z1
   assert.doesNotMatch(r, /\/2\/14\//, 'untrimmed z14 tiles are never sent');
   assert.equal(STATIC_ANSWERS['/api/mapillary/status'].configured, false);
 });
+
+test('an agency that mostly vanishes from the map is named; a small loss is not; today none does', async () => {
+  const { missingFromMap, cctvSources, mapOnlySources } = await import('../../ops/deploy/build-static-map.mjs');
+  const cams = [...Array(20)].map((_, i) => ({ sourceId: i < 10 ? 'a' : 'b' }));
+  assert.deepEqual(missingFromMap(cams, [...Array(10)].map(() => ({ pack: 'a' }))), ['b: 0 of 10']);
+  assert.deepEqual(missingFromMap(cams, [...Array(19)].map((_, i) => ({ pack: i < 10 ? 'a' : 'b' }))), []);
+  const { buildRows } = await import('../../ops/exports/camera-exports.mjs');
+  const read = (p) => JSON.parse(readFileSync(new URL('../../data/' + p, import.meta.url), 'utf8'));
+  const perms = read('source-permissions.json').sources, c = read('camera-registry/cameras.json'), s = read('camera-registry/sources.json');
+  assert.deepEqual(missingFromMap(c.cameras || c, cctvSources(buildRows(c.cameras || c, s.sources || s, {}, perms, new Date(), NaN, mapOnlySources(perms)).rows).sources), []);
+});

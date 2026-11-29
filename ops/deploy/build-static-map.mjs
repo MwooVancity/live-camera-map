@@ -101,6 +101,14 @@ export function mapOnlySources(perms, now = new Date()) {
   return open;
 }
 
+// Agencies that lose more than 10% of their cameras between the directory and the map (2026-11-28: all 182 Estonia road cameras were missing unseen).
+export function missingFromMap(cams, feed) {
+  const n = {}, f = {};
+  for (const c of cams) n[c.sourceId] = (n[c.sourceId] || 0) + 1;
+  for (const c of feed) f[c.pack] = (f[c.pack] || 0) + 1;
+  return Object.keys(n).filter((k) => (f[k] || 0) < n[k] * 0.9).map((k) => `${k}: ${f[k] || 0} of ${n[k]}`);
+}
+
 function registryRows(root = ROOT) {
   const j = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
   const c = j('data/camera-registry/cameras.json'), s = j('data/camera-registry/sources.json');
@@ -245,5 +253,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   const [gevDir, outDir] = process.argv.slice(2);
   if (!gevDir || !outDir) { console.error('usage: node ops/deploy/build-static-map.mjs <gevDir> <outDir>'); process.exit(2); }
   const built = buildStaticMap({ gevDir: resolve(gevDir), outDir, launch: process.env.LAUNCH || '' });
+  const reg = JSON.parse(readFileSync(join(ROOT, 'data/camera-registry/cameras.json'), 'utf8'));
+  for (const m of missingFromMap(reg.cameras || reg, cctvSources(registryRows()).sources)) console.log(`::warning::map leaves out ${m} cameras`);
   console.log(JSON.stringify({ ...built, snapshots: await writeSnapshots(resolve(gevDir), resolve(outDir)) }));
 }

@@ -94,3 +94,10 @@ test('the self-hosted proxy cache rule does not touch this site\'s paths', () =>
   const rule = nginx.match(/map \$uri \$cache_ctl \{[\s\S]*?\n  \}/)[0];
   assert.ok(!/_astro|fonts|\/data\//.test(rule), 'proxy cache map names only the map engine /assets/ files');
 });
+
+test('spare addresses are noindex in the headers file and the real domain never is', () => {
+  const { rules } = parseHeaders(readFileSync(FILE, 'utf8'));
+  const robots = rules.filter((r) => r.set.some(([k, v]) => k === 'x-robots-tag' && /noindex/.test(v))).map((r) => r.path);
+  assert.deepEqual(robots, ['https://worldtrafficcameras.pages.dev/*', 'https://worldtrafficcameras.com/*', 'https://www.worldtrafficcameras.com/*']);
+  assert.ok(!robots.some((p) => p.startsWith('/') || p.includes('godseyeview.ca')));
+});

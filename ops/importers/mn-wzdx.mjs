@@ -15,7 +15,7 @@ export const MN_LICENCE = 'https://creativecommons.org/publicdomain/zero/1.0/';
 export const MN_ID = 'mn-wzdx';
 export const MN_BOUNDS = { latMin: 43.0, latMax: 49.6, lonMin: -97.5, lonMax: -89.0 };
 const MAX_ITEMS = 3000;
-const UA = 'WorldTrafficCameras-build (open-data importer; one request per run)';
+const UA = 'GodsEyeViewCa-build (open-data importer; one request per run)';
 export const loadPerms = () => JSON.parse(readFileSync(join(ROOT, 'data', 'source-permissions.json'), 'utf8')).sources;
 
 export async function fetchJson(url) {

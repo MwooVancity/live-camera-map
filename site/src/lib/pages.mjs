@@ -51,6 +51,7 @@ export const GUIDES = [
   { slug: 'is-the-road-really-closed', title: 'Is the road really closed? Camera against notice', date: '2026-11-28' },
   { slug: 'use-the-3d-globe', title: 'How to find cameras on the 3D globe', date: '2026-11-28' },
   { slug: 'traffic-or-river-camera', title: 'Traffic camera or river camera?', date: '2026-11-28' },
+  { slug: 'can-traffic-cameras-identify-you', title: 'Do traffic cameras record you or read your plate?', date: '2026-11-28' },
   { slug: 'camera-link-is-dead', title: 'What to do if a camera link is dead', date: '2026-11-22' },
 ];
 

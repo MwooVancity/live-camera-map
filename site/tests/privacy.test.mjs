@@ -96,3 +96,10 @@ test('the page is built, linked from the footer of every page, in the sitemap, a
   const expires = readFileSync(join(DIST, '.well-known/security.txt'), 'utf8').match(/^Expires: (.+)$/m)[1];
   assert.ok(Date.parse(expires) - Date.now() > 30 * 864e5, 'security.txt expires within 30 days: renew it');
 });
+
+// revenue-slots: no ad network code until the owner confirms each source's terms for data beside ads
+const AD_CODE = /adsbygoogle|googlesyndication|doubleclick\.net|data-ad-slot|ezoic|mediavine|raptive|adthrive|taboola|outbrain/i;
+test('no ad network code in the built site; the check catches a planted tag', () => {
+  for (const f of walk(DIST).filter((x) => /\.(html|js|mjs)$/i.test(x))) assert.ok(!AD_CODE.test(readFileSync(f, 'utf8')), f);
+  assert.ok(AD_CODE.test('<ins class="adsbygoogle" data-ad-slot="1">'));
+});
