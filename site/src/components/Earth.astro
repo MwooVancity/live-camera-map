@@ -47,10 +47,11 @@ const { label } = Astro.props;
       }
     };
     const place = () => {
-      const r = box.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; if (!W || !H) return; cv.width = W * d; cv.height = H * d;
+      const r = box.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.5); W = r.width; H = r.height; if (!W || !H) return; cv.width = W * d; cv.height = H * d;
       const cs = getComputedStyle(box), v = (n: string) => parseFloat(cs.getPropertyValue(n)); R = v('--r') * (cs.getPropertyValue('--by').trim() === 'w' ? W : H); cx = v('--x') * W; cy = v('--y') * H; pick.hidden = true; draw();
     };
-    const tick = (t: number) => { queued = false; if (!seen || document.hidden || calm.matches) { last = 0; return; } const dt = last ? Math.min(60, t - last) : 0; last = t; if (!drag && t > hold) { lo += dt * 0.00005; pick.hidden = true; } draw(); run(); };
+    const tick = (t: number) => { queued = false; if (!seen || document.hidden || calm.matches) { last = 0; return; } if (last && t - last < 30) { run(); return; } const dt = last ? Math.min(60, t - last) : 0; last = t; // 30 frames a second is enough for a slow turn
+      if (!drag && t > hold) { lo += dt * 0.00005; pick.hidden = true; } draw(); run(); };
     const run = () => { if (!queued) { queued = true; requestAnimationFrame(tick); } };
     const hit = (e: PointerEvent) => {
       const b = box.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;

@@ -66,3 +66,6 @@ ChatGPT temporary chat, Think on, signed-in free account; upload disabled so no 
 - Who ranks (RoadGlance, Donner Lake Inn, RouteOutlook, withby.ai, i90live): UNKNOWN, not opened. Its "one globe" screens not seen.
 - Homepage: wanted unchecked links shown (built: link-checked tile and the status sentence) and popular roads in view (cards below the fold).
 MISSING: homepage screens not seen by it; SERP ranks UNKNOWN; real click demand UNKNOWN until Search Console.
+
+## Homepage picture review, Gemini (2026-11-29, signed-in chat, one sheet: old, new desktop, new phone, new full page, photocraft.ca, godseyeview.space; whole reply read)
+NEW better than OLD: yes. Grander than godseyeview.space: yes. photocraft.ca: "nearly equal, slightly behind". Built: five countries in the hero, counts and Browse on phone. Already there: labels on dots, search list, "/" key. REJECTED as untrue: "verified every few hours", "explore live globe". Its warning on phone speed: measured with Lighthouse, see plan.md.
