@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { SITE_NAME } from '../../config.mjs';
 import { cameras, countsBy, registryDate, report, bcReport, loadedDistricts, failedDistricts } from '../../lib/data.mjs';
 import { GUIDES, curatedPlaces, curatedRoads, roadCams, cityRoute } from '../../lib/pages.mjs';
-import { GUIDE_BODY } from '../../lib/guides.mjs';
+import { GUIDE_BODY, FOOTAGE, FOOTAGE_READ } from '../../lib/guides.mjs';
 import { roadSlug } from '../../../../ops/importers/lib/registry.mjs';
 import { loadHealth, HEALTH_MAX_AGE_H } from '../../lib/health.mjs';
 
@@ -29,7 +29,7 @@ const others = GUIDES.filter((g) => g.slug !== guide.slug);
   <h1>{guide.title}</h1>
   <div class="deck read">
   <div class="panel">
-  {sections.map((s) => (<><h2>{s.h}</h2>{s.p.map((t) => <p>{t}</p>)}</>))}
+  {sections.map((s) => (<><h2>{s.h}</h2>{s.p.map((t) => <p>{t}</p>)}{s.footage && <table><thead><tr><th>State</th><th>Recorded?</th><th>The agency's own words (read {FOOTAGE_READ})</th><th>Ask</th></tr></thead><tbody>{FOOTAGE.map(([st, ag, rec, q, url, ask]) => <tr><td>{st}<br /><span class="meta">{ag}</span></td><td><span class={`pill ${rec === 'No' ? '' : 'warm'}`}>{rec}</span></td><td>"{q}" <a href={url} rel="noopener">Source</a></td><td>{ask ? <a href={ask[1]} rel="noopener">{ask[0]}</a> : 'Nothing to request'}</td></tr>)}</tbody></table>}</>))}
   <p class="meta">Written {guide.date}.</p>
   </div>
   <div class="side panel">

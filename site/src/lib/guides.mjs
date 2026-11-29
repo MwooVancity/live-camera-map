@@ -3,7 +3,36 @@ import { MAX_AGE_MIN } from '../../../ops/importers/lib/conditions.mjs';
 import { MAX_CHECK_AGE_H } from '../../../ops/health/lib/age.mjs';
 // Guide text. Short, factual, about how THIS site works. Numbers come in through ctx (from the registry), never typed here.
 // ctx: { total, districts: ['10',...], failed: [...], dropped: {notInService, dupLocation}, date }
+// Agency sentences copied word for word from the linked page. READ is the day they were read; footage.test fails when they are over 180 days old.
+export const FOOTAGE_READ = '2026-11-29';
+export const FOOTAGE = [
+  ['New Jersey', 'NJDOT', 'Yes, 7 days', 'Video images recorded by the cameras are retained for seven (7) calendar days.', 'https://www.nj.gov/transportation/business/videolog/faq.shtm', ['Video request form', 'https://www.nj.gov/transportation/business/videolog/request.shtm']],
+  ['Iowa', 'Iowa DOT', 'Yes, 7 days, not every camera', 'Video is recorded and retained at Iowa DOT for seven days.', 'https://iowadot.gov/travel-tools/iowa-511/traffic-camera-video-requests', ['Request page', 'https://iowadot.gov/travel-tools/iowa-511/traffic-camera-video-requests']],
+  ['California', 'Caltrans', 'No', 'Caltrans traffic camera video footage and still images are neither retained nor archived.', 'https://cwwp2.dot.ca.gov/documentation/cctv/cctv.htm', null],
+  ['Connecticut', 'CTDOT', 'No', 'traffic cameras are used for live monitoring of traffic and do not record.', 'https://portal.ct.gov/dot/knowledge-base/articles/faqs/do-any-of-the-ctdot-cameras-record', null],
+  ['Georgia', 'GDOT (511GA)', 'No', 'No, our cameras do not record. Any video footage from these cameras is not available.', 'https://511ga.org/about/faq', null],
+  ['Missouri', 'MoDOT', 'No', 'The video from these cameras is live, not recorded', 'https://modot.org/closed-circuit-cameras', null],
+  ['Oregon', 'ODOT (TripCheck)', 'No', 'ODOT does not save camera images.', 'https://tripcheck.com/Pages/Frequently-Asked-Questions', null],
+  ['Texas', 'TxDOT', 'No', 'TxDOT camera footage is not recorded. Traffic cameras are for real-time monitoring only.', 'https://www.txdot.gov/discover/live-traffic-cameras.html', null],
+  ['Washington', 'WSDOT', 'No', 'We do not retain or record video footage of the roadway from our network of intersection and freeway cameras.', 'https://wsdot.wa.gov/about/transportation-data/roadway-data/state-route-imagery-collection', null],
+];
 export const GUIDE_BODY = {
+  'traffic-camera-footage': () => [
+    { h: 'The short answer', p: [
+      'Most state highway cameras we checked keep nothing, so there is no footage to ask for. Where a state does record, it is kept for days: in New Jersey and Iowa, seven. Ask today, not after the insurance call.',
+      `We read the agency's own page for these ${FOOTAGE.length} states on ${FOOTAGE_READ}. A state that is not listed is one whose rule we could not find on its own site, which is not a no.`,
+    ], footage: true },
+    { h: 'What to have ready where they record', p: [
+      'New Jersey says a request must be made within seven days of the event, weekends and holidays included. Before you open a form, write down the road, the direction, the nearest exit or milepost, and the exact time. Use our road or city page to find the name of the camera.',
+    ] },
+    { h: 'Your crash may be on a different camera', p: [
+      'A highway camera shows traffic. A camera at a junction can belong to a city, and Connecticut says its traffic signal cameras record nothing either. A red-light or speed camera is a separate enforcement system with its own rules. A plate reader such as a Flock camera is run for the police or a property owner; it is not in our lists and a highway agency cannot give you its pictures.',
+      'So also ask the city that owns the signal, the police department that took the report, and any shop or house whose own camera faces the road. They may overwrite in days too.',
+    ] },
+    { h: 'What we cannot do', p: [
+      'We store no pictures. We cannot find a car, a person or a crash for you. This is not legal advice; a lawyer or your insurer can send a formal request to keep evidence.',
+    ] },
+  ],
   'how-to-read-last-checked-status': (x) => [
     { h: 'Four statuses', p: [
       'Each camera gets one of four statuses from our own checker: reachable, stale, unavailable or unknown.',

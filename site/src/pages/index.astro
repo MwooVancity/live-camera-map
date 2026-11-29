@@ -41,7 +41,7 @@ const healthOk = Boolean(check);
 const byRoad = countsBy(roadCams(cameras), 'road');
 const roads = curatedRoads(roadCams(cameras)).sort((a, b) => byRoad[b] - byRoad[a]).slice(0, 8);
 const num = (n) => n.toLocaleString('en-US');
-const START = ['cameras-along-your-route', 'check-roads-before-you-drive', 'camera-black-or-frozen', 'mountain-pass-snow-cameras', 'is-the-road-really-closed', 'use-the-3d-globe'].map((x) => GUIDES.find((g) => g.slug === x)).filter(Boolean);
+const START = ['traffic-camera-footage', 'cameras-along-your-route', 'check-roads-before-you-drive', 'camera-black-or-frozen', 'mountain-pass-snow-cameras', 'is-the-road-really-closed'].map((x) => GUIDES.find((g) => g.slug === x)).filter(Boolean);
 const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
 ---
 <Base title={`Free official traffic camera directory | ${SITE_NAME}`} description={`Free traffic camera directory: ${traffic} official traffic camera links${rivers} in ${nCountries} countries. No account, no quota, no ad before a camera. Each links to its official source.`} route="/" noSearch ld2={{ '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/' }}>
@@ -49,7 +49,7 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
   <section class="hero">
     <p class="kicker">Free. {nCountries} countries. {sourcesN} official sources.</p>
     <h1>Official traffic cameras. One&nbsp;globe.</h1>
-    <p class="lead">Find the camera for your road and open it at its official source. No account.</p>
+    <p class="lead">An independent directory. Find the camera for your road and open it at its official source. No account.</p>
     <div id="hero-search" class="search hero-search" role="search">
       <form hidden>
         <label class="sr" for="hero-search-box">Search cities, roads and places</label>
@@ -68,7 +68,8 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
   <ul class="cards">{countryList.map((c) => <li><a href={countryRoute(c)}><b>{num(byCountry[c])}</b>{countryName(c)}</a></li>)}</ul>
   <h2>Start with a road</h2>
   <ul class="cards roads">{roads.map((r) => <li><a href={`/roads/${roadSlug(r)}/`}><b>{r}</b>{num(byRoad[r])} cameras in driving order</a></li>)}</ul>
-  <h2>Before you drive</h2>
+  <p>Mountain passes: <a href="/passes/donner-pass/">Donner Pass cameras in order over the summit</a></p>
+  <h2>Guides people ask for</h2>
   <ul class="cards guides">{START.map((g) => <li><a href={`/guides/${g.slug}/`}>{g.title}</a></li>)}</ul>
   <p><strong>{traffic}</strong> official traffic camera links{rivers} in <strong>{nCountries}</strong> countries{!check ? '' : unchecked > 0 ? <>; our link check covers {total - unchecked} of them, and {unchecked} have no check result (<a href="/status/">see status</a>)</> : <>, each one checked by us</>}. No account, no pictures copied: every name goes to the official source. List updated {registryDate}.</p>
   <details class="where">

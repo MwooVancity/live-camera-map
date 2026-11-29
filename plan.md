@@ -3,10 +3,10 @@
 Older detail: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-full.md.
 
 ## Next (top to bottom; the Stop hook reads this heading)
-2. NOW guides (owner 2026-11-29: still missing, not the most helpful): Photocraft pattern = run the real job on our site, publish the dated result with failures and settings, never a tutorial; stale result fails the build. Left: guides 11 to 26 (docs/decisions/2026-11-28-guides-to-be-number-one.md).
+2. NOW guides (Photocraft pattern: do the job, publish the dated result). Built: footage by state, Donner pilot. Next: FL, IL, MD, VA, NC, NY, PA footage rules; Snoqualmie only if Donner earns clicks; install guide on a clean machine. Left: docs/decisions/2026-11-28-guides-to-be-number-one.md.
 4. WAITING server: 813 parity gaps, Data Library hosts, Directions.
 6. WAITING feed: Estonia road page is an old cached copy on the live site (its feed times out; search-blocked). Never merge the 558 views; tfl and taiwanwra keep their last good rows.
-1. WAITING next scheduled staging run (75 min limit) to clear GITHUB RED; jobs, not runs, tell red; never dispatch while one is queued. Then fresh ChatGPT or Gemini screenshot review (no date: try every turn).
+1. WAITING next staging run (75 min limit). Then fresh ChatGPT or Gemini screenshot review (no date: try every turn).
 3. Show the new pages with screenshots to a fresh ChatGPT or Gemini. First pages to index: /, /roads/i-5/, /cameras/finland/finland/, /cameras/united-kingdom/london/, /cameras/united-states/california/los-angeles/. Positions: docs/chatgpt-prompts/2026-11-29-go-live-readiness.md.
 7. WAITING search data (minute-fresh, needs a browser fetch; few places each): I-10 truck parking (6 sites), Hong Kong journey times; Orange County times cut (fake positions). WAITING go-live: reliability history, refresh interval, incident to camera.
 8. WAITING search data: border, agency, ferry, hazard pages, Photon, Queensland, Kentucky, Spanish.
@@ -15,6 +15,7 @@ Older detail: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-ful
 12. WAITING server or keys: Ontario, WSDOT, BK-1, BD-1, CCTV-NOSWITCH, /api/route throttle, proxy CSP, rehearsals, then live layers; /api/firms and /api/mapillary/status in the proxy. SWEEP 12.
 
 ## 1. OWNER ONLY
+- NAME: godseyeview.ai/brand says the name is a trademark and asks products built on it to use their own name and logo. Keep, or rename before go-live?
 - Ask 5 people to find a named camera on their phone (4 must do it in 20 s).
 - "Go live" is the LAST step (owner 2026-11-29): server bought and running, then a fresh ChatGPT review says GO, then Mike. Gate: data/go-live.json. Buy the server before it. Roll the Cloudflare token pasted in chat earlier, if not done.
 - Keys by `gh secret set NAME --repo MwooVancity/live-camera-map` (Ontario 511, WSDOT). Sign-ups: Georgia, Utah, Alaska, Wisconsin, Sweden, Oregon TTIP, 511NY, Arizona, Ohio, AFDC.
@@ -24,14 +25,12 @@ Older detail: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-ful
 ## 2. STATUS
 - Site: godseyeview.ca, live, noindex; worldtrafficcameras.com dropped, still attached in Cloudflare. Google and Bing verified.
 - Counts: `node ops/status-counts.mjs`.
-- Georgia page, simulated phone 2026-11-29: 91 to 99, LCP 1.9 to 2.9 s (Lighthouse, 3 runs).
-- Map: 7.5 MB; splash still up at 10 s on this laptop once. Phone not tested.
 
 - After go-live measure US ranking (.ca is a Canada signal). Open-Meteo is restricted.
 
 ## 9. DEBATE LOG (ChatGPT every plan-changing round; Gemini when available; older rows in SWEEP and the archive)
 | Date | Asked | Outcome (file) |
 |---|---|---|
-| 2026-11-28 | Beautiful design, SEO, helpfulness (ChatGPT and Gemini, 3 rounds, both "nothing new") | PROMPT: docs/chatgpt-prompts/2026-11-28-beautiful-design-seo-helpfulness.md. MISSING: phone, speed, demand UNKNOWN. |
 | 2026-11-29 | Info-gain round 3 (ChatGPT 4 replies, last "nothing new"; signed-in temporary chat; Gemini limit) | PROMPT: docs/chatgpt-prompts/2026-11-29-info-gain-round3.md (decision at end). MISSING: demand, phone, road joins UNKNOWN. |
 | 2026-11-29 | Ready to go live? Fresh ChatGPT: NO-GO | PROMPT: docs/chatgpt-prompts/2026-11-29-go-live-readiness.md (decision at end). MISSING: rights, 50-camera sample, demand, phone, testers UNKNOWN. |
+| 2026-11-29 | Demand (Keyword Planner), homepage, guides (ChatGPT, whole reply) | PROMPT: docs/chatgpt-prompts/2026-11-29-demand-homepage-guides.md (decision at end). MISSING: homepage screens, SERP ranks UNKNOWN. |

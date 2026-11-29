@@ -254,3 +254,5 @@ Order on a city page: driving notice, closures / chain controls / signs / weathe
   - Helpful: a visitor can find a camera by name and open the operator's page or picture. Gain: coordinates, credit and status honesty. HCU: one real list, no filler, link-out only.
 - `/cameras/canada/montreal-city/` Beats Argos by: every Ville de Montréal camera locations (OpenStreetMap) camera we read is named as its own list names it, with its coordinates, a printed credit and an honest "status not checked" line.
   - Helpful: a visitor can find a camera by name and open the operator's page or picture. Gain: coordinates, credit and status honesty. HCU: one real list, no filler, link-out only.
+- `/passes/donner-pass/` Beats Argos by: I-80 cameras in order over the summit, the side each is on, the widest stretch with no camera, agency chain controls and closures above them.
+- `/guides/traffic-camera-footage/` Beats Argos by: nine states' own words on whether cameras record, each quoted, dated and linked, with the request page where one exists.

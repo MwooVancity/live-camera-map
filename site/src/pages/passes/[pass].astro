@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import Scope from '../../components/Scope.astro';
+import RoadBlock from '../../components/RoadBlock.astro';
+import { SITE_NAME } from '../../config.mjs';
+import { cameras, registryDateOf, sources } from '../../lib/data.mjs';
+import { PASSES, passCams, stations, side } from '../../lib/passes.mjs';
+import { isIndexable } from '../../lib/pages.mjs';
+import { roadBlocks, loadLive, distKm } from '../../lib/live.mjs';
+import { loadHealth, cityHealth, MEANING, signText } from '../../lib/health.mjs';
+import { cleanLabel } from '../../lib/labels.mjs';
+
+export function getStaticPaths() { return PASSES.map((p) => ({ params: { pass: p.slug }, props: { p } })); }
+const { p } = Astro.props;
+const list = passCams(p, cameras), n = list.length, places = stations(list);
+const source = sources.find((s) => s.id === list[0].sourceId), asof = registryDateOf(p.region);
+// blocks only for what the agency files on this road inside the pass; each names its nearest camera here
+const box = (i) => i.lon >= p.west && i.lon <= p.east;
+const keep = (b) => ({ ...b, ...(b.lcs && { lcs: b.lcs.filter(box), cc: b.cc.filter(box) }), ...(b.items && { items: b.items.filter((i) => i.lon === undefined || box(i)) }) });
+const live = roadBlocks(p.roadSlug, list, [], loadLive(), new Date(), { road: p.road, along: (i) => i.lon }).map(keep).filter((b) => (b.lcs ? b.lcs.length + b.cc.length : b.items.length));
+const { block: hb } = cityHealth(list, loadHealth());
+const gaps = places.slice(1).map((s, i) => ({ km: distKm(places[i][0].lat, places[i][0].lon, s[0].lat, s[0].lon), a: places[i][0], b: s[0] })).sort((x, y) => y.km - x.km);
+const groups = [0, 1].map((k) => [p.sides[k], places.filter((s) => side(p, s[0]) === k)]);
+const when = (iso) => iso.slice(0, 16).replace('T', ' ') + ' UTC';
+---
+<Base title={`${p.name} cameras on ${p.road} in order over the summit | ${SITE_NAME}`} description={`${n} Caltrans cameras at ${places.length} places on ${p.road} over ${p.name}, west to east, with the widest stretch that has no camera and links to the official chain control report.`} route={`/passes/${p.slug}/`} crumbs={[{ name: 'Roads', route: '/roads/' }, { name: p.name, route: `/passes/${p.slug}/` }]} noindex={!isIndexable(n)}>
+  <h1>{p.name} cameras on {p.road}</h1>
+  <p class="jump"><a href="#camera-list">Camera list</a>{live.length > 0 && <a href="#alerts">Alerts</a>}</p>
+  <div class="deck two">
+  <div class="side panel">
+  <h2>Before the pictures</h2>
+  <p><a class="cta" href={p.road2[1]} rel="noopener">{p.road2[0]}</a></p>
+  <p><a href={p.official[1]} rel="noopener">{p.official[0]}</a></p>
+  <p>Chain control and closure decisions are Caltrans's. Read its report first; it changes faster than this page, which is rebuilt about every three hours.</p>
+  <dl class="tiles"><div><dt>Cameras</dt><dd>{n}</dd></div><div><dt>Places</dt><dd>{places.length}</dd></div>{gaps[0] && <div><dt>Widest gap</dt><dd>{Math.round(gaps[0].km)} km</dd></div>}{hb && <div><dt>Links answered</dt><dd>{hb.counts.reachable}</dd></div>}</dl>
+  <p class="notice">Do not use this page while driving. We never say that a pass is open, clear or safe.</p>
+  </div>
+  <Scope cams={list} place={p.name} />
+  </div>
+  <div id="alerts"></div>
+  {live.map((b) => <RoadBlock b={b} />)}
+  <section data-block="cameras" data-basis="registry" data-count={n} data-source={source.name} data-asof={asof}>
+    <h2 id="camera-list">All {n} cameras, west to east</h2>
+    {groups.map(([name, g]) => <><h3>{name} ({g.reduce((s, x) => s + x.length, 0)})</h3>
+      <ol data-road-list>{g.flat().map((c) => <li data-camera={c.id}><a href={c.officialUrl} rel="noopener" title={c.name}>{cleanLabel(c)}</a> <span class="meta">{[c.direction && `direction on record: ${c.direction.toLowerCase()}`, c.feedType === 'still' ? 'still image' : 'video'].filter(Boolean).join(', ')}.</span>{hb && <> <span class="meta" data-status={hb.statusOf(c.id)} title={`${MEANING[hb.statusOf(c.id)]}${hb.record(c.id)?.lastChecked ? '; last checked ' + when(hb.record(c.id).lastChecked) : ''}`}>Status: {hb.statusOf(c.id)}.{hb.statusOf(c.id) === 'unavailable' && signText(hb.record(c.id))}</span>{hb.checkedText(c.id) && <span class="meta"> {hb.checkedText(c.id)}.</span>}</>}</li>)}</ol></>)}
+  </section>
+  <section data-block="coverage" data-basis="registry" data-source={source.name} data-asof={asof}>
+    <h2>Where you cannot see</h2>
+    <ul>{gaps.slice(0, 3).map((g) => <li>{g.km.toFixed(1)} km with no camera between {cleanLabel(g.a)} and {cleanLabel(g.b)}.</li>)}</ul>
+    <p class="meta">Straight-line distance between neighbouring places; the road is longer. Listed: every camera Caltrans files on {p.road} between {cleanLabel(list[0])} and {cleanLabel(list.at(-1))}. Cameras on SR-89 and SR-267 are on their own lists. Registry date {asof}.</p>
+  </section>
+  <h2>Next</h2>
+  <ul><li><a href={`/roads/${p.roadSlug}/`}>All {p.road} traffic cameras in California</a></li><li><a href="/guides/what-caltrans-chain-controls-mean/">What chain controls R-1, R-2 and R-3 mean</a></li><li><a href="/guides/mountain-pass-snow-cameras/">How to check a mountain pass for snow</a></li></ul>
+</Base>

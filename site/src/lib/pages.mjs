@@ -34,7 +34,9 @@ export const cityRoute = (region, city) => { const r = regionRoute(region); retu
 // The one noindex rule.
 export const isIndexable = (count) => count >= MIN_CAMERAS;
 
+import { PASSES, passCams } from './passes.mjs';
 export const GUIDES = [
+  { slug: 'traffic-camera-footage', title: 'How to get traffic camera footage, state by state', date: '2026-11-29' },
   { slug: 'how-to-read-last-checked-status', title: 'How to read "last checked" status', date: '2026-11-22' },
   { slug: 'what-link-out-only-means', title: 'What "link-out only" means on this site', date: '2026-11-22' },
   { slug: 'how-caltrans-cameras-work', title: 'How Caltrans traffic cameras work', date: '2026-11-22' },
@@ -323,6 +325,7 @@ export function pageList(cams, cities, registryDate, roads = [], dates = {}, cor
   if (roads.length) out.push({ route: '/roads/', kind: 'roads-hub', count: roads.length, indexable: true, lastmod: dateOf('california') });
   const byRoad = countsBy(roadCams(cams), 'road');
   for (const r of roads) out.push({ route: `/roads/${roadSlug(r)}/`, kind: 'road', count: byRoad[r] || 0, indexable: isIndexable(byRoad[r] || 0), lastmod: dateOf('california') });
+  for (const p of PASSES) { const n = passCams(p, cams).length; out.push({ route: `/passes/${p.slug}/`, kind: 'pass', count: n, indexable: isIndexable(n), lastmod: dateOf(p.region) }); }
   for (const c of corridors) out.push({ route: `/corridors/${c.slug}/`, kind: 'corridor', count: c.n, indexable: isIndexable(c.n), lastmod: dateOf(c.region) }); // plan item 36 P2-12: five corridor pages outside California
   out.push({ route: '/guides/', kind: 'guides-hub', count: null, indexable: true, lastmod: GUIDES.map((g) => g.date).sort().at(-1) });
   for (const g of GUIDES) out.push({ route: `/guides/${g.slug}/`, kind: 'guide', count: null, indexable: true, lastmod: g.date });
