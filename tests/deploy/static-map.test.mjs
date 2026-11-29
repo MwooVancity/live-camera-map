@@ -24,7 +24,7 @@ test('restricted files and events/ are removed; headers, 404, robots and camera 
   for (const p of ['assets/cable-geo-AAAAAAAA.json', 'assets/imagingSensors-AAAAAAAA.js', 'events']) assert.ok(!existsSync(join(f.out, p)), p);
   const h = readFileSync(join(f.out, '_headers'), 'utf8');
   assert.match(h, /X-Robots-Tag: noindex/);
-  assert.match(h, /frame-ancestors https:\/\/worldtrafficcameras\.com https:\/\/www\.worldtrafficcameras\.com https:\/\/worldtrafficcameras\.pages\.dev/);
+  assert.match(h, /frame-ancestors https:\/\/godseyeview\.ca https:\/\/www\.godseyeview\.ca https:\/\/worldtrafficcameras\.pages\.dev/);
   const page = readFileSync(join(f.out, 'index.html'), 'utf8');
   assert.match(page, /<meta http-equiv="Content-Security-Policy" content="default-src 'self';[^"]*connect-src 'self'/);
   assert.doesNotMatch(page + h, /open-meteo|gbif|google\.com|news\./, 'restricted hosts are not in the CSP allowlist');
@@ -120,9 +120,7 @@ test('layer snapshots: an old cached copy or an empty answer is refused', async 
 
 test('the built map carries our name; GEV licence ships beside it', async () => {
   const { rebrand } = await import('../../ops/deploy/build-static-map.mjs');
-  assert.equal(rebrand(`[ee("GOD'S EYE "),Z("span",{class:"title-accent"},"VIEW")]`), `[ee("WORLD TRAFFIC "),Z("span",{class:"title-accent"},"CAMERAS")]`);
-  assert.equal(rebrand(`[r("GOD'S EYE "),t("b",null,"VIEW")]`), `[r("WORLD TRAFFIC "),t("b",null,"CAMERAS")]`);
-  assert.equal(rebrand('<title>God\'s Eye View</title>'), '<title>World Traffic Cameras</title>');
+  assert.equal(rebrand(`<title>God's Eye View</title>`), `<title>God's Eye View</title>`, 'site is named God\'s Eye View since 2026-11-28: GEV title kept');
 });
 
 test('Data Library: only browser-direct, non-opt-in entries with an enabled row open their hosts', async () => {

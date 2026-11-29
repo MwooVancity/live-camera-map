@@ -13,12 +13,12 @@ const osmDate = (r.osm.dataTimestamp || r.osm.queriedAt || '').slice(0, 10);
 <Base title={`Iceland road camera coverage | ${SITE_NAME}`} description={`${r.total.percent} percent of sampled points on Iceland's motorways, trunk and primary roads have an official camera within ${r.params.radiusM / 1000} km. Method, tables and the longest gaps.`} route="/observability/iceland/" crumbs={[{ name: 'Iceland road camera coverage', route: '/observability/iceland/' }]}>
   <h1>How much of Iceland's main road network has an official camera within {r.params.radiusM / 1000} km</h1>
   <p class="meta">Helpful: shows which stretches of Iceland's main roads have no official camera near them, so a driver knows where a camera link cannot help. Gain: one reproducible number per road class with its method, instead of a bare camera count. HCU: a method, two tables and a source line, no filler, no pictures.</p>
-  <section data-block="observability-summary" data-basis="registry" data-source="World Traffic Cameras camera registry and OpenStreetMap roads" data-asof={r.cameraAsOf} data-count={r.total.points}>
+  <section data-block="observability-summary" data-basis="registry" data-source="God's Eye View camera registry and OpenStreetMap roads" data-asof={r.cameraAsOf} data-count={r.total.points}>
     <h2>{r.total.percent} percent of sampled points are within {r.params.radiusM / 1000} km of a camera</h2>
     <p>{r.total.observed} of {r.total.points} points, spaced {r.params.spacingM / 1000} km apart along {km(r.total.km)} km of road. Cameras counted: {r.camerasCounted} of {r.camerasInRegistry} Iceland camera records. Camera list as of {r.cameraAsOf}. Road data from OpenStreetMap as of {osmDate}.</p>
     <p>This shows where an official camera link exists near a road. It does not say a road is open, clear or safe, and it does not say a camera is working now.</p>
   </section>
-  <section data-block="observability-classes" data-basis="registry" data-source="World Traffic Cameras camera registry and OpenStreetMap roads" data-asof={r.cameraAsOf} data-count={cls.length}>
+  <section data-block="observability-classes" data-basis="registry" data-source="God's Eye View camera registry and OpenStreetMap roads" data-asof={r.cameraAsOf} data-count={cls.length}>
     <h2>By road class</h2>
     <table>
       <thead><tr><th>Road class</th><th>Road length (km)</th><th>Sample points</th><th>Points with a camera within {r.params.radiusM / 1000} km</th><th>Share</th></tr></thead>
@@ -28,7 +28,7 @@ const osmDate = (r.osm.dataTimestamp || r.osm.queriedAt || '').slice(0, 10);
       </tbody>
     </table>
   </section>
-  <section data-block="observability-gaps" data-basis="registry" data-source="World Traffic Cameras camera registry and OpenStreetMap roads" data-asof={r.cameraAsOf} data-count={r.stretches.length}>
+  <section data-block="observability-gaps" data-basis="registry" data-source="God's Eye View camera registry and OpenStreetMap roads" data-asof={r.cameraAsOf} data-count={r.stretches.length}>
     <h2>Longest stretches with no camera within {r.params.radiusM / 1000} km</h2>
     <p>A stretch is a run of neighbouring sample points that all have no camera in range. Its length is the number of points in the run times {r.params.spacingM / 1000} km, so it is accurate to about a kilometre. Coordinates are latitude, longitude.</p>
     <table>

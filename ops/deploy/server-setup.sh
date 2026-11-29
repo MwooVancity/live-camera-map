@@ -4,7 +4,7 @@
 # Run from a clone of this repo. Safe to run again (update = git pull, then this). Never edits gev/, never takes a key.
 # The result listens on 127.0.0.1:8080 only; connecting a tunnel to it is a separate step (docs/deploy/runbook.md).
 set -euo pipefail
-host="${1:?usage: server-setup.sh <public hostname> <site origin, e.g. https://worldtrafficcameras.com>}"
+host="${1:?usage: server-setup.sh <public hostname> <site origin, e.g. https://godseyeview.ca>}"
 origin="${2:?usage: server-setup.sh <public hostname> <site origin>}"
 [[ "$host" =~ ^[A-Za-z0-9.-]+$ ]] || { echo "bad hostname: $host" >&2; exit 2; }
 [[ "$origin" =~ ^https://[A-Za-z0-9.-]+$ ]] || { echo "site origin must be https://name, no path: $origin" >&2; exit 2; }

@@ -23,7 +23,7 @@ export const RESTRICTED_SOURCES = ['src/data/local_data/telegeography_submarine_
 // left whole cities (Seattle, Atlanta) off the static map (docs/human-testing-2026-11-26.md). The tests fail if any camera is dropped.
 export const CAMERA_CAP = 40000;
 
-export const FRAME_ANCESTORS = 'https://worldtrafficcameras.com https://www.worldtrafficcameras.com https://worldtrafficcameras.pages.dev';
+export const FRAME_ANCESTORS = 'https://godseyeview.ca https://www.godseyeview.ca https://worldtrafficcameras.pages.dev';
 // Browser-direct hosts the keyless globe may call. Allowlist = every other host (open-meteo, GBIF, OpenSnowMap, Google, news...) is blocked by the browser.
 // Each has an allowed row in data/source-permissions.json (OpenStreetMap, the map=osm share links; Esri, OpenFreeMap, Re:Earth/Mapterhorn, NASA GIBS, USGS).
 const DATA_HOSTS = 'https://tile.openstreetmap.org https://services.arcgisonline.com https://server.arcgisonline.com https://tiles.openfreemap.org https://terrain.reearth.land https://tiles.mapterhorn.com https://gibs.earthdata.nasa.gov https://basemap.nationalmap.gov';
@@ -106,16 +106,12 @@ function registryRows(root = ROOT) {
   return buildRows(c.cameras || c, s.sources || s, {}, perms, new Date(), NaN, mapOnlySources(perms)).rows;
 }
 
-// Our name on the map (owner 2026-11-27). GEV is MIT: the upstream files stay untouched, the built copy is renamed, and
-// GEV's licence and copyright notice ship as /LICENSE-gods-eye-view.txt.
+// Map wording (owner 2026-11-27). Since 2026-11-28 the site itself is named God's Eye View (godseyeview.ca), so GEV's
+// own title stays. GEV is MIT: upstream files untouched, the built copy is edited, licence ships as /LICENSE-gods-eye-view.txt.
 export const BRAND = [
-  [/"GOD'S EYE "(\),[^)]{0,60}?)"VIEW"/g, '"WORLD TRAFFIC "$1"CAMERAS"'],
-  [/GOD'S EYE (<span class="title-accent">)VIEW/g, 'WORLD TRAFFIC $1CAMERAS'],
-  [/God['’]s Eye View/g, 'World Traffic Cameras'],
-  [/content="God's Eye"/g, 'content="World Traffic Cameras"'],
+  [/content="God's Eye"/g, `content="God's Eye View"`],
   [/NO PLACE LEFT BEHIND/g, 'EVERY OFFICIAL CAMERA, ONE MAP'],
   [/ENTER GOD MODE/g, 'EXPLORE THE MAP'],
-  [/"short_name": "God's Eye"/g, '"short_name": "Traffic Cameras"'],
   [/Live spatial intelligence in the browser\./g, 'Official traffic cameras and live world data on one map.'],
   [/GEV Stories/g, 'Map Stories'],
   [/Talk to GEV/g, 'Talk to the map'],
@@ -219,8 +215,7 @@ export function buildStaticMap({ gevDir, outDir, launch = '', rows = registryRow
   writeFileSync(join(out, 'api', 'cctv', 'sources'), JSON.stringify(catalog));
   writeFileSync(join(out, 'api', 'cctv', 'health'), '{"cameras":[]}'); // GEV polls this every 7 s; empty = status unknown
   const lib = libraryHosts(gevDir, JSON.parse(readFileSync(join(ROOT, 'data', 'source-permissions.json'), 'utf8')).sources);
-  // Our name is 21 letters against GEV's 14: a smaller title keeps it clear of the top-centre buttons (owner 2026-11-27).
-  const meta = `<meta http-equiv="Content-Security-Policy" content="${cspFor(lib.hosts)}"><style>#title-bar h1{font-size:17px;letter-spacing:4px}</style>`;
+  const meta = `<meta http-equiv="Content-Security-Policy" content="${cspFor(lib.hosts)}">`;
   for (const f of walk(out).filter((x) => x.endsWith('.html'))) { const s = readFileSync(f, 'utf8'); writeFileSync(f, /<head[^>]*>/i.test(s) ? s.replace(/<head[^>]*>/i, (h) => h + meta) : meta + s); }
   const mly = String(process.env.MAPILLARY_CLIENT_TOKEN || '').trim();
   writeFileSync(join(out, '_redirects'), REDIRECTS + mapillaryRedirects(mly));

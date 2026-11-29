@@ -24,4 +24,4 @@ export const MAP_LAYER_HOSTS = [
   ...['gibs-a', 'gibs-b', 'gibs-c', 'wvs', 'cmr'].map((h) => ({ host: `${h}.earthdata.nasa.gov`, what: 'the Recent Imagery layer (NASA)', permId: 'nasa-gibs-wmts-tiles-worldview-snapshots-and-nasa-cmr-granule-catalog' })),
 ];
 
-export const OWN_HOST_NOTE = 'worldtrafficcameras.com';
+export const OWN_HOST_NOTE = 'godseyeview.ca';

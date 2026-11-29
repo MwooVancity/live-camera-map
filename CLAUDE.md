@@ -1,4 +1,4 @@
-# CLAUDE.md: World Traffic Cameras (worldtrafficcameras.com)
+# CLAUDE.md: God's Eye View (godseyeview.ca)
 
 Read `plan.md` first (NOW list on top). Full pre-trim rules with every dated owner quote: `docs/archive/CLAUDE-2026-11-28-before-trim.md`. Rules that a test can check live in `ops/harness/rules.mjs`; this file keeps only what a test cannot check. A new owner correction goes in `ops/harness/failures.jsonl` with a test, not a new paragraph here.
 

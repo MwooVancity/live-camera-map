@@ -1,4 +1,4 @@
-Contact: mailto:contact@worldtrafficcameras.com
+Contact: mailto:contact@godseyeview.ca
 Expires: 2027-11-01T00:00:00.000Z
-Canonical: https://worldtrafficcameras.com/.well-known/security.txt
+Canonical: https://godseyeview.ca/.well-known/security.txt
 Preferred-Languages: en

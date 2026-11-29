@@ -1,5 +1,5 @@
 name: production
-# Builds the real site (worldtrafficcameras.com) with fresh feeds and deploys it to Cloudflare Pages.
+# Builds the real site (godseyeview.ca) with fresh feeds and deploys it to Cloudflare Pages.
 # Does NOTHING until the owner adds the two repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (plan.md owner to-do),
 # so it adds no load before it can deploy. AFTER the secrets are set, staging.yml and this workflow BOTH run every importer and an 18-minute
 # health probe every 3 hours (twice the source load): owner decision B13 (code review 2026-11-25), schedules unchanged until it is made.
@@ -15,7 +15,7 @@ concurrency:
   group: production
   cancel-in-progress: true
 env:
-  PUBLIC_SITE_URL: https://worldtrafficcameras.com
+  PUBLIC_SITE_URL: https://godseyeview.ca
 jobs:
   configured:
     runs-on: ubuntu-latest
@@ -140,12 +140,12 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          for D in worldtrafficcameras.com www.worldtrafficcameras.com; do
+          for D in godseyeview.ca www.godseyeview.ca; do
             curl -s -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/worldtrafficcameras/domains" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" --data "{\"name\":\"$D\"}" | head -c 300; echo
           done
       - name: The live domain must load (runs after the deploy, so it blocks nothing; a red run means visitors cannot reach the site)
         run: |
-          for U in https://worldtrafficcameras.com/ https://www.worldtrafficcameras.com/; do
+          for U in https://godseyeview.ca/ https://www.godseyeview.ca/; do
             curl -sSf --retry 5 --retry-delay 20 --retry-all-errors --max-time 30 -o /dev/null "$U"
             echo "OK $U"
           done

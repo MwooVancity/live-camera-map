@@ -6,7 +6,14 @@
 
 Close to done: site live (noindex), 24,382 cameras from 31 sources in 15 countries, /map/ = static GEV, GEV layer parity confirmed by ChatGPT 2026-11-28 ("nothing new").
 
-1. [ ] I-5 road weather text: "(unit not stated by Caltrans)" repeats; "humidity % 16" order wrong.
+0. Gaps to #1 (owner 2026-11-28: "what else are we missing from getting to #1"), worst first:
+   a. OWNER: noindex is on, so Google ranks us for nothing. Nothing else matters until "go live". Claude: pre-live checklist below, then ask once.
+   b. OWNER at go-live: Search Console verify + sitemap submit (Claude prepares the DNS TXT / sitemap URL).
+   c. [ ] Pre-live checklist: phone screenshots of home, /map/, 1 city, 1 road; PageSpeed (free API) phone score for those 4; fix anything red.
+   d. [ ] /map/ speed: DONE loading cover + 1-year cache on GEV bundles (2026-11-28); first visit 7.5 MB / ~9 s is GEV code (immutable).
+   e. [ ] Guides top 10 (item 6) and /gods-eye-view/ page (item 7): the pages that can win searches clones do not answer.
+   f. [ ] Links in: no backlinks yet. Free listings Claude can draft (awesome-lists on GitHub ranked by stars, OSM wiki); owner posts anything needing an account.
+1. [x] I-5 road weather text: DONE live 2026-11-28; road intro now names agencies only (no "WSDOT: highway cameras are listed").
 2. [ ] Phone-size screenshots of Seattle, I-5, SR-520 (Chrome resize failed; find another way or say unverified).
 3. [ ] Map layers still to test on /map/ (no server): Panoramax, Ski Pistes stays off, Mapped ALPR (licence row first), NWS alert count, NASA recent imagery (draw a box), bundled dams/datacenters, USGS topo, night lights, visual styles/HUD/Director/share links, Stories, Submarine Cables toggle loads nothing.
 4. [ ] Catalogue audit follow-ups: merge ~2,635 likely duplicate cameras (pairs within 10 m); confirm MLIT 32,983-byte placeholder picture.
@@ -21,7 +28,7 @@ Done 2026-11-26 to 11-28 (detail in git log and section 9): GEV camera packs imp
 ## 0. Header
 - Goal: free world directory of live traffic cameras with road conditions, camera health and a free map, no sign-in. Link-out only until a source allows pictures.
 - End game: beat argosatlas.com, godsviewai.com, godseyeview.space page for page; pass Argos traffic (Search Console vs Ahrefs). Money: ads, affiliate, donations beside data, never a paywall. A penalised site earns $0.
-- Site: World Traffic Cameras, worldtrafficcameras.com (Cloudflare). Name and URL in site/src/config.mjs. Noindex until Mike says "go live".
+- Site: God's Eye View, godseyeview.ca (Cloudflare). Moved 2026-11-28 (owner: exact name beats extension; .ca country signal accepted; old domain dropped, no redirects). Name and URL in site/src/config.mjs. Noindex until Mike says "go live".
 - Counts are never kept by hand: `node ops/status-counts.mjs`.
 - Debates: ChatGPT every round (owner 2026-11-28); DeepSeek dropped; Gemini when available.
 

@@ -54,12 +54,12 @@ const plural = (k, one, many) => `${k} ${k === 1 ? one : many}`;
   </section>
 
   {hb ? (
-    <section data-block="health" data-source="World Traffic Cameras health checker" data-asof={hb.asof} data-count={hb.total}>
+    <section data-block="health" data-source="God's Eye View health checker" data-asof={hb.asof} data-count={hb.total}>
       <h2>Camera health on {title}</h2>
       <p>Last check {when(hb.asof)}: {hb.counts.reachable} reachable, {hb.counts.stale} stale, {hb.counts.unavailable} unavailable, {hb.counts.unknown} unknown, out of {hb.total} cameras. {linkCheckText(hres)}</p>
     </section>
   ) : (
-    <section data-block="health" data-source="World Traffic Cameras health checker" data-asof="not-checked">
+    <section data-block="health" data-source="God's Eye View health checker" data-asof="not-checked">
       <h2>Camera health on {title}</h2>
       {hReason === 'stale'
         ? <p>Not checked recently. Our last camera check is more than 24 hours old, so we show no status for these {n} links rather than an old one.</p>
@@ -67,7 +67,7 @@ const plural = (k, one, many) => `${k} ${k === 1 ? one : many}`;
     </section>
   )}
 
-  <section data-block="tests" data-basis="registry" data-source="World Traffic Cameras" data-asof={asof}>
+  <section data-block="tests" data-basis="registry" data-source="God's Eye View" data-asof={asof}>
     <h2>Why this page exists</h2>
     <p class="meta">Helpful: one road, every licensed official camera link on it, sorted by position along the road, so you can open the right agency page first. Gain: the order, the left-out count and a checked status beside every link, which the agency lists do not give. HCU: every number comes from the agency list and our own link check, one source credit per camera, no pictures and no verdict on the road.</p>
   </section>
