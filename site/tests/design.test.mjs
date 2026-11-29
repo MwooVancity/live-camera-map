@@ -68,7 +68,7 @@ test('every built page has the GEV shell; home, region, city and road pages have
   for (const f of pages) {
     const html = readFileSync(new URL(f.split(sep).join('/'), dir), 'utf8'), r = f.split(sep).join('/');
     assert.ok(html.includes('id="tabs"'), r);
-    if (r === 'index.html' || /^cameras\/[^/]+\/[^/]+\//.test(r) || /^roads\/[^/]+\//.test(r)) { n++; assert.ok(html.includes('class="tiles"') && html.includes('class="scope"'), r); }
+    if (r === 'index.html' || /^cameras\/[^/]+\/[^/]+\//.test(r) || /^roads\/[^/]+\//.test(r)) { n++; assert.ok(html.includes('class="tiles') && html.includes(r === 'index.html' ? 'class="earth"' : 'class="scope"'), r); }
   }
   assert.ok(n > 80, String(n));
 });

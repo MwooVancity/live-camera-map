@@ -1,11 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import Scope from '../components/Scope.astro';
+import Earth from '../components/Earth.astro';
+import { roadSlug } from '../../../ops/importers/lib/registry.mjs';
 import { SITE_URL, SITE_NAME } from '../config.mjs';
 import { cameras, countsBy, registryDate, loadedDistricts, splitCount, riverTail } from '../lib/data.mjs';
 import { mapUrl } from '../lib/search-index.mjs';
 import { centreOf } from '../lib/area.mjs';
-import { curatedPlaces, regionsWithPages, regionInfo, cityRoute, countriesWithPages, countryName, countryRoute, GUIDES } from '../lib/pages.mjs';
+import { curatedPlaces, regionsWithPages, regionInfo, cityRoute, countriesWithPages, countryName, countryRoute, curatedRoads, roadCams, GUIDES } from '../lib/pages.mjs';
 const total = cameras.length;
 const { traffic } = splitCount(cameras); // river cameras (MLIT, Taiwan WRA) counted apart in every headline
 const rivers = riverTail(cameras);
@@ -37,37 +38,39 @@ import { loadHealth, neverChecked, cityHealth } from '../lib/health.mjs';
 const check = cityHealth(cameras, loadHealth()).block; // null = no check, or one too old to show: then nothing is claimed
 const unchecked = check?.counts.unknown ?? neverChecked(cameras);
 const healthOk = Boolean(check);
+const byRoad = countsBy(roadCams(cameras), 'road');
+const roads = curatedRoads(roadCams(cameras)).sort((a, b) => byRoad[b] - byRoad[a]).slice(0, 8);
+const num = (n) => n.toLocaleString('en-US');
+const START = ['cameras-along-your-route', 'check-roads-before-you-drive', 'camera-black-or-frozen', 'mountain-pass-snow-cameras', 'is-the-road-really-closed', 'use-the-3d-globe'].map((x) => GUIDES.find((g) => g.slug === x)).filter(Boolean);
 const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
 ---
 <Base title={`Free official traffic camera directory | ${SITE_NAME}`} description={`Free traffic camera directory: ${traffic} official traffic camera links${rivers} in ${nCountries} countries. No account, no quota, no ad before a camera. Each links to its official source.`} route="/" noSearch ld2={{ '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/' }}>
+  <Earth label={`The Earth at night with the positions of our ${num(total)} cameras`} />
   <section class="hero">
-    <h1>Free official traffic cameras</h1>
-    <div class="deck">
-    <div class="side panel"><h2>Worldwide now</h2>
-    <dl class="tiles"><div><dt>Traffic cameras</dt><dd>{traffic}</dd></div><div><dt>Countries</dt><dd>{nCountries}</dd></div><div><dt>Official sources</dt><dd>{sourcesN}</dd></div>{check && <div><dt>Link checked</dt><dd>{total - unchecked}</dd></div>}</dl>
-    <p><strong>{traffic}</strong> official traffic camera links{rivers} in <strong>{nCountries}</strong> countries{!check ? '' : unchecked > 0 ? <>; our link check covers {total - unchecked} of them, and {unchecked} have no check result (<a href="/status/">see status</a>)</> : <>, each one checked by us</>}. No account, no pictures copied: every name goes to the official source.</p>
-    <p class="stats"><span>List updated {registryDate}</span><span>{sourcesN} official sources</span>{healthOk && <span>Health checked every few hours</span>}</p>
-    </div>
-    <div class="mid">
-    <div id="hero-search" class="search hero-search" role="search" style="max-width:36rem;margin:12px 0 16px">
+    <p class="kicker">Free. {nCountries} countries. {sourcesN} official sources.</p>
+    <h1>Official traffic cameras. One&nbsp;globe.</h1>
+    <p class="lead">Find the camera for your road and open it at its official source. No account.</p>
+    <div id="hero-search" class="search hero-search" role="search">
       <form hidden>
         <label class="sr" for="hero-search-box">Search cities, roads and places</label>
-        <input id="hero-search-box" type="search" placeholder="Search a city or highway" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hero-search-list" aria-autocomplete="list" style="font-size:1.15rem;min-height:52px" />
+        <input id="hero-search-box" type="search" placeholder="Search a city or highway" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hero-search-list" aria-autocomplete="list" />
         <ul id="hero-search-list" role="listbox" aria-label="Search results" hidden></ul>
         <div class="sr" role="status" aria-live="polite"></div>
       </form>
       <noscript>Search needs JavaScript. <a href="/cameras/">Cameras by place</a> <a href="/roads/">Cameras by road</a></noscript>
     </div>
-    <Scope cams={cameras} place="the world" globe />
-    <p class="actions"><a class="cta" href="/map/">Open the map</a> <a class="cta2" href="/cameras/">Browse all cameras</a> <button type="button" id="near-btn" class="cta2" hidden>Cameras near me</button></p>
-    </div>
-    <div class="side panel"><h2 id="countries">Cameras by country</h2>
-    <ul class="plain">{countryList.map((c) => <li><a href={countryRoute(c)}>{countryName(c)} <span class="n">{byCountry[c]}</span></a></li>)}</ul>
-    </div>
-    </div>
+    <p class="actions"><a class="cta" href="/map/">Open the map</a> <button type="button" id="near-btn" class="cta2" hidden>Cameras near me</button> <a class="cta2" href="/cameras/">Browse all cameras</a></p>
     <div id="near" aria-live="polite" hidden><p id="near-msg" class="meta"></p><ul id="near-list"></ul></div>
     <script type="application/json" id="near-data" set:html={JSON.stringify(near).replace(/</g, '\\u003c')}></script>
+    <dl class="tiles big"><div><dt>Traffic cameras</dt><dd>{num(traffic)}</dd></div><div><dt>Countries</dt><dd>{nCountries}</dd></div><div><dt>Official sources</dt><dd>{sourcesN}</dd></div>{check && <div><dt>Link checked</dt><dd>{num(total - unchecked)}</dd></div>}</dl>
   </section>
+  <h2 id="countries">Cameras by country</h2>
+  <ul class="cards">{countryList.map((c) => <li><a href={countryRoute(c)}><b>{num(byCountry[c])}</b>{countryName(c)}</a></li>)}</ul>
+  <h2>Start with a road</h2>
+  <ul class="cards roads">{roads.map((r) => <li><a href={`/roads/${roadSlug(r)}/`}><b>{r}</b>{num(byRoad[r])} cameras in driving order</a></li>)}</ul>
+  <h2>Before you drive</h2>
+  <ul class="cards guides">{START.map((g) => <li><a href={`/guides/${g.slug}/`}>{g.title}</a></li>)}</ul>
+  <p><strong>{traffic}</strong> official traffic camera links{rivers} in <strong>{nCountries}</strong> countries{!check ? '' : unchecked > 0 ? <>; our link check covers {total - unchecked} of them, and {unchecked} have no check result (<a href="/status/">see status</a>)</> : <>, each one checked by us</>}. No account, no pictures copied: every name goes to the official source. List updated {registryDate}.</p>
   <details class="where">
     <summary>Where the counts come from</summary>
     <p>{SITE_NAME} lists {traffic} traffic cameras{rivers} in {list}, each one a link to the official source ({regions.map((r) => `${regionName(r)}: ${byRegion[r]}${r === 'california' ? ` from Caltrans districts ${loadedDistricts.join(', ')}` : ` from ${regionInfo(r).agency}`}`).join('; ')}). We show where the cameras are, which roads they cover and when our list was last updated{registryDate ? ` (${registryDate})` : ''}. We do not copy camera pictures.</p>
@@ -82,8 +85,9 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
     ))}
   </div>
   <p><a href="/cameras/">All countries and regions</a> | <a href="/roads/">Cameras by road</a> | <a href="/status/">Camera network status</a> | <a href="/saved/">Your saved cameras</a></p>
-  <h2>Guides</h2>
-  <ul>{GUIDES.map((g) => <li><a href={`/guides/${g.slug}/`}>{g.title}</a></li>)}</ul>
+  <p class="meta">Globe picture: NASA Black Marble and Blue Marble (NASA EOSDIS GIBS), recoloured. NASA does not endorse this site.</p>
+  <h2>All guides</h2>
+  <ul class="cols">{GUIDES.map((g) => <li><a href={`/guides/${g.slug}/`}>{g.title}</a></li>)}</ul>
   <script>
     // Optional "cameras near me": asks for the position only after a click, uses it in this browser only (nothing is sent anywhere).
     import { nearest } from '../lib/map-params.mjs';
@@ -111,14 +115,35 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
     }
   </script>
 </Base>
+<style is:global>
+  body > header:not(#x) { position: relative; z-index: 4; }
+  .hero { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; min-height: calc(max(640px, min(100svh, 1000px)) - 104px); pointer-events: none; }
+  .hero > * { pointer-events: auto; max-width: min(100%, 40rem); }
+  main .hero h1 { font: 700 clamp(2.5rem, 5.6vw, 5.4rem)/1 var(--font-body); letter-spacing: -.045em; max-width: 9.5ch; margin: 14px 0 18px; text-shadow: 0 2px 30px #05060b; }
+  .hero .kicker { margin: 0; font: 500 .86rem/1.4 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--cta); }
+  .hero .lead { margin: 0 0 22px; font-size: clamp(1.06rem, 1.5vw, 1.3rem); line-height: 1.45; color: #d7e3e9; max-width: 32rem; }
+  .hero .hero-search { width: 100%; flex: none; max-width: 34rem; margin: 0 !important; z-index: 5; }
+  .hero .hero-search input { font-size: 1.15rem; min-height: 60px; background: rgba(8, 18, 28, .92) !important; }
+  .hero .tiles.big { width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 44px 0 0; max-width: 44rem; }
+  .tiles.big > div { background: none; border: 0; border-left: 1px solid rgba(0, 212, 255, .4); border-radius: 0; padding: 2px 16px; }
+  .tiles.big dd { font-size: clamp(1.3rem, 2.4vw, 2.1rem); }
+  .hero .actions { margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 12px; }
+  .cta2 { display: inline-block; border: 1px solid var(--cta) !important; color: var(--cta) !important; text-decoration: none; }
+  main ul.cards { list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  main ul.cards.roads { grid-template-columns: repeat(4, minmax(0, 1fr)); } main ul.cards.guides { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  main ul.cards a { display: flex; flex-direction: column; justify-content: center; min-height: 92px; box-sizing: border-box; height: 100%; padding: 16px 18px; border: 1px solid var(--glass-line); border-radius: var(--radius); background: var(--glass); color: #d7e3e9; text-decoration: none; }
+  main ul.cards.guides a { font-weight: 600; font-size: 1.08rem; line-height: 1.35; color: var(--fg); }
+  main ul.cards a:hover { border-color: var(--cta); background: var(--accent-dim); }
+  main ul.cards b { font: 700 1.7rem/1.2 var(--font-mono); color: #fff; }
+  @media (max-width: 720px) {
+    .hero { justify-content: flex-start; padding-top: 8px; min-height: calc(max(660px, 100svh) - 78px); }
+    .hero .kicker { font-size: .74rem; letter-spacing: .04em; }
+    .hero .tiles.big, .hero .actions a.cta2 { display: none; }
+    main .hero h1 { margin: 8px 0 12px; } .hero .lead { margin-bottom: 14px; }
+    main ul.cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } main ul.cards.roads { grid-template-columns: repeat(2, minmax(0, 1fr)); } main ul.cards.guides { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
 <style>
-  .hero { padding: 28px 0 8px; }
-  .hero h1 { font-size: clamp(1.5rem, 4.6vw, 2.5rem); line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.01em; }
-  .lead { font-size: 1.2rem; max-width: 40em; }
-  .stats { display: flex; flex-wrap: wrap; gap: 8px 10px; padding: 0; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mut); }
-  .stats span { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
-  .actions { justify-content: center; margin-top: 14px; display: flex; flex-wrap: wrap; gap: 12px; }
-  .cta2 { display: inline-block; padding: 10px 18px; border: 1px solid var(--cta); border-radius: 6px; color: var(--cta); text-decoration: none; font-weight: 600; }
   .city-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 8px 32px; }
   .city-groups h3 { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mut); margin: 20px 0 6px; font-weight: 400; }
   .city-groups ul { list-style: none; margin: 0; padding: 0; }

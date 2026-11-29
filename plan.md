@@ -3,11 +3,11 @@
 Older detail: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-full.md.
 
 ## Next (top to bottom; the Stop hook reads this heading)
-2. WAITING search data: guides 11 to 26 (docs/decisions/2026-11-28-guides-to-be-number-one.md).
+2. NOW guides (owner 2026-11-29: still missing, not the most helpful): Photocraft pattern = run the real job on our site, publish the dated result with failures and settings, never a tutorial; stale result fails the build. Left: guides 11 to 26 (docs/decisions/2026-11-28-guides-to-be-number-one.md).
 4. WAITING server: 813 parity gaps, Data Library hosts, Directions.
 6. WAITING feed: Estonia road page is an old cached copy on the live site (its feed times out; search-blocked). Never merge the 558 views; tfl and taiwanwra keep their last good rows.
-1. WAITING next scheduled staging run (75 min limit) to clear GITHUB RED; jobs, not runs, tell red; never dispatch while one is queued. Then WAITING 2026-11-30 fresh ChatGPT screenshot review.
-3. WAITING 2026-11-30: show the new pages with screenshots to a fresh ChatGPT (upload limit). First pages to index: /, /roads/i-5/, /cameras/finland/finland/, /cameras/united-kingdom/london/, /cameras/united-states/california/los-angeles/. Positions: docs/chatgpt-prompts/2026-11-29-go-live-readiness.md.
+1. WAITING next scheduled staging run (75 min limit) to clear GITHUB RED; jobs, not runs, tell red; never dispatch while one is queued. Then fresh ChatGPT or Gemini screenshot review (no date: try every turn).
+3. Show the new pages with screenshots to a fresh ChatGPT or Gemini. First pages to index: /, /roads/i-5/, /cameras/finland/finland/, /cameras/united-kingdom/london/, /cameras/united-states/california/los-angeles/. Positions: docs/chatgpt-prompts/2026-11-29-go-live-readiness.md.
 7. WAITING search data (minute-fresh, needs a browser fetch; few places each): I-10 truck parking (6 sites), Hong Kong journey times; Orange County times cut (fake positions). WAITING go-live: reliability history, refresh interval, incident to camera.
 8. WAITING search data: border, agency, ferry, hazard pages, Photon, Queensland, Kentucky, Spanish.
 9. WAITING go-live: HSTS, real phone, mobile speed, Rich Results Test, licence expiry 2027-05-21.
