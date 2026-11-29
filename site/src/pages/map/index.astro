@@ -47,10 +47,10 @@ const near = buildEntries(cameras).filter((e) => e.kind === 'city' || e.kind ===
     import { parseMapParams, gevHash, nearest } from '../../lib/map-params.mjs';
     const p = parseMapParams(location.search);
     const frame = document.querySelector('iframe.map');
-    // ponytail: frame 'load' = scripts done; the globe paints ~1 s later, so hide after a short delay. No signal from inside the cross-origin frame.
+    // ponytail: frame 'load' fires before GEV draws (a grey box showed after 1.5 s on the live site 2026-11-28), so wait 5 s. No signal from inside the cross-origin frame.
     const cover = document.getElementById('map-loading');
     if (frame && cover) {
-      frame.addEventListener('load', () => setTimeout(() => cover.remove(), 1500), { once: true });
+      frame.addEventListener('load', () => setTimeout(() => cover.remove(), 5000), { once: true });
       setTimeout(() => { const t = document.getElementById('map-loading-text'); if (t) t.innerHTML = 'Still loading. A slow connection can take 30 seconds or more. The <a href="/cameras/">camera lists</a> have every camera without the globe.'; }, 20000);
     }
     if (p && frame) {

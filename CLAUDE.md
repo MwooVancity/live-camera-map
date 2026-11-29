@@ -1,6 +1,6 @@
 # CLAUDE.md: God's Eye View (godseyeview.ca)
 
-Read `plan.md` first (NOW list on top). Full pre-trim rules with every dated owner quote: `docs/archive/CLAUDE-2026-11-28-before-trim.md`. Rules that a test can check live in `ops/harness/rules.mjs`; this file keeps only what a test cannot check. A new owner correction goes in `ops/harness/failures.jsonl` with a test, not a new paragraph here.
+Read `plan.md` first ("## Next" list on top; a turn ends only when it is done, blocked on the owner, or the owner asked a question). Full pre-trim rules with every dated owner quote: `docs/archive/CLAUDE-2026-11-28-before-trim.md`. Rules that a test can check live in `ops/harness/rules.mjs`; this file keeps only what a test cannot check. A new owner correction goes in `ops/harness/failures.jsonl` with a test, not a new paragraph here.
 
 ## Goal
 Free, search-first world traffic-camera directory plus the GEV map at /map/. Beat argosatlas.com, godsviewai.com and godseyeview.space on helpfulness and information gain; pass Argos traffic (Search Console vs Ahrefs, ~500k visits/month). Before building a page or block, one line "Beats Argos by: ...", else do not build it. Floor: everything GEV and Argos Maps do. Never call a feature "blocked": give it a next action in plan.md.
@@ -20,6 +20,8 @@ Free, search-first world traffic-camera directory plus the GEV map at /map/. Bea
 - **Proof:** before saying a page, map or feature works, use the live build in a real browser and look at desktop and phone screenshots. Tests and curl do not count. Say what could not be tried.
 - **ChatGPT** (Chrome guest/temporary chat) for plan-changing decisions and big reviews, not small lookups. Save the packet first as docs/chatgpt-prompts/YYYY-MM-DD-slug.md from TEMPLATE.md (owner's exact words, facts with sources, evidence, question, GAP CHECK block); read the whole reply; verify claims; log in plan.md section 9 with PROMPT: and MISSING: (harness test enforces). Gemini on "Deeper analysis" when available.
 - **Info-gain debate:** each page type goes through ChatGPT rounds until a round where nobody names anything new that is helpful, true and sourced.
+- **HARD RULE: one plan.** Every task and decision goes in plan.md the moment it is found, one line. No new .md files (hook and harness test refuse them); only ChatGPT packets in docs/chatgpt-prompts/ (decision text goes at the packet's end) and docs/archive/. Subagents get this rule too.
+- plan.md: trim as much as possible after every batch (under 8 KB, harness test); cut text goes to docs/archive/, nothing deleted.
 - Commit and push after every batch. Pre-commit runs the site tests (~6-8 min). Deploy: `gh workflow run production.yml --ref main`.
 - End each task with: what changed, what was verified, what is unverified.
 

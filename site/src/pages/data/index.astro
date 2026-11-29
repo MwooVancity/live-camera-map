@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { SITE_NAME } from '../../config.mjs';
+import { SITE_NAME, SITE_URL } from '../../config.mjs';
 import { countryName } from '../../lib/pages.mjs';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -8,7 +8,7 @@ import { resolve } from 'node:path';
 const m = JSON.parse(readFileSync(resolve(process.cwd(), 'public/data/manifest.json'), 'utf8'));
 const mb = (b) => (b / 1048576).toFixed(1) + ' MB';
 ---
-<Base title={`Download camera lists as CSV | ${SITE_NAME}`} description={`${m.total} official traffic camera links as spreadsheet files, one per country, each row with its source, licence and credit.`} route="/data/" crumbs={[{ name: 'Camera list downloads', route: '/data/' }]}>
+<Base title={`Download camera lists as CSV | ${SITE_NAME}`} description={`${m.total} official traffic camera links as spreadsheet files, one per country, each row with its source, licence and credit.`} ld2={{ '@type': 'Dataset', name: 'Official traffic camera links', description: `${m.total} official traffic camera links, one row per camera, with source, licence, credit and position. Each source keeps its own licence.`, url: SITE_URL + '/data/', dateModified: m.asof, distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: SITE_URL + '/data/cameras-all.csv' }] }} route="/data/" crumbs={[{ name: 'Camera list downloads', route: '/data/' }]}>
   <h1>Camera list downloads (CSV)</h1>
   <p>One spreadsheet row per camera: where it is, which agency runs it, the link to the agency's own camera page, our last link check, and the licence and credit that came with the data. The files hold links to official pages only, no pictures.</p>
   <section data-block="csv-downloads" data-basis="registry" data-source="God's Eye View camera registry" data-asof={m.asof} data-count={m.total}>

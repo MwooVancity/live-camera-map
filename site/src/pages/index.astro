@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE_NAME } from '../config.mjs';
+import { SITE_URL, SITE_NAME } from '../config.mjs';
 import { cameras, countsBy, registryDate, loadedDistricts, splitCount, riverTail } from '../lib/data.mjs';
 import { mapUrl } from '../lib/search-index.mjs';
 import { centreOf } from '../lib/area.mjs';
@@ -31,9 +31,9 @@ const unchecked = neverChecked(cameras);
 const healthOk = loadHealth() !== null;
 const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
 ---
-<Base title={`Free live traffic cameras: ${traffic} official links, no sign-in | ${SITE_NAME}`} description={`Free traffic camera directory: ${traffic} official traffic camera links${rivers} in ${nCountries} countries. No account, no quota, no ad before a camera. Each links to its official source.`} route="/" noSearch>
+<Base title={`Free official traffic camera directory | ${SITE_NAME}`} description={`Free traffic camera directory: ${traffic} official traffic camera links${rivers} in ${nCountries} countries. No account, no quota, no ad before a camera. Each links to its official source.`} route="/" noSearch ld2={{ '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/' }}>
   <section class="hero">
-    <h1>Free live traffic cameras</h1>
+    <h1>Free official traffic cameras</h1>
     <div id="hero-search" class="search hero-search" role="search" style="max-width:36rem;margin:12px 0 16px">
       <form hidden>
         <label class="sr" for="hero-search-box">Search cities, roads and places</label>

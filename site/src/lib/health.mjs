@@ -76,3 +76,6 @@ export const neverChecked = (cams) => cams.filter((c) => CONFIG.perSource?.[c.so
 
 // Share of checked cameras that answered over the recorded runs (one function for /status/ and /sources/); '-' when none.
 export const answered = (h) => { const a = Array.isArray(h) ? h.filter((x) => x && x.n > 0) : []; const n = a.reduce((s, x) => s + x.n, 0); return n ? `${Math.round((a.reduce((s, x) => s + x.ok, 0) / n) * 100)}% over ${a.length} run${a.length === 1 ? '' : 's'}` : '-'; };
+
+// One check time for a whole list, or '' when rows differ or any row has none.
+export const sharedCheckText = (texts) => (texts.length && texts[0] && texts.every((t) => t === texts[0]) ? texts[0] : '');

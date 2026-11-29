@@ -264,8 +264,8 @@ test('country hubs: in the sitemap, canonical, and each region hub says which co
   assert.ok(pages.get('/cameras/canada/british-columbia/').includes('href="/cameras/canada/"'));
   assert.ok(pages.get('/cameras/canada/british-columbia/mission/').includes('Canada.'), 'city page names its country');
 });
-test('road pages stay at /roads/<slug>/ and name their states and United States in their title', () => {
-  for (const r of pages.keys()) if (/^\/roads\/((wa|or)-)?(i|sr|us)-\d+[a-z]?\/$/.test(r)) assert.ok(/(California|Oregon|Washington)[^|]*, United States/.test(titleOf(pages.get(r))), r);
+test('road pages stay at /roads/<slug>/, name their states in the title and the United States in the intro', () => {
+  for (const r of pages.keys()) if (/^\/roads\/((wa|or)-)?(i|sr|us)-\d+[a-z]?\/$/.test(r)) { assert.ok(/(California|Oregon|Washington)[^|]* \|/.test(titleOf(pages.get(r))), r); assert.ok(/<p>\d+ cameras from [^<]*(California|Oregon|Washington), United States:/.test(pages.get(r)), r); }
   assert.ok(titleOf(pages.get('/roads/')).includes('California, Oregon and Washington'));
 });
 test('country hubs hold their own data, not swapped names: the sources and counts of the other country are absent', () => {

@@ -4,6 +4,7 @@ import assert from 'node:assert';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { decide } from './hook-pretool.mjs';
 import { gate } from './page-gate.mjs';
 
@@ -14,7 +15,7 @@ test('hook blocks Edit and Write under gev/', () => {
 });
 test('hook allows Edit outside gev/ and names that merely contain gev', () => {
   assert.strictEqual(decide('Edit', { file_path: 'C:\\Users\\x\\live-camera-map\\ops\\a.js' }), null);
-  assert.strictEqual(decide('Write', { file_path: 'docs/gevaluation.md' }), null);
+  assert.strictEqual(decide('Write', { file_path: 'docs/gevaluation.json' }), null);
 });
 test('hook blocks Bash writes in gev/, allows reads', () => {
   assert.ok(decide('Bash', { command: 'rm -rf gev/node_modules' }));
@@ -343,4 +344,39 @@ test('B8 a CSS url() background in a style attribute fails', () => {
 });
 test('B8 control: an own-origin image and a plain style attribute still pass', () => {
   assert.deepStrictEqual(gate(site({ city: (c, b) => page(b + '<img src="/logo.svg" alt="x"><div style="color:red">x</div>') }), md), []);
+});
+
+test('plan.md stays trimmed: under 8 KB (owner 2026-11-28 "trim planmd as much as possible"); the old 37 KB plan fails', () => {
+  const size = (f) => Buffer.byteLength(readFileSync(new URL(f, import.meta.url)));
+  assert.ok(size('../../plan.md') < 8192);
+  assert.ok(size('../../docs/archive/plan-2026-11-28-full.md') > 8192);
+});
+
+// 2026-11-28: the open items sat under '## NOW' while the keep-going Stop hook (~/.claude/hooks/plan-gate.mjs) reads '## Next', so it saw 0 items.
+const nextItems = (plan) => {
+  const lines = plan.split(/\r?\n/), at = lines.findIndex((l) => /^## Next\b/.test(l)), out = [];
+  for (let k = at + 1; at >= 0 && k < lines.length && !lines[k].startsWith('## '); k++) if (/^\d+[a-z]?\.\s/.test(lines[k])) out.push(lines[k]);
+  return out;
+};
+test('plan.md: every numbered task is under the one heading the Stop hook reads; the old layout fails', () => {
+  const plan = readFileSync(new URL('../../plan.md', import.meta.url), 'utf8');
+  assert.equal((plan.match(/^## Next\b/gm) || []).length, 1);
+  assert.ok(nextItems(plan).length > 0);
+  assert.doesNotMatch(plan, /^## NOW\b/m);
+  assert.equal(nextItems(['## NOW', '1. [ ] a', '## Next (x)', 'older items'].join('\n')).length, 0, 'the old layout shows the hook nothing');
+});
+
+// ---- one plan: no new .md files (owner 2026-11-28) ----
+test('hook refuses a new .md file, allows plan.md, packets, archive and files outside the project', () => {
+  assert.ok(decide('Write', { file_path: 'docs/decisions/new-thing.md' }));
+  assert.ok(decide('Write', { file_path: 'C:\\Users\\mwoo7\\Desktop\\live-camera-map\\docs\\todo.md'.replace('C:\\Users\\mwoo7\\Desktop\\live-camera-map', process.cwd()) }) || process.cwd().endsWith('site'));
+  assert.equal(decide('Write', { file_path: 'plan.md' }), null);
+  assert.equal(decide('Write', { file_path: 'docs/chatgpt-prompts/2099-01-01-x.md' }), null);
+  assert.equal(decide('Write', { file_path: 'docs/archive/x.md' }), null);
+  assert.equal(decide('Write', { file_path: join(tmpdir(), 'note.md') }), null);
+});
+test('tracked .md files outside packets and archive never grow past 84 (files made by a shell are caught here); they may only shrink', () => {
+  const root = new URL('../../', import.meta.url);
+  const files = execFileSync('git', ['ls-files', '--', '*.md'], { cwd: fileURLToPath(root), encoding: 'utf8' }).split(/\r?\n/).filter((f) => f && !/^(gev|docs\/archive|docs\/chatgpt-prompts)\//.test(f));
+  assert.ok(files.length > 0 && files.length <= 84, files.length + ' .md files: put the text in plan.md instead');
 });

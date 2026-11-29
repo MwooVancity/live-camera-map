@@ -196,3 +196,11 @@ test('item 41: /status/ shows the answered share from the per-source history, an
   assert.match(html, /<td>-<\/td>/, 'a source with no history shows a dash');
   assert.ok(html.includes('not proof that a camera shows a current scene'), 'the claim is bounded');
 });
+
+import { sharedCheckText } from '../src/lib/health.mjs';
+test('a shared check time is printed once only when every row has the same one', () => {
+  assert.equal(sharedCheckText(['a', 'a']), 'a');
+  assert.equal(sharedCheckText(['a', 'b']), '');
+  assert.equal(sharedCheckText(['a', '']), '');
+  assert.equal(sharedCheckText([]), '');
+});

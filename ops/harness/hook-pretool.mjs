@@ -1,6 +1,9 @@
 // Claude Code PreToolUse hook: refuse any write under gev/. Reads the hook JSON on stdin. Exit 2 = blocked.
 // Reads of gev/ are fine. Set GEV_BASELINE=1 to allow the baseline script's npm install inside gev/.
 import { fileURLToPath } from 'node:url';
+import { existsSync } from 'node:fs';
+import { dirname, isAbsolute, relative, resolve } from 'node:path';
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   let raw = '';
   process.stdin.on('data', (c) => (raw += c));
@@ -16,6 +19,14 @@ export function decide(tool, input) {
   const inGev = (p) => typeof p === 'string' && /(^|[\\/])gev[\\/]/.test(p.replace(/^\.[\\/]/, ''));
   if (['Edit', 'Write', 'NotebookEdit'].includes(tool) && inGev(input.file_path || input.notebook_path)) {
     return 'gev/ is immutable. Explain the blocker to Mike and use an external workaround.';
+  }
+  // Owner 2026-11-28: "why do we keep creating different files instead of just adding it to PlanMD? That needs to be a hard rule".
+  // A NEW .md file in this project is refused, except the ChatGPT packets, the archive and one-page site docs that already exist.
+  if (tool === 'Write' && typeof input.file_path === 'string' && /\.md$/i.test(input.file_path)) {
+    const full = resolve(ROOT, input.file_path), rel = relative(ROOT, full).replaceAll('\\', '/');
+    if (!rel.startsWith('..') && !isAbsolute(rel) && !/^docs\/(archive|chatgpt-prompts)\//.test(rel) && !existsSync(full)) {
+      return 'no new .md files. Tasks and decisions go in plan.md (one line each); long evidence goes at the end of its packet in docs/chatgpt-prompts/.';
+    }
   }
   if ((tool === 'Bash' || tool === 'PowerShell') && typeof input.command === 'string') {
     const c = input.command;
