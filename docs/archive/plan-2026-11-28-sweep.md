@@ -36,3 +36,7 @@ Procedure: archive section 9 and docs/chatgpt-prompts/TEMPLATE.md. Older rows: a
 | Date | Asked | Outcome (file) |
 |---|---|---|
 | 2026-11-28 | Beautiful design, SEO, helpfulness (ChatGPT temp chats 6b0b8507 and 6b0b8611, Gemini temp chat, 3 rounds each read whole; both ended "nothing new"; signed-in sessions, not guest) | PROMPT: docs/chatgpt-prompts/2026-11-28-beautiful-design-seo-helpfulness.md. Decision: docs/decisions/2026-11-28-beautiful-design-seo-helpfulness.md. 8-step spec: field borders, header, camera row, city order, road filter, content-visibility, guides and schema, dot map then /map/. Both saw 4 real screenshots. ChatGPT wrong: popup seen in a screenshot not attached; all 12 Seattle roads link (7 do). Corrects the website design row: weather stars are deliberate, attachments work. MISSING: real phone UNKNOWN; mobile CWV UNKNOWN; search demand UNKNOWN (noindex); map popup origin UNKNOWN; field border 1.35:1 VERIFIED(w3.org 1.4.11, computed); Dataset eligible type VERIFIED(Search Central). |
+
+## Finished, moved from plan.md 2026-11-29
+1. DONE: batches 1 and 2 live; map opens no card on load (a group click still opens the nearest). Human-testing 8 (phone map now starts 337 px down), 10 (Save on region lists, 3,829 buttons on Georgia) and 11 (signs detected) checked live 2026-11-29.
+3. DONE: GitHub checks green 2026-11-28; health.yml waits for the server by design.

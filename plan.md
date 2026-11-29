@@ -3,9 +3,7 @@
 The only plan and to-do file, under 5 KB, lines under 400 characters. Task detail, same item numbers: docs/archive/plan-2026-11-28-sweep.md (SWEEP). Older sections: docs/archive/plan-2026-11-28-full.md.
 
 ## Next (top to bottom; the Stop hook reads this heading)
-1. DONE: batches 1 and 2 live; map opens no card on load (a group click still opens the nearest). Human-testing 8 (phone map now starts 337 px down), 10 (Save on region lists, 3,829 buttons on Georgia) and 11 (signs detected) checked live 2026-11-29.
 2. WAITING search data: guides 11 to 26 (docs/decisions/2026-11-28-guides-to-be-number-one.md). 18 guides live or queued; no demand evidence for the rest (prove with the first ones). Owner may overrule.
-3. DONE: GitHub checks green 2026-11-28; health.yml waits for the server by design.
 4. WAITING server: parity audit has 0 unreviewed rows (2,282 in the map, 49 in the site, 1,356 excluded, 813 gaps); Data Library hosts, Directions. Layers: list on /gods-eye-view/ tested 2026-11-29. ALPR off (FlockHopper terms say nothing on third-party tile use). GEV icons DECIDED no: not licensed to us. Ski pistes not looked at.
 5. WAITING deploy of 3cebd4b: Cameras: sign wording and /status/ sign column built; check them live after the next deploy (about 690 expected). Daily per-source count cut: nobody reads it. Never merge the 558 views. tfl and taiwanwra keep their last good rows.
 6. WAITING deploy of 3cebd4b: Pages: check the deploy with the region wording fix live (Georgia, Baton Rouge, King County, Medellin no longer say "unchecked"). Georgia page: 27,606 page elements, check speed on a phone. Estonia road cameras: page 404 until the feed answers at import.
