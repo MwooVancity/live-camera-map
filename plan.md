@@ -6,14 +6,14 @@ Older detail: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-ful
 2. WAITING search data: guides 11 to 26 (docs/decisions/2026-11-28-guides-to-be-number-one.md).
 4. WAITING server: 813 parity gaps, Data Library hosts, Directions.
 6. WAITING feed: Estonia road page is an old cached copy on the live site (its feed times out; search-blocked). Never merge the 558 views; tfl and taiwanwra keep their last good rows.
-7. WAITING go-live, licence row first: Finland icy-road forecast and signs, I-10 truck parking, Orange County times, Hong Kong journey times, London disruptions; then reliability history, refresh interval, incident to camera.
+7. NOW, licence row first: Finland icy-road forecast and signs, I-10 truck parking, Orange County times, Hong Kong journey times, London disruptions; then reliability history, refresh interval, incident to camera.
 8. WAITING search data: border, agency, ferry, hazard pages, Photon, Queensland, Kentucky, Spanish.
 9. WAITING go-live: HSTS, real phone, mobile speed, Rich Results Test, licence expiry 2027-05-21.
 10. WAITING go-live: free listings (awesome-lists, OSM wiki), owner posts; Gemini info-gain run when its limit resets.
 12. WAITING server or keys: Ontario, WSDOT, BK-1, BD-1, CCTV-NOSWITCH, /api/route throttle, proxy CSP, rehearsals, then live layers. SWEEP 12.
 
 ## 1. OWNER ONLY
-- Say "go live". Buy the server last. Roll the Cloudflare token pasted in chat earlier, if not done.
+- "Go live" is the LAST step (owner 2026-11-29): server bought and running, then a fresh ChatGPT review says GO, then Mike. Gate: data/go-live.json. Buy the server before it. Roll the Cloudflare token pasted in chat earlier, if not done.
 - Keys by `gh secret set NAME --repo MwooVancity/live-camera-map` (Ontario 511, WSDOT). Sign-ups: Georgia, Utah, Alaska, Wisconsin, Sweden, Oregon TTIP, 511NY, Arizona, Ohio, AFDC.
 - Email forwarding for contact@godseyeview.ca. Iowa DOT indemnity clause. Stop the staging schedule?
 - Before ads: licence rows, Cesium credit, Esri imagery, OSM tiles. Optional: OpenSky, docs/argos-hands-on-checklist.md.

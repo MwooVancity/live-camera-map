@@ -1,8 +1,24 @@
 // B10: the build that is uploaded must be hidden from search unless LAUNCH is exactly "live" (case-sensitive).
-// Usage: node ops/harness/deploy-noindex.mjs <dir> <LAUNCH value>
+// Usage: node ops/harness/deploy-noindex.mjs <dir> <LAUNCH value>   or   --go-live <LAUNCH value>
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+// Owner 2026-11-29: go live is the last step, after the server and a fresh ChatGPT yes. LAUNCH=live alone is refused.
+// data/go-live.json: { "owner": exact words, "date": "YYYY-MM-DD", "serverUrl": "https://...", "packet": "docs/chatgpt-prompts/....md" }
+// The packet must hold the reviewer's own line "VERDICT: GO".
+export function goLiveProblems(root, launch) {
+  if (launch !== 'live') return [];
+  let g;
+  try { g = JSON.parse(readFileSync(join(root, 'data/go-live.json'), 'utf8')); } catch { return ['data/go-live.json is missing or unreadable']; }
+  const p = [];
+  if (!g || !/go live/i.test(g.owner || '')) p.push('no owner words saying go live');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(g?.date || '')) p.push('no date');
+  if (!/^https:\/\/\S+$/.test(g?.serverUrl || '')) p.push('no server address');
+  const f = g?.packet || '';
+  if (!/^docs\/chatgpt-prompts\/[\w.-]+\.md$/.test(f) || !existsSync(join(root, f)) || !/^VERDICT: GO\s*$/m.test(readFileSync(join(root, f), 'utf8'))) p.push('no ChatGPT packet with the line VERDICT: GO');
+  return p;
+}
 
 export function noindexProblems(dir, launch) {
   if (launch === 'live') return [];
@@ -26,6 +42,9 @@ export function noindexProblems(dir, launch) {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const gate = goLiveProblems(process.cwd(), process.argv[3]);
+  if (gate.length) { console.error('GO LIVE REFUSED:\n' + gate.join('\n')); process.exit(1); }
+  if (process.argv[2] === '--go-live') { console.log('go-live gate OK'); process.exit(0); }
   const probs = noindexProblems(process.argv[2], process.argv[3]);
   if (probs.length) { console.error(`DEPLOY BUILD IS INDEXABLE while LAUNCH=${JSON.stringify(process.argv[3])}:\n${probs.slice(0, 20).join('\n')}`); process.exit(1); }
   console.log(`deploy build check OK (LAUNCH=${JSON.stringify(process.argv[3])})`);

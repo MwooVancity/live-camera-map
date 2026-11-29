@@ -319,7 +319,22 @@ test('B4 an unreferenced test file is reported and the real repo has none', () =
 });
 
 // B10: the uploaded build must be hidden unless LAUNCH is exactly "live".
-import { noindexProblems } from './deploy-noindex.mjs';
+import { noindexProblems, goLiveProblems } from './deploy-noindex.mjs';
+test('go live is refused without owner words, date, server and a fresh ChatGPT GO; the workflow asks before anything deploys', () => {
+  const d = mkdtempSync(join(tmpdir(), 'gl-'));
+  mkdirSync(join(d, 'data')); mkdirSync(join(d, 'docs/chatgpt-prompts'), { recursive: true });
+  const put = (g, verdict) => { writeFileSync(join(d, 'data/go-live.json'), typeof g === 'string' ? g : JSON.stringify(g)); writeFileSync(join(d, 'docs/chatgpt-prompts/x.md'), verdict); };
+  const ok = { owner: 'go live', date: '2027-01-01', serverUrl: 'https://s.example', packet: 'docs/chatgpt-prompts/x.md' };
+  assert.deepStrictEqual(goLiveProblems(d, ''), []);
+  assert.equal(goLiveProblems(d, 'live').length, 1, 'no file');
+  put(ok, 'a\nVERDICT: GO\n'); assert.deepStrictEqual(goLiveProblems(d, 'live'), []);
+  put(ok, 'VERDICT: NO-GO'); assert.equal(goLiveProblems(d, 'live').length, 1);
+  put(ok, 'say VERDICT: GO or VERDICT: NO-GO'); assert.equal(goLiveProblems(d, 'live').length, 1, 'the question is not the answer');
+  for (const k of Object.keys(ok)) { put({ ...ok, [k]: '' }, 'VERDICT: GO'); assert.equal(goLiveProblems(d, 'live').length, 1, k); }
+  put('null', ''); assert.ok(goLiveProblems(d, 'live').length); put('{', ''); assert.ok(goLiveProblems(d, 'live').length);
+  const y = readFileSync(new URL('../../.github/workflows/production.yml', import.meta.url), 'utf8');
+  assert.ok(y.indexOf('deploy-noindex.mjs --go-live') > 0 && y.indexOf('deploy-noindex.mjs --go-live') < y.indexOf('pages deploy'));
+});
 test('B10 deploy build check: indexable build fails, hidden build passes, only exact "live" skips', () => {
   const d = mkdtempSync(join(tmpdir(), 'nx-'));
   writeFileSync(join(d, 'robots.txt'), 'User-agent: *\nAllow: /\n');

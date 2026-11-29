@@ -44,7 +44,10 @@ jobs:
           git clone https://github.com/bilawalsidhu/gods-eye-view gev
           git -C gev checkout "$(cut -d' ' -f1 ops/upstream-base.txt)"
       - name: Gates that must pass before anything deploys (B3, the same checks immutability.yml runs)
+        env:
+          LAUNCH: ${{ vars.LAUNCH }}
         run: |
+          node ops/harness/deploy-noindex.mjs --go-live "$LAUNCH"
           node tests/immutability/check.mjs
           node --test tests/licensing/licensing.test.mjs
           node ops/lint/preflight.mjs
