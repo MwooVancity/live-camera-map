@@ -4,8 +4,8 @@ Older detail: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-ful
 
 ## Next (top to bottom; the Stop hook reads this heading)
 2. WAITING search data: guides 11 to 26 (docs/decisions/2026-11-28-guides-to-be-number-one.md).
-4. WAITING server: 813 parity gaps, Data Library hosts, Directions. Ski pistes not looked at.
-6. WAITING feed: Estonia road page is an old cached copy on the live site (its feed times out; search-blocked). Georgia speed on a phone. Never merge the 558 views; tfl and taiwanwra keep their last good rows.
+4. WAITING server: 813 parity gaps, Data Library hosts, Directions.
+6. WAITING feed: Estonia road page is an old cached copy on the live site (its feed times out; search-blocked). Never merge the 558 views; tfl and taiwanwra keep their last good rows.
 7. WAITING go-live, licence row first: Finland icy-road forecast and signs, I-10 truck parking, Orange County times, Hong Kong journey times, London disruptions; then reliability history, refresh interval, incident to camera.
 8. WAITING search data: border, agency, ferry, hazard pages, Photon, Queensland, Kentucky, Spanish.
 9. WAITING go-live: HSTS, real phone, mobile speed, Rich Results Test, licence expiry 2027-05-21.
@@ -21,6 +21,7 @@ Older detail: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-ful
 ## 2. STATUS
 - Site: godseyeview.ca, live, noindex; worldtrafficcameras.com dropped, still attached in Cloudflare. Google and Bing verified.
 - Counts: `node ops/status-counts.mjs`.
+- Georgia page, simulated phone 2026-11-29: 91 to 99, LCP 1.9 to 2.9 s (Lighthouse, 3 runs).
 - Map: 7.5 MB; splash still up at 10 s on this laptop once. Phone not tested.
 
 - After go-live measure US ranking (.ca is a Canada signal). Open-Meteo is restricted.
