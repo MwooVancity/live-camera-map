@@ -38,19 +38,23 @@ export const CONFIG = { concurrency: 6, hostDelayMs: 100, maxRequests: 14000, bu
   // robots.txt names no /transportation/ path; read 2026-11-23). The picture files carry Cache-Control max-age=60, so a request a second
   // or two apart is far below what a browser page of them makes: 2 workers, 500 ms between requests (at most 2 a second), HEAD only.
   perSource: {
+    // "Unavailable" signs served with 200, found by identical sizes across cameras and LOOKED AT one by one on 2026-11-28: Georgia "STREAM NOT AVAILABLE" (98), Washington (40), Hong Kong "No Service" (43),
+    // Toronto (15), Tallinn (10), DriveBC black frame (10). The Caltrans sign carries a clock, so its size moves between about 16,775 and 16,856 bytes (477 cameras; 9 of 9 looked at in the range were the sign).
+    // ponytail: a live Caltrans picture can fall in that range by chance (about 1 in 100 of those marked); a content check would need a whole picture per camera.
+    caltrans: { placeholders: [{ contentType: 'image/jpeg', minLength: 16770, maxLength: 16860 }] },
     // GEV camera packs default to no request; the ones whose picture host was read and tested on 2026-11-28 are overridden below.
     ...Object.fromEntries(GEV_PACKS.map((p) => [p.sourceId, { skip: 'picture-host-not-reviewed' }])),
     // Read and tested 2026-11-28 (UTC): robots.txt, then HEAD on 2-10 real links and one made-up id each. All: one worker, HEAD only, staleHours 6, no stated rate limit found.
     // Cap and time (2026-11-28, 24,382 cameras, 19,012 probed): the cap stays 14000 and is NOT raised; lib/plan.mjs splits 12,600 (cap x 0.9 slack) fairly, so
     // 921 a run for each big source: Georgia every 5 runs = 15 h, Caltrans 4 = 12 h, WSDOT/ODOT/MLIT/Iowa/BC/Hong Kong 2 = 6 h, the rest every run; all under maxCheckAgeH 48.
     // Hosts run side by side, so the run time is the slowest host: Finland, about 15 minutes of the 18 minute budget. Test: 'every probed source is checked within maxCheckAgeH'.
-    'wsdot-cameras': { concurrency: 1, hostDelayMs: 250, staleHours: 6 }, // images.wsdot.wa.gov robots.txt disallows only /Ferries/; HEAD 200 image/jpeg with Last-Modified and ETag; made-up 005vc99999.jpg answers 404; 1,199 pictures take about 5 minutes
+    'wsdot-cameras': { concurrency: 1, hostDelayMs: 250, staleHours: 6, placeholders: [{ contentType: 'image/jpeg', contentLength: 49783 }] }, // images.wsdot.wa.gov robots.txt disallows only /Ferries/; HEAD 200 image/jpeg with Last-Modified and ETag; made-up 005vc99999.jpg answers 404; 1,199 pictures take about 5 minutes
     'odot-tripcheck': { concurrency: 1, hostDelayMs: 250, staleHours: 6 }, // tripcheck.com robots.txt 404 (no rules); HEAD 200 image/jpeg with Last-Modified and ETag; made-up name answers 404; 1,137 pictures take about 5 minutes
     // mlit-river: cam.river.go.jp robots.txt 404 (no rules); HEAD 200 image/jpeg with a fresh Last-Modified, but a made-up id ALSO answers 200: a 30,685-byte image/png (same size on two made-up ids). That PNG is the "no camera" answer.
     // 3 of 8 sampled real cameras answered exactly 32,983 bytes of JPEG: identical sizes across different cameras mean one fixed picture, not a view (a guess from sizes only; nobody has looked at that picture yet), so it is counted as a placeholder too.
     'mlit-river': { concurrency: 1, hostDelayMs: 250, staleHours: 6, placeholders: [{ contentType: 'image/png', contentLength: 30685 }, { contentType: 'image/jpeg', contentLength: 32983 }] },
     'vegvesen-cameras': { concurrency: 1, hostDelayMs: 250, staleHours: 6 }, // kamera.atlas.vegvesen.no robots.txt 404 (no rules); HEAD 200 image/jpeg (sizes differ per camera, no Last-Modified, so stale cannot be told); made-up 9999999_9 answers 404
-    'tallinn-ristmikud': { concurrency: 1, hostDelayMs: 250, staleHours: 6 }, // ristmikud.tallinn.ee robots.txt 404 (no rules); HEAD 200 image/jpeg with Last-Modified and ETag; made-up cam999.jpg answers 404
+    'tallinn-ristmikud': { concurrency: 1, hostDelayMs: 250, staleHours: 6, placeholders: [{ contentType: 'image/jpeg', contentLength: 30251 }] }, // ristmikud.tallinn.ee robots.txt 404 (no rules); HEAD 200 image/jpeg with Last-Modified and ETag; made-up cam999.jpg answers 404
     'king-county-roads': { concurrency: 1, hostDelayMs: 250, staleHours: 6, placeholders: [{ contentType: 'image/jpeg', contentLength: 11565 }] }, // info.kingcounty.gov robots.txt disallows only /about/contact; HEAD 200 image/jpeg, no Last-Modified; three made-up ids all answer the same 11,565-byte JPEG (one real camera did too): that size is the "no picture" answer
     'medellin-simm-cameras': { concurrency: 1, hostDelayMs: 250, staleHours: 6 }, // www.medellin.gov.co robots.txt does not disallow /simm/ or /SIMM/; the link 301s to /SIMM/ (2 requests a camera), then 200 image/jpeg with Last-Modified and ETag; made-up imagen9999.jpg answers 500 (counted unavailable)
     // Kept off after the same test: taiwan-wra-cameras (fmg.wra.gov.tw answers robots.txt with a WAF "Request Rejected" page and a HEAD of a real or made-up picture with 200 text/html, so a HEAD proves nothing);
@@ -64,15 +68,15 @@ export const CONFIG = { concurrency: 6, hostDelayMs: 100, maxRequests: 14000, bu
     // 511 hosts (2026-11-28): robots.txt disallows /my511/, /map/map*/, /list/getdata/ etc., not /map/Cctv/. Every HEAD answers 200 with Content-Length 0 (zeroLengthHead),
     // but a real camera carries a fresh Last-Modified and a made-up id (99999999, 77777777, abc; b1--9, nope) never does: needValidators counts the undated answer as unavailable. HEAD only, no picture is fetched.
     // Georgia goes 500 ms apart (at most 2 a second): 3,829 cameras, about 1,900 a run, the whole set every 2 runs = 6 h.
-    'georgia-511': { concurrency: 1, hostDelayMs: 500, staleHours: 6, zeroLengthHead: true, needValidators: true },
+    'georgia-511': { concurrency: 1, hostDelayMs: 500, staleHours: 6, zeroLengthHead: true, needValidators: true, placeholders: [{ contentType: 'image/png', contentLength: 7574 }] },
     'brla-dotd': { concurrency: 1, hostDelayMs: 250, staleHours: 6, zeroLengthHead: true, needValidators: true },
     // taiwan-thb: cctv-ss01..08.thb.gov.tw answers a HEAD with 404. A GET with Range: bytes=0-0 was tested 2026-11-28: the host ignores Range and answers 200 with the
     // whole JPEG (11-24 KB), a made-up camera and every robots.txt drop the connection. No tiny request exists, and 2,354 whole pictures a run is too heavy: unknown by design.
     'taiwan-thb': { skip: 'host-ignores-range-and-head' },
-    drivebc: { concurrency: 3, hostDelayMs: 300, staleHours: 4 },
-    'toronto-traffic': { concurrency: 2, hostDelayMs: 500, staleHours: 6 },
+    drivebc: { concurrency: 3, hostDelayMs: 300, staleHours: 4, placeholders: [{ contentType: 'image/jpeg', contentLength: 8883 }] },
+    'toronto-traffic': { concurrency: 2, hostDelayMs: 500, staleHours: 6, placeholders: [{ contentType: 'image/jpeg', contentLength: 20955 }] },
     'calgary-traffic': { concurrency: 2, hostDelayMs: 500, staleHours: 6 }, // trafficcam.calgary.ca: no robots.txt (404) and no stated limit; same polite pace as Toronto, HEAD only
-    'hongkong-traffic': { concurrency: 1, hostDelayMs: 250, staleHours: 6 }, // tdcctv.data.one.gov.hk: no stated limit; one worker, 250 ms apart (at most 4 a second), HEAD only; 1,013 pictures take about 4.5 minutes
+    'hongkong-traffic': { concurrency: 1, hostDelayMs: 250, staleHours: 6, placeholders: [{ contentType: 'image/jpeg', contentLength: 5892 }, { contentType: 'image/jpeg', contentLength: 8054 }] }, // tdcctv.data.one.gov.hk: no stated limit; one worker, 250 ms apart (at most 4 a second), HEAD only; 1,013 pictures take about 4.5 minutes
     'iceland-vegagerdin': { concurrency: 1, hostDelayMs: 250, staleHours: 6 }, // www.vegagerdin.is/vgdata/vefmyndavelar: no robots.txt (404) and no stated limit; one worker, 250 ms apart (at most 4 a second), HEAD only; about 500 pictures take about 2 minutes
     'tfl-jamcams': { concurrency: 1, hostDelayMs: 250, staleHours: 6 }, // s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk: no stated limit; one worker, 250 ms apart (at most 4 a second), HEAD only; about 792 pictures take about 3.5 minutes
     'austin-traffic':{ concurrency: 1, hostDelayMs: 250, staleHours: 6 }, // cctv.austinmobility.io: robots.txt is an S3 AccessDenied body (no rules) and no stated limit; one worker, 250 ms apart (at most 4 a second), HEAD only; about 823 pictures take about 3.5 minutes

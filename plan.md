@@ -7,7 +7,7 @@ The only plan and to-do file, under 5 KB, lines under 400 characters. Task detai
 2. Guides: 9 of the top 10 covered by 8 pages (two globe guides joined). Left: identify you (needs agency statements as sources); then /gods-eye-view/ and 11 to 26 (docs/decisions/2026-11-28-guides-to-be-number-one.md).
 3. GitHub checks green again 2026-11-28 (c5c9a61). health.yml waits for the server by design.
 4. Map layers to test, Data Library blocked hosts, GEV icons, parity audit complete:false. SWEEP 4.
-5. Cameras: never merge the 558 numbered views. Detect MLIT and 511GA placeholders. tfl (403) and taiwanwra imports. Map feed 24,375 vs 24,382, then a per-city count gate.
+5. Cameras: never merge the 558 numbered views. Unavailable signs in 6 agencies plus Caltrans detected 2026-11-28 (about 690 were called reachable): check counts after the next health run, and look again for repeated sizes monthly. tfl (403) and taiwanwra imports. Map feed 24,375 vs 24,382, then a per-city count gate.
 6. Pages: Estonia page promised but absent, PAGES.md stale, firstSeen for Caltrans and DriveBC, duplicate hubs, huge region pages.
 7. Build (licence row first): reliability history, what-changed, refresh interval, road fusion, incident to nearest camera, pass, border, agency, ferry pages, hazards, ECCC, Photon, Queensland, Kentucky, Spanish. SWEEP 7.
 8. Sources: refresh world-coverage.json and traffic-parity.json, re-triage holds, mine leads. SWEEP 8.

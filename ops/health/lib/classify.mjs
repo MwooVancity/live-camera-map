@@ -48,7 +48,7 @@ export function classify(url, o, cfg = {}, now = new Date()) {
     const len = cfg.zeroLengthHead && o.method === 'HEAD' && o.contentLength === 0 ? null : o.contentLength;
     if (len !== null && len !== undefined && len < minBytes) return out('unavailable', 'too-small');
     // placeholders: a source's fixed "no picture" answer (same type, and size when given, every time), measured against a made-up camera id.
-    if ((cfg.placeholders || []).some((p) => ct.startsWith(p.contentType) && (p.contentLength === undefined || p.contentLength === o.contentLength))) return out('unavailable', 'placeholder-signature');
+    if ((cfg.placeholders || []).some((p) => ct.startsWith(p.contentType) && (p.minLength !== undefined ? o.contentLength >= p.minLength && o.contentLength <= p.maxLength : p.contentLength === undefined || p.contentLength === o.contentLength))) return out('unavailable', 'placeholder-signature');
     if (!sigOk(feedKind, ct, o.signature)) return out('unavailable', 'bad-signature');
     // A source that always dates a real picture (Last-Modified or ETag) and sends neither for its "Image not available" placeholder (Digitraffic).
     if (cfg.needValidators && !o.lastModified && !o.etag) return out('unavailable', 'placeholder-no-validators');

@@ -556,3 +556,15 @@ test('recent sources still off (maryland chart, cita-lu, taiwan-wra) are skip wi
     assert.equal(p[id].quota, 0, id);
   }
 });
+
+// ---- unavailable signs served with 200 (found 2026-11-28 by identical sizes, each looked at) ----
+import { classify as classifySign } from '../../ops/health/lib/classify.mjs';
+import { CONFIG as SIGN_CONFIG } from '../../ops/health/check.mjs';
+test('known unavailable signs are unavailable; a picture one byte outside the size is not; no source row is written twice', () => {
+  const at = (id, type, n) => classifySign('https://x.example/a.jpg', { method: 'HEAD', httpStatus: 200, status: 200, contentType: type, contentLength: n, lastModified: new Date().toUTCString(), etag: '"a"' }, { ...SIGN_CONFIG, ...SIGN_CONFIG.perSource[id] }, new Date());
+  for (const [id, type, n] of [['georgia-511', 'image/png', 7574], ['drivebc', 'image/jpeg', 8883], ['hongkong-traffic', 'image/jpeg', 5892], ['hongkong-traffic', 'image/jpeg', 8054], ['tallinn-ristmikud', 'image/jpeg', 30251], ['toronto-traffic', 'image/jpeg', 20955], ['wsdot-cameras', 'image/jpeg', 49783], ['caltrans', 'image/jpeg', 16790], ['caltrans', 'image/jpeg', 16842]]) assert.equal(at(id, type, n).reason, 'placeholder-signature', id + ' ' + n);
+  for (const [id, type, n] of [['caltrans', 'image/jpeg', 16600], ['caltrans', 'image/jpeg', 16861], ['wsdot-cameras', 'image/jpeg', 49784], ['drivebc', 'image/jpeg', 8884]]) assert.notEqual(at(id, type, n).reason, 'placeholder-signature', id + ' ' + n);
+  const src = readFileSync(new URL('../../ops/health/check.mjs', import.meta.url), 'utf8');
+  const keys = [...src.slice(src.indexOf('perSource: {'), src.indexOf('} };', src.indexOf('perSource: {'))).matchAll(/^    '?([a-z0-9-]+)'?: \{/gm)].map((m) => m[1]);
+  assert.ok(keys.length > 10); assert.equal(new Set(keys).size, keys.length, 'a source listed twice loses its first row');
+});
