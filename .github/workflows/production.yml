@@ -13,7 +13,7 @@ permissions:
   contents: read
 concurrency:
   group: production
-  cancel-in-progress: true
+  cancel-in-progress: false # a deploy takes about 30 min: queue, never cancel (2026-11-28 three deploys in a row were cancelled and nothing landed)
 env:
   PUBLIC_SITE_URL: https://godseyeview.ca
 jobs:

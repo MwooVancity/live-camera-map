@@ -65,7 +65,7 @@ export async function writeSnapshots(gevDir, outDir, { load, rows = permissions(
       for (const id of [s.permId].flat()) if (!isEnabled(rows.find((r) => r.id === id), now)) throw new Error(`licence row ${id} is not enabled`);
       const mod = load ? await load(s) : await import(pathToFileURL(join(gevDir, 'server', 'providers', s.file)).href);
       if (!plugins.has(s.factory)) plugins.set(s.factory, mod[s.factory]());
-      const reuse = s.text && process.env.GITHUB_EVENT_NAME && process.env.GITHUB_EVENT_NAME !== 'schedule';
+      const reuse = !load && s.text && process.env.GITHUB_EVENT_NAME && process.env.GITHUB_EVENT_NAME !== 'schedule';
       const answer = reuse
         ? await fetch(LIVE_MAP + s.route, { signal: AbortSignal.timeout(30000) }).then(async (r) => ({ status: r.status, body: await r.text(), headers: {} }))
         : await Promise.race([callHandler(plugins.get(s.factory), s.mount || s.route, s.path), new Promise((_, no) => setTimeout(() => no(new Error('no answer in 60 s')), 60000).unref())]);

@@ -21,7 +21,7 @@ Free, search-first world traffic-camera directory plus the GEV map at /map/. Bea
 - **ChatGPT** (Chrome guest/temporary chat) for plan-changing decisions and big reviews, not small lookups. Save the packet first as docs/chatgpt-prompts/YYYY-MM-DD-slug.md from TEMPLATE.md (owner's exact words, facts with sources, evidence, question, GAP CHECK block); read the whole reply; verify claims; log in plan.md section 9 with PROMPT: and MISSING: (harness test enforces). Gemini on "Deeper analysis" when available.
 - **Info-gain debate:** each page type goes through ChatGPT rounds until a round where nobody names anything new that is helpful, true and sourced.
 - **HARD RULE: one plan.** Every task and decision goes in plan.md the moment it is found, one line. No new .md files (hook and harness test refuse them); only ChatGPT packets in docs/chatgpt-prompts/ (decision text goes at the packet's end) and docs/archive/. Subagents get this rule too.
-- plan.md: trim as much as possible after every batch (under 8 KB, harness test); cut text goes to docs/archive/, nothing deleted.
+- plan.md: trim as much as possible after every batch (5 KB, 400 characters a line, harness test); cut text goes to docs/archive/, nothing deleted.
 - Commit and push after every batch. Pre-commit runs the site tests (~6-8 min). Deploy: `gh workflow run production.yml --ref main`.
 - End each task with: what changed, what was verified, what is unverified.
 

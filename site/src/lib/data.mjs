@@ -1,5 +1,6 @@
 // Loads the registry (build runs from site/). Every number on every page comes from countsBy.
 // The registry holds every source (cameras.json), so a page about one region filters by regionSlug first.
+import { addViews } from './labels.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { countsBy } from '../../../ops/importers/lib/registry.mjs';
@@ -12,7 +13,7 @@ const read = (f) => JSON.parse(readFileSync(resolve(dir, f), 'utf8'));
 const readOpt = (f) => (existsSync(resolve(dir, f)) ? read(f) : null);
 
 // cities and WA/OR roads filled from the gazetteer for lists with no city field (lib/places-assign.mjs)
-export const cameras = enrich(read('cameras.json'), JSON.parse(readFileSync(resolve(process.cwd(), '../data/places.json'), 'utf8')).places);
+export const cameras = addViews(enrich(read('cameras.json'), JSON.parse(readFileSync(resolve(process.cwd(), '../data/places.json'), 'utf8')).places));
 export const sources = read('sources.json');
 export const report = read('import-report.json'); // Caltrans (districts)
 export const bcReport = readOpt('import-report-drivebc.json'); // DriveBC (null until the BC importer has run)

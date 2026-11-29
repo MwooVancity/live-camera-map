@@ -22,6 +22,56 @@ export const GUIDE_BODY = {
         : `The checker has not produced a usable result for this build, so every page says "not checked yet". We would rather say that than show a guess. The camera list itself was imported on ${x.date} and none of its ${x.total} links has been tested by us.`,
     ] },
   ],
+  'cameras-along-your-route': () => [
+    { h: 'Start from the road, not the city', p: [
+      'Type the road into the search box, for example I-5 or SR-520. If we have a page for that road, it lists its cameras in estimated driving order, one list for each direction the agency records. Road pages exist for California, Oregon and Washington. Elsewhere, search for each city on your way instead.',
+      'Plan this before you leave. Do not use the page while driving.',
+    ] },
+    { h: 'Narrow the list', p: [
+      'Use the direction filter to keep only your direction. Many agencies do not record one, so also look in the group called "Direction not recorded": a camera there may still face your way. The status filter keeps only links that answered in our last check, when we have one.',
+      'The filters are kept in the page address, so you can save or share the narrowed list.',
+    ] },
+    { h: 'Read the gaps', p: [
+      'A road page states the largest distance between two neighbouring cameras. Nothing on our site tells you what is happening inside that gap. Check the closures and alerts above the list too: a camera shows one spot, a closure notice covers a stretch.',
+    ] },
+  ],
+  'cameras-near-you': () => [
+    { h: 'Search by name first', p: [
+      'Type your city, region or road into the search box. A city page lists every camera we file under that place, with buttons for each road. If the city has no page of its own, its region page still lists every camera we have there.',
+    ] },
+    { h: 'Use the Cameras near me button', p: [
+      'The button on the home page asks your browser for your position only after you press it. The position is used in your browser and is not sent to us. It suggests our nearest city and road pages, so in a region without such pages the suggestion can be far away. Search for the region by name in that case.',
+    ] },
+    { h: 'No camera in the list?', p: [
+      'It does not prove that no camera exists. We list only sources whose terms we have read and can use, and some agencies publish no open list. The sources page shows which agencies we cover.',
+    ] },
+  ],
+  'camera-black-or-frozen': () => [
+    { h: 'What our status can and cannot see', p: [
+      'Reachable means the official link answered with a picture. It does not say the picture is recent, clear or pointing at the road. A black picture, a covered lens or a frozen scene can all be reachable.',
+      'Stale means the server itself says the picture is more than 6 hours old. Many servers send no such time, and then we cannot tell.',
+    ] },
+    { h: 'What to check, in order', p: [
+      'Look for a time printed on the picture. Reload once after a minute and compare. If the time does not move, treat the picture as old, whatever our status says.',
+      'If the picture is black, compare another camera on the same road at the same moment. If that one is fine, the first camera has its own problem. If both are dark, it may simply be night or bad weather there.',
+      'If the link is marked unavailable, use the alternative cameras shown beside it when there are any.',
+    ] },
+    { h: 'What we cannot tell you', p: [
+      'We do not know why a given camera stopped: we have no maintenance records from the agencies. Only the agency that owns the camera can say, and the link leads to it.',
+    ] },
+  ],
+  'check-roads-before-you-drive': () => [
+    { h: 'Read the notices before the pictures', p: [
+      'On a road or city page, the conditions come above the cameras because a notice covers a whole stretch and a camera shows one spot. Read closures, chain controls and weather alerts first, where the page has them. Each block shows its source and its time, and is left out when the data is too old.',
+      'A page with no conditions block does not mean the road is clear. It can mean we have no usable feed for that place.',
+    ] },
+    { h: 'Then look at the cameras that matter', p: [
+      'Pick the camera nearest to the notice. On road pages each listed closure, chain control and sign names its nearest cameras. Check the time on the picture before you trust it.',
+    ] },
+    { h: 'Finish with the agency', p: [
+      'Our lists are copied on a schedule, so the agency can know something we do not. For a decision that matters, such as a mountain pass in snow, open the agency page and follow what it says. We never tell you that a road is safe or open.',
+    ] },
+  ],
   'what-link-out-only-means': (x) => [
     { h: 'The short version', p: [
       'Every camera on this site is a link to the official source. We show the name, road, direction and place. We do not show the picture, a thumbnail or the video.',

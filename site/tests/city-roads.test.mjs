@@ -103,3 +103,11 @@ test('Texas (Austin) page says City of Austin cameras only in its title and head
   assert.match(titleOf(html), /City of Austin/);
   assert.match(html.match(/<h1[^>]*>([^<]*)</)[1], /City of Austin/);
 });
+
+import { addViews, cleanLabel } from '../src/lib/labels.mjs';
+test('same source, name, direction and place with different links are numbered views; nothing is merged', () => {
+  const c = (id, x = {}) => ({ id, sourceId: 's', name: 'Pole', direction: '', lat: 1, lon: 2, ...x });
+  const out = addViews([c('b'), c('a'), c('z', { lat: 1.01 }), c('y', { sourceId: 't' })]);
+  assert.equal(out.length, 4);
+  assert.deepEqual(out.map(cleanLabel), ['Pole (view 2 of 2)', 'Pole (view 1 of 2)', 'Pole', 'Pole']);
+});

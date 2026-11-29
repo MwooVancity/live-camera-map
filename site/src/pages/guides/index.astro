@@ -3,11 +3,15 @@ import Base from '../../layouts/Base.astro';
 import { SITE_NAME } from '../../config.mjs';
 import { GUIDES } from '../../lib/pages.mjs';
 const TASKS = [
-  ['Use this site', ['how-to-read-last-checked-status', 'what-link-out-only-means', 'camera-link-is-dead']],
-  ['Check a road', ['how-to-read-a-road-page', 'what-live-road-conditions-mean', 'what-caltrans-chain-controls-mean', 'what-caltrans-lane-closures-mean']],
+  ['Use this site', ['cameras-near-you', 'camera-black-or-frozen', 'how-to-read-last-checked-status', 'what-link-out-only-means', 'camera-link-is-dead']],
+  ['Check a road', ['check-roads-before-you-drive', 'cameras-along-your-route', 'how-to-read-a-road-page', 'what-live-road-conditions-mean', 'what-caltrans-chain-controls-mean', 'what-caltrans-lane-closures-mean']],
   ['Agency cameras', ['how-caltrans-cameras-work', 'how-drivebc-cameras-work']],
 ];
 const DESC = {
+  'cameras-along-your-route': 'Start from the road, filter by direction, read the gaps.',
+  'cameras-near-you': 'Search by name, or let your browser suggest a page.',
+  'camera-black-or-frozen': 'What reachable and stale can and cannot see.',
+  'check-roads-before-you-drive': 'Notices first, then cameras, then the agency.',
   'how-to-read-last-checked-status': 'What reachable, stale, unavailable and unknown say about a link.',
   'what-link-out-only-means': 'Why a camera name opens the agency site and no picture shows here.',
   'camera-link-is-dead': 'What to try next when a link does not open.',

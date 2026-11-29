@@ -43,6 +43,10 @@ export const GUIDES = [
   { slug: 'how-drivebc-cameras-work', title: 'How British Columbia (DriveBC) traffic cameras work', date: '2026-11-22', region: 'british-columbia' },
   { slug: 'what-caltrans-chain-controls-mean', title: 'What Caltrans chain controls (R-1, R-2, R-3) mean', date: '2026-11-24' },
   { slug: 'what-caltrans-lane-closures-mean', title: 'What Caltrans lane closures mean (types, duration, end dates)', date: '2026-11-24' },
+  { slug: 'cameras-along-your-route', title: 'How to check traffic cameras along your route', date: '2026-11-28' },
+  { slug: 'cameras-near-you', title: 'How to find traffic cameras near you', date: '2026-11-28' },
+  { slug: 'camera-black-or-frozen', title: 'Why a traffic camera is black, frozen or old', date: '2026-11-28' },
+  { slug: 'check-roads-before-you-drive', title: 'How to check the road before you drive', date: '2026-11-28' },
   { slug: 'camera-link-is-dead', title: 'What to do if a camera link is dead', date: '2026-11-22' },
 ];
 

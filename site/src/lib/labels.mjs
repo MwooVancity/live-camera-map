@@ -7,7 +7,17 @@ const ROADISH = /^(?:[A-Z]{1,3}\s?-?\d{1,3}[A-Z]?)$/;
 const isShouting = (s) => s === s.toUpperCase() && /[A-Z]{2}/.test(s);
 const titleCase = (s) => s.split(' ').map((w) => (/\d.*-|-.*\d/.test(w) || ROADISH.test(w) ? w : /^\d+(ST|ND|RD|TH)$/i.test(w) ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())).join(' ');
 
-export function cleanLabel(c) {
+// Rows of one source with the same name, direction and place (about 10 m) but different links are separate views, not duplicates
+// (558 on 2026-11-28, e.g. Iowa RWIS 53-00, 53-01): number them so a visitor can tell them apart. Order = camera id, stable.
+export function addViews(cams) {
+  const groups = new Map();
+  for (const c of cams) { const k = [c.sourceId, c.name, c.direction, c.lat.toFixed(4), c.lon.toFixed(4)].join('|'); groups.has(k) ? groups.get(k).push(c) : groups.set(k, [c]); }
+  const view = new Map();
+  for (const g of groups.values()) if (g.length > 1) [...g].sort((a, b) => (a.id < b.id ? -1 : 1)).forEach((c, i) => view.set(c.id, `view ${i + 1} of ${g.length}`));
+  return cams.map((c) => (view.has(c.id) ? { ...c, view: view.get(c.id) } : c));
+}
+export const cleanLabel = (c) => (c.view ? `${baseLabel(c)} (${c.view})` : baseLabel(c));
+function baseLabel(c) {
   const name = String(c.name || '').trim();
   if (c.sourceId === 'digitraffic') return name.replace(/_/g, ' ').replace(/\s+/g, ' ').trim(); // Fintraffic station names use underscores (kt51_Inkoo)
   if (c.sourceId && c.sourceId !== 'caltrans') return name;

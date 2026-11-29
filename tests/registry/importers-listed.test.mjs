@@ -9,6 +9,7 @@ import { loadPlan } from '../../ops/importers/run-all.mjs';
 
 const DIR = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'ops', 'importers');
 const EXEMPT = {
+  'places.mjs': 'city names copied by hand from the pinned Natural Earth file, not a camera source',
   'run-all.mjs': 'the runner itself',
   'new-source.mjs': 'the scaffold for new sources, not an importer',
   'caltrans.mjs': 'large static list, imported by hand (3,263 cameras; its conditions feed is in run-all)',

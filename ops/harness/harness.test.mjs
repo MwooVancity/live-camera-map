@@ -346,9 +346,10 @@ test('B8 control: an own-origin image and a plain style attribute still pass', (
   assert.deepStrictEqual(gate(site({ city: (c, b) => page(b + '<img src="/logo.svg" alt="x"><div style="color:red">x</div>') }), md), []);
 });
 
-test('plan.md stays trimmed: under 8 KB (owner 2026-11-28 "trim planmd as much as possible"); the old 37 KB plan fails', () => {
+test('plan.md stays trimmed: 5,120 bytes and 400 characters a line, same as the global Stop hook (owner 2026-11-28 "trim planmd as much as possible"); the old 37 KB plan fails', () => {
   const size = (f) => Buffer.byteLength(readFileSync(new URL(f, import.meta.url)));
-  assert.ok(size('../../plan.md') < 8192);
+  assert.ok(size('../../plan.md') <= 5120);
+  assert.ok(readFileSync(new URL('../../plan.md', import.meta.url), 'utf8').split(/\r?\n/).every((l) => l.length <= 400));
   assert.ok(size('../../docs/archive/plan-2026-11-28-full.md') > 8192);
 });
 
