@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE_NAME } from '../../config.mjs';
+import { cameras, countsBy, splitCount, riverTail, registryDate } from '../../lib/data.mjs';
+import { countriesWithPages, countryName, countryRoute } from '../../lib/pages.mjs';
+const { traffic } = splitCount(cameras);
+const by = countsBy(cameras, 'country');
+const list = countriesWithPages(cameras).sort((a, b) => by[b] - by[a]);
+---
+<Base title={`God's Eye View online: what the free map shows, and what it needs | ${SITE_NAME}`} description={`Use a hosted copy of the open-source God's Eye View globe in your browser with ${traffic} official traffic camera links. Which layers work here and which need a server.`} route="/gods-eye-view/" crumbs={[{ name: "God's Eye View online", route: '/gods-eye-view/' }]}>
+  <h1>God's Eye View online, with traffic cameras</h1>
+  <p>This site runs a copy of the open-source God's Eye View globe in your browser and adds a directory of {traffic} official traffic camera links{riverTail(cameras)}. No install, no key, no account. We are not the official God's Eye View and are not affiliated with its makers.</p>
+  <p><a class="cta" href="/map/">Open the globe</a></p>
+  <h2>What works here and what does not</h2>
+  <table>
+    <thead><tr><th>Part</th><th>Here</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Camera positions with a link to the source</td><td>Works</td><td>From our own directory, not the project's camera list</td></tr>
+      <tr><td>Camera pictures on the globe</td><td>Not shown</td><td>We link to the owner and copy no pictures</td></tr>
+      <tr><td>Satellites, rocket launches, storms, wind, fires, shipwrecks, whale sightings, drone airspace</td><td>Copied when the map is built</td><td>Can be hours old; a copy that fails our check is left out</td></tr>
+      <tr><td>Flights, ships, weather radar, transit, rail, news</td><td>Not available</td><td>Needs a server or a key we do not run, or terms we cannot meet</td></tr>
+      <tr><td>Google photorealistic 3D buildings, voice assistant</td><td>Not available</td><td>Needs your own keys in your own copy</td></tr>
+    </tbody>
+  </table>
+  <p class="meta">Written 2026-11-28 from our build settings. A layer can also fail because its own source is down.</p>
+  <h2>Our copy or your own?</h2>
+  <p>Use this one to look at cameras and the open layers without setting anything up. Run your own copy if you want the parts marked not available: the code is free, and the project's own notes say which keys and data terms apply. Its README calls it a foundation for exploration and learning, not a hardened production service.</p>
+  <h2>Where the project lives</h2>
+  <ul>
+    <li><a href="https://godseyeview.ai/" rel="noopener">godseyeview.ai</a>: the official site.</li>
+    <li><a href="https://github.com/bilawalsidhu/gods-eye-view" rel="noopener">bilawalsidhu/gods-eye-view on GitHub</a>: the code. Its README states the MIT licence and names the maintainers, Bilawal Sidhu and Sameh Khamis at Halfpixel.</li>
+  </ul>
+  <p>The map can lag on a slow connection or an old phone. The camera lists below need no globe. See <a href="/guides/use-the-3d-globe/">how to find cameras on the 3D globe</a>.</p>
+  <h2>Cameras by country</h2>
+  <ul class="cols">{list.map((c) => <li><a href={countryRoute(c)}>{countryName(c)} traffic cameras</a> ({by[c]})</li>)}</ul>
+  <p class="meta">Counts from our camera list, newest record {registryDate}.</p>
+</Base>

@@ -4,7 +4,7 @@ The only plan and to-do file, under 5 KB, lines under 400 characters. Task detai
 
 ## Next (top to bottom; the Stop hook reads this heading)
 1. Batches 1 and 2 live and checked 2026-11-28 (390 px frame: header 109, Seattle first row 1,495, I-5 list heading 1,782 of 1,800). Map opens no card on load; after a group click the engine still opens the nearest one. Human-testing: 2, 12 (harmless server calls) and the dark corners done; left 8 (phone map position), 10, 11. Finding 6: full-screen link moved above the map.
-2. Guides: 9 of the top 10 covered by 8 pages (two globe guides joined). Left: identify you (needs agency statements as sources); then /gods-eye-view/ and 11 to 26 (docs/decisions/2026-11-28-guides-to-be-number-one.md).
+2. Guides: 9 of the top 10 covered by 8 pages (two globe guides joined). Left: identify you (needs agency statements as sources); /gods-eye-view/ built 2026-11-28; then 11 to 26 (docs/decisions/2026-11-28-guides-to-be-number-one.md).
 3. GitHub checks green again 2026-11-28 (c5c9a61). health.yml waits for the server by design.
 4. Map layers to test, Data Library blocked hosts, GEV icons, parity audit complete:false. SWEEP 4.
 5. Cameras: never merge the 558 numbered views. Unavailable signs in 6 agencies plus Caltrans detected 2026-11-28 (about 690 were called reachable): check counts after the next health run, and look again for repeated sizes monthly. tfl (403) and taiwanwra imports. Map gap explained: 182 Estonia links were timestamped pictures, now the agency site. Then a per-city count gate.

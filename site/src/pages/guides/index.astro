@@ -32,5 +32,6 @@ const groups = [...TASKS, ...(rest.length ? [['More guides', rest]] : [])].map((
 ---
 <Base title={`Traffic camera guides | ${SITE_NAME}`} description="Short guides on reading road pages, camera status, road conditions, chain controls and dead camera links." route="/guides/" crumbs={[{ name: 'Guides', route: '/guides/' }]}>
   <h1>Guides</h1>
+  <p><a href="/gods-eye-view/">God's Eye View online: what the free map shows, and what it needs</a></p>
   {groups.map(([t, gs]) => <><h2>{t}</h2><ul>{gs.map((g) => <li><a href={`/guides/${g.slug}/`}>{g.title}</a>{DESC[g.slug] && <span class="meta"> {DESC[g.slug]}</span>}</li>)}</ul></>)}
 </Base>
