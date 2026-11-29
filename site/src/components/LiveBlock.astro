@@ -22,10 +22,10 @@ const more = (n) => (n > MAX_ROWS ? n - MAX_ROWS : 0);
   {b.id === 'message-signs' && (
     <ul>{b.items.slice(0, MAX_ROWS).map((i) => <li>{where(i)}: <strong>{i.text}</strong>. <span class="meta">{km(i)}; message set {i.messageLocal || 'time not given'} Pacific. A sign can keep an old message.</span></li>)}</ul>
   )}
-  {b.id === 'road-weather' && (<>
-    <ul>{b.items.slice(0, MAX_ROWS).map((i) => <li>{where(i)}{i.locationName && i.place ? ` (${i.locationName})` : ''}: {[val(i.airTemp, 'air temperature'), val(i.surfaceTemp, 'road surface temperature'), val(i.windAvg, 'wind'), val(i.windGust, 'gust'), val(i.visibility, 'visibility'), val(i.humidity, 'humidity %')].filter(Boolean).join(', ')}. <span class="meta">{km(i)}; read {i.recordedAt.slice(0, 16).replace('T', ' ')} UTC.</span></li>)}</ul>
-    <p class="meta">* Caltrans does not state the units of these readings in its RWIS documentation, so we show the numbers exactly as reported and do not guess a unit.</p>
-  </>)}
+  {b.id === 'road-weather' && (<><details><summary>Show {Math.min(total, MAX_ROWS)} weather station readings</summary>
+    <ul>{b.items.slice(0, MAX_ROWS).map((i) => <li>{where(i)}{i.locationName && i.place ? ` (${i.locationName})` : ''}: {[val(i.airTemp, 'air temperature'), val(i.surfaceTemp, 'road surface temperature', i), val(i.windAvg, 'wind'), val(i.windGust, 'gust'), val(i.visibility, 'visibility'), val(i.humidity, 'humidity %')].filter(Boolean).join(', ')}. <span class="meta">{km(i)}; read {i.recordedAt.slice(0, 16).replace('T', ' ')} UTC.</span></li>)}</ul>
+    <p class="meta">Units come from NTCIP 1204, the standard whose field numbers Caltrans uses. One roadside sensor, not the whole road; sensors can be wrong.</p>
+  </details></>)}
   {b.id === 'bc-events' && (<>
     <ul>{b.items.slice(0, MAX_ROWS).map((i) => <li>{[i.road, i.direction, i.area].filter(Boolean).join(', ')}{i.closed ? ' (road closed)' : ''}: {i.text} <span class="meta">{km(i)}; {[i.severity && `${i.severity.toLowerCase()} severity`, i.eventType && i.eventType.toLowerCase().replace('_', ' ')].filter(Boolean).join(', ')}; since {i.start.slice(0, 16).replace('T', ' ')} UTC, {i.endIndefinite ? 'no set end' : `until ${i.end.slice(0, 16).replace('T', ' ')} UTC`}{i.updated ? `; DriveBC updated it ${i.updated.slice(0, 16).replace('T', ' ')} UTC` : ''}.</span></li>)}</ul>
     {more(b.items.length) > 0 && <p class="meta">and {more(b.items.length)} more events within {Math.round(Math.max(...b.items.map((i) => i.km)))} km.</p>}
@@ -37,5 +37,5 @@ const more = (n) => (n > MAX_ROWS ? n - MAX_ROWS : 0);
   {b.id === 'weather-alerts' && (
     <ul>{b.items.map((a) => <li><strong>{a.event}</strong> ({[a.severity, a.urgency].filter(Boolean).join(', ')}). {a.headline}</li>)}</ul>
   )}
-  <p class="meta">Source: {b.link ? <a href={b.link} rel="noopener">{b.source}</a> : b.source}. {b.attribution}. Feed updated <time datetime={b.asof}>{b.asof.slice(0, 16).replace('T', ' ')} UTC</time>; page built <time datetime={BUILT_AT}>{BUILT_AT.slice(0, 16).replace('T', ' ')} UTC</time>; each item shows its own record time where the source gives one; hidden when older than {b.maxAgeMin} minutes at build. See <a href={b.id === 'bc-events' ? '/guides/how-drivebc-cameras-work/' : '/guides/what-live-road-conditions-mean/'}>what these conditions mean</a>.</p>
+  <details><summary>Source and times: feed updated {b.asof.slice(0, 16).replace('T', ' ')} UTC</summary><p class="meta">Source: {b.link ? <a href={b.link} rel="noopener">{b.source}</a> : b.source}. {b.attribution}. Feed updated <time datetime={b.asof}>{b.asof.slice(0, 16).replace('T', ' ')} UTC</time>; page built <time datetime={BUILT_AT}>{BUILT_AT.slice(0, 16).replace('T', ' ')} UTC</time>; each item shows its own record time where the source gives one; hidden when older than {b.maxAgeMin} minutes at build. See <a href={b.id === 'bc-events' ? '/guides/how-drivebc-cameras-work/' : '/guides/what-live-road-conditions-mean/'}>what these conditions mean</a>.</p></details>
 </section>

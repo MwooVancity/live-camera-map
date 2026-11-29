@@ -81,7 +81,15 @@ test('search: I-5, I5 and Interstate 5 find the road page; Seattle goes to its c
 });
 
 test('road weather: a raw reading never shows as a bare number', () => {
-  assert.equal(rwisVal(154, 'air temperature'), 'air temperature 154*');
+  assert.equal(rwisVal(154, 'air temperature'), 'air temperature 15.4 °C (60 °F)');
+  assert.equal(rwisVal(-27, 'air temperature'), 'air temperature -2.7 °C (27 °F)');
+  assert.equal(rwisVal(47, 'wind'), 'wind 17 km/h (11 mph)');
+  assert.equal(rwisVal(2885, 'visibility'), 'visibility 290 m');
+  assert.equal(rwisVal(28160, 'visibility'), 'visibility 2.8 km');
+  assert.equal(rwisVal(20000, 'visibility'), 'visibility 2 km or more');
+  assert.equal(rwisVal(480208, 'visibility'), 'visibility 10 km or more');
+  assert.equal(rwisVal(0, 'road surface temperature', { airTemp: 106 }), null);
+  assert.equal(rwisVal(0, 'road surface temperature', { airTemp: 5 }), 'road surface temperature 0.0 °C (32 °F)');
   assert.equal(rwisVal(16, 'humidity %'), 'humidity 16%');
   assert.equal(rwisVal(null, 'wind'), null);
   // ponytail: word boundary so agency text like "Sherwind 3," is not a weather number

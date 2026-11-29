@@ -81,3 +81,16 @@ test('C9: NOINDEX_ALL is true only for PUBLIC_NOINDEX=1; unset builds are indexa
   assert.equal(run('0'), 'false');
   assert.equal(run(undefined), 'false');
 });
+
+// Owner 2026-11-29, fresh review: on a phone the first camera came after 157 road buttons (Atlanta) or a wall of source text (Georgia).
+test('city and region pages: at most 8 open road buttons, region source text folded', () => {
+  let cities = 0, regions = 0;
+  for (const [r, html] of pages) {
+    if (!/^\/cameras\/[^/]+\/[^/]+\//.test(r)) continue;
+    const open = html.replace(/<details[\s\S]*?<\/details>/g, '');
+    for (const ul of open.match(/<ul class="road-chips"[\s\S]*?<\/ul>/g) || []) assert.ok((ul.match(/<li/g) || []).length <= 8, r);
+    if (/data-about-list/.test(html)) { regions++; assert.ok(!/license|placeText|no city or place field/i.test(open.slice(open.indexOf('<h1'), open.indexOf('data-block="cameras"') > 0 ? open.indexOf('data-block="cameras"') : undefined).replace(/Credit:[^<]*/g, '')), r); }
+    else cities++;
+  }
+  assert.ok(cities > 20 && regions > 20, cities + '/' + regions);
+});

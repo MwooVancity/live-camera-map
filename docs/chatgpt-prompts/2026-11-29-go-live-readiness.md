@@ -44,3 +44,16 @@ Verdict line, ranked table (max 12 rows), block order, (d) and (e) in short. Max
 
 ## 9. GAP CHECK
 GAP CHECK before you answer: list what is MISSING from my situation or this prompt that would change your answer (facts, numbers, files, constraints, risks, alternatives, and the questions an expert reviewer would ask me first), ranked by how much each would change your verdict. For each item say how I can check it (command, file, URL or person). Name the assumption in my prompt most likely to be wrong. If nothing is missing, say 'nothing missing' and list what you checked. Do not fill gaps with guesses.
+
+# DECISION (2026-11-29, not part of the prompt)
+ChatGPT temporary chat, Think on, signed-in free account, told to ignore memory. Upload limit reached, so the prompt went as pasted text (a shortened copy of sections 0 to 9) and the screens were described in words, not shown. It opened the live pages itself. Reply read except the last part of its closing sentence. Answer: NO-GO.
+- Weather numbers without units: RIGHT that they were unreadable; its fix (hide) replaced by decoding. NTCIP 1204 v04 text read: essAirTemperature and essSurfaceTemperature "tenths of degrees Celsius", essAvgWindSpeed and essMaxWindGustSpeed "tenths of meters per second", essVisibility "decimeters". Caltrans field page cites the same object numbers and missing codes. 41 stations against nearest NWS: median difference 1.1 C, 34 within 4 C (20.8 C if Fahrenheit); Selma 28160 = 2,816 m against NWS 2,816 m. Madera 117719 disagreed with NWS 306 m (18 km away): one sensor can be wrong, said on the page.
+- First camera too late, Georgia wall of text, I-5 source text: ACCEPTED, built (8 road buttons open, the rest folded; source text one tap away; test added).
+- Georgia publisher date and missing terms: ACCEPTED, now in the visible summary.
+- City assignment rule: already on the city page (coverage block); not moved.
+- "Get written permission": NOT DONE, owner rule (public free data with credit, no permission emails). Its point that no terms is not a licence stands as a risk.
+- robots block plus noindex: true for a partial launch; matters only at go-live.
+- Server after indexing for ranking: its view. Owner wants the server first; owner's decision kept.
+- Gate it proposes: rights per page, 50 random cameras per source checked, first camera within one screen after filters on a real phone, 4 of 5 testers find a camera in 20 s, then 3 to 5 pages first, 60 days of Search Console.
+- Where it says we can win: cross-state I-5 list, cameras by road, name and status. Where never: "live right now" with pictures.
+MISSING: rights per source UNKNOWN (beyond data/source-permissions.json); 50-camera sample UNKNOWN; demand UNKNOWN; real phone and testers UNKNOWN; robots and headers VERIFIED(read live 2026-11-29 earlier); indexable URL list UNKNOWN; globe running cost UNKNOWN.

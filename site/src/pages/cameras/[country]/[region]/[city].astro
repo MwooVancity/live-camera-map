@@ -57,6 +57,7 @@ const ga = greaterArea(regionCams, city);
 const pageOf = new Set(curatedPlaces(cameras).filter((p) => p.region === region).map((p) => p.city));
 const wholeRoad = countsBy(roadCams(cameras), 'road'); // the same number /roads/<road>/ shows
 const unnamedShown = ga.unnamed.slice(0, 6);
+const FIRST_ROADS = 8; // the other roads are folded: on a phone 157 buttons stood before the first camera (2026-11-29)
 const plural = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
 const guides = isCA
   ? [['how-caltrans-cameras-work', 'How Caltrans traffic cameras work'], ['how-to-read-last-checked-status', 'How to read "last checked" status'], ['camera-link-is-dead', 'What to do if a camera link is dead'], ['what-live-road-conditions-mean', 'What the live road conditions mean']]
@@ -64,15 +65,12 @@ const guides = isCA
 ---
 <Base title={`${city} traffic cameras: ${n} official links | ${SITE_NAME}`} description={`${n} ${info.agency} traffic cameras near ${city}, ${regionName}, on ${roads.length} road${roads.length === 1 ? '' : 's'}${top ? `, mostly ${top}` : ''}. Official links, last updated ${regionDate}.`} route={cityRoute(region, city)} crumbs={[{ name: 'All cameras', route: '/cameras/' }, { name: country.countryName, route: countryRoute(country.countrySlug) }, { name: regionName, route: regionRoute(region) }, { name: city, route: cityRoute(region, city) }]} noindex={!isIndexable(n)}>
   <h1>{city} traffic cameras</h1>
-  <p>{n} {info.agency} cameras are listed near {city} on {roads.length} road{roads.length === 1 ? '' : 's'}: {feeds.still || 0} still-image and {feeds.video || 0} video feeds. Each name below is a link to the official {info.agency} source, not a picture. Part of <a href={regionRoute(region)}>{regionName} traffic cameras</a>, {country.countryName}.</p>
+  <p>{n} {info.agency} cameras are listed near {city} on {roads.length} road{roads.length === 1 ? '' : 's'}: {feeds.still || 0} still-image and {feeds.video || 0} video feeds.{hb && ` At the last check ${hb.counts.reachable} links answered and ${hb.counts.unavailable} did not work.`} Each name below is a link to the official {info.agency} source, not a picture. Part of <a href={regionRoute(region)}>{regionName} traffic cameras</a>, {country.countryName}.</p>
   <p><strong>Do not use this page while driving.</strong></p>
-  <p><a class="cta" href="/map/">Open the map</a></p>
-
-  <DotMap cams={here} place={city} />
 
   {live.map((b) => <LiveBlock b={b} city={city} />)}
 
-  {roads.length > 0 && <ul class="road-chips" aria-label="Cameras by road">{roads.map(([r, k]) => { const pg = roadsHere.some(([x]) => x === r); return <li><a href={pg ? `/roads/${roadSlug(r)}/` : n > 8 ? `${cityRoute(region, city)}?road=${encodeURIComponent(r)}#camera-list` : '#camera-list'}>{r} ({k})</a></li>; })}</ul>}
+  {[roads.slice(0, FIRST_ROADS), roads.slice(FIRST_ROADS)].map((part, i) => { const chips = <ul class="road-chips" aria-label={i ? 'More roads' : 'Cameras by road'}>{part.map(([r, k]) => { const pg = roadsHere.some(([x]) => x === r); return <li><a href={pg ? `/roads/${roadSlug(r)}/` : n > 8 ? `${cityRoute(region, city)}?road=${encodeURIComponent(r)}#camera-list` : '#camera-list'}>{r} ({k})</a></li>; })}</ul>; return part.length === 0 ? null : i ? <details><summary>All other roads ({part.length})</summary>{chips}</details> : chips; })}
 
   <section data-block="cameras" data-basis="registry" data-count={n} data-source={source.name} data-asof={regionDate}>
     <h2 id="camera-list">All {n} cameras</h2>
@@ -85,6 +83,9 @@ const guides = isCA
       ))}
     </ul>
   </section>
+
+  <DotMap cams={here} place={city} />
+  <p><a class="cta" href="/map/">Open the map</a></p>
 
   <section data-block="coverage" data-basis="registry" data-source={source.name} data-asof={regionDate}>
     <h2>Roads covered</h2>

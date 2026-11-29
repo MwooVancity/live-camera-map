@@ -41,7 +41,14 @@ function baseLabel(c) {
   return city && !s.toLowerCase().endsWith(city.toLowerCase()) ? `${s}, ${city}` : s;
 }
 
-// Caltrans RWIS readings (lib conditions.mjs): the CWWP RWIS documentation states no unit for these fields (checked 2026-11-27,
-// cwwp2.dot.ca.gov/documentation/rwis/rwis.htm), so the raw number is shown with that said, never a guessed unit. Humidity keeps its % label.
-// ponytail: unit note printed once under the list (marked *), not after every number
-export const rwisVal = (v, label) => (v === null || v === undefined ? null : /%/.test(label) ? `${label.replace(' %', '')} ${v}%` : `${label} ${v}*`);
+// Caltrans RWIS readings. Caltrans names each field by its NTCIP 1204 object id; that standard gives the units: tenths of a degree Celsius,
+// tenths of a metre per second, decimetres of visibility (read 2026-11-29 in NTCIP 1204 v04, ite.org). Checked the same day: 41 stations against the
+// nearest National Weather Service station, median difference 1.1 C (21 C if read as Fahrenheit); Selma visibility 28160 against 2,816 m.
+// Some sensors stop at 2 km, so exactly 20000 is "2 km or more". A road surface of exactly 0 beside air above 5 C is an idle sensor: dropped.
+export const rwisVal = (v, label, item = {}) => {
+  if (v === null || v === undefined) return null;
+  if (/%/.test(label)) return `${label.replace(' %', '')} ${v}%`;
+  if (/temperature/.test(label)) { if (/surface/.test(label) && v === 0 && item.airTemp > 50) return null; return `${label} ${(v / 10).toFixed(1)} °C (${Math.round(v * 0.18 + 32)} °F)`; }
+  if (/visibility/.test(label)) return `${label} ${v >= 100000 ? '10 km or more' : v === 20000 ? '2 km or more' : v < 10000 ? `${Math.round(v / 100) * 10} m` : `${(v / 10000).toFixed(1)} km`}`;
+  return `${label} ${Math.round(v * 0.36)} km/h (${Math.round(v * 0.2237)} mph)`;
+};

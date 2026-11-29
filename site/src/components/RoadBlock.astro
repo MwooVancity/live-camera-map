@@ -23,8 +23,8 @@ const kmText = (km) => (km < 0.1 ? 'under 0.1' : km.toFixed(1));
   )}
   {b.id === 'road-weather' && (<>
     <details><summary>Show {total} weather station readings</summary>
-    <ul>{b.items.map((i) => <li>{where(i)}{i.locationName && i.place ? ` (${i.locationName})` : ''}: {[val(i.airTemp, 'air temperature'), val(i.surfaceTemp, 'road surface temperature'), val(i.windAvg, 'wind'), val(i.windGust, 'gust'), val(i.visibility, 'visibility'), val(i.humidity, 'humidity %')].filter(Boolean).join(', ')}. <span class="meta">Read {i.recordedAt.slice(0, 16).replace('T', ' ')} UTC.</span></li>)}</ul>
-    <p class="meta">* Caltrans does not state the units of these readings in its RWIS documentation, so we show the numbers exactly as reported and do not guess a unit.</p>
+    <ul>{b.items.map((i) => <li>{where(i)}{i.locationName && i.place ? ` (${i.locationName})` : ''}: {[val(i.airTemp, 'air temperature'), val(i.surfaceTemp, 'road surface temperature', i), val(i.windAvg, 'wind'), val(i.windGust, 'gust'), val(i.visibility, 'visibility'), val(i.humidity, 'humidity %')].filter(Boolean).join(', ')}. <span class="meta">Read {i.recordedAt.slice(0, 16).replace('T', ' ')} UTC.</span></li>)}</ul>
+    <p class="meta">Units come from NTCIP 1204, the standard whose field numbers Caltrans uses. One roadside sensor, not the whole road; sensors can be wrong.</p>
     </details>
   </>)}
   {b.id === 'wildfires' && <WildfireList b={b} />}
@@ -33,5 +33,5 @@ const kmText = (km) => (km < 0.1 ? 'under 0.1' : km.toFixed(1));
     <p class="meta">The National Weather Service gives alerts for a point, so these are the alerts for the cities listed on this page, not for every mile of the road.</p>
   </>)}
   {b.far > 0 && <p class="meta">{b.far} more {b.far === 1 ? 'item is' : 'items are'} not listed because none of this road's cameras is within {NEAR_KM} km of {b.far === 1 ? 'it' : 'them'}.</p>}
-  <p class="meta">Source: {b.link ? <a href={b.link} rel="noopener">{b.source}</a> : b.source}. {b.attribution}. Feed updated <time datetime={b.asof}>{b.asof.slice(0, 16).replace('T', ' ')} UTC</time>; page built <time datetime={BUILT_AT}>{BUILT_AT.slice(0, 16).replace('T', ' ')} UTC</time>; each item shows its own record time where the source gives one; hidden when older than {b.maxAgeMin} minutes at build. See <a href="/guides/how-to-read-a-road-page/">how to read a road page</a>.</p>
+  <details><summary>Source and times: feed updated {b.asof.slice(0, 16).replace('T', ' ')} UTC</summary><p class="meta">Source: {b.link ? <a href={b.link} rel="noopener">{b.source}</a> : b.source}. {b.attribution}. Feed updated <time datetime={b.asof}>{b.asof.slice(0, 16).replace('T', ' ')} UTC</time>; page built <time datetime={BUILT_AT}>{BUILT_AT.slice(0, 16).replace('T', ' ')} UTC</time>; each item shows its own record time where the source gives one; hidden when older than {b.maxAgeMin} minutes at build. See <a href="/guides/how-to-read-a-road-page/">how to read a road page</a>.</p></details>
 </section>

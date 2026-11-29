@@ -177,7 +177,7 @@ export const GUIDE_BODY = {
       'These are the words on a Caltrans changeable message sign. Caltrans describes the sign feed as updating about once a minute in some districts and every five minutes in others, but a sign can keep the same message for days, so read the time beside each message. We leave out signs that are blank.',
     ] },
     { h: 'Road weather stations', p: [
-      'Caltrans runs about 150 weather and visibility sensing units on the highway system, mostly in rural places, mountain passes, central valley fog areas and desert high-wind areas. Most cities have none nearby, and then the block is not shown. Caltrans does not state the units of the readings in the field description, so we show the numbers as reported and do not add units.',
+      'Caltrans runs about 150 weather and visibility sensing units on the highway system, mostly in rural places, mountain passes, central valley fog areas and desert high-wind areas. Most cities have none nearby, and then the block is not shown. Caltrans names each reading by its number in the NTCIP 1204 standard, which gives the units: we show them as degrees, wind speed and distance. Some visibility sensors stop at 2 km, so that reading says "2 km or more".',
     ] },
     { h: 'Forecast and alerts', p: [
       'The forecast and the alerts come from the National Weather Service for the point at the middle of the city, not for each road. An alert block appears only when the Weather Service lists an active alert for that point.',
