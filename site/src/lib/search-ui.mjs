@@ -26,7 +26,7 @@ export function initSearchUi(root, fetchFn = (...a) => fetch(...a), wait = setTi
     items = res; list.replaceChildren();
     res.forEach((e, k) => {
       const li = document.createElement('li'), a = document.createElement('a'), b = document.createElement('strong'), s = document.createElement('span');
-      li.id = `sr-${k}`; li.setAttribute('role', 'option'); a.href = withBase(base, e.url);
+      li.id = `${list.id || 'sr'}-${k}`; // per-list ids: the home page has a second search box li.setAttribute('role', 'option'); a.href = withBase(base, e.url);
       b.textContent = e.name; s.textContent = ` ${KIND_LABEL[e.kind] || e.kind} · ${e.region}, ${e.country}`;
       a.append(b, s); li.append(a); list.append(li);
     });

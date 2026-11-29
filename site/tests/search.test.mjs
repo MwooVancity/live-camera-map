@@ -162,8 +162,8 @@ test('built site: every page has the search box and the index files are in dist/
 
 test('search box and result rows are at least 44px tall (phone tap target)', () => {
   const css = readFileSync(new URL('../src/layouts/Base.astro', import.meta.url), 'utf8');
-  assert.match(css, /#site-search input \{[^}]*min-height:44px/);
-  assert.match(css, /#site-search li a \{[^}]*min-height:44px/);
+  assert.match(css, /:global\(\.search input\) \{[^}]*min-height:44px/);
+  assert.match(css, /:global\(\.search li a\) \{[^}]*min-height:44px/);
 });
 
 test('hostile map parameters are rejected, never passed on', () => {

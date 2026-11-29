@@ -1,7 +1,7 @@
 // Design gate (plan item 24): the site's look stays tied to the measured GEV tokens, and stays readable.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -41,6 +41,14 @@ test('WCAG AA contrast (4.5:1) for every text pair the theme uses', () => {
 test('phone header: nav links, search and buttons keep 44 px touch targets (measured 390 px: header 109 px, all targets 44, no sideways scroll)', () => {
   const phone = /@media \(max-width:600px\)\s*\{([^}]*\{[^}]*\}[^}]*)+\}/.exec(base)?.[0] ?? '';
   assert.match(phone, /header a \{[^}]*min-height:44px/, 'header links under 600 px');
-  assert.match(base, /#site-search input \{[^}]*min-height:44px/, 'search input');
+  assert.match(base, /:global\(\.search input\) \{[^}]*min-height:44px/, 'search input');
   assert.match(base, /:global\(button\), :global\(select\) \{[^}]*min-height: 44px/, 'buttons and selects');
+});
+
+test('search styles are global: the home search box and rows added by script get them (no data-astro-cid in the selector)', () => {
+  const dir = new URL('../dist/', import.meta.url);
+  const css = readdirSync(new URL('_astro/', dir)).filter((f) => f.endsWith('.css')).map((f) => readFileSync(new URL('_astro/' + f, dir), 'utf8')).join('') + readFileSync(new URL('index.html', dir), 'utf8');
+  assert.match(css, /\.search li a\{[^}]*min-height:44px/);
+  assert.match(css, /\.search input\{[^}]*min-height:44px/);
+  assert.doesNotMatch(css, /\.search (li|ul|input)\[data-astro-cid/);
 });

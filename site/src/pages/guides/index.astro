@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE_NAME } from '../../config.mjs';
+import { GUIDES } from '../../lib/pages.mjs';
+// ponytail: plain list; the header "Guides" link and breadcrumbs pointed here and it 404'd (design review 2026-11-28)
+---
+<Base title={`Traffic camera guides | ${SITE_NAME}`} description="Short guides on reading road pages, camera status, road conditions, chain controls and dead camera links." route="/guides/" crumbs={[{ name: 'Guides', route: '/guides/' }]}>
+  <h1>Guides</h1>
+  <ul>{GUIDES.map((g) => <li><a href={`/guides/${g.slug}/`}>{g.title}</a></li>)}</ul>
+</Base>

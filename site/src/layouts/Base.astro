@@ -52,26 +52,26 @@ const ld = JSON.stringify({
     header a.brand { font-size:.95rem; letter-spacing:.2em; }
     @media (max-width:600px) { header { gap:4px 14px; padding-top:8px; padding-bottom:8px; } header a { letter-spacing:.08em; display:inline-flex; align-items:center; min-height:44px; } header a.brand { font-size:.85rem; letter-spacing:.12em; } #site-search { flex:1 1 100%; max-width:none; } }
     nav.crumbs { letter-spacing:.04em; }
-    :global(button), :global(select), #site-search input { background:var(--panel); color:var(--fg); border:1px solid var(--line); border-radius:6px; }
+    :global(button), :global(select), :global(.search input) { background:var(--panel); color:var(--fg); border:1px solid var(--line); border-radius:6px; }
     :global(button:hover), :global(select:hover) { border-color:var(--cta); }
     :global(a:hover), :global(button:hover) { filter:brightness(1.12); }
     :global(button:active) { transform:translateY(1px); }
     @media (prefers-reduced-motion: reduce) { :global(*), :global(*::before), :global(*::after) { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; } }
-    :global(a:focus-visible), :global(button:focus-visible), :global(select:focus-visible), #site-search input:focus-visible { outline:2px solid var(--cta); outline-offset:2px; }
+    :global(a:focus-visible), :global(button:focus-visible), :global(select:focus-visible), :global(.search input:focus-visible) { outline:2px solid var(--cta); outline-offset:2px; }
     :global(section[data-block]) { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px 16px; }
     :global(h2) { letter-spacing:.02em; }
     :global(.meta) { color:var(--mut); font-size:.9rem; overflow-wrap:anywhere; } :global(section[data-block]) { overflow-wrap:anywhere; }
     :global(section[data-block]) { margin-top:1.5rem; }
     :global(ul.cols) { columns:2 16rem; padding-left:1.2rem; } :global(ul.cols li) { break-inside:avoid; margin-bottom:.3rem; }
     footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; padding-bottom:2rem; font-size:.9rem; color:var(--mut); }
-    #site-search { position:relative; flex:1 1 14rem; max-width:24rem; }
-    #site-search input { width:100%; box-sizing:border-box; padding:8px 10px; min-height:44px; font:inherit; color:var(--fg); background:var(--bg); border:1px solid var(--line); border-radius:6px; }
-    #site-search ul { position:absolute; left:0; right:0; top:100%; z-index:5; margin:4px 0 0; padding:0; list-style:none; background:var(--bg); border:1px solid var(--line); border-radius:6px; }
-    #site-search li a { display:flex; flex-wrap:wrap; align-items:center; column-gap:.3em; min-height:44px; box-sizing:border-box; overflow-wrap:anywhere; padding:8px 10px; color:var(--fg); text-decoration:none; }
-    #site-search li.none { padding:8px 10px; }
-    #site-search li.on a, #site-search li a:hover { background:var(--line); }
-    #site-search li span { color:var(--mut); font-size:.9rem; }
-    .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+    :global(.search) { position:relative; flex:1 1 14rem; max-width:24rem; }
+    :global(.search input) { width:100%; box-sizing:border-box; padding:8px 10px; min-height:44px; font:inherit; color:var(--fg); background:var(--bg); border:1px solid var(--line); border-radius:6px; }
+    :global(.search ul) { position:absolute; left:0; right:0; top:100%; z-index:5; margin:4px 0 0; padding:0; list-style:none; background:var(--bg); border:1px solid var(--line); border-radius:6px; }
+    :global(.search li a) { display:flex; flex-wrap:wrap; align-items:center; column-gap:.3em; min-height:44px; box-sizing:border-box; overflow-wrap:anywhere; padding:8px 10px; color:var(--fg); text-decoration:none; }
+    :global(.search li.none) { padding:8px 10px; }
+    :global(.search li.on a), :global(.search li a:hover) { background:var(--line); }
+    :global(.search li span) { color:var(--mut); font-size:.9rem; }
+    :global(.sr) { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
     :global(iframe.map) { width:100%; height:70vh; border:1px solid var(--line); }
     :global(.map-wrap) { position:relative; }
     :global(.map-loading) { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:16px; background:var(--bg, #0b0d10); border:1px solid var(--line); }
@@ -82,8 +82,8 @@ const ld = JSON.stringify({
     <a class="brand" href="/">{SITE_NAME}</a>
     <a href="/map/">Map</a>
     <a href="/cameras/">All cameras</a>
-    <a href="/guides/how-caltrans-cameras-work/">Guides</a>
-    <div id="site-search" role="search">
+    <a href="/guides/">Guides</a>
+    <div id="site-search" class="search" role="search">
       <form hidden>
         <label class="sr" for="site-search-box">Search cities, roads and places</label>
         <input id="site-search-box" type="search" placeholder="Search a city, road or place" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="site-search-list" aria-autocomplete="list" />
@@ -102,7 +102,8 @@ const ld = JSON.stringify({
     <slot />
   </main>
   <footer>
-    <p>Camera data: official agency lists, among them Caltrans (California Department of Transportation) for California and DriveBC (Government of British Columbia) for British Columbia; every source is credited below. Each camera links to the official source. {SITE_NAME} shows no camera images, thumbnails or video: link-out only. California licence terms are not yet confirmed; the British Columbia camera list and road events are under the Open Government Licence - British Columbia, which does not say whether the pictures are covered.{(gev.some(Boolean) || fi || qc || tor || cgy || hk || is || atx || ldn || nsw || tw || ia || ga || a22 || bra || mad || src_citalu || src_medellin || src_mdchart || src_taiwanwra) && <> Credits for the other countries: {[...gev, fi, qc, tor, cgy, hk, is, atx, ldn, nsw, tw, ia, ga, a22, bra, mad, src_citalu, src_medellin, src_mdchart, src_taiwanwra].filter(Boolean).map((s, i) => <>{i ? '; ' : ''}{s.attribution} (<a href={s.licenseUrl}>licence</a>)</>)}. Changes by us: road, direction and place are read from the agency text and repeated positions are left out.</>}</p>
+    <p>Camera data: official agency lists, each credited with its licence on <a href="/sources/">Sources and licences</a>. Each camera links to the official source; {SITE_NAME} shows no camera images or video. Built on the open-source <a href="https://github.com/bilawalsidhu/gods-eye-view">God's Eye View</a> project (MIT licence); this is not the official God's Eye View and is not affiliated with its makers.</p>
+    <details class="credits"><summary>Data credits and licences</summary><p>Camera data: official agency lists, among them Caltrans (California Department of Transportation) for California and DriveBC (Government of British Columbia) for British Columbia; every source is credited below. Each camera links to the official source. {SITE_NAME} shows no camera images, thumbnails or video: link-out only. California licence terms are not yet confirmed; the British Columbia camera list and road events are under the Open Government Licence - British Columbia, which does not say whether the pictures are covered.{(gev.some(Boolean) || fi || qc || tor || cgy || hk || is || atx || ldn || nsw || tw || ia || ga || a22 || bra || mad || src_citalu || src_medellin || src_mdchart || src_taiwanwra) && <> Credits for the other countries: {[...gev, fi, qc, tor, cgy, hk, is, atx, ldn, nsw, tw, ia, ga, a22, bra, mad, src_citalu, src_medellin, src_mdchart, src_taiwanwra].filter(Boolean).map((s, i) => <>{i ? '; ' : ''}{s.attribution} (<a href={s.licenseUrl}>licence</a>)</>)}. Changes by us: road, direction and place are read from the agency text and repeated positions are left out.</>}</p></details>
     <p>{route === '/map/' ? 'No ads and no tracking on our own pages. The map frame is the map engine screen: it loads fonts, Esri satellite pictures and OpenStreetMap tiles from other hosts (listed on the privacy page).' : 'No ads, no tracking, no third-party scripts or fonts on our own pages.'} <a href="/data/">Download the camera lists (CSV)</a>. <a href="/sources/">Sources and licences</a>. <a href="/privacy/">Privacy</a>. <a href="/about/">About, contact and removals</a>.</p>
   </footer>
   <script>

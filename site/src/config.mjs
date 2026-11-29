@@ -1,5 +1,5 @@
 // One place for the site name and address (CLAUDE.md "Naming"). Moved 2026-11-28 to godseyeview.ca (owner bought it; old domain dropped, no redirects).
-export const SITE_NAME = "God's Eye View";
+export const SITE_NAME = "God's Eye View"; // owner 2026-11-28: keep this name; footer says not the official GEV (godseyeview.ai/brand)
 export const CONTACT_EMAIL = 'contact@godseyeview.ca';
 export const SITE_URL = (process.env.PUBLIC_SITE_URL || 'https://godseyeview.ca').replace(/\/$/, '');
 // Launch switch: PUBLIC_NOINDEX=1 hides EVERY page from search (noindex meta, robots.txt Disallow, empty sitemap).
