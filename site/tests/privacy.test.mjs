@@ -16,6 +16,7 @@ export function externalHosts(dist) {
   const found = new Map();
   for (const f of walk(dist)) {
     if (!/\.(html|js|mjs|css|xml|txt|svg|webmanifest)$/i.test(f)) continue; // .json and .csv are data: search shards and downloads hold official camera links, which a visitor only follows by clicking
+    if (/[\\/]fonts[\\/]LICENSE-(Inter|JetBrainsMono)\.txt$/.test(f)) continue; // licence text: plain words, no request
     let t = readFileSync(f, 'utf8');
     if (f.endsWith('.html')) t = t.replace(/<a\s[^>]*>/gi, '');
     for (const m of t.matchAll(/https?:\/\/([a-z0-9.-]+)/gi)) {

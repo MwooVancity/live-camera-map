@@ -40,7 +40,7 @@ export const GUIDE_BODY = {
       'Type your city, region or road into the search box. A city page lists every camera we file under that place, with buttons for each road. If the city has no page of its own, its region page still lists every camera we have there.',
     ] },
     { h: 'Use the Cameras near me button', p: [
-      'The button on the home page asks your browser for your position only after you press it. The position is used in your browser and is not sent to us. It suggests our nearest city and road pages, so in a region without such pages the suggestion can be far away. Search for the region by name in that case.',
+      'The button on the home page asks your browser for your position only after you press it. The position is used in your browser and is not sent to us. It suggests the nearest areas that hold cameras, at most 300 km away: a city page where there is one, otherwise that spot on the map. The distance is to the middle of the area, not to one camera.',
     ] },
     { h: 'No camera in the list?', p: [
       'It does not prove that no camera exists. We list only sources whose terms we have read and can use, and some agencies publish no open list. The sources page shows which agencies we cover.',

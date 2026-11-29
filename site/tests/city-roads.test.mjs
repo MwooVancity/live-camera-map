@@ -119,3 +119,12 @@ test('a link shared by several cameras says it opens the agency map; a camera wi
   assert.ok((html.match(/data-shared-link/g) || []).length > 300, 'Delaware rows carry the note');
   assert.ok(!pages.get('/cameras/united-states/washington-state/seattle/').includes('data-shared-link'));
 });
+
+test('cameras near me: Seattle, Atlanta and Vancouver get an area within 40 km; Seattle gets its city page; every city link is built', () => {
+  const near = JSON.parse(pages.get('/').match(/id="near-data">([\s\S]*?)<\/script>/)[1]);
+  const km = (a, b, c, d) => Math.hypot((a - c) * 111, (b - d) * 111 * Math.cos(a * Math.PI / 180));
+  const best = (la, lo) => near.map((x) => [x[0], x[1], km(la, lo, x[2], x[3])]).sort((a, b) => a[2] - b[2])[0];
+  for (const [la, lo] of [[47.61, -122.33], [33.75, -84.39], [49.28, -123.12]]) assert.ok(best(la, lo)[2] < 40, JSON.stringify(best(la, lo)));
+  assert.ok(near.some((x) => x[1] === '/cameras/united-states/washington-state/seattle/'));
+  for (const x of near) if (x[1].startsWith('/cameras/')) assert.ok(pages.has(x[1]), x[1]);
+});

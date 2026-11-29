@@ -219,7 +219,7 @@ export function buildStaticMap({ gevDir, outDir, launch = '', rows = registryRow
   const lib = libraryHosts(gevDir, JSON.parse(readFileSync(join(ROOT, 'data', 'source-permissions.json'), 'utf8')).sources);
   // GEV opens the CCTV layer on the camera nearest the view (gev/src/layers/cctv/navigation.js), so a card nobody asked for covered
   // the phone map. ponytail: hide it until a real click or key press inside the map; a drag does not count.
-  const calm = `<style>html:not([data-used]) .qci-panel{display:none!important}</style><script>(()=>{let x=0,y=0;const use=()=>document.documentElement.setAttribute('data-used','');addEventListener('pointerdown',(e)=>{x=e.clientX;y=e.clientY},true);addEventListener('pointerup',(e)=>{if(Math.hypot(e.clientX-x,e.clientY-y)<6)use()},true);addEventListener('keydown',(e)=>{if(e.key==='Enter'||e.key===' ')use()},true)})()</script>`;
+  const calm = `<style>html:not([data-used]) .qci-panel{display:none!important}.cesium-widget-credits{background:rgba(10,10,15,.82);padding:2px 6px;border-radius:4px}</style><script>(()=>{let x=0,y=0;const use=()=>document.documentElement.setAttribute('data-used','');addEventListener('pointerdown',(e)=>{x=e.clientX;y=e.clientY},true);addEventListener('pointerup',(e)=>{if(Math.hypot(e.clientX-x,e.clientY-y)<6)use()},true);addEventListener('keydown',(e)=>{if(e.key==='Enter'||e.key===' ')use()},true)})()</script>`;
   const meta = `<meta http-equiv="Content-Security-Policy" content="${cspFor(lib.hosts)}">${calm}`;
   for (const f of walk(out).filter((x) => x.endsWith('.html'))) { const s = readFileSync(f, 'utf8'); writeFileSync(f, /<head[^>]*>/i.test(s) ? s.replace(/<head[^>]*>/i, (h) => h + meta) : meta + s); }
   const mly = String(process.env.MAPILLARY_CLIENT_TOKEN || '').trim();

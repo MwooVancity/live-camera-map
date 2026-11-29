@@ -27,6 +27,7 @@ test('restricted files and events/ are removed; headers, 404, robots and camera 
   assert.match(h, /frame-ancestors https:\/\/godseyeview\.ca https:\/\/www\.godseyeview\.ca https:\/\/worldtrafficcameras\.pages\.dev/);
   const page = readFileSync(join(f.out, 'index.html'), 'utf8');
   assert.match(page, /<meta http-equiv="Content-Security-Policy" content="default-src 'self';[^"]*connect-src 'self'/);
+  assert.match(page, /\.cesium-widget-credits\{background:/, 'map credits stay readable on a light map');
   assert.match(page, /html:not\(\[data-used\]\) \.qci-panel\{display:none!important\}/, 'no camera card before the visitor clicks');
   assert.doesNotMatch(page + h, /open-meteo|gbif|google\.com|news\./, 'restricted hosts are not in the CSP allowlist');
   assert.equal(JSON.parse(readFileSync(join(f.out, 'api/military-installations'), 'utf8')).unavailable, true);
