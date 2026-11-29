@@ -14,8 +14,12 @@ export function addViews(cams) {
   for (const c of cams) { const k = [c.sourceId, c.name, c.direction, c.lat.toFixed(4), c.lon.toFixed(4)].join('|'); groups.has(k) ? groups.get(k).push(c) : groups.set(k, [c]); }
   const view = new Map();
   for (const g of groups.values()) if (g.length > 1) [...g].sort((a, b) => (a.id < b.id ? -1 : 1)).forEach((c, i) => view.set(c.id, `view ${i + 1} of ${g.length}`));
-  return cams.map((c) => (view.has(c.id) ? { ...c, view: view.get(c.id) } : c));
+  const urls = new Map();
+  for (const c of cams) urls.set(c.officialUrl, (urls.get(c.officialUrl) || 0) + 1);
+  // a link shared by several cameras is the agency's own map or list, not this camera (TxDOT 574, DelDOT 366 on 2026-11-28)
+  return cams.map((c) => ({ ...c, ...(view.has(c.id) && { view: view.get(c.id) }), ...(c.officialUrl && urls.get(c.officialUrl) > 1 && { sharedLink: true }) }));
 }
+export const SHARED_LINK_NOTE = 'opens the agency map; find this camera there by name';
 export const cleanLabel = (c) => (c.view ? `${baseLabel(c)} (${c.view})` : baseLabel(c));
 function baseLabel(c) {
   const name = String(c.name || '').trim();

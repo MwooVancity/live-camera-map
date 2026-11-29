@@ -39,9 +39,9 @@ test('restricted files and events/ are removed; headers, 404, robots and camera 
   f.done();
 });
 
-test('only LAUNCH exactly "live" removes noindex', () => {
+test('the map engine host stays noindex before and after go-live', () => {
   const f = fake(); build(f, 'live');
-  assert.doesNotMatch(readFileSync(join(f.out, '_headers'), 'utf8'), /noindex/);
+  assert.match(readFileSync(join(f.out, '_headers'), 'utf8'), /X-Robots-Tag: noindex/);
   build(f, 'LIVE');
   assert.match(readFileSync(join(f.out, '_headers'), 'utf8'), /noindex/);
   f.done();

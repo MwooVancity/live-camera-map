@@ -9,7 +9,7 @@ import { cameras, countsBy, registryDateOf, sourceOf, loadedDistricts } from '..
 import { curatedPlaces, curatedRoads, roadCams, ROAD_REGIONS, creditLine, slugify, cityRoute, regionRoute, countryRoute, isIndexable, regionInfo } from '../../../../lib/pages.mjs';
 import { cityBlocks } from '../../../../lib/live.mjs';
 import { greaterArea } from '../../../../lib/area.mjs';
-import { cleanLabel } from '../../../../lib/labels.mjs';
+import { cleanLabel, SHARED_LINK_NOTE } from '../../../../lib/labels.mjs';
 import { loadHealth, cityHealth, linkCheckText, statusWords, MEANING } from '../../../../lib/health.mjs';
 import { roadSlug, countryOf } from '../../../../../../ops/importers/lib/registry.mjs';
 import LiveBlock from '../../../../components/LiveBlock.astro';
@@ -81,7 +81,7 @@ const guides = isCA
     {sharedTime && <p class="meta" data-shared-time>Every link on this page: {sharedTime}.</p>}
     <ul data-camera-list style={`--n:${n}`}>
       {sorted.map((c) => (
-        <li><a href={c.officialUrl} rel="noopener" title={c.name}>{cleanLabel(c)}</a> <span class="meta">{[c.road, c.direction, c.feedType === 'still' ? 'still image' : 'video'].filter(Boolean).join(', ')}.</span>{c.locationText && <span class="meta"> {c.locationText}</span>}{hb && <> <span class="meta" data-status={hb.statusOf(c.id)} title={`${MEANING[hb.statusOf(c.id)]}${hb.record(c.id)?.lastChecked ? '; last checked ' + when(hb.record(c.id).lastChecked) : ''}`}>Status: {hb.statusOf(c.id)}.</span>{!sharedTime && hb.checkedText(c.id) && <span class="meta"> {hb.checkedText(c.id)}.</span>}<AltCams c={c} pool={regionCams} hb={hb} /></>}</li>
+        <li><a href={c.officialUrl} rel="noopener" title={c.name}>{cleanLabel(c)}</a> <span class="meta">{[c.road, c.direction, c.feedType === 'still' ? 'still image' : 'video'].filter(Boolean).join(', ')}.</span>{c.locationText && <span class="meta"> {c.locationText}</span>}{c.sharedLink && <span class="meta" data-shared-link> Link {SHARED_LINK_NOTE}.</span>}{hb && <> <span class="meta" data-status={hb.statusOf(c.id)} title={`${MEANING[hb.statusOf(c.id)]}${hb.record(c.id)?.lastChecked ? '; last checked ' + when(hb.record(c.id).lastChecked) : ''}`}>Status: {hb.statusOf(c.id)}.</span>{!sharedTime && hb.checkedText(c.id) && <span class="meta"> {hb.checkedText(c.id)}.</span>}<AltCams c={c} pool={regionCams} hb={hb} /></>}</li>
       ))}
     </ul>
   </section>

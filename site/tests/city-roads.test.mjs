@@ -111,3 +111,11 @@ test('same source, name, direction and place with different links are numbered v
   assert.equal(out.length, 4);
   assert.deepEqual(out.map(cleanLabel), ['Pole (view 2 of 2)', 'Pole (view 1 of 2)', 'Pole', 'Pole']);
 });
+
+test('a link shared by several cameras says it opens the agency map; a camera with its own link does not', () => {
+  const c = (id, url) => ({ id, sourceId: 's', name: id, direction: '', lat: 1, lon: 2, officialUrl: url });
+  assert.deepEqual(addViews([c('a', 'u'), c('b', 'u'), c('d', 'w'), c('e', '')]).map((x) => !!x.sharedLink), [true, true, false, false]);
+  const html = pages.get('/cameras/united-states/delaware/');
+  assert.ok((html.match(/data-shared-link/g) || []).length > 300, 'Delaware rows carry the note');
+  assert.ok(!pages.get('/cameras/united-states/washington-state/seattle/').includes('data-shared-link'));
+});

@@ -47,9 +47,11 @@ export const CSP = [
   `frame-ancestors ${FRAME_ANCESTORS}`,
 ].join('; ');
 
-export function headersFile(launch) {
+// The engine host is never a search result, live or not: only the site pages are (red-team-round3).
+export function headersFile() {
   return `/*
-${launch === 'live' ? '' : '  X-Robots-Tag: noindex\n'}  Content-Security-Policy: ${HEADER_CSP}
+  X-Robots-Tag: noindex
+  Content-Security-Policy: ${HEADER_CSP}
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 
@@ -224,7 +226,7 @@ export function buildStaticMap({ gevDir, outDir, launch = '', rows = registryRow
   writeFileSync(join(out, '_redirects'), REDIRECTS + mapillaryRedirects(mly));
   for (const [route, body] of Object.entries(STATIC_ANSWERS)) { const p = join(out, ...route.split('/').filter(Boolean)); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, JSON.stringify(route === '/api/mapillary/status' ? { configured: Boolean(mly) } : body)); }
   if (mly) writeFileSync(join(out, 'api', 'mapillary', 'empty'), '');
-  const headers = headersFile(launch);
+  const headers = headersFile();
   if (headers.split('\n').some((l) => l.length > 2000)) throw new Error('a _headers line is over Cloudflare Pages\' 2,000-character limit');
   const perms = JSON.parse(readFileSync(join(ROOT, 'data', 'source-permissions.json'), 'utf8')).sources;
   const closed = MAP_LAYER_HOSTS.filter((h) => !isEnabled(perms.find((p) => p.id === h.permId), new Date())).map((h) => h.host);

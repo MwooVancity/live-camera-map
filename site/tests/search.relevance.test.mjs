@@ -91,3 +91,11 @@ test('roadKeys: aliases, partial digits, and non-roads', () => {
   assert.deepEqual(roadKeys('interstate 405'), ['i 405']); assert.deepEqual(roadKeys('i405'), ['i 405']); assert.deepEqual(roadKeys('u s 101'), ['us 101']);
   assert.deepEqual(roadKeys('highway 1'), ['sr 1', 'us 1', 'hwy 1', 'highway 1']); assert.deepEqual(roadKeys('i 4'), ['i 4']); assert.deepEqual(roadKeys('irvine'), []); assert.deepEqual(roadKeys('i 4050'), []);
 });
+
+test('names in Cyrillic, Greek, Hangul and kana are searchable; accents and case still fold', () => {
+  for (const [name, q] of [['Київ центр', 'київ'], ['Αθήνα', 'αθηνα'], ['서울역', '서울'], ['ガード下', 'ガード']]) {
+    assert.ok(normalize(name).length > 0, name);
+    assert.ok(normalize(name).startsWith(normalize(q)), name);
+  }
+  assert.equal(normalize('台2丙線 (W)'), '台2丙線 w');
+});
