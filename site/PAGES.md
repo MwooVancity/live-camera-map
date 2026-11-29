@@ -1,6 +1,6 @@
 # Page list (provisional, from real coverage)
 
-Mike delegated the page list to Claude (2026-11-22). Status: PROVISIONAL. It comes from the real camera registry, not from keyword research. Replace it when Mike's keyword research arrives.
+Mike delegated the page list to Claude (2026-11-22). It comes from the real camera registry, not from keyword research; all pages are noindex until Mike says go live.
 
 Rules used to choose it:
 - A city page exists only if the registry holds at least 3 cameras for that city. The 10 cities with the most cameras are picked (ties broken A to Z). Rule lives in `src/lib/pages.mjs` (`curatedCities`).
