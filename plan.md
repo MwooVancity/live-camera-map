@@ -6,14 +6,14 @@ The only plan and to-do file, under 5 KB, lines under 400 characters. Task detai
 1. DONE: batches 1 and 2 live; map opens no card on load (a group click still opens the nearest). Human-testing 8 (phone map now starts 337 px down), 10 (Save on region lists, 3,829 buttons on Georgia) and 11 (signs detected) checked live 2026-11-29.
 2. WAITING search data: guides 11 to 26 (docs/decisions/2026-11-28-guides-to-be-number-one.md). 18 guides live or queued; no demand evidence for the rest (prove with the first ones). Owner may overrule.
 3. DONE: GitHub checks green 2026-11-28; health.yml waits for the server by design.
-4. Layers: about 22 work (list on /gods-eye-view/). ALPR off: FlockHopper terms read, nothing on third-party tile use. NASA, street level, sea marks seen 2026-11-29; Street Traffic is simulated (page says so); Directions WAITING server. Left: ski pistes view, Data Library hosts, GEV icons, parity audit complete:false.
-5. Cameras: sign wording and /status/ sign column built; check them live after the next deploy (about 690 expected). Daily per-source count cut: nobody reads it. Never merge the 558 views. tfl and taiwanwra keep their last good rows.
-6. Pages: duplicate one-region countries were already noindex; long lists now skip drawing off-screen rows (Georgia page 134 KB zipped, 3,829 rows): check on a phone. Left: PAGES.md stale status text. Estonia road cameras: page 404 until the feed answers at import.
+4. WAITING server: parity audit has 0 unreviewed rows (2,282 in the map, 49 in the site, 1,356 excluded, 813 gaps); Data Library hosts, Directions. Layers: list on /gods-eye-view/ tested 2026-11-29. ALPR off (FlockHopper terms say nothing on third-party tile use). GEV icons DECIDED no: not licensed to us. Ski pistes not looked at.
+5. WAITING deploy of 3cebd4b: Cameras: sign wording and /status/ sign column built; check them live after the next deploy (about 690 expected). Daily per-source count cut: nobody reads it. Never merge the 558 views. tfl and taiwanwra keep their last good rows.
+6. WAITING deploy of 3cebd4b: Pages: check the deploy with the region wording fix live (Georgia, Baton Rouge, King County, Medellin no longer say "unchecked"). Georgia page: 27,606 page elements, check speed on a phone. Estonia road cameras: page 404 until the feed answers at import.
 7. WAITING go-live: After go-live, licence row first, on existing pages (round 3): Finland icy-road forecast, Finland signs, I-10 truck parking, Orange County times, Hong Kong journey times, London disruptions. Then reliability history, refresh interval, incident to camera.
 8. WAITING search data: Cut by round 3 unless search data asks: border, agency, ferry, hazard pages, Photon, lead mining, parity refreshes. Waiting for search data: Queensland, Kentucky, Spanish.
-9. Before go-live: check live the noindex headers on pages.dev and the old domain and the new narrow CSP; HSTS at launch; hide staging, real phone, mobile speed, Rich Results Test, licence expiry 2027-05-21.
-10. Round 3 done (ChatGPT ended "nothing new"; Gemini at its limit: run it once when it resets). Draft free listings (awesome-lists by stars, OSM wiki); owner posts.
-11. Cleanup: outreach drafts and 3 old docs moved to docs/archive 2026-11-28 (drafts never sent, stay unsent). Left: other history docs, MapLibre line in CLAUDE.md. Five old worktrees hold uncommitted edits (OWNER: delete?).
+9. WAITING deploy of 3cebd4b: check live the noindex headers on pages.dev and the old domain, and the narrow CSP. Staging already noindex and robots-blocked. At launch: HSTS, real phone, mobile speed (PageSpeed quota was used up 2026-11-29), Rich Results Test, licence expiry 2027-05-21.
+10. WAITING go-live: draft free listings (awesome-lists by stars, OSM wiki), owner posts; one Gemini info-gain run when its limit resets.
+11. OWNER: five old worktrees hold uncommitted edits, delete? Other history docs stay where links point.
 12. WAITING server or keys: Ontario, WSDOT, BK-1, BD-1, CCTV-NOSWITCH, /api/route throttle, proxy CSP, rehearsals, then live layers. SWEEP 12.
 
 ## 1. OWNER ONLY
