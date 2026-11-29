@@ -40,7 +40,9 @@ test('C2: the home page does not say every camera is checked while some sources 
   assert.ok(n > 0, 'quebec, nsw, taiwan, a22, louisiana are skipped by the checker');
   const home = pages.get('/');
   assert.ok(!/each one checked by us/.test(home));
-  assert.ok(home.includes(`${n} have no check result`));
+  // with a health file (the deploy) the number is the one on /status/; without one (here) it is the never-requested count
+  const shown = pages.get('/status/').match(/(\d+) unknown \(not checked/)?.[1] ?? String(n);
+  assert.equal(home.match(/(\d+) have no check result/)?.[1], shown);
 });
 
 test('C7: a saved entry without savedAt or place does not blank the list', async () => {
