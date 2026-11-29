@@ -1,0 +1,3 @@
+#!/bin/sh
+# GEV first: a commit that changes pages, layouts, components or styles names the GEV file it follows (ops/harness/gev-first.mjs).
+exec node ops/harness/gev-first.mjs commit "$1"

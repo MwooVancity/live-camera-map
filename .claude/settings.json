@@ -1,10 +1,10 @@
 {
   "hooks": {
     "UserPromptSubmit": [
-      { "hooks": [{ "type": "command", "command": "node ops/harness/hook-prompt.mjs" }] }
+      { "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/ops/harness/hook-prompt.mjs\"" }] }
     ],
     "PreToolUse": [
-      { "matcher": "Edit|Write|NotebookEdit|Bash|PowerShell", "hooks": [{ "type": "command", "command": "node ops/harness/hook-pretool.mjs" }] }
+      { "matcher": "Edit|Write|NotebookEdit|Bash|PowerShell", "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/ops/harness/hook-pretool.mjs\"" }] }
     ]
   }
 }

@@ -2,15 +2,16 @@
 // Reads of gev/ are fine. Set GEV_BASELINE=1 to allow the baseline script's npm install inside gev/.
 import { fileURLToPath } from 'node:url';
 import { existsSync } from 'node:fs';
+import { editVerdict } from './gev-first.mjs';
 import { dirname, isAbsolute, relative, resolve } from 'node:path';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === resolve(process.argv[1]).toLowerCase()) {
   let raw = '';
   process.stdin.on('data', (c) => (raw += c));
   process.stdin.on('end', () => {
     let j = {};
     try { j = JSON.parse(raw); } catch { process.exit(0); }
-    const msg = decide(j.tool_name, j.tool_input || {});
+    const msg = decide(j.tool_name, j.tool_input || {}) || editVerdict(j);
     if (msg) { console.error(`BLOCKED by ops/harness/hook-pretool.mjs: ${msg}`); process.exit(2); }
   });
 }
