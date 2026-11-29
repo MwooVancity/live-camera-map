@@ -82,3 +82,6 @@ export const sharedCheckText = (texts) => (texts.length && texts[0] && texts.eve
 
 // Why a link is unavailable when the server answered with a fixed "unavailable" picture.
 export const signText = (record) => (record?.reason === 'placeholder-signature' ? ' The link answers with the agency\'s "unavailable" sign (matched by size).' : '');
+
+// How many cameras are unavailable now because the link answers with a fixed sign (a subset of tally().unavailable).
+export const signCount = (cams, health, now = new Date()) => cams.filter((c) => health.cameras[c.id]?.reason === 'placeholder-signature' && statusOf(c.id, health, now) === 'unavailable').length;

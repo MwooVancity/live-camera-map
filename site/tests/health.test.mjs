@@ -210,3 +210,12 @@ test('only a matched sign gets the sign wording', () => {
   assert.match(signText({ reason: 'placeholder-signature' }), /unavailable.*matched by size/);
   for (const r of [{ reason: 'http-404' }, {}, null, undefined]) assert.equal(signText(r), '');
 });
+
+import { signCount } from '../src/lib/health.mjs';
+test('signCount counts only current unavailable signs', () => {
+  const now = new Date('2026-11-28T12:00:00Z'), checkedAt = '2026-11-28T11:00:00Z', old = '2026-11-01T11:00:00Z';
+  const health = { generatedAt: checkedAt, cameras: {
+    a: { status: 'unavailable', reason: 'placeholder-signature', lastChecked: checkedAt }, b: { status: 'unavailable', reason: 'http-404', lastChecked: checkedAt },
+    c: { status: 'unavailable', reason: 'placeholder-signature', lastChecked: old } } };
+  assert.equal(signCount([{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'd' }], health, now), 1);
+});

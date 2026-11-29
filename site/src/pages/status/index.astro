@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { SITE_NAME } from '../../config.mjs';
 import { cameras, sources, registryDate } from '../../lib/data.mjs';
-import { loadHealth, tally, cityHealth, STATUSES, statusWords, answered } from '../../lib/health.mjs';
+import { loadHealth, tally, cityHealth, STATUSES, statusWords, answered, signCount } from '../../lib/health.mjs';
 
 const hf = loadHealth();
 const { block, reason } = cityHealth(cameras, hf);
@@ -21,12 +21,13 @@ const rows = sources
       <h2>{block.total - block.counts.unknown === 0 ? 'No camera checked in the last run' : `${block.counts.reachable} of ${block.total - block.counts.unknown} checked cameras reachable`}</h2>
       <p>Last run {when(block.asof)}: {block.counts.reachable} reachable, {block.counts.stale} stale, {block.counts.unavailable} unavailable, {block.counts.unknown} unknown (not checked in time), out of {block.total} cameras. The headline counts only cameras we actually checked.</p>
       <table>
-        <thead><tr><th>Source</th><th>Cameras</th><th>Reachable</th><th>Stale</th><th>Unavailable</th><th>Unknown</th><th>Whole source checked every</th><th>Answered, recent runs</th></tr></thead>
+        <thead><tr><th>Source</th><th>Cameras</th><th>Reachable</th><th>Stale</th><th>Unavailable</th><th>Unknown</th><th>Unavailable: shows a sign</th><th>Whole source checked every</th><th>Answered, recent runs</th></tr></thead>
         <tbody>
-          {rows.map((r) => <tr><td>{r.s.name}</td><td>{r.cams.length}</td>{STATUSES.map((st) => <td>{r.n[st]}</td>)}<td>{r.run?.cycleHours ? `${r.run.cycleHours} h` : 'not reported'}</td><td>{answered(r.run?.history)}</td></tr>)}
+          {rows.map((r) => <tr><td>{r.s.name}</td><td>{r.cams.length}</td>{STATUSES.map((st) => <td>{r.n[st]}</td>)}<td>{signCount(r.cams, hf)}</td><td>{r.run?.cycleHours ? `${r.run.cycleHours} h` : 'not reported'}</td><td>{answered(r.run?.history)}</td></tr>)}
         </tbody>
       </table>
       <p class="meta">"Answered, recent runs" is the share of the cameras we checked that answered with a picture or an official page, over up to the last 56 of our runs (about 7 days). It is our own measurement of the link, not proof that a camera shows a current scene. A source we never check shows a dash.</p>
+      <p class="meta">"Shows a sign" is the part of Unavailable where the link answers with the agency's fixed "unavailable" picture, matched by its file size.</p>
       <p class="meta">{statusWords()}</p>
     </section>
   ) : (
