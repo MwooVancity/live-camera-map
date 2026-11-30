@@ -51,7 +51,7 @@ const when = (iso) => iso.slice(0, 16).replace('T', ' ') + ' UTC';
     <p class="meta">Straight-line distance between neighbouring places; the road is longer. Listed: every camera Caltrans files on {p.road} between {cleanLabel(list[0])} and {cleanLabel(list.at(-1))}. Cameras on SR-89 and SR-267 are on their own lists. Registry date {asof}.</p>
   </section>
   <h2>Next</h2>
-  <ul><li><a href={`/roads/${p.roadSlug}/`}>All {p.road} traffic cameras in California</a></li><li><a href="/guides/what-caltrans-chain-controls-mean/">What chain controls R-1, R-2 and R-3 mean</a></li><li><a href="/guides/mountain-pass-snow-cameras/">How to check a mountain pass for snow</a></li></ul>
+  <ul><li><a href={`/roads/${p.roadSlug}/`}>All {p.road} traffic cameras in California</a></li><li><a href="https://dot.ca.gov/travel/winter-driving-tips/chain-controls" rel="noopener">Caltrans chain control rules (official)</a></li></ul>
   <script>
     // The drive from Reno runs the other way: turn the whole list round.
     const b = document.getElementById('flip'), box = document.getElementById('order'), dir = document.getElementById('dir');

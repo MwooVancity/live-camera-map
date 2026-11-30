@@ -1,14 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { FOOTAGE, FOOTAGE_READ } from '../src/lib/guides.mjs';
+import { passedGuides } from '../../ops/harness/guide-gate.mjs';
+import { readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { PASSES, passCams, stations, side } from '../src/lib/passes.mjs';
 
-test('footage guide: every row has the agency quote and an official https page; read in the last 180 days', () => {
-  for (const [st, ag, rec, q, url, ask] of FOOTAGE) { assert.ok(st && ag && q.length > 25, st); assert.match(url, /^https:\/\//); assert.ok((rec === 'No') === (ask === null), st + ': a state that records needs a place to ask'); }
-  assert.equal(new Set(FOOTAGE.map((r) => r[0])).size, FOOTAGE.length);
-  const days = (Date.now() - Date.parse(FOOTAGE_READ)) / 86400000;
-  assert.ok(days > -1.5 && days < 180, 'the agency pages must be read again');
+test('only guides that pass the gate are in the built site, and no other page carries prose under /guides/', () => {
+  const d = new URL('../dist/guides/', import.meta.url);
+  const built = existsSync(d) ? readdirSync(d, { withFileTypes: true }).filter((x) => x.isDirectory()).map((x) => x.name).sort() : [];
+  assert.deepEqual(built, passedGuides(fileURLToPath(new URL('../../', import.meta.url))).map((x) => x.slug).sort());
+});
+test('chain controls never stand without the warning that the codes are internal', () => {
+  for (const f of ['LiveBlock', 'RoadBlock']) { const s = readFileSync(new URL(`../src/components/${f}.astro`, import.meta.url), 'utf8'); assert.ok(s.includes('internal codes, not the driver rule') && s.includes('dot.ca.gov/travel/winter-driving-tips/chain-controls'), f); }
 });
 test('pass cameras: same road only, west to east, poles counted once, both sides have cameras', () => {
   const p = PASSES[0], cam = (id, lon, road = 'I-80') => ({ id, lat: 39.3, lon, road, regionSlug: 'california' });

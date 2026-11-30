@@ -1,6 +1,7 @@
 ---
 import '../styles/terminal.css';
 import { SITE_NAME, SITE_URL, NOINDEX_ALL } from '../config.mjs';
+import { GUIDES } from '../lib/guides.mjs';
 import { sourceOf } from '../lib/data.mjs';
 import { GEV_PACKS } from '../../../ops/importers/lib/gevpacks.mjs';
 const gev = GEV_PACKS.map((p) => sourceOf(p.sourceId));
@@ -97,7 +98,7 @@ const ld = JSON.stringify({
     <a class="brand" href="/" aria-label={SITE_NAME}>{SITE_NAME.replace(/ \S+$/, '')}&nbsp;<b>{SITE_NAME.split(' ').at(-1)}</b></a>
     <a href="/map/" aria-current={route === '/map/' ? 'page' : undefined}>Map</a>
     <a href="/cameras/" aria-current={route === '/cameras/' ? 'page' : undefined}>All cameras</a>
-    <a href="/guides/" aria-current={route === '/guides/' ? 'page' : undefined}>Guides</a>
+    {GUIDES.length > 0 && <a href="/guides/" aria-current={route === '/guides/' ? 'page' : undefined}>Guides</a>}
     {!noSearch && <div id="site-search" class="search" role="search">
       <form hidden>
         <label class="sr" for="site-search-box">Search cities, roads and places</label>
@@ -120,7 +121,7 @@ const ld = JSON.stringify({
     <a href="/map/" aria-current={route === '/map/' ? 'page' : undefined}>Globe</a>
     <a href="/cameras/" aria-current={route.startsWith('/cameras/') ? 'page' : undefined}>Cameras</a>
     <a href="/roads/" aria-current={route.startsWith('/roads/') ? 'page' : undefined}>Roads</a>
-    <a href="/guides/" aria-current={route.startsWith('/guides/') ? 'page' : undefined}>Guides</a>
+    {GUIDES.length > 0 ? <a href="/guides/" aria-current={route.startsWith('/guides/') ? 'page' : undefined}>Guides</a> : <a href="/status/" aria-current={route === '/status/' ? 'page' : undefined}>Status</a>}
   </nav>
   <footer>
     <p>Camera data: official agency lists, each credited with its licence on <a href="/sources/">Sources and licences</a>. Each camera links to the official source; {SITE_NAME} shows no camera images or video. Built on the open-source <a href="https://github.com/bilawalsidhu/gods-eye-view">God's Eye View</a> project (MIT licence); this is not the official God's Eye View and is not affiliated with its makers.</p>

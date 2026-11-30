@@ -63,7 +63,7 @@ test('built page, fresh health file: counts, per-road lines and per-camera marke
   assert.ok(sec.includes(`data-asof="${h.generatedAt}"`));
   const want = tally(sd, h);
   assert.ok(sec.includes(`${want.reachable} reachable, ${want.stale} stale, ${want.unavailable} unavailable, ${want.unknown} unknown, out of ${sd.length} cameras`), 'city counts line');
-  assert.ok(sec.includes('/guides/how-to-read-last-checked-status/'));
+  assert.ok(sec.includes('href="/status/"'));
   const camSec = html.match(/<section data-block="cameras"[\s\S]*?<\/section>/)[0]; // the four words are defined once, at the top of the camera list
   for (const s of STATUSES) assert.ok(camSec.includes(`${s[0].toUpperCase()}${s.slice(1)} means`), `${s} explained`);
   assert.ok(!sec.includes(' means '), 'definitions are not repeated in the health block');
@@ -113,12 +113,6 @@ test('built page, incomplete run (runOk false) and file older than 24 h: block o
   }
 });
 
-test('built guide: says when the checker last ran only if the file is fresh', () => {
-  const guide = '/guides/how-to-read-last-checked-status/';
-  assert.match(build(healthFile()).pages.get(guide), /The checker last ran at \d{4}-\d\d-\d\d \d\d:\d\d UTC and covers \d+ cameras/);
-  const stale = build(healthFile({ ageH: 30 })).pages.get(guide);
-  assert.ok(!/checker last ran/.test(stale) && /has not produced a usable result/.test(stale));
-});
 
 test('built Quebec region page with a health file: every camera shows status unknown (never unavailable) and the page says why; the page gate passes', () => {
   const cams = {};

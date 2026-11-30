@@ -98,7 +98,6 @@ test('good road fixture passes the page gate', () => assert.deepStrictEqual(gate
 test('road page without the hub link fails', () => assert.ok(gate(roadSite({ mut: strip(/<a href="\/roads\/">x<\/a>/) }), roadMd).some((e) => /no link to the roads hub/.test(e))));
 test('road page with fewer than 3 related roads fails', () => assert.ok(gate(roadSite({ mut: (r, b) => b.replace(/<a href="\/roads\/(?!")[a-z0-9-]+\/">x<\/a>/g, '') }), roadMd).some((e) => /related-road links/.test(e))));
 test('road page with fewer than 2 city links fails', () => assert.ok(gate(roadSite({ mut: (r, b) => b.replace(/<a href="\/cameras\/us\/ca\/sf\/">x<\/a>/, '') }), roadMd).some((e) => /city-page links/.test(e))));
-test('road page without a guide link fails', () => assert.ok(gate(roadSite({ mut: strip(/<a href="\/guides\/dead-links\/">x<\/a>/) }), roadMd).some((e) => /no link to any guide/.test(e))));
 test('road page without a map link fails', () => assert.ok(gate(roadSite({ mut: (r, b) => b.replace('<a href="/map/">x</a>', '') }), roadMd).some((e) => /no link to \/map\//.test(e))));
 test('roads hub missing a road fails', () => assert.ok(gate(roadSite({ hub: (rs) => rs.slice(1).map((r) => a(`/roads/${r}/`)).join('') }), roadMd).some((e) => /\/roads\/: does not link child \/roads\/i-5\//.test(e))));
 test('road pages not linked from / are orphans (reachable within 3 clicks is enforced)', () => assert.ok(gate(roadSite({ homeLink: false }), roadMd).some((e) => /orphan/.test(e))));

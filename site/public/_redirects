@@ -1,0 +1,6 @@
+# Only where the new page really answers the old address. Other deleted guides are 404.
+/guides/how-to-read-last-checked-status/ /status/ 301
+/guides/use-the-3d-globe/ /gods-eye-view/ 301
+/guides/how-caltrans-cameras-work/ /sources/ 301
+/guides/how-drivebc-cameras-work/ /sources/ 301
+/guides/what-link-out-only-means/ /about/ 301

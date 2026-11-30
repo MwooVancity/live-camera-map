@@ -6,7 +6,7 @@ import { SITE_URL, SITE_NAME } from '../config.mjs';
 import { cameras, countsBy, registryDate, loadedDistricts, splitCount, riverTail } from '../lib/data.mjs';
 import { mapUrl } from '../lib/search-index.mjs';
 import { centreOf } from '../lib/area.mjs';
-import { curatedPlaces, regionsWithPages, regionInfo, cityRoute, countriesWithPages, countryName, countryRoute, curatedRoads, roadCams, GUIDES } from '../lib/pages.mjs';
+import { curatedPlaces, regionsWithPages, regionInfo, cityRoute, countriesWithPages, countryName, countryRoute, curatedRoads, roadCams } from '../lib/pages.mjs';
 const total = cameras.length;
 const { traffic } = splitCount(cameras); // river cameras (MLIT, Taiwan WRA) counted apart in every headline
 const rivers = riverTail(cameras);
@@ -41,7 +41,7 @@ const healthOk = Boolean(check);
 const byRoad = countsBy(roadCams(cameras), 'road');
 const roads = curatedRoads(roadCams(cameras)).sort((a, b) => byRoad[b] - byRoad[a]).slice(0, 8);
 const num = (n) => n.toLocaleString('en-US');
-const START = ['traffic-camera-footage', 'cameras-along-your-route', 'check-roads-before-you-drive', 'camera-black-or-frozen', 'mountain-pass-snow-cameras', 'is-the-road-really-closed'].map((x) => GUIDES.find((g) => g.slug === x)).filter(Boolean);
+import { GUIDES } from '../lib/guides.mjs';
 const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
 ---
 <Base title={`Free official traffic camera directory | ${SITE_NAME}`} description={`Free traffic camera directory: ${traffic} official traffic camera links${rivers} in ${nCountries} countries. No account, no quota, no ad before a camera. Each links to its official source.`} route="/" noSearch ld2={{ '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/' }}>
@@ -69,9 +69,10 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
   <ul class="cards">{countryList.map((c) => <li><a href={countryRoute(c)}><b>{num(byCountry[c])}</b>{countryName(c)}</a></li>)}</ul>
   <h2>Start with a road</h2>
   <ul class="cards roads">{roads.map((r) => <li><a href={`/roads/${roadSlug(r)}/`}><b>{r}</b>{num(byRoad[r])} cameras in driving order</a></li>)}</ul>
+  <p><a href="/gods-eye-view/">God's Eye View online: what this free globe shows and what it does not</a></p>
   <p>Mountain passes: <a href="/passes/donner-pass/">Donner Pass cameras in order over the summit</a></p>
-  <h2>Guides people ask for</h2>
-  <ul class="cards guides">{START.map((g) => <li><a href={`/guides/${g.slug}/`}>{g.title}</a></li>)}</ul>
+  {GUIDES.length > 0 && <><h2>Guides</h2>
+  <ul class="cards guides">{GUIDES.map((g) => <li><a href={`/guides/${g.slug}/`}>{g.title}</a></li>)}</ul></>}
   <p><strong>{traffic}</strong> official traffic camera links{rivers} in <strong>{nCountries}</strong> countries{!check ? '' : unchecked > 0 ? <>; our link check covers {total - unchecked} of them, and {unchecked} have no check result (<a href="/status/">see status</a>)</> : <>, each one checked by us</>}. No account, no pictures copied: every name goes to the official source. List updated {registryDate}.</p>
   <details class="where">
     <summary>Where the counts come from</summary>
@@ -88,8 +89,6 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
   </div>
   <p><a href="/cameras/">All countries and regions</a> | <a href="/roads/">Cameras by road</a> | <a href="/status/">Camera network status</a> | <a href="/saved/">Your saved cameras</a></p>
   <p class="meta">Globe picture: NASA Black Marble and Blue Marble (NASA EOSDIS GIBS), recoloured. NASA does not endorse this site.</p>
-  <h2>All guides</h2>
-  <ul class="cols">{GUIDES.map((g) => <li><a href={`/guides/${g.slug}/`}>{g.title}</a></li>)}</ul>
   <script>
     // Optional "cameras near me": asks for the position only after a click, uses it in this browser only (nothing is sent anywhere).
     import { nearest } from '../lib/map-params.mjs';

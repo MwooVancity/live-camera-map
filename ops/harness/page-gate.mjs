@@ -64,7 +64,7 @@ export function gate(dist, pagesMd = '', now = new Date()) {
     for (const t of p.html.matchAll(/<(img|video|source|iframe|embed|object|picture)\b((?:"[^"]*"|'[^']*'|[^>"'])*)>/gi)) for (const a of t[2].matchAll(/(?:^|\s)(?:src|srcset|data|poster)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/gi)) {
       const m = t, url = a[1] ?? a[2] ?? a[3];
       if (CAMERA_HOSTS.some((h) => url.includes(h)) || isCameraHost(url) || (m[1].toLowerCase() === 'img' && /cctv|\/camera\//i.test(url))) errors.push(`${route}: camera media on page (${m[1]} ${url.slice(0, 60)}) breaks link-out only`);
-      if (m[1].toLowerCase() === 'video') errors.push(`${route}: <video> tag breaks link-out only`);
+      if (m[1].toLowerCase() === 'video' && !(/^\/guides\/[a-z0-9-]+\/$/.test(route) && /^\/guide-media\/[a-z0-9-]+\/[\w.-]+$/.test(url))) errors.push(`${route}: <video> tag breaks link-out only`);
     }
   }
 
@@ -98,7 +98,6 @@ export function gate(dist, pagesMd = '', now = new Date()) {
     const related = [...p.links].filter((l) => l !== c && cities.includes(l));
     if (!p.links.has(parent)) errors.push(`${c}: no link to parent ${parent}`);
     if (related.length < 3) errors.push(`${c}: ${related.length} related-city links, need 3 or more`);
-    if (!guides.some((g) => p.links.has(g))) errors.push(`${c}: no link to any guide`);
     if (![...p.links].some((l) => l.startsWith('/map/'))) errors.push(`${c}: no link to /map/`);
   }
   // road pages (plan review item 2): hub, 3+ related roads, 2+ cities, a guide, the map; the roads hub links every road
@@ -109,7 +108,6 @@ export function gate(dist, pagesMd = '', now = new Date()) {
     if (rel.length < 3) errors.push(`${r}: ${rel.length} related-road links, need 3 or more`);
     const cs = [...p.links].filter((l) => cities.includes(l));
     if (cs.length < 2) errors.push(`${r}: ${cs.length} city-page links, need 2 or more`);
-    if (!guides.some((g) => p.links.has(g))) errors.push(`${r}: no link to any guide`);
     if (![...p.links].some((l) => l.startsWith('/map/'))) errors.push(`${r}: no link to /map/`);
     // every closure, chain control and sign lists at least one nearest-camera link
     for (const m of p.html.matchAll(/<li\b[^>]*\bdata-event\b[^>]*>([\s\S]*?)<\/li>/gi)) {
@@ -124,9 +122,6 @@ export function gate(dist, pagesMd = '', now = new Date()) {
   for (const [hub, kids] of hubs) {
     if (!pages.has(hub)) continue;
     for (const k of kids) if (!pages.get(hub).links.has(k)) errors.push(`${hub}: does not link child ${k}`);
-  }
-  for (const g of guides) {
-    if (!cities.some((c) => pages.get(g).links.has(c))) errors.push(`${g}: guide links to no city page`);
   }
 
   // 3) block proof

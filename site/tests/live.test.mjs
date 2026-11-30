@@ -79,8 +79,6 @@ test('built page: fresh fixture shows each block with source, as-of, Updated tex
     assert.equal(n, (sec[0].match(/<li>/g) || []).length, `${id}: count equals listed rows`);
   }
   for (const [route, h] of pages) for (const host of CAMERA_HOSTS) assert.ok(!new RegExp(`<img[^>]*${host}`).test(h), route);
-  assert.ok(html.includes('/guides/what-live-road-conditions-mean/'));
-  assert.ok(pages.has('/guides/what-live-road-conditions-mean/'));
   assert.ok(pages.get('/cameras/united-states/california/').includes('data-block="feed-freshness"'));
 });
 
@@ -155,7 +153,6 @@ test('built BC page: bc-events block has source, as-of, Updated text, count = li
   assert.match(sec[0], /data-source="DriveBC Open511/); assert.match(sec[0], /data-asof="\d{4}-\d\d-\d\dT/); assert.match(sec[0], /Feed updated <time datetime="[^"]+">[^<]+<\/time>; page built <time datetime="\d{4}-\d\d-\d\dT[^"]+">[^<]+<\/time>; each item shows its own record time/);
   assert.equal(Number(sec[0].match(/data-rows="(\d+)"/)[1]), (sec[0].match(/<li>/g) || []).length);
   assert.ok(!html.includes('<script>alert(1)') && !/<img[^>]*onerror/i.test(html) && html.includes('&lt;script&gt;alert(1)'));
-  assert.ok(sec[0].includes('/guides/how-drivebc-cameras-work/'));
   const stale = build(bcFixture({ ageMin: 400 }).env);
   for (const [route, h] of stale) assert.ok(!blocksOn(h).includes('bc-events'), `${route}: bc-events shown with stale data`);
   assert.match(stale.get('/cameras/canada/british-columbia/'), /older than its limit/);

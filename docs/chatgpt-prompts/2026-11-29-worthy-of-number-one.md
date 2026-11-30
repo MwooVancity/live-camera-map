@@ -44,3 +44,7 @@ Verdict, scorecard, ranked table, then (d) and (e). Max 1,000 words. Sources for
 
 ## 9. GAP CHECK
 GAP CHECK before you answer: list what is MISSING from my situation or this prompt that would change your answer (facts, numbers, files, constraints, risks, alternatives, and the questions an expert reviewer would ask me first), ranked by how much each would change your verdict. For each item say how I can check it (command, file, URL or person). Name the assumption in my prompt most likely to be wrong. If nothing is missing, say 'nothing missing' and list what you checked. Do not fill gaps with guesses.
+
+# DECISION (2026-11-29, not part of the prompt)
+Both NOT WORTHY. Gemini opened no site (scores from the packet only). ChatGPT opened the pages: biggest gaps install, safety, phone, layers, branding. Accepted: all except renaming (owner keeps the name). Node 22 is not supported: our Node 22 run is shown as a failure, not support.
+MISSING: real users, real phones, search data UNKNOWN.

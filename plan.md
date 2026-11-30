@@ -3,7 +3,7 @@
 Older detail: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-full.md.
 
 ## Next (top to bottom; the Stop hook reads this heading)
-2. WAITING search data: more footage states (FL, IL, MD, VA, NY, PA, OH: no readable agency rule found 2026-11-29), Snoqualmie pass page, install guide; list in docs/decisions/2026-11-28-guides-to-be-number-one.md.
+2. NOW guides rebuild (owner 2026-11-29: delete all, start over). All old guides deleted; gate = ops/harness/guide-gate.mjs (fail closed). Build: install, what it contacts, phone, how to use + layers, footage. No chain-control guide (highest harm). Verdicts: docs/chatgpt-prompts/2026-11-29-prosecute-guides.md.
 4. WAITING server: 813 parity gaps, Data Library hosts, Directions.
 6. WAITING feed: Estonia road page is an old cached copy on the live site (its feed times out; search-blocked). Never merge the 558 views; tfl and taiwanwra keep their last good rows.
 1. WAITING next staging run (75 min limit). Gemini picture reviews done 2026-11-29 (home, footage, Donner).
@@ -31,6 +31,6 @@ Older detail: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-ful
 ## 9. DEBATE LOG (ChatGPT every plan-changing round; Gemini when available; older rows in SWEEP and the archive)
 | Date | Asked | Outcome (file) |
 |---|---|---|
-| 2026-11-29 | Info-gain round 3 (ChatGPT 4 replies, last "nothing new"; signed-in temporary chat; Gemini limit) | PROMPT: docs/chatgpt-prompts/2026-11-29-info-gain-round3.md (decision at end). MISSING: demand, phone, road joins UNKNOWN. |
 | 2026-11-29 | Ready to go live? Fresh ChatGPT: NO-GO | PROMPT: docs/chatgpt-prompts/2026-11-29-go-live-readiness.md (decision at end). MISSING: rights, 50-camera sample, demand, phone, testers UNKNOWN. |
 | 2026-11-29 | Demand (Keyword Planner), homepage, guides (ChatGPT, whole reply) | PROMPT: docs/chatgpt-prompts/2026-11-29-demand-homepage-guides.md (decision at end). MISSING: homepage screens, SERP ranks UNKNOWN. |
+| 2026-11-29 | Worthy of #1? Every old guide prosecuted (ChatGPT, Gemini: NOT WORTHY; fresh Claude prosecutor) | PROMPT: docs/chatgpt-prompts/2026-11-29-worthy-of-number-one.md. MISSING: real users, real phones, search data UNKNOWN. |

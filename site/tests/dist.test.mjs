@@ -44,8 +44,10 @@ test('descriptions are unique', () => {
 
 test('no camera image or media on any page (link-out only)', () => {
   for (const [route, html] of pages) {
-    assert.ok(!/<img\b/i.test(html), `${route}: has an <img>`);
-    assert.ok(!/<(video|source|embed|object)\b/i.test(html), `${route}: has a media tag`);
+    // our own recorded guide media is the one exception, and only from our own folder
+    const rest = /^\/guides\/[a-z0-9-]+\/$/.test(route) ? html.replace(/<(?:img|source)\b[^>]*\bsrc="\/guide-media\/[a-z0-9-]+\/[\w.-]+"[^>]*>/gi, '').replace(/<video\b[^>]*\bposter="\/guide-media\/[a-z0-9-]+\/[\w.-]+"[^>]*>/gi, '') : html;
+    assert.ok(!/<img\b/i.test(rest), `${route}: has an <img>`);
+    assert.ok(!/<(video|source|embed|object)\b/i.test(rest), `${route}: has a media tag`);
     for (const m of html.matchAll(/<(?:img|iframe|script|link)\b[^>]*?(?:src|href)="([^"]+)"/gi)) {
       if (/<a\b/i.test(m[0])) continue;
       assert.ok(!CAMERA_HOSTS.some((h) => m[1].includes(h)), `${route}: loads ${m[1]}`);
@@ -202,12 +204,9 @@ test('BC city pages: "facing" is the camera view (never northbound/southbound), 
   }
 });
 
-test('BC: no road page and no roads link for BC (road pages are California-only); the BC guide links a BC city', () => {
+test('BC: no road page and no roads link for BC (road pages are California-only)', () => {
   for (const r of pages.keys()) if (r.startsWith('/roads/') && r !== '/roads/') assert.match(r, /^\/roads\/((wa|or)-)?(i|sr|us)-\d+[a-z]?\/$/, `${r} is not an I-, SR- or US- road`);
   for (const r of bcRoutes) assert.ok(!/href="\/roads\/[^"]+"/.test(pages.get(r)), `${r} links a road page`);
-  const g = pages.get('/guides/how-drivebc-cameras-work/');
-  assert.ok(g && bcRoutes.some((r) => g.includes(`href="${r}"`)));
-  assert.ok(!g.includes('Road pages'), 'BC guide must not list California road pages');
 });
 
 test('a place name used in two regions is counted and paged per region (failing fixture for the merge bug)', async () => {

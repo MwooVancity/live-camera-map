@@ -241,10 +241,9 @@ test('built road pages: without a health file the page says not checked and show
   for (const id of ['road-conditions', 'message-signs', 'road-weather', 'weather-alerts']) assert.ok(!section(html, id), `${id} shown with stale data`);
 });
 
-test('city pages link the road pages that pass their cameras; the guide, home, region hub and map link the roads hub', () => {
+test('city pages link the road pages that pass their cameras; home, region hub and map link the roads hub', () => {
   const { pages } = build({});
   const la = pages.get('/cameras/united-states/california/los-angeles/');
   assert.ok(la.includes('Roads in Los Angeles') && la.includes('href="/roads/i-405/"'));
-  for (const r of ['/', '/cameras/united-states/california/', '/map/', '/guides/how-to-read-a-road-page/']) assert.ok(pages.get(r).includes('href="/roads/"'), `${r} does not link /roads/`);
-  for (const [route, html] of pages) if (route.startsWith('/roads/') && route !== '/roads/') assert.ok(html.includes('href="/guides/how-to-read-a-road-page/"'), `${route}: guide`);
+  for (const r of ['/', '/cameras/united-states/california/', '/map/']) assert.ok(pages.get(r).includes('href="/roads/"'), `${r} does not link /roads/`);
 });

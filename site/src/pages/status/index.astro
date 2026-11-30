@@ -15,7 +15,8 @@ const rows = sources
 ---
 <Base title={`Camera network status: which official links work | ${SITE_NAME}`} description={`Per-source results of our own link check across ${cameras.length} official traffic camera links${block ? `, last run ${when(block.asof)}` : ''}.`} route="/status/" crumbs={[{ name: 'Network status', route: '/status/' }]}>
   <h1>Camera network status</h1>
-  <p>Every camera here is a link to an official source. We check each link ourselves and show the result per source. A camera link that answers is not proof the road is clear; it only means the official page or picture is there. See <a href="/guides/how-to-read-last-checked-status/">how to read these statuses</a>.</p>
+  <p>Every camera here is a link to an official source. We check each link ourselves and show the result per source. A camera link that answers is not proof the road is clear; it only means the official page or picture is there.</p>
+  <details><summary>What each status word means</summary><p>{statusWords()}</p></details>
   {block && <dl class="tiles wide"><div><dt>Links answered</dt><dd>{block.counts.reachable}</dd></div><div><dt>Old picture</dt><dd>{block.counts.stale}</dd></div><div><dt>Not working</dt><dd>{block.counts.unavailable}</dd></div><div><dt>No result</dt><dd>{block.counts.unknown}</dd></div><div><dt>All cameras</dt><dd>{block.total}</dd></div><div><dt>Last run UTC</dt><dd>{block.asof.slice(5, 16).replace('T', ' ')}</dd></div></dl>}
   {block ? (
     <section data-block="network-health" data-source="God's Eye View health checker" data-asof={block.asof} data-count={block.total}>

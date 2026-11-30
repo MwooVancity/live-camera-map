@@ -67,7 +67,7 @@ import CameraListTools from '../../components/CameraListTools.astro';
   <div class="side panel">
   <h2>Context</h2>
   <dl class="tiles"><div><dt>Cameras</dt><dd>{n}</dd></div><div><dt>States</dt><dd>{states.length}</dd></div>{hb && <><div><dt>Links answered</dt><dd>{hb.counts.reachable}</dd></div>{hb.counts.stale > 0 && <div><dt>Old picture</dt><dd>{hb.counts.stale}</dd></div>}<div><dt>Not working</dt><dd>{hb.counts.unavailable}</dd></div><div><dt>No result</dt><dd>{hb.counts.unknown}</dd></div><div><dt>Last check UTC</dt><dd>{hb.asof.slice(5, 16).replace('T', ' ')}</dd></div></>}</dl>
-  <p>{n} cameras from {agencyText} are listed on {road} in {stateText}, United States: {ord.groups.map((g, i) => <>{i > 0 && ', '}<a href={`#${dirId(g)}`}>{g.cams.length} {g.label === 'Direction not recorded' ? 'with no direction recorded' : g.label.toLowerCase()}</a></>)}. Each name below is a link to the official source, not a picture. Part of <a href="/roads/">traffic cameras by road</a>; <a href="/guides/how-to-read-a-road-page/">how to read this page</a>.</p>
+  <p>{n} cameras from {agencyText} are listed on {road} in {stateText}, United States: {ord.groups.map((g, i) => <>{i > 0 && ', '}<a href={`#${dirId(g)}`}>{g.cams.length} {g.label === 'Direction not recorded' ? 'with no direction recorded' : g.label.toLowerCase()}</a></>)}. Each name below is a link to the official source, not a picture. Part of <a href="/roads/">traffic cameras by road</a>.</p>
   <p class="notice">Do not use this page while driving.</p>
   <p><a href="/map/">Open the map</a></p>
   </div>
@@ -101,14 +101,14 @@ import CameraListTools from '../../components/CameraListTools.astro';
   {hb ? (
     <section data-block="health" data-source="God's Eye View health checker" data-asof={hb.asof} data-count={hb.total}>
       <h2>Camera health on {road}</h2>
-      <p>Last check {when(hb.asof)}: {hb.counts.reachable} reachable, {hb.counts.stale} stale, {hb.counts.unavailable} unavailable, {hb.counts.unknown} unknown, out of {hb.total} cameras. See <a href="/guides/how-to-read-last-checked-status/">how to read these statuses</a>.</p>
+      <p>Last check {when(hb.asof)}: {hb.counts.reachable} reachable, {hb.counts.stale} stale, {hb.counts.unavailable} unavailable, {hb.counts.unknown} unknown, out of {hb.total} cameras. See <a href="/status/">how to read these statuses</a>.</p>
     </section>
   ) : (
     <section data-block="health" data-source="God's Eye View health checker" data-asof="not-checked">
       <h2>Camera health on {road}</h2>
       {hReason === 'stale'
-        ? <p>Not checked recently. Our last camera check is more than 24 hours old, so we show no status for these {n} links rather than an old one. See <a href="/guides/how-to-read-last-checked-status/">how to read these statuses</a>.</p>
-        : <p>Not checked yet. We have not run our camera checker, so we do not know which of these {n} links work today. See <a href="/guides/how-to-read-last-checked-status/">how to read these statuses</a> for what the checks will report.</p>}
+        ? <p>Not checked recently. Our last camera check is more than 24 hours old, so we show no status for these {n} links rather than an old one. See <a href="/status/">how to read these statuses</a>.</p>
+        : <p>Not checked yet. We have not run our camera checker, so we do not know which of these {n} links work today. See <a href="/status/">how to read these statuses</a> for what the checks will report.</p>}
     </section>
   )}
 
@@ -121,12 +121,6 @@ import CameraListTools from '../../components/CameraListTools.astro';
 
   <h2>Related roads</h2>
   <ul>{related.map((r) => <li><a href={`/roads/${roadSlug(r.road)}/`}>{r.road} traffic cameras</a> ({byRoad.get(r.road).length}){r.shared ? `, shares ${r.shared} ${r.shared === 1 ? 'city' : 'cities'} with ${road}` : `, closest cameras of the two roads are ${km(r.km)} km apart`}</li>)}</ul>
-  <h2>Guides</h2>
-  <ul>
-    <li><a href="/guides/how-to-read-a-road-page/">How to read a road page (driving order, nearest cameras)</a></li>
-    <li><a href="/guides/what-live-road-conditions-mean/">What the live road conditions mean</a></li>
-    <li><a href="/guides/how-to-read-last-checked-status/">How to read "last checked" status</a></li>
-  </ul>
   <script>
     import { isSaved, toggleSaved, storageWorks } from '../../scripts/saved';
     // Save this road page in this browser (no account); the list is on /saved/.

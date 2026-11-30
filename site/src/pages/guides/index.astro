@@ -1,40 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { SITE_NAME } from '../../config.mjs';
-import { GUIDES } from '../../lib/pages.mjs';
-const TASKS = [
-  ['Use this site', ['cameras-near-you', 'use-the-3d-globe', 'traffic-or-river-camera', 'camera-black-or-frozen', 'how-to-read-last-checked-status', 'what-link-out-only-means', 'camera-link-is-dead']],
-  ['After a crash', ['traffic-camera-footage', 'can-traffic-cameras-identify-you']],
-  ['Check a road', ['check-roads-before-you-drive', 'is-the-road-really-closed', 'mountain-pass-snow-cameras', 'cameras-along-your-route', 'how-to-read-a-road-page', 'what-live-road-conditions-mean', 'what-caltrans-chain-controls-mean', 'what-caltrans-lane-closures-mean']],
-  ['Agency cameras', ['how-caltrans-cameras-work', 'how-drivebc-cameras-work']],
-];
-const DESC = {
-  'traffic-camera-footage': 'Which states record, for how long, and where to ask.',
-  'can-traffic-cameras-identify-you': 'What three agencies say they keep, and how a speed camera differs.',
-  'mountain-pass-snow-cameras': 'Chain rules first, then what a pass picture can and cannot show.',
-  'is-the-road-really-closed': 'What to trust when a camera and a notice disagree.',
-  'use-the-3d-globe': 'Groups, cards, and when the lists are faster.',
-  'traffic-or-river-camera': 'Why river cameras are listed and how to tell.',
-  'cameras-along-your-route': 'Start from the road, filter by direction, read the gaps.',
-  'cameras-near-you': 'Search by name, or let your browser suggest a page.',
-  'camera-black-or-frozen': 'What reachable and stale can and cannot see.',
-  'check-roads-before-you-drive': 'Notices first, then cameras, then the agency.',
-  'how-to-read-last-checked-status': 'What reachable, stale, unavailable and unknown say about a link.',
-  'what-link-out-only-means': 'Why a camera name opens the agency site and no picture shows here.',
-  'camera-link-is-dead': 'What to try next when a link does not open.',
-  'how-to-read-a-road-page': 'Driving order, directions and nearest cameras explained.',
-  'what-live-road-conditions-mean': 'What each conditions block says, and how old it can be.',
-  'what-caltrans-chain-controls-mean': 'What R-1, R-2 and R-3 ask of you.',
-  'what-caltrans-lane-closures-mean': 'Closure types, how long they last and end dates.',
-  'how-caltrans-cameras-work': 'Stills, video and why a picture can be old in California.',
-  'how-drivebc-cameras-work': 'What the British Columbia camera list covers.',
-};
-const listed = new Set(TASKS.flatMap(([, s]) => s));
-const rest = GUIDES.filter((g) => !listed.has(g.slug)).map((g) => g.slug); // a new guide never disappears from the hub
-const groups = [...TASKS, ...(rest.length ? [['More guides', rest]] : [])].map(([t, slugs]) => [t, slugs.map((s) => GUIDES.find((g) => g.slug === s)).filter(Boolean)]);
+import { GUIDES } from '../../lib/guides.mjs';
 ---
-<Base title={`Traffic camera guides | ${SITE_NAME}`} description="Short guides on reading road pages, camera status, road conditions, chain controls and dead camera links." route="/guides/" crumbs={[{ name: 'Guides', route: '/guides/' }]}>
+<Base title={`God's Eye View and traffic camera guides | ${SITE_NAME}`} description="Guides we tested ourselves, each with its sources word for word, what failed and what we did not test." route="/guides/" noindex={!GUIDES.length} crumbs={[{ name: 'Guides', route: '/guides/' }]}>
   <h1>Guides</h1>
-  <p><a href="/gods-eye-view/">God's Eye View online: what the free map shows, and what it needs</a></p>
-  {groups.map(([t, gs]) => <><h2>{t}</h2><ul>{gs.map((g) => <li><a href={`/guides/${g.slug}/`}>{g.title}</a>{DESC[g.slug] && <span class="meta"> {DESC[g.slug]}</span>}</li>)}</ul></>)}
+  {GUIDES.length ? <><p>Each guide was done on a real machine, checked against its sources and argued over by three reviewers before it went up.</p>
+  <ul class="cards guides">{GUIDES.map((x) => <li><a href={`/guides/${x.slug}/`}>{x.title}<span class="meta">{x.desc}</span></a></li>)}</ul></>
+    : <p>New guides are being tested. <a href="/cameras/">Browse the cameras</a> or <a href="/map/">open the globe</a>.</p>}
 </Base>

@@ -35,27 +35,7 @@ export const cityRoute = (region, city) => { const r = regionRoute(region); retu
 export const isIndexable = (count) => count >= MIN_CAMERAS;
 
 import { PASSES, passCams } from './passes.mjs';
-export const GUIDES = [
-  { slug: 'traffic-camera-footage', title: 'How to get traffic camera footage, state by state', date: '2026-11-29' },
-  { slug: 'how-to-read-last-checked-status', title: 'How to read "last checked" status', date: '2026-11-22' },
-  { slug: 'what-link-out-only-means', title: 'What "link-out only" means on this site', date: '2026-11-22' },
-  { slug: 'how-caltrans-cameras-work', title: 'How Caltrans traffic cameras work', date: '2026-11-22' },
-  { slug: 'what-live-road-conditions-mean', title: 'What the live road conditions mean', date: '2026-11-22' },
-  { slug: 'how-to-read-a-road-page', title: 'How to read a road page (driving order, nearest cameras)', date: '2026-11-22' },
-  { slug: 'how-drivebc-cameras-work', title: 'How British Columbia (DriveBC) traffic cameras work', date: '2026-11-22', region: 'british-columbia' },
-  { slug: 'what-caltrans-chain-controls-mean', title: 'What Caltrans chain controls (R-1, R-2, R-3) mean', date: '2026-11-24' },
-  { slug: 'what-caltrans-lane-closures-mean', title: 'What Caltrans lane closures mean (types, duration, end dates)', date: '2026-11-24' },
-  { slug: 'cameras-along-your-route', title: 'How to check traffic cameras along your route', date: '2026-11-28' },
-  { slug: 'cameras-near-you', title: 'How to find traffic cameras near you', date: '2026-11-28' },
-  { slug: 'camera-black-or-frozen', title: 'Why a traffic camera is black, frozen or old', date: '2026-11-28' },
-  { slug: 'check-roads-before-you-drive', title: 'How to check the road before you drive', date: '2026-11-28' },
-  { slug: 'mountain-pass-snow-cameras', title: 'How to check a mountain pass for snow', date: '2026-11-28' },
-  { slug: 'is-the-road-really-closed', title: 'Is the road really closed? Camera against notice', date: '2026-11-28' },
-  { slug: 'use-the-3d-globe', title: 'How to find cameras on the 3D globe', date: '2026-11-28' },
-  { slug: 'traffic-or-river-camera', title: 'Traffic camera or river camera?', date: '2026-11-28' },
-  { slug: 'can-traffic-cameras-identify-you', title: 'Do traffic cameras record you or read your plate?', date: '2026-11-28' },
-  { slug: 'camera-link-is-dead', title: 'What to do if a camera link is dead', date: '2026-11-22' },
-];
+import { GUIDES } from './guides.mjs';
 
 // Per-region facts. cityLimit = how many curated city pages the region gets (by real coverage, each with MIN_CAMERAS or more).
 // One entry per source region: the agency named on its pages, its guide (or null), and the region's own wording about where its
@@ -64,141 +44,141 @@ export const GUIDES = [
 const sentence = (s) => s.replace(/\s+/g, ' ').trim();
 const BC_NOTE = 'gives no city field and no traffic direction';
 export const REGIONS = {
-  california: { sourceId: 'caltrans', agency: 'Caltrans', cityLimit: 10, guide: 'how-caltrans-cameras-work' },
+  california: { sourceId: 'caltrans', agency: 'Caltrans', cityLimit: 10 },
   'british-columbia': {
-    sourceId: 'drivebc', agency: 'DriveBC', cityLimit: 5, guide: 'how-drivebc-cameras-work', list: 'HighwayCams list',
+    sourceId: 'drivebc', agency: 'DriveBC', cityLimit: 5, list: 'HighwayCams list',
     placeText: (x) => sentence(`DriveBC gives no city field, so only ${x.named} cameras have a named place (${x.places} places, taken from the camera's own name and caption); the other ${x.unnamed} are on the road list only.`),
     cityText: (city) => sentence(`DriveBC ${BC_NOTE}: ${city} is the place named in these cameras' own names and captions, not a municipal boundary, and "facing" is the way the camera looks.`),
     caveats: [],
   },
   finland: {
-    sourceId: 'digitraffic', agency: 'Fintraffic', cityLimit: 8, guide: null, credit: true, list: 'weather camera station list',
+    sourceId: 'digitraffic', agency: 'Fintraffic', cityLimit: 8, credit: true, list: 'weather camera station list',
     placeText: (x) => sentence(`Fintraffic gives no city field, so only ${x.named} cameras have a named place (${x.places} places, the second part of the station's own name, for example Inkoo in kt51_Inkoo); the other ${x.unnamed} are on the road list and the map only.`),
     cityText: (city) => sentence(`Fintraffic gives no city field and no direction: ${city} is the place in the second part of these stations' own names, not a municipal boundary, road codes such as kt51 are the prefixes Fintraffic puts in its station names, and each link is one picture address on weathercam.digitraffic.fi that we never show.`),
     caveats: ['Each link goes to one picture address on weathercam.digitraffic.fi (the first view of the station; a station can have several views). It is a link only, never shown here. The Fintraffic licence sentence covers its open data; it does not say whether the pictures themselves are covered.'],
   },
   // Quebec: the ministry's feed names 14 administrative regions; each is a region here and has no city pages (the feed has no place field).
   ...Object.fromEntries(QC_REGIONS.map((r) => [r.slug, {
-    sourceId: 'quebec-mtmd', agency: 'MTMD Québec', cityLimit: 0, guide: null, credit: true, list: 'camera list', listAll: true,
+    sourceId: 'quebec-mtmd', agency: 'MTMD Québec', cityLimit: 0, credit: true, list: 'camera list', listAll: true,
     placeText: (x) => sentence(`The ministry's feed has no city field and its descriptions name no reliable place, so no camera here has a named place and there are no city pages; all ${x.total} cameras are listed below.`),
     cityText: () => '',
     caveats: ['Each link goes to a video page on quebec511.info. That site answers automated requests with a bot-check page, so we never request those links and every camera here shows the status unknown by design, not broken. Direction is the word in the ministry\'s own description (for example "westward"); the road is read from the description only when it agrees with the feed\'s route number. The licence covers the list; it does not say whether the video is covered.'],
   }])),
   // Toronto: one region from the City's open list; each row is an intersection of two streets and the feed has no place field, so no city pages.
   [TOR_REGION.slug]: {
-    sourceId: 'toronto-traffic', agency: 'City of Toronto', cityLimit: 0, guide: null, credit: true, list: 'traffic camera list', listAll: true,
+    sourceId: 'toronto-traffic', agency: 'City of Toronto', cityLimit: 0, credit: true, list: 'traffic camera list', listAll: true,
     placeText: (x) => sentence(`The City's list has no neighbourhood or place field and names each camera as the meeting of two streets, so no camera here has a named place and there are no city pages; all ${x.total} cameras are listed below. A row names the compass views only when the City lists fewer than all four (north, east, south, west).`),
     cityText: () => '',
     caveats: ['Each link goes to one live picture address on opendata.toronto.ca, the main view of that intersection; it is a link only, never shown here. The City lists up to four compass views (north, east, south, west) for an intersection and we name the ones it lists. The licence covers the list; it does not say whether the picture files themselves are covered.'],
   },
   // Calgary: one region from the City's open list; each row is a place text "Road / Cross road" plus a quadrant word and the feed has no place field, so no city pages.
   [CGY_REGION.slug]: {
-    sourceId: 'calgary-traffic', agency: 'City of Calgary', cityLimit: 0, guide: null, credit: true, list: 'traffic camera list', listAll: true,
+    sourceId: 'calgary-traffic', agency: 'City of Calgary', cityLimit: 0, credit: true, list: 'traffic camera list', listAll: true,
     placeText: (x) => sentence(`The City's list has no neighbourhood or place field: each camera is named by the roads it is at and a quadrant of the city (NW, NE, SW, SE), which is a part of the city and not a place name, so no camera here has a named place and there are no city pages; all ${x.total} cameras are listed below.`),
     cityText: () => '',
     caveats: ['The camera pictures belong to the City of Calgary and are not shown here. Each link goes to one live picture address on trafficcam.calgary.ca; it is a link only. The City says the cameras are for traffic monitoring, not enforcement, and footage is not recorded. The licence covers the list; it does not say whether the picture files themselves are covered.'],
   },
   // Hong Kong: one region from the Transport Department's own list; each row has a District (the Department's own word), kept as text, and the feed has no city field, so no city pages.
   [HK_REGION.slug]: {
-    sourceId: 'hongkong-traffic', agency: 'Transport Department (Hong Kong)', cityLimit: 0, guide: null, credit: true, list: 'traffic camera list', listAll: true,
+    sourceId: 'hongkong-traffic', agency: 'Transport Department (Hong Kong)', cityLimit: 0, credit: true, list: 'traffic camera list', listAll: true,
     placeText: (x) => sentence(`The Department's list has no city field: each camera is named as the Department names it, ending in its camera key (for example [H429F]), and carries a District and an area (Hong Kong Island, Kowloon or New Territories), which are parts of Hong Kong and not city names, so there are no city pages; all ${x.total} cameras are listed below.`),
     cityText: () => '',
     caveats: ['The camera pictures belong to the Government of the Hong Kong SAR and are not shown here. Each link goes to one still picture address on tdcctv.data.one.gov.hk; it is a link only. The DATA.GOV.HK terms cover the data; they do not separately say whether the picture files are covered.'],
   },
   // Iceland: one region from the Road and Coastal Administration's own list; one row per camera view, the station name kept as text, no place field, so no city pages.
   [IS_REGION.slug]: {
-    sourceId: 'iceland-vegagerdin', agency: 'Icelandic Road and Coastal Administration (Vegagerðin)', cityLimit: 0, guide: null, credit: true, list: 'road camera list', listAll: true,
+    sourceId: 'iceland-vegagerdin', agency: 'Icelandic Road and Coastal Administration (Vegagerðin)', cityLimit: 0, credit: true, list: 'road camera list', listAll: true,
     placeText: (x) => sentence(`The Administration's list has no place field: each camera view is named as the Administration names it, with the picture file name in brackets because several views share one text, and carries its road name and number where the Administration gives them, so there are no city pages; all ${x.total} views are listed below.`),
     cityText: () => '',
     caveats: ['The camera pictures belong to the Icelandic Road and Coastal Administration and are not shown here. Each link goes to one still picture address on www.vegagerdin.is; it is a link only. The Administration publishes the data under CC BY 4.0 and says its road camera images are automatically generated real-time data provided as is; its terms do not separately say that the picture files are covered, and we do not suggest the Administration endorses this site.'],
   },
   // London: one region from TfL's own JamCam list; every row has the city London, so the region page lists them all and there are no city pages.
   [LN_REGION.slug]: {
-    sourceId: 'tfl-jamcams', agency: 'Transport for London', cityLimit: 0, guide: null, credit: true, list: 'JamCam list', listAll: true,
+    sourceId: 'tfl-jamcams', agency: 'Transport for London', cityLimit: 0, credit: true, list: 'JamCam list', listAll: true,
     placeText: (x) => sentence(`TfL's list has no borough or place field: each camera is named as TfL names it, usually the roads it is at, and every one is in London, so there are no city pages; all ${x.total} available cameras are listed below. Cameras TfL marks as not available are left out.`),
     cityText: () => '',
     caveats: ['The camera pictures belong to Transport for London and are not shown here. Each link goes to one still picture address on s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk; it is a link only. TfL\'s licence covers its data; it does not mention the picture files, and we do not suggest TfL endorses this site.'],
   },
   // New South Wales: one region from Transport for NSW's own Live Traffic list; each row carries the agency's view sentence and area code as text, and the feed has no place field, so no city pages.
   [NSW_REGION.slug]: {
-    sourceId: 'nsw-live-traffic', agency: 'Transport for NSW', cityLimit: 0, guide: null, credit: true, list: 'Live Traffic camera list', listAll: true,
+    sourceId: 'nsw-live-traffic', agency: 'Transport for NSW', cityLimit: 0, credit: true, list: 'Live Traffic camera list', listAll: true,
     placeText: (x) => sentence(`Transport for NSW's list has no suburb or place field: each camera is named as the agency names it, usually a road and a suburb in brackets, and carries the agency's own sentence on where it looks and an agency area code (for example SYD_SOUTH), which is an area of the agency and not a place name, so there are no city pages; all ${x.total} cameras are listed below.`),
     cityText: () => '',
     caveats: ['The camera pictures belong to Transport for NSW and are not shown here. Each link goes to one still picture address on webcams.transport.nsw.gov.au (one on data.livetraffic.com); it is a link only. That host answers automated requests with a placeholder page, so we never request the pictures and every camera here shows the status unknown by design, not broken. The Open Data Hub licence covers the data; it does not say whether the picture files themselves are covered, and we do not suggest Transport for NSW endorses this site.'],
   },
   // Taiwan: one region from the Highway Bureau's own provincial-road CCTV list; the Chinese description is the name, the road code and kilometre mark are kept as text, no place field, so no city pages.
   [TW_REGION.slug]: {
-    sourceId: 'taiwan-thb', agency: 'Highway Bureau, Ministry of Transportation and Communications (Taiwan)', cityLimit: 0, guide: null, credit: true, list: 'provincial road CCTV list', listAll: true,
+    sourceId: 'taiwan-thb', agency: 'Highway Bureau, Ministry of Transportation and Communications (Taiwan)', cityLimit: 0, credit: true, list: 'provincial road CCTV list', listAll: true,
     placeText: (x) => sentence(`The Bureau's list has no city or place field: each camera is named as the Bureau names it, in Chinese, usually a road and an interchange span or a kilometre mark with a direction letter, and carries the Bureau's own road code (for example 台9線) and kilometre mark as text, so there are no city pages; all ${x.total} cameras are listed below.`),
     cityText: () => '',
     caveats: ['The camera pictures belong to the Highway Bureau and are not shown here. Each link goes to one still picture address on cctv-ss01 to cctv-ss08.thb.gov.tw; it is a link only. Live status is not checked: the picture host does not answer the usual status request, so every camera here shows the status unknown by design, not broken. The list covers the Bureau\'s provincial roads only, not the national freeways. The Bureau lets the public use its traffic data free of charge if the Bureau is named as the original source, and says the data is for reference only; its notice does not say whether the picture files are covered, and we do not suggest the Bureau endorses this site.'],
   },
   // Iowa: one region from the Iowa DOT's own camera list; the route (I-80, US 20) is the road, the DOT's type and function labels are kept as text, the layer has no place field, so no city pages.
   [IA_REGION.slug]: {
-    sourceId: 'iowa-dot', agency: 'Iowa Department of Transportation', cityLimit: 0, guide: null, credit: true, list: 'traffic camera list', listAll: true,
+    sourceId: 'iowa-dot', agency: 'Iowa Department of Transportation', cityLimit: 0, credit: true, list: 'traffic camera list', listAll: true,
     placeText: (x) => sentence(`The Iowa DOT's list has no city or place field: each camera is named as the DOT names it, usually a route and a mile marker (for example I-80 @ MM 114.2), and carries the DOT's own type (Iowa DOT, RWIS road weather station or rest area) and function as text, so there are no city pages; all ${x.total} cameras are listed below. A weather station or rest area with several views has one link per view.`),
     cityText: () => '',
     caveats: ['The camera pictures belong to the Iowa Department of Transportation and are not shown here. Each link goes to one still picture address on atmsqf.iowadot.gov; it is a link only, and the DOT\'s live video streams are not linked. The DOT licenses the camera list under Creative Commons Attribution 4.0 with credit to the DOT; that licence covers the data, and we do not suggest the DOT endorses this site.'],
   },
   // Georgia: one region from GDOT 511GA's camera list as copied by the Georgia Emergency Management Agency; the road is the road, GDOT's direction label is kept as text, no place field, so no city pages. No licence found: owner-approved link-out only.
   [GA_REGION.slug]: {
-    sourceId: 'georgia-511', agency: 'Georgia Department of Transportation (511GA)', cityLimit: 0, guide: null, credit: true, short: 'The publisher last edited this list in September 2025, and we found no licence or terms page for it.', list: '511GA camera list', listAll: true,
+    sourceId: 'georgia-511', agency: 'Georgia Department of Transportation (511GA)', cityLimit: 0, credit: true, short: 'The publisher last edited this list in September 2025, and we found no licence or terms page for it.', list: '511GA camera list', listAll: true,
     placeText: (x) => sentence(`The list has no city or place field: each of the ${x.total} cameras is named as GDOT names it, usually a camera code, a road and a cross street with a county or city in brackets (for example BARR-0003: SR 211 at Horton St (Barrow)), and carries GDOT's own direction label as text, so there are no city pages. Cameras GDOT marks Disabled are left out.`),
     cityText: () => '',
     caveats: ['The camera pictures belong to the Georgia Department of Transportation and are not shown here. Each link goes to one camera page on 511ga.org; it is a link only, and the live video streams are not linked. We found no licence or terms page for this camera list: it is a copy published by the Georgia Emergency Management Agency, and we show only names and links. If GDOT or the agency asks us to remove it, we remove it the same day. Our link check counts a camera as answering only when 511ga.org sends a date with it; a made-up number gets no date. The list was last edited by its publisher in September 2025, so a camera may have moved or been retired since. We do not suggest GDOT or the agency endorses this site.'],
   },
   // A22 Brenner motorway (Italy): one region from Autobrennero's own webcams as listed by the Open Data Hub; kilometre mark and carriageway side are kept as text, no city field, so no city pages.
   [A22_REGION.slug]: {
-    sourceId: 'a22-brennero', agency: 'Autostrada del Brennero (A22), via the Open Data Hub', cityLimit: 0, guide: null, credit: true, list: 'A22 webcam list', listAll: true,
+    sourceId: 'a22-brennero', agency: 'Autostrada del Brennero (A22), via the Open Data Hub', cityLimit: 0, credit: true, list: 'A22 webcam list', listAll: true,
     placeText: (x) => sentence(`The list has no city or place field: each of the ${x.total} cameras is named as Autobrennero names it (a toll station or junction on the A22 from Brennero to the A1 near Modena) and carries its kilometre mark and the side of the carriageway as text, so there are no city pages.`),
     cityText: () => '',
     caveats: ['The camera pictures belong to Autostrada del Brennero and are not shown here. Each link goes to one still picture address on www.autobrennero.it; it is a link only. Live status is not checked: that host answers automated requests with a bot challenge, so every camera here shows the status unknown by design, not broken. The Open Data Hub tags the camera list CC0 but says that tag does not extend to the picture behind the link. Autostrada del Brennero S.p.A. does not endorse this site.'],
   },
   // Louisiana: one source, the LADOTD cameras in Greater Baton Rouge as listed by the City of Baton Rouge open data portal; the list has no name, road or city field, so the 511LA camera code is the name and there are no city pages.
   [LA_REGION.slug]: {
-    sourceId: 'brla-dotd', agency: 'Louisiana DOTD, via City of Baton Rouge open data', cityLimit: 0, guide: null, credit: true, list: 'DOTD camera list', listAll: true,
+    sourceId: 'brla-dotd', agency: 'Louisiana DOTD, via City of Baton Rouge open data', cityLimit: 0, credit: true, list: 'DOTD camera list', listAll: true,
     placeText: (x) => sentence(`These are the Greater Baton Rouge cameras only, not a list for the whole state of Louisiana: the City of Baton Rouge's open list of Louisiana DOTD cameras has no name, road or city field, so each of the ${x.total} cameras is named by its 511LA camera code (for example b24--1) and there are no city pages.`),
     cityText: () => '',
     caveats: ['The camera pictures belong to the Louisiana Department of Transportation and Development and are not shown here. Each link goes to one 511LA camera address on 511la.org; it is a link only. Our link check counts a camera as answering only when 511la.org sends a date with it. The City of Baton Rouge open data portal tags the list Public Domain and names LADOTD as the source; that is the city portal\'s tag on state-owned data, not a licence we read from LADOTD, and 511LA\'s own disclaimer is a warranty and liability notice that does not say whether the pictures may be reused. LADOTD does not endorse this site.'],
   },
   // Madrid: one source, the City of Madrid's own traffic camera list (357 fixed cameras); the list has no road or city field, so the City's uppercase description is the name, the camera number is kept as text, and there are no city pages. Not the DGT national feed (a separate source, not built).
   [MADRID_REGION.slug]: {
-    sourceId: 'madrid-camaras', agency: 'Ayuntamiento de Madrid', cityLimit: 0, guide: null, credit: true, list: 'Madrid camera list', listAll: true,
+    sourceId: 'madrid-camaras', agency: 'Ayuntamiento de Madrid', cityLimit: 0, credit: true, list: 'Madrid camera list', listAll: true,
     placeText: (x) => sentence(`These are the City of Madrid's own fixed traffic cameras only, not a list for the whole Madrid region or for Spain: the City's list has no road or city field, so each of the ${x.total} cameras is named as the City names it (for example PLAZA DE CASTILLA (NORTE)) with its five-digit camera number kept as text, and there are no city pages.`),
     cityText: () => '',
     caveats: ['The camera pictures belong to the Ayuntamiento de Madrid and are not shown here. Each link goes to one still picture address on informo.madrid.es; it is a link only. The City publishes the camera list under Creative Commons Attribution 4.0 with credit to the City, and its general reuse conditions allow commercial reuse; its legal notice says that reuse criterion does not apply to images, videos or other multimedia, so we do not show or copy any picture. The picture status is checked by one request per picture and shown as last checked. We do not suggest the Ayuntamiento de Madrid sponsors or supports this site.'],
   },
   // Texas: one source, the City of Austin's own list. Region page is Austin only (the registry has no other Texas source); the feed has no city field and lists cameras in the City's extra-territorial jurisdiction too, so no city is invented.
   [TX_REGION.slug]: {
-    sourceId: 'austin-traffic', agency: 'City of Austin', cityLimit: 0, guide: null, credit: true, list: 'traffic camera list', listAll: true,
+    sourceId: 'austin-traffic', agency: 'City of Austin', cityLimit: 0, credit: true, list: 'traffic camera list', listAll: true,
     placeText: (x) => sentence(`These are the City of Austin's cameras only, not a list for the whole state of Texas: the City's list has no city field (it also covers cameras in the City's extra-territorial jurisdiction), so there are no city pages. Each of the ${x.total} cameras is one the City marks TURNED_ON, named as the City names it with its camera number in brackets, and carries its street and cross street where the City gives them; cameras the City marks DESIRED, VOID or REMOVED are left out.`),
     cityText: () => '',
     caveats: ['The camera pictures belong to the City of Austin and are not shown here. Each link goes to one still picture address on cctv.austinmobility.io; it is a link only. The City of Austin Open Data Terms of Use cover the data portal and put no controls on end use; they do not separately say whether the picture files are covered.'],
   },
   // Luxembourg: one region from CITA's own motorway webcam list (Ponts et Chaussees); the motorway (A1, A3, A4, A6, A7, A13) is the road, the list has no place field, so no city pages.
   [LU_REGION.slug]: {
-    sourceId: 'cita-lu-cameras', agency: 'CITA motorway webcams (Ponts et Chaussees)', cityLimit: 0, guide: null, credit: true, list: 'motorway webcam list', listAll: true,
+    sourceId: 'cita-lu-cameras', agency: 'CITA motorway webcams (Ponts et Chaussees)', cityLimit: 0, credit: true, list: 'motorway webcam list', listAll: true,
     placeText: (x) => sentence(`CITA's list has no city or place field: each of the ${x.total} cameras is named as CITA names it (the motorway and a camera number, for example A6 - Camera 3) and has its own coordinates, so there are no city pages here.`),
     cityText: () => '',
     caveats: ['The camera pictures belong to CITA and are not shown here. Each link goes to the camera\'s own page on www.cita.lu; it is a link only. The list is published as CC0 open data on data.public.lu and CITA states that its webcam information is available without restrictions, but the CITA site footer still says all rights reserved, so we do not copy, store or embed any picture. We have not checked whether each camera is live: the link is a web page, not a picture address, so the status reads unknown.'],
   },
   // Medellín: one region from the city's own SIMM CCTV point list (GeoMedellín, CC BY SA); the list names a place and a street corner, not a city, so no city pages.
   [MEDELLIN_REGION.slug]: {
-    sourceId: 'medellin-simm-cameras', agency: 'Medellín SIMM CCTV cameras (GeoMedellín)', cityLimit: 0, guide: null, credit: true, list: 'camera list', listAll: true,
+    sourceId: 'medellin-simm-cameras', agency: 'Medellín SIMM CCTV cameras (GeoMedellín)', cityLimit: 0, credit: true, list: 'camera list', listAll: true,
     placeText: (x) => sentence(`The city's list names each of the ${x.total} cameras by a place (for example El Castillo) and a street corner, and gives its coordinates; it has no city field, so there are no city pages here.`),
     cityText: () => '',
     caveats: ['The camera pictures belong to the Alcaldía de Medellín and are not shown here. Each link goes to the camera\'s own picture address on www.medellin.gov.co; it is a link only. The point list is published in the GeoMedellín catalogue as CC BY SA (Creative Commons Attribution-ShareAlike); we found no separate terms for the pictures, so we do not copy, store or embed any. We have not checked whether each camera is live, so the status reads unknown. The city\'s list has 81 points and 11 have no picture address, so they are not listed.'],
   },
   // Maryland: one source, the MDOT SHA CHART camera list on the State of Maryland open data portal (451 cameras); the list has a location text and a county but no road or city field, so the location text is the name, the county is kept as text and there are no city pages.
   [MD_REGION.slug]: {
-    sourceId: 'maryland-chart-cameras', agency: 'Maryland DOT State Highway Administration (CHART)', cityLimit: 0, guide: null, credit: true, list: 'CHART camera list', listAll: true,
+    sourceId: 'maryland-chart-cameras', agency: 'Maryland DOT State Highway Administration (CHART)', cityLimit: 0, credit: true, list: 'CHART camera list', listAll: true,
     placeText: (x) => sentence(`These are the cameras of the Maryland DOT State Highway Administration CHART list only, not every camera in Maryland: the list has a location text and a county but no road or city field, so each of the ${x.total} cameras is named by the location text CHART gives (for example I-495 AT US-29) with its county kept as text, and there are no city pages.`),
     cityText: () => '',
     caveats: ['The camera pictures belong to the Maryland Department of Transportation State Highway Administration (CHART) and are not shown here. Each link goes to one CHART viewer page on chart.maryland.gov; it is a link only. CHART blocks automated requests, so live status is not checked and every camera here shows the status unknown by design, not broken. The State of Maryland open data portal publishes the list with no licence or terms that we could find, so it is listed with names, positions and links only, and removed the same day if the agency objects. MDOT SHA does not endorse this site.'],
   },
   // Taiwan rivers: one region from the Water Resources Agency's own river CCTV list (Government Open Data License 1.0); county and district are kept as text, not as cities, so no city pages.
   [TWRA_REGION.slug]: {
-    sourceId: 'taiwan-wra-cameras', agency: 'Water Resources Agency river cameras (Taiwan)', cityLimit: 0, guide: null, credit: true, list: 'river camera list', listAll: true,
+    sourceId: 'taiwan-wra-cameras', agency: 'Water Resources Agency river cameras (Taiwan)', cityLimit: 0, credit: true, list: 'river camera list', listAll: true,
     placeText: (x) => sentence(`Each of the ${x.total} cameras is named as the Agency names it (a river site or bridge, in Chinese) and carries its river basin, tributary, county and district where the Agency gives them, plus its own coordinates; the list has no city field, so there are no city pages here. These are river cameras, separate from the Highway Bureau road cameras.`),
     cityText: () => '',
     caveats: ['The camera pictures belong to the Water Resources Agency and are not shown here. Each link goes to the camera\'s own picture address on fmg.wra.gov.tw; it is a link only. The list is published under the Government Open Data License 1.0, but the Agency\'s open-data site footer claims all text and pictures as its copyright, so we do not copy, store or embed any picture. We have not checked whether each camera is live, so the status reads unknown.'],
@@ -223,7 +203,7 @@ export const creditLine = (source) => `Credit: ${String(source.attribution).repl
 const UNCHECKED_NOTE = ' We have not checked whether each camera is live, so the status reads unknown.';
 // The note comes off by itself once our checker covers the source.
 for (const i of Object.values(REGIONS)) if (i.caveats && !CONFIG.perSource?.[i.sourceId]?.skip) i.caveats = i.caveats.map((c) => c.replace(UNCHECKED_NOTE, ''));
-export const regionInfo = (slug) => REGIONS[slug] || { sourceId: null, agency: 'the official source', cityLimit: 5, guide: null, list: 'camera list', placeText: () => '', cityText: () => '', caveats: [] };
+export const regionInfo = (slug) => REGIONS[slug] || { sourceId: null, agency: 'the official source', cityLimit: 5, list: 'camera list', placeText: () => '', cityText: () => '', caveats: [] };
 
 // Curated places: [{ region, city, n }]. Counted PER REGION, so the same place name in two regions never merges into one count
 // or one page. Bigger regions first; inside a region by camera count, ties A to Z. Provisional.
@@ -327,7 +307,7 @@ export function pageList(cams, cities, registryDate, roads = [], dates = {}, cor
   for (const r of roads) out.push({ route: `/roads/${roadSlug(r)}/`, kind: 'road', count: byRoad[r] || 0, indexable: isIndexable(byRoad[r] || 0), lastmod: dateOf('california') });
   for (const p of PASSES) { const n = passCams(p, cams).length; out.push({ route: `/passes/${p.slug}/`, kind: 'pass', count: n, indexable: isIndexable(n), lastmod: dateOf(p.region) }); }
   for (const c of corridors) out.push({ route: `/corridors/${c.slug}/`, kind: 'corridor', count: c.n, indexable: isIndexable(c.n), lastmod: dateOf(c.region) }); // plan item 36 P2-12: five corridor pages outside California
-  out.push({ route: '/guides/', kind: 'guides-hub', count: null, indexable: true, lastmod: GUIDES.map((g) => g.date).sort().at(-1) });
+  if (GUIDES.length) out.push({ route: '/guides/', kind: 'guides-hub', count: null, indexable: true, lastmod: GUIDES.map((g) => g.date).sort().at(-1) });
   for (const g of GUIDES) out.push({ route: `/guides/${g.slug}/`, kind: 'guide', count: null, indexable: true, lastmod: g.date });
   return out;
 }
