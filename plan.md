@@ -3,7 +3,7 @@
 Older: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-full.md.
 
 ## Next (top to bottom; the Stop hook reads this heading)
-1. WAITING CI: check /near/, layer addresses, search words, folded cities and merged closures live (pushed 2026-11-30). Local time: WAITING search data.
+1. WAITING search data: local time; road pages up to 15 phone screens with closures. Near, layers, home checked live 2026-11-30.
 2. WAITING Mike: uses film failed review twice; not posted. Open: rights (California, NASA GIBS), phone overlays, post text, takedown plan. Packet: 2026-11-30-video-end-to-end.md.
 3. WAITING owner: five guide drafts refused by guide-gate; first pass needs its PAGES.md line.
 4. WAITING server: 813 parity gaps, Data Library hosts, Directions.
