@@ -163,7 +163,7 @@ test('layer pages: old, future, unknown or broken parts show no rows; every silo
 
 test('near me, merged closures, layer addresses and search words', async () => {
   const { around, parsePoint, mergeSame } = await import('../src/lib/near-me.mjs');
-  const now = new Date('2026-11-30T12:00:00Z'), s = { id: 'x', km: 50, max: 1, asof: '2026-11-30T11:00:00Z', maxH: 6, rows: [['near', '', 50, 0.1], ['nearer', '', 50, 0], ['far', '', 10, 0], ['bad', '', null, 0]] };
+  const now = new Date('2026-11-30T12:00:00Z'), s = { id: 'x', km: 50, max: 1, asof: '2026-11-30T11:00:00Z', maxH: 6, rows: [['near', '', 50, 0.1], ['nearer', '', 50, 0], ['nearer', '', 50, 0.05], ['far', '', 10, 0], ['bad', '', null, 0]] };
   const [r] = around([s], { lat: 50, lon: 0 }, now);
   assert.equal(r.state, 'some'); assert.equal(r.total, 2); assert.deepEqual(r.rows.map((x) => x.text), ['nearer']);
   for (const asof of ['2026-11-30T01:00:00Z', '', 'x']) assert.equal(around([{ ...s, asof }], { lat: 50, lon: 0 }, now)[0].state, 'old', 'old is never "none near you"');

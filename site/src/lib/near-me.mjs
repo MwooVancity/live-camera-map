@@ -9,7 +9,7 @@ export function around(sets, p, now = new Date()) {
     if (s.box && !(p.lat >= s.box[0] && p.lon >= s.box[1] && p.lat <= s.box[2] && p.lon <= s.box[3])) return { ...s, rows: [], state: 'outside' };
     const t = Date.parse(s.asof);
     if (s.maxH !== null && !(Number.isFinite(t) && now - t <= s.maxH * 36e5)) return { ...s, rows: [], state: 'old' };
-    const rows = s.rows.filter((r) => Number.isFinite(r[2]) && Number.isFinite(r[3])).map((r) => ({ text: r[0], url: r[1], km: distKm(p.lat, p.lon, r[2], r[3]) })).filter((r) => r.km <= s.km).sort((a, b) => a.km - b.km || (a.text < b.text ? -1 : 1));
+    const rows = s.rows.filter((r) => Number.isFinite(r[2]) && Number.isFinite(r[3])).map((r) => ({ text: r[0], url: r[1], km: distKm(p.lat, p.lon, r[2], r[3]) })).filter((r) => r.km <= s.km).sort((a, b) => a.km - b.km || (a.text < b.text ? -1 : 1)).filter((x, i, l) => l.findIndex((y) => y.text === x.text && y.url === x.url) === i); // one row per same words and link, the nearest
     return { ...s, total: rows.length, rows: rows.slice(0, s.max), state: rows.length ? 'some' : 'none' };
   });
 }

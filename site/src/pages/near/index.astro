@@ -9,7 +9,7 @@ const parts = loadLayers(), now = new Date(), live = loadLive();
 const set = (id, part, title, km, max, rows, box, covers) => { const p = freshPart(parts, part, now); return { id, title, km, max, box, covers, asof: p?.asof || p?.fetchedAt || '', maxH: MAX_AGE_H[part], rows: p ? rows(p) : [] }; };
 const ca = caClosures(live, now);
 const sets = [
-  { id: 'cameras', title: 'Cameras', km: 80, max: 5, asof: '', maxH: null, rows: nearCells(cameras) },
+  { id: 'cameras', title: 'Cameras, by area', km: 80, max: 5, asof: '', maxH: null, rows: nearCells(cameras) },
   { id: 'closures', title: 'California lane closures and chain controls', km: 40, max: 10, box: [32.4, -124.6, 42.1, -114], covers: 'California', asof: ca.asof, maxH: 6, rows: ca.items.map((i) => [`${[i.road, i.direction, i.place || i.locationName].filter(Boolean).join(', ')}: ${i.text || i.status}`, '', i.lat, i.lon]) },
   set('fires', 'fires', 'Mapped US wildfires', 100, 8, (p) => p.rows.map((r) => [`${r.name}, ${r.state}${r.acres === null ? '' : `, ${Math.round(r.acres)} acres`}`, '/layers/hazards/#fires', r.lat, r.lon]), [18, -180, 72, -66], 'the United States'),
   set('quakes', 'quakes', 'Earthquakes of the past day', 250, 8, (p) => p.rows.map((r) => [`Magnitude ${r.mag.toFixed(1)}, ${r.place}`, r.url, r.lat, r.lon])),
