@@ -1,9 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { SITE_NAME } from '../../config.mjs';
-import { LAYERS, SEEN, layerHash } from '../../lib/layers.mjs';
+import { LAYERS, SEEN, layerUrl } from '../../lib/layers.mjs';
 import { SILOS } from '../../lib/layer-pages.mjs';
-const globe = (import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim().split(/[?#]/)[0];
 ---
 <Base title={`Map layers: weather, quakes, fires, satellites, airspace | ${SITE_NAME}`} description="Every map layer that works here, by topic: weather alerts, earthquakes, wildfires, satellites, launches, airspace, data centers, dams and shipwrecks. Free, no account." route="/layers/" crumbs={[{ name: 'Layers', route: '/layers/' }]}>
   <h1>Map layers</h1>
@@ -12,7 +11,7 @@ const globe = (import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim().split(/[?#]/)[
     <section class="panel">
       <h2><a href={`/layers/${x.slug}/`}>{x.name}</a></h2>
       <p>{x.lead}</p>
-      <ul class="road-chips" aria-label={`${x.name} on the globe`}>{x.layers.map((id) => LAYERS.find((l) => l.id === id)).map((l) => <li><a href={globe ? globe + layerHash(l) : '/map/'} rel="noopener">{l.name}</a></li>)}</ul>
+      <ul class="road-chips" aria-label={`${x.name} on the globe`}>{x.layers.map((id) => LAYERS.find((l) => l.id === id)).map((l) => <li><a href={layerUrl(l)}>{l.name}</a></li>)}</ul>
     </section>
   ))}
   <section class="panel"><h2><a href="/cameras/">Traffic cameras</a></h2><p>Public road cameras by country, city and road, in driving order.</p></section>

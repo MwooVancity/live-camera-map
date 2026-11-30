@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { KIND_RANK } from '../src/lib/search-core.mjs';
 
 export const BUDGET_BYTES = 300 * 1024; // first search = manifest + global lookup + one country shard, gzip (design: day4-search-design.md)
-const GLOBAL_KINDS = new Set(['country', 'region', 'city', 'road', 'town']); // towns too (2026-11-24: with 5 countries the 3-shard fallback lost Canadian towns; towns are about 10 KB so every town is found without guessing a country)
+const GLOBAL_KINDS = new Set(['country', 'region', 'city', 'road', 'town', 'layer']); // towns too (2026-11-24: with 5 countries the 3-shard fallback lost Canadian towns; towns are about 10 KB so every town is found without guessing a country)
 const sha = (s) => createHash('sha256').update(s).digest('hex');
 const gz = (s) => gzipSync(s, { level: 9 }).length;
 const row = (e) => [e.id, e.kind, e.name, e.norm, e.region, e.road, e.lat, e.lon, e.url];

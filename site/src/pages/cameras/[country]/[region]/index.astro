@@ -1,6 +1,7 @@
 ---
 import AltCams from '../../../../components/AltCams.astro';
 import CameraListTools from '../../../../components/CameraListTools.astro';
+import { foldsOf } from '../../../../lib/folds.mjs';
 import Base from '../../../../layouts/Base.astro';
 import { SITE_NAME } from '../../../../config.mjs';
 import { countryOf } from '../../../../../../ops/importers/lib/registry.mjs';
@@ -39,10 +40,7 @@ const word = camWord(regionCams), shown = regionName.replace(/ rivers$/, ''); //
 const when = (iso) => iso.slice(0, 16).replace('T', ' ') + ' UTC';
 const roadCounts = Object.entries(countsBy(regionCams, 'road')).filter(([r]) => r).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 const FIRST = 8;
-const byRoadName = new Map(); for (const c of sorted) { const k = c.road || ''; (byRoadName.get(k) || byRoadName.set(k, []).get(k)).push(c); }
-// one fold per road, most cameras first, the cameras with no road last; a short list, or one without roads, stays open
-const folds = [...byRoadName].sort((a, b) => (a[0] === '') - (b[0] === '') || b[1].length - a[1].length || a[0].localeCompare(b[0]));
-const openAll = total <= 60 || roadCounts.length < 2;
+const folds = foldsOf(sorted, cleanLabel);
 const fi = region === 'finland' ? fiRoads(regionCams, { onlyBad: true, title: 'Icy or snowy roads at cameras, now and in the next 12 hours' }) : [];
 const london = info.sourceId === 'tfl-jamcams' ? tflRoads(regionCams) : [];
 ---
@@ -66,7 +64,7 @@ const london = info.sourceId === 'tfl-jamcams' ? tflRoads(regionCams) : [];
     <details><summary>Source, check time and what each status word means</summary><p class="meta">Source: {source.name}. Registry date {regionDate}. {linkCheckText(hres)}</p>
     {hb && <p class="meta">Status words. {statusWords()}</p>}</details>
     <CameraListTools n={sorted.length} roads={Object.entries(countsBy(sorted, 'road')).filter(([r]) => r).sort((a, b) => a[0].localeCompare(b[0]))} hb={hb} />
-    {folds.map(([r, list]) => <details class="fold" data-fold open={openAll}><summary><b>{r || (roadCounts.length ? 'Road not recorded' : 'All cameras')}</b> <span>{list.length}</span></summary><ul data-camera-list>{list.map((c) => (
+    {folds.map(({ name: fold, list, open }) => <details class="fold" data-fold open={open}><summary><b>{fold}</b> <span>{list.length}</span></summary><ul data-camera-list>{list.map((c) => (
       <li><a href={c.officialUrl} rel="noopener" title={c.name} data-ll={`${c.lat},${c.lon}`}>{cleanLabel(c)}</a> <span class="meta">{[c.road, c.direction, c.feedType === 'still' ? 'still image' : 'video'].filter(Boolean).join(', ')}.</span>{c.locationText && <span class="meta"> {c.locationText}</span>}{c.sharedLink && <span class="meta" data-shared-link> Link {SHARED_LINK_NOTE}.</span>}{hb && <> <span class="meta" data-status={hb.statusOf(c.id)} title={`${MEANING[hb.statusOf(c.id)]}${hb.record(c.id)?.lastChecked ? '; last checked ' + when(hb.record(c.id).lastChecked) : ''}`}>Status: {hb.statusOf(c.id)}.{hb.statusOf(c.id) === 'unavailable' && signText(hb.record(c.id))}</span>{hb.checkedText(c.id) && <span class="meta"> {hb.checkedText(c.id)}.</span>}<AltCams c={c} pool={regionCams} hb={hb} /></>}</li>
     ))}</ul></details>)}
   </section>}

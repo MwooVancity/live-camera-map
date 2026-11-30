@@ -61,6 +61,11 @@ const metaOf = (live, now, feeds, asofs) => {
   const rs = feeds.map((f) => src(live, f, now).row);
   return { source: rs.map((r) => r.name.replace(/ \(.*$/, '')).join('; '), attribution: [...new Set(rs.map((r) => String(r.attribution || '').replace(/\s*\(?https?:\/\/[^\s)]+\)?/g, '').trim()))].join(" | "), link: firstUrl(rs[0]), asof: [...asofs].sort()[0] };
 };
+export function caClosures(live, now = new Date()) {
+  const items = [...caItemsOf(live, now, 'lcs').filter((i) => i.active), ...caItemsOf(live, now, 'cc').filter((i) => i.inEffect)];
+  const t = ['lcs', 'cc'].map((f) => live.doc(`ca-${f}`)?.generatedAt).filter(Boolean).sort();
+  return { asof: t[0] || '', items };
+}
 const caItemsOf = (live, now, feed) => (src(live, feed, now).ok ? usableItems(live.doc(`ca-${feed}`), feed, now) : []);
 
 // British Columbia city blocks: DriveBC Open511 events in effect now within RADIUS_KM of the city's camera centre.

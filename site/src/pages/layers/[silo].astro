@@ -3,12 +3,11 @@ import Base from '../../layouts/Base.astro';
 import { SITE_NAME } from '../../config.mjs';
 import { cameras } from '../../lib/data.mjs';
 import { regionRoute } from '../../lib/pages.mjs';
-import { LAYERS, SEEN, layerHash } from '../../lib/layers.mjs';
+import { LAYERS, SEEN, layerUrl } from '../../lib/layers.mjs';
 import { SILOS, loadLayers, tablesOf } from '../../lib/layer-pages.mjs';
 
 export function getStaticPaths() { return SILOS.map((silo) => ({ params: { silo: silo.slug }, props: { silo } })); }
 const { silo } = Astro.props;
-const globe = (import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim().split(/[?#]/)[0];
 const roadCams = cameras.filter((c) => !c.regionSlug.endsWith('-rivers'));
 const tables = tablesOf(silo, loadLayers(), roadCams, regionRoute);
 const layers = silo.layers.map((id) => LAYERS.find((l) => l.id === id));
@@ -17,14 +16,14 @@ const route = `/layers/${silo.slug}/`;
 <Base title={`${silo.title} | ${SITE_NAME}`} description={`${silo.lead} Free, no account, each row linked or credited to its source.`} route={route} crumbs={[{ name: 'Layers', route: '/layers/' }, { name: silo.name, route }]}>
   <h1>{silo.h1}</h1>
   <p>{silo.lead}</p>
-  <ul class="road-chips" aria-label="Open on the globe">{layers.map((l) => <li><a href={globe ? globe + layerHash(l) : '/map/'} rel="noopener">Open on the globe: {l.name}</a></li>)}</ul>
+  <ul class="road-chips" aria-label="Open on the globe">{layers.map((l) => <li><a href={layerUrl(l)}>Open on the globe: {l.name}</a></li>)}</ul>
   <p class="notice">{silo.not}</p>
   {tables.map((t) => (
     <section class="panel" data-layer={t.id}>
       <h2 id={t.id}>{t.title}</h2>
       <p>{t.note}{t.link && <> <a href={t.link.href} rel="noopener">{t.link.text}</a></>}</p>
-      {t.rows.length > 0 && <div class="scroll" tabindex="0" role="region" aria-label={t.title}><table><thead><tr>{t.head.map((h) => <th>{h}</th>)}</tr></thead>
-      <tbody>{t.rows.map((r) => <tr>{r.map((c) => <td>{(Array.isArray(c) ? c : [c]).map((x, i) => <>{i > 0 && ', '}{typeof x === 'string' ? x : <a href={x.href} rel="noopener">{x.text}</a>}</>)}</td>)}</tr>)}</tbody></table></div>}
+      {t.rows.length > 0 && <div class="scroll" tabindex="0" role="region" aria-label={t.title}><table class="stack"><thead><tr>{t.head.map((h) => <th>{h}</th>)}</tr></thead>
+      <tbody>{t.rows.map((r) => <tr>{r.map((c, k) => <td data-h={t.head[k]}>{(Array.isArray(c) ? c : [c]).map((x, i) => <>{i > 0 && ', '}{typeof x === 'string' ? x : <a href={x.href} rel="noopener">{x.text}</a>}</>)}</td>)}</tr>)}</tbody></table></div>}
       {t.more > 0 && <p class="meta">and {t.more} more, on the globe.</p>}
       <p class="meta">{t.asof ? `Data time ${t.asof.slice(0, 16).replace('T', ' ')} UTC. Rebuilt about every three hours. ` : 'A fixed snapshot that ships with the globe. '}Source: {t.credit}.</p>
     </section>
@@ -39,4 +38,5 @@ const route = `/layers/${silo.slug}/`;
   table { width: 100%; border-collapse: collapse; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
   thead th { position: sticky; top: 0; background: var(--panel); }
   section.panel { margin: 18px 0; }
+  @media (max-width: 720px) { td::before { content: attr(data-h) ': '; color: var(--mut); font-size: .85rem; } .scroll { max-height: 40rem; } }
 </style>

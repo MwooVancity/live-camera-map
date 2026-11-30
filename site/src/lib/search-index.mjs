@@ -7,6 +7,7 @@ import { roadSlug, countryOf } from '../../../ops/importers/lib/registry.mjs';
 import { pageList, curatedPlaces, curatedRoads, roadCams, ROAD_REGIONS, countryRoute, regionRoute, cityRoute, countryName, slugify } from './pages.mjs';
 import { normalize, roadNorm } from './search-core.mjs';
 import { distKm } from './geo.mjs';
+import { LAYERS } from './layers.mjs';
 
 export const MAP_ZOOM = 11;
 export const mapUrl = (lat, lon, z = MAP_ZOOM) => `/map/?lat=${lat.toFixed(4)}&lon=${lon.toFixed(4)}&z=${z}`;
@@ -82,6 +83,7 @@ export function buildEntries(cams, gazetteer = []) {
     const on = passCams(p, usable), url = `/passes/${p.slug}/`;
     if (on.length && routes.has(url)) add({ id: `pass:${p.slug}`, kind: 'road', name: p.name, ...where(p.region), region: on[0].regionName, road: p.road, ...centre(on), url });
   }
+  for (const l of LAYERS) if (routes.has(l.page)) add({ id: `layer:${l.id}`, kind: 'layer', name: l.name, norm: normalize(l.words), countrySlug: 'world', country: 'World', region: 'Map layers', lat: 0, lon: 0, url: l.page });
   // camera names: the link goes to the camera's city page, else its road page, else the official source. Neither city nor road pages have per-camera anchors, so no anchor is added.
   for (const c of usable) {
     const cityUrl = c.city ? cityRoute(c.regionSlug, c.city) : null;

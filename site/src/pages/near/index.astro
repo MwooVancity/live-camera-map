@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE_NAME } from '../../config.mjs';
+import { cameras } from '../../lib/data.mjs';
+import { nearCells } from '../../lib/near-cells.mjs';
+import { loadLayers, freshPart, MAX_AGE_H } from '../../lib/layer-pages.mjs';
+import { loadLive, caClosures } from '../../lib/live.mjs';
+const parts = loadLayers(), now = new Date(), live = loadLive();
+const set = (id, part, title, km, max, rows) => { const p = freshPart(parts, part, now); return { id, title, km, max, asof: p?.asof || p?.fetchedAt || '', maxH: MAX_AGE_H[part], rows: p ? rows(p) : [] }; };
+const ca = caClosures(live, now);
+const sets = [
+  { id: 'cameras', title: 'Cameras', km: 80, max: 5, asof: '', maxH: null, rows: nearCells(cameras) },
+  { id: 'closures', title: 'California lane closures and chain controls', km: 40, max: 10, asof: ca.asof, maxH: 6, rows: ca.items.map((i) => [`${[i.road, i.direction, i.place || i.locationName].filter(Boolean).join(', ')}: ${i.text || i.status}`, '', i.lat, i.lon]) },
+  set('fires', 'fires', 'Mapped US wildfires', 100, 8, (p) => p.rows.map((r) => [`${r.name}, ${r.state}${r.acres === null ? '' : `, ${Math.round(r.acres)} acres`}`, '/layers/hazards/', r.lat, r.lon])),
+  set('quakes', 'quakes', 'Earthquakes of the past day', 250, 8, (p) => p.rows.map((r) => [`Magnitude ${r.mag.toFixed(1)}, ${r.place}`, r.url, r.lat, r.lon])),
+  set('air', 'aqhi', 'Air quality, Canada', 80, 2, (p) => p.rows.map((r) => [`${r.place}: index ${r.aqhi.toFixed(1)}`, '/layers/weather/', r.lat, r.lon])),
+];
+---
+<Base title={`Near me: cameras, closures, fires and quakes | ${SITE_NAME}`} description="See the public road cameras, California closures, US wildfires, earthquakes and Canadian air quality listed around you. Your position stays in your browser." route="/near/" crumbs={[{ name: 'Near me', route: '/near/' }]}>
+  <h1>What is near me</h1>
+  <p>Cameras, closures, fires, quakes and air quality around one place. Your position stays in your browser.</p>
+  <p class="notice">Do not use this page while driving. In an emergency follow your local service.</p>
+  <form class="filters panel" id="near-form" hidden>
+    <button type="button" class="cta" id="near-here">Use my position</button>
+    <label>or latitude, longitude <input type="text" name="at" inputmode="text" autocomplete="off" placeholder="47.61, -122.33" /></label>
+    <button type="submit">Show</button>
+  </form>
+  <p id="near-say" class="meta" role="status" aria-live="polite"></p>
+  <div id="near-out"></div>
+  <noscript><p>This page needs JavaScript. <a href="/cameras/">Cameras by place</a>, <a href="/layers/">all layers</a>.</p></noscript>
+  <p><a href="/layers/weather/">US weather alerts by state</a> <a href="/layers/">All layers</a> <a href="/cameras/">All cameras</a></p>
+  <script type="application/json" id="near-sets" set:html={JSON.stringify(sets).replace(/</g, '\\u003c')}></script>
+  <script>
+    import { around, parsePoint } from '../../lib/near-me.mjs';
+    const form = document.getElementById('near-form') as HTMLFormElement, say = document.getElementById('near-say')!, out = document.getElementById('near-out')!, here = document.getElementById('near-here') as HTMLButtonElement;
+    const sets = JSON.parse(document.getElementById('near-sets')!.textContent || '[]');
+    form.hidden = false; if (!('geolocation' in navigator)) here.hidden = true;
+    const el = (tag: string, text: string, cls = '') => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
+    const show = (p: { lat: number; lon: number }) => {
+      out.replaceChildren(); say.textContent = 'Straight-line distances. Nothing listed does not mean nothing is there.';
+      for (const s of around(sets, p)) {
+        const box = el('section', '', 'panel'); box.append(el('h2', s.title));
+        if (s.state === 'old') box.append(el('p', 'Our copy is too old to answer from.'));
+        else if (s.state === 'none') box.append(el('p', `None listed within ${s.km} km.`));
+        else { const ul = document.createElement('ul'); for (const r of s.rows) { const li = document.createElement('li'); if (r.url) { const a = document.createElement('a'); a.href = r.url; a.textContent = r.text; a.rel = 'noopener'; li.append(a); } else li.append(r.text); li.append(' ' + (r.km < 1 ? 'under 1' : Math.round(r.km)) + ' km'); ul.append(li); } box.append(ul); if (s.total > s.rows.length) box.append(el('p', `and ${s.total - s.rows.length} more within ${s.km} km.`, 'meta')); }
+        if (s.asof && s.state !== 'old') box.append(el('p', `Data time ${s.asof.slice(0, 16).replace('T', ' ')} UTC.`, 'meta'));
+        out.append(box);
+      }
+    };
+    // asked only after a tap; compared in this browser, sent nowhere, stored nowhere
+    here.addEventListener('click', () => { say.textContent = 'Finding your position.'; navigator.geolocation.getCurrentPosition((g) => show({ lat: g.coords.latitude, lon: g.coords.longitude }), () => { say.textContent = 'Location was not shared. Type a latitude and longitude, or search a city above.'; }, { timeout: 10000, maximumAge: 600000 }); });
+    form.addEventListener('submit', (e) => { e.preventDefault(); const p = parsePoint((form.elements.namedItem('at') as HTMLInputElement).value); if (p) show(p); else say.textContent = 'Type it like 47.61, -122.33, or search a city above.'; });
+  </script>
+</Base>
+<style is:global>#near-out section.panel { margin: 14px 0; } #near-out li { padding: 6px 0; overflow-wrap: anywhere; }</style>

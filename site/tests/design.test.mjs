@@ -157,3 +157,37 @@ test('layer pages: old, future, unknown or broken parts show no rows; every silo
   assert.equal(r.written, true); assert.deepEqual(doc.parts.quakes.rows, ['old']); assert.equal(doc.parts.heat, undefined); assert.equal(doc.parts.dams.total, 1);
   assert.equal((await run({ get: async () => { throw new Error('down'); }, outFile, now, perms, log() {} })).written, false);
 });
+
+test('near me, merged closures, layer addresses and search words', async () => {
+  const { around, parsePoint, mergeSame } = await import('../src/lib/near-me.mjs');
+  const now = new Date('2026-11-30T12:00:00Z'), s = { id: 'x', km: 50, max: 1, asof: '2026-11-30T11:00:00Z', maxH: 6, rows: [['near', '', 50, 0.1], ['nearer', '', 50, 0], ['far', '', 10, 0], ['bad', '', null, 0]] };
+  const [r] = around([s], { lat: 50, lon: 0 }, now);
+  assert.equal(r.state, 'some'); assert.equal(r.total, 2); assert.deepEqual(r.rows.map((x) => x.text), ['nearer']);
+  for (const asof of ['2026-11-30T01:00:00Z', '', 'x']) assert.equal(around([{ ...s, asof }], { lat: 50, lon: 0 }, now)[0].state, 'old', 'old is never "none near you"');
+  assert.equal(around([s], { lat: -50, lon: 0 }, now)[0].state, 'none');
+  assert.deepEqual(parsePoint('47.61, -122.33'), { lat: 47.61, lon: -122.33 });
+  for (const bad of ['', 'Seattle', '91, 0', '0, 181', '1', '1,2,3', null]) assert.equal(parsePoint(bad), null, String(bad));
+  const m = mergeSame([{ t: 'a', e: 1 }, { t: 'a', e: 2 }, { t: 'a', e: 2 }, { t: 'b', e: 1 }], (i) => i.t, (i) => i.e);
+  assert.deepEqual(m.map((x) => [x.t, x.ends, x.copies]), [['a', [1, 2], 3], ['b', [1], 1]]);
+  const { LAYERS, layerOf } = await import('../src/lib/layers.mjs'), { SILOS } = await import('../src/lib/layer-pages.mjs');
+  for (const l of LAYERS) assert.ok(SILOS.find((x) => x.layers.includes(l.id) && '/layers/' + x.slug + '/' === l.page), l.id);
+  assert.equal(layerOf('?layer=earthquakes').token, 'e');
+  for (const bad of ['', '?layer=', '?layer=flights', '?layer=__proto__', '?layer=<x>']) assert.equal(layerOf(bad), null);
+  const { search } = await import('../src/lib/search-core.mjs');
+  const rows = LAYERS.map((l) => ['layer:' + l.id, 'layer', l.name, l.words, 'Map layers', '', 0, 0, l.page, 'World']);
+  for (const [q, id] of [['earthquakes', 'earthquakes'], ['earthquake', 'earthquakes'], ['satellite', 'satellites'], ['iss', 'satellites'], ['wildfire', 'local-firms'], ['weather', 'wind'], ['data center', 'local-datacenters']]) assert.equal(search([{ rows }], q)[0]?.id, 'layer:' + id, q);
+});
+test('phone length: no page opens with more than 80 camera rows unfolded', { skip: !existsSync(resolve(root, 'site/dist/index.html')) && 'no dist' }, () => {
+  const long = [];
+  const walk = (d) => { for (const e of readdirSync(d, { withFileTypes: true })) { const f = resolve(d, e.name); if (e.isDirectory()) walk(f); else if (e.name.endsWith('.html')) { const open = readFileSync(f, 'utf8').replace(/<details class="fold" data-fold(?! open)[^>]*>[\s\S]*?<\/ul><\/details>/g, '').replace(/<details class="fold" data-fold(?! open)[^>]*>[\s\S]*?<\/ol><\/details>/g, ''); const n = (open.match(/ data-ll="/g) || []).length; if (n > 80) long.push(f.slice(root.length) + ' ' + n); } } };
+  walk(resolve(root, 'site/dist'));
+  assert.deepEqual(long, []);
+});
+
+test('folds: every camera once, by road or in name order, no fold over the chunk when there is no road', async () => {
+  const { foldsOf, CHUNK } = await import('../src/lib/folds.mjs');
+  const l = Array.from({ length: 95 }, (_, i) => ({ name: 'c' + i, road: '' })), f = foldsOf(l, (c) => c.name);
+  assert.equal(new Set(f.flatMap((x) => x.list)).size, 95); assert.ok(f.every((x) => x.list.length <= CHUNK && !x.open)); assert.equal(f[0].name, 'c0 to c39');
+  const g = foldsOf([{ name: 'a', road: 'X' }, { name: 'b', road: '' }, { name: 'c', road: 'Y' }, { name: 'd', road: 'Y' }], (c) => c.name);
+  assert.deepEqual(g.map((x) => x.name), ['Y', 'X', 'Road not recorded']); assert.ok(g.every((x) => x.open)); assert.equal(foldsOf([], (c) => c.name).length, 1);
+});

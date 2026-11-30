@@ -4,8 +4,8 @@
 // from a prebuilt static index loaded on first focus, and every result names its kind, region AND country, so two towns with one name are never confused.
 // NOT supported (stated, tested): typo tolerance ("Sacremento" finds nothing). Accents are stripped; letters like the German sharp s or the Danish o-slash do not decompose and are kept as is.
 export const MAX_RESULTS = 10;
-export const KIND_RANK = { city: 1, town: 2, road: 3, region: 4, country: 5, camera: 6 }; // exact name always first, then this order
-export const KIND_LABEL = { city: 'City', town: 'Place', road: 'Road', region: 'Region', country: 'Country', camera: 'Camera' };
+export const KIND_RANK = { city: 1, town: 2, road: 3, layer: 3, region: 4, country: 5, camera: 6 }; // exact name always first, then this order
+export const KIND_LABEL = { city: 'City', town: 'Place', road: 'Road', layer: 'Layer', region: 'Region', country: 'Country', camera: 'Camera' };
 // Row layout (compact arrays, one per entry). A shard has its country in its header; a global-lookup row carries it at index 9.
 export const F = { id: 0, kind: 1, name: 2, norm: 3, region: 4, road: 5, lat: 6, lon: 7, url: 8, country: 9 };
 

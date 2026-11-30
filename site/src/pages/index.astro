@@ -4,8 +4,7 @@ import Earth from '../components/Earth.astro';
 import { roadSlug } from '../../../ops/importers/lib/registry.mjs';
 import { SITE_URL, SITE_NAME } from '../config.mjs';
 import { cameras, countsBy, registryDate, loadedDistricts, splitCount, riverTail } from '../lib/data.mjs';
-import { mapUrl } from '../lib/search-index.mjs';
-import { centreOf } from '../lib/area.mjs';
+import { nearCells } from '../lib/near-cells.mjs';
 import { curatedPlaces, regionsWithPages, regionInfo, cityRoute, countriesWithPages, countryName, countryRoute, curatedRoads, roadCams } from '../lib/pages.mjs';
 const total = cameras.length;
 const { traffic } = splitCount(cameras); // river cameras (MLIT, Taiwan WRA) counted apart in every headline
@@ -13,14 +12,7 @@ const rivers = riverTail(cameras);
 // For the optional "cameras near me" button: [name, url, lat, lon].
 // One point per half-degree square that holds a camera, so every covered area answers "near me" (city pages alone left out Seattle and Atlanta).
 const places = curatedPlaces(cameras);
-const paged = new Set(places.map((p) => p.region + '|' + p.city));
-const cells = new Map();
-for (const c of cameras) { const k = `${Math.round(c.lat * 2)},${Math.round(c.lon * 2)},${c.regionSlug}`; (cells.get(k) || cells.set(k, []).get(k)).push(c); }
-const near = [...cells.values()].map((l) => { const at = centreOf(l); 
-  // the cell's biggest city with a page: a plain list that loads at once; otherwise the map at that spot
-  const tally = new Map(); for (const c of l) if (paged.has(c.regionSlug + '|' + c.city)) tally.set(c.city, (tally.get(c.city) || 0) + 1);
-  const top = [...tally].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0];
-  return top ? [`${top[0]} traffic cameras`, cityRoute(l[0].regionSlug, top[0]), +at.lat.toFixed(3), +at.lon.toFixed(3)] : [`${l.length} camera${l.length === 1 ? '' : 's'} in ${l[0].regionName} (open on the map)`, mapUrl(at.lat, at.lon), +at.lat.toFixed(3), +at.lon.toFixed(3)]; });
+const near = nearCells(cameras);
 const regions = regionsWithPages(cameras);
 const byRegion = countsBy(cameras, 'region');
 const regionName = (slug) => cameras.find((c) => c.regionSlug === slug).regionName;
@@ -77,6 +69,7 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
   <p class="meta">Every layer here was opened on {SEEN} and drew its data; a source can fail later. Flights, ships, rain radar, transit, news and radio do not run on our copy: <a href="/gods-eye-view/">what this globe shows and what it does not</a>.</p>
   <h2>What else you can do</h2>
   <ul class="cards tools">
+    <li><a href="/near/"><b>What is near me</b>Cameras, closures, fires, quakes</a></li>
     <li><a href="/roads/"><b>Follow a road</b>Cameras in driving order</a></li>
     <li><a href="/passes/donner-pass/"><b>Cross a mountain pass</b>Donner Pass, west to east</a></li>
     <li><a href="/work-zones/minnesota/"><b>Check work zones</b>Minnesota roadworks</a></li>
@@ -84,7 +77,6 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
     <li><a href="/briefing/iceland/"><b>Read a road briefing</b>Iceland</a></li>
     <li><a href="/status/"><b>See what is down</b>Camera link checks</a></li>
     <li><a href="/saved/"><b>Save cameras</b>Kept in your browser</a></li>
-    <li><a href="/data/"><b>Download the list</b>Open camera data</a></li>
   </ul>
   {GUIDES.length > 0 && <><h2>Guides</h2>
   <ul class="cards guides">{GUIDES.map((g) => <li><a href={`/guides/${g.slug}/`}>{g.title}</a></li>)}</ul></>}

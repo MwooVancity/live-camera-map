@@ -47,6 +47,8 @@ const near = buildEntries(cameras).filter((e) => e.kind === 'city' || e.kind ===
   <p><a href="/roads/">Traffic cameras by road, in driving order</a></p>
   <script>
     import { parseMapParams, gevHash, nearest } from '../../lib/map-params.mjs';
+    import { layerOf, layerHash } from '../../lib/layers.mjs';
+    const layer = layerOf(location.search);
     const p = parseMapParams(location.search);
     const frame = document.querySelector('iframe.map');
     // ponytail: frame 'load' fires before GEV draws (a grey box showed after 1.5 s on the live site 2026-11-28), so wait 5 s. No signal from inside the cross-origin frame.
@@ -60,6 +62,10 @@ const near = buildEntries(cameras).filter((e) => e.kind === 'city' || e.kind ===
     if (p && frame && gl) {
       // The engine reads its camera from the share hash (#v=2&lat=&lon=&alt=); the iframe keeps its ?embed=1 address.
       frame.src = frame.getAttribute('src').split('#')[0] + gevHash(p);
+    } else if (layer && frame && gl) {
+      frame.src = frame.getAttribute('src').split('#')[0] + layerHash(layer);
+      document.querySelector('h1').textContent = layer.name;
+      const full = document.querySelector('.map-bar .cta'); if (full) full.href = full.href.split('#')[0] + layerHash(layer);
     } else if (p) {
       const here = document.getElementById('map-here');
       document.getElementById('map-here-pos').textContent = `Position: ${p.lat}, ${p.lon}. ${frame ? 'This browser cannot draw the globe' : 'The map engine is not deployed yet'}; these are the nearest pages.`;

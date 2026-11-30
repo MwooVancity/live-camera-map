@@ -1,6 +1,7 @@
 ---
 // One live-conditions block (see src/lib/live.mjs). Text only: no images, no scripts. Server-rendered at build.
 import { MAX_ROWS, BUILT_AT, SEVERITY } from '../lib/live.mjs';
+import { mergeSame } from '../lib/near-me.mjs';
 import WildfireList from './WildfireList.astro';
 import { CONDITIONS as FI_WORDS } from '../../../ops/importers/fi-roads.mjs';
 import { cleanLabel, rwisVal } from '../lib/labels.mjs';
@@ -9,14 +10,16 @@ const total = b.id === 'road-conditions' ? b.lcs.length + b.cc.length : b.items.
 const km = (i) => `${i.km < 1 ? '<1' : Math.round(i.km)} km from ${city}`;
 const where = (i) => [i.road, i.direction, i.place || i.locationName].filter(Boolean).join(', ');
 const val = rwisVal;
+const endOf = (i) => (i.endIndefinite ? 'no set end' : (i.end || 'not stated').slice(0, 16).replace('T', ' ') + ' UTC');
+const lcs = b.id === 'road-conditions' ? mergeSame(b.lcs, (i) => [where(i), i.text, i.estimatedDelay || ''].join('|'), endOf) : [];
 const more = (n) => (n > MAX_ROWS ? n - MAX_ROWS : 0);
 ---
 <section data-block={b.id} data-source={b.source} data-asof={b.asof} data-rows={total}>
   <h2>{b.title} ({total})</h2>
   {b.id === 'road-conditions' && (<>
     {b.lcs.length > 0 && <><h3>Lane closures in effect or scheduled at {b.asof.slice(11, 16)} UTC ({b.lcs.length})</h3>
-      <ul>{b.lcs.slice(0, MAX_ROWS).map((i) => <li>{where(i)}: {i.text}{i.estimatedDelay ? `, estimated delay ${i.estimatedDelay}` : ''}. <span class="meta">{km(i)}; ends {i.endIndefinite ? 'no set end' : (i.end || 'not stated').slice(0, 16).replace('T', ' ') + ' UTC'}.</span></li>)}</ul>
-      {more(b.lcs.length) > 0 && <p class="meta">and {more(b.lcs.length)} more closures within {Math.round(Math.max(...b.lcs.map((i) => i.km)))} km.</p>}</>}
+      <ul>{lcs.slice(0, MAX_ROWS).map((i) => <li>{where(i)}: {i.text}{i.estimatedDelay ? `, estimated delay ${i.estimatedDelay}` : ''}. <span class="meta">{km(i)}; ends {i.ends.slice(0, 3).join('; ')}{i.ends.length > 3 && `; and ${i.ends.length - 3} more`}.{i.copies > 1 && ` ${i.copies} entries alike, shown once.`}</span></li>)}</ul>
+      {more(lcs.length) > 0 && <p class="meta">and {more(lcs.length)} more closures within {Math.round(Math.max(...b.lcs.map((i) => i.km)))} km.</p>}</>}
     {b.cc.length > 0 && <><h3>Chain controls in effect ({b.cc.length})</h3><p class="notice">These are Caltrans's internal codes, not the driver rule: they leave out weight limits, tire, carry and trailer rules. The posted sign and checkpoint staff decide. <a href="https://dot.ca.gov/travel/winter-driving-tips/chain-controls" rel="noopener">Caltrans chain rules</a></p>
       <ul>{b.cc.slice(0, MAX_ROWS).map((i) => <li>{where(i)}: {i.status}. {i.text} <span class="meta">{km(i)}; status set {i.statusLocal || 'time not given'} Pacific.</span></li>)}</ul></>}
   </>)}
