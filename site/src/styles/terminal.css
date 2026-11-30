@@ -74,7 +74,7 @@ main td { padding: 8px 12px 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 
 details.fold { border-bottom: 1px solid var(--line); }
 details.fold > summary { display: flex; justify-content: space-between; align-items: center; min-height: 52px; font-size: 1.05rem; }
 details.fold > summary b { margin-right: auto; }
-details.fold > summary span { color: var(--cta); font-family: var(--font-mono); }
+details.fold > summary span { flex: none; white-space: nowrap; margin-left: 12px; color: var(--cta); font-family: var(--font-mono); }
 [data-status="reachable"], [data-status="reachable"] + .meta { display: none; }
 [data-out] { display: none !important; }
 form[data-stretch] h2, form[data-stretch] p { flex: 1 1 100%; margin: 0; }
