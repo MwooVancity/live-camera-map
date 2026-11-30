@@ -3,7 +3,7 @@
 Older detail: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-full.md.
 
 ## Next (top to bottom; the Stop hook reads this heading)
-1. WAITING CI: check redesign, stretch view and /layers/ live after the 2026-11-30 deploy. Local time: WAITING search data.
+1. WAITING search data: local time. Live 2026-11-30: redesign, stretch view, /layers/. City pages still long (Los Angeles 20 screens).
 2. WAITING Mike: uses film failed review twice; not posted. Open: rights (California, NASA GIBS), phone overlays, post text, takedown plan. Packet: 2026-11-30-video-end-to-end.md.
 3. WAITING owner: five guide drafts refused by guide-gate; first pass needs its PAGES.md line.
 4. WAITING server: 813 parity gaps, Data Library hosts, Directions.
