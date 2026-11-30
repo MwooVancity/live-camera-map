@@ -3,6 +3,7 @@
 Older detail: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-full.md.
 
 ## Next (top to bottom; the Stop hook reads this heading)
+1. WAITING CI: check redesign and stretch view live after the 2026-11-30 deploy. Local time: WAITING search data.
 2. WAITING Mike: uses film failed review twice; not posted. Open: rights (California, NASA GIBS), phone overlays, post text, takedown plan. Packet: 2026-11-30-video-end-to-end.md.
 3. WAITING owner: five guide drafts refused by guide-gate; first pass needs its PAGES.md line.
 4. WAITING server: 813 parity gaps, Data Library hosts, Directions.
@@ -18,7 +19,7 @@ Older detail: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-ful
 ## 1. OWNER ONLY
 - NAME: owner 2026-11-29 "Keep the name change it later if googlr penalty". Trademark (godseyeview.ai/brand); rename on a complaint or penalty.
 - Ask 5 people to find a named camera on their phone (4 must do it in 20 s).
-- "Go live" is the LAST step (owner 2026-11-29): server bought and running, then a fresh ChatGPT review says GO, then Mike. Gate: data/go-live.json. Buy the server before it. Roll the Cloudflare token pasted in chat earlier, if not done.
+- "Go live" is the LAST step (owner 2026-11-29): server bought and running, then a fresh ChatGPT review says GO, then Mike.  Buy the server before it. Roll the Cloudflare token pasted in chat earlier, if not done.
 - Keys by `gh secret set NAME --repo MwooVancity/live-camera-map` (Ontario 511, WSDOT). Sign-ups: Georgia, Utah, Alaska, Wisconsin, Sweden, Oregon TTIP, 511NY, Arizona, Ohio, AFDC.
 - Social: no account yet. Mike: email, password, birthday, codes, terms. Post nothing before go-live.
 - Email forwarding for contact@godseyeview.ca. Iowa DOT indemnity clause. Stop the staging schedule?
@@ -30,10 +31,10 @@ Older detail: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-ful
 
 - After go-live measure US ranking (.ca is a Canada signal). Open-Meteo is restricted.
 
-## 9. DEBATE LOG (ChatGPT every plan-changing round; Gemini when available; older rows in SWEEP and the archive)
+## 9. DEBATE LOG (older rows: archive)
 | Date | Asked | Outcome (file) |
 |---|---|---|
 | 2026-11-29 | Ready to go live? Fresh ChatGPT: NO-GO | PROMPT: docs/chatgpt-prompts/2026-11-29-go-live-readiness.md (decision at end). MISSING: rights, 50-camera sample, demand, phone, testers UNKNOWN. |
-| 2026-11-29 | Demand (Keyword Planner), homepage, guides (ChatGPT, whole reply) | PROMPT: docs/chatgpt-prompts/2026-11-29-demand-homepage-guides.md (decision at end). MISSING: homepage screens, SERP ranks UNKNOWN. |
 | 2026-11-29 | Worthy of #1? Every old guide prosecuted (ChatGPT, Gemini: NOT WORTHY; fresh Claude prosecutor) | PROMPT: docs/chatgpt-prompts/2026-11-29-worthy-of-number-one.md. MISSING: real users, real phones, search data UNKNOWN. |
 | 2026-11-29 | Five new guides, four rounds (ChatGPT, Gemini, fresh Claude): none passed | PROMPT: docs/chatgpt-prompts/2026-11-29-guides-review-round4.md. MISSING: real phone, Pinokio, Docker, NJ rule UNKNOWN. |
+| 2026-11-30 | Helpful design: what does each page do first (ChatGPT, whole reply) | PROMPT: docs/chatgpt-prompts/2026-11-30-helpful-design.md (decision at end). MISSING: user test UNKNOWN. |

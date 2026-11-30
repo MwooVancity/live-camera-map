@@ -39,15 +39,40 @@ const word = camWord(regionCams), shown = regionName.replace(/ rivers$/, ''); //
 const when = (iso) => iso.slice(0, 16).replace('T', ' ') + ' UTC';
 const roadCounts = Object.entries(countsBy(regionCams, 'road')).filter(([r]) => r).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 const FIRST = 8;
+const byRoadName = new Map(); for (const c of sorted) { const k = c.road || ''; (byRoadName.get(k) || byRoadName.set(k, []).get(k)).push(c); }
+// one fold per road, most cameras first, the cameras with no road last; a short list, or one without roads, stays open
+const folds = [...byRoadName].sort((a, b) => (a[0] === '') - (b[0] === '') || b[1].length - a[1].length || a[0].localeCompare(b[0]));
+const openAll = total <= 60 || roadCounts.length < 2;
 const fi = region === 'finland' ? fiRoads(regionCams, { onlyBad: true, title: 'Icy or snowy roads at cameras, now and in the next 12 hours' }) : [];
 const london = info.sourceId === 'tfl-jamcams' ? tflRoads(regionCams) : [];
 ---
 <Base title={`${shown} ${word}: ${total} official links | ${SITE_NAME}`} description={`${total} ${shown} ${word} linked to the official source${cities.length ? ', by city' : ''}, with coverage and last update date.`} route={regionRoute(region)} crumbs={[{ name: 'All cameras', route: '/cameras/' }, { name: country.countryName, route: countryRoute(country.countrySlug) }, { name: regionName, route: regionRoute(region) }]} noindex={!regionIsIndexable(cameras, region)}>
   <h1>{shown} {word}</h1>
   {(info.listAll || fi.length > 0 || london.length > 0) && <p class="jump">{info.listAll && <a href="#camera-list">Camera list</a>}{(fi.length > 0 || london.length > 0) && <a href="#alerts">Road alerts</a>}</p>}
+  
+  <div class="pick">
+  {cities.length > 0 && <section data-block="cities" data-basis="registry" data-source={source.name} data-asof={regionDate}>
+    <h2>Which city?</h2>
+    <ul class="cols">{(info.listAll ? cities.slice(0, FIRST) : cities).map((p) => <li><a href={cityRoute(region, p.city)}>{p.city} traffic cameras</a> ({p.n})</li>)}</ul>
+    {info.listAll && cities.length > FIRST && <details><summary>All other cities ({cities.length - FIRST})</summary><ul class="cols">{cities.slice(FIRST).map((p) => <li><a href={cityRoute(region, p.city)}>{p.city} traffic cameras</a> ({p.n})</li>)}</ul></details>}
+  </section>}
+  {info.listAll && total > 8 && roadCounts.length > 1 && <div class="panel"><h2>Which road?</h2><ul class="road-chips" aria-label="Roads with the most cameras">{roadCounts.slice(0, FIRST).map(([r, k]) => <li><a href={`${regionRoute(region)}?road=${encodeURIComponent(r)}#camera-list`}>{r} ({k})</a></li>)}</ul></div>}
+  </div>
+  <div id="alerts"></div>
+  {fi.map((b) => <><p class="meta">{b.items.length} of {b.checked} camera road sections are icy, snowy or slushy now or in the forecast; the other {b.checked - b.items.length} are dry, moist, wet or frosty.</p><LiveBlock b={b} city={regionName} /></>)}
+  {london.map((b) => <LiveBlock b={b} city={regionName} />)}
+  {info.listAll && <section data-block="cameras" data-basis="registry" data-count={total} data-source={source.name} data-asof={regionDate}>
+    <h2 id="camera-list">All {total} cameras</h2>
+    <details><summary>Source, check time and what each status word means</summary><p class="meta">Source: {source.name}. Registry date {regionDate}. {linkCheckText(hres)}</p>
+    {hb && <p class="meta">Status words. {statusWords()}</p>}</details>
+    <CameraListTools n={sorted.length} roads={Object.entries(countsBy(sorted, 'road')).filter(([r]) => r).sort((a, b) => a[0].localeCompare(b[0]))} hb={hb} />
+    {folds.map(([r, list]) => <details class="fold" data-fold open={openAll}><summary><b>{r || (roadCounts.length ? 'Road not recorded' : 'All cameras')}</b> <span>{list.length}</span></summary><ul data-camera-list>{list.map((c) => (
+      <li><a href={c.officialUrl} rel="noopener" title={c.name} data-ll={`${c.lat},${c.lon}`}>{cleanLabel(c)}</a> <span class="meta">{[c.road, c.direction, c.feedType === 'still' ? 'still image' : 'video'].filter(Boolean).join(', ')}.</span>{c.locationText && <span class="meta"> {c.locationText}</span>}{c.sharedLink && <span class="meta" data-shared-link> Link {SHARED_LINK_NOTE}.</span>}{hb && <> <span class="meta" data-status={hb.statusOf(c.id)} title={`${MEANING[hb.statusOf(c.id)]}${hb.record(c.id)?.lastChecked ? '; last checked ' + when(hb.record(c.id).lastChecked) : ''}`}>Status: {hb.statusOf(c.id)}.{hb.statusOf(c.id) === 'unavailable' && signText(hb.record(c.id))}</span>{hb.checkedText(c.id) && <span class="meta"> {hb.checkedText(c.id)}.</span>}<AltCams c={c} pool={regionCams} hb={hb} /></>}</li>
+    ))}</ul></details>)}
+  </section>}
   <div class="deck">
   <div class="side panel">
-  <h2>Context</h2>
+  <h2>About this list</h2>
   <dl class="tiles"><div><dt>Cameras</dt><dd>{total}</dd></div>{roadCounts.length > 0 && <div><dt>Roads</dt><dd>{roadCounts.length}</dd></div>}{hb && <><div><dt>Links answered</dt><dd>{hb.counts.reachable}</dd></div>{hb.counts.stale > 0 && <div><dt>Old picture</dt><dd>{hb.counts.stale}</dd></div>}<div><dt>Not working</dt><dd>{hb.counts.unavailable}</dd></div><div><dt>No result</dt><dd>{hb.counts.unknown}</dd></div><div><dt>Last check UTC</dt><dd>{hb.asof.slice(5, 16).replace('T', ' ')}</dd></div></>}</dl>
   <p class="meta">Part of <a href={countryRoute(country.countrySlug)}>{country.countryName} traffic cameras</a>.</p>
   {isCA
@@ -60,27 +85,7 @@ const london = info.sourceId === 'tfl-jamcams' ? tflRoads(regionCams) : [];
   {info.credit && <p class="meta">{creditLine(source)}</p>}
   </div>
   <Scope cams={regionCams} place={regionName} />
-  <div class="side">
-  {cities.length > 0 && <section data-block="cities" data-basis="registry" data-source={source.name} data-asof={regionDate}>
-    <h2>Cities with the most cameras</h2>
-    <ul class="cols">{(info.listAll ? cities.slice(0, FIRST) : cities).map((p) => <li><a href={cityRoute(region, p.city)}>{p.city} traffic cameras</a> ({p.n})</li>)}</ul>
-    {info.listAll && cities.length > FIRST && <details><summary>All other cities ({cities.length - FIRST})</summary><ul class="cols">{cities.slice(FIRST).map((p) => <li><a href={cityRoute(region, p.city)}>{p.city} traffic cameras</a> ({p.n})</li>)}</ul></details>}
-  </section>}
-  {info.listAll && total > 8 && roadCounts.length > 1 && <div class="panel"><h2>Busiest roads</h2><ul class="road-chips" aria-label="Roads with the most cameras">{roadCounts.slice(0, FIRST).map(([r, k]) => <li><a href={`${regionRoute(region)}?road=${encodeURIComponent(r)}#camera-list`}>{r} ({k})</a></li>)}</ul></div>}
   </div>
-  </div>
-  <div id="alerts"></div>
-  {fi.map((b) => <><p class="meta">{b.items.length} of {b.checked} camera road sections are icy, snowy or slushy now or in the forecast; the other {b.checked - b.items.length} are dry, moist, wet or frosty.</p><LiveBlock b={b} city={regionName} /></>)}
-  {london.map((b) => <LiveBlock b={b} city={regionName} />)}
-  {info.listAll && <section data-block="cameras" data-basis="registry" data-count={total} data-source={source.name} data-asof={regionDate}>
-    <h2 id="camera-list">All {total} cameras</h2>
-    <details><summary>Source, check time and what each status word means</summary><p class="meta">Source: {source.name}. Registry date {regionDate}. {linkCheckText(hres)}</p>
-    {hb && <p class="meta">Status words. {statusWords()}</p>}</details>
-    <CameraListTools n={sorted.length} roads={Object.entries(countsBy(sorted, 'road')).filter(([r]) => r).sort((a, b) => a[0].localeCompare(b[0]))} hb={hb} />
-    <ul data-camera-list>{sorted.map((c) => (
-      <li><a href={c.officialUrl} rel="noopener" title={c.name}>{cleanLabel(c)}</a> <span class="meta">{[c.road, c.direction, c.feedType === 'still' ? 'still image' : 'video'].filter(Boolean).join(', ')}.</span>{c.locationText && <span class="meta"> {c.locationText}</span>}{c.sharedLink && <span class="meta" data-shared-link> Link {SHARED_LINK_NOTE}.</span>}{hb && <> <span class="meta" data-status={hb.statusOf(c.id)} title={`${MEANING[hb.statusOf(c.id)]}${hb.record(c.id)?.lastChecked ? '; last checked ' + when(hb.record(c.id).lastChecked) : ''}`}>Status: {hb.statusOf(c.id)}.{hb.statusOf(c.id) === 'unavailable' && signText(hb.record(c.id))}</span>{hb.checkedText(c.id) && <span class="meta"> {hb.checkedText(c.id)}.</span>}<AltCams c={c} pool={regionCams} hb={hb} /></>}</li>
-    ))}</ul>
-  </section>}
   {feeds.length > 0 && <section data-block="feed-freshness" data-basis="registry" data-source={isCA ? 'Caltrans CWWP feeds and NOAA National Weather Service, checked by our importers' : `${info.agency} Open511 events feed, checked by our importer`} data-asof={feeds.map((f) => f.asof).filter(Boolean).sort().at(-1) || 'not-fetched'}>
     <h2>Live data freshness</h2>
     <ul>{feeds.map((f) => <li>{f.name}: {f.state}{f.failed.length ? `, districts ${f.failed.join(', ')} did not load` : ''}{f.asof ? `, last fetched ${f.asof.slice(0, 16).replace('T', ' ')} UTC` : ''}. <span class="meta">Shown on city pages only when newer than {f.maxAgeMin} minutes at build.</span></li>)}</ul>

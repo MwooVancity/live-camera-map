@@ -4,6 +4,8 @@
 interface Props { n: number; roads?: [string, number][]; hb: unknown; dirs?: [string, string][] }
 const { n, roads = [], hb, dirs = [] } = Astro.props;
 ---
+{hb && n > 8 && <p class="meta" data-quiet>A camera with no status word answered our last check. That does not say its picture is recent.</p>}
+{n > 8 && (<><p><button type="button" data-nearest-btn hidden>Nearest to me</button></p><div data-nearest-box aria-live="polite" hidden><p class="meta"></p><ol></ol></div></>)}
 {n > 8 && (
   <form class="filters" data-filters aria-label="Filter the camera list" hidden>
     <label>Name <input type="search" name="text" autocomplete="off" /></label>
@@ -18,6 +20,7 @@ const { n, roads = [], hb, dirs = [] } = Astro.props;
 
 <script>
   import { normalize } from '../lib/search-core.mjs';
+  import { nearest } from '../lib/map-params.mjs';
   import { isSaved, toggleSaved, storageWorks } from '../scripts/saved';
   // Save buttons: only when this browser lets us keep a list.
   if (storageWorks()) {
@@ -30,6 +33,21 @@ const { n, roads = [], hb, dirs = [] } = Astro.props;
       paint(); li.append(' ', b);
     }
   }
+  // Nearest to me: asks for the position only after a tap, uses it in this browser only (nothing is sent anywhere).
+  const nb = document.querySelector<HTMLButtonElement>('[data-nearest-btn]'), box = document.querySelector<HTMLElement>('[data-nearest-box]');
+  if (nb && box && 'geolocation' in navigator) {
+    nb.hidden = false;
+    const msg = box.querySelector('p')!, ol = box.querySelector('ol')!;
+    nb.addEventListener('click', () => {
+      box.hidden = false; ol.textContent = ''; msg.textContent = 'Finding the nearest cameras. Your position stays in this browser.';
+      navigator.geolocation.getCurrentPosition((pos) => {
+        const rows = [...document.querySelectorAll<HTMLAnchorElement>('a[data-ll]')].map((a) => { const [lat, lon] = a.dataset.ll!.split(',').map(Number); return [a.textContent || '', a.href, lat, lon, (a.closest('li')?.querySelector('[data-status]')?.getAttribute('data-status')) || '']; });
+        const best = nearest(rows as never, { lat: pos.coords.latitude, lon: pos.coords.longitude }, 10) as { i: [string, string, number, number, string]; km: number }[];
+        msg.textContent = best.length && best[0].km > 300 ? 'No camera on this page is within 300 km of you.' : 'Straight-line distance, not road distance. The nearest camera can be on another road or face the other way.';
+        if (best.length && best[0].km <= 300) for (const { i, km } of best) { const li = document.createElement('li'), a = document.createElement('a'); a.href = i[1]; a.rel = 'noopener'; a.textContent = i[0]; li.append(a, ' ' + (km < 1 ? 'under 1' : Math.round(km)) + ' km' + (i[4] && i[4] !== 'reachable' ? ', status: ' + i[4] : '')); ol.append(li); }
+      }, () => { msg.textContent = 'Location was not shared. Use the filter or the roads above.'; }, { timeout: 10000, maximumAge: 600000 });
+    });
+  }
   // Filters live in the URL (?road=&feed=&status=) so a filtered list can be shared. Without JavaScript the form stays hidden and the whole list shows.
   const form = document.querySelector<HTMLFormElement>('[data-filters]');
   const items = [...document.querySelectorAll<HTMLElement>('[data-camera-list] > li, [data-road-list] > li')];
@@ -39,6 +57,8 @@ const { n, roads = [], hb, dirs = [] } = Astro.props;
     const keys = ['text', 'road', 'dir', 'feed', 'status'] as const;
     const params = new URLSearchParams(location.search);
     for (const k of keys) { const el = form.elements.namedItem(k) as HTMLSelectElement | HTMLInputElement | null; if (el) { const v = params.get(k) || ''; el.value = !('options' in el) || [...el.options].some((o) => o.value === v) ? v : ''; } }
+    for (const d of document.querySelectorAll<HTMLDetailsElement>('details[data-fold]')) d.dataset.was = d.open ? '1' : '0';
+    let filtered = false; // a fold goes back to how the page drew it only when a filter is cleared, never when a reader opened it
     const apply = () => {
       const want: Record<string, string> = {};
       for (const k of keys) { const el = form.elements.namedItem(k) as HTMLSelectElement | null; want[k] = el ? el.value : ''; }
@@ -51,8 +71,11 @@ const { n, roads = [], hb, dirs = [] } = Astro.props;
         const ok = (!want.text || name.includes(normalize(want.text))) && (!want.road || meta.startsWith(want.road + ',') || meta.startsWith(want.road + '.')) && (!want.feed || feed === want.feed) && (!want.status || status === want.status) && (!want.dir || li.closest('[data-road-list]')?.getAttribute('data-dir') === want.dir);
         li.hidden = !ok; if (ok) shown++;
       }
-      for (const g of groups) { const none = [...g.children].every((x) => (x as HTMLElement).hidden); g.hidden = none; const h = g.previousElementSibling as HTMLElement | null; if (h?.tagName === 'H3') h.hidden = none; }
-      const q = new URLSearchParams(); for (const k of keys) if (want[k]) q.set(k, want[k]);
+      const asked = keys.some((k) => want[k]);
+      for (const d of document.querySelectorAll<HTMLDetailsElement>('details[data-fold]')) { const none = [...d.querySelectorAll('li')].every((x) => (x as HTMLElement).hidden); d.hidden = none; if (asked) d.open = !none; else if (filtered) d.open = d.dataset.was === '1'; }
+      filtered = asked;
+      for (const g of groups) { const none = [...g.children].every((x) => (x as HTMLElement).hidden); g.hidden = none; const h = (g.closest('details[data-fold]') || g).previousElementSibling as HTMLElement | null; if (h?.tagName === 'H3') h.hidden = none; }
+      const q = new URLSearchParams(location.search); for (const k of keys) { if (want[k]) q.set(k, want[k]); else q.delete(k); } // keeps a chosen stretch (?from=&to=)
       history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
       const out = form.querySelector('[data-filter-count]'); if (out) out.textContent = shown ? `Showing ${shown} of ${items.length} cameras.` : 'No camera matches these filters.';
     };
@@ -60,4 +83,6 @@ const { n, roads = [], hb, dirs = [] } = Astro.props;
     form.addEventListener('change', apply); form.addEventListener('input', apply); form.addEventListener('submit', (e) => e.preventDefault());
     apply();
   }
+  const openTarget = () => { const t = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null; const d = t?.nextElementSibling; if (d instanceof HTMLDetailsElement && d.matches('[data-fold]')) d.open = true; };
+  addEventListener('hashchange', openTarget); openTarget();
 </script>

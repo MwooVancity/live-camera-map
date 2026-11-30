@@ -293,7 +293,7 @@ test('Finland pages: world hub, country, region, 8 city pages; they name Fintraf
 test('Finland city pages: every link goes to weathercam.digitraffic.fi as a link only; place is explained; no "camera facing" wording; counts equal the registry', () => {
   for (const r of finlandRoutes.filter((x) => x.split('/').filter(Boolean).length === 4)) {
     const html = pages.get(r);
-    const links = [...html.matchAll(/<li><a href="(https?:[^"]+)" rel="noopener" title="[^"]*">/g)].map((m) => m[1]);
+    const links = [...html.matchAll(/<li><a href="(https?:[^"]+)" rel="noopener" title="[^"]*"[^>]*>/g)].map((m) => m[1]);
     assert.ok(links.length >= 3, r);
     for (const l of links) assert.match(l, /^https:\/\/weathercam\.digitraffic\.fi\/C\d{7}\.jpg$/, r);
     assert.ok(/second part of these stations/.test(html) && /no direction/.test(html), `${r}: place and direction explained`);

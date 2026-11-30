@@ -203,7 +203,7 @@ test('built road pages: one per curated road plus the hub, counts equal countsBy
   // the evidence-bearing page: I-405 with all live blocks
   const html = pages.get('/roads/i-405/');
   for (const id of ['road-conditions', 'message-signs', 'road-weather']) assert.ok(section(html, id), `${id} missing`);
-  const events = [...html.matchAll(/<li data-event="[a-z-]+">[\s\S]*?<\/li>/g)].map((m) => m[0]);
+  const events = [...html.matchAll(/<li data-event="[a-z-]+"[^>]*>[\s\S]*?<\/li>/g)].map((m) => m[0]);
   assert.equal(events.length, 3); // one closure, one chain control, one sign; the far, other-road and inactive items are not listed
   for (const e of events) assert.ok(/data-nearest href="https:\/\/cwwp2\.dot\.ca\.gov\//.test(e) && /\d\.\d km\)|under 0\.1 km\)/.test(e), 'nearest camera link with km');
   assert.ok(!html.includes('Other road closure') && !html.includes('Far closure') && !html.includes('Not in effect'));
@@ -246,4 +246,14 @@ test('city pages link the road pages that pass their cameras; home, region hub a
   const la = pages.get('/cameras/united-states/california/los-angeles/');
   assert.ok(la.includes('Roads in Los Angeles') && la.includes('href="/roads/i-405/"'));
   for (const r of ['/', '/cameras/united-states/california/', '/map/']) assert.ok(pages.get(r).includes('href="/roads/"'), `${r} does not link /roads/`);
+});
+
+test('stretch: towns in order, two states apart, either direction, bad positions outside', async () => {
+  const { stretchTowns, inStretch } = await import('../src/lib/stretch.mjs');
+  const c = (city, regionSlug, lat) => ({ city, regionSlug, regionName: regionSlug, lat });
+  const l = stretchTowns([c('B', 'california', 20), c('A', 'california', 10), c('A', 'oregon', 30), c('', 'oregon', 99)], (x) => x.lat);
+  assert.deepEqual(l.map((x) => x.name), ['A, california', 'B', 'A, oregon']);
+  assert.deepEqual(l.map((x) => x.ca), [true, true, false]);
+  assert.ok(inStretch(15, 10, 20) && inStretch(15, 20, 10) && inStretch(6, 10, 20));
+  for (const bad of [[4, 10, 20], [26, 10, 20], [NaN, 10, 20], [15, NaN, 20]]) assert.ok(!inStretch(...bad), String(bad));
 });

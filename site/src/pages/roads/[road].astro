@@ -59,23 +59,24 @@ const when = (iso) => iso.slice(0, 16).replace('T', ' ') + ' UTC';
 const km = (x) => x.toFixed(1);
 const axisText = ord.northish ? 'south to north' : 'west to east';
 import CameraListTools from '../../components/CameraListTools.astro';
+import { stretchTowns } from '../../lib/stretch.mjs';
+const towns = stretchTowns(here, ord.along);
 ---
 <Base title={`${road} traffic cameras in driving order: ${stateText} | ${SITE_NAME}`} description={`${n} ${agencyText} traffic cameras on ${road} in driving order for each direction, with the closures, chain controls and message signs on the road linked to their nearest cameras.`} route={`/roads/${slug}/`} crumbs={[{ name: 'Roads', route: '/roads/' }, { name: road, route: `/roads/${slug}/` }]} noindex={!isIndexable(n)}>
   <h1>{road} traffic cameras</h1>
   <p class="jump"><a href="#camera-list">Camera list</a>{live.length > 0 && <a href="#alerts">Alerts</a>}</p>
-  <div class="deck two">
-  <div class="side panel">
-  <h2>Context</h2>
-  <dl class="tiles"><div><dt>Cameras</dt><dd>{n}</dd></div><div><dt>States</dt><dd>{states.length}</dd></div>{hb && <><div><dt>Links answered</dt><dd>{hb.counts.reachable}</dd></div>{hb.counts.stale > 0 && <div><dt>Old picture</dt><dd>{hb.counts.stale}</dd></div>}<div><dt>Not working</dt><dd>{hb.counts.unavailable}</dd></div><div><dt>No result</dt><dd>{hb.counts.unknown}</dd></div><div><dt>Last check UTC</dt><dd>{hb.asof.slice(5, 16).replace('T', ' ')}</dd></div></>}</dl>
-  <p>{n} cameras from {agencyText} are listed on {road} in {stateText}, United States: {ord.groups.map((g, i) => <>{i > 0 && ', '}<a href={`#${dirId(g)}`}>{g.cams.length} {g.label === 'Direction not recorded' ? 'with no direction recorded' : g.label.toLowerCase()}</a></>)}. Each name below is a link to the official source, not a picture. Part of <a href="/roads/">traffic cameras by road</a>.</p>
   <p class="notice">Do not use this page while driving.</p>
-  <p><a href="/map/">Open the map</a></p>
-  </div>
-  <Scope cams={here} place={road} />
-  </div>
+  {towns.length >= 4 && <form class="filters panel" data-stretch hidden aria-label="Show one stretch of this road">
+    <h2>Which stretch?</h2>
+    <label>From <select name="from"><option value="">Whole road</option>{towns.map((t) => <option value={t.key} data-at={t.at} data-ca={t.ca ? 1 : 0}>{t.name} ({t.n})</option>)}</select></label>
+    <label>To <select name="to"><option value="">Whole road</option>{towns.map((t) => <option value={t.key} data-at={t.at} data-ca={t.ca ? 1 : 0}>{t.name} ({t.n})</option>)}</select></label>
+    <button type="button" data-stretch-reset>Whole road</button>
+    <p class="meta" data-stretch-out role="status" aria-live="polite">Towns are in estimated order, {axisText}.</p>
+  </form>}
+  
 
   <div id="alerts"></div>
-  {live.map((b) => <RoadBlock b={b} />)}
+  {live.map((b) => <RoadBlock b={b} along={ord.along} />)}
 
   <section data-block="cameras" data-basis="registry" data-count={n} data-source={source.name} data-asof={registryDate}>
     <h2 id="camera-list">All {n} cameras on {road}, in estimated driving order</h2>
@@ -84,9 +85,9 @@ import CameraListTools from '../../components/CameraListTools.astro';
     <CameraListTools n={n} hb={hb} dirs={ord.groups.map((g) => [dirId(g), g.label])} />
     {ord.groups.map((g) => (<>
       <h3 id={dirId(g)}>{g.label} ({g.cams.length})</h3>
-      <ol data-road-list data-dir={dirId(g)} style={`--n:${g.cams.length}`}>{g.cams.map(({ camera: c }) => (
-        <li data-camera={c.id}><a href={c.officialUrl} rel="noopener" title={c.name}>{cleanLabel(c)}</a> <span class="meta">{[c.feedType === 'still' ? 'still image' : 'video'].filter(Boolean).join(', ')}.</span>{hb && <> <span class="meta" data-status={hb.statusOf(c.id)} title={`${MEANING[hb.statusOf(c.id)]}${hb.record(c.id)?.lastChecked ? '; last checked ' + when(hb.record(c.id).lastChecked) : ''}`}>Status: {hb.statusOf(c.id)}.{hb.statusOf(c.id) === 'unavailable' && signText(hb.record(c.id))}</span>{hb.checkedText(c.id) && <span class="meta"> {hb.checkedText(c.id)}.</span>}<AltCams c={c} pool={here} hb={hb} /></>}</li>
-      ))}</ol>
+      <details class="fold" data-fold open={g.cams.length <= 60}><summary><b>Show the cameras</b> <span>{g.cams.length}</span></summary><ol data-road-list data-dir={dirId(g)} style={`--n:${g.cams.length}`}>{g.cams.map(({ camera: c }) => (
+        <li data-camera={c.id}><a href={c.officialUrl} rel="noopener" title={c.name} data-ll={`${c.lat},${c.lon}`} data-along={ord.along(c).toFixed(1)}>{cleanLabel(c)}</a> <span class="meta">{[c.feedType === 'still' ? 'still image' : 'video'].filter(Boolean).join(', ')}.</span>{hb && <> <span class="meta" data-status={hb.statusOf(c.id)} title={`${MEANING[hb.statusOf(c.id)]}${hb.record(c.id)?.lastChecked ? '; last checked ' + when(hb.record(c.id).lastChecked) : ''}`}>Status: {hb.statusOf(c.id)}.{hb.statusOf(c.id) === 'unavailable' && signText(hb.record(c.id))}</span>{hb.checkedText(c.id) && <span class="meta"> {hb.checkedText(c.id)}.</span>}<AltCams c={c} pool={here} hb={hb} /></>}</li>
+      ))}</ol></details>
     </>))}
   </section>
 
@@ -119,8 +120,54 @@ import CameraListTools from '../../components/CameraListTools.astro';
     <p class="meta">A gap is the straight-line distance between two neighbouring cameras in the order above, for a road that runs {axisText} overall. Source: {source.name}{here.some((c) => c.regionSlug === 'california') ? `, Caltrans districts ${loadedDistricts.join(', ')}` : ''}. Registry date {registryDate}. {linkCheckText(hres)} Closures, chain controls and signs are listed only when one of these cameras is within {NEAR_KM} km.</p>
   </section>
 
+  <div class="deck two">
+  <div class="side panel">
+  <h2>About this list</h2>
+  <dl class="tiles"><div><dt>Cameras</dt><dd>{n}</dd></div><div><dt>States</dt><dd>{states.length}</dd></div>{hb && <><div><dt>Links answered</dt><dd>{hb.counts.reachable}</dd></div>{hb.counts.stale > 0 && <div><dt>Old picture</dt><dd>{hb.counts.stale}</dd></div>}<div><dt>Not working</dt><dd>{hb.counts.unavailable}</dd></div><div><dt>No result</dt><dd>{hb.counts.unknown}</dd></div><div><dt>Last check UTC</dt><dd>{hb.asof.slice(5, 16).replace('T', ' ')}</dd></div></>}</dl>
+  <p>{n} cameras from {agencyText} are listed on {road} in {stateText}, United States: {ord.groups.map((g, i) => <>{i > 0 && ', '}<a href={`#${dirId(g)}`}>{g.cams.length} {g.label === 'Direction not recorded' ? 'with no direction recorded' : g.label.toLowerCase()}</a></>)}. Each name below is a link to the official source, not a picture. Part of <a href="/roads/">traffic cameras by road</a>.</p>
+  <p><a href="/map/">Open the map</a></p>
+  </div>
+  <Scope cams={here} place={road} />
+  </div>
   <h2>Related roads</h2>
   <ul>{related.map((r) => <li><a href={`/roads/${roadSlug(r.road)}/`}>{r.road} traffic cameras</a> ({byRoad.get(r.road).length}){r.shared ? `, shares ${r.shared} ${r.shared === 1 ? 'city' : 'cities'} with ${road}` : `, closest cameras of the two roads are ${km(r.km)} km apart`}</li>)}</ul>
+  <script>
+    // Stretch: shows only what lies between two towns. Kept in the address (?from=&to=) so it can be shared. Without JavaScript the whole road shows.
+    import { inStretch } from '../../lib/stretch.mjs';
+    const form = document.querySelector<HTMLFormElement>('[data-stretch]');
+    if (form) {
+      form.hidden = false;
+      const from = form.elements.namedItem('from') as HTMLSelectElement, to = form.elements.namedItem('to') as HTMLSelectElement, say = form.querySelector('[data-stretch-out]')!, first = say.textContent;
+      const q0 = new URLSearchParams(location.search);
+      for (const s of [from, to]) { const v = q0.get(s.name) || ''; if ([...s.options].some((o) => o.value === v)) s.value = v; }
+      const folds = [...document.querySelectorAll<HTMLDetailsElement>('section[data-block] details')].filter((d) => d.querySelector('[data-along]'));
+      const was = new Map(folds.map((d) => [d, d.open])); let on = false;
+      const apply = () => {
+        const a = from.selectedOptions[0], b = to.selectedOptions[0], both = Boolean(from.value && to.value);
+        const n = { camera: 0, closure: 0, sign: 0, weather: 0 };
+        for (const el of document.querySelectorAll<HTMLElement>('[data-along]')) {
+          const li = el.closest('li')!, inside = !both || inStretch(parseFloat(el.dataset.along || ''), parseFloat(a.dataset.at || ''), parseFloat(b.dataset.at || ''));
+          li.toggleAttribute('data-out', !inside);
+          if (inside) { const e = li.dataset.event; n[li.dataset.camera ? 'camera' : e === 'sign' ? 'sign' : e ? 'closure' : 'weather']++; }
+        }
+        for (const d of folds) { const some = [...d.querySelectorAll('li')].some((x) => !x.hasAttribute('data-out')); d.toggleAttribute('data-out', both && !some); if (both && d.matches('[data-fold]')) d.open = some; else if (!both && on) d.open = was.get(d)!; }
+        for (const ol of document.querySelectorAll<HTMLElement>('[data-road-list]')) ol.style.setProperty('--n', String([...ol.children].filter((x) => !x.hasAttribute('data-out')).length)); // the space kept for rows not drawn yet
+        on = both;
+        const ca = both && a.dataset.ca === '1' && b.dataset.ca === '1', has = (id: string) => Boolean(document.querySelector('[data-block="' + id + '"]'));
+        say.textContent = !both ? (from.value || to.value ? 'Choose both towns.' : first) : [
+          n.camera + (n.camera === 1 ? ' camera' : ' cameras'),
+          has('road-conditions') && n.closure + (n.closure === 1 ? ' closure or chain control listed' : ' closures or chain controls listed'),
+          has('message-signs') && n.sign + (n.sign === 1 ? ' sign' : ' signs'),
+          has('road-weather') && n.weather + (n.weather === 1 ? ' weather station' : ' weather stations'),
+        ].filter(Boolean).join(', ') + '. Estimated stretch, with 5 km added at each end. ' + (ca ? '' : 'We hold closures and signs for California only. ') + 'Nothing listed does not mean the road is open. Weather alerts and wildfires below are for the whole road.';
+        const q = new URLSearchParams(location.search); for (const s of [from, to]) { if (s.value) q.set(s.name, s.value); else q.delete(s.name); }
+        history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+      };
+      form.querySelector('[data-stretch-reset]')!.addEventListener('click', () => { from.value = ''; to.value = ''; apply(); });
+      form.addEventListener('change', apply); form.addEventListener('submit', (e) => e.preventDefault());
+      apply();
+    }
+  </script>
   <script>
     import { isSaved, toggleSaved, storageWorks } from '../../scripts/saved';
     // Save this road page in this browser (no account); the list is on /saved/.

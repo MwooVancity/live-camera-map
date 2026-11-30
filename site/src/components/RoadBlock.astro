@@ -4,7 +4,8 @@
 import { NEAR_KM, BUILT_AT } from '../lib/live.mjs';
 import { cleanLabel, rwisVal } from '../lib/labels.mjs';
 import WildfireList from './WildfireList.astro';
-const { b } = Astro.props;
+const { b, along } = Astro.props;
+const at = (i) => (along && Number.isFinite(i.lat) && Number.isFinite(i.lon) ? along(i).toFixed(1) : undefined);
 const total = b.id === 'road-conditions' ? b.lcs.length + b.cc.length : b.items.length;
 const where = (i) => [i.direction, i.place || i.locationName].filter(Boolean).join(', ');
 const val = rwisVal;
@@ -14,16 +15,16 @@ const kmText = (km) => (km < 0.1 ? 'under 0.1' : km.toFixed(1));
   <h2>{b.title} ({total})</h2>
   {b.id === 'road-conditions' && (<>
     {b.lcs.length > 0 && <><h3>Lane closures in effect or scheduled at {b.asof.slice(11, 16)} UTC ({b.lcs.length})</h3>
-      <ul>{b.lcs.map((i) => <li data-event="closure">{where(i)}: {i.text}{i.estimatedDelay ? `, estimated delay ${i.estimatedDelay}` : ''}. <span class="meta">Ends {i.endIndefinite ? 'no set end' : (i.end || 'not stated').slice(0, 16).replace('T', ' ') + ' UTC'}.</span> <span class="meta">Nearest cameras: {i.nearest.map((n, k) => <>{k > 0 && ', '}<a data-nearest href={n.camera.officialUrl} rel="noopener" title={n.camera.name}>{cleanLabel(n.camera)}</a> ({kmText(n.km)} km)</>)}.</span></li>)}</ul></>}
+      <ul>{b.lcs.map((i) => <li data-event="closure" data-along={at(i)}>{where(i)}: {i.text}{i.estimatedDelay ? `, estimated delay ${i.estimatedDelay}` : ''}. <span class="meta">Ends {i.endIndefinite ? 'no set end' : (i.end || 'not stated').slice(0, 16).replace('T', ' ') + ' UTC'}.</span> <span class="meta">Nearest cameras: {i.nearest.map((n, k) => <>{k > 0 && ', '}<a data-nearest href={n.camera.officialUrl} rel="noopener" title={n.camera.name}>{cleanLabel(n.camera)}</a> ({kmText(n.km)} km)</>)}.</span></li>)}</ul></>}
     {b.cc.length > 0 && <><h3>Chain controls in effect ({b.cc.length})</h3><p class="notice">These are Caltrans's internal codes, not the driver rule: they leave out weight limits, tire, carry and trailer rules. The posted sign and checkpoint staff decide. <a href="https://dot.ca.gov/travel/winter-driving-tips/chain-controls" rel="noopener">Caltrans chain rules</a></p>
-      <ul>{b.cc.map((i) => <li data-event="chain-control">{where(i)}: {i.status}. {i.text} <span class="meta">Status set {i.statusLocal || 'time not given'} Pacific.</span> <span class="meta">Nearest cameras: {i.nearest.map((n, k) => <>{k > 0 && ', '}<a data-nearest href={n.camera.officialUrl} rel="noopener" title={n.camera.name}>{cleanLabel(n.camera)}</a> ({kmText(n.km)} km)</>)}.</span></li>)}</ul></>}
+      <ul>{b.cc.map((i) => <li data-event="chain-control" data-along={at(i)}>{where(i)}: {i.status}. {i.text} <span class="meta">Status set {i.statusLocal || 'time not given'} Pacific.</span> <span class="meta">Nearest cameras: {i.nearest.map((n, k) => <>{k > 0 && ', '}<a data-nearest href={n.camera.officialUrl} rel="noopener" title={n.camera.name}>{cleanLabel(n.camera)}</a> ({kmText(n.km)} km)</>)}.</span></li>)}</ul></>}
   </>)}
   {b.id === 'message-signs' && (
-    <ul>{b.items.map((i) => <li data-event="sign">{where(i)}: <strong>{i.text}</strong>. <span class="meta">Message set {i.messageLocal || 'time not given'} Pacific. A sign can keep an old message.</span> <span class="meta">Nearest cameras: {i.nearest.map((n, k) => <>{k > 0 && ', '}<a data-nearest href={n.camera.officialUrl} rel="noopener" title={n.camera.name}>{cleanLabel(n.camera)}</a> ({kmText(n.km)} km)</>)}.</span></li>)}</ul>
+    <details><summary>Show {total} sign messages</summary><ul>{b.items.map((i) => <li data-event="sign" data-along={at(i)}>{where(i)}: <strong>{i.text}</strong>. <span class="meta">Message set {i.messageLocal || 'time not given'} Pacific. A sign can keep an old message.</span> <span class="meta">Nearest cameras: {i.nearest.map((n, k) => <>{k > 0 && ', '}<a data-nearest href={n.camera.officialUrl} rel="noopener" title={n.camera.name}>{cleanLabel(n.camera)}</a> ({kmText(n.km)} km)</>)}.</span></li>)}</ul></details>
   )}
   {b.id === 'road-weather' && (<>
     <details><summary>Show {total} weather station readings</summary>
-    <ul>{b.items.map((i) => <li>{where(i)}{i.locationName && i.place ? ` (${i.locationName})` : ''}: {[val(i.airTemp, 'air temperature'), val(i.surfaceTemp, 'road surface temperature', i), val(i.windAvg, 'wind'), val(i.windGust, 'gust'), val(i.visibility, 'visibility'), val(i.humidity, 'humidity %')].filter(Boolean).join(', ')}. <span class="meta">Read {i.recordedAt.slice(0, 16).replace('T', ' ')} UTC.</span></li>)}</ul>
+    <ul>{b.items.map((i) => <li data-along={at(i)}>{where(i)}{i.locationName && i.place ? ` (${i.locationName})` : ''}: {[val(i.airTemp, 'air temperature'), val(i.surfaceTemp, 'road surface temperature', i), val(i.windAvg, 'wind'), val(i.windGust, 'gust'), val(i.visibility, 'visibility'), val(i.humidity, 'humidity %')].filter(Boolean).join(', ')}. <span class="meta">Read {i.recordedAt.slice(0, 16).replace('T', ' ')} UTC.</span></li>)}</ul>
     <p class="meta">Units come from NTCIP 1204, the standard whose field numbers Caltrans uses. One roadside sensor, not the whole road; sensors can be wrong.</p>
     </details>
   </>)}

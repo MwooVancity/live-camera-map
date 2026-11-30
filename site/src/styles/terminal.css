@@ -69,6 +69,16 @@ main table { border: 1px solid var(--glass-line); border-radius: 12px; backgroun
 main th { font: 500 0.78rem/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--label); border-bottom: 1px solid var(--glass-line); padding: 8px 12px 8px 0; }
 main td { padding: 8px 12px 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
 
+/* task first (2026-11-30): pick a road, folded lists, only bad status words shown */
+.pick { display: grid; gap: 14px; margin: 8px 0 18px; }
+details.fold { border-bottom: 1px solid var(--line); }
+details.fold > summary { display: flex; justify-content: space-between; align-items: center; min-height: 52px; font-size: 1.05rem; }
+details.fold > summary b { margin-right: auto; }
+details.fold > summary span { color: var(--cta); font-family: var(--font-mono); }
+[data-status="reachable"], [data-status="reachable"] + .meta { display: none; }
+[data-out] { display: none !important; }
+form[data-stretch] h2, form[data-stretch] p { flex: 1 1 100%; margin: 0; }
+form[data-stretch] select { max-width: 100%; min-height: 44px; }
 /* deck: viewport in the middle, panels either side */
 .deck { display: grid; gap: 16px; align-items: start; margin: 8px 0 18px; }
 .deck > * { min-width: 0; }

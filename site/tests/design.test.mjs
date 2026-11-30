@@ -117,3 +117,17 @@ test('homepage layers: only real GEV layers, none that cannot run here, every li
   assert.equal(new Set(LAYERS.map((l) => l.token)).size, LAYERS.length);
   assert.match(SEEN, /^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/);
 });
+
+test('task first: long lists fold, every camera stays in the page, facts about the list come after the cameras', { skip: !existsSync(resolve(root, 'site/dist/cameras/united-states/washington-state/index.html')) && 'no dist' }, () => {
+  const page = (p) => readFileSync(resolve(root, 'site/dist', p, 'index.html'), 'utf8');
+  const wa = page('cameras/united-states/washington-state'), n = +wa.match(/data-block="cameras"[^>]*data-count="([0-9]+)"/)[1];
+  assert.equal((wa.match(/data-ll="/g) || []).length, n, 'a fold must not lose a camera');
+  assert.ok((wa.match(/<details class="fold"/g) || []).length > 20);
+  assert.ok(wa.indexOf('Which road?') < wa.indexOf('data-block="cameras"') && wa.indexOf('data-block="cameras"') < wa.indexOf('About this list</h2>'));
+  const i5 = page('roads/i-5');
+  assert.equal((i5.match(/data-ll="/g) || []).length, +i5.match(/data-block="cameras"[^>]*data-count="([0-9]+)"/)[1]);
+  assert.ok(i5.indexOf('Do not use this page while driving') < i5.indexOf('data-block="cameras"'));
+  assert.ok(i5.indexOf('data-block="cameras"') < i5.indexOf('About this list</h2>'));
+  const tools = readFileSync(resolve(root, 'site/src/components/CameraListTools.astro'), 'utf8');
+  assert.ok(tools.indexOf("addEventListener('click'", tools.indexOf('data-nearest-btn')) < tools.indexOf('getCurrentPosition'), 'position asked only after a tap');
+});

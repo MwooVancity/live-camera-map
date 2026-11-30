@@ -21,7 +21,7 @@ const more = (n) => (n > MAX_ROWS ? n - MAX_ROWS : 0);
       <ul>{b.cc.slice(0, MAX_ROWS).map((i) => <li>{where(i)}: {i.status}. {i.text} <span class="meta">{km(i)}; status set {i.statusLocal || 'time not given'} Pacific.</span></li>)}</ul></>}
   </>)}
   {b.id === 'message-signs' && (
-    <ul>{b.items.slice(0, MAX_ROWS).map((i) => <li>{where(i)}: <strong>{i.text}</strong>. <span class="meta">{km(i)}; message set {i.messageLocal || 'time not given'} Pacific. A sign can keep an old message.</span></li>)}</ul>
+    <details><summary>Show {Math.min(total, MAX_ROWS)} sign messages</summary><ul>{b.items.slice(0, MAX_ROWS).map((i) => <li>{where(i)}: <strong>{i.text}</strong>. <span class="meta">{km(i)}; message set {i.messageLocal || 'time not given'} Pacific. A sign can keep an old message.</span></li>)}</ul></details>
   )}
   {b.id === 'road-weather' && (<><details><summary>Show {Math.min(total, MAX_ROWS)} weather station readings</summary>
     <ul>{b.items.slice(0, MAX_ROWS).map((i) => <li>{where(i)}{i.locationName && i.place ? ` (${i.locationName})` : ''}: {[val(i.airTemp, 'air temperature'), val(i.surfaceTemp, 'road surface temperature', i), val(i.windAvg, 'wind'), val(i.windGust, 'gust'), val(i.visibility, 'visibility'), val(i.humidity, 'humidity %')].filter(Boolean).join(', ')}. <span class="meta">{km(i)}; read {i.recordedAt.slice(0, 16).replace('T', ' ')} UTC.</span></li>)}</ul>
