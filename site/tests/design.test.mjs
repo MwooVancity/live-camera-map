@@ -145,6 +145,9 @@ test('layer pages: old, future, unknown or broken parts show no rows; every silo
   for (const bad of [{ ...ok, asof: at(25) }, { ...ok, asof: at(-2) }, { ...ok, asof: 'x' }, { ...ok, rows: null }, undefined]) assert.equal(freshPart({ quakes: bad }, 'quakes', now), null);
   assert.equal(freshPart({ zzz: ok }, 'zzz', now), null);
   assert.deepEqual(tablesOf(SILOS[0], {}, [], () => null, now), []);
+  const { nowRows } = await import('../src/lib/layer-pages.mjs');
+  assert.deepEqual(nowRows({}, now), []); assert.deepEqual(nowRows({ alerts: { asof: at(7), rows: [1], total: 5 } }, now), [], 'an old number is never shown as the latest');
+  assert.equal(nowRows({ alerts: { asof: at(1), rows: [1], total: 5 } }, now)[0].big, '5');
   assert.equal(near([{ lat: 50, lon: 0 }, { lat: 50, lon: 3 }], { lat: 50, lon: 0.1 }, 40), 1);
   for (const [id, p] of Object.entries(PARTS)) for (const bad of [null, {}, '<html>', { features: 'x', rows: 1 }]) if (!p.file) assert.throws(() => { const x = p.read(bad); if (!x.rows.length) throw new Error('empty'); }, undefined, id);
   // one bad feed keeps its old rows and does not stop the others; a closed licence drops the part

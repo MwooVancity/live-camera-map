@@ -23,7 +23,7 @@ const embedded = Boolean((import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim());
   <p>Search runs in your browser. It downloads index files from this site when you first use the box, and the text you type is not sent anywhere. The name of an index file requested can show which country's index your search needed.</p>
 
   <h2>Cameras near me</h2>
-  <p>The What is near me page and the Nearest to me buttons work the same way as the home page button. The home page button asks your browser for your position only after you click it. The position is compared with a list of pages already loaded in your browser, and the nearest pages are shown. The code makes no network request with your position, and your position is not stored. If you refuse, nothing happens. The map page can be opened with a position in its address (for example from a search result for a town); that position is passed to the map engine's page described below.</p>
+  <p>The What is near me page and the Nearest to me buttons ask your browser for your position only after you tap. The position is compared with a list of pages already loaded in your browser, and the nearest pages are shown. The code makes no network request with your position, and your position is not stored. If you refuse, nothing happens. The map page can be opened with a position in its address (for example from a search result for a town); that position is passed to the map engine's page described below.</p>
 
   <h2>The map page</h2>
   {embedded

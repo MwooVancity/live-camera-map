@@ -1,9 +1,9 @@
 {
  "feed": "layers",
- "generatedAt": "2026-11-30T18:23:01.503Z",
+ "generatedAt": "2026-11-30T21:21:09.528Z",
  "parts": {
   "quakes": {
-   "asof": "2026-11-30T18:22:11.000Z",
+   "asof": "2026-11-30T21:20:11.000Z",
    "rows": [
     {
      "mag": 7.4,
@@ -79,6 +79,15 @@
     },
     {
      "mag": 5.2,
+     "place": "269 km ESE of Attu Station, Alaska",
+     "time": "2026-11-30T20:24:18.219Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueli",
+     "lon": 176.6398,
+     "lat": 51.668,
+     "depth": 10
+    },
+    {
+     "mag": 5.2,
      "place": "261 km ESE of Attu Station, Alaska",
      "time": "2026-11-30T12:53:16.359Z",
      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uehy",
@@ -96,13 +105,13 @@
      "depth": 93.38
     },
     {
-     "mag": 5.2,
-     "place": "173 km NW of Sola, Vanuatu",
-     "time": "2026-11-29T20:29:07.811Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uecw",
-     "lon": 166.345,
-     "lat": -12.8423,
-     "depth": 10
+     "mag": 5.1,
+     "place": "Rat Islands, Aleutian Islands, Alaska",
+     "time": "2026-11-30T03:16:45.696Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrhvwc",
+     "lon": 177.404,
+     "lat": 51.856,
+     "depth": 9.3
     },
     {
      "mag": 5.1,
@@ -186,13 +195,13 @@
      "depth": 10.818
     },
     {
-     "mag": 4.78,
-     "place": "18 km SE of Silver Springs, Nevada",
-     "time": "2026-11-30T18:01:30.621Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nn00927657",
-     "lon": -119.07,
-     "lat": 39.2964,
-     "depth": 8.1433
+     "mag": 4.7,
+     "place": "273 km ESE of Attu Station, Alaska",
+     "time": "2026-11-30T19:17:38.723Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueky",
+     "lon": 176.7162,
+     "lat": 51.6823,
+     "depth": 10
     },
     {
      "mag": 4.7,
@@ -223,6 +232,15 @@
     },
     {
      "mag": 4.6,
+     "place": "289 km ESE of Attu Station, Alaska",
+     "time": "2026-11-30T10:34:31.955Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrwlld",
+     "lon": 177.013,
+     "lat": 51.727,
+     "depth": 9.3
+    },
+    {
+     "mag": 4.6,
      "place": "64 km NNW of Arthurs Point, New Zealand",
      "time": "2026-11-30T07:49:00.239Z",
      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uegm",
@@ -250,20 +268,20 @@
     },
     {
      "mag": 4.6,
+     "place": "273 km ESE of Attu Station, Alaska",
+     "time": "2026-11-30T03:39:44.326Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xriqeb",
+     "lon": 176.713,
+     "lat": 51.688,
+     "depth": 17.6
+    },
+    {
+     "mag": 4.6,
      "place": "280 km ESE of Attu Station, Alaska",
      "time": "2026-11-30T03:24:42.679Z",
      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueej",
      "lon": 176.9232,
      "lat": 51.7895,
-     "depth": 10
-    },
-    {
-     "mag": 4.6,
-     "place": "5 km SSW of Bayano, Panama",
-     "time": "2026-11-29T19:32:42.642Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueci",
-     "lon": -80.3943,
-     "lat": 7.5906,
      "depth": 10
     },
     {
@@ -294,6 +312,60 @@
      "depth": 10
     },
     {
+     "mag": 4.5,
+     "place": "299 km ESE of Attu Station, Alaska",
+     "time": "2026-11-30T03:40:59.469Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xriqwi",
+     "lon": 177.13,
+     "lat": 51.662,
+     "depth": 1.5
+    },
+    {
+     "mag": 4.44,
+     "place": "18 km SE of Silver Springs, Nevada",
+     "time": "2026-11-30T18:01:30.621Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nn00927657",
+     "lon": -119.07,
+     "lat": 39.2964,
+     "depth": 6
+    },
+    {
+     "mag": 4.4,
+     "place": "51 km SSE of Jurm, Afghanistan",
+     "time": "2026-11-30T18:16:07.254Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uekg",
+     "lon": 71.002,
+     "lat": 36.4207,
+     "depth": 138.65
+    },
+    {
+     "mag": 4.4,
+     "place": "288 km ESE of Attu Station, Alaska",
+     "time": "2026-11-30T15:57:17.249Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xshfgw",
+     "lon": 177.042,
+     "lat": 51.788,
+     "depth": 6.1
+    },
+    {
+     "mag": 4.4,
+     "place": "276 km ESE of Attu Station, Alaska",
+     "time": "2026-11-30T10:51:43.474Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrxaje",
+     "lon": 176.908,
+     "lat": 51.855,
+     "depth": 16
+    },
+    {
+     "mag": 4.4,
+     "place": "239 km SE of Attu Station, Alaska",
+     "time": "2026-11-30T10:47:53.651Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrwxfr",
+     "lon": 176.12,
+     "lat": 51.669,
+     "depth": 3.2
+    },
+    {
      "mag": 4.4,
      "place": "Rat Islands, Aleutian Islands, Alaska",
      "time": "2026-11-30T06:55:31.535Z",
@@ -313,12 +385,30 @@
     },
     {
      "mag": 4.4,
+     "place": "280 km ESE of Attu Station, Alaska",
+     "time": "2026-11-30T04:57:45.202Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrlfkv",
+     "lon": 176.889,
+     "lat": 51.759,
+     "depth": 9.4
+    },
+    {
+     "mag": 4.4,
      "place": "279 km ESE of Attu Station, Alaska",
      "time": "2026-11-30T04:38:53.322Z",
      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrkpep",
      "lon": 176.885,
      "lat": 51.773,
      "depth": 8.4
+    },
+    {
+     "mag": 4.4,
+     "place": "271 km ESE of Attu Station, Alaska",
+     "time": "2026-11-30T04:19:53.296Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrjypf",
+     "lon": 176.972,
+     "lat": 52.081,
+     "depth": 3.9
     },
     {
      "mag": 4.4,
@@ -331,12 +421,39 @@
     },
     {
      "mag": 4.4,
+     "place": "283 km ESE of Attu Station, Alaska",
+     "time": "2026-11-30T03:32:03.311Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrijcw",
+     "lon": 177.063,
+     "lat": 51.913,
+     "depth": 3.7
+    },
+    {
+     "mag": 4.4,
      "place": "197 km S of Burica, Panama",
      "time": "2026-11-30T01:49:09.712Z",
      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uedw",
      "lon": -82.6469,
      "lat": 6.2609,
      "depth": 10
+    },
+    {
+     "mag": 4.3,
+     "place": "299 km ESE of Attu Station, Alaska",
+     "time": "2026-11-30T20:08:18.656Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsppcv",
+     "lon": 177.016,
+     "lat": 51.536,
+     "depth": 9.1
+    },
+    {
+     "mag": 4.3,
+     "place": "283 km ESE of Attu Station, Alaska",
+     "time": "2026-11-30T15:26:47.683Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsgevk",
+     "lon": 176.962,
+     "lat": 51.77,
+     "depth": 10.2
     },
     {
      "mag": 4.3,
@@ -364,6 +481,33 @@
      "lon": 176.5733,
      "lat": 51.5253,
      "depth": 10
+    },
+    {
+     "mag": 4.3,
+     "place": "292 km ESE of Attu Station, Alaska",
+     "time": "2026-11-30T04:09:43.658Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrjpti",
+     "lon": 177.169,
+     "lat": 51.854,
+     "depth": 7
+    },
+    {
+     "mag": 4.2,
+     "place": "284 km ESE of Attu Station, Alaska",
+     "time": "2026-11-30T19:39:20.230Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsoptq",
+     "lon": 176.929,
+     "lat": 51.721,
+     "depth": 8.4
+    },
+    {
+     "mag": 4.2,
+     "place": "274 km ESE of Attu Station, Alaska",
+     "time": "2026-11-30T18:33:50.284Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsmlap",
+     "lon": 176.881,
+     "lat": 51.859,
+     "depth": 0.6
     },
     {
      "mag": 4.2,
@@ -420,6 +564,60 @@
      "depth": 16.064
     },
     {
+     "mag": 4.2,
+     "place": "288 km ESE of Attu Station, Alaska",
+     "time": "2026-11-30T04:18:50.539Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrjxuh",
+     "lon": 177.137,
+     "lat": 51.899,
+     "depth": 7.7
+    },
+    {
+     "mag": 4.2,
+     "place": "Rat Islands, Aleutian Islands, Alaska",
+     "time": "2026-11-30T04:04:25.539Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrjleq",
+     "lon": 177.365,
+     "lat": 51.905,
+     "depth": 2.4
+    },
+    {
+     "mag": 4.1,
+     "place": "292 km ESE of Attu Station, Alaska",
+     "time": "2026-11-30T19:42:08.969Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsosfy",
+     "lon": 177.045,
+     "lat": 51.707,
+     "depth": 8.9
+    },
+    {
+     "mag": 4.1,
+     "place": "274 km ESE of Attu Station, Alaska",
+     "time": "2026-11-30T19:12:27.795Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsnslo",
+     "lon": 176.854,
+     "lat": 51.828,
+     "depth": 1.5
+    },
+    {
+     "mag": 4.1,
+     "place": "284 km ESE of Attu Station, Alaska",
+     "time": "2026-11-30T15:22:30.861Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsgbcx",
+     "lon": 177.051,
+     "lat": 51.876,
+     "depth": 5.9
+    },
+    {
+     "mag": 4.1,
+     "place": "Rat Islands, Aleutian Islands, Alaska",
+     "time": "2026-11-30T14:04:20.567Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsdlix",
+     "lon": 177.252,
+     "lat": 51.772,
+     "depth": 10.5
+    },
+    {
      "mag": 4.1,
      "place": "286 km ESE of Attu Station, Alaska",
      "time": "2026-11-30T05:52:35.817Z",
@@ -457,6 +655,15 @@
     },
     {
      "mag": 4,
+     "place": "294 km ESE of Attu Station, Alaska",
+     "time": "2026-11-30T19:14:50.258Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsnuop",
+     "lon": 177.143,
+     "lat": 51.792,
+     "depth": 5.9
+    },
+    {
+     "mag": 4,
      "place": "299 km ESE of Attu Station, Alaska",
      "time": "2026-11-30T08:23:14.687Z",
      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrsbpi",
@@ -466,12 +673,39 @@
     },
     {
      "mag": 4,
+     "place": "295 km ESE of Attu Station, Alaska",
+     "time": "2026-11-30T05:09:27.791Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrlpou",
+     "lon": 176.997,
+     "lat": 51.582,
+     "depth": 1.1
+    },
+    {
+     "mag": 4,
      "place": "288 km ESE of Attu Station, Alaska",
      "time": "2026-11-30T03:28:27.923Z",
      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueek",
      "lon": 176.9375,
      "lat": 51.6562,
      "depth": 10
+    },
+    {
+     "mag": 3.9,
+     "place": "289 km ESE of Attu Station, Alaska",
+     "time": "2026-11-30T15:45:04.377Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsgvfa",
+     "lon": 176.984,
+     "lat": 51.694,
+     "depth": 13.2
+    },
+    {
+     "mag": 3.9,
+     "place": "291 km ESE of Attu Station, Alaska",
+     "time": "2026-11-30T10:21:08.453Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrvzuq",
+     "lon": 177.175,
+     "lat": 51.89,
+     "depth": 8.3
     },
     {
      "mag": 3.9,
@@ -493,6 +727,33 @@
     },
     {
      "mag": 3.8,
+     "place": "Rat Islands, Aleutian Islands, Alaska",
+     "time": "2026-11-30T20:28:44.837Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsqgtl",
+     "lon": 176.859,
+     "lat": 51.372,
+     "depth": 5
+    },
+    {
+     "mag": 3.8,
+     "place": "271 km ESE of Attu Station, Alaska",
+     "time": "2026-11-30T16:51:49.262Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsjary",
+     "lon": 176.739,
+     "lat": 51.754,
+     "depth": 4.9
+    },
+    {
+     "mag": 3.8,
+     "place": "Rat Islands, Aleutian Islands, Alaska",
+     "time": "2026-11-30T15:34:31.512Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsglmq",
+     "lon": 177.376,
+     "lat": 51.858,
+     "depth": 1.8
+    },
+    {
+     "mag": 3.8,
      "place": "285 km ESE of Attu Station, Alaska",
      "time": "2026-11-30T04:25:20.324Z",
      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uef0",
@@ -502,11 +763,47 @@
     },
     {
      "mag": 3.7,
+     "place": "269 km ESE of Attu Station, Alaska",
+     "time": "2026-11-30T16:27:52.290Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsifvw",
+     "lon": 176.869,
+     "lat": 51.954,
+     "depth": 3.9
+    },
+    {
+     "mag": 3.7,
+     "place": "298 km ESE of Attu Station, Alaska",
+     "time": "2026-11-30T15:46:04.031Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsgvod",
+     "lon": 177.226,
+     "lat": 51.804,
+     "depth": 9.5
+    },
+    {
+     "mag": 3.7,
+     "place": "Rat Islands, Aleutian Islands, Alaska",
+     "time": "2026-11-30T14:03:30.933Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsdkqg",
+     "lon": 177.3,
+     "lat": 51.828,
+     "depth": 6.1
+    },
+    {
+     "mag": 3.7,
      "place": "Rat Islands, Aleutian Islands, Alaska",
      "time": "2026-11-30T06:41:42.853Z",
      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrorqy",
      "lon": 177.338,
      "lat": 51.87,
+     "depth": 7.4
+    },
+    {
+     "mag": 3.6,
+     "place": "Rat Islands, Aleutian Islands, Alaska",
+     "time": "2026-11-30T14:17:05.966Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsdwhy",
+     "lon": 177.409,
+     "lat": 51.842,
      "depth": 7.4
     },
     {
@@ -573,22 +870,13 @@
      "depth": 23.0799999237061
     },
     {
-     "mag": 3.21,
-     "place": "15 km NNE of Milford, Utah",
-     "time": "2026-11-29T20:12:52.810Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/uu80166726",
-     "lon": -112.923333333333,
-     "lat": 38.5161666666667,
-     "depth": 3.94
-    },
-    {
      "mag": 3.2,
-     "place": "121 km SE of Akhiok, Alaska",
-     "time": "2026-11-30T09:16:50.704Z",
+     "place": "113 km SE of Akhiok, Alaska",
+     "time": "2026-11-30T09:16:52.475Z",
      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrtwbj",
-     "lon": -153.053,
-     "lat": 56.048,
-     "depth": 23.9
+     "lon": -153.079,
+     "lat": 56.121,
+     "depth": 35.4
     },
     {
      "mag": 3.1,
@@ -616,6 +904,15 @@
      "lon": -64.9973333333333,
      "lat": 18.4958333333333,
      "depth": 29.42
+    },
+    {
+     "mag": 2.99,
+     "place": "42 km S of Mākena, Hawaii",
+     "time": "2026-11-30T19:21:47.860Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/hv75078357",
+     "lon": -156.387833333333,
+     "lat": 20.2716666666667,
+     "depth": 46.79
     },
     {
      "mag": 2.99,
@@ -699,15 +996,6 @@
      "depth": 55.6
     },
     {
-     "mag": 2.52,
-     "place": "20 km N of Paragonah, Utah",
-     "time": "2026-11-29T18:37:06.230Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/uu80166701",
-     "lon": -112.752833333333,
-     "lat": 38.0696666666667,
-     "depth": 7.13
-    },
-    {
      "mag": 2.5,
      "place": "19 km NNW of Goldsmith, Texas",
      "time": "2026-11-30T13:52:32.998Z",
@@ -733,34 +1021,23 @@
      "lon": -118.41233,
      "lat": 33.8685,
      "depth": 11.03
-    },
-    {
-     "mag": 2.46,
-     "place": "4 km SSW of Indios, Puerto Rico",
-     "time": "2026-11-29T19:41:09.020Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/pr71540368",
-     "lon": -66.8295,
-     "lat": 17.9525,
-     "depth": 10.83
     }
    ],
-   "fetchedAt": "2026-11-30T18:23:01.503Z",
+   "fetchedAt": "2026-11-30T21:21:09.528Z",
    "credit": "Data courtesy of the U.S. Geological Survey"
   },
   "alerts": {
-   "asof": "2026-11-30T18:22:11.000Z",
-   "total": 422,
+   "asof": "2026-11-30T21:20:18.000Z",
+   "total": 408,
    "rows": [
     {
      "event": "Small Craft Advisory",
-     "n": 170,
+     "n": 161,
      "severity": "Minor",
      "areas": [
       "AM",
       "AN",
       "LE",
-      "LH",
-      "LM",
       "LO",
       "LS",
       "PH",
@@ -782,7 +1059,7 @@
     },
     {
      "event": "Wind Advisory",
-     "n": 19,
+     "n": 21,
      "severity": "Moderate",
      "areas": [
       "AK",
@@ -797,34 +1074,12 @@
     },
     {
      "event": "Flood Watch",
-     "n": 12,
+     "n": 13,
      "severity": "Severe",
      "areas": [
       "AZ",
       "CA",
-      "NV",
-      "WA"
-     ]
-    },
-    {
-     "event": "Flood Warning",
-     "n": 12,
-     "severity": "Severe",
-     "areas": [
-      "AZ",
-      "FL",
-      "IN",
-      "MA",
-      "NC",
-      "RI"
-     ]
-    },
-    {
-     "event": "Gale Watch",
-     "n": 11,
-     "severity": "Moderate",
-     "areas": [
-      "PZ"
+      "NV"
      ]
     },
     {
@@ -836,14 +1091,11 @@
      ]
     },
     {
-     "event": "Winter Weather Advisory",
+     "event": "Gale Watch",
      "n": 10,
      "severity": "Moderate",
      "areas": [
-      "AK",
-      "AZ",
-      "CA",
-      "MT"
+      "PZ"
      ]
     },
     {
@@ -855,13 +1107,38 @@
      ]
     },
     {
-     "event": "High Wind Warning",
-     "n": 7,
+     "event": "Flood Warning",
+     "n": 9,
      "severity": "Severe",
      "areas": [
+      "AZ",
+      "FL",
+      "NC",
+      "RI",
+      "WA"
+     ]
+    },
+    {
+     "event": "Winter Weather Advisory",
+     "n": 9,
+     "severity": "Moderate",
+     "areas": [
       "AK",
-      "OR",
-      "WY"
+      "AZ",
+      "CA"
+     ]
+    },
+    {
+     "event": "High Surf Advisory",
+     "n": 8,
+     "severity": "Minor",
+     "areas": [
+      "CA",
+      "FM",
+      "GU",
+      "MH",
+      "MP",
+      "PW"
      ]
     },
     {
@@ -873,16 +1150,14 @@
      ]
     },
     {
-     "event": "High Surf Advisory",
-     "n": 6,
-     "severity": "Minor",
+     "event": "High Wind Warning",
+     "n": 5,
+     "severity": "Severe",
      "areas": [
-      "FM",
-      "GU",
-      "MH",
-      "MP",
-      "NC",
-      "PW"
+      "AK",
+      "CA",
+      "OR",
+      "WY"
      ]
     },
     {
@@ -891,28 +1166,6 @@
      "severity": "Moderate",
      "areas": [
       "PZ"
-     ]
-    },
-    {
-     "event": "Coastal Flood Advisory",
-     "n": 5,
-     "severity": "Minor",
-     "areas": [
-      "AK",
-      "FL",
-      "NC",
-      "WA"
-     ]
-    },
-    {
-     "event": "High Wind Watch",
-     "n": 5,
-     "severity": "Severe",
-     "areas": [
-      "CA",
-      "OR",
-      "WA",
-      "WY"
      ]
     },
     {
@@ -925,12 +1178,48 @@
      ]
     },
     {
+     "event": "High Wind Watch",
+     "n": 4,
+     "severity": "Severe",
+     "areas": [
+      "OR",
+      "WA",
+      "WY"
+     ]
+    },
+    {
+     "event": "Coastal Flood Advisory",
+     "n": 3,
+     "severity": "Minor",
+     "areas": [
+      "AK",
+      "FL",
+      "WA"
+     ]
+    },
+    {
      "event": "Winter Storm Warning",
      "n": 3,
      "severity": "Severe",
      "areas": [
       "AK",
       "NV"
+     ]
+    },
+    {
+     "event": "Marine Weather Statement",
+     "n": 2,
+     "severity": "Minor",
+     "areas": [
+      "PZ"
+     ]
+    },
+    {
+     "event": "Beach Hazards Statement",
+     "n": 2,
+     "severity": "Moderate",
+     "areas": [
+      "CA"
      ]
     },
     {
@@ -944,11 +1233,11 @@
      ]
     },
     {
-     "event": "Coastal Flood Warning",
-     "n": 2,
-     "severity": "Severe",
+     "event": "Dense Fog Advisory",
+     "n": 1,
+     "severity": "Moderate",
      "areas": [
-      "WA"
+      "MS"
      ]
     },
     {
@@ -960,30 +1249,6 @@
      ]
     },
     {
-     "event": "Special Weather Statement",
-     "n": 1,
-     "severity": "Moderate",
-     "areas": [
-      "OR"
-     ]
-    },
-    {
-     "event": "Beach Hazards Statement",
-     "n": 1,
-     "severity": "Moderate",
-     "areas": [
-      "CA"
-     ]
-    },
-    {
-     "event": "Marine Weather Statement",
-     "n": 1,
-     "severity": "Minor",
-     "areas": [
-      "PZ"
-     ]
-    },
-    {
      "event": "Flood Advisory",
      "n": 1,
      "severity": "Minor",
@@ -992,732 +1257,767 @@
      ]
     }
    ],
-   "fetchedAt": "2026-11-30T18:23:01.503Z",
+   "fetchedAt": "2026-11-30T21:21:09.528Z",
    "credit": "Source: NOAA National Weather Service (api.weather.gov). Not an endorsement by NOAA/NWS; alert text not modified."
   },
   "aqhi": {
-   "asof": "2026-11-30T18:00:00.000Z",
+   "asof": "2026-11-30T21:00:00.000Z",
    "rows": [
     {
-     "place": "Calgary",
-     "aqhi": 3,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -114.0575,
-     "lat": 51.0458333333333
-    },
-    {
-     "place": "Drayton Valley",
-     "aqhi": 2.61,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -114.9808333,
-     "lat": 53.2241666
-    },
-    {
-     "place": "St. John's",
-     "aqhi": 2.47,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -52.7252777777778,
-     "lat": 47.5658333333333
-    },
-    {
-     "place": "Edmonton",
-     "aqhi": 2.44,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -113.490277777778,
-     "lat": 53.5344444444444
-    },
-    {
-     "place": "Brantford",
-     "aqhi": 2.43,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -80.25749,
-     "lat": 43.1569444
-    },
-    {
-     "place": "Edson",
-     "aqhi": 2.32,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -116.4327778,
-     "lat": 53.5836111
-    },
-    {
-     "place": "Metro Vancouver - NW",
-     "aqhi": 2.17,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -123.113889,
-     "lat": 49.261111
-    },
-    {
-     "place": "Burin",
-     "aqhi": 2.12,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -55.175272,
-     "lat": 47.082841
-    },
-    {
-     "place": "Halifax Downtown",
-     "aqhi": 2.1,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -63.590651,
-     "lat": 44.647401
-    },
-    {
-     "place": "St. Andrews",
-     "aqhi": 2.06,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -67.058373,
-     "lat": 45.079907
-    },
-    {
-     "place": "St. Albert",
-     "aqhi": 2.06,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -113.6202778,
-     "lat": 53.6369444
-    },
-    {
-     "place": "Toronto Downtown",
-     "aqhi": 2.05,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -79.3969444,
-     "lat": 43.6758333
-    },
-    {
-     "place": "Sydney",
-     "aqhi": 2.02,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -60.1952777777778,
-     "lat": 46.1380555555556
-    },
-    {
      "place": "Strathcona County",
-     "aqhi": 2.02,
-     "time": "2026-11-30T18:00:00.000Z",
+     "aqhi": 3,
+     "time": "2026-11-30T21:00:00.000Z",
      "lon": -113.1438889,
      "lat": 53.5522222
     },
     {
-     "place": "Lethbridge",
-     "aqhi": 2,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -112.841944444444,
-     "lat": 49.6936111111111
-    },
-    {
-     "place": "Brooks",
-     "aqhi": 2,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -111.895,
-     "lat": 50.567222
-    },
-    {
-     "place": "Airdrie",
-     "aqhi": 2,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -114.0141667,
-     "lat": 51.2922222
-    },
-    {
-     "place": "Kamloops",
-     "aqhi": 2,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -120.327222222222,
-     "lat": 50.6733333333333
-    },
-    {
-     "place": "Smithers",
-     "aqhi": 2,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -127.176111,
-     "lat": 54.779167
-    },
-    {
-     "place": "Lamont County",
-     "aqhi": 2,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -112.7844444,
-     "lat": 53.7591666
-    },
-    {
-     "place": "Estevan",
-     "aqhi": 2,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -102.9859847,
-     "lat": 49.1392833
-    },
-    {
-     "place": "Fort Saskatchewan",
-     "aqhi": 2,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -113.217777777778,
-     "lat": 53.7111111111111
-    },
-    {
-     "place": "Fort St. John",
-     "aqhi": 2,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -120.846667,
-     "lat": 56.2525
-    },
-    {
      "place": "Red Deer",
-     "aqhi": 1.99,
-     "time": "2026-11-30T17:00:00.000Z",
+     "aqhi": 2.51,
+     "time": "2026-11-30T20:00:00.000Z",
      "lon": -113.810277777778,
      "lat": 52.2686111111111
     },
     {
+     "place": "Edmonton",
+     "aqhi": 2.42,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -113.490277777778,
+     "lat": 53.5344444444444
+    },
+    {
+     "place": "St. Andrews",
+     "aqhi": 2.39,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -67.058373,
+     "lat": 45.079907
+    },
+    {
+     "place": "St. John's",
+     "aqhi": 2.34,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -52.7252777777778,
+     "lat": 47.5658333333333
+    },
+    {
+     "place": "Calgary",
+     "aqhi": 2.33,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -114.0575,
+     "lat": 51.0458333333333
+    },
+    {
+     "place": "Halifax Downtown",
+     "aqhi": 2.31,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -63.590651,
+     "lat": 44.647401
+    },
+    {
+     "place": "Brantford",
+     "aqhi": 2.28,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -80.25749,
+     "lat": 43.1569444
+    },
+    {
+     "place": "Metro Vancouver - NW",
+     "aqhi": 2.19,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -123.113889,
+     "lat": 49.261111
+    },
+    {
+     "place": "Toronto Downtown",
+     "aqhi": 2.17,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -79.3969444,
+     "lat": 43.6758333
+    },
+    {
      "place": "Halifax",
-     "aqhi": 1.93,
-     "time": "2026-11-30T18:00:00.000Z",
+     "aqhi": 2.16,
+     "time": "2026-11-30T21:00:00.000Z",
      "lon": -63.57392,
      "lat": 44.64625
     },
     {
-     "place": "Saskatoon",
-     "aqhi": 1.93,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -106.686111111111,
-     "lat": 52.1397222222222
+     "place": "Burin",
+     "aqhi": 2.09,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -55.175272,
+     "lat": 47.082841
     },
     {
-     "place": "Metro Vancouver - NE",
-     "aqhi": 1.93,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -122.683333333333,
-     "lat": 49.2333333333333
+     "place": "Airdrie",
+     "aqhi": 2.08,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -114.0141667,
+     "lat": 51.2922222
     },
     {
-     "place": "Grande Prairie",
-     "aqhi": 1.91,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -118.796111111111,
-     "lat": 55.1708333333333
-    },
-    {
-     "place": "Swift Current",
-     "aqhi": 1.89,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -107.81689,
-     "lat": 50.285833
-    },
-    {
-     "place": "Port Hawkesbury",
-     "aqhi": 1.87,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -61.356111,
-     "lat": 45.6161111
+     "place": "Lamont County",
+     "aqhi": 2.04,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -112.7844444,
+     "lat": 53.7591666
     },
     {
      "place": "Tiverton",
-     "aqhi": 1.86,
-     "time": "2026-11-30T17:00:00.000Z",
+     "aqhi": 2.03,
+     "time": "2026-11-30T20:00:00.000Z",
      "lon": -81.5444444,
      "lat": 44.2669444
     },
     {
-     "place": "Grand Falls - Windsor",
-     "aqhi": 1.86,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -55.66,
-     "lat": 48.93
+     "place": "Kamloops",
+     "aqhi": 2.03,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -120.327222222222,
+     "lat": 50.6733333333333
     },
     {
-     "place": "Cornwall",
-     "aqhi": 1.81,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -74.7263889,
-     "lat": 45.0263889
-    },
-    {
-     "place": "Windsor West",
-     "aqhi": 1.79,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -83.0594444,
-     "lat": 42.2830556
-    },
-    {
-     "place": "Thunder Bay",
-     "aqhi": 1.78,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -89.2677778,
-     "lat": 48.4013889
-    },
-    {
-     "place": "Metro Vancouver - SW",
-     "aqhi": 1.76,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -123.163333,
-     "lat": 49.163333
-    },
-    {
-     "place": "Toronto",
-     "aqhi": 1.75,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -79.3733333333333,
-     "lat": 43.7416666666667
-    },
-    {
-     "place": "Hamilton Downtown",
-     "aqhi": 1.75,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -79.8418,
-     "lat": 43.24504
-    },
-    {
-     "place": "Windsor",
-     "aqhi": 1.75,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -82.9936111111111,
-     "lat": 42.3022222222222
+     "place": "Sydney",
+     "aqhi": 2.02,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -60.1952777777778,
+     "lat": 46.1380555555556
     },
     {
      "place": "Lake Major",
-     "aqhi": 1.75,
-     "time": "2026-11-30T18:00:00.000Z",
+     "aqhi": 2.01,
+     "time": "2026-11-30T21:00:00.000Z",
      "lon": -63.467261,
      "lat": 44.71338
     },
     {
-     "place": "Grand Bend",
-     "aqhi": 1.74,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -81.7563889,
-     "lat": 43.3025
+     "place": "Lethbridge",
+     "aqhi": 2,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -112.841944444444,
+     "lat": 49.6936111111111
     },
     {
-     "place": "Windsor Downtown",
-     "aqhi": 1.72,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -82.99182,
-     "lat": 42.3081
+     "place": "Smithers",
+     "aqhi": 2,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -127.176111,
+     "lat": 54.779167
+    },
+    {
+     "place": "Port Hawkesbury",
+     "aqhi": 1.96,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -61.356111,
+     "lat": 45.6161111
+    },
+    {
+     "place": "Toronto",
+     "aqhi": 1.94,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -79.3733333333333,
+     "lat": 43.7416666666667
     },
     {
      "place": "Sault Ste. Marie",
-     "aqhi": 1.72,
-     "time": "2026-11-30T17:00:00.000Z",
+     "aqhi": 1.94,
+     "time": "2026-11-30T20:00:00.000Z",
      "lon": -84.3469444,
      "lat": 46.5588888
     },
     {
+     "place": "Metro Vancouver - NE",
+     "aqhi": 1.92,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -122.683333333333,
+     "lat": 49.2333333333333
+    },
+    {
      "place": "Toronto North",
-     "aqhi": 1.71,
-     "time": "2026-11-30T17:00:00.000Z",
+     "aqhi": 1.9,
+     "time": "2026-11-30T20:00:00.000Z",
      "lon": -79.41026,
      "lat": 43.76205
     },
     {
-     "place": "London",
-     "aqhi": 1.69,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -81.2325,
-     "lat": 42.9674999
+     "place": "Grande Prairie",
+     "aqhi": 1.89,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -118.796111111111,
+     "lat": 55.1708333333333
     },
     {
-     "place": "Kitchener",
-     "aqhi": 1.68,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -80.4727778,
-     "lat": 43.4186111
-    },
-    {
-     "place": "Hamilton West",
-     "aqhi": 1.67,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -79.9027778,
-     "lat": 43.2644444
-    },
-    {
-     "place": "Milton",
-     "aqhi": 1.67,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -79.9177778,
-     "lat": 43.5055556
-    },
-    {
-     "place": "Corner Brook",
-     "aqhi": 1.67,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -57.922167,
-     "lat": 48.9521
-    },
-    {
-     "place": "Burlington",
-     "aqhi": 1.66,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -79.8141666666667,
-     "lat": 43.37
-    },
-    {
-     "place": "Hamilton",
-     "aqhi": 1.66,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -79.935,
-     "lat": 43.242778
-    },
-    {
-     "place": "Saint John",
-     "aqhi": 1.65,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -66.0388888888889,
-     "lat": 45.2591666666667
-    },
-    {
-     "place": "Mississauga",
-     "aqhi": 1.64,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -79.6572222222222,
-     "lat": 43.5855555555556
-    },
-    {
-     "place": "Labrador City",
-     "aqhi": 1.64,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -66.9365972,
-     "lat": 52.9605694
-    },
-    {
-     "place": "Toronto East",
-     "aqhi": 1.63,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -79.2308334,
-     "lat": 43.7558333
-    },
-    {
-     "place": "Guelph",
-     "aqhi": 1.63,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -80.22899,
-     "lat": 43.53571
-    },
-    {
-     "place": "Ottawa",
-     "aqhi": 1.62,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -75.6769444444444,
-     "lat": 45.4344444444445
-    },
-    {
-     "place": "Metro Vancouver - SE",
-     "aqhi": 1.62,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -122.75,
-     "lat": 49.1166666666667
+     "place": "Metro Vancouver - SW",
+     "aqhi": 1.88,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -123.163333,
+     "lat": 49.163333
     },
     {
      "place": "Toronto West",
-     "aqhi": 1.61,
-     "time": "2026-11-30T17:00:00.000Z",
+     "aqhi": 1.86,
+     "time": "2026-11-30T20:00:00.000Z",
      "lon": -79.56589,
      "lat": 43.71823
     },
     {
+     "place": "Milton",
+     "aqhi": 1.85,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -79.9177778,
+     "lat": 43.5055556
+    },
+    {
+     "place": "Toronto East",
+     "aqhi": 1.84,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -79.2308334,
+     "lat": 43.7558333
+    },
+    {
+     "place": "Burlington",
+     "aqhi": 1.83,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -79.8141666666667,
+     "lat": 43.37
+    },
+    {
+     "place": "Hamilton Downtown",
+     "aqhi": 1.82,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -79.8418,
+     "lat": 43.24504
+    },
+    {
+     "place": "Edson",
+     "aqhi": 1.82,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -116.4327778,
+     "lat": 53.5836111
+    },
+    {
+     "place": "Hinton",
+     "aqhi": 1.82,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -117.5627778,
+     "lat": 53.4111111
+    },
+    {
+     "place": "Guelph",
+     "aqhi": 1.81,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -80.22899,
+     "lat": 43.53571
+    },
+    {
+     "place": "Hamilton West",
+     "aqhi": 1.81,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -79.9027778,
+     "lat": 43.2644444
+    },
+    {
+     "place": "Saint John",
+     "aqhi": 1.8,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -66.0388888888889,
+     "lat": 45.2591666666667
+    },
+    {
+     "place": "Fort Saskatchewan",
+     "aqhi": 1.8,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -113.217777777778,
+     "lat": 53.7111111111111
+    },
+    {
+     "place": "Windsor Downtown",
+     "aqhi": 1.79,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -82.99182,
+     "lat": 42.3081
+    },
+    {
+     "place": "Hamilton",
+     "aqhi": 1.79,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -79.935,
+     "lat": 43.242778
+    },
+    {
+     "place": "Windsor West",
+     "aqhi": 1.78,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -83.0594444,
+     "lat": 42.2830556
+    },
+    {
+     "place": "Windsor",
+     "aqhi": 1.78,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -82.9936111111111,
+     "lat": 42.3022222222222
+    },
+    {
+     "place": "Swift Current",
+     "aqhi": 1.77,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -107.81689,
+     "lat": 50.285833
+    },
+    {
+     "place": "Thunder Bay",
+     "aqhi": 1.77,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -89.2677778,
+     "lat": 48.4013889
+    },
+    {
      "place": "Charlottetown",
-     "aqhi": 1.61,
-     "time": "2026-11-30T18:00:00.000Z",
+     "aqhi": 1.76,
+     "time": "2026-11-30T21:00:00.000Z",
      "lon": -63.1347222222222,
      "lat": 46.2402777777778
     },
     {
-     "place": "Winnipeg",
-     "aqhi": 1.61,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -97.1463888888889,
-     "lat": 49.8844444444444
+     "place": "Kitchener",
+     "aqhi": 1.75,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -80.4727778,
+     "lat": 43.4186111
     },
     {
-     "place": "Port Stanley",
-     "aqhi": 1.6,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -81.2108334,
-     "lat": 42.6663888
+     "place": "London",
+     "aqhi": 1.75,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -81.2325,
+     "lat": 42.9674999
     },
     {
-     "place": "Regina",
-     "aqhi": 1.6,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -104.606666666667,
-     "lat": 50.4547222222222
+     "place": "Grand Bend",
+     "aqhi": 1.74,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -81.7563889,
+     "lat": 43.3025
     },
     {
-     "place": "Kingston",
-     "aqhi": 1.59,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -76.4163888,
-     "lat": 44.3066666
-    },
-    {
-     "place": "Prince Albert",
-     "aqhi": 1.59,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -105.714722,
-     "lat": 53.216111
-    },
-    {
-     "place": "Brampton",
-     "aqhi": 1.56,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -79.7608333333333,
-     "lat": 43.6883333333333
-    },
-    {
-     "place": "Dorset",
-     "aqhi": 1.54,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -78.8927778,
-     "lat": 45.2447222
+     "place": "Mississauga",
+     "aqhi": 1.74,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -79.6572222222222,
+     "lat": 43.5855555555556
     },
     {
      "place": "Hamilton Mountain",
-     "aqhi": 1.54,
-     "time": "2026-11-30T17:00:00.000Z",
+     "aqhi": 1.74,
+     "time": "2026-11-30T20:00:00.000Z",
      "lon": -79.82235,
      "lat": 43.23039
     },
     {
      "place": "Edmundston",
-     "aqhi": 1.53,
-     "time": "2026-11-30T17:00:00.000Z",
+     "aqhi": 1.73,
+     "time": "2026-11-30T20:00:00.000Z",
      "lon": -68.294444,
      "lat": 47.377222
     },
     {
-     "place": "Sarnia",
-     "aqhi": 1.53,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -82.3177777,
-     "lat": 42.9813889
+     "place": "Pictou",
+     "aqhi": 1.73,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -62.7091666666667,
+     "lat": 45.6758333333333
     },
     {
-     "place": "Oakville",
-     "aqhi": 1.52,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -79.7138888888889,
-     "lat": 43.4563888888889
+     "place": "Grand Falls - Windsor",
+     "aqhi": 1.72,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -55.66,
+     "lat": 48.93
     },
     {
-     "place": "St. Catharines",
-     "aqhi": 1.51,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -79.2533,
-     "lat": 43.16544
-    },
-    {
-     "place": "Nanaimo / Parksville",
-     "aqhi": 1.51,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -123.933333333333,
-     "lat": 49.1666666666667
-    },
-    {
-     "place": "Fredericton",
-     "aqhi": 1.49,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -66.666667,
-     "lat": 45.945278
+     "place": "Estevan",
+     "aqhi": 1.71,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -102.9859847,
+     "lat": 49.1392833
     },
     {
      "place": "Kentville",
-     "aqhi": 1.49,
-     "time": "2026-11-30T18:00:00.000Z",
+     "aqhi": 1.71,
+     "time": "2026-11-30T21:00:00.000Z",
      "lon": -64.4952777777778,
      "lat": 45.0775
     },
     {
+     "place": "Oakville",
+     "aqhi": 1.7,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -79.7138888888889,
+     "lat": 43.4563888888889
+    },
+    {
+     "place": "Drayton Valley",
+     "aqhi": 1.7,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -114.9808333,
+     "lat": 53.2241666
+    },
+    {
+     "place": "St. Catharines",
+     "aqhi": 1.68,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -79.2533,
+     "lat": 43.16544
+    },
+    {
+     "place": "Sarnia",
+     "aqhi": 1.68,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -82.3177777,
+     "lat": 42.9813889
+    },
+    {
+     "place": "Fort St. John",
+     "aqhi": 1.68,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -120.846667,
+     "lat": 56.2525
+    },
+    {
+     "place": "Corner Brook",
+     "aqhi": 1.66,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -57.922167,
+     "lat": 48.9521
+    },
+    {
+     "place": "Sparwood",
+     "aqhi": 1.66,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -114.885833,
+     "lat": 49.733333
+    },
+    {
+     "place": "Port Stanley",
+     "aqhi": 1.65,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -81.2108334,
+     "lat": 42.6663888
+    },
+    {
+     "place": "Saskatoon",
+     "aqhi": 1.64,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -106.686111111111,
+     "lat": 52.1397222222222
+    },
+    {
+     "place": "Brampton",
+     "aqhi": 1.64,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -79.7608333333333,
+     "lat": 43.6883333333333
+    },
+    {
+     "place": "St. Albert",
+     "aqhi": 1.62,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -113.6202778,
+     "lat": 53.6369444
+    },
+    {
+     "place": "Fredericton",
+     "aqhi": 1.61,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -66.666667,
+     "lat": 45.945278
+    },
+    {
+     "place": "Sudbury",
+     "aqhi": 1.61,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -80.9775,
+     "lat": 46.5011111
+    },
+    {
+     "place": "Oshawa",
+     "aqhi": 1.61,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -78.8572222222222,
+     "lat": 43.9005555555556
+    },
+    {
+     "place": "Cranbrook",
+     "aqhi": 1.61,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -115.7667,
+     "lat": 49.5
+    },
+    {
+     "place": "Newmarket",
+     "aqhi": 1.6,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -79.4583333333333,
+     "lat": 44.0580555555556
+    },
+    {
+     "place": "Barrie",
+     "aqhi": 1.58,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -79.6769699,
+     "lat": 44.37124
+    },
+    {
      "place": "Brandon",
-     "aqhi": 1.49,
-     "time": "2026-11-30T18:00:00.000Z",
+     "aqhi": 1.57,
+     "time": "2026-11-30T21:00:00.000Z",
      "lon": -99.9522222222222,
      "lat": 49.8469444444444
     },
     {
      "place": "Belleville",
-     "aqhi": 1.48,
-     "time": "2026-11-30T17:00:00.000Z",
+     "aqhi": 1.56,
+     "time": "2026-11-30T20:00:00.000Z",
      "lon": -77.3697222,
      "lat": 44.2566666
     },
     {
-     "place": "Barrie",
-     "aqhi": 1.48,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -79.6769699,
-     "lat": 44.37124
+     "place": "Dorset",
+     "aqhi": 1.56,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -78.8927778,
+     "lat": 45.2447222
     },
     {
-     "place": "Hinton",
-     "aqhi": 1.48,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -117.5627778,
-     "lat": 53.4111111
+     "place": "Labrador City",
+     "aqhi": 1.56,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -66.9365972,
+     "lat": 52.9605694
     },
     {
-     "place": "Prince George",
-     "aqhi": 1.47,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -122.75,
-     "lat": 53.9166666666667
+     "place": "Prince Albert",
+     "aqhi": 1.55,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -105.714722,
+     "lat": 53.216111
     },
     {
-     "place": "Kitimat",
-     "aqhi": 1.47,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -128.652222,
-     "lat": 54.053333
+     "place": "Nanaimo / Parksville",
+     "aqhi": 1.55,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -123.933333333333,
+     "lat": 49.1666666666667
     },
     {
-     "place": "Pictou",
-     "aqhi": 1.47,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -62.7091666666667,
-     "lat": 45.6758333333333
+     "place": "Winnipeg",
+     "aqhi": 1.55,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -97.1463888888889,
+     "lat": 49.8844444444444
     },
     {
-     "place": "Newmarket",
-     "aqhi": 1.46,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -79.4583333333333,
-     "lat": 44.0580555555556
-    },
-    {
-     "place": "Duncan",
-     "aqhi": 1.4,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -123.7,
-     "lat": 48.783333
-    },
-    {
-     "place": "Genesee",
-     "aqhi": 1.39,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -114.37,
-     "lat": 53.3458334
-    },
-    {
-     "place": "Sturgeon County",
-     "aqhi": 1.38,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -113.3283333,
-     "lat": 53.8297222
-    },
-    {
-     "place": "Sudbury",
-     "aqhi": 1.37,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -80.9775,
-     "lat": 46.5011111
-    },
-    {
-     "place": "Fort Chipewyan",
-     "aqhi": 1.36,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -111.158333333333,
-     "lat": 58.7144444444444
-    },
-    {
-     "place": "Chatham",
-     "aqhi": 1.36,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -82.12876,
-     "lat": 42.43396
-    },
-    {
-     "place": "Squamish",
-     "aqhi": 1.36,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -123.133333,
-     "lat": 49.75
-    },
-    {
-     "place": "Fort McKay",
-     "aqhi": 1.35,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -111.599722222222,
-     "lat": 57.1811111111111
-    },
-    {
-     "place": "Victoria / Saanich",
-     "aqhi": 1.34,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -123.366666666667,
-     "lat": 48.4333333333333
-    },
-    {
-     "place": "Moncton",
-     "aqhi": 1.33,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -64.803056,
-     "lat": 46.115833
-    },
-    {
-     "place": "North Okanagan",
-     "aqhi": 1.32,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -119.266666666667,
-     "lat": 50.2583333333333
-    },
-    {
-     "place": "Sparwood",
-     "aqhi": 1.32,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -114.885833,
-     "lat": 49.733333
-    },
-    {
-     "place": "Parry Sound",
-     "aqhi": 1.3,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -80.0361111,
-     "lat": 45.3538889
-    },
-    {
-     "place": "Summerside (Wellington)",
-     "aqhi": 1.29,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -64,
-     "lat": 46.45
-    },
-    {
-     "place": "Central Fraser Valley",
-     "aqhi": 1.28,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -122.25,
-     "lat": 49.0583333333333
-    },
-    {
-     "place": "Central Okanagan",
-     "aqhi": 1.27,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -119.483333333333,
-     "lat": 49.8833333333333
+     "place": "Regina",
+     "aqhi": 1.53,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -104.606666666667,
+     "lat": 50.4547222222222
     },
     {
      "place": "Peterborough",
-     "aqhi": 1.24,
-     "time": "2026-11-30T17:00:00.000Z",
+     "aqhi": 1.53,
+     "time": "2026-11-30T20:00:00.000Z",
      "lon": -78.3333333,
      "lat": 44.3011111
     },
     {
+     "place": "Moncton",
+     "aqhi": 1.52,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -64.803056,
+     "lat": 46.115833
+    },
+    {
+     "place": "Summerside (Wellington)",
+     "aqhi": 1.52,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -64,
+     "lat": 46.45
+    },
+    {
+     "place": "Genesee",
+     "aqhi": 1.51,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -114.37,
+     "lat": 53.3458334
+    },
+    {
+     "place": "Kitimat",
+     "aqhi": 1.5,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -128.652222,
+     "lat": 54.053333
+    },
+    {
+     "place": "Sturgeon County",
+     "aqhi": 1.46,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -113.3283333,
+     "lat": 53.8297222
+    },
+    {
+     "place": "Chatham",
+     "aqhi": 1.45,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -82.12876,
+     "lat": 42.43396
+    },
+    {
+     "place": "Comox Valley",
+     "aqhi": 1.45,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -124.9833,
+     "lat": 49.6833
+    },
+    {
+     "place": "Metro Vancouver - SE",
+     "aqhi": 1.45,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -122.75,
+     "lat": 49.1166666666667
+    },
+    {
+     "place": "Parry Sound",
+     "aqhi": 1.44,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -80.0361111,
+     "lat": 45.3538889
+    },
+    {
+     "place": "Miramichi",
+     "aqhi": 1.43,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -65.4666999,
+     "lat": 47.0041999
+    },
+    {
+     "place": "Kingston",
+     "aqhi": 1.43,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -76.4163888,
+     "lat": 44.3066666
+    },
+    {
+     "place": "Duncan",
+     "aqhi": 1.41,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -123.7,
+     "lat": 48.783333
+    },
+    {
+     "place": "Prince George",
+     "aqhi": 1.38,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -122.75,
+     "lat": 53.9166666666667
+    },
+    {
+     "place": "North Bay",
+     "aqhi": 1.36,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -79.459167,
+     "lat": 46.314444
+    },
+    {
+     "place": "North Okanagan",
+     "aqhi": 1.36,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -119.266666666667,
+     "lat": 50.2583333333333
+    },
+    {
+     "place": "Victoria / Saanich",
+     "aqhi": 1.34,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -123.366666666667,
+     "lat": 48.4333333333333
+    },
+    {
      "place": "Terrace",
-     "aqhi": 1.24,
-     "time": "2026-11-30T18:00:00.000Z",
+     "aqhi": 1.32,
+     "time": "2026-11-30T21:00:00.000Z",
      "lon": -128.599722,
      "lat": 54.516389
     },
     {
      "place": "Buffalo Narrows",
-     "aqhi": 1.23,
-     "time": "2026-11-30T18:00:00.000Z",
+     "aqhi": 1.3,
+     "time": "2026-11-30T20:00:00.000Z",
      "lon": -108.5243083,
      "lat": 55.8769833
     },
     {
+     "place": "Central Okanagan",
+     "aqhi": 1.3,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -119.483333333333,
+     "lat": 49.8833333333333
+    },
+    {
+     "place": "Fort Chipewyan",
+     "aqhi": 1.29,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -111.158333333333,
+     "lat": 58.7144444444444
+    },
+    {
      "place": "Fort McMurray",
-     "aqhi": 1.2,
-     "time": "2026-11-30T17:00:00.000Z",
+     "aqhi": 1.28,
+     "time": "2026-11-30T20:00:00.000Z",
      "lon": -111.380277777778,
      "lat": 56.7263888888889
+    },
+    {
+     "place": "Central Fraser Valley",
+     "aqhi": 1.27,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -122.25,
+     "lat": 49.0583333333333
+    },
+    {
+     "place": "Campbellton",
+     "aqhi": 1.26,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -66.683511,
+     "lat": 47.999336
+    },
+    {
+     "place": "Bathurst",
+     "aqhi": 1.26,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -65.6283,
+     "lat": 47.6261
+    },
+    {
+     "place": "Ottawa",
+     "aqhi": 1.25,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -75.6769444444444,
+     "lat": 45.4344444444445
+    },
+    {
+     "place": "Medicine Hat",
+     "aqhi": 1.25,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -110.676666666667,
+     "lat": 50.0408333333333
+    },
+    {
+     "place": "Squamish",
+     "aqhi": 1.22,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -123.133333,
+     "lat": 49.75
     },
     {
      "place": "WestShore",
@@ -1727,136 +2027,131 @@
      "lat": 48.423611
     },
     {
-     "place": "Quesnel",
-     "aqhi": 1.19,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -122.5,
-     "lat": 53
+     "place": "Fort McKay",
+     "aqhi": 1.18,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -111.599722222222,
+     "lat": 57.1811111111111
     },
     {
-     "place": "Comox Valley",
-     "aqhi": 1.17,
-     "time": "2026-11-30T15:00:00.000Z",
-     "lon": -124.9833,
-     "lat": 49.6833
-    },
-    {
-     "place": "Whistler",
-     "aqhi": 1.12,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -122.966666666667,
-     "lat": 50.1166666666667
-    },
-    {
-     "place": "North Bay",
-     "aqhi": 1.1,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -79.459167,
-     "lat": 46.314444
-    },
-    {
-     "place": "Eastern Fraser Valley",
-     "aqhi": 1.08,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -121.941666666667,
-     "lat": 49.175
-    },
-    {
-     "place": "Castlegar",
-     "aqhi": 1.06,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -117.666667,
-     "lat": 49.324722
-    },
-    {
-     "place": "Miramichi",
-     "aqhi": 1.04,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -65.4666999,
-     "lat": 47.0041999
-    },
-    {
-     "place": "Medicine Hat",
-     "aqhi": 1.02,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -110.676666666667,
-     "lat": 50.0408333333333
-    },
-    {
-     "place": "South Okanagan",
-     "aqhi": 1.01,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -119.45,
-     "lat": 49.0333333333333
-    },
-    {
-     "place": "Campbellton",
-     "aqhi": 1,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -66.683511,
-     "lat": 47.999336
-    },
-    {
-     "place": "Bathurst",
-     "aqhi": 1,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -65.6283,
-     "lat": 47.6261
+     "place": "Cornwall",
+     "aqhi": 1.18,
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -74.7263889,
+     "lat": 45.0263889
     },
     {
      "place": "Wood Buffalo - south",
-     "aqhi": 1,
-     "time": "2026-11-30T17:00:00.000Z",
+     "aqhi": 1.15,
+     "time": "2026-11-30T20:00:00.000Z",
      "lon": -111.0788889,
      "lat": 55.6311111
     },
     {
-     "place": "Oshawa",
-     "aqhi": 1,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -78.8572222222222,
-     "lat": 43.9005555555556
+     "place": "Whistler",
+     "aqhi": 1.12,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -122.966666666667,
+     "lat": 50.1166666666667
     },
     {
-     "place": "Williams Lake",
-     "aqhi": 1,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -122.141666666667,
-     "lat": 52.1416666666667
+     "place": "Eastern Fraser Valley",
+     "aqhi": 1.1,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -121.941666666667,
+     "lat": 49.175
     },
     {
-     "place": "Cranbrook",
+     "place": "South Okanagan",
+     "aqhi": 1.1,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -119.45,
+     "lat": 49.0333333333333
+    },
+    {
+     "place": "Quesnel",
+     "aqhi": 1.1,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -122.5,
+     "lat": 53
+    },
+    {
+     "place": "Brooks",
      "aqhi": 1,
-     "time": "2026-11-30T18:00:00.000Z",
-     "lon": -115.7667,
-     "lat": 49.5
+     "time": "2026-11-30T20:00:00.000Z",
+     "lon": -111.895,
+     "lat": 50.567222
     },
     {
      "place": "Flin Flon",
      "aqhi": 1,
-     "time": "2026-11-30T18:00:00.000Z",
+     "time": "2026-11-30T21:00:00.000Z",
      "lon": -101.8641699,
      "lat": 54.768056
+    },
+    {
+     "place": "Williams Lake",
+     "aqhi": 1,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -122.141666666667,
+     "lat": 52.1416666666667
+    },
+    {
+     "place": "Castlegar",
+     "aqhi": 1,
+     "time": "2026-11-30T21:00:00.000Z",
+     "lon": -117.666667,
+     "lat": 49.324722
     }
    ],
-   "fetchedAt": "2026-11-30T18:23:01.503Z",
+   "fetchedAt": "2026-11-30T21:21:09.528Z",
    "credit": "Contains information licensed under the Environment and Climate Change Canada Data Servers End-use Licence"
   },
   "wind": {
-   "asof": "2026-11-30T18:07:59.775Z",
+   "asof": "2026-11-30T19:34:53.233Z",
    "rows": [
     {
      "model": "GFS",
      "run": "2026-11-30T12:00:00.000Z",
-     "valid": "2026-11-30T18:00:00.000Z"
+     "valid": "2026-11-30T20:00:00.000Z"
     }
    ],
-   "fetchedAt": "2026-11-30T18:23:01.503Z",
+   "fetchedAt": "2026-11-30T21:21:09.528Z",
    "credit": "NOAA Global Forecast System (GFS) (courtesy; not an endorsement)"
   },
   "fires": {
-   "asof": "2026-11-30T18:07:04.411Z",
+   "asof": "2026-11-30T19:34:11.477Z",
    "rows": [
+    {
+     "name": "Charlie",
+     "state": "WI",
+     "county": "Taylor",
+     "acres": 0.3,
+     "contained": null,
+     "updated": "2026-11-30T18:15:42.000Z",
+     "lat": 45.112,
+     "lon": -90.219
+    },
+    {
+     "name": "Pit",
+     "state": "WI",
+     "county": "Bayfield",
+     "acres": 0.33,
+     "contained": null,
+     "updated": "2026-11-30T18:08:57.000Z",
+     "lat": 46.453,
+     "lon": -91.079
+    },
+    {
+     "name": "Yoder Rd",
+     "state": "WI",
+     "county": "Eau Claire",
+     "acres": 40,
+     "contained": null,
+     "updated": "2026-11-30T15:41:15.000Z",
+     "lat": 44.619,
+     "lon": -91.132
+    },
     {
      "name": "Rouse Road",
      "state": "WI",
@@ -1866,16 +2161,6 @@
      "updated": "2026-11-30T15:22:23.000Z",
      "lat": 44.497,
      "lon": -90.753
-    },
-    {
-     "name": "Yoder Rd",
-     "state": "WI",
-     "county": "Eau Claire",
-     "acres": 40,
-     "contained": null,
-     "updated": "2026-11-30T15:07:55.000Z",
-     "lat": 44.617,
-     "lon": -91.13
     },
     {
      "name": "Dugger",
@@ -2098,16 +2383,6 @@
      "lon": -117.962
     },
     {
-     "name": "Nature Grove",
-     "state": "MT",
-     "county": "Ravalli",
-     "acres": 1422,
-     "contained": 100,
-     "updated": "2026-09-09T00:51:26.000Z",
-     "lat": 46.148,
-     "lon": -113.912
-    },
-    {
      "name": "Silver",
      "state": "ID",
      "county": "Boundary",
@@ -2198,26 +2473,26 @@
      "lon": -118.445
     }
    ],
-   "fetchedAt": "2026-11-30T18:23:01.503Z",
+   "fetchedAt": "2026-11-30T21:21:09.528Z",
    "credit": "Wildfire perimeters: National Interagency Fire Center (WFIGS)"
   },
   "heat": {
-   "asof": "2026-11-30T18:07:59.779Z",
+   "asof": "2026-11-30T19:34:53.236Z",
    "rows": [
     {
      "source": "VIIRS_NOAA20_NRT",
-     "n": 34813
+     "n": 35193
     },
     {
      "source": "VIIRS_NOAA21_NRT",
-     "n": 38868
+     "n": 40624
     },
     {
      "source": "MODIS_NRT",
-     "n": 7590
+     "n": 6986
     }
    ],
-   "fetchedAt": "2026-11-30T18:23:01.503Z",
+   "fetchedAt": "2026-11-30T21:21:09.528Z",
    "credit": "We acknowledge the use of data and/or imagery from NASA's Fire Information for Resource Management System (FIRMS), part of NASA's Earth Observing System Data and Information System (EOSDIS)."
   },
   "launches": {
@@ -2413,7 +2688,7 @@
      "pad": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
     }
    ],
-   "fetchedAt": "2026-11-30T18:23:01.503Z",
+   "fetchedAt": "2026-11-30T21:21:09.528Z",
    "credit": "Launch Library 2 — The Space Devs (courtesy attribution)"
   },
   "stations": {
@@ -2511,7 +2786,7 @@
      "epoch": "2026-11-30T04:23:19.897Z"
     }
    ],
-   "fetchedAt": "2026-11-30T18:23:01.503Z",
+   "fetchedAt": "2026-11-30T21:21:09.528Z",
    "credit": "CelesTrak (celestrak.org), Dr. T.S. Kelso"
   },
   "airspace": {
@@ -2805,11 +3080,11 @@
      "times": "CONTINUOUS"
     }
    ],
-   "fetchedAt": "2026-11-30T18:23:01.503Z",
+   "fetchedAt": "2026-11-30T21:21:09.528Z",
    "credit": "Prohibited & restricted airspace: FAA Special Use Airspace"
   },
   "wrecks": {
-   "asof": "2026-11-30T18:07:58.412Z",
+   "asof": "2026-11-30T19:34:51.873Z",
    "total": 7967,
    "rows": [
     {
@@ -2925,6 +3200,14 @@
      "url": "https://en.wikipedia.org/wiki/Sinking_of_MV_Conception"
     },
     {
+     "name": "2018 Libya migrant shipwrecks",
+     "type": "",
+     "year": 2018,
+     "lat": 32.708,
+     "lon": 14.333,
+     "url": "https://en.wikipedia.org/wiki/2018_Libya_migrant_shipwrecks"
+    },
+    {
      "name": "Sinking of MV Sinar Bangun",
      "type": "",
      "year": 2018,
@@ -2947,14 +3230,6 @@
      "lat": -1.877222222,
      "lon": 33.021388888,
      "url": "https://en.wikipedia.org/wiki/Sinking_of_MV_Nyerere"
-    },
-    {
-     "name": "2018 Libya migrant shipwrecks",
-     "type": "",
-     "year": 2018,
-     "lat": 32.708,
-     "lon": 14.333,
-     "url": "https://en.wikipedia.org/wiki/2018_Libya_migrant_shipwrecks"
     },
     {
      "name": "Disappearance of the ARA San Juan",
@@ -3133,7 +3408,7 @@
      "url": "https://en.wikipedia.org/wiki/MV_Erika"
     }
    ],
-   "fetchedAt": "2026-11-30T18:23:01.503Z",
+   "fetchedAt": "2026-11-30T21:21:09.528Z",
    "credit": "Shipwrecks (Europe): EMODnet Human Activities (data originator AND-International, …), CC BY 4.0 — shown in-app; Shipwrecks (worldwide): Wikidata (CC0) — shown in-app"
   },
   "dams": {
@@ -3241,7 +3516,7 @@
      2
     ]
    ],
-   "fetchedAt": "2026-11-30T18:23:01.503Z",
+   "fetchedAt": "2026-11-30T21:21:09.528Z",
    "credit": "© OpenStreetMap contributors (shared credit) + Open Infrastructure Map"
   },
   "datacenters": {
@@ -3349,7 +3624,7 @@
      11
     ]
    ],
-   "fetchedAt": "2026-11-30T18:23:01.503Z",
+   "fetchedAt": "2026-11-30T21:21:09.528Z",
    "credit": "© OpenStreetMap contributors (shared credit)"
   }
  }

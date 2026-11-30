@@ -35,7 +35,8 @@ const roads = curatedRoads(roadCams(cameras)).sort((a, b) => byRoad[b] - byRoad[
 const num = (n) => n.toLocaleString('en-US');
 import { GUIDES } from '../lib/guides.mjs';
 import { LAYERS, SEEN } from '../lib/layers.mjs';
-import { SILOS } from '../lib/layer-pages.mjs';
+import { SILOS, loadLayers, nowRows } from '../lib/layer-pages.mjs';
+const nowList = nowRows(loadLayers());
 const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
 ---
 <Base title={`Free traffic cameras and 3D Earth map | ${SITE_NAME}`} description={`Free traffic camera directory: ${traffic} official traffic camera links${rivers} in ${nCountries} countries. Plus a 3D globe with earthquakes, fires, wind, satellites and airspace. No account.`} route="/" noSearch ld2={{ '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/' }}>
@@ -43,26 +44,23 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
   <section class="hero">
     <p class="kicker">Free. {nCountries} countries. {sourcesN} public sources.</p>
     <h1>Public traffic cameras. One&nbsp;globe.</h1>
-    <p class="lead">An independent directory. Find the camera for your road and open it at its official source. No account.</p>
+    <p class="lead">Find the camera for your road and open it at its official source. Weather alerts, earthquakes, fires, satellites and airspace too. Independent, no account.</p>
     <div id="hero-search" class="search hero-search" role="search">
       <form hidden>
         <label class="sr" for="hero-search-box">Search cities, roads and places</label>
-        <input id="hero-search-box" type="search" placeholder="Search a city or highway" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hero-search-list" aria-autocomplete="list" />
+        <input id="hero-search-box" type="search" placeholder="Search a city, road or layer" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hero-search-list" aria-autocomplete="list" />
         <ul id="hero-search-list" role="listbox" aria-label="Search results" hidden></ul>
         <div class="sr" role="status" aria-live="polite"></div>
       </form>
       <noscript>Search needs JavaScript. <a href="/cameras/">Cameras by place</a> <a href="/roads/">Cameras by road</a></noscript>
     </div>
-    <p class="actions"><a class="cta" href="/map/">Open the map</a> <button type="button" id="near-btn" class="cta2" hidden>Cameras near me</button> <a class="cta2" href="/cameras/">Browse all cameras</a></p>
-    <div id="near" aria-live="polite" hidden><p id="near-msg" class="meta"></p><ul id="near-list"></ul></div>
+    <p class="actions"><a class="cta" href="/near/">What is near me</a> <a class="cta2" href="/map/">Open the globe</a> <a class="cta2" href="/cameras/">Browse all cameras</a></p>
     <script type="application/json" id="near-data" set:html={JSON.stringify(near).replace(/</g, '\\u003c')}></script>
-    <p class="quick">{countryList.slice(0, 4).map((c) => <a href={countryRoute(c)}>{countryName(c)} <span>{num(byCountry[c])}</span></a>)}</p>
+    <p class="quick">{SILOS.slice(0, 4).map((x) => <a href={`/layers/${x.slug}/`}>{x.name}</a>)}</p>
     <dl class="tiles big"><div><dt>Traffic cameras</dt><dd>{num(traffic)}</dd></div><div><dt>Countries</dt><dd>{nCountries}</dd></div><div><dt>Public sources</dt><dd>{sourcesN}</dd></div>{check && <div><dt>Link checked</dt><dd>{num(total - unchecked)}</dd></div>}</dl>
   </section>
-  <h2 id="countries">Cameras by country</h2>
-  <ul class="cards">{countryList.map((c) => <li><a href={countryRoute(c)}><b>{num(byCountry[c])}</b>{countryName(c)}</a></li>)}</ul>
-  <h2>Start with a road</h2>
-  <ul class="cards roads">{roads.map((r) => <li><a href={`/roads/${roadSlug(r)}/`}><b>{r}</b>{num(byRoad[r])} cameras in driving order</a></li>)}</ul>
+  {nowList.length > 0 && <><h2 id="now">In our latest data</h2>
+  <ul class="cards now">{nowList.map((r) => <li><a href={r.href}><b>{r.big}</b>{r.text}<span class="meta">{r.asof.slice(0, 16).replace('T', ' ')} UTC</span></a></li>)}</ul></>}
   <h2 id="layers">More than traffic: map layers</h2>
   <p>The facts in a list, then the same layer on the open-source God's Eye View globe. We are not the official project. <a href="/layers/">All layers</a></p>
   <ul class="cards layers">{SILOS.map((x) => <li><a href={`/layers/${x.slug}/`}><b>{x.name}</b>{x.layers.map((id) => LAYERS.find((l) => l.id === id).name).join(', ')}</a></li>)}</ul>
@@ -78,6 +76,11 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
     <li><a href="/status/"><b>See what is down</b>Camera link checks</a></li>
     <li><a href="/saved/"><b>Save cameras</b>Kept in your browser</a></li>
   </ul>
+  <h2 id="countries">Cameras by country</h2>
+  <ul class="cards">{countryList.slice(0, 6).map((c) => <li><a href={countryRoute(c)}><b>{num(byCountry[c])}</b>{countryName(c)}</a></li>)}</ul>
+  {countryList.length > 6 && <details class="fold"><summary><b>More countries</b> <span>{countryList.length - 6}</span></summary><ul class="cards">{countryList.slice(6).map((c) => <li><a href={countryRoute(c)}><b>{num(byCountry[c])}</b>{countryName(c)}</a></li>)}</ul></details>}
+  <h2>Start with a road</h2>
+  <ul class="cards roads">{roads.map((r) => <li><a href={`/roads/${roadSlug(r)}/`}><b>{r}</b>{num(byRoad[r])} cameras in driving order</a></li>)}</ul>
   {GUIDES.length > 0 && <><h2>Guides</h2>
   <ul class="cards guides">{GUIDES.map((g) => <li><a href={`/guides/${g.slug}/`}>{g.title}</a></li>)}</ul></>}
   <p><strong>{traffic}</strong> official traffic camera links{rivers} in <strong>{nCountries}</strong> countries{!check ? '' : unchecked > 0 ? <>; our link check covers {total - unchecked} of them, and {unchecked} have no check result (<a href="/status/">see status</a>)</> : <>, each one checked by us</>}. No account, no pictures copied: every name goes to the official source. List updated {registryDate}.</p>
@@ -88,39 +91,16 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
   <h2>Traffic cameras by city</h2>
   <div class="city-groups">
     {groups.map((g) => (
-      <section>
-        <h3>{g.name}</h3>
+      <details class="fold"><summary><b>{g.name}</b> <span>{g.items.length}</span></summary>
         <ul>{g.items.map((p) => <li><a href={cityRoute(p.region, p.city)}>{p.city} traffic cameras</a> <span class="n">({p.n})</span></li>)}</ul>
-      </section>
+      </details>
     ))}
   </div>
   <p><a href="/cameras/">All countries and regions</a> | <a href="/roads/">Cameras by road</a> | <a href="/status/">Camera network status</a> | <a href="/saved/">Your saved cameras</a></p>
   <p class="meta">Globe picture: NASA Black Marble and Blue Marble (NASA EOSDIS GIBS), recoloured. NASA does not endorse this site.</p>
   <script>
-    // Optional "cameras near me": asks for the position only after a click, uses it in this browser only (nothing is sent anywhere).
-    import { nearest } from '../lib/map-params.mjs';
     import { initSearchUi } from '../lib/search-ui.mjs';
     initSearchUi(document.getElementById('hero-search'));
-    const btn = document.getElementById('near-btn');
-    if (btn && 'geolocation' in navigator) {
-      btn.hidden = false;
-      const box = document.getElementById('near'), msg = document.getElementById('near-msg'), ul = document.getElementById('near-list');
-      const items = JSON.parse(document.getElementById('near-data').textContent);
-      btn.addEventListener('click', () => {
-        box.hidden = false; ul.textContent = ''; msg.textContent = 'Finding the nearest cameras. Your position stays in this browser.';
-        navigator.geolocation.getCurrentPosition((pos) => {
-          const p = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-          const best = nearest(items, p, 3).filter((x) => x.km <= 300);
-          if (!best.length) { msg.textContent = 'No cameras within 300 km of you yet. Browse all countries below.'; return; }
-          msg.textContent = 'Nearest cameras (your position stays in this browser):';
-          for (const { i, km } of best) {
-            const li = document.createElement('li'), a = document.createElement('a');
-            a.href = i[1]; a.textContent = i[0];
-            li.append(a, ' ' + Math.round(km) + ' km away'); ul.append(li);
-          }
-        }, () => { msg.textContent = 'Location was not shared. Use the search box or browse below.'; }, { timeout: 10000, maximumAge: 600000 });
-      });
-    }
   </script>
 </Base>
 <style is:global>
@@ -143,19 +123,19 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
   main ul.cards { list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
   main ul.cards.roads { grid-template-columns: repeat(4, minmax(0, 1fr)); } main ul.cards.guides { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   main ul.cards a { display: flex; flex-direction: column; justify-content: center; min-height: 92px; box-sizing: border-box; height: 100%; padding: 16px 18px; border: 1px solid var(--glass-line); border-radius: var(--radius); background: var(--glass); color: #d7e3e9; text-decoration: none; }
-  main ul.cards.layers { grid-template-columns: repeat(3, minmax(0, 1fr)); } main ul.cards.layers b, main ul.cards.tools b { font: 600 1.05rem/1.3 var(--font-body); color: var(--fg); } main ul.cards.tools { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  main ul.cards.layers { grid-template-columns: repeat(3, minmax(0, 1fr)); } main ul.cards.now { grid-template-columns: repeat(4, minmax(0, 1fr)); } main ul.cards.now span { margin-top: 6px; } main ul.cards.layers b, main ul.cards.tools b { font: 600 1.05rem/1.3 var(--font-body); color: var(--fg); } main ul.cards.tools { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   main ul.cards.guides a { font-weight: 600; font-size: 1.08rem; line-height: 1.35; color: var(--fg); }
   main ul.cards a:hover { border-color: var(--cta); background: var(--accent-dim); }
   main ul.cards b { font: 700 1.7rem/1.2 var(--font-mono); color: #fff; }
   @media (max-width: 720px) {
     .hero { justify-content: flex-start; padding-top: 8px; min-height: calc(max(660px, 100svh) - 78px); }
     .hero .kicker { font-size: .74rem; letter-spacing: .04em; }
-    .hero .quick, .hero .actions a.cta2 { display: none; }
+    .hero .quick, .hero .actions a.cta2:last-child { display: none; } .hero .actions { flex-wrap: nowrap; gap: 8px; } .hero .actions a { padding-left: 12px; padding-right: 12px; white-space: nowrap; font-size: .8rem; }
     .tiles.big dt { font-size: .62rem; white-space: nowrap; }
     .hero .tiles.big { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 16px; }
     .tiles.big > div { padding: 0 8px; } .tiles.big > div:nth-child(4) { display: none; }
     main .hero h1 { margin: 8px 0 12px; } .hero .lead { margin-bottom: 14px; }
-    main ul.cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } main ul.cards.roads, main ul.cards.tools, main ul.cards.layers { grid-template-columns: repeat(2, minmax(0, 1fr)); } main ul.cards.guides { grid-template-columns: minmax(0, 1fr); }
+    main ul.cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } main ul.cards.roads, main ul.cards.tools, main ul.cards.layers, main ul.cards.now { grid-template-columns: repeat(2, minmax(0, 1fr)); } main ul.cards.guides { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
 <style>

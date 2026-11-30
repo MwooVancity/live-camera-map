@@ -69,8 +69,8 @@ test('the privacy page lists every map-engine host, and the engine files still n
 });
 
 test('near-me and saved cameras: no network call; only the search loader fetches, from our own files', () => {
-  const home = readFileSync(resolve('src/pages/index.astro'), 'utf8');
-  const near = home.slice(home.indexOf('navigator.geolocation'), home.indexOf('</script>', home.indexOf('navigator.geolocation')));
+  const home = readFileSync(resolve('src/pages/near/index.astro'), 'utf8');
+  const near = home.slice(home.indexOf('<script>'), home.lastIndexOf('</script>'));
   assert.ok(near.includes('getCurrentPosition'));
   assert.ok(!/fetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|Image\s*\(|localStorage|sessionStorage|\.cookie/.test(near), 'the near-me code sends or stores something');
   const saved = readFileSync(resolve('src/scripts/saved.ts'), 'utf8');

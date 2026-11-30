@@ -52,3 +52,12 @@ export function tablesOf(silo, parts, cams, regionHref, now = new Date()) {
   }
   return out;
 }
+// the homepage strip: one line per fresh part, nothing when a part is old
+export function nowRows(parts, now = new Date()) {
+  const p = (id) => freshPart(parts, id, now), out = [], add = (id, f) => { const x = p(id); if (x?.rows.length) out.push({ asof: x.asof || x.fetchedAt, ...f(x) }); };
+  add('alerts', (x) => ({ big: n(x.total), text: 'US weather alerts in force', href: '/layers/weather/' }));
+  add('quakes', (x) => ({ big: 'M ' + x.rows[0].mag.toFixed(1), text: 'strongest quake of the past day: ' + x.rows[0].place, href: '/layers/hazards/' }));
+  add('fires', (x) => ({ big: n(x.rows.length), text: 'mapped US wildfires in the list', href: '/layers/hazards/#fires' }));
+  add('launches', (x) => ({ big: x.rows[0].net.slice(5, 10), text: 'newest launch listed: ' + x.rows[0].name.replace(' | ', ': '), href: '/layers/space/#launches' }));
+  return out;
+}
