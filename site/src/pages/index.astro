@@ -44,11 +44,11 @@ const num = (n) => n.toLocaleString('en-US');
 import { GUIDES } from '../lib/guides.mjs';
 const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
 ---
-<Base title={`Free official traffic camera directory | ${SITE_NAME}`} description={`Free traffic camera directory: ${traffic} official traffic camera links${rivers} in ${nCountries} countries. No account, no quota, no ad before a camera. Each links to its official source.`} route="/" noSearch ld2={{ '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/' }}>
+<Base title={`Free public traffic camera directory | ${SITE_NAME}`} description={`Free traffic camera directory: ${traffic} official traffic camera links${rivers} in ${nCountries} countries. No account, no quota, no ad before a camera. Each links to its official source.`} route="/" noSearch ld2={{ '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/' }}>
   <Earth label={`The Earth at night with the positions of our ${num(total)} cameras`} />
   <section class="hero">
     <p class="kicker">Free. {nCountries} countries. {sourcesN} official sources.</p>
-    <h1>Official traffic cameras. One&nbsp;globe.</h1>
+    <h1>Public traffic cameras. One&nbsp;globe.</h1>
     <p class="lead">An independent directory. Find the camera for your road and open it at its official source. No account.</p>
     <div id="hero-search" class="search hero-search" role="search">
       <form hidden>

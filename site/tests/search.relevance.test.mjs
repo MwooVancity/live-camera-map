@@ -17,6 +17,7 @@ const TOP1 = [
   ['Los Angeles', US + 'los-angeles/'], ['los angeles', US + 'los-angeles/'], ['  LOS   ANGELES ', US + 'los-angeles/'], ['los ang', US + 'los-angeles/'],
   ['san jose', US + 'san-jose/'], ['San José', US + 'san-jose/'], ['sacramento', US + 'sacramento/'], ['Anah', US + 'anaheim/'], ['oakland', US + 'oakland/'],
   ['Elkford', BC + 'elkford/'], ['fort st john', BC + 'fort-st-john/'], ['Fort St. John', BC + 'fort-st-john/'], ['fort st', BC + 'fort-st-john/'], ['campbell r', BC + 'campbell-river/'], ['dawson', BC + 'dawson-creek/'],
+  ['Donner Pass', '/passes/donner-pass/'], ['donner', '/passes/donner-pass/'],
   ['I-405', '/roads/i-405/'], ['I 405', '/roads/i-405/'], ['Interstate 405', '/roads/i-405/'], ['i405', '/roads/i-405/'], ['i-5', '/roads/i-5/'], ['interstate 5', '/roads/i-5/'], ['I 80', '/roads/i-80/'],
   ['US-101', '/roads/us-101/'], ['us 101', '/roads/us-101/'], ['U.S. 101', '/roads/us-101/'], ['SR-99', '/roads/sr-99/'], ['State Route 99', '/roads/sr-99/'], ['Highway 1', '/roads/sr-1/'], ['hwy 1', '/roads/sr-1/'], ['i 10', '/roads/i-10/'],
   ['california', '/cameras/united-states/california/'], ['british columbia', '/cameras/canada/british-columbia/'], ['canada', '/cameras/canada/'], ['united states', '/cameras/united-states/'],

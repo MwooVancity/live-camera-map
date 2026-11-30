@@ -2,6 +2,7 @@
 // links to a page only if pageList says that page exists. Never a per-camera page (plan.md section 8).
 // Beats Argos by: the index is made from the same registry and page list as the pages, so a result can never point at a page that is not built
 // and a town with no page still gets a result (its map position) instead of nothing.
+import { PASSES, passCams } from './passes.mjs';
 import { roadSlug, countryOf } from '../../../ops/importers/lib/registry.mjs';
 import { pageList, curatedPlaces, curatedRoads, roadCams, ROAD_REGIONS, countryRoute, regionRoute, cityRoute, countryName, slugify } from './pages.mjs';
 import { normalize, roadNorm } from './search-core.mjs';
@@ -76,6 +77,10 @@ export function buildEntries(cams, gazetteer = []) {
     if (!routes.has(url)) continue;
     const on = rc.filter((c) => roadSlug(c.road) === slug);
     add({ id: `road:${slug}`, kind: 'road', name: road, norm: roadNorm(road), ...where('california'), region: [...new Set(on.map((c) => c.regionName))].sort().join(', '), road, ...centre(on), url });
+  }
+  for (const p of PASSES) {
+    const on = passCams(p, usable), url = `/passes/${p.slug}/`;
+    if (on.length && routes.has(url)) add({ id: `pass:${p.slug}`, kind: 'road', name: p.name, ...where(p.region), region: on[0].regionName, road: p.road, ...centre(on), url });
   }
   // camera names: the link goes to the camera's city page, else its road page, else the official source. Neither city nor road pages have per-camera anchors, so no anchor is added.
   for (const c of usable) {
