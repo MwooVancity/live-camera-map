@@ -1,19 +1,19 @@
 # Plan: God's Eye View (godseyeview.ca)
 
-Older detail: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-full.md.
+Older: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-full.md.
 
 ## Next (top to bottom; the Stop hook reads this heading)
-1. WAITING search data: local time. Live 2026-11-30: redesign, stretch view, /layers/. City pages still long (Los Angeles 20 screens).
+1. Build: one row per closure; short city pages; phone tables as cards; globe layers inside /map/; layers in search; near me for all layers. Local time: WAITING search data.
 2. WAITING Mike: uses film failed review twice; not posted. Open: rights (California, NASA GIBS), phone overlays, post text, takedown plan. Packet: 2026-11-30-video-end-to-end.md.
 3. WAITING owner: five guide drafts refused by guide-gate; first pass needs its PAGES.md line.
 4. WAITING server: 813 parity gaps, Data Library hosts, Directions.
 6. WAITING feed: Estonia road page is an old cached copy on the live site (its feed times out; search-blocked). Never merge the 558 views; tfl and taiwanwra keep their last good rows.
 1. WAITING next staging run (75 min limit).
 3. WAITING ChatGPT upload limit: same screens to a fresh ChatGPT. First pages to index: /, /roads/i-5/, /cameras/finland/finland/, /cameras/united-kingdom/london/, /cameras/united-states/california/los-angeles/. Positions: docs/chatgpt-prompts/2026-11-29-go-live-readiness.md.
-7. WAITING search data (minute-fresh, needs a browser fetch; few places each): I-10 truck parking (6 sites), Hong Kong journey times; Orange County times cut (fake positions). WAITING go-live: reliability history, refresh interval, incident to camera.
+7. WAITING search data (minute-fresh, needs a browser fetch; few places each): I-10 truck parking (6 sites), Hong Kong journey times. WAITING go-live: reliability history, refresh interval, incident to camera.
 8. WAITING search data: border, agency, ferry, hazard pages, Photon, Queensland, Kentucky, Spanish.
 9. WAITING go-live: HSTS, real phone, mobile speed, Rich Results Test, licence expiry 2027-05-21.
-10. WAITING go-live: free listings (awesome-lists, OSM wiki), owner posts; Gemini info-gain run when its limit resets.
+10. WAITING go-live: free listings (awesome-lists, OSM wiki), owner posts;
 12. WAITING server or keys: Ontario, WSDOT, BK-1, BD-1, CCTV-NOSWITCH, /api/route throttle, proxy CSP, rehearsals, then live layers; /api/firms and /api/mapillary/status in the proxy. SWEEP 12.
 
 ## 1. OWNER ONLY
