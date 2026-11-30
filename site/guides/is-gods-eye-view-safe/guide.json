@@ -1,0 +1,591 @@
+{
+ "date": "2026-11-29",
+ "expires": "2027-03-01",
+ "order": 2,
+ "title": "Is God's Eye View safe? What it contacts and costs",
+ "desc": "What God's Eye View contacts, installs, exposes and can bill you for, measured on a real laptop, and which parts are not live.",
+ "need": "Before I run it or paste in a key: what does it connect to, who can reach it, what can cost money, and what is simulated?",
+ "answer": "We cannot tell you any program is safe. In the browser, with no key, it asked four outside hosts before any click (its local server was not recorded). Our laptop refused connections from its network address, and npm flagged eight developer-tool issues. Its makers say it is not a hardened production service.",
+ "answerClaims": [
+  "hosts",
+  "local",
+  "audit",
+  "hard"
+ ],
+ "keywords": [
+  {
+   "term": "is gods eye view safe",
+   "value": "10-100, no data before this autumn",
+   "tool": "Google Keyword Planner, all countries, monthly",
+   "date": "2026-11-29"
+  },
+  {
+   "term": "is gods eye view legit",
+   "value": "10-100",
+   "tool": "Google Keyword Planner, all countries, monthly",
+   "date": "2026-11-29"
+  },
+  {
+   "term": "is gods eye view free",
+   "value": "10-100",
+   "tool": "Google Keyword Planner, all countries, monthly",
+   "date": "2026-11-29"
+  },
+  {
+   "term": "is god's eye view safe to download",
+   "value": "listed",
+   "tool": "Google suggestions, US",
+   "date": "2026-11-29"
+  }
+ ],
+ "serp": [
+  {
+   "url": "https://explainx.ai/blog/gods-eye-view-open-source-spy-satellite-simulator-august-2026",
+   "opened": true,
+   "has": "localhost note, browser-visible keys, simulated traffic",
+   "lacks": "hosts contacted, audit result; says a Google key is required"
+  },
+  {
+   "url": "https://www.stork.ai/blog/this-free-spy-simulator-runs-on-public-data",
+   "opened": true,
+   "has": "simulated cars and estimated cameras",
+   "lacks": "network test, audit, key exposure, costs"
+  },
+  {
+   "url": "https://godseyeview.ai/online/",
+   "opened": true,
+   "has": "which site is official, warning on hosted copies",
+   "lacks": "network and key detail"
+  },
+  {
+   "url": "https://godseyeview.ai/guide/",
+   "opened": true,
+   "has": "where keys are stored, voice limits",
+   "lacks": "audit, hosts, what outsiders can reach"
+  },
+  {
+   "url": "https://github.com/bilawalsidhu/gods-eye-view/blob/main/SECURITY.md",
+   "opened": true,
+   "has": "the full threat notes",
+   "lacks": "plain words, measured results"
+  }
+ ],
+ "gain": [
+  {
+   "text": "Four hosts listed by name",
+   "claim": "hosts"
+  },
+  {
+   "text": "Tested from the network address: refused",
+   "claim": "local"
+  },
+  {
+   "text": "Both audit numbers side by side",
+   "claim": "audit"
+  }
+ ],
+ "claims": [
+  {
+   "id": "hosts",
+   "source": "data/gev-install/summary.txt",
+   "quote": "outside hosts before any click: fonts.googleapis.com, fonts.gstatic.com, services.arcgisonline.com, terrain.reearth.land, page errors 0",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "local",
+   "source": "data/gev-install/summary.txt",
+   "quote": "listening only on [::1]:4173, reachable from the network address: false",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "audit",
+   "source": "data/gev-install/summary.txt",
+   "quote": "npm audit \"8 vulnerabilities (6 moderate, 2 high)\", npm audit --omit=dev \"found 0 vulnerabilities\"",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "scripts",
+   "source": "data/gev-install/summary.txt",
+   "quote": "packages with install scripts: esbuild, puppeteer, vue-demi",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "hard",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/SECURITY.md",
+   "quote": "It is built for exploration, demos, and learning — not as a hardened production service.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "server",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/SECURITY.md",
+   "quote": "secret-bearing API keys stay on the server side.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "browser",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/SECURITY.md",
+   "quote": "be visible in browser devtools.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "billed",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/SECURITY.md",
+   "quote": "An unrestricted key in a public deployment can be abused and billed to you.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "plain",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "These are local plaintext files",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "lan",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/SECURITY.md",
+   "quote": "every device on that network can drive the proxies and spend your OpenAI / Google / OpenSky / AISStream / TomTom / FIRMS quota",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "mcp",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/SECURITY.md",
+   "quote": "any program on your machine can use the tools",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "radio",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/SECURITY.md",
+   "quote": "so the broadcaster sees the listener's IP address",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "traffic",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "individual vehicle positions are not live observations",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "coarse",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "trajectories are coarse estimates.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "late",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "often minutes late",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "nav",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "Data may be delayed, incomplete, modeled, inferred, or wrong. Do not use it",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "nokey",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "Local setup needs no account or API keys.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "paid",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "Of the three 🔴 ones, Google Maps and OpenAI are metered and Liveuamap is a paid subscription",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "name",
+   "source": "https://godseyeview.ai/brand",
+   "quote": "The MIT license covers the code, not the name",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "off",
+   "source": "https://godseyeview.ai/online/",
+   "quote": "is the only official website for God",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "shared",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/SECURITY.md",
+   "quote": "but then it cannot carry a referrer restriction at all",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "split",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/SECURITY.md",
+   "quote": "the browser key referrer-restricted to Map Tiles + Maps JavaScript API, the server key IP-restricted",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "ion",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "The free Community plan is for eligible individual, personal/non-commercial use and has quotas",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "mapi",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "Mapillary, which is free, is lit by default when its token is set",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "cap5",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "**$5 hard cap**. ChatGPT OAuth is an explicit choice in Provider Settings. Its usage is tracked without an API-dollar estimate or spend cap.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "mint",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/SECURITY.md",
+   "quote": "on the signed-in ChatGPT account",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "chat",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/SECURITY.md",
+   "quote": "send the conversation to OpenAI Chat Completions or Gemini",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "ll2",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "Optional paid token for higher limits (🟢 no key needed for public access)",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "freek",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "**$0 with a signup.** AISStream, FIRMS, TomTom, OpenSky, World News API",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "conf",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/SECURITY.md",
+   "quote": "layout and logs the submitted values",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "fse",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/package-lock.json",
+   "quote": "\"hasInstallScript\": true, \"license\": \"MIT\", \"optional\": true, \"os\": [ \"darwin\" ]",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "alert",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "a budget alert alone does not stop spending",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "srcs",
+   "source": "https://godseyeview.ai/download/",
+   "quote": "The official sources are",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "lic",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/LICENSE",
+   "quote": "Copyright (c) 2026 Bilawal Sidhu",
+   "read": "2026-11-29"
+  }
+ ],
+ "blocks": [
+  {
+   "h": "What it contacted before we clicked anything",
+   "img": {
+    "file": "first-open.webp",
+    "alt": "God's Eye View just opened on a laptop, welcome card over the globe, no key added",
+    "width": 1366,
+    "height": 800
+   },
+   "caption": "This screen, with no key, is what the list below belongs to.",
+   "credit": "Screen: God's Eye View by Bilawal Sidhu and Halfpixel (upstream e94dde4f8), map Esri, Maxar, Earthstar Geographics and the GIS User Community. Recorded by us.",
+   "head": [
+    "Host",
+    "What it is"
+   ],
+   "rows": [
+    {
+     "cells": [
+      "services.arcgisonline.com",
+      "Esri, the satellite pictures"
+     ],
+     "c": [
+      "hosts"
+     ]
+    },
+    {
+     "cells": [
+      "terrain.reearth.land",
+      "Terrain heights"
+     ],
+     "c": [
+      "hosts"
+     ]
+    },
+    {
+     "cells": [
+      "fonts.googleapis.com",
+      "Google fonts"
+     ],
+     "c": [
+      "hosts"
+     ]
+    },
+    {
+     "cells": [
+      "fonts.gstatic.com",
+      "Google fonts"
+     ],
+     "c": [
+      "hosts"
+     ]
+    }
+   ],
+   "c": [
+    "hosts"
+   ],
+   "note": "This is the browser only. Switching on a layer contacts that layer's source, and the local server makes requests of its own that this test did not record."
+  },
+  {
+   "h": "Who can reach your copy",
+   "p": "On our Windows laptop it listened on this computer only, and a connection to the laptop's own network address was refused. If you start it with --host 0.0.0.0, every device on that network can send requests through your copy and use up your paid quotas; that is not the same as reading the keys kept on the server. Other programs on your own computer can use its tools either way.",
+   "c": [
+    "local",
+    "lan",
+    "mcp"
+   ]
+  },
+  {
+   "h": "What the security check said",
+   "p": "npm flagged 8 issues, 6 moderate and 2 high. Leaving out developer tools it found 0. Quoting only the second number would mislead, because the developer server is what runs on your computer. We did not test whether any of the 8 can be used against you. On Windows npm named three parts that have an install script: esbuild, puppeteer and vue-demi; the lock file also has fsevents, for Macs only.",
+   "c": [
+    "audit",
+    "scripts",
+    "fse"
+   ]
+  },
+  {
+   "h": "Keys: what leaks and what bills",
+   "head": [
+    "Key",
+    "Who can see it",
+    "Can it cost you?"
+   ],
+   "rows": [
+    {
+     "cells": [
+      "None",
+      "Nobody",
+      "No. The local setup needs none"
+     ],
+     "c": [
+      "nokey"
+     ]
+    },
+    {
+     "cells": [
+      "Google Maps",
+      "Anyone who opens your page can read it in the browser tools",
+      "Yes, metered. Restrict the browser key to the web address you open and to Map Tiles and Maps JavaScript; place search needs a second, server-only key. One shared key cannot be restricted that way"
+     ],
+     "c": [
+      "browser",
+      "billed",
+      "paid",
+      "shared",
+      "split"
+     ]
+    },
+    {
+     "cells": [
+      "Cesium ion",
+      "Readable in the browser",
+      "Free plan for eligible personal, non-commercial use, with quotas"
+     ],
+     "c": [
+      "browser",
+      "ion"
+     ]
+    },
+    {
+     "cells": [
+      "Mapillary",
+      "Readable in the browser; meant for that",
+      "A free token"
+     ],
+     "c": [
+      "browser",
+      "mapi"
+     ]
+    },
+    {
+     "cells": [
+      "OpenAI",
+      "Stays with your local server",
+      "Yes, metered. The program ends one voice session at its own estimate of 5 dollars; the next session starts at zero, and typed chat is not covered"
+     ],
+     "c": [
+      "server",
+      "paid",
+      "cap5",
+      "chat"
+     ]
+    },
+    {
+     "cells": [
+      "ChatGPT sign-in",
+      "Other programs on your computer can use the session",
+      "Experimental. Uses your own account; the program sets no spending cap"
+     ],
+     "c": [
+      "cap5",
+      "mint"
+     ]
+    },
+    {
+     "cells": [
+      "Gemini",
+      "Stays with your local server",
+      "Typed chat and voice use your key; check your plan"
+     ],
+     "c": [
+      "chat"
+     ]
+    },
+    {
+     "cells": [
+      "Launch Library 2",
+      "Stays with your local server",
+      "Optional paid token; launches work without it"
+     ],
+     "c": [
+      "ll2"
+     ]
+    },
+    {
+     "cells": [
+      "Liveuamap",
+      "Stays with your local server",
+      "Yes, a paid subscription"
+     ],
+     "c": [
+      "server",
+      "paid"
+     ]
+    },
+    {
+     "cells": [
+      "AISStream, FIRMS, TomTom, OpenSky, World News",
+      "Stays with your local server",
+      "Free with a sign-up; each has a limit"
+     ],
+     "c": [
+      "server",
+      "freek"
+     ]
+    }
+   ],
+   "note": "Keys you type are saved as plain text on your computer. With Pinokio use the POWER UP panel and never its 8.0.40 Configure form, which writes the keys to a log. Chat and voice send your words to OpenAI or Gemini. Playing a radio station shows that station your internet address.",
+   "c": [
+    "plain",
+    "radio",
+    "conf",
+    "chat"
+   ]
+  },
+  {
+   "h": "What is live and what is not",
+   "head": [
+    "You see",
+    "What it really is"
+   ],
+   "rows": [
+    {
+     "cells": [
+      "Cars in the streets",
+      "Simulated. Even with a traffic key the single cars are not real"
+     ],
+     "c": [
+      "traffic"
+     ]
+    },
+    {
+     "cells": [
+      "Where a camera points, rocket paths",
+      "Rough estimates"
+     ],
+     "c": [
+      "coarse"
+     ]
+    },
+    {
+     "cells": [
+      "Aircraft",
+      "Real reports, often minutes late, drawn as a smooth curve"
+     ],
+     "c": [
+      "late"
+     ]
+    }
+   ],
+   "note": "The project says its data may be wrong. Never use it for navigation or an emergency.",
+   "c": [
+    "nav"
+   ]
+  },
+  {
+   "h": "Free, official, allowed?",
+   "p": "The code is under the MIT licence. That covers the code, not the name or the data, and some data may not be used commercially. The makers say godseyeview.ai is the only official website. This site is not it.",
+   "c": [
+    "lic",
+    "name",
+    "off"
+   ]
+  },
+  {
+   "h": "If you decide to run it",
+   "steps": [
+    "Take it only from github.com/bilawalsidhu/gods-eye-view or God's Eye View on Pinokio, the two sources the makers name.",
+    "Start with no key at all.",
+    "Keep the normal start command; do not add a host option on a network you share.",
+    "Before adding a billed key, restrict it and set a hard quota with the company. A budget alert alone does not stop spending.",
+    "Run npm audit yourself on the day, and read SECURITY.md in the project for how to report a problem.",
+    "To undo it: stop the program, delete its folder, sign out of Codex if you used the ChatGPT sign-in, and cancel your keys at the companies that gave them."
+   ],
+   "c": [
+    "srcs",
+    "nokey",
+    "lan",
+    "billed",
+    "audit",
+    "alert",
+    "plain"
+   ]
+  }
+ ],
+ "job": {
+  "claims": [
+   "hosts",
+   "local",
+   "audit"
+  ],
+  "did": "We opened the newest version with no key on five clean machines and a Windows 11 laptop and recorded each http or https host the browser asked in the first 20 to 45 seconds. On the laptop only, we checked what it listened on, tried to connect from the network address, and ran both npm audits. Two of the clean machines ran Node 22, which the project does not support.",
+  "machine": "Windows 11 laptop, clean Windows, Mac, Ubuntu",
+  "version": "Upstream commit e94dde4f8, version 0.3.0",
+  "date": "2026-11-29",
+  "failures": [
+   "npm flagged eight issues in developer tools.",
+   "On both clean Windows machines the second page load timed out, so their list is from the desktop page only."
+  ],
+  "notTested": [
+   "WebSocket connections, which our recorder did not keep",
+   "Whether any flagged issue can be exploited here",
+   "What the local server sends out on its own",
+   "Every layer's own contacts",
+   "Analytics or telemetry: we did not look for it thoroughly enough to say",
+   "Pinokio and Docker copies"
+  ]
+ }
+}

@@ -1,0 +1,609 @@
+{
+ "date": "2026-11-29",
+ "expires": "2027-03-01",
+ "order": 4,
+ "title": "How to use God's Eye View: keys, layers, first steps",
+ "desc": "Short clips of each action, every keyboard key, and what each layer needs and really shows, tested with no key.",
+ "need": "It is running. What do I press first, what do the keys do, and which layers work without a key?",
+ "answer": "Press F for layers, Ctrl K to fly to a place, 1 to 6 to change the look, V to hide the panels. With no key at all, earthquakes and satellites loaded and place search worked in our test.",
+ "answerClaims": [
+  "screen",
+  "keyf",
+  "omni"
+ ],
+ "keywords": [
+  {
+   "term": "how to use gods eye view",
+   "value": "10-100",
+   "tool": "Google Keyword Planner, all countries, monthly",
+   "date": "2026-11-29"
+  },
+  {
+   "term": "gods eye view tutorial",
+   "value": "10-100",
+   "tool": "Google Keyword Planner, all countries, monthly",
+   "date": "2026-11-29"
+  },
+  {
+   "term": "god's eye view how to use",
+   "value": "listed",
+   "tool": "Google and YouTube suggestions",
+   "date": "2026-11-29"
+  }
+ ],
+ "serp": [
+  {
+   "url": "https://godseyeview.ai/guide/",
+   "opened": true,
+   "has": "mission names, short key list, share and reset",
+   "lacks": "layer table, full keys, clips, live or simulated per layer"
+  },
+  {
+   "url": "https://pyshine.com/Gods-Eye-View-Browser-Spy-Satellite-OSINT/",
+   "opened": true,
+   "has": "layer list with keys, some shortcuts",
+   "lacks": "O, V, F keys; says styles 1 to 7 where the code has 6"
+  },
+  {
+   "url": "https://aitoolsreview.co.uk/insights/gods-eye-view-open-source",
+   "opened": true,
+   "has": "feed notes",
+   "lacks": "shortcuts; says nothing is simulated, the README says traffic is"
+  },
+  {
+   "url": "https://godseyeview.space/guides/how-to-use-gods-eye-view/",
+   "opened": true,
+   "has": "controls and key notes in text",
+   "lacks": "pictures, clips, tests"
+  },
+  {
+   "url": "https://godseyeview.space/guides/gods-eye-view-layers-explained/",
+   "opened": true,
+   "has": "22 layers in text",
+   "lacks": "the rows on screen now, which are 38"
+  }
+ ],
+ "gain": [
+  {
+   "text": "Style names read off the screen for keys 1 to 6",
+   "claim": "screen"
+  },
+  {
+   "text": "Keys missing from the README: O, V, F",
+   "claim": "keyf"
+  },
+  {
+   "text": "Corrects nothing is simulated",
+   "claim": "sim"
+  }
+ ],
+ "claims": [
+  {
+   "id": "screen",
+   "source": "data/gev-install/summary.txt",
+   "quote": "key 1 NORMAL, key 2 CRT, key 3 NVG, key 4 FLIR, key 5 ANIME, key 6 NOIR; key O before choosing a place showed FLY TO A POI FIRST; V hides the panels and shows EXIT CLEAN VIEW; F opens Data Layers; C opens the CCTV panel",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "rows",
+   "source": "data/gev-install/summary.txt",
+   "quote": "38 rows in Data Layers and Utilities; Earthquakes showed 37 and Satellites 1.3K with no key; Lake Tahoe was found and flown to with no key",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "firstr",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "Choose **Space Missions**, **Environmental**, or **Explore Manually**",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "first",
+   "source": "data/gev-install/summary.txt",
+   "quote": "\"Where do you want to start?\" with SPACE MISSIONS, ENVIRONMENTAL, EXPLORE MANUALLY",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "keyf",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/src/ui/applicationShortcuts.js",
+   "quote": "if (key === 'f') actions.toggleLayers();",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "keys",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "`H` HUD · `D` detection · `C` CCTV",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "esc",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "frame rate · `Esc` out.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "cctv",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/src/ui/applicationShell.js",
+   "quote": "Toggles the CCTV layer",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "nav",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "Do not use it",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "cover",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "Rain radar (contiguous US)",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "light",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "Lightning density (Americas and Pacific)",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "cyc",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "Advisory positions, forecast tracks and uncertainty cones",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "iss",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "press **Follow** on its card",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "power",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "click the **POWER UP** chip in the bottom-right corner",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "ion",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "**Google Photorealistic 3D cities** and world terrain",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "metered",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "Of the three 🔴 ones, Google Maps and OpenAI are metered",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "omni",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/src/ui/views/panels/Omnibar.vue",
+   "quote": "from anywhere outside a text input, or",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "coord",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "Type decimal coordinates",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "track",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "Camera locks on, draws a fading trail",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "cock",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/src/ui/cockpitInput.js",
+   "quote": "entry is by double-click or the entry buttons.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "sim",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "individual vehicle positions are not live observations",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "late",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "often minutes late",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "pose",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "every camera draws its estimated coverage volume",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "bundle",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "**Bundled static infrastructure:** Datacenters (4,352), Dams (706), and Submarine Cables (712).",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "sharec",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/docs/SHARE-LINK-FORMAT.md",
+   "quote": "A share link restores a view",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "app",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/docs/SHARE-LINK-FORMAT.md",
+   "quote": "is wherever the app is served",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "reset",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/src/ui/views/panels/GlobeActions.vue",
+   "quote": "Reset camera and return to full globe view",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "ships",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "| 🚢 Live global ships",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "firms",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "| 🔥 Live active fires",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "nokeys",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "No key needed for Wind, Rain radar, Satellite clouds, Lightning density",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "weather",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "GFS or ECMWF forecast wind, replay observed radar",
+   "read": "2026-11-29"
+  }
+ ],
+ "blocks": [
+  {
+   "h": "Fly somewhere",
+   "video": {
+    "webm": "search.webm",
+    "mp4": "search.mp4",
+    "poster": "search.webp",
+    "alt": "Typing Lake Tahoe in the search bar and flying down to the lake",
+    "seconds": 20,
+    "width": 1280,
+    "height": 720
+   },
+   "caption": "No key. The picture sharpens as it loads.",
+   "credit": "Screen: God's Eye View by Bilawal Sidhu and Halfpixel (upstream e94dde4f8), map Esri, Maxar, Earthstar Geographics and the GIS User Community. Recorded by us.",
+   "steps": [
+    {
+     "t": "Press Ctrl K (Cmd K on a Mac) or the / key.",
+     "c": [
+      "omni"
+     ]
+    },
+    {
+     "t": "Type a place, or coordinates.",
+     "c": [
+      "coord"
+     ]
+    },
+    {
+     "t": "Press Enter. The globe button at the top brings back the whole Earth.",
+     "c": [
+      "reset"
+     ]
+    }
+   ],
+   "c": [
+    "rows"
+   ]
+  },
+  {
+   "h": "Turn on a layer",
+   "video": {
+    "webm": "layers.webm",
+    "mp4": "layers.mp4",
+    "poster": "layers.webp",
+    "alt": "Opening Data Layers and switching on earthquakes and then satellites",
+    "seconds": 14,
+    "width": 1280,
+    "height": 720
+   },
+   "caption": "Earthquakes, then satellites. Counts change with the day.",
+   "credit": "Screen: God's Eye View by Bilawal Sidhu and Halfpixel (upstream e94dde4f8), map Esri, Maxar, Earthstar Geographics and the GIS User Community. Recorded by us. Data: USGS, CelesTrak.",
+   "steps": [
+    "Press F to open Data Layers.",
+    "Press ON beside a row. Its count and its source appear.",
+    "Click an aircraft to follow it. Click a satellite once to select it, then again or press Follow on its card to ride along."
+   ],
+   "c": [
+    "keyf",
+    "rows",
+    "track",
+    "iss"
+   ]
+  },
+  {
+   "h": "Change the look",
+   "video": {
+    "webm": "styles.webm",
+    "mp4": "styles.mp4",
+    "poster": "styles.webp",
+    "alt": "The globe changing through CRT, night vision, thermal, anime and noir looks",
+    "seconds": 11,
+    "width": 1280,
+    "height": 720
+   },
+   "caption": "Keys 2, 3, 4, 5, 6, then 1. These are filters over the same picture, not sensors.",
+   "credit": "Screen: God's Eye View by Bilawal Sidhu and Halfpixel (upstream e94dde4f8), map Esri, Maxar, Earthstar Geographics and the GIS User Community. Recorded by us.",
+   "steps": [
+    "Press 2 for CRT, 3 for NVG, 4 for FLIR, 5 for Anime, 6 for Noir.",
+    "Press 1 to go back to Normal."
+   ],
+   "c": [
+    "screen"
+   ]
+  },
+  {
+   "h": "Hide everything",
+   "video": {
+    "webm": "clean-view.webm",
+    "mp4": "clean-view.mp4",
+    "poster": "clean-view.webp",
+    "alt": "Pressing V hides the panels; dragging turns the globe; V again brings them back",
+    "seconds": 8,
+    "width": 1280,
+    "height": 720
+   },
+   "caption": "Good for looking. If you publish a picture, keep the map credit in it.",
+   "credit": "Screen: God's Eye View by Bilawal Sidhu and Halfpixel (upstream e94dde4f8), map Esri, Maxar, Earthstar Geographics and the GIS User Community. Recorded by us.",
+   "steps": [
+    "Press V. Drag to turn the globe.",
+    "Press V again, or Exit clean view."
+   ],
+   "c": [
+    "screen"
+   ]
+  },
+  {
+   "h": "Keys",
+   "head": [
+    "Key",
+    "What it does",
+    "Who says so"
+   ],
+   "rows": [
+    {
+     "cells": [
+      "1 to 6",
+      "Normal, CRT, NVG, FLIR, Anime, Noir",
+      "We pressed them"
+     ],
+     "c": [
+      "screen"
+     ]
+    },
+    {
+     "cells": [
+      "F",
+      "Data Layers opens",
+      "We pressed it"
+     ],
+     "c": [
+      "screen",
+      "keyf"
+     ]
+    },
+    {
+     "cells": [
+      "V",
+      "Clean view on and off",
+      "We pressed it"
+     ],
+     "c": [
+      "screen"
+     ]
+    },
+    {
+     "cells": [
+      "C",
+      "Turns the camera layer on and opens its panel; again turns it off. It is not the cockpit",
+      "We pressed it; on and off is from the code"
+     ],
+     "c": [
+      "screen",
+      "cctv",
+      "cock"
+     ]
+    },
+    {
+     "cells": [
+      "O",
+      "Said Fly to a POI first before we chose a place",
+      "We pressed it; we did not go on to orbit"
+     ],
+     "c": [
+      "screen"
+     ]
+    },
+    {
+     "cells": [
+      "H, D, the key left of 1, Esc",
+      "HUD, detection, frame rate, out",
+      "The README"
+     ],
+     "c": [
+      "keys",
+      "esc"
+     ]
+    },
+    {
+     "cells": [
+      "Ctrl K, Cmd K or /",
+      "Search",
+      "We pressed Ctrl K; the rest is from the code"
+     ],
+     "c": [
+      "omni"
+     ]
+    },
+    {
+     "cells": [
+      "Double-click a followed aircraft",
+      "Cockpit",
+      "The code; not tested"
+     ],
+     "c": [
+      "cock"
+     ]
+    }
+   ],
+   "c": [
+    "keys"
+   ]
+  },
+  {
+   "h": "Which layers need a key, and what they really show",
+   "head": [
+    "Layer",
+    "Key",
+    "What it really is"
+   ],
+   "rows": [
+    {
+     "cells": [
+      "Earthquakes, Satellites",
+      "None",
+      "Loaded for us with no key"
+     ],
+     "c": [
+      "rows"
+     ]
+    },
+    {
+     "cells": [
+      "Wind, rain radar, clouds, lightning, cyclones",
+      "None",
+      "Wind is a forecast. Rain radar covers the contiguous United States only; lightning is density over the Americas and Pacific; cyclone tracks include forecasts and do not cover each ocean the same way"
+     ],
+     "c": [
+      "nokeys",
+      "weather",
+      "cover",
+      "light",
+      "cyc"
+     ]
+    },
+    {
+     "cells": [
+      "Live flights",
+      "None, with limits",
+      "Real reports, often minutes late"
+     ],
+     "c": [
+      "late"
+     ]
+    },
+    {
+     "cells": [
+      "Live vessels",
+      "A free AISStream key",
+      "Ship position reports; cover and delay vary"
+     ],
+     "c": [
+      "ships"
+     ]
+    },
+    {
+     "cells": [
+      "Active fires",
+      "A free NASA key",
+      "Satellite fire points"
+     ],
+     "c": [
+      "firms"
+     ]
+    },
+    {
+     "cells": [
+      "Street traffic",
+      "None, or TomTom",
+      "Simulated cars, never real single cars"
+     ],
+     "c": [
+      "sim"
+     ]
+    },
+    {
+     "cells": [
+      "Cameras",
+      "None for many",
+      "Pictures from cities; where they point is estimated"
+     ],
+     "c": [
+      "pose"
+     ]
+    },
+    {
+     "cells": [
+      "Data centers, dams",
+      "None",
+      "Fixed lists that come with the program"
+     ],
+     "c": [
+      "bundle"
+     ]
+    }
+   ],
+   "p": "The project says not to use its data for navigation or emergencies; for a fire or storm use your official alerts. The panel had 38 rows on the day. These are the ones people ask about. If a row that needs a key stays empty, the POWER UP chip at bottom right takes keys; Google Maps and OpenAI ones are metered. Without a key you get satellite pictures over terrain and no 3D cities; those need a Cesium key (its free plan is for personal, non-commercial use) or a metered Google key.",
+   "c": [
+    "rows",
+    "nav",
+    "power",
+    "metered",
+    "ion"
+   ]
+  },
+  {
+   "h": "First launch",
+   "p": "Choose Space Missions, Environmental or Explore Manually. Some older guides speak of a Live Contacts choice; the version we ran did not offer it. Flights are under F.",
+   "c": [
+    "first",
+    "firstr"
+   ]
+  },
+  {
+   "h": "Share what you see",
+   "p": "The link button copies an address that brings back your view, and it can include what you were following. On your own computer it starts with localhost, so it opens only for someone who runs the program too. Think before you send one that shows your home.",
+   "c": [
+    "sharec",
+    "app"
+   ]
+  }
+ ],
+ "job": {
+  "claims": [
+   "screen",
+   "rows"
+  ],
+  "did": "We started the newest version with no key on a Windows 11 laptop, pressed the keys marked as pressed, and recorded the program window, never the desktop.",
+  "machine": "Windows 11 laptop, Intel UHD Graphics, Chrome",
+  "version": "Upstream commit e94dde4f8, version 0.3.0",
+  "date": "2026-11-29",
+  "failures": [
+   "Orbit did nothing until a place was chosen.",
+   "Cameras were left out of the clips because their pictures belong to others."
+  ],
+  "notTested": [
+   "Layers that need a key",
+   "Voice, cockpit and ship bridge",
+   "Whether every one of the 38 rows loads",
+   "A Mac or a phone"
+  ]
+ }
+}

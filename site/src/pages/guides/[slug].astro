@@ -15,6 +15,7 @@ const heads = g.blocks.filter((b) => b.h).map((b) => b.h);
   <article class="guide">
   <h1>{g.title}</h1>
   <p class="answer">{g.answer}{(g.answerClaims || []).map((c) => <sup><a href={`#s${n.get(c)}`}>{n.get(c)}</a></sup>)}</p>
+  <p class="meta indep">Independent guide. Not made by, or affiliated with, the makers of God's Eye View or any agency named here. <a href="/about/">Report a mistake</a>.</p>
   <p class="stamp"><span>Tested {g.job.date}</span><span>{g.job.machine}</span><span>{g.job.version}</span><span>Checked again by {g.expires}</span></p>
   {heads.length > 3 && <nav class="toc" aria-label="On this page">{heads.map((h) => <a href={`#${id(h)}`}>{h}</a>)}</nav>}
   {g.blocks.map((b) => <section class={b.warn ? 'warn' : undefined}>
@@ -22,11 +23,10 @@ const heads = g.blocks.filter((b) => b.h).map((b) => b.h);
     {b.p && <p>{b.p}{(b.c || []).map((c) => <sup><a href={`#s${n.get(c)}`}>{n.get(c)}</a></sup>)}</p>}
     {(b.video || b.img) && <figure>
       {b.video && <video controls muted loop playsinline preload="none" poster={med(b.video.poster)} width={b.video.width} height={b.video.height} aria-label={b.video.alt} data-clip><source src={med(b.video.webm)} type="video/webm" /><source src={med(b.video.mp4)} type="video/mp4" /></video>}
-      {b.img && <img src={med(b.img.file)} alt={b.img.alt} width={b.img.width} height={b.img.height} loading="lazy" decoding="async" />}
+      {b.img && <img src={med(b.img.file)} alt={b.img.alt} width={b.img.width} height={b.img.height} class={b.img.height > b.img.width ? 'tall' : undefined} loading="lazy" decoding="async" />}
       <figcaption>{b.caption} <span class="meta">{b.credit}</span></figcaption>
     </figure>}
-    {b.steps && <ol class="steps">{b.steps.map((s) => <li>{typeof s === 'string' ? s : s.t}{typeof s !== 'string' && s.code && <pre><code>{s.code}</code></pre>}{(typeof s === 'string' ? [] : s.c || []).map((c) => <sup><a href={`#s${n.get(c)}`}>{n.get(c)}</a></sup>)}</li>)}</ol>}
-    {b.code && <pre><code>{b.code}</code></pre>}
+    {b.steps && <ol class="steps">{b.steps.map((s) => <li>{typeof s === 'string' ? s : s.t}{(typeof s === 'string' ? [] : s.c || []).map((c) => <sup><a href={`#s${n.get(c)}`}>{n.get(c)}</a></sup>)}{typeof s !== 'string' && s.code && <pre><code>{s.code}</code></pre>}</li>)}</ol>}
     {b.bars && <div class="bars" role="img" aria-label={b.bars.map((r) => `${r.label}: ${r.value} ${b.unit}`).join('; ')}>{b.bars.map((r) => <div><span>{r.label}</span><i style={`width:${Math.max(2, (r.value / Math.max(...b.bars.map((q) => q.value))) * 100)}%`}></i><b>{r.value} {b.unit}</b></div>)}</div>}
     {b.rows && <table class="stack"><thead><tr>{b.head.map((h) => <th>{h}</th>)}</tr></thead><tbody>{b.rows.map((r) => <tr>{r.cells.map((t, i) => <td data-h={b.head[i]}>{r.link && i === r.cells.length - 1 ? <a href={r.link} rel="noopener">{t}</a> : t}{i === 0 && (r.c || []).map((c) => <sup><a href={`#s${n.get(c)}`}>{n.get(c)}</a></sup>)}</td>)}</tr>)}</tbody></table>}
     {b.note && <p class="notice">{b.note}</p>}
@@ -38,7 +38,6 @@ const heads = g.blocks.filter((b) => b.h).map((b) => b.h);
   <section><h2 id="sources">Sources, word for word</h2>
     <ol class="src">{g.claims.map((c) => <li id={`s${n.get(c.id)}`}>"{c.quote}" <a href={srcUrl(c)} rel="noopener">{/^https:/.test(c.source) ? new URL(c.source).hostname.replace('www.', '') : 'our stored test result'}</a> <span class="meta">read {c.read}</span></li>)}</ol>
   </section>
-  <p class="meta">Independent guide. Not made by, or affiliated with, the makers of God's Eye View or any agency named here. Found a mistake? <a href="/about/">Tell us</a>.</p>
   {GUIDES.length > 1 && <><h2>Other guides</h2><ul class="cards guides">{GUIDES.filter((q) => q.slug !== slug).map((q) => <li><a href={`/guides/${q.slug}/`}>{q.title}</a></li>)}</ul></>}
   </article>
   <script>
@@ -54,6 +53,7 @@ const heads = g.blocks.filter((b) => b.h).map((b) => b.h);
   .guide { max-width: 60rem; }
   main .guide > h1 { font: 700 clamp(2rem, 4.6vw, 3.6rem)/1.04 var(--font-body); letter-spacing: -.035em; margin: 10px 0 18px; text-wrap: balance; }
   .guide .answer { font-size: clamp(1.12rem, 1.7vw, 1.4rem); line-height: 1.45; max-width: 46rem; color: #eaf3f7; border-left: 3px solid var(--cta); padding-left: 18px; }
+  .guide .indep { font-size: .86rem; margin: 14px 0 0; }
   .guide .stamp { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 26px; max-width: none; } .guide .stamp span { font: 500 .78rem/1.5 var(--font-mono); border: 1px solid var(--glass-line); border-radius: 999px; padding: 4px 12px; color: var(--label); }
   .guide .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; } .guide .toc a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--accent-dim); border-radius: 10px; background: var(--accent-dim); color: var(--cta); text-decoration: none; font-size: .9rem; }
   .guide section { margin: 34px 0; } main .guide h2 { font: 700 clamp(1.3rem, 2.4vw, 1.8rem)/1.2 var(--font-body); letter-spacing: -.02em; text-transform: none; color: #fff; display: block; margin: 0 0 12px; } main .guide h2::after { display: none; }
@@ -61,8 +61,9 @@ const heads = g.blocks.filter((b) => b.h).map((b) => b.h);
   .guide figure { margin: 14px 0 18px; } .guide figure video, .guide figure img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid rgba(0, 212, 255, .28); box-shadow: 0 18px 60px rgba(0, 0, 0, .55), 0 0 60px rgba(0, 212, 255, .08); background: #05060b; } .guide figcaption { margin-top: 10px; color: #c6d1d8; font-size: .94rem; }
   main .guide ol.steps { list-style: none; counter-reset: s; padding: 0; } main .guide ol.steps > li { counter-increment: s; position: relative; padding: 6px 0 14px 52px; } main .guide ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 4px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--cta); color: var(--cta); font: 700 .95rem var(--font-mono); }
   .guide pre { overflow-x: auto; background: #05080e; border: 1px solid var(--glass-line); border-radius: 10px; padding: 12px 14px; font: .9rem/1.5 var(--font-mono); color: #bff3ff; }
+  .guide figure img.tall { max-width: 21rem; }
   .guide .warn { border: 1px solid rgba(255, 205, 92, .5); border-radius: 14px; padding: 16px 20px; background: rgba(255, 205, 92, .06); }
   .guide .bars > div { display: grid; grid-template-columns: 11rem minmax(0, 1fr) auto; gap: 12px; align-items: center; margin: 8px 0; font: .9rem var(--font-mono); } .guide .bars i { display: block; height: 16px; border-radius: 4px; background: linear-gradient(90deg, #0086a8, var(--cta)); }
   .guide .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 20px; } .guide ol.src li { font-size: .92rem; color: #c6d1d8; overflow-wrap: anywhere; scroll-margin-top: 20px; } .guide ol.src li:target { color: #fff; background: var(--accent-dim); }
-  @media (max-width: 720px) { .guide .bars > div { grid-template-columns: 1fr auto; } .guide .bars i { grid-column: 1 / -1; grid-row: 2; } main .guide table.stack td[data-h]::before { content: attr(data-h) ': '; color: var(--label); font: .78rem var(--font-mono); } }
+  @media (max-width: 720px) { .guide pre { white-space: pre-wrap; overflow-wrap: anywhere; } .guide .bars > div { grid-template-columns: 1fr auto; } .guide .bars i { grid-column: 1 / -1; grid-row: 2; } main .guide table.stack td[data-h]::before { content: attr(data-h) ': '; color: var(--label); font: .78rem var(--font-mono); } }
 </style>

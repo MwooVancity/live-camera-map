@@ -3,7 +3,7 @@
 Older detail: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-full.md.
 
 ## Next (top to bottom; the Stop hook reads this heading)
-2. NOW guides rebuild (owner 2026-11-29: delete all, start over). All old guides deleted; gate = ops/harness/guide-gate.mjs (fail closed). Build: install, what it contacts, phone, how to use + layers, footage. No chain-control guide (highest harm). Verdicts: docs/chatgpt-prompts/2026-11-29-prosecute-guides.md.
+2. WAITING owner: guides. Five drafts in site/guides (install, safe, phone, how-to, footage) refused by ops/harness/guide-gate.mjs, so not published. Pilot failed twice. Next: open the New Jersey fee rule, longer quotes, one round with the round-1 wording, blind contests by ChatGPT and Gemini, screens.
 4. WAITING server: 813 parity gaps, Data Library hosts, Directions.
 6. WAITING feed: Estonia road page is an old cached copy on the live site (its feed times out; search-blocked). Never merge the 558 views; tfl and taiwanwra keep their last good rows.
 1. WAITING next staging run (75 min limit). Gemini picture reviews done 2026-11-29 (home, footage, Donner).
@@ -34,3 +34,4 @@ Older detail: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-ful
 | 2026-11-29 | Ready to go live? Fresh ChatGPT: NO-GO | PROMPT: docs/chatgpt-prompts/2026-11-29-go-live-readiness.md (decision at end). MISSING: rights, 50-camera sample, demand, phone, testers UNKNOWN. |
 | 2026-11-29 | Demand (Keyword Planner), homepage, guides (ChatGPT, whole reply) | PROMPT: docs/chatgpt-prompts/2026-11-29-demand-homepage-guides.md (decision at end). MISSING: homepage screens, SERP ranks UNKNOWN. |
 | 2026-11-29 | Worthy of #1? Every old guide prosecuted (ChatGPT, Gemini: NOT WORTHY; fresh Claude prosecutor) | PROMPT: docs/chatgpt-prompts/2026-11-29-worthy-of-number-one.md. MISSING: real users, real phones, search data UNKNOWN. |
+| 2026-11-29 | Five new guides, three rounds (ChatGPT, Gemini, fresh Claude): none passed by all three | PROMPT: docs/chatgpt-prompts/2026-11-29-guides-review-round3.md. MISSING: real phone, Pinokio, Docker, NJ rule UNKNOWN. |

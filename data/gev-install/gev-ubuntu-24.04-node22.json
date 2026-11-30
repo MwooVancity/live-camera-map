@@ -1,0 +1,82 @@
+{
+ "label": "ubuntu-24.04-node22",
+ "date": "2026-11-30T01:21:44.967Z",
+ "os": "Linux 7.0.0-1020-azure x64",
+ "cpus": 4,
+ "ramGB": 17,
+ "node": "v22.23.5",
+ "steps": [
+  {
+   "name": "clone",
+   "cmd": "git clone https://github.com/bilawalsidhu/gods-eye-view.git \"/home/runner/gev-test\"",
+   "ok": true,
+   "seconds": 13.6,
+   "tail": ""
+  },
+  {
+   "name": "npm ci",
+   "cmd": "npm ci",
+   "ok": true,
+   "seconds": 14.3,
+   "tail": "added 233 packages, and audited 234 packages in 14s\n\n37 packages are looking for funding\n  run `npm fund` for details\n\n8 vulnerabilities (6 moderate, 2 high)\n\nTo address issues that do not require attention, run:\n  npm audit fix\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details."
+  },
+  {
+   "name": "audit",
+   "cmd": "npm audit --omit=dev --json",
+   "ok": true,
+   "seconds": 0.4,
+   "tail": "{\n  \"auditReportVersion\": 2,\n  \"vulnerabilities\": {},\n  \"metadata\": {\n    \"vulnerabilities\": {\n      \"info\": 0,\n      \"low\": 0,\n      \"moderate\": 0,\n      \"high\": 0,\n      \"critical\": 0,\n      \"total\": 0\n    },\n    \"dependencies\": {\n      \"prod\": 121,\n      \"dev\": 182,\n      \"optional\": 80,\n      \"peer\": 1,\n      \"peerOptional\": 0,\n      \"total\": 303\n    }\n  }\n}"
+  },
+  {
+   "name": "doctor",
+   "cmd": "npm run doctor",
+   "ok": false,
+   "seconds": 0.3,
+   "tail": "> gods-eye-view@0.3.0 doctor\n> node scripts/setup-doctor.mjs\n\nGod's Eye View setup doctor\n\n[ERROR] Node 22.23.5: too old; install Node 24.14 or newer\n[OK] npm 10.9.9\n[OK] dependencies installed\n\nMap:     Esri World Imagery (keyless satellite basemap) with keyless terrain\nFlights: OpenSky keyless anonymous access (rate-limited)\nVoice:   off until an OpenAI key is added, or a Codex ChatGPT sign-in is selected in Provider Settings (experimental)\nVessels: off until an AISStream key is added\nFires:   off until a FIRMS key is added\nTraffic: built-in traffic simulation\nMissions: Launch Library 2 public access\n\nConfigured providers:\n  [--] Google Maps\n  [--] Google Places / Street View server\n  [--] Cesium ion\n  [--] OpenAI voice\n  [--] AISStream vessels\n  [--] NASA FIRMS fires\n  [--] TomTom traffic\n  [--] OpenSky client ID\n  [--] OpenSky client secret\n  [--] Launch Library 2\n  [--] Mapillary street level\n\nSetup needs attention before the app can start."
+  }
+ ],
+ "commit": "e94dde4f8,2026-11-29T17:19:55-08:00",
+ "version": "0.3.0",
+ "cloneMB": 444,
+ "nodeModulesMB": 466,
+ "packages": 303,
+ "installScripts": [
+  "esbuild",
+  "fsevents",
+  "puppeteer",
+  "vue-demi"
+ ],
+ "audit": {
+  "info": 0,
+  "low": 0,
+  "moderate": 0,
+  "high": 0,
+  "critical": 0,
+  "total": 0
+ },
+ "devSeconds": 1.6,
+ "url": "localhost",
+ "devLog": "\n> gods-eye-view@0.3.0 dev\n> vite\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v6.4.4\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m1170\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m4173\u001b[22m/\u001b[39m\n",
+ "desktop": {
+  "hostsWithoutAnyClick": {
+   "fonts.googleapis.com": 2,
+   "fonts.gstatic.com": 3,
+   "terrain.reearth.land": 11,
+   "services.arcgisonline.com": 19
+  },
+  "errors": [],
+  "ms": 48865,
+  "text": "GOD'S EYE VIEW\n\nNO PLACE LEFT BEHIND\n\nACTIVE STYLE\nNORMAL\nlayers_clear\n🔗\nview_in_ar\nN\nnavigation\npublic\nsearch\nCtrl K\nSYNCING ROAD NETWORK\nLOADING FRAMES\n0/0\nON/OFF\nCHAT\nlayers\nDATA LAYERS\nhandyman\nUTILITIES\nmovie\nAUTHORING\npalette\nVISUAL\nradar\nCONTEXT\nvideocam\nCCTV\nstreetview\nSTREET LEVEL\nMISSION CONTROL · FIRST LAUNCH\nSKIP · ESC\nWelcome to God's Eye View\n\nWelcome to God's Eye View\n\nIt feels like a forbidden cockpit—then you realize the sources are public and the data is real.\n\nCHOOSE YOUR MODE\n\nKeyhole\nCINEMATIC\n\nThe spy-satellite simulator: circular scope, tactical HUD, and FLIR/NVG looks. For exploring.\n\nTactical HUD\nFLIR, NVG & CRT\n\nAnalyst\nCOMING SOON\n\nA cleaner, readable view where e"
+ },
+ "phone": {
+  "hostsWithoutAnyClick": {
+   "fonts.googleapis.com": 2,
+   "fonts.gstatic.com": 3,
+   "terrain.reearth.land": 8,
+   "services.arcgisonline.com": 13
+  },
+  "errors": [],
+  "ms": 51550,
+  "text": "layers_clear\n🔗\nview_in_ar\nN\nnavigation\npublic\nsearch\nSYNCING ROAD NETWORK\nLOADING FRAMES\n0/0\nON/OFF\nCHAT\nMISSION CONTROL · FIRST LAUNCH\nSKIP\nWelcome to God's Eye View\n\nWelcome to God's Eye View\n\nIt feels like a forbidden cockpit—then you realize the sources are public and the data is real.\n\nCHOOSE YOUR MODE\n\nKeyhole\nCINEMATIC\n\nThe spy-satellite simulator: circular scope, tactical HUD, and FLIR/NVG looks. For exploring.\n\nTactical HUD\nFLIR, NVG & CRT\n\nAnalyst\nCOMING SOON\n\nA cleaner, readable view where every value shows its source. For research and reporting.\n\nDon't show this again\n\nNEXT\narrow_forward\nbolt\nPowered by Esri\n·\nEsri, Maxar, Earthstar Geographics, and the GIS User Community\n·\nData"
+ }
+}

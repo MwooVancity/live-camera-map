@@ -1,0 +1,547 @@
+{
+ "date": "2026-11-29",
+ "expires": "2027-02-01",
+ "order": 5,
+ "title": "How to get traffic camera footage after a US crash",
+ "desc": "After a crash: 16 road agencies in their own words on whether cameras record, for how long, and what to ask for today.",
+ "need": "I had a crash. Does a camera video exist, how many days do I have, and who do I ask?",
+ "answer": "Act today. Of 16 agencies whose own pages we read, 11 say they keep nothing and Utah says as a rule not. Wisconsin's 2015 manual says 72 hours, New Jersey and Iowa seven days, Washington DC 90 days. If yours keeps nothing, go straight to dashcams, shops, homes and the police.",
+ "answerClaims": [
+  "wi",
+  "nj",
+  "ia",
+  "dc",
+  "ut",
+  "ca"
+ ],
+ "keywords": [
+  {
+   "term": "how to get traffic camera footage",
+   "value": "100-1K",
+   "tool": "Google Keyword Planner, US, monthly",
+   "date": "2026-11-29"
+  },
+  {
+   "term": "traffic camera footage",
+   "value": "100-1K",
+   "tool": "Google Keyword Planner, US, monthly",
+   "date": "2026-11-29"
+  },
+  {
+   "term": "do traffic cameras record",
+   "value": "100-1K",
+   "tool": "Google Keyword Planner, US, monthly",
+   "date": "2026-11-29"
+  },
+  {
+   "term": "how to get traffic camera footage in georgia / texas / washington state",
+   "value": "listed",
+   "tool": "Google suggestions, US",
+   "date": "2026-11-29"
+  }
+ ],
+ "serp": [
+  {
+   "url": "https://reolink.com/blog/how-to-request-traffic-camera-footage/",
+   "opened": true,
+   "has": "general steps and general time and fee ranges",
+   "lacks": "any agency's own rule; its range does not match New Jersey's fee"
+  },
+  {
+   "url": "https://iowadot.gov/travel-tools/iowa-511/traffic-camera-video-requests",
+   "opened": true,
+   "has": "Iowa's rule and form",
+   "lacks": "other states"
+  },
+  {
+   "url": "https://www.nj.gov/transportation/business/videolog/faq.shtm",
+   "opened": true,
+   "has": "New Jersey's rule, fee and deadline",
+   "lacks": "other states"
+  },
+  {
+   "url": "https://portal.ct.gov/dot/knowledge-base/articles/faqs/do-any-of-the-ctdot-cameras-record",
+   "opened": true,
+   "has": "Connecticut's answer by camera type",
+   "lacks": "other states"
+  },
+  {
+   "url": "https://eathealthy365.com/how-to-get-footage-from-an-mdot-camera/",
+   "opened": false,
+   "has": "seen in results only",
+   "lacks": "not an agency"
+  }
+ ],
+ "gain": [
+  {
+   "text": "16 agencies in one table, in their own words",
+   "claim": "ca"
+  },
+  {
+   "text": "New Jersey's fee, payment deadline and refusal rule",
+   "claim": "njfee"
+  }
+ ],
+ "claims": [
+  {
+   "id": "nj",
+   "source": "https://www.nj.gov/transportation/business/videolog/faq.shtm",
+   "quote": "After seven days, the images are automatically overwritten by new recorded images.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "ia",
+   "source": "https://iowadot.gov/travel-tools/iowa-511/traffic-camera-video-requests",
+   "quote": "Video is recorded and retained at Iowa DOT for seven days.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "wi",
+   "source": "https://wisconsindot.gov/dtsdManuals/traffic-ops/manuals-and-standards/teops/17-03.pdf",
+   "quote": "CCTV video files are stored within TMC servers for 72 hours",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "dc",
+   "source": "https://hsema.dc.gov/open-government-foia-and-cctv-1",
+   "quote": "DDOT CCTV camera footage is automatically deleted after 90 days, including weekends and holidays.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "ut",
+   "source": "https://www.udottraffic.utah.gov/about/faq",
+   "quote": "As a general rule, camera footage will not be recorded and saved.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "ca",
+   "source": "https://cwwp2.dot.ca.gov/documentation/cctv/cctv.htm",
+   "quote": "Caltrans traffic camera video footage and still images are neither retained nor archived.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "ct",
+   "source": "https://portal.ct.gov/dot/knowledge-base/articles/faqs/do-any-of-the-ctdot-cameras-record",
+   "quote": "No traffic camera recordings are available for disclosure because no recordings exist.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "ga",
+   "source": "https://511ga.org/about/faq",
+   "quote": "No, our cameras do not record. Any video footage from these cameras is not available.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "la",
+   "source": "https://dotd.la.gov/about/office-of-operations/intelligent-transportation-systems/",
+   "quote": "DOTD DOES NOT RECORD CAMERA FEEDS.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "mo",
+   "source": "https://modot.org/closed-circuit-cameras",
+   "quote": "The video from these cameras is live, not recorded",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "nv",
+   "source": "https://www.nvroads.com/about/faq",
+   "quote": "No, our cameras do not record. Any video footage from these cameras is not available.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "nyc",
+   "source": "https://www.nyc.gov/html/dot/html/motorist/atis.shtml",
+   "quote": "NYC DOT traffic cameras only provide live feeds and do not record any footage.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "nc",
+   "source": "https://www.ncdot.gov/news/public-records/Pages/public-records-request.aspx",
+   "quote": "NCDOT traffic cameras do not record. For traffic camera footage NCDOT recommends reaching out to the local municipality.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "or",
+   "source": "https://tripcheck.com/Pages/Frequently-Asked-Questions",
+   "quote": "ODOT does not save camera images.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "tx",
+   "source": "https://www.txdot.gov/discover/live-traffic-cameras.html",
+   "quote": "TxDOT camera footage is not recorded.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "wa",
+   "source": "https://wsdot.wa.gov/about/transportation-data/roadway-data/state-route-imagery-collection",
+   "quote": "We do not retain or record video footage of the roadway from our network of intersection and freeway cameras.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "njreq",
+   "source": "https://www.nj.gov/transportation/business/videolog/faq.shtm",
+   "quote": "A request must be made within seven (7) days of a particular event or incident",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "njfee",
+   "source": "https://www.nj.gov/transportation/business/videolog/faq.shtm",
+   "quote": "The charge for a three-hour recorded time frame is $100. For every additional three-hour period requested, a fee of $50 will be charged.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "njpay",
+   "source": "https://www.nj.gov/transportation/business/videolog/faq.shtm",
+   "quote": "If no payment is received within this 30-day period, the requested information will be destroyed.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "njno",
+   "source": "https://www.nj.gov/transportation/business/videolog/faq.shtm",
+   "quote": "Yes, NJDOT may deny requests.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "iacam",
+   "source": "https://iowadot.gov/travel-tools/iowa-511/traffic-camera-video-requests",
+   "quote": "Not all Iowa DOT cameras have the ability to record video.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "iadir",
+   "source": "https://iowadot.gov/travel-tools/iowa-511/traffic-camera-video-requests",
+   "quote": "The camera may not be pointed in the direction you are looking for.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "ialate",
+   "source": "https://iowadot.gov/travel-tools/iowa-511/traffic-camera-video-requests",
+   "quote": "After seven days, we may have recordings available if they were previously requested.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "wi120",
+   "source": "https://wisconsindot.gov/dtsdManuals/traffic-ops/manuals-and-standards/teops/17-03.pdf",
+   "quote": "Video segments with recorded incidents must be retained for a minimum of 120 days",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "ctway",
+   "source": "https://portal.ct.gov/dot/knowledge-base/articles/faqs/do-any-of-the-ctdot-cameras-record",
+   "quote": "only record when an instance of wrong way driving occurs",
+   "read": "2026-11-29"
+  }
+ ],
+ "blocks": [
+  {
+   "h": "Do this today",
+   "img": {
+    "file": "share.webp",
+    "alt": "Chart: of 16 agencies 11 keep nothing, 1 as a rule nothing, 1 keeps 72 hours, 2 keep seven days, 1 keeps 90 days",
+    "width": 1200,
+    "height": 600
+   },
+   "caption": "What 16 agencies say on their own pages.",
+   "c": [
+    "ca",
+    "ut",
+    "nj",
+    "ia",
+    "wi",
+    "dc"
+   ],
+   "credit": "Chart by us from the table below.",
+   "steps": [
+    "If anyone may be hurt, or the road is blocked, call the emergency number first.",
+    "Save your own dashcam file now, before it records over itself.",
+    "Write down the road, direction, nearest exit, cross street or milepost, the date, the exact time and the time zone.",
+    "Find the agency in the table. If it records, use its form today.",
+    "If it has no recording, ask nearby shops, homes and drivers soon whether they have video and will keep it. They do not have to. Give the police the same details."
+   ]
+  },
+  {
+   "h": "What each agency says",
+   "head": [
+    "Agency area",
+    "Which cameras",
+    "Kept?",
+    "What you can ask for",
+    "Its own page"
+   ],
+   "rows": [
+    {
+     "cells": [
+      "New Jersey",
+      "State highway cameras",
+      "Yes, 7 days",
+      "Video Log Request Form within seven days; $100 for three hours",
+      "Read it"
+     ],
+     "link": "https://www.nj.gov/transportation/business/videolog/faq.shtm",
+     "c": [
+      "nj",
+      "njreq",
+      "njfee"
+     ]
+    },
+    {
+     "cells": [
+      "Iowa",
+      "Some state cameras",
+      "Yes, 7 days",
+      "DOT Camera Video Request Form; later it may still hold video someone else asked for",
+      "Read it"
+     ],
+     "link": "https://iowadot.gov/travel-tools/iowa-511/traffic-camera-video-requests",
+     "c": [
+      "ia",
+      "iacam",
+      "ialate"
+     ]
+    },
+    {
+     "cells": [
+      "Wisconsin",
+      "WisDOT traffic center video (a 2015 manual)",
+      "Yes, 72 hours",
+      "Call the WisDOT traffic management center at once; ask if the rule is still current and if the public can get a copy. Incident segments: at least 120 days",
+      "Read it"
+     ],
+     "link": "https://wisconsindot.gov/dtsdManuals/traffic-ops/manuals-and-standards/teops/17-03.pdf",
+     "c": [
+      "wi",
+      "wi120"
+     ]
+    },
+    {
+     "cells": [
+      "Washington, DC",
+      "DDOT cameras that HSEMA can reach (its list is of August 2025)",
+      "Yes, 90 days",
+      "Write to the HSEMA FOIA officer: intersection and exact time",
+      "Read it"
+     ],
+     "link": "https://hsema.dc.gov/open-government-foia-and-cctv-1",
+     "c": [
+      "dc"
+     ]
+    },
+    {
+     "cells": [
+      "Utah",
+      "UDOT traffic cameras",
+      "As a rule no",
+      "Nothing, as a rule",
+      "Read it"
+     ],
+     "link": "https://www.udottraffic.utah.gov/about/faq",
+     "c": [
+      "ut"
+     ]
+    },
+    {
+     "cells": [
+      "California",
+      "Caltrans traffic cameras",
+      "No",
+      "Nothing to request",
+      "Read it"
+     ],
+     "link": "https://cwwp2.dot.ca.gov/documentation/cctv/cctv.htm",
+     "c": [
+      "ca"
+     ]
+    },
+    {
+     "cells": [
+      "Connecticut",
+      "CTroads traffic cameras",
+      "No",
+      "Nothing to request",
+      "Read it"
+     ],
+     "link": "https://portal.ct.gov/dot/knowledge-base/articles/faqs/do-any-of-the-ctdot-cameras-record",
+     "c": [
+      "ct"
+     ]
+    },
+    {
+     "cells": [
+      "Georgia",
+      "511GA cameras",
+      "No",
+      "Nothing to request",
+      "Read it"
+     ],
+     "link": "https://511ga.org/about/faq",
+     "c": [
+      "ga"
+     ]
+    },
+    {
+     "cells": [
+      "Louisiana",
+      "DOTD cameras",
+      "No",
+      "Nothing to request",
+      "Read it"
+     ],
+     "link": "https://dotd.la.gov/about/office-of-operations/intelligent-transportation-systems/",
+     "c": [
+      "la"
+     ]
+    },
+    {
+     "cells": [
+      "Missouri",
+      "MoDOT cameras described on its St. Louis page",
+      "No",
+      "Nothing to request",
+      "Read it"
+     ],
+     "link": "https://modot.org/closed-circuit-cameras",
+     "c": [
+      "mo"
+     ]
+    },
+    {
+     "cells": [
+      "Nevada",
+      "NVroads cameras",
+      "No",
+      "Nothing to request",
+      "Read it"
+     ],
+     "link": "https://www.nvroads.com/about/faq",
+     "c": [
+      "nv"
+     ]
+    },
+    {
+     "cells": [
+      "New York City",
+      "City traffic cameras, not the state",
+      "No",
+      "Nothing to request",
+      "Read it"
+     ],
+     "link": "https://www.nyc.gov/html/dot/html/motorist/atis.shtml",
+     "c": [
+      "nyc"
+     ]
+    },
+    {
+     "cells": [
+      "North Carolina",
+      "NCDOT traffic cameras",
+      "No",
+      "NCDOT says to ask the local municipality",
+      "Read it"
+     ],
+     "link": "https://www.ncdot.gov/news/public-records/Pages/public-records-request.aspx",
+     "c": [
+      "nc"
+     ]
+    },
+    {
+     "cells": [
+      "Oregon",
+      "TripCheck cameras",
+      "No",
+      "Nothing to request",
+      "Read it"
+     ],
+     "link": "https://tripcheck.com/Pages/Frequently-Asked-Questions",
+     "c": [
+      "or"
+     ]
+    },
+    {
+     "cells": [
+      "Texas",
+      "TxDOT cameras",
+      "No",
+      "Nothing to request",
+      "Read it"
+     ],
+     "link": "https://www.txdot.gov/discover/live-traffic-cameras.html",
+     "c": [
+      "tx"
+     ]
+    },
+    {
+     "cells": [
+      "Washington",
+      "WSDOT intersection and freeway cameras",
+      "No",
+      "Nothing to request",
+      "Read it"
+     ],
+     "link": "https://wsdot.wa.gov/about/transportation-data/roadway-data/state-route-imagery-collection",
+     "c": [
+      "wa"
+     ]
+    }
+   ],
+   "note": "A row speaks only for the cameras it names. City, toll road, police, red light and speed cameras have their own owners and rules. An agency that is not listed is one whose rule we did not find on its own site. That says nothing about whether it records or for how long. Ask the camera owner today.",
+   "c": [
+    "wi"
+   ]
+  },
+  {
+   "h": "New Jersey and Iowa, the fine print",
+   "p": "New Jersey wants the request within seven calendar days, lists $100 for three hours and $50 for each three more (ask if that is for each camera), destroys the copy if it is not paid for within 30 days, and may refuse. Iowa warns that not every camera records and that a camera may have been facing the other way.",
+   "c": [
+    "njreq",
+    "njfee",
+    "njpay",
+    "njno",
+    "iacam",
+    "iadir"
+   ]
+  },
+  {
+   "h": "Words to send when your agency is not listed",
+   "advice": true,
+   "p": "Please keep, and send me a copy of, any recorded video from your cameras at [road, direction, nearest exit or milepost] on [date] between [time] and [time]. If no recording exists, please say so and tell me how long recordings are kept."
+  },
+  {
+   "h": "Cameras that look like traffic cameras",
+   "p": "Small cameras on signals may be there only to detect cars. Connecticut says its signal cameras keep nothing, but its wrong-way units record when a car goes the wrong way. Police, red light, speed and plate cameras belong to others: ask the police agency or city that runs them.",
+   "c": [
+    "ct",
+    "ctway"
+   ]
+  },
+  {
+   "warn": true,
+   "h": "What this is not",
+   "advice": true,
+   "p": "This is not legal advice, and we keep no video ourselves. A lawyer or insurer can send a formal request to keep evidence."
+  }
+ ],
+ "job": {
+  "claims": [
+   "nj",
+   "ia",
+   "wi",
+   "dc"
+  ],
+  "did": "We opened each agency's own page and copied its sentence, then a script fetched every page again and compared the words.",
+  "machine": "Agency pages read in a browser and by script",
+  "version": "16 agencies",
+  "date": "2026-11-29",
+  "failures": [
+   "Arizona and Maryland refused our reader.",
+   "Ohio's request form address was gone.",
+   "New York State, Pennsylvania, Virginia, Florida, Illinois: no sentence we could read."
+  ],
+  "notTested": [
+   "Sending a request",
+   "Whether a form is still accepted",
+   "City, toll and police cameras"
+  ]
+ }
+}

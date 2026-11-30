@@ -1,0 +1,38 @@
+{
+ "quotes": {
+  "hash": "c90c3a30d8dafdec",
+  "date": "2026-11-30",
+  "ok": {
+   "node": true,
+   "nokey": true,
+   "cmds": true,
+   "pin": true,
+   "pinfix": true,
+   "dock": true,
+   "uid": true,
+   "dockup": true,
+   "env": true,
+   "win": true,
+   "mac": true,
+   "lin": true,
+   "lap": true,
+   "n22": true,
+   "port": true,
+   "audit": true,
+   "first": true,
+   "i86": true,
+   "i76": true,
+   "i49": true,
+   "i292": true,
+   "i386": true,
+   "i504": true,
+   "pol": true,
+   "srcs": true,
+   "pinb": true,
+   "code": true,
+   "keych": true,
+   "pup": true,
+   "overpass": true
+  }
+ }
+}

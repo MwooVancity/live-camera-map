@@ -8,8 +8,12 @@ import { PASSES, passCams, stations, side } from '../src/lib/passes.mjs';
 
 test('only guides that pass the gate are in the built site, and no other page carries prose under /guides/', () => {
   const d = new URL('../dist/guides/', import.meta.url);
+  const walk = (p) => readdirSync(p, { withFileTypes: true }).flatMap((x) => x.isDirectory() ? walk(new URL(x.name + '/', p)) : [new URL(x.name, p).pathname.split('/dist/guides/')[1]]);
+  if (existsSync(d)) for (const f of walk(d)) assert.match(f, /^(?:[a-z0-9-]+\/)?index\.html$/, f);
+  const md = new URL('../dist/guide-media/', import.meta.url), media = existsSync(md) ? readdirSync(md) : [];
   const built = existsSync(d) ? readdirSync(d, { withFileTypes: true }).filter((x) => x.isDirectory()).map((x) => x.name).sort() : [];
   assert.deepEqual(built, passedGuides(fileURLToPath(new URL('../../', import.meta.url))).map((x) => x.slug).sort());
+  assert.deepEqual(media.sort(), built, 'only passed guides may publish media');
 });
 test('chain controls never stand without the warning that the codes are internal', () => {
   for (const f of ['LiveBlock', 'RoadBlock']) { const s = readFileSync(new URL(`../src/components/${f}.astro`, import.meta.url), 'utf8'); assert.ok(s.includes('internal codes, not the driver rule') && s.includes('dot.ca.gov/travel/winter-driving-tips/chain-controls'), f); }

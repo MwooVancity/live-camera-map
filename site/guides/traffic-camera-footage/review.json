@@ -1,0 +1,33 @@
+{
+ "quotes": {
+  "hash": "fb81336eeb31ac2c",
+  "date": "2026-11-30",
+  "ok": {
+   "nj": true,
+   "ia": true,
+   "wi": true,
+   "dc": true,
+   "ut": true,
+   "ca": true,
+   "ct": true,
+   "ga": true,
+   "la": true,
+   "mo": true,
+   "nv": true,
+   "nyc": true,
+   "nc": true,
+   "or": true,
+   "tx": true,
+   "wa": true,
+   "njreq": true,
+   "njfee": true,
+   "njpay": true,
+   "njno": true,
+   "iacam": true,
+   "iadir": true,
+   "ialate": true,
+   "wi120": true,
+   "ctway": true
+  }
+ }
+}

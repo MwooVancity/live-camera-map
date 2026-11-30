@@ -1,0 +1,426 @@
+{
+ "date": "2026-11-29",
+ "expires": "2027-03-01",
+ "order": 3,
+ "title": "God's Eye View on Android and iPhone: what exists",
+ "desc": "Is there a real God's Eye View app or APK? What the project offers on phones, the lookalikes, and the key risk of sharing your copy.",
+ "need": "I searched for the app or APK. Is there a real one, and how do I use the real thing on my phone without giving away my keys?",
+ "answer": "We found no official Android or iPhone app: the official download page lists Windows, Mac and Linux, and the 0.3.0 release has no files attached. The project does have a phone layout in the browser: a copy on our computer opened on an Android 15 emulator. We have not tried it on a phone in the hand.",
+ "answerClaims": [
+  "dl",
+  "rel",
+  "phone",
+  "emu"
+ ],
+ "keywords": [
+  {
+   "term": "gods eye view app",
+   "value": "100-1K",
+   "tool": "Google Keyword Planner, all countries, monthly",
+   "date": "2026-11-29"
+  },
+  {
+   "term": "gods eye view apk",
+   "value": "10-100",
+   "tool": "Google Keyword Planner, all countries, monthly",
+   "date": "2026-11-29"
+  },
+  {
+   "term": "gods eye view android",
+   "value": "10-100",
+   "tool": "Google Keyword Planner, all countries, monthly",
+   "date": "2026-11-29"
+  },
+  {
+   "term": "gods eye view iphone / ios",
+   "value": "10-100 each",
+   "tool": "Google Keyword Planner, all countries, monthly",
+   "date": "2026-11-29"
+  },
+  {
+   "term": "god's eye view setup in phone",
+   "value": "listed",
+   "tool": "YouTube suggestions",
+   "date": "2026-11-29"
+  }
+ ],
+ "serp": [
+  {
+   "url": "https://godsviewai.com/blog/gods-eye-view-app",
+   "opened": true,
+   "has": "says there is no official app; sells its own",
+   "lacks": "phone screens of the project, the sharing command and its key risk"
+  },
+  {
+   "url": "https://aiidelist.com/blog/godsview-ai",
+   "opened": true,
+   "has": "says GodsView AI is a separate product",
+   "lacks": "phone use of the project"
+  },
+  {
+   "url": "https://mwm.ai/apps/planetear/6806842539",
+   "opened": true,
+   "has": "listing of another developer's app",
+   "lacks": "any relation to the project explained"
+  },
+  {
+   "url": "https://godseyeview.ai/download/",
+   "opened": true,
+   "has": "official systems and sources",
+   "lacks": "phone instructions"
+  },
+  {
+   "url": "https://github.com/bilawalsidhu/gods-eye-view/issues/1777",
+   "opened": true,
+   "has": "one user report of Termux",
+   "lacks": "a supported way"
+  }
+ ],
+ "gain": [
+  {
+   "text": "A table that tells the official project from the lookalikes",
+   "claim": "sep"
+  },
+  {
+   "text": "Opened on an Android 15 emulator, with the picture",
+   "claim": "emu"
+  }
+ ],
+ "claims": [
+  {
+   "id": "dl",
+   "source": "https://godseyeview.ai/download/",
+   "quote": "It runs on Windows, macOS and Linux, and opens in your web browser.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "src",
+   "source": "https://godseyeview.ai/download/",
+   "quote": "Don't run installers for God's Eye View from any other site.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "rel",
+   "source": "https://api.github.com/repos/bilawalsidhu/gods-eye-view/releases/tags/v0.3.0",
+   "quote": "\"assets\":[],\"tarball_url\"",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "phone",
+   "source": "https://api.github.com/repos/bilawalsidhu/gods-eye-view/releases/tags/v0.3.0",
+   "quote": "On screens 720 px wide and narrower, the globe stays full screen",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "icon",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/CHANGELOG.md",
+   "quote": "so adding the app to a",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "termux",
+   "source": "https://api.github.com/repos/bilawalsidhu/gods-eye-view/issues/1777",
+   "quote": "I got this running on my Android 15 phone (arm64) through Termux.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "gids",
+   "source": "https://api.github.com/repos/bilawalsidhu/gods-eye-view/issues/1365",
+   "quote": "A public beta APK is on the Releases page.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "env",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "delete `.env` to forget your keys",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "keych",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "Keychain show as _configured externally_",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "pinenv",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/SECURITY.md",
+   "quote": "pinokio/ENVIRONMENT` file and Vite explicitly denies that filename",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "force",
+   "source": "https://api.github.com/repos/bilawalsidhu/gods-eye-view/issues/1777",
+   "quote": "one dependency (eccodes-wasm) blocks the \"android\" platform",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "devt",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/SECURITY.md",
+   "quote": "be visible in browser devtools.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "local",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "By default nobody else can reach your server",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "share",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "npm run dev -- --host 0.0.0.0 --port 4173",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "spend",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/SECURITY.md",
+   "quote": "every device on that network can drive the proxies and spend your OpenAI / Google / OpenSky / AISStream / TomTom / FIRMS quota",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "trust",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/SECURITY.md",
+   "quote": "Do this only on networks you trust.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "emu",
+   "source": "data/gev-install/summary.txt",
+   "quote": "the card was there at the 60 s picture and not yet at the 20 s picture",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "lan",
+   "source": "data/gev-install/summary.txt",
+   "quote": "own laptop over its network address at phone size: welcome card after 13.5 s, secure context false, microphone API absent",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "pinlan",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "Pinokio LAN and Cloudflare sharing remain disabled for this launcher.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "host",
+   "source": "https://godseyeview.ai/online/",
+   "quote": "on desktop, tablet or phone, with nothing to install",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "sep",
+   "source": "https://godsviewai.com/blog/gods-eye-view-app",
+   "quote": "It is not affiliated with that project",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "pr",
+   "source": "https://api.github.com/repos/bilawalsidhu/gods-eye-view/pulls/1127",
+   "quote": "Experimental Android port of God's Eye View",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "unoff",
+   "source": "https://api.github.com/repos/bilawalsidhu/gods-eye-view/issues/1365",
+   "quote": "I made an unofficial Android mobile version",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "port",
+   "source": "data/gev-install/summary.txt",
+   "quote": "second copy said \"Port 4173 is in use, trying another one...\" and used http://localhost:4174/",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "ptime",
+   "source": "data/gev-install/summary.txt",
+   "quote": "phone-size welcome card after 8.0 s",
+   "read": "2026-11-29"
+  }
+ ],
+ "blocks": [
+  {
+   "h": "Real, unofficial or something else",
+   "head": [
+    "Name",
+    "What it is",
+    "Official?"
+   ],
+   "rows": [
+    {
+     "cells": [
+      "God's Eye View (the project)",
+      "Runs on a computer, opens in a browser, has a phone layout",
+      "Yes"
+     ],
+     "c": [
+      "dl",
+      "phone"
+     ]
+    },
+    {
+     "cells": [
+      "Hosted version",
+      "Planned by the makers for phones too; a waiting list when we looked",
+      "Yes, not open yet"
+     ],
+     "c": [
+      "host"
+     ]
+    },
+    {
+     "cells": [
+      "Android port",
+      "An experimental contribution, not merged when we looked",
+      "No"
+     ],
+     "c": [
+      "pr"
+     ]
+    },
+    {
+     "cells": [
+      "Gids Eyes View",
+      "A user's own Android build, a beta",
+      "No"
+     ],
+     "c": [
+      "unoff",
+      "gids"
+     ]
+    },
+    {
+     "cells": [
+      "Termux on Android",
+      "One user reports running the whole project on the phone. It needed npm's force option because one part blocks Android; we did not try it",
+      "No"
+     ],
+     "c": [
+      "termux",
+      "force"
+     ]
+    },
+    {
+     "cells": [
+      "Store apps with the same or a similar name",
+      "We have not inspected any. The official download page does not list them",
+      "Not listed"
+     ],
+     "c": [
+      "dl",
+      "src"
+     ]
+    },
+    {
+     "cells": [
+      "GodsView AI apps",
+      "A separate company that says it is not affiliated",
+      "No"
+     ],
+     "c": [
+      "sep"
+     ]
+    }
+   ],
+   "note": "The makers say: do not run installers for God's Eye View from any other site. We did not install or inspect any of the unofficial apps, so we do not say they are good or bad, and we link to no APK. A key typed into someone else's app belongs to that app too.",
+   "c": [
+    "src"
+   ]
+  },
+  {
+   "h": "What it looks like on Android",
+   "img": {
+    "file": "android.webp",
+    "alt": "God's Eye View in Chrome on an Android 15 emulator: the welcome card, then the globe with search bar and tab bar",
+    "width": 1464,
+    "height": 1415
+   },
+   "caption": "Chrome on an Android 15 emulator, opened from a copy on the laptop, no keys. The address bar is cut off.",
+   "credit": "Screen: God's Eye View by Bilawal Sidhu and Halfpixel (upstream e94dde4f8), map Esri, Maxar, Earthstar Geographics and the GIS User Community. Recorded by us.",
+   "p": "The welcome card, globe, search bar and the Layers list all came up; after 20 seconds it was still blank, at 60 it was there. The release notes promise a full-screen globe and a tab bar on screens 720 pixels wide or less.",
+   "c": [
+    "emu",
+    "phone"
+   ]
+  },
+  {
+   "warn": true,
+   "h": "Open your own copy from your phone",
+   "steps": [
+    {
+     "t": "Install it on a computer, check that it opens there, then stop it with Ctrl C. A copy left running makes the next one use another port.",
+     "c": [
+      "dl",
+      "port"
+     ]
+    },
+    {
+     "t": "Use a copy with no keys at all. Check each place a key can sit: .env files (all but .env.example), system variables, Pinokio's ENVIRONMENT file, the Mac Keychain and any ChatGPT sign-in. Then restart and look in POWER UP that none is set. Every device on the network can spend a key, and Google Maps, Cesium and Mapillary keys can be read by anyone who opens the page. If you cannot be sure, do not share it.",
+     "c": [
+      "spend",
+      "env",
+      "devt",
+      "keych",
+      "pinenv"
+     ]
+    },
+    {
+     "t": "Only on a network you trust, never public or guest Wi-Fi, start it like this:",
+     "code": "npm run dev -- --host 0.0.0.0 --port 4173",
+     "c": [
+      "share",
+      "trust"
+     ]
+    },
+    {
+     "t": "On the phone, on the same Wi-Fi, type the Network address the terminal prints. If Windows asks about the firewall, allow private networks only. An Android 15 emulator opened ours this way; the desktop browser offered no microphone over such an address.",
+     "c": [
+      "share",
+      "lan",
+      "emu"
+     ]
+    },
+    {
+     "t": "When finished, stop it. Started the normal way, nobody else can reach it.",
+     "c": [
+      "local"
+     ]
+    }
+   ],
+   "note": "Never forward this port to the internet. Pinokio's launcher keeps this sharing switched off.",
+   "c": [
+    "pinlan"
+   ]
+  },
+  {
+   "h": "A home screen icon is not an app",
+   "p": "The project ships icons, so a phone can add it to the home screen. It opens the same browser page, not a native app, and still needs the running program, normally on your computer.",
+   "c": [
+    "icon"
+   ]
+  }
+ ],
+ "job": {
+  "claims": [
+   "port",
+   "lan",
+   "emu",
+   "ptime"
+  ],
+  "did": "We read the official download, release and source pages on one day, opened the program at phone size in Chrome on a Windows 11 laptop and on clean machines, tested that a normal start cannot be reached from the network, then started a copy without keys with the sharing command and opened it over the laptop's network address, in desktop Chrome and in Chrome on an Android 15 emulator.",
+  "machine": "Android 15 emulator (Chrome 124) and Chrome on a Windows 11 laptop",
+  "version": "Upstream commit e94dde4f8, version 0.3.0",
+  "date": "2026-11-29",
+  "failures": [
+   "On both clean Windows machines the phone-size page timed out after two minutes.",
+   "The emulator stopped once during the first try."
+  ],
+  "notTested": [
+   "A real Android phone or iPhone",
+   "A second device over Wi-Fi: the emulator runs on the same laptop",
+   "A firewall prompt",
+   "Adding it to a home screen",
+   "Any unofficial app"
+  ]
+ }
+}

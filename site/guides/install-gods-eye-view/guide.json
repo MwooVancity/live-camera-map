@@ -1,0 +1,619 @@
+{
+ "date": "2026-11-29",
+ "expires": "2027-03-01",
+ "order": 1,
+ "title": "How to install God's Eye View: Windows, Mac, Linux",
+ "desc": "Every command timed on clean Windows, Mac and Linux machines, with the errors people really hit and the fix.",
+ "need": "Get the program running on my own computer, pick the right way, and fix the exact error on my screen.",
+ "answer": "Install Git and Node.js 24 (24.22.1 or later) or 26 (26.12.1 or later), then run five commands. With Node 24 it started on our clean Windows, Mac and Linux machines with no account and no key. No terminal? There is Pinokio 8.2 or later; we have not tested it.",
+ "answerClaims": [
+  "node",
+  "nokey",
+  "cmds",
+  "win",
+  "mac",
+  "lin",
+  "pin"
+ ],
+ "keywords": [
+  {
+   "term": "how to install gods eye view",
+   "value": "10-100",
+   "tool": "Google Keyword Planner, all countries, monthly",
+   "date": "2026-11-29"
+  },
+  {
+   "term": "god's eye view github",
+   "value": "1K-10K",
+   "tool": "Google Keyword Planner, all countries, monthly",
+   "date": "2026-11-29"
+  },
+  {
+   "term": "gods eye view windows / mac / linux / docker / pinokio",
+   "value": "10-100 each",
+   "tool": "Google Keyword Planner, all countries, monthly",
+   "date": "2026-11-29"
+  },
+  {
+   "term": "gods eye view system requirements",
+   "value": "10-100",
+   "tool": "Google Keyword Planner, all countries, monthly",
+   "date": "2026-11-29"
+  }
+ ],
+ "serp": [
+  {
+   "url": "https://www.howdoiuseai.com/blog/2026-09-18-how-to-run-god-s-eye-view-the-open-source-spy-sate",
+   "opened": true,
+   "has": "terminal commands, Node versions, Pinokio, keys",
+   "lacks": "error fixes, Docker, disk use, removal, times per system"
+  },
+  {
+   "url": "https://instagit.com/bilawalsidhu/gods-eye-view/how-to-set-up-gods-eye-view-locally/",
+   "opened": true,
+   "has": "terminal commands, Vite cache tip",
+   "lacks": "Node 24.14 floor, Pinokio, Docker, errors, removal"
+  },
+  {
+   "url": "https://hexmos.com/freedevtools/installerpedia/tool/bilawalsidhu-gods-eye-view/",
+   "opened": true,
+   "has": "its own piped installer, lists a Google key as required",
+   "lacks": "official paths, errors; the README needs no key"
+  },
+  {
+   "url": "https://godseyeview.ai/download/",
+   "opened": true,
+   "has": "official download links and systems",
+   "lacks": "times, disk use, error list, failed Node version"
+  },
+  {
+   "url": "https://pinokio.co/posts/01m1m4p9xxm3qw7dnnpj2wr93g",
+   "opened": true,
+   "has": "why older Pinokio failed and the fixed version",
+   "lacks": "terminal and Docker paths, other errors"
+  }
+ ],
+ "gain": [
+  {
+   "text": "Timed on three systems plus a real laptop at one commit",
+   "claim": "win"
+  },
+  {
+   "text": "The wrong Node version installs and even starts, but the project refuses it",
+   "claim": "n22"
+  },
+  {
+   "text": "A second copy moves to port 4174 by itself",
+   "claim": "port"
+  }
+ ],
+ "claims": [
+  {
+   "id": "node",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "Use **Node.js 24.x (24.14.0 or later) or 26.x**; 24.22.1 or later (26.12.1 or later on 26) includes the October 21, 2026 security fixes",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "nokey",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "Local setup needs no account or API keys.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "cmds",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "cd gods-eye-view npm ci npm run doctor npm run dev",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "pin",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "Install or update [Pinokio](https://desktop.pinokio.co/) to **8.2 or later**.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "pinfix",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "Version 8.2 fixes the launcher installation issue",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "dock",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "No Node install needed; the container publishes the same dev server.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "uid",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "env UID=$(id -u) GID=$(id -g) docker compose up",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "dockup",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "recreate it with `docker compose down -v && docker compose up --build`.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "env",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "These are local plaintext files",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "win",
+   "source": "data/gev-install/summary.txt",
+   "quote": "gev-windows-latest-node24: clone 22.2 s, npm ci 150.3 s, npm ci succeeded, doctor passed, dev server answered in 4.3 s at localhost, clone folder 444 MB, node_modules 428 MB",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "mac",
+   "source": "data/gev-install/summary.txt",
+   "quote": "gev-macos-latest-node24: clone 15.9 s, npm ci 23.8 s, npm ci succeeded, doctor passed, dev server answered in 2.3 s at localhost, clone folder 442 MB, node_modules 433 MB",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "lin",
+   "source": "data/gev-install/summary.txt",
+   "quote": "gev-ubuntu-24.04-node24: clone 11.5 s, npm ci 10.1 s, npm ci succeeded, doctor passed, dev server answered in 1.1 s at localhost, clone folder 442 MB, node_modules 456 MB",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "lap",
+   "source": "data/gev-install/summary.txt",
+   "quote": "laptop-windows11: clone 154 s, npm ci 54 s, npm ci succeeded, doctor passed, dev server answered in 4.576 s, welcome card after 15.0 s on Intel UHD Graphics",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "n22",
+   "source": "data/gev-install/summary.txt",
+   "quote": "gev-windows-latest-node22: clone 26.4 s, npm ci 173.7 s, npm ci succeeded, doctor refused",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "port",
+   "source": "data/gev-install/summary.txt",
+   "quote": "second copy said \"Port 4173 is in use, trying another one...\" and used http://localhost:4174/",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "audit",
+   "source": "data/gev-install/summary.txt",
+   "quote": "npm audit \"8 vulnerabilities (6 moderate, 2 high)\", npm audit --omit=dev \"found 0 vulnerabilities\"",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "first",
+   "source": "data/gev-install/summary.txt",
+   "quote": "first launch pages \"Welcome to God's Eye View\", \"Where do you want to start?\" with SPACE MISSIONS, ENVIRONMENTAL, EXPLORE MANUALLY, and \"Three things to know\"",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "i86",
+   "source": "https://api.github.com/repos/bilawalsidhu/gods-eye-view/issues/86",
+   "quote": "The term 'npm' is not recognized as the name of a cmdlet, function, script file, or operable program.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "i76",
+   "source": "https://api.github.com/repos/bilawalsidhu/gods-eye-view/issues/76/comments",
+   "quote": "the usual cause is running npm outside the cloned folder or Node missing from PATH",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "i49",
+   "source": "https://api.github.com/repos/bilawalsidhu/gods-eye-view/issues/49",
+   "quote": "Vite 6 rejects Windows paths containing `~` before consulting `allow`.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "i292",
+   "source": "https://api.github.com/repos/bilawalsidhu/gods-eye-view/issues/292/comments",
+   "quote": "Current Windows launcher sanitizes PSModulePath and tests the PowerShell behavior.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "i386",
+   "source": "https://api.github.com/repos/bilawalsidhu/gods-eye-view/issues/386/comments",
+   "quote": "instead copy the local server address from pinokio and paste it to your browser.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "i504",
+   "source": "https://api.github.com/repos/bilawalsidhu/gods-eye-view/issues/504/comments",
+   "quote": "This closure does not mean the remaining work is fixed.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "pol",
+   "source": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies",
+   "quote": "execution policy is Restricted for Windows clients",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "srcs",
+   "source": "https://godseyeview.ai/download/",
+   "quote": "The official sources are",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "pinb",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "opens the app in your system browser",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "code",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "A codespace is reachable from the internet.",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "keych",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "values from your shell or the macOS Keychain show as _configured externally_",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "pup",
+   "source": "data/gev-install/summary.txt",
+   "quote": "chrome 442 MB and chrome-headless-shell 283 MB, version 156.0.8078.47, outside the project folder, already there before the laptop run",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "overpass",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "public OpenStreetMap Overpass servers, which now refuse them, so Traffic, Mapped Installations and ALPR stay empty until you update.",
+   "read": "2026-11-29"
+  }
+ ],
+ "blocks": [
+  {
+   "h": "Pick your way in",
+   "c": [
+    "srcs"
+   ],
+   "head": [
+    "Way",
+    "Needs",
+    "Choose it if",
+    "We ran it?"
+   ],
+   "rows": [
+    {
+     "cells": [
+      "Terminal",
+      "Node.js 24 (24.22.1 up) or 26 (26.12.1 up), and Git",
+      "You can paste five commands",
+      "Yes: passed on three clean machines and one laptop with Node 24. Node 22 was refused on two more"
+     ],
+     "c": [
+      "node",
+      "cmds",
+      "win",
+      "n22"
+     ]
+    },
+    {
+     "cells": [
+      "Pinokio",
+      "Pinokio 8.2 or later",
+      "You do not want a terminal",
+      "No"
+     ],
+     "c": [
+      "pin",
+      "pinfix"
+     ]
+    },
+    {
+     "cells": [
+      "Docker",
+      "Docker, no Node",
+      "You already use Docker",
+      "No"
+     ],
+     "c": [
+      "dock"
+     ]
+    }
+   ],
+   "note": "The makers say: only download from github.com/bilawalsidhu/gods-eye-view or God's Eye View on Pinokio, and do not run installers from any other site. Node is at nodejs.org, Git at git-scm.com, Pinokio at desktop.pinokio.co."
+  },
+  {
+   "h": "Terminal, step by step",
+   "steps": [
+    {
+     "t": "Open a terminal. On Windows press Start, type cmd and choose Command Prompt; PowerShell can refuse npm. On a Mac open Terminal.",
+     "c": [
+      "pol"
+     ]
+    },
+    {
+     "t": "Check Node. Use version 24 from 24.22.1 up, or version 26 from 26.12.1 up, not 25: the project says these include the October 2026 security fixes. 24.14 is only the lowest it accepts.",
+     "code": "node -v",
+     "c": [
+      "node"
+     ]
+    },
+    {
+     "t": "Go to a plain folder such as C:\\gev, without a ~ in its path, and copy the project, one line at a time. You get the newest version, with its fixes; it may behave differently from the one we tested.",
+     "code": "git clone https://github.com/bilawalsidhu/gods-eye-view.git\ncd gods-eye-view",
+     "c": [
+      "cmds",
+      "i49"
+     ]
+    },
+    {
+     "t": "Install its parts. This was the slow step on Windows.",
+     "code": "npm ci",
+     "c": [
+      "win"
+     ]
+    },
+    {
+     "t": "Ask the project to check your machine. It should end with Ready.",
+     "code": "npm run doctor",
+     "c": [
+      "cmds"
+     ]
+    },
+    {
+     "t": "Start it, and leave the window open.",
+     "code": "npm run dev",
+     "c": [
+      "cmds"
+     ]
+    },
+    {
+     "t": "Open the Local address it prints, normally http://localhost:4173. We used Chrome. Our laptop took 15 seconds to show the welcome card; we did not time it on the clean machines, so wait a minute before you call it broken.",
+     "c": [
+      "cmds",
+      "port",
+      "lap"
+     ]
+    },
+    {
+     "t": "Stop it with Ctrl C. Tomorrow open the terminal in the folder you copied it into (C:\\gev in our example) and type:",
+     "code": "cd gods-eye-view\nnpm run dev",
+     "c": [
+      "cmds"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "What you should see",
+   "video": {
+    "webm": "first-launch.webm",
+    "mp4": "first-launch.mp4",
+    "poster": "first-launch.webp",
+    "alt": "First launch: the welcome card, a choice of three starting points, three tips, then the globe",
+    "seconds": 12,
+    "width": 1280,
+    "height": 720
+   },
+   "caption": "The real first launch, no key added. Press Esc to skip it.",
+   "credit": "Screen: God's Eye View by Bilawal Sidhu and Halfpixel (upstream e94dde4f8), map Esri, Maxar, Earthstar Geographics and the GIS User Community. Recorded by us.",
+   "steps": [
+    "A welcome card asks for a mode. Keyhole is the one you can choose.",
+    "Pick a start: Space Missions, Environmental or Explore Manually.",
+    "Read the three tips and press Enter Keyhole.",
+    "You are on the globe. The POWER UP chip is optional keys."
+   ],
+   "c": [
+    "first",
+    "nokey"
+   ]
+  },
+  {
+   "h": "How long it took",
+   "bars": [
+    {
+     "label": "Windows, clean",
+     "value": 173
+    },
+    {
+     "label": "Windows laptop",
+     "value": 208
+    },
+    {
+     "label": "Mac, clean",
+     "value": 40
+    },
+    {
+     "label": "Linux, clean",
+     "value": 22
+    }
+   ],
+   "unit": "s",
+   "p": "Copy plus install, in seconds. The clean machines are GitHub's, with fast internet; the laptop is ours on home internet. After that the server answered in under 5 seconds on all four; the page itself took longer. Our laptop already had the test browsers from an earlier install, so a first install at home takes longer. Allow about 1.6 GB on Windows: 444 MB for the copy, 428 MB for its parts, and 725 MB of test browsers that npm ci puts outside the folder, in .cache/puppeteer in your user folder.",
+   "c": [
+    "win",
+    "mac",
+    "lin",
+    "lap",
+    "pup"
+   ]
+  },
+  {
+   "h": "Errors, and what fixes them",
+   "head": [
+    "You see",
+    "What it means",
+    "Do this"
+   ],
+   "rows": [
+    {
+     "cells": [
+      "'npm' is not recognized",
+      "Node is missing or the window is old",
+      "Install Node, open a new window, go into the gods-eye-view folder"
+     ],
+     "c": [
+      "i86",
+      "i76"
+     ]
+    },
+    {
+     "cells": [
+      "running scripts is disabled on this system",
+      "Windows blocks npm in PowerShell",
+      "Use Command Prompt, or type npm.cmd instead of npm. Do not loosen the policy"
+     ],
+     "c": [
+      "pol"
+     ]
+    },
+    {
+     "cells": [
+      "Missing script: dev",
+      "You are outside the folder",
+      "Run cd gods-eye-view first"
+     ],
+     "c": [
+      "i76"
+     ]
+    },
+    {
+     "cells": [
+      "Node 22: too old",
+      "npm ci works and the page can even open, but the project refuses it",
+      "Install Node 24. Do not count the open page as support"
+     ],
+     "c": [
+      "n22",
+      "node"
+     ]
+    },
+    {
+     "cells": [
+      "Port 4173 is in use",
+      "Something already uses that port, often a second copy",
+      "Nothing. Ours moved to 4174; open the exact address it printed"
+     ],
+     "c": [
+      "port"
+     ]
+    },
+    {
+     "cells": [
+      "403 or outside of Vite serving allow list",
+      "A Windows folder path with ~ in it, short names included",
+      "Move the folder to a plain path. Do not switch off the file check"
+     ],
+     "c": [
+      "i49"
+     ]
+    },
+    {
+     "cells": [
+      "8 vulnerabilities",
+      "Counts developer tools; without them the audit said 0 that day",
+      "Do not run audit fix --force. The guide on what it contacts and costs says what this does and does not mean"
+     ],
+     "c": [
+      "audit"
+     ]
+    },
+    {
+     "cells": [
+      "Choppy inside Pinokio",
+      "Reported for an older launcher or its own window; the current one opens your browser",
+      "Copy the local address into your normal browser"
+     ],
+     "c": [
+      "i386",
+      "pinb"
+     ]
+    },
+    {
+     "cells": [
+      "Keys will not save on Windows",
+      "Reported on an old version with PowerShell 7",
+      "Update; the owner says the current launcher handles it"
+     ],
+     "c": [
+      "i292"
+     ]
+    },
+    {
+     "cells": [
+      "Traffic, installations or plate readers stay empty",
+      "An old version; the public servers refuse it",
+      "Update the project"
+     ],
+     "c": [
+      "overpass"
+     ]
+    },
+    {
+     "cells": [
+      "Looking for an .exe or .msi",
+      "The request was closed without one",
+      "Use Pinokio or the terminal"
+     ],
+     "c": [
+      "i504"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Docker and Pinokio",
+   "p": "Docker: clone, enter the folder and run docker compose up; on Linux put env UID=$(id -u) GID=$(id -g) in front so the files stay yours. After an update run docker compose down -v && docker compose up --build. Pinokio: install 8.2 or later, open the God's Eye View page, press Install, then Start. These are the README's steps; we have not run them. GitHub Codespaces is another way without installing; the README warns that such a copy is reachable from the internet, so keep its port private. Not tested.",
+   "c": [
+    "dock",
+    "uid",
+    "pin",
+    "dockup",
+    "code"
+   ]
+  },
+  {
+   "h": "Update or remove it",
+   "steps": [
+    {
+     "t": "Update: git pull, npm ci, npm run doctor. Docker needs its container rebuilt after a dependency change.",
+     "c": [
+      "dockup"
+     ]
+    },
+    {
+     "t": "Remove: stop it, then delete the folder. The test browsers stay in .cache/puppeteer (725 MB on our laptop); delete those too only if nothing else of yours uses Puppeteer. Deleting the folder also deletes any keys you typed, which sit there as plain text. Keys kept in your shell or Mac Keychain stay until you remove them there. Cancel keys you no longer use at the company that issued them.",
+     "c": [
+      "env",
+      "keych",
+      "pup"
+     ]
+    }
+   ]
+  }
+ ],
+ "job": {
+  "claims": [
+   "win",
+   "mac",
+   "lin",
+   "lap",
+   "n22"
+  ],
+  "did": "We ran the README's terminal steps by script on five clean GitHub machines (Windows, Mac and Linux; Node 24 and 22) and by hand on a Windows 11 laptop with an Intel i7-11800H, then opened the page in Chrome on the laptop and in automated Chromium on the clean machines.",
+  "machine": "Five clean machines (two Windows, two Ubuntu, one Mac) and a Windows 11 laptop",
+  "version": "Upstream commit e94dde4f8, version 0.3.0",
+  "date": "2026-11-29",
+  "failures": [
+   "Node 22 was refused by the project check on Windows and Linux.",
+   "On both clean Windows machines a second, phone-size page load timed out after two minutes; the desktop page had loaded. We do not know why. It loaded on the laptop.",
+   "Our first Windows run failed because its folder path had a ~ in it."
+  ],
+  "notTested": [
+   "Pinokio and Docker",
+   "Intel Macs, ARM Windows, Node 26",
+   "An old or weak computer; the project publishes no minimum",
+   "Updating and removing from start to finish"
+  ]
+ }
+}

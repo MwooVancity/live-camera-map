@@ -1,0 +1,42 @@
+{
+ "quotes": {
+  "hash": "06fd2121bb9318d7",
+  "date": "2026-11-30",
+  "ok": {
+   "hosts": true,
+   "local": true,
+   "audit": true,
+   "scripts": true,
+   "hard": true,
+   "server": true,
+   "browser": true,
+   "billed": true,
+   "plain": true,
+   "lan": true,
+   "mcp": true,
+   "radio": true,
+   "traffic": true,
+   "coarse": true,
+   "late": true,
+   "nav": true,
+   "nokey": true,
+   "paid": true,
+   "name": true,
+   "off": true,
+   "shared": true,
+   "split": true,
+   "ion": true,
+   "mapi": true,
+   "cap5": true,
+   "mint": true,
+   "chat": true,
+   "ll2": true,
+   "freek": true,
+   "conf": true,
+   "fse": true,
+   "alert": true,
+   "srcs": true,
+   "lic": true
+  }
+ }
+}
