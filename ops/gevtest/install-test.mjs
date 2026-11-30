@@ -4,7 +4,7 @@ import { mkdirSync, writeFileSync, readFileSync, readdirSync, statSync, existsSy
 import { join, resolve } from 'node:path';
 import os from 'node:os';
 
-const OUT = resolve('gevtest-out'), DIR = resolve(os.tmpdir(), 'gev-test'), r = { label: process.env.LABEL, date: new Date().toISOString(), os: `${os.type()} ${os.release()} ${os.arch()}`, cpus: os.cpus().length, ramGB: Math.round(os.totalmem() / 1e9), node: process.version, steps: [] };
+const OUT = resolve('gevtest-out'), DIR = resolve(os.homedir(), 'gev-test'), r = { label: process.env.LABEL, date: new Date().toISOString(), os: `${os.type()} ${os.release()} ${os.arch()}`, cpus: os.cpus().length, ramGB: Math.round(os.totalmem() / 1e9), node: process.version, steps: [] };
 mkdirSync(OUT, { recursive: true });
 const save = () => writeFileSync(join(OUT, 'result.json'), JSON.stringify(r, null, 1));
 const size = (d) => { let n = 0; for (const e of readdirSync(d, { withFileTypes: true })) { const p = join(d, e.name); if (e.isSymbolicLink()) continue; n += e.isDirectory() ? size(p) : statSync(p).size; } return n; };
