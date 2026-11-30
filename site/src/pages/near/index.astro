@@ -6,14 +6,14 @@ import { nearCells } from '../../lib/near-cells.mjs';
 import { loadLayers, freshPart, MAX_AGE_H } from '../../lib/layer-pages.mjs';
 import { loadLive, caClosures } from '../../lib/live.mjs';
 const parts = loadLayers(), now = new Date(), live = loadLive();
-const set = (id, part, title, km, max, rows) => { const p = freshPart(parts, part, now); return { id, title, km, max, asof: p?.asof || p?.fetchedAt || '', maxH: MAX_AGE_H[part], rows: p ? rows(p) : [] }; };
+const set = (id, part, title, km, max, rows, box, covers) => { const p = freshPart(parts, part, now); return { id, title, km, max, box, covers, asof: p?.asof || p?.fetchedAt || '', maxH: MAX_AGE_H[part], rows: p ? rows(p) : [] }; };
 const ca = caClosures(live, now);
 const sets = [
   { id: 'cameras', title: 'Cameras', km: 80, max: 5, asof: '', maxH: null, rows: nearCells(cameras) },
-  { id: 'closures', title: 'California lane closures and chain controls', km: 40, max: 10, asof: ca.asof, maxH: 6, rows: ca.items.map((i) => [`${[i.road, i.direction, i.place || i.locationName].filter(Boolean).join(', ')}: ${i.text || i.status}`, '', i.lat, i.lon]) },
-  set('fires', 'fires', 'Mapped US wildfires', 100, 8, (p) => p.rows.map((r) => [`${r.name}, ${r.state}${r.acres === null ? '' : `, ${Math.round(r.acres)} acres`}`, '/layers/hazards/', r.lat, r.lon])),
+  { id: 'closures', title: 'California lane closures and chain controls', km: 40, max: 10, box: [32.4, -124.6, 42.1, -114], covers: 'California', asof: ca.asof, maxH: 6, rows: ca.items.map((i) => [`${[i.road, i.direction, i.place || i.locationName].filter(Boolean).join(', ')}: ${i.text || i.status}`, '', i.lat, i.lon]) },
+  set('fires', 'fires', 'Mapped US wildfires', 100, 8, (p) => p.rows.map((r) => [`${r.name}, ${r.state}${r.acres === null ? '' : `, ${Math.round(r.acres)} acres`}`, '/layers/hazards/#fires', r.lat, r.lon]), [18, -180, 72, -66], 'the United States'),
   set('quakes', 'quakes', 'Earthquakes of the past day', 250, 8, (p) => p.rows.map((r) => [`Magnitude ${r.mag.toFixed(1)}, ${r.place}`, r.url, r.lat, r.lon])),
-  set('air', 'aqhi', 'Air quality, Canada', 80, 2, (p) => p.rows.map((r) => [`${r.place}: index ${r.aqhi.toFixed(1)}`, '/layers/weather/', r.lat, r.lon])),
+  set('air', 'aqhi', 'Air quality, Canada', 80, 2, (p) => p.rows.map((r) => [`${r.place}: index ${r.aqhi.toFixed(1)}`, '/layers/weather/#aqhi', r.lat, r.lon]), [41.6, -141.1, 84, -52], 'Canada'),
 ];
 ---
 <Base title={`Near me: cameras, closures, fires and quakes | ${SITE_NAME}`} description="See the public road cameras, California closures, US wildfires, earthquakes and Canadian air quality listed around you. Your position stays in your browser." route="/near/" crumbs={[{ name: 'Near me', route: '/near/' }]}>
@@ -28,7 +28,7 @@ const sets = [
   <p id="near-say" class="meta" role="status" aria-live="polite"></p>
   <div id="near-out"></div>
   <noscript><p>This page needs JavaScript. <a href="/cameras/">Cameras by place</a>, <a href="/layers/">all layers</a>.</p></noscript>
-  <p><a href="/layers/weather/">US weather alerts by state</a> <a href="/layers/">All layers</a> <a href="/cameras/">All cameras</a></p>
+  <p>Weather alerts are listed by state, not by point: <a href="/layers/weather/">US weather alerts by state</a> <a href="/layers/">All layers</a> <a href="/cameras/">All cameras</a></p>
   <script type="application/json" id="near-sets" set:html={JSON.stringify(sets).replace(/</g, '\\u003c')}></script>
   <script>
     import { around, parsePoint } from '../../lib/near-me.mjs';
@@ -40,10 +40,11 @@ const sets = [
       out.replaceChildren(); say.textContent = 'Straight-line distances. Nothing listed does not mean nothing is there.';
       for (const s of around(sets, p)) {
         const box = el('section', '', 'panel'); box.append(el('h2', s.title));
-        if (s.state === 'old') box.append(el('p', 'Our copy is too old to answer from.'));
+        if (s.state === 'outside') box.append(el('p', `Not covered here: this list is for ${s.covers} only.`));
+        else if (s.state === 'old') box.append(el('p', 'Our copy is too old to answer from.'));
         else if (s.state === 'none') box.append(el('p', `None listed within ${s.km} km.`));
         else { const ul = document.createElement('ul'); for (const r of s.rows) { const li = document.createElement('li'); if (r.url) { const a = document.createElement('a'); a.href = r.url; a.textContent = r.text; a.rel = 'noopener'; li.append(a); } else li.append(r.text); li.append(' ' + (r.km < 1 ? 'under 1' : Math.round(r.km)) + ' km'); ul.append(li); } box.append(ul); if (s.total > s.rows.length) box.append(el('p', `and ${s.total - s.rows.length} more within ${s.km} km.`, 'meta')); }
-        if (s.asof && s.state !== 'old') box.append(el('p', `Data time ${s.asof.slice(0, 16).replace('T', ' ')} UTC.`, 'meta'));
+        if (s.asof && (s.state === 'some' || s.state === 'none')) box.append(el('p', `Data time ${s.asof.slice(0, 16).replace('T', ' ')} UTC.`, 'meta'));
         out.append(box);
       }
     };

@@ -43,8 +43,8 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
   <Earth label={`The Earth at night with the positions of our ${num(total)} cameras`} />
   <section class="hero">
     <p class="kicker">Free. {nCountries} countries. {sourcesN} public sources.</p>
-    <h1>Public traffic cameras. One&nbsp;globe.</h1>
-    <p class="lead">Find the camera for your road and open it at its official source. Weather alerts, earthquakes, fires, satellites and airspace too. Independent, no account.</p>
+    <h1>Find public traffic cameras on one&nbsp;globe.</h1>
+    <p class="lead">Pick a road or city, open each camera at its official source, and see alerts, fires and quakes around it. Independent, no account.</p>
     <div id="hero-search" class="search hero-search" role="search">
       <form hidden>
         <label class="sr" for="hero-search-box">Search cities, roads and places</label>
@@ -56,7 +56,7 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
     </div>
     <p class="actions"><a class="cta" href="/near/">What is near me</a> <a class="cta2" href="/map/">Open the globe</a> <a class="cta2" href="/cameras/">Browse all cameras</a></p>
     <script type="application/json" id="near-data" set:html={JSON.stringify(near).replace(/</g, '\\u003c')}></script>
-    <p class="quick">{SILOS.slice(0, 4).map((x) => <a href={`/layers/${x.slug}/`}>{x.name}</a>)}</p>
+    <p class="quick">{[roads[0] && [`${roads[0]}`, `/roads/${roadSlug(roads[0])}/`, byRoad[roads[0]]], ['Donner Pass', '/passes/donner-pass/', 0], ...places.filter((p) => ['Los Angeles', 'Seattle', 'Atlanta'].includes(p.city)).map((p) => [p.city, cityRoute(p.region, p.city), p.n])].filter(Boolean).slice(0, 5).map(([name, href, k]) => <a href={href}>{name}{k > 0 && <> <span>{num(k)}</span></>}</a>)}</p>
     <dl class="tiles big"><div><dt>Traffic cameras</dt><dd>{num(traffic)}</dd></div><div><dt>Countries</dt><dd>{nCountries}</dd></div><div><dt>Public sources</dt><dd>{sourcesN}</dd></div>{check && <div><dt>Link checked</dt><dd>{num(total - unchecked)}</dd></div>}</dl>
   </section>
   {nowList.length > 0 && <><h2 id="now">In our latest data</h2>
@@ -107,7 +107,7 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
   body > header:not(#x) { position: relative; z-index: 4; }
   .hero { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; min-height: calc(max(640px, min(100svh, 1000px)) - 104px); pointer-events: none; }
   .hero > * { pointer-events: auto; max-width: min(100%, 40rem); }
-  main .hero h1 { font: 700 clamp(2.5rem, 5.6vw, 5.4rem)/1 var(--font-body); letter-spacing: -.045em; max-width: 9.5ch; margin: 14px 0 18px; text-shadow: 0 2px 30px #05060b; }
+  main .hero h1 { font: 700 clamp(2.5rem, 5.6vw, 5.4rem)/1 var(--font-body); letter-spacing: -.045em; max-width: 11ch; margin: 14px 0 18px; text-shadow: 0 2px 30px #05060b; }
   .hero .kicker { margin: 0; font: 500 .86rem/1.4 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--cta); }
   .hero .lead { margin: 0 0 22px; font-size: clamp(1.06rem, 1.5vw, 1.3rem); line-height: 1.45; color: #d7e3e9; max-width: 32rem; }
   .hero .hero-search { width: 100%; flex: none; max-width: 34rem; margin: 0 !important; z-index: 5; }
@@ -130,7 +130,7 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
   @media (max-width: 720px) {
     .hero { justify-content: flex-start; padding-top: 8px; min-height: calc(max(660px, 100svh) - 78px); }
     .hero .kicker { font-size: .74rem; letter-spacing: .04em; }
-    .hero .quick, .hero .actions a.cta2:last-child { display: none; } .hero .actions { flex-wrap: nowrap; gap: 8px; } .hero .actions a { padding-left: 12px; padding-right: 12px; white-space: nowrap; font-size: .8rem; }
+    .hero .actions a.cta2:last-child { display: none; } .hero .quick { margin-top: 12px; } .hero .quick a { min-height: 44px; } .hero .quick a:nth-child(n+4) { display: none; } .hero .actions { flex-wrap: nowrap; gap: 8px; } .hero .actions a { padding-left: 12px; padding-right: 12px; white-space: nowrap; font-size: .8rem; }
     .tiles.big dt { font-size: .62rem; white-space: nowrap; }
     .hero .tiles.big { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 16px; }
     .tiles.big > div { padding: 0 8px; } .tiles.big > div:nth-child(4) { display: none; }

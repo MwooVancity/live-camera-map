@@ -168,6 +168,8 @@ test('near me, merged closures, layer addresses and search words', async () => {
   assert.equal(r.state, 'some'); assert.equal(r.total, 2); assert.deepEqual(r.rows.map((x) => x.text), ['nearer']);
   for (const asof of ['2026-11-30T01:00:00Z', '', 'x']) assert.equal(around([{ ...s, asof }], { lat: 50, lon: 0 }, now)[0].state, 'old', 'old is never "none near you"');
   assert.equal(around([s], { lat: -50, lon: 0 }, now)[0].state, 'none');
+  assert.equal(around([{ ...s, box: [32, -125, 42, -114] }], { lat: 47.6, lon: -122.3 }, now)[0].state, 'outside', 'a place we do not cover is never answered with none');
+  assert.equal(around([{ ...s, box: [49, -1, 51, 1] }], { lat: 50, lon: 0 }, now)[0].state, 'some');
   assert.deepEqual(parsePoint('47.61, -122.33'), { lat: 47.61, lon: -122.33 });
   for (const bad of ['', 'Seattle', '91, 0', '0, 181', '1', '1,2,3', null]) assert.equal(parsePoint(bad), null, String(bad));
   const m = mergeSame([{ t: 'a', e: 1 }, { t: 'a', e: 2 }, { t: 'a', e: 2 }, { t: 'b', e: 1 }], (i) => i.t, (i) => i.e);

@@ -13,7 +13,7 @@ const tables = tablesOf(silo, loadLayers(), roadCams, regionRoute);
 const layers = silo.layers.map((id) => LAYERS.find((l) => l.id === id));
 const route = `/layers/${silo.slug}/`;
 ---
-<Base title={`${silo.title} | ${SITE_NAME}`} description={`${silo.lead} Free, no account, each row linked or credited to its source.`} route={route} crumbs={[{ name: 'Layers', route: '/layers/' }, { name: silo.name, route }]}>
+<Base title={`${silo.title} | ${SITE_NAME}`} description={`${silo.lead} Free, no account, each row linked or credited to its source.`} route={route} crumbs={[{ name: 'Layers', route: '/layers/' }, { name: silo.name, route }]} noindex={Boolean(silo.noindex)}>
   <h1>{silo.h1}</h1>
   <p>{silo.lead}</p>
   <ul class="road-chips" aria-label="Open on the globe">{layers.map((l) => <li><a href={layerUrl(l)}>Open on the globe: {l.name}</a></li>)}</ul>

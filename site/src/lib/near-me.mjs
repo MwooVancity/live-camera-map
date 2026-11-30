@@ -5,6 +5,8 @@ import { distKm } from './geo.mjs';
 // A set older than its limit is not answered from at all: 'old' is not the same as 'none near you'.
 export function around(sets, p, now = new Date()) {
   return sets.map((s) => {
+    // box = [south, west, north, east] the set covers; outside it the honest answer is 'not covered', never 'none'
+    if (s.box && !(p.lat >= s.box[0] && p.lon >= s.box[1] && p.lat <= s.box[2] && p.lon <= s.box[3])) return { ...s, rows: [], state: 'outside' };
     const t = Date.parse(s.asof);
     if (s.maxH !== null && !(Number.isFinite(t) && now - t <= s.maxH * 36e5)) return { ...s, rows: [], state: 'old' };
     const rows = s.rows.filter((r) => Number.isFinite(r[2]) && Number.isFinite(r[3])).map((r) => ({ text: r[0], url: r[1], km: distKm(p.lat, p.lon, r[2], r[3]) })).filter((r) => r.km <= s.km).sort((a, b) => a.km - b.km || (a.text < b.text ? -1 : 1));

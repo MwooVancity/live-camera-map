@@ -35,6 +35,6 @@ Older: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-full.md.
 | Date | Asked | Outcome (file) |
 |---|---|---|
 | 2026-11-29 | Ready to go live? Fresh ChatGPT: NO-GO | PROMPT: docs/chatgpt-prompts/2026-11-29-go-live-readiness.md (decision at end). MISSING: rights, 50-camera sample, demand, phone, testers UNKNOWN. |
-| 2026-11-29 | Worthy of #1? Every old guide prosecuted (ChatGPT, Gemini: NOT WORTHY; fresh Claude prosecutor) | PROMPT: docs/chatgpt-prompts/2026-11-29-worthy-of-number-one.md. MISSING: real users, real phones, search data UNKNOWN. |
 | 2026-11-29 | Five new guides, four rounds (ChatGPT, Gemini, fresh Claude): none passed | PROMPT: docs/chatgpt-prompts/2026-11-29-guides-review-round4.md. MISSING: real phone, Pinokio, Docker, NJ rule UNKNOWN. |
 | 2026-11-30 | Helpful design: what does each page do first (ChatGPT, whole reply) | PROMPT: docs/chatgpt-prompts/2026-11-30-helpful-design.md (decision at end). MISSING: user test UNKNOWN. |
+| 2026-11-30 | Master scrutiny of home, layers, near (ChatGPT, screenshot, whole reply): READY AFTER | PROMPT: docs/chatgpt-prompts/2026-11-30-master-scrutiny.md (decision at end). MISSING: user test, real phone, search data UNKNOWN. |

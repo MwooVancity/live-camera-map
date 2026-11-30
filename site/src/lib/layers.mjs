@@ -10,7 +10,7 @@ export const LAYERS = [
   { id: 'satellites', page: '/layers/space/', words: 'satellites satellite tracker iss space station', token: 's', name: 'Satellite tracker', note: 'positions worked out from published orbits' },
   { id: 'rocket-launches', page: '/layers/space/', words: 'rocket launches launch rockets', token: 'x', name: 'Rocket launches', note: 'missions with a launch site' },
   { id: 'drone-airspace', page: '/layers/airspace/', words: 'airspace restricted prohibited drone', token: '8', name: 'Restricted airspace', note: 'United States; not for flight planning', at: [36, -115, 900000] },
-  { id: 'military-installations', page: '/layers/airspace/', words: 'military bases installations', token: 'i', name: 'Military installations', note: 'as mapped in OpenStreetMap', at: [36, -115, 900000] },
+  { id: 'military-installations', page: '/layers/infrastructure/', words: 'military bases installations', token: 'i', name: 'Military installations', note: 'as mapped in OpenStreetMap', at: [36, -115, 900000] },
   { id: 'local-datacenters', page: '/layers/infrastructure/', words: 'data centers data center map datacenters', token: 'd', name: 'Data center map', note: 'OpenStreetMap' },
   { id: 'local-dams', page: '/layers/infrastructure/', words: 'dams dam map', token: 'q', name: 'Dam map', note: 'OpenStreetMap' },
   { id: 'shipwrecks', page: '/layers/sea-and-outdoors/', words: 'shipwrecks shipwreck map wrecks', token: '01', name: 'Shipwreck map', note: 'EMODnet and Wikidata records' },
