@@ -120,7 +120,7 @@ function registryRows(root = ROOT) {
 // own title stays. GEV is MIT: upstream files untouched, the built copy is edited, licence ships as /LICENSE-gods-eye-view.txt.
 export const BRAND = [
   [/content="God's Eye"/g, `content="God's Eye View"`],
-  [/NO PLACE LEFT BEHIND/g, 'EVERY OFFICIAL CAMERA, ONE MAP'],
+  [/NO PLACE LEFT BEHIND/g, 'PUBLIC CAMERA LINKS, ONE MAP'],
   [/ENTER GOD MODE/g, 'EXPLORE THE MAP'],
   [/Live spatial intelligence in the browser\./g, 'Official traffic cameras and live world data on one map.'],
   [/GEV Stories/g, 'Map Stories'],

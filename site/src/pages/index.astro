@@ -42,9 +42,11 @@ const byRoad = countsBy(roadCams(cameras), 'road');
 const roads = curatedRoads(roadCams(cameras)).sort((a, b) => byRoad[b] - byRoad[a]).slice(0, 8);
 const num = (n) => n.toLocaleString('en-US');
 import { GUIDES } from '../lib/guides.mjs';
+import { LAYERS, SEEN, layerHash } from '../lib/layers.mjs';
+const globe = (import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim().split(/[?#]/)[0];
 const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
 ---
-<Base title={`Free public traffic camera directory | ${SITE_NAME}`} description={`Free traffic camera directory: ${traffic} official traffic camera links${rivers} in ${nCountries} countries. No account, no quota, no ad before a camera. Each links to its official source.`} route="/" noSearch ld2={{ '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/' }}>
+<Base title={`Free traffic cameras and 3D Earth map | ${SITE_NAME}`} description={`Free traffic camera directory: ${traffic} official traffic camera links${rivers} in ${nCountries} countries. Plus a 3D globe with earthquakes, fires, wind, satellites and airspace. No account.`} route="/" noSearch ld2={{ '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/' }}>
   <Earth label={`The Earth at night with the positions of our ${num(total)} cameras`} />
   <section class="hero">
     <p class="kicker">Free. {nCountries} countries. {sourcesN} public sources.</p>
@@ -69,8 +71,21 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
   <ul class="cards">{countryList.map((c) => <li><a href={countryRoute(c)}><b>{num(byCountry[c])}</b>{countryName(c)}</a></li>)}</ul>
   <h2>Start with a road</h2>
   <ul class="cards roads">{roads.map((r) => <li><a href={`/roads/${roadSlug(r)}/`}><b>{r}</b>{num(byRoad[r])} cameras in driving order</a></li>)}</ul>
-  <p><a href="/gods-eye-view/">God's Eye View online: what this free globe shows and what it does not</a></p>
-  <p>Mountain passes: <a href="/passes/donner-pass/">Donner Pass cameras in order over the summit</a></p>
+  <h2 id="layers">Map layers on the 3D globe</h2>
+  <p>Each opens the open-source God's Eye View globe with that one layer on. Best on a computer. We are not the official project.</p>
+  <ul class="cards layers">{LAYERS.map((l) => <li><a href={globe ? globe + layerHash(l) : '/map/'} rel="noopener"><b>{l.name}</b>{l.note}</a></li>)}</ul>
+  <p class="meta">Every layer here was opened on {SEEN} and drew its data; a source can fail later. Flights, ships, rain radar, transit, news and radio do not run on our copy: <a href="/gods-eye-view/">what this globe shows and what it does not</a>.</p>
+  <h2>What else you can do</h2>
+  <ul class="cards tools">
+    <li><a href="/roads/"><b>Follow a road</b>Cameras in driving order</a></li>
+    <li><a href="/passes/donner-pass/"><b>Cross a mountain pass</b>Donner Pass, west to east</a></li>
+    <li><a href="/work-zones/minnesota/"><b>Check work zones</b>Minnesota roadworks</a></li>
+    <li><a href="/work-zones/british-columbia/"><b>Check road events</b>British Columbia</a></li>
+    <li><a href="/briefing/iceland/"><b>Read a road briefing</b>Iceland</a></li>
+    <li><a href="/status/"><b>See what is down</b>Camera link checks</a></li>
+    <li><a href="/saved/"><b>Save cameras</b>Kept in your browser</a></li>
+    <li><a href="/data/"><b>Download the list</b>Open camera data</a></li>
+  </ul>
   {GUIDES.length > 0 && <><h2>Guides</h2>
   <ul class="cards guides">{GUIDES.map((g) => <li><a href={`/guides/${g.slug}/`}>{g.title}</a></li>)}</ul></>}
   <p><strong>{traffic}</strong> official traffic camera links{rivers} in <strong>{nCountries}</strong> countries{!check ? '' : unchecked > 0 ? <>; our link check covers {total - unchecked} of them, and {unchecked} have no check result (<a href="/status/">see status</a>)</> : <>, each one checked by us</>}. No account, no pictures copied: every name goes to the official source. List updated {registryDate}.</p>
@@ -136,6 +151,7 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
   main ul.cards { list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
   main ul.cards.roads { grid-template-columns: repeat(4, minmax(0, 1fr)); } main ul.cards.guides { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   main ul.cards a { display: flex; flex-direction: column; justify-content: center; min-height: 92px; box-sizing: border-box; height: 100%; padding: 16px 18px; border: 1px solid var(--glass-line); border-radius: var(--radius); background: var(--glass); color: #d7e3e9; text-decoration: none; }
+  main ul.cards.layers b, main ul.cards.tools b { font: 600 1.05rem/1.3 var(--font-body); color: var(--fg); } main ul.cards.tools { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   main ul.cards.guides a { font-weight: 600; font-size: 1.08rem; line-height: 1.35; color: var(--fg); }
   main ul.cards a:hover { border-color: var(--cta); background: var(--accent-dim); }
   main ul.cards b { font: 700 1.7rem/1.2 var(--font-mono); color: #fff; }
@@ -147,7 +163,7 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
     .hero .tiles.big { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 16px; }
     .tiles.big > div { padding: 0 8px; } .tiles.big > div:nth-child(4) { display: none; }
     main .hero h1 { margin: 8px 0 12px; } .hero .lead { margin-bottom: 14px; }
-    main ul.cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } main ul.cards.roads { grid-template-columns: repeat(2, minmax(0, 1fr)); } main ul.cards.guides { grid-template-columns: minmax(0, 1fr); }
+    main ul.cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } main ul.cards.roads, main ul.cards.tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } main ul.cards.guides { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
 <style>

@@ -104,3 +104,16 @@ test('review fixes: dated check time, old pictures counted, autofill keys, no-We
   assert.ok(src('components/Scope.astro').includes('inside.length === pts.length'));
   assert.ok(src('styles/terminal.css').includes('.row > .more { display: block; }'));
 });
+
+test('homepage layers: only real GEV layers, none that cannot run here, every link a complete hash', async () => {
+  const { LAYERS, layerHash, SEEN } = await import('../src/lib/layers.mjs');
+  const rows = JSON.parse(readFileSync(resolve(root, 'data/gev-parity.json'), 'utf8')).rows.map((x) => x.feature);
+  for (const l of LAYERS) {
+    assert.ok(rows.includes('layer ' + l.id + ' (share token ' + l.token + ')'), l.id);
+    assert.ok(!['flights', 'ais-live-vessels', 'traffic', 'weather-radar', 'weather-satellite', 'weather-lightning', 'transit', 'rail', 'bikeshare', 'news', 'radio', 'wildlife-sightings', 'alpr-cameras', 'telegeography-submarine-cables', 'military', 'gnss-integrity', 'cctv'].includes(l.id), l.id + ' does not run here');
+    assert.ok(layerHash(l).includes('map=osm&l=' + l.token + '&sc=0'), 'a partial hash falls back to imagery with unknown terms');
+    assert.doesNotMatch(l.name + l.note, /live|real.?time/i);
+  }
+  assert.equal(new Set(LAYERS.map((l) => l.token)).size, LAYERS.length);
+  assert.match(SEEN, /^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/);
+});
