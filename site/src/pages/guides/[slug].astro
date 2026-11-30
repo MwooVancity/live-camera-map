@@ -29,15 +29,16 @@ const others = GUIDES.filter((g) => g.slug !== guide.slug);
   <h1>{guide.title}</h1>
   <div class="deck read">
   <div class="panel">
-  {sections.map((s) => (<><h2>{s.h}</h2>{s.p.map((t) => <p>{t}</p>)}{s.footage && <table><thead><tr><th>State</th><th>Recorded?</th><th>The agency's own words (read {FOOTAGE_READ})</th><th>Ask</th></tr></thead><tbody>{FOOTAGE.map(([st, ag, rec, q, url, ask]) => <tr><td>{st}<br /><span class="meta">{ag}</span></td><td><span class={`pill ${rec === 'No' ? '' : 'warm'}`}>{rec}</span></td><td>"{q}" <a href={url} rel="noopener">Source</a></td><td>{ask ? <a href={ask[1]} rel="noopener">{ask[0]}</a> : 'Nothing to request'}</td></tr>)}</tbody></table>}</>))}
+  {sections.map((s) => (<><h2>{s.h}</h2>{s.p.map((t) => <p>{t}</p>)}{s.footage && <table class="stack"><thead><tr><th>State</th><th>Recorded?</th><th>The agency's own words (read {FOOTAGE_READ})</th><th>Ask</th></tr></thead><tbody>{FOOTAGE.map(([st, ag, rec, q, url, ask]) => <tr><td>{st}<br /><span class="meta">{ag}</span></td><td><span class={`pill ${rec === 'No' ? '' : 'warm'}`}>{rec}</span></td><td>"{q}" <a href={url} rel="noopener">Source</a></td><td>{ask ? <a href={ask[1]} rel="noopener">{ask[0]}</a> : 'Nothing to request'}</td></tr>)}</tbody></table>}</>))}
   <p class="meta">Written {guide.date}.</p>
   </div>
   <div class="side panel">
-  <h2>See it on a real page</h2>
+  {guide.slug !== 'traffic-camera-footage' && <><h2>See it on a real page</h2>
   <ul>{places.map((p) => <li><a href={cityRoute(p.region, p.city)}>{p.city} traffic cameras</a> ({p.n})</li>)}</ul>
   {roads.length > 0 && <><h2>Road pages</h2>
   <ul>{roads.map((r) => <li><a href={`/roads/${roadSlug(r)}/`}>{r} traffic cameras</a> ({byRoad[r]})</li>)}</ul>
-  <p><a href="/roads/">All roads</a></p></>}
+  <p><a href="/roads/">All roads</a></p></>}</>}
+  {guide.slug === 'traffic-camera-footage' && <><h2>Find the camera's name</h2><p>The form will ask which camera. Search your road or city, or start here.</p><ul><li><a href="/cameras/united-states/iowa/">Iowa traffic cameras</a></li><li><a href="/cameras/united-states/iowa/des-moines/">Des Moines traffic cameras</a></li><li><a href="/cameras/">All places</a></li></ul></>}
   <p><a class="cta" href="/map/">Open the map</a></p>
   </div>
   </div>

@@ -69,3 +69,6 @@ MISSING: homepage screens not seen by it; SERP ranks UNKNOWN; real click demand 
 
 ## Homepage picture review, Gemini (2026-11-29, signed-in chat, one sheet: old, new desktop, new phone, new full page, photocraft.ca, godseyeview.space; whole reply read)
 NEW better than OLD: yes. Grander than godseyeview.space: yes. photocraft.ca: "nearly equal, slightly behind". Built: five countries in the hero, counts and Browse on phone. Already there: labels on dots, search list, "/" key. REJECTED as untrue: "verified every few hours", "explore live globe". Its warning on phone speed: measured with Lighthouse, see plan.md.
+
+## Guide and Donner picture review, Gemini (2026-11-29, whole reply read)
+Built: table as cards on phone, records-request wording for other states, direction switch, miles, camera list before the plot on phone, heading renamed, sidebar for crash readers. REJECTED: advice to screen-record live feeds (others' pictures), mileposts and elevation (not in our data), "floating bars" (how full-page captures draw fixed bars). Its view that post-crash footage is the wrong intent: UNKNOWN, Search Console decides. North Carolina VERIFIED and added; Ohio's request form is a 404, left out.

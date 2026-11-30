@@ -156,3 +156,6 @@ main a, main button, main summary, main select, main input { scroll-margin-botto
   main *, body > header:not(#x) *, body > footer:not(#x) *, nav.crumbs:not(#x) * { color: #000 !important; }
   #site-search, #tabs, .filters, .scope .cta, .jump, .skip, [data-camera-list] button { display: none !important; }
 }
+
+/* a wide table becomes cards on a phone */
+@media (max-width: 720px) { main table.stack thead { display: none; } main table.stack tr, main table.stack td { display: block; } main table.stack td { border: 0; padding: 2px 0; } main table.stack tr { padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); } }

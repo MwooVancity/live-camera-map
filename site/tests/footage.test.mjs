@@ -19,3 +19,7 @@ test('pass cameras: same road only, west to east, poles counted once, both sides
   const html = new URL('../dist/passes/donner-pass/index.html', import.meta.url);
   if (existsSync(html)) { const h = readFileSync(html, 'utf8'); assert.equal((h.match(/data-camera=/g) || []).length, passCams(p, all).length); assert.ok(!/pass is (open|clear|safe)[.<]/i.test(h.replace('never say that a pass is open, clear or safe', ''))); }
 });
+test('footage table becomes cards on a phone; the pass list can be turned round', () => {
+  assert.match(readFileSync(new URL('../src/styles/terminal.css', import.meta.url), 'utf8'), /table\.stack td \{ display: block/);
+  assert.match(readFileSync(new URL('../src/pages/passes/[pass].astro', import.meta.url), 'utf8'), /reverse\(\)/);
+});

@@ -28,11 +28,11 @@ const when = (iso) => iso.slice(0, 16).replace('T', ' ') + ' UTC';
   <p class="jump"><a href="#camera-list">Camera list</a>{live.length > 0 && <a href="#alerts">Alerts</a>}</p>
   <div class="deck two">
   <div class="side panel">
-  <h2>Before the pictures</h2>
+  <h2>Official report first</h2>
   <p><a class="cta" href={p.road2[1]} rel="noopener">{p.road2[0]}</a></p>
   <p><a href={p.official[1]} rel="noopener">{p.official[0]}</a></p>
   <p>Chain control and closure decisions are Caltrans's. Read its report first; it changes faster than this page, which is rebuilt about every three hours.</p>
-  <dl class="tiles"><div><dt>Cameras</dt><dd>{n}</dd></div><div><dt>Places</dt><dd>{places.length}</dd></div>{gaps[0] && <div><dt>Widest gap</dt><dd>{Math.round(gaps[0].km)} km</dd></div>}{hb && <div><dt>Links answered</dt><dd>{hb.counts.reachable}</dd></div>}</dl>
+  <dl class="tiles"><div><dt>Cameras</dt><dd>{n}</dd></div><div><dt>Places</dt><dd>{places.length}</dd></div>{gaps[0] && <div><dt>Widest gap</dt><dd>{Math.round(gaps[0].km * 0.6214)} mi</dd></div>}{hb && <div><dt>Links answered</dt><dd>{hb.counts.reachable}</dd></div>}</dl>
   <p class="notice">Do not use this page while driving. We never say that a pass is open, clear or safe.</p>
   </div>
   <Scope cams={list} place={p.name} />
@@ -40,15 +40,32 @@ const when = (iso) => iso.slice(0, 16).replace('T', ' ') + ' UTC';
   <div id="alerts"></div>
   {live.map((b) => <RoadBlock b={b} />)}
   <section data-block="cameras" data-basis="registry" data-count={n} data-source={source.name} data-asof={asof}>
-    <h2 id="camera-list">All {n} cameras, west to east</h2>
-    {groups.map(([name, g]) => <><h3>{name} ({g.reduce((s, x) => s + x.length, 0)})</h3>
-      <ol data-road-list>{g.flat().map((c) => <li data-camera={c.id}><a href={c.officialUrl} rel="noopener" title={c.name}>{cleanLabel(c)}</a> <span class="meta">{[c.direction && `direction on record: ${c.direction.toLowerCase()}`, c.feedType === 'still' ? 'still image' : 'video'].filter(Boolean).join(', ')}.</span>{hb && <> <span class="meta" data-status={hb.statusOf(c.id)} title={`${MEANING[hb.statusOf(c.id)]}${hb.record(c.id)?.lastChecked ? '; last checked ' + when(hb.record(c.id).lastChecked) : ''}`}>Status: {hb.statusOf(c.id)}.{hb.statusOf(c.id) === 'unavailable' && signText(hb.record(c.id))}</span>{hb.checkedText(c.id) && <span class="meta"> {hb.checkedText(c.id)}.</span>}</>}</li>)}</ol></>)}
+    <h2 id="camera-list">All {n} cameras, <span id="dir">west to east</span></h2>
+    <p><button type="button" id="flip" hidden>Show east to west</button></p>
+    <div id="order">{groups.map(([name, g]) => <><h3>{name} ({g.reduce((s, x) => s + x.length, 0)})</h3>
+      <ol data-road-list>{g.flat().map((c) => <li data-camera={c.id}><a href={c.officialUrl} rel="noopener" title={c.name}>{cleanLabel(c)}</a> <span class="meta">{[c.direction && `direction on record: ${c.direction.toLowerCase()}`, c.feedType === 'still' ? 'still image' : 'video'].filter(Boolean).join(', ')}.</span>{hb && <> <span class="meta" data-status={hb.statusOf(c.id)} title={`${MEANING[hb.statusOf(c.id)]}${hb.record(c.id)?.lastChecked ? '; last checked ' + when(hb.record(c.id).lastChecked) : ''}`}>Status: {hb.statusOf(c.id)}.{hb.statusOf(c.id) === 'unavailable' && signText(hb.record(c.id))}</span>{hb.checkedText(c.id) && <span class="meta"> {hb.checkedText(c.id)}.</span>}</>}</li>)}</ol></>)}</div>
   </section>
   <section data-block="coverage" data-basis="registry" data-source={source.name} data-asof={asof}>
     <h2>Where you cannot see</h2>
-    <ul>{gaps.slice(0, 3).map((g) => <li>{g.km.toFixed(1)} km with no camera between {cleanLabel(g.a)} and {cleanLabel(g.b)}.</li>)}</ul>
+    <ul>{gaps.slice(0, 3).map((g) => <li>{(g.km * 0.6214).toFixed(1)} miles ({g.km.toFixed(1)} km) with no camera between {cleanLabel(g.a)} and {cleanLabel(g.b)}.</li>)}</ul>
     <p class="meta">Straight-line distance between neighbouring places; the road is longer. Listed: every camera Caltrans files on {p.road} between {cleanLabel(list[0])} and {cleanLabel(list.at(-1))}. Cameras on SR-89 and SR-267 are on their own lists. Registry date {asof}.</p>
   </section>
   <h2>Next</h2>
   <ul><li><a href={`/roads/${p.roadSlug}/`}>All {p.road} traffic cameras in California</a></li><li><a href="/guides/what-caltrans-chain-controls-mean/">What chain controls R-1, R-2 and R-3 mean</a></li><li><a href="/guides/mountain-pass-snow-cameras/">How to check a mountain pass for snow</a></li></ul>
+  <script>
+    // The drive from Reno runs the other way: turn the whole list round.
+    const b = document.getElementById('flip'), box = document.getElementById('order'), dir = document.getElementById('dir');
+    if (b && box && dir) {
+      b.hidden = false;
+      b.addEventListener('click', () => {
+        const parts = [...box.children], pairs: Element[][] = [];
+        for (let i = 0; i < parts.length; i += 2) pairs.push([parts[i], parts[i + 1]]);
+        for (const [, ol] of pairs) ol.append(...[...ol.children].reverse());
+        for (const p of pairs.reverse()) box.append(...p);
+        const east = dir.textContent === 'west to east';
+        dir.textContent = east ? 'east to west' : 'west to east'; b.textContent = east ? 'Show west to east' : 'Show east to west';
+      });
+    }
+  </script>
 </Base>
+<style is:global>@media (max-width: 720px) { .deck.two > .scope { display: none; } }</style>

@@ -12,6 +12,7 @@ export const FOOTAGE = [
   ['Connecticut', 'CTDOT', 'No', 'traffic cameras are used for live monitoring of traffic and do not record.', 'https://portal.ct.gov/dot/knowledge-base/articles/faqs/do-any-of-the-ctdot-cameras-record', null],
   ['Georgia', 'GDOT (511GA)', 'No', 'No, our cameras do not record. Any video footage from these cameras is not available.', 'https://511ga.org/about/faq', null],
   ['Missouri', 'MoDOT', 'No', 'The video from these cameras is live, not recorded', 'https://modot.org/closed-circuit-cameras', null],
+  ['North Carolina', 'NCDOT', 'No', 'NCDOT traffic cameras do not record. For traffic camera footage NCDOT recommends reaching out to the local municipality.', 'https://www.ncdot.gov/news/public-records/Pages/public-records-request.aspx', null],
   ['Oregon', 'ODOT (TripCheck)', 'No', 'ODOT does not save camera images.', 'https://tripcheck.com/Pages/Frequently-Asked-Questions', null],
   ['Texas', 'TxDOT', 'No', 'TxDOT camera footage is not recorded. Traffic cameras are for real-time monitoring only.', 'https://www.txdot.gov/discover/live-traffic-cameras.html', null],
   ['Washington', 'WSDOT', 'No', 'We do not retain or record video footage of the roadway from our network of intersection and freeway cameras.', 'https://wsdot.wa.gov/about/transportation-data/roadway-data/state-route-imagery-collection', null],
@@ -19,11 +20,14 @@ export const FOOTAGE = [
 export const GUIDE_BODY = {
   'traffic-camera-footage': () => [
     { h: 'The short answer', p: [
-      'Most state highway cameras we checked keep nothing, so there is no footage to ask for. Where a state does record, it is kept for days: in New Jersey and Iowa, seven. Ask today, not after the insurance call.',
+      'Most state highway cameras we checked keep nothing, so there is no footage to ask for. Where a state does record, it is kept for days: in New Jersey and Iowa, seven. Ask today, and save your own dashcam video first, because many dashcams record over themselves.',
       `We read the agency's own page for these ${FOOTAGE.length} states on ${FOOTAGE_READ}. A state that is not listed is one whose rule we could not find on its own site, which is not a no.`,
     ], footage: true },
     { h: 'What to have ready where they record', p: [
       'New Jersey says a request must be made within seven days of the event, weekends and holidays included. Before you open a form, write down the road, the direction, the nearest exit or milepost, and the exact time. Use our road or city page to find the name of the camera.',
+    ] },
+    { h: 'Your state is not in the table', p: [
+      'Ask the state transport department\'s public records office in writing, the same day. Words you can use: "Please keep, and send me a copy of, any recorded traffic camera video of [road, direction, nearest exit or milepost] on [date] between [time] and [time]. If no recording exists, please say so and tell me how long recordings are kept." Most departments have a public records page; search the department\'s own site, not a paid service.',
     ] },
     { h: 'Your crash may be on a different camera', p: [
       'A highway camera shows traffic. A camera at a junction can belong to a city, and Connecticut says its traffic signal cameras record nothing either. A red-light or speed camera is a separate enforcement system with its own rules. A plate reader such as a Flock camera is run for the police or a property owner; it is not in our lists and a highway agency cannot give you its pictures.',

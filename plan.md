@@ -3,11 +3,11 @@
 Older detail: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-full.md.
 
 ## Next (top to bottom; the Stop hook reads this heading)
-2. NOW guides (Photocraft pattern: do the job, publish the dated result). Built: footage by state, Donner pilot. Next: FL, IL, MD, VA, NC, NY, PA footage rules; Snoqualmie only if Donner earns clicks; install guide on a clean machine. Left: docs/decisions/2026-11-28-guides-to-be-number-one.md.
+2. WAITING search data: more footage states (FL, IL, MD, VA, NY, PA, OH: no readable agency rule found 2026-11-29), Snoqualmie pass page, install guide; list in docs/decisions/2026-11-28-guides-to-be-number-one.md.
 4. WAITING server: 813 parity gaps, Data Library hosts, Directions.
 6. WAITING feed: Estonia road page is an old cached copy on the live site (its feed times out; search-blocked). Never merge the 558 views; tfl and taiwanwra keep their last good rows.
-1. WAITING next staging run (75 min limit). Then fresh ChatGPT or Gemini screenshot review (no date: try every turn).
-3. Show the new pages with screenshots to a fresh ChatGPT or Gemini. First pages to index: /, /roads/i-5/, /cameras/finland/finland/, /cameras/united-kingdom/london/, /cameras/united-states/california/los-angeles/. Positions: docs/chatgpt-prompts/2026-11-29-go-live-readiness.md.
+1. WAITING next staging run (75 min limit). Gemini picture reviews done 2026-11-29 (home, footage, Donner).
+3. WAITING ChatGPT upload limit: same screens to a fresh ChatGPT. First pages to index: /, /roads/i-5/, /cameras/finland/finland/, /cameras/united-kingdom/london/, /cameras/united-states/california/los-angeles/. Positions: docs/chatgpt-prompts/2026-11-29-go-live-readiness.md.
 7. WAITING search data (minute-fresh, needs a browser fetch; few places each): I-10 truck parking (6 sites), Hong Kong journey times; Orange County times cut (fake positions). WAITING go-live: reliability history, refresh interval, incident to camera.
 8. WAITING search data: border, agency, ferry, hazard pages, Photon, Queensland, Kentucky, Spanish.
 9. WAITING go-live: HSTS, real phone, mobile speed, Rich Results Test, licence expiry 2027-05-21.
