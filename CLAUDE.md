@@ -21,7 +21,7 @@ Free, search-first world traffic-camera directory plus the GEV map at /map/. Bea
 ## Working style
 - **HARD RULE: GEV first.** Before any page, style or wording change: read the GEV repo (gev/src/ui, gev/docs) or open the running GEV. The whole site looks and works like the GEV terminal. Gate: ops/harness/gev-first.mjs.
 - **ChatGPT** (Chrome guest/temporary chat) for plan-changing decisions and big reviews, not small lookups. Save the packet first as docs/chatgpt-prompts/YYYY-MM-DD-slug.md from TEMPLATE.md (owner's exact words, facts with sources, evidence, question, GAP CHECK block); read the whole reply; verify claims; log in plan.md section 9 with PROMPT: and MISSING: (harness test enforces).
-- **HARD RULE: videos.** Nothing is uploaded before `node ops/harness/video-gate.mjs --post` passes. Real footage of the page, no stills, no agency picture; Mike sees it first and uploads.
+- **HARD RULE: videos.** Only Mike uploads, after `node ops/harness/video-gate.mjs --post` passes. godseyeview.ca on screen throughout. Real footage, no stills, no agency picture; Mike sees it.
 - **Info-gain debate:** each page type goes through ChatGPT rounds until a round where nobody names anything new that is helpful, true and sourced.
 - **HARD RULE: one plan.** Every task and decision goes in plan.md the moment it is found, one line. No new .md files (hook and harness test refuse them); only ChatGPT packets in docs/chatgpt-prompts/ (decision text goes at the packet's end) and docs/archive/.
 - HARD RULE, trim: plan.md (4 KB) and CLAUDE.md (5 KB), no finished items, no line over 400 characters. A commit over the limit is refused (harness test). Cut text goes to docs/archive/.
@@ -32,4 +32,4 @@ Astro static site in site/, GEV map in an iframe, JSON data in git (data/camera-
   Run GEV locally in the Terminal panel: `npm --prefix gev run dev -- --port 5173 --host 127.0.0.1` (the Bash hook blocks write verbs mentioning gev/).
 
 ## Data conventions
-Camera ids stable, prefixed by source (`ontario-511-123`). Source ids kebab-case. Dates ISO 8601 UTC. Coordinates decimal degrees, lat -90..90, lon -180..180. Site name and URL only in site/src/config.mjs.
+Camera ids stable, prefixed by source (`ontario-511-123`). Source ids kebab-case. Dates ISO 8601 UTC. Coordinates decimal degrees, lat, lon. Site name and URL only in site/src/config.mjs.

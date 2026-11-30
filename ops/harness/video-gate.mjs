@@ -5,6 +5,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { motionErrors } from '../video/motion.mjs';
+import { urlErrors } from '../video/url.mjs';
 
 const norm = (s) => String(s ?? '').normalize('NFKD').replace(/[\p{Cf}\p{M}]/gu, '').toLowerCase().replace(/\b([a-z])\.(?=[a-z]\b)/g, '$1').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 // what a video of ours may never say, shown or spoken
@@ -66,7 +67,7 @@ function check(m, { cameras, today, packet = () => '', live = [], post = false, 
   const A = norm(m.heard).split(' '), B = norm(m.shots.map((s) => s.say).join(' ')).split(' ');
   if (!m.heard || lcs(A, B) / Math.max(A.length, B.length) < 0.85) e.push('spoken words do not match the script');
   for (const w of ['not', 'never', 'no', 'while', 'driving']) if (A.filter((x) => x === w).length !== B.filter((x) => x === w).length) e.push(`spoken words do not match the script: "${w}"`);
-  e.push(...motionErrors(p.motion));
+  e.push(...motionErrors(p.motion), ...urlErrors(p.url, p.seconds));
   if (!iso(m.filmed) || m.filmed > today) e.push('filmed: date');
   // reviews of these exact bytes; a text-only review is not a review of a film
   const pk = packet(m.packet), seen = new Set(), who = new Set();

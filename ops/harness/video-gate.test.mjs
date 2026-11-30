@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { videoErrors } from './video-gate.mjs';
+import { readUrl, urlErrors, spots } from '../video/url.mjs';
 
 const cameras = [{ id: 'drivebc-241', name: 'Hope', regionSlug: 'british-columbia' }];
 const reply = (w) => `${w} looked at every frame. `.repeat(10) + '\nVERDICT: PASS', H = 'abcdef0123456789';
@@ -9,12 +10,15 @@ const base = () => ({
   kind: 'vertical', file: 'x.mp4', filmed: '2026-11-30', showsAgencyPicture: false, drawnAddressBar: true, voice: { model: 'Kokoro-82M', licence: 'Apache-2.0' }, packet: 'p',
   shots: [{ say: 'But there is always Hope.', caption: 'HOPE, British Columbia', search: 'Hope', region: 'british-columbia', camera: { id: 'drivebc-241', name: 'Hope' } }, { say: 'Search for a public road camera. It is free. Not while driving.', caption: 'What is the funniest road near you? Not while driving.' }],
   end: ['godseyeview.ca', 'Independent directory.', "Not the official God's Eye View project.", 'AI computer voice (Kokoro).'], title: 'From Boring to Hope', description: 'Public road camera links.',
-  probe: { hash: 'abcdef0123456789', width: 1080, height: 1920, seconds: 23, audio: true, lufs: -15, mb: 5, blackStart: 0, tags: [], motion: { longestStill: 0.6, stillShare: 0.05, still: [] } }, heard: 'But there is always hope. Search for a public road camera. It is free, not while driving.',
+  probe: { hash: 'abcdef0123456789', width: 1080, height: 1920, seconds: 23, audio: true, lufs: -15, mb: 5, blackStart: 0, tags: [], url: { frames: 46, worst: 0.998 }, motion: { longestStill: 0.6, stillShare: 0.05, still: [] } }, heard: 'But there is always hope. Search for a public road camera. It is free, not while driving.',
   reviews: ['gemini', 'claude-fresh'].map((by) => ({ by, hash: 'abcdef0123456789', date: '2026-11-30', saw: 'frames', verdict: 'PASS', reply: reply(by), worst: 'The text is small on an old phone.' })),
 });
 const ctx = (x = {}) => ({ cameras, today: '2026-12-01', live: [{ search: 'Hope', date: '2026-11-30', results: ['Hope / Camera'] }], packet: PK, onDisk: H, ...x });
 test('a good video passes; posting is refused before go-live', () => { assert.deepEqual(videoErrors(base(), ctx()), []); assert.deepEqual(videoErrors(base(), ctx({ post: true })), ['not posted before go-live']); assert.deepEqual(videoErrors(base(), ctx({ post: true, goLive: true })), []); const m = base(); m.__goLive = true; m.goLive = true; assert.deepEqual(videoErrors(m, ctx({ post: true })), ['not posted before go-live']); });
+test('our address: ffmpeg failure, part of a film and a covered badge are refused; spots stay on screen', () => { assert.equal(readUrl('All:0.99', 1), null); assert.equal(readUrl(''), null); assert.deepEqual(readUrl('n:1 Y:1 All:0.99 (20) n:2 All:0.11 (1)'), { frames: 2, worst: 0.11 }); assert.deepEqual(urlErrors({ frames: 46, worst: 0.99 }, 23), []); assert.match(urlErrors({ frames: 10, worst: 0.99 }, 23)[0], /whole film/); assert.equal(urlErrors({ frames: 46, worst: NaN }, 23).length, 1); for (const b of spots(1080, 1920)) assert.ok(b.x >= 120 && b.x + b.w <= 888 && b.y >= 288 && b.y + b.h <= 1248); for (const b of spots(1920, 1080)) assert.ok(b.y + b.h <= 1080); });
 const bad = {
+  'our address not on screen': [(m) => { m.probe.url.worst = 0.1; }, /address on screen/],
+  'our address never measured': [(m) => { delete m.probe.url; }, /address on screen/],
   'spy joke': [(m) => { m.shots[0].say = 'We can spy on you.'; }, /says spy/],
   'spying hidden by a soft hyphen': [(m) => { m.title = 'S­pying for fun'; }, /hidden|says spy/],
   'spy in capitals in the tags': [(m) => { m.tags = ['SPYING']; }, /says spy/],
