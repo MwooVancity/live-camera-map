@@ -3,11 +3,11 @@
 Older detail: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-full.md.
 
 ## Next (top to bottom; the Stop hook reads this heading)
-2. NOW one film: globe hook, then real uses (pass, road trip, city, far north); gates, reviews, show Mike. Open: rights (California, NASA GIBS), phone overlays, post text, takedown plan. Packet: 2026-11-30-video-end-to-end.md.
+2. WAITING Mike: uses film failed review twice; not posted. Open: rights (California, NASA GIBS), phone overlays, post text, takedown plan. Packet: 2026-11-30-video-end-to-end.md.
 3. WAITING owner: five guide drafts refused by guide-gate; first pass needs its PAGES.md line.
 4. WAITING server: 813 parity gaps, Data Library hosts, Directions.
 6. WAITING feed: Estonia road page is an old cached copy on the live site (its feed times out; search-blocked). Never merge the 558 views; tfl and taiwanwra keep their last good rows.
-1. WAITING next staging run (75 min limit). Gemini picture reviews done 2026-11-29 (home, footage, Donner).
+1. WAITING next staging run (75 min limit).
 3. WAITING ChatGPT upload limit: same screens to a fresh ChatGPT. First pages to index: /, /roads/i-5/, /cameras/finland/finland/, /cameras/united-kingdom/london/, /cameras/united-states/california/los-angeles/. Positions: docs/chatgpt-prompts/2026-11-29-go-live-readiness.md.
 7. WAITING search data (minute-fresh, needs a browser fetch; few places each): I-10 truck parking (6 sites), Hong Kong journey times; Orange County times cut (fake positions). WAITING go-live: reliability history, refresh interval, incident to camera.
 8. WAITING search data: border, agency, ferry, hazard pages, Photon, Queensland, Kentucky, Spanish.
@@ -20,8 +20,9 @@ Older detail: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-ful
 - Ask 5 people to find a named camera on their phone (4 must do it in 20 s).
 - "Go live" is the LAST step (owner 2026-11-29): server bought and running, then a fresh ChatGPT review says GO, then Mike. Gate: data/go-live.json. Buy the server before it. Roll the Cloudflare token pasted in chat earlier, if not done.
 - Keys by `gh secret set NAME --repo MwooVancity/live-camera-map` (Ontario 511, WSDOT). Sign-ups: Georgia, Utah, Alaska, Wisconsin, Sweden, Oregon TTIP, 511NY, Arizona, Ohio, AFDC.
+- Social: no account yet. Mike: email, password, birthday, codes, terms. Post nothing before go-live.
 - Email forwarding for contact@godseyeview.ca. Iowa DOT indemnity clause. Stop the staging schedule?
-- Before ads: licence rows, Cesium credit, Esri imagery, OSM tiles. Optional: OpenSky, docs/argos-hands-on-checklist.md.
+- Before ads: licence rows, Cesium credit, Esri imagery, OSM tiles. Optional: OpenSky.
 
 ## 2. STATUS
 - Site: godseyeview.ca, live, noindex; worldtrafficcameras.com dropped, still attached in Cloudflare. Google and Bing verified.

@@ -154,3 +154,6 @@ Table: step | worst failure | pass test with a number (say if it is your judgeme
 
 ## DECISION (2026-11-30)
 ChatGPT: VERDICT: NOT YET. First: read the failing self-check; then one 18-20 s prototype; show the owner. Real holes VERIFIED in code: --post passes an existing empty folder; 85% speech match can drop "not"; two-digit numbers unchecked; motion.mjs ignores ffmpeg's exit status; motion measured on the whole frame; "official road report" in the script is refused by our own gate. Wrong claim: old rejections do not block a new film (reviews of other bytes are skipped). Rights: California terms unconfirmed on our own page; NASA GIBS promotional use UNKNOWN. Cut the globe, show the product: report, list, gaps, link.
+
+## Uses film (HyperFrames, 2026-11-30)
+Motion gate PASS (0% still). Two review rounds, Gemini FIX and fresh Claude FIX both times. Last: cropped closure lines could read as "I-80 shut", zoom cuts text, page shots look like enlarged stills, no tap or list. Gate did not catch it: motion from zooming counts as movement. Stopped (two failures).
