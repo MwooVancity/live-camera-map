@@ -30,6 +30,7 @@ const heads = g.blocks.filter((b) => b.h).map((b) => b.h);
     {b.bars && <div class="bars" role="img" aria-label={b.bars.map((r) => `${r.label}: ${r.value} ${b.unit}`).join('; ')}>{b.bars.map((r) => <div><span>{r.label}</span><i style={`width:${Math.max(2, (r.value / Math.max(...b.bars.map((q) => q.value))) * 100)}%`}></i><b>{r.value} {b.unit}</b></div>)}</div>}
     {b.rows && <table class="stack"><thead><tr>{b.head.map((h) => <th>{h}</th>)}</tr></thead><tbody>{b.rows.map((r) => <tr>{r.cells.map((t, i) => <td data-h={b.head[i]}>{r.link && i === r.cells.length - 1 ? <a href={r.link} rel="noopener">{t}</a> : t}{i === 0 && (r.c || []).map((c) => <sup><a href={`#s${n.get(c)}`}>{n.get(c)}</a></sup>)}</td>)}</tr>)}</tbody></table>}
     {b.note && <p class="notice">{b.note}</p>}
+    {!b.p && (b.c || []).length > 0 && <p class="meta">Sources {b.c.map((c) => <sup><a href={`#s${n.get(c)}`}>{n.get(c)}</a></sup>)}</p>}
   </section>)}
   <section><h2 id="how-we-tested">How we tested</h2>
     <p>{g.job.did}</p>

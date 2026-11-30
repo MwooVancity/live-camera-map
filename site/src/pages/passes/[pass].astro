@@ -10,7 +10,7 @@ import { roadBlocks, loadLive, distKm } from '../../lib/live.mjs';
 import { loadHealth, cityHealth, MEANING, signText } from '../../lib/health.mjs';
 import { cleanLabel } from '../../lib/labels.mjs';
 
-export function getStaticPaths() { return PASSES.map((p) => ({ params: { pass: p.slug }, props: { p } })); }
+export function getStaticPaths() { return PASSES.filter((p) => passCams(p, cameras).length >= 3).map((p) => ({ params: { pass: p.slug }, props: { p } })); }
 const { p } = Astro.props;
 const list = passCams(p, cameras), n = list.length, places = stations(list);
 const source = sources.find((s) => s.id === list[0].sourceId), asof = registryDateOf(p.region);

@@ -47,7 +47,7 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
 <Base title={`Free public traffic camera directory | ${SITE_NAME}`} description={`Free traffic camera directory: ${traffic} official traffic camera links${rivers} in ${nCountries} countries. No account, no quota, no ad before a camera. Each links to its official source.`} route="/" noSearch ld2={{ '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/' }}>
   <Earth label={`The Earth at night with the positions of our ${num(total)} cameras`} />
   <section class="hero">
-    <p class="kicker">Free. {nCountries} countries. {sourcesN} official sources.</p>
+    <p class="kicker">Free. {nCountries} countries. {sourcesN} public sources.</p>
     <h1>Public traffic cameras. One&nbsp;globe.</h1>
     <p class="lead">An independent directory. Find the camera for your road and open it at its official source. No account.</p>
     <div id="hero-search" class="search hero-search" role="search">
@@ -63,7 +63,7 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
     <div id="near" aria-live="polite" hidden><p id="near-msg" class="meta"></p><ul id="near-list"></ul></div>
     <script type="application/json" id="near-data" set:html={JSON.stringify(near).replace(/</g, '\\u003c')}></script>
     <p class="quick">{countryList.slice(0, 4).map((c) => <a href={countryRoute(c)}>{countryName(c)} <span>{num(byCountry[c])}</span></a>)}</p>
-    <dl class="tiles big"><div><dt>Traffic cameras</dt><dd>{num(traffic)}</dd></div><div><dt>Countries</dt><dd>{nCountries}</dd></div><div><dt>Official sources</dt><dd>{sourcesN}</dd></div>{check && <div><dt>Link checked</dt><dd>{num(total - unchecked)}</dd></div>}</dl>
+    <dl class="tiles big"><div><dt>Traffic cameras</dt><dd>{num(traffic)}</dd></div><div><dt>Countries</dt><dd>{nCountries}</dd></div><div><dt>Public sources</dt><dd>{sourcesN}</dd></div>{check && <div><dt>Link checked</dt><dd>{num(total - unchecked)}</dd></div>}</dl>
   </section>
   <h2 id="countries">Cameras by country</h2>
   <ul class="cards">{countryList.map((c) => <li><a href={countryRoute(c)}><b>{num(byCountry[c])}</b>{countryName(c)}</a></li>)}</ul>

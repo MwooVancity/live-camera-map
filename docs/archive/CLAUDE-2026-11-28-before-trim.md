@@ -86,3 +86,11 @@ Camera ids are stable and prefixed by source (`ontario-511-123`). Source ids are
 ## Naming
 Site name: World Traffic Cameras; domain worldtrafficcameras.com (bought 2026-11-23). Name and URL live in site/src/config.mjs only. The launch switch PUBLIC_NOINDEX=1 hides the whole site until the repo variable LAUNCH=live (production workflow). NOINDEX STAYS ON until Mike says "go live" in chat (owner 2026-11-24, HARD): never set LAUNCH=live, never remove noindex or the robots Disallow on his silence, a green deploy or a resolving domain; read robots.txt and the meta tag live and report them.
 Run GEV locally (owner 2026-11-24): `npm --prefix gev run dev -- --port 5173 --host 127.0.0.1` in the Terminal panel (launch config `gev-dev`; Node 24+, gev/node_modules exists; the Bash tool's pretool hook blocks any command mentioning gev/ with a write verb, so use the Terminal panel). Compare it with our /map/ for "identical to GEV": the public /map/ is the GEV iframe behind the allowlist proxy, so differences must be only the closed routes listed in plan.md item 22.
+
+
+## Cut 2026-11-30 for the video rule
+Gemini on "Deeper analysis" when available.
+Subagents get this rule too.
+Raise a limit only on Mike's word.
+Never set LAUNCH=live or remove noindex/robots Disallow on silence or a green deploy.
+Other public sites: polite pace, obey robots.txt, stop on 403 or bot check, raw captures only in gitignored research-private/.

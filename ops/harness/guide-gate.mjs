@@ -72,7 +72,7 @@ function check(root, slug, now, others) {
     if (!/^data\/gev-install\/[\w.-]+$/.test(c.source || '') && !(URL.canParse(c.source) && new URL(c.source).protocol === 'https:' && !new URL(c.source).username && HOSTS.test(new URL(c.source).hostname))) e.push(`claim ${c.id}: source must be a listed primary host over https or our stored test result`);
     if (/wikipedia|reddit\.com|quora|medium\.com|chatgpt|gemini\.google/i.test(c.source || '')) e.push(`claim ${c.id}: not a primary source`);
     if ((c.quote || '').length < 12) e.push(`claim ${c.id}: no quote`); if (!iso(c.read) || c.read > today || days(today, c.read) > 120) e.push(`claim ${c.id}: no read date`); if (DANGER.test(c.quote) && !WARNING.test(c.quote)) e.push(`claim ${c.id}: dangerous command in the quote`);
-    if (/^data\//.test(c.source || '')) { const p = join(root, c.source); if (!existsSync(p)) e.push(`claim ${c.id}: ${c.source} is not stored`); else if (!readFileSync(p, 'utf8').includes(c.quote)) e.push(`claim ${c.id}: quote is not in ${c.source}`); }
+    if (/^data\//.test(c.source || '')) { const p = join(root, c.source); if (!existsSync(p)) e.push(`claim ${c.id}: ${c.source} is not stored`); else if (!readFileSync(p, 'utf8').replaceAll('\r\n', '\n').includes(c.quote)) e.push(`claim ${c.id}: quote is not in ${c.source}`); }
     if (!texts(g).some((x) => x.c.includes(c.id)) && !g.gain?.some((x) => x.claim === c.id)) e.push(`claim ${c.id}: used nowhere`);
   }
   for (const x of texts(g)) {
@@ -89,6 +89,9 @@ function check(root, slug, now, others) {
     if (x.advice && !x.c.length && NUMWORD.test(t)) e.push(`a number without a source: "${t.slice(0, 60)}"`);
     if (!x.heading && !x.free && !x.c.length && /\d/.test(t)) e.push(`a number without a source: "${t.slice(0, 60)}"`);
   }
+  for (const k of ['failures', 'notTested']) if (!Array.isArray(g.job?.[k]) || g.job[k].some((x) => typeof x !== 'string')) e.push(`job: ${k} must be a list of texts`);
+  for (const b of g.blocks || []) if (b.rows && (!Array.isArray(b.head) || b.rows.some((r) => r.cells.length !== b.head.length))) e.push('table: every row needs one cell per heading');
+  if (/\d/.test(g.title || '') && !g.answerClaims?.length) e.push('a number without a source in the title');
   for (const b of g.blocks || []) { for (const k of Object.keys(b)) if (!BLOCK.has(k)) e.push(`unknown block field ${k}`); if (/\b(?:official guide|verified by|endorsed|approved by)\b/i.test(b.credit || '')) e.push('credit claims approval'); if (b.h && /\d/.test(b.h) && !b.c?.length) e.push(`a number without a source: "${b.h}"`); }
   if (!g.job?.claims?.length || g.job.claims.some((id) => !ids.has(id))) e.push('job: claims that show the work'); if (g.job?.date && (g.job.date > today || days(g.date, g.job.date) > 60)) e.push('job: date');
   for (const x of g.gain || []) if (x.claim && !ids.has(x.claim)) e.push(`gain: unknown claim ${x.claim}`);
@@ -106,10 +109,10 @@ function check(root, slug, now, others) {
   if (!used.size) e.push('no picture or clip');
   // reviews of exactly these bytes
   if (r.hash !== hash) e.push(`approval is for ${r.hash}, the guide is now ${hash}`);
-  const packet = r.packet && /^docs\/chatgpt-prompts\/[\w.-]+\.md$/.test(r.packet) && existsSync(join(root, r.packet)) ? readFileSync(join(root, r.packet), 'utf8') : '';
+  const packet = r.packet && /^docs\/chatgpt-prompts\/[\w.-]+\.md$/.test(r.packet) && existsSync(join(root, r.packet)) ? readFileSync(join(root, r.packet), 'utf8').replaceAll('\r\n', '\n') : '';
   if (!packet) e.push('review packet with the raw replies is missing');
   if ((r.reviews || []).length !== REVIEWERS.length) e.push('exactly one review by each reviewer');
-  { const L = [...packet.matchAll(/^REVIEWER: ([\w-]+) \| HASH: (\w+) \| VERDICT: (\w+)$/gm)].filter((m) => m[2] === hash); for (const m of L) if (m[3] !== 'PUBLISH') e.push(`packet: ${m[1]} said ${m[3]} on these bytes`); if (L.length > REVIEWERS.length) e.push('packet: more verdicts than reviewers'); }
+  { const L = packet.split('\n').filter((l) => /^\s*\W*REVIEWER:/i.test(l) && l.includes(hash)); for (const l of L) { const v = l.split(/VERDICT:/i)[1]?.trim(); if (v !== 'PUBLISH') e.push(`packet: a verdict on these bytes says ${v}`); } if (L.length > REVIEWERS.length) e.push('packet: more verdicts than reviewers'); }
   for (const who of REVIEWERS) {
     const v = r.reviews?.find((x) => x.by === who);
     if (!v) { e.push(`no review by ${who}`); continue; }

@@ -45,7 +45,7 @@ export function search(sets, query, max = MAX_RESULTS) {
     else if (n.startsWith(q) && (!keys.length || isRoad || n[q.length] === ' ')) tier = 1; // prefix of the whole name (for a road query on a non-road row: only at a word end)
     else if (isRoad && keys.some((k) => n.startsWith(k))) tier = 2; // partial digits: 'interstate 4' -> I-405
     else if (keys.length ? keys.some((k) => (' ' + n + ' ').includes(' ' + k + ' ')) : toks.every((t) => nameHas(n, t))) tier = 3; // a road query matches the whole road designation as words ('i 80' never 'i 805'); any other query: every typed word starts some word of the name
-    else if (!keys.length && toks.length > 1 && nameHas(n, toks[0]) && toks.every((t) => nameHas(n, t) || contextOf(r[4], r[9] ?? country).includes(' ' + (CODES[t] || t)))) tier = 4; // first word in the name, the rest in the name, region or country
+    else if (!keys.length && toks.length > 1 && nameHas(n, toks[0]) && toks.every((t) => nameHas(n, t) || (contextOf(r[4], r[9] ?? country) + ' ' + normalize(r[5] || '') + (isRoad ? ' traffic cameras camera' : '')).includes(' ' + (CODES[t] || t)))) tier = 4; // first word in the name, the rest in the name, region or country
     else continue;
     if (seen.has(r[0])) continue;
     seen.add(r[0]);

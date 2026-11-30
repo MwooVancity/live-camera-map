@@ -1,0 +1,149 @@
+{
+ "kind": "vertical",
+ "file": "godseyeview-funny-names.mp4",
+ "filmed": "2026-11-30",
+ "showsAgencyPicture": false,
+ "drawnAddressBar": true,
+ "voice": {
+  "model": "Kokoro-82M af_heart",
+  "licence": "Apache-2.0"
+ },
+ "title": "These road camera names sound made up",
+ "description": "Real road camera names, from Boring Rd to Hope. godseyeview.ca is an independent directory of public road camera links; it hosts no pictures and is not the official God's Eye View project. AI computer voice (Kokoro). Not a driving route. Do not use while driving. Globe: NASA EOSDIS GIBS; NASA does not endorse this site.",
+ "tags": [
+  "funny road names",
+  "road trip"
+ ],
+ "shots": [
+  {
+   "say": "These road camera names sound made up. They are real.",
+   "caption": "JACKASS MOUNTAIN is a real camera",
+   "search": "Jackass Mountain",
+   "region": "british-columbia",
+   "camera": {
+    "id": "drivebc-1105",
+    "name": "Jackass Mountain - N"
+   }
+  },
+  {
+   "say": "I planned a road trip. It started on Boring Road.",
+   "caption": "Stop 1: BORING RD. Georgia. Not a driving route.",
+   "search": "Boring Rd",
+   "region": "georgia",
+   "camera": {
+    "id": "georgia-511-19422",
+    "name": "DEK-0510: Wesley Chapel Rd at Kelley Chapel Rd/ Boring Rd (DeKalb)"
+   }
+  },
+  {
+   "say": "Then came Stinking Water Summit.",
+   "caption": "Stop 2: STINKING WATER SUMMIT",
+   "search": "Stinking Water",
+   "region": "oregon",
+   "camera": {
+    "id": "odot-tripcheck-1428-5227",
+    "name": "US20 at Stinking Water Summit"
+   }
+  },
+  {
+   "say": "Hungry Hill.",
+   "caption": "Stop 3: HUNGRY HILL (no snacks)",
+   "search": "Hungry Hill",
+   "region": "british-columbia",
+   "camera": {
+    "id": "drivebc-500",
+    "name": "Hungry Hill - NW"
+   }
+  },
+  {
+   "say": "Near Hells Gate, I nearly gave up.",
+   "caption": "Stop 4: near HELLS GATE",
+   "search": "Hells Gate",
+   "region": "british-columbia",
+   "camera": {
+    "id": "drivebc-298",
+    "name": "Hells Gate - N"
+   }
+  },
+  {
+   "say": "But there is always... Hope.",
+   "caption": "HOPE, British Columbia",
+   "search": "Hope",
+   "region": "british-columbia",
+   "camera": {
+    "id": "drivebc-241",
+    "name": "Hope"
+   }
+  },
+  {
+   "say": "Search for a public road camera. It is free. Not while driving.",
+   "caption": "What is the funniest road near you? Not while driving."
+  }
+ ],
+ "end": [
+  "godseyeview.ca",
+  "Independent directory.",
+  "Not the official God's Eye View project.",
+  "AI computer voice (Kokoro).",
+  "Globe: NASA EOSDIS GIBS."
+ ],
+ "liveSearch": [
+  {
+   "search": "Jackass Mountain",
+   "date": "2026-11-30",
+   "results": [
+    "Jackass Mountain - N"
+   ]
+  },
+  {
+   "search": "Boring Rd",
+   "date": "2026-11-30",
+   "results": [
+    "DEK-0510: Wesley Chapel Rd at Kelley Chapel Rd/ Boring Rd (DeKalb)"
+   ]
+  },
+  {
+   "search": "Stinking Water",
+   "date": "2026-11-30",
+   "results": [
+    "US20 at Stinking Water Summit"
+   ]
+  },
+  {
+   "search": "Hungry Hill",
+   "date": "2026-11-30",
+   "results": [
+    "Hungry Hill - NW"
+   ]
+  },
+  {
+   "search": "Hells Gate",
+   "date": "2026-11-30",
+   "results": [
+    "Hells Gate - N"
+   ]
+  },
+  {
+   "search": "Hope",
+   "date": "2026-11-30",
+   "results": [
+    "Hope"
+   ]
+  }
+ ],
+ "numbers": [],
+ "probe": {
+  "hash": "6ac697613e8152f9",
+  "width": 1080,
+  "height": 1920,
+  "seconds": 23.6,
+  "audio": true,
+  "lufs": -14.9,
+  "mb": 2.8,
+  "blackStart": 0,
+  "tags": []
+ },
+ "heard": "These road camera names sound made up. They are real. I planned a road trip. It started on boring road. Then came stinking water summit. Hungry hill. Near Hell's Gate, I nearly gave up. But there is always hope. Search for a public road camera. It is free, not while driving.",
+ "packet": "docs/chatgpt-prompts/2026-11-30-fun-video.md",
+ "reviews": []
+}
