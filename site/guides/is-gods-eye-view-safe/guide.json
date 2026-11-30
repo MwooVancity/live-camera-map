@@ -5,7 +5,7 @@
  "title": "Is God's Eye View safe? What it contacts and costs",
  "desc": "What God's Eye View contacts, installs, exposes and can bill you for, measured on a real laptop, and which parts are not live.",
  "need": "Before I run it or paste in a key: what does it connect to, who can reach it, what can cost money, and what is simulated?",
- "answer": "We cannot tell you any program is safe. In the browser, with no key, it asked four outside hosts before any click (its local server was not recorded). Our laptop refused connections from its network address, and npm flagged eight developer-tool issues. Its makers say it is not a hardened production service.",
+ "answer": "We cannot tell you any program is safe. In our browser test with no key it contacted four outside hosts before any click; local server traffic was not recorded. Our laptop refused connections from its network address, and npm flagged eight developer-tool issues. Its makers say it is not a hardened production service.",
  "answerClaims": [
   "hosts",
   "local",
@@ -236,6 +236,30 @@
    "read": "2026-11-29"
   },
   {
+   "id": "hud",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "Voice + AI HUD summary through an API key",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "street",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/src/hud.js",
+   "quote": "context.streetLabels",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "gmeter",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "Gemini uses the same map actions and captions, but has no OpenAI cost meter",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "sess",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/src/voice/voiceCost.js",
+   "quote": "Reset for a new session",
+   "read": "2026-11-29"
+  },
+  {
    "id": "mint",
    "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/SECURITY.md",
    "quote": "on the signed-in ChatGPT account",
@@ -262,7 +286,7 @@
   {
    "id": "conf",
    "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/SECURITY.md",
-   "quote": "layout and logs the submitted values",
+   "quote": "Do not submit credentials through Pinokio 8.0.40's native Configure form",
    "read": "2026-11-29"
   },
   {
@@ -387,7 +411,7 @@
     {
      "cells": [
       "Google Maps",
-      "Anyone who opens your page can read it in the browser tools",
+      "Visible in the browser tools to whoever opens your copy",
       "Yes, metered. Restrict the browser key to the web address you open and to Map Tiles and Maps JavaScript; place search needs a second, server-only key. One shared key cannot be restricted that way"
      ],
      "c": [
@@ -424,13 +448,15 @@
      "cells": [
       "OpenAI",
       "Stays with your local server",
-      "Yes, metered. The program ends one voice session at its own estimate of 5 dollars; the next session starts at zero, and typed chat is not covered"
+      "Yes, metered. The program ends one voice session at its own estimate of 5 dollars; the next session starts at zero. Not covered: typed chat, and the AI summary on the screen, which can call OpenAI as you move the map without any voice or chat"
      ],
      "c": [
       "server",
       "paid",
       "cap5",
-      "chat"
+      "chat",
+      "sess",
+      "hud"
      ]
     },
     {
@@ -448,10 +474,11 @@
      "cells": [
       "Gemini",
       "Stays with your local server",
-      "Typed chat and voice use your key; check your plan"
+      "Typed chat and voice use your key; the program has no cost meter for it, so check your plan"
      ],
      "c": [
-      "chat"
+      "chat",
+      "gmeter"
      ]
     },
     {
@@ -487,12 +514,14 @@
      ]
     }
    ],
-   "note": "Keys you type are saved as plain text on your computer. With Pinokio use the POWER UP panel and never its 8.0.40 Configure form, which writes the keys to a log. Chat and voice send your words to OpenAI or Gemini. Playing a radio station shows that station your internet address.",
+   "note": "Keys you type are saved as plain text on your computer. With Pinokio use the POWER UP panel and never its 8.0.40 Configure form, which writes the keys to a log. Typed chat sends your text, and voice your microphone sound, to OpenAI or Gemini. With an OpenAI key the on-screen AI summary also sends it place and street names of what you look at. Playing a radio station shows that station your internet address.",
    "c": [
     "plain",
     "radio",
     "conf",
-    "chat"
+    "chat",
+    "hud",
+    "street"
    ]
   },
   {

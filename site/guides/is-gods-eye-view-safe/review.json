@@ -1,6 +1,6 @@
 {
  "quotes": {
-  "hash": "06fd2121bb9318d7",
+  "hash": "e12632dea4e2653b",
   "date": "2026-11-30",
   "ok": {
    "hosts": true,
@@ -28,6 +28,10 @@
    "ion": true,
    "mapi": true,
    "cap5": true,
+   "hud": true,
+   "street": true,
+   "gmeter": true,
+   "sess": true,
    "mint": true,
    "chat": true,
    "ll2": true,

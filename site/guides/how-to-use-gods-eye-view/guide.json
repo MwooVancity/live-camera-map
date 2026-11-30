@@ -177,7 +177,7 @@
   {
    "id": "omni",
    "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/src/ui/views/panels/Omnibar.vue",
-   "quote": "from anywhere outside a text input, or",
+   "quote": "from anywhere outside a text input, or ⌘K on a Mac (Ctrl+K elsewhere),",
    "read": "2026-11-29"
   },
   {
@@ -201,13 +201,13 @@
   {
    "id": "sim",
    "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
-   "quote": "individual vehicle positions are not live observations",
+   "quote": "With TomTom, live flow speeds drive the simulation and congestion colors below ~8 km; individual vehicle positions are not live observations",
    "read": "2026-11-29"
   },
   {
    "id": "late",
    "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
-   "quote": "often minutes late",
+   "quote": "Live feeds arrive every 15–30s, often minutes late",
    "read": "2026-11-29"
   },
   {
@@ -243,13 +243,31 @@
   {
    "id": "ships",
    "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
-   "quote": "| 🚢 Live global ships",
+   "quote": "**AISStream** | 🚢 Live global ships | [aisstream.io](https://aisstream.io) — free signup",
    "read": "2026-11-29"
   },
   {
    "id": "firms",
    "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
-   "quote": "| 🔥 Live active fires",
+   "quote": "**NASA FIRMS** | 🔥 Live active fires | [firms.modaps.eosdis.nasa.gov](https://firms.modaps.eosdis.nasa.gov/api/map_key/) — free",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "tle",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "disk-cached TLEs",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "anon",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "More flight-polling credits (🟢 anonymous works without)",
+   "read": "2026-11-29"
+  },
+  {
+   "id": "keyless",
+   "source": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/e94dde4f818ca405fc0d981e4b62bb27d3f2a993/README.md",
+   "quote": "Flights, military traffic, satellites, earthquakes, public cameras, radio, and launches are available without keys.",
    "read": "2026-11-29"
   },
   {
@@ -454,7 +472,7 @@
     },
     {
      "cells": [
-      "Double-click a followed aircraft",
+      "Double-click a followed aircraft, or its entry button",
       "Cockpit",
       "The code; not tested"
      ],
@@ -479,10 +497,12 @@
      "cells": [
       "Earthquakes, Satellites",
       "None",
-      "Loaded for us with no key"
+      "Earthquake reports, and satellites worked out from published orbits. Both loaded for us"
      ],
      "c": [
-      "rows"
+      "rows",
+      "keyless",
+      "tle"
      ]
     },
     {
@@ -506,7 +526,9 @@
       "Real reports, often minutes late"
      ],
      "c": [
-      "late"
+      "late",
+      "anon",
+      "keyless"
      ]
     },
     {
@@ -533,7 +555,7 @@
      "cells": [
       "Street traffic",
       "None, or TomTom",
-      "Simulated cars, never real single cars"
+      "Simulated cars. A TomTom key adds real flow speeds and colours; single cars are never real"
      ],
      "c": [
       "sim"
@@ -542,25 +564,26 @@
     {
      "cells": [
       "Cameras",
-      "None for many",
+      "None for public cameras",
       "Pictures from cities; where they point is estimated"
      ],
      "c": [
-      "pose"
+      "pose",
+      "keyless"
      ]
     },
     {
      "cells": [
-      "Data centers, dams",
+      "Data centers, dams, sea cables",
       "None",
-      "Fixed lists that come with the program"
+      "Lists that come with the program"
      ],
      "c": [
       "bundle"
      ]
     }
    ],
-   "p": "The project says not to use its data for navigation or emergencies; for a fire or storm use your official alerts. The panel had 38 rows on the day. These are the ones people ask about. If a row that needs a key stays empty, the POWER UP chip at bottom right takes keys; Google Maps and OpenAI ones are metered. Without a key you get satellite pictures over terrain and no 3D cities; those need a Cesium key (its free plan is for personal, non-commercial use) or a metered Google key.",
+   "p": "The project says not to use its data for navigation or emergencies; for a fire or storm use your official alerts. Data Layers and Utilities had 38 rows together on the day. These are the ones people ask about. If a row that needs a key stays empty, the POWER UP chip at bottom right takes keys; Google Maps and OpenAI ones are metered. Without a key you get satellite pictures over terrain and no 3D cities; those need a Cesium key (its free plan is for personal, non-commercial use) or a metered Google key.",
    "c": [
     "rows",
     "nav",
@@ -571,7 +594,7 @@
   },
   {
    "h": "First launch",
-   "p": "Choose Space Missions, Environmental or Explore Manually. Some older guides speak of a Live Contacts choice; the version we ran did not offer it. Flights are under F.",
+   "p": "Choose Space Missions, Environmental or Explore Manually. The official download page also names Live Contacts; the version we ran did not offer it, so your screen may differ. Flights are under F.",
    "c": [
     "first",
     "firstr"

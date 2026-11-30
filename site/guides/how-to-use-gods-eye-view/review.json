@@ -1,6 +1,6 @@
 {
  "quotes": {
-  "hash": "277352f868883195",
+  "hash": "5f636e199dd48e2c",
   "date": "2026-11-30",
   "ok": {
    "screen": true,
@@ -32,6 +32,9 @@
    "reset": true,
    "ships": true,
    "firms": true,
+   "tle": true,
+   "anon": true,
+   "keyless": true,
    "nokeys": true,
    "weather": true
   }
