@@ -20,6 +20,12 @@
       "required": false
     },
     {
+      "id": "layers",
+      "script": "layers.mjs",
+      "timeoutSec": 300,
+      "required": false
+    },
+    {
       "id": "fi-roads",
       "script": "fi-roads.mjs",
       "timeoutSec": 240,

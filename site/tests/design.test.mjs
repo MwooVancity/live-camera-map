@@ -131,3 +131,29 @@ test('task first: long lists fold, every camera stays in the page, facts about t
   const tools = readFileSync(resolve(root, 'site/src/components/CameraListTools.astro'), 'utf8');
   assert.ok(tools.indexOf("addEventListener('click'", tools.indexOf('data-nearest-btn')) < tools.indexOf('getCurrentPosition'), 'position asked only after a tap');
 });
+
+test('layer pages: old, future, unknown or broken parts show no rows; every silo layer exists; no row is invented', async () => {
+  const { SILOS, MAX_AGE_H, freshPart, tablesOf, near } = await import('../src/lib/layer-pages.mjs');
+  const { LAYERS } = await import('../src/lib/layers.mjs');
+  const { PARTS, run } = await import('../../ops/importers/layers.mjs');
+  const now = new Date('2026-11-30T12:00:00Z'), at = (h) => new Date(now - h * 36e5).toISOString();
+  assert.deepEqual(SILOS.flatMap((x) => x.layers).sort(), LAYERS.map((l) => l.id).sort(), 'each layer in exactly one silo');
+  assert.deepEqual(SILOS.flatMap((x) => x.parts).sort(), Object.keys(PARTS).sort());
+  for (const id of Object.keys(PARTS)) assert.ok(id in MAX_AGE_H, id);
+  const ok = { asof: at(1), fetchedAt: at(0), rows: [1] };
+  assert.ok(freshPart({ quakes: ok }, 'quakes', now));
+  for (const bad of [{ ...ok, asof: at(25) }, { ...ok, asof: at(-2) }, { ...ok, asof: 'x' }, { ...ok, rows: null }, undefined]) assert.equal(freshPart({ quakes: bad }, 'quakes', now), null);
+  assert.equal(freshPart({ zzz: ok }, 'zzz', now), null);
+  assert.deepEqual(tablesOf(SILOS[0], {}, [], () => null, now), []);
+  assert.equal(near([{ lat: 50, lon: 0 }, { lat: 50, lon: 3 }], { lat: 50, lon: 0.1 }, 40), 1);
+  for (const [id, p] of Object.entries(PARTS)) for (const bad of [null, {}, '<html>', { features: 'x', rows: 1 }]) if (!p.file) assert.throws(() => { const x = p.read(bad); if (!x.rows.length) throw new Error('empty'); }, undefined, id);
+  // one bad feed keeps its old rows and does not stop the others; a closed licence drops the part
+  const { mkdtempSync, writeFileSync, readFileSync: rd } = await import('node:fs'); const { tmpdir } = await import('node:os');
+  const outFile = resolve(mkdtempSync(resolve(tmpdir(), 'ly-')), 'l.json');
+  writeFileSync(outFile, JSON.stringify({ parts: { quakes: { asof: at(3), rows: ['old'] }, heat: { rows: ['old'] } } }));
+  const perms = JSON.parse(readFileSync(resolve(root, 'data/source-permissions.json'), 'utf8')).sources.map((x) => (x.id === 'nasa-firms-active-fires' ? { ...x, commercialStatus: 'unknown' } : x));
+  const r = await run({ get: async (p, id) => { if (id === 'dams') return [{ properties: { tags: { operator: 'A' } } }]; throw new Error('down'); }, outFile, now, perms, log() {} });
+  const doc = JSON.parse(rd(outFile, 'utf8'));
+  assert.equal(r.written, true); assert.deepEqual(doc.parts.quakes.rows, ['old']); assert.equal(doc.parts.heat, undefined); assert.equal(doc.parts.dams.total, 1);
+  assert.equal((await run({ get: async () => { throw new Error('down'); }, outFile, now, perms, log() {} })).written, false);
+});

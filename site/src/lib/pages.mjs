@@ -286,6 +286,8 @@ export function pageList(cams, cities, registryDate, roads = [], dates = {}, cor
     { route: '/sources/', kind: 'sources', count: cams.length, indexable: true, lastmod: registryDate },
     { route: '/data/', kind: 'data', count: cams.length, indexable: true, lastmod: registryDate },
     { route: '/gods-eye-view/', kind: 'explainer', count: null, indexable: true, lastmod: '2026-11-28' },
+    { route: '/layers/', kind: 'layers', count: null, indexable: true, lastmod: '2026-11-30' },
+    ...['weather', 'hazards', 'space', 'airspace', 'infrastructure', 'sea-and-outdoors'].map((x) => ({ route: `/layers/${x}/`, kind: 'layers', count: null, indexable: true, lastmod: '2026-11-30' })),
     { route: '/about/', kind: 'about', count: null, indexable: true, lastmod: '2026-11-26' },
     { route: '/privacy/', kind: 'privacy', count: null, indexable: true, lastmod: '2026-11-24' }, // facts checked on this date; a test (site/tests/privacy.test.mjs) fails when they change
     { route: '/observability/iceland/', kind: 'observability', count: cams.filter((c) => c.country === 'iceland').length, indexable: true, lastmod: registryDate },

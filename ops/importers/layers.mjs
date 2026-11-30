@@ -1,0 +1,103 @@
+// Facts for the /layers/ pages. Run: node ops/importers/layers.mjs   Writes data/conditions/layers.json (one request per part).
+// Each part stands alone: an error, a web page, an empty list or a closed licence keeps that part's old rows and old time; the page hides a part that is too old.
+// Beats Argos by: each event carries the number of public road cameras near it, with no account.
+import { fileURLToPath } from 'node:url';
+import { join, dirname } from 'node:path';
+import { readFileSync, existsSync } from 'node:fs';
+import { writeJsonAtomic, readJsonOrNull } from './lib/registry.mjs';
+import { UA } from './lib/conditions.mjs';
+import { isEnabled } from '../../tests/licensing/gate.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const MAP = 'https://worldtrafficcameras-map.pages.dev/api/'; // our own copies, made by ops/deploy/gev-snapshots.mjs from the agencies' feeds
+const LOCAL = join(ROOT, 'gev', 'src', 'data', 'local_data');
+const s = (v, n = 120) => (typeof v === 'string' || typeof v === 'number' ? String(v).replace(/\s+/g, ' ').trim().slice(0, n) : '');
+const num = (v) => (Number.isFinite(v) ? v : null);
+const iso = (v) => { const t = typeof v === 'number' ? v : Date.parse(v); return Number.isFinite(t) && t > 0 ? new Date(t).toISOString() : null; };
+const list = (x, what) => { if (!Array.isArray(x)) throw new Error(`${what}: not a list`); return x; };
+const centre = (polys) => { const p = polys?.[0]?.[0]; if (!Array.isArray(p) || !p.length) return null; const lon = p.reduce((a, q) => a + q[0], 0) / p.length, lat = p.reduce((a, q) => a + q[1], 0) / p.length; return Number.isFinite(lat) && Number.isFinite(lon) ? { lat: +lat.toFixed(3), lon: +lon.toFixed(3) } : null; };
+const top = (m, n) => [...m].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, n);
+const tally = (rows, key) => { const m = new Map(); for (const r of rows) { const k = key(r); if (k) m.set(k, (m.get(k) || 0) + 1); } return m; };
+
+// part -> { source row ids, what to fetch, how to read it }. read(raw) returns { asof, rows } and throws on a wrong shape.
+export const PARTS = {
+  quakes: { perm: ['usgs'], url: 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson', read: (d) => ({ asof: iso(d.metadata?.generated), rows: list(d.features, 'quakes').map((f) => ({ mag: num(f.properties?.mag), place: s(f.properties?.place), time: iso(f.properties?.time), url: s(f.properties?.url, 200), lon: num(f.geometry?.coordinates?.[0]), lat: num(f.geometry?.coordinates?.[1]), depth: num(f.geometry?.coordinates?.[2]) })).filter((q) => q.mag !== null && q.time && q.lat !== null && q.lon !== null && q.url.startsWith('https://earthquake.usgs.gov/')).sort((a, b) => b.mag - a.mag) }) },
+  alerts: {
+    perm: ['nws-alerts'], url: 'https://api.weather.gov/alerts/active?status=actual',
+    read: (d) => {
+      const rows = list(d.features, 'alerts').map((f) => f.properties).filter((p) => p?.event && p.messageType !== 'Cancel'), by = new Map();
+      for (const p of rows) {
+        const k = s(p.event, 60);
+        if (!by.has(k)) by.set(k, { event: k, n: 0, severity: s(p.severity, 20), areas: new Set() });
+        const e = by.get(k); e.n++;
+        for (const u of p.geocode?.UGC || []) if (/^[A-Z]{2}[CZ]\d{3}$/.test(u)) e.areas.add(u.slice(0, 2));
+      }
+      return { asof: iso(d.updated), total: rows.length, rows: [...by.values()].map((e) => ({ ...e, areas: [...e.areas].sort() })).sort((a, b) => b.n - a.n) };
+    },
+  },
+  aqhi: {
+    perm: ['environment-and-climate-change-canada-msc-geomet-ogc-api'], url: 'https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500',
+    read: (d) => {
+      const rows = list(d.features, 'aqhi').map((f) => ({ place: s(f.properties?.location_name_en), aqhi: num(f.properties?.aqhi), time: iso(f.properties?.observation_datetime), lon: num(f.geometry?.coordinates?.[0]), lat: num(f.geometry?.coordinates?.[1]) })).filter((r) => r.place && r.aqhi !== null && r.time).sort((a, b) => b.aqhi - a.aqhi);
+      return { asof: rows.map((r) => r.time).sort().at(-1) ?? null, rows };
+    },
+  },
+  wind: { perm: ['noaa-gfs-wind-noaa-gfs-bdp-pds-s3-amazonaws-com'], url: MAP + 'wind/manifest', read: (d) => { if (d.unavailable || !d.cycle?.validIso) throw new Error('wind: unavailable'); return { asof: iso(d.fetchedAt), rows: [{ model: s(d.model).toUpperCase(), run: iso(d.cycle.runIso), valid: iso(d.cycle.validIso) }] }; } },
+  fires: { perm: ['nifc-wfigs-wildland-fire-interagency-geospatial-services-arcgis-feature-service'], url: MAP + 'fire-perimeters', mayBeEmpty: true, read: (d) => ({ asof: iso(d.fetchedAt), rows: list(d.rows, 'fires').map((r) => ({ name: s(r.name), state: s(r.state).replace('US-', ''), county: s(r.county), acres: num(r.acres), contained: num(r.containedPct), updated: iso(r.updatedTime), ...centre(r.polygons) })).filter((r) => r.name && r.updated && r.lat !== undefined).sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 60) }) },
+  heat: { perm: ['nasa-firms-active-fires'], url: MAP + 'firms', read: (d) => ({ asof: iso(d.fetchedAt), rows: list(d.sources, 'heat').filter((x) => x.ok).map((x) => ({ source: s(x.source, 40), n: num(x.count) })) }) },
+  launches: { perm: ['the-space-devs-launch-library-2-v2-3'], url: MAP + 'launches', read: (d) => ({ asof: null, rows: list(d.results, 'launches').map((r) => ({ name: s(r.name), status: s(r.status?.name, 60), net: iso(r.net), provider: s(r.launch_service_provider?.name, 80), pad: s(r.pad?.location?.name, 100) })).filter((r) => r.name && r.net).sort((a, b) => b.net.localeCompare(a.net)) }) },
+  stations: {
+    perm: ['celestrak'], url: MAP + 'celestrak/stations', text: true,
+    read: (t) => {
+      if (/^\s*</.test(t)) throw new Error('stations: a web page');
+      const l = t.split(/\r?\n/).filter((x) => x.trim()), rows = [];
+      for (let i = 0; i + 2 < l.length; i += 3) {
+        if (!l[i + 1].startsWith('1 ') || !l[i + 2].startsWith('2 ')) throw new Error('stations: not orbit lines');
+        const day = +l[i + 1].slice(18, 32), mm = +l[i + 2].slice(52, 63);
+        rows.push({ name: s(l[i]), id: l[i + 1].slice(2, 7).trim(), tilt: num(+l[i + 2].slice(8, 16)), minutes: mm > 0 ? Math.round(1440 / mm) : null, epoch: iso(Date.UTC(2000 + Math.floor(day / 1000), 0, 1) + (day % 1000 - 1) * 864e5) });
+      }
+      return { asof: rows.map((r) => r.epoch).filter(Boolean).sort().at(-1) ?? null, rows };
+    },
+  },
+  airspace: {
+    perm: ['faa-special-use-airspace-services6-arcgis-com-featureserver-special-use-airspace'], url: MAP + 'drone-airspace',
+    read: (d) => {
+      const all = list(d.rows, 'airspace');
+      return { asof: iso(d.fetchedAt), total: all.length, byState: top(tally(all, (r) => s(r.state, 2)), 60), rows: all.filter((r) => r.typeCode === 'P').map((r) => ({ name: s(r.name, 40), place: s(r.city, 80), state: s(r.state, 2), low: s(r.lowerAltitude, 30), high: s(r.upperAltitude, 30), times: s(r.timesOfUse, 80) })).sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true })) };
+    },
+  },
+  wrecks: {
+    perm: ['emodnet-human-activities-ship-wrecks-ows-emodnet-humanactivities-eu-wfs-layer-em', 'wikidata-shipwrecks-query-wikidata-org-sparql'], url: MAP + 'shipwrecks',
+    read: (d) => {
+      const all = list(d.records, 'wrecks');
+      return { asof: iso(d.fetchedAt), total: all.length, rows: all.filter((r) => r.source === 'wikidata' && /^https:\/\/en\.wikipedia\.org\//.test(r.url || '') && Number.isInteger(r.year) && r.name).map((r) => ({ name: s(r.name), type: s(r.vesselType, 60), year: r.year, lat: num(r.lat), lon: num(r.lon), url: s(r.url, 200) })).sort((a, b) => b.year - a.year).slice(0, 40) };
+    },
+  },
+  dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25) }) },
+  datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25) }) },
+};
+const getUrl = async (p) => { const r = await fetch(p.url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(90000) }); if (!r.ok) throw new Error('HTTP ' + r.status); const t = await r.text(); return p.text ? t : JSON.parse(t); };
+const getFile = (p) => { if (!existsSync(p.file)) throw new Error('no upstream folder'); return readFileSync(p.file, 'utf8').split('\n').filter(Boolean).map((x) => JSON.parse(x)); };
+
+export async function run({ get, outFile = join(ROOT, 'data', 'conditions', 'layers.json'), now = new Date(), perms, log = console.log } = {}) {
+  perms ??= JSON.parse(readFileSync(join(ROOT, 'data', 'source-permissions.json'), 'utf8')).sources;
+  get ??= async (p) => (p.file ? getFile(p) : getUrl(p));
+  const prev = readJsonOrNull(outFile)?.parts || {}, parts = {};
+  let fresh = 0;
+  for (const [id, p] of Object.entries(PARTS)) {
+    const rows = p.perm.map((x) => perms.find((q) => q.id === x));
+    if (!rows.every((r) => isEnabled(r, now))) { log(`layers ${id}: licence closed, not fetched, not kept`); continue; }
+    try {
+      const x = p.read(await get(p, id));
+      if (!x.rows.length && !p.mayBeEmpty) throw new Error('empty');
+      if (x.asof && Date.parse(x.asof) > now.getTime() + 36e5) throw new Error('time in the future');
+      parts[id] = { ...x, fetchedAt: now.toISOString(), credit: rows.map((r) => r.attribution.replace(/["“”]/g, '')).join('; ') };
+      fresh++;
+    } catch (e) { log(`layers ${id}: kept the old rows: ${e.message}`); if (prev[id]) parts[id] = prev[id]; }
+  }
+  if (!fresh) return { written: false };
+  writeJsonAtomic(outFile, { feed: 'layers', generatedAt: now.toISOString(), parts });
+  log(`layers: ${fresh} of ${Object.keys(PARTS).length} parts fresh`);
+  return { written: true };
+}
+if (process.argv[1] === fileURLToPath(import.meta.url)) process.exit((await run()).written ? 0 : 1);
