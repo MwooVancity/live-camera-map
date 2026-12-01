@@ -17,6 +17,8 @@ p.on('pageerror', (e) => errs.push(e.message.slice(0, 200)));
 await p.goto('http://localhost:8911/#v=2&lat=49.25&lon=-123.1&alt=300000&heading=360&pitch=-90&roll=0&style=normal&map=osm&sc=0');
 const started = await p.waitForFunction(() => /data layers/i.test(document.body.innerText) && document.querySelector('canvas')?.width > 100 && navigator.serviceWorker?.controller, null, { timeout: 150000 }).then(() => true, () => false);
 const api = started ? await p.evaluate(async () => { const j = (u) => fetch(u).then((r) => r.json()); return { cams: JSON.stringify(await j('/api/cctv/sources')).length, transit: (await j('/api/transit/feeds')).feeds.length, rail: (await j('/api/rail/feeds')).feeds.length, weather: (await fetch('/api/weather/manifest?product=x')).status }; }).catch((e) => ({ error: e.message })) : {};
+// Layers drawn from live data: a train, bus or bike that cannot be drawn throws here (2026-11-30: GEV's own train layer did).
+for (const [l, lat, lon, alt] of [['02', 60.2, 24.9, 150000], ['j', 38.72, -9.14, 15000], ['b', 40.75, -73.98, 6000]]) { const q = await b.newPage({ viewport: { width: 900, height: 600 } }); q.on('pageerror', (e) => errs.push(`${l}: ${e.message.slice(0, 200)}`)); await q.goto(`http://localhost:8911/?x=${l}#v=2&lat=${lat}&lon=${lon}&alt=${alt}&heading=360&pitch=-90&roll=0&style=normal&map=osm&l=${l}&sc=0`); await q.waitForTimeout(60000); await q.close(); }
 console.log(JSON.stringify({ started, api, errs }));
 await b.close(); srv.close();
 process.exit(started && api.cams > 500 && api.transit > 0 && api.rail > 0 && api.weather === 400 && !errs.length ? 0 : 1);
