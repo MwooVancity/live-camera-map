@@ -41,10 +41,18 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24'
+      - id: gevcopy
+        name: Our saved copy of the pinned upstream (used when GitHub no longer has it; kept alive by a run every 3 h)
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        continue-on-error: true
+        with:
+          path: gev
+          key: gev-clone-${{ hashFiles('ops/upstream-base.txt') }}
       - name: Fetch the pinned upstream folder (the licensing and immutability checks read it)
         run: |
-          git clone https://github.com/bilawalsidhu/gods-eye-view gev
+          [ -d gev/.git ] || git clone https://github.com/bilawalsidhu/gods-eye-view gev
           git -C gev checkout "$(cut -d' ' -f1 ops/upstream-base.txt)"
+          git -C gev clean -ffdxq
       - name: Gates that must pass before anything deploys (B3, the same checks immutability.yml runs)
         env:
           LAUNCH: ${{ vars.LAUNCH }}
@@ -70,7 +78,7 @@ jobs:
       - name: Map - keyless engine build in the CI clone, then the static folder (restricted data removed and checked)
         id: mapbuild
         continue-on-error: true
-        timeout-minutes: 10
+        timeout-minutes: 14
         env:
           LAUNCH: ${{ vars.LAUNCH }}
           PUPPETEER_SKIP_DOWNLOAD: '1'
@@ -79,10 +87,9 @@ jobs:
           # Used only at build time by the fire snapshot; it never reaches the browser.
           FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
         run: |
-          (cd gev && env -u FIRMS_MAP_KEY -u MAPILLARY_CLIENT_TOKEN npm ci --no-audit --no-fund && GEV_DIR="$PWD" npx vite build --config ../ops/deploy/gev-static.vite.config.mjs)
+          sh ops/deploy/build-map-sandboxed.sh "$RUNNER_TEMP/map"
           node tests/immutability/check.mjs
-          node ops/deploy/build-static-map.mjs gev "$RUNNER_TEMP/map-dist"
-          echo "dir=$RUNNER_TEMP/map-dist" >> "$GITHUB_OUTPUT"
+          echo "dir=$RUNNER_TEMP/map/map-dist" >> "$GITHUB_OUTPUT"
       - name: Map - create the Cloudflare Pages project if it does not exist yet (harmless when it does)
         if: steps.mapbuild.outcome == 'success'
         continue-on-error: true

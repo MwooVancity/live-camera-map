@@ -24,7 +24,7 @@ const down = async () => new Response('<html>down</html>', { status: 503 });
 
 test('only the listed /api/ paths are answered; every other request is left alone', { skip: !GEV }, async () => {
   const { ask, calls } = await scope(down);
-  for (const p of ['/', '/api/flights', '/api/military', '/api/weatherx/a', '/api/route', '/api/openai/chat', '/assets/x.js', 'https://other.example/api/weather/manifest?product=radar']) assert.equal(ask(p), null, p);
+  for (const p of ['/', '/api/flights', '/api/military', '/api/weatherx/a', '/api/routex', '/api/openai/chat', '/assets/x.js', 'https://other.example/api/weather/manifest?product=radar']) assert.equal(ask(p), null, p);
   assert.equal(calls.length, 0);
 });
 
@@ -59,9 +59,18 @@ test('local news says it needs a key', { skip: !GEV }, async () => {
   assert.equal((await ask('/api/news/feed?at=1,2')).status, 503);
 });
 
+test('directions: one request to FOSSGIS with the site name only; a bad or too-long route asks nobody', { skip: !GEV }, async () => {
+  const { ask, calls } = await scope(async () => Response.json({ code: 'Ok', routes: [{ distance: 1, duration: 1, geometry: { coordinates: [[0, 50], [0.1, 50]] }, legs: [] }] }));
+  for (const c of ['x', '0,50;90,50']) assert.equal((await (await ask('/api/route?profile=car&coords=' + encodeURIComponent(c))).json()).ok, false, c);
+  assert.equal(calls.length, 0);
+  const r = await (await ask('/api/route?profile=car&steps=1&coords=' + encodeURIComponent('0,50;0.1,50'))).json();
+  assert.equal(r.ok, true);
+  assert.deepEqual([calls.length, new URL(calls[0][0]).host, calls[0][1].referrerPolicy, calls[0][1].credentials], [1, 'routing.openstreetmap.de', 'strict-origin', 'omit']);
+});
+
 test('the bundle holds no restricted source', { skip: !GEV }, async () => {
   const { code } = await scope(down);
-  assert.ok(!/opensky|adsb\.lol|telegeography|inaturalist|routing\.openstreetmap/i.test(code));
+  assert.ok(!/opensky|adsb\.lol|telegeography|inaturalist/i.test(code));
 });
 
 test('every host the worker may ask has an enabled licence row', async () => {

@@ -15,7 +15,6 @@ export const MAP_LAYER_HOSTS = [
   { host: 'api.weather.gov', what: 'the US weather alerts dataset (National Weather Service)', permId: 'nws-alerts' },
   { host: 'eonet.gsfc.nasa.gov', what: 'the open natural events dataset (NASA EONET)', permId: 'nasa-eonet-open-natural-events-nasa-eonet-events-eonet-gsfc-nasa-gov' },
   { host: 'www.gdacs.org', what: 'the disaster alerts dataset (GDACS)', permId: 'disaster-alerts-gdacs-gdacs-disaster-alerts-www-gdacs-org' },
-  { host: 'api.weather.gc.ca', what: 'the Canadian air quality layer (Environment and Climate Change Canada)', permId: 'environment-and-climate-change-canada-msc-geomet-ogc-api' },
   ...['api.kartaview.org', 'cdn.kartaview.org', '*.openstreetcam.org'].map((host) => ({ host, what: 'KartaView street-level photos (Street Level layer)', permId: 'kartaview-api-kartaview-org-coverage-tiles-and-photo-api-cdn-kartaview-org-image' })),
   ...['api.panoramax.xyz', 'panoramax.openstreetmap.fr', 'panoramax.ign.fr'].map((host) => ({ host, what: 'Panoramax street-level photos (Street Level layer)', permId: 'panoramax-api-panoramax-xyz-meta-catalogue-vector-tiles-and-stac-search-pictures' })),
   ...['tiles.mapillary.com', 'graph.mapillary.com', '*.xx.fbcdn.net'].map((host) => ({ host, what: 'Mapillary street-level photos (Street Level layer)', permId: 'mapillary-vector-tiles-graph-api-mapillaryjs' })),
@@ -43,6 +42,7 @@ export const MAP_LAYER_HOSTS = [
   { host: 'api.golemio.cz', what: 'live buses and trains near the view', permId: 'prague-pid-api-golemio-cz', browserServer: true },
   { host: 'api-public.odpt.org', what: 'live buses and trains near the view', permId: 'sendai-city-bus-api-public-odpt-org', browserServer: true },
   { host: 'www.zditm.szczecin.pl', what: 'live buses and trains near the view', permId: 'zditm-szczecin-zditm-szczecin-pl', browserServer: true },
+  { host: 'routing.openstreetmap.de', what: 'directions between two points you click (FOSSGIS, Germany); it receives both points', permId: 'osrm-on-the-fossgis-routing-servers-routing-openstreetmap-de', browserServer: true },
 ];
 
 export const OWN_HOST_NOTE = 'godseyeview.ca';

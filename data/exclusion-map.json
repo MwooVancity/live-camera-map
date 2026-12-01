@@ -1,7 +1,7 @@
 {
   "doc": "Session 4 restricted-source exclusion map. Each group lists which permission rows (data/source-permissions.json) it covers, which GEV routes/assets serve them (with file:line evidence read in gev/ at the pinned commit), the paths a visitor would try (probePaths) and how they are stopped. tests/exclusion/exclusion.test.mjs checks every non-allowed permission row is in a group and every probe path is denied by the real nginx config and by the JSON mirror; .github/workflows/session4-exclusion.yml proves the same against a running GEV.",
   "generatedAt": "2026-11-22",
-  "gevBase": "aac6be77735f6bcad583204724a43302227abc4d",
+  "gevBase": "cd157537c09298626f309ebd8b32c738ebfd1819",
   "answers": {
     "weather-tile-reaches-eccc": {
       "answer": "NO",

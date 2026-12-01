@@ -5,12 +5,14 @@ export const hostAllowed = (host, hosts) => hosts.some((h) => (h.startsWith('*.'
 // sent: it makes the browser ask first and most feeds refuse.
 const NAME_HEADER = { 'api.entur.io': 'ET-Client-Name', 'gbfs.urbansharing.com': 'Client-Identifier', 'rata.digitraffic.fi': 'Digitraffic-User' };
 export const named = (host) => (NAME_HEADER[host] ? { [NAME_HEADER[host]]: 'godseyeview-ca' } : {});
+// FOSSGIS asks for the page's address where possible; the other sources get none. Only the site name is sent, never the view.
+export const referrer = (host) => (host === 'routing.openstreetmap.de' ? 'strict-origin' : 'no-referrer');
 // Only listed hosts, https only, no cookies.
 export function directFetch(real, hosts) {
   return async (url, opts = {}) => {
     const u = new URL(String(url));
     if (u.protocol !== 'https:' || !hostAllowed(u.hostname, hosts)) throw new Error(`not a listed source: ${u.hostname}`);
-    return real(u.href, { signal: opts.signal, credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer', headers: named(u.hostname) });
+    return real(u.href, { signal: opts.signal, credentials: 'omit', redirect: 'error', referrerPolicy: referrer(u.hostname), headers: named(u.hostname) });
   };
 }
 

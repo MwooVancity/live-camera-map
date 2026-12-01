@@ -8916,6 +8916,256 @@
         "url": ""
       },
       "enabled": true
+    },
+    {
+      "id": "joint-typhoon-warning-center-jtwc-warnings-www-metoc-navy-mil-jtwc-rss-jtwc-rss-",
+      "name": "Joint Typhoon Warning Center (JTWC) warnings (www.metoc.navy.mil/jtwc/rss/jtwc.rss, each storm's .tcw and .kmz)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "US government work (U.S. Navy / U.S. Air Force); not the official regional warning; no endorsement implied",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "owner approval 2026-11-24 (data/owner-approvals.json); licence was unclear in the doc",
+      "attribution": "\"Joint Typhoon Warning Center\"",
+      "provenance": "gev/DATA_SOURCES.md:23",
+      "reviewedAt": "2026-12-01",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "ownerApprovedAt": "2026-11-24",
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": "gev/DATA_SOURCES.md:23"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      },
+      "metadataGrandfather": {
+        "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear, so no sentence permits publishing names and coordinates"
+      }
+    },
+    {
+      "id": "esri-world-boundaries-and-places-arcgis-online-reference-tile-service-services-a",
+      "name": "Esri World Boundaries and Places (ArcGIS Online reference tile service, services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Esri Master Agreement, on the same terms as World Imagery above: usable in public-facing apps with attribution, no key for this classic endpoint",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "owner approval 2026-11-24 (data/owner-approvals.json); licence was unclear in the doc",
+      "attribution": "The credit at the map’s foot combines the World Imagery credit above with the label sources (HERE, Garmin and © OpenStreetMap contributors). The ground view takes a still when it appears and refreshes as the satellite moves, even when the animation is paused. Play animates the overlay. Tiles missing from cache are requested from services.arcgisonline.com, so successive requests can reveal the satellite’s approximate track.",
+      "provenance": "gev/DATA_SOURCES.md:44",
+      "reviewedAt": "2026-12-01",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "ownerApprovedAt": "2026-11-24",
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": "gev/DATA_SOURCES.md:44"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      },
+      "metadataGrandfather": {
+        "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear, so no sentence permits publishing names and coordinates"
+      }
+    },
+    {
+      "id": "openaq-api-openaq-org-v3",
+      "name": "OpenAQ (api.openaq.org, v3)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "OpenAQ terms; the originating network's licence applies to each station: the originating network and its licence are named in each station's details (the tooltip of its HIGHEST IN VIEW row and a line under the selected station's name)",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "owner approval 2026-11-24 (data/owner-approvals.json); licence was unclear in the doc",
+      "attribution": "\"Air-quality observations: OpenAQ and originating networks. The originating network and its licence are named in each station's details.\"",
+      "provenance": "gev/DATA_SOURCES.md:46",
+      "reviewedAt": "2026-12-01",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "ownerApprovedAt": "2026-11-24",
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": "gev/DATA_SOURCES.md:46"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      },
+      "metadataGrandfather": {
+        "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear, so no sentence permits publishing names and coordinates"
+      }
+    },
+    {
+      "id": "european-air-quality-index-european-environment-agency-airindex-eea-europa-eu",
+      "name": "European Air Quality Index (European Environment Agency, airindex.eea.europa.eu)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "CC BY 4.0 (EEA content), which requires acknowledgement",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"Bands: European Air Quality Index (EEA); colours adapted by GEV\"; carbon monoxide: WHO air quality guidelines",
+      "provenance": "gev/DATA_SOURCES.md:47",
+      "reviewedAt": "2026-12-01",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "CC BY 4.0 (EEA content), which requires acknowledgement",
+        "url": "gev/DATA_SOURCES.md:47"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "us-epa-aqi-breakpoints-technical-assistance-document-for-the-reporting-of-daily-",
+      "name": "US EPA AQI breakpoints (Technical Assistance Document for the Reporting of Daily Air Quality)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "U.S. public domain (federal government publication)",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"US AQI: computed by GEV from station readings with the US EPA's breakpoints and colours; not an official reading\"",
+      "provenance": "gev/DATA_SOURCES.md:48",
+      "reviewedAt": "2026-12-01",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "U.S. public domain (federal government publication)",
+        "url": "gev/DATA_SOURCES.md:48"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "host-supplied-air-quality-model-field-optional",
+      "name": "Host-supplied air-quality model field (optional)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Set by the host's source. For CAMS (Copernicus Atmosphere Monitoring Service), CC BY 4.0 with the required wording (global and European forecasts)",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "The manifest's credit; for CAMS: \"Generated using Copernicus Atmosphere Monitoring Service information [year]. Neither the European Commission nor ECMWF is responsible for any use that may be made of the information it contains.\" (data that was changed, such as a cut: \"Contains modified Copernicus Atmosphere Monitoring Service information [year]. …\")",
+      "provenance": "gev/DATA_SOURCES.md:49",
+      "reviewedAt": "2026-12-01",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Set by the host's source. For CAMS (Copernicus Atmosphere Monitoring Service), CC BY 4.0 with the required wording (global and European forecasts)",
+        "url": "gev/DATA_SOURCES.md:49"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "local-air-quality-field-folder-air-quality-field-dir",
+      "name": "Local air-quality field folder (AIR_QUALITY_FIELD_DIR)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "The licence of whatever the folder holds (its manifest's credit carries the required wording)",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "owner approval 2026-11-24 (data/owner-approvals.json); licence was unclear in the doc",
+      "attribution": "The manifest's credit; none when the folder gives none",
+      "provenance": "gev/DATA_SOURCES.md:50",
+      "reviewedAt": "2026-12-01",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "ownerApprovedAt": "2026-11-24",
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": "gev/DATA_SOURCES.md:50"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      },
+      "metadataGrandfather": {
+        "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear, so no sentence permits publishing names and coordinates"
+      }
+    },
+    {
+      "id": "home-countries-the-opening-s-start-view-518-time-zones-247-country-points",
+      "name": "Home countries (the opening's start view, 518 time zones → 247 country points)",
+      "section": "Bundled snapshots",
+      "folder": "src/data/homeCountries.js (built by scripts/build-home-countries.mjs from tzdata zone.tab, tzdata.zi and the Natural Earth countries pack)",
+      "licence": "Public domain (tzdata and Natural Earth)",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"Made with Natural Earth\" (courtesy credit — not legally required)",
+      "provenance": "gev/DATA_SOURCES.md:437",
+      "reviewedAt": "2026-12-01",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Public domain (tzdata and Natural Earth)",
+        "url": "gev/DATA_SOURCES.md:437"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "ourairports-ourairports",
+      "name": "OurAirports",
+      "section": "Bundled snapshots",
+      "folder": "ourairports/",
+      "licence": "Public domain (OurAirports \"Open data … released to the Public Domain\")",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names public domain",
+      "attribution": "\"Airports from OurAirports (public domain)\"",
+      "provenance": "gev/DATA_SOURCES.md:551",
+      "reviewedAt": "2026-12-01",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Public domain (OurAirports \"Open data … released to the Public Domain\")",
+        "url": "gev/DATA_SOURCES.md:551"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }

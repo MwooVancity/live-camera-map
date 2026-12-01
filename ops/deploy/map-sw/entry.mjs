@@ -3,6 +3,7 @@
 // Beats Argos by: live rain radar, clouds, lightning, bikes and trains on a free globe with no account.
 import { weatherProxy } from 'gev/server/providers/weather.js';
 import { gbfsProxy } from 'gev/server/providers/gbfs.js';
+import { installRouteMiddleware } from 'gev/server/providers/places/routes.js';
 import { createTransitService } from 'gev/src/sources/transitService.js';
 import { createRailService } from 'gev/src/sources/railService.js';
 import { directFetch, feedsWithin, newsPage } from './rules.mjs';
@@ -14,6 +15,8 @@ const handlers = new Map();
 const mount = { use: (path, fn) => handlers.set(path, fn) };
 weatherProxy({ fetchImpl: direct }).configurePreviewServer({ middlewares: mount });
 gbfsProxy().configurePreviewServer({ middlewares: mount });
+// Directions: GEV's own handler keeps FOSSGIS's one request a second. Terms: commercial sites only while directions are not a main part, never a high-traffic site (plan.md).
+installRouteMiddleware(mount, { fetchImpl: direct });
 const services = { transit: createTransitService({ fetchImpl: direct }), rail: createRailService({ fetchImpl: direct }) };
 const json = (x, status = 200) => new Response(JSON.stringify(x), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 
@@ -46,7 +49,7 @@ async function news(path, q) {
 export function route(url, request) {
   const p = url.pathname;
   if (p.startsWith('/api/radio/click/')) return async () => new Response(null, { status: 204 }); // GEV's server counts a listen; we count nothing
-  for (const [path, fn] of handlers) if (p.startsWith(`${path}/`)) return () => run(fn, p.slice(path.length) + url.search, request);
+  for (const [path, fn] of handlers) if (p === path || p.startsWith(`${path}/`)) return () => run(fn, p.slice(path.length) + url.search, request);
   if (request.method !== 'GET') return null;
   for (const kind of ['transit', 'rail']) if (p.startsWith(`/api/${kind}/`)) return async () => {
     const r = await services[kind].handle({ url: url.href, method: 'GET', headers: {} });

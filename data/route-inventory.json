@@ -15,11 +15,11 @@
       "files": [
         "server/mcp/services.js",
         "server/standalone/api-not-found.js",
-        "scripts/qa-location-controls.mjs",
         "scripts/qa-overlay-baseline.mjs",
-        "scripts/qa-overpass-offload.mjs"
+        "scripts/qa-overpass-offload.mjs",
+        "scripts/qa-stub-boot.mjs"
       ],
-      "fileCount": 6
+      "fileCount": 5
     },
     {
       "route": "/api/...",
@@ -51,12 +51,12 @@
       "class": "public-candidate",
       "files": [
         "server/providers/aircraft/enrichment.js",
+        "scripts/qa-aircraft-views.mjs",
         "scripts/qa-enrich-ambient.mjs",
         "scripts/qa-focus-evidence.mjs",
-        "scripts/qa-heading-b3.mjs",
-        "scripts/qa-sprites-b5.mjs"
+        "scripts/qa-heading-b3.mjs"
       ],
-      "fileCount": 6
+      "fileCount": 7
     },
     {
       "route": "/api/adsbdb/type",
@@ -67,12 +67,32 @@
       "fileCount": 1
     },
     {
+      "route": "/api/air-quality/field",
+      "class": "public-candidate",
+      "files": [
+        "server/providers/airQualityField.js",
+        "src/layers/airQuality/fieldSource.js"
+      ],
+      "fileCount": 2
+    },
+    {
+      "route": "/api/air-quality/openaq",
+      "class": "public-candidate",
+      "files": [
+        "server/providers/openAq.js",
+        "scripts/qa-air-quality.mjs",
+        "src/layers/airQuality/providers.js"
+      ],
+      "fileCount": 3
+    },
+    {
       "route": "/api/cctv",
       "class": "public-candidate",
       "files": [
-        "server/providers/cctv.js"
+        "server/providers/cctv.js",
+        "scripts/qa-action-buttons.mjs"
       ],
-      "fileCount": 1
+      "fileCount": 2
     },
     {
       "route": "/api/cctv/frame",
@@ -81,19 +101,29 @@
         "server/providers/cctv.js",
         "scripts/qa-camera-controls.mjs",
         "scripts/qa-cctv-v2.mjs",
-        "src/layers/cctv/sourcePolicy.js"
+        "src/layers/cctv/sourcePolicy.js",
+        "src/ui/dockedCamera.js"
       ],
-      "fileCount": 4
+      "fileCount": 5
+    },
+    {
+      "route": "/api/cctv/frame/qa-camera-a",
+      "class": "public-candidate",
+      "files": [
+        "scripts/qa-camera-controls.mjs"
+      ],
+      "fileCount": 1
     },
     {
       "route": "/api/cctv/health",
       "class": "public-candidate",
       "files": [
+        "scripts/qa-action-buttons.mjs",
         "scripts/qa-camera-controls.mjs",
         "scripts/qa-l9-matrix.mjs",
         "src/layers/cctv/source.js"
       ],
-      "fileCount": 3
+      "fileCount": 4
     },
     {
       "route": "/api/cctv/media",
@@ -109,11 +139,12 @@
       "route": "/api/cctv/sources",
       "class": "public-candidate",
       "files": [
+        "scripts/qa-action-buttons.mjs",
         "scripts/qa-camera-controls.mjs",
         "scripts/qa-l9-matrix.mjs",
         "src/layers/cctv/source.js"
       ],
-      "fileCount": 3
+      "fileCount": 4
     },
     {
       "route": "/api/celestrak",
@@ -249,24 +280,24 @@
       "class": "public-candidate",
       "files": [
         "server/providers/aircraft/opensky.js",
+        "server/providers/aircraft/tracks.js",
+        "scripts/qa-aircraft-views.mjs",
         "scripts/qa-cockpit-plates.mjs",
-        "scripts/qa-cockpit-utility.mjs",
-        "scripts/qa-context-arrivals.mjs",
-        "scripts/qa-emergency-squawk.mjs"
+        "scripts/qa-cockpit-utility.mjs"
       ],
-      "fileCount": 14
+      "fileCount": 16
     },
     {
       "route": "/api/flights/track",
       "class": "public-candidate",
       "files": [
         "server/providers/aircraft/tracks.js",
+        "scripts/qa-aircraft-views.mjs",
         "scripts/qa-cockpit-plates.mjs",
         "scripts/qa-cockpit-utility.mjs",
-        "scripts/qa-emergency-squawk.mjs",
-        "scripts/qa-enrich-ambient.mjs"
+        "scripts/qa-emergency-squawk.mjs"
       ],
-      "fileCount": 11
+      "fileCount": 12
     },
     {
       "route": "/api/gbfs",
@@ -274,10 +305,9 @@
       "files": [
         "server/providers/gbfs.js",
         "scripts/qa-gbfs-names.mjs",
-        "src/layers/bikeshare/ingestion.js",
         "src/layers/bikeshare/source.js"
       ],
-      "fileCount": 4
+      "fileCount": 3
     },
     {
       "route": "/api/gemini/chat",
@@ -301,8 +331,8 @@
       "route": "/api/geocode",
       "class": "public-candidate",
       "files": [
+        "server/providers/aircraft/tracks.js",
         "server/providers/regional/place.js",
-        "scripts/qa-location-controls.mjs",
         "src/search/defaults.js",
         "src/tools/places.js"
       ],
@@ -381,11 +411,10 @@
       "class": "public-candidate",
       "files": [
         "server/providers/places/google.js",
-        "scripts/qa-location-controls.mjs",
         "scripts/track-regression.mjs",
         "src/search/defaults.js"
       ],
-      "fileCount": 4
+      "fileCount": 3
     },
     {
       "route": "/api/google/nearby-places",
@@ -393,11 +422,11 @@
       "files": [
         "server/providers/places/google.js",
         "scripts/qa-attribution-b12.mjs",
-        "scripts/qa-map-source-tray.mjs",
         "scripts/track-regression.mjs",
-        "src/localRequestGate.mjs"
+        "src/localRequestGate.mjs",
+        "src/search/http.js"
       ],
-      "fileCount": 7
+      "fileCount": 6
     },
     {
       "route": "/api/google/reverse-geocode",
@@ -414,23 +443,24 @@
       "class": "public-candidate",
       "files": [
         "server/providers/places/google.js",
+        "scripts/qa-context-arrivals.mjs",
         "src/annotations/resolver.js",
         "src/layers/installations/source.js",
-        "src/search/http.js",
-        "src/tools/places.js"
+        "src/search/http.js"
       ],
-      "fileCount": 5
+      "fileCount": 6
     },
     {
       "route": "/api/google/tiles-token",
       "class": "sensitive",
       "files": [
         "server/standalone/google-token-unavailable.js",
+        "scripts/qa-air-quality.mjs",
         "scripts/qa-overpass-offload.mjs",
         "scripts/qa-radio.mjs",
         "src/maps/googleTokens.js"
       ],
-      "fileCount": 4
+      "fileCount": 5
     },
     {
       "route": "/api/inaturalist",
@@ -476,6 +506,15 @@
         "src/layers/launches/source.js"
       ],
       "fileCount": 4
+    },
+    {
+      "route": "/api/layer-counts",
+      "class": "public-candidate",
+      "files": [
+        "server/providers/common/layerCounts.js",
+        "src/services/requests.js"
+      ],
+      "fileCount": 2
     },
     {
       "route": "/api/library",
@@ -537,12 +576,12 @@
       "class": "public-candidate",
       "files": [
         "server/providers/aircraft/adsb-lol.js",
+        "scripts/qa-aircraft-views.mjs",
         "scripts/qa-cockpit-plates.mjs",
         "scripts/qa-cockpit-utility.mjs",
-        "scripts/qa-context-arrivals.mjs",
-        "scripts/qa-emergency-squawk.mjs"
+        "scripts/qa-context-arrivals.mjs"
       ],
-      "fileCount": 11
+      "fileCount": 12
     },
     {
       "route": "/api/military-installations",
@@ -551,22 +590,22 @@
         "server/providers/military-installations.js",
         "server/providers/terrain.js",
         "scripts/qa-cockpit-utility.mjs",
-        "scripts/qa-l9-matrix.mjs",
-        "scripts/track-regression.mjs"
+        "scripts/qa-context-arrivals.mjs",
+        "scripts/qa-l9-matrix.mjs"
       ],
-      "fileCount": 7
+      "fileCount": 8
     },
     {
       "route": "/api/military/track",
       "class": "public-candidate",
       "files": [
         "server/providers/aircraft/tracks.js",
+        "scripts/qa-aircraft-views.mjs",
         "scripts/qa-emergency-squawk.mjs",
         "scripts/qa-enrich-ambient.mjs",
-        "scripts/qa-focus-evidence.mjs",
-        "scripts/qa-heading-b3.mjs"
+        "scripts/qa-focus-evidence.mjs"
       ],
-      "fileCount": 7
+      "fileCount": 8
     },
     {
       "route": "/api/news",
@@ -615,10 +654,10 @@
       "class": "sensitive",
       "files": [
         "server/providers/openai.js",
+        "scripts/qa-aircraft-views.mjs",
         "scripts/qa-attribution-b12.mjs",
         "scripts/qa-camera-controls.mjs",
-        "scripts/qa-cockpit-plates.mjs",
-        "scripts/qa-cockpit-utility.mjs"
+        "scripts/qa-cockpit-plates.mjs"
       ],
       "fileCount": 15
     },
@@ -787,10 +826,11 @@
       "route": "/api/regional-brief",
       "class": "public-candidate",
       "files": [
+        "server/providers/aircraft/tracks.js",
         "server/providers/regional/briefing.js",
         "src/services/requests.js"
       ],
-      "fileCount": 2
+      "fileCount": 3
     },
     {
       "route": "/api/route",
@@ -963,10 +1003,10 @@
         "server/providers/vessels/ais-live.js",
         "scripts/qa-cockpit-plates.mjs",
         "scripts/qa-cockpit-utility.mjs",
-        "scripts/qa-failstate-b10.mjs",
-        "scripts/qa-focus-evidence.mjs"
+        "scripts/qa-context-arrivals.mjs",
+        "scripts/qa-failstate-b10.mjs"
       ],
-      "fileCount": 13
+      "fileCount": 14
     },
     {
       "route": "/api/vessels/track",
@@ -989,9 +1029,10 @@
       "class": "public-candidate",
       "files": [
         "server/providers/regional/weather-effects.js",
+        "scripts/qa-radio.mjs",
         "src/services/requests.js"
       ],
-      "fileCount": 2
+      "fileCount": 3
     },
     {
       "route": "/api/weather/image",

@@ -1,0 +1,77 @@
+name: gev-update
+# Moves the GEV pin by itself, once a day, to the newest GEV commit that is at least 3 days old and passes every check. Any failure keeps
+# the old pin and the site stays as it is. The next production run (every 3 h) deploys a moved pin. Undo: put the old hash back in ops/upstream-base.txt.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 9 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: gev-update
+jobs:
+  check:
+    continue-on-error: true # no failure email (owner 2026-11-29); ops/harness/ci-state.mjs reports it at the next prompt
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      pin: ${{ steps.ok.outputs.pin }}
+      day: ${{ steps.pick.outputs.day }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - id: pick
+        name: Pick the candidate (a descendant of the pin, at least 3 days old)
+        run: |
+          OLD=$(cut -d' ' -f1 ops/upstream-base.txt)
+          git clone -q https://github.com/bilawalsidhu/gods-eye-view gev
+          NEW=$(git -C gev rev-list -1 --first-parent --before='3 days ago' origin/HEAD)
+          if [ -z "$NEW" ] || [ "$NEW" = "$OLD" ] || ! git -C gev merge-base --is-ancestor "$OLD" "$NEW"; then echo "nothing newer than $OLD"; exit 0; fi
+          git clone -q gev "$RUNNER_TEMP/gev-old" && git -C "$RUNNER_TEMP/gev-old" checkout -q "$OLD"
+          git -C gev checkout -q "$NEW"
+          DAY=$(git -C gev show -s --format=%cs "$NEW")
+          echo "$NEW  # bilawalsidhu/gods-eye-view, main, $DAY. Pinned upstream base. Never edit files from it." > ops/upstream-base.txt
+          echo "new=$NEW" >> "$GITHUB_OUTPUT"; echo "day=$DAY" >> "$GITHUB_OUTPUT"
+      - name: Terms and licences unchanged
+        if: steps.pick.outputs.new
+        run: node ops/deploy/gev-update-gate.mjs "$RUNNER_TEMP/gev-old" gev
+      - name: Build it as the deploy does
+        if: steps.pick.outputs.new
+        run: sh ops/deploy/build-map-sandboxed.sh "$RUNNER_TEMP/map"
+      - name: Tests
+        if: steps.pick.outputs.new
+        run: |
+          node tests/immutability/check.mjs
+          node --test tests/licensing/licensing.test.mjs tests/exclusion/exclusion.test.mjs tests/deploy/static-map.test.mjs tests/deploy/map-sw.test.mjs
+      - name: Open it in a browser
+        if: steps.pick.outputs.new
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y > /dev/null && npm i --no-audit --no-fund playwright@1.56.0
+          npx playwright install --with-deps chromium
+          node "$GITHUB_WORKSPACE/ops/deploy/map-smoke.mjs" "$RUNNER_TEMP/map/map-dist"
+      - id: ok
+        if: steps.pick.outputs.new
+        run: echo "pin=${{ steps.pick.outputs.new }}" >> "$GITHUB_OUTPUT"
+  pin:
+    continue-on-error: true # no failure email (owner 2026-11-29); ops/harness/ci-state.mjs reports it at the next prompt
+    needs: check
+    if: needs.check.outputs.pin
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Commit the new pin (one line of one file)
+        env:
+          PIN: ${{ needs.check.outputs.pin }}
+          DAY: ${{ needs.check.outputs.day }}
+        run: |
+          echo "$PIN" | grep -qE '^[0-9a-f]{40}$'; echo "$DAY" | grep -qE '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'
+          echo "$PIN  # bilawalsidhu/gods-eye-view, main, $DAY. Pinned upstream base. Never edit files from it." > ops/upstream-base.txt
+          git config user.name gev-update; git config user.email gev-update@users.noreply.github.com
+          git commit -qam "GEV pin moved to main $DAY (checked by gev-update)" && git push

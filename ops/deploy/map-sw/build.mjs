@@ -25,7 +25,7 @@ export async function buildMapWorker(gevDir) {
     plugins: [{ name: 'gev', setup(b) {
       b.onResolve({ filter: /^gev[/]/ }, (a) => ({ path: join(gev, a.path.slice(4)) }));
       b.onResolve({ filter: /^node:/ }, (a) => ({ path: a.path, namespace: 'empty' }));
-      b.onLoad({ filter: /.*/, namespace: 'empty' }, () => ({ contents: 'export default {}; export const isIPv6 = () => false;', loader: 'js' }));
+      b.onLoad({ filter: /.*/, namespace: 'empty' }, () => ({ contents: 'export default {}; export const isIPv6 = () => false; export const promises = {}; export const randomUUID = () => crypto.randomUUID();', loader: 'js' }));
       // gbfs.js calls the global fetch with no way to pass another: in this bundle that name is the listed-hosts-only fetch.
       b.onLoad({ filter: /[\\/]server[\\/]providers[\\/]gbfs[.]js$/ }, (a) => ({ contents: `const fetch = (u, o) => globalThis.__gevDirect(u, o);\n${readFileSync(a.path, 'utf8')}`, loader: 'js' }));
     } }],

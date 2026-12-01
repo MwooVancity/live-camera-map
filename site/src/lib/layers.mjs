@@ -9,7 +9,6 @@ export const LAYERS = [
   { id: 'weather-radar', page: '/layers/weather/', words: 'rain radar weather radar precipitation', token: 'v', name: 'Rain radar, US', note: 'NOAA; contiguous United States', at: [38, -97, 6000000] },
   { id: 'weather-satellite', page: '/layers/weather/', words: 'clouds satellite cloud map', token: 'o', name: 'Satellite clouds', note: 'NOAA; North America first', at: [38, -97, 6000000] },
   { id: 'weather-lightning', page: '/layers/weather/', words: 'lightning map strikes thunderstorm', token: 'l', name: 'Lightning density', note: 'NOAA; 15 minutes of strikes, Americas and Pacific', at: [25, -85, 9000000] },
-  { id: 'air-quality', page: '/layers/weather/', words: 'air quality canada aqhi smoke', token: '4', name: 'Air quality, Canada', note: 'AQHI by city', at: [56, -98, 5000000] },
   { id: 'satellites', page: '/layers/space/', words: 'satellites satellite tracker iss space station', token: 's', name: 'Satellite tracker', note: 'positions worked out from published orbits' },
   { id: 'rocket-launches', page: '/layers/space/', words: 'rocket launches launch rockets', token: 'x', name: 'Rocket launches', note: 'missions with a launch site' },
   { id: 'drone-airspace', page: '/layers/airspace/', words: 'airspace restricted prohibited drone', token: '8', name: 'Restricted airspace', note: 'United States; not for flight planning', at: [36, -115, 900000] },

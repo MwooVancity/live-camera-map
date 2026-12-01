@@ -775,6 +775,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "ourairports-ourairports",
+      "name": "OurAirports",
+      "section": "Bundled snapshots",
+      "folder": "ourairports/",
+      "licence": "Public domain (OurAirports \"Open data … released to the Public Domain\")",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names public domain",
+      "attribution": "\"Airports from OurAirports (public domain)\"",
+      "provenance": "gev/DATA_SOURCES.md:551",
+      "reviewedAt": "2026-12-01",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Public domain (OurAirports \"Open data … released to the Public Domain\")",
+        "url": "gev/DATA_SOURCES.md:551"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }
