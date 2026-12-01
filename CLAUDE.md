@@ -13,7 +13,7 @@ Free, search-first world traffic-camera directory plus the GEV map at /map/. Bea
   OpenSky OFF until written commercial permission. TeleGeography never ships or is reachable.
 - **gev/ is immutable.** Never edit, delete, rename, reformat or patch it. Check: in gev/, `git status --porcelain` empty and `git rev-parse HEAD` = ops/upstream-base.txt. Upstream edit needed = stop, explain, offer an external workaround. A hidden button is not a disabled feature: the route must be unreachable too. Never weaken GEV security or strip proxy headers.
 - **Argos:** copy ideas, page types, fields and UX freely; never their prose, code, images, logos or brand. Claude does not browse argosatlas.com (robots.txt disallows ClaudeBot). Other sites: obey robots.txt, stop on 403 or bot check, captures in research-private/.
-- **Noindex stays** until server runs, fresh ChatGPT says GO, and Mike says "go live" in chat. Never set LAUNCH=live or remove noindex on silence.
+- **Noindex stays** until a fresh ChatGPT says GO and Mike says "go live" in chat. Never set LAUNCH=live or remove noindex on silence.
 - **Secrets:** never commit; `.env` gitignored, keep `.env.example` current. Owner stores keys with one Run line: `gh secret set NAME --repo MwooVancity/live-camera-map`.
 - **Data safety:** never overwrite a good health.json with an empty or partial one; a 200 is not proof (check content-type, HTML error pages fail); bulk endpoints before per-camera requests; respect rate limits; registry text goes in via textContent, never as HTML.
 - **No** database, backend server for the site, or mass page generation. Regional pages need 3+ cameras; only curated pages are indexed.

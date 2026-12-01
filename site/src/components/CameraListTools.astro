@@ -4,9 +4,10 @@
 interface Props { n: number; roads?: [string, number][]; hb: unknown; dirs?: [string, string][] }
 const { n, roads = [], hb, dirs = [] } = Astro.props;
 ---
-{hb && n > 8 && <p class="meta" data-quiet>A camera with no status word answered our last check. That does not say its picture is recent.</p>}
 {n > 8 && (<><p><button type="button" data-nearest-btn hidden>Nearest to me</button></p><div data-nearest-box aria-live="polite" hidden><p class="meta"></p><ol></ol></div></>)}
 {n > 8 && (
+  <details data-filter-fold><summary>Filter this list</summary>
+  {hb && <p class="meta" data-quiet>A camera with no status word answered our last check. That does not say its picture is recent.</p>}
   <form class="filters" data-filters aria-label="Filter the camera list" hidden>
     <label>Name <input type="search" name="text" autocomplete="off" /></label>
     {dirs.length > 1 && <label>Direction <select name="dir"><option value="">All directions</option>{dirs.map(([id, label]) => <option value={id}>{label}</option>)}</select></label>}
@@ -15,7 +16,7 @@ const { n, roads = [], hb, dirs = [] } = Astro.props;
     {hb && <label>Status <select name="status"><option value="">Any</option><option value="reachable">Reachable</option><option value="stale">Stale</option><option value="unavailable">Unavailable</option><option value="unknown">Unknown</option></select></label>}
     <button type="button" data-filter-reset>Reset</button>
     <span class="meta" data-filter-count role="status" aria-live="polite"></span>
-  </form>
+  </form></details>
 )}
 
 <script>
@@ -54,6 +55,7 @@ const { n, roads = [], hb, dirs = [] } = Astro.props;
   const groups = [...document.querySelectorAll<HTMLElement>('[data-road-list]')];
   if (form && items.length) {
     form.hidden = false;
+    if (location.search) form.closest('details')!.open = true;
     const keys = ['text', 'road', 'dir', 'feed', 'status'] as const;
     const params = new URLSearchParams(location.search);
     for (const k of keys) { const el = form.elements.namedItem(k) as HTMLSelectElement | HTMLInputElement | null; if (el) { const v = params.get(k) || ''; el.value = !('options' in el) || [...el.options].some((o) => o.value === v) ? v : ''; } }

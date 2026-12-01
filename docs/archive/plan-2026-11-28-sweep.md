@@ -118,3 +118,5 @@ Camera ids stable, prefixed by source (`ontario-511-123`). Source ids kebab-case
 - 2026-11-29: bb773fe live and checked: status sign column (845 signs), region wording, recording guide 200, noindex headers on pages.dev and old domain, CSP.
 
 | 2026-11-30 | Master scrutiny of home, layers, near (ChatGPT, screenshot, whole reply): READY AFTER | PROMPT: docs/chatgpt-prompts/2026-11-30-master-scrutiny.md (decision at end). MISSING: user test, real phone, search data UNKNOWN. |
+
+| 2026-11-29 | Ready to go live? Fresh ChatGPT: NO-GO | PROMPT: docs/chatgpt-prompts/2026-11-29-go-live-readiness.md (decision at end). MISSING: rights, 50-camera sample, demand, phone, testers UNKNOWN. |

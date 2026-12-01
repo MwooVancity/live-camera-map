@@ -20,7 +20,7 @@ Older: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-full.md.
 ## 1. OWNER ONLY
 - NAME: owner 2026-11-29 "Keep the name change it later if googlr penalty". Trademark (godseyeview.ai/brand); rename on a complaint or penalty.
 - Ask 5 people to find a named camera on their phone (4 must do it in 20 s).
-- DECIDE: drop server-first? "Go live" is the LAST step (owner 2026-11-29): server bought and running, then a fresh ChatGPT review says GO, then Mike.  Buy the server before it. OpenSky not bought until we have traffic (owner 2026-11-30). Roll the Cloudflare token pasted in chat earlier, if not done.
+- "Go live" is the LAST step; server later (owner 2026-12-01): a fresh ChatGPT review says GO, then Mike. OpenSky not bought until we have traffic (owner 2026-11-30). Roll the Cloudflare token pasted in chat earlier, if not done.
 - Keys by `gh secret set NAME --repo MwooVancity/live-camera-map` (Ontario 511, WSDOT). Sign-ups: Georgia, Utah, Alaska, Wisconsin, Sweden, Oregon TTIP, 511NY, Arizona, Ohio, AFDC.
 - Social: no account yet. Mike: email, password, birthday, codes, terms. Post nothing before go-live.
 - Email forwarding for contact@godseyeview.ca. Iowa DOT indemnity clause. Stop the staging schedule?
@@ -35,6 +35,6 @@ Older: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-full.md.
 ## 9. DEBATE LOG (older rows: archive)
 | Date | Asked | Outcome (file) |
 |---|---|---|
-| 2026-11-29 | Ready to go live? Fresh ChatGPT: NO-GO | PROMPT: docs/chatgpt-prompts/2026-11-29-go-live-readiness.md (decision at end). MISSING: rights, 50-camera sample, demand, phone, testers UNKNOWN. |
 | 2026-11-30 | Hosting design: GEV server, river, browser or current? (ChatGPT x2): keep current | PROMPT: docs/chatgpt-prompts/2026-11-30-hosting-design.md (decision at end). MISSING: Safari iframe, server load, Argos internals UNKNOWN. |
 | 2026-12-01 | Free server, massive traffic? Fresh ChatGPT: launch with no server | PROMPT: docs/chatgpt-prompts/2026-12-01-free-server-traffic.md (decision at end). MISSING: requests per visitor, Oracle terms UNKNOWN. |
+| 2026-12-01 | Better than rivals? ChatGPT, Gemini: MIXED | PROMPT: docs/chatgpt-prompts/2026-12-01-better-than-rivals.md (decision at end). MISSING: phone, testers, Caltrans picture permission UNKNOWN. |
