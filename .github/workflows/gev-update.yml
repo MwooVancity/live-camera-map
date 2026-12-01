@@ -2,7 +2,7 @@ name: gev-update
 # Moves the GEV pin by itself, once a day, to the newest GEV commit that is at least 3 days old and passes every check. Any failure keeps
 # the old pin and the site stays as it is. The next production run (every 3 h) deploys a moved pin. Undo: put the old hash back in ops/upstream-base.txt.
 on:
-  workflow_dispatch:
+  workflow_dispatch: # a hand-started run checks the newest commit and moves nothing
   schedule:
     - cron: '23 9 * * *'
 permissions:
@@ -26,10 +26,12 @@ jobs:
           node-version: '24'
       - id: pick
         name: Pick the candidate (a descendant of the pin, at least 3 days old)
+        env:
+          AGE: ${{ github.event_name == 'schedule' && '3 days ago' || 'now' }}
         run: |
           OLD=$(cut -d' ' -f1 ops/upstream-base.txt)
           git clone -q https://github.com/bilawalsidhu/gods-eye-view gev
-          NEW=$(git -C gev rev-list -1 --first-parent --before='3 days ago' origin/HEAD)
+          NEW=$(git -C gev rev-list -1 --first-parent --before="$AGE" origin/HEAD)
           if [ -z "$NEW" ] || [ "$NEW" = "$OLD" ] || ! git -C gev merge-base --is-ancestor "$OLD" "$NEW"; then echo "nothing newer than $OLD"; exit 0; fi
           git clone -q gev "$RUNNER_TEMP/gev-old" && git -C "$RUNNER_TEMP/gev-old" checkout -q "$OLD"
           git -C gev checkout -q "$NEW"
@@ -59,7 +61,7 @@ jobs:
   pin:
     continue-on-error: true # no failure email (owner 2026-11-29); ops/harness/ci-state.mjs reports it at the next prompt
     needs: check
-    if: needs.check.outputs.pin
+    if: needs.check.outputs.pin && github.event_name == 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
