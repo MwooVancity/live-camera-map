@@ -38,25 +38,39 @@ jobs:
           DAY=$(git -C gev show -s --format=%cs "$NEW")
           echo "$NEW  # bilawalsidhu/gods-eye-view, main, $DAY. Pinned upstream base. Never edit files from it." > ops/upstream-base.txt
           echo "new=$NEW" >> "$GITHUB_OUTPUT"; echo "day=$DAY" >> "$GITHUB_OUTPUT"
-      - name: Terms and licences unchanged
+      - id: terms
+        name: Terms and licences unchanged
         if: steps.pick.outputs.new
+        continue-on-error: true
         run: node ops/deploy/gev-update-gate.mjs "$RUNNER_TEMP/gev-old" gev
-      - name: Build it as the deploy does
+      - id: build
+        name: Build it as the deploy does
         if: steps.pick.outputs.new
+        continue-on-error: true
         run: sh ops/deploy/build-map-sandboxed.sh "$RUNNER_TEMP/map"
-      - name: Tests
+      - id: tests
+        name: Tests
         if: steps.pick.outputs.new
+        continue-on-error: true
         run: |
           node tests/immutability/check.mjs
           node --test tests/licensing/licensing.test.mjs tests/exclusion/exclusion.test.mjs tests/deploy/static-map.test.mjs tests/deploy/map-sw.test.mjs
-      - name: Open it in a browser
+      - id: look
+        name: Open it in a browser
         if: steps.pick.outputs.new
+        continue-on-error: true
         run: |
           mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y > /dev/null && npm i --no-audit --no-fund playwright-core@1.56.0
           node "$GITHUB_WORKSPACE/ops/deploy/map-smoke.mjs" "$RUNNER_TEMP/map/map-dist"
       - id: ok
-        if: steps.pick.outputs.new
+        if: steps.pick.outputs.new && steps.terms.outcome == 'success' && steps.build.outcome == 'success' && steps.tests.outcome == 'success' && steps.look.outcome == 'success'
         run: echo "pin=${{ steps.pick.outputs.new }}" >> "$GITHUB_OUTPUT"
+      - name: A refused version is normal; red only when the pin is over 21 days old
+        if: steps.pick.outputs.new && steps.ok.outcome != 'success'
+        run: |
+          echo "::warning::refused: terms=${{ steps.terms.outcome }} build=${{ steps.build.outcome }} tests=${{ steps.tests.outcome }} browser=${{ steps.look.outcome }}"
+          PINNED=$(git -C "$RUNNER_TEMP/gev-old" show -s --format=%ct HEAD)
+          [ $(( $(date +%s) - PINNED )) -lt $((21 * 86400)) ]
   pin:
     continue-on-error: true # no failure email (owner 2026-11-29); ops/harness/ci-state.mjs reports it at the next prompt
     needs: check
