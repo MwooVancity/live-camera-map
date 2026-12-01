@@ -1,17 +1,17 @@
-// Opens a built map folder in a real browser and fails if it does not start. Usage: node ops/deploy/map-smoke.mjs <map-dist> (needs playwright)
+// Opens a built map folder in a real browser and fails if it does not start. Usage: node ops/deploy/map-smoke.mjs <map-dist> (needs playwright-core and Chrome)
 import { createRequire } from 'node:module';
 import http from 'node:http';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { join, extname, resolve } from 'node:path';
 
-const { chromium } = createRequire(resolve('package.json'))('playwright');
+const { chromium } = createRequire(resolve('package.json'))('playwright-core');
 const OUT = resolve(process.argv[2]), T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.wasm': 'application/wasm' };
 const srv = http.createServer((q, r) => {
   const f = join(OUT, decodeURIComponent(new URL(q.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
   if (!f.startsWith(OUT) || !existsSync(f) || statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
   r.writeHead(200, { 'content-type': T[extname(f)] || 'application/json' }); r.end(readFileSync(f));
 }).listen(8911);
-const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const p = await b.newPage({ viewport: { width: 900, height: 600 } }), errs = [];
 p.on('pageerror', (e) => errs.push(e.message.slice(0, 200)));
 await p.goto('http://localhost:8911/#v=2&lat=49.25&lon=-123.1&alt=300000&heading=360&pitch=-90&roll=0&style=normal&map=osm&sc=0');

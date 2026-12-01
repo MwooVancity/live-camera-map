@@ -52,8 +52,7 @@ jobs:
       - name: Open it in a browser
         if: steps.pick.outputs.new
         run: |
-          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y > /dev/null && npm i --no-audit --no-fund playwright@1.56.0
-          npx playwright install --with-deps chromium
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y > /dev/null && npm i --no-audit --no-fund playwright-core@1.56.0
           node "$GITHUB_WORKSPACE/ops/deploy/map-smoke.mjs" "$RUNNER_TEMP/map/map-dist"
       - id: ok
         if: steps.pick.outputs.new
