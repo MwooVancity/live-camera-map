@@ -34,5 +34,5 @@ test('the job that runs GEV code has no write token, and the deploy runs GEV onl
   assert.ok(!/contents: write|secrets\./.test(check));
   assert.ok(!/git clone|npm |docker/.test(pin));
   const p = readFileSync('.github/workflows/production.yml', 'utf8');
-  assert.ok(p.includes('build-map-sandboxed.sh') && !/npx vite build|build-static-map\.mjs gev/.test(p));
+  assert.ok(p.includes('build-map-sandboxed.sh') && (readFileSync('ops/deploy/build-map-sandboxed.sh', 'utf8').match(/-e MAPILLARY_CLIENT_TOKEN/g) || []).length === 2 && !/npx vite build|build-static-map\.mjs gev/.test(p));
 });
