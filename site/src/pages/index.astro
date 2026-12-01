@@ -64,7 +64,7 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
   <h2 id="layers">More than traffic: map layers</h2>
   <p>The facts in a list, then the same layer on the open-source God's Eye View globe. We are not the official project. <a href="/layers/">All layers</a></p>
   <ul class="cards layers">{SILOS.map((x) => <li><a href={`/layers/${x.slug}/`}><b>{x.name}</b>{x.layers.map((id) => LAYERS.find((l) => l.id === id).name).join(', ')}</a></li>)}</ul>
-  <p class="meta">Every layer here was opened on {SEEN} and drew its data; a source can fail later. Flights, ships, rain radar, transit, news and radio do not run on our copy: <a href="/gods-eye-view/">what this globe shows and what it does not</a>.</p>
+  <p class="meta">Every layer here was opened on {SEEN} and drew its data; a source can fail later. Flights and ships do not run on our copy: <a href="/gods-eye-view/">what this globe shows and what it does not</a>.</p>
   <h2>What else you can do</h2>
   <ul class="cards tools">
     <li><a href="/near/"><b>What is near me</b>Cameras, closures, fires, quakes</a></li>

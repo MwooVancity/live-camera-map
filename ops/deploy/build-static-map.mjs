@@ -10,6 +10,7 @@ import { buildRows, PERMISSION_ROW } from '../exports/camera-exports.mjs';
 import { GEV_PACKS } from '../importers/lib/gevpacks.mjs';
 import { isEnabled } from '../../tests/licensing/gate.mjs';
 import { SNAPSHOTS, contentType, writeSnapshots } from './gev-snapshots.mjs';
+import { buildMapWorker } from './map-sw/build.mjs';
 import { MAP_LAYER_HOSTS } from '../../site/src/lib/privacy-facts.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -40,7 +41,7 @@ export const CSP = [
   "font-src 'self' data: https://fonts.gstatic.com",
   `img-src 'self' data: blob: ${DATA_HOSTS} ${LAYER_HOSTS}`,
   `connect-src 'self' data: blob: ${DATA_HOSTS} ${LAYER_HOSTS}`,
-  "media-src 'self' blob:",
+  "media-src 'self' blob: https:",
   "frame-src 'none'",
   "object-src 'none'",
   "base-uri 'self'",
@@ -204,7 +205,7 @@ export function restrictedProblems(outDir, gevDir) {
   return problems;
 }
 
-export function buildStaticMap({ gevDir, outDir, launch = '', rows = registryRows() }) {
+export function buildStaticMap({ gevDir, outDir, launch = '', rows = registryRows(), mapWorker = '' }) {
   const dist = join(gevDir, 'dist'), out = resolve(outDir);
   if (!existsSync(join(dist, 'index.html'))) throw new Error(`no GEV build at ${dist}`);
   if ((out + sep).startsWith(resolve(gevDir) + sep)) throw new Error('outDir must be outside the GEV checkout');
@@ -228,7 +229,8 @@ export function buildStaticMap({ gevDir, outDir, launch = '', rows = registryRow
   // GEV opens the CCTV layer on the camera nearest the view (gev/src/layers/cctv/navigation.js), so a card nobody asked for covered
   // the phone map. ponytail: hide it until a real click or key press inside the map; a drag does not count.
   const calm = `<style>html:not([data-used]) .qci-panel{display:none!important}.cesium-widget-credits{background:rgba(10,10,15,.82);padding:2px 6px;border-radius:4px}</style><script>(()=>{let x=0,y=0;const use=()=>document.documentElement.setAttribute('data-used','');addEventListener('pointerdown',(e)=>{x=e.clientX;y=e.clientY},true);addEventListener('pointerup',(e)=>{if(Math.hypot(e.clientX-x,e.clientY-y)<6)use()},true);addEventListener('keydown',(e)=>{if(e.key==='Enter'||e.key===' ')use()},true)})()</script>`;
-  const meta = `<meta http-equiv="Content-Security-Policy" content="${cspFor(lib.hosts)}">${calm}`;
+  const meta = `<meta http-equiv="Content-Security-Policy" content="${cspFor(lib.hosts)}">${mapWorker ? '<script>navigator.serviceWorker?.register("/map-sw.js").catch(()=>{})</script>' : ''}${calm}`;
+  if (mapWorker) writeFileSync(join(out, 'map-sw.js'), mapWorker);
   for (const f of walk(out).filter((x) => x.endsWith('.html'))) { const s = readFileSync(f, 'utf8'); writeFileSync(f, /<head[^>]*>/i.test(s) ? s.replace(/<head[^>]*>/i, (h) => h + meta) : meta + s); }
   const mly = String(process.env.MAPILLARY_CLIENT_TOKEN || '').trim();
   writeFileSync(join(out, '_redirects'), REDIRECTS + mapillaryRedirects(mly));
@@ -252,7 +254,7 @@ export function buildStaticMap({ gevDir, outDir, launch = '', rows = registryRow
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
   const [gevDir, outDir] = process.argv.slice(2);
   if (!gevDir || !outDir) { console.error('usage: node ops/deploy/build-static-map.mjs <gevDir> <outDir>'); process.exit(2); }
-  const built = buildStaticMap({ gevDir: resolve(gevDir), outDir, launch: process.env.LAUNCH || '' });
+  const built = buildStaticMap({ gevDir: resolve(gevDir), outDir, launch: process.env.LAUNCH || '', mapWorker: (await buildMapWorker(resolve(gevDir))).code });
   const reg = JSON.parse(readFileSync(join(ROOT, 'data/camera-registry/cameras.json'), 'utf8'));
   for (const m of missingFromMap(reg.cameras || reg, cctvSources(registryRows()).sources)) console.log(`::warning::map leaves out ${m} cameras`);
   console.log(JSON.stringify({ ...built, snapshots: await writeSnapshots(resolve(gevDir), resolve(outDir)) }));

@@ -110,7 +110,7 @@ test('homepage layers: only real GEV layers, none that cannot run here, every li
   const rows = JSON.parse(readFileSync(resolve(root, 'data/gev-parity.json'), 'utf8')).rows.map((x) => x.feature);
   for (const l of LAYERS) {
     assert.ok(rows.includes('layer ' + l.id + ' (share token ' + l.token + ')'), l.id);
-    assert.ok(!['flights', 'ais-live-vessels', 'traffic', 'weather-radar', 'weather-satellite', 'weather-lightning', 'transit', 'rail', 'bikeshare', 'news', 'radio', 'wildlife-sightings', 'alpr-cameras', 'telegeography-submarine-cables', 'military', 'gnss-integrity', 'cctv'].includes(l.id), l.id + ' does not run here');
+    assert.ok(!['flights', 'ais-live-vessels', 'traffic', 'wildlife-sightings', 'alpr-cameras', 'telegeography-submarine-cables', 'military', 'gnss-integrity', 'cctv'].includes(l.id), l.id + ' does not run here');
     assert.ok(layerHash(l).includes('map=osm&l=' + l.token + '&sc=0'), 'a partial hash falls back to imagery with unknown terms');
     assert.doesNotMatch(l.name + l.note, /live|real.?time/i);
   }

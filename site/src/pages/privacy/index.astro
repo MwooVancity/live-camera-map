@@ -37,6 +37,7 @@ const embedded = Boolean((import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim());
   <ul>
     {MAP_LAYER_HOSTS.map((h) => <li><code>{h.host}</code>: {h.what}</li>)}
   </ul>
+  <p>If you play a radio station, the sound comes straight from that broadcaster, which sees your IP address. The map host installs one small script in your browser (a service worker) that asks these sources for you; it sets no cookie and sends us nothing.</p>
   <p>Each of those hosts sees your IP address and your browser's details, as any web server does. Other map layers you switch on inside the engine load tiles or data from that layer's own public provider; we have not audited every such host, so this list is not complete for layers you turn on. We have not verified whether the engine stores its own settings or cookies in your browser; we found no cookie-writing code in its files, which is not a guarantee. Some layers (hurricanes, fire outlines, restricted airspace, shipwrecks, satellites and space launches) are copies our build downloads from the public providers every three hours and serves from the map host, so your browser does not contact those providers for them.</p>
 
   <h2>Hosting and logs</h2>

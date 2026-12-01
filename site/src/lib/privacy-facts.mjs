@@ -22,6 +22,27 @@ export const MAP_LAYER_HOSTS = [
   { host: 'tiles.openseamap.org', what: 'the Sea Marks layer (OpenSeaMap)', permId: 'openseamap-tiles-openseamap-org' },
   { host: 'www.opensnowmap.org', what: 'the Ski Pistes layer (OpenSnowMap)', permId: 'opensnowmap-www-opensnowmap-org' },
   ...['gibs-a', 'gibs-b', 'gibs-c', 'wvs', 'cmr'].map((h) => ({ host: `${h}.earthdata.nasa.gov`, what: 'the Recent Imagery layer (NASA)', permId: 'nasa-gibs-wmts-tiles-worldview-snapshots-and-nasa-cmr-granule-catalog' })),
+  { host: 'nowcoast.noaa.gov', what: 'rain radar, clouds and lightning (NOAA nowCOAST), when that layer is on', permId: 'noaa-nowcoast-observed-weather-nowcoast-noaa-gov-geoserver-observations-weather-', browserServer: true },
+  // browserServer: GEV's own request code runs in the visitor's browser and asks the source directly (ops/deploy/map-sw)
+  { host: 'gbfs.lyft.com', what: 'bike share stations near the view', permId: 'gbfs-lyft-bcycle-social-bicycles-pbsc', browserServer: true },
+  { host: 'gbfs.bluebikes.com', what: 'bike share stations near the view', permId: 'gbfs-lyft-bcycle-social-bicycles-pbsc', browserServer: true },
+  { host: 'gbfs.bcycle.com', what: 'bike share stations near the view', permId: 'gbfs-lyft-bcycle-social-bicycles-pbsc', browserServer: true },
+  { host: 'gbfs.biketownpdx.com', what: 'bike share stations near the view', permId: 'gbfs-lyft-bcycle-social-bicycles-pbsc', browserServer: true },
+  { host: '*.publicbikesystem.net', what: 'bike share stations near the view', permId: 'gbfs-lyft-bcycle-social-bicycles-pbsc', browserServer: true },
+  { host: 'gbfs.urbansharing.com', what: 'bike share stations (Norway)', permId: 'oslo-bergen-trondheim-bysykkel-urban-sharing-gbfs-urbansharing-com', browserServer: true },
+  { host: 'api.entur.io', what: 'buses, trains and bikes (Norway)', permId: 'kolumbus-farte-bysykkel-entur-mobility-api-entur-io-mobility-v2-gbfs', browserServer: true },
+  { host: 'gbfs.nextbike.net', what: 'bike share stations (Barcelona)', permId: 'ambici-nextbike-gbfs-nextbike-net', browserServer: true },
+  { host: 'api.cyclocity.fr', what: 'bike share stations (JCDecaux)', permId: 'jcdecaux-cyclocity-api-cyclocity-fr', browserServer: true },
+  { host: 'rata.digitraffic.fi', what: 'live buses and trains near the view', permId: 'vr-finland-rata-digitraffic-fi', browserServer: true },
+  { host: 'svc.metrotransit.org', what: 'live buses and trains near the view', permId: 'metro-light-rail-svc-metrotransit-org', browserServer: true },
+  { host: 'api.data.gov.my', what: 'live buses and trains near the view', permId: 'ktmb-api-data-gov-my', browserServer: true },
+  { host: 'gateway.carris.pt', what: 'live buses and trains near the view', permId: 'carris-lisbon-city-gateway-carris-pt', browserServer: true },
+  { host: 'api.carrismetropolitana.pt', what: 'live buses and trains near the view', permId: 'carris-metropolitana-api-carrismetropolitana-pt', browserServer: true },
+  { host: 'data.filbleu.fr', what: 'live buses and trains near the view', permId: 'tours-fil-bleu-data-filbleu-fr', browserServer: true },
+  { host: 'www.mpkrzeszow.pl', what: 'live buses and trains near the view', permId: 'rzesz-w-city-transport-mpkrzeszow-pl', browserServer: true },
+  { host: 'api.golemio.cz', what: 'live buses and trains near the view', permId: 'prague-pid-api-golemio-cz', browserServer: true },
+  { host: 'api-public.odpt.org', what: 'live buses and trains near the view', permId: 'sendai-city-bus-api-public-odpt-org', browserServer: true },
+  { host: 'www.zditm.szczecin.pl', what: 'live buses and trains near the view', permId: 'zditm-szczecin-zditm-szczecin-pl', browserServer: true },
 ];
 
 export const OWN_HOST_NOTE = 'godseyeview.ca';

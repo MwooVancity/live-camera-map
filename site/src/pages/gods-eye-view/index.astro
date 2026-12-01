@@ -26,11 +26,14 @@ const list = countriesWithPages(cameras).sort((a, b) => by[b] - by[a]);
       <tr><td>Street-level photo lines (Mapillary), sea marks</td><td>Worked</td><td>Zoom in to a city or harbour first</td></tr>
       <tr><td>Street traffic</td><td>Not real cars</td><td>Without a traffic key the project draws simulated vehicles (VEH labels) on the streets</td></tr>
       <tr><td>Ski pistes</td><td>Worked</td><td>Run lines from OpenSnowMap; move to a ski area first (we looked at the Alps)</td></tr>
-      <tr><td>Flights, ships, rain radar, clouds, lightning, transit, rail, bike share, news, radio, wildlife, submarine cables, mapped plate-reader cameras</td><td>Not available</td><td>Needs a server or a key we do not run, or terms we cannot meet</td></tr>
+      <tr><td>Rain radar (contiguous US), satellite clouds, lightning density</td><td>Worked</td><td>Read in your browser from NOAA; clouds can show square edges where its pictures meet</td></tr>
+      <tr><td>Bike share, buses and trains</td><td>Some operators</td><td>Only operators whose feed a browser may read (tried: New York, Lisbon, Prague, Finland); every other operator is left out</td></tr>
+      <tr><td>Radio stations, world news</td><td>Worked</td><td>Station list and news rows are copied when the map is built, so they can be hours old; local news needs a key</td></tr>
+      <tr><td>Flights, ships, military aircraft, wildlife, submarine cables, mapped plate-reader cameras</td><td>Not available</td><td>Needs a server or a key we do not run, or terms we cannot meet</td></tr>
       <tr><td>Google photorealistic 3D buildings, voice assistant</td><td>Not available</td><td>Needs your own keys in your own copy</td></tr>
     </tbody>
   </table>
-  <p class="meta">Each switch was tried once on 2026-11-28 or 2026-11-29. A layer can fail later because its own source is down.</p>
+  <p class="meta">Each switch was tried once between 2026-11-28 and 2026-11-30. A layer can fail later because its own source is down.</p>
   <h2>Our copy or your own?</h2>
   <p>Use this one to look at cameras and the open layers without setting anything up. Run your own copy if you want the parts marked not available: the code is free, and the project's own notes say which keys and data terms apply. Its README calls it a foundation for exploration and learning, not a hardened production service.</p>
   <h2>Where the project lives</h2>

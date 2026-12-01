@@ -19,6 +19,11 @@ export const SNAPSHOTS = [
   // Wind: the default view only (GFS, no overlay). GEV's client checks that the answer echoes its query, so other models and
   // overlays cannot be served as files and keep saying unavailable. The grid file named in the manifest is written beside it.
   { route: '/api/wind/manifest', mount: '/api/wind', path: '/manifest?model=gfs', follow: 'gridUrl', file: 'wind.js', factory: 'windProxy', permId: 'noaa-gfs-wind-noaa-gfs-bdp-pds-s3-amazonaws-com' },
+  // station directory only; the sound comes from the broadcaster the visitor picks
+  { route: '/api/radio/stations', mount: '/api/radio', path: '/stations', file: 'radio.js', factory: 'radioBrowserProxy', permId: 'radio-browser' },
+  // GDELT fills in over several reads: ask until the count settles. The full feed first, then the summary.
+  { route: '/api/news/feed', mount: '/api/news', path: '/feed?limit=500&events=1', file: 'news.js', factory: 'newsProxy', permId: 'gdelt-2-0-events-and-gkg-data-gdeltproject-org-gdeltv2-no-key-used-only-without-', settle: 'reports' },
+  { route: '/api/news/hotspots', mount: '/api/news', path: '/hotspots', file: 'news.js', factory: 'newsProxy', permId: 'gdelt-2-0-events-and-gkg-data-gdeltproject-org-gdeltv2-no-key-used-only-without-' },
   // Needs FIRMS_MAP_KEY (free); without it the handler answers hasKey:false and nothing is written.
   { route: '/api/firms', mount: '/api/firms', path: '/', file: 'firms.js', factory: 'firmsProxy', permId: 'nasa-firms-active-fires' },
   { route: '/api/launches', file: 'space/launch-library.js', factory: 'rocketLaunchesProxy', permId: 'the-space-devs-launch-library-2-v2-3' },
@@ -69,6 +74,14 @@ export async function writeSnapshots(gevDir, outDir, { load, rows = permissions(
       const answer = reuse
         ? await fetch(LIVE_MAP + s.route, { signal: AbortSignal.timeout(30000) }).then(async (r) => ({ status: r.status, body: await r.text(), headers: {} }))
         : await Promise.race([callHandler(plugins.get(s.factory), s.mount || s.route, s.path), new Promise((_, no) => setTimeout(() => no(new Error('no answer in 60 s')), 60000).unref())]);
+      // a first answer can be a small part of the day: read again until it stops growing (at most 8 times)
+      for (let k = 0, n = -1; !load && s.settle && k < 8; k++) {
+        await new Promise((r) => setTimeout(r, 15000));
+        const again = await callHandler(plugins.get(s.factory), s.mount, s.path), size = problemWith(again) ? -1 : JSON.parse(again.body)[s.settle]?.length ?? -1;
+        if (size >= 0) Object.assign(answer, again);
+        if (k && size === n) break;
+        n = size;
+      }
       const problem = problemWith(answer, s.text);
       if (problem) throw new Error(problem);
       const target = join(outDir, ...s.route.split('/').filter(Boolean));
