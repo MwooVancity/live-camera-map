@@ -6,7 +6,8 @@ Older: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-full.md.
 1. WAITING search data: local time; road pages up to 15 phone screens with closures. Near, layers, home checked live 2026-11-30.
 2. WAITING Mike: uses film failed review twice; not posted. Open: rights (California, NASA GIBS), phone overlays, post text, takedown plan. Packet: 2026-11-30-video-end-to-end.md.
 3. WAITING owner: five guide drafts refused by guide-gate; first pass needs its PAGES.md line.
-4. WAITING server: 813 parity gaps, Data Library hosts, Directions.
+4. Draft ops/deploy/browser-server (uncommitted): cut to radar, clouds, lightning in a service worker on the map host; test Safari iframe first; drop the page patch.
+5. WAITING server: 813 parity gaps, Data Library. Flights: adsb.lol, 500 requests a day. Review upstream before a server.
 6. WAITING feed: Estonia road page is an old cached copy on the live site (its feed times out; search-blocked). Never merge the 558 views; tfl and taiwanwra keep their last good rows.
 1. WAITING next staging run (75 min limit).
 3. WAITING ChatGPT upload limit: same screens to a fresh ChatGPT. First pages to index: /, /roads/i-5/, /cameras/finland/finland/, /cameras/united-kingdom/london/, /cameras/united-states/california/los-angeles/. Positions: docs/chatgpt-prompts/2026-11-29-go-live-readiness.md.
@@ -35,6 +36,5 @@ Older: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-full.md.
 | Date | Asked | Outcome (file) |
 |---|---|---|
 | 2026-11-29 | Ready to go live? Fresh ChatGPT: NO-GO | PROMPT: docs/chatgpt-prompts/2026-11-29-go-live-readiness.md (decision at end). MISSING: rights, 50-camera sample, demand, phone, testers UNKNOWN. |
-| 2026-11-29 | Five new guides, four rounds (ChatGPT, Gemini, fresh Claude): none passed | PROMPT: docs/chatgpt-prompts/2026-11-29-guides-review-round4.md. MISSING: real phone, Pinokio, Docker, NJ rule UNKNOWN. |
-| 2026-11-30 | Helpful design: what does each page do first (ChatGPT, whole reply) | PROMPT: docs/chatgpt-prompts/2026-11-30-helpful-design.md (decision at end). MISSING: user test UNKNOWN. |
 | 2026-11-30 | Master scrutiny of home, layers, near (ChatGPT, screenshot, whole reply): READY AFTER | PROMPT: docs/chatgpt-prompts/2026-11-30-master-scrutiny.md (decision at end). MISSING: user test, real phone, search data UNKNOWN. |
+| 2026-11-30 | Hosting design: GEV server, river, browser or current? (ChatGPT x2): keep current | PROMPT: docs/chatgpt-prompts/2026-11-30-hosting-design.md (decision at end). MISSING: Safari iframe, server load, Argos internals UNKNOWN. |
