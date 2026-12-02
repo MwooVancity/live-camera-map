@@ -517,3 +517,15 @@ test('Taiwan rivers: the licence row attribution (Government Open Data License 1
   assert.ok(html.replace(/&#39;/g, "'").includes(credit), 'region page credit');
   for (const [route, h] of pages) { if (route === '/404/') continue; assert.ok(h.match(/<footer[^>]*>[\s\S]*<\/footer>/)[0].includes(credit), `${route}: footer credit`); }
 });
+
+// Go-live review 2026-12-02: health and registry must come from one run; a mismatch shows as a status total that is not the camera count.
+test('status page: reachable + stale + unavailable + unknown = cameras in the registry', () => {
+  const f = join(DIST, 'status', 'index.html');
+  if (!existsSync(f)) return;
+  const t = readFileSync(f, 'utf8').replace(/<[^>]+>/g, ' ');
+  const m = t.match(/([d,]+) reachable, ([d,]+) stale, ([d,]+) unavailable, ([d,]+) unknown (not checked in time), out of ([d,]+) cameras/);
+  if (!m) return; // no complete health run in this build: the page says so instead
+  const [a, b, c, d, total] = m.slice(1).map((x) => Number(x.replaceAll(',', '')));
+  assert.equal(a + b + c + d, total, 'status counts add up');
+  assert.equal(total, REGISTRY_CAMERAS.length, 'status total is the registry count');
+});

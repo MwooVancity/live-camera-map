@@ -12,7 +12,7 @@ Rules used to choose it:
 
 Every line carries "Beats Argos by:". The Argos pages for the same places were not opened; the claims below are about what our page contains.
 
-## Pages (71 indexable)
+## Pages (indexable ones are in the sitemap)
 - `/` Beats Argos by: one short answer with the real camera total and the date it was counted, then straight links to the busiest cities. Layer cards open the globe with one layer on, only layers seen working, with a date (site/src/lib/layers.mjs).
 - `/map/` Beats Argos by: real crawlable links to every region and city page next to the map, and a page that still works when the map engine is down.
 - `/status/` Beats Argos by: a per-source table of how many official camera links answer right now (reachable, stale, unavailable, unknown) with the time of our last check and how often each whole source is re-checked; Argos shows no per-source working count (UNVERIFIED, not opened). Shows no counts when our last run is over 24 h old.

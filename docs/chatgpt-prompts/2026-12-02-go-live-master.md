@@ -68,3 +68,10 @@ GAP CHECK before you answer: list what is MISSING from my situation or this prom
 4. Phone Los Angeles (live): no camera link on the first screen; road chips and closures first (phone-2-la). The launch build folds conditions; check whether that fixes it.
 5. Home: "23,375 traffic cameras" stat beside "24,562 cameras" elsewhere (traffic vs traffic+river); confusing?
 6. Home phone: the stats row sits on top of the globe image (phone-1-home).
+
+# ROUND 2 REPLY (read whole, 32,804 chars, 2026-12-02): GO WITH SPECIFIC BLOCKERS FIXED
+Blockers: (1) roll the Cloudflare token pasted in chat earlier; (2) contact@ forwarding tested; (3) Mike reads and decides Iowa DOT and Hong Kong (DATA.GOV.HK) indemnity clauses, or those sources go off; (4) registry and health IDs match (67 missing, 64 extra in the zip).
+Week 1: driving warning on /map/; desktop dock covers text; map splash text stays; phone map cropped; PAGES.md says 71; /map/ meta description too long; privacy lastmod 11-24 vs checked 11-27; HSTS at the Cloudflare zone; KML size guard.
+- VERIFIED: blockers 1-3 are owner-only lines in plan.md; the data/go-live.json gate (ops/harness/deploy-noindex.mjs needs owner words, a packet whose last VERDICT line is GO); godsviewai LA page is public (my "sign-in wall" was wrong); 67/64 ID mismatch between the git registry and the live health file.
+- WRONG (blocker 4): live is self-consistent (home, /status/, /sources/ all 24,559; status sums 24,559). production.yml refreshes the registry, then runs the health check on it. The mismatch came from my zip mixing the git registry (11-29) with the live health file. My own "24,562 everywhere" was wrong for live too.
+MISSING: real-iPhone test; GitHub Actions logs; trademark search (CIPO/USPTO); Search Console access.

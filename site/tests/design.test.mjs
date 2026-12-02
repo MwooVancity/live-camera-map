@@ -78,7 +78,8 @@ test('browser users: skip link, search keys, dock never over the globe, low wind
   const css = readFileSync(resolve(root, 'site/src/styles/terminal.css'), 'utf8');
   assert.match(base, /class="skip" href="#main"/); assert.match(base, /<main id="main" tabindex="-1">/);
   assert.match(base, /ctrlKey \|\| e\.metaKey/); assert.match(base, /INPUT\|TEXTAREA\|SELECT/, '"/" is not stolen while typing');
-  assert.match(css, /min-height: 501px\)[^{]*\{\s*body:not\(\.on-map\) #site-search \{ position: fixed/);
+  // Go-live review 2026-12-02: a fixed search dock covered page text while scrolling (desktop screenshots); it stays in the header.
+  assert.doesNotMatch(css, /#site-search \{[^}]*position: fixed/, 'no floating search over reading text');
   assert.match(css, /scroll-padding: 16px 0 110px/);
   assert.match(css, /@media print/);
   const map = readFileSync(resolve(root, 'site/src/pages/map/index.astro'), 'utf8');
