@@ -269,7 +269,7 @@ test('licence row: iowa-dot-cameras passes the gate, quotes the CC BY sentences,
   assert.ok(r.licence.includes('This work is licensed under a Creative Commons Attribution 4.0 International License'));
   assert.ok(r.licence.includes('This license allows you to copy, share, adapt, transform, and build upon the Data for any purpose, including commercial use, provided that you give appropriate credit to the Iowa Department of Transportation as the Data source'));
   assert.ok(r.licence.includes('you agree to defend and indemnify Iowa DOT and the State of Iowa for claims arising from your use of the data'), 'the indemnification clause is quoted for the owner');
-  assert.ok(r.licence.includes('OWNER MUST SEE'));
+  assert.ok(r.licence.includes('OWNER ACCEPTED in chat 2026-12-02'), 'the owner decision is recorded'); // owner accepted the clause 2026-12-02
   assert.ok(r.licence.includes(TERMS_URL) && r.licence.includes('c4063f200a7b4da5826e2ac86c677cf5'));
   assert.equal(r.attribution, ATTRIBUTION);
   assert.match(r.imageStatus, /^unverified/);

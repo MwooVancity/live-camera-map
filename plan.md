@@ -20,10 +20,10 @@ Older: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-full.md.
 ## 1. OWNER ONLY
 - NAME: owner 2026-11-29 "Keep the name change it later if googlr penalty". Trademark (godseyeview.ai/brand); rename on a complaint or penalty.
 - Ask 5 people to find a named camera on their phone (4 must do it in 20 s).
-- GO LIVE (ChatGPT 12-02, docs/chatgpt-prompts/2026-12-02-go-live-master.md): GO once Mike rolls the Cloudflare token, tests contact@ forwarding, decides Iowa + Hong Kong indemnity (accept or sources off); then release checks, "VERDICT: GO", data/go-live.json, Mike says go live.
+- GO LIVE (ChatGPT 12-02, docs/chatgpt-prompts/2026-12-02-go-live-master.md): GO once Mike rolls the Cloudflare token, tests contact@ forwarding (Iowa + Hong Kong indemnity accepted by Mike 12-02); then release checks, "VERDICT: GO", data/go-live.json, Mike says go live.
 - Keys by `gh secret set NAME --repo MwooVancity/live-camera-map` (Ontario 511, WSDOT). Sign-ups: Georgia, Utah, Alaska, Wisconsin, Sweden, Oregon TTIP, 511NY, Arizona, Ohio, AFDC.
 - Social: no account yet. Mike: email, password, birthday, codes, terms. Post nothing before go-live.
-- Stop the staging schedule? OpenSky not bought until traffic (owner 11-30).
+- Fix: build-inventory.mjs run locally drops the ECCC row. Stop the staging schedule? OpenSky not bought until traffic (owner 11-30).
 - Before ads: licence rows, Cesium credit, Esri imagery, OSM tiles. Optional: OpenSky.
 
 ## 2. STATUS
