@@ -3,9 +3,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { isIndexable, pageList, buildSitemap, curatedCities, regionsWithPages } from '../src/lib/pages.mjs';
 
-const cam = (id, city, region = 'california') => ({ id, city, regionSlug: region, regionName: region, road: 'I-5', direction: 'North', lat: 1, lon: 1, feedType: 'still' });
+const cam = (id, city, region = 'california') => ({ id, city, officialUrl: 'https://a.example/' + id, regionSlug: region, regionName: region, road: 'I-5', direction: 'North', lat: 1, lon: 1, feedType: 'still' });
 const many = (city, n, region) => Array.from({ length: n }, (_, i) => cam(`${city}-${i}`, city, region));
 const fixture = [...many('Big', 5), ...many('Tiny', 2), ...many('Edge', 3), ...many('Ont', 2, 'ontario')];
+// The city gate needs link-check proof (fresh ChatGPT 2026-12-02): every fixture camera answered at our last check.
+{ const { writeFileSync } = await import('node:fs'); const { join } = await import('node:path'); const { tmpdir } = await import('node:os');
+  const f = join(tmpdir(), 'gate-health.json'), now = new Date().toISOString();
+  writeFileSync(f, JSON.stringify({ runOk: true, generatedAt: now, cameras: Object.fromEntries(fixture.map((c) => [c.id, { status: 'reachable', lastChecked: now }])) }));
+  process.env.HEALTH_FILE = f; }
 
 test('isIndexable: 2 is noindex, 3 is indexable', () => {
   assert.equal(isIndexable(2), false);
@@ -84,4 +89,19 @@ test('slugify drops accents instead of splitting the word (Finnish and Quebec pl
   assert.equal(slugify('Québec (Capitale-Nationale)'), 'quebec-capitale-nationale');
   assert.equal(slugify('Saguenay—Lac-Saint-Jean'), 'saguenay-lac-saint-jean');
   assert.equal(slugify('Fort St. John'), 'fort-st-john');
+});
+
+// ChatGPT debate 2026-12-02: a city page is indexable only with distinct per-camera links and, when checked, enough working ones.
+test('city index gate: one shared link, too few working, Los Angeles kept', async () => {
+  const { cityQuality } = await import('../src/lib/pages.mjs');
+  const cam = (i, url) => ({ id: 'x' + i, officialUrl: url ?? 'https://a.example/' + i });
+  const h = (st) => ({ generatedAt: new Date().toISOString(), cameras: Object.fromEntries(st.map((s, i) => ['x' + i, { status: s, lastChecked: new Date().toISOString() }])) });
+  const many = (k, s) => Array(k).fill(s);
+  assert.equal(cityQuality(Array.from({ length: 50 }, (_, i) => cam(i, 'https://its.example/')), h([])).indexable, false, 'every camera opens one homepage');
+  const la = [...many(22, 'reachable'), ...many(29, 'unavailable')];
+  assert.equal(cityQuality(la.map((_, i) => cam(i)), h(la)).indexable, true, '22 of 51 working stays (20 or more)');
+  const weak = [...many(6, 'reachable'), ...many(30, 'unavailable')];
+  assert.equal(cityQuality(weak.map((_, i) => cam(i)), h(weak)).indexable, false, '6 of 36 is out');
+  assert.equal(cityQuality(Array.from({ length: 9 }, (_, i) => cam(i)), h([])).indexable, false, 'never checked: no proof, stays out of Google');
+  assert.equal(cityQuality(Array.from({ length: 9 }, (_, i) => cam(i)), null).indexable, false, 'no link check file: stays out');
 });

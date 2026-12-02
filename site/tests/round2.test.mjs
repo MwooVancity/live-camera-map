@@ -73,12 +73,13 @@ test('pages: road page shows length covered and longest stretch', { skip: !built
 // Owner 2026-12-01: "why are there no gates against fuckups". A stranger on the Los Angeles page met closures, forecast and alerts before the
 // first camera, every road fold was closed, and nothing on the first screen said that 29 of 51 links were down.
 function firstScreenErrors(html) {
-  const e = [], list = html.indexOf('id="camera-list"'), live = html.search(/<div id="b-/), status = [...html.matchAll(/<details class="fold"[\s\S]*?<\/details>/g)];
-  if (live >= 0 && live < list) e.push('alerts stand before the camera list');
+  const e = [], list = html.indexOf('id="camera-list"'), live = html.search(/<details class="live-fold"[^>]* open|<div id="b-/), status = [...html.matchAll(/<details class="fold"[\s\S]*?<\/details>/g)];
+  if (live >= 0 && live < list) e.push('open alerts stand before the camera list');
   const road = html.indexOf('Which road?'); if (road >= 0 && road < list) e.push('road buttons stand before the camera list');
   if (!/<details class="fold"[^>]* open/.test(html)) e.push('every camera fold is closed');
   if (/data-status=/.test(html.slice(list)) && !(html.indexOf('data-answered') > 0 && html.indexOf('data-answered') < list)) e.push('the working count is not above the list');
   for (const [f] of status) { const s = [...f.matchAll(/data-status="(\w+)"/g)].map((m) => m[1]); const d = s.indexOf('unavailable'); if (d >= 0 && s.slice(d).some((x) => x !== 'unavailable')) e.push('a dead link stands before a working one'); }
+  if (/<b>0 of \d+ checked links answered/.test(html) && !/data-status="(?:reachable|unavailable|stale)"/.test(html)) e.push('says 0 answered for links never checked');
   return e;
 }
 test('first screen of every city page: cameras before alerts, one fold open, working count on top, dead links last', () => {

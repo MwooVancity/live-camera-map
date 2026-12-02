@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { SITE_NAME, SITE_URL } from '../../config.mjs';
 import { countryName } from '../../lib/pages.mjs';
+import { cameras } from '../../lib/data.mjs';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 // Same manifest the build step wrote next to the CSVs, so the counts here are the files' own counts.
@@ -13,6 +14,7 @@ const mb = (b) => (b / 1048576).toFixed(1) + ' MB';
   <p>One spreadsheet row per camera: where it is, which agency runs it, the link to the agency's own camera page, our last link check, and the licence and credit that came with the data. The files hold links to official pages only, no pictures.</p>
   <section data-block="csv-downloads" data-basis="registry" data-source="God's Eye View camera registry" data-asof={m.asof} data-count={m.total}>
     <h2>{m.total} cameras in {m.countries.length} countries</h2>
+    {cameras.length > m.total && <p data-why-fewer>The site lists {cameras.length} cameras; these files hold {m.total}. The other {cameras.length - m.total} are left out because their source has no licence on record that lets us pass the list on, or their link failed our checks. They stay on the site as links.</p>}
     <p>Counted at build time, newest camera record {m.asof}. <a href="/data/cameras-all.csv">All countries in one file</a> ({m.total} rows, {mb(m.allBytes)}); also <a href="/data/cameras-all.geojson">GeoJSON</a> and <a href="/data/cameras-all.kml">KML</a> for maps and GIS.</p>
     <table>
       <thead><tr><th>Country</th><th>Cameras</th><th>CSV</th><th>Size</th><th>Map files</th></tr></thead>

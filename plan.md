@@ -36,5 +36,5 @@ Older: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-full.md.
 | Date | Asked | Outcome (file) |
 |---|---|---|
 | 2026-11-30 | Hosting design: GEV server, river, browser or current? (ChatGPT x2): keep current | PROMPT: docs/chatgpt-prompts/2026-11-30-hosting-design.md (decision at end). MISSING: Safari iframe, server load, Argos internals UNKNOWN. |
-| 2026-12-01 | Free server, massive traffic? Fresh ChatGPT: launch with no server | PROMPT: docs/chatgpt-prompts/2026-12-01-free-server-traffic.md (decision at end). MISSING: requests per visitor, Oracle terms UNKNOWN. |
 | 2026-12-01 | Better than rivals? ChatGPT, Gemini: MIXED | PROMPT: docs/chatgpt-prompts/2026-12-01-better-than-rivals.md (decision at end). MISSING: phone, testers, Caltrans picture permission UNKNOWN. |
+| 2026-12-01 | Rival 38,000 pages: copy? ChatGPT: no; 10-20 pages first | PROMPT: docs/chatgpt-prompts/2026-12-01-rival-38000-pages.md (decision at end). MISSING: their index count UNKNOWN. |

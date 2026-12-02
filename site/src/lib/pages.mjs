@@ -35,6 +35,21 @@ export const cityRoute = (region, city) => { const r = regionRoute(region); retu
 export const isIndexable = (count) => count >= MIN_CAMERAS;
 
 import { PASSES, passCams } from './passes.mjs';
+import { loadHealth, tally } from './health.mjs';
+
+// Index gate for a city page (ChatGPT debate 2026-12-02, docs/chatgpt-prompts/2026-12-02-index-everything.md; its 5 lowered to our own 3 by Claude, owner wants reach): at least 3 distinct
+// per-camera links (575 TxDOT and 367 DelDOT cameras all open one map homepage), and when our checker reads the source, at least 3
+// working links and either half of the checked ones or 20 (Los Angeles: 22 of 51 work, the rest send Caltrans's placeholder).
+export const CITY_MIN_LINKS = 3, CITY_MIN_WORKING = 3, CITY_ENOUGH_WORKING = 20;
+export function cityQuality(list, health = loadHealth()) {
+  const distinct = new Set(list.map((c) => c.officialUrl)).size;
+  if (distinct < CITY_MIN_LINKS) return { indexable: false, why: `${distinct} distinct camera links` };
+  if (!health) return { indexable: false, why: 'no link check file' };
+  const n = tally(list, health), checked = list.length - n.unknown;
+  if (!checked) return { indexable: false, why: 'not checked by us' };
+  const ok = n.reachable >= CITY_MIN_WORKING && (n.reachable / checked >= 0.5 || n.reachable >= CITY_ENOUGH_WORKING);
+  return { indexable: ok, why: `${n.reachable} of ${checked} checked links work` };
+}
 import { GUIDES } from './guides.mjs';
 
 // Per-region facts. cityLimit = how many curated city pages the region gets (by real coverage, each with MIN_CAMERAS or more).
@@ -303,7 +318,7 @@ export function pageList(cams, cities, registryDate, roads = [], dates = {}, cor
     const rs = [...new Set(sub.filter((c) => c.city === p.city).map((c) => c.regionSlug))];
     if (rs.length !== 1 || !regionRoute(rs[0])) continue; // a bare name used in two regions is ambiguous, and a region with no country has no address: no page rather than a wrong one
     const n = countsBy(sub, 'city')[p.city] || 0;
-    out.push({ route: cityRoute(rs[0], p.city), kind: 'city', count: n, indexable: isIndexable(n), lastmod: dateOf(rs[0]) });
+    out.push({ route: cityRoute(rs[0], p.city), kind: 'city', count: n, indexable: isIndexable(n) && cityQuality(sub.filter((c) => c.city === p.city)).indexable, lastmod: dateOf(rs[0]) });
   }
   if (roads.length) out.push({ route: '/roads/', kind: 'roads-hub', count: roads.length, indexable: true, lastmod: dateOf('california') });
   const byRoad = countsBy(roadCams(cams), 'road');
