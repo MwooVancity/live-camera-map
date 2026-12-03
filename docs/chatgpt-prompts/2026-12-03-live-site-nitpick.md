@@ -11,6 +11,7 @@ You are a hostile reviewer with no stake in this project: SEO lead, UX designer,
 ## 2. STATE (2026-12-03)
 - Today the site is hidden: robots.txt Disallow and noindex on every page. Go live = robots Allow + noindex removed from the 154 pages that pass our quality gate + sitemap to Search Console (Bing already has it).
 - Previous fresh review (prior-final-check.md): conditions 1, 3, 4, 5 MET; 2 (contact email test) WAIVED BY OWNER; one blocker: GA4 without visitor choice. The owner now explicitly accepts that risk (quote above). Privacy page states it plainly: "Every page loads Google Analytics when it opens; we do not ask first", names both cookies, links Google's opt-out add-on.
+- Found and fixed by Claude tonight: the live Los Angeles page said "51 of 51 checked links answered" while 35 served Caltrans's "Temporarily Unavailable" picture (opened and seen). The placeholder is recognised by size and its size moves with the date stamped on it; the band is now 16,740-17,000 bytes (tonight's real pictures 8,119-8,717 and 17,394-31,309). Live now: "18 of 51 checked links answered ... 33 did not or sent a no-picture image". Check whether any other source could have the same flaw.
 - No server needed per prior reviews; no planes/ships (need a paid server); link-out only (no camera pictures).
 
 ## 3. QUESTIONS
@@ -22,3 +23,10 @@ You are a hostile reviewer with no stake in this project: SEO lead, UX designer,
 
 ## 4. GAP CHECK
 GAP CHECK before you answer: list what is MISSING from my situation or this prompt that would change your answer (facts, numbers, files, constraints, risks, alternatives, and the questions an expert reviewer would ask me first), ranked by how much each would change your verdict. For each item say how I can check it. Name the assumption in my prompt most likely to be wrong. If nothing is missing, say 'nothing missing' and list what you checked. Do not fill gaps with guesses.
+
+# REPLY (fresh ChatGPT, read whole, 33,817 chars, 2026-12-03): VERDICT: NO-GO, four checks, no new development
+- Penalty: "I would not predict a manual action from this site as currently constructed." Weak-page risk: 5 BC towns with 4 cameras, empty /guides/, New Braunfels unchecked (it is already noindex).
+- GA4 without consent: accepted as WAIVED BY OWNER. Server: not needed.
+- Blockers: (1) Caltrans licence wording conflicts between /sources/ (unverified, links by owner decision) and /data/ (rows downloadable under allowed_per_owner); (2) 10 networks, 11,091 cameras, "unverified" licence status; (3) placeholder detection not proven for other image sources; (4) exact 154-URL manifest not supplied (the zip was the hidden site).
+- Also: malformed licence quotes on /sources/ (Quebec ", license_title", Louisiana "}; attribution", NSW), ODOT and MLIT text mixed, Iceland "picture files changed" should say header times, about page names no operator.
+- VERIFY next: blocker 2 is covered by data/owner-approvals.json (owner 2026-11-24, link-only for unknown rows), which this zip did not include; whether those rows also go into the downloads is the real question (blocker 1).
