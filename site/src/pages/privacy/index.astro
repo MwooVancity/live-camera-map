@@ -4,15 +4,15 @@ import { SITE_NAME, CONTACT_EMAIL } from '../../config.mjs';
 import { MAP_BROWSER_HOSTS, MAP_LAYER_HOSTS } from '../../lib/privacy-facts.mjs';
 const embedded = Boolean((import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim());
 ---
-<Base title={`Privacy: what ${SITE_NAME} stores and loads`} description={`What this site sets in your browser, which outside hosts its pages contact, what the saved list and the near-me button do, and what the map page adds. Checked 2026-11-27.`} route="/privacy/" crumbs={[{ name: 'Privacy', route: '/privacy/' }]}>
+<Base title={`Privacy: what ${SITE_NAME} stores and loads`} description={`What this site sets in your browser, which outside hosts its pages contact, what the saved list and the near-me button do, and what the map page adds. Checked 2026-12-03.`} route="/privacy/" crumbs={[{ name: 'Privacy', route: '/privacy/' }]}>
   <h1>Privacy</h1>
-  <p class="meta">Checked against the site's code and built pages on 2026-11-27. A test fails if these facts change without this page being updated.</p>
+  <p class="meta">Checked against the site's code and built pages on 2026-12-03. A test fails if these facts change without this page being updated.</p>
 
   <h2>Our own pages</h2>
   <ul>
     <li>We set no cookies on our own pages today. No page writes a cookie, and the built site has no cookie-writing code.</li>
-    <li>Our own pages load no script, font, style or picture from another host. Scripts, fonts and styles come from this site only. The only web addresses inside our pages other than this site's are standard format identifiers (schema.org, w3.org, sitemaps.org), which are labels, not requests.</li>
-    <li>We run no advertising and no analytics on the site today.</li>
+    <li>Our own pages load one script from another host: Cloudflare Web Analytics (static.cloudflareinsights.com), which our host adds to every page to count visits. Cloudflare's documentation says it "does not collect or use your visitors' personal data" (developers.cloudflare.com/web-analytics/about, read 2026-12-03). Every other script, font and style comes from this site only. The only web addresses inside our pages other than this site's are standard format identifiers (schema.org, w3.org, sitemaps.org), which are labels, not requests.</li>
+    <li>We run no advertising. The only analytics is Cloudflare Web Analytics, described above: page views counted by page address, referring site, country, browser, device type and operating system, without the query string.</li>
     <li>Camera pictures are never loaded by our pages. Each camera is a link: when you click it you leave this site for the official source, which has its own privacy rules.</li>
   </ul>
 
@@ -44,7 +44,7 @@ const embedded = Boolean((import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim());
   <p>The site is hosted on Cloudflare Pages; a test copy runs on GitHub Pages. Like any web host, they receive your IP address and the page you request, and keep server logs under their own policies, which we do not control. On 2026-11-29 we read the response headers of the home page, a city page and a road page: the host set no cookie.</p>
 
   <h2>If this changes</h2>
-  <p>If we add advertising or analytics later, they may set cookies or use other identifiers. Before that happens we will show a consent notice and update this page. Until then, the statements above are the whole of what we know.</p>
+  <p>If we add advertising or other analytics later, they may set cookies or use other identifiers. Before that happens we will show a consent notice and update this page. Until then, the statements above are the whole of what we know.</p>
 
   <h2>Contact</h2>
   <p>Write to <!--email_off--><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><!--/email_off-->. See also <a href="/about/">About and removal requests</a>.</p>
