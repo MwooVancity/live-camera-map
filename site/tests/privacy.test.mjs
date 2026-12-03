@@ -104,3 +104,12 @@ test('no ad network code in the built site; the check catches a planted tag', ()
   for (const f of walk(DIST).filter((x) => /\.(html|js|mjs)$/i.test(x))) assert.ok(!AD_CODE.test(readFileSync(f, 'utf8')), f);
   assert.ok(AD_CODE.test('<ins class="adsbygoogle" data-ad-slot="1">'));
 });
+
+// Go-live final check 2026-12-03: Google Analytics must not load before the visitor says yes.
+test('Google Analytics: no script tag or request in the HTML; it loads only from the consent code after a stored yes', () => {
+  for (const f of walk(DIST).filter((x) => x.endsWith('.html'))) {
+    const t = readFileSync(f, 'utf8');
+    assert.ok(!/<script\b[^>]*\bsrc="https:\/\/www\.googletagmanager\.com/.test(t), `${f}: gtag loads without consent`);
+    if (/gtag\/js\?id=/.test(t)) assert.ok(/getItem\('gev-analytics'\)/.test(t) && /if \(c === 'yes'\) load\(\)/.test(t), `${f}: gtag present without the consent check`);
+  }
+});

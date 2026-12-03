@@ -165,3 +165,10 @@ main a, main button, main summary, main select, main input { scroll-margin-botto
 
 /* a wide table becomes cards on a phone */
 @media (max-width: 720px) { main table.stack thead { display: none; } main table.stack tr, main table.stack td { display: block; } main table.stack td { border: 0; padding: 2px 0; } main table.stack tr { padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); } }
+
+/* analytics choice: GEV first-run glass (gev/src/ui/styles/first-run.css); sits above the phone tab bar */
+.consent { position: fixed; left: 50%; bottom: 16px; z-index: 30; width: min(34rem, calc(100vw - 32px)); transform: translateX(-50%); padding: 12px 16px; box-sizing: border-box; background: rgba(14, 20, 30, 0.96); border: 1px solid rgba(0, 212, 255, 0.28); border-radius: 12px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); font-size: 0.9rem; }
+.consent p { margin: 0 0 8px; }
+.consent .consent-buttons { margin: 0; display: flex; gap: 10px; }
+.consent button { min-height: 44px; min-width: 88px; }
+@media (max-width: 720px) { .consent { bottom: 72px; } }
