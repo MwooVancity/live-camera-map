@@ -59,7 +59,7 @@ test('C8: the /map/ footer does not claim no third-party fonts; other pages keep
   const foot = (h) => (h.match(/<footer[\s\S]*<\/footer>/) || [''])[0];
   assert.ok(!/no third-party scripts or fonts/.test(foot(pages.get('/map/'))));
   assert.ok(/fonts/.test(foot(pages.get('/map/'))));
-  assert.ok(/no third-party scripts or fonts/.test(foot(pages.get('/status/'))));
+  assert.ok(/no other third-party scripts or fonts/.test(foot(pages.get('/status/'))));
   assert.ok(!/Camera data: Caltrans \(California Department of Transportation\) for California and DriveBC/.test(foot(pages.get('/cameras/united-states/finland/') || pages.get('/'))));
 });
 

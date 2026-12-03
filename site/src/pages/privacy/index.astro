@@ -10,9 +10,9 @@ const embedded = Boolean((import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim());
 
   <h2>Our own pages</h2>
   <ul>
-    <li>We set no cookies on our own pages today. No page writes a cookie, and the built site has no cookie-writing code.</li>
-    <li>Our own pages load one script from another host: Cloudflare Web Analytics (static.cloudflareinsights.com), which our host adds to every page to count visits. Cloudflare's documentation says it "does not collect or use your visitors' personal data" (developers.cloudflare.com/web-analytics/about, read 2026-12-03). Every other script, font and style comes from this site only. The only web addresses inside our pages other than this site's are standard format identifiers (schema.org, w3.org, sitemaps.org), which are labels, not requests.</li>
-    <li>We run no advertising. The only analytics is Cloudflare Web Analytics, described above: page views counted by page address, referring site, country, browser, device type and operating system, without the query string.</li>
+    <li>Google Analytics sets two cookies: _ga ("Used to distinguish users") and _ga_BWG2QY8MM1 ("Used to persist session state"), each kept 2 years, per Google's help page (support.google.com/analytics/answer/11397207, read 2026-12-03). Our own code writes no cookie.</li>
+    <li>Our own pages load two scripts from other hosts, both to count visits: Google Analytics (www.googletagmanager.com, which then sends visit data to Google), and Cloudflare Web Analytics (static.cloudflareinsights.com), which our host adds to every page. Cloudflare's documentation says it "does not collect or use your visitors' personal data" (developers.cloudflare.com/web-analytics/about, read 2026-12-03). Every other script, font and style comes from this site only. The only web addresses inside our pages other than this site's are standard format identifiers (schema.org, w3.org, sitemaps.org), which are labels, not requests.</li>
+    <li>We run no advertising. Google Analytics reports the pages viewed, links clicked to official camera sites, the referring site, country, device and browser; we see totals, not names. Cloudflare Web Analytics, described above, counts page views by page address, referring site, country, browser, device type and operating system, without the query string.</li>
     <li>Camera pictures are never loaded by our pages. Each camera is a link: when you click it you leave this site for the official source, which has its own privacy rules.</li>
   </ul>
 

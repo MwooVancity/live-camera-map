@@ -40,6 +40,7 @@ test('no external script, stylesheet, font, image, frame or media request outsid
     const t = readFileSync(f, 'utf8');
     for (const m of t.matchAll(/<(script|link|img|source|video|audio|embed|object|iframe)\b[^>]*?\b(?:src|href|data)="(https?:)?\/\/([^"/]+)[^"]*"/gi)) {
       if (m[1].toLowerCase() === 'link' && /rel="(canonical|alternate)"/i.test(m[0])) continue;
+      if (m[1].toLowerCase() === 'script' && m[3] === 'www.googletagmanager.com') continue; // Google Analytics (owner 2026-12-03), named on /privacy/
       if (m[1].toLowerCase() === 'iframe') continue; // the map frame: its host is set by PUBLIC_GEV_EMBED_URL and is covered by the map-engine section (see the next test)
       assert.fail(`${f}: ${m[1]} loads from ${m[3]}`);
     }
@@ -47,11 +48,11 @@ test('no external script, stylesheet, font, image, frame or media request outsid
   }
 });
 
-test('every external host found anywhere in the built site is named on the privacy page (today: none)', () => {
+test('every external host found anywhere in the built site is named on the privacy page (today: Google Analytics only)', () => {
   const hosts = externalHosts(DIST);
   const missing = [...hosts].filter(([h]) => !privacy.includes(h));
   assert.deepEqual(missing.map(([h, f]) => `${h} in ${f}`), []);
-  assert.ok(privacy.includes('We set no cookies on our own pages today'));
+  assert.ok(privacy.includes('Our own code writes no cookie') && privacy.includes('_ga'), 'cookies: ours none, Google Analytics named'); // owner 2026-12-03 added Google Analytics
 });
 
 test('the iframe on /map/, if built, is the only frame and takes its host from PUBLIC_GEV_EMBED_URL', () => {

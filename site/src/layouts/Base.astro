@@ -1,6 +1,6 @@
 ---
 import '../styles/terminal.css';
-import { SITE_NAME, SITE_URL, NOINDEX_ALL } from '../config.mjs';
+import { SITE_NAME, SITE_URL, NOINDEX_ALL, GA_ID, GA_HOST } from '../config.mjs';
 import { GUIDES } from '../lib/guides.mjs';
 import { sourceOf } from '../lib/data.mjs';
 import { GEV_PACKS } from '../../../ops/importers/lib/gevpacks.mjs';
@@ -91,6 +91,8 @@ const ld = JSON.stringify({
     :global(.map-wrap) { position:relative; } :global(.map-bar) { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin:8px 0; } :global(.map-bar a) { display:inline-flex; align-items:center; min-height:44px; }
     :global(.map-loading) { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:16px; background:var(--bg, #0b0d10); border:1px solid var(--line); }
   </style>
+  <script async src={`https://${GA_HOST}/gtag/js?id=${GA_ID}`}></script>
+  <script is:inline data-ga define:vars={{ GA_ID }}>window.dataLayer = window.dataLayer || []; function gtag(){ dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', GA_ID);</script>
 </head>
 <body class={route === '/map/' ? 'on-map' : undefined}>
   <a class="skip" href="#main">Skip to content</a>
@@ -127,7 +129,7 @@ const ld = JSON.stringify({
   <footer>
     <p>Camera data: official agency lists, each credited with its licence on <a href="/sources/">Sources and licences</a>. Each camera links to the official source; {SITE_NAME} shows no camera images or video. Built on the open-source <a href="https://github.com/bilawalsidhu/gods-eye-view">God's Eye View</a> project (MIT licence); this is not the official God's Eye View and is not affiliated with its makers.</p>
     <details class="credits"><summary>Data credits and licences</summary><p>Camera data: official agency lists, among them Caltrans (California Department of Transportation) for California and DriveBC (Government of British Columbia) for British Columbia; every source is credited below. Each camera links to the official source. {SITE_NAME} shows no camera images, thumbnails or video: link-out only. California licence terms are not yet confirmed; the British Columbia camera list and road events are under the Open Government Licence - British Columbia, which does not say whether the pictures are covered.{(gev.some(Boolean) || fi || qc || tor || cgy || hk || is || atx || ldn || nsw || tw || ia || ga || a22 || bra || mad || src_citalu || src_medellin || src_mdchart || src_taiwanwra) && <> Credits for the other countries: {[...gev, fi, qc, tor, cgy, hk, is, atx, ldn, nsw, tw, ia, ga, a22, bra, mad, src_citalu, src_medellin, src_mdchart, src_taiwanwra].filter(Boolean).map((s, i) => <>{i ? '; ' : ''}{s.attribution} (<a href={s.licenseUrl}>licence</a>)</>)}. Changes by us: road, direction and place are read from the agency text and repeated positions are left out.</>}</p></details>
-    <p>{route === '/map/' ? 'No ads and no tracking on our own pages. The map frame is the map engine screen: it loads fonts, Esri satellite pictures and OpenStreetMap tiles from other hosts (listed on the privacy page).' : 'No ads, no tracking, no third-party scripts or fonts on our own pages.'} <a href="/data/">Download the camera lists (CSV)</a>. <a href="/sources/">Sources and licences</a>. <a href="/privacy/">Privacy</a>. <a href="/about/">About, contact and removals</a>.</p>
+    <p>{route === '/map/' ? 'No ads. Our pages use Google Analytics to count visits. The map frame is the map engine screen: it loads fonts, Esri satellite pictures and OpenStreetMap tiles from other hosts (listed on the privacy page).' : 'No ads. Google Analytics counts visits; no other third-party scripts or fonts on our own pages.'} <a href="/data/">Download the camera lists (CSV)</a>. <a href="/sources/">Sources and licences</a>. <a href="/privacy/">Privacy</a>. <a href="/about/">About, contact and removals</a>.</p>
   </footer>
   <script>
     import { initSearchUi } from '../lib/search-ui.mjs';

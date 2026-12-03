@@ -57,7 +57,7 @@ test('no camera image or media on any page (link-out only)', () => {
 
 test('no third-party scripts or fonts', () => {
   for (const [route, html] of pages) {
-    for (const m of html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/gi)) assert.ok(m[1].startsWith('/'), `${route}: external script ${m[1]}`);
+    for (const m of html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/gi)) assert.ok(m[1].startsWith('/') || m[1].startsWith('https://www.googletagmanager.com/gtag/js?id=G-'), `${route}: external script ${m[1]}`); // Google Analytics only (owner 2026-12-03)
     if (route !== '/privacy/') assert.ok(!/fonts\.(googleapis|gstatic)/.test(html), `${route}: external fonts`); // /privacy/ names the map engine's font hosts as text; requests are checked in privacy.test.mjs
   }
 });
@@ -141,8 +141,8 @@ test('map page: works without JS, fallback when no engine, iframe src ends ?embe
   const map = pages.get('/map/');
   assert.ok(!/<iframe/.test(map) && map.includes('The map engine is not deployed yet'));
   // JS only enhances (search box, /map/?lat= position): every script is data (ld+json, application/json) or a first-party module, and the lists below work without it.
-  assert.ok(!/<script\b(?![^>]*(ld\+json|application\/json|type="module"))/.test(map), 'map page needs no JS (only data and first-party module scripts allowed)');
-  assert.ok(!/<script\b[^>]*\bsrc="(?!\/)/.test(map), 'no third-party script');
+  assert.ok(!/<script\b(?![^>]*(ld\+json|application\/json|type="module"|googletagmanager\.com\/gtag|data-ga))/.test(map), 'map page needs no JS (only data, first-party modules and the analytics tag)');
+  assert.ok(!/<script\b[^>]*\bsrc="(?!\/|https:\/\/www\.googletagmanager\.com\/gtag\/js)/.test(map), 'no third-party script but the analytics tag');
   assert.ok(/<noscript>/.test(map) && /<ul class="cols">/.test(map), 'the plain link lists and the search fallback are in the HTML');
   const out = buildOutDir('embed-');
   execFileSync(process.execPath, ['node_modules/astro/astro.js', 'build', '--outDir', out], { env: { ...process.env, PUBLIC_GEV_EMBED_URL: 'https://gev.example/app?x=1#h' }, stdio: 'pipe' });
