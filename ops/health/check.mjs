@@ -42,7 +42,10 @@ export const CONFIG = { concurrency: 6, hostDelayMs: 100, maxRequests: 14000, bu
     // Toronto (15), Tallinn (10), DriveBC black frame (10). The Caltrans sign carries a clock, so its size moves between about 16,775 and 16,856 bytes (477 cameras; 9 of 9 looked at in the range were the sign).
     // ponytail: a live Caltrans picture can fall in that range by chance (about 1 in 100 of those marked); a content check would need a whole picture per camera.
     'tarktee-cameras': { skip: 'link-is-a-web-page' },
-    caltrans: { placeholders: [{ contentType: 'image/jpeg', minLength: 16770, maxLength: 16860 }] },
+    // Caltrans "Temporarily Unavailable" picture: its size moves with the date stamped on it (16,770-16,860 on 2026-11-30; 16,930-16,951
+    // for 35 of 51 Los Angeles cameras on Wednesday 2026-12-02 night PST, opened and seen; the 16 real pictures were 8,119-8,717 and 17,394-31,309).
+    // The band covers the longest weekday and month names; a real picture inside it would be counted as down (safe side).
+    caltrans: { placeholders: [{ contentType: 'image/jpeg', minLength: 16740, maxLength: 17000 }] },
     // GEV camera packs default to no request; the ones whose picture host was read and tested on 2026-11-28 are overridden below.
     ...Object.fromEntries(GEV_PACKS.map((p) => [p.sourceId, { skip: 'picture-host-not-reviewed' }])),
     // Read and tested 2026-11-28 (UTC): robots.txt, then HEAD on 2-10 real links and one made-up id each. All: one worker, HEAD only, staleHours 6, no stated rate limit found.
