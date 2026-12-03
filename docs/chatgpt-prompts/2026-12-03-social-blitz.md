@@ -21,3 +21,11 @@ Verdict line first. Tables. Max 900 words. "Could not verify" instead of guessin
 
 ## GAP CHECK
 GAP CHECK before you answer: list what is MISSING from my situation or this prompt that would change your answer (facts, numbers, files, constraints, risks, alternatives, and the questions an expert reviewer would ask me first), ranked by how much each would change your verdict. For each item say how I can check it. Name the assumption in my prompt most likely to be wrong. If nothing is missing, say 'nothing missing' and list what you checked. Do not fill gaps with guesses.
+
+# ROUNDS 2-3 (same chat, 2026-12-03): fully automated, then debate
+Owner: "I need everything automated... I never want to do any work."
+Round 1: "Social media is not the missing ingredient"; search plus publisher links plus social; storm posts kept. Round 2: GitHub Actions publishing engine; Bluesky, Facebook Page, YouTube first; Reddit human; kill switch; dedupe; max 3 posts per platform per day.
+- VERIFIED (docs.x.com pricing): X posting is pay-per-use, $0.015 per post, $0.200 per post with a URL; ChatGPT's $0.015 was wrong for our linked posts.
+- VERIFIED (buffer.com/pricing): Buffer Free has API access, 1,000 requests per channel per month up to 3,000, 3 channels (Claude had said closed: wrong).
+- Round 3 DECISION: Buffer free slots = X, Instagram, TikTok; Bluesky and Facebook Page direct; YouTube Shorts with Mike's one-tap approval; Reddit manual. Warning posts need a validated road match, never "closed" unless the agency says closed. Serialized publishing workflow for the ledger. Test mode, one week of reviewed posts, then automatic.
+MISSING: whether X charges for posts sent through Buffer (ask Buffer support or test); NWS polygon-to-road accuracy (test on real warnings).
