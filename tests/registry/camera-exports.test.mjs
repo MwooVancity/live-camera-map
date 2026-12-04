@@ -42,7 +42,7 @@ test('the real registry: every export row has a licence and attribution, and cou
   assert.ok(rows.every((r) => r.licence && !/^no licen[cs]e/i.test(r.licence) && r.attribution && r.official_url));
   // The independently computed eligible set (A5): eligible camera, an OPEN gate row for its source, and a licence label (or the Caltrans fallback row) with an attribution.
   const open = new Set(srcs.map((x) => x.id).filter((id) => isEnabled(perms.find((p) => p.id === (PERMISSION_ROW[id] || id)), new Date())));
-  const labelled = new Set(srcs.filter((x) => (x.license && x.license !== 'unverified' && !/^no licen[cs]e/i.test(x.license)) || GATE_FALLBACK[x.id]).filter((x) => x.attribution || GATE_FALLBACK[x.id]).map((x) => x.id));
+  const labelled = new Set(srcs.filter((x) => (x.license && x.license !== 'unverified' && !/^no licen[cs]e/i.test(x.license)) ).filter((x) => x.attribution).map((x) => x.id));
   const expected = cams.filter((x) => eligibility(x).directory_eligible && open.has(x.sourceId) && labelled.has(x.sourceId)).length;
   assert.equal(rows.length, expected);
   assert.ok(rows.length > 0);
@@ -53,7 +53,10 @@ test('a source labelled unverified is exported only through an enabled gate row,
   const c = [{ id: 'caltrans-1', sourceId: 'caltrans', name: 'N', road: '', direction: '', city: null, regionSlug: 'california', regionName: 'California', lat: 1, lon: 1, feedType: 'still', officialUrl: 'https://x.org/1.jpg' }];
   assert.equal(buildRows(c, s, {}, [], NOW).rows.length, 0);
   assert.equal(buildRows(c, s, {}, [gate('caltrans-cwwp2-dot-ca-gov', { enabled: false, mustNotShip: true })], NOW).rows.length, 0);
-  assert.equal(buildRows(c, s, {}, [gate('caltrans-cwwp2-dot-ca-gov', { enabled: true, commercialStatus: 'allowed_per_owner', ownerApprovedAt: '2026-11-24' })], NOW).rows.length, 1);
+  const owner = [gate('caltrans-cwwp2-dot-ca-gov', { enabled: true, commercialStatus: 'allowed_per_owner', ownerApprovedAt: '2026-11-24' })];
+  assert.equal(buildRows(c, s, {}, owner, NOW).rows.length, 0, 'go-live review 2026-12-03: an owner approval is not a source licence, so no download');
+  assert.equal(buildRows(c, s, {}, owner, NOW, NaN, new Set(['caltrans'])).rows.length, 1, 'the map (alsoOpen) still lists owner-approved links');
+  assert.equal(buildRows(c, s, {}, [gate('caltrans-cwwp2-dot-ca-gov', { enabled: true, commercialStatus: 'allowed_per_doc' })], NOW).rows.length, 1, 'a licence stated by the source opens the download');
 });
 
 test('P0-4: a source whose licence row has no metadata permission exports nothing; an allowed row exports', () => {

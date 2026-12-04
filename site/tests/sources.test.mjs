@@ -32,8 +32,10 @@ test('/sources/ renders one card per source with the data-file numbers, no pictu
     const enc = (t) => t.replace(/&/g, '&#38;').replace(/</g, '&#60;').replace(/"/g, '&#34;');
     const quote = row.metadataPermission.quote.replace(/https?:\/\/\S+/g, '[link]');
     if (quote) assert.ok(card.replace(/&#(38|x27|39);/g, (m) => (m === '&#38;' ? '&' : "'")).includes(quote.replace(/'/g, "'")) || card.includes(enc(quote)) || card.includes(quote.replace(/&/g, '&amp;')), `${s.id} quote`);
-    assert.ok(card.includes(`, terms read ${row.reviewedAt}`), `${s.id} date`);
-    assert.ok(card.includes(`Our record of it: ${row.metadataPermission.status}`), `${s.id} status`);
+    assert.ok(card.includes(`(terms read ${row.reviewedAt})`), `${s.id} date`);
+    const st = row.metadataPermission.status;
+    assert.ok(st === 'unverified' ? card.includes("We found no sentence in the source&#39;s terms that grants reuse") || card.includes("We found no sentence in the source's terms that grants reuse") : card.includes(`Our record of it: ${st}`), `${s.id} status`);
+    assert.ok(!card.includes('Our record of it: unverified'), `${s.id} bare unverified`);
   }
   assert.ok(!/<img|<picture|<video|<iframe/i.test(html.slice(html.indexOf('data-block="sources"'), html.indexOf('</main>'))), 'picture tag');
   assert.ok(!/argos/i.test(html), 'Argos named');

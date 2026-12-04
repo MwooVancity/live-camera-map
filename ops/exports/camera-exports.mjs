@@ -28,7 +28,8 @@ export function buildRows(cams, sources, health = {}, perms = [], now = new Date
   const src = new Map(sources.map((s) => [s.id, s]));
   for (const [sid, pid] of Object.entries(GATE_FALLBACK)) {
     const s = src.get(sid), p = perms.find((x) => x.id === pid);
-    if (s && (!s.license || s.license === 'unverified') && p && p.enabled === true && p.licence && p.attribution) src.set(sid, { ...s, license: `${p.licence} (licence gate row ${pid}: ${p.commercialStatus})`, attribution: p.attribution });
+    // Go-live review 2026-12-03: an owner approval is not a source licence, so it opens the map (alsoOpen) but never the downloads.
+    if (s && (!s.license || s.license === 'unverified') && p && p.enabled === true && p.licence && p.attribution && (alsoOpen.size > 0 || p.commercialStatus !== 'allowed_per_owner')) src.set(sid, { ...s, license: `${p.licence} (licence gate row ${pid}: ${p.commercialStatus})`, attribution: p.attribution });
   }
   const rows = [], skipped = { notEligible: 0, noLicence: 0, noMetadata: 0 };
   const metaClosed = new Set([...src.keys()].filter((sid) => { const p = perms.find((x) => x.id === (PERMISSION_ROW[sid] || sid)); return !alsoOpen.has(sid) && !isEnabled(p, now); })); // no row, expired, restricted, mustNotShip or no metadata permission = closed (A5)

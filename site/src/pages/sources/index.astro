@@ -31,8 +31,8 @@ const isUrl = (u) => /^https?:\/\//.test(u || '');
           <dt>Official documentation</dt><dd>{isUrl(s.api?.docsUrl) ? <a href={s.api.docsUrl} rel="nofollow noopener">open the publisher page</a> : 'not recorded'}</dd>
           <dt>Licence</dt><dd>{s.license && s.license !== 'unverified' ? s.license : row?.enabled ? 'no licence stated by the source; listed as links only, by the site owner\'s recorded decision' : 'unverified'}</dd>
           <dt>Licence sentence</dt>
-          <dd>{!row ? 'licence evidence not recorded' : mp?.quote ? <>&ldquo;{noUrl(mp.quote)}&rdquo;{isUrl(mp.url) && <> (<a href={mp.url} rel="nofollow noopener">source</a>)</>}</> : 'no licence sentence recorded'}. Our record of it: {mp?.status ?? 'none'}{row ? `, terms read ${row.reviewedAt}` : ''}.</dd>
-          <dt>Pictures</dt><dd>Not shown: link-out only. Picture permission on record: {row?.imagePermission?.status ?? 'not recorded'}.</dd>
+          <dd>{!row ? 'licence evidence not recorded' : mp?.quote ? <>&ldquo;{noUrl(mp.quote)}&rdquo;{isUrl(mp.url) && <> (<a href={mp.url} rel="nofollow noopener">source</a>)</>}</> : 'no licence sentence recorded'}. {mp?.status === 'unverified' || !mp?.status ? `We found no sentence in the source's terms that grants reuse${row?.enabled ? `; the site owner decided on ${row.ownerApprovedAt || row.reviewedAt} to list these cameras as links only, and they are left out of the downloads` : ''}` : `Our record of it: ${mp.status}`}{row ? ` (terms read ${row.reviewedAt})` : ''}.</dd>
+          <dt>Pictures</dt><dd>Not shown: we only link to the official picture. {row?.imagePermission?.status === 'allowed' ? 'The source allows showing them.' : 'No permission to show the pictures is on record.'}</dd>
           <dt>Credit line</dt><dd>{noUrl(row?.attribution || (s.attribution !== 'unverified' ? s.attribution : null) || 'not recorded')}</dd>
           <dt>Links answered, recent runs</dt><dd>{hf ? answered(hf.perSource?.[s.id]?.history) : '-'}</dd>
         </dl>
