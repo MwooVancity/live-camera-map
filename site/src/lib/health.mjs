@@ -74,7 +74,7 @@ export function cityHealth(cams, health, now = new Date()) {
 
 // Owner 2026-12-05: show the agency's own picture only when the source's image_display is allowed AND the link is a picture:
 // never a source whose link is a web page (checker skip link-is-a-web-page); the health record says image/*, or the address ends .jpg/.jpeg/.png.
-export const pictureOk = (c, source, record) => source?.permissions?.image_display === 'allowed'
+export const pictureOk = (c, source, record) => source?.permissions?.image_display === 'allowed' && record?.status !== 'unavailable'
   && CONFIG.perSource?.[c.sourceId]?.skip !== 'link-is-a-web-page' && /^https:\/\//i.test(c.officialUrl || '') // http would be mixed content
   && (/^image\//i.test(record?.contentType || '') || /\.(jpe?g|png)(\?|$)/i.test(c.officialUrl || ''));
 

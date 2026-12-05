@@ -589,5 +589,5 @@ test('caltrans-style check: 3+ cameras with the same first picture bytes are the
   assert.equal(r.rec(3).status, 'reachable'); assert.equal(r.rec(4).status, 'reachable');
   assert.ok(seen.every((x) => x.method === 'GET' && x.range === 'bytes=0-4095'), 'one ranged GET each');
   assert.equal(seen.length, 5);
-  assert.deepEqual(SIGN_CONFIG.perSource.caltrans, { prefixBytes: 4096, sameBytesAt: 2 });
+  assert.deepEqual(SIGN_CONFIG.perSource.caltrans, { prefixBytes: 4096, sameBytesAt: 2, knownScans: ['9ab14abe98adf8da75337bcdae77f793ba814b4f'] });
 });

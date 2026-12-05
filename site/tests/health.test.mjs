@@ -206,6 +206,7 @@ test('pictureOk: allowed source + picture link only; web-page sources, http and 
   assert.equal(pictureOk({ sourceId: 'caltrans', officialUrl: 'https://x.gov/a.jpg' }, ok, null), true);
   assert.equal(pictureOk({ sourceId: 'caltrans', officialUrl: 'https://x.gov/a.jpg' }, no, null), false);
   assert.equal(pictureOk({ sourceId: 'caltrans', officialUrl: 'http://x.gov/a.jpg' }, ok, null), false);
+  assert.equal(pictureOk({ sourceId: 'caltrans', officialUrl: 'https://x.gov/a.jpg' }, ok, { status: 'unavailable', contentType: 'image/jpeg' }), false); // a camera showing the "unavailable" sign gets no picture (2026-12-05)
   assert.equal(pictureOk({ sourceId: 'delaware-deldot', officialUrl: 'https://deldot.gov/a.jpg' }, ok, null), false);
   assert.equal(pictureOk({ sourceId: 'taiwan-thb', officialUrl: 'https://x.tw/snapshot' }, ok, null), false);
   assert.equal(pictureOk({ sourceId: 'taiwan-thb', officialUrl: 'https://x.tw/snapshot' }, ok, { contentType: 'image/jpeg' }), true);

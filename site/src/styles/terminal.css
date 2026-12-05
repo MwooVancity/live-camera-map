@@ -19,7 +19,7 @@ body > header:not(#x) a.brand::before { content: ''; width: 30px; height: 30px; 
 body > header:not(#x) a.brand b { color: var(--cta); font-weight: 700; }
 body > header:not(#x) a:not(.brand) { color: var(--label); font-size: 0.8rem; padding: 0 12px; border: 1px solid transparent; border-radius: 10px; }
 body > header:not(#x) a:not(.brand):hover, body > header:not(#x) a[aria-current] { color: var(--cta); border-color: var(--accent-dim); background: var(--accent-dim); }
-nav.crumbs:not(#x) { font-family: var(--font-mono); font-size: 0.82rem; color: var(--label); margin: 4px 0 14px; }
+nav.crumbs:not(#x) { font-family: var(--font-mono); font-size: 0.82rem; color: var(--label); margin: 4px 0 14px; overflow-wrap: anywhere; }
 nav.crumbs:not(#x) a { color: var(--label); }
 main h1 { font-family: var(--font-mono); font-weight: 700; font-size: clamp(1.4rem, 4.2vw, 2.1rem); letter-spacing: 0.02em; margin: 0 0 10px; }
 

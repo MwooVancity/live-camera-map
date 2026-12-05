@@ -47,7 +47,7 @@ export const CONFIG = { concurrency: 6, hostDelayMs: 100, maxRequests: 14000, bu
     // The band covers the longest weekday and month names; a real picture inside it would be counted as down (safe side).
     // 2026-12-04: the size moved again (13,417 and 16,614 bytes on a Friday, both outside 16,740-17,000), so size cannot work. Instead every Caltrans picture
     // is read for its first 4 KB (a ranged GET in place of the HEAD) and a picture whose first image bytes match 3+ other cameras' is the sign (sameBytesAt).
-    caltrans: { prefixBytes: 4096, sameBytesAt: 2 },
+    caltrans: { prefixBytes: 4096, sameBytesAt: 2, knownScans: ['9ab14abe98adf8da75337bcdae77f793ba814b4f'] }, // knownScans: hash of the D7 "Temporarily Unavailable" sign (seen 2026-12-05), counts even when only one camera shows it
     // GEV camera packs default to no request; the ones whose picture host was read and tested on 2026-11-28 are overridden below.
     ...Object.fromEntries(GEV_PACKS.map((p) => [p.sourceId, { skip: 'picture-host-not-reviewed' }])),
     // Read and tested 2026-11-28 (UTC): robots.txt, then HEAD on 2-10 real links and one made-up id each. All: one worker, HEAD only, staleHours 6, no stated rate limit found.
@@ -212,7 +212,7 @@ export async function run(opts) {
     src.ms = Date.now() - t0;
     if (ps(id).sameBytesAt) { // one fixed picture behind many cameras = the "unavailable" sign, not a view
       const n = new Map(); for (const c of list) { const h = scanOf.get(c.id); if (h) n.set(h, (n.get(h) || 0) + 1); }
-      for (const c of list) if ((n.get(scanOf.get(c.id)) || 0) >= ps(id).sameBytesAt && ['reachable', 'stale'].includes(rec[c.id].status)) rec[c.id] = { ...rec[c.id], status: 'unavailable', reason: 'placeholder-signature', lastSuccess: prev[c.id]?.lastSuccess || null, fingerprint: prev[c.id]?.fingerprint || null, consecutiveFailures: (prev[c.id]?.consecutiveFailures || 0) + 1 };
+      for (const c of list) if (((n.get(scanOf.get(c.id)) || 0) >= ps(id).sameBytesAt || (ps(id).knownScans || []).includes(scanOf.get(c.id))) && ['reachable', 'stale'].includes(rec[c.id].status)) rec[c.id] = { ...rec[c.id], status: 'unavailable', reason: 'placeholder-signature', lastSuccess: prev[c.id]?.lastSuccess || null, fingerprint: prev[c.id]?.fingerprint || null, consecutiveFailures: (prev[c.id]?.consecutiveFailures || 0) + 1 };
     }
     // The failures that opened the breaker say the host is down, not that these cameras are: unknown like the rest of the source.
     if (src.open) for (const c of src.run) if (rec[c.id].status === 'unavailable') rec[c.id] = unknownRec(c, 'circuit-breaker');
