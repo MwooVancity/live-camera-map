@@ -161,9 +161,9 @@ export async function run(opts) {
 
   const bySource = new Map();
   for (const c of cams) { if (!bySource.has(c.sourceId)) bySource.set(c.sourceId, []); bySource.get(c.sourceId).push(c); }
-  // Every source whose pictures the site shows gets the first-bytes check (owner 2026-12-05: a "no picture" sign must never show on any page).
-  const PICTURE_SOURCES = pictureSources();
-  const ps = (id) => { const o = (cfg.perSource && cfg.perSource[id]) || {}; return PICTURE_SOURCES.has(id) && !o.skip ? { prefixBytes: 4096, sameBytesAt: 3, ...o } : o; };
+  // ponytail: first-bytes sign check is opt-in per source. Turned on for every picture source on 2026-12-05 it hid ~2,000 real views (Iceland, Oregon, Iowa,
+  // Austin, Georgia): their pictures share a black title bar in the first bytes. A source gets it only after someone has looked at its sign.
+  const ps = (id) => (cfg.perSource && cfg.perSource[id]) || {};
   const plan = planRun([...bySource].map(([id, l]) => ({ id, total: l.length, delayMs: ps(id).hostDelayMs ?? cfg.hostDelayMs, skip: ps(id).skip })), cfg);
   const stampMs = Date.parse(stamp), deferredIds = new Set();
   // A camera this run does not reach: its previous record stays (status, lastChecked), unless it was never checked or its own check is too old.

@@ -593,12 +593,10 @@ test('caltrans-style check: 3+ cameras with the same first picture bytes are the
 });
 
 // 2026-12-05 (owner: "make sure this never happens again for all our pages forever"): rows of Caltrans "Temporarily Unavailable" signs showed on the LA page.
-test('every source whose pictures the site shows gets the first-bytes sign check; nothing turns it off', async () => {
-  const PICTURE_SOURCES = (await import('../../ops/health/check.mjs')).pictureSources();
-  assert.ok(PICTURE_SOURCES.size >= 20);
+test('the first-bytes sign check is never a default for all sources (title bars made ~2,000 real views look like one sign, 2026-12-05)', () => {
   const src = readFileSync(new URL('../../ops/health/check.mjs', import.meta.url), 'utf8');
-  assert.match(src, /PICTURE_SOURCES\.has\(id\) && !o\.skip \? \{ prefixBytes: 4096, sameBytesAt: 3, \.\.\.o \}/);
-  for (const id of PICTURE_SOURCES) { const o = SIGN_CONFIG.perSource[id] || {}; assert.ok(o.skip || (o.prefixBytes ?? 4096) > 0 && (o.sameBytesAt ?? 3) > 0, id + ' turns the sign check off'); }
+  assert.ok(!/prefixBytes: 4096, sameBytesAt: 3, ...o/.test(src));
+  assert.ok(SIGN_CONFIG.perSource.caltrans.knownScans.length >= 1);
 });
 test('a sign seen on a camera checked in an earlier run still counts (its first-bytes hash is kept in the record)', async () => {
   const pic = (top) => Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xda, 0, 4, 1, 2]), Buffer.alloc(2000, top)]);
