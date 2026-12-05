@@ -9,8 +9,6 @@ Older: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-full.md.
 4. WAITING iPhone: map service worker (ops/deploy/map-sw) runs radar, clouds, lightning, bikes, some transit and rail; not seen on an iPhone.
 5. WAITING server: 813 parity gaps (old pin); adsb.lol 500 a day. NO SPEND (Mike 12-01): no voice, Google 3D. Free keys: OpenAQ, AISStream, TomTom. iNaturalist terms unread. Cables: open data. Directions off at high traffic.
 6. WAITING feed: Estonia road page is an old cached copy (feed times out). Never merge the 558 views; tfl and taiwanwra keep their last good rows.
-1. WAITING next staging run (75 min limit).
-3. WAITING ChatGPT upload limit: same screens to a fresh ChatGPT. First pages to index: /, /roads/i-5/, /cameras/finland/finland/, /cameras/united-kingdom/london/, /cameras/united-states/california/los-angeles/. Positions: docs/chatgpt-prompts/2026-11-29-go-live-readiness.md.
 7. WAITING search data (minute-fresh; few places): I-10 truck parking (6 sites), Hong Kong journey times. WAITING go-live: reliability history, refresh interval, incident to camera.
 8. WAITING search data: border, agency, ferry, hazard pages, Photon, Queensland, Kentucky, Spanish.
 9. WAITING go-live: HSTS, real phone, mobile speed, Rich Results Test, licence expiry 2027-05-21.
@@ -20,7 +18,7 @@ Older: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-full.md.
 ## 1. OWNER ONLY
 - NAME: owner 2026-11-29 "Keep the name change it later if googlr penalty". Trademark (godseyeview.ai/brand); rename on a complaint or penalty.
 - Ask 5 people to find a named camera on their phone (4 must do it in 20 s).
-- GO LIVE: ChatGPT 12-03 (2026-12-03-live-site-nitpick.md) NO-GO on 4 checks: Caltrans licence wording /sources/ vs /data/; owner-approved sources (11,091 cams) labelled so; placeholder test per image source; 154-URL manifest. GA4 and email waived. Then GO, go-live.json, Mike.
+- GO LIVE: ChatGPT 12-03 NO-GO on 4 checks. 12-04 fixed: Caltrans out of downloads, /sources/ says links-only by owner date, Caltrans sign found by picture bytes (size band missed 12-14%), 4 bad quotes. Left: deploy, URL list from live health.json, re-ask ChatGPT (limit resets 7:25 PM), go-live.json, Mike. About page: name the operator? Mike's call.
 - Keys by `gh secret set NAME --repo MwooVancity/live-camera-map` (Ontario 511, WSDOT). Sign-ups: Georgia, Utah, Alaska, Wisconsin, Sweden, Oregon TTIP, 511NY, Arizona, Ohio, AFDC.
 - Social: no account yet. Mike: email, password, birthday, codes, terms. Post nothing before go-live.
 - Fix: build-inventory.mjs run locally drops the ECCC row. Stop the staging schedule? OpenSky not bought until traffic (owner 11-30).

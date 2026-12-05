@@ -560,8 +560,8 @@ import { classify as classifySign } from '../../ops/health/lib/classify.mjs';
 import { CONFIG as SIGN_CONFIG } from '../../ops/health/check.mjs';
 test('known unavailable signs are unavailable; a picture one byte outside the size is not; no source row is written twice', () => {
   const at = (id, type, n) => classifySign('https://x.example/a.jpg', { method: 'HEAD', httpStatus: 200, status: 200, contentType: type, contentLength: n, lastModified: new Date().toUTCString(), etag: '"a"' }, { ...SIGN_CONFIG, ...SIGN_CONFIG.perSource[id] }, new Date());
-  for (const [id, type, n] of [['georgia-511', 'image/png', 7574], ['drivebc', 'image/jpeg', 8883], ['hongkong-traffic', 'image/jpeg', 5892], ['hongkong-traffic', 'image/jpeg', 8054], ['tallinn-ristmikud', 'image/jpeg', 30251], ['toronto-traffic', 'image/jpeg', 20955], ['wsdot-cameras', 'image/jpeg', 49783], ['caltrans', 'image/jpeg', 16790], ['caltrans', 'image/jpeg', 16842], ['caltrans', 'image/jpeg', 16935], ['caltrans', 'image/jpeg', 16951]]) assert.equal(at(id, type, n).reason, 'placeholder-signature', id + ' ' + n);
-  for (const [id, type, n] of [['caltrans', 'image/jpeg', 16600], ['caltrans', 'image/jpeg', 17001], ['caltrans', 'image/jpeg', 17394], ['wsdot-cameras', 'image/jpeg', 49784], ['drivebc', 'image/jpeg', 8884]]) assert.notEqual(at(id, type, n).reason, 'placeholder-signature', id + ' ' + n);
+  for (const [id, type, n] of [['georgia-511', 'image/png', 7574], ['drivebc', 'image/jpeg', 8883], ['hongkong-traffic', 'image/jpeg', 5892], ['hongkong-traffic', 'image/jpeg', 8054], ['tallinn-ristmikud', 'image/jpeg', 30251], ['toronto-traffic', 'image/jpeg', 20955], ['wsdot-cameras', 'image/jpeg', 49783]]) assert.equal(at(id, type, n).reason, 'placeholder-signature', id + ' ' + n);
+  for (const [id, type, n] of [['wsdot-cameras', 'image/jpeg', 49784], ['drivebc', 'image/jpeg', 8884]]) assert.notEqual(at(id, type, n).reason, 'placeholder-signature', id + ' ' + n);
   const src = readFileSync(new URL('../../ops/health/check.mjs', import.meta.url), 'utf8');
   const keys = [...src.slice(src.indexOf('perSource: {'), src.indexOf('} };', src.indexOf('perSource: {'))).matchAll(/^    '?([a-z0-9-]+)'?: \{/gm)].map((m) => m[1]);
   assert.ok(keys.length > 10); assert.equal(new Set(keys).size, keys.length, 'a source listed twice loses its first row');
@@ -577,4 +577,17 @@ test('one blocked source (over 20% of the run) keeps its previous records and do
   assert.equal(r.doc.cameras[blk[1].id].status, 'unknown', 'no previous record: unknown, never invented');
   assert.equal(r.doc.perSource.ok.reachable, 10);
   assert.equal(r.doc.perSource.blk.history.length, 0, 'carried records add no point to the measured rate');
+});
+
+// 2026-12-04: Caltrans's "Temporarily Unavailable" sign came at 13,417 and 16,614 bytes on a Friday (looked at), outside every size band: matched by its picture bytes instead.
+test('caltrans-style check: 3+ cameras with the same first picture bytes are the sign, a real view is not; one ranged GET per camera, no HEAD (failing fixture)', async () => {
+  const pic = (top, tail) => Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xfe, 0, 6]), Buffer.from(tail.slice(0, 4).padEnd(4)), Buffer.from([0xff, 0xda, 0, 4, 1, 2]), Buffer.alloc(2000, top), Buffer.from(tail.repeat(50))]);
+  handler = (req, res) => { const b = req.url.startsWith('/sign') ? pic(9, req.url) : pic(Number(req.url.match(/\d+/)[0]), 'real'); res.writeHead(206, { 'Content-Type': 'image/jpeg', 'Content-Range': `bytes 0-4095/${b.length}`, 'Last-Modified': hoursAgo(0.1) }); res.end(b.subarray(0, 4096)); };
+  const conf = { perSource: { ct: { prefixBytes: 4096, sameBytesAt: 3 } } };
+  const r = await go([cam(1, '/sign1.jpg', 'ct'), cam(2, '/sign2.jpg', 'ct'), cam(3, '/sign3.jpg', 'ct'), cam(4, '/real4.jpg', 'ct'), cam(5, '/real5.jpg', 'ct')], { config: conf });
+  for (const i of [0, 1, 2]) { assert.equal(r.rec(i).status, 'unavailable', 'sign ' + i); assert.equal(r.rec(i).reason, 'placeholder-signature'); }
+  assert.equal(r.rec(3).status, 'reachable'); assert.equal(r.rec(4).status, 'reachable');
+  assert.ok(seen.every((x) => x.method === 'GET' && x.range === 'bytes=0-4095'), 'one ranged GET each');
+  assert.equal(seen.length, 5);
+  assert.deepEqual(SIGN_CONFIG.perSource.caltrans, { prefixBytes: 4096, sameBytesAt: 2 });
 });

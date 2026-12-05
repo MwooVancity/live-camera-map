@@ -8339,7 +8339,7 @@
       "mustNotShip": false,
       "metadataPermission": {
         "status": "allowed",
-        "quote": ", license_title",
+        "quote": "Cette licence permet à d’autres personnes de distribuer, remixer, arranger et adapter votre œuvre, même à des fins commerciales, tant qu’on vous attribue le crédit de la création originale en citant votre nom.",
         "url": "https://www.donneesquebec.ca/recherche/api/3/action/package_show?id=camera-de-circulation"
       },
       "imagePermission": {
@@ -8528,7 +8528,7 @@
       "mustNotShip": false,
       "metadataPermission": {
         "status": "allowed",
-        "quote": "page (https://opendata.transport.nsw.gov.au/datalicence, linked from the dataset page https://opendata.transport.nsw.gov.au/dataset/live-traffic-cameras which says",
+        "quote": "Unless otherwise stated, the data on the Open Data Hub is made available under the Open Data Policy and is licensed under a Creative Commons Attribution 4.0 License.",
         "url": "https://opendata.transport.nsw.gov.au/datalicence"
       },
       "imagePermission": {
@@ -8609,7 +8609,7 @@
       "mustNotShip": false,
       "metadataPermission": {
         "status": "allowed",
-        "quote": ", ClosedData false, LicenseHolder",
+        "quote": "CC0 : The data is in the public domain and can be freely reused without restrictions",
         "url": "https://tourism.opendatahub.com/v1/WebcamInfo?pagesize=20&source=a22"
       },
       "imagePermission": {
@@ -8636,7 +8636,7 @@
       "mustNotShip": false,
       "metadataPermission": {
         "status": "allowed",
-        "quote": "}; attribution",
+        "quote": "Public Domain",
         "url": "https://data.brla.gov/api/views/6z6u-ts44.json"
       },
       "imagePermission": {

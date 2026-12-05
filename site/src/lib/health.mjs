@@ -82,7 +82,7 @@ export const answered = (h) => { const a = Array.isArray(h) ? h.filter((x) => x 
 export const sharedCheckText = (texts) => (texts.length && texts[0] && texts.every((t) => t === texts[0]) ? texts[0] : '');
 
 // Why a link is unavailable when the server answered with a fixed "unavailable" picture.
-export const signText = (record) => (record?.reason === 'placeholder-signature' ? ' The link answers with the agency\'s "unavailable" sign (matched by size).' : '');
+export const signText = (record) => (record?.reason === 'placeholder-signature' ? ' The link answers with the agency\'s "unavailable" sign (matched by its size, or by the same picture bytes as other cameras).' : '');
 
 // How many cameras are unavailable now because the link answers with a fixed sign (a subset of tally().unavailable).
 export const signCount = (cams, health, now = new Date()) => cams.filter((c) => health.cameras[c.id]?.reason === 'placeholder-signature' && statusOf(c.id, health, now) === 'unavailable').length;

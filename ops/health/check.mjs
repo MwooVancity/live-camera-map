@@ -45,7 +45,9 @@ export const CONFIG = { concurrency: 6, hostDelayMs: 100, maxRequests: 14000, bu
     // Caltrans "Temporarily Unavailable" picture: its size moves with the date stamped on it (16,770-16,860 on 2026-11-30; 16,930-16,951
     // for 35 of 51 Los Angeles cameras on Wednesday 2026-12-02 night PST, opened and seen; the 16 real pictures were 8,119-8,717 and 17,394-31,309).
     // The band covers the longest weekday and month names; a real picture inside it would be counted as down (safe side).
-    caltrans: { placeholders: [{ contentType: 'image/jpeg', minLength: 16740, maxLength: 17000 }] },
+    // 2026-12-04: the size moved again (13,417 and 16,614 bytes on a Friday, both outside 16,740-17,000), so size cannot work. Instead every Caltrans picture
+    // is read for its first 4 KB (a ranged GET in place of the HEAD) and a picture whose first image bytes match 3+ other cameras' is the sign (sameBytesAt).
+    caltrans: { prefixBytes: 4096, sameBytesAt: 2 },
     // GEV camera packs default to no request; the ones whose picture host was read and tested on 2026-11-28 are overridden below.
     ...Object.fromEntries(GEV_PACKS.map((p) => [p.sourceId, { skip: 'picture-host-not-reviewed' }])),
     // Read and tested 2026-11-28 (UTC): robots.txt, then HEAD on 2-10 real links and one made-up id each. All: one worker, HEAD only, staleHours 6, no stated rate limit found.
@@ -139,7 +141,7 @@ export async function run(opts) {
   const t0 = Date.now(), deadline = t0 + cfg.budgetMs, stamp = now().toISOString();
 
   const state = { requests: 0, hit: null, hosts: new Map() };
-  const perSource = {}, rec = {};
+  const perSource = {}, rec = {}, scanOf = new Map();
   const ctxFor = (src) => ({
     ...cfg,
     async before(url) {
@@ -179,6 +181,7 @@ export async function run(opts) {
     let o;
     try { new URL(c.officialUrl); } catch { return { ...unknownRec(c, 'bad-url'), status: 'unavailable', reason: 'bad-url', unknownReason: undefined, lastChecked: stamp }; }
     try { o = await observe(c.officialUrl, ctx); } catch (e) { if (e instanceof Limit) { if (e.reason === 'cap') state.hit = state.hit || 'cap'; else src.timedOut = true; src.skipped++; return unknownRec(c, e.reason === 'cap' ? 'request-cap' : 'time-budget'); } throw e; }
+    if (o.scanHash) scanOf.set(c.id, o.scanHash);
     const k = classify(c.officialUrl, o, { staleHours: src.staleHours, minBytes: cfg.minBytes, needValidators: src.needValidators, zeroLengthHead: ps(src.id).zeroLengthHead, placeholders: ps(src.id).placeholders }, now());
     if (k.transient) { src.run.push(c); if (++src.consec >= cfg.breakerAt) src.open = true; } else { src.consec = 0; src.run = []; }
     const p = prev[c.id] || {}, ok = k.status === 'reachable' || k.status === 'stale';
@@ -199,13 +202,17 @@ export async function run(opts) {
     const src = perSource[id] = { id, total: list.length, requests: 0, skipped: 0, consec: 0, run: [], open: false, staleHours: (cfg.perSource && cfg.perSource[id] && cfg.perSource[id].staleHours) || cfg.staleHours, skip: (cfg.perSource && cfg.perSource[id] && cfg.perSource[id].skip) || null, needValidators: Boolean(cfg.perSource && cfg.perSource[id] && cfg.perSource[id].needValidators) };
     // Skipped sources send nothing (every camera unknown by design). Others: the oldest-checked quota first, the rest carried forward.
     const ordered = src.skip ? list : oldestFirst(list, prev), n = src.skip ? list.length : Math.min(ordered.length, plan[id].quota);
-    const ctx = ctxFor(src), queue = ordered.slice(0, n);
+    const ctx = { ...ctxFor(src), prefixBytes: ps(id).prefixBytes }, queue = ordered.slice(0, n);
     for (const c of ordered.slice(n)) rec[c.id] = carry(c);
     src.scheduled = n;
     const t0 = Date.now(); // per-source runtime (item 28 stage 6): which source eats the time budget
     const conc = (cfg.perSource && cfg.perSource[id] && cfg.perSource[id].concurrency) || cfg.concurrency;
     await Promise.all(Array.from({ length: conc }, async () => { for (let c; (c = queue.shift());) rec[c.id] = await checkOne(c, src, ctx); }));
     src.ms = Date.now() - t0;
+    if (ps(id).sameBytesAt) { // one fixed picture behind many cameras = the "unavailable" sign, not a view
+      const n = new Map(); for (const c of list) { const h = scanOf.get(c.id); if (h) n.set(h, (n.get(h) || 0) + 1); }
+      for (const c of list) if ((n.get(scanOf.get(c.id)) || 0) >= ps(id).sameBytesAt && ['reachable', 'stale'].includes(rec[c.id].status)) rec[c.id] = { ...rec[c.id], status: 'unavailable', reason: 'placeholder-signature', lastSuccess: prev[c.id]?.lastSuccess || null, fingerprint: prev[c.id]?.fingerprint || null, consecutiveFailures: (prev[c.id]?.consecutiveFailures || 0) + 1 };
+    }
     // The failures that opened the breaker say the host is down, not that these cameras are: unknown like the rest of the source.
     if (src.open) for (const c of src.run) if (rec[c.id].status === 'unavailable') rec[c.id] = unknownRec(c, 'circuit-breaker');
   }));
