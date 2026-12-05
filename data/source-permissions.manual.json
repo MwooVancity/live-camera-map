@@ -515,6 +515,32 @@
       }
     },
     {
+      "id": "singapore-lta-cameras",
+      "name": "Traffic Images, Land Transport Authority (LTA) Singapore, via data.gov.sg (api.data.gov.sg/v1/transport/traffic-images)",
+      "section": "Camera registry sources (read by ops/importers/singapore.mjs)",
+      "folder": "",
+      "licence": "Singapore Open Data Licence version 1.0 (https://data.gov.sg/open-data-licence, read by Claude 2026-12-05 and re-read as page text by the importer every run): \"You can use, access, download, copy, distribute, transmit, modify and adapt the datasets, or any derived analyses or applications, whether commercially or non-commercially (“Use”).\" Condition: \"You must include in your products, applications or websites that Use the datasets, a conspicuous notice acknowledging the source of the datasets and including a link to the most recent version of this Licence.\" Restriction: \"You must not use the datasets in a way that suggests any official status or that an Agency endorses you or your Use of the datasets.\" Feed: https://api.data.gov.sg/v1/transport/traffic-images (no key; 8 cameras on 2026-12-05, 90 on 2026-06-01 when queried by date_time; every picture address is a new file each minute, so it is never kept). Camera names come from LTA's OneMotoring traffic-cameras page (https://onemotoring.lta.gov.sg/content/onemotoring/home/driving/traffic_information/traffic-cameras.html, the img alt text of the same 8 camera ids, read 2026-12-05); that page is the link-out for every camera. OWNER MUST SEE: OneMotoring is an LTA site outside the data.gov.sg licence; we take only the 8 short place labels and link to it. The importer stops if the licence page loses \"whether commercially or non-commercially\", the attribution sentence or \"Singapore Open Data Licence\".",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "quoted text: the Singapore Open Data Licence allows use whether commercially or non-commercially, with a conspicuous source notice and a link to the licence, and no suggestion of official endorsement; applies to the camera list, pictures unverified (link-out only); needs human review",
+      "attribution": "Contains information from Traffic Images (Land Transport Authority) accessed from data.gov.sg, made available under the Singapore Open Data Licence version 1.0.",
+      "provenance": "https://data.gov.sg/open-data-licence and https://api.data.gov.sg/v1/transport/traffic-images, read 2026-12-05; api.data.gov.sg/robots.txt answers 403 (no rules readable); data.gov.sg/robots.txt says Allow: /; onemotoring.lta.gov.sg/robots.txt sets only Crawl-delay: 1",
+      "imageStatus": "unverified: the licence covers datasets; whether the camera pictures are covered is not stated separately; link-out only to the OneMotoring page",
+      "reviewedAt": "2026-12-05",
+      "reviewedBy": "claude-doc-read",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "whether commercially or non-commercially",
+        "url": "https://data.gov.sg/open-data-licence"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
       "id": "brla-dotd-cameras",
       "name": "Traffic Camera, Louisiana DOTD cameras in Greater Baton Rouge, City of Baton Rouge open data (Socrata dataset 6z6u-ts44)",
       "section": "Camera registry sources (read by ops/importers/brla.mjs)",

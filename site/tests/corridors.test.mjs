@@ -89,7 +89,9 @@ test('built pages: five corridor pages, no picture elements, no competitor name,
   const pages = [...readPages().entries()].filter(([r]) => /^\/corridors\/[^/]+\/$/.test(r));
   assert.equal(pages.length, 5);
   for (const [r, html] of pages) {
-    assert.ok(!/<(img|video|source|iframe|picture|canvas)\b/i.test(html.replace(/<noscript[\s\S]*?<\/noscript>/gi, '')), `${r}: picture element`);
+    // Owner 2026-12-05: lazy agency camera pictures may show; no other img, video or frame.
+    for (const m of html.matchAll(/<img\b[^>]*>/gi)) assert.match(m[0], /loading="lazy"[^>]*referrerpolicy="no-referrer"/, `${r}: img that is not an agency camera picture`);
+    assert.ok(!/<(video|source|iframe|picture|canvas)\b/i.test(html.replace(/<noscript[\s\S]*?<\/noscript>/gi, '')), `${r}: picture element`);
     assert.ok(!/argos/i.test(html), `${r}: competitor name`);
     assert.match(html, /How the order is worked out/, r);
     assert.match(html, /Helpful:.*Gain:.*HCU:/s, r);

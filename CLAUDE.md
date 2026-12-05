@@ -8,7 +8,7 @@ Free, search-first world traffic-camera directory plus the GEV map at /map/. Bea
   Never call a feature "blocked": give it a next action in plan.md.
 
 ## Hard rules
-- **Link-out only.** No image embed, proxy or cache unless `sources.json` permission is `allowed`; only Mike sets `allowed` (data/owner-approvals.json).
+- **Pictures (owner 2026-12-05: "Just do it").** Camera pictures show via `<img>` straight from the agency when `sources.json` image_display is `allowed` (terms forbid = off; owner-approvals.json pictureDisplay); never proxy or store.
 - **Licences.** Every source ships with a row in data/source-permissions.json quoting its terms. Public free data with no terms = use it with credit, remove same day if asked. Off only if terms say paid, non-commercial, no reuse or written permission needed. If GEV's own data notes say a source is usable, use it (quote GEV). No permission emails. Unknown commercial use = disabled.
   OpenSky OFF until written commercial permission. TeleGeography never ships or is reachable.
 - **gev/ is immutable.** Never edit, delete, rename, reformat or patch it. Check: in gev/, `git status --porcelain` empty and `git rev-parse HEAD` = ops/upstream-base.txt. Upstream edit needed = stop, explain, offer an external workaround. A hidden button is not a disabled feature: the route must be unreachable too. Never weaken GEV security or strip proxy headers.

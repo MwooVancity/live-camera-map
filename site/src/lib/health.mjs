@@ -72,6 +72,12 @@ export function cityHealth(cams, health, now = new Date()) {
   return { block: { asof: health.generatedAt, total: cams.length, counts: tally(cams, health, now), roads, statusOf: (id) => statusOf(id, health, now), checkedText: (id) => checkedText(id, health, now), record: (id) => health.cameras[id] || null }, reason: null };
 }
 
+// Owner 2026-12-05: show the agency's own picture only when the source's image_display is allowed AND the link is a picture:
+// never a source whose link is a web page (checker skip link-is-a-web-page); the health record says image/*, or the address ends .jpg/.jpeg/.png.
+export const pictureOk = (c, source, record) => source?.permissions?.image_display === 'allowed'
+  && CONFIG.perSource?.[c.sourceId]?.skip !== 'link-is-a-web-page' && /^https:\/\//i.test(c.officialUrl || '') // http would be mixed content
+  && (/^image\//i.test(record?.contentType || '') || /\.(jpe?g|png)(\?|$)/i.test(c.officialUrl || ''));
+
 // Cameras of sources our checker never requests (CONFIG.perSource skip): unknown by design, so no page may say every camera is checked.
 export const neverChecked = (cams) => cams.filter((c) => CONFIG.perSource?.[c.sourceId]?.skip).length;
 

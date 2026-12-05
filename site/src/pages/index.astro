@@ -39,12 +39,13 @@ import { SILOS, loadLayers, nowRows } from '../lib/layer-pages.mjs';
 const nowList = nowRows(loadLayers());
 const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
 ---
-<Base title={`Free traffic cameras and 3D Earth map | ${SITE_NAME}`} description={`Free traffic camera directory: ${traffic} official traffic camera links${rivers} in ${nCountries} countries. Plus a 3D globe with earthquakes, fires, wind, satellites and airspace. No account.`} route="/" noSearch ld2={{ '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/' }}>
+<Base title={`Free traffic cameras and 3D Earth map | ${SITE_NAME}`} description={`Free traffic camera directory: ${traffic} official traffic camera links${rivers} in ${nCountries} countries. Plus a 3D globe with earthquakes, fires, wind, satellites and airspace. No account.`} route="/" noSearch ld2={{ '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/', isAccessibleForFree: true }}>
   <Earth label={`The Earth at night with the positions of our ${num(total)} cameras`} />
   <section class="hero">
     <p class="kicker">Free. {nCountries} countries. {sourcesN} public sources.</p>
     <h1>Find public traffic cameras on one&nbsp;globe.</h1>
     <p class="lead">Pick a road or city, open each camera at its official source, and see alerts, fires and quakes around it. Independent, no account.</p>
+    <p class="meta" data-free>Everything here is free, with no paid plan: the 3D globe, every camera link and its latest link check, and the camera lists as CSV, GeoJSON and KML downloads. At least one large camera map site sells its 3D globe and data export as monthly paid plans (its price page, read 2026-11-24).</p>
     <div id="hero-search" class="search hero-search" role="search">
       <form hidden>
         <label class="sr" for="hero-search-box">Search cities, roads and places</label>

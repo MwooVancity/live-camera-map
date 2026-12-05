@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { DIST, SITE_URL } from './helpers.mjs';
+import { DIST, SITE_URL, PIC_HOSTS } from './helpers.mjs';
 import { MAP_BROWSER_HOSTS } from '../src/lib/privacy-facts.mjs';
 
 const walk = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : [p]; });
@@ -41,6 +41,7 @@ test('no external script, stylesheet, font, image, frame or media request outsid
     for (const m of t.matchAll(/<(script|link|img|source|video|audio|embed|object|iframe)\b[^>]*?\b(?:src|href|data)="(https?:)?\/\/([^"/]+)[^"]*"/gi)) {
       if (m[1].toLowerCase() === 'link' && /rel="(canonical|alternate)"/i.test(m[0])) continue;
       if (m[1].toLowerCase() === 'script' && m[3] === 'www.googletagmanager.com') continue; // Google Analytics (owner 2026-12-03), named on /privacy/
+      if (m[1].toLowerCase() === 'img' && PIC_HOSTS.has(m[3])) continue; // agency pictures of image_display-allowed sources (owner 2026-12-05), hosts named on /privacy/
       if (m[1].toLowerCase() === 'iframe') continue; // the map frame: its host is set by PUBLIC_GEV_EMBED_URL and is covered by the map-engine section (see the next test)
       assert.fail(`${f}: ${m[1]} loads from ${m[3]}`);
     }
@@ -109,4 +110,10 @@ test('no ad network code in the built site; the check catches a planted tag', ()
 test('Google Analytics without a pop-up: the privacy page says it runs on every page, names both cookies and how to block it', () => {
   assert.ok(privacy.includes('Every page loads Google Analytics when it opens; we do not ask first'));
   assert.ok(privacy.includes('_ga_BWG2QY8MM1') && privacy.includes('tools.google.com/dlpage/gaoptout'));
+});
+
+test('the home page sends the three named analytics events, and the privacy page names them', () => {
+  const home = readFileSync(join(DIST, 'index.html'), 'utf8');
+  for (const n of ['site_search', 'official_link_click', 'map_open']) assert.ok(home.includes(`'${n}'`), n);
+  assert.ok(privacy.includes('We also count three events: the words typed into our search box'));
 });

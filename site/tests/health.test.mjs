@@ -199,6 +199,18 @@ test('a shared check time is printed once only when every row has the same one',
   assert.equal(sharedCheckText([]), '');
 });
 
+// Owner 2026-12-05: pictures only for image_display-allowed sources and only when the link is a picture.
+import { pictureOk } from '../src/lib/health.mjs';
+test('pictureOk: allowed source + picture link only; web-page sources, http and non-allowed sources stay links', () => {
+  const ok = { permissions: { image_display: 'allowed' } }, no = { permissions: { image_display: 'unverified' } };
+  assert.equal(pictureOk({ sourceId: 'caltrans', officialUrl: 'https://x.gov/a.jpg' }, ok, null), true);
+  assert.equal(pictureOk({ sourceId: 'caltrans', officialUrl: 'https://x.gov/a.jpg' }, no, null), false);
+  assert.equal(pictureOk({ sourceId: 'caltrans', officialUrl: 'http://x.gov/a.jpg' }, ok, null), false);
+  assert.equal(pictureOk({ sourceId: 'delaware-deldot', officialUrl: 'https://deldot.gov/a.jpg' }, ok, null), false);
+  assert.equal(pictureOk({ sourceId: 'taiwan-thb', officialUrl: 'https://x.tw/snapshot' }, ok, null), false);
+  assert.equal(pictureOk({ sourceId: 'taiwan-thb', officialUrl: 'https://x.tw/snapshot' }, ok, { contentType: 'image/jpeg' }), true);
+});
+
 import { signText } from '../src/lib/health.mjs';
 test('only a matched sign gets the sign wording', () => {
   assert.match(signText({ reason: 'placeholder-signature' }), /unavailable.*matched by its size/);

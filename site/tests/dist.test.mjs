@@ -6,7 +6,7 @@ import { readFileSync, existsSync, mkdtempSync, mkdirSync, writeFileSync } from 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { DIST, SITE_URL, CAMERA_HOSTS, readPages, buildOutDir, titleOf, isNoindex, sitemapViolations } from './helpers.mjs';
+import { DIST, SITE_URL, CAMERA_HOSTS, stripPics, readPages, buildOutDir, titleOf, isNoindex, sitemapViolations } from './helpers.mjs';
 import { countsBy, countryOf } from '../../ops/importers/lib/registry.mjs';
 import { curatedPlaces, regionInfo, cityQuality } from '../src/lib/pages.mjs';
 
@@ -42,8 +42,10 @@ test('descriptions are unique', () => {
   }
 });
 
-test('no camera image or media on any page (link-out only)', () => {
-  for (const [route, html] of pages) {
+test('no camera image or media on any page, except agency pictures of image_display-allowed sources (owner 2026-12-05)', () => {
+  assert.equal(stripPics('<figure class="campic"><img src="https://informo.madrid.es/cameras/C.jpg"></figure>').includes('<img'), true, 'a non-allowed source picture is kept, so it fails below');
+  for (const [route, full] of pages) {
+    const html = stripPics(full);
     // our own recorded guide media is the one exception, and only from our own folder
     const rest = /^\/guides\/[a-z0-9-]+\/$/.test(route) ? html.replace(/<(?:img|source)\b[^>]*\bsrc="\/guide-media\/[a-z0-9-]+\/[\w.-]+"[^>]*>/gi, '').replace(/<video\b[^>]*\bposter="\/guide-media\/[a-z0-9-]+\/[\w.-]+"[^>]*>/gi, '') : html;
     assert.ok(!/<img\b/i.test(rest), `${route}: has an <img>`);
@@ -255,7 +257,7 @@ test('old two-level addresses are gone and nothing links them (no redirects need
   for (const [route, html] of pages) for (const m of html.matchAll(/href="(\/cameras\/(?:california|british-columbia)\/[^"]*)"/g)) assert.fail(`${route} links old address ${m[1]}`);
 });
 // C4: a country with one region and no city page repeats that region's page, so its hub is noindex and out of the sitemap.
-const ONE_REGION_HUBS = new Set(['hong-kong', 'iceland', 'united-kingdom', 'australia', 'italy', 'luxembourg', 'colombia', 'japan', 'norway',
+const ONE_REGION_HUBS = new Set(['hong-kong', 'iceland', 'united-kingdom', 'australia', 'italy', 'luxembourg', 'colombia', 'japan', 'norway', 'singapore',
   ...(cameras.some((c) => c.sourceId === 'tarktee-cameras') ? [] : ['estonia'])]); // Estonia has a second region only when the Tarktee pack has loaded
 test('country hubs: in the sitemap, canonical, and each region hub says which country it is in and links it', () => {
   const xml = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
@@ -299,7 +301,7 @@ test('Finland city pages: every link goes to weathercam.digitraffic.fi as a link
     for (const l of links) assert.match(l, /^https:\/\/weathercam\.digitraffic\.fi\/C\d{7}\.jpg$/, r);
     assert.ok(/second part of these stations/.test(html) && /no direction/.test(html), `${r}: place and direction explained`);
     assert.ok(!/camera facing/.test(html), r);
-    assert.ok(!/<img /.test(body(r).replace(/<header[\s\S]*?<\/header>/, '')), `${r}: no image tag`);
+    assert.ok(!/<img /.test(stripPics(body(r).replace(/<header[\s\S]*?<\/header>/, ''))), `${r}: no image tag other than the agency's own pictures`);
   }
 });
 test('Quebec: 13 region hubs (Abitibi-Temiscamingue has 1 camera: no page), no city pages, every camera of the region listed once with a quebec511.info link', () => {

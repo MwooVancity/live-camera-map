@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import Base from '../../layouts/Base.astro';
 import { SITE_NAME } from '../../config.mjs';
 import { cameras, sources, registryDate } from '../../lib/data.mjs';
-import { loadHealth, answered } from '../../lib/health.mjs';
+import { loadHealth, answered, pictureOk } from '../../lib/health.mjs';
 
 const root = resolve(process.cwd(), '..');
 const rowsById = new Map(JSON.parse(readFileSync(resolve(root, 'data/source-permissions.json'), 'utf8')).sources.map((r) => [r.id, r]));
@@ -19,7 +19,7 @@ const isUrl = (u) => /^https?:\/\//.test(u || '');
 ---
 <Base title={`Who runs each camera network and what licence lists it | ${SITE_NAME}`} description={`For each of ${cards.length} official traffic camera networks: the publisher, the licence sentence we rely on, the date we read it, and how often its links answered.`} route="/sources/" crumbs={[{ name: 'Camera sources', route: '/sources/' }]}>
   <h1>Camera sources and licences</h1>
-  <p>{SITE_NAME} lists {cameras.length} cameras from {cards.length} official networks. Each card says who runs the network, the licence sentence that lets us list its camera data, the date we last read those terms, and the share of our link checks that answered. We show no camera pictures: every camera is a link to the official source.</p>
+  <p>{SITE_NAME} lists {cameras.length} cameras from {cards.length} official networks. Each card says who runs the network, the licence sentence that lets us list its camera data, the date we last read those terms, and the share of our link checks that answered. Every camera links to the official source; where the card says so, the agency's latest picture also shows, loaded by your browser straight from the agency.</p>
   <div data-block="sources" data-basis="registry" data-source="data/source-permissions.json and data/camera-registry" data-asof={registryDate} data-count={cards.length}>
   {cards.map(({ s, n, row }) => {
     const mp = row?.metadataPermission;
@@ -32,7 +32,7 @@ const isUrl = (u) => /^https?:\/\//.test(u || '');
           <dt>Licence</dt><dd>{s.license && s.license !== 'unverified' ? s.license : row?.enabled ? 'no licence stated by the source; listed as links only, by the site owner\'s recorded decision' : 'unverified'}</dd>
           <dt>Licence sentence</dt>
           <dd>{!row ? 'licence evidence not recorded' : mp?.quote ? <>&ldquo;{noUrl(mp.quote)}&rdquo;{isUrl(mp.url) && <> (<a href={mp.url} rel="nofollow noopener">source</a>)</>}</> : 'no licence sentence recorded'}. {mp?.status === 'unverified' || !mp?.status ? `We found no sentence in the source's terms that grants reuse${row?.enabled ? `; the site owner decided on ${row.ownerApprovedAt || row.reviewedAt} to list these cameras as links only, and they are left out of the downloads` : ''}` : `Our record of it: ${mp.status}`}{row ? ` (terms read ${row.reviewedAt})` : ''}.</dd>
-          <dt>Pictures</dt><dd>Not shown: we only link to the official picture. {row?.imagePermission?.status === 'allowed' ? 'The source allows showing them.' : 'No permission to show the pictures is on record.'}</dd>
+          <dt>Pictures</dt><dd>{cameras.some((c) => c.sourceId === s.id && pictureOk(c, s, null)) ? 'Shown beside each camera (loaded by your browser straight from the agency\'s server; we never copy or store them), by the site owner\'s decision of 2026-12-05.' : s.permissions?.image_display === 'allowed' ? 'Not shown: the official link is a web page, not a picture, so we only link to it.' : 'Not shown: the source\'s own terms do not allow it, so we only link to the official picture.'}</dd>
           <dt>Credit line</dt><dd>{noUrl(row?.attribution || (s.attribution !== 'unverified' ? s.attribution : null) || 'not recorded')}</dd>
           <dt>Links answered, recent runs</dt><dd>{hf ? answered(hf.perSource?.[s.id]?.history) : '-'}</dd>
         </dl>

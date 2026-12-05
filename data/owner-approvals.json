@@ -40,5 +40,53 @@
       "by": "Mike (owner), in chat 2026-11-25: asked 'Taiwan's Water Resources Agency has an explicit open licence (Government Open Data License 1.0), and 132 river cameras are ready to turn on. Open them link-only like the other two?' he answered 'Yes'",
       "scope": "THIS SOURCE ID ONLY (taiwan-wra-cameras): the row may be allowed_per_doc (Government Open Data License 1.0) and only link-only, with the attribution shown wherever its cameras appear; imagePermission stays unverified. Does not open any other source."
     }
-  ]
+  ],
+  "pictureDisplay": {
+    "approvedAt": "2026-12-05",
+    "by": "Mike (owner), in chat 2026-12-05: \"We don't need to get permissions for camera pictures. Just do it.\"",
+    "scope": "Sets data/camera-registry/sources.json permissions.image_display = \"allowed\" for every camera source except those whose own terms forbid it. The visitor's browser loads the picture straight from the agency; we never proxy, cache or copy (image_caching and image_redistribution stay unverified). Does not change any data/source-permissions.json row.",
+    "on": [
+      "caltrans",
+      "ontario-511",
+      "alberta-511",
+      "digitraffic",
+      "quebec-mtmd",
+      "toronto-traffic",
+      "calgary-traffic",
+      "hongkong-traffic",
+      "iceland-vegagerdin",
+      "austin-traffic",
+      "drivebc",
+      "tfl-jamcams",
+      "nsw-live-traffic",
+      "taiwan-thb",
+      "iowa-dot",
+      "a22-brennero",
+      "brla-dotd",
+      "georgia-511",
+      "maryland-chart-cameras",
+      "medellin-simm-cameras",
+      "taiwan-wra-cameras",
+      "odot-tripcheck",
+      "mlit-river",
+      "tallinn-ristmikud",
+      "catalonia-transit",
+      "delaware-deldot",
+      "king-county-roads",
+      "txdot-its",
+      "wsdot-cameras",
+      "vegvesen-cameras",
+      "montreal-osm-cameras"
+    ],
+    "off": [
+      {
+        "id": "madrid-camaras",
+        "reason": "terms forbid: datos.madrid.es legal notice says the reuse permission does not apply to images, videos or other multimedia"
+      },
+      {
+        "id": "cita-lu-cameras",
+        "reason": "terms forbid: CITA site footer \"Copyright 2012 CITA - All rights reserved\" (and the link is a web page)"
+      }
+    ]
+  }
 }

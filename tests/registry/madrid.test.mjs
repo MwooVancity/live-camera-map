@@ -237,8 +237,8 @@ test('licence row: madrid-camaras-cameras passes the gate, quotes the CC BY data
   assert.match(r.imageStatus, /^unverified/);
 });
 
-test('health config: informo.madrid.es is probed one worker, HEAD only, 250 ms apart (its robots.txt has no rules, a real picture and a made-up number answer differently)', () => {
-  assert.deepEqual(CONFIG.perSource['madrid-camaras'], { concurrency: 1, hostDelayMs: 250, staleHours: 6 });
+test('health config: informo.madrid.es is never probed since 2026-12-03 (Akamai 403 to scripts; a browser still sees the picture): every Madrid camera is not checked', () => {
+  assert.deepEqual(CONFIG.perSource['madrid-camaras'], { skip: 'host-blocks-automated-checks' });
 });
 
 const REAL = join(here, '..', '..', 'data', 'camera-registry');

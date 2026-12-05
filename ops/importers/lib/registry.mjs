@@ -12,6 +12,7 @@ import { TW_REGION, TW_COUNTRY } from './taiwan.mjs';
 import { IA_REGION, IA_COUNTRY } from './iowa.mjs';
 import { GA_REGION, GA_COUNTRY } from './georgia.mjs';
 import { A22_REGION, A22_COUNTRY } from './a22.mjs';
+import { SG_REGION, SG_COUNTRY } from './singapore.mjs';
 import { LA_REGION, LA_COUNTRY } from './brla.mjs';
 import { MADRID_REGION, MADRID_COUNTRY } from './madrid.mjs';
 import { LN_REGION, LN_COUNTRY } from './tfl.mjs';
@@ -118,6 +119,7 @@ export const REGION_COUNTRY = {
   [TW_REGION.slug]: TW_COUNTRY, // Taiwan: one region, the Highway Bureau provincial-road CCTV list (road code and kilometre mark kept as text, no city field, so no city pages)
   [IA_REGION.slug]: IA_COUNTRY, // Iowa: one region, the Iowa DOT's own camera list (route kept as road, DOT type and function kept as text, no city field, so no city pages)
   [GA_REGION.slug]: GA_COUNTRY, // Georgia: one region, GDOT 511GA's camera list as copied by Georgia Emergency Management (road kept as road, direction kept as text, no city field, so no city pages); owner-approved link-out, no licence found
+  [SG_REGION.slug]: SG_COUNTRY, // Singapore: one region, LTA's own data.gov.sg camera list (no road or city field, so no city pages)
   [A22_REGION.slug]: A22_COUNTRY, // A22 Brenner motorway (Italy): one region, Autobrennero's own webcams from the Open Data Hub (kilometre mark and carriageway side kept as text, no city field, so no city pages)
   [LA_REGION.slug]: LA_COUNTRY, // Louisiana: one source, LADOTD cameras in Greater Baton Rouge as listed by the City of Baton Rouge open data portal (511LA camera code kept as the name, no city field, so no city pages; the region page says it is Greater Baton Rouge only)
   [MADRID_REGION.slug]: MADRID_COUNTRY, // Madrid (Spain): one source, the City of Madrid's own traffic camera list (camera number kept in the name text, no city or road field, so no city pages; the region page says it is the city of Madrid only, not the DGT national feed)
@@ -166,10 +168,13 @@ export function mergeSource(all, sourceId, mine) {
   const key = (c) => String((c && c.sourceId) || '');
   return [...others, ...mine].map((c, i) => [c, i]).sort((a, b) => key(a[0]).localeCompare(key(b[0])) || a[1] - b[1]).map(([c]) => c);
 }
-// sources.json: replace rows with the same id, keep every other row.
+// sources.json: replace rows with the same id, keep every other row. The owner's picture decision (permissions.image_display,
+// set from data/owner-approvals.json pictureDisplay 2026-12-05) is carried over, so an importer run never silently resets it.
 export function upsertSources(existing, mine) {
   const ids = new Set(mine.map((s) => s.id));
-  return [...(Array.isArray(existing) ? existing.filter((s) => s && !ids.has(s.id)) : []), ...mine];
+  const old = new Map((Array.isArray(existing) ? existing : []).filter((s) => s && s.id).map((s) => [s.id, s]));
+  const keep = (s) => { const d = old.get(s.id)?.permissions?.image_display; return d && s.permissions ? { ...s, permissions: { ...s.permissions, image_display: d } } : s; };
+  return [...(Array.isArray(existing) ? existing.filter((s) => s && !ids.has(s.id)) : []), ...mine.map(keep)];
 }
 // A registry file that exists but is not a JSON array (cut off, hand-edited) must stop the import: merging into "null" would drop every other source's rows.
 export const registryUnreadable = (path) => existsSync(path) && !Array.isArray(readJsonOrNull(path));

@@ -1,38 +1,26 @@
 # Plan: God's Eye View (godseyeview.ca)
 
-Older: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-full.md.
+Goal: beat godsviewai.com, argosatlas.com, godseyeview.space. Older text: docs/archive/plan-2026-12-05-before-streamline.md.
 
 ## Next (top to bottom; the Stop hook reads this heading)
-1. WAITING search data: local time; road pages up to 15 phone screens with closures. Near, layers, home checked live 2026-11-30.
-2. WAITING Mike: uses film failed review twice; not posted. Open: rights (California, NASA GIBS), phone overlays, post text, takedown plan. Packet: 2026-11-30-video-end-to-end.md.
-3. WAITING owner: 0 of 5 guides pass guide-gate; first pass needs its PAGES.md line.
-4. WAITING iPhone: map service worker (ops/deploy/map-sw) runs radar, clouds, lightning, bikes, some transit and rail; not seen on an iPhone.
-5. WAITING server: 813 parity gaps (old pin); adsb.lol 500 a day. NO SPEND (Mike 12-01): no voice, Google 3D. Free keys: OpenAQ, AISStream, TomTom. iNaturalist terms unread. Cables: open data. Directions off at high traffic.
-6. WAITING feed: Estonia road page is an old cached copy (feed times out). Never merge the 558 views; tfl and taiwanwra keep their last good rows.
-7. WAITING search data (minute-fresh; few places): I-10 truck parking (6 sites), Hong Kong journey times. WAITING go-live: reliability history, refresh interval, incident to camera.
-8. WAITING search data: border, agency, ferry, hazard pages, Photon, Queensland, Kentucky, Spanish.
-9. WAITING go-live: HSTS, real phone, mobile speed, Rich Results Test, licence expiry 2027-05-21.
-10. WAITING go-live: free listings (awesome-lists, OSM wiki), owner posts;
-12. WAITING server or keys: Ontario, WSDOT, BK-1, BD-1, CCTV-NOSWITCH, /api/route throttle, proxy CSP, rehearsals, then live layers; /api/firms and /api/mapillary/status in the proxy. SWEEP 12.
+1. WAITING 2026-12-05 deploy runs (~50 min each). GO LIVE TONIGHT 12-05: Caltrans full recheck (3 deploys) -> rebuild 154-URL list + crawl (done once: 0 problems) -> fresh ChatGPT GO -> Mike "go live" -> Search Console sitemap.
+2. OWNER: SERVER (Mike buys Hetzner ~$10 CAD/mo): then planes, ships, live layers via server-deploy.yml. Mike gives IP; key is ready.
+3. WAITING 2026-12-05 go-live first. Rival gaps (12-01 packets): brand pages (alternative, how-to, compare; guide-gate needs 3 reviews), planes/ships/radar (server), pictures (owner 12-05: show them, browser loads from agency). Launch all 154 gated pages at once (owner 12-05).
+4. WAITING 2026-12-05 agents running: BUILDING (agents): camera pictures, Singapore+NZ cameras, search/link-click analytics. NEXT: road coverage score, I-95/I-90/I-10/401 pages, per-camera pages with uptime, search/near-me without JS. KEYS (Mike signs up): Ohio OHGO, 511NY, DriveNC, Ontario, Alberta. Packet: 2026-12-05-rival-gap-crawl.md.
+5. WAITING go-live. Then (ChatGPT 12-05): improve road and corridor pages, then city pages, honest status labels, mobile finding, coverage page.
+6. WAITING: Estonia feed times out (cached page); iPhone map test; licence expiry 2027-05-21.
 
 ## 1. OWNER ONLY
-- NAME: owner 2026-11-29 "Keep the name change it later if googlr penalty". Trademark (godseyeview.ai/brand); rename on a complaint or penalty.
-- Ask 5 people to find a named camera on their phone (4 must do it in 20 s).
-- GO LIVE: ChatGPT 12-05 NOT-READY (2026-12-05-whats-next-handoff.md). Claude next: URL list + crawl of every route after Caltrans recheck (~13:00 UTC 12-05); Madrid/Iowa/Estonia; per-type gates; old domain redirect; HSTS; map credits. Mike: iPhone test, 5-person test, operator name. Then GO, go-live.json, Mike.
-- Keys by `gh secret set NAME --repo MwooVancity/live-camera-map` (Ontario 511, WSDOT). Sign-ups: Georgia, Utah, Alaska, Wisconsin, Sweden, Oregon TTIP, 511NY, Arizona, Ohio, AFDC.
-- Social: no account yet. Mike: email, password, birthday, codes, terms. Post nothing before go-live.
-- Fix: build-inventory.mjs run locally drops the ECCC row. Stop the staging schedule? OpenSky not bought until traffic (owner 11-30).
-- Before ads: licence rows, Cesium credit, Esri imagery, OSM tiles. Optional: OpenSky.
+- Say "go live" after ChatGPT GO. Buy server; Hetzner console: add SSH key, send IP.
+- iPhone map test; 5 people find a named camera in 20 s.
+- Social accounts (post nothing before go-live). Keys via `gh secret set NAME --repo MwooVancity/live-camera-map`.
+- About page: name the operator? Brand: keep name, rename on complaint (owner 11-29).
 
-## 2. STATUS
-- Site: godseyeview.ca, live, noindex; worldtrafficcameras.com dropped, still attached in Cloudflare. Google and Bing verified.
-- Counts: `node ops/status-counts.mjs`.
-
-- After go-live measure US ranking (.ca is a Canada signal). Open-Meteo is restricted.
+## 2. PARKED (not now)
+- Guides (0 of 5 pass), uses film (rights open), Spanish, border/ferry/hazard pages, sign-up keys (Ontario, WSDOT, Georgia...), ads.
 
 ## 9. DEBATE LOG (older rows: archive)
 | Date | Asked | Outcome (file) |
 |---|---|---|
 | 2026-12-05 | What next, how close? ChatGPT: NOT-READY | PROMPT: docs/chatgpt-prompts/2026-12-05-whats-next-handoff.md (decision at end). MISSING: URL list, crawl, phone tests, Madrid/Iowa UNKNOWN. |
 | 2026-12-01 | Better than rivals? ChatGPT, Gemini: MIXED | PROMPT: docs/chatgpt-prompts/2026-12-01-better-than-rivals.md (decision at end). MISSING: phone, testers, Caltrans picture permission UNKNOWN. |
-| 2026-12-01 | Rival 38,000 pages: copy? ChatGPT: no; 10-20 pages first | PROMPT: docs/chatgpt-prompts/2026-12-01-rival-38000-pages.md (decision at end). MISSING: their index count UNKNOWN. |

@@ -17,6 +17,17 @@ function registryHosts() {
   return [...hosts];
 }
 const REG_HOSTS = registryHosts();
+// Owner 2026-12-05: a camera picture may show in an <img> only when its host belongs ONLY to sources whose sources.json
+// permissions.image_display is "allowed" (a host shared with a non-allowed source stays refused). Video, iframe and CSS stay refused.
+export function pictureHosts(cams, sources) {
+  const ok = new Set((sources || []).filter((s) => s && s.permissions && s.permissions.image_display === 'allowed').map((s) => s.id));
+  const yes = new Set(), no = new Set();
+  for (const c of cams || []) { try { (ok.has(c.sourceId) ? yes : no).add(new URL(c.officialUrl).hostname); } catch { /* not a URL */ } }
+  return [...yes].filter((h) => !no.has(h));
+}
+const readReg = (n) => { const p = fileURLToPath(new URL('../../data/camera-registry/' + n, import.meta.url)); return existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : []; };
+const PIC_HOSTS = new Set(pictureHosts(readReg('cameras.json'), readReg('sources.json')));
+const isPictureHost = (url) => { if (/\s|,/.test(url.trim())) return false; /* a srcset list: refuse */ try { return PIC_HOSTS.has(new URL(url).hostname); } catch { return false; } };
 const isCameraHost = (url) => { try { const h = new URL(url, 'https://own.invalid/').hostname; return REG_HOSTS.some((x) => h === x || h.endsWith('.' + x)); } catch { return false; } };
 
 function walk(dir, out = []) {
@@ -63,6 +74,7 @@ export function gate(dist, pagesMd = '', now = new Date()) {
     // every tag of these kinds whole (a quoted > does not end it), then each of its address attributes, quoted or not
     for (const t of p.html.matchAll(/<(img|video|source|iframe|embed|object|picture)\b((?:"[^"]*"|'[^']*'|[^>"'])*)>/gi)) for (const a of t[2].matchAll(/(?:^|\s)(?:src|srcset|data|poster)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/gi)) {
       const m = t, url = a[1] ?? a[2] ?? a[3];
+      if (m[1].toLowerCase() === 'img' && isPictureHost(url)) continue; // owner 2026-12-05: pictures of image_display-allowed sources, <img> only
       if (CAMERA_HOSTS.some((h) => url.includes(h)) || isCameraHost(url) || (m[1].toLowerCase() === 'img' && /cctv|\/camera\//i.test(url))) errors.push(`${route}: camera media on page (${m[1]} ${url.slice(0, 60)}) breaks link-out only`);
       if (m[1].toLowerCase() === 'video' && !(/^\/guides\/[a-z0-9-]+\/$/.test(route) && /^\/guide-media\/[a-z0-9-]+\/[\w.-]+$/.test(url))) errors.push(`${route}: <video> tag breaks link-out only`);
     }

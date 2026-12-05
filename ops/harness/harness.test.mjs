@@ -54,7 +54,17 @@ const md = ['/', '/map/', '/cameras/', '/cameras/us/', '/cameras/us/ca/', '/came
 
 test('good fixture passes the page gate', () => assert.deepStrictEqual(gate(site(), md), []));
 test('orphan page fails', () => assert.ok(gate(site({ extra: (w) => w('lonely', page('<p>hi</p>')) }), md).some((e) => /orphan/.test(e))));
-test('camera image fails link-out rule', () => assert.ok(gate(site({ city: (c, b) => page(b + '<img src="https://cwwp2.dot.ca.gov/x.jpg">') }), md).some((e) => /link-out/.test(e))));
+// Owner 2026-12-05: pictures of image_display-allowed sources (Caltrans) may show in an <img>; a source whose terms forbid it (Madrid) still fails.
+test('camera image of a non-allowed source fails link-out rule (failing fixture); an allowed source picture passes', () => {
+  assert.ok(gate(site({ city: (c, b) => page(b + '<img src="https://informo.madrid.es/cameras/Camara08337.jpg">') }), md).some((e) => /link-out/.test(e) && /madrid/.test(e)));
+  assert.deepStrictEqual(gate(site({ city: (c, b) => page(b + '<img src="https://cwwp2.dot.ca.gov/x.jpg" alt="x">') }), md), []);
+  assert.ok(gate(site({ city: (c, b) => page(b + '<iframe src="https://cwwp2.dot.ca.gov/x.jpg"></iframe>') }), md).some((e) => /link-out/.test(e)), 'only <img> is allowed, never an iframe');
+});
+test('pictureHosts: a host shared with a non-allowed source is refused', async () => {
+  const { pictureHosts } = await import('./page-gate.mjs');
+  const src = [{ id: 'a', permissions: { image_display: 'allowed' } }, { id: 'b', permissions: { image_display: 'unverified' } }];
+  assert.deepStrictEqual(pictureHosts([{ sourceId: 'a', officialUrl: 'https://x.org/1.jpg' }, { sourceId: 'a', officialUrl: 'https://y.org/1.jpg' }, { sourceId: 'b', officialUrl: 'https://y.org/2.jpg' }], src), ['x.org']);
+});
 test('block without source or as-of fails', () => assert.ok(gate(site({ city: (c, b) => page(b + '<section data-block="weather"><p>w</p></section>') }), md).filter((e) => /no data-(source|asof)/.test(e)).length >= 2));
 const live = (asof) => `<section data-block="road-conditions" data-source="Caltrans" data-asof="${asof}"><p>Closure on the main road today.</p></section>`;
 const withLive = (b, asof) => b.replace('<section data-block="cameras"', live(asof) + '<section data-block="cameras"'); // conditions go above the camera list
@@ -109,14 +119,14 @@ test('road pages that share their sentences fail the duplicate check', () => {
 test('road page without a Beats Argos line fails', () => assert.ok(gate(roadSite(), roadMd.split('\n').filter((l) => !l.includes('/roads/sr-1/')).join('\n')).some((e) => /\/roads\/sr-1\/: PAGES.md/.test(e))));
 
 // ---- British Columbia (second region): link-out for drivebc.ca pictures, and the silo rule for a region with few cities ----
-test('a DriveBC camera picture in an image tag fails the link-out rule (failing fixture); a plain link to it is fine', () => {
-  const bad = gate(site({ city: (c, b) => page(b + '<img src="https://www.drivebc.ca/images/520.jpg">') }), md);
+test('a DriveBC camera picture in a video tag fails the link-out rule (failing fixture); a plain link to it is fine', () => {
+  const bad = gate(site({ city: (c, b) => page(b + '<video src="https://www.drivebc.ca/images/520.jpg"></video>') }), md);
   assert.ok(bad.some((e) => /link-out/.test(e) && /drivebc/.test(e)), bad.join('\n'));
   assert.deepStrictEqual(gate(site({ city: (c, b) => page(b + a('https://www.drivebc.ca/images/520.jpg', 'Britannia')) }), md), []);
 });
 // ---- Finland and Quebec link-out hosts (2026-11-23) ----
 test('a Finland or Quebec camera picture or video in a page tag fails the link-out rule (failing fixtures); plain links are fine', () => {
-  for (const [tag, host] of [['<img src="https://weathercam.digitraffic.fi/C0150301.jpg">', /digitraffic/], ['<video src="https://www.quebec511.info/Carte/Fenetres/FenetreVideo.html?id=3998"></video>', /quebec511/], ['<iframe src="https://www.quebec511.info/Carte/Fenetres/FenetreVideo.html?id=1"></iframe>', /quebec511/]]) {
+  for (const [tag, host] of [['<img src="https://www.cita.lu/webcam/map/3034">', /cita/], ['<img srcset="https://weathercam.digitraffic.fi/C0150301.jpg 1x">', /digitraffic/],['<video src="https://www.quebec511.info/Carte/Fenetres/FenetreVideo.html?id=3998"></video>', /quebec511/], ['<iframe src="https://www.quebec511.info/Carte/Fenetres/FenetreVideo.html?id=1"></iframe>', /quebec511/]]) {
     const bad = gate(site({ city: (c, b) => page(b + tag) }), md);
     assert.ok(bad.some((e) => /link-out/.test(e) && host.test(e)), `${tag}: ${bad.join(' | ')}`);
   }
@@ -342,12 +352,12 @@ test('go live is refused without owner words, date, server and a fresh ChatGPT G
 });
 test('B10 deploy build check: indexable build fails, hidden build passes, only exact "live" skips', () => {
   const d = mkdtempSync(join(tmpdir(), 'nx-'));
-  writeFileSync(join(d, 'robots.txt'), 'User-agent: *\nAllow: /\n');
+  writeFileSync(join(d, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://x/sitemap.xml\n');
   writeFileSync(join(d, 'index.html'), '<html><head><title>x</title></head></html>');
   assert.ok(noindexProblems(d, '').length >= 2);
   assert.ok(noindexProblems(d, 'Live').length >= 2, 'Live is not live');
   assert.deepStrictEqual(noindexProblems(d, 'live'), []);
-  writeFileSync(join(d, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+  writeFileSync(join(d, 'robots.txt'), 'User-agent: *\nAllow: /\n');
   writeFileSync(join(d, 'index.html'), '<html><head><meta name="robots" content="noindex,nofollow"></head></html>');
   assert.deepStrictEqual(noindexProblems(d, ''), []);
   assert.ok(noindexProblems(mkdtempSync(join(tmpdir(), 'nx-')), '').length, 'empty build is a failure');

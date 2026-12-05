@@ -1,0 +1,23 @@
+---
+// The agency's own latest picture, loaded by the visitor's browser straight from the agency (we never proxy, cache or store it).
+// Shown only when pictureOk says so (owner decision 2026-12-05); removed if it fails to load. Width/height set: no layout jump.
+import { sourceOf } from '../lib/data.mjs';
+import { pictureOk } from '../lib/health.mjs';
+import { cleanLabel } from '../lib/labels.mjs';
+const { c, record = null } = Astro.props;
+const src = sourceOf(c.sourceId);
+const show = pictureOk(c, src, record);
+const agency = src?.attribution || src?.name || 'the agency';
+---
+{show && <figure class="campic"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" width="320" height="180" src={c.officialUrl} alt={`Latest picture from ${cleanLabel(c)}, ${agency}`} /><figcaption class="meta">Picture: {agency}, loaded from their server.</figcaption></figure>}
+<script>
+  // A picture that fails to load is removed with its caption (one listener for the page; no inline handler).
+  const drop = (img) => img.closest('.campic')?.remove();
+  document.addEventListener('error', (e) => { if (e.target instanceof HTMLImageElement && e.target.closest('.campic')) drop(e.target); }, true);
+  document.querySelectorAll('.campic img').forEach((img) => { if (img.complete && img.naturalWidth === 0 && img.currentSrc) drop(img); }); // failed before this script ran (a lazy picture not yet requested has no currentSrc)
+</script>
+<style>
+  .campic { margin: 4px 0 8px; max-width: 320px; }
+  .campic img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid rgba(0, 212, 255, 0.32); border-radius: 8px; background: rgba(0, 212, 255, 0.09); }
+  .campic figcaption { font-size: 0.75rem; }
+</style>

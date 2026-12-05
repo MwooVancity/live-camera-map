@@ -14,6 +14,7 @@ import { TW_REGION } from '../../../ops/importers/lib/taiwan.mjs';
 import { IA_REGION } from '../../../ops/importers/lib/iowa.mjs';
 import { GA_REGION } from '../../../ops/importers/lib/georgia.mjs';
 import { A22_REGION } from '../../../ops/importers/lib/a22.mjs';
+import { SG_REGION } from '../../../ops/importers/lib/singapore.mjs';
 import { LA_REGION } from '../../../ops/importers/lib/brla.mjs';
 import { MADRID_REGION } from '../../../ops/importers/lib/madrid.mjs';
 import { MD_REGION } from '../../../ops/importers/lib/mdchart.mjs';
@@ -141,6 +142,13 @@ export const REGIONS = {
     placeText: (x) => sentence(`The list has no city or place field: each of the ${x.total} cameras is named as GDOT names it, usually a camera code, a road and a cross street with a county or city in brackets (for example BARR-0003: SR 211 at Horton St (Barrow)), and carries GDOT's own direction label as text, so there are no city pages. Cameras GDOT marks Disabled are left out.`),
     cityText: () => '',
     caveats: ['The camera pictures belong to the Georgia Department of Transportation and are not shown here. Each link goes to one camera page on 511ga.org; it is a link only, and the live video streams are not linked. We found no licence or terms page for this camera list: it is a copy published by the Georgia Emergency Management Agency, and we show only names and links. If GDOT or the agency asks us to remove it, we remove it the same day. Our link check counts a camera as answering only when 511ga.org sends a date with it; a made-up number gets no date. The list was last edited by its publisher in September 2025, so a camera may have moved or been retired since. We do not suggest GDOT or the agency endorses this site.'],
+  },
+  // Singapore: one region from LTA's own data.gov.sg list; no road or city field, so no city pages; every row links LTA's OneMotoring camera page.
+  [SG_REGION.slug]: {
+    sourceId: 'singapore-lta', agency: 'Land Transport Authority (Singapore)', cityLimit: 0, credit: true, list: 'traffic camera list', listAll: true,
+    placeText: (x) => sentence(`LTA's open list has no road or city field: each of the ${x.total} cameras is named as LTA's OneMotoring page names it (the Woodlands and Tuas checkpoints and Sentosa Gateway) and ends in its LTA camera number, so there are no city pages.`),
+    cityText: () => '',
+    caveats: ['The camera pictures belong to the Land Transport Authority and are not shown here. The open feed gives a new picture address every minute, so every camera links to LTA\'s OneMotoring traffic camera page, which shows all of them; live status is not checked, so every camera shows the status unknown by design. LTA has published only these checkpoint and Sentosa cameras in its open feed since mid-2026. The Singapore Open Data Licence covers the data; LTA does not endorse this site.'],
   },
   // A22 Brenner motorway (Italy): one region from Autobrennero's own webcams as listed by the Open Data Hub; kilometre mark and carriageway side are kept as text, no city field, so no city pages.
   [A22_REGION.slug]: {

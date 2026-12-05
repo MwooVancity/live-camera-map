@@ -13,7 +13,7 @@ import { nearestCameras, roadBlocks, loadLive, NEAR_KM } from '../src/lib/live.m
 import { curatedRoads, pageList } from '../src/lib/pages.mjs';
 import { roadSlug, countsBy } from '../../ops/importers/lib/registry.mjs';
 import { cityHealth, STATUSES } from '../src/lib/health.mjs';
-import { readPages, buildOutDir, isNoindex } from './helpers.mjs';
+import { readPages, buildOutDir, isNoindex, stripPics } from './helpers.mjs';
 import { gate } from '../../ops/harness/page-gate.mjs';
 
 const cameras = REGISTRY_CAMERAS;
@@ -198,7 +198,7 @@ test('built road pages: one per curated road plus the hub, counts equal countsBy
     assert.equal((cams.match(/<li data-camera=/g) || []).length, n, `${route}: list length`);
     const headSum = [...cams.matchAll(/<h3[^>]*>[^<]*\((\d+)\)<\/h3>/g)].reduce((s, m) => s + Number(m[1]), 0);
     assert.equal(headSum, n, `${route}: direction headings add up`);
-    assert.ok(!/<img\b|<video\b/i.test(html), `${route}: media tag`);
+    assert.ok(!/<img\b|<video\b/i.test(stripPics(html)), `${route}: media tag other than the agency's own pictures`);
   }
   // the evidence-bearing page: I-405 with all live blocks
   const html = pages.get('/roads/i-405/');

@@ -2,7 +2,10 @@
 import Base from '../../layouts/Base.astro';
 import { SITE_NAME, CONTACT_EMAIL } from '../../config.mjs';
 import { MAP_BROWSER_HOSTS, MAP_LAYER_HOSTS } from '../../lib/privacy-facts.mjs';
-const embedded = Boolean((import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim());
+import { pictureHosts } from '../../../../ops/harness/page-gate.mjs';
+import { cameras, sources } from '../../lib/data.mjs';
+const picHosts = pictureHosts(cameras, sources).sort();
+const embedded =Boolean((import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim());
 ---
 <Base title={`Privacy: what ${SITE_NAME} stores and loads`} description={`What this site sets in your browser, which outside hosts its pages contact, what the saved list and the near-me button do, and what the map page adds. Checked 2026-12-03.`} route="/privacy/" crumbs={[{ name: 'Privacy', route: '/privacy/' }]}>
   <h1>Privacy</h1>
@@ -11,9 +14,9 @@ const embedded = Boolean((import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim());
   <h2>Our own pages</h2>
   <ul>
     <li>Every page loads Google Analytics when it opens; we do not ask first. It sets two cookies: _ga ("Used to distinguish users") and _ga_BWG2QY8MM1 ("Used to persist session state"), each kept 2 years, per Google's help page (support.google.com/analytics/answer/11397207, read 2026-12-03). To stop it, block cookies for this site in your browser or use Google's opt-out add-on (tools.google.com/dlpage/gaoptout). Our own code writes no cookie.</li>
-    <li>Our own pages load two scripts from other hosts, both to count visits: Google Analytics (the script comes from www.googletagmanager.com and sends each visit to www.google-analytics.com), and Cloudflare Web Analytics (static.cloudflareinsights.com), which our host adds to every page. Cloudflare's documentation says it "does not collect or use your visitors' personal data" (developers.cloudflare.com/web-analytics/about, read 2026-12-03). Every other script, font and style comes from this site only. The only web addresses inside our pages other than this site's are standard format identifiers (schema.org, w3.org, sitemaps.org), which are labels, not requests.</li>
-    <li>We run no advertising. Google Analytics reports the pages viewed, links clicked to official camera sites, the referring site, country, device and browser; we see totals, not names. Cloudflare Web Analytics, described above, counts page views by page address, referring site, country, browser, device type and operating system, without the query string.</li>
-    <li>Camera pictures are never loaded by our pages. Each camera is a link: when you click it you leave this site for the official source, which has its own privacy rules.</li>
+    <li>Our own pages load two scripts from other hosts, both to count visits: Google Analytics (the script comes from www.googletagmanager.com and sends each visit to www.google-analytics.com), and Cloudflare Web Analytics (static.cloudflareinsights.com), which our host adds to every page. Cloudflare's documentation says it "does not collect or use your visitors' personal data" (developers.cloudflare.com/web-analytics/about, read 2026-12-03). Every other script, font and style comes from this site only. Other web addresses inside our pages are camera pictures (next point), links you choose to click, and standard format identifiers (schema.org, w3.org, sitemaps.org), which are labels, not requests.</li>
+    <li>We run no advertising. Google Analytics reports the pages viewed, links clicked to official camera sites, the referring site, country, device and browser; we see totals, not names. We also count three events: the words typed into our search box (and when they find nothing), which official camera links are clicked (the camera and the agency's host, not the full address), and clicks that open the map. Cloudflare Web Analytics, described above, counts page views by page address, referring site, country, browser, device type and operating system, without the query string.</li>
+    <li>On city, road, corridor and pass pages, the latest camera pictures are loaded by your browser directly from each agency's own server (for example Caltrans or DriveBC), as you scroll to them. That server sees your IP address and browser details, as any web server does, and has its own privacy rules; we send it no referrer. We never copy, store or pass on these pictures. Each camera is also a link: when you click it you leave this site for the official source. <details><summary>Picture hosts ({picHosts.length})</summary>{picHosts.join(', ')}.</details></li>
   </ul>
 
   <h2>Saved cameras</h2>

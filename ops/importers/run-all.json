@@ -112,6 +112,11 @@
       "timeoutSec": 90
     },
     {
+      "id": "singapore",
+      "script": "singapore.mjs",
+      "timeoutSec": 90
+    },
+    {
       "id": "brla",
       "script": "brla.mjs",
       "timeoutSec": 90

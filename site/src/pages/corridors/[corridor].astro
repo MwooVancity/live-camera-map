@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import CamPic from '../../components/CamPic.astro';
 import { SITE_NAME } from '../../config.mjs';
 import { cameras as allCameras } from '../../lib/data.mjs';
 import { loadCorridors } from '../../lib/corridors.mjs';
@@ -35,7 +36,7 @@ const plural = (k, one, many) => `${k} ${k === 1 ? one : many}`;
     {segments.map((s, i) => (<>
       {segments.length > 1 && <h3 id={`segment-${i + 1}`}>Segment {i + 1} of {segments.length}: {plural(s.cams.length, 'camera', 'cameras')}, from {cleanLabel(s.cams[0].camera)} to {cleanLabel(s.cams.at(-1).camera)}</h3>}
       <ol>{s.cams.map(({ camera: x }) => (
-        <li data-camera={x.id}><a href={x.officialUrl} rel="noopener" title={x.name}>{cleanLabel(x)}</a> <span class="meta">{[x.feedType === 'still' ? 'still image' : x.feedType === 'video' ? 'video' : ''].filter(Boolean).join(', ')}{sources.length > 1 ? ` Source: ${sources.find((q) => q.id === x.sourceId)?.name}.` : ''}</span>{hb && <> <span class="meta" data-status={hb.statusOf(x.id)} title={`${MEANING[hb.statusOf(x.id)]}${hb.record(x.id)?.lastChecked ? '; last checked ' + when(hb.record(x.id).lastChecked) : ''}`}>Status: {hb.statusOf(x.id)}.</span>{hb.checkedText(x.id) && <span class="meta"> {hb.checkedText(x.id)}.</span>}</>}</li>
+        <li data-camera={x.id}><a href={x.officialUrl} rel="noopener" title={x.name}>{cleanLabel(x)}</a> <span class="meta">{[x.feedType === 'still' ? 'still image' : x.feedType === 'video' ? 'video' : ''].filter(Boolean).join(', ')}{sources.length > 1 ? ` Source: ${sources.find((q) => q.id === x.sourceId)?.name}.` : ''}</span>{hb && <> <span class="meta" data-status={hb.statusOf(x.id)} title={`${MEANING[hb.statusOf(x.id)]}${hb.record(x.id)?.lastChecked ? '; last checked ' + when(hb.record(x.id).lastChecked) : ''}`}>Status: {hb.statusOf(x.id)}.</span>{hb.checkedText(x.id) && <span class="meta"> {hb.checkedText(x.id)}.</span>}</>}<CamPic c={x} record={hb?.record(x.id)} /></li>
       ))}</ol>
     </>))}
   </section>

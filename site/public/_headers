@@ -2,9 +2,10 @@
 # Checked by tests/deploy/headers.test.mjs. Pages JOINS the same header from every matching rule with commas, so each
 # more specific Cache-Control rule first detaches the one from /* with "! Cache-Control".
 # The Content-Security-Policy limits only plugins, the base address, form targets and who may frame us; scripts and frames stay
-# open because /map/ frames another host. No Strict-Transport-Security: set it at the zone, after launch.
+# open because /map/ frames another host. Strict-Transport-Security: one year, this host only (no includeSubDomains, no preload), added 2026-12-05 before launch.
 # ops/proxy/nginx*.conf front the map engine only (its /assets/ rule), not these paths, so nothing here contradicts them.
 /*
+  Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(self), camera=(), microphone=()

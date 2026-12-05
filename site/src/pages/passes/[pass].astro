@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import CamPic from '../../components/CamPic.astro';
 import Scope from '../../components/Scope.astro';
 import RoadBlock from '../../components/RoadBlock.astro';
 import { SITE_NAME } from '../../config.mjs';
@@ -43,7 +44,7 @@ const when = (iso) => iso.slice(0, 16).replace('T', ' ') + ' UTC';
     <h2 id="camera-list">All {n} cameras, <span id="dir">west to east</span></h2>
     <p><button type="button" id="flip" hidden>Show east to west</button></p>
     <div id="order">{groups.map(([name, g]) => <><h3>{name} ({g.reduce((s, x) => s + x.length, 0)})</h3>
-      <ol data-road-list>{g.flat().map((c) => <li data-camera={c.id}><a href={c.officialUrl} rel="noopener" title={c.name}>{cleanLabel(c)}</a> <span class="meta">{[c.direction && `direction on record: ${c.direction.toLowerCase()}`, c.feedType === 'still' ? 'still image' : 'video'].filter(Boolean).join(', ')}.</span>{hb && <> <span class="meta" data-status={hb.statusOf(c.id)} title={`${MEANING[hb.statusOf(c.id)]}${hb.record(c.id)?.lastChecked ? '; last checked ' + when(hb.record(c.id).lastChecked) : ''}`}>Status: {hb.statusOf(c.id)}.{hb.statusOf(c.id) === 'unavailable' && signText(hb.record(c.id))}</span>{hb.checkedText(c.id) && <span class="meta"> {hb.checkedText(c.id)}.</span>}</>}</li>)}</ol></>)}</div>
+      <ol data-road-list>{g.flat().map((c) => <li data-camera={c.id}><a href={c.officialUrl} rel="noopener" title={c.name}>{cleanLabel(c)}</a> <span class="meta">{[c.direction && `direction on record: ${c.direction.toLowerCase()}`, c.feedType === 'still' ? 'still image' : 'video'].filter(Boolean).join(', ')}.</span>{hb && <> <span class="meta" data-status={hb.statusOf(c.id)} title={`${MEANING[hb.statusOf(c.id)]}${hb.record(c.id)?.lastChecked ? '; last checked ' + when(hb.record(c.id).lastChecked) : ''}`}>Status: {hb.statusOf(c.id)}.{hb.statusOf(c.id) === 'unavailable' && signText(hb.record(c.id))}</span>{hb.checkedText(c.id) && <span class="meta"> {hb.checkedText(c.id)}.</span>}</>}<CamPic c={c} record={hb?.record(c.id)} /></li>)}</ol></>)}</div>
   </section>
   <section data-block="coverage" data-basis="registry" data-source={source.name} data-asof={asof}>
     <h2>Where you cannot see</h2>

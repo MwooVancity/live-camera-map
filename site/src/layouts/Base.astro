@@ -5,7 +5,7 @@ import { GUIDES } from '../lib/guides.mjs';
 import { sourceOf } from '../lib/data.mjs';
 import { GEV_PACKS } from '../../../ops/importers/lib/gevpacks.mjs';
 const gev = GEV_PACKS.map((p) => sourceOf(p.sourceId));
-const fi = sourceOf('digitraffic'), qc = sourceOf('quebec-mtmd'), tor = sourceOf('toronto-traffic'), cgy = sourceOf('calgary-traffic'), hk = sourceOf('hongkong-traffic'), is = sourceOf('iceland-vegagerdin'), atx = sourceOf('austin-traffic'), ldn = sourceOf('tfl-jamcams'), nsw = sourceOf('nsw-live-traffic'), tw = sourceOf('taiwan-thb'), ia = sourceOf('iowa-dot'), ga = sourceOf('georgia-511'), a22 = sourceOf('a22-brennero'), bra = sourceOf('brla-dotd'), mad = sourceOf('madrid-camaras'), src_citalu = sourceOf('cita-lu-cameras'), src_medellin = sourceOf('medellin-simm-cameras'), src_mdchart = sourceOf('maryland-chart-cameras'), src_taiwanwra = sourceOf('taiwan-wra-cameras'); // attribution lines come from sources.json (one place), shown only when that source is in the registry
+const fi = sourceOf('digitraffic'), qc = sourceOf('quebec-mtmd'), tor = sourceOf('toronto-traffic'), cgy = sourceOf('calgary-traffic'), hk = sourceOf('hongkong-traffic'), is = sourceOf('iceland-vegagerdin'), atx = sourceOf('austin-traffic'), ldn = sourceOf('tfl-jamcams'), nsw = sourceOf('nsw-live-traffic'), tw = sourceOf('taiwan-thb'), ia = sourceOf('iowa-dot'), ga = sourceOf('georgia-511'), a22 = sourceOf('a22-brennero'), sg = sourceOf('singapore-lta'), bra = sourceOf('brla-dotd'), mad = sourceOf('madrid-camaras'), src_citalu = sourceOf('cita-lu-cameras'), src_medellin = sourceOf('medellin-simm-cameras'), src_mdchart = sourceOf('maryland-chart-cameras'), src_taiwanwra = sourceOf('taiwan-wra-cameras'); // attribution lines come from sources.json (one place), shown only when that source is in the registry
 const { title, description, route, crumbs = [], noindex = false, noSearch = false, ld2 = null } = Astro.props;
 const canonical = SITE_URL + route;
 const trail = [{ name: 'Home', route: '/' }, ...crumbs];
@@ -94,6 +94,26 @@ const ld = JSON.stringify({
   <!-- Google Analytics on every page, no consent pop-up: owner's choice 2026-12-03, risk accepted by him (docs/chatgpt-prompts/2026-12-03-go-live-final-check.md). -->
   <script async src={`https://${GA_HOST}/gtag/js?id=${GA_ID}`}></script>
   <script is:inline data-ga define:vars={{ GA_ID }}>window.dataLayer = window.dataLayer || []; function gtag(){ dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', GA_ID);</script>
+  <!-- Three events, no personal data, no query strings: site_search, official_link_click, map_open (named on /privacy/). -->
+  <script is:inline data-ga>(() => {
+    const ev = (n, p) => gtag('event', n, { ...p, transport_type: 'beacon' }), path = location.pathname, sent = new Set();
+    let t;
+    addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+      const u = new URL(a.href, location.href);
+      if (u.host === location.host && u.pathname === '/map/') return ev('map_open', { page_route: path });
+      if (/\bnoopener\b/.test(a.rel) && u.host !== location.host && !u.hostname.endsWith('godseyeview.ca') && a.closest('li, td')) ev('official_link_click', { camera: a.closest('[data-camera]')?.dataset.camera || path, link_host: u.hostname });
+      if (a.closest('#site-search-list')) ev('site_search', { search_term: document.getElementById('site-search-box')?.value.trim().slice(0, 100) });
+    }, true);
+    addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'site-search-box') ev('site_search', { search_term: e.target.value.trim().slice(0, 100) }); });
+    addEventListener('input', (e) => {
+      if (e.target.id !== 'site-search-box') return;
+      clearTimeout(t); t = setTimeout(() => { // ponytail: reads the list search-ui already drew; once per term
+        const q = e.target.value.trim().toLowerCase();
+        if (q.length >= 3 && !sent.has(q) && document.querySelector('#site-search-list li.none')) { sent.add(q); ev('site_search', { search_term: q.slice(0, 100), no_result: true }); }
+      }, 1000);
+    });
+  })();</script>
 </head>
 <body class={route === '/map/' ? 'on-map' : undefined}>
   <a class="skip" href="#main">Skip to content</a>
@@ -129,7 +149,7 @@ const ld = JSON.stringify({
   </nav>
   <footer>
     <p>Camera data: official agency lists, each credited with its licence on <a href="/sources/">Sources and licences</a>. Each camera links to the official source; {SITE_NAME} shows no camera images or video. Built on the open-source <a href="https://github.com/bilawalsidhu/gods-eye-view">God's Eye View</a> project (MIT licence); this is not the official God's Eye View and is not affiliated with its makers.</p>
-    <details class="credits"><summary>Data credits and licences</summary><p>Camera data: official agency lists, among them Caltrans (California Department of Transportation) for California and DriveBC (Government of British Columbia) for British Columbia; every source is credited below. Each camera links to the official source. {SITE_NAME} shows no camera images, thumbnails or video: link-out only. California licence terms are not yet confirmed; the British Columbia camera list and road events are under the Open Government Licence - British Columbia, which does not say whether the pictures are covered.{(gev.some(Boolean) || fi || qc || tor || cgy || hk || is || atx || ldn || nsw || tw || ia || ga || a22 || bra || mad || src_citalu || src_medellin || src_mdchart || src_taiwanwra) && <> Credits for the other countries: {[...gev, fi, qc, tor, cgy, hk, is, atx, ldn, nsw, tw, ia, ga, a22, bra, mad, src_citalu, src_medellin, src_mdchart, src_taiwanwra].filter(Boolean).map((s, i) => <>{i ? '; ' : ''}{s.attribution} (<a href={s.licenseUrl}>licence</a>)</>)}. Changes by us: road, direction and place are read from the agency text and repeated positions are left out.</>}</p></details>
+    <details class="credits"><summary>Data credits and licences</summary><p>Camera data: official agency lists, among them Caltrans (California Department of Transportation) for California and DriveBC (Government of British Columbia) for British Columbia; every source is credited below. Each camera links to the official source. {SITE_NAME} shows no camera images, thumbnails or video: link-out only. California licence terms are not yet confirmed; the British Columbia camera list and road events are under the Open Government Licence - British Columbia, which does not say whether the pictures are covered.{(gev.some(Boolean) || fi || qc || tor || cgy || hk || is || atx || ldn || nsw || tw || ia || ga || a22 || sg || bra || mad || src_citalu || src_medellin || src_mdchart || src_taiwanwra) && <> Credits for the other countries: {[...gev, fi, qc, tor, cgy, hk, is, atx, ldn, nsw, tw, ia, ga, a22, sg, bra, mad, src_citalu, src_medellin, src_mdchart, src_taiwanwra].filter(Boolean).map((s, i) => <>{i ? '; ' : ''}{s.attribution} (<a href={s.licenseUrl}>licence</a>)</>)}. Changes by us: road, direction and place are read from the agency text and repeated positions are left out.</>}</p></details>
     <p>{route === '/map/' ? 'No ads. Google Analytics counts visits (it sets cookies; see Privacy). The map frame is the map engine screen: it loads fonts, Esri satellite pictures and OpenStreetMap tiles from other hosts (listed on the privacy page).' : 'No ads. Google Analytics counts visits (it sets cookies; see Privacy); no other third-party scripts or fonts on our own pages.'} <a href="/data/">Download the camera lists (CSV)</a>. <a href="/sources/">Sources and licences</a>. <a href="/privacy/">Privacy</a>. <a href="/about/">About, contact and removals</a>.</p>
   </footer>
   <script>

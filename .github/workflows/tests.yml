@@ -39,6 +39,7 @@ jobs:
           tests/parity/gev-parity.test.mjs
           tests/parity/world-coverage.test.mjs
           tests/registry/a22.test.mjs
+          tests/registry/singapore.test.mjs
           tests/registry/austin.test.mjs
           tests/registry/brla.test.mjs
           tests/registry/calgary.test.mjs

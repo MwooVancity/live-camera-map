@@ -717,9 +717,9 @@
   {
    "country": "singapore",
    "argosPlacePages": 0,
-   "ourCameras": 0,
-   "status": "small",
-   "next": "LTA traffic-images API is live and its licence allows commercial use, but only 8 cameras came back and every picture URL changes (VERIFIED 2026-11-24): ask LTA for a stable camera page or id before listing",
+   "ourCameras": 8,
+   "status": "partial",
+   "next": "BUILT 2026-12-05 (ops/importers/singapore.mjs, 8 cameras, Singapore Open Data Licence, links to LTA OneMotoring camera page). Next: the feed had 90 cameras until mid-2026; re-check each run, the importer picks them up when LTA restores them",
    "note": "added 2026-11-24 from ChatGPT round C and our checks",
    "owner": null
   }

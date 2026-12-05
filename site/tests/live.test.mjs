@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { cityBlocks, loadLive } from '../src/lib/live.mjs';
-import { readPages, buildOutDir, CAMERA_HOSTS } from './helpers.mjs';
+import { readPages, buildOutDir, CAMERA_HOSTS, stripPics } from './helpers.mjs';
 
 const cameras = REGISTRY_CAMERAS;
 const sd = cameras.filter((c) => c.city === 'San Diego');
@@ -78,7 +78,7 @@ test('built page: fresh fixture shows each block with source, as-of, Updated tex
     const n = Number(sec[0].match(/data-rows="(\d+)"/)[1]);
     assert.equal(n, (sec[0].match(/<li>/g) || []).length, `${id}: count equals listed rows`);
   }
-  for (const [route, h] of pages) for (const host of CAMERA_HOSTS) assert.ok(!new RegExp(`<img[^>]*${host}`).test(h), route);
+  for (const [route, h] of pages) for (const host of CAMERA_HOSTS) assert.ok(!new RegExp(`<img[^>]*${host}`).test(stripPics(h)), route);
   assert.ok(pages.get('/cameras/united-states/california/').includes('data-block="feed-freshness"'));
 });
 

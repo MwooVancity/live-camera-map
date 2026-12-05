@@ -25,7 +25,8 @@ export function noindexProblems(dir, launch) {
   if (launch === 'live') return [];
   const p = [];
   const robots = existsSync(join(dir, 'robots.txt')) ? readFileSync(join(dir, 'robots.txt'), 'utf8') : '';
-  if (!/^\s*Disallow:\s*\/\s*$/m.test(robots)) p.push('robots.txt has no "Disallow: /"');
+  // 2026-12-05: hidden mode allows crawling so Google can read each page's noindex (a Disallow hides it); a hidden build must offer no sitemap.
+  if (!robots || /^\s*Sitemap:/im.test(robots)) p.push('robots.txt is missing or offers a Sitemap');
   let pages = 0;
   const walk = (d) => {
     for (const e of readdirSync(d)) {

@@ -1,6 +1,7 @@
 ---
 import Scope from '../../components/Scope.astro';
 import AltCams from '../../components/AltCams.astro';
+import CamPic from '../../components/CamPic.astro';
 import Base from '../../layouts/Base.astro';
 import RoadBlock from '../../components/RoadBlock.astro';
 import { SITE_NAME } from '../../config.mjs';
@@ -86,7 +87,7 @@ const towns = stretchTowns(here, ord.along);
     {ord.groups.map((g) => (<>
       <h3 id={dirId(g)}>{g.label} ({g.cams.length})</h3>
       <details class="fold" data-fold open={n <= 60}><summary><b>Show the cameras</b> <span>{g.cams.length}</span></summary><ol data-road-list data-dir={dirId(g)} style={`--n:${g.cams.length}`}>{g.cams.map(({ camera: c }) => (
-        <li data-camera={c.id}><a href={c.officialUrl} rel="noopener" title={c.name} data-ll={`${c.lat},${c.lon}`} data-along={ord.along(c).toFixed(1)}>{cleanLabel(c)}</a> <span class="meta">{[c.feedType === 'still' ? 'still image' : 'video'].filter(Boolean).join(', ')}.</span>{hb && <> <span class="meta" data-status={hb.statusOf(c.id)} title={`${MEANING[hb.statusOf(c.id)]}${hb.record(c.id)?.lastChecked ? '; last checked ' + when(hb.record(c.id).lastChecked) : ''}`}>Status: {hb.statusOf(c.id)}.{hb.statusOf(c.id) === 'unavailable' && signText(hb.record(c.id))}</span>{hb.checkedText(c.id) && <span class="meta"> {hb.checkedText(c.id)}.</span>}<AltCams c={c} pool={here} hb={hb} /></>}</li>
+        <li data-camera={c.id}><a href={c.officialUrl} rel="noopener" title={c.name} data-ll={`${c.lat},${c.lon}`} data-along={ord.along(c).toFixed(1)}>{cleanLabel(c)}</a> <span class="meta">{[c.feedType === 'still' ? 'still image' : 'video'].filter(Boolean).join(', ')}.</span>{hb && <> <span class="meta" data-status={hb.statusOf(c.id)} title={`${MEANING[hb.statusOf(c.id)]}${hb.record(c.id)?.lastChecked ? '; last checked ' + when(hb.record(c.id).lastChecked) : ''}`}>Status: {hb.statusOf(c.id)}.{hb.statusOf(c.id) === 'unavailable' && signText(hb.record(c.id))}</span>{hb.checkedText(c.id) && <span class="meta"> {hb.checkedText(c.id)}.</span>}<AltCams c={c} pool={here} hb={hb} /></>}<CamPic c={c} record={hb?.record(c.id)} /></li>
       ))}</ol></details>
     </>))}
   </section>
