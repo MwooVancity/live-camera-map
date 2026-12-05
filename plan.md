@@ -5,7 +5,7 @@ Goal: beat godsviewai.com, argosatlas.com, godseyeview.space. Older text: docs/a
 ## Next (top to bottom; the Stop hook reads this heading)
 1. WAITING 2026-12-05 deploy runs (~50 min each). GO LIVE TONIGHT 12-05: Caltrans full recheck (3 deploys) -> rebuild 154-URL list + crawl (done once: 0 problems) -> fresh ChatGPT GO -> Mike "go live" -> Search Console sitemap.
 1b. WAITING 2026-12-05 21:30 pictures: Caltrans signs hidden (LA 0 of 16 shown are signs at 15:26). Gap: a camera going dark after the last check shows the sign up to 3 h. ~196 Iowa/Oregon real views wrongly hidden by the 14:35 run; clear by next runs (check 21:30). New picture source = look at its "no picture" sign first, then add it to check.mjs.
-2. OWNER: SERVER (Mike buys Hetzner ~$10 CAD/mo): then planes, ships, live layers via server-deploy.yml. Mike gives IP; key is ready.
+2. OWNER: SERVER CPX22 Helsinki $20.09 USD/mo (agent + ChatGPT 12-05; form filled, key added, Mike pays, gives IP). Then server-deploy.yml; day 1: memory check, feed cache rule, RAM alerts, load test 60/100/150 maps.
 3. WAITING 2026-12-05 go-live first. Rival gaps (12-01 packets): brand pages (alternative, how-to, compare; guide-gate needs 3 reviews), planes/ships/radar (server), pictures (owner 12-05: show them, browser loads from agency). Launch all 154 gated pages at once (owner 12-05).
 4. WAITING 2026-12-05 agents running: BUILDING (agents): camera pictures, Singapore+NZ cameras, search/link-click analytics. NEXT: road coverage score, I-95/I-90/I-10/401 pages, per-camera pages with uptime, search/near-me without JS. KEYS (Mike signs up): Ohio OHGO, 511NY, DriveNC, Ontario, Alberta. Packet: 2026-12-05-rival-gap-crawl.md.
 5. WAITING go-live. Then (ChatGPT 12-05): improve road and corridor pages, then city pages, honest status labels, mobile finding, coverage page.
@@ -23,5 +23,6 @@ Goal: beat godsviewai.com, argosatlas.com, godseyeview.space. Older text: docs/a
 ## 9. DEBATE LOG (older rows: archive)
 | Date | Asked | Outcome (file) |
 |---|---|---|
+| 2026-12-05 | Server size at 300k visits? CPX22 | PROMPT: docs/chatgpt-prompts/2026-12-05-server-size-300k.md (decision at end). MISSING: real map-engine RAM, feed response sizes. |
 | 2026-12-05 | What next, how close? ChatGPT: NOT-READY | PROMPT: docs/chatgpt-prompts/2026-12-05-whats-next-handoff.md (decision at end). MISSING: URL list, crawl, phone tests, Madrid/Iowa UNKNOWN. |
 | 2026-12-01 | Better than rivals? ChatGPT, Gemini: MIXED | PROMPT: docs/chatgpt-prompts/2026-12-01-better-than-rivals.md (decision at end). MISSING: phone, testers, Caltrans picture permission UNKNOWN. |
