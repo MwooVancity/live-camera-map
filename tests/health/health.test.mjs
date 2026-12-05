@@ -594,7 +594,7 @@ test('caltrans-style check: 3+ cameras with the same first picture bytes are the
 
 // 2026-12-05 (owner: "make sure this never happens again for all our pages forever"): rows of Caltrans "Temporarily Unavailable" signs showed on the LA page.
 test('every source whose pictures the site shows gets the first-bytes sign check; nothing turns it off', async () => {
-  const { PICTURE_SOURCES } = await import('../../ops/health/check.mjs');
+  const PICTURE_SOURCES = (await import('../../ops/health/check.mjs')).pictureSources();
   assert.ok(PICTURE_SOURCES.size >= 20);
   const src = readFileSync(new URL('../../ops/health/check.mjs', import.meta.url), 'utf8');
   assert.match(src, /PICTURE_SOURCES\.has\(id\) && !o\.skip \? \{ prefixBytes: 4096, sameBytesAt: 3, \.\.\.o \}/);

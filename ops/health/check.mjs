@@ -19,7 +19,8 @@ import { classify } from './lib/classify.mjs';
 import { planRun, oldestFirst, cycleText } from './lib/plan.mjs';
 import { MAX_CHECK_AGE_H } from './lib/age.mjs';
 import { GEV_PACKS } from '../importers/lib/gevpacks.mjs';
-export const PICTURE_SOURCES = new Set(JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../data/camera-registry/sources.json'), 'utf8')).filter((s) => s.permissions?.image_display === 'allowed').map((s) => s.id));
+// Read when the checker runs, never at import (the site build imports CONFIG from here and has no file path to resolve).
+export const pictureSources = () => new Set(JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../data/camera-registry/sources.json'), 'utf8')).filter((s) => s.permissions?.image_display === 'allowed').map((s) => s.id));
 
 // Fair budget (rule 'health-fair-budget'): each source gets a share of the time budget and of the request cap by its own polite pace
 // (lib/plan.mjs); inside a source the cameras checked longest ago (never checked first) go first; the cameras a run does not reach keep
@@ -161,6 +162,7 @@ export async function run(opts) {
   const bySource = new Map();
   for (const c of cams) { if (!bySource.has(c.sourceId)) bySource.set(c.sourceId, []); bySource.get(c.sourceId).push(c); }
   // Every source whose pictures the site shows gets the first-bytes check (owner 2026-12-05: a "no picture" sign must never show on any page).
+  const PICTURE_SOURCES = pictureSources();
   const ps = (id) => { const o = (cfg.perSource && cfg.perSource[id]) || {}; return PICTURE_SOURCES.has(id) && !o.skip ? { prefixBytes: 4096, sameBytesAt: 3, ...o } : o; };
   const plan = planRun([...bySource].map(([id, l]) => ({ id, total: l.length, delayMs: ps(id).hostDelayMs ?? cfg.hostDelayMs, skip: ps(id).skip })), cfg);
   const stampMs = Date.parse(stamp), deferredIds = new Set();
