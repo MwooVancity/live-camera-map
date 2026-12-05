@@ -458,7 +458,7 @@ test('launch switch: PUBLIC_NOINDEX=1 build hides every page and offers no URL t
   const pages = readPages(out);
   assert.ok(pages.size > 20, 'built pages: ' + pages.size);
   for (const [route, html] of pages) assert.match(html, /<meta name="robots" content="noindex,nofollow"/, route + ' is not noindex,nofollow');
-  assert.match(readFileSync(join(out, 'robots.txt'), 'utf8'), /Disallow: \//);
+  assert.doesNotMatch(readFileSync(join(out, 'robots.txt'), 'utf8'), /Disallow/, 'crawling allowed so Google can read noindex');
   assert.doesNotMatch(readFileSync(join(out, 'robots.txt'), 'utf8'), /Sitemap:/);
   assert.doesNotMatch(readFileSync(join(out, 'sitemap.xml'), 'utf8'), /<loc>/);
 });
