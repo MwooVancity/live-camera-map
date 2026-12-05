@@ -591,3 +591,23 @@ test('caltrans-style check: 3+ cameras with the same first picture bytes are the
   assert.equal(seen.length, 5);
   assert.deepEqual(SIGN_CONFIG.perSource.caltrans, { prefixBytes: 4096, sameBytesAt: 2, knownScans: ['9ab14abe98adf8da75337bcdae77f793ba814b4f'] });
 });
+
+// 2026-12-05 (owner: "make sure this never happens again for all our pages forever"): rows of Caltrans "Temporarily Unavailable" signs showed on the LA page.
+test('every source whose pictures the site shows gets the first-bytes sign check; nothing turns it off', async () => {
+  const { PICTURE_SOURCES } = await import('../../ops/health/check.mjs');
+  assert.ok(PICTURE_SOURCES.size >= 20);
+  const src = readFileSync(new URL('../../ops/health/check.mjs', import.meta.url), 'utf8');
+  assert.match(src, /PICTURE_SOURCES\.has\(id\) && !o\.skip \? \{ prefixBytes: 4096, sameBytesAt: 3, \.\.\.o \}/);
+  for (const id of PICTURE_SOURCES) { const o = SIGN_CONFIG.perSource[id] || {}; assert.ok(o.skip || (o.prefixBytes ?? 4096) > 0 && (o.sameBytesAt ?? 3) > 0, id + ' turns the sign check off'); }
+});
+test('a sign seen on a camera checked in an earlier run still counts (its first-bytes hash is kept in the record)', async () => {
+  const pic = (top) => Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xda, 0, 4, 1, 2]), Buffer.alloc(2000, top)]);
+  handler = (req, res) => { const b = req.url.startsWith('/sign') ? pic(9) : pic(Number(req.url.match(/\d+/)[0])); res.writeHead(206, { 'Content-Type': 'image/jpeg', 'Content-Range': `bytes 0-4095/${b.length}`, 'Last-Modified': new Date().toUTCString() }); res.end(b); };
+  const conf = { perSource: { ct: { prefixBytes: 4096, sameBytesAt: 2 } } };
+  const r1 = await go([cam(1, '/sign1.jpg', 'ct'), cam(2, '/real2.jpg', 'ct')], { config: conf });
+  assert.ok(r1.rec(0).scanHash, 'hash kept');
+  assert.equal(r1.rec(0).status, 'reachable', 'one sign alone is not yet the sign');
+  const keep = { ...r1.rec(0), lastChecked: new Date().toISOString() };
+  const r2 = await go([cam(1, '/sign1.jpg', 'ct'), cam(3, '/sign3.jpg', 'ct')], { config: conf, previous: { cameras: { [cam(1, '/sign1.jpg', 'ct').id]: keep } } });
+  assert.equal(r2.rec(1).status, 'unavailable');
+});

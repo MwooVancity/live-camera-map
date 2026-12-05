@@ -19,6 +19,7 @@ import { classify } from './lib/classify.mjs';
 import { planRun, oldestFirst, cycleText } from './lib/plan.mjs';
 import { MAX_CHECK_AGE_H } from './lib/age.mjs';
 import { GEV_PACKS } from '../importers/lib/gevpacks.mjs';
+export const PICTURE_SOURCES = new Set(JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../data/camera-registry/sources.json'), 'utf8')).filter((s) => s.permissions?.image_display === 'allowed').map((s) => s.id));
 
 // Fair budget (rule 'health-fair-budget'): each source gets a share of the time budget and of the request cap by its own polite pace
 // (lib/plan.mjs); inside a source the cameras checked longest ago (never checked first) go first; the cameras a run does not reach keep
@@ -159,7 +160,8 @@ export async function run(opts) {
 
   const bySource = new Map();
   for (const c of cams) { if (!bySource.has(c.sourceId)) bySource.set(c.sourceId, []); bySource.get(c.sourceId).push(c); }
-  const ps = (id) => (cfg.perSource && cfg.perSource[id]) || {};
+  // Every source whose pictures the site shows gets the first-bytes check (owner 2026-12-05: a "no picture" sign must never show on any page).
+  const ps = (id) => { const o = (cfg.perSource && cfg.perSource[id]) || {}; return PICTURE_SOURCES.has(id) && !o.skip ? { prefixBytes: 4096, sameBytesAt: 3, ...o } : o; };
   const plan = planRun([...bySource].map(([id, l]) => ({ id, total: l.length, delayMs: ps(id).hostDelayMs ?? cfg.hostDelayMs, skip: ps(id).skip })), cfg);
   const stampMs = Date.parse(stamp), deferredIds = new Set();
   // A camera this run does not reach: its previous record stays (status, lastChecked), unless it was never checked or its own check is too old.
@@ -195,7 +197,7 @@ export async function run(opts) {
       // a changed one is dated by the server's Last-Modified when it gave one. An unchanged picture is not a dead camera.
       lastChanged: changed ? (Number.isFinite(lm) ? new Date(lm).toISOString() : p.fingerprint ? stamp : p.lastChanged || null) : p.lastChanged || null,
       consecutiveFailures: k.status === 'unavailable' ? (p.consecutiveFailures || 0) + 1 : ok ? 0 : p.consecutiveFailures || 0,
-      feedKind: k.feedKind, fingerprint: ok ? k.fingerprint : p.fingerprint || null, ...(k.status === 'unavailable' || k.status === 'unknown' ? { reason: k.reason } : {}),
+      feedKind: k.feedKind, ...(o.scanHash ? { scanHash: o.scanHash } : {}), fingerprint: ok ? k.fingerprint : p.fingerprint || null, ...(k.status === 'unavailable' || k.status === 'unknown' ? { reason: k.reason } : {}),
     };
   }
 
@@ -211,8 +213,8 @@ export async function run(opts) {
     await Promise.all(Array.from({ length: conc }, async () => { for (let c; (c = queue.shift());) rec[c.id] = await checkOne(c, src, ctx); }));
     src.ms = Date.now() - t0;
     if (ps(id).sameBytesAt) { // one fixed picture behind many cameras = the "unavailable" sign, not a view
-      const n = new Map(); for (const c of list) { const h = scanOf.get(c.id); if (h) n.set(h, (n.get(h) || 0) + 1); }
-      for (const c of list) if (((n.get(scanOf.get(c.id)) || 0) >= ps(id).sameBytesAt || (ps(id).knownScans || []).includes(scanOf.get(c.id))) && ['reachable', 'stale'].includes(rec[c.id].status)) rec[c.id] = { ...rec[c.id], status: 'unavailable', reason: 'placeholder-signature', lastSuccess: prev[c.id]?.lastSuccess || null, fingerprint: prev[c.id]?.fingerprint || null, consecutiveFailures: (prev[c.id]?.consecutiveFailures || 0) + 1 };
+      const n = new Map(); for (const c of list) { const h = scanOf.get(c.id) || rec[c.id]?.scanHash; if (h) n.set(h, (n.get(h) || 0) + 1); }
+      for (const c of list) if (((n.get(scanOf.get(c.id) || rec[c.id]?.scanHash) || 0) >= ps(id).sameBytesAt || (ps(id).knownScans || []).includes(scanOf.get(c.id) || rec[c.id]?.scanHash)) && ['reachable', 'stale'].includes(rec[c.id].status)) rec[c.id] = { ...rec[c.id], status: 'unavailable', reason: 'placeholder-signature', lastSuccess: prev[c.id]?.lastSuccess || null, fingerprint: prev[c.id]?.fingerprint || null, consecutiveFailures: (prev[c.id]?.consecutiveFailures || 0) + 1 };
     }
     // The failures that opened the breaker say the host is down, not that these cameras are: unknown like the rest of the source.
     if (src.open) for (const c of src.run) if (rec[c.id].status === 'unavailable') rec[c.id] = unknownRec(c, 'circuit-breaker');
