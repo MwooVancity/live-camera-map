@@ -94,3 +94,6 @@ Subagents get this rule too.
 Raise a limit only on Mike's word.
 Never set LAUNCH=live or remove noindex/robots Disallow on silence or a green deploy.
 Other public sites: polite pace, obey robots.txt, stop on 403 or bot check, raw captures only in gitignored research-private/.
+
+## Moved out 2026-12-04 (trim)
+  Run GEV locally in the Terminal panel: `npm --prefix gev run dev -- --port 5173 --host 127.0.0.1` (the Bash hook blocks write verbs mentioning gev/).

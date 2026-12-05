@@ -29,7 +29,6 @@ Free, search-first world traffic-camera directory plus the GEV map at /map/. Bea
 
 ## Stack and commands
 Astro static site in site/, GEV map in an iframe, JSON data in git (data/camera-registry/cameras.json, sources.json), health checks in GitHub Actions (ops/health/check.mjs), Cloudflare Pages. Node 22+ (GEV needs Node 24). `npm run dev | build | validate | import:<source>`.
-  Run GEV locally in the Terminal panel: `npm --prefix gev run dev -- --port 5173 --host 127.0.0.1` (the Bash hook blocks write verbs mentioning gev/).
 
 ## Data conventions
 Camera ids stable, prefixed by source (`ontario-511-123`). Source ids kebab-case. Dates ISO 8601 UTC. Coordinates decimal degrees, lat, lon. Site name and URL only in site/src/config.mjs.

@@ -124,3 +124,6 @@ Camera ids stable, prefixed by source (`ontario-511-123`). Source ids kebab-case
 | 2026-12-01 | Free server, massive traffic? Fresh ChatGPT: launch with no server | PROMPT: docs/chatgpt-prompts/2026-12-01-free-server-traffic.md (decision at end). MISSING: requests per visitor, Oracle terms UNKNOWN. |
 1. WAITING next staging run (75 min limit).
 3. WAITING ChatGPT upload limit: same screens to a fresh ChatGPT. First pages to index: /, /roads/i-5/, /cameras/finland/finland/, /cameras/united-kingdom/london/, /cameras/united-states/california/los-angeles/. Positions: docs/chatgpt-prompts/2026-11-29-go-live-readiness.md.
+
+## Moved out 2026-12-04 (trim)
+| 2026-11-30 | Hosting design: GEV server, river, browser or current? (ChatGPT x2): keep current | PROMPT: docs/chatgpt-prompts/2026-11-30-hosting-design.md (decision at end). MISSING: Safari iframe, server load, Argos internals UNKNOWN. |
