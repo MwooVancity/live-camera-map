@@ -25,10 +25,25 @@ export function failedJobs(answer) {
   }
   return [...last].flatMap(([w, s]) => s.checkRuns.nodes.filter(bad).map((c) => `${w}/${c.name}`)).sort();
 }
+// Owner 2026-12-06 ("Why didn't you think of this before?"): the site deploy took 44 min ~10 times a day and nobody measured it.
+// Newest successful run of each workflow whose job ran past its budget (minutes); the hook asks to question/delete steps.
+export const BUDGET_MIN = { production: 25, 'server-deploy': 12 };
+export function slowJobs(answer, budget = BUDGET_MIN) {
+  const last = new Map();
+  for (const s of answer.data.repository.ref.target.history.nodes.flatMap((n) => n.checkSuites.nodes)) {
+    const w = s.workflowRun?.workflow?.name;
+    if (!w || !(w in budget) || s.status !== 'COMPLETED' || !s.checkRuns.nodes.some((c) => c.conclusion === 'SUCCESS')) continue;
+    if (!last.has(w) || s.createdAt > last.get(w).createdAt) last.set(w, s);
+  }
+  return [...last].flatMap(([w, s]) => s.checkRuns.nodes.filter((c) => c.conclusion === 'SUCCESS' && ranFor(c) > budget[w] * MINUTE)
+    .map((c) => `${w}/${c.name} ${Math.round(ranFor(c) / MINUTE)} min (budget ${budget[w]})`)).sort();
+}
 export function ciLine(now = Date.now(), ask = () => execFileSync('gh', ['api', 'graphql', '-f', QUERY], { encoding: 'utf8', timeout: 8000, stdio: ['ignore', 'pipe', 'ignore'] }), file = CACHE) {
   let c = null; try { c = JSON.parse(readFileSync(file, 'utf8')); } catch { /* first run */ }
   if (!c || !(now - c.at < 20 * MINUTE)) {
-    try { c = { at: now, failed: failedJobs(JSON.parse(ask())) }; mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, JSON.stringify(c)); } catch { return ''; }
+    try { const a = JSON.parse(ask()); c = { at: now, failed: failedJobs(a), slow: slowJobs(a) }; mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, JSON.stringify(c)); } catch { return ''; }
   }
-  return Array.isArray(c.failed) && c.failed.length ? `GITHUB RED on main: ${c.failed.join(', ')}. Find the cause and fix it before other work (no email is sent).` : '';
+  const red = Array.isArray(c.failed) && c.failed.length ? `GITHUB RED on main: ${c.failed.join(', ')}. Find the cause and fix it before other work (no email is sent).` : '';
+  const slow = Array.isArray(c.slow) && c.slow.length ? `SLOW DEPLOY: ${c.slow.join(', ')}. Measure its steps, question and delete the slow ones (CLAUDE.md: measure recurring jobs).` : '';
+  return [red, slow].filter(Boolean).join(' ');
 }

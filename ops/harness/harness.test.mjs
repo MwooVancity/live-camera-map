@@ -424,7 +424,7 @@ test('tracked .md files outside packets and archive never grow past 84 (files ma
 });
 
 // Owner 2026-11-29: 138 failure emails in 2.5 days. No workflow may end "failed"; failures are read by the prompt hook instead.
-import { failedJobs, ciLine } from './ci-state.mjs';
+import { failedJobs, slowJobs, ciLine } from './ci-state.mjs';
 import { readdirSync as lsDir } from 'node:fs';
 test('no failure emails: every workflow job has continue-on-error, deploys are not skipped past a failed gate, and the prompt hook reports red jobs', () => {
   const dir = new URL('../../.github/workflows/', import.meta.url);
@@ -447,6 +447,12 @@ test('no failure emails: every workflow job has continue-on-error, deploys are n
   assert.match(ciLine(1e12 + 1000, () => { throw new Error('must use the cache'); }, file), /deploy/);
   assert.equal(ciLine(1e12 + 9e6, () => { throw new Error('offline'); }, file), '');
   assert.match(readFileSync(new URL('./hook-prompt.mjs', import.meta.url), 'utf8'), /ciLine/);
+  // Owner 2026-12-06: a 44-minute green deploy went unmeasured all day; the hook must name it.
+  assert.deepEqual(slowJobs(ans([suite('production', '2', 'SUCCESS', 44)])), ['production/deploy 44 min (budget 25)'], 'a slow green deploy is named');
+  assert.deepEqual(slowJobs(ans([suite('production', '3', 'SUCCESS', 20)], [suite('production', '2', 'SUCCESS', 44)])), [], 'a later fast run clears it');
+  assert.deepEqual(slowJobs(ans([suite('tests', '2', 'SUCCESS', 90)])), [], 'only deploys have a budget');
+  const f2 = join(mkdtempSync(join(tmpdir(), 'ci-')), 'y.json');
+  assert.match(ciLine(1e12, () => JSON.stringify(ans([suite('production', '2', 'SUCCESS', 44)])), f2), /SLOW DEPLOY: production\/deploy 44 min/);
 });
 
 // bug hunt 2026-11-29
