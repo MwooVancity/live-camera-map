@@ -425,6 +425,22 @@ test('tracked .md files outside packets and archive never grow past 84 (files ma
 
 // Owner 2026-11-29: 138 failure emails in 2.5 days. No workflow may end "failed"; failures are read by the prompt hook instead.
 import { failedJobs, slowJobs, ciLine } from './ci-state.mjs';
+import { fiveStepVerdict } from './five-step-gate.mjs';
+test('5-step delete gate on the real diff: a new feature deletes something or names a real file it checked; cheats fail', () => {
+  const page = { status: 'A', path: 'site/src/pages/new/index.astro', removed: 0 }, ex = (p) => p === 'site/src/pages/map/index.astro';
+  const why = 'NOTHING-TO-DELETE: site/src/pages/map/index.astro | the map page shows the globe, not this list';
+  assert.match(fiveStepVerdict([page], 'Add a page'), /deletes nothing/, 'adds a page, deletes nothing: refused');
+  assert.equal(fiveStepVerdict([page, { status: 'M', path: 'site/src/pages/old.astro', removed: 12 }], 'x'), null, 'real deletion in the same commit passes');
+  assert.equal(fiveStepVerdict([page, { status: 'D', path: 'site/src/pages/old.astro', removed: 0 }], 'x'), null, 'a deleted file passes');
+  assert.equal(fiveStepVerdict([page], why, ex), null, 'a real checked file and a real reason pass');
+  assert.match(fiveStepVerdict([page], 'NOTHING-TO-DELETE: site/src/pages/nope.astro | the map page shows the globe, not this list', ex), /deletes nothing/, 'cheat: a file that does not exist');
+  assert.match(fiveStepVerdict([page], 'NOTHING-TO-DELETE: site/src/pages/new/index.astro | the map page shows the globe, not this list', () => true), /deletes nothing/, 'cheat: naming the new file itself');
+  assert.match(fiveStepVerdict([page], 'NOTHING-TO-DELETE: site/src/pages/map/index.astro | none', ex), /deletes nothing/, 'cheat: a one-word reason');
+  assert.match(fiveStepVerdict([page], 'NOTHING-TO-DELETE', ex), /deletes nothing/, 'cheat: the keyword alone');
+  assert.equal(fiveStepVerdict([{ status: 'M', path: 'site/src/pages/map/index.astro', removed: 0 }], 'fix'), null, 'an edit (a fix) is never blocked');
+  assert.equal(fiveStepVerdict([{ status: 'A', path: 'ops/harness/new-check.mjs', removed: 0 }], 'x'), null, 'a new harness file is not a feature');
+  assert.match(readFileSync(new URL('../../.githooks/commit-msg', import.meta.url), 'utf8'), /five-step-gate\.mjs/, 'wired into commit-msg');
+});
 import { readdirSync as lsDir } from 'node:fs';
 test('no failure emails: every workflow job has continue-on-error, deploys are not skipped past a failed gate, and the prompt hook reports red jobs', () => {
   const dir = new URL('../../.github/workflows/', import.meta.url);

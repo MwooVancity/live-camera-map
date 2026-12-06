@@ -1,3 +1,5 @@
 #!/bin/sh
+# 5-step "delete": a commit that adds a page, component, importer or workflow deletes something or names why not (ops/harness/five-step-gate.mjs).
+node ops/harness/five-step-gate.mjs "$1" || exit 1
 # GEV first: a commit that changes pages, layouts, components or styles names the GEV file it follows (ops/harness/gev-first.mjs).
 exec node ops/harness/gev-first.mjs commit "$1"
