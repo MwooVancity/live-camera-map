@@ -173,11 +173,15 @@ jobs:
           A="Authorization: Bearer $CLOUDFLARE_API_TOKEN"; CF=https://api.cloudflare.com/client/v4
           # 2026-12-06: godsatlas.com (Cloudflare Registrar, same account): add the two CNAMEs if missing, then attach both names to the Pages project
           ZONE=$(curl -s "$CF/zones?name=godsatlas.com" -H "$A" | jq -r '.result[0].id // empty'); echo "zone: ${ZONE:-none}"
+          # attach to the Pages project FIRST (Cloudflare docs: an unassociated CNAME can answer 522), then add the CNAME only if Cloudflare did not;
+          # an existing record pointing elsewhere is reported, never overwritten
           for D in godsatlas.com www.godsatlas.com; do
-            if [ -n "$ZONE" ] && [ -z "$(curl -s "$CF/zones/$ZONE/dns_records?name=$D" -H "$A" | jq -r '.result[0].id // empty')" ]; then
-              curl -s -X POST "$CF/zones/$ZONE/dns_records" -H "$A" -H "Content-Type: application/json" --data "{\"type\":\"CNAME\",\"name\":\"$D\",\"content\":\"worldtrafficcameras.pages.dev\",\"proxied\":true}" | jq -c '{success,errors}'
-            fi
             curl -s -X POST "$CF/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/worldtrafficcameras/domains" -H "$A" -H "Content-Type: application/json" --data "{\"name\":\"$D\"}" | head -c 300; echo
+            [ -n "$ZONE" ] || continue
+            cur=$(curl -s "$CF/zones/$ZONE/dns_records?name=$D" -H "$A" | jq -r '.result[0].content // empty')
+            if [ -z "$cur" ]; then
+              curl -s -X POST "$CF/zones/$ZONE/dns_records" -H "$A" -H "Content-Type: application/json" --data "{\"type\":\"CNAME\",\"name\":\"$D\",\"content\":\"worldtrafficcameras.pages.dev\",\"proxied\":true}" | jq -c '{success,errors}'
+            elif [ "$cur" != "worldtrafficcameras.pages.dev" ]; then echo "::warning::$D already points at $cur; left unchanged"; fi
           done
       - name: The live domain must load (runs after the deploy, so it blocks nothing; a red run means visitors cannot reach the site)
         run: |

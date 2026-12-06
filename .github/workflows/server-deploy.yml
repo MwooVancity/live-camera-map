@@ -23,6 +23,8 @@ jobs:
     env:
       HOST_IP: ${{ secrets.SERVER_HOST }}
       MAP_HOST: ${{ vars.MAP_HOST || 'live.godsatlas.com' }}
+      # served on the tunnel too until the owner retires the old domain (plan.md item 2); set to '' then
+      OLD_MAP_HOST: live.godseyeview.ca
       SITE_ORIGIN: https://godsatlas.com
       CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -50,18 +52,20 @@ jobs:
             printf '%s\n' "$r"
           }
           need() { [ -n "$2" ] && [ "$2" != null ] || { echo "Cloudflare gave no $1" >&2; exit 1; }; }
+          # 2026-12-06 domain move: look the new zone up BEFORE touching the tunnel, so a key without rights stops here with the old map still serving
+          zone=$(api "https://api.cloudflare.com/client/v4/zones?name=godsatlas.com" | jq -r '.result[0].id // empty')
+          need "zone id" "$zone"
           base="https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/cfd_tunnel"
           id=$(api "$base?name=wtc-map&is_deleted=false" | jq -r '.result[0].id // empty')
           [ -n "$id" ] || id=$(api -X POST "$base" -d '{"name":"wtc-map","config_src":"cloudflare"}' | jq -r '.result.id // empty')
           need "tunnel id" "$id"
-          cfg=$(jq -n --arg h "$MAP_HOST" '{config:{ingress:[{hostname:$h,service:"http://proxy:8080"},{service:"http_status:404"}]}}')
+          # the old map host stays on the tunnel until the owner retires it (plan.md item 2)
+          cfg=$(jq -n --arg h "$MAP_HOST" --arg old "${OLD_MAP_HOST:-}" '{config:{ingress:([{hostname:$h,service:"http://proxy:8080"}] + (if $old != "" then [{hostname:$old,service:"http://proxy:8080"}] else [] end) + [{service:"http_status:404"}])}}')
           api -X PUT "$base/$id/configurations" -d "$cfg" >/dev/null
           token=$(api "$base/$id/token" | jq -r '.result // empty')
           need "tunnel token" "$token"
           echo "::add-mask::$token"
           echo "token=$token" >> "$GITHUB_OUTPUT"
-          zone=$(api "https://api.cloudflare.com/client/v4/zones?name=godsatlas.com" | jq -r '.result[0].id // empty')
-          need "zone id" "$zone"
           rec=$(api "https://api.cloudflare.com/client/v4/zones/$zone/dns_records?name=$MAP_HOST" | jq -r '.result[0].id // empty')
           body=$(jq -n --arg h "$MAP_HOST" --arg c "$id.cfargotunnel.com" '{type:"CNAME",name:$h,content:$c,proxied:true}')
           if [ -z "$rec" ]; then api -X POST "https://api.cloudflare.com/client/v4/zones/$zone/dns_records" -d "$body" >/dev/null

@@ -5,7 +5,7 @@ Goal: beat godsviewai.com, argosatlas.com, godseyeview.space. Older text: docs/a
 ## Next (top to bottom; the Stop hook reads this heading)
 0. WAITING 2026-12-06 next deploy: re-measure deploy time after the reuse-health change (target <25 min).
 1. WAITING 2026-12-06 go-live path: deploy, crawl live pages, fresh ChatGPT GO, Mike "go live", Search Console sitemap.
-2. OWNER 2026-12-06 (DNS first) MOVE: whole site to godsatlas.com, no redirects; godseyeview.ca and worldtrafficcameras go away AFTER the new domain works. OWNER: add godsatlas.com to Cloudflare + nameservers at registrar. Code swapped (not pushed until DNS works).
+2. OWNER 2026-12-06: API token must cover godsatlas.com; Email Routing for contact@. Then MOVE per packet domain-move.md (committed 944e652, not pushed). Keep both Pages projects and the old registration; detach old names after 7 green days.
 2b. OWNER 12-06 optional: Ahrefs keyword volumes per city to swap the 15. Shipped 7b1a34d (INDEXED_CITIES in pages.mjs).
 2c. WAITING 2026-12-06 (website deploy 47679221299 running): seen live: flights, fires, cyclones, radio. Keyed routes (Mapillary, OpenAQ) refuse proxied requests by GEV design (localRequestGate: protects keys); never strip headers, so use our own pages instead (OpenAQ page like ships). NEXT: OpenAQ air quality page; satellite imagery debug; flight tracker page.
 2d. WAITING 2026-12-06 (same deploy): fresh-session gap audit (GEV layers, godsviewai.com, godseyeview.space vs live site); none left = ChatGPT GO, then owner "go live".
