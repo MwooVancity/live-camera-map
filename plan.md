@@ -9,7 +9,7 @@ Goal: beat godsviewai.com, argosatlas.com, godseyeview.space. Older text: docs/a
 2b. OWNER 12-06 optional: Ahrefs keyword volumes per city to swap the 15. Shipped 7b1a34d (INDEXED_CITIES in pages.mjs).
 2c. WAITING 2026-12-06 (same deploy, debug on live site) Keyed map routes (Mapillary, OpenAQ) refuse proxied requests by design; never strip headers; our own pages cover them. NEXT: satellite imagery debug.
 2d. WAITING 2026-12-06 (same deploy): fresh-session gap audit (GEV layers, godsviewai.com, godseyeview.space vs live site); none left = ChatGPT GO, then owner "go live".
-2g. NEXT (ChatGPT answered: conditional YES; Argos claims 222,839 cams; first define our 24,570, screenshots, trademark check; see packet DECISION) owner 12-06: "Argos Atlas alternative" page, indexed. Facts via ChatGPT packet (Claude cannot open argosatlas.com); nominative use only, no logo; guide-gate 3 reviews.
+2g. NEXT owner 12-06 "Argos Atlas alternative" page (ChatGPT conditional YES). Count defined + trademark searched (packet). LEFT: our own phone+desktop screenshots, build page from packet DECISION, guide-gate 3 reviews; demand check at go-live (Search Console).
 2e. OWNER later: "every X in an area" search + military bases need a paid Overpass server; leave off until revenue. "Go to a place" search works (Photon). Bikeshare: fixed feed list first (open-proxy risk).
 3. WAITING go-live: brand pages (guide-gate), camera pictures, Singapore+NZ cameras, per-camera uptime pages; keys (Mike): Ohio, 511NY, DriveNC, Ontario, Alberta.
 5. WAITING go-live. Then (ChatGPT 12-05): improve road and corridor pages, then city pages, honest status labels, mobile finding, coverage page.
