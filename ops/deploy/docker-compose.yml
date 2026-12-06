@@ -21,12 +21,16 @@ services:
       AISSTREAM_API_KEY: ${AISSTREAM_API_KEY:-}
       FIRMS_MAP_KEY: ${FIRMS_MAP_KEY:-}
       MAPILLARY_CLIENT_TOKEN: ${MAPILLARY_CLIENT_TOKEN:-}
+    # Production build + vite preview instead of the image's dev server (2026-12-06, ChatGPT server debate). gev/ is not
+    # touched: same image, our start command. Measured on a copy: ~120 MB vs ~1,020 MB, 31 files vs 165+, map up in 3 s.
+    # Every provider used here has configurePreviewServer (incl. aircraft, vessels, embed framing). Trusted peers stays
+    # "none": the engine compares it to real addresses (src/keySetupCore.mjs), so nothing matches; health check setup-status-403.
+    command: ["sh", "-c", "npx vite build --logLevel warn && exec npx vite preview --host 0.0.0.0 --port 4173 --strictPort"]
     # NO ports: only the proxy container can reach gev:4173 over the private network.
     expose:
       - "4173"
-    # read_only is NOT set (documented, not tested here): GEV runs the Vite dev server, and Vite 6 writes a temp copy
-    # of vite.config.js next to it in /app on every start; the app also writes .gev-cache and .gev-logs under /app.
-    # A read-only root would very likely stop it booting. Hardening that does not need writes instead:
+    # read_only is NOT set: the build writes dist/ under /app and the app writes .gev-cache and .gev-logs there.
+    # Hardening that does not need writes instead:
     cap_drop:
       - ALL
     security_opt:
@@ -36,7 +40,7 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 60s
+      start_period: 180s
     networks:
       - private
 
