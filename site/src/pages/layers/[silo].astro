@@ -28,6 +28,7 @@ const route = `/layers/${silo.slug}/`;
       <p class="meta">{t.asof ? `Data time ${t.asof.slice(0, 16).replace('T', ' ')} UTC. Rebuilt about every three hours. ` : 'A fixed snapshot that ships with the globe. '}Source: {t.credit}.</p>
     </section>
   ))}
+  {!tables.length && <p class="notice">No data to show yet: the source has not answered recently. The traffic cameras below still work.</p>}
   {tables.length < silo.parts.length && <p class="meta">A list whose data is too old to show is left out here.</p>}
   <h2>Other layers</h2>
   <ul class="road-chips">{SILOS.filter((x) => x !== silo).map((x) => <li><a href={`/layers/${x.slug}/`}>{x.name}</a></li>)}<li><a href="/cameras/">Traffic cameras</a></li></ul>

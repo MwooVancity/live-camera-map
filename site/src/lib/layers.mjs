@@ -1,5 +1,5 @@
 // Globe layers the homepage may name. Only a layer SEEN drawing its data on the live map goes here (every row opened and looked at 2026-11-30);
-// a layer that needs a server or a key we do not run (flights, ships) is on /gods-eye-view/ as "not available", never here.
+// flights seen drawing live 2026-12-06 (plan.md 2c). A layer that needs a server or a key we do not run (ships) is on /gods-eye-view/ as "not available", never here.
 // Beats Argos by: each name opens the globe with that one layer on, no account.
 export const SEEN = '2026-11-30';
 export const LAYERS = [
@@ -13,6 +13,7 @@ export const LAYERS = [
   { id: 'rocket-launches', page: '/layers/space/', words: 'rocket launches launch rockets', token: 'x', name: 'Rocket launches', note: 'missions with a launch site' },
   { id: 'weather-cyclones', page: '/layers/cyclones/', words: 'hurricane tracker typhoon cyclone tropical storm', token: 'y', name: 'Hurricane and typhoon tracker', note: 'NHC, CPHC and JTWC advisories' },
   { id: 'radio', page: '/layers/radio/', words: 'radio stations world radio map live radio', token: 'r', name: 'World radio map', note: 'Radio Browser directory; plays from the broadcaster' },
+  { id: 'flights', page: '/layers/flights/', words: 'flight tracker flights planes aircraft live flights', token: 'f', name: 'Live flight tracker', note: 'adsb.lol volunteer receivers' },
   { id: 'drone-airspace', page: '/layers/airspace/', words: 'airspace restricted prohibited drone', token: '8', name: 'Restricted airspace', note: 'United States; not for flight planning', at: [36, -115, 900000] },
   { id: 'military-installations', page: '/layers/infrastructure/', words: 'military bases installations', token: 'i', name: 'Military installations', note: 'as mapped in OpenStreetMap', at: [36, -115, 900000] },
   { id: 'local-datacenters', page: '/layers/infrastructure/', words: 'data centers data center map datacenters', token: 'd', name: 'Data center map', note: 'OpenStreetMap' },

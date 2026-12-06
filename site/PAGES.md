@@ -54,6 +54,8 @@ Every line carries "Beats Argos by:". The Argos pages for the same places were n
 - `/layers/cyclones/` Beats Argos by: every official storm advisory worldwide (NHC, CPHC, JTWC) with wind, pressure and the road cameras near it.
 - `/layers/radio/` Beats Argos by: world radio stations counted by country and language, each played straight from its broadcaster on the globe.
 - `/layers/ships/` Beats Argos by: ships moving around Finland now with speed, destination and the road cameras within 15 km.
+- `/layers/flights/` Beats Argos by: civil flights over five busy airports in plain HTML with height, speed and the road cameras under each, no account.
+- `/layers/air-quality/` Beats Argos by: the latest PM2.5 reading per station around five cities, highest first, with the road cameras near each.
 - `/layers/airspace/` Beats Argos by: the US prohibited areas with heights and times as a table, and a plain "not for flight planning".
 - `/layers/infrastructure/` Beats Argos by: mapped data centers and dams counted by operator, with the limits of the data stated.
 - `/layers/sea-and-outdoors/` Beats Argos by: the latest recorded wrecks with their articles, and sea marks, ski runs and street photos opened at a place that has them.

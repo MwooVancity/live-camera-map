@@ -111,7 +111,7 @@ test('homepage layers: only real GEV layers, none that cannot run here, every li
   const rows = JSON.parse(readFileSync(resolve(root, 'data/gev-parity.json'), 'utf8')).rows.map((x) => x.feature);
   for (const l of LAYERS) {
     assert.ok(rows.includes('layer ' + l.id + ' (share token ' + l.token + ')'), l.id);
-    assert.ok(!['flights', 'ais-live-vessels', 'traffic', 'wildlife-sightings', 'alpr-cameras', 'telegeography-submarine-cables', 'military', 'gnss-integrity', 'cctv'].includes(l.id), l.id + ' does not run here');
+    assert.ok(!['ais-live-vessels', 'traffic', 'wildlife-sightings', 'alpr-cameras', 'telegeography-submarine-cables', 'military', 'gnss-integrity', 'cctv'].includes(l.id), l.id + ' does not run here');
     assert.ok(layerHash(l).includes('map=osm&l=' + l.token + '&sc=0'), 'a partial hash falls back to imagery with unknown terms');
     assert.doesNotMatch(l.name + l.note, /live|real.?time/i);
   }
@@ -178,7 +178,7 @@ test('near me, merged closures, layer addresses and search words', async () => {
   const { LAYERS, layerOf } = await import('../src/lib/layers.mjs'), { SILOS } = await import('../src/lib/layer-pages.mjs');
   for (const l of LAYERS) assert.ok(SILOS.find((x) => x.layers.includes(l.id) && '/layers/' + x.slug + '/' === l.page), l.id);
   assert.equal(layerOf('?layer=earthquakes').token, 'e');
-  for (const bad of ['', '?layer=', '?layer=flights', '?layer=__proto__', '?layer=<x>']) assert.equal(layerOf(bad), null);
+  for (const bad of ['', '?layer=', '?layer=__proto__', '?layer=<x>']) assert.equal(layerOf(bad), null);
   const { search } = await import('../src/lib/search-core.mjs');
   const rows = LAYERS.map((l) => ['layer:' + l.id, 'layer', l.name, l.words, 'Map layers', '', 0, 0, l.page, 'World']);
   for (const [q, id] of [['earthquakes', 'earthquakes'], ['earthquake', 'earthquakes'], ['satellite', 'satellites'], ['iss', 'satellites'], ['wildfire', 'local-firms'], ['weather', 'wind'], ['data center', 'local-datacenters']]) assert.equal(search([{ rows }], q)[0]?.id, 'layer:' + id, q);
@@ -196,4 +196,16 @@ test('folds: every camera once, by road or in name order, no fold over the chunk
   assert.equal(new Set(f.flatMap((x) => x.list)).size, 95); assert.ok(f.every((x) => x.list.length <= CHUNK && !x.open)); assert.equal(f[0].name, 'c0 to c39');
   const g = foldsOf([{ name: 'a', road: 'X' }, { name: 'b', road: '' }, { name: 'c', road: 'Y' }, { name: 'd', road: 'Y' }], (c) => c.name);
   assert.deepEqual(g.map((x) => x.name), ['Y', 'X', 'Road not recorded']); assert.ok(g.every((x) => x.open)); assert.equal(foldsOf([], (c) => c.name).length, 1);
+});
+
+test('flights part: military, ground, unnamed and repeat aircraft left out; air quality without a key is skipped', async () => {
+  const { PARTS } = await import('../../ops/importers/layers.mjs');
+  const a = { hex: 'a', flight: 'ASA1 ', t: 'B738', alt_baro: 3000, gs: 200, lat: 47.5, lon: -122.3 };
+  const d = { now: Date.parse('2026-12-06T00:00:00Z'), ac: [a, { ...a, hex: 'm', dbFlags: 1 }, { ...a, hex: 'g', alt_baro: 'ground' }, { ...a, hex: 'n', flight: '  ' }] };
+  const x = PARTS.flights.read([d, d, d, d, d]);
+  assert.deepEqual(x.rows.map((r) => [r.flight, r.hub]), [['ASA1', 'Seattle']]);
+  assert.equal(x.asof, '2026-12-06T00:00:00.000Z');
+  const k = process.env.OPENAQ_API_KEY; delete process.env.OPENAQ_API_KEY;
+  await assert.rejects(PARTS.airquality.load(), /no OPENAQ_API_KEY/);
+  if (k) process.env.OPENAQ_API_KEY = k;
 });

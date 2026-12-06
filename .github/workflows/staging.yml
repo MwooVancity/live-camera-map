@@ -31,6 +31,8 @@ jobs:
       - run: node --test ops/staging/prepare.test.mjs
       - name: Refresh feeds and camera lists (ops/importers/run-all.json; each importer runs alone with its own time limit; a failed one keeps its last committed rows and never stops the deploy; `required` in run-all.json only picks an error or a warning annotation, because this step has continue-on-error)
         continue-on-error: true
+        env:
+          OPENAQ_API_KEY: ${{ secrets.OPENAQ_API_KEY }}
         run: node ops/importers/run-all.mjs
       - name: Camera health check (previous result from the deployed site, 18 min time budget shared fairly by source)
         # Fair budget (rule health-fair-budget): each source gets a share of the 18 min and of the 10000-request cap by its own polite pace

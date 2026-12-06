@@ -19,6 +19,24 @@ const centre = (polys) => { const p = polys?.[0]?.[0]; if (!Array.isArray(p) || 
 const top = (m, n) => [...m].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, n);
 const tally = (rows, key) => { const m = new Map(); for (const r of rows) { const k = key(r); if (k) m.set(k, (m.get(k) || 0) + 1); } return m; };
 
+// busy airports near our cameras: civil flights and air quality are fetched around these
+const HUBS = [{ name: 'Seattle', lat: 47.45, lon: -122.31 }, { name: 'Los Angeles', lat: 33.94, lon: -118.41 }, { name: 'Atlanta', lat: 33.64, lon: -84.43 }, { name: 'Helsinki', lat: 60.32, lon: 24.96 }, { name: 'London', lat: 51.47, lon: -0.45 }];
+// OpenAQ v3 (endpoints as GEV's openAq provider uses them): key only from the OPENAQ_API_KEY secret; no key = this part is skipped with a log line
+async function loadOpenAq(key = process.env.OPENAQ_API_KEY) {
+  if (!key) throw new Error('no OPENAQ_API_KEY, skipped');
+  const get = async (q) => { const r = await fetch('https://api.openaq.org/v3/' + q, { headers: { 'X-API-Key': key, Accept: 'application/json', 'User-Agent': UA }, signal: AbortSignal.timeout(60000) }); if (!r.ok) throw new Error('HTTP ' + r.status); return list((await r.json()).results, 'airquality'); };
+  const rows = [];
+  for (const h of HUBS) {
+    const locs = (await get(`locations?coordinates=${h.lat},${h.lon}&radius=25000&parameters_id=2&mobile=false&limit=50`)).filter((l) => Date.now() - Date.parse(l.datetimeLast?.utc) < 864e5).slice(0, 6);
+    for (const l of locs) {
+      const sensor = l.sensors?.find((x) => x.parameter?.name === 'pm25');
+      const v = sensor && (await get(`locations/${l.id}/latest`)).find((x) => x.sensorsId === sensor.id);
+      if (v && Number.isFinite(v.value) && v.value >= 0) rows.push({ station: s(l.name, 80), city: s(l.locality, 60) || h.name, pm25: v.value, time: iso(v.datetime?.utc), lat: num(l.coordinates?.latitude), lon: num(l.coordinates?.longitude) });
+    }
+  }
+  return rows.filter((r) => r.time && r.lat !== null && r.lon !== null);
+}
+
 // part -> { source row ids, what to fetch, how to read it }. read(raw) returns { asof, rows } and throws on a wrong shape.
 export const PARTS = {
   quakes: { perm: ['usgs'], url: 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson', read: (d) => ({ asof: iso(d.metadata?.generated), rows: list(d.features, 'quakes').map((f) => ({ mag: num(f.properties?.mag), place: s(f.properties?.place), time: iso(f.properties?.time), url: s(f.properties?.url, 200), lon: num(f.geometry?.coordinates?.[0]), lat: num(f.geometry?.coordinates?.[1]), depth: num(f.geometry?.coordinates?.[2]) })).filter((q) => q.mag !== null && q.time && q.lat !== null && q.lon !== null && q.url.startsWith('https://earthquake.usgs.gov/')).sort((a, b) => b.mag - a.mag) }) },
@@ -91,6 +109,16 @@ export const PARTS = {
       return { asof: iso(loc.dataUpdatedTime) || all.map((r) => r.at).sort().at(-1), total: all.length, byKind: top(tally(all, (r) => r.kind), 10), rows: moving.sort((a, b) => b.knots - a.knots).slice(0, 300) };
     },
   },
+  flights: {
+    perm: ['adsb-lol', 'adsb-lol-point-api'], urls: HUBS.map((h) => `https://api.adsb.lol/v2/lat/${h.lat}/lon/${h.lon}/dist/40`),
+    read: (all) => {
+      const seen = new Set(), rows = [];
+      all.forEach((d, i) => { for (const a of list(d.ac, 'flights')) { if (seen.has(a.hex) || (a.dbFlags & 1) || !Number.isFinite(a.alt_baro) || !s(a.flight, 10)) continue; seen.add(a.hex); rows.push({ flight: s(a.flight, 10), type: s(a.t, 8), feet: a.alt_baro, knots: num(a.gs), hub: HUBS[i].name, lat: num(a.lat), lon: num(a.lon) }); } });
+      return { asof: iso(Math.min(...all.map((d) => d.now))), rows: rows.filter((r) => r.lat !== null && r.lon !== null).sort((a, b) => a.feet - b.feet) };
+    },
+  },
+  // ponytail: one locations call per hub, then one latest call per station (5 x 7 = 35 calls, under OpenAQ's 60 a minute)
+  airquality: { perm: ['openaq-api-openaq-org-v3'], load: () => loadOpenAq(), read: (rows) => ({ asof: rows.map((r) => r.time).sort().at(-1) ?? null, rows: rows.sort((a, b) => b.pm25 - a.pm25) }) },
   dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25) }) },
   datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25) }) },
 };
@@ -100,7 +128,7 @@ const getFile = (p) => { if (!existsSync(p.file)) throw new Error('no upstream f
 
 export async function run({ get, outFile = join(ROOT, 'data', 'conditions', 'layers.json'), now = new Date(), perms, log = console.log } = {}) {
   perms ??= JSON.parse(readFileSync(join(ROOT, 'data', 'source-permissions.json'), 'utf8')).sources;
-  get ??= async (p) => (p.file ? getFile(p) : getUrl(p));
+  get ??= async (p) => (p.load ? p.load() : p.file ? getFile(p) : getUrl(p));
   const prev = readJsonOrNull(outFile)?.parts || {}, parts = {};
   let fresh = 0;
   for (const [id, p] of Object.entries(PARTS)) {
