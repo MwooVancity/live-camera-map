@@ -34,6 +34,15 @@ export const cityRoute = (region, city) => { const r = regionRoute(region); retu
 
 // The one noindex rule.
 export const isIndexable = (count) => count >= MIN_CAMERAS;
+// Owner 2026-12-06 "less pages but the same traffic"; ChatGPT + Gemini (docs/chatgpt-prompts/2026-12-06-no-traffic-lost.md): ~110 indexable pages.
+// Indexed cities: the 15 biggest metros by our camera count (a judgment until keyword demand is measured); every other city page stays
+// built and reachable from its region but is noindex and out of the sitemap, so it can come back with one line.
+export const INDEXED_CITIES = new Set(['georgia/Atlanta', 'oregon/Portland', 'washington-state/Seattle', 'california/San Diego', 'california/Los Angeles',
+  'california/Sacramento', 'california/San Jose', 'california/Oakland', 'california/Anaheim', 'iowa/Des Moines', 'iowa/Cedar Rapids',
+  'washington-state/Tacoma', 'washington-state/Spokane', 'washington-state/Everett', 'georgia/Savannah']);
+export const cityIndexed = (region, city) => INDEXED_CITIES.has(`${region}/${city}`);
+// Road pages with under 25 cameras are noindex (both reviews: keep the strong roads, ~20).
+export const ROAD_INDEX_MIN = 25;
 
 import { PASSES, passCams } from './passes.mjs';
 import { loadHealth, tally } from './health.mjs';
@@ -311,7 +320,7 @@ export function pageList(cams, cities, registryDate, roads = [], dates = {}, cor
     { route: '/gods-eye-view/', kind: 'explainer', count: null, indexable: true, lastmod: '2026-11-28' },
     { route: '/near/', kind: 'near', count: null, indexable: true, lastmod: '2026-11-30' },
     { route: '/layers/', kind: 'layers', count: null, indexable: true, lastmod: '2026-11-30' },
-    ...['weather', 'hazards', 'space', 'airspace', 'infrastructure', 'sea-and-outdoors'].map((x) => ({ route: `/layers/${x}/`, kind: 'layers', count: null, indexable: x !== 'sea-and-outdoors', lastmod: '2026-11-30' })),
+    ...['weather', 'hazards', 'space', 'airspace', 'infrastructure', 'sea-and-outdoors'].map((x) => ({ route: `/layers/${x}/`, kind: 'layers', count: null, indexable: ['weather', 'hazards'].includes(x), lastmod: '2026-11-30' })),
     { route: '/about/', kind: 'about', count: null, indexable: true, lastmod: '2026-11-26' },
     { route: '/privacy/', kind: 'privacy', count: null, indexable: true, lastmod: '2026-12-03' }, // facts checked on this date; a test (site/tests/privacy.test.mjs) fails when they change
     { route: '/observability/iceland/', kind: 'observability', count: cams.filter((c) => c.country === 'iceland').length, indexable: true, lastmod: registryDate },
@@ -326,11 +335,11 @@ export function pageList(cams, cities, registryDate, roads = [], dates = {}, cor
     const rs = [...new Set(sub.filter((c) => c.city === p.city).map((c) => c.regionSlug))];
     if (rs.length !== 1 || !regionRoute(rs[0])) continue; // a bare name used in two regions is ambiguous, and a region with no country has no address: no page rather than a wrong one
     const n = countsBy(sub, 'city')[p.city] || 0;
-    out.push({ route: cityRoute(rs[0], p.city), kind: 'city', count: n, indexable: isIndexable(n) && cityQuality(sub.filter((c) => c.city === p.city)).indexable, lastmod: dateOf(rs[0]) });
+    out.push({ route: cityRoute(rs[0], p.city), kind: 'city', count: n, indexable: isIndexable(n) && cityIndexed(rs[0], p.city) && cityQuality(sub.filter((c) => c.city === p.city)).indexable, lastmod: dateOf(rs[0]) });
   }
   if (roads.length) out.push({ route: '/roads/', kind: 'roads-hub', count: roads.length, indexable: true, lastmod: dateOf('california') });
   const byRoad = countsBy(roadCams(cams), 'road');
-  for (const r of roads) out.push({ route: `/roads/${roadSlug(r)}/`, kind: 'road', count: byRoad[r] || 0, indexable: isIndexable(byRoad[r] || 0), lastmod: dateOf('california') });
+  for (const r of roads) out.push({ route: `/roads/${roadSlug(r)}/`, kind: 'road', count: byRoad[r] || 0, indexable: (byRoad[r] || 0) >= ROAD_INDEX_MIN, lastmod: dateOf('california') });
   for (const p of PASSES) { const n = passCams(p, cams).length; if (n >= 3) out.push({ route: `/passes/${p.slug}/`, kind: 'pass', count: n, indexable: isIndexable(n), lastmod: dateOf(p.region) }); }
   for (const c of corridors) out.push({ route: `/corridors/${c.slug}/`, kind: 'corridor', count: c.n, indexable: isIndexable(c.n), lastmod: dateOf(c.region) }); // plan item 36 P2-12: five corridor pages outside California
   if (GUIDES.length) out.push({ route: '/guides/', kind: 'guides-hub', count: null, indexable: true, lastmod: GUIDES.map((g) => g.date).sort().at(-1) });

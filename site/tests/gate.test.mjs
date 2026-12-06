@@ -1,7 +1,7 @@
 // Unit tests for the noindex gate and sitemap, with fixtures (no build needed).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isIndexable, pageList, buildSitemap, curatedCities, regionsWithPages } from '../src/lib/pages.mjs';
+import { isIndexable, pageList, buildSitemap, curatedCities, regionsWithPages, cityIndexed } from '../src/lib/pages.mjs';
 
 const cam = (id, city, region = 'california') => ({ id, city, officialUrl: 'https://a.example/' + id, regionSlug: region, regionName: region, road: 'I-5', direction: 'North', lat: 1, lon: 1, feedType: 'still' });
 const many = (city, n, region) => Array.from({ length: n }, (_, i) => cam(`${city}-${i}`, city, region));
@@ -31,7 +31,9 @@ test('a forced low-count city is noindex and left out of the sitemap', () => {
   assert.equal(tiny.indexable, false);
   const xml = buildSitemap(pages, 'https://x.test');
   assert.ok(!xml.includes('/tiny/'));
-  assert.ok(xml.includes('<loc>https://x.test/cameras/united-states/california/big/</loc><lastmod>2026-11-22</lastmod>'));
+  // a city outside the indexed-city list (owner 2026-12-06, ~110 pages) is built but noindex too; only listed metros reach the sitemap
+  assert.equal(cityIndexed('california', 'Big'), false);
+  assert.ok(!xml.includes('/big/'));
 });
 
 test('failing-fixture proof: with the gate off (min 1) the same page would be listed', () => {

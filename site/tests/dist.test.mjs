@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { DIST, SITE_URL, CAMERA_HOSTS, stripPics, readPages, buildOutDir, titleOf, isNoindex, sitemapViolations } from './helpers.mjs';
 import { countsBy, countryOf } from '../../ops/importers/lib/registry.mjs';
-import { curatedPlaces, regionInfo, cityQuality } from '../src/lib/pages.mjs';
+import { curatedPlaces, regionInfo, cityQuality, cityIndexed } from '../src/lib/pages.mjs';
 
 const pages = readPages();
 const cameras = REGISTRY_CAMERAS;
@@ -92,7 +92,7 @@ test('city pages: title, intro, data-count and list all equal countsBy of the pa
     const block = html.match(/<section data-block="cameras"[\s\S]*?<\/section>/)[0];
     assert.equal((block.match(/<li>/g) || []).length, n, `${route}: list length`);
     // the city index gate (lib/pages.mjs cityQuality) decides; a page it shuts is noindex, never the other way
-    assert.equal(isNoindex(html), !cityQuality(cameras.filter((c) => c.regionSlug === region && c.city === city)).indexable, `${route}: index state follows the city gate`);
+    assert.equal(isNoindex(html), !(cityIndexed(region, city) && cityQuality(cameras.filter((c) => c.regionSlug === region && c.city === city)).indexable), `${route}: index state follows the city gate and the indexed-city list`);
   }
 });
 

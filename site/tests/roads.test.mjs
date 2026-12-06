@@ -102,8 +102,8 @@ test('relatedRoads: shared cities first, then the closest road; nearestCities by
   const c = nearestCities([cam('a', 34, -118)], [{ city: 'Far', lat: 36, lon: -118 }, { city: 'Near', lat: 34.1, lon: -118 }], 1);
   assert.equal(c[0].city, 'Near');
 });
-test('pageList: roads hub and road pages are indexable pages with real lastmod; below 3 cameras is noindex', () => {
-  const cams = [...Array.from({ length: 3 }, (_, i) => cam(`a${i}`, 34, -118, 'North', 'I-5')), cam('b0', 34, -118, 'North', 'SR-9')];
+test('pageList: roads hub and road pages are indexable pages with real lastmod; under ROAD_INDEX_MIN (25) cameras is noindex', () => {
+  const cams = [...Array.from({ length: 25 }, (_, i) => cam(`a${i}`, 34, -118, 'North', 'I-5')), ...Array.from({ length: 24 }, (_, i) => cam(`b${i}`, 34, -118, 'North', 'SR-9'))];
   const p = pageList(cams, [], '2026-11-22', ['I-5', 'SR-9']);
   assert.equal(p.find((x) => x.route === '/roads/').indexable, true);
   assert.equal(p.find((x) => x.route === '/roads/i-5/').indexable, true);
@@ -189,8 +189,8 @@ test('built road pages: one per curated road plus the hub, counts equal countsBy
     const html = pages.get(route);
     assert.ok(html, `${route} not built`);
     assert.ok(hub.includes(`href="${route}"`), `hub does not link ${route}`);
-    assert.ok(!isNoindex(html), `${route} should be indexable`);
     const n = byRoad[road];
+    assert.equal(isNoindex(html), n < 25, `${route} index state follows ROAD_INDEX_MIN`);
     assert.ok(new RegExp(`${road} traffic cameras in driving order: [A-Za-z, ]+ \\| `).test(html), `${route}: title count`);
     assert.ok(new RegExp(`<p>${n} cameras from [^<]* are listed on ${road} in [A-Za-z, ]+, United States:`).test(html), `${route}: intro count`);
     const cams = section(html, 'cameras');
@@ -224,7 +224,7 @@ test('built road pages: one per curated road plus the hub, counts equal countsBy
   assert.deepEqual(gate(out, readFileSync('PAGES.md', 'utf8')), []);
   // sitemap lists the road pages
   const xml = readFileSync(join(out, 'sitemap.xml'), 'utf8');
-  for (const road of roads) assert.ok(xml.includes(`/roads/${roadSlug(road)}/</loc>`));
+  for (const road of roads) assert.equal(xml.includes(`/roads/${roadSlug(road)}/</loc>`), byRoad[road] >= 25, `${road}: in the sitemap only with ROAD_INDEX_MIN cameras`);
   assert.ok(xml.includes('/roads/</loc>'));
   // a closure with its camera links removed fails the gate
   const broken = html.replace(/<a data-nearest [^>]*>[^<]*<\/a>/g, 'none');

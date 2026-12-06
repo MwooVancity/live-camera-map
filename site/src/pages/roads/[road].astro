@@ -6,7 +6,7 @@ import Base from '../../layouts/Base.astro';
 import RoadBlock from '../../components/RoadBlock.astro';
 import { SITE_NAME } from '../../config.mjs';
 import { cameras as allCameras, countsBy, registryDateOf, sources, loadedDistricts } from '../../lib/data.mjs';
-import { curatedRoads, curatedCities, curatedPlaces, slugify, cityRoute as cityRouteOf, isIndexable, roadCams } from '../../lib/pages.mjs';
+import { curatedRoads, curatedCities, curatedPlaces, slugify, cityRoute as cityRouteOf, isIndexable, roadCams, ROAD_INDEX_MIN } from '../../lib/pages.mjs';
 import { roadSlug } from '../../../../ops/importers/lib/registry.mjs';
 import { orderAlongRoad, relatedRoads, nearestCities, roadCoverage } from '../../lib/roads.mjs';
 import { roadBlocks, loadLive, NEAR_KM } from '../../lib/live.mjs';
@@ -63,7 +63,7 @@ import CameraListTools from '../../components/CameraListTools.astro';
 import { stretchTowns } from '../../lib/stretch.mjs';
 const towns = stretchTowns(here, ord.along);
 ---
-<Base title={`${road} traffic cameras in driving order: ${stateText} | ${SITE_NAME}`} description={`${n} ${agencyText} traffic cameras on ${road} in driving order for each direction, with the closures, chain controls and message signs on the road linked to their nearest cameras.`} route={`/roads/${slug}/`} crumbs={[{ name: 'Roads', route: '/roads/' }, { name: road, route: `/roads/${slug}/` }]} noindex={!isIndexable(n)}>
+<Base title={`${road} traffic cameras in driving order: ${stateText} | ${SITE_NAME}`} description={`${n} ${agencyText} traffic cameras on ${road} in driving order for each direction, with the closures, chain controls and message signs on the road linked to their nearest cameras.`} route={`/roads/${slug}/`} crumbs={[{ name: 'Roads', route: '/roads/' }, { name: road, route: `/roads/${slug}/` }]} noindex={n < ROAD_INDEX_MIN}>
   <h1>{road} traffic cameras</h1>
   <p class="jump"><a href="#camera-list">Camera list</a>{live.length > 0 && <a href="#alerts">Alerts</a>}</p>
   <p class="notice">Do not use this page while driving.</p>
