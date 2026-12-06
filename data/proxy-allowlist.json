@@ -20,7 +20,6 @@
     "/api/gbfs",
     "/api/radio/click",
     "/api/google",
-    "/api/military-installations",
     "/api/military/",
     "/api/cctv/frame",
     "/api/cctv/media",
@@ -246,6 +245,66 @@
         "GET"
       ],
       "note": "2026-12-06 (owner: use everything except OpenSky): civil aircraft from adsb.lol (ODbL, allowed_per_doc) via the regional fallback in gev/server/providers/aircraft/opensky.js (network error -> serveAdsbLolPointFallback). OpenSky is never reached: ops/deploy/docker-compose.yml points opensky-network.org and auth.opensky-network.org at 127.0.0.1 inside the gev container (tests/exclusion checks it). /api/flights/track stays denied."
+    },
+    {
+      "id": "military-installations",
+      "pattern": "^/api/military-installations(\\?.*)?$",
+      "probe": "/api/military-installations",
+      "expect": [
+        200,
+        429,
+        502,
+        503
+      ],
+      "methods": [
+        "GET"
+      ],
+      "note": "2026-12-06 fresh GEV audit: gev/server/providers/military-installations.js queries OpenStreetMap via Overpass (ODbL) and Overture (ODbL); Google Places only with a key we do not set."
+    },
+    {
+      "id": "iss-telemetry",
+      "pattern": "^/api/iss-telemetry(\\?.*)?$",
+      "probe": "/api/iss-telemetry",
+      "expect": [
+        200,
+        429,
+        502,
+        503
+      ],
+      "methods": [
+        "GET"
+      ],
+      "note": "2026-12-06 fresh GEV audit: gev/server/providers/space/issTelemetry.js: NASA ISSLive Lightstreamer push only."
+    },
+    {
+      "id": "drone-airspace-live",
+      "pattern": "^/api/drone-airspace(\\?.*)?$",
+      "probe": "/api/drone-airspace",
+      "expect": [
+        200,
+        429,
+        502,
+        503
+      ],
+      "methods": [
+        "GET"
+      ],
+      "note": "2026-12-06 fresh GEV audit: gev/server/providers/droneAirspace.js fetches only services6.arcgis.com FAA special use airspace (US public domain)."
+    },
+    {
+      "id": "gnss-integrity",
+      "pattern": "^/api/gnss-integrity(\\?.*)?$",
+      "probe": "/api/gnss-integrity",
+      "expect": [
+        200,
+        429,
+        502,
+        503
+      ],
+      "methods": [
+        "GET"
+      ],
+      "note": "2026-12-06 fresh GEV audit: gev/server/providers/gnssIntegrity.js fetches only api.adsb.lol (adsb.lol, allowed_per_doc): aircraft-reported navigation integrity."
     },
     {
       "id": "fire-perimeters",

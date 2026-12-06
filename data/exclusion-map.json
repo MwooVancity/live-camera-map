@@ -819,6 +819,35 @@
         "aisstream-io"
       ],
       "reason": "live ships; key on the server only"
+    },
+    "gnss-integrity": {
+      "basis": "enabled-source",
+      "sourceIds": [
+        "adsb-lol"
+      ],
+      "reason": "gev/server/providers/gnssIntegrity.js fetches only api.adsb.lol (adsb.lol, allowed_per_doc): aircraft-reported navigation integrity."
+    },
+    "drone-airspace-live": {
+      "basis": "enabled-source",
+      "sourceIds": [
+        "faa-special-use-airspace-services6-arcgis-com-featureserver-special-use-airspace"
+      ],
+      "reason": "gev/server/providers/droneAirspace.js fetches only services6.arcgis.com FAA special use airspace (US public domain)."
+    },
+    "iss-telemetry": {
+      "basis": "enabled-source",
+      "sourceIds": [
+        "nasa-isslive-telemetry-push-lightstreamer-com-adapter-set-isslive"
+      ],
+      "reason": "gev/server/providers/space/issTelemetry.js: NASA ISSLive Lightstreamer push only."
+    },
+    "military-installations": {
+      "basis": "enabled-source",
+      "sourceIds": [
+        "openstreetmap",
+        "overture-maps-foundation"
+      ],
+      "reason": "gev/server/providers/military-installations.js queries OpenStreetMap via Overpass (ODbL) and Overture (ODbL); Google Places only with a key we do not set."
     }
   },
   "libraryDisabledIds": [
