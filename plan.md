@@ -5,7 +5,7 @@ Goal: beat godsviewai.com, argosatlas.com, godseyeview.space. Older text: docs/a
 ## Next (top to bottom; the Stop hook reads this heading)
 0. 12-06 Enforce 5 steps (ChatGPT 2026-12-06-enforce-five-step.md): B timed budgets that block new features (not fixes) when over; real-browser map gate in deploy; one policy gate on real diffs. Deploy 44 min: camera check + feeds to server, build once.
 1. WAITING 2026-12-05 deploy runs (~50 min each). GO LIVE TONIGHT 12-05: Caltrans full recheck (3 deploys) -> rebuild 154-URL list + crawl (done once: 0 problems) -> fresh ChatGPT GO -> Mike "go live" -> Search Console sitemap.
-2. WAITING 2026-12-06 server+site deploys (run 47591778413): map server live, planes OK, RAM 1.04/1.87 GB. Ships: AISStream shuts down 2026-12-31 (its notice); GEV reads AISSTREAM_URL: own relay fed by open AIS = debate item. Day 1: RAM, tunnel-after-reboot, latency, rebuild+restore test; RAM over 85% = Rescale CPX22 "CPU and RAM only". Then feed cache rule, load test 60/100/150 maps.
+2. Server (debate 12-06, packet server-uses.md): health check + feeds into own workflows; test map as production build (no gev/ edit); then Finland/Norway AIS terms for a ship relay (OWNER: may the map server run read-only adapters?); else drop ships after 12-31. Left: reboot test, load test 60/100/150 maps; RAM over 85% = Rescale CPX22.
 3. WAITING 2026-12-05 go-live first. Rival gaps (12-01 packets): brand pages (alternative, how-to, compare; guide-gate needs 3 reviews), planes/ships/radar (server), pictures (owner 12-05: show them, browser loads from agency). Launch all 154 gated pages at once (owner 12-05).
 4. WAITING 2026-12-05 agents running: BUILDING (agents): camera pictures, Singapore+NZ cameras, search/link-click analytics. NEXT: road coverage score, I-95/I-90/I-10/401 pages, per-camera pages with uptime, search/near-me without JS. KEYS (Mike signs up): Ohio OHGO, 511NY, DriveNC, Ontario, Alberta. Packet: 2026-12-05-rival-gap-crawl.md.
 5. WAITING go-live. Then (ChatGPT 12-05): improve road and corridor pages, then city pages, honest status labels, mobile finding, coverage page.
@@ -23,6 +23,7 @@ Goal: beat godsviewai.com, argosatlas.com, godseyeview.space. Older text: docs/a
 ## 9. DEBATE LOG (older rows: archive)
 | Date | Asked | Outcome (file) |
 |---|---|---|
+| 2026-12-06 | What else on the server? Less, not more | PROMPT: docs/chatgpt-prompts/2026-12-06-server-uses.md (decision at end). MISSING: peak RAM, prod-build test, AIS terms. |
 | 2026-12-06 | How to enforce the 5 steps? Hard checks, B first | PROMPT: docs/chatgpt-prompts/2026-12-06-enforce-five-step.md (decision at end). MISSING: branch protection, timing history, artifact reuse. |
 | 2026-12-05 | Server size at 300k visits? CPX22 | PROMPT: docs/chatgpt-prompts/2026-12-05-server-size-300k.md (decision at end). MISSING: real map-engine RAM, feed response sizes. |
 | 2026-12-05 | What next, how close? ChatGPT: NOT-READY | PROMPT: docs/chatgpt-prompts/2026-12-05-whats-next-handoff.md (decision at end). MISSING: URL list, crawl, phone tests, Madrid/Iowa UNKNOWN. |
