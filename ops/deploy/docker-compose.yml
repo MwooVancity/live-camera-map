@@ -21,6 +21,7 @@ services:
       AISSTREAM_API_KEY: ${AISSTREAM_API_KEY:-}
       FIRMS_MAP_KEY: ${FIRMS_MAP_KEY:-}
       MAPILLARY_CLIENT_TOKEN: ${MAPILLARY_CLIENT_TOKEN:-}
+      OPENAQ_API_KEY: ${OPENAQ_API_KEY:-}
     # OpenSky is non-commercial: it must never be reached. Its hosts point at this container itself, so /api/flights falls back to adsb.lol (tests/exclusion checks these two lines).
     extra_hosts:
       - "opensky-network.org:127.0.0.1"

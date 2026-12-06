@@ -247,6 +247,51 @@
       "note": "2026-12-06 (owner: use everything except OpenSky): civil aircraft from adsb.lol (ODbL, allowed_per_doc) via the regional fallback in gev/server/providers/aircraft/opensky.js (network error -> serveAdsbLolPointFallback). OpenSky is never reached: ops/deploy/docker-compose.yml points opensky-network.org and auth.opensky-network.org at 127.0.0.1 inside the gev container (tests/exclusion checks it). /api/flights/track stays denied."
     },
     {
+      "id": "openaq-live",
+      "pattern": "^/api/air-quality/openaq(\\?.*)?$",
+      "probe": "/api/air-quality/openaq",
+      "expect": [
+        200,
+        429,
+        502,
+        503
+      ],
+      "methods": [
+        "GET"
+      ],
+      "note": "2026-12-06 fresh GEV audit: gev/server/providers/openAq.js fetches only api.openaq.org (allowed_per_owner); key OPENAQ_API_KEY from GitHub secrets. The Open-Meteo route (/api/weather-effects) stays on neverAllowed."
+    },
+    {
+      "id": "mapillary-live",
+      "pattern": "^/api/mapillary/(status|tiles/coverage/[0-9]{1,2}/[0-9]{1,7}/[0-9]{1,7})(\\?.*)?$",
+      "probe": "/api/mapillary/tiles/coverage/14/8411/5385",
+      "expect": [
+        200,
+        429,
+        502,
+        503
+      ],
+      "methods": [
+        "GET"
+      ],
+      "note": "2026-12-06 fresh GEV audit: gev/server/providers/mapillary.js: Mapillary coverage tiles only (allowed_per_doc); token MAPILLARY_CLIENT_TOKEN stored 2026-11-27."
+    },
+    {
+      "id": "firms-live",
+      "pattern": "^/api/firms(/status)?(\\?.*)?$",
+      "probe": "/api/firms/status",
+      "expect": [
+        200,
+        429,
+        502,
+        503
+      ],
+      "methods": [
+        "GET"
+      ],
+      "note": "2026-12-06 fresh GEV audit: gev/server/providers/firms.js fetches only firms.modaps.eosdis.nasa.gov (NASA FIRMS, allowed_per_doc); key FIRMS_MAP_KEY stored 2026-11-27."
+    },
+    {
       "id": "military-installations",
       "pattern": "^/api/military-installations(\\?.*)?$",
       "probe": "/api/military-installations",

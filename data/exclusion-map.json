@@ -848,6 +848,27 @@
         "overture-maps-foundation"
       ],
       "reason": "gev/server/providers/military-installations.js queries OpenStreetMap via Overpass (ODbL) and Overture (ODbL); Google Places only with a key we do not set."
+    },
+    "firms-live": {
+      "basis": "enabled-source",
+      "sourceIds": [
+        "nasa-firms-active-fires"
+      ],
+      "reason": "gev/server/providers/firms.js fetches only firms.modaps.eosdis.nasa.gov (NASA FIRMS, allowed_per_doc); key FIRMS_MAP_KEY stored 2026-11-27."
+    },
+    "mapillary-live": {
+      "basis": "enabled-source",
+      "sourceIds": [
+        "mapillary-vector-tiles-graph-api-mapillaryjs"
+      ],
+      "reason": "gev/server/providers/mapillary.js: Mapillary coverage tiles only (allowed_per_doc); token MAPILLARY_CLIENT_TOKEN stored 2026-11-27."
+    },
+    "openaq-live": {
+      "basis": "enabled-source",
+      "sourceIds": [
+        "openaq-api-openaq-org-v3"
+      ],
+      "reason": "gev/server/providers/openAq.js fetches only api.openaq.org (allowed_per_owner); key OPENAQ_API_KEY from GitHub secrets. The Open-Meteo route (/api/weather-effects) stays on neverAllowed."
     }
   },
   "libraryDisabledIds": [

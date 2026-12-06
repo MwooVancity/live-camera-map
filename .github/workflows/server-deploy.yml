@@ -76,6 +76,7 @@ jobs:
           AISSTREAM_API_KEY: ${{ secrets.AISSTREAM_API_KEY }}
           FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
           MAPILLARY_CLIENT_TOKEN: ${{ secrets.MAPILLARY_CLIENT_TOKEN }}
+          OPENAQ_API_KEY: ${{ secrets.OPENAQ_API_KEY }}
         run: |
           set -euo pipefail
           install -m 700 -d ~/.ssh
@@ -84,7 +85,7 @@ jobs:
           # Values travel on stdin (not the command line), so they never show in the server's process list.
           {
             printf 'export AISSTREAM_API_KEY=%q FIRMS_MAP_KEY=%q MAPILLARY_CLIENT_TOKEN=%q TUNNEL_TOKEN=%q\n' \
-              "$AISSTREAM_API_KEY" "$FIRMS_MAP_KEY" "$MAPILLARY_CLIENT_TOKEN" "$TUNNEL_TOKEN"
+              "$AISSTREAM_API_KEY" "$FIRMS_MAP_KEY" "$MAPILLARY_CLIENT_TOKEN" "$OPENAQ_API_KEY" "$TUNNEL_TOKEN"
             cat <<EOF
           set -euo pipefail
           free_kb=\$(df -Pk / | awk 'NR==2 {print \$4}')
