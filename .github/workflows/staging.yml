@@ -1,10 +1,10 @@
 name: staging
 # Public NOINDEX staging site on GitHub Pages. Refreshes live feeds, builds, tests, gates, then deploys.
 # Public repo: Actions minutes are free. Feeds refuse to overwrite good data with a failed run (importer guard).
+# Schedule deleted 2026-12-06 (5-step "delete"): production deploys the real site every 3 h; a second full copy doubled every
+# agency's request load and nobody reads it. Run by hand only.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '17 */3 * * *'
 permissions:
   contents: read
   pages: write
