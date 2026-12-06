@@ -1,6 +1,7 @@
 # CLAUDE.md: God's Atlas (godsatlas.com)
 
 Read `plan.md` `## Next` first; finish it or record owner + next action. Archive: `docs/archive/CLAUDE-2026-12-06-before-chatgpt-rewrite.md`. Test-checkable rules: `ops/harness/rules.mjs`; corrections: `ops/harness/failures.jsonl` + test.
+Before any research, read what exists first: `data/world-coverage.json` (every country's camera sources and status), `docs/chatgpt-prompts/` (past decisions); never re-research a row marked built or blocked without new evidence.
 
 ## Goal
 A trusted, beautiful, free road-camera atlas: live agency pictures, 20+ world layers, fast discovery, agency links, honest checks, downloads, 3D globe. Win on user value, not volume or keyword tricks. Before building a page or block, one line "Beats Argos by: ..." with a provable user advantage; else do not build it.
