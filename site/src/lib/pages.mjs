@@ -318,6 +318,7 @@ export function pageList(cams, cities, registryDate, roads = [], dates = {}, cor
     { route: '/sources/', kind: 'sources', count: cams.length, indexable: true, lastmod: registryDate },
     { route: '/data/', kind: 'data', count: cams.length, indexable: true, lastmod: registryDate },
     { route: '/gods-eye-view/', kind: 'explainer', count: null, indexable: true, lastmod: '2026-11-28' },
+    { route: '/argos-atlas-alternative/', kind: 'explainer', count: null, indexable: true, lastmod: '2026-12-06' }, // owner 2026-12-06: indexed
     { route: '/near/', kind: 'near', count: null, indexable: true, lastmod: '2026-11-30' },
     { route: '/layers/', kind: 'layers', count: null, indexable: true, lastmod: '2026-11-30' },
     ...['weather', 'hazards', 'space', 'airspace', 'infrastructure', 'sea-and-outdoors', 'cyclones', 'radio', 'ships', 'flights', 'air-quality', 'trains'].map((x) => ({ route: `/layers/${x}/`, kind: 'layers', count: null, indexable: true, lastmod: '2026-11-30' })),

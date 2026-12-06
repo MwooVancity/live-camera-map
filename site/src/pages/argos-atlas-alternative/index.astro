@@ -1,0 +1,69 @@
+---
+// Beats Argos by: the only comparison that says plainly where Argos is bigger, defines what each count means, and lets you try ours with no account.
+// Argos facts: ChatGPT read argosatlas.com on 2026-12-06 (docs/chatgpt-prompts/2026-12-06-argos-alternative.md); we do not crawl it (robots.txt).
+// Owner 2026-12-06: "An Argos Atlas alternative page, and do index that page." Name used only to identify; no logo, prose or pictures of theirs.
+import Base from '../../layouts/Base.astro';
+import { SITE_NAME } from '../../config.mjs';
+import { cameras, splitCount, countsBy } from '../../lib/data.mjs';
+import { loadHealth, tally } from '../../lib/health.mjs';
+const { traffic } = splitCount(cameras);
+const countries = Object.keys(countsBy(cameras, 'country')).length;
+const regions = Object.keys(countsBy(cameras, 'region')).length;
+const video = cameras.filter((c) => c.feedType === 'video').length;
+const health = loadHealth();
+const t = health ? tally(cameras, health) : null;
+const checked = health?.generatedAt.slice(0, 10);
+const READ = '2026-12-06';
+const fmt = (n) => n.toLocaleString('en-US');
+---
+<Base title={`Argos Atlas alternative: a free traffic camera map with no account | ${SITE_NAME}`} description={`How this free camera map compares with Argos Atlas: camera counts and what they mean, account, price, layers, and where Argos is the better choice.`} route="/argos-atlas-alternative/" crumbs={[{ name: 'Argos Atlas alternative', route: '/argos-atlas-alternative/' }]}>
+  <h1>A free Argos Atlas alternative: no account, no paid plan</h1>
+  <p>Everything here is free: the globe, every camera, every layer and the downloads. There is no paid plan, no account and no card. Argos Atlas and this site both put public traffic cameras on a 3D globe; Argos lists far more cameras and sells paid plans for recording, alerts and exports. This site lists fewer and links every camera to the agency that runs it. Below is what each one offers, as far as we could check, and who should use which.</p>
+  <p class="notice">{SITE_NAME} is an independent project. It is not affiliated with, endorsed by or sponsored by Argos Atlas. The name is used only to say which service we compare with.</p>
+  <p><a class="cta" href="/map/">Try the map, no sign-up</a></p>
+  {t && <p class="meta">{fmt(t.reachable)} cameras answered at our {checked} check.</p>}
+  <p><a href="#pick">Which one should I use?</a></p>
+
+  <h2>Side by side</h2>
+  <dl class="vs">
+    <dt>Road cameras</dt><dd><b>Argos:</b> 222,839 "active" in 80 countries</dd><dd><b>Here:</b> {fmt(traffic)} listed in {regions} regions of {countries} countries{t ? `; ${fmt(t.reachable)} answered at our ${checked} check` : ''}</dd>
+    <dt>Including webcams</dt><dd><b>Argos:</b> 200,000+ cameras and webcams in 190+ countries</dd><dd><b>Here:</b> no webcams; road agency cameras only</dd>
+    <dt>Video cameras</dt><dd><b>Argos:</b> 18,838, by its own count</dd><dd><b>Here:</b> {fmt(video)}; the rest are still pictures the agency refreshes</dd>
+    <dt>Account</dt><dd><b>Argos:</b> free account needed for the map</dd><dd><b>Here:</b> none</dd>
+    <dt>Price</dt><dd><b>Argos:</b> free map; paid plans from €15.99 and a €3.99 24-hour pass</dd><dd><b>Here:</b> free; no paid plan</dd>
+    <dt>Recording, playback, alerts</dt><dd><b>Argos:</b> in the paid plans</dd><dd><b>Here:</b> no</dd>
+    <dt>Where a camera comes from</dt><dd><b>Argos:</b> a sources and method page names official portals</dd><dd><b>Here:</b> every camera links to its agency page; each source's licence is quoted on <a href="/sources/">our sources page</a></dd>
+    <dt>Is the camera working?</dt><dd><b>Argos:</b> unknown; we did not use the service</dd><dd><b>Here:</b> each camera page shows our last link check (<a href="/status/">status</a>)</dd>
+    <dt>Other layers</dt><dd><b>Argos:</b> flights, ships, satellites, conflict and news</dd><dd><b>Here:</b> flights, fires, storms, earthquakes, weather alerts, satellites, radio; ships and trains in Finland (<a href="/layers/">all layers</a>)</dd>
+    <dt>Downloads</dt><dd><b>Argos:</b> data export in the paid plans</dd><dd><b>Here:</b> free CSV, GeoJSON and KML (<a href="/data/">data</a>)</dd>
+  </dl>
+  <style>
+    dl.vs { display: block; }
+    dl.vs dt { display: block; margin-top: 1rem; font-weight: 700; }
+    dl.vs dd { display: block; margin: 0.2rem 0 0 0; }
+    dl.vs dd + dd b { color: var(--link); }
+    .notice { border-left: 3px solid currentColor; padding-left: 0.75rem; }
+  </style>
+  <p class="meta">Argos figures are what its pages said on {READ}; we did not test its service and cannot confirm them. A "listed" camera here is one official camera entry: some share a picture address or a spot, so the counts are not measured the same way.</p>
+
+  <h2 id="pick">Pick Argos Atlas if</h2>
+  <ul>
+    <li>you need a country we do not cover; it claims road cameras in 80 countries (190+ with webcams) against our {countries};</li>
+    <li>you want to record cameras, replay them, or get alerts for an area;</li>
+    <li>you want conflict and news layers on the same map.</li>
+  </ul>
+  <h2>Pick this site if</h2>
+  <ul>
+    <li>you want it free: no plan to buy, no account, no card;</li>
+    <li>you want to see who runs a camera and whether it answered at our last check before you open it;</li>
+    <li>you want the camera list as a file, free.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <h3>Is there a free alternative to Argos Atlas?</h3>
+  <p>Yes. This map is free and needs no account. It covers fewer countries.</p>
+  <h3>Are these traffic cameras live video?</h3>
+  <p>Mostly not. Most road agencies publish a still picture every few minutes; {fmt(video)} of ours are video. The agency decides.</p>
+  <h3>Why do the camera numbers differ so much?</h3>
+  <p>Argos counts more countries and includes webcams. We only list cameras from road agencies whose terms allow it, and we show which of them answered at our last check.</p>
+</Base>

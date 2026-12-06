@@ -42,7 +42,7 @@ const list = countriesWithPages(cameras).sort((a, b) => by[b] - by[a]);
     <li><a href="https://godseyeview.ai/" rel="noopener">godseyeview.ai</a>: the official site.</li>
     <li><a href="https://github.com/bilawalsidhu/gods-eye-view" rel="noopener">bilawalsidhu/gods-eye-view on GitHub</a>: the code. Its README states the MIT licence and names the maintainers, Bilawal Sidhu and Sameh Khamis at Halfpixel.</li>
   </ul>
-  <p>The map can lag on a slow connection or an old phone. The camera lists below need no globe. <a href="/guides/">Guides</a></p>
+  <p>The map can lag on a slow connection or an old phone. The camera lists below need no globe. <a href="/guides/">Guides</a> · <a href="/argos-atlas-alternative/">Compared with Argos Atlas</a></p>
   <h2>Cameras by country</h2>
   <ul class="cols">{list.map((c) => <li><a href={countryRoute(c)}>{countryName(c)} {camWord(cameras.filter((x) => countryOf(x.regionSlug)?.countrySlug === c))}</a> ({by[c]})</li>)}</ul>
   <p class="meta">Counts from our camera list, newest record {registryDate}.</p>
