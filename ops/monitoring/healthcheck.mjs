@@ -27,9 +27,9 @@ const checks = [
   ['embed-frame-ancestors', '/?embed=1', (r) => (r.status === 200 && /frame-ancestors/i.test(r.headers['content-security-policy'] || '')) || `status ${r.status}, no frame-ancestors in CSP`],
   ['setup-status-403', '/api/setup/status', (r) => r.status === 403 || `expected 403, got ${r.status} (credential setup may be exposed)`],
   ...(process.env.LAUNCH === 'live' ? [] : [['noindex-header', '/', (r) => /noindex/i.test(r.headers['x-robots-tag'] || '') || 'no X-Robots-Tag noindex: the map host is open to search before "go live"']]),
-  // A cached page shell points at replaced files after a redeploy and the map dies on its splash (2026-12-06). Built
-  // asset names are hashed, so only the shell must be re-checked on every visit.
-  ['shell-revalidates', '/', (r) => (r.status === 200 && /no-cache/i.test(r.headers['cache-control'] || '')) || `status ${r.status}, Cache-Control "${r.headers['cache-control'] || ''}" lets browsers keep a stale page shell`],
+  // A cached app module asks for replaced ?v= deps after a redeploy and the map dies on its splash (2026-12-06).
+  ['app-code-revalidates', '/src/main.js', (r) => (r.status === 200 && /no-cache/i.test(r.headers['cache-control'] || '')) || `status ${r.status}, Cache-Control "${r.headers['cache-control'] || ''}" lets browsers keep stale app code`],
+  ['vite-virtual-200', '/@id/__x00__plugin-vue:export-helper', (r) => r.status === 200 || `expected 200, got ${r.status} (map hangs on its splash)`],
   ['restricted-route-blocked', '/api/ghostmaps/catalog', (r) => r.status === 403 || `expected 403, got ${r.status} (restricted source may be live)`],
 ];
 
