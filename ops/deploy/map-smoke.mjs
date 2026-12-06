@@ -5,6 +5,21 @@ import { readFileSync, existsSync, statSync } from 'node:fs';
 import { join, extname, resolve } from 'node:path';
 
 const { chromium } = createRequire(resolve('package.json'))('playwright-core');
+// Live mode (2026-12-06, ChatGPT: "a passing health check is not a working map"): an https address is opened as a fresh visitor,
+// then reloaded as a returning one (cached app code); both must leave the splash screen. Usage: node ops/deploy/map-smoke.mjs https://live.godseyeview.ca
+if (/^https:\/\//.test(process.argv[2] || '')) {
+  const b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const p = await b.newPage({ viewport: { width: 900, height: 600 } }), errs = [];
+  p.on('pageerror', (e) => errs.push(e.message.slice(0, 200)));
+  const up = () => p.waitForFunction(() => /data layers/i.test(document.body.innerText) && document.querySelector('canvas')?.width > 100, null, { timeout: 150000 }).then(() => true, () => false);
+  await p.goto(process.argv[2].replace(/\/$/, '') + '/#v=2&lat=49.25&lon=-123.1&alt=300000&heading=360&pitch=-90&roll=0&style=normal&map=osm&sc=0');
+  const fresh = await up();
+  await p.reload();
+  const returning = await up();
+  console.log(JSON.stringify({ fresh, returning, errs }));
+  await b.close();
+  process.exit(fresh && returning && !errs.length ? 0 : 1);
+}
 const OUT = resolve(process.argv[2]), T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.wasm': 'application/wasm' };
 const srv = http.createServer((q, r) => {
   const f = join(OUT, decodeURIComponent(new URL(q.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
