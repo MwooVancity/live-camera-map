@@ -3,7 +3,8 @@
 Goal: beat godsviewai.com, argosatlas.com, godseyeview.space. Older text: docs/archive/plan-2026-12-05-before-streamline.md.
 
 ## Next (top to bottom; the Stop hook reads this heading)
-A. NOW 12-06 Argos walk gaps: (1) coverage 222k/81 countries vs our 23k/16; WA 2,638 vs 1,199; Spain, Austria, Germany, UK, France, Czechia, Switzerland, Australia; (2) time on every picture; (3) live counters (flights, ships now); (4) 395 guides EN+ES; (5) tools pages. Their map needs sign-up.
+A. NOW design (Gemini + fresh Claude, packet three-site-review.md): (1) pictures + search above the fold, caveats below; (2) slim phone header; (3) "free, no account, no view limit" under H1; (4) tiles: day/night, agency, fallback; (5) count in H1 + stat pills.
+B. NOW coverage (Argos 222k/81 vs our 24.6k/16): Spain DGT 1,982 cams CC BY (pictures off until terms); Sweden Trafikverket CC0 (key); Taiwan TDX (key, owner); 511 family NY/WI/AZ/UT/ID/AK (read agreements); New Taipei 451, Taichung 315.
 0. WAITING 2026-12-06 next deploy: re-measure deploy time after the reuse-health change (target <25 min).
 1. WAITING 2026-12-06 go-live path: deploy, crawl live pages, fresh ChatGPT GO, Mike "go live", Search Console sitemap.
 2. WAITING go-live: domain moved 2026-12-06 (134 pages identical, all Cloudflare settings copied, contact@ + analytics). At go-live: OWNER adds godsatlas.com to Search Console + Bing; Claude adds 301 godseyeview.ca -> godsatlas.com (Change of Address needs it). Retire old names after 7 green days (OLD_MAP_HOST='').
