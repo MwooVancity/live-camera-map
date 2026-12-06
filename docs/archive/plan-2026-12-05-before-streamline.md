@@ -40,3 +40,4 @@ Older: docs/archive/plan-2026-11-28-sweep.md (SWEEP), plan-2026-11-28-full.md.
 ## Moved 2026-12-05
 3. WAITING 2026-12-05 go-live first; brand pages are guides: guide-gate needs fresh Claude + ChatGPT + Gemini review each. RIVAL GAPS (verified 12-01 packets): (a) brand pages they rank with: God's Eye View alternative, how-to-use, X-vs-Y compare (we have only /gods-eye-view/); (b) live planes, ships, radar, transit, news (need server); (c) they show camera pictures, we link out (licence); (d) release 10-20 best pages first, no 38k city factory.
 | 2026-12-01 | Better than rivals? ChatGPT, Gemini: MIXED | PROMPT: docs/chatgpt-prompts/2026-12-01-better-than-rivals.md (decision at end). MISSING: phone, testers, Caltrans picture permission UNKNOWN. |
+| 2026-12-05 | What next, how close? ChatGPT: NOT-READY | PROMPT: docs/chatgpt-prompts/2026-12-05-whats-next-handoff.md (decision at end). MISSING: URL list, crawl, phone tests, Madrid/Iowa UNKNOWN. |
