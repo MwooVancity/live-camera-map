@@ -11,6 +11,8 @@ export const LAYERS = [
   { id: 'weather-lightning', page: '/layers/weather/', words: 'lightning map strikes thunderstorm', token: 'l', name: 'Lightning density', note: 'NOAA; 15 minutes of strikes, Americas and Pacific', at: [25, -85, 9000000] },
   { id: 'satellites', page: '/layers/space/', words: 'satellites satellite tracker iss space station', token: 's', name: 'Satellite tracker', note: 'positions worked out from published orbits' },
   { id: 'rocket-launches', page: '/layers/space/', words: 'rocket launches launch rockets', token: 'x', name: 'Rocket launches', note: 'missions with a launch site' },
+  { id: 'weather-cyclones', page: '/layers/cyclones/', words: 'hurricane tracker typhoon cyclone tropical storm', token: 'y', name: 'Hurricane and typhoon tracker', note: 'NHC, CPHC and JTWC advisories' },
+  { id: 'radio', page: '/layers/radio/', words: 'radio stations world radio map live radio', token: 'r', name: 'World radio map', note: 'Radio Browser directory; plays from the broadcaster' },
   { id: 'drone-airspace', page: '/layers/airspace/', words: 'airspace restricted prohibited drone', token: '8', name: 'Restricted airspace', note: 'United States; not for flight planning', at: [36, -115, 900000] },
   { id: 'military-installations', page: '/layers/infrastructure/', words: 'military bases installations', token: 'i', name: 'Military installations', note: 'as mapped in OpenStreetMap', at: [36, -115, 900000] },
   { id: 'local-datacenters', page: '/layers/infrastructure/', words: 'data centers data center map datacenters', token: 'd', name: 'Data center map', note: 'OpenStreetMap' },

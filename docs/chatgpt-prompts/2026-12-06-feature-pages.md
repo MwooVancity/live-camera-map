@@ -57,3 +57,7 @@ Clarified: all pages stay noindex until launch; at launch the owner wants every 
 3. Final tree with counts: indexable at launch / built but noindex until demand is proven / skipped, and the rule that moves a page from noindex to index (e.g. Search Console impressions after N weeks).
 4. Any page your plan would hide: name the traffic we might lose and the evidence.
 GAP CHECK as in section 9.
+
+## DECISION (2026-12-06; ChatGPT Think 7m20s, read in full)
+ChatGPT: 9 feature pages now: traffic cameras, flight tracker (civil only, adsb.lol, OpenSky off, no adsbdb routes), satellite tracker, rocket launches, earthquake map (+ripples), cyclone tracker (NHC/CPHC/JTWC), wildfire map (FIRMS + NIFC perimeters), world radio map, recent satellite imagery (NASA GIBS). 5 conditional: traffic map (needs real TomTom), air quality (drop non-commercial Open-Meteo fallback; filter OpenAQ by licence), street-level (Mapillary terms), live transport (rail+transit+bikeshare allowlist), ship tracker (needs AISStream written permission). Skip: submarine cables, ghost maps (non-commercial); military flights/installations/awareness and ALPR (public locator safety); news (publisher terms); places and directions are map tools, not pages.
+Claude checks: OpenSky, TeleGeography already off (register). Ghost maps CC BY-NC-SA claim UNVERIFIED by Claude (check register). Trademark: ChatGPT calls it a launch blocker; owner 12-06 decision "keep the name" stands, risk restated to owner. Counts 24,570 vs OpenCam 256,717 claim UNVERIFIED.

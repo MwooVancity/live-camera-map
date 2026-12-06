@@ -1,1043 +1,426 @@
 {
  "feed": "layers",
- "generatedAt": "2026-11-30T21:21:09.528Z",
+ "generatedAt": "2026-12-06T16:24:16.742Z",
  "parts": {
   "quakes": {
-   "asof": "2026-11-30T21:20:11.000Z",
+   "asof": "2026-12-06T16:24:11.000Z",
    "rows": [
     {
-     "mag": 7.4,
-     "place": "295 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T03:07:41.480Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uee5",
-     "lon": 177.1494,
-     "lat": 51.7693,
-     "depth": 10
-    },
-    {
-     "mag": 6.8,
-     "place": "4 km ESE of Nueva Palestina, Mexico",
-     "time": "2026-11-30T13:36:01.024Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uei4",
-     "lon": -93.598,
-     "lat": 16.475,
-     "depth": 138.61
-    },
-    {
-     "mag": 6,
-     "place": "287 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T03:12:50.907Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uee7",
-     "lon": 177.1265,
-     "lat": 51.9239,
+     "mag": 5.6,
+     "place": "D'Entrecasteaux Islands region",
+     "time": "2026-12-06T12:21:33.670Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug3j",
+     "lon": 154.1799,
+     "lat": -9.8918,
      "depth": 10
     },
     {
      "mag": 5.6,
-     "place": "287 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T03:35:07.213Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueee",
-     "lon": 177.0082,
-     "lat": 51.7667,
-     "depth": 10
-    },
-    {
-     "mag": 5.4,
-     "place": "287 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T06:52:54.844Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueg6",
-     "lon": 177.278,
-     "lat": 52.178,
-     "depth": 10
-    },
-    {
-     "mag": 5.4,
-     "place": "284 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T03:18:11.468Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueea",
-     "lon": 176.7658,
-     "lat": 51.5397,
-     "depth": 19.348
-    },
-    {
-     "mag": 5.3,
-     "place": "northern Mid-Atlantic Ridge",
-     "time": "2026-11-30T10:33:59.363Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uehk",
-     "lon": -46.3452,
-     "lat": 23.8036,
-     "depth": 10
-    },
-    {
-     "mag": 5.3,
-     "place": "281 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T05:21:59.417Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uefc",
-     "lon": 176.7996,
-     "lat": 51.6339,
-     "depth": 10
+     "place": "108 km NNE of Bangkalan, Indonesia",
+     "time": "2026-12-06T06:03:19.431Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug1q",
+     "lon": 113.084,
+     "lat": -6.1264,
+     "depth": 588.668
     },
     {
      "mag": 5.2,
-     "place": "269 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T20:24:18.219Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueli",
-     "lon": 176.6398,
-     "lat": 51.668,
-     "depth": 10
-    },
-    {
-     "mag": 5.2,
-     "place": "261 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T12:53:16.359Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uehy",
-     "lon": 176.5827,
-     "lat": 51.7523,
-     "depth": 10
-    },
-    {
-     "mag": 5.2,
-     "place": "Kermadec Islands region",
-     "time": "2026-11-30T07:12:25.239Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uegc",
-     "lon": -178.1296,
-     "lat": -28.1181,
-     "depth": 93.38
-    },
-    {
-     "mag": 5.1,
-     "place": "Rat Islands, Aleutian Islands, Alaska",
-     "time": "2026-11-30T03:16:45.696Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrhvwc",
-     "lon": 177.404,
-     "lat": 51.856,
-     "depth": 9.3
-    },
-    {
-     "mag": 5.1,
-     "place": "78 km NNW of Thang, India",
-     "time": "2026-11-30T02:48:30.339Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uee1",
-     "lon": 76.535,
-     "lat": 35.598,
-     "depth": 37.861
-    },
-    {
-     "mag": 5,
-     "place": "275 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T13:00:00.599Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uei0",
-     "lon": 177.0991,
-     "lat": 52.1757,
-     "depth": 10
-    },
-    {
-     "mag": 5,
-     "place": "63 km NNE of Isangel, Vanuatu",
-     "time": "2026-11-30T10:32:20.269Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uehf",
-     "lon": 169.5922,
-     "lat": -19.0523,
-     "depth": 294.788
-    },
-    {
-     "mag": 5,
-     "place": "Rat Islands, Aleutian Islands, Alaska",
-     "time": "2026-11-30T05:18:25.936Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uef8",
-     "lon": 177.2714,
-     "lat": 51.7009,
-     "depth": 10
-    },
-    {
-     "mag": 5,
-     "place": "104 km ENE of Georgetown, Saint Helena",
-     "time": "2026-11-29T21:48:19.702Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ued7",
-     "lon": -13.5129,
-     "lat": -7.6218,
+     "place": "249 km ESE of Tadine, New Caledonia",
+     "time": "2026-12-06T12:47:38.883Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug3n",
+     "lon": 170.2432,
+     "lat": -22.0207,
      "depth": 10
     },
     {
      "mag": 4.9,
-     "place": "296 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T07:04:42.543Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueg9",
-     "lon": 177.0918,
-     "lat": 51.6758,
-     "depth": 10
-    },
-    {
-     "mag": 4.9,
-     "place": "283 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T06:25:01.146Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uefv",
-     "lon": 177.2298,
-     "lat": 52.202,
+     "place": "D'Entrecasteaux Islands region",
+     "time": "2026-12-06T12:17:48.594Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug3i",
+     "lon": 154.1613,
+     "lat": -10.0884,
      "depth": 10
     },
     {
      "mag": 4.8,
-     "place": "272 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T04:55:15.285Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uef2",
-     "lon": 176.6219,
-     "lat": 51.5943,
+     "place": "D'Entrecasteaux Islands region",
+     "time": "2026-12-06T11:40:27.895Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug3f",
+     "lon": 154.4747,
+     "lat": -9.7111,
      "depth": 10
     },
     {
      "mag": 4.8,
-     "place": "293 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T03:47:17.933Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueem",
-     "lon": 177.3519,
-     "lat": 52.1443,
-     "depth": 10.818
+     "place": "Fiji region",
+     "time": "2026-12-06T10:00:06.288Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug3a",
+     "lon": -179.8082,
+     "lat": -21.7993,
+     "depth": 587.511
     },
     {
-     "mag": 4.7,
-     "place": "273 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T19:17:38.723Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueky",
-     "lon": 176.7162,
-     "lat": 51.6823,
+     "mag": 4.8,
+     "place": "south of the Kermadec Islands",
+     "time": "2026-12-05T19:22:37.150Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufz5",
+     "lon": -178.2411,
+     "lat": -32.3153,
      "depth": 10
     },
     {
      "mag": 4.7,
-     "place": "26 km WSW of Tiquisate, Guatemala",
-     "time": "2026-11-30T15:50:25.277Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uej0",
-     "lon": -91.5825,
-     "lat": 14.1818,
-     "depth": 83.91
-    },
-    {
-     "mag": 4.7,
-     "place": "22 km NE of El Bolsón, Argentina",
-     "time": "2026-11-30T15:16:41.751Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueit",
-     "lon": -71.3646,
-     "lat": -41.7984,
-     "depth": 211.722
-    },
-    {
-     "mag": 4.7,
-     "place": "292 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T04:36:02.768Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueey",
-     "lon": 177.2183,
-     "lat": 51.9398,
-     "depth": 15.145
-    },
-    {
-     "mag": 4.6,
-     "place": "289 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T10:34:31.955Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrwlld",
-     "lon": 177.013,
-     "lat": 51.727,
-     "depth": 9.3
-    },
-    {
-     "mag": 4.6,
-     "place": "64 km NNW of Arthurs Point, New Zealand",
-     "time": "2026-11-30T07:49:00.239Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uegm",
-     "lon": 168.2714,
-     "lat": -44.4711,
+     "place": "88 km NW of Campo Verde, Peru",
+     "time": "2026-12-05T21:55:39.475Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug04",
+     "lon": -75.459,
+     "lat": -8.0127,
      "depth": 10
     },
     {
      "mag": 4.6,
-     "place": "274 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T07:45:42.833Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uegn",
-     "lon": 176.9512,
-     "lat": 51.9558,
+     "place": "52 km NNW of Pante Makasar, Timor Leste",
+     "time": "2026-12-06T13:50:44.061Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug40",
+     "lon": 124.1377,
+     "lat": -8.7882,
+     "depth": 126.504
+    },
+    {
+     "mag": 4.6,
+     "place": "293 km SW of Gizo, Solomon Islands",
+     "time": "2026-12-06T09:12:24.603Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug36",
+     "lon": 154.8414,
+     "lat": -9.8613,
      "depth": 10
     },
     {
      "mag": 4.6,
-     "place": "15 km S of Karluk, Alaska",
-     "time": "2026-11-30T03:51:59.416Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrjakc",
-     "lon": -154.488,
-     "lat": 57.427,
-     "depth": 28.4
-    },
-    {
-     "mag": 4.6,
-     "place": "273 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T03:39:44.326Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xriqeb",
-     "lon": 176.713,
-     "lat": 51.688,
-     "depth": 17.6
-    },
-    {
-     "mag": 4.6,
-     "place": "280 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T03:24:42.679Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueej",
-     "lon": 176.9232,
-     "lat": 51.7895,
-     "depth": 10
+     "place": "103 km NNE of Tatsugō, Japan",
+     "time": "2026-12-05T20:28:38.763Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufzl",
+     "lon": 129.9919,
+     "lat": 29.3134,
+     "depth": 74.381
     },
     {
      "mag": 4.5,
-     "place": "287 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T15:30:43.915Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueix",
-     "lon": 176.8794,
-     "lat": 51.5997,
-     "depth": 10
+     "place": "101 km N of Baukau, Timor Leste",
+     "time": "2026-12-06T07:15:49.423Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug2p",
+     "lon": 126.4171,
+     "lat": -7.5563,
+     "depth": 13.904
     },
     {
      "mag": 4.5,
-     "place": "273 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T13:11:52.859Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uei5",
-     "lon": 176.7548,
-     "lat": 51.7199,
-     "depth": 10
-    },
-    {
-     "mag": 4.5,
-     "place": "276 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T07:07:25.195Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uegb",
-     "lon": 176.9697,
-     "lat": 51.932,
-     "depth": 10
-    },
-    {
-     "mag": 4.5,
-     "place": "299 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T03:40:59.469Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xriqwi",
-     "lon": 177.13,
-     "lat": 51.662,
-     "depth": 1.5
-    },
-    {
-     "mag": 4.44,
-     "place": "18 km SE of Silver Springs, Nevada",
-     "time": "2026-11-30T18:01:30.621Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nn00927657",
-     "lon": -119.07,
-     "lat": 39.2964,
-     "depth": 6
+     "place": "92 km SW of Modisi, Indonesia",
+     "time": "2026-12-05T22:23:46.613Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug08",
+     "lon": 123.7545,
+     "lat": -0.0184,
+     "depth": 123.138
     },
     {
      "mag": 4.4,
-     "place": "51 km SSE of Jurm, Afghanistan",
-     "time": "2026-11-30T18:16:07.254Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uekg",
-     "lon": 71.002,
-     "lat": 36.4207,
-     "depth": 138.65
-    },
-    {
-     "mag": 4.4,
-     "place": "288 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T15:57:17.249Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xshfgw",
-     "lon": 177.042,
-     "lat": 51.788,
-     "depth": 6.1
-    },
-    {
-     "mag": 4.4,
-     "place": "276 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T10:51:43.474Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrxaje",
-     "lon": 176.908,
-     "lat": 51.855,
-     "depth": 16
-    },
-    {
-     "mag": 4.4,
-     "place": "239 km SE of Attu Station, Alaska",
-     "time": "2026-11-30T10:47:53.651Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrwxfr",
-     "lon": 176.12,
-     "lat": 51.669,
-     "depth": 3.2
-    },
-    {
-     "mag": 4.4,
-     "place": "Rat Islands, Aleutian Islands, Alaska",
-     "time": "2026-11-30T06:55:31.535Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrpdmn",
-     "lon": 177.453,
-     "lat": 51.863,
-     "depth": 8.8
-    },
-    {
-     "mag": 4.4,
-     "place": "291 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T05:47:07.900Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrmwhp",
-     "lon": 177.146,
-     "lat": 51.865,
-     "depth": 7.6
-    },
-    {
-     "mag": 4.4,
-     "place": "280 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T04:57:45.202Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrlfkv",
-     "lon": 176.889,
-     "lat": 51.759,
-     "depth": 9.4
-    },
-    {
-     "mag": 4.4,
-     "place": "279 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T04:38:53.322Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrkpep",
-     "lon": 176.885,
-     "lat": 51.773,
-     "depth": 8.4
-    },
-    {
-     "mag": 4.4,
-     "place": "271 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T04:19:53.296Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrjypf",
-     "lon": 176.972,
-     "lat": 52.081,
-     "depth": 3.9
-    },
-    {
-     "mag": 4.4,
-     "place": "293 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T03:54:52.943Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uefi",
-     "lon": 177.0887,
-     "lat": 51.7293,
-     "depth": 10
-    },
-    {
-     "mag": 4.4,
-     "place": "283 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T03:32:03.311Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrijcw",
-     "lon": 177.063,
-     "lat": 51.913,
-     "depth": 3.7
-    },
-    {
-     "mag": 4.4,
-     "place": "197 km S of Burica, Panama",
-     "time": "2026-11-30T01:49:09.712Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uedw",
-     "lon": -82.6469,
-     "lat": 6.2609,
+     "place": "13 km WSW of Yablochnyy, Russia",
+     "time": "2026-12-05T21:55:57.731Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug01",
+     "lon": 141.8845,
+     "lat": 47.1105,
      "depth": 10
     },
     {
      "mag": 4.3,
-     "place": "299 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T20:08:18.656Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsppcv",
-     "lon": 177.016,
-     "lat": 51.536,
-     "depth": 9.1
-    },
-    {
-     "mag": 4.3,
-     "place": "283 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T15:26:47.683Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsgevk",
-     "lon": 176.962,
-     "lat": 51.77,
-     "depth": 10.2
-    },
-    {
-     "mag": 4.3,
-     "place": "283 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T06:21:43.969Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uefx",
-     "lon": 176.98,
-     "lat": 51.793,
-     "depth": 10
-    },
-    {
-     "mag": 4.3,
-     "place": "286 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T06:04:56.435Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrnlup",
-     "lon": 177.005,
-     "lat": 51.768,
-     "depth": 6.4
-    },
-    {
-     "mag": 4.3,
-     "place": "274 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T04:29:20.926Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uefq",
-     "lon": 176.5733,
-     "lat": 51.5253,
-     "depth": 10
-    },
-    {
-     "mag": 4.3,
-     "place": "292 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T04:09:43.658Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrjpti",
-     "lon": 177.169,
-     "lat": 51.854,
-     "depth": 7
+     "place": "19 km W of Ashkāsham, Afghanistan",
+     "time": "2026-12-05T18:39:44.382Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufys",
+     "lon": 71.317,
+     "lat": 36.6771,
+     "depth": 161.632
     },
     {
      "mag": 4.2,
-     "place": "284 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T19:39:20.230Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsoptq",
-     "lon": 176.929,
-     "lat": 51.721,
-     "depth": 8.4
-    },
-    {
-     "mag": 4.2,
-     "place": "274 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T18:33:50.284Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsmlap",
-     "lon": 176.881,
-     "lat": 51.859,
-     "depth": 0.6
-    },
-    {
-     "mag": 4.2,
-     "place": "275 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T07:40:24.805Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrqqno",
-     "lon": 176.912,
-     "lat": 51.879,
-     "depth": 3.6
-    },
-    {
-     "mag": 4.2,
-     "place": "Rat Islands, Aleutian Islands, Alaska",
-     "time": "2026-11-30T07:14:43.418Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrpueh",
-     "lon": 177.274,
-     "lat": 51.811,
-     "depth": 7
-    },
-    {
-     "mag": 4.2,
-     "place": "Rat Islands, Aleutian Islands, Alaska",
-     "time": "2026-11-30T05:12:54.435Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrlrzq",
-     "lon": 177.008,
-     "lat": 51.483,
-     "depth": 2.3
-    },
-    {
-     "mag": 4.2,
-     "place": "Rat Islands, Aleutian Islands, Alaska",
-     "time": "2026-11-30T05:04:36.701Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uef9",
-     "lon": 177.2345,
-     "lat": 51.5867,
+     "place": "21 km ENE of La Playa, Mexico",
+     "time": "2026-12-06T08:42:28.447Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug32",
+     "lon": -109.4659,
+     "lat": 23.1023,
      "depth": 10
     },
     {
      "mag": 4.2,
-     "place": "284 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T04:32:33.438Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uef5",
-     "lon": 177.1106,
-     "lat": 51.9744,
-     "depth": 5.698
-    },
-    {
-     "mag": 4.2,
-     "place": "284 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T04:28:24.929Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uef4",
-     "lon": 176.819,
-     "lat": 51.5989,
-     "depth": 16.064
-    },
-    {
-     "mag": 4.2,
-     "place": "288 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T04:18:50.539Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrjxuh",
-     "lon": 177.137,
-     "lat": 51.899,
-     "depth": 7.7
-    },
-    {
-     "mag": 4.2,
-     "place": "Rat Islands, Aleutian Islands, Alaska",
-     "time": "2026-11-30T04:04:25.539Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrjleq",
-     "lon": 177.365,
-     "lat": 51.905,
-     "depth": 2.4
-    },
-    {
-     "mag": 4.1,
-     "place": "292 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T19:42:08.969Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsosfy",
-     "lon": 177.045,
-     "lat": 51.707,
-     "depth": 8.9
-    },
-    {
-     "mag": 4.1,
-     "place": "274 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T19:12:27.795Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsnslo",
-     "lon": 176.854,
-     "lat": 51.828,
-     "depth": 1.5
-    },
-    {
-     "mag": 4.1,
-     "place": "284 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T15:22:30.861Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsgbcx",
-     "lon": 177.051,
-     "lat": 51.876,
-     "depth": 5.9
-    },
-    {
-     "mag": 4.1,
-     "place": "Rat Islands, Aleutian Islands, Alaska",
-     "time": "2026-11-30T14:04:20.567Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsdlix",
-     "lon": 177.252,
-     "lat": 51.772,
-     "depth": 10.5
-    },
-    {
-     "mag": 4.1,
-     "place": "286 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T05:52:35.817Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrnbcn",
-     "lon": 177.155,
-     "lat": 51.984,
-     "depth": 3.9
-    },
-    {
-     "mag": 4.1,
-     "place": "287 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T04:53:58.114Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrlces",
-     "lon": 176.97,
-     "lat": 51.711,
-     "depth": 9.1
-    },
-    {
-     "mag": 4.1,
-     "place": "294 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T03:54:31.742Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueew",
-     "lon": 177.0385,
-     "lat": 51.6564,
-     "depth": 24.449
-    },
-    {
-     "mag": 4.1,
-     "place": "Rat Islands, Aleutian Islands, Alaska",
-     "time": "2026-11-30T03:51:22.230Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uees",
-     "lon": 177.1727,
-     "lat": 51.6673,
-     "depth": 8.629
-    },
-    {
-     "mag": 4,
-     "place": "294 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T19:14:50.258Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsnuop",
-     "lon": 177.143,
-     "lat": 51.792,
-     "depth": 5.9
-    },
-    {
-     "mag": 4,
-     "place": "299 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T08:23:14.687Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrsbpi",
-     "lon": 177.279,
-     "lat": 51.865,
-     "depth": 10.6
-    },
-    {
-     "mag": 4,
-     "place": "295 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T05:09:27.791Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrlpou",
-     "lon": 176.997,
-     "lat": 51.582,
-     "depth": 1.1
-    },
-    {
-     "mag": 4,
-     "place": "288 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T03:28:27.923Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueek",
-     "lon": 176.9375,
-     "lat": 51.6562,
-     "depth": 10
-    },
-    {
-     "mag": 3.9,
-     "place": "289 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T15:45:04.377Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsgvfa",
-     "lon": 176.984,
-     "lat": 51.694,
-     "depth": 13.2
-    },
-    {
-     "mag": 3.9,
-     "place": "291 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T10:21:08.453Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrvzuq",
-     "lon": 177.175,
-     "lat": 51.89,
-     "depth": 8.3
-    },
-    {
-     "mag": 3.9,
-     "place": "Rat Islands, Aleutian Islands, Alaska",
-     "time": "2026-11-30T06:10:04.095Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrnqcw",
-     "lon": 177.339,
-     "lat": 51.837,
-     "depth": 8
-    },
-    {
-     "mag": 3.9,
-     "place": "Rat Islands, Aleutian Islands, Alaska",
-     "time": "2026-11-30T05:55:50.560Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrndth",
-     "lon": 177.321,
-     "lat": 51.834,
-     "depth": 16.6
-    },
-    {
-     "mag": 3.8,
-     "place": "Rat Islands, Aleutian Islands, Alaska",
-     "time": "2026-11-30T20:28:44.837Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsqgtl",
-     "lon": 176.859,
-     "lat": 51.372,
+     "place": "29 km S of Circle, Alaska",
+     "time": "2026-12-06T01:48:32.282Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ychaxe",
+     "lon": -143.957,
+     "lat": 65.563,
      "depth": 5
     },
     {
-     "mag": 3.8,
-     "place": "271 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T16:51:49.262Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsjary",
-     "lon": 176.739,
-     "lat": 51.754,
-     "depth": 4.9
+     "mag": 4.2,
+     "place": "52 km NNE of Calama, Chile",
+     "time": "2026-12-05T21:24:57.836Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufzs",
+     "lon": -68.7375,
+     "lat": -22.0107,
+     "depth": 130.245
     },
     {
-     "mag": 3.8,
-     "place": "Rat Islands, Aleutian Islands, Alaska",
-     "time": "2026-11-30T15:34:31.512Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsglmq",
-     "lon": 177.376,
-     "lat": 51.858,
-     "depth": 1.8
-    },
-    {
-     "mag": 3.8,
+     "mag": 4.1,
      "place": "285 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T04:25:20.324Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uef0",
-     "lon": 177.0005,
-     "lat": 51.7962,
+     "time": "2026-12-06T05:33:15.142Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug1u",
+     "lon": 176.9008,
+     "lat": 51.6635,
      "depth": 10
     },
     {
-     "mag": 3.7,
-     "place": "269 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T16:27:52.290Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsifvw",
-     "lon": 176.869,
-     "lat": 51.954,
-     "depth": 3.9
+     "mag": 4.1,
+     "place": "92 km WSW of Sarupathar, India",
+     "time": "2026-12-05T22:55:10.097Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug0b",
+     "lon": 95.929,
+     "lat": 25.9402,
+     "depth": 95.917
     },
     {
-     "mag": 3.7,
-     "place": "298 km ESE of Attu Station, Alaska",
-     "time": "2026-11-30T15:46:04.031Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsgvod",
-     "lon": 177.226,
-     "lat": 51.804,
-     "depth": 9.5
+     "mag": 4.1,
+     "place": "184 km ESE of Labasa, Fiji",
+     "time": "2026-12-05T16:49:03.935Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufy6",
+     "lon": -179.0199,
+     "lat": -17.0312,
+     "depth": 572.232
     },
     {
-     "mag": 3.7,
+     "mag": 3.8,
+     "place": "236 km WSW of Adak, Alaska",
+     "time": "2026-12-05T23:24:27.998Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yccfvz",
+     "lon": -179.995,
+     "lat": 51.494,
+     "depth": 4.6
+    },
+    {
+     "mag": 3.8,
      "place": "Rat Islands, Aleutian Islands, Alaska",
-     "time": "2026-11-30T14:03:30.933Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsdkqg",
-     "lon": 177.3,
-     "lat": 51.828,
-     "depth": 6.1
-    },
-    {
-     "mag": 3.7,
-     "place": "Rat Islands, Aleutian Islands, Alaska",
-     "time": "2026-11-30T06:41:42.853Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrorqy",
-     "lon": 177.338,
-     "lat": 51.87,
-     "depth": 7.4
-    },
-    {
-     "mag": 3.6,
-     "place": "Rat Islands, Aleutian Islands, Alaska",
-     "time": "2026-11-30T14:17:05.966Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsdwhy",
-     "lon": 177.409,
-     "lat": 51.842,
-     "depth": 7.4
-    },
-    {
-     "mag": 3.6,
-     "place": "112 km SE of Akhiok, Alaska",
-     "time": "2026-11-30T07:19:20.469Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrpwdq",
-     "lon": -153.08,
-     "lat": 56.132,
-     "depth": 29.1
-    },
-    {
-     "mag": 3.55,
-     "place": "8 km WSW of Hermosa Beach, CA",
-     "time": "2026-11-30T00:47:32.470Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41583048",
-     "lon": -118.48067,
-     "lat": 33.84517,
-     "depth": 10.42
-    },
-    {
-     "mag": 3.52,
-     "place": "35 km NE of Miches, Dominican Republic",
-     "time": "2026-11-29T22:36:13.190Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/pr2026333000",
-     "lon": -68.7806,
-     "lat": 19.1795,
-     "depth": 21
+     "time": "2026-12-05T18:23:39.336Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ybsfaj",
+     "lon": 178.628,
+     "lat": 51.4,
+     "depth": 59.1
     },
     {
      "mag": 3.5,
-     "place": "4 km WNW of Willow, Alaska",
-     "time": "2026-11-30T03:44:06.949Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xritou",
-     "lon": -150.12,
-     "lat": 61.757,
-     "depth": 5
+     "place": "125 km S of Unalaska, Alaska",
+     "time": "2026-12-06T05:08:48.528Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug1r",
+     "lon": -166.5565,
+     "lat": 52.7484,
+     "depth": 13.714
     },
     {
-     "mag": 3.5,
-     "place": "272 km SSE of False Pass, Alaska",
-     "time": "2026-11-30T00:44:12.749Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrcsge",
-     "lon": -161.866,
-     "lat": 52.588,
-     "depth": 18.3
-    },
-    {
-     "mag": 3.3,
-     "place": "16 km SE of Akhiok, Alaska",
-     "time": "2026-11-30T07:22:01.015Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrqana",
-     "lon": -153.966,
-     "lat": 56.843,
-     "depth": 32.1
-    },
-    {
-     "mag": 3.25,
-     "place": "81 km W of Petrolia, CA",
-     "time": "2026-11-29T23:37:46.500Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75471581",
-     "lon": -125.240501403809,
-     "lat": 40.3639984130859,
-     "depth": 23.0799999237061
+     "mag": 3.34,
+     "place": "73 km N of Cruz Bay, U.S. Virgin Islands",
+     "time": "2026-12-06T06:57:33.410Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/pr71540913",
+     "lon": -64.7858333333333,
+     "lat": 18.997,
+     "depth": 34.85
     },
     {
      "mag": 3.2,
-     "place": "113 km SE of Akhiok, Alaska",
-     "time": "2026-11-30T09:16:52.475Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrtwbj",
-     "lon": -153.079,
-     "lat": 56.121,
-     "depth": 35.4
+     "place": "31 km SSE of Perryville, Alaska",
+     "time": "2026-12-06T03:28:49.357Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yckjsb",
+     "lon": -158.951,
+     "lat": 55.648,
+     "depth": 48.4
     },
     {
      "mag": 3.1,
-     "place": "103 km SE of Akhiok, Alaska",
-     "time": "2026-11-30T07:18:43.600Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrpxui",
-     "lon": -153.102,
-     "lat": 56.227,
-     "depth": 32.5
+     "place": "13 km W of Stanton, Texas",
+     "time": "2026-12-06T00:08:57.887Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/tx2026xyhlmf",
+     "lon": -101.933,
+     "lat": 32.105,
+     "depth": 8.7646
     },
     {
      "mag": 3.1,
-     "place": "36 km NW of Toyah, Texas",
-     "time": "2026-11-29T21:27:24.540Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/tx2026xnbtiv",
-     "lon": -104.062,
-     "lat": 31.544,
-     "depth": 7.2406
+     "place": "37 km WSW of Monument, New Mexico",
+     "time": "2026-12-05T21:24:34.709Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufzp",
+     "lon": -103.6045,
+     "lat": 32.4485,
+     "depth": 4.65
     },
     {
-     "mag": 3.06,
-     "place": "18 km NNW of Charlotte Amalie, U.S. Virgin Islands",
-     "time": "2026-11-30T08:54:25.220Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/pr71540443",
-     "lon": -64.9973333333333,
-     "lat": 18.4958333333333,
-     "depth": 29.42
+     "mag": 3.07,
+     "place": "29 km WSW of Stella, Puerto Rico",
+     "time": "2026-12-05T22:45:33.110Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/pr71540888",
+     "lon": -67.4803333333333,
+     "lat": 18.1763333333333,
+     "depth": 9.63
     },
     {
-     "mag": 2.99,
-     "place": "42 km S of Mākena, Hawaii",
-     "time": "2026-11-30T19:21:47.860Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/hv75078357",
-     "lon": -156.387833333333,
-     "lat": 20.2716666666667,
-     "depth": 46.79
+     "mag": 3,
+     "place": "64 km ESE of Pope-Vannoy Landing, Alaska",
+     "time": "2026-12-05T21:20:51.666Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ybycwd",
+     "lon": -153.528,
+     "lat": 59.258,
+     "depth": 105.6
     },
     {
-     "mag": 2.99,
-     "place": "58 km N of Cruz Bay, U.S. Virgin Islands",
-     "time": "2026-11-30T14:23:21.380Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/pr71540498",
-     "lon": -64.69,
-     "lat": 18.8523333333333,
-     "depth": 11.31
-    },
-    {
-     "mag": 2.96,
-     "place": "57 km N of Isabela, Puerto Rico",
-     "time": "2026-11-30T11:01:37.210Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/pr71540458",
-     "lon": -67.0578333333333,
-     "lat": 19.016,
-     "depth": 10.38
+     "mag": 3,
+     "place": "142 km SSE of Nikolski, Alaska",
+     "time": "2026-12-05T18:33:20.780Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ybsmwj",
+     "lon": -167.956,
+     "lat": 51.785,
+     "depth": 20
     },
     {
      "mag": 2.9,
-     "place": "74 km WNW of Petersville, Alaska",
-     "time": "2026-11-30T17:54:55.390Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsldgx",
-     "lon": -152.17,
-     "lat": 62.67,
-     "depth": 5
+     "place": "32 km S of Circle, Alaska",
+     "time": "2026-12-06T06:46:22.280Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ycqzae",
+     "lon": -143.97,
+     "lat": 65.532,
+     "depth": 0
     },
     {
      "mag": 2.9,
-     "place": "98 km SE of Perryville, Alaska",
-     "time": "2026-11-30T17:35:52.236Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xskmsd",
-     "lon": -158.017,
-     "lat": 55.297,
-     "depth": 5
+     "place": "34 km NE of Girdwood, Alaska",
+     "time": "2026-12-06T02:14:36.577Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ychxkd",
+     "lon": -148.652,
+     "lat": 61.119,
+     "depth": 8
     },
     {
-     "mag": 2.9,
-     "place": "111 km SE of Akhiok, Alaska",
-     "time": "2026-11-30T05:45:46.894Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrmvli",
-     "lon": -153.082,
-     "lat": 56.141,
-     "depth": 28.4
-    },
-    {
-     "mag": 2.82,
-     "place": "41 km N of Suárez, Puerto Rico",
-     "time": "2026-11-30T08:25:07.870Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/pr71540438",
-     "lon": -65.8336666666667,
-     "lat": 18.8053333333333,
-     "depth": 24.93
+     "mag": 2.83,
+     "place": "10 km WSW of Manhattan Beach, CA",
+     "time": "2026-12-05T16:50:58.050Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41585872",
+     "lon": -118.50717,
+     "lat": 33.83817,
+     "depth": 10.69
     },
     {
      "mag": 2.8,
-     "place": "40 km WNW of Saint Croix, U.S. Virgin Islands",
-     "time": "2026-11-30T03:19:32.760Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/pr71540418",
-     "lon": -65.1118333333333,
-     "lat": 17.8383333333333,
-     "depth": 13.21
+     "place": "79 km SE of Cantwell, Alaska",
+     "time": "2026-12-06T03:06:25.932Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ycjqia",
+     "lon": -147.75,
+     "lat": 62.925,
+     "depth": 65.2
+    },
+    {
+     "mag": 2.7,
+     "place": "54 km SSE of Denali National Park, Alaska",
+     "time": "2026-12-06T10:55:01.861Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yczgmi",
+     "lon": -151.204,
+     "lat": 63.116,
+     "depth": 134.1
+    },
+    {
+     "mag": 2.7,
+     "place": "11 km N of Eureka Roadhouse, Alaska",
+     "time": "2026-12-06T00:12:47.979Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ycdvpl",
+     "lon": -147.168,
+     "lat": 62.038,
+     "depth": 26.7
+    },
+    {
+     "mag": 2.7,
+     "place": "54 km WNW of Anchor Point, Alaska",
+     "time": "2026-12-05T21:24:17.658Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ybyfrc",
+     "lon": -152.765,
+     "lat": 59.922,
+     "depth": 96.4
+    },
+    {
+     "mag": 2.7,
+     "place": "52 km ENE of Pedro Bay, Alaska",
+     "time": "2026-12-05T19:43:00.780Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ybuvvr",
+     "lon": -153.196,
+     "lat": 59.887,
+     "depth": 127.4
     },
     {
      "mag": 2.6,
-     "place": "42 km NE of Chase, Alaska",
-     "time": "2026-11-30T13:51:06.936Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xsczwr",
-     "lon": -149.444,
-     "lat": 62.684,
-     "depth": 5
+     "place": "39 km W of Mentone, Texas",
+     "time": "2026-12-06T13:49:25.130Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug43",
+     "lon": -104.0163,
+     "lat": 31.7093,
+     "depth": 10
     },
     {
      "mag": 2.6,
-     "place": "27 km SSW of Trapper Creek, Alaska",
-     "time": "2026-11-30T00:19:06.606Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xrbxur",
-     "lon": -150.385,
-     "lat": 62.079,
-     "depth": 55.6
+     "place": "34 km S of Circle, Alaska",
+     "time": "2026-12-06T02:28:07.366Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ycijgx",
+     "lon": -143.944,
+     "lat": 65.518,
+     "depth": 0.2
+    },
+    {
+     "mag": 2.6,
+     "place": "43 km W of Cantwell, Alaska",
+     "time": "2026-12-06T01:22:33.847Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ycgegf",
+     "lon": -149.804,
+     "lat": 63.451,
+     "depth": 108.2
+    },
+    {
+     "mag": 2.6,
+     "place": "13 km NNE of Susitna North, Alaska",
+     "time": "2026-12-05T20:15:14.806Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ybvxuq",
+     "lon": -149.797,
+     "lat": 62.276,
+     "depth": 0
     },
     {
      "mag": 2.5,
-     "place": "19 km NNW of Goldsmith, Texas",
-     "time": "2026-11-30T13:52:32.998Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uej7",
-     "lon": -102.6887,
-     "lat": 32.1405,
-     "depth": 5.861
-    },
-    {
-     "mag": 2.5,
-     "place": "31 km NW of Toyah, Texas",
-     "time": "2026-11-29T21:54:22.785Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ued6",
-     "lon": -104.0472,
-     "lat": 31.4933,
-     "depth": 9.141
-    },
-    {
-     "mag": 2.46,
-     "place": "1 km WNW of Hermosa Beach, CA",
-     "time": "2026-11-30T12:37:33.920Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41583368",
-     "lon": -118.41233,
-     "lat": 33.8685,
-     "depth": 11.03
+     "place": "51 km E of Ugashik, Alaska",
+     "time": "2026-12-06T05:09:12.213Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ycnstm",
+     "lon": -156.542,
+     "lat": 57.543,
+     "depth": 127.3
     }
    ],
-   "fetchedAt": "2026-11-30T21:21:09.528Z",
+   "fetchedAt": "2026-12-06T16:24:16.742Z",
    "credit": "Data courtesy of the U.S. Geological Survey"
   },
   "alerts": {
-   "asof": "2026-11-30T21:20:18.000Z",
-   "total": 408,
+   "asof": "2026-12-06T16:23:36.000Z",
+   "total": 617,
    "rows": [
     {
      "event": "Small Craft Advisory",
-     "n": 161,
+     "n": 316,
      "severity": "Minor",
      "areas": [
       "AM",
       "AN",
+      "GM",
+      "LC",
       "LE",
+      "LH",
+      "LM",
       "LO",
       "LS",
       "PH",
@@ -1048,42 +431,117 @@
     },
     {
      "event": "Gale Warning",
-     "n": 116,
+     "n": 121,
      "severity": "Moderate",
      "areas": [
       "AN",
+      "LE",
+      "LH",
+      "LM",
       "LO",
-      "PK",
-      "PZ"
+      "LS",
+      "PH",
+      "PK"
      ]
     },
     {
-     "event": "Wind Advisory",
-     "n": 21,
-     "severity": "Moderate",
+     "event": "Dense Fog Advisory",
+     "n": 19,
+     "severity": "Minor",
      "areas": [
-      "AK",
-      "AZ",
+      "AM",
       "CA",
-      "MA",
-      "NV",
-      "NY",
-      "OR",
+      "GM",
+      "ID",
+      "LM",
+      "NC",
+      "SC",
       "WA"
      ]
     },
     {
-     "event": "Flood Watch",
-     "n": 13,
-     "severity": "Severe",
+     "event": "Wind Advisory",
+     "n": 17,
+     "severity": "Moderate",
      "areas": [
-      "AZ",
-      "CA",
-      "NV"
+      "AK",
+      "HI",
+      "LA",
+      "ME",
+      "NY",
+      "OH",
+      "OK",
+      "PA",
+      "TX",
+      "VT",
+      "WV"
      ]
     },
     {
-     "event": "Storm Warning",
+     "event": "Flood Warning",
+     "n": 14,
+     "severity": "Severe",
+     "areas": [
+      "AZ",
+      "FL",
+      "MO",
+      "MS"
+     ]
+    },
+    {
+     "event": "Flash Flood Warning",
+     "n": 13,
+     "severity": "Severe",
+     "areas": [
+      "AL",
+      "LA",
+      "MS",
+      "TN"
+     ]
+    },
+    {
+     "event": "Tornado Watch",
+     "n": 12,
+     "severity": "Extreme",
+     "areas": [
+      "AL",
+      "GA",
+      "LA",
+      "MS",
+      "NC",
+      "TN"
+     ]
+    },
+    {
+     "event": "Winter Weather Advisory",
+     "n": 11,
+     "severity": "Moderate",
+     "areas": [
+      "AK",
+      "CO"
+     ]
+    },
+    {
+     "event": "Flood Watch",
+     "n": 11,
+     "severity": "Severe",
+     "areas": [
+      "AL",
+      "AR",
+      "GA",
+      "IL",
+      "IN",
+      "KY",
+      "MO",
+      "MS",
+      "NC",
+      "OH",
+      "TN",
+      "VA"
+     ]
+    },
+    {
+     "event": "Heavy Freezing Spray Warning",
      "n": 11,
      "severity": "Severe",
      "areas": [
@@ -1091,119 +549,129 @@
      ]
     },
     {
-     "event": "Gale Watch",
-     "n": 10,
-     "severity": "Moderate",
-     "areas": [
-      "PZ"
-     ]
-    },
-    {
-     "event": "Heavy Freezing Spray Warning",
-     "n": 10,
-     "severity": "Severe",
-     "areas": [
-      "PK"
-     ]
-    },
-    {
-     "event": "Flood Warning",
+     "event": "Flood Advisory",
      "n": 9,
-     "severity": "Severe",
-     "areas": [
-      "AZ",
-      "FL",
-      "NC",
-      "RI",
-      "WA"
-     ]
-    },
-    {
-     "event": "Winter Weather Advisory",
-     "n": 9,
-     "severity": "Moderate",
-     "areas": [
-      "AK",
-      "AZ",
-      "CA"
-     ]
-    },
-    {
-     "event": "High Surf Advisory",
-     "n": 8,
      "severity": "Minor",
      "areas": [
-      "CA",
-      "FM",
-      "GU",
-      "MH",
-      "MP",
-      "PW"
-     ]
-    },
-    {
-     "event": "Brisk Wind Advisory",
-     "n": 7,
-     "severity": "Minor",
-     "areas": [
-      "PK"
-     ]
-    },
-    {
-     "event": "High Wind Warning",
-     "n": 5,
-     "severity": "Severe",
-     "areas": [
-      "AK",
-      "CA",
-      "OR",
-      "WY"
-     ]
-    },
-    {
-     "event": "Hazardous Seas Warning",
-     "n": 5,
-     "severity": "Moderate",
-     "areas": [
-      "PZ"
-     ]
-    },
-    {
-     "event": "Air Quality Alert",
-     "n": 4,
-     "severity": "Unknown",
-     "areas": [
-      "AK",
-      "AZ"
-     ]
-    },
-    {
-     "event": "High Wind Watch",
-     "n": 4,
-     "severity": "Severe",
-     "areas": [
-      "OR",
-      "WA",
-      "WY"
+      "IL",
+      "IN",
+      "KY",
+      "MO",
+      "NM"
      ]
     },
     {
      "event": "Coastal Flood Advisory",
-     "n": 3,
+     "n": 8,
      "severity": "Minor",
      "areas": [
-      "AK",
+      "CA",
+      "CT",
       "FL",
+      "MA",
+      "NY",
+      "RI"
+     ]
+    },
+    {
+     "event": "Special Weather Statement",
+     "n": 6,
+     "severity": "Moderate",
+     "areas": [
+      "GA",
+      "LA",
+      "MI",
+      "SC",
+      "TX",
+      "WI"
+     ]
+    },
+    {
+     "event": "High Wind Warning",
+     "n": 6,
+     "severity": "Severe",
+     "areas": [
+      "NM",
+      "NY",
+      "OK",
+      "PA",
+      "TN",
+      "TX"
+     ]
+    },
+    {
+     "event": "Gale Watch",
+     "n": 5,
+     "severity": "Moderate",
+     "areas": [
+      "AM",
+      "AN"
+     ]
+    },
+    {
+     "event": "High Surf Advisory",
+     "n": 5,
+     "severity": "Minor",
+     "areas": [
+      "CA",
+      "HI"
+     ]
+    },
+    {
+     "event": "Beach Hazards Statement",
+     "n": 5,
+     "severity": "Moderate",
+     "areas": [
+      "CA",
+      "OR",
+      "WA"
+     ]
+    },
+    {
+     "event": "Severe Thunderstorm Warning",
+     "n": 4,
+     "severity": "Severe",
+     "areas": [
+      "AL",
+      "TN"
+     ]
+    },
+    {
+     "event": "Freezing Fog Advisory",
+     "n": 4,
+     "severity": "Moderate",
+     "areas": [
+      "AK",
+      "ID",
+      "OR",
       "WA"
      ]
     },
     {
      "event": "Winter Storm Warning",
-     "n": 3,
+     "n": 4,
      "severity": "Severe",
      "areas": [
-      "AK",
-      "NV"
+      "CO"
+     ]
+    },
+    {
+     "event": "Tornado Warning",
+     "n": 3,
+     "severity": "Extreme",
+     "areas": [
+      "AL",
+      "LA",
+      "MS"
+     ]
+    },
+    {
+     "event": "Rip Current Statement",
+     "n": 3,
+     "severity": "Moderate",
+     "areas": [
+      "AL",
+      "FL"
      ]
     },
     {
@@ -1211,917 +679,1022 @@
      "n": 2,
      "severity": "Minor",
      "areas": [
-      "PZ"
+      "GM"
      ]
     },
     {
-     "event": "Beach Hazards Statement",
+     "event": "Brisk Wind Advisory",
      "n": 2,
+     "severity": "Minor",
+     "areas": [
+      "PK"
+     ]
+    },
+    {
+     "event": "Coastal Flood Statement",
+     "n": 2,
+     "severity": "Minor",
+     "areas": [
+      "NJ",
+      "NY"
+     ]
+    },
+    {
+     "event": "Blizzard Warning",
+     "n": 1,
+     "severity": "Extreme",
+     "areas": [
+      "AK"
+     ]
+    },
+    {
+     "event": "High Wind Watch",
+     "n": 1,
+     "severity": "Severe",
+     "areas": [
+      "MT"
+     ]
+    },
+    {
+     "event": "Hydrologic Outlook",
+     "n": 1,
+     "severity": "Unknown",
+     "areas": [
+      "WA"
+     ]
+    },
+    {
+     "event": "Cold Weather Advisory",
+     "n": 1,
      "severity": "Moderate",
      "areas": [
       "CA"
      ]
-    },
-    {
-     "event": "Rip Current Statement",
-     "n": 2,
-     "severity": "Moderate",
-     "areas": [
-      "FL",
-      "GU",
-      "MP"
-     ]
-    },
-    {
-     "event": "Dense Fog Advisory",
-     "n": 1,
-     "severity": "Moderate",
-     "areas": [
-      "MS"
-     ]
-    },
-    {
-     "event": "Fire Weather Watch",
-     "n": 1,
-     "severity": "Severe",
-     "areas": [
-      "GU"
-     ]
-    },
-    {
-     "event": "Flood Advisory",
-     "n": 1,
-     "severity": "Minor",
-     "areas": [
-      "NC"
-     ]
     }
    ],
-   "fetchedAt": "2026-11-30T21:21:09.528Z",
+   "fetchedAt": "2026-12-06T16:24:16.742Z",
    "credit": "Source: NOAA National Weather Service (api.weather.gov). Not an endorsement by NOAA/NWS; alert text not modified."
   },
   "aqhi": {
-   "asof": "2026-11-30T21:00:00.000Z",
+   "asof": "2026-12-06T16:00:00.000Z",
    "rows": [
     {
-     "place": "Strathcona County",
-     "aqhi": 3,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -113.1438889,
-     "lat": 53.5522222
+     "place": "Wood Buffalo - south",
+     "aqhi": 4,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -111.0788889,
+     "lat": 55.6311111
+    },
+    {
+     "place": "Calgary",
+     "aqhi": 2.69,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -114.0575,
+     "lat": 51.0458333333333
+    },
+    {
+     "place": "Fort Saskatchewan",
+     "aqhi": 2.65,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -113.217777777778,
+     "lat": 53.7111111111111
     },
     {
      "place": "Red Deer",
-     "aqhi": 2.51,
-     "time": "2026-11-30T20:00:00.000Z",
+     "aqhi": 2.63,
+     "time": "2026-12-06T15:00:00.000Z",
      "lon": -113.810277777778,
      "lat": 52.2686111111111
     },
     {
      "place": "Edmonton",
-     "aqhi": 2.42,
-     "time": "2026-11-30T21:00:00.000Z",
+     "aqhi": 2.6,
+     "time": "2026-12-06T16:00:00.000Z",
      "lon": -113.490277777778,
      "lat": 53.5344444444444
     },
     {
-     "place": "St. Andrews",
-     "aqhi": 2.39,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -67.058373,
-     "lat": 45.079907
-    },
-    {
-     "place": "St. John's",
-     "aqhi": 2.34,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -52.7252777777778,
-     "lat": 47.5658333333333
-    },
-    {
-     "place": "Calgary",
-     "aqhi": 2.33,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -114.0575,
-     "lat": 51.0458333333333
-    },
-    {
-     "place": "Halifax Downtown",
-     "aqhi": 2.31,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -63.590651,
-     "lat": 44.647401
-    },
-    {
-     "place": "Brantford",
-     "aqhi": 2.28,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -80.25749,
-     "lat": 43.1569444
-    },
-    {
-     "place": "Metro Vancouver - NW",
-     "aqhi": 2.19,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -123.113889,
-     "lat": 49.261111
-    },
-    {
-     "place": "Toronto Downtown",
-     "aqhi": 2.17,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -79.3969444,
-     "lat": 43.6758333
-    },
-    {
-     "place": "Halifax",
-     "aqhi": 2.16,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -63.57392,
-     "lat": 44.64625
-    },
-    {
-     "place": "Burin",
-     "aqhi": 2.09,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -55.175272,
-     "lat": 47.082841
-    },
-    {
-     "place": "Airdrie",
-     "aqhi": 2.08,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -114.0141667,
-     "lat": 51.2922222
-    },
-    {
-     "place": "Lamont County",
-     "aqhi": 2.04,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -112.7844444,
-     "lat": 53.7591666
-    },
-    {
-     "place": "Tiverton",
-     "aqhi": 2.03,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -81.5444444,
-     "lat": 44.2669444
-    },
-    {
-     "place": "Kamloops",
-     "aqhi": 2.03,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -120.327222222222,
-     "lat": 50.6733333333333
-    },
-    {
-     "place": "Sydney",
-     "aqhi": 2.02,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -60.1952777777778,
-     "lat": 46.1380555555556
-    },
-    {
-     "place": "Lake Major",
-     "aqhi": 2.01,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -63.467261,
-     "lat": 44.71338
-    },
-    {
-     "place": "Lethbridge",
-     "aqhi": 2,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -112.841944444444,
-     "lat": 49.6936111111111
-    },
-    {
-     "place": "Smithers",
-     "aqhi": 2,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -127.176111,
-     "lat": 54.779167
-    },
-    {
-     "place": "Port Hawkesbury",
-     "aqhi": 1.96,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -61.356111,
-     "lat": 45.6161111
-    },
-    {
-     "place": "Toronto",
-     "aqhi": 1.94,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -79.3733333333333,
-     "lat": 43.7416666666667
-    },
-    {
-     "place": "Sault Ste. Marie",
-     "aqhi": 1.94,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -84.3469444,
-     "lat": 46.5588888
-    },
-    {
-     "place": "Metro Vancouver - NE",
-     "aqhi": 1.92,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -122.683333333333,
-     "lat": 49.2333333333333
-    },
-    {
-     "place": "Toronto North",
-     "aqhi": 1.9,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -79.41026,
-     "lat": 43.76205
-    },
-    {
      "place": "Grande Prairie",
-     "aqhi": 1.89,
-     "time": "2026-11-30T20:00:00.000Z",
+     "aqhi": 2.46,
+     "time": "2026-12-06T15:00:00.000Z",
      "lon": -118.796111111111,
      "lat": 55.1708333333333
     },
     {
-     "place": "Metro Vancouver - SW",
-     "aqhi": 1.88,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -123.163333,
-     "lat": 49.163333
-    },
-    {
-     "place": "Toronto West",
-     "aqhi": 1.86,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -79.56589,
-     "lat": 43.71823
-    },
-    {
-     "place": "Milton",
-     "aqhi": 1.85,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -79.9177778,
-     "lat": 43.5055556
-    },
-    {
-     "place": "Toronto East",
-     "aqhi": 1.84,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -79.2308334,
-     "lat": 43.7558333
-    },
-    {
-     "place": "Burlington",
-     "aqhi": 1.83,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -79.8141666666667,
-     "lat": 43.37
-    },
-    {
-     "place": "Hamilton Downtown",
-     "aqhi": 1.82,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -79.8418,
-     "lat": 43.24504
-    },
-    {
-     "place": "Edson",
-     "aqhi": 1.82,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -116.4327778,
-     "lat": 53.5836111
-    },
-    {
      "place": "Hinton",
-     "aqhi": 1.82,
-     "time": "2026-11-30T21:00:00.000Z",
+     "aqhi": 2.46,
+     "time": "2026-12-06T16:00:00.000Z",
      "lon": -117.5627778,
      "lat": 53.4111111
     },
     {
-     "place": "Guelph",
-     "aqhi": 1.81,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -80.22899,
-     "lat": 43.53571
-    },
-    {
-     "place": "Hamilton West",
-     "aqhi": 1.81,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -79.9027778,
-     "lat": 43.2644444
-    },
-    {
-     "place": "Saint John",
-     "aqhi": 1.8,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -66.0388888888889,
-     "lat": 45.2591666666667
-    },
-    {
-     "place": "Fort Saskatchewan",
-     "aqhi": 1.8,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -113.217777777778,
-     "lat": 53.7111111111111
-    },
-    {
-     "place": "Windsor Downtown",
-     "aqhi": 1.79,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -82.99182,
-     "lat": 42.3081
-    },
-    {
-     "place": "Hamilton",
-     "aqhi": 1.79,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -79.935,
-     "lat": 43.242778
-    },
-    {
-     "place": "Windsor West",
-     "aqhi": 1.78,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -83.0594444,
-     "lat": 42.2830556
-    },
-    {
-     "place": "Windsor",
-     "aqhi": 1.78,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -82.9936111111111,
-     "lat": 42.3022222222222
-    },
-    {
-     "place": "Swift Current",
-     "aqhi": 1.77,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -107.81689,
-     "lat": 50.285833
-    },
-    {
-     "place": "Thunder Bay",
-     "aqhi": 1.77,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -89.2677778,
-     "lat": 48.4013889
-    },
-    {
-     "place": "Charlottetown",
-     "aqhi": 1.76,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -63.1347222222222,
-     "lat": 46.2402777777778
-    },
-    {
-     "place": "Kitchener",
-     "aqhi": 1.75,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -80.4727778,
-     "lat": 43.4186111
-    },
-    {
-     "place": "London",
-     "aqhi": 1.75,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -81.2325,
-     "lat": 42.9674999
-    },
-    {
-     "place": "Grand Bend",
-     "aqhi": 1.74,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -81.7563889,
-     "lat": 43.3025
-    },
-    {
-     "place": "Mississauga",
-     "aqhi": 1.74,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -79.6572222222222,
-     "lat": 43.5855555555556
-    },
-    {
-     "place": "Hamilton Mountain",
-     "aqhi": 1.74,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -79.82235,
-     "lat": 43.23039
-    },
-    {
-     "place": "Edmundston",
-     "aqhi": 1.73,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -68.294444,
-     "lat": 47.377222
-    },
-    {
-     "place": "Pictou",
-     "aqhi": 1.73,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -62.7091666666667,
-     "lat": 45.6758333333333
-    },
-    {
-     "place": "Grand Falls - Windsor",
-     "aqhi": 1.72,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -55.66,
-     "lat": 48.93
-    },
-    {
-     "place": "Estevan",
-     "aqhi": 1.71,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -102.9859847,
-     "lat": 49.1392833
-    },
-    {
-     "place": "Kentville",
-     "aqhi": 1.71,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -64.4952777777778,
-     "lat": 45.0775
-    },
-    {
-     "place": "Oakville",
-     "aqhi": 1.7,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -79.7138888888889,
-     "lat": 43.4563888888889
-    },
-    {
-     "place": "Drayton Valley",
-     "aqhi": 1.7,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -114.9808333,
-     "lat": 53.2241666
-    },
-    {
-     "place": "St. Catharines",
-     "aqhi": 1.68,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -79.2533,
-     "lat": 43.16544
-    },
-    {
-     "place": "Sarnia",
-     "aqhi": 1.68,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -82.3177777,
-     "lat": 42.9813889
-    },
-    {
-     "place": "Fort St. John",
-     "aqhi": 1.68,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -120.846667,
-     "lat": 56.2525
-    },
-    {
-     "place": "Corner Brook",
-     "aqhi": 1.66,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -57.922167,
-     "lat": 48.9521
-    },
-    {
-     "place": "Sparwood",
-     "aqhi": 1.66,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -114.885833,
-     "lat": 49.733333
-    },
-    {
-     "place": "Port Stanley",
-     "aqhi": 1.65,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -81.2108334,
-     "lat": 42.6663888
-    },
-    {
-     "place": "Saskatoon",
-     "aqhi": 1.64,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -106.686111111111,
-     "lat": 52.1397222222222
-    },
-    {
-     "place": "Brampton",
-     "aqhi": 1.64,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -79.7608333333333,
-     "lat": 43.6883333333333
-    },
-    {
-     "place": "St. Albert",
-     "aqhi": 1.62,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -113.6202778,
-     "lat": 53.6369444
-    },
-    {
-     "place": "Fredericton",
-     "aqhi": 1.61,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -66.666667,
-     "lat": 45.945278
-    },
-    {
-     "place": "Sudbury",
-     "aqhi": 1.61,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -80.9775,
-     "lat": 46.5011111
-    },
-    {
-     "place": "Oshawa",
-     "aqhi": 1.61,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -78.8572222222222,
-     "lat": 43.9005555555556
-    },
-    {
-     "place": "Cranbrook",
-     "aqhi": 1.61,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -115.7667,
-     "lat": 49.5
-    },
-    {
-     "place": "Newmarket",
-     "aqhi": 1.6,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -79.4583333333333,
-     "lat": 44.0580555555556
-    },
-    {
-     "place": "Barrie",
-     "aqhi": 1.58,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -79.6769699,
-     "lat": 44.37124
-    },
-    {
-     "place": "Brandon",
-     "aqhi": 1.57,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -99.9522222222222,
-     "lat": 49.8469444444444
-    },
-    {
-     "place": "Belleville",
-     "aqhi": 1.56,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -77.3697222,
-     "lat": 44.2566666
-    },
-    {
-     "place": "Dorset",
-     "aqhi": 1.56,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -78.8927778,
-     "lat": 45.2447222
-    },
-    {
-     "place": "Labrador City",
-     "aqhi": 1.56,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -66.9365972,
-     "lat": 52.9605694
-    },
-    {
-     "place": "Prince Albert",
-     "aqhi": 1.55,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -105.714722,
-     "lat": 53.216111
-    },
-    {
-     "place": "Nanaimo / Parksville",
-     "aqhi": 1.55,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -123.933333333333,
-     "lat": 49.1666666666667
-    },
-    {
-     "place": "Winnipeg",
-     "aqhi": 1.55,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -97.1463888888889,
-     "lat": 49.8844444444444
-    },
-    {
-     "place": "Regina",
-     "aqhi": 1.53,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -104.606666666667,
-     "lat": 50.4547222222222
-    },
-    {
-     "place": "Peterborough",
-     "aqhi": 1.53,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -78.3333333,
-     "lat": 44.3011111
-    },
-    {
-     "place": "Moncton",
-     "aqhi": 1.52,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -64.803056,
-     "lat": 46.115833
-    },
-    {
-     "place": "Summerside (Wellington)",
-     "aqhi": 1.52,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -64,
-     "lat": 46.45
-    },
-    {
-     "place": "Genesee",
-     "aqhi": 1.51,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -114.37,
-     "lat": 53.3458334
-    },
-    {
-     "place": "Kitimat",
-     "aqhi": 1.5,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -128.652222,
-     "lat": 54.053333
-    },
-    {
      "place": "Sturgeon County",
-     "aqhi": 1.46,
-     "time": "2026-11-30T21:00:00.000Z",
+     "aqhi": 2.37,
+     "time": "2026-12-06T16:00:00.000Z",
      "lon": -113.3283333,
      "lat": 53.8297222
     },
     {
-     "place": "Chatham",
-     "aqhi": 1.45,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -82.12876,
-     "lat": 42.43396
+     "place": "Fort St. John",
+     "aqhi": 2.33,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -120.846667,
+     "lat": 56.2525
     },
     {
-     "place": "Comox Valley",
-     "aqhi": 1.45,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -124.9833,
-     "lat": 49.6833
+     "place": "St. John's",
+     "aqhi": 2.28,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -52.7252777777778,
+     "lat": 47.5658333333333
     },
     {
-     "place": "Metro Vancouver - SE",
-     "aqhi": 1.45,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -122.75,
-     "lat": 49.1166666666667
+     "place": "Airdrie",
+     "aqhi": 2.26,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -114.0141667,
+     "lat": 51.2922222
     },
     {
-     "place": "Parry Sound",
-     "aqhi": 1.44,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -80.0361111,
-     "lat": 45.3538889
+     "place": "Prince Albert",
+     "aqhi": 2.17,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -105.714722,
+     "lat": 53.216111
     },
     {
-     "place": "Miramichi",
-     "aqhi": 1.43,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -65.4666999,
-     "lat": 47.0041999
+     "place": "Strathcona County",
+     "aqhi": 2.14,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -113.1438889,
+     "lat": 53.5522222
     },
     {
-     "place": "Kingston",
-     "aqhi": 1.43,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -76.4163888,
-     "lat": 44.3066666
+     "place": "Sydney",
+     "aqhi": 2.1,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -60.1952777777778,
+     "lat": 46.1380555555556
     },
     {
-     "place": "Duncan",
-     "aqhi": 1.41,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -123.7,
-     "lat": 48.783333
+     "place": "Halifax Downtown",
+     "aqhi": 2.09,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -63.590651,
+     "lat": 44.647401
     },
     {
-     "place": "Prince George",
-     "aqhi": 1.38,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -122.75,
-     "lat": 53.9166666666667
+     "place": "Lethbridge",
+     "aqhi": 2.06,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -112.841944444444,
+     "lat": 49.6936111111111
     },
     {
-     "place": "North Bay",
-     "aqhi": 1.36,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -79.459167,
-     "lat": 46.314444
+     "place": "Drayton Valley",
+     "aqhi": 2.05,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -114.9808333,
+     "lat": 53.2241666
     },
     {
-     "place": "North Okanagan",
-     "aqhi": 1.36,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -119.266666666667,
-     "lat": 50.2583333333333
+     "place": "Corner Brook",
+     "aqhi": 2.03,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -57.922167,
+     "lat": 48.9521
     },
     {
-     "place": "Victoria / Saanich",
-     "aqhi": 1.34,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -123.366666666667,
-     "lat": 48.4333333333333
+     "place": "Edson",
+     "aqhi": 2.03,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -116.4327778,
+     "lat": 53.5836111
     },
     {
-     "place": "Terrace",
-     "aqhi": 1.32,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -128.599722,
-     "lat": 54.516389
+     "place": "Charlottetown",
+     "aqhi": 2.02,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -63.1347222222222,
+     "lat": 46.2402777777778
     },
     {
-     "place": "Buffalo Narrows",
-     "aqhi": 1.3,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -108.5243083,
-     "lat": 55.8769833
+     "place": "Port Hawkesbury",
+     "aqhi": 2.01,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -61.356111,
+     "lat": 45.6161111
     },
     {
-     "place": "Central Okanagan",
-     "aqhi": 1.3,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -119.483333333333,
-     "lat": 49.8833333333333
+     "place": "Labrador City",
+     "aqhi": 2,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -66.9365972,
+     "lat": 52.9605694
     },
     {
-     "place": "Fort Chipewyan",
-     "aqhi": 1.29,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -111.158333333333,
-     "lat": 58.7144444444444
+     "place": "Castlegar",
+     "aqhi": 2,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -117.666667,
+     "lat": 49.324722
+    },
+    {
+     "place": "Halifax",
+     "aqhi": 1.99,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -63.57392,
+     "lat": 44.64625
+    },
+    {
+     "place": "Toronto Downtown",
+     "aqhi": 1.96,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -79.3969444,
+     "lat": 43.6758333
+    },
+    {
+     "place": "Lamont County",
+     "aqhi": 1.96,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -112.7844444,
+     "lat": 53.7591666
+    },
+    {
+     "place": "Grand Falls - Windsor",
+     "aqhi": 1.91,
+     "time": "2026-12-06T14:00:00.000Z",
+     "lon": -55.66,
+     "lat": 48.93
+    },
+    {
+     "place": "Hamilton West",
+     "aqhi": 1.89,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -79.9027778,
+     "lat": 43.2644444
+    },
+    {
+     "place": "Lake Major",
+     "aqhi": 1.89,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -63.467261,
+     "lat": 44.71338
+    },
+    {
+     "place": "Pictou",
+     "aqhi": 1.89,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -62.7091666666667,
+     "lat": 45.6758333333333
+    },
+    {
+     "place": "Kentville",
+     "aqhi": 1.86,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -64.4952777777778,
+     "lat": 45.0775
+    },
+    {
+     "place": "Edmundston",
+     "aqhi": 1.84,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -68.294444,
+     "lat": 47.377222
+    },
+    {
+     "place": "Hamilton Downtown",
+     "aqhi": 1.84,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -79.8418,
+     "lat": 43.24504
     },
     {
      "place": "Fort McMurray",
-     "aqhi": 1.28,
-     "time": "2026-11-30T20:00:00.000Z",
+     "aqhi": 1.82,
+     "time": "2026-12-06T15:00:00.000Z",
      "lon": -111.380277777778,
      "lat": 56.7263888888889
     },
     {
-     "place": "Central Fraser Valley",
-     "aqhi": 1.27,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -122.25,
-     "lat": 49.0583333333333
+     "place": "Milton",
+     "aqhi": 1.82,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -79.9177778,
+     "lat": 43.5055556
+    },
+    {
+     "place": "Brantford",
+     "aqhi": 1.82,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -80.25749,
+     "lat": 43.1569444
+    },
+    {
+     "place": "Sparwood",
+     "aqhi": 1.82,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -114.885833,
+     "lat": 49.733333
+    },
+    {
+     "place": "Hamilton",
+     "aqhi": 1.81,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -79.935,
+     "lat": 43.242778
+    },
+    {
+     "place": "Fort McKay",
+     "aqhi": 1.81,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -111.599722222222,
+     "lat": 57.1811111111111
+    },
+    {
+     "place": "Regina",
+     "aqhi": 1.81,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -104.606666666667,
+     "lat": 50.4547222222222
+    },
+    {
+     "place": "Guelph",
+     "aqhi": 1.8,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -80.22899,
+     "lat": 43.53571
+    },
+    {
+     "place": "Burin",
+     "aqhi": 1.8,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -55.175272,
+     "lat": 47.082841
+    },
+    {
+     "place": "Terrace",
+     "aqhi": 1.8,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -128.599722,
+     "lat": 54.516389
     },
     {
      "place": "Campbellton",
-     "aqhi": 1.26,
-     "time": "2026-11-30T20:00:00.000Z",
+     "aqhi": 1.79,
+     "time": "2026-12-06T15:00:00.000Z",
      "lon": -66.683511,
      "lat": 47.999336
     },
     {
      "place": "Bathurst",
-     "aqhi": 1.26,
-     "time": "2026-11-30T20:00:00.000Z",
+     "aqhi": 1.79,
+     "time": "2026-12-06T15:00:00.000Z",
      "lon": -65.6283,
      "lat": 47.6261
     },
     {
-     "place": "Ottawa",
-     "aqhi": 1.25,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -75.6769444444444,
-     "lat": 45.4344444444445
+     "place": "Summerside (Wellington)",
+     "aqhi": 1.76,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -64,
+     "lat": 46.45
+    },
+    {
+     "place": "Kitimat",
+     "aqhi": 1.74,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -128.652222,
+     "lat": 54.053333
+    },
+    {
+     "place": "Hamilton Mountain",
+     "aqhi": 1.72,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -79.82235,
+     "lat": 43.23039
+    },
+    {
+     "place": "Swift Current",
+     "aqhi": 1.72,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -107.81689,
+     "lat": 50.285833
     },
     {
      "place": "Medicine Hat",
-     "aqhi": 1.25,
-     "time": "2026-11-30T20:00:00.000Z",
+     "aqhi": 1.71,
+     "time": "2026-12-06T15:00:00.000Z",
      "lon": -110.676666666667,
      "lat": 50.0408333333333
     },
     {
-     "place": "Squamish",
-     "aqhi": 1.22,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -123.133333,
-     "lat": 49.75
+     "place": "Kitchener",
+     "aqhi": 1.71,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -80.4727778,
+     "lat": 43.4186111
     },
     {
-     "place": "WestShore",
-     "aqhi": 1.19,
-     "time": "2026-11-30T17:00:00.000Z",
-     "lon": -123.493333,
-     "lat": 48.423611
+     "place": "Saskatoon",
+     "aqhi": 1.71,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -106.686111111111,
+     "lat": 52.1397222222222
     },
     {
-     "place": "Fort McKay",
-     "aqhi": 1.18,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -111.599722222222,
-     "lat": 57.1811111111111
+     "place": "Genesee",
+     "aqhi": 1.7,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -114.37,
+     "lat": 53.3458334
     },
     {
-     "place": "Cornwall",
-     "aqhi": 1.18,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -74.7263889,
-     "lat": 45.0263889
+     "place": "Tiverton",
+     "aqhi": 1.66,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -81.5444444,
+     "lat": 44.2669444
     },
     {
-     "place": "Wood Buffalo - south",
-     "aqhi": 1.15,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -111.0788889,
-     "lat": 55.6311111
+     "place": "Burlington",
+     "aqhi": 1.66,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -79.8141666666667,
+     "lat": 43.37
     },
     {
-     "place": "Whistler",
-     "aqhi": 1.12,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -122.966666666667,
-     "lat": 50.1166666666667
+     "place": "Brampton",
+     "aqhi": 1.65,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -79.7608333333333,
+     "lat": 43.6883333333333
     },
     {
-     "place": "Eastern Fraser Valley",
-     "aqhi": 1.1,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -121.941666666667,
-     "lat": 49.175
+     "place": "Moncton",
+     "aqhi": 1.64,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -64.803056,
+     "lat": 46.115833
+    },
+    {
+     "place": "Fort Smith",
+     "aqhi": 1.63,
+     "time": "2026-12-06T14:00:00.000Z",
+     "lon": -111.8829,
+     "lat": 60.0053
+    },
+    {
+     "place": "Fort Chipewyan",
+     "aqhi": 1.61,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -111.158333333333,
+     "lat": 58.7144444444444
+    },
+    {
+     "place": "Thunder Bay",
+     "aqhi": 1.61,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -89.2677778,
+     "lat": 48.4013889
+    },
+    {
+     "place": "Ottawa",
+     "aqhi": 1.6,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -75.6769444444444,
+     "lat": 45.4344444444445
     },
     {
      "place": "South Okanagan",
-     "aqhi": 1.1,
-     "time": "2026-11-30T21:00:00.000Z",
+     "aqhi": 1.6,
+     "time": "2026-12-06T16:00:00.000Z",
      "lon": -119.45,
      "lat": 49.0333333333333
     },
     {
-     "place": "Quesnel",
-     "aqhi": 1.1,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -122.5,
-     "lat": 53
+     "place": "St. Andrews",
+     "aqhi": 1.59,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -67.058373,
+     "lat": 45.079907
     },
     {
-     "place": "Brooks",
-     "aqhi": 1,
-     "time": "2026-11-30T20:00:00.000Z",
-     "lon": -111.895,
-     "lat": 50.567222
+     "place": "Fredericton",
+     "aqhi": 1.58,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -66.666667,
+     "lat": 45.945278
     },
     {
-     "place": "Flin Flon",
-     "aqhi": 1,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -101.8641699,
-     "lat": 54.768056
+     "place": "Miramichi",
+     "aqhi": 1.57,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -65.4666999,
+     "lat": 47.0041999
+    },
+    {
+     "place": "Toronto",
+     "aqhi": 1.56,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -79.3733333333333,
+     "lat": 43.7416666666667
+    },
+    {
+     "place": "Oakville",
+     "aqhi": 1.55,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -79.7138888888889,
+     "lat": 43.4563888888889
+    },
+    {
+     "place": "London",
+     "aqhi": 1.54,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -81.2325,
+     "lat": 42.9674999
+    },
+    {
+     "place": "Cold Lake",
+     "aqhi": 1.54,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -110.166667,
+     "lat": 54.45
+    },
+    {
+     "place": "Prince George",
+     "aqhi": 1.54,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -122.75,
+     "lat": 53.9166666666667
+    },
+    {
+     "place": "Cornwall",
+     "aqhi": 1.53,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -74.7263889,
+     "lat": 45.0263889
+    },
+    {
+     "place": "Saint John",
+     "aqhi": 1.52,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -66.0388888888889,
+     "lat": 45.2591666666667
+    },
+    {
+     "place": "Windsor West",
+     "aqhi": 1.51,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -83.0594444,
+     "lat": 42.2830556
+    },
+    {
+     "place": "Grand Bend",
+     "aqhi": 1.51,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -81.7563889,
+     "lat": 43.3025
+    },
+    {
+     "place": "Windsor",
+     "aqhi": 1.5,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -82.9936111111111,
+     "lat": 42.3022222222222
+    },
+    {
+     "place": "Windsor Downtown",
+     "aqhi": 1.5,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -82.99182,
+     "lat": 42.3081
+    },
+    {
+     "place": "Mississauga",
+     "aqhi": 1.5,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -79.6572222222222,
+     "lat": 43.5855555555556
+    },
+    {
+     "place": "Toronto North",
+     "aqhi": 1.47,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -79.41026,
+     "lat": 43.76205
+    },
+    {
+     "place": "Dorset",
+     "aqhi": 1.47,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -78.8927778,
+     "lat": 45.2447222
+    },
+    {
+     "place": "Comox Valley",
+     "aqhi": 1.45,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -124.9833,
+     "lat": 49.6833
+    },
+    {
+     "place": "St. Catharines",
+     "aqhi": 1.44,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -79.2533,
+     "lat": 43.16544
+    },
+    {
+     "place": "Toronto West",
+     "aqhi": 1.44,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -79.56589,
+     "lat": 43.71823
+    },
+    {
+     "place": "Winnipeg",
+     "aqhi": 1.44,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -97.1463888888889,
+     "lat": 49.8844444444444
+    },
+    {
+     "place": "Sudbury",
+     "aqhi": 1.41,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -80.9775,
+     "lat": 46.5011111
+    },
+    {
+     "place": "Norman Wells",
+     "aqhi": 1.41,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -126.8316,
+     "lat": 65.2811
     },
     {
      "place": "Williams Lake",
-     "aqhi": 1,
-     "time": "2026-11-30T21:00:00.000Z",
+     "aqhi": 1.41,
+     "time": "2026-12-06T16:00:00.000Z",
      "lon": -122.141666666667,
      "lat": 52.1416666666667
     },
     {
-     "place": "Castlegar",
+     "place": "Brandon",
+     "aqhi": 1.41,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -99.9522222222222,
+     "lat": 49.8469444444444
+    },
+    {
+     "place": "Toronto East",
+     "aqhi": 1.39,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -79.2308334,
+     "lat": 43.7558333
+    },
+    {
+     "place": "Cranbrook",
+     "aqhi": 1.39,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -115.7667,
+     "lat": 49.5
+    },
+    {
+     "place": "Newmarket",
+     "aqhi": 1.37,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -79.4583333333333,
+     "lat": 44.0580555555556
+    },
+    {
+     "place": "Port Stanley",
+     "aqhi": 1.37,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -81.2108334,
+     "lat": 42.6663888
+    },
+    {
+     "place": "Sarnia",
+     "aqhi": 1.37,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -82.3177777,
+     "lat": 42.9813889
+    },
+    {
+     "place": "Kamloops",
+     "aqhi": 1.37,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -120.327222222222,
+     "lat": 50.6733333333333
+    },
+    {
+     "place": "Buffalo Narrows",
+     "aqhi": 1.35,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -108.5243083,
+     "lat": 55.8769833
+    },
+    {
+     "place": "Parry Sound",
+     "aqhi": 1.33,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -80.0361111,
+     "lat": 45.3538889
+    },
+    {
+     "place": "North Bay",
+     "aqhi": 1.32,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -79.459167,
+     "lat": 46.314444
+    },
+    {
+     "place": "Belleville",
+     "aqhi": 1.31,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -77.3697222,
+     "lat": 44.2566666
+    },
+    {
+     "place": "Oshawa",
+     "aqhi": 1.31,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -78.8572222222222,
+     "lat": 43.9005555555556
+    },
+    {
+     "place": "Smithers",
+     "aqhi": 1.3,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -127.176111,
+     "lat": 54.779167
+    },
+    {
+     "place": "Peterborough",
+     "aqhi": 1.29,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -78.3333333,
+     "lat": 44.3011111
+    },
+    {
+     "place": "Chatham",
+     "aqhi": 1.27,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -82.12876,
+     "lat": 42.43396
+    },
+    {
+     "place": "Kingston",
+     "aqhi": 1.26,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -76.4163888,
+     "lat": 44.3066666
+    },
+    {
+     "place": "Brooks",
+     "aqhi": 1.26,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -111.895,
+     "lat": 50.567222
+    },
+    {
+     "place": "North Okanagan",
+     "aqhi": 1.26,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -119.266666666667,
+     "lat": 50.2583333333333
+    },
+    {
+     "place": "Estevan",
+     "aqhi": 1.26,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -102.9859847,
+     "lat": 49.1392833
+    },
+    {
+     "place": "Flin Flon",
+     "aqhi": 1.24,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -101.8641699,
+     "lat": 54.768056
+    },
+    {
+     "place": "Barrie",
+     "aqhi": 1.21,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -79.6769699,
+     "lat": 44.37124
+    },
+    {
+     "place": "Metro Vancouver - SW",
+     "aqhi": 1.14,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -123.163333,
+     "lat": 49.163333
+    },
+    {
+     "place": "Sault Ste. Marie",
+     "aqhi": 1.13,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -84.3469444,
+     "lat": 46.5588888
+    },
+    {
+     "place": "Metro Vancouver - NW",
+     "aqhi": 1.09,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -123.113889,
+     "lat": 49.261111
+    },
+    {
+     "place": "Nanaimo / Parksville",
+     "aqhi": 1.06,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -123.933333333333,
+     "lat": 49.1666666666667
+    },
+    {
+     "place": "Squamish",
      "aqhi": 1,
-     "time": "2026-11-30T21:00:00.000Z",
-     "lon": -117.666667,
-     "lat": 49.324722
+     "time": "2026-12-06T14:00:00.000Z",
+     "lon": -123.133333,
+     "lat": 49.75
+    },
+    {
+     "place": "Central Fraser Valley",
+     "aqhi": 1,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -122.25,
+     "lat": 49.0583333333333
+    },
+    {
+     "place": "Yellowknife",
+     "aqhi": 1,
+     "time": "2026-12-06T15:00:00.000Z",
+     "lon": -114.37,
+     "lat": 62.4536
+    },
+    {
+     "place": "Metro Vancouver - SE",
+     "aqhi": 1,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -122.75,
+     "lat": 49.1166666666667
+    },
+    {
+     "place": "Metro Vancouver - NE",
+     "aqhi": 1,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -122.683333333333,
+     "lat": 49.2333333333333
+    },
+    {
+     "place": "St. Albert",
+     "aqhi": 1,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -113.6202778,
+     "lat": 53.6369444
+    },
+    {
+     "place": "Eastern Fraser Valley",
+     "aqhi": 1,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -121.941666666667,
+     "lat": 49.175
+    },
+    {
+     "place": "Central Okanagan",
+     "aqhi": 1,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -119.483333333333,
+     "lat": 49.8833333333333
+    },
+    {
+     "place": "Victoria / Saanich",
+     "aqhi": 1,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -123.366666666667,
+     "lat": 48.4333333333333
+    },
+    {
+     "place": "Quesnel",
+     "aqhi": 1,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -122.5,
+     "lat": 53
+    },
+    {
+     "place": "WestShore",
+     "aqhi": 1,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -123.493333,
+     "lat": 48.423611
+    },
+    {
+     "place": "Duncan",
+     "aqhi": 1,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -123.7,
+     "lat": 48.783333
+    },
+    {
+     "place": "Whistler",
+     "aqhi": 1,
+     "time": "2026-12-06T16:00:00.000Z",
+     "lon": -122.966666666667,
+     "lat": 50.1166666666667
     }
    ],
-   "fetchedAt": "2026-11-30T21:21:09.528Z",
+   "fetchedAt": "2026-12-06T16:24:16.742Z",
    "credit": "Contains information licensed under the Environment and Climate Change Canada Data Servers End-use Licence"
   },
   "wind": {
-   "asof": "2026-11-30T19:34:53.233Z",
+   "asof": "2026-12-06T08:34:40.283Z",
    "rows": [
     {
      "model": "GFS",
-     "run": "2026-11-30T12:00:00.000Z",
-     "valid": "2026-11-30T20:00:00.000Z"
+     "run": "2026-12-06T00:00:00.000Z",
+     "valid": "2026-12-06T09:00:00.000Z"
     }
    ],
-   "fetchedAt": "2026-11-30T21:21:09.528Z",
+   "fetchedAt": "2026-12-06T16:24:16.742Z",
    "credit": "NOAA Global Forecast System (GFS) (courtesy; not an endorsement)"
   },
   "fires": {
-   "asof": "2026-11-30T19:34:11.477Z",
+   "asof": "2026-12-06T08:34:17.400Z",
    "rows": [
+    {
+     "name": "Delivery",
+     "state": "WI",
+     "county": "Columbia",
+     "acres": 0.07,
+     "contained": null,
+     "updated": "2026-12-04T13:14:20.000Z",
+     "lat": 43.396,
+     "lon": -89.328
+    },
+    {
+     "name": "December",
+     "state": "WI",
+     "county": "Douglas",
+     "acres": 0.06,
+     "contained": null,
+     "updated": "2026-12-02T20:03:59.000Z",
+     "lat": 46.172,
+     "lon": -91.795
+    },
+    {
+     "name": "Brick House",
+     "state": "WI",
+     "county": "Oneida",
+     "acres": 1.03,
+     "contained": null,
+     "updated": "2026-12-02T19:57:31.000Z",
+     "lat": 45.813,
+     "lon": -89.155
+    },
+    {
+     "name": "E Shivley",
+     "state": "OR",
+     "county": "Douglas",
+     "acres": 75,
+     "contained": null,
+     "updated": "2026-12-01T23:54:04.000Z",
+     "lat": 42.893,
+     "lon": -123.152
+    },
+    {
+     "name": "APPERSON",
+     "state": "OK",
+     "county": "Osage",
+     "acres": 310.54,
+     "contained": 50,
+     "updated": "2026-12-01T16:48:42.453Z",
+     "lat": 36.705,
+     "lon": -96.751
+    },
+    {
+     "name": "MITTS",
+     "state": "OK",
+     "county": "Osage",
+     "acres": 52,
+     "contained": null,
+     "updated": "2026-12-01T15:44:18.542Z",
+     "lat": 36.437,
+     "lon": -96.504
+    },
+    {
+     "name": "Mule Hill",
+     "state": "OR",
+     "county": "Douglas",
+     "acres": 25,
+     "contained": null,
+     "updated": "2026-11-30T22:12:49.000Z",
+     "lat": 42.805,
+     "lon": -122.806
+    },
     {
      "name": "Charlie",
      "state": "WI",
@@ -2131,16 +1704,6 @@
      "updated": "2026-11-30T18:15:42.000Z",
      "lat": 45.112,
      "lon": -90.219
-    },
-    {
-     "name": "Pit",
-     "state": "WI",
-     "county": "Bayfield",
-     "acres": 0.33,
-     "contained": null,
-     "updated": "2026-11-30T18:08:57.000Z",
-     "lat": 46.453,
-     "lon": -91.079
     },
     {
      "name": "Yoder Rd",
@@ -2153,21 +1716,11 @@
      "lon": -91.132
     },
     {
-     "name": "Rouse Road",
-     "state": "WI",
-     "county": "Clark",
-     "acres": 0.7,
-     "contained": null,
-     "updated": "2026-11-30T15:22:23.000Z",
-     "lat": 44.497,
-     "lon": -90.753
-    },
-    {
      "name": "Dugger",
      "state": "AL",
      "county": "Cleburne",
      "acres": 567,
-     "contained": 50,
+     "contained": 90,
      "updated": "2026-11-29T16:29:13.050Z",
      "lat": 33.883,
      "lon": -85.571
@@ -2177,47 +1730,17 @@
      "state": "VA",
      "county": "Highland",
      "acres": 1507,
-     "contained": 78,
+     "contained": 100,
      "updated": "2026-11-27T15:52:25.000Z",
      "lat": 38.309,
      "lon": -79.794
-    },
-    {
-     "name": "Upper Days Creek",
-     "state": "OR",
-     "county": "Douglas",
-     "acres": 30,
-     "contained": null,
-     "updated": "2026-11-25T23:59:49.000Z",
-     "lat": 43.015,
-     "lon": -123.037
-    },
-    {
-     "name": "IDNR Possom Trot",
-     "state": "IL",
-     "county": "Jackson",
-     "acres": 12,
-     "contained": null,
-     "updated": "2026-11-25T18:33:42.827Z",
-     "lat": 37.843,
-     "lon": -89.59
-    },
-    {
-     "name": "White Oak Flat",
-     "state": "VA",
-     "county": "Alleghany",
-     "acres": 2244,
-     "contained": 100,
-     "updated": "2026-11-23T23:22:24.000Z",
-     "lat": 37.833,
-     "lon": -79.877
     },
     {
      "name": "Hagen",
      "state": "OR",
      "county": "Umatilla",
      "acres": 61380,
-     "contained": 99,
+     "contained": 100,
      "updated": "2026-11-23T21:55:55.877Z",
      "lat": 45.742,
      "lon": -118.033
@@ -2227,70 +1750,80 @@
      "state": "OR",
      "county": "Clackamas",
      "acres": 12888,
-     "contained": 98,
+     "contained": 100,
      "updated": "2026-11-23T21:52:04.441Z",
      "lat": 45.031,
      "lon": -122.046
     },
     {
-     "name": "Highway 44",
+     "name": "Crab",
      "state": "WI",
-     "county": "Green Lake",
-     "acres": 10.81,
+     "county": "Vilas",
+     "acres": 0.5,
      "contained": null,
-     "updated": "2026-11-23T16:10:20.000Z",
-     "lat": 43.737,
-     "lon": -88.942
+     "updated": "2026-11-23T17:20:53.000Z",
+     "lat": 46.189,
+     "lon": -89.719
     },
     {
-     "name": "Benson Rd",
+     "name": "Vehicle",
      "state": "WI",
-     "county": "Burnett",
-     "acres": 0.27,
+     "county": "Sawyer",
+     "acres": 0.3,
      "contained": null,
-     "updated": "2026-11-23T16:08:02.000Z",
-     "lat": 45.788,
-     "lon": -92.729
+     "updated": "2026-11-23T17:15:34.000Z",
+     "lat": 45.856,
+     "lon": -91.478
     },
     {
-     "name": "McCully",
-     "state": "OR",
-     "county": "Baker",
-     "acres": 13604,
-     "contained": 100,
-     "updated": "2026-11-19T23:23:04.753Z",
-     "lat": 44.913,
-     "lon": -118.347
+     "name": "Crescent Lake",
+     "state": "WI",
+     "county": "Oneida",
+     "acres": 1.98,
+     "contained": null,
+     "updated": "2026-11-23T17:11:25.000Z",
+     "lat": 45.619,
+     "lon": -89.521
     },
     {
-     "name": "Wrights Spring",
-     "state": "OR",
-     "county": "Klamath",
-     "acres": 55134,
-     "contained": 100,
-     "updated": "2026-11-19T23:07:31.324Z",
-     "lat": 42.387,
-     "lon": -121.494
+     "name": "Broken Arrow",
+     "state": "WI",
+     "county": "Rusk",
+     "acres": 0.1,
+     "contained": null,
+     "updated": "2026-11-23T17:03:16.000Z",
+     "lat": 45.335,
+     "lon": -91.063
     },
     {
-     "name": "Ayers Pond",
-     "state": "MT",
-     "county": "Prairie",
-     "acres": 593,
-     "contained": 100,
-     "updated": "2026-11-17T21:50:29.000Z",
-     "lat": 46.647,
-     "lon": -104.818
+     "name": "North Shore",
+     "state": "WI",
+     "county": "Oneida",
+     "acres": 0.63,
+     "contained": null,
+     "updated": "2026-11-23T16:58:50.000Z",
+     "lat": 45.639,
+     "lon": -89.344
     },
     {
-     "name": "Tie Creek",
-     "state": "MT",
-     "county": "Rosebud",
-     "acres": 167.1,
-     "contained": 100,
-     "updated": "2026-11-17T21:50:29.000Z",
-     "lat": 45.474,
-     "lon": -106.529
+     "name": "Angler",
+     "state": "WI",
+     "county": "Lincoln",
+     "acres": 1.28,
+     "contained": null,
+     "updated": "2026-11-23T16:52:11.000Z",
+     "lat": 45.472,
+     "lon": -89.626
+    },
+    {
+     "name": "County E",
+     "state": "WI",
+     "county": "Taylor",
+     "acres": 0.06,
+     "contained": null,
+     "updated": "2026-11-23T16:06:24.000Z",
+     "lat": 45.305,
+     "lon": -90.475
     },
     {
      "name": "Wild River",
@@ -2301,16 +1834,6 @@
      "updated": "2026-11-10T00:46:31.000Z",
      "lat": 44.341,
      "lon": -71.041
-    },
-    {
-     "name": "Corn Combine",
-     "state": "WI",
-     "county": "Juneau",
-     "acres": 0.11,
-     "contained": null,
-     "updated": "2026-11-09T21:17:20.000Z",
-     "lat": 43.822,
-     "lon": -89.933
     },
     {
      "name": "Cherry Plain",
@@ -2343,16 +1866,6 @@
      "lon": -87.888
     },
     {
-     "name": "Timber",
-     "state": "CA",
-     "county": "Monterey",
-     "acres": 25350,
-     "contained": 100,
-     "updated": "2026-10-09T09:18:42.000Z",
-     "lat": 36.253,
-     "lon": -121.689
-    },
-    {
      "name": "Grasshopper",
      "state": "OR",
      "county": "Wasco",
@@ -2361,6 +1874,26 @@
      "updated": "2026-09-29T23:01:10.000Z",
      "lat": 45.377,
      "lon": -121.301
+    },
+    {
+     "name": "Harvey",
+     "state": "NV",
+     "county": "Esmeralda",
+     "acres": 146,
+     "contained": 100,
+     "updated": "2026-09-28T15:51:49.881Z",
+     "lat": 37.523,
+     "lon": -117.528
+    },
+    {
+     "name": "Crosswhite",
+     "state": "OR",
+     "county": "Wheeler",
+     "acres": 342923,
+     "contained": 100,
+     "updated": "2026-09-18T21:54:20.000Z",
+     "lat": 44.349,
+     "lon": -120.49
     },
     {
      "name": "Willow",
@@ -2377,80 +1910,10 @@
      "state": "OR",
      "county": "Wallowa",
      "acres": 9656,
-     "contained": 92,
+     "contained": 100,
      "updated": "2026-09-15T06:53:13.000Z",
      "lat": 45.978,
      "lon": -117.962
-    },
-    {
-     "name": "Silver",
-     "state": "ID",
-     "county": "Boundary",
-     "acres": 2593,
-     "contained": 100,
-     "updated": "2026-09-05T23:32:27.000Z",
-     "lat": 48.639,
-     "lon": -116.649
-    },
-    {
-     "name": "Upper Smith",
-     "state": "ID",
-     "county": "Boundary",
-     "acres": 4848,
-     "contained": 100,
-     "updated": "2026-09-05T20:22:17.000Z",
-     "lat": 48.927,
-     "lon": -116.568
-    },
-    {
-     "name": "Parker Lake",
-     "state": "ID",
-     "county": "Boundary",
-     "acres": 1531,
-     "contained": 100,
-     "updated": "2026-09-05T20:22:17.000Z",
-     "lat": 48.882,
-     "lon": -116.605
-    },
-    {
-     "name": "Moose Mountain",
-     "state": "ID",
-     "county": "Clearwater",
-     "acres": 5832,
-     "contained": 90,
-     "updated": "2026-09-04T21:13:54.000Z",
-     "lat": 46.79,
-     "lon": -115.149
-    },
-    {
-     "name": "Dudley",
-     "state": "ID",
-     "county": "Shoshone",
-     "acres": 800,
-     "contained": 100,
-     "updated": "2026-09-03T12:19:14.000Z",
-     "lat": 47.54,
-     "lon": -115.922
-    },
-    {
-     "name": "Slough Canyon",
-     "state": "UT",
-     "county": "Grand",
-     "acres": 4742.05,
-     "contained": 100,
-     "updated": "2026-08-31T21:01:26.000Z",
-     "lat": 39.384,
-     "lon": -109.907
-    },
-    {
-     "name": "Porcupine",
-     "state": "ID",
-     "county": "Bonner",
-     "acres": 177,
-     "contained": 100,
-     "updated": "2026-08-28T00:13:38.000Z",
-     "lat": 48.252,
-     "lon": -116.146
     },
     {
      "name": "Aspen Acres",
@@ -2463,17 +1926,17 @@
      "lon": -105.144
     },
     {
-     "name": "North Cayuse",
+     "name": "HAT",
      "state": "OR",
-     "county": "Umatilla",
-     "acres": 4887,
+     "county": "Malheur",
+     "acres": 42122,
      "contained": 100,
-     "updated": "2026-08-03T22:56:47.000Z",
-     "lat": 45.656,
-     "lon": -118.445
+     "updated": "2026-08-04T21:39:43.000Z",
+     "lat": 43.232,
+     "lon": -118.034
     }
    ],
-   "fetchedAt": "2026-11-30T21:21:09.528Z",
+   "fetchedAt": "2026-12-06T16:24:16.742Z",
    "credit": "Wildfire perimeters: National Interagency Fire Center (WFIGS)"
   },
   "heat": {
@@ -2498,6 +1961,41 @@
   "launches": {
    "asof": null,
    "rows": [
+    {
+     "name": "Falcon 9 Block 5 | NROL-132",
+     "status": "Launch Successful",
+     "net": "2026-12-05T21:00:00.000Z",
+     "provider": "SpaceX",
+     "pad": "Vandenberg SFB, CA, USA"
+    },
+    {
+     "name": "Falcon 9 Block 5 | CHORUS",
+     "status": "Launch Successful",
+     "net": "2026-12-04T12:55:00.000Z",
+     "provider": "SpaceX",
+     "pad": "Cape Canaveral SFS, FL, USA"
+    },
+    {
+     "name": "Soyuz 2.1b | 16 x Rassvet-3",
+     "status": "Launch Successful",
+     "net": "2026-12-03T03:30:00.000Z",
+     "provider": "Russian Federal Space Agency (ROSCOSMOS)",
+     "pad": "Plesetsk Cosmodrome, Russian Federation"
+    },
+    {
+     "name": "Kuaizhou 11 | DEAR-6 & DEAR-11",
+     "status": "Launch Successful",
+     "net": "2026-12-02T11:56:00.000Z",
+     "provider": "ExPace",
+     "pad": "Jiuquan Satellite Launch Center, People's Republic of China"
+    },
+    {
+     "name": "Kinetica 1 | Tiangang Group 01",
+     "status": "Launch Successful",
+     "net": "2026-12-01T01:49:00.000Z",
+     "provider": "CAS Space",
+     "pad": "Haiyang Oriental Spaceport"
+    },
     {
      "name": "Falcon 9 Block 5 | USSF-380",
      "status": "Launch Successful",
@@ -2665,132 +2163,104 @@
      "net": "2026-11-06T23:37:00.000Z",
      "provider": "Galactic Energy",
      "pad": "Jiuquan Satellite Launch Center, People's Republic of China"
-    },
-    {
-     "name": "Long March 2C | Yaogan 51-07 to 09",
-     "status": "Launch Successful",
-     "net": "2026-11-05T15:58:00.000Z",
-     "provider": "China Aerospace Science and Technology Corporation",
-     "pad": "Xichang Satellite Launch Center, People's Republic of China"
-    },
-    {
-     "name": "Kinetica 2 | SpaceSail Polar Group #17",
-     "status": "Launch Successful",
-     "net": "2026-11-03T00:15:00.000Z",
-     "provider": "CAS Space",
-     "pad": "Jiuquan Satellite Launch Center, People's Republic of China"
-    },
-    {
-     "name": "Electron | The Sea God Surveys (iQPS Launch 9)",
-     "status": "Launch Successful",
-     "net": "2026-11-02T16:41:00.000Z",
-     "provider": "Rocket Lab",
-     "pad": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
     }
    ],
-   "fetchedAt": "2026-11-30T21:21:09.528Z",
+   "fetchedAt": "2026-12-06T16:24:16.742Z",
    "credit": "Launch Library 2 — The Space Devs (courtesy attribution)"
   },
   "stations": {
-   "asof": "2026-11-30T04:23:19.897Z",
+   "asof": "2026-12-05T21:47:05.215Z",
    "rows": [
     {
      "name": "ISS (ZARYA)",
      "id": "25544",
-     "tilt": 51.6306,
+     "tilt": 51.6301,
      "minutes": 93,
-     "epoch": "2026-11-30T02:29:40.434Z"
+     "epoch": "2026-12-05T21:47:05.215Z"
     },
     {
      "name": "POISK",
      "id": "36086",
-     "tilt": 51.6306,
+     "tilt": 51.6301,
      "minutes": 93,
-     "epoch": "2026-11-30T02:29:40.434Z"
+     "epoch": "2026-12-05T21:47:05.215Z"
     },
     {
      "name": "CSS (TIANHE)",
      "id": "48274",
-     "tilt": 41.4708,
+     "tilt": 41.4712,
      "minutes": 92,
-     "epoch": "2026-11-30T04:23:19.897Z"
+     "epoch": "2026-12-05T10:23:01.357Z"
     },
     {
      "name": "ISS (NAUKA)",
      "id": "49044",
-     "tilt": 51.6306,
+     "tilt": 51.6301,
      "minutes": 93,
-     "epoch": "2026-11-30T02:29:40.434Z"
+     "epoch": "2026-12-05T21:47:05.215Z"
     },
     {
      "name": "CSS (WENTIAN)",
      "id": "53239",
-     "tilt": 41.4708,
+     "tilt": 41.4712,
      "minutes": 92,
-     "epoch": "2026-11-30T04:23:19.897Z"
+     "epoch": "2026-12-05T10:23:01.356Z"
     },
     {
      "name": "CSS (MENGTIAN)",
      "id": "54216",
-     "tilt": 41.4708,
+     "tilt": 41.4712,
      "minutes": 92,
-     "epoch": "2026-11-30T04:23:19.897Z"
+     "epoch": "2026-12-05T10:23:01.356Z"
     },
     {
      "name": "SZ-21 MODULE",
      "id": "66515",
-     "tilt": 41.4646,
+     "tilt": 41.4651,
      "minutes": 90,
-     "epoch": "2026-11-30T01:53:21.843Z"
+     "epoch": "2026-12-04T23:58:08.925Z"
     },
     {
      "name": "DUPLEX",
      "id": "66906",
-     "tilt": 51.6204,
+     "tilt": 51.6191,
      "minutes": 91,
-     "epoch": "2026-11-29T13:46:02.604Z"
+     "epoch": "2026-12-05T15:25:37.453Z"
     },
     {
      "name": "KNACKSAT-2",
      "id": "67683",
-     "tilt": 51.6202,
+     "tilt": 51.6185,
      "minutes": 91,
-     "epoch": "2026-11-29T14:30:28.356Z"
+     "epoch": "2026-12-05T17:15:43.457Z"
     },
     {
      "name": "GXIBA-1",
      "id": "67685",
-     "tilt": 51.6092,
-     "minutes": 90,
-     "epoch": "2026-11-29T12:47:44.381Z"
+     "tilt": 51.6061,
+     "minutes": 89,
+     "epoch": "2026-12-05T15:13:30.528Z"
     },
     {
      "name": "PROGRESS-MS 34",
      "id": "68837",
-     "tilt": 51.6306,
+     "tilt": 51.6301,
      "minutes": 93,
-     "epoch": "2026-11-30T02:29:40.434Z"
+     "epoch": "2026-12-05T21:47:05.215Z"
     },
     {
      "name": "TIANZHOU-10",
      "id": "69049",
-     "tilt": 41.4708,
+     "tilt": 41.4712,
      "minutes": 92,
-     "epoch": "2026-11-30T04:23:19.897Z"
-    },
-    {
-     "name": "SHENZHOU-23 (SZ-23)",
-     "id": "69180",
-     "tilt": 41.4708,
-     "minutes": 92,
-     "epoch": "2026-11-30T04:23:19.897Z"
+     "epoch": "2026-12-05T10:23:01.357Z"
     }
    ],
-   "fetchedAt": "2026-11-30T21:21:09.528Z",
+   "fetchedAt": "2026-12-06T16:24:16.742Z",
    "credit": "CelesTrak (celestrak.org), Dr. T.S. Kelso"
   },
   "airspace": {
-   "asof": "2026-11-30T18:07:05.713Z",
+   "asof": "2026-12-06T08:34:17.505Z",
    "total": 569,
    "byState": [
     [
@@ -3080,12 +2550,12 @@
      "times": "CONTINUOUS"
     }
    ],
-   "fetchedAt": "2026-11-30T21:21:09.528Z",
+   "fetchedAt": "2026-12-06T16:24:16.742Z",
    "credit": "Prohibited & restricted airspace: FAA Special Use Airspace"
   },
   "wrecks": {
-   "asof": "2026-11-30T19:34:51.873Z",
-   "total": 7967,
+   "asof": "2026-12-06T08:34:39.059Z",
+   "total": 7971,
    "rows": [
     {
      "name": "Sinking of IRIS Dena",
@@ -3272,20 +2742,20 @@
      "url": "https://en.wikipedia.org/wiki/Sinking_of_Dongfang_zhi_Xing"
     },
     {
-     "name": "Ocean Researcher V",
-     "type": "",
-     "year": 2014,
-     "lat": 23.56666667,
-     "lon": 119.73333333,
-     "url": "https://en.wikipedia.org/wiki/Ocean_Researcher_V"
-    },
-    {
      "name": "Sinking of the MV Sewol",
      "type": "",
      "year": 2014,
      "lat": 34.239833,
      "lon": 125.866361,
      "url": "https://en.wikipedia.org/wiki/Sinking_of_MV_Sewol"
+    },
+    {
+     "name": "Ocean Researcher V",
+     "type": "",
+     "year": 2014,
+     "lat": 23.56666667,
+     "lon": 119.73333333,
+     "url": "https://en.wikipedia.org/wiki/Ocean_Researcher_V"
     },
     {
      "name": "2013 Mediterranean Sea migrant shipwreck",
@@ -3408,8 +2878,2999 @@
      "url": "https://en.wikipedia.org/wiki/MV_Erika"
     }
    ],
-   "fetchedAt": "2026-11-30T21:21:09.528Z",
+   "fetchedAt": "2026-12-06T16:24:16.742Z",
    "credit": "Shipwrecks (Europe): EMODnet Human Activities (data originator AND-International, …), CC BY 4.0 — shown in-app; Shipwrecks (worldwide): Wikidata (CC0) — shown in-app"
+  },
+  "cyclones": {
+   "asof": "2026-12-06T08:34:17.357Z",
+   "rows": [
+    {
+     "name": "Bertrand",
+     "kind": "TC",
+     "basin": "SH",
+     "agency": "JTWC",
+     "wind": 90,
+     "pressure": 968,
+     "at": "2026-12-06T09:00:00.000Z",
+     "lat": -5.1,
+     "lon": 84,
+     "url": "https://www.metoc.navy.mil/jtwc/products/sh0527web.txt"
+    }
+   ],
+   "fetchedAt": "2026-12-06T16:24:16.742Z",
+   "credit": "NOAA/NWS NHC / CPHC; Joint Typhoon Warning Center"
+  },
+  "radio": {
+   "asof": null,
+   "total": 750,
+   "rows": [
+    [
+     "Germany",
+     101
+    ],
+    [
+     "United States",
+     83
+    ],
+    [
+     "India",
+     31
+    ],
+    [
+     "Brazil",
+     27
+    ],
+    [
+     "Spain",
+     27
+    ],
+    [
+     "Algeria",
+     25
+    ],
+    [
+     "Russia",
+     24
+    ],
+    [
+     "Mexico",
+     21
+    ],
+    [
+     "United Kingdom",
+     20
+    ],
+    [
+     "Türkiye",
+     18
+    ],
+    [
+     "Ethiopia",
+     17
+    ],
+    [
+     "Canada",
+     15
+    ],
+    [
+     "Netherlands",
+     14
+    ],
+    [
+     "Poland",
+     14
+    ],
+    [
+     "Egypt",
+     13
+    ],
+    [
+     "France",
+     12
+    ],
+    [
+     "Bangladesh",
+     11
+    ],
+    [
+     "Iraq",
+     10
+    ],
+    [
+     "Italy",
+     10
+    ],
+    [
+     "Romania",
+     10
+    ],
+    [
+     "Ukraine",
+     9
+    ],
+    [
+     "Kuwait",
+     8
+    ],
+    [
+     "Austria",
+     7
+    ],
+    [
+     "Colombia",
+     7
+    ],
+    [
+     "Hungary",
+     7
+    ],
+    [
+     "Indonesia",
+     7
+    ],
+    [
+     "Kenya",
+     7
+    ],
+    [
+     "Morocco",
+     7
+    ],
+    [
+     "Australia",
+     6
+    ],
+    [
+     "Japan",
+     6
+    ],
+    [
+     "Sweden",
+     6
+    ],
+    [
+     "Argentina",
+     5
+    ],
+    [
+     "Philippines",
+     5
+    ],
+    [
+     "Portugal",
+     5
+    ],
+    [
+     "Saudi Arabia",
+     5
+    ],
+    [
+     "Singapore",
+     5
+    ],
+    [
+     "Switzerland",
+     5
+    ],
+    [
+     "Belarus",
+     4
+    ],
+    [
+     "China",
+     4
+    ],
+    [
+     "Greece",
+     4
+    ],
+    [
+     "Norway",
+     4
+    ],
+    [
+     "Pakistan",
+     4
+    ],
+    [
+     "Thailand",
+     4
+    ],
+    [
+     "Yemen",
+     4
+    ],
+    [
+     "Belgium",
+     3
+    ],
+    [
+     "Bulgaria",
+     3
+    ],
+    [
+     "Chile",
+     3
+    ],
+    [
+     "Ecuador",
+     3
+    ],
+    [
+     "Estonia",
+     3
+    ],
+    [
+     "Finland",
+     3
+    ],
+    [
+     "Israel",
+     3
+    ],
+    [
+     "Jamaica",
+     3
+    ],
+    [
+     "Lebanon",
+     3
+    ],
+    [
+     "Malaysia",
+     3
+    ],
+    [
+     "Peru",
+     3
+    ],
+    [
+     "Serbia",
+     3
+    ],
+    [
+     "South Korea",
+     3
+    ],
+    [
+     "Sri Lanka",
+     3
+    ],
+    [
+     "Tunisia",
+     3
+    ],
+    [
+     "Bosnia & Herzegovina",
+     2
+    ]
+   ],
+   "langs": [
+    [
+     "english",
+     206
+    ],
+    [
+     "arabic",
+     83
+    ],
+    [
+     "german",
+     72
+    ],
+    [
+     "spanish",
+     42
+    ],
+    [
+     "russian",
+     19
+    ],
+    [
+     "american english",
+     15
+    ],
+    [
+     "amharic",
+     15
+    ],
+    [
+     "brazilian portuguese",
+     11
+    ],
+    [
+     "portuguese",
+     11
+    ],
+    [
+     "french",
+     9
+    ],
+    [
+     "turkish",
+     9
+    ],
+    [
+     "bengali",
+     8
+    ],
+    [
+     "hindi",
+     8
+    ],
+    [
+     "chinese",
+     7
+    ],
+    [
+     "dutch",
+     7
+    ]
+   ],
+   "fetchedAt": "2026-12-06T16:24:16.742Z",
+   "credit": "Radio Browser plus a link to the selected broadcaster"
+  },
+  "ships": {
+   "asof": "2026-12-06T16:23:46.000Z",
+   "total": 1044,
+   "byKind": [
+    [
+     "Cargo",
+     344
+    ],
+    [
+     "Other",
+     337
+    ],
+    [
+     "Passenger",
+     126
+    ],
+    [
+     "Tanker",
+     126
+    ],
+    [
+     "Tug",
+     104
+    ],
+    [
+     "Sailing or pleasure",
+     7
+    ]
+   ],
+   "rows": [
+    {
+     "name": "MARIA H",
+     "kind": "Cargo",
+     "knots": 53.6,
+     "to": "RU LED",
+     "lon": 30.385302,
+     "lat": 59.874318,
+     "at": "2026-12-06T04:11:24.183Z"
+    },
+    {
+     "name": "SAFI ELA",
+     "kind": "Cargo",
+     "knots": 52.5,
+     "to": "RULED",
+     "lon": 30.375132,
+     "lat": 59.869852,
+     "at": "2026-12-06T04:52:01.154Z"
+    },
+    {
+     "name": "LIFEGUARD 005",
+     "kind": "Other",
+     "knots": 42,
+     "to": "",
+     "lon": 20.286388,
+     "lat": 63.792635,
+     "at": "2026-12-06T00:12:14.675Z"
+    },
+    {
+     "name": "SURVEY 7",
+     "kind": "Other",
+     "knots": 24.5,
+     "to": "",
+     "lon": 23.2562,
+     "lat": 59.864933,
+     "at": "2026-12-06T16:23:45.286Z"
+    },
+    {
+     "name": "FINNLADY",
+     "kind": "Passenger",
+     "knots": 21.2,
+     "to": "DE TRAVEMUNDE",
+     "lon": 23.298018,
+     "lat": 59.63896,
+     "at": "2026-12-06T16:23:41.279Z"
+    },
+    {
+     "name": "FINNSTAR",
+     "kind": "Passenger",
+     "knots": 21.1,
+     "to": "DETRV",
+     "lon": 20.204412,
+     "lat": 57.854055,
+     "at": "2026-12-05T23:44:08.352Z"
+    },
+    {
+     "name": "BOTNIA ENABLER",
+     "kind": "Cargo",
+     "knots": 19.5,
+     "to": "DETRV",
+     "lon": 19.257577,
+     "lat": 58.923273,
+     "at": "2026-12-06T06:43:31.581Z"
+    },
+    {
+     "name": "COOL EXPRESS",
+     "kind": "Cargo",
+     "knots": 18.5,
+     "to": "PACTB",
+     "lon": 21.286222,
+     "lat": 58.90178,
+     "at": "2026-12-06T03:40:21.695Z"
+    },
+    {
+     "name": "VIKING GRACE",
+     "kind": "Passenger",
+     "knots": 18.4,
+     "to": "SESTO-FIMHQ-FITKU",
+     "lon": 21.76632,
+     "lat": 60.226523,
+     "at": "2026-12-06T16:23:41.129Z"
+    },
+    {
+     "name": "FINNPULP",
+     "kind": "Cargo",
+     "knots": 18,
+     "to": "DERSK",
+     "lon": 20.204513,
+     "lat": 57.865113,
+     "at": "2026-12-05T18:47:32.313Z"
+    },
+    {
+     "name": "ORIENTAL REEFER",
+     "kind": "Cargo",
+     "knots": 17.9,
+     "to": "MAAGA",
+     "lon": 20.12305,
+     "lat": 57.828845,
+     "at": "2026-12-05T19:02:09.190Z"
+    },
+    {
+     "name": "TIMCA",
+     "kind": "Cargo",
+     "knots": 17.7,
+     "to": "NLVLI",
+     "lon": 19.872292,
+     "lat": 57.594688,
+     "at": "2026-12-05T23:12:56.065Z"
+    },
+    {
+     "name": "VIKING GLORY",
+     "kind": "Passenger",
+     "knots": 17,
+     "to": "FITKU<>FIMHQ/FILAN<>",
+     "lon": 18.395332,
+     "lat": 59.423392,
+     "at": "2026-12-06T16:23:42.107Z"
+    },
+    {
+     "name": "BORE SEA",
+     "kind": "Cargo",
+     "knots": 17,
+     "to": "DERSK",
+     "lon": 20.413008,
+     "lat": 58.189533,
+     "at": "2026-12-06T03:13:31.204Z"
+    },
+    {
+     "name": "BALTIC QUEEN",
+     "kind": "Passenger",
+     "knots": 16.9,
+     "to": "EEVAN><FIMHQ><SESTO",
+     "lon": 24.747178,
+     "lat": 59.516082,
+     "at": "2026-12-06T16:23:44.834Z"
+    },
+    {
+     "name": "VIKING CINDERELLA",
+     "kind": "Passenger",
+     "knots": 16.6,
+     "to": "FIHEL<>FIMHQ<>SESTO",
+     "lon": 24.585183,
+     "lat": 59.882987,
+     "at": "2026-12-06T16:23:44.915Z"
+    },
+    {
+     "name": "NOVA STAR",
+     "kind": "Passenger",
+     "knots": 16.6,
+     "to": "GDANSK",
+     "lon": 17.981478,
+     "lat": 58.426613,
+     "at": "2026-12-05T19:02:46.288Z"
+    },
+    {
+     "name": "SIRENA SEAWAYS",
+     "kind": "Passenger",
+     "knots": 16.5,
+     "to": "EEPLN <=> SEKPS",
+     "lon": 23.423922,
+     "lat": 59.46368,
+     "at": "2026-12-06T16:23:43.631Z"
+    },
+    {
+     "name": "SILJA SYMPHONY",
+     "kind": "Passenger",
+     "knots": 16.4,
+     "to": "SESTO<>FIMHQ<>FIHEL",
+     "lon": 24.479638,
+     "lat": 59.859303,
+     "at": "2026-12-06T16:23:43.162Z"
+    },
+    {
+     "name": "STENA BALTICA",
+     "kind": "Passenger",
+     "knots": 15.7,
+     "to": "LVVNT<>SENRR",
+     "lon": 20.34168,
+     "lat": 57.81656,
+     "at": "2026-12-06T02:18:55.280Z"
+    },
+    {
+     "name": "ICE GRACE",
+     "kind": "Cargo",
+     "knots": 15.7,
+     "to": "GH TKD",
+     "lon": 21.104668,
+     "lat": 58.810122,
+     "at": "2026-12-06T09:37:58.182Z"
+    },
+    {
+     "name": "FINBO CARGO",
+     "kind": "Passenger",
+     "knots": 15.2,
+     "to": "FIVSS<>EEMUG",
+     "lon": 25.164047,
+     "lat": 60.078902,
+     "at": "2026-12-06T16:23:42.822Z"
+    },
+    {
+     "name": "MSC VAISHNAVI R.",
+     "kind": "Cargo",
+     "knots": 15.2,
+     "to": "BEANR",
+     "lon": 19.601383,
+     "lat": 57.54515,
+     "at": "2026-12-06T09:22:25.147Z"
+    },
+    {
+     "name": "GREEN HONDURAS",
+     "kind": "Cargo",
+     "knots": 15.1,
+     "to": "EETLL",
+     "lon": 27.584172,
+     "lat": 60.152895,
+     "at": "2026-12-06T16:23:45.077Z"
+    },
+    {
+     "name": "STENA SCANDICA",
+     "kind": "Passenger",
+     "knots": 15.1,
+     "to": "LVVNT><SENRR",
+     "lon": 19.260212,
+     "lat": 58.183532,
+     "at": "2026-12-06T02:13:29.495Z"
+    },
+    {
+     "name": "FINNSIRIUS",
+     "kind": "Passenger",
+     "knots": 14.6,
+     "to": "FINLI<>FILAN<>SEKAP",
+     "lon": 21.72765,
+     "lat": 60.222033,
+     "at": "2026-12-06T16:23:42.461Z"
+    },
+    {
+     "name": "ELBWIND",
+     "kind": "Cargo",
+     "knots": 14.4,
+     "to": "DEHAM",
+     "lon": 19.507857,
+     "lat": 57.644988,
+     "at": "2026-12-05T23:49:38.445Z"
+    },
+    {
+     "name": "ELBOCEAN",
+     "kind": "Cargo",
+     "knots": 13.9,
+     "to": "WILHELMSHAVEN",
+     "lon": 20.027848,
+     "lat": 58.997473,
+     "at": "2026-12-06T12:22:18.532Z"
+    },
+    {
+     "name": "MSC VANQUISH II",
+     "kind": "Cargo",
+     "knots": 13.8,
+     "to": "RULED",
+     "lon": 23.331033,
+     "lat": 59.55155,
+     "at": "2026-12-06T16:23:45.367Z"
+    },
+    {
+     "name": "MARIA TOPIC",
+     "kind": "Cargo",
+     "knots": 13.4,
+     "to": "FI THK",
+     "lon": 21.153025,
+     "lat": 61.622543,
+     "at": "2026-12-06T16:23:37.623Z"
+    },
+    {
+     "name": "PHAETHON",
+     "kind": "Tanker",
+     "knots": 13.4,
+     "to": "RU_KNG>RU_LED",
+     "lon": 23.836042,
+     "lat": 59.628898,
+     "at": "2026-12-06T16:23:42.026Z"
+    },
+    {
+     "name": "LADY MENNA",
+     "kind": "Cargo",
+     "knots": 13.4,
+     "to": "FIRAU",
+     "lon": 20.219825,
+     "lat": 60.873567,
+     "at": "2026-12-06T16:23:40.121Z"
+    },
+    {
+     "name": "FINNCANOPUS",
+     "kind": "Passenger",
+     "knots": 13.2,
+     "to": "FINLI<>FILAN<>SEKAP",
+     "lon": 19.09584,
+     "lat": 59.724112,
+     "at": "2026-12-06T16:23:42.369Z"
+    },
+    {
+     "name": "TITAN VISION",
+     "kind": "Tanker",
+     "knots": 13.2,
+     "to": "DE KEL",
+     "lon": 21.926783,
+     "lat": 59.277665,
+     "at": "2026-12-05T20:57:28.707Z"
+    },
+    {
+     "name": "OTELLO",
+     "kind": "Tanker",
+     "knots": 13.2,
+     "to": "KOPING",
+     "lon": 17.267687,
+     "lat": 59.450822,
+     "at": "2026-12-06T16:03:50.834Z"
+    },
+    {
+     "name": "CORAL ENERGICE",
+     "kind": "Tanker",
+     "knots": 13.2,
+     "to": "LT KLJ",
+     "lon": 18.822977,
+     "lat": 58.62139,
+     "at": "2026-12-05T22:43:48.976Z"
+    },
+    {
+     "name": "NORSE ALTAMIRA",
+     "kind": "Cargo",
+     "knots": 13.1,
+     "to": "LVRIX",
+     "lon": 23.209687,
+     "lat": 57.518103,
+     "at": "2026-12-06T02:05:46.429Z"
+    },
+    {
+     "name": "CATHY OCEAN",
+     "kind": "Cargo",
+     "knots": 13,
+     "to": "ST PETERSBURG",
+     "lon": 28.71158,
+     "lat": 60.037225,
+     "at": "2026-12-06T03:52:08.076Z"
+    },
+    {
+     "name": "MERITA",
+     "kind": "Other",
+     "knots": 12.7,
+     "to": "LVLPX",
+     "lon": 18.96951,
+     "lat": 60.463048,
+     "at": "2026-12-06T16:23:39.685Z"
+    },
+    {
+     "name": "EMMA OLDENDORFF",
+     "kind": "Cargo",
+     "knots": 12.7,
+     "to": "RU LED",
+     "lon": 27.01814,
+     "lat": 59.965888,
+     "at": "2026-12-06T16:23:39.474Z"
+    },
+    {
+     "name": "UMEA",
+     "kind": "Cargo",
+     "knots": 12.6,
+     "to": "CASTELLON",
+     "lon": 21.598935,
+     "lat": 59.138603,
+     "at": "2026-12-06T03:17:06.107Z"
+    },
+    {
+     "name": "RONGHE",
+     "kind": "Cargo",
+     "knots": 12.6,
+     "to": "UST LUGA",
+     "lon": 24.422803,
+     "lat": 59.711943,
+     "at": "2026-12-06T16:23:38.909Z"
+    },
+    {
+     "name": "HORIZON",
+     "kind": "Cargo",
+     "knots": 12.6,
+     "to": "RU ULU",
+     "lon": 22.616668,
+     "lat": 59.406797,
+     "at": "2026-12-06T16:23:38.625Z"
+    },
+    {
+     "name": "GUDINGEN",
+     "kind": "Passenger",
+     "knots": 12.6,
+     "to": "LANGNAS<->KOKAR",
+     "lon": 20.598167,
+     "lat": 60.122478,
+     "at": "2026-12-06T16:23:37.744Z"
+    },
+    {
+     "name": "LADY HANNAH",
+     "kind": "Cargo",
+     "knots": 12.6,
+     "to": "LVSKU",
+     "lon": 23.758805,
+     "lat": 59.54724,
+     "at": "2026-12-06T16:23:40.253Z"
+    },
+    {
+     "name": "ALFAGELN",
+     "kind": "Passenger",
+     "knots": 12.5,
+     "to": "HUMMELVIK<>TORSHOLMA",
+     "lon": 21.002732,
+     "lat": 60.300063,
+     "at": "2026-12-06T16:23:43.162Z"
+    },
+    {
+     "name": "CORE AXIS",
+     "kind": "Tanker",
+     "knots": 12.5,
+     "to": "EGPSD",
+     "lon": 21.5368,
+     "lat": 59.089683,
+     "at": "2026-12-06T14:18:15.002Z"
+    },
+    {
+     "name": "VILLARREAL",
+     "kind": "Cargo",
+     "knots": 12.4,
+     "to": "IDPNJ",
+     "lon": 21.489945,
+     "lat": 59.074108,
+     "at": "2026-12-06T12:18:14.412Z"
+    },
+    {
+     "name": "EVA DIAMOND",
+     "kind": "Tanker",
+     "knots": 12.4,
+     "to": "PORI",
+     "lon": 21.671697,
+     "lat": 63.6691,
+     "at": "2026-12-06T16:23:44.456Z"
+    },
+    {
+     "name": "VILNIA MAERSK",
+     "kind": "Cargo",
+     "knots": 12.3,
+     "to": "FIKTK - DEBRV",
+     "lon": 18.605733,
+     "lat": 56.9361,
+     "at": "2026-12-05T16:51:18.183Z"
+    },
+    {
+     "name": "MSC SUEDEROOG F",
+     "kind": "Cargo",
+     "knots": 12.2,
+     "to": "LTKLJ",
+     "lon": 20.27982,
+     "lat": 57.298277,
+     "at": "2026-12-06T03:30:47.091Z"
+    },
+    {
+     "name": "ARIES",
+     "kind": "Tanker",
+     "knots": 12.2,
+     "to": "RU LED",
+     "lon": 29.212292,
+     "lat": 60.026562,
+     "at": "2026-12-05T18:06:14.966Z"
+    },
+    {
+     "name": "TAILWIND",
+     "kind": "Cargo",
+     "knots": 12.1,
+     "to": "EE TLL",
+     "lon": 22.358032,
+     "lat": 59.306078,
+     "at": "2026-12-06T16:23:40.463Z"
+    },
+    {
+     "name": "MSC MANDY III",
+     "kind": "Cargo",
+     "knots": 12.1,
+     "to": "RULED->LVRIX",
+     "lon": 25.263078,
+     "lat": 59.86915,
+     "at": "2026-12-06T16:23:44.060Z"
+    },
+    {
+     "name": "CHRISTINA",
+     "kind": "Tanker",
+     "knots": 12.1,
+     "to": "NO FRK",
+     "lon": 19.195898,
+     "lat": 58.85173,
+     "at": "2026-12-06T16:23:43.162Z"
+    },
+    {
+     "name": "VIIKKI",
+     "kind": "Cargo",
+     "knots": 12.1,
+     "to": "SKAGEN",
+     "lon": 19.656088,
+     "lat": 59.169285,
+     "at": "2026-12-06T15:44:18.723Z"
+    },
+    {
+     "name": "GABRIELLA",
+     "kind": "Passenger",
+     "knots": 12.1,
+     "to": "FIHEL<>FIMHQ<>SESTO",
+     "lon": 18.261378,
+     "lat": 59.362737,
+     "at": "2026-12-06T08:23:34.734Z"
+    },
+    {
+     "name": "DIEZEBORG",
+     "kind": "Cargo",
+     "knots": 12.1,
+     "to": "SESDL",
+     "lon": 18.342747,
+     "lat": 61.509822,
+     "at": "2026-12-06T13:17:15.326Z"
+    },
+    {
+     "name": "SOZON",
+     "kind": "Cargo",
+     "knots": 12,
+     "to": "ITAQUI,BRAZILL",
+     "lon": 21.371882,
+     "lat": 58.987952,
+     "at": "2026-12-06T16:23:26.758Z"
+    },
+    {
+     "name": "SEAEAGLE II",
+     "kind": "Cargo",
+     "knots": 12,
+     "to": "ST PETERSBURG RUSSIA",
+     "lon": 26.315452,
+     "lat": 59.951583,
+     "at": "2026-12-06T16:23:41.461Z"
+    },
+    {
+     "name": "VAXO",
+     "kind": "Passenger",
+     "knots": 12,
+     "to": "",
+     "lon": 18.50101,
+     "lat": 59.495587,
+     "at": "2026-12-06T10:17:32.925Z"
+    },
+    {
+     "name": "VINDOE",
+     "kind": "Cargo",
+     "knots": 12,
+     "to": "ROJA",
+     "lon": 19.14174,
+     "lat": 59.206462,
+     "at": "2026-12-06T13:23:32.151Z"
+    },
+    {
+     "name": "SWE-FREIGHTER",
+     "kind": "Cargo",
+     "knots": 11.9,
+     "to": "SELLA",
+     "lon": 18.409522,
+     "lat": 61.155253,
+     "at": "2026-12-06T09:47:33.382Z"
+    },
+    {
+     "name": "LADY HESTER",
+     "kind": "Cargo",
+     "knots": 11.9,
+     "to": "ITGOA",
+     "lon": 19.604393,
+     "lat": 59.81841,
+     "at": "2026-12-06T16:23:43.463Z"
+    },
+    {
+     "name": "STAV VIKING",
+     "kind": "Tanker",
+     "knots": 11.9,
+     "to": "LT KLJ",
+     "lon": 22.850267,
+     "lat": 59.568617,
+     "at": "2026-12-06T16:23:39.178Z"
+    },
+    {
+     "name": "SKIFTET",
+     "kind": "Passenger",
+     "knots": 11.9,
+     "to": "KOKAR<>LANGNAS",
+     "lon": 19.934935,
+     "lat": 60.049288,
+     "at": "2026-12-06T16:23:41.677Z"
+    },
+    {
+     "name": "NORTH",
+     "kind": "Cargo",
+     "knots": 11.9,
+     "to": "FIRAU>DEHAM",
+     "lon": 19.241103,
+     "lat": 58.878842,
+     "at": "2026-12-06T10:50:09.705Z"
+    },
+    {
+     "name": "AMAZON",
+     "kind": "Tanker",
+     "knots": 11.8,
+     "to": "EGPSD",
+     "lon": 21.410152,
+     "lat": 58.948228,
+     "at": "2026-12-06T16:16:57.740Z"
+    },
+    {
+     "name": "GEFEST",
+     "kind": "Tanker",
+     "knots": 11.8,
+     "to": "SG SIN",
+     "lon": 21.175678,
+     "lat": 58.82095,
+     "at": "2026-12-06T14:01:51.469Z"
+    },
+    {
+     "name": "SORSI",
+     "kind": "Cargo",
+     "knots": 11.8,
+     "to": "LTKLJ",
+     "lon": 21.193027,
+     "lat": 58.732583,
+     "at": "2026-12-06T01:17:59.295Z"
+    },
+    {
+     "name": "KAILEEN",
+     "kind": "Cargo",
+     "knots": 11.7,
+     "to": "RULED",
+     "lon": 28.195057,
+     "lat": 60.123322,
+     "at": "2026-12-06T16:23:32.073Z"
+    },
+    {
+     "name": "VENEZIA",
+     "kind": "Cargo",
+     "knots": 11.7,
+     "to": "RU LED",
+     "lon": 28.64205,
+     "lat": 60.035045,
+     "at": "2026-12-06T16:23:40.334Z"
+    },
+    {
+     "name": "JC NATURE",
+     "kind": "Cargo",
+     "knots": 11.7,
+     "to": "SKAW",
+     "lon": 21.072583,
+     "lat": 58.748767,
+     "at": "2026-12-06T08:27:47.679Z"
+    },
+    {
+     "name": "SPESSARTIN",
+     "kind": "Tanker",
+     "knots": 11.7,
+     "to": "EGSUZ",
+     "lon": 19.879603,
+     "lat": 57.548347,
+     "at": "2026-12-05T23:19:33.507Z"
+    },
+    {
+     "name": "ARENT",
+     "kind": "Other",
+     "knots": 11.7,
+     "to": "ZEEBRUGE",
+     "lon": 21.957715,
+     "lat": 57.66961,
+     "at": "2026-12-06T04:16:22.750Z"
+    },
+    {
+     "name": "SHAN",
+     "kind": "Cargo",
+     "knots": 11.7,
+     "to": "ESALG",
+     "lon": 20.601667,
+     "lat": 58.426167,
+     "at": "2026-12-06T03:11:26.036Z"
+    },
+    {
+     "name": "DELOS DAWN",
+     "kind": "Cargo",
+     "knots": 11.7,
+     "to": "DK SKA",
+     "lon": 21.123917,
+     "lat": 58.753702,
+     "at": "2026-12-06T13:59:52.523Z"
+    },
+    {
+     "name": "ICE GLACIER",
+     "kind": "Cargo",
+     "knots": 11.6,
+     "to": "RU LED",
+     "lon": 29.1117,
+     "lat": 60.029345,
+     "at": "2026-12-05T16:52:29.016Z"
+    },
+    {
+     "name": "KNIPAN",
+     "kind": "Passenger",
+     "knots": 11.5,
+     "to": "HUMMELVIK<>TORSHOLMA",
+     "lon": 20.72712,
+     "lat": 60.301798,
+     "at": "2026-12-06T16:23:31.870Z"
+    },
+    {
+     "name": "OCEAN THALIA",
+     "kind": "Tanker",
+     "knots": 11.5,
+     "to": "PORT SAID",
+     "lon": 22.137267,
+     "lat": 59.351208,
+     "at": "2026-12-06T16:23:39.555Z"
+    },
+    {
+     "name": "ELLEN ESSBERGER",
+     "kind": "Tanker",
+     "knots": 11.5,
+     "to": "SEOER",
+     "lon": 20.179877,
+     "lat": 59.501173,
+     "at": "2026-12-06T16:23:44.703Z"
+    },
+    {
+     "name": "PRIMA VIKING",
+     "kind": "Cargo",
+     "knots": 11.5,
+     "to": "FILOV",
+     "lon": 25.468837,
+     "lat": 59.948085,
+     "at": "2026-12-06T16:23:39.434Z"
+    },
+    {
+     "name": "ELBEBORG",
+     "kind": "Cargo",
+     "knots": 11.5,
+     "to": "ESLEI",
+     "lon": 19.500608,
+     "lat": 59.109338,
+     "at": "2026-12-06T10:02:23.470Z"
+    },
+    {
+     "name": "RZK CONSTANTA",
+     "kind": "Cargo",
+     "knots": 11.4,
+     "to": "RU LED",
+     "lon": 26.215925,
+     "lat": 59.931292,
+     "at": "2026-12-06T16:23:38.828Z"
+    },
+    {
+     "name": "SOFIA",
+     "kind": "Cargo",
+     "knots": 11.4,
+     "to": "FITOR",
+     "lon": 23.658368,
+     "lat": 65.17083,
+     "at": "2026-12-06T16:23:40.031Z"
+    },
+    {
+     "name": "SCOT RANGER",
+     "kind": "Cargo",
+     "knots": 11.4,
+     "to": "EE PAR",
+     "lon": 21.489683,
+     "lat": 57.84142,
+     "at": "2026-12-06T03:39:47.142Z"
+    },
+    {
+     "name": "VIKTOR TSOI",
+     "kind": "Cargo",
+     "knots": 11.3,
+     "to": "DK SKA",
+     "lon": 21.460992,
+     "lat": 59.039063,
+     "at": "2026-12-06T02:09:22.646Z"
+    },
+    {
+     "name": "EEVA VG",
+     "kind": "Cargo",
+     "knots": 11.3,
+     "to": "LVRIX",
+     "lon": 21.724923,
+     "lat": 57.773772,
+     "at": "2026-12-05T23:39:12.257Z"
+    },
+    {
+     "name": "LIVLAND",
+     "kind": "Cargo",
+     "knots": 11.2,
+     "to": "HAMINA",
+     "lon": 26.84802,
+     "lat": 60.369423,
+     "at": "2026-12-06T16:23:35.689Z"
+    },
+    {
+     "name": "OSTERBOTTEN",
+     "kind": "Cargo",
+     "knots": 11.2,
+     "to": "KUNDA",
+     "lon": 26.338572,
+     "lat": 59.711852,
+     "at": "2026-12-06T16:23:45.507Z"
+    },
+    {
+     "name": "URSULA ESSBERGER",
+     "kind": "Tanker",
+     "knots": 11.2,
+     "to": "GDANSK",
+     "lon": 23.500618,
+     "lat": 59.65494,
+     "at": "2026-12-06T16:23:36.356Z"
+    },
+    {
+     "name": "SKAGENBANK",
+     "kind": "Cargo",
+     "knots": 11.2,
+     "to": "BEANR",
+     "lon": 18.944877,
+     "lat": 61.24936,
+     "at": "2026-12-06T16:23:40.080Z"
+    },
+    {
+     "name": "SAPNA",
+     "kind": "Tanker",
+     "knots": 11.2,
+     "to": "SGSIN",
+     "lon": 22.06635,
+     "lat": 59.333907,
+     "at": "2026-12-06T16:23:39.434Z"
+    },
+    {
+     "name": "PLUTO",
+     "kind": "Cargo",
+     "knots": 11.2,
+     "to": "RU LED",
+     "lon": 30.423528,
+     "lat": 59.941818,
+     "at": "2026-12-06T00:06:15.110Z"
+    },
+    {
+     "name": "LISELOTTE ESSBERGER",
+     "kind": "Tanker",
+     "knots": 11.2,
+     "to": "NLRTM",
+     "lon": 19.771518,
+     "lat": 59.285538,
+     "at": "2026-12-06T00:47:24.347Z"
+    },
+    {
+     "name": "ARA",
+     "kind": "Tanker",
+     "knots": 11.1,
+     "to": "EGPSD",
+     "lon": 21.378718,
+     "lat": 58.94823,
+     "at": "2026-12-06T16:22:41.120Z"
+    },
+    {
+     "name": "SAMANYOLU",
+     "kind": "Tanker",
+     "knots": 11.1,
+     "to": "TR YAR",
+     "lon": 27.403228,
+     "lat": 60.096653,
+     "at": "2026-12-06T16:23:44.378Z"
+    },
+    {
+     "name": "KRISTELLA",
+     "kind": "Cargo",
+     "knots": 11,
+     "to": "PLSZZ",
+     "lon": 26.954317,
+     "lat": 59.997193,
+     "at": "2026-12-06T16:23:44.060Z"
+    },
+    {
+     "name": "HANSA CHRISTIANSOE",
+     "kind": "Cargo",
+     "knots": 11,
+     "to": "LVRIX",
+     "lon": 22.164845,
+     "lat": 57.711085,
+     "at": "2026-12-06T04:23:11.064Z"
+    },
+    {
+     "name": "HEYN",
+     "kind": "Cargo",
+     "knots": 11,
+     "to": "FRSRB",
+     "lon": 17.95058,
+     "lat": 57.693097,
+     "at": "2026-12-06T00:46:48.588Z"
+    },
+    {
+     "name": "ECO SPITFIRE",
+     "kind": "Cargo",
+     "knots": 10.9,
+     "to": "BR ITA",
+     "lon": 21.299207,
+     "lat": 58.930548,
+     "at": "2026-12-06T16:23:14.265Z"
+    },
+    {
+     "name": "VIGGEN",
+     "kind": "Passenger",
+     "knots": 10.9,
+     "to": "LANGNAS<>GALTBY",
+     "lon": 20.788285,
+     "lat": 60.037843,
+     "at": "2026-12-06T16:23:41.905Z"
+    },
+    {
+     "name": "MSC ZLATA R",
+     "kind": "Cargo",
+     "knots": 10.9,
+     "to": "LTKLJ",
+     "lon": 28.960617,
+     "lat": 60.044758,
+     "at": "2026-12-06T16:23:37.623Z"
+    },
+    {
+     "name": "BIRKA GOTLAND",
+     "kind": "Passenger",
+     "knots": 10.9,
+     "to": "SE STO<->FI MHQ",
+     "lon": 18.388003,
+     "lat": 59.433375,
+     "at": "2026-12-06T11:17:58.265Z"
+    },
+    {
+     "name": "PRINCESS SHAHD",
+     "kind": "Cargo",
+     "knots": 10.9,
+     "to": "MACAS",
+     "lon": 19.981818,
+     "lat": 57.667632,
+     "at": "2026-12-06T02:58:22.060Z"
+    },
+    {
+     "name": "NAVITA",
+     "kind": "Cargo",
+     "knots": 10.9,
+     "to": "SEVST",
+     "lon": 19.400455,
+     "lat": 58.158097,
+     "at": "2026-12-06T02:01:08.450Z"
+    },
+    {
+     "name": "FESCO NAVARIN",
+     "kind": "Cargo",
+     "knots": 10.9,
+     "to": "RU KGD",
+     "lon": 20.93046,
+     "lat": 58.342322,
+     "at": "2026-12-06T03:22:51.751Z"
+    },
+    {
+     "name": "PAROS",
+     "kind": "Tanker",
+     "knots": 10.9,
+     "to": "SINGAPORE",
+     "lon": 21.104627,
+     "lat": 58.749443,
+     "at": "2026-12-06T00:59:47.129Z"
+    },
+    {
+     "name": "FINNECO II",
+     "kind": "Cargo",
+     "knots": 10.9,
+     "to": "PLGDY",
+     "lon": 20.405012,
+     "lat": 57.818878,
+     "at": "2026-12-05T20:39:22.022Z"
+    },
+    {
+     "name": "VOZROZHDENIYE",
+     "kind": "Tanker",
+     "knots": 10.8,
+     "to": "EGPSD",
+     "lon": 21.3685,
+     "lat": 58.97975,
+     "at": "2026-12-05T21:42:43.515Z"
+    },
+    {
+     "name": "CHRYSANTHE",
+     "kind": "Cargo",
+     "knots": 10.8,
+     "to": "BRREC",
+     "lon": 28.79962,
+     "lat": 60.04577,
+     "at": "2026-12-06T16:00:21.338Z"
+    },
+    {
+     "name": "SERENADA",
+     "kind": "Cargo",
+     "knots": 10.8,
+     "to": "NLRTM",
+     "lon": 21.2734,
+     "lat": 58.88212,
+     "at": "2026-12-06T16:16:03.097Z"
+    },
+    {
+     "name": "SERAPHIM",
+     "kind": "Cargo",
+     "knots": 10.8,
+     "to": "TRHAT",
+     "lon": 27.952498,
+     "lat": 60.1778,
+     "at": "2026-12-06T16:23:43.764Z"
+    },
+    {
+     "name": "SEA LION",
+     "kind": "Tanker",
+     "knots": 10.8,
+     "to": "RU LED",
+     "lon": 24.099703,
+     "lat": 59.676693,
+     "at": "2026-12-06T16:23:42.148Z"
+    },
+    {
+     "name": "KAURI",
+     "kind": "Cargo",
+     "knots": 10.8,
+     "to": "PLSZZ",
+     "lon": 22.400818,
+     "lat": 59.44474,
+     "at": "2026-12-06T16:23:40.121Z"
+    },
+    {
+     "name": "AGAPY",
+     "kind": "Tanker",
+     "knots": 10.7,
+     "to": "BALTIC FOR ORDERS",
+     "lon": 24.658973,
+     "lat": 59.749695,
+     "at": "2026-12-06T16:23:42.461Z"
+    },
+    {
+     "name": "CRYSTAL VLADIVOSTOK",
+     "kind": "Cargo",
+     "knots": 10.7,
+     "to": "RUKGD",
+     "lon": 28.377538,
+     "lat": 60.091363,
+     "at": "2026-12-06T16:23:38.325Z"
+    },
+    {
+     "name": "FRIO FORWIN",
+     "kind": "Cargo",
+     "knots": 10.7,
+     "to": "RU KGD",
+     "lon": 24.699223,
+     "lat": 59.817962,
+     "at": "2026-12-06T16:23:42.634Z"
+    },
+    {
+     "name": "CLARA",
+     "kind": "Cargo",
+     "knots": 10.7,
+     "to": "RUVYG",
+     "lon": 26.296343,
+     "lat": 59.938293,
+     "at": "2026-12-06T16:23:38.284Z"
+    },
+    {
+     "name": "EBBA",
+     "kind": "Passenger",
+     "knots": 10.7,
+     "to": "ORNOE-DALAROE",
+     "lon": 18.361435,
+     "lat": 59.094913,
+     "at": "2026-12-06T07:40:31.172Z"
+    },
+    {
+     "name": "CEMSOL",
+     "kind": "Cargo",
+     "knots": 10.7,
+     "to": "DEBRB",
+     "lon": 21.431002,
+     "lat": 59.020287,
+     "at": "2026-12-06T13:26:39.686Z"
+    },
+    {
+     "name": "DONATELLO",
+     "kind": "Cargo",
+     "knots": 10.6,
+     "to": "RUULU > BRVIX",
+     "lon": 21.5832,
+     "lat": 59.132863,
+     "at": "2026-12-06T05:50:49.233Z"
+    },
+    {
+     "name": "RUSLANA",
+     "kind": "Cargo",
+     "knots": 10.6,
+     "to": "RULED",
+     "lon": 28.551248,
+     "lat": 60.038013,
+     "at": "2026-12-06T10:00:05.438Z"
+    },
+    {
+     "name": "SVEA",
+     "kind": "Other",
+     "knots": 10.6,
+     "to": "SURVEY",
+     "lon": 18.76736,
+     "lat": 62.057683,
+     "at": "2026-12-06T10:44:48.606Z"
+    },
+    {
+     "name": "AAVA VG",
+     "kind": "Cargo",
+     "knots": 10.5,
+     "to": "LUBECK",
+     "lon": 18.980183,
+     "lat": 58.774567,
+     "at": "2026-12-06T16:22:56.219Z"
+    },
+    {
+     "name": "YM EVEREST",
+     "kind": "Cargo",
+     "knots": 10.5,
+     "to": "EG ALY",
+     "lon": 19.935395,
+     "lat": 59.478987,
+     "at": "2026-12-06T16:23:35.841Z"
+    },
+    {
+     "name": "PRINCESS MIA",
+     "kind": "Cargo",
+     "knots": 10.5,
+     "to": "PORT SAID",
+     "lon": 20.75475,
+     "lat": 58.435613,
+     "at": "2026-12-06T10:42:14.540Z"
+    },
+    {
+     "name": "KURLAND",
+     "kind": "Cargo",
+     "knots": 10.4,
+     "to": "KARSKAR",
+     "lon": 17.365852,
+     "lat": 60.737627,
+     "at": "2026-12-06T05:16:26.738Z"
+    },
+    {
+     "name": "BORE WIND",
+     "kind": "Cargo",
+     "knots": 10.4,
+     "to": "ROSTOCK",
+     "lon": 19.668658,
+     "lat": 59.247362,
+     "at": "2026-12-06T01:45:01.741Z"
+    },
+    {
+     "name": "SCA OSTRAND",
+     "kind": "Cargo",
+     "knots": 10.4,
+     "to": "HOLMSUND",
+     "lon": 19.556572,
+     "lat": 61.617012,
+     "at": "2026-12-06T16:20:01.384Z"
+    },
+    {
+     "name": "KREETE",
+     "kind": "Cargo",
+     "knots": 10.4,
+     "to": "GDANSK",
+     "lon": 20.934288,
+     "lat": 57.675235,
+     "at": "2026-12-06T03:22:39.836Z"
+    },
+    {
+     "name": "KAISA",
+     "kind": "Cargo",
+     "knots": 10.4,
+     "to": "VYBORG",
+     "lon": 27.465988,
+     "lat": 60.090613,
+     "at": "2026-12-06T16:23:43.585Z"
+    },
+    {
+     "name": "FURUVIK",
+     "kind": "Cargo",
+     "knots": 10.4,
+     "to": "FIPAR",
+     "lon": 20.433413,
+     "lat": 62.918865,
+     "at": "2026-12-06T16:23:45.077Z"
+    },
+    {
+     "name": "SWE-TRADER",
+     "kind": "Cargo",
+     "knots": 10.4,
+     "to": "DEWIS",
+     "lon": 18.70301,
+     "lat": 58.445473,
+     "at": "2026-12-05T19:01:48.509Z"
+    },
+    {
+     "name": "SWE COAST GUARD 181",
+     "kind": "Other",
+     "knots": 10.4,
+     "to": "PATROLING",
+     "lon": 21.255155,
+     "lat": 64.103233,
+     "at": "2026-12-06T16:23:42.773Z"
+    },
+    {
+     "name": "OPPLAND",
+     "kind": "Cargo",
+     "knots": 10.3,
+     "to": "SESOO",
+     "lon": 20.715002,
+     "lat": 59.58428,
+     "at": "2026-12-06T16:23:41.502Z"
+    },
+    {
+     "name": "SEA GRACE",
+     "kind": "Cargo",
+     "knots": 10.3,
+     "to": "MZBEW",
+     "lon": 21.106828,
+     "lat": 58.705957,
+     "at": "2026-12-06T05:55:51.395Z"
+    },
+    {
+     "name": "BOTHNIAMAR",
+     "kind": "Cargo",
+     "knots": 10.2,
+     "to": "PLSZZ",
+     "lon": 18.730493,
+     "lat": 61.5235,
+     "at": "2026-12-06T16:23:37.390Z"
+    },
+    {
+     "name": "STELLA",
+     "kind": "Passenger",
+     "knots": 10.2,
+     "to": "GALTBY-KITTUIS",
+     "lon": 21.561775,
+     "lat": 60.212303,
+     "at": "2026-12-06T16:23:44.456Z"
+    },
+    {
+     "name": "GANT",
+     "kind": "Tanker",
+     "knots": 10.2,
+     "to": "KANDLA",
+     "lon": 20.973643,
+     "lat": 58.666577,
+     "at": "2026-12-06T03:10:11.474Z"
+    },
+    {
+     "name": "LEIGER",
+     "kind": "Passenger",
+     "knots": 10.2,
+     "to": "ROHUKYLA-HELTERMAA L",
+     "lon": 23.131275,
+     "lat": 58.87725,
+     "at": "2026-12-06T14:56:43.101Z"
+    },
+    {
+     "name": "ELBTEAM",
+     "kind": "Cargo",
+     "knots": 10.2,
+     "to": "PLGDN",
+     "lon": 22.375498,
+     "lat": 57.78698,
+     "at": "2026-12-06T04:11:13.712Z"
+    },
+    {
+     "name": "OSLO CARRIER 3",
+     "kind": "Cargo",
+     "knots": 10.1,
+     "to": "SE ROR",
+     "lon": 21.671597,
+     "lat": 64.628093,
+     "at": "2026-12-06T09:21:57.326Z"
+    },
+    {
+     "name": "REVALA",
+     "kind": "Cargo",
+     "knots": 10,
+     "to": "HONFLEUR VIA NOK",
+     "lon": 18.690795,
+     "lat": 58.398155,
+     "at": "2026-12-05T23:48:22.731Z"
+    },
+    {
+     "name": "NERO",
+     "kind": "Tanker",
+     "knots": 10,
+     "to": "PORT SAID EG",
+     "lon": 23.347367,
+     "lat": 59.627915,
+     "at": "2026-12-06T16:23:43.373Z"
+    },
+    {
+     "name": "MAXIMAR",
+     "kind": "Cargo",
+     "knots": 10,
+     "to": "FIHMN",
+     "lon": 19.222052,
+     "lat": 60.53366,
+     "at": "2026-12-06T16:23:41.228Z"
+    },
+    {
+     "name": "TORNEDALEN",
+     "kind": "Cargo",
+     "knots": 10,
+     "to": "FIKTK",
+     "lon": 26.908427,
+     "lat": 60.413142,
+     "at": "2026-12-06T16:23:43.939Z"
+    },
+    {
+     "name": "FUHAI",
+     "kind": "Cargo",
+     "knots": 9.9,
+     "to": "TR DIL",
+     "lon": 28.09178,
+     "lat": 60.160968,
+     "at": "2026-12-06T16:23:45.164Z"
+    },
+    {
+     "name": "LINK SUN",
+     "kind": "Cargo",
+     "knots": 9.9,
+     "to": "DKHIR",
+     "lon": 22.161425,
+     "lat": 59.278827,
+     "at": "2026-12-06T16:23:45.740Z"
+    },
+    {
+     "name": "SUN SKY",
+     "kind": "Cargo",
+     "knots": 9.9,
+     "to": "ZARCB",
+     "lon": 26.211545,
+     "lat": 59.97796,
+     "at": "2026-12-06T16:23:42.512Z"
+    },
+    {
+     "name": "KARION",
+     "kind": "Cargo",
+     "knots": 9.8,
+     "to": "GBGOO",
+     "lon": 21.974445,
+     "lat": 59.072927,
+     "at": "2026-12-06T14:09:46.009Z"
+    },
+    {
+     "name": "LUCKY HELEN",
+     "kind": "Cargo",
+     "knots": 9.8,
+     "to": "CEYHAN",
+     "lon": 20.73584,
+     "lat": 58.463185,
+     "at": "2026-12-06T14:13:29.580Z"
+    },
+    {
+     "name": "CATHY JO",
+     "kind": "Cargo",
+     "knots": 9.7,
+     "to": "PLSZZ",
+     "lon": 19.720355,
+     "lat": 59.316458,
+     "at": "2026-12-06T03:55:31.231Z"
+    },
+    {
+     "name": "VARMLAND",
+     "kind": "Cargo",
+     "knots": 9.7,
+     "to": "SEIGG",
+     "lon": 17.595898,
+     "lat": 61.526293,
+     "at": "2026-12-06T06:07:55.582Z"
+    },
+    {
+     "name": "KRISTIINA",
+     "kind": "Cargo",
+     "knots": 9.7,
+     "to": "PL SZZ",
+     "lon": 21.401965,
+     "lat": 59.01538,
+     "at": "2026-12-06T03:07:23.451Z"
+    },
+    {
+     "name": "FEMBRIA",
+     "kind": "Cargo",
+     "knots": 9.7,
+     "to": "HARAHOLMEN",
+     "lon": 21.769562,
+     "lat": 64.578988,
+     "at": "2026-12-06T14:37:57.769Z"
+    },
+    {
+     "name": "LETTLAND",
+     "kind": "Cargo",
+     "knots": 9.6,
+     "to": "LV SKU",
+     "lon": 23.24273,
+     "lat": 58.76602,
+     "at": "2026-12-06T06:08:51.021Z"
+    },
+    {
+     "name": "FINNLAND",
+     "kind": "Cargo",
+     "knots": 9.6,
+     "to": "RAUMA",
+     "lon": 20.224035,
+     "lat": 59.444763,
+     "at": "2026-12-06T16:23:42.947Z"
+    },
+    {
+     "name": "BRAVOLAND",
+     "kind": "Cargo",
+     "knots": 9.6,
+     "to": "FIPOR",
+     "lon": 21.269443,
+     "lat": 63.78543,
+     "at": "2026-12-06T16:23:38.990Z"
+    },
+    {
+     "name": "ROBIJN",
+     "kind": "Cargo",
+     "knots": 9.6,
+     "to": "NLRTM",
+     "lon": 19.596857,
+     "lat": 57.72606,
+     "at": "2026-12-06T02:27:31.678Z"
+    },
+    {
+     "name": "PLATAANBORG",
+     "kind": "Cargo",
+     "knots": 9.5,
+     "to": "KEMI",
+     "lon": 20.308267,
+     "lat": 63.318953,
+     "at": "2026-12-06T16:23:39.393Z"
+    },
+    {
+     "name": "MILA",
+     "kind": "Cargo",
+     "knots": 9.5,
+     "to": "KEMI",
+     "lon": 23.546478,
+     "lat": 65.109128,
+     "at": "2026-12-06T16:23:39.555Z"
+    },
+    {
+     "name": "LAGO DI FIASTRA",
+     "kind": "Cargo",
+     "knots": 9.5,
+     "to": "TRIDS",
+     "lon": 25.575993,
+     "lat": 59.8971,
+     "at": "2026-12-06T16:23:44.996Z"
+    },
+    {
+     "name": "KAATA",
+     "kind": "Cargo",
+     "knots": 9.5,
+     "to": "LV RIX",
+     "lon": 22.542687,
+     "lat": 57.824332,
+     "at": "2026-12-05T21:41:42.375Z"
+    },
+    {
+     "name": "LADY HEDWIG",
+     "kind": "Cargo",
+     "knots": 9.5,
+     "to": "NLAMS",
+     "lon": 22.17679,
+     "lat": 57.740432,
+     "at": "2026-12-06T03:58:36.275Z"
+    },
+    {
+     "name": "HELGOLAND",
+     "kind": "Cargo",
+     "knots": 9.5,
+     "to": "SE SDL",
+     "lon": 17.997698,
+     "lat": 62.464308,
+     "at": "2026-12-05T18:13:52.320Z"
+    },
+    {
+     "name": "SAANA",
+     "kind": "Tanker",
+     "knots": 9.4,
+     "to": "SESKE > FISKV",
+     "lon": 21.1114,
+     "lat": 59.584058,
+     "at": "2026-12-06T16:23:39.078Z"
+    },
+    {
+     "name": "OLIVIA",
+     "kind": "Cargo",
+     "knots": 9.4,
+     "to": "NLTNZ",
+     "lon": 19.840687,
+     "lat": 62.226838,
+     "at": "2026-12-06T16:23:40.121Z"
+    },
+    {
+     "name": "GULF PETROLEUM 4",
+     "kind": "Tanker",
+     "knots": 9.3,
+     "to": "EGDAM",
+     "lon": 23.259122,
+     "lat": 59.619898,
+     "at": "2026-12-06T16:23:45.408Z"
+    },
+    {
+     "name": "JIADA",
+     "kind": "Cargo",
+     "knots": 9.3,
+     "to": "TR ISK",
+     "lon": 23.151397,
+     "lat": 59.607815,
+     "at": "2026-12-06T16:23:41.086Z"
+    },
+    {
+     "name": "HDX HONGYUAN",
+     "kind": "Cargo",
+     "knots": 9.3,
+     "to": "EG EDK",
+     "lon": 26.020712,
+     "lat": 59.951307,
+     "at": "2026-12-06T16:23:38.244Z"
+    },
+    {
+     "name": "KARESSA",
+     "kind": "Cargo",
+     "knots": 9.3,
+     "to": "DERSK",
+     "lon": 25.075887,
+     "lat": 59.845035,
+     "at": "2026-12-06T16:23:45.457Z"
+    },
+    {
+     "name": "ESTLAND",
+     "kind": "Cargo",
+     "knots": 9.3,
+     "to": "FIHMN",
+     "lon": 21.620605,
+     "lat": 58.69929,
+     "at": "2026-12-06T15:50:06.159Z"
+    },
+    {
+     "name": "GOOTEBORG",
+     "kind": "Cargo",
+     "knots": 9.2,
+     "to": "FIKOK",
+     "lon": 20.408258,
+     "lat": 63.233928,
+     "at": "2026-12-06T16:23:35.922Z"
+    },
+    {
+     "name": "ULVIK",
+     "kind": "Cargo",
+     "knots": 9.2,
+     "to": "SESDL",
+     "lon": 18.551582,
+     "lat": 61.208677,
+     "at": "2026-12-05T21:41:45.665Z"
+    },
+    {
+     "name": "HAAGA",
+     "kind": "Cargo",
+     "knots": 9.2,
+     "to": "SEOXE",
+     "lon": 18.795698,
+     "lat": 58.965167,
+     "at": "2026-12-05T22:08:38.584Z"
+    },
+    {
+     "name": "E PIONEER",
+     "kind": "Tanker",
+     "knots": 9.2,
+     "to": "RU LED",
+     "lon": 30.420835,
+     "lat": 59.943222,
+     "at": "2026-12-05T21:24:58.419Z"
+    },
+    {
+     "name": "DELAMAR",
+     "kind": "Cargo",
+     "knots": 9.1,
+     "to": "BEBGS",
+     "lon": 19.867962,
+     "lat": 59.454492,
+     "at": "2026-12-06T16:23:36.219Z"
+    },
+    {
+     "name": "MIA",
+     "kind": "Other",
+     "knots": 9.1,
+     "to": "RUKGD",
+     "lon": 22.340093,
+     "lat": 59.433353,
+     "at": "2026-12-06T16:23:40.080Z"
+    },
+    {
+     "name": "KERLI",
+     "kind": "Cargo",
+     "knots": 9.1,
+     "to": "NLZWI",
+     "lon": 21.623388,
+     "lat": 58.907513,
+     "at": "2026-12-06T00:46:27.610Z"
+    },
+    {
+     "name": "EDENBORG",
+     "kind": "Cargo",
+     "knots": 9,
+     "to": "FIKOK",
+     "lon": 19.273703,
+     "lat": 60.990163,
+     "at": "2026-12-06T16:23:36.950Z"
+    },
+    {
+     "name": "SKARVEN",
+     "kind": "Passenger",
+     "knots": 9,
+     "to": "SVINO-DEGERBY",
+     "lon": 20.301312,
+     "lat": 60.062693,
+     "at": "2026-12-06T16:23:32.452Z"
+    },
+    {
+     "name": "GEN. CHERNYAKHOVSKY",
+     "kind": "Cargo",
+     "knots": 9,
+     "to": "RU KGD <=> RU ULU",
+     "lon": 21.777777,
+     "lat": 59.217753,
+     "at": "2026-12-06T01:37:18.191Z"
+    },
+    {
+     "name": "PRIMA QUEEN",
+     "kind": "Cargo",
+     "knots": 8.9,
+     "to": "NLAMS",
+     "lon": 19.857467,
+     "lat": 58.376513,
+     "at": "2026-12-05T23:01:12.759Z"
+    },
+    {
+     "name": "SKIF",
+     "kind": "Other",
+     "knots": 8.9,
+     "to": "USTLUGA",
+     "lon": 28.426887,
+     "lat": 59.820793,
+     "at": "2026-12-06T16:16:09.814Z"
+    },
+    {
+     "name": "INNAMO",
+     "kind": "Passenger",
+     "knots": 8.9,
+     "to": "NAGU<->AVENSOR",
+     "lon": 21.718663,
+     "lat": 60.264308,
+     "at": "2026-12-06T16:23:41.864Z"
+    },
+    {
+     "name": "KINNE",
+     "kind": "Cargo",
+     "knots": 8.9,
+     "to": "BEANR VIA NOK",
+     "lon": 19.414328,
+     "lat": 59.050877,
+     "at": "2026-12-06T11:42:35.029Z"
+    },
+    {
+     "name": "KAPITAN KOSOLAPOV",
+     "kind": "Other",
+     "knots": 8.9,
+     "to": "ST. PETERSBURG",
+     "lon": 30.749828,
+     "lat": 60.040525,
+     "at": "2026-12-06T01:04:09.298Z"
+    },
+    {
+     "name": "SILVA",
+     "kind": "Cargo",
+     "knots": 8.9,
+     "to": "SEDOM",
+     "lon": 19.029063,
+     "lat": 63.142527,
+     "at": "2026-12-06T06:20:27.512Z"
+    },
+    {
+     "name": "COYOTE",
+     "kind": "Cargo",
+     "knots": 8.9,
+     "to": "GREATBELT T10",
+     "lon": 30.487755,
+     "lat": 60.309358,
+     "at": "2026-12-06T03:33:03.888Z"
+    },
+    {
+     "name": "KOKAR",
+     "kind": "Passenger",
+     "knots": 8.8,
+     "to": "HELSINKI",
+     "lon": 24.97473,
+     "lat": 60.171222,
+     "at": "2026-12-06T16:23:40.334Z"
+    },
+    {
+     "name": "OTAVA",
+     "kind": "Passenger",
+     "knots": 8.8,
+     "to": "KOTKA TRAFFIC AREA",
+     "lon": 26.96414,
+     "lat": 60.433518,
+     "at": "2026-12-06T16:23:36.760Z"
+    },
+    {
+     "name": "SKRAKEN",
+     "kind": "Passenger",
+     "knots": 8.8,
+     "to": "SODERORA",
+     "lon": 19.006633,
+     "lat": 59.625667,
+     "at": "2026-12-06T16:23:44.101Z"
+    },
+    {
+     "name": "WRANGO",
+     "kind": "Passenger",
+     "knots": 8.8,
+     "to": "KELNASE LEPPNEEME",
+     "lon": 24.957792,
+     "lat": 59.579655,
+     "at": "2026-12-06T16:23:45.457Z"
+    },
+    {
+     "name": "OLYMP TRADER",
+     "kind": "Cargo",
+     "knots": 8.8,
+     "to": "PL SZZ",
+     "lon": 21.447415,
+     "lat": 59.021643,
+     "at": "2026-12-06T09:32:13.403Z"
+    },
+    {
+     "name": "AURORA",
+     "kind": "Passenger",
+     "knots": 8.7,
+     "to": "ROSALA-KASNAS",
+     "lon": 22.454457,
+     "lat": 59.880967,
+     "at": "2026-12-06T16:23:45.507Z"
+    },
+    {
+     "name": "WILSON ECO IV",
+     "kind": "Cargo",
+     "knots": 8.7,
+     "to": "LTKLJ",
+     "lon": 20.953518,
+     "lat": 58.045325,
+     "at": "2026-12-06T10:46:56.424Z"
+    },
+    {
+     "name": "YXLAN",
+     "kind": "Passenger",
+     "knots": 8.6,
+     "to": "N/A",
+     "lon": 18.92207,
+     "lat": 59.65962,
+     "at": "2026-12-06T16:23:45.507Z"
+    },
+    {
+     "name": "VLADIMIR ERYGIN",
+     "kind": "Cargo",
+     "knots": 8.6,
+     "to": "RU VBG",
+     "lon": 26.655757,
+     "lat": 59.988707,
+     "at": "2026-12-06T16:23:37.785Z"
+    },
+    {
+     "name": "CAPELLA",
+     "kind": "Passenger",
+     "knots": 8.6,
+     "to": "HOLMON",
+     "lon": 20.749252,
+     "lat": 63.85722,
+     "at": "2026-12-06T16:23:42.722Z"
+    },
+    {
+     "name": "SYDBORG",
+     "kind": "Cargo",
+     "knots": 8.6,
+     "to": "FRURO",
+     "lon": 21.053015,
+     "lat": 58.720997,
+     "at": "2026-12-06T02:50:38.604Z"
+    },
+    {
+     "name": "ZELENOGRADSK",
+     "kind": "Cargo",
+     "knots": 8.5,
+     "to": "RU KGD",
+     "lon": 25.762865,
+     "lat": 59.906933,
+     "at": "2026-12-06T16:23:38.203Z"
+    },
+    {
+     "name": "GT FORSETI",
+     "kind": "Cargo",
+     "knots": 8.3,
+     "to": "BRAKE",
+     "lon": 22.256952,
+     "lat": 59.120592,
+     "at": "2026-12-06T04:33:13.803Z"
+    },
+    {
+     "name": "ARINA",
+     "kind": "Cargo",
+     "knots": 8.3,
+     "to": "EEMUG",
+     "lon": 28.430045,
+     "lat": 60.075352,
+     "at": "2026-12-06T16:23:37.825Z"
+    },
+    {
+     "name": "COSTAMAR",
+     "kind": "Cargo",
+     "knots": 8.3,
+     "to": "FIUKI",
+     "lon": 22.548117,
+     "lat": 63.946713,
+     "at": "2026-12-06T16:23:38.788Z"
+    },
+    {
+     "name": "SILJA SERENADE",
+     "kind": "Passenger",
+     "knots": 8.3,
+     "to": "FIHEL<>FIMHQ<>SESTO",
+     "lon": 18.198137,
+     "lat": 59.335905,
+     "at": "2026-12-06T08:24:21.171Z"
+    },
+    {
+     "name": "MYSTAR",
+     "kind": "Passenger",
+     "knots": 8.2,
+     "to": "EEVAN<->FIHEL",
+     "lon": 24.776738,
+     "lat": 59.449342,
+     "at": "2026-12-06T16:23:45.286Z"
+    },
+    {
+     "name": "SPARBORG",
+     "kind": "Cargo",
+     "knots": 8.1,
+     "to": "SENRK",
+     "lon": 19.894137,
+     "lat": 59.650982,
+     "at": "2026-12-06T16:23:37.663Z"
+    },
+    {
+     "name": "DMITRIY RULEVSKIY",
+     "kind": "Tanker",
+     "knots": 8.1,
+     "to": "LED",
+     "lon": 28.470895,
+     "lat": 59.857603,
+     "at": "2026-12-06T16:22:59.482Z"
+    },
+    {
+     "name": "ICE CRYSTAL",
+     "kind": "Cargo",
+     "knots": 7.9,
+     "to": "PLSZZ>SEROR",
+     "lon": 19.020323,
+     "lat": 60.32157,
+     "at": "2026-12-06T15:16:13.685Z"
+    },
+    {
+     "name": "RIX BAY",
+     "kind": "Cargo",
+     "knots": 7.9,
+     "to": "DKNRS",
+     "lon": 21.239512,
+     "lat": 58.847763,
+     "at": "2026-12-06T13:48:59.916Z"
+    },
+    {
+     "name": "MURMANSK",
+     "kind": "Other",
+     "knots": 7.9,
+     "to": "RU LED",
+     "lon": 30.350242,
+     "lat": 59.881935,
+     "at": "2026-12-06T01:50:52.029Z"
+    },
+    {
+     "name": "NAVIS-3",
+     "kind": "Cargo",
+     "knots": 7.8,
+     "to": "EG ALY",
+     "lon": 20.964637,
+     "lat": 58.644438,
+     "at": "2026-12-06T13:55:14.437Z"
+    },
+    {
+     "name": "AQUILA",
+     "kind": "Tanker",
+     "knots": 7.8,
+     "to": "RU LED",
+     "lon": 30.349893,
+     "lat": 59.88265,
+     "at": "2026-12-06T04:19:18.690Z"
+    },
+    {
+     "name": "SUOMENLINNA II",
+     "kind": "Passenger",
+     "knots": 7.7,
+     "to": "SUOMENLINNA FERRY",
+     "lon": 24.982673,
+     "lat": 60.154207,
+     "at": "2026-12-06T16:23:36.950Z"
+    },
+    {
+     "name": "RYAZAN",
+     "kind": "Tanker",
+     "knots": 7.7,
+     "to": "SPB",
+     "lon": 30.125045,
+     "lat": 59.896152,
+     "at": "2026-12-06T08:19:07.290Z"
+    },
+    {
+     "name": "LIDER HALIL",
+     "kind": "Cargo",
+     "knots": 7.6,
+     "to": "RULED",
+     "lon": 29.571458,
+     "lat": 60.012397,
+     "at": "2026-12-06T16:03:53.827Z"
+    },
+    {
+     "name": "CALYPSO",
+     "kind": "Tug",
+     "knots": 7.5,
+     "to": "HARBOUR ASSISTANCE",
+     "lon": 27.168337,
+     "lat": 60.514975,
+     "at": "2026-12-06T16:23:44.915Z"
+    },
+    {
+     "name": "SEELAND",
+     "kind": "Cargo",
+     "knots": 7.5,
+     "to": "FIKRS",
+     "lon": 20.983897,
+     "lat": 63.575157,
+     "at": "2026-12-06T16:23:45.408Z"
+    },
+    {
+     "name": "GUNMETAL JAG",
+     "kind": "Tanker",
+     "knots": 7.5,
+     "to": "ST.PETERSBURG",
+     "lon": 28.58743,
+     "lat": 59.941757,
+     "at": "2026-12-05T19:38:37.385Z"
+    },
+    {
+     "name": "STELLAMAR",
+     "kind": "Cargo",
+     "knots": 7.5,
+     "to": "SEPIT",
+     "lon": 21.689225,
+     "lat": 65.083148,
+     "at": "2026-12-06T04:22:00.238Z"
+    },
+    {
+     "name": "PLUTO",
+     "kind": "Passenger",
+     "knots": 7.5,
+     "to": "LJU-OST",
+     "lon": 18.588412,
+     "lat": 59.54353,
+     "at": "2026-12-06T16:21:23.795Z"
+    },
+    {
+     "name": "SEVRUGA",
+     "kind": "Tug",
+     "knots": 7.4,
+     "to": "UST LUGA",
+     "lon": 28.421193,
+     "lat": 59.798808,
+     "at": "2026-12-06T13:08:22.833Z"
+    },
+    {
+     "name": "LARIXBORG",
+     "kind": "Cargo",
+     "knots": 7,
+     "to": "MONSTERAS",
+     "lon": 18.799573,
+     "lat": 58.94356,
+     "at": "2026-12-05T22:09:05.713Z"
+    },
+    {
+     "name": "TEKLA II",
+     "kind": "Passenger",
+     "knots": 6.9,
+     "to": "PIRTTISAARI<>KALKSTR",
+     "lon": 25.432415,
+     "lat": 60.160187,
+     "at": "2026-12-06T15:17:14.989Z"
+    },
+    {
+     "name": "ODIN",
+     "kind": "Tanker",
+     "knots": 6.9,
+     "to": "RULED=RUULU=RULED",
+     "lon": 28.422578,
+     "lat": 59.796613,
+     "at": "2026-12-06T15:32:22.228Z"
+    },
+    {
+     "name": "STEN BERGEN",
+     "kind": "Tanker",
+     "knots": 6.8,
+     "to": "FISKV",
+     "lon": 22.912742,
+     "lat": 59.545232,
+     "at": "2026-12-06T16:23:44.378Z"
+    },
+    {
+     "name": "PIRET",
+     "kind": "Passenger",
+     "knots": 6.7,
+     "to": "VIRTSU < > KUIVASTU",
+     "lon": 23.400505,
+     "lat": 58.573633,
+     "at": "2026-12-06T14:27:23.493Z"
+    },
+    {
+     "name": "ELISA",
+     "kind": "Cargo",
+     "knots": 6.6,
+     "to": "TR IZT",
+     "lon": 20.209193,
+     "lat": 58.12932,
+     "at": "2026-12-06T02:49:25.775Z"
+    },
+    {
+     "name": "ORMSO",
+     "kind": "Passenger",
+     "knots": 6.5,
+     "to": "SVIBY<->ROHUKYLA",
+     "lon": 23.417545,
+     "lat": 58.904973,
+     "at": "2026-12-06T16:17:20.285Z"
+    },
+    {
+     "name": "REGLAMENT",
+     "kind": "Tanker",
+     "knots": 6.2,
+     "to": "FOR ORDERS",
+     "lon": 28.62583,
+     "lat": 60.150367,
+     "at": "2026-12-06T16:23:42.991Z"
+    },
+    {
+     "name": "NUNAVIK",
+     "kind": "Cargo",
+     "knots": 6.2,
+     "to": "FIPOR",
+     "lon": 20.593553,
+     "lat": 61.282088,
+     "at": "2026-12-06T16:23:44.652Z"
+    },
+    {
+     "name": "COMMANDANT CHARCOT",
+     "kind": "Passenger",
+     "knots": 6.2,
+     "to": "SE VBY",
+     "lon": 18.551763,
+     "lat": 58.25973,
+     "at": "2026-12-05T23:51:39.323Z"
+    },
+    {
+     "name": "TOLL",
+     "kind": "Passenger",
+     "knots": 6.2,
+     "to": "EEKUI-EEVIR",
+     "lon": 23.505733,
+     "lat": 58.576633,
+     "at": "2026-12-06T15:26:44.657Z"
+    },
+    {
+     "name": "TARNBRIS",
+     "kind": "Tanker",
+     "knots": 6,
+     "to": "PORVOO",
+     "lon": 25.415955,
+     "lat": 59.8842,
+     "at": "2026-12-06T16:23:36.138Z"
+    },
+    {
+     "name": "REYHAN SARI",
+     "kind": "Cargo",
+     "knots": 5.9,
+     "to": "RUULU",
+     "lon": 28.21769,
+     "lat": 60.124295,
+     "at": "2026-12-06T16:23:41.502Z"
+    },
+    {
+     "name": "STAR SOUTHPORT",
+     "kind": "Cargo",
+     "knots": 5.9,
+     "to": "UST LUGA",
+     "lon": 26.381555,
+     "lat": 59.926222,
+     "at": "2026-12-06T16:23:40.513Z"
+    },
+    {
+     "name": "MONTFRED",
+     "kind": "Tug",
+     "knots": 5.6,
+     "to": "STOCKHOLM",
+     "lon": 18.147918,
+     "lat": 59.316015,
+     "at": "2026-12-05T19:20:24.227Z"
+    },
+    {
+     "name": "MEGHNA PROGRESS",
+     "kind": "Cargo",
+     "knots": 5.6,
+     "to": "RULED",
+     "lon": 29.383938,
+     "lat": 60.026003,
+     "at": "2026-12-06T16:05:18.523Z"
+    },
+    {
+     "name": "ELIM BOUNCE",
+     "kind": "Cargo",
+     "knots": 5.5,
+     "to": "RUULU",
+     "lon": 26.942088,
+     "lat": 59.971197,
+     "at": "2026-12-06T16:23:44.955Z"
+    },
+    {
+     "name": "VELES",
+     "kind": "Tanker",
+     "knots": 5.5,
+     "to": "RU<LED",
+     "lon": 29.419835,
+     "lat": 60.017653,
+     "at": "2026-12-06T15:13:56.028Z"
+    },
+    {
+     "name": "IRBIS",
+     "kind": "Tug",
+     "knots": 5.4,
+     "to": "UST-LUGA",
+     "lon": 28.39728,
+     "lat": 59.70304,
+     "at": "2026-12-06T15:36:59.046Z"
+    },
+    {
+     "name": "LOYA",
+     "kind": "Tanker",
+     "knots": 5.3,
+     "to": "RUULU",
+     "lon": 28.327412,
+     "lat": 59.698727,
+     "at": "2026-12-06T12:10:19.807Z"
+    },
+    {
+     "name": "LOOKMAN",
+     "kind": "Tug",
+     "knots": 5.3,
+     "to": "",
+     "lon": 30.35063,
+     "lat": 59.880753,
+     "at": "2026-12-06T00:02:39.813Z"
+    },
+    {
+     "name": "MARINA M",
+     "kind": "Tanker",
+     "knots": 5.2,
+     "to": "ETTLL FOR ORDERS",
+     "lon": 22.557862,
+     "lat": 59.406062,
+     "at": "2026-12-06T16:23:45.036Z"
+    },
+    {
+     "name": "MSC POLINA",
+     "kind": "Cargo",
+     "knots": 5.2,
+     "to": "RULED",
+     "lon": 30.351088,
+     "lat": 59.881593,
+     "at": "2026-12-06T03:21:09.931Z"
+    },
+    {
+     "name": "LE HANG",
+     "kind": "Tanker",
+     "knots": 5,
+     "to": "UST-LUGA",
+     "lon": 27.621302,
+     "lat": 60.132773,
+     "at": "2026-12-06T16:23:45.659Z"
+    },
+    {
+     "name": "ALUNA",
+     "kind": "Cargo",
+     "knots": 5,
+     "to": "RU ULU",
+     "lon": 28.72001,
+     "lat": 59.956097,
+     "at": "2026-12-06T16:23:40.924Z"
+    },
+    {
+     "name": "ST. PAULI 2",
+     "kind": "Cargo",
+     "knots": 4.8,
+     "to": "SEHUS",
+     "lon": 19.227703,
+     "lat": 63.158542,
+     "at": "2026-12-06T15:54:55.167Z"
+    },
+    {
+     "name": "SCA ORTVIKEN",
+     "kind": "Cargo",
+     "knots": 4.7,
+     "to": "PITEA",
+     "lon": 20.339283,
+     "lat": 63.695428,
+     "at": "2026-12-06T16:23:42.991Z"
+    },
+    {
+     "name": "SPARK",
+     "kind": "Other",
+     "knots": 4.6,
+     "to": "HANKO",
+     "lon": 22.946627,
+     "lat": 59.823605,
+     "at": "2026-12-06T16:23:42.026Z"
+    },
+    {
+     "name": "RB-27",
+     "kind": "Tug",
+     "knots": 4.5,
+     "to": "",
+     "lon": 29.779218,
+     "lat": 59.977782,
+     "at": "2026-12-05T16:47:27.526Z"
+    },
+    {
+     "name": "TERSCHELLING",
+     "kind": "Cargo",
+     "knots": 4.3,
+     "to": "KOKKOLA",
+     "lon": 22.611285,
+     "lat": 64.071937,
+     "at": "2026-12-06T16:23:42.906Z"
+    },
+    {
+     "name": "HONORINE",
+     "kind": "Cargo",
+     "knots": 4,
+     "to": "RULED",
+     "lon": 29.387245,
+     "lat": 60.014082,
+     "at": "2026-12-06T14:56:31.170Z"
+    },
+    {
+     "name": "MARAN SCOTT",
+     "kind": "Tanker",
+     "knots": 3.9,
+     "to": "SENYN",
+     "lon": 18.007093,
+     "lat": 58.908285,
+     "at": "2026-12-06T07:12:57.108Z"
+    },
+    {
+     "name": "LONGEON",
+     "kind": "Cargo",
+     "knots": 3.9,
+     "to": "LVRIX",
+     "lon": 22.676768,
+     "lat": 57.813602,
+     "at": "2026-12-06T13:37:43.511Z"
+    },
+    {
+     "name": "MYD FUZHOU",
+     "kind": "Cargo",
+     "knots": 3.8,
+     "to": "RULED",
+     "lon": 30.208895,
+     "lat": 59.887908,
+     "at": "2026-12-06T07:18:10.783Z"
+    },
+    {
+     "name": "NH ELIF",
+     "kind": "Cargo",
+     "knots": 3.4,
+     "to": "UST LUGA",
+     "lon": 28.556118,
+     "lat": 59.981105,
+     "at": "2026-12-06T16:00:58.375Z"
+    },
+    {
+     "name": "ALTERA",
+     "kind": "Passenger",
+     "knots": 3.3,
+     "to": "LILLMALO-PROSTVIK",
+     "lon": 22.099197,
+     "lat": 60.223398,
+     "at": "2026-12-06T16:23:35.962Z"
+    },
+    {
+     "name": "BEBEK",
+     "kind": "Tanker",
+     "knots": 3.1,
+     "to": "FOR ORDERS",
+     "lon": 28.556667,
+     "lat": 59.99997,
+     "at": "2026-12-06T16:23:45.326Z"
+    },
+    {
+     "name": "PETROGRAD",
+     "kind": "Tug",
+     "knots": 3.1,
+     "to": "SANKT PETERBUR",
+     "lon": 29.487345,
+     "lat": 60.022202,
+     "at": "2026-12-06T01:31:27.676Z"
+    },
+    {
+     "name": "V.VYSOTSKY",
+     "kind": "Tug",
+     "knots": 2.8,
+     "to": "RUULU",
+     "lon": 28.345118,
+     "lat": 59.692505,
+     "at": "2026-12-06T16:23:04.162Z"
+    },
+    {
+     "name": "TRUVOR",
+     "kind": "Tug",
+     "knots": 2.8,
+     "to": "PRIM RU",
+     "lon": 28.715877,
+     "lat": 60.334407,
+     "at": "2026-12-06T16:01:03.952Z"
+    },
+    {
+     "name": "STAR PEGASUS",
+     "kind": "Cargo",
+     "knots": 2.3,
+     "to": "RUULU",
+     "lon": 28.656398,
+     "lat": 59.976803,
+     "at": "2026-12-06T16:23:38.950Z"
+    },
+    {
+     "name": "MEGASTAR",
+     "kind": "Passenger",
+     "knots": 2.3,
+     "to": "EEVAN-FIHEL",
+     "lon": 24.910282,
+     "lat": 60.144963,
+     "at": "2026-12-06T16:23:43.072Z"
+    },
+    {
+     "name": "MOSHCHNY",
+     "kind": "Other",
+     "knots": 2.1,
+     "to": "RUULU",
+     "lon": 28.38695,
+     "lat": 59.717833,
+     "at": "2026-12-06T07:53:43.887Z"
+    },
+    {
+     "name": "NEFRIT",
+     "kind": "Tanker",
+     "knots": 2,
+     "to": "RU ULU",
+     "lon": 28.427003,
+     "lat": 59.864958,
+     "at": "2026-12-06T16:20:55.677Z"
+    },
+    {
+     "name": "EMBARSUND",
+     "kind": "Other",
+     "knots": 2,
+     "to": "",
+     "lon": 20.526857,
+     "lat": 60.07498,
+     "at": "2026-12-06T16:23:43.072Z"
+    },
+    {
+     "name": "NEMAN",
+     "kind": "Cargo",
+     "knots": 2,
+     "to": "S.PETERBURG",
+     "lon": 29.707207,
+     "lat": 59.981383,
+     "at": "2026-12-06T03:39:52.071Z"
+    },
+    {
+     "name": "FINLANDIA",
+     "kind": "Passenger",
+     "knots": 1.9,
+     "to": "EEVAN<>FIHEL",
+     "lon": 24.766355,
+     "lat": 59.445762,
+     "at": "2026-12-06T16:23:43.847Z"
+    },
+    {
+     "name": "MURGASH",
+     "kind": "Cargo",
+     "knots": 1.9,
+     "to": "RU ULU",
+     "lon": 28.833488,
+     "lat": 59.929787,
+     "at": "2026-12-06T16:23:33.784Z"
+    },
+    {
+     "name": "MARSHAL ROKOSSOVSKY",
+     "kind": "Cargo",
+     "knots": 1.9,
+     "to": "RU ULU >< RU KGD",
+     "lon": 28.40841,
+     "lat": 59.680097,
+     "at": "2026-12-06T15:48:02.974Z"
+    },
+    {
+     "name": "JU XIANG",
+     "kind": "Cargo",
+     "knots": 1.8,
+     "to": "RU BRONKA",
+     "lon": 29.685662,
+     "lat": 59.937403,
+     "at": "2026-12-06T01:49:13.227Z"
+    },
+    {
+     "name": "NOVAM",
+     "kind": "Tanker",
+     "knots": 1.7,
+     "to": "RU ULU",
+     "lon": 20.770062,
+     "lat": 58.820327,
+     "at": "2026-12-06T02:36:37.636Z"
+    },
+    {
+     "name": "VULKAN",
+     "kind": "Tanker",
+     "knots": 1.6,
+     "to": "RUULU_ANC11B",
+     "lon": 28.559712,
+     "lat": 59.964928,
+     "at": "2026-12-06T16:23:35.922Z"
+    },
+    {
+     "name": "29 EKIM",
+     "kind": "Cargo",
+     "knots": 1.6,
+     "to": "RUULU",
+     "lon": 28.710822,
+     "lat": 59.937202,
+     "at": "2026-12-06T16:23:44.101Z"
+    },
+    {
+     "name": "DUYGU",
+     "kind": "Cargo",
+     "knots": 1.6,
+     "to": "RULED",
+     "lon": 29.333233,
+     "lat": 60.01704,
+     "at": "2026-12-06T05:27:42.977Z"
+    },
+    {
+     "name": "LEBRE",
+     "kind": "Tanker",
+     "knots": 1.5,
+     "to": "RUULU",
+     "lon": 28.620068,
+     "lat": 59.972857,
+     "at": "2026-12-06T16:23:38.869Z"
+    },
+    {
+     "name": "VASILY LANOVOY",
+     "kind": "Tanker",
+     "knots": 1.5,
+     "to": "RU LED FOR ORDER",
+     "lon": 29.38214,
+     "lat": 60.106308,
+     "at": "2026-12-05T23:20:02.390Z"
+    },
+    {
+     "name": "CHRISTINA V",
+     "kind": "Cargo",
+     "knots": 1.5,
+     "to": "RU ULU",
+     "lon": 28.427073,
+     "lat": 59.69364,
+     "at": "2026-12-06T13:07:21.189Z"
+    },
+    {
+     "name": "ELIZAVETA V",
+     "kind": "Cargo",
+     "knots": 1.4,
+     "to": "RU LED",
+     "lon": 29.35762,
+     "lat": 60.058033,
+     "at": "2026-12-06T03:49:57.525Z"
+    },
+    {
+     "name": "RC MOON",
+     "kind": "Cargo",
+     "knots": 1.4,
+     "to": "VISTINO",
+     "lon": 28.620027,
+     "lat": 59.964293,
+     "at": "2026-12-06T15:37:25.694Z"
+    },
+    {
+     "name": "NYXORA",
+     "kind": "Tanker",
+     "knots": 1.3,
+     "to": "RUULU",
+     "lon": 28.435052,
+     "lat": 59.85867,
+     "at": "2026-12-06T16:22:00.234Z"
+    },
+    {
+     "name": "XIN SHUN",
+     "kind": "Cargo",
+     "knots": 1.3,
+     "to": "FOR ORDERS",
+     "lon": 28.734662,
+     "lat": 59.915592,
+     "at": "2026-12-06T16:23:18.386Z"
+    },
+    {
+     "name": "GREY WHALE",
+     "kind": "Cargo",
+     "knots": 1.3,
+     "to": "RU ULU",
+     "lon": 28.467518,
+     "lat": 59.957865,
+     "at": "2026-12-06T16:23:44.060Z"
+    },
+    {
+     "name": "TUR",
+     "kind": "Other",
+     "knots": 1.2,
+     "to": "RU ULU",
+     "lon": 28.41067,
+     "lat": 59.839633,
+     "at": "2026-12-06T16:19:48.369Z"
+    },
+    {
+     "name": "BJORKO",
+     "kind": "Passenger",
+     "knots": 1.1,
+     "to": "EMBARSUND",
+     "lon": 20.943168,
+     "lat": 60.310927,
+     "at": "2026-12-06T16:23:44.793Z"
+    },
+    {
+     "name": "KILLU",
+     "kind": "Cargo",
+     "knots": 1.1,
+     "to": "RULED",
+     "lon": 29.341673,
+     "lat": 60.01559,
+     "at": "2026-12-06T15:10:18.180Z"
+    },
+    {
+     "name": "G PIONEER",
+     "kind": "Cargo",
+     "knots": 1.1,
+     "to": "RU ULU",
+     "lon": 26.082652,
+     "lat": 59.847355,
+     "at": "2026-12-06T16:17:58.764Z"
+    },
+    {
+     "name": "IKARIA ANGEL",
+     "kind": "Cargo",
+     "knots": 1,
+     "to": "RUULU",
+     "lon": 25.98255,
+     "lat": 59.82577,
+     "at": "2026-12-06T16:23:40.965Z"
+    },
+    {
+     "name": "AMIS DOLPHIN",
+     "kind": "Cargo",
+     "knots": 1,
+     "to": "FI RAA",
+     "lon": 23.706123,
+     "lat": 64.741022,
+     "at": "2026-12-06T16:23:39.685Z"
+    },
+    {
+     "name": "NIMBUS SPB",
+     "kind": "Tanker",
+     "knots": 1,
+     "to": "RU ULU",
+     "lon": 28.388202,
+     "lat": 59.703148,
+     "at": "2026-12-06T14:40:09.450Z"
+    }
+   ],
+   "fetchedAt": "2026-12-06T16:24:16.742Z",
+   "credit": "Source: Fintraffic / digitraffic.fi, license CC 4.0 BY"
   },
   "dams": {
    "asof": null,
@@ -3516,7 +5977,7 @@
      2
     ]
    ],
-   "fetchedAt": "2026-11-30T21:21:09.528Z",
+   "fetchedAt": "2026-12-06T16:24:16.742Z",
    "credit": "© OpenStreetMap contributors (shared credit) + Open Infrastructure Map"
   },
   "datacenters": {
@@ -3624,7 +6085,7 @@
      11
     ]
    ],
-   "fetchedAt": "2026-11-30T21:21:09.528Z",
+   "fetchedAt": "2026-12-06T16:24:16.742Z",
    "credit": "© OpenStreetMap contributors (shared credit)"
   }
  }

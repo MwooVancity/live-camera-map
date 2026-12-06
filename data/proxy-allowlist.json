@@ -15,7 +15,7 @@
     "/api/inaturalist",
     "/api/regional-brief",
     "/@fs/",
-    "/api/flights",
+    "/api/flights/",
     "/api/tomtom",
     "/api/gbfs",
     "/api/radio/click",
@@ -231,6 +231,21 @@
         "GET"
       ],
       "note": "2026-11-24 (plan item 19a): military aircraft list, served by gev/server/providers/aircraft/adsb-lol.js from api.adsb.lol/v2/mil only (line 128); adsb.lol is allowed_per_doc and enabled in data/source-permissions.json. Exact pattern: /api/military/track (tracks.js also calls OpenSky) and /api/military-installations stay denied."
+    },
+    {
+      "id": "civil-flights",
+      "pattern": "^/api/flights(\\?.*)?$",
+      "probe": "/api/flights",
+      "expect": [
+        200,
+        429,
+        502,
+        503
+      ],
+      "methods": [
+        "GET"
+      ],
+      "note": "2026-12-06 (owner: use everything except OpenSky): civil aircraft from adsb.lol (ODbL, allowed_per_doc) via the regional fallback in gev/server/providers/aircraft/opensky.js (network error -> serveAdsbLolPointFallback). OpenSky is never reached: ops/deploy/docker-compose.yml points opensky-network.org and auth.opensky-network.org at 127.0.0.1 inside the gev container (tests/exclusion checks it). /api/flights/track stays denied."
     },
     {
       "id": "fire-perimeters",

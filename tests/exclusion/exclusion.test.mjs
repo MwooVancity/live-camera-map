@@ -169,7 +169,7 @@ test('every restricted/unknown/mustNotShip permission row is classified into an 
 
 test('named restricted sources are each denied on every route we know serves them', () => {
   const must = {
-    opensky: ['/api/flights'], ghostmaps: ['/api/ghostmaps/catalog'], inaturalist: ['/api/inaturalist/grid'], 'google-news': ['/api/regional-brief'],
+    opensky: ['/api/flights/track?icao24=abc123'], ghostmaps: ['/api/ghostmaps/catalog'], inaturalist: ['/api/inaturalist/grid'], 'google-news': ['/api/regional-brief'],
     gvp: ['/api/library/data/gvp-holocene-volcanoes'], telegeography: ['/src/data/local_data/telegeography_submarine_cables/cable-geo.json'],
     'bhote-koshi': ['/events/bhote-koshi-2026/event.json'], 'nyc-dot': ['/api/cctv/frame/nyc-1', '/api/cctv/media/nyc-1', '/api/cctv/stream/nyc-1'],
   };
@@ -182,6 +182,16 @@ test('named restricted sources are each denied on every route we know serves the
       for (const method of METHODS) assert.equal(nginxAllows(m, method, p), false, `${method} ${p}`);
     }
   }
+});
+
+// /api/flights is open only because OpenSky cannot be reached from the gev container; without these lines it would serve OpenSky data
+export const openskyBlocked = (compose) => ['opensky-network.org', 'auth.opensky-network.org'].every((h) => new RegExp(`^\\s+- "${h.replace(/\./g, '\\.')}:127\\.0\\.0\\.1"$`, 'm').test(compose));
+test('OpenSky hosts are blackholed in the gev container while /api/flights is open; removing a line FAILS', () => {
+  const compose = read('ops/deploy/docker-compose.yml');
+  const m = nginxModel(real.nginxText);
+  if (nginxAllows(m, 'GET', '/api/flights')) assert.ok(openskyBlocked(compose), '/api/flights is open but OpenSky is not blackholed');
+  assert.equal(openskyBlocked(compose.replace('"auth.opensky-network.org:127.0.0.1"', '"x:127.0.0.1"')), false);
+  assert.equal(nginxAllows(m, 'GET', '/api/flights/track?icao24=abc123'), false);
 });
 
 test('session 3B regressions stay fixed: gvp library id, /events/, telegeography data files', () => {

@@ -73,10 +73,29 @@ export const PARTS = {
       return { asof: iso(d.fetchedAt), total: all.length, rows: all.filter((r) => r.source === 'wikidata' && /^https:\/\/en\.wikipedia\.org\//.test(r.url || '') && Number.isInteger(r.year) && r.name).map((r) => ({ name: s(r.name), type: s(r.vesselType, 60), year: r.year, lat: num(r.lat), lon: num(r.lon), url: s(r.url, 200) })).sort((a, b) => b.year - a.year).slice(0, 40) };
     },
   },
+  cyclones: {
+    perm: ['noaa-nhc-cphc-advisories-www-nhc-noaa-gov-currentstorms-json-the-mapservices-wea', 'joint-typhoon-warning-center-jtwc-warnings-www-metoc-navy-mil-jtwc-rss-jtwc-rss-'], url: MAP + 'cyclones', mayBeEmpty: true,
+    read: (d) => { if (d.unavailable) throw new Error('cyclones: unavailable'); return { asof: iso(d.fetchedAt), rows: list(d.storms, 'cyclones').map((r) => ({ name: s(r.name, 60), kind: s(r.classification, 10), basin: s(r.basin, 10), agency: s(r.agency, 10).toUpperCase(), wind: num(r.windKt), pressure: num(r.pressureHpa), at: iso(r.positionAt), lat: num(r.position?.latitude), lon: num(r.position?.longitude), url: /^https:\/\//.test(r.advisoryUrl || '') ? s(r.advisoryUrl, 200) : '' })).filter((r) => r.name && r.at && r.lat !== null && r.lon !== null).sort((a, b) => (b.wind ?? 0) - (a.wind ?? 0)) }; },
+  },
+  radio: {
+    perm: ['radio-browser'], url: MAP + 'radio/stations',
+    read: (d) => { const all = list(d.stations, 'radio').filter((r) => r.name && r.country); return { asof: null, total: all.length, rows: top(tally(all, (r) => s(r.country, 60)), 60), langs: top(tally(all.flatMap((r) => (r.languages || []).slice(0, 1).map((l) => ({ l }))), (x) => s(x.l, 30)), 15) }; },
+  },
+  ships: {
+    perm: ['digitraffic-marine-ais'], urls: ['https://meri.digitraffic.fi/api/ais/v1/locations', 'https://meri.digitraffic.fi/api/ais/v1/vessels'], headers: { 'Digitraffic-User': 'godseyeview.ca' },
+    read: ([loc, ves]) => {
+      const meta = new Map(list(ves, 'ships').map((v) => [v.mmsi, v]));
+      const kind = (t) => (t >= 60 && t < 70 ? 'Passenger' : t >= 70 && t < 80 ? 'Cargo' : t >= 80 && t < 90 ? 'Tanker' : t === 30 ? 'Fishing' : t === 52 ? 'Tug' : t === 36 || t === 37 ? 'Sailing or pleasure' : 'Other');
+      const all = list(loc.features, 'ships').map((f) => { const m = meta.get(f.mmsi) || {}; return { name: s(m.name, 40), kind: kind(m.shipType), knots: num(f.properties?.sog), to: s(m.destination, 40), lon: num(f.geometry?.coordinates?.[0]), lat: num(f.geometry?.coordinates?.[1]), at: iso(f.properties?.timestampExternal) }; }).filter((r) => r.lat !== null && r.lon !== null && r.at);
+      const moving = all.filter((r) => r.name && r.knots !== null && r.knots >= 1 && r.knots < 60);
+      return { asof: iso(loc.dataUpdatedTime) || all.map((r) => r.at).sort().at(-1), total: all.length, byKind: top(tally(all, (r) => r.kind), 10), rows: moving.sort((a, b) => b.knots - a.knots).slice(0, 300) };
+    },
+  },
   dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25) }) },
   datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25) }) },
 };
-const getUrl = async (p) => { const r = await fetch(p.url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(90000) }); if (!r.ok) throw new Error('HTTP ' + r.status); const t = await r.text(); return p.text ? t : JSON.parse(t); };
+const getOne = async (url, p) => { const r = await fetch(url, { headers: { 'User-Agent': UA, ...p.headers }, signal: AbortSignal.timeout(90000) }); if (!r.ok) throw new Error('HTTP ' + r.status); const t = await r.text(); return p.text ? t : JSON.parse(t); };
+const getUrl = (p) => (p.urls ? Promise.all(p.urls.map((u) => getOne(u, p))) : getOne(p.url, p));
 const getFile = (p) => { if (!existsSync(p.file)) throw new Error('no upstream folder'); return readFileSync(p.file, 'utf8').split('\n').filter(Boolean).map((x) => JSON.parse(x)); };
 
 export async function run({ get, outFile = join(ROOT, 'data', 'conditions', 'layers.json'), now = new Date(), perms, log = console.log } = {}) {

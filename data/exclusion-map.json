@@ -31,23 +31,18 @@
       "mechanism": "server-proxied",
       "routes": [
         {
-          "route": "/api/flights",
-          "evidence": "gev/server/providers/aircraft/opensky.js:494"
-        },
-        {
           "route": "/api/flights/track",
           "evidence": "gev/server/providers/aircraft/tracks.js:67 (upstream :85)"
         }
       ],
       "probePaths": [
-        "/api/flights",
-        "/api/flights?extended=1",
         "/api/flights/track?icao24=abc123"
       ],
       "proxyEnforced": true,
       "permissionIds": [
         "opensky-network"
-      ]
+      ],
+      "note": "2026-12-06: /api/flights is open but OpenSky is unreachable from the container (egress blackhole in docker-compose.yml); only /api/flights/track still reaches OpenSky code, so it stays denied."
     },
     {
       "id": "ghostmaps",
@@ -581,6 +576,13 @@
         "inciweb-inciweb-wildfire-gov"
       ],
       "reason": "firePerimeters.js calls only services3.arcgis.com (NIFC WFIGS) and inciweb.wildfire.gov; both US public domain, allowed_per_doc, enabled. Plan item 19b, 2026-11-24."
+    },
+    "civil-flights": {
+      "basis": "enabled-source",
+      "sourceIds": [
+        "adsb-lol-point-api"
+      ],
+      "reason": "exact /api/flights only: OpenSky hosts point at 127.0.0.1 in the gev container (ops/deploy/docker-compose.yml, checked by tests/exclusion), so gev/server/providers/aircraft/opensky.js always takes its adsb.lol regional fallback (opensky_proxy_error_regional_fallback). Owner 2026-12-06: use everything except OpenSky."
     },
     "military-aircraft": {
       "basis": "enabled-source",

@@ -21,6 +21,10 @@ services:
       AISSTREAM_API_KEY: ${AISSTREAM_API_KEY:-}
       FIRMS_MAP_KEY: ${FIRMS_MAP_KEY:-}
       MAPILLARY_CLIENT_TOKEN: ${MAPILLARY_CLIENT_TOKEN:-}
+    # OpenSky is non-commercial: it must never be reached. Its hosts point at this container itself, so /api/flights falls back to adsb.lol (tests/exclusion checks these two lines).
+    extra_hosts:
+      - "opensky-network.org:127.0.0.1"
+      - "auth.opensky-network.org:127.0.0.1"
     # NO ports: only the proxy container can reach gev:4173 over the private network.
     expose:
       - "4173"

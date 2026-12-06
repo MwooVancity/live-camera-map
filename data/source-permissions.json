@@ -1609,6 +1609,32 @@
       }
     },
     {
+      "id": "digitraffic-marine-ais",
+      "name": "Fintraffic / Digitraffic marine AIS (vessel locations and metadata, meri.digitraffic.fi)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "CC BY 4.0 — attribution REQUIRED",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "terms of service: Fintraffic’s open data is licensed under the Creative Commons 4.0 By license. It gives the right to distribute, remix, tweak, and build upon our data, even commercially, as long as you credit the source for the original creation.",
+      "attribution": "\"Source: Fintraffic / digitraffic.fi, license CC 4.0 BY\"",
+      "provenance": "https://www.digitraffic.fi/en/terms-of-service/ (read 2026-12-06)",
+      "reviewedAt": "2026-12-06",
+      "reviewedBy": "claude-terms-page",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "CC BY 4.0",
+        "url": "https://www.digitraffic.fi/en/terms-of-service/"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
       "id": "drivebc-government-of-british-columbia",
       "name": "DriveBC (Government of British Columbia)",
       "section": "Live sources (fetched at runtime — not stored in this repo)",
