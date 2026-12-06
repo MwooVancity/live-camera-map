@@ -527,6 +527,10 @@
       "basis": "static-boot",
       "reason": "same route as vite-modules, boot probe"
     },
+    "vite-virtual": {
+      "basis": "static-boot",
+      "reason": "Vite virtual helper modules (plugin-vue:export-helper) the app imports at boot; code, no data"
+    },
     "cctv-sources": {
       "basis": "enabled-source",
       "sourceIds": [

@@ -170,6 +170,19 @@
       "note": "dev-server source is public by design (session3-findings #2); no secret may be in the image. Restricted bundled DATA files under /src/data/local_data/ are carved out by `deny`; restricted bundled CODE modules (bhoteKoshiFloodPath.js) cannot be, the app imports them at boot (session4 gap BK-1)"
     },
     {
+      "id": "vite-virtual",
+      "pattern": "^/@id/__x00__[A-Za-z0-9_@.+~=,:/-]+(\\?.*)?$",
+      "probe": "/@id/__x00__plugin-vue:export-helper",
+      "expect": [
+        200
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "note": "2026-12-06: Vite virtual modules carry a colon (plugin-vue:export-helper); without this the live map hung on its splash (403). Colon allowed only after /@id/__x00__."
+    },
+    {
       "id": "src-boot",
       "pattern": "^/(@vite|@id|src|node_modules|server|build)/[A-Za-z0-9_@.+~=,/-]+(\\?.*)?$",
       "probe": "/src/main.js",
