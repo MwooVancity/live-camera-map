@@ -12,6 +12,7 @@ import { feedStatus, FEEDS_BY_REGION, fiRoads, tflRoads } from '../../../../lib/
 import { regionsWithPages, curatedPlaces, creditLine, cityRoute, regionRoute, countryRoute, isIndexable, regionIsIndexable, regionInfo } from '../../../../lib/pages.mjs';
 import { cleanLabel, SHARED_LINK_NOTE } from '../../../../lib/labels.mjs';
 import { corridorsOfRegion } from '../../../../lib/corridors.mjs';
+import LiveWall from '../../../../components/LiveWall.astro';
 import { loadHealth, cityHealth, linkCheckText, statusWords, MEANING, signText } from '../../../../lib/health.mjs';
 
 export function getStaticPaths() {
@@ -46,6 +47,7 @@ const london = info.sourceId === 'tfl-jamcams' ? tflRoads(regionCams) : [];
 ---
 <Base title={`${shown} ${word}: ${total} official links | ${SITE_NAME}`} description={`${total} ${shown} ${word} linked to the official source${cities.length ? ', by city' : ''}, with coverage and last update date.`} route={regionRoute(region)} crumbs={[{ name: 'All cameras', route: '/cameras/' }, { name: country.countryName, route: countryRoute(country.countrySlug) }, { name: regionName, route: regionRoute(region) }]} noindex={!regionIsIndexable(cameras, region)}>
   <h1>{shown} {word}</h1>
+  <LiveWall cams={regionCams} health={loadHealth()} title={`Live in ${shown} now`} />
   {(info.listAll || fi.length > 0 || london.length > 0) && <p class="jump">{info.listAll && <a href="#camera-list">Camera list</a>}{(fi.length > 0 || london.length > 0) && <a href="#alerts">Road alerts</a>}</p>}
   
   <div class="pick">

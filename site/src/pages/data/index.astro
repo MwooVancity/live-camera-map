@@ -28,7 +28,7 @@ const mb = (b) => (b / 1048576).toFixed(1) + ' MB';
       <thead><tr><th>Source</th><th>Rows</th><th>Licence on record</th><th>Credit wording</th></tr></thead>
       <tbody>{m.sources.map((s) => <tr><td>{s.name}</td><td>{s.count}</td><td>{s.licence}</td><td>{s.attribution}</td></tr>)}</tbody>
     </table>
-    <p class="meta">A licence on a camera list is not always a licence on the pictures behind the links; we show no pictures.</p>
+    <p class="meta">A licence on a camera list is not always a licence on the pictures behind the links; pictures appear only where the agency allows it, loaded from the agency and never stored.</p>
   </section>
   <section data-block="csv-columns" data-basis="registry" data-source="God's Eye View export format" data-asof={m.asof} data-count={m.columns.length}>
     <h2>Columns</h2>

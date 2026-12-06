@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Earth from '../components/Earth.astro';
+import LiveWall from '../components/LiveWall.astro';
 import { roadSlug } from '../../../ops/importers/lib/registry.mjs';
 import { SITE_URL, SITE_NAME } from '../config.mjs';
 import { cameras, countsBy, registryDate, loadedDistricts, splitCount, riverTail } from '../lib/data.mjs';
@@ -45,7 +46,7 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
     <p class="kicker">Free. {nCountries} countries. {sourcesN} public sources.</p>
     <h1>Find public traffic cameras on one&nbsp;globe.</h1>
     <p class="lead">Pick a road or city, open each camera at its official source, and see alerts, fires and quakes around it. Independent, no account.</p>
-    <p class="meta" data-free>Everything here is free, with no paid plan: the 3D globe, every camera link and its latest link check, and the camera lists as CSV, GeoJSON and KML downloads. At least one large camera map site sells its 3D globe and data export as monthly paid plans (its price page, read 2026-11-24).</p>
+    <p class="meta" data-free>Free to use: no account, no sign-up, no view limit. No paid plan is currently offered.</p>
     <div id="hero-search" class="search hero-search" role="search">
       <form hidden>
         <label class="sr" for="hero-search-box">Search cities, roads and places</label>
@@ -56,6 +57,7 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
       <noscript>Search needs JavaScript. <a href="/cameras/">Cameras by place</a> <a href="/roads/">Cameras by road</a></noscript>
     </div>
     <p class="actions"><a class="cta" href="/near/">What is near me</a> <a class="cta2" href="/map/">Open the globe</a> <a class="cta2" href="/cameras/">Browse all cameras</a></p>
+    <LiveWall cams={cameras} health={loadHealth()} title="Live from road agencies right now" />
     <script type="application/json" id="near-data" set:html={JSON.stringify(near).replace(/</g, '\\u003c')}></script>
     <p class="quick">{[roads[0] && [`${roads[0]}`, `/roads/${roadSlug(roads[0])}/`, byRoad[roads[0]]], ['Donner Pass', '/passes/donner-pass/', 0], ...places.filter((p) => ['Los Angeles', 'Seattle', 'Atlanta'].includes(p.city)).map((p) => [p.city, cityRoute(p.region, p.city), p.n])].filter(Boolean).slice(0, 5).map(([name, href, k]) => <a href={href}>{name}{k > 0 && <> <span>{num(k)}</span></>}</a>)}</p>
     <dl class="tiles big"><div><dt>Traffic cameras</dt><dd>{num(traffic)}</dd></div><div><dt>Countries</dt><dd>{nCountries}</dd></div><div><dt>Public sources</dt><dd>{sourcesN}</dd></div>{check && <div><dt>Link checked</dt><dd>{num(total - unchecked)}</dd></div>}</dl>

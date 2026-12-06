@@ -21,7 +21,8 @@ body > header:not(#x) a:not(.brand) { color: var(--label); font-size: 0.8rem; pa
 body > header:not(#x) a:not(.brand):hover, body > header:not(#x) a[aria-current] { color: var(--cta); border-color: var(--accent-dim); background: var(--accent-dim); }
 nav.crumbs:not(#x) { font-family: var(--font-mono); font-size: 0.82rem; color: var(--label); margin: 4px 0 14px; overflow-wrap: anywhere; }
 nav.crumbs:not(#x) a { color: var(--label); }
-main h1 { font-family: var(--font-mono); font-weight: 700; font-size: clamp(1.4rem, 4.2vw, 2.1rem); letter-spacing: 0.02em; margin: 0 0 10px; }
+/* 2026-12-06 owner "boring" + ChatGPT review: headlines and questions in sans-serif; monospace only for small data labels (h2) */
+main h1 { font-family: var(--font-body); font-weight: 800; font-size: clamp(1.75rem, 5.5vw, 2.75rem); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 12px; }
 
 /* panels: every data block and the plain page body */
 main section[data-block], main .panel, body > footer:not(#x) { background: var(--glass); border: 1px solid var(--glass-line); border-radius: var(--radius); padding: 14px 18px 18px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38); }

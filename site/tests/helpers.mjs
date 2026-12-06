@@ -10,7 +10,11 @@ export const CAMERA_HOSTS = ['cwwp2.dot.ca.gov', 'wzmedia.dot.ca.gov', 'drivebc.
 import { pictureHosts } from '../../ops/harness/page-gate.mjs';
 const reg = (n) => JSON.parse(readFileSync(resolve(process.cwd(), '../data/camera-registry', n), 'utf8'));
 export const PIC_HOSTS = new Set(pictureHosts(reg('cameras.json'), reg('sources.json')));
-export const stripPics = (html) => html.replace(/<figure class="campic"[^>]*><img [^>]*?src="([^"]+)"[^>]*>[\s\S]*?<\/figure>/g, (all, src) => { try { return PIC_HOSTS.has(new URL(src.replace(/&amp;/g, '&')).hostname) ? '' : all; } catch { return all; } });
+const allowedPic = (all, src) => { try { return PIC_HOSTS.has(new URL(src.replace(/&amp;/g, '&')).hostname) ? '' : all; } catch { return all; } };
+// approved agency pictures: CamPic figures and LiveWall tiles; a picture from any other host stays in the page and fails the caller's check
+export const stripPics = (html) => html
+  .replace(/<figure class="campic"[^>]*><img [^>]*?src="([^"]+)"[^>]*>[\s\S]*?<\/figure>/g, allowedPic)
+  .replace(/<a class="lw-tile"[^>]*><img [^>]*?src="([^"]+)"[^>]*>[\s\S]*?<\/a>/g, allowedPic);
 
 function walk(dir, out = []) {
   for (const f of readdirSync(dir)) {

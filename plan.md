@@ -19,7 +19,7 @@ Goal: beat godsviewai.com, argosatlas.com, godseyeview.space. Older text: docs/a
 - Say "go live" after ChatGPT GO. Buy server; Hetzner console: add SSH key, send IP.
 - iPhone map test; 5 people find a named camera in 20 s.
 - Social accounts (post nothing before go-live). Keys via `gh secret set NAME --repo MwooVancity/live-camera-map`.
-- About page: name the operator? Brand: keep name, rename on complaint (owner 11-29).
+- About page: name the operator? Brand: keep name, rename on complaint (owner 11-29). NEW 12-06: ChatGPT says GEV brand policy bars hosted copies using the name (launch blocker); rename to match godsatlas.com? (packet argos-alternative-seo.md)
 
 ## 2. PARKED (not now)
 - Guides (0 of 5 pass), uses film (rights open), Spanish, border/ferry/hazard pages, sign-up keys (Ontario, WSDOT, Georgia...), ads.

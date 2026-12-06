@@ -1,0 +1,85 @@
+---
+// Live wall: real agency pictures, loaded by the visitor's browser straight from each agency (never proxied, cached or stored),
+// only for sources whose terms allow display (pictureOk) and cameras that answered our last check. Tiles cycle through the pool,
+// so the first screen moves with real data. Beats Argos by: no account and no view limit; every tile names the agency and links to its camera.
+import { sourceOf } from '../lib/data.mjs';
+import { pictureOk } from '../lib/health.mjs';
+import { cleanLabel } from '../lib/labels.mjs';
+const { cams = [], health = null, tiles = 6, pool = 36, title = 'Live from the road agencies' } = Astro.props;
+// one camera per city first, then fill: variety beats 30 views of one junction
+const ok = cams.filter((c) => c.feedType === 'still' && health?.cameras?.[c.id]?.status === 'reachable' && pictureOk(c, sourceOf(c.sourceId), health.cameras[c.id]));
+const seen = new Set(), picked = [];
+for (const c of ok) { const k = `${c.city || c.regionSlug}|${c.road || ""}`; if (!seen.has(k)) { seen.add(k); picked.push(c); } if (picked.length >= pool) break; }
+for (const c of ok) { if (picked.length >= pool) break; if (!picked.includes(c)) picked.push(c); }
+const items = picked.map((c) => ({ u: c.officialUrl, n: cleanLabel(c), p: c.city || c.regionName || '', a: sourceOf(c.sourceId)?.name || 'the agency', h: c.officialUrl }));
+const first = items.slice(0, tiles);
+---
+{first.length >= 2 && (
+  <section class="livewall" aria-label={title} data-pool={JSON.stringify(items)}>
+    <p class="lw-head"><span class="lw-dot" aria-hidden="true"></span> {title} <button type="button" class="lw-pause" hidden aria-pressed="false">Pause</button></p>
+    <div class="lw-grid">
+      {first.map((it) => (
+        <a class="lw-tile" href={it.h} rel="noopener">
+          <img src={it.u} alt={`Latest picture: ${it.n}, ${it.p}`} width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          <span class="lw-cap"><b>{it.n}</b> {it.p}<small>Picture: {it.a}</small></span>
+        </a>
+      ))}
+    </div>
+  </section>
+)}
+<script>
+  // Each tile swaps to the next pooled picture every few seconds (staggered), only after the new picture has loaded; failures are skipped.
+  for (const wall of document.querySelectorAll<HTMLElement>('.livewall')) {
+    const pool = JSON.parse(wall.dataset.pool || '[]');
+    const tiles = [...wall.querySelectorAll<HTMLAnchorElement>('.lw-tile')];
+    let next = tiles.length;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    tiles.forEach((t) => t.querySelector('img')!.addEventListener('error', () => swap(t), { once: true }));
+    function swap(t: HTMLAnchorElement, tries = 0) {
+      if (tries > pool.length || !pool.length) return;
+      const it = pool[next++ % pool.length];
+      const img = new Image();
+      img.referrerPolicy = 'no-referrer';
+      img.onload = () => {
+        const old = t.querySelector('img')!;
+        img.alt = `Latest picture: ${it.n}, ${it.p}`; img.width = 320; img.height = 180; img.className = 'lw-in';
+        t.href = it.h; t.querySelector('.lw-cap')!.innerHTML = '';
+        const cap = t.querySelector('.lw-cap')!; const b = document.createElement('b'); b.textContent = it.n; const s = document.createElement('small'); s.textContent = `Picture: ${it.a}`;
+        cap.append(b, ` ${it.p}`, s);
+        old.replaceWith(img);
+      };
+      img.onerror = () => swap(t, tries + 1);
+      img.src = it.u;
+    }
+    // Agencies and phone data matter: swap only while the wall is on screen, at most 3 rounds, never on data saver or 2g; a Pause button (WCAG 2.2.2).
+    const net = (navigator as any).connection;
+    const thrifty = net?.saveData || /2g/.test(net?.effectiveType || '');
+    if (!calm && !thrifty && pool.length > tiles.length) {
+      let onScreen = false, paused = false, swaps = 0;
+      const max = tiles.length * 3;
+      new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(wall);
+      const btn = wall.querySelector<HTMLButtonElement>('.lw-pause')!;
+      btn.hidden = false;
+      btn.addEventListener('click', () => { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause'; btn.setAttribute('aria-pressed', String(paused)); });
+      tiles.forEach((t, i) => setTimeout(() => { const id = setInterval(() => { if (swaps >= max) { clearInterval(id); btn.hidden = true; return; } if (onScreen && !paused && document.visibilityState === 'visible') { swaps++; swap(t); } }, 6000); }, i * 1000));
+    }
+  }
+</script>
+<style>
+  .livewall { margin: 1.25rem 0; }
+  .lw-head { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.5rem; }
+  .lw-dot { width: 8px; height: 8px; border-radius: 50%; background: #ff3b3b; box-shadow: 0 0 8px #ff3b3b; animation: lw-pulse 1.6s infinite; }
+  @keyframes lw-pulse { 50% { opacity: 0.3; } }
+  .lw-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  @media (min-width: 760px) { .lw-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; } }
+  .lw-tile { position: relative; display: block; border-radius: 10px; overflow: hidden; background: rgba(0, 212, 255, 0.08); text-decoration: none; color: #fff; }
+  .lw-tile img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .lw-in { animation: lw-fade 0.8s ease; }
+  @keyframes lw-fade { from { opacity: 0; } }
+  @media (max-width: 759px) { .lw-tile:nth-child(n + 5) { display: none; } }
+  .lw-pause { margin-left: auto; font: inherit; font-size: 0.7rem; padding: 2px 10px; border-radius: 999px; border: 1px solid rgba(0, 212, 255, 0.5); background: transparent; color: inherit; cursor: pointer; }
+  .lw-cap { position: absolute; inset: auto 0 0 0; padding: 10px 8px 5px; font-size: 0.72rem; line-height: 1.25; background: linear-gradient(transparent, rgba(0, 0, 0, 0.82)); }
+  .lw-cap b { display: block; font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lw-cap small { display: block; opacity: 0.75; font-size: 0.62rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (prefers-reduced-motion: reduce) { .lw-dot, .lw-in { animation: none; } }
+</style>
