@@ -1,7 +1,7 @@
 // Claude Code PreToolUse hook: refuse any write under gev/. Reads the hook JSON on stdin. Exit 2 = blocked.
 // Reads of gev/ are fine. Set GEV_BASELINE=1 to allow the baseline script's npm install inside gev/.
 import { fileURLToPath } from 'node:url';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { editVerdict } from './gev-first.mjs';
 import { dirname, isAbsolute, relative, resolve } from 'node:path';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -11,9 +11,20 @@ if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === resolve(
   process.stdin.on('end', () => {
     let j = {};
     try { j = JSON.parse(raw); } catch { process.exit(0); }
-    const msg = decide(j.tool_name, j.tool_input || {}) || editVerdict(j);
+    const msg = decide(j.tool_name, j.tool_input || {}) || editVerdict(j) || overBudget(j.tool_name, j.tool_input || {}, slowNow());
     if (msg) { console.error(`BLOCKED by ops/harness/hook-pretool.mjs: ${msg}`); process.exit(2); }
   });
+}
+
+// 5-step gate B (ChatGPT 2026-12-06-enforce-five-step.md): while a deploy is over its time budget, no NEW feature files
+// (pages, components, importers, workflows). Edits to existing files stay allowed, so the slow job itself can be fixed.
+// The slow list is the prompt hook's cache (ops/logs/ci-state.json, from GitHub's own job times); missing cache = no block.
+const slowNow = () => { try { return JSON.parse(readFileSync(resolve(ROOT, 'ops/logs/ci-state.json'), 'utf8')).slow || []; } catch { return []; } };
+export function overBudget(tool, input, slow, exists = existsSync) {
+  if (tool !== 'Write' || !slow.length || typeof input.file_path !== 'string') return null;
+  const full = resolve(ROOT, input.file_path), rel = relative(ROOT, full).replaceAll('\\', '/');
+  if (exists(full) || !/^(site\/src\/(pages|components)|ops\/importers|\.github\/workflows)\//.test(rel)) return null;
+  return `SLOW DEPLOY (${slow.join(', ')}): no new features until it is back under budget. Measure its steps and cut them first (edits to existing files are allowed).`;
 }
 
 export function decide(tool, input) {

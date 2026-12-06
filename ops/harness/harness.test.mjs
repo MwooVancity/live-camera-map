@@ -5,7 +5,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync } from 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { decide } from './hook-pretool.mjs';
+import { decide, overBudget } from './hook-pretool.mjs';
 import { gate } from './page-gate.mjs';
 
 // ---- hook: gev/ immutability ----
@@ -451,6 +451,13 @@ test('no failure emails: every workflow job has continue-on-error, deploys are n
   assert.deepEqual(slowJobs(ans([suite('production', '2', 'SUCCESS', 44)])), ['production/deploy 44 min (budget 25)'], 'a slow green deploy is named');
   assert.deepEqual(slowJobs(ans([suite('production', '3', 'SUCCESS', 20)], [suite('production', '2', 'SUCCESS', 44)])), [], 'a later fast run clears it');
   assert.deepEqual(slowJobs(ans([suite('tests', '2', 'SUCCESS', 90)])), [], 'only deploys have a budget');
+  const slow = ['production/deploy 44 min (budget 25)'], no = () => false, yes = () => true;
+  assert.match(overBudget('Write', { file_path: 'site/src/pages/new-thing/index.astro' }, slow, no), /SLOW DEPLOY/, 'a new page is blocked while a deploy is over budget');
+  assert.match(overBudget('Write', { file_path: '.github/workflows/new.yml' }, slow, no), /SLOW DEPLOY/, 'a new workflow is blocked too');
+  assert.equal(overBudget('Write', { file_path: 'site/src/pages/map/index.astro' }, slow, yes), null, 'rewriting an existing file (a fix) is allowed');
+  assert.equal(overBudget('Write', { file_path: 'ops/harness/x.mjs' }, slow, no), null, 'new harness or deploy-fix files are allowed');
+  assert.equal(overBudget('Edit', { file_path: 'site/src/pages/new/index.astro' }, slow, no), null, 'edits are allowed');
+  assert.equal(overBudget('Write', { file_path: 'site/src/pages/new/index.astro' }, [], no), null, 'no slow deploy, no block');
   const f2 = join(mkdtempSync(join(tmpdir(), 'ci-')), 'y.json');
   assert.match(ciLine(1e12, () => JSON.stringify(ans([suite('production', '2', 'SUCCESS', 44)])), f2), /SLOW DEPLOY: production\/deploy 44 min/);
 });
