@@ -178,7 +178,8 @@ jobs:
           for D in godsatlas.com www.godsatlas.com; do
             curl -s -X POST "$CF/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/worldtrafficcameras/domains" -H "$A" -H "Content-Type: application/json" --data "{\"name\":\"$D\"}" | head -c 300; echo
             [ -n "$ZONE" ] || continue
-            cur=$(curl -s "$CF/zones/$ZONE/dns_records?name=$D" -H "$A" | jq -r '.result[0].content // empty')
+            # only web records count: the apex also has MX/TXT (email), which made the first fix skip it (2026-12-06)
+            cur=$(curl -s "$CF/zones/$ZONE/dns_records?name=$D" -H "$A" | jq -r '[.result[] | select(.type=="CNAME" or .type=="A" or .type=="AAAA")][0].content // empty')
             if [ -z "$cur" ]; then
               curl -s -X POST "$CF/zones/$ZONE/dns_records" -H "$A" -H "Content-Type: application/json" --data "{\"type\":\"CNAME\",\"name\":\"$D\",\"content\":\"worldtrafficcameras.pages.dev\",\"proxied\":true}" | jq -c '{success,errors}'
             elif [ "$cur" != "worldtrafficcameras.pages.dev" ]; then echo "::warning::$D already points at $cur; left unchanged"; fi
