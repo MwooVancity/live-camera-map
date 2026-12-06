@@ -23,7 +23,7 @@ test('hook blocks Bash writes in gev/, allows reads', () => {
   assert.ok(decide('Bash', { command: 'git -C gev checkout main' }));
   for (const command of ['rm -rf /c/Users/x/live-camera-map/gev/src', 'rm -rf "$PWD/gev/src"', 'cd ./gev; rm a', 'sed -Ei s/a/b/ gev/a', 'perl -i -pe 1 gev/a', 'npm i --prefix gev']) assert.ok(decide('Bash', { command }), command);
   assert.ok(decide('Edit', { file_path: 'C:/x/GEV/src/a.js' }));
-  assert.strictEqual(decide('Bash', { command: 'curl https://godseyeview.ca/ > out.txt; rm out.txt' }), null);
+  assert.strictEqual(decide('Bash', { command: 'curl https://godsatlas.com/ > out.txt; rm out.txt' }), null);
   assert.strictEqual(decide('Bash', { command: 'git -C gev status --porcelain' }), null);
   assert.strictEqual(decide('Bash', { command: 'cat gev/SECURITY.md' }), null);
   assert.strictEqual(decide('Bash', { command: 'node tests/immutability/check.mjs' }), null);

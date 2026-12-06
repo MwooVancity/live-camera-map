@@ -1,4 +1,4 @@
-Contact: mailto:contact@godseyeview.ca
+Contact: mailto:contact@godsatlas.com
 Expires: 2027-11-01T00:00:00.000Z
-Canonical: https://godseyeview.ca/.well-known/security.txt
+Canonical: https://godsatlas.com/.well-known/security.txt
 Preferred-Languages: en

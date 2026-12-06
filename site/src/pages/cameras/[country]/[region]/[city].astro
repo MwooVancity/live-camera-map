@@ -15,6 +15,7 @@ import { cleanLabel, SHARED_LINK_NOTE } from '../../../../lib/labels.mjs';
 import { loadHealth, cityHealth, linkCheckText, statusWords, MEANING } from '../../../../lib/health.mjs';
 import { roadSlug, countryOf } from '../../../../../../ops/importers/lib/registry.mjs';
 import LiveBlock from '../../../../components/LiveBlock.astro';
+import { loadLayers, freshPart } from '../../../../lib/layer-pages.mjs';
 
 export function getStaticPaths() {
   return curatedPlaces(cameras).map((p) => ({ params: { country: countryOf(p.region).countrySlug, region: p.region, city: slugify(p.city) }, props: { city: p.city } }));
@@ -28,6 +29,8 @@ const here = regionCams.filter((c) => c.city === city);
 const regionName = here[0].regionName;
 const byCity = countsBy(regionCams, 'city'); // counted inside the region: one place name in two regions never merges
 const n = byCity[city];
+const planes = freshPart(loadLayers(), 'cityplanes')?.rows.find((r) => r.key === `${region}/${city}`);
+const planesAt = freshPart(loadLayers(), 'cityplanes')?.asof;
 const roads = Object.entries(countsBy(here, 'road')).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 const onRoads = roads.length ? ` on ${roads.length} road${roads.length === 1 ? '' : 's'}` : ''; // no road field in the list: say nothing, never "0 roads"
 const noRoad = n - roads.reduce((s, r) => s + r[1], 0);
@@ -114,6 +117,15 @@ const plural = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
       ? <p class="meta">Source: {source.name}, districts {loadedDistricts.join(', ')}. Registry date {regionDate}. {linkCheckText(hres)}</p>
       : <p class="meta">Source: {source.name}. {info.credit ? creditLine(source) + ' ' : ''}Registry date {regionDate}. {info.cityText(city)} {linkCheckText(hres)}</p>}
   </section>
+
+  {planes && (
+    <section data-block="planes-overhead" data-basis="live" data-source="adsb.lol" data-asof={planesAt}>
+      <h2 id="planes">Planes over {city} now: {planes.n}</h2>
+      <p>{planes.n === 0 ? 'No civil aircraft were picked up within 15 nautical miles of the cameras at the time below.' : `Civil aircraft within 15 nautical miles of the middle of the ${city} cameras; lowest first.`} Military aircraft are left out. <a href="/layers/flights/">Flight tracker</a></p>
+      {planes.top.length > 0 && <ul>{planes.top.map((p) => <li>{p.flight}{p.type && ` (${p.type})`}: {p.feet < 100 ? 'near the ground' : `${p.feet.toLocaleString('en-US')} ft`}</li>)}</ul>}
+      <p class="meta">Data time {planesAt.slice(0, 16).replace('T', ' ')} UTC. Rebuilt about every three hours. Source: adsb.lol (ODbL).</p>
+    </section>
+  )}
 
   {ga.within > ga.exact && (
     <section data-block="greater-area" data-basis="registry" data-within={ga.within} data-source={source.name} data-asof={regionDate}>

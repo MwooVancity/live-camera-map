@@ -6,7 +6,7 @@ import { join, extname, resolve } from 'node:path';
 
 const { chromium } = createRequire(resolve('package.json'))('playwright-core');
 // Live mode (2026-12-06, ChatGPT: "a passing health check is not a working map"): an https address is opened as a fresh visitor,
-// then reloaded as a returning one (cached app code); both must leave the splash screen. Usage: node ops/deploy/map-smoke.mjs https://live.godseyeview.ca
+// then reloaded as a returning one (cached app code); both must leave the splash screen. Usage: node ops/deploy/map-smoke.mjs https://live.godsatlas.com
 if (/^https:\/\//.test(process.argv[2] || '')) {
   const b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const p = await b.newPage({ viewport: { width: 900, height: 600 } }), errs = [];

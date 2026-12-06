@@ -1,5 +1,5 @@
 name: production
-# Builds the real site (godseyeview.ca) with fresh feeds and deploys it to Cloudflare Pages.
+# Builds the real site (godsatlas.com) with fresh feeds and deploys it to Cloudflare Pages.
 # Does NOTHING until the owner adds the two repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (plan.md owner to-do),
 # so it adds no load before it can deploy. AFTER the secrets are set, staging.yml and this workflow BOTH run every importer and an 18-minute
 # health probe every 3 hours (twice the source load): owner decision B13 (code review 2026-11-25), schedules unchanged until it is made.
@@ -15,7 +15,7 @@ concurrency:
   group: production
   cancel-in-progress: false # a deploy takes about 30 min: queue, never cancel (2026-11-28 three deploys in a row were cancelled and nothing landed)
 env:
-  PUBLIC_SITE_URL: https://godseyeview.ca
+  PUBLIC_SITE_URL: https://godsatlas.com
 jobs:
   configured:
     continue-on-error: true # no failure email (owner 2026-11-29); ops/harness/ci-state.mjs reports it at the next prompt
@@ -136,7 +136,7 @@ jobs:
         env:
           LAUNCH: ${{ vars.LAUNCH }}
           MAP_URL: https://worldtrafficcameras-map.pages.dev/
-          LIVE_MAP_URL: https://${{ vars.MAP_HOST || 'live.godseyeview.ca' }}
+          LIVE_MAP_URL: https://${{ vars.MAP_HOST || 'live.godsatlas.com' }}
           MAP_DEPLOY: ${{ steps.mapdeploy.outcome }}
         run: |
           if [ "$LAUNCH" = "live" ]; then export PUBLIC_NOINDEX=0; else export PUBLIC_NOINDEX=1; fi
@@ -170,12 +170,18 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          for D in godseyeview.ca www.godseyeview.ca; do
-            curl -s -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/worldtrafficcameras/domains" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" --data "{\"name\":\"$D\"}" | head -c 300; echo
+          A="Authorization: Bearer $CLOUDFLARE_API_TOKEN"; CF=https://api.cloudflare.com/client/v4
+          # 2026-12-06: godsatlas.com (Cloudflare Registrar, same account): add the two CNAMEs if missing, then attach both names to the Pages project
+          ZONE=$(curl -s "$CF/zones?name=godsatlas.com" -H "$A" | jq -r '.result[0].id // empty'); echo "zone: ${ZONE:-none}"
+          for D in godsatlas.com www.godsatlas.com; do
+            if [ -n "$ZONE" ] && [ -z "$(curl -s "$CF/zones/$ZONE/dns_records?name=$D" -H "$A" | jq -r '.result[0].id // empty')" ]; then
+              curl -s -X POST "$CF/zones/$ZONE/dns_records" -H "$A" -H "Content-Type: application/json" --data "{\"type\":\"CNAME\",\"name\":\"$D\",\"content\":\"worldtrafficcameras.pages.dev\",\"proxied\":true}" | jq -c '{success,errors}'
+            fi
+            curl -s -X POST "$CF/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/worldtrafficcameras/domains" -H "$A" -H "Content-Type: application/json" --data "{\"name\":\"$D\"}" | head -c 300; echo
           done
       - name: The live domain must load (runs after the deploy, so it blocks nothing; a red run means visitors cannot reach the site)
         run: |
-          for U in https://godseyeview.ca/ https://www.godseyeview.ca/; do
+          for U in https://godsatlas.com/ https://www.godsatlas.com/; do
             curl -sSf --retry 5 --retry-delay 20 --retry-all-errors --max-time 30 -o /dev/null "$U"
             echo "OK $U"
           done

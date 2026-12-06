@@ -1,4 +1,4 @@
-# CLAUDE.md: God's Eye View (godseyeview.ca)
+# CLAUDE.md: God's Eye View (godsatlas.com)
 
 Read `plan.md` first ("## Next" list on top; a turn ends only when it is done, blocked on the owner, or the owner asked a question). Full pre-trim rules with every dated owner quote: `docs/archive/CLAUDE-2026-11-28-before-trim.md`. Rules that a test can check live in `ops/harness/rules.mjs`; this file keeps only what a test cannot check.
   A new owner correction goes in `ops/harness/failures.jsonl` with a test, not a new paragraph here.
@@ -21,7 +21,7 @@ Free, search-first world traffic-camera directory plus the GEV map at /map/. Bea
 ## Working style
 - **HARD RULE: GEV first.** Before any page, style or wording change: read the GEV repo (gev/src/ui, gev/docs) or open the running GEV. The whole site looks and works like the GEV terminal. Gate: ops/harness/gev-first.mjs.
 - **ChatGPT** (Chrome guest/temporary chat) for plan-changing decisions and big reviews, not small lookups. Save the packet first as docs/chatgpt-prompts/YYYY-MM-DD-slug.md from TEMPLATE.md (owner's exact words, facts with sources, evidence, question, GAP CHECK block); read the whole reply; verify claims; log in plan.md section 9 with PROMPT: and MISSING: (harness test enforces).
-- **HARD RULE: videos.** Only Mike uploads, after `node ops/harness/video-gate.mjs --post` passes. godseyeview.ca on screen throughout. Real footage, no stills, no agency picture; Mike sees it.
+- **HARD RULE: videos.** Only Mike uploads, after `node ops/harness/video-gate.mjs --post` passes. godsatlas.com on screen throughout. Real footage, no stills, no agency picture; Mike sees it.
 - **Info-gain debate:** each page type goes through ChatGPT rounds until a round where nobody names anything new that is helpful, true and sourced.
 - **HARD RULE: one plan.** Every task and decision goes in plan.md the moment it is found, one line. No new .md files (hook and harness test refuse them); only ChatGPT packets in docs/chatgpt-prompts/ (decision text goes at the packet's end) and docs/archive/.
 - HARD RULE, trim: plan.md (4 KB) and CLAUDE.md (5 KB), no finished items, no line over 400 characters. A commit over the limit is refused (harness test). Cut text goes to docs/archive/.

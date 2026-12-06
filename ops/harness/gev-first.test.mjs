@@ -24,7 +24,7 @@ test('not a look: refused call, older than two hours, future, empty read, anothe
   assert.deepEqual(missingLook([...code({ min: 121 }), ...screen({ min: 121 })], now), ['code', 'screen']);
   assert.deepEqual(missingLook(code({ min: -60 }), now), ['code', 'screen']);
   assert.deepEqual(missingLook(call('Bash', { command: 'cat gev/src/ui/x.css' }, ''), now), ['code', 'screen']);
-  assert.deepEqual(missingLook(screen({}, 'https://godseyeview.ca/cameras/'), now), ['code', 'screen']);
+  assert.deepEqual(missingLook(screen({}, 'https://godsatlas.com/cameras/'), now), ['code', 'screen']);
   assert.deepEqual(missingLook([...call('mcp__claude-in-chrome__navigate', {}, [{ type: 'text', text: 'worldtrafficcameras-map.pages.dev' }])], now), ['code', 'screen']);
   assert.deepEqual(missingLook(call('Bash', { command: 'git -C gev rev-parse HEAD; cat gev/package.json' }, LONG), now), ['code', 'screen']);
   assert.deepEqual(missingLook(['{', 'null', '{"message":{"content":"x"}}'], now), ['code', 'screen']);

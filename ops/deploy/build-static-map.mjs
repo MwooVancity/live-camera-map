@@ -24,7 +24,7 @@ export const RESTRICTED_SOURCES = ['src/data/local_data/telegeography_submarine_
 // left whole cities (Seattle, Atlanta) off the static map (docs/human-testing-2026-11-26.md). The tests fail if any camera is dropped.
 export const CAMERA_CAP = 40000;
 
-export const FRAME_ANCESTORS = 'https://godseyeview.ca https://www.godseyeview.ca https://worldtrafficcameras.pages.dev';
+export const FRAME_ANCESTORS = 'https://godsatlas.com https://www.godsatlas.com https://worldtrafficcameras.pages.dev';
 // Browser-direct hosts the keyless globe may call. Allowlist = every other host (open-meteo, GBIF, OpenSnowMap, Google, news...) is blocked by the browser.
 // Each has an allowed row in data/source-permissions.json (OpenStreetMap, the map=osm share links; Esri, OpenFreeMap, Re:Earth/Mapterhorn, NASA GIBS, USGS).
 const DATA_HOSTS = 'https://tile.openstreetmap.org https://services.arcgisonline.com https://server.arcgisonline.com https://tiles.openfreemap.org https://terrain.reearth.land https://tiles.mapterhorn.com https://gibs.earthdata.nasa.gov https://basemap.nationalmap.gov';
@@ -117,7 +117,7 @@ function registryRows(root = ROOT) {
   return buildRows(c.cameras || c, s.sources || s, {}, perms, new Date(), NaN, mapOnlySources(perms)).rows;
 }
 
-// Map wording (owner 2026-11-27). Since 2026-11-28 the site itself is named God's Eye View (godseyeview.ca), so GEV's
+// Map wording (owner 2026-11-27). Since 2026-11-28 the site itself is named God's Eye View (godsatlas.com), so GEV's
 // own title stays. GEV is MIT: upstream files untouched, the built copy is edited, licence ships as /LICENSE-gods-eye-view.txt.
 export const BRAND = [
   [/content="God's Eye"/g, `content="God's Eye View"`],

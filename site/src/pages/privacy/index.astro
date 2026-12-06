@@ -32,7 +32,7 @@ const embedHost = embedded ? new URL(embedUrl).host : '';
 
   <h2>The map page</h2>
   {embedded
-    ? <p>This build of the map page embeds the map engine (an open-source globe) in a frame from <code>{embedHost}</code>, apart from this site.{embedHost.endsWith('godseyeview.ca') && ' That host is a server we rent in Helsinki, Finland, reached through Cloudflare. Its web proxy keeps a short rolling access log (address, time, page asked for) that is overwritten as it grows; we do not use it to track anyone. Live layers such as military aircraft are fetched by that server, not by your browser.'}</p>
+    ? <p>This build of the map page embeds the map engine (an open-source globe) in a frame from <code>{embedHost}</code>, apart from this site.{embedHost.endsWith('godsatlas.com') && ' That host is a server we rent in Helsinki, Finland, reached through Cloudflare. Its web proxy keeps a short rolling access log (address, time, page asked for) that is overwritten as it grows; we do not use it to track anyone. Live layers such as military aircraft are fetched by that server, not by your browser.'}</p>
     : <p>This build of the map page does not embed the map engine yet, so it loads nothing from outside hosts. When the engine is switched on it runs in a frame on its own host, apart from this site, and the rest of this section applies.</p>}
   <p>When the engine is shown, your browser contacts these outside hosts directly, verified in the engine's own files and by a measurement in a real browser:</p>
   <ul>

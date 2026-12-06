@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 export const DIST = resolve(process.cwd(), 'dist');
-export const SITE_URL = (process.env.PUBLIC_SITE_URL || 'https://godseyeview.ca').replace(/\/$/, '');
+export const SITE_URL = (process.env.PUBLIC_SITE_URL || 'https://godsatlas.com').replace(/\/$/, '');
 export const CAMERA_HOSTS = ['cwwp2.dot.ca.gov', 'wzmedia.dot.ca.gov', 'drivebc.ca', 'weathercam.digitraffic.fi', 'quebec511.info'];
 // Owner 2026-12-05: a CamPic figure whose picture host belongs only to image_display-allowed sources is allowed; strip those
 // (and only those) before a no-picture check, so a picture of any other source still fails the test.

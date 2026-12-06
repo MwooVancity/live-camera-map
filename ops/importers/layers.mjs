@@ -7,6 +7,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { writeJsonAtomic, readJsonOrNull } from './lib/registry.mjs';
 import { UA } from './lib/conditions.mjs';
 import { isEnabled } from '../../tests/licensing/gate.mjs';
+import { enrich } from '../../site/src/lib/places-assign.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const MAP = 'https://worldtrafficcameras-map.pages.dev/api/'; // our own copies, made by ops/deploy/gev-snapshots.mjs from the agencies' feeds
@@ -100,7 +101,7 @@ export const PARTS = {
     read: (d) => { const all = list(d.stations, 'radio').filter((r) => r.name && r.country); return { asof: null, total: all.length, rows: top(tally(all, (r) => s(r.country, 60)), 60), langs: top(tally(all.flatMap((r) => (r.languages || []).slice(0, 1).map((l) => ({ l }))), (x) => s(x.l, 30)), 15) }; },
   },
   ships: {
-    perm: ['digitraffic-marine-ais'], urls: ['https://meri.digitraffic.fi/api/ais/v1/locations', 'https://meri.digitraffic.fi/api/ais/v1/vessels'], headers: { 'Digitraffic-User': 'godseyeview.ca' },
+    perm: ['digitraffic-marine-ais'], urls: ['https://meri.digitraffic.fi/api/ais/v1/locations', 'https://meri.digitraffic.fi/api/ais/v1/vessels'], headers: { 'Digitraffic-User': 'godsatlas.com' },
     read: ([loc, ves]) => {
       const meta = new Map(list(ves, 'ships').map((v) => [v.mmsi, v]));
       const kind = (t) => (t >= 60 && t < 70 ? 'Passenger' : t >= 70 && t < 80 ? 'Cargo' : t >= 80 && t < 90 ? 'Tanker' : t === 30 ? 'Fishing' : t === 52 ? 'Tug' : t === 36 || t === 37 ? 'Sailing or pleasure' : 'Other');
@@ -110,6 +111,7 @@ export const PARTS = {
     },
   },
   flights: {
+    serial: true,
     perm: ['adsb-lol', 'adsb-lol-point-api'], urls: HUBS.map((h) => `https://api.adsb.lol/v2/lat/${h.lat}/lon/${h.lon}/dist/40`),
     read: (all) => {
       const seen = new Set(), rows = [];
@@ -119,19 +121,38 @@ export const PARTS = {
   },
   // ponytail: one locations call per hub, then one latest call per station (5 x 7 = 35 calls, under OpenAQ's 60 a minute)
   airquality: { perm: ['openaq-api-openaq-org-v3'], load: () => loadOpenAq(), read: (rows) => ({ asof: rows.map((r) => r.time).sort().at(-1) ?? null, rows: rows.sort((a, b) => b.pm25 - a.pm25) }) },
+  // live planes over each indexed city (centre = mean of its cameras); the list is read from pages.mjs so it never drifts
+  cityplanes: {
+    serial: true,
+    perm: ['adsb-lol', 'adsb-lol-point-api'],
+    get cities() {
+      const keys = [...readFileSync(join(ROOT, 'site', 'src', 'lib', 'pages.mjs'), 'utf8').match(/INDEXED_CITIES = new Set\(\[([^\]]*)\]/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+      const cams = JSON.parse(readFileSync(join(ROOT, 'data', 'camera-registry', 'cameras.json'), 'utf8'));
+      const all = enrich(Array.isArray(cams) ? cams : cams.cameras, JSON.parse(readFileSync(join(ROOT, 'data', 'places.json'), 'utf8')).places);
+      return keys.map((k) => { const [region, city] = k.split('/'); const c = all.filter((x) => x.regionSlug === region && x.city === city && Number.isFinite(x.lat)); return c.length ? { key: k, lat: +(c.reduce((a, x) => a + x.lat, 0) / c.length).toFixed(3), lon: +(c.reduce((a, x) => a + x.lon, 0) / c.length).toFixed(3) } : null; }).filter(Boolean);
+    },
+    get urls() { return this.cities.map((c) => `https://api.adsb.lol/v2/lat/${c.lat}/lon/${c.lon}/dist/15`); },
+    read(all) {
+      const cities = this.cities, rows = [];
+      all.forEach((d, i) => { const ac = list(d.ac, 'cityplanes').filter((a) => !(a.dbFlags & 1) && Number.isFinite(a.alt_baro) && s(a.flight, 10)); rows.push({ key: cities[i].key, n: ac.length, top: ac.sort((a, b) => a.alt_baro - b.alt_baro).slice(0, 5).map((a) => ({ flight: s(a.flight, 10), type: s(a.t, 8), feet: a.alt_baro })) }); });
+      return { asof: new Date(Math.max(...all.map((d) => num(d.now) || 0))).toISOString(), rows };
+    },
+  },
   caalerts: {
     perm: ['environment-and-climate-change-canada-msc-geomet-ogc-api'], url: 'https://api.weather.gc.ca/collections/weather-alerts/items?f=json&lang=en&limit=1000', mayBeEmpty: true,
     read: (d) => { const rows = list(d.features, 'caalerts').map((f) => ({ alert: s(f.properties?.alert_short_name_en || f.properties?.alert_name_en, 60), type: s(f.properties?.alert_type, 20), area: s(f.properties?.feature_name_en, 100), prov: s(f.properties?.province, 4), colour: s(f.properties?.risk_colour_en, 12), ends: iso(f.properties?.event_end_datetime || f.properties?.expiration_datetime), pub: iso(f.properties?.publication_datetime), ...centre(f.geometry?.type === 'MultiPolygon' ? f.geometry.coordinates : [f.geometry?.coordinates]) })).filter((r) => r.alert && r.area && r.lat !== undefined); return { asof: rows.map((r) => r.pub).filter(Boolean).sort().at(-1) ?? null, rows: rows.sort((a, b) => (a.type === 'warning' ? 0 : 1) - (b.type === 'warning' ? 0 : 1) || a.prov.localeCompare(b.prov)) }; },
   },
   trains: {
-    perm: ['vr-finland-rata-digitraffic-fi'], url: 'https://rata.digitraffic.fi/api/v1/train-locations/latest/', headers: { 'Digitraffic-User': 'godseyeview.ca' },
+    perm: ['vr-finland-rata-digitraffic-fi'], url: 'https://rata.digitraffic.fi/api/v1/train-locations/latest/', headers: { 'Digitraffic-User': 'godsatlas.com' },
     read: (d) => { const rows = list(d, 'trains').map((t) => ({ train: num(t.trainNumber), kmh: num(t.speed), lon: num(t.location?.coordinates?.[0]), lat: num(t.location?.coordinates?.[1]), at: iso(t.timestamp) })).filter((r) => r.train !== null && r.lat !== null && r.lon !== null && r.at); return { asof: rows.map((r) => r.at).sort().at(-1) ?? null, rows: rows.sort((a, b) => (b.kmh ?? 0) - (a.kmh ?? 0)) }; },
   },
   dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25) }) },
   datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25) }) },
 };
 const getOne = async (url, p) => { const r = await fetch(url, { headers: { 'User-Agent': UA, ...p.headers }, signal: AbortSignal.timeout(90000) }); if (!r.ok) throw new Error('HTTP ' + r.status); const t = await r.text(); return p.text ? t : JSON.parse(t); };
-const getUrl = (p) => (p.urls ? Promise.all(p.urls.map((u) => getOne(u, p))) : getOne(p.url, p));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// serial parts: one request at a time, 6 s apart (adsb.lol answered 429 after about 10 quick requests, 2026-12-06)
+const getUrl = async (p) => { if (!p.urls) return getOne(p.url, p); if (!p.serial) return Promise.all(p.urls.map((u) => getOne(u, p))); const out = []; for (const u of p.urls) { out.push(await getOne(u, p)); await sleep(6000); } return out; };
 const getFile = (p) => { if (!existsSync(p.file)) throw new Error('no upstream folder'); return readFileSync(p.file, 'utf8').split('\n').filter(Boolean).map((x) => JSON.parse(x)); };
 
 export async function run({ get, outFile = join(ROOT, 'data', 'conditions', 'layers.json'), now = new Date(), perms, log = console.log } = {}) {

@@ -89,7 +89,7 @@ test('the page is built, linked from the footer of every page, in the sitemap, a
   // Only the owner's real forwarding address may appear, here, on /about/ and in security.txt.
   for (const f of ['privacy/index.html', 'about/index.html', '.well-known/security.txt']) {
     const found = new Set(readFileSync(join(DIST, f), 'utf8').match(/[a-z0-9._-]+@[a-z0-9-]+\.[a-z]{2,}/gi));
-    assert.deepEqual([...found], ['contact@godseyeview.ca'], f);
+    assert.deepEqual([...found], ['contact@godsatlas.com'], f);
   }
   for (const f of ['privacy/index.html', 'about/index.html']) {
     const html = readFileSync(join(DIST, f), 'utf8');

@@ -24,7 +24,7 @@ test('restricted files and events/ are removed; headers, 404, robots and camera 
   for (const p of ['assets/cable-geo-AAAAAAAA.json', 'assets/imagingSensors-AAAAAAAA.js', 'events']) assert.ok(!existsSync(join(f.out, p)), p);
   const h = readFileSync(join(f.out, '_headers'), 'utf8');
   assert.match(h, /X-Robots-Tag: noindex/);
-  assert.match(h, /frame-ancestors https:\/\/godseyeview\.ca https:\/\/www\.godseyeview\.ca https:\/\/worldtrafficcameras\.pages\.dev/);
+  assert.match(h, /frame-ancestors https:\/\/godsatlas\.com https:\/\/www\.godsatlas\.com https:\/\/worldtrafficcameras\.pages\.dev/);
   const page = readFileSync(join(f.out, 'index.html'), 'utf8');
   assert.match(page, /<meta http-equiv="Content-Security-Policy" content="default-src 'self';[^"]*connect-src 'self'/);
   assert.match(page, /\.cesium-widget-credits\{background:/, 'map credits stay readable on a light map');

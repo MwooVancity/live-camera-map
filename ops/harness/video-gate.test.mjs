@@ -9,7 +9,7 @@ const PK = () => ['gemini', 'claude-fresh'].map((w) => `## REPLY ${w} ${H}\n${re
 const base = () => ({
   kind: 'vertical', file: 'x.mp4', filmed: '2026-11-30', showsAgencyPicture: false, drawnAddressBar: true, voice: { model: 'Kokoro-82M', licence: 'Apache-2.0' }, packet: 'p',
   shots: [{ say: 'But there is always Hope.', caption: 'HOPE, British Columbia', search: 'Hope', region: 'british-columbia', camera: { id: 'drivebc-241', name: 'Hope' } }, { say: 'Search for a public road camera. It is free. Not while driving.', caption: 'What is the funniest road near you? Not while driving.' }],
-  end: ['godseyeview.ca', 'Independent directory.', "Not the official God's Eye View project.", 'AI computer voice (Kokoro).'], title: 'From Boring to Hope', description: 'Public road camera links.',
+  end: ['godsatlas.com', 'Independent directory.', "Not the official God's Eye View project.", 'AI computer voice (Kokoro).'], title: 'From Boring to Hope', description: 'Public road camera links.',
   probe: { hash: 'abcdef0123456789', width: 1080, height: 1920, seconds: 23, audio: true, lufs: -15, mb: 5, blackStart: 0, tags: [], url: { frames: 46, worst: 0.998 }, motion: { longestStill: 0.6, stillShare: 0.05, still: [] } }, heard: 'But there is always hope. Search for a public road camera. It is free, not while driving.',
   reviews: ['gemini', 'claude-fresh'].map((by) => ({ by, hash: 'abcdef0123456789', date: '2026-11-30', saw: 'frames', verdict: 'PASS', reply: reply(by), worst: 'The text is small on an old phone.' })),
 });
@@ -63,7 +63,7 @@ const bad = {
   'warning only in the tags': [(m) => { m.shots[1].caption = 'What is the funniest road near you?'; m.tags = ['not while driving']; }, /not while driving/],
   'not independent': [(m) => { m.end[1] = 'We are not independent.'; }, /end card: independent/],
   'no AI voice used': [(m) => { m.end[3] = 'No AI voice used.'; }, /AI voice/],
-  'another address': [(m) => { m.end[0] = 'godseyeview.ca.evil.com'; }, /address/],
+  'another address': [(m) => { m.end[0] = 'godsatlas.com.evil.com'; }, /address/],
   'extra spoken words': [(m) => { m.heard += ' we spy on you'; }, /says spy/],
   'spoken backwards': [(m) => { m.heard = m.heard.split(' ').reverse().join(' '); }, /do not match/],
   'invented road without a search': [(m) => { m.shots.unshift({ say: 'Real.', caption: 'Bloody Dick Road, Ohio' }); }, /fixed closing/],

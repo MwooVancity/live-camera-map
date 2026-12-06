@@ -5,13 +5,14 @@ Goal: beat godsviewai.com, argosatlas.com, godseyeview.space. Older text: docs/a
 ## Next (top to bottom; the Stop hook reads this heading)
 0. WAITING 2026-12-06 next deploy: re-measure deploy time after the reuse-health change (target <25 min).
 1. WAITING 2026-12-06 go-live path: deploy, crawl live pages, fresh ChatGPT GO, Mike "go live", Search Console sitemap.
-2. WAITING 2026-12-06 deploy re-measure (new workflow files blocked while slow). Reboot test passed 12-06 (all healthy in <1 min). Prod build dropped: OOMs on 2 GB, dev server fits (~740 MB free). Next (packet server-uses.md): health check + feeds into own workflows; AIS terms for a ship relay (OWNER: may the map server run read-only adapters?), else drop ships after 12-31.
+2. OWNER 2026-12-06 (DNS first) MOVE: whole site to godsatlas.com, no redirects; godseyeview.ca and worldtrafficcameras go away AFTER the new domain works. OWNER: add godsatlas.com to Cloudflare + nameservers at registrar. Code swapped (not pushed until DNS works).
 2b. OWNER 12-06 optional: Ahrefs keyword volumes per city to swap the 15. Shipped 7b1a34d (INDEXED_CITIES in pages.mjs).
 2c. WAITING 2026-12-06 (website deploy 47679221299 running): seen live: flights, fires, cyclones, radio. Keyed routes (Mapillary, OpenAQ) refuse proxied requests by GEV design (localRequestGate: protects keys); never strip headers, so use our own pages instead (OpenAQ page like ships). NEXT: OpenAQ air quality page; satellite imagery debug; flight tracker page.
 2d. WAITING 2026-12-06 (same deploy): fresh-session gap audit (GEV layers, godsviewai.com, godseyeview.space vs live site); none left = ChatGPT GO, then owner "go live".
 2f. WAITING 2026-12-06 (flights commit in tests; trains/Canada commit next) gap audit: built Canada alerts (weather page), trains page, imagery help line. LEFT: live planes panel on the 15 city pages; whales skipped (map crashes on its share link); skip news pages, Smithsonian volcanoes (check USGS). Imagery: help line "zoom in, USE VIEW".
+2g. WAITING 2026-12-06 (ChatGPT answer, packet argos-alternative.md) owner 12-06: "Argos Atlas alternative" page, indexed. Facts via ChatGPT packet (Claude cannot open argosatlas.com); nominative use only, no logo; guide-gate 3 reviews.
 2e. OWNER later: "every X in an area" search + military bases need a paid Overpass server; leave off until revenue. "Go to a place" search works (Photon). Bikeshare: fixed feed list first (open-proxy risk).
-3. WAITING go-live: brand pages (guide-gate), camera pictures, Singapore+NZ cameras, per-camera uptime pages; keys (Mike): Ohio, 511NY, DriveNC, Ontario, Alberta (older detail: archive).
+3. WAITING go-live: brand pages (guide-gate), camera pictures, Singapore+NZ cameras, per-camera uptime pages; keys (Mike): Ohio, 511NY, DriveNC, Ontario, Alberta.
 5. WAITING go-live. Then (ChatGPT 12-05): improve road and corridor pages, then city pages, honest status labels, mobile finding, coverage page.
 6. WAITING: Estonia feed times out (cached page); iPhone map test; licence expiry 2027-05-21.
 

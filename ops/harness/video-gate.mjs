@@ -11,7 +11,7 @@ const norm = (s) => String(s ?? '').normalize('NFKD').replace(/[\p{Cf}\p{M}]/gu,
 // what a video of ours may never say, shown or spoken
 // A list of bad words is never complete: the two reviewers who watch the frames are the real check.
 const BANNED = [[/\bsp(?:y\w*|ies|ied)\b|\bstalk\w*|\bwatch\w* (?:people|someone|anyone|your)|\bsecretly\b/, 'spy'], [/\bsurveil/, 'surveillance'], [/\blive (?:\w+ ){0,2}(?:video|feed|stream|cam\w*|view\w*)|\blivestream|\breal ?time\b/, 'live video'], [/\bhack(?:s|ed|ing|ers?)?\b/, 'hacking'], [/\bnumber one\b|\bbest\b|\btop site\b|\bno 1\b/, 'number one'], [/\bguarantee/, 'guarantee'], [/\b(?:whole|entire) (?:planet|world|earth)\b|\bworldwide\b|\beverywhere\b|\banywhere\b|\b(?:any|every)(?: single)? (?:camera|road|city|place|country)\b/, 'covers everything'], [/\b(?:roads?|pass|highway(?: \d+)?|it)(?: s)? (?:is |are )?(?:now |currently )?(?:open|safe|clear)\b|\bsafe to drive\b/, 'road is open or safe'], [/\btraffic jams?\b|\bcrash(?:es|ed)?\b|\baccidents?\b/, 'an event we did not check'], [/\b(?:israelis?|israel|palestin(?:e|ians?)|gaza|hamas|ukrain(?:e|ians?)|russia(?:ns?)?|iran(?:ians?)?|china|chinese|jews?|jewish|muslims?|islam(?:ic)?|christians?|wars?|genocide|trump|putin)\b/, 'politics, war or religion'], [/\b(?:presents|brought to you by) ?(?:drivebc|caltrans|dot)?|\b(?:drivebc|caltrans|dot)(?: \w+)? (?:presents|app)\b/, 'an agency made it']];
-const CLOSING = /^(?:search for a public road camera|what is the funniest road near you|visit god s eye view dot c a|godseyeview ca)/;
+const CLOSING = /^(?:search for a public road camera|what is the funniest road near you|visit gods atlas dot com|godsatlas com)/;
 const ROADNAME = /\b(?:I|US|SR|Hwy|Highway)[- ]?\d+\b/gi, NUM = /\d{1,3}(?:,\d{3})+|\b\d+(?:\.\d+)?\s*(?:[km]\b|miles?|mi\b|%)|\b\d{2,}(?:\.\d+)?\b|\b(?:ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|twenty|thirty|forty|fifty|hundreds?|thousands?|millions?)\b/gi;
 const OFFICIAL = /\bofficial\b/, MAY = /\bnot (?:the |an? )?official\b|\b(?:check|open|links? to) (?:the |its )?official source\b|\bnot live video\b/g;
 const lcs = (a, b) => { let p = new Array(b.length + 1).fill(0); for (const x of a) { const n = [0]; for (let k = 0; k < b.length; k++) n.push(x === b[k] ? p[k] + 1 : Math.max(p[k + 1], n[k])); p = n; } return p[b.length]; };
@@ -46,7 +46,7 @@ function check(m, { cameras, today, packet = () => '', live = [], post = false, 
     if (!r || !iso(r.date) || days(today, r.date) < 0 || days(today, r.date) > 14 || !r.results?.some((x) => String(x).split(/\s*\/ (?=Camera|Place|Road)/)[0] === c.name)) e.push(`shot ${i + 1}: live search not tested for "${s.search}"`);
   }
   const end = (m.end || []).map(norm);
-  if (!end.includes('godseyeview ca')) e.push('end card: address');
+  if (!end.includes('godsatlas com')) e.push('end card: address');
   if (!end.some((x) => /^independent directory\b/.test(x)) || !end.some((x) => /^not the official god s eye view project\b/.test(x))) e.push('end card: independent, not the official project');
   if (!end.some((x) => /^ai computer voice\b/.test(x))) e.push('end card: AI voice not labelled');
   const DRIVE = /\b(?:not|never)(?: use (?:it|this))? while driving\b/;
@@ -90,7 +90,7 @@ if (process.argv[1]?.replaceAll('\\', '/').endsWith('ops/harness/video-gate.mjs'
   for (const f of existsSync(d) ? readdirSync(d).filter((x) => x.endsWith('.json')) : []) {
     let m; try { m = JSON.parse(readFileSync(join(d, f), 'utf8')); } catch { console.log(`REFUSED ${f}: not JSON`); bad++; continue; }
     const post = process.argv.includes('--post'); const file = join(root, 'research-private/video', /^[\w.-]+\.mp4$/.test(m?.file || '') ? m.file : 'none'), onDisk = existsSync(file) ? fileHash(file) : null;
-    if (post) for (const x of (Array.isArray(m?.shots) ? m.shots : []).filter((s) => s?.page)) { let found = false; try { const h = await (await fetch('https://godseyeview.ca' + x.page.path, { signal: AbortSignal.timeout(20000) })).text(); found = norm(h.replace(/<[^>]+>/g, ' ')).includes(norm(x.page.text)); } catch {} m.liveSearch = (m.liveSearch || []).filter((y) => !(y.path === x.page.path && y.text === x.page.text)).concat({ path: x.page.path, text: x.page.text, date: today, found }); }
+    if (post) for (const x of (Array.isArray(m?.shots) ? m.shots : []).filter((s) => s?.page)) { let found = false; try { const h = await (await fetch('https://godsatlas.com' + x.page.path, { signal: AbortSignal.timeout(20000) })).text(); found = norm(h.replace(/<[^>]+>/g, ' ')).includes(norm(x.page.text)); } catch {} m.liveSearch = (m.liveSearch || []).filter((y) => !(y.path === x.page.path && y.text === x.page.text)).concat({ path: x.page.path, text: x.page.text, date: today, found }); }
     const e = videoErrors(m, { cameras: reg.cameras || reg, today, live: m?.liveSearch || [], post, onDisk, goLive: goLiveProblems(root, 'live').length === 0, packet: (x) => /^docs\/chatgpt-prompts\/[\w.-]+\.md$/.test(x || '') && existsSync(join(root, x)) ? readFileSync(join(root, x), 'utf8').replaceAll('\r\n', '\n') : '' });
     if (onDisk && onDisk !== m?.probe?.hash) e.push('the film on disk is not the one that was checked');
     console.log(`${e.length ? 'REFUSED' : 'PASS'} ${f}${e.length ? '\n  ' + e.join('\n  ') : ''}`); if (e.length) bad++;

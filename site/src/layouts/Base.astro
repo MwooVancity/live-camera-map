@@ -102,7 +102,7 @@ const ld = JSON.stringify({
       const a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
       const u = new URL(a.href, location.href);
       if (u.host === location.host && u.pathname === '/map/') return ev('map_open', { page_route: path });
-      if (/\bnoopener\b/.test(a.rel) && u.host !== location.host && !u.hostname.endsWith('godseyeview.ca') && a.closest('li, td')) ev('official_link_click', { camera: a.closest('[data-camera]')?.dataset.camera || path, link_host: u.hostname });
+      if (/\bnoopener\b/.test(a.rel) && u.host !== location.host && !u.hostname.endsWith('godsatlas.com') && a.closest('li, td')) ev('official_link_click', { camera: a.closest('[data-camera]')?.dataset.camera || path, link_host: u.hostname });
       if (a.closest('#site-search-list')) ev('site_search', { search_term: document.getElementById('site-search-box')?.value.trim().slice(0, 100) });
     }, true);
     addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'site-search-box') ev('site_search', { search_term: e.target.value.trim().slice(0, 100) }); });

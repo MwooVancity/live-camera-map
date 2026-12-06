@@ -45,4 +45,4 @@ export const MAP_LAYER_HOSTS = [
   { host: 'routing.openstreetmap.de', what: 'directions between two points you click (FOSSGIS, Germany); it receives both points', permId: 'osrm-on-the-fossgis-routing-servers-routing-openstreetmap-de', browserServer: true },
 ];
 
-export const OWN_HOST_NOTE = 'godseyeview.ca';
+export const OWN_HOST_NOTE = 'godsatlas.com';

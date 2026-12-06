@@ -15,7 +15,7 @@ export const isUi = (p) => typeof p === 'string' && UI.test(p.replaceAll('\\', '
 
 // Text that reads GEV's interface code or its docs (not just any file of gev/).
 const GEV_CODE = /gev[\\/]+(?:src[\\/]+(?:ui|styles|hud|layers|layerPanel)|docs[\\/]+|index\.html)|(?:^|[\s"'])src[\\/]+ui[\\/]+/i;
-const GEV_LIVE = /worldtrafficcameras-map\.pages\.dev|(?:127\.0\.0\.1|localhost):5173|godseyeview\.ca\/map/i;
+const GEV_LIVE = /worldtrafficcameras-map\.pages\.dev|(?:127\.0\.0\.1|localhost):5173|godseyeview\.ca\/map|godsatlas\.com\/map/i;
 const READERS = new Set(['Read', 'Grep', 'Bash', 'PowerShell']);
 
 // lines = transcript JSONL lines. Returns [] when one look was made, else both words.
