@@ -867,6 +867,10 @@
         "openaq-api-openaq-org-v3"
       ],
       "reason": "gev/server/providers/openAq.js fetches only api.openaq.org (allowed_per_owner); key OPENAQ_API_KEY from GitHub secrets. The Open-Meteo route (/api/weather-effects) stays on neverAllowed."
+    },
+    "view-sprites": {
+      "basis": "static-boot",
+      "reason": "icon sprite sheets from the project's own procedural models (MIT, no third-party artwork)"
     }
   },
   "libraryDisabledIds": [

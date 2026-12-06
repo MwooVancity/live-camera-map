@@ -220,6 +220,19 @@
       "note": "2026-11-24 (plan item 19a): military aircraft list, served by gev/server/providers/aircraft/adsb-lol.js from api.adsb.lol/v2/mil only (line 128); adsb.lol is allowed_per_doc and enabled in data/source-permissions.json. Exact pattern: /api/military/track (tracks.js also calls OpenSky) and /api/military-installations stay denied."
     },
     {
+      "id": "view-sprites",
+      "pattern": "^/sprites/(aircraft|satellite)-views[.]webp(\\?.*)?$",
+      "probe": "/sprites/aircraft-views.webp",
+      "expect": [
+        200
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "note": "2026-12-06: aircraft and satellite icon sheets rendered from the project's own fleet models; public/sprites/README.md says no third-party artwork, MIT."
+    },
+    {
       "id": "civil-flights",
       "pattern": "^/api/flights(\\?.*)?$",
       "probe": "/api/flights",
