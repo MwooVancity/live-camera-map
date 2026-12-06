@@ -119,6 +119,14 @@ export const PARTS = {
   },
   // ponytail: one locations call per hub, then one latest call per station (5 x 7 = 35 calls, under OpenAQ's 60 a minute)
   airquality: { perm: ['openaq-api-openaq-org-v3'], load: () => loadOpenAq(), read: (rows) => ({ asof: rows.map((r) => r.time).sort().at(-1) ?? null, rows: rows.sort((a, b) => b.pm25 - a.pm25) }) },
+  caalerts: {
+    perm: ['environment-and-climate-change-canada-msc-geomet-ogc-api'], url: 'https://api.weather.gc.ca/collections/weather-alerts/items?f=json&lang=en&limit=1000', mayBeEmpty: true,
+    read: (d) => { const rows = list(d.features, 'caalerts').map((f) => ({ alert: s(f.properties?.alert_short_name_en || f.properties?.alert_name_en, 60), type: s(f.properties?.alert_type, 20), area: s(f.properties?.feature_name_en, 100), prov: s(f.properties?.province, 4), colour: s(f.properties?.risk_colour_en, 12), ends: iso(f.properties?.event_end_datetime || f.properties?.expiration_datetime), pub: iso(f.properties?.publication_datetime), ...centre(f.geometry?.type === 'MultiPolygon' ? f.geometry.coordinates : [f.geometry?.coordinates]) })).filter((r) => r.alert && r.area && r.lat !== undefined); return { asof: rows.map((r) => r.pub).filter(Boolean).sort().at(-1) ?? null, rows: rows.sort((a, b) => (a.type === 'warning' ? 0 : 1) - (b.type === 'warning' ? 0 : 1) || a.prov.localeCompare(b.prov)) }; },
+  },
+  trains: {
+    perm: ['vr-finland-rata-digitraffic-fi'], url: 'https://rata.digitraffic.fi/api/v1/train-locations/latest/', headers: { 'Digitraffic-User': 'godseyeview.ca' },
+    read: (d) => { const rows = list(d, 'trains').map((t) => ({ train: num(t.trainNumber), kmh: num(t.speed), lon: num(t.location?.coordinates?.[0]), lat: num(t.location?.coordinates?.[1]), at: iso(t.timestamp) })).filter((r) => r.train !== null && r.lat !== null && r.lon !== null && r.at); return { asof: rows.map((r) => r.at).sort().at(-1) ?? null, rows: rows.sort((a, b) => (b.kmh ?? 0) - (a.kmh ?? 0)) }; },
+  },
   dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25) }) },
   datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25) }) },
 };

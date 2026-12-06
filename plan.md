@@ -9,9 +9,9 @@ Goal: beat godsviewai.com, argosatlas.com, godseyeview.space. Older text: docs/a
 2b. OWNER 12-06 optional: Ahrefs keyword volumes per city to swap the 15. Shipped 7b1a34d (INDEXED_CITIES in pages.mjs).
 2c. WAITING 2026-12-06 (website deploy 47679221299 running): seen live: flights, fires, cyclones, radio. Keyed routes (Mapillary, OpenAQ) refuse proxied requests by GEV design (localRequestGate: protects keys); never strip headers, so use our own pages instead (OpenAQ page like ships). NEXT: OpenAQ air quality page; satellite imagery debug; flight tracker page.
 2d. WAITING 2026-12-06 (same deploy): fresh-session gap audit (GEV layers, godsviewai.com, godseyeview.space vs live site); none left = ChatGPT GO, then owner "go live".
+2f. WAITING 2026-12-06 (flights commit in tests; trains/Canada commit next) gap audit: built Canada alerts (weather page), trains page, imagery help line. LEFT: live planes panel on the 15 city pages; whales skipped (map crashes on its share link); skip news pages, Smithsonian volcanoes (check USGS). Imagery: help line "zoom in, USE VIEW".
 2e. OWNER later: "every X in an area" search + military bases need a paid Overpass server; leave off until revenue. "Go to a place" search works (Photon). Bikeshare: fixed feed list first (open-proxy risk).
-3. WAITING 2026-12-05 go-live first. Rival gaps (12-01 packets): brand pages (alternative, how-to, compare; guide-gate needs 3 reviews), planes/ships/radar (server), pictures (owner 12-05: show them, browser loads from agency). Launch all 154 gated pages at once (owner 12-05).
-4. WAITING 2026-12-05 agents running: BUILDING (agents): camera pictures, Singapore+NZ cameras, search/link-click analytics. NEXT: road coverage score, I-95/I-90/I-10/401 pages, per-camera pages with uptime, search/near-me without JS. KEYS (Mike signs up): Ohio OHGO, 511NY, DriveNC, Ontario, Alberta. Packet: 2026-12-05-rival-gap-crawl.md.
+3. WAITING go-live: brand pages (guide-gate), camera pictures, Singapore+NZ cameras, per-camera uptime pages; keys (Mike): Ohio, 511NY, DriveNC, Ontario, Alberta (older detail: archive).
 5. WAITING go-live. Then (ChatGPT 12-05): improve road and corridor pages, then city pages, honest status labels, mobile finding, coverage page.
 6. WAITING: Estonia feed times out (cached page); iPhone map test; licence expiry 2027-05-21.
 
