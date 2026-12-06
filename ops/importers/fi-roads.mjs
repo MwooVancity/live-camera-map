@@ -57,7 +57,7 @@ export function buildDoc({ sections, forecasts, cams, prev = null, now = new Dat
 }
 
 async function getJson(url) {
-  const r = await fetch(url, { headers: { 'User-Agent': UA, 'Digitraffic-User': 'GodsEyeView/CameraDirectory', Accept: 'application/json' }, signal: AbortSignal.timeout(90000) });
+  const r = await fetch(url, { headers: { 'User-Agent': UA, 'Digitraffic-User': 'GodsAtlas/CameraDirectory', Accept: 'application/json' }, signal: AbortSignal.timeout(90000) });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return JSON.parse(await r.text());
 }
