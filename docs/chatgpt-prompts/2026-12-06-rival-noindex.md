@@ -1,0 +1,1 @@
+FULL CRAWL (Claude, node, finished 2026-12-06): 37,957 godsviewai.com URLs fetched, 37,956 HTTP 200, 205 noindex (0.5%: 149 place, 47 weather-warnings, 6 planes-over, 3 air-quality), 0 canonical elsewhere. Every earthquake (8,506), live-camera (3,869), space-weather, aurora and wildfire page asks to be indexed. Answer to the owner: they do NOT hide their town pages.
