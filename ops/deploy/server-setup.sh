@@ -48,7 +48,7 @@ printf 'GEV_ALLOWED_HOSTS=%s\nGEV_EMBED_FRAME_ANCESTORS=%s\nGEV_IMAGE_TAG=curren
 old="$(docker image inspect gev-pinned:current --format '{{.Id}}' 2>/dev/null || true)"
 # Tag it now: once the rebuild moves :current, an untagged old image can be removed before we tag it (deploy 2026-12-06 failed so).
 [ -n "$old" ] && docker tag "$old" gev-pinned:pending-rollback
-# Free keys (AISSTREAM_API_KEY, FIRMS_MAP_KEY, MAPILLARY_CLIENT_TOKEN) and TUNNEL_TOKEN arrive as environment variables
+# Free keys (AISSTREAM_API_KEY, FIRMS_MAP_KEY, MAPILLARY_CLIENT_TOKEN, OPENAQ_API_KEY) and TUNNEL_TOKEN arrive as environment variables
 # from the deploy workflow (`sudo -E`); compose reads them from the environment, so they are never written to disk here.
 profile=""; [ -n "${TUNNEL_TOKEN:-}" ] && profile="--profile tunnel"
 docker compose -f ops/deploy/docker-compose.yml $profile up -d --build --wait --wait-timeout 600

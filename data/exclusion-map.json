@@ -335,12 +335,10 @@
         }
       ],
       "probePaths": [
-        "/src/data/local_data/ucs_satellites/ucs_satellites.json",
-        "/src/data/local_data/imaging_sensors/imaging_sensors.json",
         "/src/data/local_data/cctv_ground_heights/cctv_ground_heights.json"
       ],
       "proxyEnforced": true,
-      "note": "Unknown = disabled. Satellite layers that need the two browser-fetched packs will fail soft (retryable loaders); not verified in a browser.",
+      "note": "2026-12-06: UCS satellites and the imaging sensor pack were owner-approved 2026-11-24 (allowed_per_owner, enabled); their deny rules are removed. Only CCTV ground heights (enabled=false, Google 3D Tiles) stays denied.",
       "permissionIds": [
         "cctv-ground-heights-3-445-cameras"
       ]

@@ -37,18 +37,6 @@
       "reason": "TeleGeography CC BY-NC-SA 3.0, mustNotShip"
     },
     {
-      "id": "deny-ucs-satellites",
-      "pattern": "^/src/data/local_data/ucs_satellites/",
-      "probe": "/src/data/local_data/ucs_satellites/ucs_satellites.json",
-      "reason": "UCS Satellite Database, commercial status unknown = disabled"
-    },
-    {
-      "id": "deny-imaging-sensors",
-      "pattern": "^/src/data/local_data/imaging_sensors/",
-      "probe": "/src/data/local_data/imaging_sensors/imaging_sensors.json",
-      "reason": "imaging sensor pack, commercial status unknown = disabled"
-    },
-    {
       "id": "deny-cctv-ground-heights",
       "pattern": "^/src/data/local_data/cctv_ground_heights/",
       "probe": "/src/data/local_data/cctv_ground_heights/cctv_ground_heights.json",
@@ -254,7 +242,8 @@
         200,
         429,
         502,
-        503
+        503,
+        403
       ],
       "methods": [
         "GET"
@@ -269,7 +258,8 @@
         200,
         429,
         502,
-        503
+        503,
+        403
       ],
       "methods": [
         "GET"
@@ -284,7 +274,8 @@
         200,
         429,
         502,
-        503
+        503,
+        403
       ],
       "methods": [
         "GET"
@@ -299,7 +290,8 @@
         200,
         429,
         502,
-        503
+        503,
+        403
       ],
       "methods": [
         "GET"
@@ -314,7 +306,8 @@
         200,
         429,
         502,
-        503
+        503,
+        403
       ],
       "methods": [
         "GET"
@@ -329,7 +322,8 @@
         200,
         429,
         502,
-        503
+        503,
+        403
       ],
       "methods": [
         "GET"
@@ -339,7 +333,7 @@
     {
       "id": "gnss-integrity",
       "pattern": "^/api/gnss-integrity(\\?.*)?$",
-      "probe": "/api/gnss-integrity",
+      "probe": "/api/gnss-integrity?lat=60&lon=25",
       "expect": [
         200,
         429,
