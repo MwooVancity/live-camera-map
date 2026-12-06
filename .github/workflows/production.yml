@@ -127,12 +127,14 @@ jobs:
         env:
           LAUNCH: ${{ vars.LAUNCH }}
           MAP_URL: https://worldtrafficcameras-map.pages.dev/
+          LIVE_MAP_URL: https://${{ vars.MAP_HOST || 'live.godseyeview.ca' }}
           MAP_DEPLOY: ${{ steps.mapdeploy.outcome }}
         run: |
           if [ "$LAUNCH" = "live" ]; then export PUBLIC_NOINDEX=0; else export PUBLIC_NOINDEX=1; fi
           echo "LAUNCH=$LAUNCH -> PUBLIC_NOINDEX=$PUBLIC_NOINDEX"
-          # Frame the map when this run deployed it or an earlier deploy still answers; otherwise /map/ keeps its "not deployed" text.
-          if [ "$MAP_DEPLOY" = "success" ] || curl -sf --max-time 20 -o /dev/null "$MAP_URL"; then export PUBLIC_GEV_EMBED_URL="$MAP_URL"; fi
+          # Prefer the live map server (planes etc.) when its own health check passes; else the static copy; else /map/ keeps its "not deployed" text.
+          if node ../ops/monitoring/healthcheck.mjs "$LIVE_MAP_URL"; then export PUBLIC_GEV_EMBED_URL="$LIVE_MAP_URL/";
+          elif [ "$MAP_DEPLOY" = "success" ] || curl -sf --max-time 20 -o /dev/null "$MAP_URL"; then export PUBLIC_GEV_EMBED_URL="$MAP_URL"; fi
           echo "PUBLIC_GEV_EMBED_URL=$PUBLIC_GEV_EMBED_URL"
           npm run build -- --outDir dist-deploy
         working-directory: site

@@ -5,7 +5,9 @@ import { MAP_BROWSER_HOSTS, MAP_LAYER_HOSTS } from '../../lib/privacy-facts.mjs'
 import { pictureHosts } from '../../../../ops/harness/page-gate.mjs';
 import { cameras, sources } from '../../lib/data.mjs';
 const picHosts = pictureHosts(cameras, sources).sort();
-const embedded =Boolean((import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim());
+const embedUrl = (import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim();
+const embedded = Boolean(embedUrl);
+const embedHost = embedded ? new URL(embedUrl).host : '';
 ---
 <Base title={`Privacy: what ${SITE_NAME} stores and loads`} description={`What this site sets in your browser, which outside hosts its pages contact, what the saved list and the near-me button do, and what the map page adds. Checked 2026-12-03.`} route="/privacy/" crumbs={[{ name: 'Privacy', route: '/privacy/' }]}>
   <h1>Privacy</h1>
@@ -30,7 +32,7 @@ const embedded =Boolean((import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim());
 
   <h2>The map page</h2>
   {embedded
-    ? <p>This build of the map page embeds the map engine (an open-source globe) in a frame. The engine runs on its own host, apart from this site.</p>
+    ? <p>This build of the map page embeds the map engine (an open-source globe) in a frame from <code>{embedHost}</code>, apart from this site.{embedHost.endsWith('godseyeview.ca') && ' That host is a server we rent in Helsinki, Finland, reached through Cloudflare. Its web proxy keeps a short rolling access log (address, time, page asked for) that is overwritten as it grows; we do not use it to track anyone. Live layers such as military aircraft are fetched by that server, not by your browser.'}</p>
     : <p>This build of the map page does not embed the map engine yet, so it loads nothing from outside hosts. When the engine is switched on it runs in a frame on its own host, apart from this site, and the rest of this section applies.</p>}
   <p>When the engine is shown, your browser contacts these outside hosts directly, verified in the engine's own files and by a measurement in a real browser:</p>
   <ul>
