@@ -42,3 +42,9 @@ Owner right on towns: drop the "same cameras as neighbour" rule. Every real town
 Owner decision needed: the rule "no mass page generation" must be replaced by the owner, e.g. "automated static pages allowed; only source-approved, tested pages indexed".
 MISSING: gazetteer join result, per-source licence register, event thresholds/retention, rival indexed counts and traffic, review capacity, build/refresh cost.
 Assumption most likely wrong: rival's 37,761 sitemap URLs = 37,761 earning pages.
+
+## FOLLOW-UP CHECK (Claude, curl 2026-12-06)
+Owner (Ahrefs): godsviewai ~150,000 visits/month, opencam.live ~20,000.
+Noindex sample: 161 pages across all 26 godsviewai sitemaps: 0 noindex, 0 canonical elsewhere, all 200. They ask Google to index everything.
+URL patterns: 37,761 is mostly ~4-8k town names x ~10 topics: earthquakes/near/<town> 8,409; wildfires/near 1,488; aurora-forecast/<town>, space-weather/<town>, planes-over/<town>, air-quality/<town>, weather-warnings/<town> one per town. Real per-event pages: accidents (NTSB case ids) only. Two aurora town pages share 139 of ~190 text lines; two place pages 126 of ~190. Space weather is one global condition, so space-weather/<town> is a name swap.
+Unknown: which of their pages earn the 150k visits (Ahrefs Top pages would show it).
