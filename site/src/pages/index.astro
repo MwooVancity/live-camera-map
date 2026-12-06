@@ -35,17 +35,18 @@ const byRoad = countsBy(roadCams(cameras), 'road');
 const roads = curatedRoads(roadCams(cameras)).sort((a, b) => byRoad[b] - byRoad[a]).slice(0, 8);
 const num = (n) => n.toLocaleString('en-US');
 import { GUIDES } from '../lib/guides.mjs';
-import { LAYERS, SEEN } from '../lib/layers.mjs';
+import { LAYERS, SEEN, layerUrl } from '../lib/layers.mjs';
+const ICON = { earthquakes: '🌋', 'local-firms': '🔥', wind: '💨', 'weather-radar': '🌧️', 'weather-satellite': '☁️', 'weather-lightning': '⚡', satellites: '🛰️', 'rocket-launches': '🚀', 'weather-cyclones': '🌀', radio: '📻', rail: '🚆', flights: '✈️', 'drone-airspace': '🚫', 'military-installations': '🎖️', 'local-datacenters': '🖥️', 'local-dams': '🌊', shipwrecks: '⚓', 'sea-marks': '🧭', 'ski-pistes': '⛷️', 'street-level': '📷' };
 import { SILOS, loadLayers, nowRows } from '../lib/layer-pages.mjs';
 const nowList = nowRows(loadLayers());
 const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
 ---
-<Base title={`Free traffic cameras and 3D Earth map | ${SITE_NAME}`} description={`Free traffic camera directory: ${traffic} official traffic camera links${rivers} in ${nCountries} countries. Plus a 3D globe with earthquakes, fires, wind, satellites and airspace. No account.`} route="/" noSearch ld2={{ '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/', isAccessibleForFree: true }}>
+<Base title={`Free Traffic Cameras, Radar and Live Flights | ${SITE_NAME}`} description={`${num(traffic)} official traffic cameras in ${nCountries} countries plus ${LAYERS.length} live map layers: weather radar, lightning, hurricanes, earthquakes, fires, flights, satellites. Free, no account.`} route="/" noSearch ld2={{ '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/', isAccessibleForFree: true }}>
   <Earth label={`The Earth at night with the positions of our ${num(total)} cameras`} />
   <section class="hero">
     <p class="kicker">Free. {nCountries} countries. {sourcesN} public sources.</p>
-    <h1>Find public traffic cameras on one&nbsp;globe.</h1>
-    <p class="lead">Pick a road or city, open each camera at its official source, and see alerts, fires and quakes around it. Independent, no account.</p>
+    <h1>Traffic cameras, weather and the live world on one&nbsp;globe.</h1>
+    <p class="lead">{num(traffic)} official road cameras plus {LAYERS.length} live layers: radar, lightning, hurricanes, quakes, fires, flights, satellites and more. Free, no account.</p>
     <p class="meta" data-free>Free to use: no account, no sign-up, no view limit. No paid plan is currently offered.</p>
     <div id="hero-search" class="search hero-search" role="search">
       <form hidden>
@@ -57,16 +58,16 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
       <noscript>Search needs JavaScript. <a href="/cameras/">Cameras by place</a> <a href="/roads/">Cameras by road</a></noscript>
     </div>
     <p class="actions"><a class="cta" href="/near/">What is near me</a> <a class="cta2" href="/map/">Open the globe</a> <a class="cta2" href="/cameras/">Browse all cameras</a></p>
-    <LiveWall cams={cameras} health={loadHealth()} title="Live from road agencies right now" />
+    <LiveWall cams={cameras} health={loadHealth()} title="Live right now" spread="city" />
     <script type="application/json" id="near-data" set:html={JSON.stringify(near).replace(/</g, '\\u003c')}></script>
     <p class="quick">{[roads[0] && [`${roads[0]}`, `/roads/${roadSlug(roads[0])}/`, byRoad[roads[0]]], ['Donner Pass', '/passes/donner-pass/', 0], ...places.filter((p) => ['Los Angeles', 'Seattle', 'Atlanta'].includes(p.city)).map((p) => [p.city, cityRoute(p.region, p.city), p.n])].filter(Boolean).slice(0, 5).map(([name, href, k]) => <a href={href}>{name}{k > 0 && <> <span>{num(k)}</span></>}</a>)}</p>
     <dl class="tiles big"><div><dt>Traffic cameras</dt><dd>{num(traffic)}</dd></div><div><dt>Countries</dt><dd>{nCountries}</dd></div><div><dt>Public sources</dt><dd>{sourcesN}</dd></div>{check && <div><dt>Link checked</dt><dd>{num(total - unchecked)}</dd></div>}</dl>
   </section>
   {nowList.length > 0 && <><h2 id="now">In our latest data</h2>
   <ul class="cards now">{nowList.map((r) => <li><a href={r.href}><b>{r.big}</b>{r.text}<span class="meta">{r.asof.slice(0, 16).replace('T', ' ')} UTC</span></a></li>)}</ul></>}
-  <h2 id="layers">More than traffic: map layers</h2>
-  <p>The facts in a list, then the same layer on the open-source God's Eye View globe. We are not the official project. <a href="/layers/">All layers</a></p>
-  <ul class="cards layers">{SILOS.map((x) => <li><a href={`/layers/${x.slug}/`}><b>{x.name}</b>{x.layers.map((id) => LAYERS.find((l) => l.id === id).name).join(', ')}</a></li>)}</ul>
+  <h2 id="layers">{LAYERS.length} live layers, all free</h2>
+  <p>Each layer has its own page with the facts in a list, and opens on the globe in one tap. <a href="/layers/">All layers by topic</a></p>
+  <ul class="lgrid">{LAYERS.map((l) => <li><a class="lg-main" href={l.page}><span class="lg-ico" aria-hidden="true">{ICON[l.id] || '◉'}</span><b>{l.name}</b><span class="lg-note">{l.note}</span></a><a class="lg-globe" href={layerUrl(l)} aria-label={`${l.name} on the globe`}>Globe ›</a></li>)}</ul>
   <p class="meta">Every layer here was opened on {SEEN} and drew its data; a source can fail later. Live flights come from adsb.lol; ships do not move on the globe (<a href="/layers/ships/">Finland ship list</a>). <a href="/gods-eye-view/">What this globe shows and what it does not</a>.</p>
   <h2>What else you can do</h2>
   <ul class="cards tools">
@@ -107,6 +108,16 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
   </script>
 </Base>
 <style is:global>
+  main ul.lgrid { list-style: none; padding: 0; margin: 12px 0 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (min-width: 760px) { main ul.lgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
+  main ul.lgrid li { position: relative; border: 1px solid var(--glass-line, rgba(0, 212, 255, 0.2)); border-radius: 12px; background: linear-gradient(160deg, rgba(0, 212, 255, 0.10), rgba(255, 255, 255, 0.02)); transition: transform 0.15s, border-color 0.15s; }
+  main ul.lgrid li:hover { transform: translateY(-2px); border-color: var(--cta); }
+  main ul.lgrid .lg-main { display: flex; flex-direction: column; gap: 3px; padding: 12px 12px 30px; color: var(--fg); text-decoration: none; min-height: 100%; }
+  main ul.lgrid .lg-ico { font-size: 1.6rem; line-height: 1; }
+  main ul.lgrid b { font: 700 0.98rem/1.25 var(--font-body); }
+  main ul.lgrid .lg-note { font-size: 0.75rem; color: var(--mut); line-height: 1.3; }
+  main ul.lgrid .lg-globe { position: absolute; right: 10px; bottom: 8px; font: 600 0.72rem var(--font-mono); letter-spacing: 0.08em; color: var(--cta); text-decoration: none; padding: 6px 2px; }
+  @media (prefers-reduced-motion: reduce) { main ul.lgrid li { transition: none; } main ul.lgrid li:hover { transform: none; } }
   body > header:not(#x) { position: relative; z-index: 4; }
   .hero { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; min-height: calc(max(640px, min(100svh, 1000px)) - 104px); pointer-events: none; }
   .hero > * { pointer-events: auto; max-width: min(100%, 40rem); }

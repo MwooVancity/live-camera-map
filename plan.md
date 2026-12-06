@@ -3,11 +3,12 @@
 Goal: beat godsviewai.com, argosatlas.com, godseyeview.space. Older text: docs/archive/plan-2026-12-05-before-streamline.md.
 
 ## Next (top to bottom; the Stop hook reads this heading)
+A. NOW 12-06 Argos walk gaps: (1) coverage 222k/81 countries vs our 23k/16; WA 2,638 vs 1,199; Spain, Austria, Germany, UK, France, Czechia, Switzerland, Australia; (2) time on every picture; (3) live counters (flights, ships now); (4) 395 guides EN+ES; (5) tools pages. Their map needs sign-up.
 0. WAITING 2026-12-06 next deploy: re-measure deploy time after the reuse-health change (target <25 min).
 1. WAITING 2026-12-06 go-live path: deploy, crawl live pages, fresh ChatGPT GO, Mike "go live", Search Console sitemap.
 2. WAITING go-live: domain moved 2026-12-06 (134 pages identical, all Cloudflare settings copied, contact@ + analytics). At go-live: OWNER adds godsatlas.com to Search Console + Bing; Claude adds 301 godseyeview.ca -> godsatlas.com (Change of Address needs it). Retire old names after 7 green days (OLD_MAP_HOST='').
 2b. OWNER 12-06 optional: Ahrefs keyword volumes per city to swap the 15. Shipped 7b1a34d (INDEXED_CITIES in pages.mjs).
-2c. WAITING 2026-12-06 (same deploy, debug on live site) Keyed map routes (Mapillary, OpenAQ) refuse proxied requests by design; never strip headers; our own pages cover them. NEXT: satellite imagery debug.
+2c. WAITING (live site) satellite imagery debug.
 2d. WAITING 2026-12-06 (same deploy): fresh-session gap audit (GEV layers, godsviewai.com, godseyeview.space vs live site); none left = ChatGPT GO, then owner "go live".
 2g. WAITING go-live: /argos-atlas-alternative/ built 2026-12-06 (critic PASS round 2). Re-check Argos prices and counts monthly (next 2027-01-06, via ChatGPT packet); demand check in Search Console after go-live.
 2e. OWNER later: "every X in an area" search + military bases need a paid Overpass server; leave off until revenue. "Go to a place" search works (Photon). Bikeshare: fixed feed list first (open-proxy risk).

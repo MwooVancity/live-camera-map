@@ -25,7 +25,7 @@ const when = (iso) => (iso ? iso.slice(0, 16).replace('T', ' ') + ' UTC' : 'not 
         )}
       </section>
       {b.state === 'checked' && (
-        <section data-block="iceland-briefing-changed" data-source="God's Eye View health checker" data-asof={b.healthAsof} data-count={b.changed.length}>
+        <section data-block="iceland-briefing-changed" data-source="God's Atlas health checker" data-asof={b.healthAsof} data-count={b.changed.length}>
           <h2>{b.changed.length} cameras whose picture file header changed in the last 24 hours</h2>
           <p>This comes from the file headers (change tag, time or size) that our checker reads. We do not look at the picture, so it does not show what changed in the scene.</p>
           {b.changed.length ? <ul>{b.changed.slice(0, 40).map((x) => <li data-id={x.c.id}><a href={x.c.officialUrl} rel="nofollow noopener">{x.c.name}</a>, changed {when(x.at)}</li>)}</ul> : <p>None. A picture that did not change is not always a dead camera.</p>}
@@ -33,7 +33,7 @@ const when = (iso) => (iso ? iso.slice(0, 16).replace('T', ' ') + ' UTC' : 'not 
         </section>
       )}
       {b.state === 'checked' && (
-        <section data-block="iceland-briefing-failed" data-source="God's Eye View health checker" data-asof={b.healthAsof} data-count={b.failed.length}>
+        <section data-block="iceland-briefing-failed" data-source="God's Atlas health checker" data-asof={b.healthAsof} data-count={b.failed.length}>
           <h2>{b.failed.length} cameras did not answer</h2>
           {b.failed.length ? <ul>{b.failed.map((x) => <li data-id={x.c.id}>{x.c.name}{x.fails > 1 ? `, failed ${x.fails} checks in a row` : ''}</li>)}</ul> : <p>None in the last run.</p>}
         </section>

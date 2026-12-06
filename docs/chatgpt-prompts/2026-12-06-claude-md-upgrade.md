@@ -74,3 +74,7 @@ My recommendation: 6 short sections: Goal, Hard rules, Page standard (design + h
 
 ## 9. GAP CHECK
 GAP CHECK before you answer: list what is MISSING from my situation or this prompt that would change your answer (facts, numbers, files, constraints, risks, alternatives, and the questions an expert reviewer would ask me first), ranked by how much each would change your verdict. For each item say how I can check it (command, file, URL or person). Name the assumption in my prompt most likely to be wrong. If nothing is missing, say 'nothing missing' and list what you checked. Do not fill gaps with guesses.
+
+## DECISION (2026-12-06; ChatGPT Think, read in full)
+ChatGPT wrote a 4,902-byte replacement with Page, SEO, Facts and Review sections. Applied with Claude corrections: brand = God's Atlas (owner decided 12-06; ChatGPT had said domain-only until chosen); OpenSky kept "OFF until written commercial permission" (packet wrongly said never); GEV-first gate and "Beats Argos by" kept because harness tests enforce them. Old file: docs/archive/CLAUDE-2026-12-06-before-chatgpt-rewrite.md.
+MISSING (ChatGPT): reconcile public counts (23,367 traffic vs registry 23,386; 6,870 unchecked), per-source image permission audit, Search Console data after launch, homepage primary task (owner: cameras + all layers).

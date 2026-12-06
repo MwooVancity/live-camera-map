@@ -5,11 +5,13 @@
 import { sourceOf } from '../lib/data.mjs';
 import { pictureOk } from '../lib/health.mjs';
 import { cleanLabel } from '../lib/labels.mjs';
-const { cams = [], health = null, tiles = 6, pool = 36, title = 'Live from the road agencies' } = Astro.props;
+const { cams = [], health = null, tiles = 6, pool = 36, title = "Live from the road agencies", spread = "road" } = Astro.props;
 // one camera per city first, then fill: variety beats 30 views of one junction
-const ok = cams.filter((c) => c.feedType === 'still' && health?.cameras?.[c.id]?.status === 'reachable' && pictureOk(c, sourceOf(c.sourceId), health.cameras[c.id]));
+// stable mix (hash of the id), so the wall is not all from the first source in the registry; same order every build
+const mix = (s) => { let h = 2166136261; for (const ch of s) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
+const ok = cams.filter((c) => c.feedType === 'still' && health?.cameras?.[c.id]?.status === 'reachable' && pictureOk(c, sourceOf(c.sourceId), health.cameras[c.id])).sort((a, b) => mix(a.id) - mix(b.id));
 const seen = new Set(), picked = [];
-for (const c of ok) { const k = `${c.city || c.regionSlug}|${c.road || ""}`; if (!seen.has(k)) { seen.add(k); picked.push(c); } if (picked.length >= pool) break; }
+for (const c of ok) { const k = spread === "city" ? (c.city || c.regionSlug) + c.regionSlug : `${c.city || c.regionSlug}|${c.road || ""}`; if (!seen.has(k)) { seen.add(k); picked.push(c); } if (picked.length >= pool) break; }
 for (const c of ok) { if (picked.length >= pool) break; if (!picked.includes(c)) picked.push(c); }
 const items = picked.map((c) => ({ u: c.officialUrl, n: cleanLabel(c), p: c.city || c.regionName || '', a: sourceOf(c.sourceId)?.name || 'the agency', h: c.officialUrl }));
 const first = items.slice(0, tiles);
