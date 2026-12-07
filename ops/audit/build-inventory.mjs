@@ -25,6 +25,7 @@ const FORCED_RESTRICTED = [
   [/ghostmaps|s2 ghost/i, 'S2 GhostMaps: non-commercial', false],
   [/google news/i, 'Google News RSS: personal use', false],
   [/inaturalist/i, 'iNaturalist: non-commercial by default', false],
+  [/portwatch|imf-portwatch/i, 'IMF PortWatch: "For any potential commercial reuse of IMF Data, email copyright@imf.org to request permission." (imf.org/en/About/copyright-and-terms, read 2026-12-06); ad-supported = commercial; needs written IMF permission', false],
   [/open-?meteo/i, 'Open-Meteo free API: "You may only use the free API services for non-commercial purposes"; ad-supported sites count as commercial (open-meteo.com/en/terms, read 2026-11-24); a paid commercial plan or written permission is needed', false],
 ];
 

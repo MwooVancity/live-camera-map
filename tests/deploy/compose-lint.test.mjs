@@ -128,3 +128,11 @@ test('failing fixture: every violation is caught', () => {
   assert.ok(lint(noProxy).some((p) => /proxy service is missing/.test(p)), 'proxy missing');
   assert.ok(lint(parse(GOOD), ['GEMINI_API_KEY=AIzaSyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA']).some((p) => /env file/.test(p)), 'secret in env file');
 });
+
+// Owner 2026-12-06 "We're not God's eye view, we're God's atlas": the server map (live.godsatlas.com) is rebranded by the proxy.
+test('proxy rewrites the God\'s Eye View brand on the served map, keeps plain upstream text, and keeps the noindex header', () => {
+  const conf = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../../ops/proxy/nginx.allowlist.conf'), 'utf8');
+  for (const s of [`sub_filter "God's Eye View" "God's Atlas";`, 'sub_filter "NO PLACE LEFT BEHIND"', 'sub_filter "GEV Stories" "Map Stories";', 'sub_filter_once off;', 'proxy_set_header Accept-Encoding "";'])
+    assert.ok(conf.includes(s), `missing: ${s}`);
+  assert.match(conf, /add_header X-Robots-Tag "noindex, nofollow" always;/);
+});

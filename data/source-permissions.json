@@ -5578,25 +5578,25 @@
       "section": "Data Library entries (fetched at runtime — not stored in this repo)",
       "folder": "",
       "licence": "IMF PortWatch terms; attribution required (reuse terms under review)",
-      "commercialStatus": "allowed_per_owner",
-      "statusReason": "owner approval 2026-11-24 (data/owner-approvals.json); licence was unclear in the doc",
+      "commercialStatus": "restricted",
+      "statusReason": "IMF PortWatch: \"For any potential commercial reuse of IMF Data, email copyright@imf.org to request permission.\" (imf.org/en/About/copyright-and-terms, read 2026-12-06); ad-supported = commercial; needs written IMF permission",
       "attribution": "\"IMF PortWatch (portwatch.imf.org)\"",
       "provenance": "gev/DATA_SOURCES.md:340",
-      "reviewedAt": "2026-11-24",
+      "reviewedAt": "2026-12-06",
       "reviewedBy": "claude-doc-parse",
       "needsHumanReview": true,
       "ownerApprovedAt": "2026-11-24",
       "mustNotShip": false,
-      "enabled": true,
+      "enabled": false,
       "metadataPermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": "gev/DATA_SOURCES.md:340"
+        "status": "restricted",
+        "quote": "For any potential commercial reuse of IMF Data, email copyright@imf.org to request permission.",
+        "url": "https://www.imf.org/en/About/copyright-and-terms"
       },
       "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
+        "status": "restricted",
+        "quote": "For any potential commercial reuse of IMF Data, email copyright@imf.org to request permission.",
+        "url": "https://www.imf.org/en/About/copyright-and-terms"
       },
       "metadataGrandfather": {
         "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear, so no sentence permits publishing names and coordinates"
@@ -5608,25 +5608,25 @@
       "section": "Data Library entries (fetched at runtime — not stored in this repo)",
       "folder": "",
       "licence": "IMF PortWatch terms; attribution required (reuse terms under review)",
-      "commercialStatus": "allowed_per_owner",
-      "statusReason": "owner approval 2026-11-24 (data/owner-approvals.json); licence was unclear in the doc",
+      "commercialStatus": "restricted",
+      "statusReason": "IMF PortWatch: \"For any potential commercial reuse of IMF Data, email copyright@imf.org to request permission.\" (imf.org/en/About/copyright-and-terms, read 2026-12-06); ad-supported = commercial; needs written IMF permission",
       "attribution": "\"IMF PortWatch (portwatch.imf.org), with GDACS event data\"",
       "provenance": "gev/DATA_SOURCES.md:341",
-      "reviewedAt": "2026-11-24",
+      "reviewedAt": "2026-12-06",
       "reviewedBy": "claude-doc-parse",
       "needsHumanReview": true,
       "ownerApprovedAt": "2026-11-24",
       "mustNotShip": false,
-      "enabled": true,
+      "enabled": false,
       "metadataPermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": "gev/DATA_SOURCES.md:341"
+        "status": "restricted",
+        "quote": "For any potential commercial reuse of IMF Data, email copyright@imf.org to request permission.",
+        "url": "https://www.imf.org/en/About/copyright-and-terms"
       },
       "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
+        "status": "restricted",
+        "quote": "For any potential commercial reuse of IMF Data, email copyright@imf.org to request permission.",
+        "url": "https://www.imf.org/en/About/copyright-and-terms"
       },
       "metadataGrandfather": {
         "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear, so no sentence permits publishing names and coordinates"

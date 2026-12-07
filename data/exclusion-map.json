@@ -483,6 +483,34 @@
         "GEV_LIBRARY_DISABLE"
       ],
       "permissionIds": []
+    },
+    {
+      "id": "imf-portwatch",
+      "title": "IMF PortWatch chokepoints and disruptions (commercial reuse needs IMF permission)",
+      "mechanism": "library dataset, fetch=browser-direct (browser calls services9.arcgis.com itself)",
+      "routes": [
+        {
+          "route": "/api/library/data/imf-portwatch-chokepoints",
+          "evidence": "not in the proxy library allowlist (ops/proxy/nginx.allowlist.conf); entry source.fetch=browser-direct"
+        },
+        {
+          "route": "/api/library/data/imf-portwatch-disruptions",
+          "evidence": "not in the proxy library allowlist; entry source.fetch=browser-direct"
+        }
+      ],
+      "probePaths": [
+        "/api/library/data/imf-portwatch-chokepoints",
+        "/api/library/data/imf-portwatch-disruptions"
+      ],
+      "proxyEnforced": true,
+      "envEnforced": [
+        "GEV_LIBRARY_DISABLE"
+      ],
+      "note": "2026-12-06: IMF terms \"For any potential commercial reuse of IMF Data, email copyright@imf.org to request permission.\" Static build closes it because its permission row is disabled (libraryHosts).",
+      "permissionIds": [
+        "maritime-chokepoints-imf-portwatch-imf-portwatch-chokepoints-services9-arcgis-co",
+        "port-disruptions-imf-portwatch-imf-portwatch-disruptions-services9-arcgis-com"
+      ]
     }
   ],
   "routeJustification": {
@@ -878,7 +906,9 @@
     "cctv-lithuania",
     "cctv-nyc-dot",
     "gbif-occurrence-density",
-    "gvp-holocene-volcanoes"
+    "gvp-holocene-volcanoes",
+    "imf-portwatch-chokepoints",
+    "imf-portwatch-disruptions"
   ],
   "restrictedCctvProviders": [
     "NYC DOT Traffic Management Center",

@@ -54,5 +54,11 @@ Table: feature | page or layer | search intent served | Beats Argos/World Monito
 ## 9. GAP CHECK
 GAP CHECK before you answer: list what is MISSING from my situation or this prompt that would change your answer (facts, numbers, files, constraints, risks, alternatives, and the questions an expert reviewer would ask me first), ranked by how much each would change your verdict. For each item say how I can check it (command, file, URL or person). Name the assumption in my prompt most likely to be wrong. If nothing is missing, say 'nothing missing' and list what you checked. Do not fill gaps with guesses.
 
-## DECISION
-(after debate)
+## DECISION (ChatGPT 2026-12-06, chat chatgpt.com/c/6b1602de-ee3c-83e8-a8b7-e0e5f5bee1b4, read in full; claims UNVERIFIED until checked)
+- Modified B: A (globe layers) first; /world-now/ hub later, start noindex; NO page per feed ("one feed deserves one page" is the assumption most likely wrong; pages follow search intent). C (country "now" pages) deferred; D rejected.
+- Differentiator = integration: warning area -> nearby official cameras -> camera link-check status -> source freshness. No-account beats Argos but not World Monitor; freshness labels alone are not unique.
+- Build first: shareable URL state, source-health cards, clustering, freshness contract (published / valid / retrieved / last success; states current, aging, stale, unavailable, no active records, partial coverage).
+- Licences (ChatGPT, verify): ECCC warnings commercial OK with attribution, content unaltered (Aug 2026 end-use licence); GDELT datasets commercial OK with attribution; Sentinel data open. OFF: HKO (written auth), WHO, Open-Meteo free API, IMF PortWatch (permission; NOTE we have it enabled from GEV library: re-check), UCDP (token), ECDC TESSy extracts, FAA ASWS and Alberta 511 republication unverified.
+- Sensitive: squawk 7500/7600 no live public pins; 7700 only as "observed code"; GDELT protests = "reported mentions"; GPS jamming, nuclear, radiation OFF pending rights; OREF never.
+- Argos already advertises GPS interference + squawk codes (no advantage copying them).
+- Owner question: may we keep persistent JSON snapshots (files/object storage, no database) for history and a 1h-7d filter?

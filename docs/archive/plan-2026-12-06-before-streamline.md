@@ -33,3 +33,5 @@ B. NOW coverage: queue = data/world-coverage.json. 12-06 keys in GH secrets: IDA
 | 2026-12-06 | Do skipped duplicates lose traffic? D: town pages via gazetteer, gated | PROMPT: docs/chatgpt-prompts/2026-12-06-traffic-coverage.md (decision at end). MISSING: gazetteer join, coord accuracy, demand per type. |
 | 2026-12-06 | Skipped duplicates lose traffic? D: town pages via gazetteer, gated | PROMPT: docs/chatgpt-prompts/2026-12-06-traffic-coverage.md. MISSING: coord accuracy, demand. |
 | 2026-12-06 | Parity with 37,761 pages? Yes by source cohorts | PROMPT: docs/chatgpt-prompts/2026-12-06-full-parity.md. MISSING: gazetteer join, licence register. |
+
+- Gemini 12-06 (unverified): Argos's 222,324 mixes road cams with tourist/beach/port/ski webcams; US road universe ~46,100. Match Argos on road agencies, beat it on layers. Biggest new road sources: FL511 ~5,000, MN 1,932, Ontario ~1,700, CO 1,145, NE 1,056, FAA WeatherCams 994 sites.

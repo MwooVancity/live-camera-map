@@ -1,6 +1,6 @@
 {
   "note": "ids enabled by the gate before plan item 36 P0-4 (2026-11-24); the evidence fields must not close any of them; 2026-11-25 B7 DELIBERATE: closed 5 owner-approved rows whose licence text says proprietary, subscription or your own key: google-map-tiles-api-photorealistic-3d-tiles-places-geocoding, google-street-view-maps-javascript-api, liveuamap-a-liveuamap-com-api-liveuamap-api-key-optional-paid-used-only-without-, tomtom-traffic-api-flow-vector-tiles, world-news-api-api-worldnewsapi-com-search-news-worldnewsapi-key-optional-used-o",
-  "count": 289,
+  "count": 287,
   "ids": [
     "a22-brennero-cameras",
     "acartia-acartia-io-api-v1-sightings-current",
@@ -134,7 +134,6 @@
     "mapillary-vector-tiles-graph-api-mapillaryjs",
     "marc-mdotmta-gtfs-rt-s3-amazonaws-com-feeds-mta-maryland-gov",
     "maris-imagery-mississippi-maris-ms-tiles-arcgis-com",
-    "maritime-chokepoints-imf-portwatch-imf-portwatch-chokepoints-services9-arcgis-co",
     "marta-buses-gtfs-rt-itsmarta-com",
     "maryland-statewide-imagery-md-statewide-imagery-mdgeodata-md-gov",
     "massachusetts-statewide-imagery-ma-statewide-imagery-tiles-arcgis-com",
@@ -210,7 +209,6 @@
     "photon-komoot",
     "planespotters-net-api-planespotters-net-pub-photos-hex-hex",
     "pnoa-m-xima-actualidad-pnoa-ma-www-ign-es",
-    "port-disruptions-imf-portwatch-imf-portwatch-disruptions-services9-arcgis-com",
     "portland-metro-rlis-oregon-aerial-photos-portland-metro-or-utility-arcgis-com",
     "pozna-buses-and-trams-ztm-poznan-pl",
     "prague-pid-api-golemio-cz",
@@ -291,5 +289,17 @@
     "yale-bright-star-catalogue-9-096-stars-sky-background",
     "yrt-viva-rtu-york-ca",
     "zditm-szczecin-zditm-szczecin-pl"
+  ],
+  "closedOnPurpose": [
+    {
+      "id": "maritime-chokepoints-imf-portwatch-imf-portwatch-chokepoints-services9-arcgis-co",
+      "date": "2026-12-06",
+      "why": "IMF terms: \"For any potential commercial reuse of IMF Data, email copyright@imf.org to request permission.\" (https://www.imf.org/en/About/copyright-and-terms); ad-supported site = commercial"
+    },
+    {
+      "id": "port-disruptions-imf-portwatch-imf-portwatch-disruptions-services9-arcgis-com",
+      "date": "2026-12-06",
+      "why": "IMF terms: \"For any potential commercial reuse of IMF Data, email copyright@imf.org to request permission.\" (https://www.imf.org/en/About/copyright-and-terms); ad-supported site = commercial"
+    }
   ]
 }
