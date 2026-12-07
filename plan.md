@@ -5,8 +5,8 @@ Goal: beat argosatlas.com, godsviewai.com, godseyeview.space on user value. Old 
 ## Next (top to bottom; the Stop hook reads this heading)
 Rule (owner 12-06): WAITING only as "WAITING <date> on: <outside who/what>"; waiting on another item = do it now.
 0. OWNER HOLD DEPLOY (12-06): production.yml DISABLED (its 3-hourly cron ships main). Re-enable only on owner word: gh workflow enable production.yml.
-0b. OWNER say "server deploy": proxy rewrites "God's Eye View" -> God's Atlas on live.godsatlas.com (ops/proxy/nginx.allowlist.conf, committed 12-06, test passes); then screenshot the live map.
-1. WAITING 2026-12-07 on: agency replies. Batch 1 (20) sent 12-06; send next ~20/day from data/permission-requests.json (status to-send) + forms; quote any yes in the row.
+1. Permission emails (data/permission-requests.json via Gmail): 20 sent 12-06. Left: 37 good emails (batch 2 = 20 on 12-07, batch 3 = 17 on 12-08), 13 weak contacts (find a better address first), 37 web forms (fill, no account, no CAPTCHA), 21 with no contact (find one or keep OFF). Mark each row sent; quote any yes.
+1a. WAITING 2026-12-07 on: agency replies to batch 1.
 1b. WAITING 2026-12-07 on: ChatGPT structure answer (where timelines show): layer history: ops/history/snapshots.mjs done 12-06 (7-day auto-delete, 4 tests); wire into feeds with item 4.
 1c. WAITING 2026-12-06 on: GitHub tests run after push: nginx -t of the proxy config runs in GitHub tests; read the result after push.
 2. WAITING 2026-12-07 on: ChatGPT structure answer (chatgpt.com/c/6b16052a-8618-83e8-b1db-bc69b4ca0ab3; also gates 4, 5, 6). New approved: aurora, DYFI, KartaView+Panoramax, ECCC warnings, GDELT. adsb.lol key = OWNER.
@@ -14,7 +14,7 @@ Rule (owner 12-06): WAITING only as "WAITING <date> on: <outside who/what>"; wai
 5. WAITING 2026-12-07 on: ChatGPT structure answer: then integration per packet gap-hunt-integration-plan.md (batches of 5 from the tracker; test every approved row is on site; shots + critic PASS).
 6. WAITING 2026-12-07 on: ChatGPT structure answer: redesign home + silos + links: EVERY layer a card with a real loop from our globe, by category; Gemini judges shots; critic PASS.
 6c. WAITING 2026-12-07 on: ChatGPT structure answer: critic inputs for 6: phone 1-line copy, cameras under search, one bright action; captions "City, Region"; small driving note; nearby link as main button. Pretty like Argos: real loops + 3D globe visuals (owner 12-06).
-7. WAITING 2026-12-06 on: per-file site-test timing run (background job): speed: pre-commit takes 10-20 min; measure the slow steps and cut them (5-step rule).
+7. WAITING 2026-12-08 on: next commit window: pre-commit slow = site/tests/health.test.mjs 507 s (4 tests ~90 s each rebuild the site), live 205 s, roads 130 s; share one build across those tests.
 8. WAITING 2026-12-06 on: Gemini Deep Research reset 20:01 + ChatGPT v1 run: then run v3 parts 1-6 (Gemini, then ChatGPT, then fresh Claude) and add rows.
 9. WAITING 2026-12-09 on: agency key emails (MB, NB, WI, AZ 511; NY form; Taiwan TDX). OWNER: Sweden Trafikverket login.
 10. OWNER go-live: say deploy; then crawl, ChatGPT GO, "go live", Search Console + Bing, 301 godseyeview.ca, retire old names after 7 green days.
