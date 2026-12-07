@@ -22,3 +22,6 @@ Read first, never re-research a built/blocked row without new evidence: `data/ga
 (trimmed) - Rival audits: record motion (frames/GIF), not only stills;
 (trimmed) tap empty map = something useful.
 (trimmed) - Videos: upload only after `node ops/harness/video-gate.mjs --post` passes. (still enforced by ops/harness/video-gate.mjs)
+12-07 trimmed: A trusted, beautiful, free road-camera atlas with world layers and a 3D globe. Win on user value, not volume or keyword tricks. Before building, state the provable visitor advantage ("Beats Argos by: ..." only with evidence).
+12-07 trimmed: - Rival audits: record motion (frames/GIF); real clicks only, never bulk-click their page (12-07 it opened a checkout). Ideas only, never their code/icons/colours/text; licences win; pages keep a text summary.
+12-07 trimmed: - Every figure from a source, file or command; Argos's map is free with a free account and view limit.

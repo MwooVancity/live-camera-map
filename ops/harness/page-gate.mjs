@@ -76,7 +76,9 @@ export function gate(dist, pagesMd = '', now = new Date()) {
       const m = t, url = a[1] ?? a[2] ?? a[3];
       if (m[1].toLowerCase() === 'img' && isPictureHost(url)) continue; // owner 2026-12-05: pictures of image_display-allowed sources, <img> only
       if (CAMERA_HOSTS.some((h) => url.includes(h)) || isCameraHost(url) || (m[1].toLowerCase() === 'img' && /cctv|\/camera\//i.test(url))) errors.push(`${route}: camera media on page (${m[1]} ${url.slice(0, 60)}) breaks link-out only`);
-      if (m[1].toLowerCase() === 'video' && !(/^\/guides\/[a-z0-9-]+\/$/.test(route) && /^\/guide-media\/[a-z0-9-]+\/[\w.-]+$/.test(url))) errors.push(`${route}: <video> tag breaks link-out only`);
+      // home page: clips of our own layer globe (components/HomeLayers.astro, owner 2026-12-07) are not camera footage
+      const ownClip = route === '/' && /^\/home-clips\/[a-z0-9-]+\.(webm|webp)$/.test(url);
+      if (m[1].toLowerCase() === 'video' && !ownClip && !(/^\/guides\/[a-z0-9-]+\/$/.test(route) && /^\/guide-media\/[a-z0-9-]+\/[\w.-]+$/.test(url))) errors.push(`${route}: <video> tag breaks link-out only`);
     }
   }
 

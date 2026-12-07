@@ -45,7 +45,8 @@ test('descriptions are unique', () => {
 test('no camera image or media on any page, except agency pictures of image_display-allowed sources (owner 2026-12-05)', () => {
   assert.equal(stripPics('<figure class="campic"><img src="https://informo.madrid.es/cameras/C.jpg"></figure>').includes('<img'), true, 'a non-allowed source picture is kept, so it fails below');
   for (const [route, full] of pages) {
-    const html = stripPics(full);
+    // our own clips of our own globe on the home page (components/HomeLayers.astro, owner 2026-12-07) are not camera footage
+    const html = route !== '/' ? stripPics(full) : stripPics(full).replace(/<video\b[^>]*\bposter="\/home-clips\/[a-z0-9-]+\.webp"[^>]*>\s*<source\b[^>]*\bsrc="\/home-clips\/[a-z0-9-]+\.webm"[^>]*>\s*<\/video>/gi, '');
     // our own recorded guide media is the one exception, and only from our own folder
     const rest = /^\/guides\/[a-z0-9-]+\/$/.test(route) ? html.replace(/<(?:img|source)\b[^>]*\bsrc="\/guide-media\/[a-z0-9-]+\/[\w.-]+"[^>]*>/gi, '').replace(/<video\b[^>]*\bposter="\/guide-media\/[a-z0-9-]+\/[\w.-]+"[^>]*>/gi, '') : html;
     assert.ok(!/<img\b/i.test(rest), `${route}: has an <img>`);
@@ -296,7 +297,7 @@ test('Finland pages: world hub, country, region, 8 city pages; they name Fintraf
 test('Finland city pages: every link goes to weathercam.digitraffic.fi as a link only; place is explained; no "camera facing" wording; counts equal the registry', () => {
   for (const r of finlandRoutes.filter((x) => x.split('/').filter(Boolean).length === 4)) {
     const html = pages.get(r);
-    const links = [...html.matchAll(/<li><a href="(https?:[^"]+)" rel="noopener" title="[^"]*"[^>]*>/g)].map((m) => m[1]);
+    const links = [...html.matchAll(/<li><a href="(https?:[^"]+)" rel="noopener nofollow" title="[^"]*"[^>]*>/g)].map((m) => m[1]);
     assert.ok(links.length >= 3, r);
     for (const l of links) assert.match(l, /^https:\/\/weathercam\.digitraffic\.fi\/C\d{7}\.jpg$/, r);
     assert.ok(/second part of these stations/.test(html) && /no direction/.test(html), `${r}: place and direction explained`);

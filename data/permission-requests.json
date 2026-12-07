@@ -183,8 +183,12 @@
    "contactType": "email",
    "contactSource": "https://answers.usgs.gov/",
    "whatWeNeed": "display your river gauge readings as a map layer with attribution on a free commercial site",
-   "status": "sent",
-   "sentAt": "2026-12-06"
+   "status": "answered",
+   "sentAt": "2026-12-06",
+   "answer": "yes",
+   "answerQuote": "USGS WMA (WDS-14093): \"USGS-authored or produced data and information are considered to be in the U.S. public domain\"",
+   "answeredAt": "2026-12-07",
+   "followUp": "credit USGS"
   },
   {
    "id": "nohrsc-snow",
@@ -194,8 +198,12 @@
    "contactType": "email",
    "contactSource": "https://www.nohrsc.noaa.gov/ (product questions contact)",
    "whatWeNeed": "display your snow depth analysis as a map layer with attribution on a free commercial site",
-   "status": "sent",
-   "sentAt": "2026-12-06"
+   "status": "answered",
+   "sentAt": "2026-12-06",
+   "answer": "yes",
+   "answerQuote": "NOHRSC (Shawn): \"Our data is produced by US Federal resources and personnel which makes it Public Domain. You are free to use it how you wish.\"",
+   "answeredAt": "2026-12-07",
+   "followUp": "none"
   },
   {
    "id": "open-meteo",
@@ -391,8 +399,12 @@
    "contactType": "email",
    "contactSource": "https://www.roundshot.com/en/imprint-en.html/25",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "sent",
-   "sentAt": "2026-12-06"
+   "status": "answered",
+   "sentAt": "2026-12-06",
+   "answer": "partner-programme",
+   "answerQuote": "Roundshot (Urs): invites us to become a \"Livecam sharing Partner\" through which they redistribute cameras",
+   "answeredAt": "2026-12-07",
+   "followUp": "OWNER: partnership terms decide; not read in full on 12-07"
   },
   {
    "id": "hpwren",
@@ -405,10 +417,10 @@
    "status": "answered",
    "why": "form not yet tried 2026-12-07 (no general email on its page)",
    "sentAt": "2026-12-07",
-   "answer": "yes",
-   "answerQuote": "Greg Hidley (HPWREN): \"Yes, your described usage of and acknowledgement to HPWREN for our data is acceptable.\" (reply was in Gmail trash)",
+   "answer": "no-until-policy",
+   "answerQuote": "HPWREN Team 12-07 (replaces the 12-06 yes): \"we are not able to approve automated retrieval, hotlinking, embedding or display of our current images in other apps, websites or services. Please do not use our real-time imagery in the meantime.\" Board meets January.",
    "answeredAt": "2026-12-07",
-   "followUp": "thanked; promised a link once live"
+   "followUp": "do not build HPWREN cams; wait for their January policy"
   },
   {
    "id": "nz-nzta-cameras",
@@ -575,8 +587,12 @@
    "contactType": "email",
    "contactSource": "https://openaq.org/contact",
    "whatWeNeed": "display your air quality station data as a map layer with attribution on a free commercial site",
-   "status": "sent",
-   "sentAt": "2026-12-07"
+   "status": "answered",
+   "sentAt": "2026-12-07",
+   "answer": "yes-conditions",
+   "answerQuote": "OpenAQ (Russ Biggs): \"Anyone can use OpenAQ data, including for commercial purposes if the license permits it, and as long as they follow our Terms of Use\" ... \"Attribution to OpenAQ: This is required. \\\"Air quality data: OpenAQ (openaq.org)\\\" is fine.\" ... \"Please make sure each station shows its originating provider and license alongside the OpenAQ credit\"",
+   "answeredAt": "2026-12-07",
+   "followUp": "show provider + licence on every station card (they found it missing); registered key, rate limits"
   },
   {
    "id": "canada-emergency-alerts",
@@ -629,8 +645,12 @@
    "contactType": "email",
    "contactSource": "https://github.com/MobilityData/gbfs/blob/v2.3/gbfs.md (spec body; each feed's own operator licenses its data)",
    "whatWeNeed": "display your bike share station data as a map layer with attribution on a free commercial site",
-   "status": "sent",
-   "sentAt": "2026-12-07"
+   "status": "answered",
+   "sentAt": "2026-12-07",
+   "answer": "per-feed",
+   "answerQuote": "MobilityData (Fabien): \"Some GBFS feeds are subject to restrictive licensing while other are in open data.\"",
+   "answeredAt": "2026-12-07",
+   "followUp": "use only feeds whose own licence allows commercial reuse"
   },
   {
    "id": "adsbx-airplaneslive",
@@ -861,8 +881,12 @@
    "contactType": "email",
    "contactSource": "https://www.donneesquebec.ca/recherche/fr/dataset/f1e7f552-278d-47d6-89c9-6aa9d3293bd1; https://www.gatineau.ca/donneesouvertes",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "sent",
-   "sentAt": "2026-12-07"
+   "status": "answered",
+   "sentAt": "2026-12-07",
+   "answer": "more-info",
+   "answerQuote": "Ville de Gatineau: \"Could you please provide more specific details about the resources you wish to use from Ville de Gatineau?\"",
+   "answeredAt": "2026-12-07",
+   "followUp": "reply with camera list details (owner/next email batch)"
   },
   {
    "id": "houston-transtar",
@@ -1367,8 +1391,12 @@
    "contactType": "email",
    "contactSource": "https://iho.int/uploads/user/Inter-Regional%20Coordination/WEND-WG/WENDWG12/WENDWG12_2022_05.2C_EN_NGA_World_Port_Index.pdf; https://msi.nga.mil/Publications/WPI",
    "whatWeNeed": "display your World Port Index as a map layer with attribution on a free commercial site",
-   "status": "sent",
-   "sentAt": "2026-12-07"
+   "status": "answered",
+   "sentAt": "2026-12-07",
+   "answer": "yes-disclaimer",
+   "answerQuote": "NGA (Dick Johnson, WPI Ops Lead): \"NGA claims no copyright or other intellectual property right in the nautical products posted on this website for public use.\" Products naming NGA \"shall contain the following disclaimer: This reproduction, partial or complete, of any National Geospatial-Intelligence Agency (NGA) ... product, information or data is not approved, authorized or endorsed by the Secretary of Defense, the Director of National Intelligence, the Director, NGA or any other element of the US Government. The US Government and NGA accept no liability for the accuracy or quality of this reproduction or the use of any NGA ... products, information or data.\"",
+   "answeredAt": "2026-12-07",
+   "followUp": "show the NGA disclaimer verbatim on any page/card using WPI; never imply endorsement"
   },
   {
    "id": "electricity-maps",

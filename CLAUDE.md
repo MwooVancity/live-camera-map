@@ -4,7 +4,7 @@ Read `plan.md` `## Next` first; finish it or record owner + next action. Old ver
 Read first; never re-research a built/blocked row without new evidence: `data/gap-candidates.json` (THE layer/source tracker; add a row before building), `data/world-coverage.json`, `docs/chatgpt-prompts/` (decisions).
 
 ## Goal
-A trusted, beautiful, free road-camera atlas with world layers and a 3D globe. Win on user value, not volume or keyword tricks. Before building, state the provable visitor advantage ("Beats Argos by: ..." only with evidence).
+A trusted, beautiful, free live-world atlas: every layer on a glowing 3D globe, plus road cameras. Win on user value, not volume or tricks; state "Beats Argos by: ..." with evidence.
 
 ## Hard rules
 - GodsView Plus way (HARDEST, owner 12-07): every layer = a switch on a live glowing 3D globe with a time card (source, checked N min ago, play if forecast); tap a dot = card (picture if licensed, what, where, when, source, nearby cameras); tap empty map = useful. Copy only what docs/chatgpt-prompts/2026-12-07-godsviewai-audit.md SAW; unseen = UNVERIFIED, look first.
@@ -14,7 +14,7 @@ A trusted, beautiful, free road-camera atlas with world layers and a 3D globe. W
 - Licences: every source has a row in `data/source-permissions.json` quoting its terms; paid/non-commercial/no-reuse/permission-needed/unknown commercial use = OFF. Public is not licensed. Permission emails: data/permission-requests.json; a written yes ships once its row quotes it. OpenSky OFF until written yes; TeleGeography never ships.
 - OFF needs proof: before switching a source OFF, quote the sentence that restricts it + URL in statusReason, after reading the page AND its publisher's data policy (US federal = public domain). No licence on a page is not proof: search the parent policy, else email. Test: tests/licensing/off-needs-proof.test.mjs.
 - Agency `<img>` only when `sources.json` image_display is allowed (owner-approvals.json pictureDisplay); straight from the agency, never proxy/cache/store; obey rate limits.
-- Argos: copy ideas, page types, fields, UX; never prose, code, images, logos, brand. Never browse argosatlas.com (robots.txt); obey robots.txt, stop on 403/bot checks.
+- Argos: copy ideas, page types, fields, UX; never prose, code, images, logos, brand. Real-browser looks at argosatlas.com OK (owner 12-07; its robots.txt allows browsers); stop on 403/bot checks.
 - Layer history: JSON snapshots only (no database), 7 days, auto-deleted on write. No site backend or mass page generation. Index curated pages only; regions need 3+ cameras and unique value.
 - Noindex until a fresh ChatGPT GO and Mike says "go live" in chat; never on silence.
 - Secrets never committed; `.env` ignored, `.env.example` current; keys via `gh secret set NAME --repo MwooVancity/live-camera-map`.
@@ -31,9 +31,10 @@ A trusted, beautiful, free road-camera atlas with world layers and a 3D globe. W
 - One search intent per page type: home = free cameras + all layers; country/region/city = local cameras; road/pass = that road; layer pages = that layer; /map/ = exploration. No near-duplicates.
 - Each indexable page: unique title (~60 chars), one H1, factual meta (~155), canonical, real image alt; plain crawlable links; parent > child > nearby links, natural anchors.
 - JSON-LD only what is visible: WebSite on home, BreadcrumbList. No FAQPage.
+- External links rel="nofollow noopener" (owner 12-07; tests/nofollow.test.mjs).
 
 ## Facts and wording
-- Every figure from a source, file or command; Argos's map is free with a free account and view limit.
+- Every figure from a source, file or command.
 - Say "answered our check at [time]", never "working" or "live" from HTTP alone; image time differs from check time.
 - Never promise "free forever"; "No paid plan is currently offered" while true.
 

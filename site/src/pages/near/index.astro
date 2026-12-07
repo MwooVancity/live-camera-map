@@ -43,7 +43,7 @@ const sets = [
         if (s.state === 'outside') box.append(el('p', `Not covered here: this list is for ${s.covers} only.`));
         else if (s.state === 'old') box.append(el('p', 'Our copy is too old to answer from.'));
         else if (s.state === 'none') box.append(el('p', `None listed within ${s.km} km.`));
-        else { const ul = document.createElement('ul'); for (const r of s.rows) { const li = document.createElement('li'); if (r.url) { const a = document.createElement('a'); a.href = r.url; a.textContent = r.text; a.rel = 'noopener'; li.append(a); } else li.append(r.text); li.append(' ' + (r.km < 1 ? 'under 1' : Math.round(r.km)) + ' km'); ul.append(li); } box.append(ul); if (s.total > s.rows.length) box.append(el('p', `and ${s.total - s.rows.length} more within ${s.km} km.`, 'meta')); }
+        else { const ul = document.createElement('ul'); for (const r of s.rows) { const li = document.createElement('li'); if (r.url) { const a = document.createElement('a'); a.href = r.url; a.textContent = r.text; a.rel = 'nofollow noopener'; li.append(a); } else li.append(r.text); li.append(' ' + (r.km < 1 ? 'under 1' : Math.round(r.km)) + ' km'); ul.append(li); } box.append(ul); if (s.total > s.rows.length) box.append(el('p', `and ${s.total - s.rows.length} more within ${s.km} km.`, 'meta')); }
         if (s.asof && (s.state === 'some' || s.state === 'none')) box.append(el('p', `Data time ${s.asof.slice(0, 16).replace('T', ' ')} UTC.`, 'meta'));
         out.append(box);
       }

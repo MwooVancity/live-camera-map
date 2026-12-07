@@ -1,0 +1,85 @@
+---
+// Home page: one numbered section per layer with a short moving clip recorded from that layer's own globe
+// (ops/previews/record-clip.js; files in public/home-clips/). Owner 2026-12-07: "visuals of every layer", "moving".
+// Plan: docs/chatgpt-prompts/2026-12-07-home-motion-seo-answer.md. Motion: muted loop, plays only on screen, never with
+// "reduce motion" or data saver, one Pause button for all. Every number says its data time and source.
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { SILOS, loadLayers, globeOf } from '../lib/layer-pages.mjs';
+import { sourceOf } from '../lib/data.mjs';
+import { pictureOk } from '../lib/health.mjs';
+import { cleanLabel } from '../lib/labels.mjs';
+import { distKm } from '../lib/geo.mjs';
+interface Props { cams: any[]; health: any }
+const { cams, health } = Astro.props;
+// owner 12-07: "show a live camera for each layer": the allowed, answering road camera nearest to any item of the layer (max 300 km)
+const live = cams.filter((c) => c.feedType === 'still' && health?.cameras?.[c.id]?.status === 'reachable' && pictureOk(c, sourceOf(c.sourceId), health.cameras[c.id]));
+const nearestCam = (items: any[]) => { let best: any = null; for (const i of items.slice(0, 400)) for (const c of live) { if (Math.abs(c.lat - i[0]) > 3) continue; const d = distKm(c.lat, c.lon, i[0], i[1]); if (d <= 300 && (!best || d < best.d)) best = { c, d, i }; } return best; };
+const ORDER = ['hazards', 'weather', 'flights', 'ships', 'trains', 'news', 'infrastructure', 'sea-and-outdoors'];
+const pub = (f: string) => resolve(process.cwd().endsWith('site') ? 'public' : 'site/public', f);
+const parts = loadLayers();
+const num = (n: number) => n.toLocaleString('en-US');
+const at = (t: string) => (t ? t.slice(0, 16).replace('T', ' ') + ' UTC' : 'time unknown');
+const sections = ORDER.map((slug) => SILOS.find((s) => s.slug === slug)).filter(Boolean).map((s) => {
+  const g = globeOf(s, parts, cams);
+  const top = g.flatMap((l) => l.items.map((i) => ({ l, i }))).sort((a, b) => b.i[2] - a.i[2])[0];
+  const checked = g.map((l) => l.checked).filter(Boolean).sort()[0] || '';
+  const cam = nearestCam(g.flatMap((l) => l.items));
+  return { s, g, top, checked, cam, clip: existsSync(pub(`home-clips/${s.slug}.webm`)) && existsSync(pub(`home-clips/${s.slug}.webp`)) };
+}).filter((x) => x.g.length && x.clip);
+---
+<div class="hl" data-hl>
+  <p class="hl-bar"><button type="button" class="hl-pause" aria-pressed="false">Pause motion</button> <span class="meta">Clips are recorded from our own globe; numbers are from our latest data check.</span></p>
+  {sections.map(({ s, g, top, checked, cam }, k) => (
+    <section class={`hl-sec ${k % 2 ? 'flip' : ''}`} aria-labelledby={`hl-${s.slug}`}>
+      <figure class="hl-vis">
+        <video muted loop playsinline preload="none" poster={`/home-clips/${s.slug}.webp`} width="840" height="339" aria-label={`${s.name} on our globe`}><source src={`/home-clips/${s.slug}.webm`} type="video/webm" /></video>
+        {top && <div class="hl-card"><p class="hl-kind" style={`color:${top.l.color}`}>{top.l.name}</p><b>{top.i[3]}</b><span>{top.i[4][0]}</span></div>}
+        <figcaption class="meta">Recorded from our globe; data checked {at(checked)}.</figcaption>
+        {cam && <a class="hl-cam" href={cam.c.officialUrl} rel="nofollow noopener"><img src={cam.c.officialUrl} alt={`Live road camera: ${cleanLabel(cam.c)}`} width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span><b>Live road camera</b> {cleanLabel(cam.c)} · {Math.round(cam.d)} km from {cam.i[3]} · {sourceOf(cam.c.sourceId)?.name || 'road agency'}</span></a>}
+      </figure>
+      <div class="hl-txt">
+        <p class="hl-num">{String(k + 1).padStart(2, '0')} · {s.name}</p>
+        <h2 id={`hl-${s.slug}`}>{s.h1}</h2>
+        <p>{s.lead}</p>
+        <ul>{g.map((l) => <li><b>{num(l.items.length)}</b> {l.name.toLowerCase()} on the globe <span class="meta">({l.credit.replace(/^Source: /, '').replace(/\.$/, '')})</span></li>)}</ul>
+        <p class="meta">{s.not}</p>
+        <p><a class="hl-go" href={`/layers/${s.slug}/`}>{s.name}: tables, sources and the globe →</a></p>
+      </div>
+    </section>
+  ))}
+</div>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-hl]')) {
+    const vids = [...root.querySelectorAll('video')];
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator as any).connection?.saveData;
+    const btn = root.querySelector<HTMLButtonElement>('.hl-pause')!;
+    let paused = calm || localStorage.getItem('hl-paused') === '1';
+    const sync = () => { btn.setAttribute('aria-pressed', String(paused)); btn.textContent = paused ? 'Play motion' : 'Pause motion'; if (paused) vids.forEach((v) => v.pause()); };
+    const io = new IntersectionObserver((es) => { for (const e of es) { const v = e.target as HTMLVideoElement; if (e.isIntersecting && !paused) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); } }, { threshold: 0.3 });
+    vids.forEach((v) => io.observe(v));
+    btn.addEventListener('click', () => { paused = !paused; localStorage.setItem('hl-paused', paused ? '1' : '0'); sync(); if (!paused) vids.forEach((v) => { const r = v.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) { v.preload = 'auto'; v.play().catch(() => {}); } }); });
+    sync();
+  }
+</script>
+<style>
+  .hl-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0 4px; }
+  .hl-pause { min-height: 44px; padding: 0 16px; border: 1px solid #333; border-radius: 999px; background: transparent; color: #fff; font: 500 .95rem var(--font-body); cursor: pointer; }
+  .hl-sec { display: grid; gap: 22px; align-items: center; margin: 56px 0; }
+  .hl-vis { position: relative; margin: 0; }
+  .hl-vis video { display: block; width: 100%; height: auto; aspect-ratio: 1680 / 677; object-fit: cover; border-radius: 14px; background: #050505; }
+  .hl-vis figcaption { margin-top: 6px; }
+  .hl-card { position: absolute; right: 14px; bottom: 40px; max-width: 260px; padding: 10px 12px; border-radius: 10px; background: rgba(0,0,0,.86); border: 1px solid #333; }
+  .hl-card b { display: block; font-size: .95rem; line-height: 1.3; } .hl-card span { display: block; margin-top: 3px; color: var(--mut); font-size: .85rem; }
+  .hl-cam { display: flex; gap: 10px; align-items: center; margin-top: 10px; padding: 8px; border-radius: 10px; background: #111; color: #fff; text-decoration: none; }
+  .hl-cam img { width: 128px; height: 72px; object-fit: cover; border-radius: 6px; flex: none; background: #222; }
+  .hl-cam span { font-size: .85rem; line-height: 1.35; color: var(--mut); } .hl-cam b { color: #fff; display: block; }
+  .hl-kind { margin: 0 0 4px; font: 600 .8rem var(--font-body); }
+  .hl-num { margin: 0 0 6px; color: var(--cta); font: 600 .95rem var(--font-body); }
+  .hl-txt h2 { margin: 0 0 10px; font: 700 clamp(1.6rem, 3.2vw, 2.4rem)/1.12 var(--font-body); color: #fff; }
+  .hl-txt ul { list-style: none; padding: 0; margin: 12px 0; } .hl-txt li { padding: 6px 0; border-bottom: 1px solid #222; }
+  .hl-txt li b { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .hl-go { font-weight: 600; }
+  @media (min-width: 900px) { .hl-sec { grid-template-columns: 1.25fr 1fr; } .hl-sec.flip .hl-vis { order: 2; } }
+  @media (max-width: 600px) { .hl-card { position: static; max-width: none; margin-top: 8px; } .hl-sec { margin: 40px 0; } }
+</style>

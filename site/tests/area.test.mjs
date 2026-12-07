@@ -155,7 +155,7 @@ test('city and road pages: driving notice, conditions above the camera list, cle
       const at = html.indexOf(`data-block="${id}"`);
       if (at >= 0) assert.ok(at < cams, `${route}: ${id} above the cameras`);
     }
-    const links = [...section(html, 'cameras').matchAll(/<a href="(https:[^"]+)" rel="noopener" title="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
+    const links = [...section(html, 'cameras').matchAll(/<a href="(https:[^"]+)" rel="noopener nofollow" title="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
     assert.ok(links.length > 0, `${route}: camera links`);
     for (const m of links) {
       const c = cameras.find((x) => x.officialUrl === m[1] && x.name === unesc(m[2])) || cameras.find((x) => x.officialUrl === m[1]); // some packs (DelDOT, TxDOT) share one operator page for every camera

@@ -73,7 +73,7 @@ const cols = first.length === 4 ? 'lw-grid lw-4' : 'lw-grid';
 </script>
 <style is:global>
   .livewall { margin: 1.25rem 0; }
-  .lw-head { display: flex; align-items: center; gap: 0.5rem; width: 100%; max-width: none; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.5rem; }
+  .lw-head { display: flex; align-items: center; gap: 0.5rem; width: 100%; max-width: none; font-size: 1rem; font-weight: 700; letter-spacing: 0; text-transform: none; margin: 0 0 0.5rem; }
   .lw-dot { width: 8px; height: 8px; border-radius: 50%; background: #ff3b3b; box-shadow: 0 0 8px #ff3b3b; animation: lw-pulse 1.6s infinite; }
   @keyframes lw-pulse { 50% { opacity: 0.3; } }
   .lw-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
@@ -84,7 +84,7 @@ const cols = first.length === 4 ? 'lw-grid lw-4' : 'lw-grid';
   @keyframes lw-fade { from { opacity: 0; } }
   @media (max-width: 759px) { .lw-tile:nth-child(n + 5) { display: none; } }
   .lw-pause { margin-left: auto; font: inherit; font-size: 0.7rem; min-width: 44px; min-height: 44px; padding: 0; border-radius: 999px; border: 1px solid rgba(0, 212, 255, 0.5); background: transparent; color: inherit; cursor: pointer; }
-  .lw-cap { position: absolute; inset: auto 0 0 0; padding: 10px 8px 5px; font-size: 0.72rem; line-height: 1.25; background: linear-gradient(transparent, rgba(0, 0, 0, 0.82)); }
+  .lw-cap { position: absolute; inset: auto 0 0 0; padding: 18px 8px 6px; font-size: 0.75rem; line-height: 1.25; background: linear-gradient(transparent, rgba(0, 0, 0, 0.92) 45%); }
   .lw-cap b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 0.8rem; }
   .lw-credit { display: inline-block; margin: 6px 0 0; padding: 3px 8px; border-radius: 6px; background: rgba(8, 14, 22, 0.88); font-size: 0.75rem; color: #b4c2ca; }
   @media (prefers-reduced-motion: reduce) { .lw-dot, .lw-in { animation: none; } }

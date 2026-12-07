@@ -168,3 +168,35 @@ main a, main button, main summary, main select, main input { scroll-margin-botto
 /* a wide table becomes cards on a phone */
 @media (max-width: 720px) { main table.stack thead { display: none; } main table.stack tr, main table.stack td { display: block; } main table.stack td { border: 0; padding: 2px 0; } main table.stack tr { padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); } }
 
+
+/* CLEAN 2026-12-07 (owner: "white text with black background", "every page to look clean"; fresh Claude + ChatGPT review,
+   docs/chatgpt-prompts/2026-12-07-clean-design.md): pure black, white sans-serif, one accent for links and the main button,
+   no glow outside the globe, sentence case, monospace only for numbers and times. */
+:root { --bg: #000; --fg: #fff; --mut: #a3a3a3; --label: #a3a3a3; --line: #222; --panel: #111; --glass: #111; --glass-line: #333; --link: #4cc2ff; --cta: #4cc2ff; --ctatext: #000; --accent-dim: rgba(76, 194, 255, 0.12); }
+body { background: #000; }
+body > header:not(#x) a, body > header:not(#x) a.brand, #tabs a, nav.crumbs:not(#x), main h2, main summary, main .cta, main .cta2, main th, main .filters label, main .meta, main [data-camera-list] > li > button, .pill, .tiles dt, main dl:not(.tiles) dt, .scope .hud, main [data-status] { font-family: var(--font-body); text-transform: none; letter-spacing: 0; }
+body > header:not(#x) a.brand { letter-spacing: 0.02em; gap: 10px; } body > header:not(#x) a.brand b { margin-left: -6px; }
+body > header:not(#x) a.brand b { margin-left: 0; }
+body > header:not(#x) a.brand::before { box-shadow: none; }
+body > header:not(#x) a:not(.brand) { color: #fff; font-size: 0.95rem; font-weight: 500; }
+nav.crumbs:not(#x) { font-size: 0.875rem; } nav.crumbs:not(#x) a { color: #fff; }
+main h2 { font-weight: 700; font-size: 1.25rem; color: #fff; margin-top: 2.2rem; }
+main h2::after { display: none; }
+main section[data-block], main .panel, body > footer:not(#x) { background: #111; border: 0; box-shadow: none; }
+main table { border: 0; background: none; padding: 0; }
+main th { font-weight: 600; font-size: 0.875rem; color: var(--mut); border-bottom: 1px solid #333; }
+main td { border-bottom: 1px solid #222; }
+main .meta, .tiles dd, main ol[data-road-list] > li::marker, main .deck .side ul.plain .n { color: var(--mut); }
+.tiles dd, details.fold > summary span, main .deck .side ul.plain .n { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.tiles dd { color: #fff; }
+.tiles > div, main dl:not(.tiles) { background: #111; border: 0; }
+main .cta { color: #000; font-weight: 600; font-size: 1rem; box-shadow: none; border-radius: 8px; }
+main .cta2 { background: transparent; border: 1px solid #333; color: #fff; font-size: 1rem; border-radius: 8px; }
+main ul.road-chips a, main .chips li { background: transparent; border-color: #333; }
+.notice { background: none; border: 0; border-left: 3px solid var(--warn); border-radius: 0; color: var(--warn); padding: 4px 0 4px 12px; }
+.search input { background: #111 !important; border-color: #333 !important; }
+.search ul { background: #111 !important; }
+#tabs { background: #000; border-top-color: #222; }
+#tabs a { color: #fff; font-size: 0.9rem; }
+.scope .hud { color: var(--mut); }
+.scope svg { box-shadow: 0 0 0 1px #222; background: #050505; }

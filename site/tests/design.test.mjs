@@ -16,11 +16,12 @@ const lum = (hex) => {
 };
 const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 
-test('site colours equal the colours measured in the running GEV', () => {
-  assert.equal(v('bg'), tokens.background, 'page background');
-  assert.equal(v('fg'), tokens.text, 'body text');
-  assert.equal(v('link'), tokens.accent, 'link colour');
-  assert.equal(v('cta'), tokens.accent, 'call-to-action colour');
+// Owner 2026-12-07 ("white text with black background", "every page to look clean") replaced the GEV HUD colours:
+// docs/chatgpt-prompts/2026-12-07-clean-design.md. The globe inside /map/ keeps GEV's own look.
+test('site colours are the clean black and white design (owner 2026-12-07)', () => {
+  assert.equal(v('bg'), '#000000', 'page background');
+  assert.equal(v('fg'), '#ffffff', 'body text');
+  assert.equal(v('link'), v('cta'), 'one accent for links and the main button');
 });
 
 test('site fonts are the GEV families, self-hosted (no third-party font request)', () => {

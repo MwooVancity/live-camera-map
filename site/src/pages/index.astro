@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Earth from '../components/Earth.astro';
 import LiveWall from '../components/LiveWall.astro';
+import HomeLayers from '../components/HomeLayers.astro';
 import { roadSlug } from '../../../ops/importers/lib/registry.mjs';
 import { SITE_URL, SITE_NAME } from '../config.mjs';
 import { cameras, countsBy, registryDate, loadedDistricts, splitCount, riverTail } from '../lib/data.mjs';
@@ -39,6 +40,7 @@ import { LAYERS, SEEN, layerUrl } from '../lib/layers.mjs';
 const ICON = { earthquakes: '🌋', 'local-firms': '🔥', wind: '💨', 'weather-radar': '🌧️', 'weather-satellite': '☁️', 'weather-lightning': '⚡', satellites: '🛰️', 'rocket-launches': '🚀', 'weather-cyclones': '🌀', radio: '📻', rail: '🚆', flights: '✈️', 'drone-airspace': '⚠️', 'military-installations': '🛡️', 'local-datacenters': '🖥️', 'local-dams': '🏗️', shipwrecks: '⚓', 'sea-marks': '🧭', 'ski-pistes': '⛷️', 'street-level': '📷', 'nws-alerts': '📢', gdacs: '🚨', 'noaa-tides': '🌊', 'nasa-eonet': '🌍', 'jrc-surface-water': '💧', 'macrostrat-geology': '🪨', 'terrain-relief-topo': '⛰️', 'topo-maps': '🗺️', 'light-pollution': '🌃', 'wri-power-plants': '🏭', 'eia-power-plants': '🏭', 'buildings-3d': '🏢', 'us-bridges': '🌉', 'epa-sites': '☣️', 'epc-england-wales': '🏠', 'aerial-imagery': '📸', 'gvp-volcanoes': '🗻' };
 import { SILOS, loadLayers, nowRows } from '../lib/layer-pages.mjs';
 const nowList = nowRows(loadLayers());
+const roadOnly = cameras.filter((c) => !c.regionSlug.endsWith('-rivers'));
 import { layerRegistry, CATEGORIES, NOTES, PAGE_ONLY } from '../lib/layer-registry.mjs';
 // Beats Argos by: every layer we run is shown, grouped by topic, each one tap to the globe, no account.
 const REG = layerRegistry().filter((c) => c.status === 'built' && c.category !== 'cameras'); // cameras have their own wall and directory above
@@ -60,12 +62,13 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
       </form>
       <noscript>Search needs JavaScript. <a href="/cameras/">Cameras by place</a> <a href="/roads/">Cameras by road</a></noscript>
     </div>
-    <LiveWall cams={cameras} health={loadHealth()} title="Live right now" spread="city" />
-    <p class="actions"><a class="cta" href="/near/">What is near me</a> <a class="cta2" href="/map/">Open the globe</a> <a class="cta2" href="/cameras/">Browse all cameras</a></p>
+    <p class="actions"><a class="cta" href="/near/">Find cameras near me</a> <a class="cta2" href="/map/">Open the globe</a> <a class="cta2" href="/cameras/">Browse all cameras</a></p>
     <script type="application/json" id="near-data" set:html={JSON.stringify(near).replace(/</g, '\\u003c')}></script>
     <p class="quick">{[roads[0] && [`${roads[0]}`, `/roads/${roadSlug(roads[0])}/`, byRoad[roads[0]]], ['Donner Pass', '/passes/donner-pass/', 0], ...places.filter((p) => ['Los Angeles', 'Seattle', 'Atlanta'].includes(p.city)).map((p) => [p.city, cityRoute(p.region, p.city), p.n])].filter(Boolean).slice(0, 5).map(([name, href, k]) => <a href={href}>{name}{k > 0 && <> <span>{num(k)}</span></>}</a>)}</p>
     <dl class="tiles big"><div><dt>Traffic cameras</dt><dd>{num(traffic)}</dd></div><div><dt>Countries</dt><dd>{nCountries}</dd></div><div><dt>Public sources</dt><dd>{sourcesN}</dd></div>{check && <div><dt>Link checked</dt><dd>{num(total - unchecked)}</dd></div>}</dl>
   </section>
+  <HomeLayers cams={roadOnly} health={loadHealth()} />
+  <LiveWall cams={cameras} health={loadHealth()} title="Live road cameras" spread="city" />
   {nowList.length > 0 && <><h2 id="now">In our latest data</h2>
   <ul class="cards now">{nowList.map((r) => <li><a href={r.href}><b>{r.big}</b>{r.text}<span class="meta">{r.asof.slice(0, 16).replace('T', ' ')} UTC</span></a></li>)}</ul></>}
   <h2 id="layers">{REG.length} map layers, all free</h2>
@@ -132,7 +135,7 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
   .hero { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; min-height: calc(max(640px, min(100svh, 1000px)) - 104px); pointer-events: none; }
   .hero > * { pointer-events: auto; max-width: min(100%, 40rem); }
   main .hero h1 { font: 700 clamp(2.2rem, 4vw, 3.6rem)/1.02 var(--font-body); letter-spacing: -.04em; max-width: 18ch; margin: 14px 0 18px; text-shadow: 0 2px 30px #05060b; }
-  .hero .kicker { margin: 0; font: 500 .86rem/1.4 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--cta); }
+  .hero .kicker { margin: 0; font: 600 1rem/1.4 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--cta); }
   .hero .lead { margin: 0 0 22px; font-size: clamp(1.06rem, 1.5vw, 1.3rem); line-height: 1.45; color: #d7e3e9; max-width: 32rem; }
   .hero .hero-search { width: 100%; flex: none; max-width: 34rem; margin: 0 !important; z-index: 5; }
   .hero .hero-search input { font-size: 1.15rem; min-height: 60px; background: rgba(8, 18, 28, .92) !important; }
@@ -160,7 +163,7 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
   main ul.cards b { font: 700 1.7rem/1.2 var(--font-mono); color: #fff; }
   @media (max-width: 720px) {
     .hero { justify-content: flex-start; padding-top: 8px; min-height: calc(max(660px, 100svh) - 78px); }
-    .hero .kicker { font-size: .74rem; letter-spacing: .04em; }
+    .hero .kicker { font-size: .95rem; }
     .hero .actions a.cta2:last-child { display: none; } .hero .quick { margin-top: 12px; } .hero .quick a { min-height: 44px; } .hero .quick a:nth-child(n+4) { display: none; } .hero .actions { flex-wrap: nowrap; gap: 8px; } .hero .actions a { padding-left: 12px; padding-right: 12px; white-space: nowrap; font-size: .8rem; }
     .tiles.big dt { font-size: .62rem; white-space: nowrap; }
     .hero .tiles.big { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 16px; }
@@ -172,7 +175,7 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
 </style>
 <style>
   .city-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 8px 32px; }
-  .city-groups h3 { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mut); margin: 20px 0 6px; font-weight: 400; }
+  .city-groups h3 { font-family: var(--font-body); font-size: 1rem; letter-spacing: 0; text-transform: none; color: var(--mut); margin: 20px 0 6px; font-weight: 400; }
   .city-groups ul { list-style: none; margin: 0; padding: 0; }
   .city-groups li { padding: 9px 0; border-bottom: 1px solid var(--line); }
   .city-groups .n { color: var(--mut); }

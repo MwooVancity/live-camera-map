@@ -45,7 +45,7 @@ const { n, roads = [], hb, dirs = [] } = Astro.props;
         const rows = [...document.querySelectorAll<HTMLAnchorElement>('a[data-ll]')].map((a) => { const [lat, lon] = a.dataset.ll!.split(',').map(Number); return [a.textContent || '', a.href, lat, lon, (a.closest('li')?.querySelector('[data-status]')?.getAttribute('data-status')) || '']; });
         const best = nearest(rows as never, { lat: pos.coords.latitude, lon: pos.coords.longitude }, 10) as { i: [string, string, number, number, string]; km: number }[];
         msg.textContent = best.length && best[0].km > 300 ? 'No camera on this page is within 300 km of you.' : 'Straight-line distance, not road distance. The nearest camera can be on another road or face the other way.';
-        if (best.length && best[0].km <= 300) for (const { i, km } of best) { const li = document.createElement('li'), a = document.createElement('a'); a.href = i[1]; a.rel = 'noopener'; a.textContent = i[0]; li.append(a, ' ' + (km < 1 ? 'under 1' : Math.round(km)) + ' km' + (i[4] && i[4] !== 'reachable' ? ', status: ' + i[4] : '')); ol.append(li); }
+        if (best.length && best[0].km <= 300) for (const { i, km } of best) { const li = document.createElement('li'), a = document.createElement('a'); a.href = i[1]; a.rel = 'nofollow noopener'; a.textContent = i[0]; li.append(a, ' ' + (km < 1 ? 'under 1' : Math.round(km)) + ' km' + (i[4] && i[4] !== 'reachable' ? ', status: ' + i[4] : '')); ol.append(li); }
       }, () => { msg.textContent = 'Location was not shared. Use the filter or the roads above.'; }, { timeout: 10000, maximumAge: 600000 });
     });
   }

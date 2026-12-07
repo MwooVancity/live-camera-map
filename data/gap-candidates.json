@@ -1068,7 +1068,7 @@
       "category": "cameras",
       "name": "HPWREN cams",
       "from": "gap-v3-part1-claude",
-      "status": "approved",
+      "status": "blocked",
       "source": "UC San Diego",
       "feedUrl": "",
       "licenceQuote": "real-time commercial use needs a UC San Diego licence",
@@ -1080,7 +1080,7 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": "2026-12-07 recheck (agent, unverified): archive data has a no-fee commercial permission; live images need a UCSD licence (hpwren.ucsd.edu/cc.html). Ask via form. | written yes 2026-12-07 (data/permission-requests.json answerQuote); credit HPWREN, send them the link when live"
+      "note": "HPWREN 12-07: \"Please do not use our real-time imagery in the meantime\" (board sets policy in January; the 12-06 yes was withdrawn). 2026-12-07 recheck (agent, unverified): archive data has a no-fee commercial permission; live images need a UCSD licence (hpwren.ucsd.edu/cc.html). Ask via form. | written yes 2026-12-07 (data/permission-requests.json answerQuote); credit HPWREN, send them the link when live"
     },
     {
       "id": "aurorax",

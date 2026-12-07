@@ -14,7 +14,8 @@ const allowedPic = (all, src) => { try { return PIC_HOSTS.has(new URL(src.replac
 // approved agency pictures: CamPic figures and LiveWall tiles; a picture from any other host stays in the page and fails the caller's check
 export const stripPics = (html) => html
   .replace(/<figure class="campic"[^>]*><img [^>]*?src="([^"]+)"[^>]*>[\s\S]*?<\/figure>/g, allowedPic)
-  .replace(/<a class="lw-tile"[^>]*><img [^>]*?src="([^"]+)"[^>]*>[\s\S]*?<\/a>/g, allowedPic);
+  .replace(/<a class="lw-tile"[^>]*><img [^>]*?src="([^"]+)"[^>]*>[\s\S]*?<\/a>/g, allowedPic)
+  .replace(/<a class="hl-cam"[^>]*><img [^>]*?src="([^"]+)"[^>]*>[\s\S]*?<\/a>/g, allowedPic); // home layer sections: nearest live camera (owner 12-07)
 
 function walk(dir, out = []) {
   for (const f of readdirSync(dir)) {

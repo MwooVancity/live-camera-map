@@ -33,7 +33,7 @@ async function loadOpenAq(key = process.env.OPENAQ_API_KEY) {
     for (const l of locs) {
       const sensor = l.sensors?.find((x) => x.parameter?.name === 'pm25');
       const v = sensor && (await get(`locations/${l.id}/latest`)).find((x) => x.sensorsId === sensor.id);
-      if (v && Number.isFinite(v.value) && v.value >= 0) rows.push({ station: s(l.name, 80), city: s(l.locality, 60) || h.name, pm25: v.value, time: iso(v.datetime?.utc), lat: num(l.coordinates?.latitude), lon: num(l.coordinates?.longitude) });
+      if (v && Number.isFinite(v.value) && v.value >= 0) rows.push({ station: s(l.name, 80), city: s(l.locality, 60) || h.name, pm25: v.value, time: iso(v.datetime?.utc), lat: num(l.coordinates?.latitude), lon: num(l.coordinates?.longitude), provider: s(l.provider?.name, 80), licence: s((l.licenses || []).map((x) => x.name).filter(Boolean).join(", "), 120) }); // OpenAQ 12-07: show each station's provider and licence
     }
   }
   return rows.filter((r) => r.time && r.lat !== null && r.lon !== null);
@@ -131,6 +131,15 @@ export const PARTS = {
     read: (d) => {
       const rows = list(d.reports, 'news').filter((r) => r.geo?.mappable && r.geo.precision === 'city' && /^https:\/\//.test(r.url || '') && r.titled === 'page').map((r) => ({ headline: s(r.title, 300), place: s(r.geo.place, 80), publisher: s(r.publisher, 60), url: s(r.url, 300), time: iso(r.publishedAt), mentions: num(r.mentions), lat: num(r.geo.lat), lon: num(r.geo.lon) })).filter((r) => r.headline.length > 15 && r.place && r.time && r.lat !== null && r.lon !== null).sort((a, b) => (b.mentions ?? 0) - (a.mentions ?? 0));
       return { asof: rows.map((r) => r.time).sort().at(-1) ?? null, rows: rows.slice(0, 300) };
+    },
+  },
+  // Acartia whale and dolphin sightings, Salish Sea (CC BY 4.0, provider credited per sighting). Same rules as GEV: positions rounded to 0.01 degrees, no free-text comments.
+  whales: {
+    perm: ['acartia-acartia-io-api-v1-sightings-current'], url: 'https://acartia.io/api/v1/sightings/current', mayBeEmpty: true,
+    read: (d) => {
+      const r2 = (x) => (Number.isFinite(+x) ? Math.round(+x * 100) / 100 : null);
+      const rows = list(d, 'whales').map((r) => ({ kind: s(r.type, 40), n: num(r.no_sighted), time: iso(String(r.created || '').replace(' ', 'T') + 'Z'), by: s(r.data_source_entity || r.data_source_name, 60), lat: r2(r.latitude), lon: r2(r.longitude) })).filter((r) => r.kind && r.time && r.lat !== null && r.lon !== null).sort((a, b) => b.time.localeCompare(a.time)).slice(0, 200);
+      return { asof: rows[0]?.time ?? null, rows };
     },
   },
   radio: {

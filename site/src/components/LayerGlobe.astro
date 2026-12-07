@@ -53,7 +53,7 @@ const total = layers.reduce((n, l) => n + l.items.length, 0);
       const ul = card.querySelector('ul')!; ul.replaceChildren(...lines.map((t) => { const li = document.createElement('li'); li.textContent = t; return li; }));
       const fig = card.querySelector('.lg-pics')!; fig.replaceChildren(...(pics || []).map(([u, cap]) => { const f = document.createElement('figure'), im = document.createElement('img'), c = document.createElement('figcaption'); im.src = u; im.alt = 'NASA satellite photo, ' + cap; im.loading = 'lazy'; im.width = 240; im.height = 240; c.textContent = cap; f.append(im, c); return f; }));
       const src = card.querySelector('.lg-src')!; src.replaceChildren();
-      if (href) { const a = document.createElement('a'); a.href = href; a.rel = 'noopener'; a.textContent = (hrefText || 'Source') + ' ›'; src.append(a, document.createElement('br')); }
+      if (href) { const a = document.createElement('a'); a.href = href; a.rel = 'nofollow noopener'; a.textContent = (hrefText || 'Source') + ' ›'; src.append(a, document.createElement('br')); }
       src.append(`Checked ${when(h.l.checked)} · ${h.l.credit.replace(/^Source: /, '')}`);
       hold = performance.now() + 8000;
     };
@@ -134,7 +134,7 @@ const total = layers.reduce((n, l) => n + l.items.length, 0);
   .lg-card { position: absolute; right: 12px; bottom: 54px; z-index: 3; width: min(330px, calc(100% - 24px)); padding: 12px 14px; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; background: rgba(10,14,22,.94); box-shadow: 0 10px 30px rgba(0,0,0,.5); }
   .lg-card[hidden] { display: none; }
   .lg-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 0 8px; } .lg-pics:empty { display: none; } .lg-pics figure { margin: 0; } .lg-pics img { display: block; width: 100%; height: auto; border-radius: 6px; background: #111; } .lg-pics figcaption { font-size: .78rem; color: var(--mut, #aaa); margin-top: 2px; }
-  .lg-kind { margin: 0; font: .74rem var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+  .lg-kind { margin: 0; font: 600 .8rem var(--font-body); letter-spacing: 0; text-transform: none; }
   .lg-card h3 { margin: 4px 36px 6px 0; font: 600 1.08rem/1.3 var(--font-body, sans-serif); overflow-wrap: anywhere; }
   .lg-card ul { margin: 0 0 8px; padding: 0; list-style: none; } .lg-card li { padding: 3px 0; margin: 0; border-bottom: 1px solid rgba(255,255,255,.06); }
   .lg-src { margin: 0; font-size: .82rem; color: var(--label, #a9c3cc); } .lg-src a { display: inline-flex; min-height: 44px; align-items: center; }
