@@ -5,7 +5,7 @@ Goal: beat argosatlas.com, godsviewai.com, godseyeview.space on user value. Old 
 ## Next (top to bottom; the Stop hook reads this heading)
 Rule (owner 12-06): WAITING only as "WAITING <date> on: <outside who/what>"; waiting on another item = do it now.
 0. OWNER HOLD DEPLOY (12-06): production.yml DISABLED (its 3-hourly cron ships main). Re-enable only on owner word: gh workflow enable production.yml.
-1. Permission emails (data/permission-requests.json via Gmail): 20 sent 12-06. Left: 37 good emails (batch 2 = 20 on 12-07, batch 3 = 17 on 12-08), 13 weak contacts (find a better address first), 37 web forms (fill, no account, no CAPTCHA), 21 with no contact (find one or keep OFF). Mark each row sent; quote any yes.
+1. WAITING 2026-12-07 on: Gmail 20/day spam pacing. Permission emails: 20 sent 12-06. Left: 37 good emails (batch 2 = 20 on 12-07, batch 3 = 17 on 12-08), 13 weak contacts (find better address), 37 web forms, 21 with no contact (find one or keep OFF). Mark each row sent; quote any yes.
 1a. WAITING 2026-12-07 on: agency replies to batch 1.
 1b. WAITING 2026-12-07 on: ChatGPT structure answer (where timelines show): layer history: ops/history/snapshots.mjs done 12-06 (7-day auto-delete, 4 tests); wire into feeds with item 4.
 1c. WAITING 2026-12-06 on: GitHub tests run after push: nginx -t of the proxy config runs in GitHub tests; read the result after push.
