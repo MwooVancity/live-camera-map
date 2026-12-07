@@ -7,7 +7,7 @@ export const LAYERS = [
   { id: 'local-firms', page: '/layers/hazards/', words: 'fires wildfires wildfire active fire map', token: 'w', name: 'Active fire map', note: 'NASA FIRMS detections; can be hours old' },
   { id: 'wind', page: '/layers/weather/', words: 'wind map weather winds', token: 'k', name: 'Wind map', note: 'forecast model wind speed' },
   { id: 'weather-radar', page: '/layers/weather/', words: 'rain radar weather radar precipitation', token: 'v', name: 'Rain radar, US', note: 'NOAA; contiguous United States', at: [38, -97, 6000000] },
-  { id: 'weather-satellite', page: '/layers/weather/', words: 'clouds satellite cloud map', token: 'o', name: 'Satellite clouds', note: 'NOAA; North America first', at: [38, -97, 6000000] },
+  { id: 'weather-satellite', page: '/layers/weather/', words: 'clouds satellite cloud map', token: 'o', name: 'Satellite clouds', note: 'cloud cover from NOAA satellites, best over North America', at: [38, -97, 6000000] },
   { id: 'weather-lightning', page: '/layers/weather/', words: 'lightning map strikes thunderstorm', token: 'l', name: 'Lightning density', note: 'NOAA; 15 minutes of strikes, Americas and Pacific', at: [25, -85, 9000000] },
   { id: 'satellites', page: '/layers/space/', words: 'satellites satellite tracker iss space station', token: 's', name: 'Satellite tracker', note: 'positions worked out from published orbits' },
   { id: 'rocket-launches', page: '/layers/space/', words: 'rocket launches launch rockets', token: 'x', name: 'Rocket launches', note: 'missions with a launch site' },
