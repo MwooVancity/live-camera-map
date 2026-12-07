@@ -113,7 +113,7 @@ test('every city page prints the radius count from greaterArea, the exact count 
   for (const route of cityRoutes) {
     const html = pages.get(route);
     const region = route.split('/')[3];
-    const name = unesc(html.match(/<h1>([^<]*) traffic cameras<\/h1>/)[1]);
+    const name = unesc(html.match(/<h1>([^<]*) traffic cameras(?:: [\d,]+)?<\/h1>/)[1]);
     const g = greaterArea(cameras.filter((c) => c.regionSlug === region), name);
     const sec = section(html, 'greater-area');
     if (g.within === g.exact) { assert.equal(sec, '', `${route}: no block when nothing else is near`); continue; }

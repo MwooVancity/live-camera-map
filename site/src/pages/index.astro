@@ -68,7 +68,7 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
   <h2 id="layers">{LAYERS.length} live layers, all free</h2>
   <p>Each layer has its own page with the facts in a list, and opens on the globe in one tap. <a href="/layers/">All layers by topic</a></p>
   <ul class="lgrid">{LAYERS.map((l) => <li><a class="lg-main" href={l.page}><span class="lg-ico" aria-hidden="true">{ICON[l.id] || '◉'}</span><b>{l.name}</b><span class="lg-note">{l.note}</span></a><a class="lg-globe" href={layerUrl(l)} aria-label={`${l.name} on the globe`}>Globe ›</a></li>)}</ul>
-  <p class="meta">Every layer here was opened on {SEEN} and drew its data; a source can fail later. Live flights come from adsb.lol; ships do not move on the globe (<a href="/layers/ships/">Finland ship list</a>). <a href="/gods-eye-view/">What this globe shows and what it does not</a>.</p>
+  <p class="meta">Every layer here was opened on {SEEN} and drew its data; a source can fail later. Live flights come from adsb.lol; ships do not move on the globe (<a href="/layers/ships/">Finland ship list</a>). <a href="/globe/">What this globe shows and what it does not</a>.</p>
   <h2>What else you can do</h2>
   <ul class="cards tools">
     <li><a href="/near/"><b>What is near me</b>Cameras, closures, fires, quakes</a></li>

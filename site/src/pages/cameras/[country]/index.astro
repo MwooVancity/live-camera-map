@@ -1,6 +1,7 @@
 ---
 import Scope from '../../../components/Scope.astro';
 import Base from '../../../layouts/Base.astro';
+import FreeLine from '../../../components/FreeLine.astro';
 import { SITE_NAME } from '../../../config.mjs';
 import { cameras, countsBy, registryDateOf, sourceOf, splitCount, riverTail, isRiver } from '../../../lib/data.mjs';
 import { countryOf } from '../../../../../ops/importers/lib/registry.mjs';
@@ -35,6 +36,7 @@ const noHub = total - rows.reduce((s, x) => s + x.n, 0); // cameras in regions w
 ---
 <Base title={`${name} ${kind} cameras: ${traffic || river} official links${traffic ? rivers : ''} in ${rows.length} ${regionWord} | ${SITE_NAME}`} description={`${what} linked to the official source: ${rows.map((x) => `${x.regionName} (${x.n}, ${x.info.agency})`).join(', ')}.`} route={countryRoute(country)} crumbs={[{ name: 'All cameras', route: '/cameras/' }, { name, route: countryRoute(country) }]} noindex={!countryIsIndexable(cameras, country)}>
   <h1>{name} {kind} cameras</h1>
+  <FreeLine />
   <ul class="road-chips" aria-label="Regions">{[...rows].sort((a, b) => b.n - a.n).map((x) => <li><a href={regionRoute(x.r)}>{x.regionName} ({x.n})</a></li>)}</ul>
   <div class="deck two">
   <div class="side panel">

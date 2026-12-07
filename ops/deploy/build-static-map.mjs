@@ -117,10 +117,11 @@ function registryRows(root = ROOT) {
   return buildRows(c.cameras || c, s.sources || s, {}, perms, new Date(), NaN, mapOnlySources(perms)).rows;
 }
 
-// Map wording (owner 2026-11-27). Since 2026-11-28 the site itself is named God's Eye View (godsatlas.com), so GEV's
-// own title stays. GEV is MIT: upstream files untouched, the built copy is edited, licence ships as /LICENSE-gods-eye-view.txt.
+// Map wording. Owner 2026-12-06: "We're not God's eye view, we're God's atlas. Change it all." The built copy's visible
+// name becomes God's Atlas; credit stays on the site footer and /globe/. GEV is MIT: upstream files untouched, the built copy
+// is edited, licence ships as /LICENSE-gods-eye-view.txt (that file is never rebranded).
 export const BRAND = [
-  [/content="God's Eye"/g, `content="God's Eye View"`],
+  [/God('|&#39;|&#x27;|’|\\')s Eye(?: View)?(?![\w-])/g, (_, q) => `God${q}s Atlas`], // keeps the original apostrophe form, so quoting in HTML/JS stays valid
   [/NO PLACE LEFT BEHIND/g, 'PUBLIC CAMERA LINKS, ONE MAP'],
   [/ENTER GOD MODE/g, 'EXPLORE THE MAP'],
   [/Live spatial intelligence in the browser\./g, 'Official traffic cameras and live world data on one map.'],

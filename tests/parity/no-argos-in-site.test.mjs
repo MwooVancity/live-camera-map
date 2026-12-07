@@ -13,7 +13,7 @@ test('the built site has no mention of the competitor in any file name or text f
   // owner 2026-12-06: one indexed comparison page may name it (identify only); the page itself must say "not affiliated"
   const PAGE = /[\\/]argos-atlas-alternative[\\/]index\.html$/;
   // the page name also appears in links to it, the sitemap and the search index; those are the only other allowed files
-  const LINKS = /[\\/](gods-eye-view[\\/]index\.html|sitemap[^\\/]*\.xml|search[^\\/]*\.json|pagefind[\\/].*)$/;
+  const LINKS = /[\\/](globe[\\/]index\.html|sitemap[^\\/]*\.xml|search[^\\/]*\.json|pagefind[\\/].*)$/;
   for (const f of walk(DIST)) {
     if (PAGE.test(f)) { assert.match(readFileSync(f, 'utf8'), /not affiliated with, endorsed by or sponsored by Argos Atlas/); continue; }
     if (LINKS.test(f) && !/argos(?!-atlas-alternative)/i.test(readFileSync(f, 'utf8').replace(/Compared with Argos Atlas/g, ''))) continue;

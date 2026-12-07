@@ -19,7 +19,7 @@ const rows = sources
   <details><summary>What each status word means</summary><p>{statusWords()}</p></details>
   {block && <dl class="tiles wide"><div><dt>Links answered</dt><dd>{block.counts.reachable}</dd></div><div><dt>Old picture</dt><dd>{block.counts.stale}</dd></div><div><dt>Not working</dt><dd>{block.counts.unavailable}</dd></div><div><dt>No result</dt><dd>{block.counts.unknown}</dd></div><div><dt>All cameras</dt><dd>{block.total}</dd></div><div><dt>Last run UTC</dt><dd>{block.asof.slice(5, 16).replace('T', ' ')}</dd></div></dl>}
   {block ? (
-    <section data-block="network-health" data-source="God's Eye View health checker" data-asof={block.asof} data-count={block.total}>
+    <section data-block="network-health" data-source="God's Atlas health checker" data-asof={block.asof} data-count={block.total}>
       <h2>{block.total - block.counts.unknown === 0 ? 'No camera checked in the last run' : `${block.counts.reachable} of ${block.total - block.counts.unknown} checked cameras reachable`}</h2>
       <p>Last run {when(block.asof)}: {block.counts.reachable} reachable, {block.counts.stale} stale, {block.counts.unavailable} unavailable, {block.counts.unknown} unknown (not checked in time), out of {block.total} cameras. The headline counts only cameras we actually checked.</p>
       <table>
@@ -33,7 +33,7 @@ const rows = sources
       <p class="meta">{statusWords()}</p>
     </section>
   ) : (
-    <section data-block="network-health" data-source="God's Eye View health checker" data-asof="not-checked">
+    <section data-block="network-health" data-source="God's Atlas health checker" data-asof="not-checked">
       <h2>Not checked recently</h2>
       <p>{reason === 'stale' ? 'Our last link check is more than 24 hours old, so we show no counts rather than old ones.' : 'We have not run our link checker yet, so we do not know which links work today.'} The {cameras.length} cameras below are listed by source only.</p>
       <ul>{rows.map((r) => <li>{r.s.name}: {r.cams.length} cameras.</li>)}</ul>

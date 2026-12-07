@@ -5,6 +5,24 @@
   "doc": "Read by ops/audit/build-inventory.mjs. An approved row becomes commercialStatus allowed_per_owner and is enabled only if it also has attribution, provenance, licence text and a review date. Roll back by deleting this file and regenerating. Per-source approvals (sources[]): a row whose ownerApprovedAt differs from approvedAt is open only when an entry here has the same id AND the same date (tests/licensing/gate.mjs); an entry never opens another source.",
   "sources": [
     {
+      "id": "idaho-511-cameras",
+      "approvedAt": "2026-12-06",
+      "by": "Mike (owner), in chat 2026-12-06: 'Same as Georgia' for Idaho, Utah and Ohio (no terms published; developer key on owner account)",
+      "scope": "This source id only. Link-only: camera names, coordinates and the link to the agency's own camera page; no pictures, no image embed, no image cache. Removed the same day if the agency objects."
+    },
+    {
+      "id": "udot-cameras",
+      "approvedAt": "2026-12-06",
+      "by": "Mike (owner), in chat 2026-12-06: 'Same as Georgia' for Idaho, Utah and Ohio",
+      "scope": "This source id only. Link-only: camera names, coordinates and the link to the agency's own camera page; no pictures, no image embed, no image cache. Removed the same day if the agency objects."
+    },
+    {
+      "id": "ohgo-cameras",
+      "approvedAt": "2026-12-06",
+      "by": "Mike (owner), in chat 2026-12-06: 'Same as Georgia' for Idaho, Utah and Ohio",
+      "scope": "This source id only. Link-only: camera names, coordinates and the link to the agency's own camera page; no pictures, no image embed, no image cache. Removed the same day if ODOT objects."
+    },
+    {
       "id": "georgia-511-cameras",
       "approvedAt": "2026-11-25",
       "by": "Mike (owner), in chat 2026-11-25: approved 'Approve all four, link-only (Recommended)' for four camera lists with no licence either way (Georgia 3,829, Maryland 451, Medellin 80, Luzern 36)",

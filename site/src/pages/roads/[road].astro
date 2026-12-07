@@ -3,6 +3,8 @@ import Scope from '../../components/Scope.astro';
 import AltCams from '../../components/AltCams.astro';
 import CamPic from '../../components/CamPic.astro';
 import Base from '../../layouts/Base.astro';
+import FreeLine from '../../components/FreeLine.astro';
+import LiveWall from '../../components/LiveWall.astro';
 import RoadBlock from '../../components/RoadBlock.astro';
 import { SITE_NAME } from '../../config.mjs';
 import { cameras as allCameras, countsBy, registryDateOf, sources, loadedDistricts } from '../../lib/data.mjs';
@@ -64,7 +66,9 @@ import { stretchTowns } from '../../lib/stretch.mjs';
 const towns = stretchTowns(here, ord.along);
 ---
 <Base title={`${road} traffic cameras in driving order: ${stateText} | ${SITE_NAME}`} description={`${n} ${agencyText} traffic cameras on ${road} in driving order for each direction, with the closures, chain controls and message signs on the road linked to their nearest cameras.`} route={`/roads/${slug}/`} crumbs={[{ name: 'Roads', route: '/roads/' }, { name: road, route: `/roads/${slug}/` }]} noindex={n < ROAD_INDEX_MIN}>
-  <h1>{road} traffic cameras</h1>
+  <h1>{road} traffic cameras: {n}</h1>
+  <FreeLine />
+  <LiveWall cams={here} health={loadHealth()} title={`Live on ${road} now`} pool={24} spread="city" />
   <p class="jump"><a href="#camera-list">Camera list</a>{live.length > 0 && <a href="#alerts">Alerts</a>}</p>
   <p class="notice">Do not use this page while driving.</p>
   {towns.length >= 4 && <form class="filters panel" data-stretch hidden aria-label="Show one stretch of this road">
@@ -101,12 +105,12 @@ const towns = stretchTowns(here, ord.along);
   </section>
 
   {hb ? (
-    <section data-block="health" data-source="God's Eye View health checker" data-asof={hb.asof} data-count={hb.total}>
+    <section data-block="health" data-source="God's Atlas health checker" data-asof={hb.asof} data-count={hb.total}>
       <h2>Camera health on {road}</h2>
       <p>Last check {when(hb.asof)}: {hb.counts.reachable} reachable, {hb.counts.stale} stale, {hb.counts.unavailable} unavailable, {hb.counts.unknown} unknown, out of {hb.total} cameras. See <a href="/status/">how to read these statuses</a>.</p>
     </section>
   ) : (
-    <section data-block="health" data-source="God's Eye View health checker" data-asof="not-checked">
+    <section data-block="health" data-source="God's Atlas health checker" data-asof="not-checked">
       <h2>Camera health on {road}</h2>
       {hReason === 'stale'
         ? <p>Not checked recently. Our last camera check is more than 24 hours old, so we show no status for these {n} links rather than an old one. See <a href="/status/">how to read these statuses</a>.</p>

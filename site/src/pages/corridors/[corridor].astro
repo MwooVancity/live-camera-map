@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import FreeLine from '../../components/FreeLine.astro';
 import CamPic from '../../components/CamPic.astro';
 import { SITE_NAME } from '../../config.mjs';
 import { cameras as allCameras } from '../../lib/data.mjs';
@@ -26,6 +27,7 @@ const plural = (k, one, many) => `${k} ${k === 1 ? one : many}`;
 ---
 <Base title={`${title} traffic cameras in order along the road, ${def.place}: ${n} official links | ${SITE_NAME}`} description={`${n} official traffic camera links on ${title} in ${def.place}, in order along the road, each with its source credit and the time our link check last ran. Links only, no pictures.`} route={`/corridors/${def.slug}/`} crumbs={[{ name: regionName, route: region }, { name: title, route: `/corridors/${def.slug}/` }]} noindex={!isIndexable(n)}>
   <h1>{title} traffic cameras in order along the road</h1>
+  <FreeLine />
   <p>{plural(n, 'official camera link', 'official camera links')} on {title} in {def.place}, listed from the {axisText}{segments.length > 1 ? `, in ${segments.length} separate segments` : ''}. Each name is a link to the official page; where the agency allows it, its latest picture loads straight from its server. Part of <a href={region}>{regionName} traffic cameras</a>; <a href="/status/">what the status words mean</a>.</p>
   <p><strong>Do not use this page while driving.</strong></p>
   <p><a class="cta" href="/map/">Open the map</a></p>

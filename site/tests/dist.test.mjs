@@ -82,7 +82,7 @@ test('city pages: title, intro, data-count and list all equal countsBy of the pa
     const region = route.split('/')[3];
     const byCity = countsBy(cameras.filter((c) => c.regionSlug === region), 'city'); // counted inside the region
     const agency = regionInfo(region).agency;
-    const city = html.match(/<h1>([^<]*) traffic cameras<\/h1>/)[1];
+    const city = html.match(/<h1>([^<]*) traffic cameras(?:: [\d,]+)?<\/h1>/)[1];
     const n = byCity[city];
     assert.ok(n >= 3, `${route}: curated city needs 3 or more cameras`);
     assert.ok(titleOf(html).includes(`${city} traffic cameras: ${n} official links`), `${route}: title count`);

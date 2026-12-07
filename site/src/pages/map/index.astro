@@ -25,7 +25,7 @@ const near = buildEntries(cameras).filter((e) => e.kind === 'city' || e.kind ===
 <Base title={`Traffic camera map | ${SITE_NAME}`} description={`3D globe of ${traffic} official traffic camera links${rivers}. Pick a camera to open it at its official source; every camera is also listed by region and city.`} route="/map/" crumbs={[{ name: 'Map', route: '/map/' }]}>
   <h1>Traffic camera map</h1>
   <p class="notice">Do not use this map while driving.</p>
-  {embed && <p class="map-bar"><a class="cta" href={raw.split(/[?#]/)[0] + defaultGevHash} rel="noopener">Full screen with layers</a> <a href="/cameras/">Camera lists</a> <a href="/gods-eye-view/">What works here</a></p>}
+  {embed && <p class="map-bar"><a class="cta" href={raw.split(/[?#]/)[0] + defaultGevHash} rel="noopener">Full screen with layers</a> <a href="/cameras/">Camera lists</a> <a href="/globe/">What works here</a></p>}
   {embed && <p class="meta">Recent satellite pictures: in full screen, turn on Recent imagery, zoom to a city, then press USE VIEW or draw a box.</p>}
   {embed
     ? <div class="map-wrap"><iframe class="map" title="Traffic camera map" src={embed + defaultGevHash} sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy"></iframe><div class="map-loading" id="map-loading" role="status"><p><strong>Loading the 3D globe</strong></p><p id="map-loading-text">About 5 to 10 seconds on a fast connection. While you wait, search a city or road at the top, or <a href="/cameras/">browse cameras by country</a>.</p></div></div>

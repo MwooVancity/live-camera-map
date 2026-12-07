@@ -32,7 +32,7 @@ const route = `/layers/${silo.slug}/`;
   {tables.length < silo.parts.length && <p class="meta">A list whose data is too old to show is left out here.</p>}
   <h2>Other layers</h2>
   <ul class="road-chips">{SILOS.filter((x) => x !== silo).map((x) => <li><a href={`/layers/${x.slug}/`}>{x.name}</a></li>)}<li><a href="/cameras/">Traffic cameras</a></li></ul>
-  <p class="meta">The globe is the open-source God's Eye View; this is not the official project. Each globe layer was opened and seen working on {SEEN}. <a href="/gods-eye-view/">What the globe shows and what it does not</a></p>
+  <p class="meta">The globe is built on the open-source God's Eye View. Each globe layer was opened and seen working on {SEEN}. <a href="/globe/">What the globe shows and what it does not</a></p>
 </Base>
 <style>
   .scroll { overflow-x: auto; max-height: 34rem; overflow-y: auto; }

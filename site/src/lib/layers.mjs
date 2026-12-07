@@ -1,5 +1,5 @@
 // Globe layers the homepage may name. Only a layer SEEN drawing its data on the live map goes here (every row opened and looked at 2026-11-30);
-// flights seen drawing live 2026-12-06 (plan.md 2c). A layer that needs a server or a key we do not run (ships) is on /gods-eye-view/ as "not available", never here.
+// flights seen drawing live 2026-12-06 (plan.md 2c). A layer that needs a server or a key we do not run (ships) is on /globe/ as "not available", never here.
 // Beats Argos by: each name opens the globe with that one layer on, no account.
 export const SEEN = '2026-11-30';
 export const LAYERS = [

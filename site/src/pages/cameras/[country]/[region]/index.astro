@@ -3,6 +3,7 @@ import AltCams from '../../../../components/AltCams.astro';
 import CameraListTools from '../../../../components/CameraListTools.astro';
 import { foldsOf } from '../../../../lib/folds.mjs';
 import Base from '../../../../layouts/Base.astro';
+import FreeLine from '../../../../components/FreeLine.astro';
 import { SITE_NAME } from '../../../../config.mjs';
 import { countryOf } from '../../../../../../ops/importers/lib/registry.mjs';
 import { cameras, countsBy, registryDateOf, sourceOf, loadedDistricts, failedDistricts, bcReport, camWord } from '../../../../lib/data.mjs';
@@ -46,7 +47,8 @@ const fi = region === 'finland' ? fiRoads(regionCams, { onlyBad: true, title: 'I
 const london = info.sourceId === 'tfl-jamcams' ? tflRoads(regionCams) : [];
 ---
 <Base title={`${shown} ${word}: ${total} official links | ${SITE_NAME}`} description={`${total} ${shown} ${word} linked to the official source${cities.length ? ', by city' : ''}, with coverage and last update date.`} route={regionRoute(region)} crumbs={[{ name: 'All cameras', route: '/cameras/' }, { name: country.countryName, route: countryRoute(country.countrySlug) }, { name: regionName, route: regionRoute(region) }]} noindex={!regionIsIndexable(cameras, region)}>
-  <h1>{shown} {word}</h1>
+  <h1>{shown} {word}: {regionCams.length.toLocaleString('en-US')}</h1>
+  <FreeLine />
   <LiveWall cams={regionCams} health={loadHealth()} title={`Live in ${shown} now`} />
   {(info.listAll || fi.length > 0 || london.length > 0) && <p class="jump">{info.listAll && <a href="#camera-list">Camera list</a>}{(fi.length > 0 || london.length > 0) && <a href="#alerts">Road alerts</a>}</p>}
   

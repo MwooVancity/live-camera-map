@@ -67,9 +67,9 @@ const first = items.slice(0, tiles);
     }
   }
 </script>
-<style>
+<style is:global>
   .livewall { margin: 1.25rem 0; }
-  .lw-head { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.5rem; }
+  .lw-head { display: flex; align-items: center; gap: 0.5rem; width: 100%; max-width: none; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.5rem; }
   .lw-dot { width: 8px; height: 8px; border-radius: 50%; background: #ff3b3b; box-shadow: 0 0 8px #ff3b3b; animation: lw-pulse 1.6s infinite; }
   @keyframes lw-pulse { 50% { opacity: 0.3; } }
   .lw-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }

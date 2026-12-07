@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { SITE_NAME } from '../../config.mjs';
 import { GUIDES } from '../../lib/guides.mjs';
 ---
-<Base title={`God's Eye View and traffic camera guides | ${SITE_NAME}`} description="Guides we tested ourselves, each with its sources word for word, what failed and what we did not test." route="/guides/" noindex={!GUIDES.length} crumbs={[{ name: 'Guides', route: '/guides/' }]}>
+<Base title={`Traffic camera and globe guides | ${SITE_NAME}`} description="Guides we tested ourselves, each with its sources word for word, what failed and what we did not test." route="/guides/" noindex={!GUIDES.length} crumbs={[{ name: 'Guides', route: '/guides/' }]}>
   <h1>Guides</h1>
   {GUIDES.length ? <><p>Each guide was done on a real machine, checked against its sources and argued over by three reviewers before it went up.</p>
   <ul class="cards guides">{GUIDES.map((x) => <li><a href={`/guides/${x.slug}/`}>{x.title}<span class="meta">{x.desc}</span></a></li>)}</ul></>

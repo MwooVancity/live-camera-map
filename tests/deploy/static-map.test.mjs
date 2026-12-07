@@ -122,7 +122,12 @@ test('layer snapshots: an old cached copy or an empty answer is refused', async 
 
 test('the built map carries our name; GEV licence ships beside it', async () => {
   const { rebrand } = await import('../../ops/deploy/build-static-map.mjs');
-  assert.equal(rebrand(`<title>God's Eye View</title>`), `<title>God's Eye View</title>`, 'site is named God\'s Eye View since 2026-11-28: GEV title kept');
+  // owner 2026-12-06: "We're not God's eye view, we're God's atlas. Change it all."
+  assert.equal(rebrand(`<title>God's Eye View</title>`), `<title>God's Atlas</title>`);
+  assert.equal(rebrand(`<meta content="God's Eye">`), `<meta content="God's Atlas">`);
+  assert.equal(rebrand(`a='God\\'s Eye View'`), `a='God\\'s Atlas'`, 'escaped JS apostrophe kept');
+  assert.equal(rebrand('God&#39;s Eye View'), 'God&#39;s Atlas', 'HTML entity kept');
+  assert.equal(rebrand('gods-eye-view'), 'gods-eye-view', 'URLs and ids untouched');
 });
 
 test('Data Library: only browser-direct, non-opt-in entries with an enabled row open their hosts', async () => {
