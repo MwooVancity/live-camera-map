@@ -26,3 +26,9 @@ test('the part is wired to its licence row and the NOAA URL', () => {
   assert.deepEqual(PARTS.aurora.perm, ['noaa-swpc-ovation-aurora-services-swpc-noaa-gov']);
   assert.match(PARTS.aurora.url, /^https:\/\/services\.swpc\.noaa\.gov\//);
 });
+
+test('quakes keep the USGS "Did You Feel It?" felt count (null when nobody reported)', () => {
+  const f = (felt) => ({ properties: { mag: 3.2, place: 'x', time: 1765000000000, url: 'https://earthquake.usgs.gov/x', felt }, geometry: { coordinates: [-118.4, 33.9, 10] } });
+  const { rows } = PARTS.quakes.read({ metadata: { generated: 1765000000000 }, features: [f(413), f(null)] });
+  assert.deepEqual(rows.map((r) => r.felt), [413, null]);
+});

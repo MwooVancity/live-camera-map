@@ -46,7 +46,7 @@ export function auroraRows(d) {
   return { asof: iso(d['Observation Time']), rows: [hemi(true), hemi(false)].map((r) => ({ ...r, forecastFor: at })) };
 }
 export const PARTS = {
-  quakes: { perm: ['usgs'], url: 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson', read: (d) => ({ asof: iso(d.metadata?.generated), rows: list(d.features, 'quakes').map((f) => ({ mag: num(f.properties?.mag), place: s(f.properties?.place), time: iso(f.properties?.time), url: s(f.properties?.url, 200), lon: num(f.geometry?.coordinates?.[0]), lat: num(f.geometry?.coordinates?.[1]), depth: num(f.geometry?.coordinates?.[2]) })).filter((q) => q.mag !== null && q.time && q.lat !== null && q.lon !== null && q.url.startsWith('https://earthquake.usgs.gov/')).sort((a, b) => b.mag - a.mag) }) },
+  quakes: { perm: ['usgs'], url: 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson', read: (d) => ({ asof: iso(d.metadata?.generated), rows: list(d.features, 'quakes').map((f) => ({ mag: num(f.properties?.mag), place: s(f.properties?.place), time: iso(f.properties?.time), url: s(f.properties?.url, 200), lon: num(f.geometry?.coordinates?.[0]), lat: num(f.geometry?.coordinates?.[1]), depth: num(f.geometry?.coordinates?.[2]), felt: num(f.properties?.felt) })).filter((q) => q.mag !== null && q.time && q.lat !== null && q.lon !== null && q.url.startsWith('https://earthquake.usgs.gov/')).sort((a, b) => b.mag - a.mag) }) },
   alerts: {
     perm: ['nws-alerts'], url: 'https://api.weather.gov/alerts/active?status=actual',
     read: (d) => {

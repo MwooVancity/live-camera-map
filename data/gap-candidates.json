@@ -2283,7 +2283,7 @@
       "category": "weather+earth",
       "name": "Earthquake felt reports (DYFI)",
       "from": "gap-v3-part6-claude",
-      "status": "approved",
+      "status": "built",
       "source": "USGS",
       "feedUrl": "felt/cdi fields in USGS GeoJSON",
       "licenceQuote": "\"USGS-authored or produced data and information are considered to be in the U.S. Public Domain.\" \"When using information from USGS information products, publications, or websites, we ask that proper credit be given.\" Non-USGS images: \"you must obtain permission from the copyright holder\".",
@@ -2295,9 +2295,10 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 1,
-      "note": "2026-12-06: public domain data, keyless; no USGS logo.",
+      "note": "2026-12-07 BUILT: felt-report count (USGS properties.felt) column in the quakes table. 2026-12-06: public domain data, keyless; no USGS logo.",
       "attribution": "Credit: U.S. Geological Survey",
-      "licenceChecked": "2026-12-06"
+      "licenceChecked": "2026-12-06",
+      "onSite": "/layers/hazards/ quakes table"
     },
     {
       "id": "nasa-eonet",

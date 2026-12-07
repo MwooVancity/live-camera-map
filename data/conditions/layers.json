@@ -3,79 +3,107 @@
  "generatedAt": "2026-12-06T18:10:09.870Z",
  "parts": {
   "quakes": {
-   "asof": "2026-12-06T18:09:11.000Z",
+   "asof": "2026-12-07T14:24:11.000Z",
    "rows": [
     {
-     "mag": 5.6,
-     "place": "D'Entrecasteaux Islands region",
-     "time": "2026-12-06T12:21:33.670Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug3j",
-     "lon": 154.1799,
-     "lat": -9.8918,
-     "depth": 10
-    },
-    {
-     "mag": 5.6,
-     "place": "108 km NNE of Bangkalan, Indonesia",
-     "time": "2026-12-06T06:03:19.431Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug1q",
-     "lon": 113.084,
-     "lat": -6.1264,
-     "depth": 588.668
-    },
-    {
-     "mag": 5.3,
-     "place": "71 km NW of Baa, Indonesia",
-     "time": "2026-12-06T17:33:52.141Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug4r",
-     "lon": 122.6067,
-     "lat": -10.248,
-     "depth": 10
-    },
-    {
      "mag": 5.2,
-     "place": "249 km ESE of Tadine, New Caledonia",
-     "time": "2026-12-06T12:47:38.883Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug3n",
-     "lon": 170.2432,
-     "lat": -22.0207,
-     "depth": 10
+     "place": "57 km NW of Baa, Indonesia",
+     "time": "2026-12-06T17:33:57.347Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug4r",
+     "lon": 122.7149,
+     "lat": -10.3308,
+     "depth": 55.58,
+     "felt": null
+    },
+    {
+     "mag": 5,
+     "place": "133 km ENE of Diego de Almagro, Chile",
+     "time": "2026-12-07T13:12:14.683Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug9m",
+     "lon": -68.8516,
+     "lat": -25.8565,
+     "depth": 106.647,
+     "felt": null
+    },
+    {
+     "mag": 5,
+     "place": "6 km WNW of Santa Ana Huista, Guatemala",
+     "time": "2026-12-07T01:08:45.021Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug75",
+     "lon": -91.8821,
+     "lat": 15.697,
+     "depth": 222.646,
+     "felt": null
+    },
+    {
+     "mag": 5,
+     "place": "west of the Galapagos Islands",
+     "time": "2026-12-06T18:31:24.661Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug4w",
+     "lon": -99.14,
+     "lat": 2.1259,
+     "depth": 10,
+     "felt": null
     },
     {
      "mag": 4.9,
-     "place": "D'Entrecasteaux Islands region",
-     "time": "2026-12-06T12:17:48.594Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug3i",
-     "lon": 154.1613,
-     "lat": -10.0884,
-     "depth": 10
+     "place": "180 km NW of Port-Olry, Vanuatu",
+     "time": "2026-12-07T11:08:53.405Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug9d",
+     "lon": 165.8025,
+     "lat": -13.9821,
+     "depth": 10,
+     "felt": null
+    },
+    {
+     "mag": 4.9,
+     "place": "249 km E of Levuka, Fiji",
+     "time": "2026-12-07T03:00:27.556Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug7h",
+     "lon": -178.3234,
+     "lat": -18.0182,
+     "depth": 571.167,
+     "felt": null
+    },
+    {
+     "mag": 4.9,
+     "place": "123 km ENE of Turpan, China",
+     "time": "2026-12-06T19:26:31.344Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug59",
+     "lon": 90.6566,
+     "lat": 43.2151,
+     "depth": 10,
+     "felt": null
     },
     {
      "mag": 4.8,
-     "place": "D'Entrecasteaux Islands region",
-     "time": "2026-12-06T11:40:27.895Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug3f",
-     "lon": 154.4747,
-     "lat": -9.7111,
-     "depth": 10
+     "place": "100 km ESE of Madang, Papua New Guinea",
+     "time": "2026-12-07T12:14:09.363Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug9g",
+     "lon": 146.5922,
+     "lat": -5.6296,
+     "depth": 104.28,
+     "felt": null
     },
     {
      "mag": 4.8,
-     "place": "Fiji region",
-     "time": "2026-12-06T10:00:06.288Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug3a",
-     "lon": -179.8082,
-     "lat": -21.7993,
-     "depth": 587.511
+     "place": "108 km SSE of Lata, Solomon Islands",
+     "time": "2026-12-07T04:09:34.363Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug7p",
+     "lon": 166.1964,
+     "lat": -11.6247,
+     "depth": 35,
+     "felt": null
     },
     {
      "mag": 4.8,
-     "place": "south of the Kermadec Islands",
-     "time": "2026-12-05T19:22:37.150Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufz5",
-     "lon": -178.2411,
-     "lat": -32.3153,
-     "depth": 10
+     "place": "75 km SSE of Vilyuchinsk, Russia",
+     "time": "2026-12-06T19:50:08.038Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug5g",
+     "lon": 158.6338,
+     "lat": 52.2657,
+     "depth": 75.898,
+     "felt": null
     },
     {
      "mag": 4.7,
@@ -84,151 +112,148 @@
      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug4m",
      "lon": -62.0425,
      "lat": -64.822,
-     "depth": 10
-    },
-    {
-     "mag": 4.7,
-     "place": "88 km NW of Campo Verde, Peru",
-     "time": "2026-12-05T21:55:39.475Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug04",
-     "lon": -75.459,
-     "lat": -8.0127,
-     "depth": 10
+     "depth": 10,
+     "felt": null
     },
     {
      "mag": 4.6,
-     "place": "52 km NNW of Pante Makasar, Timor Leste",
-     "time": "2026-12-06T13:50:44.061Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug40",
-     "lon": 124.1377,
-     "lat": -8.7882,
-     "depth": 126.504
+     "place": "2 km ESE of Tarragona, Philippines",
+     "time": "2026-12-07T12:22:31.600Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug9i",
+     "lon": 126.4695,
+     "lat": 7.0431,
+     "depth": 146.96,
+     "felt": null
     },
     {
      "mag": 4.6,
-     "place": "293 km SW of Gizo, Solomon Islands",
-     "time": "2026-12-06T09:12:24.603Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug36",
-     "lon": 154.8414,
-     "lat": -9.8613,
-     "depth": 10
+     "place": "71 km S of Gorontalo, Indonesia",
+     "time": "2026-12-07T07:10:25.624Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug8f",
+     "lon": 123.1042,
+     "lat": -0.1038,
+     "depth": 127.828,
+     "felt": null
     },
     {
      "mag": 4.6,
-     "place": "103 km NNE of Tatsugō, Japan",
-     "time": "2026-12-05T20:28:38.763Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufzl",
-     "lon": 129.9919,
-     "lat": 29.3134,
-     "depth": 74.381
+     "place": "120 km NNE of Cabodiongan, Philippines",
+     "time": "2026-12-06T22:22:30.645Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug6b",
+     "lon": 125.613,
+     "lat": 13.6002,
+     "depth": 10,
+     "felt": null
     },
     {
      "mag": 4.5,
-     "place": "101 km N of Baukau, Timor Leste",
-     "time": "2026-12-06T07:15:49.423Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug2p",
-     "lon": 126.4171,
-     "lat": -7.5563,
-     "depth": 13.904
+     "place": "52 km NE of Calama, Chile",
+     "time": "2026-12-07T11:01:04.675Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug99",
+     "lon": -68.5418,
+     "lat": -22.1442,
+     "depth": 114.87,
+     "felt": null
     },
     {
      "mag": 4.5,
-     "place": "92 km SW of Modisi, Indonesia",
-     "time": "2026-12-05T22:23:46.613Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug08",
-     "lon": 123.7545,
-     "lat": -0.0184,
-     "depth": 123.138
-    },
-    {
-     "mag": 4.4,
-     "place": "13 km WSW of Yablochnyy, Russia",
-     "time": "2026-12-05T21:55:57.731Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug01",
-     "lon": 141.8845,
-     "lat": 47.1105,
-     "depth": 10
+     "place": "15 km SSE of Nakashibetsu, Japan",
+     "time": "2026-12-07T05:57:10.027Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug86",
+     "lon": 145.057,
+     "lat": 43.4193,
+     "depth": 112.962,
+     "felt": null
     },
     {
      "mag": 4.3,
-     "place": "19 km W of Ashkāsham, Afghanistan",
-     "time": "2026-12-05T18:39:44.382Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufys",
-     "lon": 71.317,
-     "lat": 36.6771,
-     "depth": 161.632
+     "place": "south of the Fiji Islands",
+     "time": "2026-12-07T09:41:05.833Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug8w",
+     "lon": -179.8776,
+     "lat": -23.8185,
+     "depth": 527.328,
+     "felt": null
     },
     {
      "mag": 4.2,
-     "place": "21 km ENE of La Playa, Mexico",
-     "time": "2026-12-06T08:42:28.447Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug32",
-     "lon": -109.4659,
-     "lat": 23.1023,
-     "depth": 10
+     "place": "23 km SSE of Atlasovo, Russia",
+     "time": "2026-12-07T09:48:56.307Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug8x",
+     "lon": 159.8323,
+     "lat": 55.4282,
+     "depth": 201.048,
+     "felt": null
     },
     {
-     "mag": 4.2,
-     "place": "29 km S of Circle, Alaska",
-     "time": "2026-12-06T01:48:32.282Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ychaxe",
-     "lon": -143.957,
-     "lat": 65.563,
-     "depth": 5
-    },
-    {
-     "mag": 4.2,
-     "place": "52 km NNE of Calama, Chile",
-     "time": "2026-12-05T21:24:57.836Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufzs",
-     "lon": -68.7375,
-     "lat": -22.0107,
-     "depth": 130.245
+     "mag": 4.11,
+     "place": "76 km NE of Tonopah, Nevada",
+     "time": "2026-12-06T23:30:49.250Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nn00927872",
+     "lon": -116.5107,
+     "lat": 38.4525,
+     "depth": 10,
+     "felt": 2
     },
     {
      "mag": 4.1,
-     "place": "285 km ESE of Attu Station, Alaska",
-     "time": "2026-12-06T05:33:15.142Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug1u",
-     "lon": 176.9008,
-     "lat": 51.6635,
-     "depth": 10
+     "place": "110 km NW of San Antonio de los Cobres, Argentina",
+     "time": "2026-12-07T01:29:12.914Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug7a",
+     "lon": -67.0056,
+     "lat": -23.4468,
+     "depth": 259.141,
+     "felt": null
     },
     {
      "mag": 4.1,
-     "place": "92 km WSW of Sarupathar, India",
-     "time": "2026-12-05T22:55:10.097Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug0b",
-     "lon": 95.929,
-     "lat": 25.9402,
-     "depth": 95.917
-    },
-    {
-     "mag": 3.8,
-     "place": "236 km WSW of Adak, Alaska",
-     "time": "2026-12-05T23:24:27.998Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yccfvz",
-     "lon": -179.995,
-     "lat": 51.494,
-     "depth": 4.6
-    },
-    {
-     "mag": 3.8,
-     "place": "Rat Islands, Aleutian Islands, Alaska",
-     "time": "2026-12-05T18:23:39.336Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ybsfaj",
-     "lon": 178.628,
-     "lat": 51.4,
-     "depth": 59.1
+     "place": "272 km ESE of Attu Station, Alaska",
+     "time": "2026-12-06T16:02:25.691Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ydjnjt",
+     "lon": 176.624,
+     "lat": 51.606,
+     "depth": 1.3,
+     "felt": null
     },
     {
      "mag": 3.5,
-     "place": "125 km S of Unalaska, Alaska",
-     "time": "2026-12-06T05:08:48.528Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug1r",
-     "lon": -166.5565,
-     "lat": 52.7484,
-     "depth": 13.714
+     "place": "54 km NW of Toyah, Texas",
+     "time": "2026-12-06T23:27:32.634Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/tx2026yabuvf",
+     "lon": -104.195,
+     "lat": 31.668,
+     "depth": 6.0999,
+     "felt": null
+    },
+    {
+     "mag": 3.5,
+     "place": "126 km S of Unalaska, Alaska",
+     "time": "2026-12-06T17:33:45.878Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug5y",
+     "lon": -166.6786,
+     "lat": 52.7434,
+     "depth": 5.384,
+     "felt": null
+    },
+    {
+     "mag": 3.4,
+     "place": "54 km NW of Toyah, Texas",
+     "time": "2026-12-06T19:42:49.177Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/tx2026xzuivf",
+     "lon": -104.187,
+     "lat": 31.67,
+     "depth": 7.074,
+     "felt": 2
+    },
+    {
+     "mag": 3.4,
+     "place": "291 km ESE of Attu Station, Alaska",
+     "time": "2026-12-06T19:14:48.090Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug5z",
+     "lon": 176.8936,
+     "lat": 51.5509,
+     "depth": 10,
+     "felt": null
     },
     {
      "mag": 3.4,
@@ -237,181 +262,211 @@
      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/pr71540928",
      "lon": -68.3835,
      "lat": 17.8901666666667,
-     "depth": 18.62
+     "depth": 18.62,
+     "felt": null
     },
     {
-     "mag": 3.34,
-     "place": "73 km N of Cruz Bay, U.S. Virgin Islands",
-     "time": "2026-12-06T06:57:33.410Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/pr71540913",
-     "lon": -64.7858333333333,
-     "lat": 18.997,
-     "depth": 34.85
+     "mag": 3.3,
+     "place": "69 km ESE of Yakutat, Alaska",
+     "time": "2026-12-07T04:39:31.229Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yeitpe",
+     "lon": -138.527,
+     "lat": 59.412,
+     "depth": 0.5,
+     "felt": null
     },
     {
-     "mag": 3.2,
-     "place": "31 km SSE of Perryville, Alaska",
-     "time": "2026-12-06T03:28:49.357Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yckjsb",
-     "lon": -158.951,
-     "lat": 55.648,
-     "depth": 48.4
+     "mag": 3.24,
+     "place": "83 km NW of San Antonio, Puerto Rico",
+     "time": "2026-12-06T18:53:03.110Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/pr71540938",
+     "lon": -67.6958333333333,
+     "lat": 18.9853333333333,
+     "depth": 25.91,
+     "felt": null
+    },
+    {
+     "mag": 3.18,
+     "place": "8 km WSW of Manhattan Beach, CA",
+     "time": "2026-12-07T03:20:51.030Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41586640",
+     "lon": -118.49316,
+     "lat": 33.86467,
+     "depth": 10.8,
+     "felt": 413
     },
     {
      "mag": 3.1,
-     "place": "13 km W of Stanton, Texas",
-     "time": "2026-12-06T00:08:57.887Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/tx2026xyhlmf",
-     "lon": -101.933,
-     "lat": 32.105,
-     "depth": 8.7646
+     "place": "54 km NW of Toyah, Texas",
+     "time": "2026-12-06T23:46:46.597Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/tx2026yaclpu",
+     "lon": -104.198,
+     "lat": 31.669,
+     "depth": 6.0999,
+     "felt": null
     },
     {
-     "mag": 3.1,
-     "place": "37 km WSW of Monument, New Mexico",
-     "time": "2026-12-05T21:24:34.709Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufzp",
-     "lon": -103.6045,
-     "lat": 32.4485,
-     "depth": 4.65
+     "mag": 3.06,
+     "place": "75 km N of Charlotte Amalie, U.S. Virgin Islands",
+     "time": "2026-12-06T23:11:35.810Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/pr71540978",
+     "lon": -64.9638333333333,
+     "lat": 19.0268333333333,
+     "depth": 23.69,
+     "felt": null
     },
     {
-     "mag": 3.07,
-     "place": "29 km WSW of Stella, Puerto Rico",
-     "time": "2026-12-05T22:45:33.110Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/pr71540888",
-     "lon": -67.4803333333333,
-     "lat": 18.1763333333333,
-     "depth": 9.63
-    },
-    {
-     "mag": 3,
-     "place": "64 km ESE of Pope-Vannoy Landing, Alaska",
-     "time": "2026-12-05T21:20:51.666Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ybycwd",
-     "lon": -153.528,
-     "lat": 59.258,
-     "depth": 105.6
+     "mag": 3.02,
+     "place": "1 km NNE of Palomas, Puerto Rico",
+     "time": "2026-12-06T19:30:39.040Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/pr71540953",
+     "lon": -66.8695,
+     "lat": 18.0276666666667,
+     "depth": 17.17,
+     "felt": null
     },
     {
      "mag": 3,
-     "place": "142 km SSE of Nikolski, Alaska",
-     "time": "2026-12-05T18:33:20.780Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ybsmwj",
-     "lon": -167.956,
-     "lat": 51.785,
-     "depth": 20
+     "place": "54 km NW of Toyah, Texas",
+     "time": "2026-12-06T19:28:56.454Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/tx2026xztxre",
+     "lon": -104.193,
+     "lat": 31.672,
+     "depth": 6.2921,
+     "felt": null
     },
     {
-     "mag": 2.9,
-     "place": "32 km S of Circle, Alaska",
-     "time": "2026-12-06T06:46:22.280Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ycqzae",
-     "lon": -143.97,
-     "lat": 65.532,
-     "depth": 0
+     "mag": 2.97,
+     "place": "11 km W of Mayagüez, Puerto Rico",
+     "time": "2026-12-07T05:26:33.850Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/pr71540998",
+     "lon": -67.2491666666667,
+     "lat": 18.2008333333333,
+     "depth": 27.76,
+     "felt": null
     },
     {
-     "mag": 2.9,
-     "place": "34 km NE of Girdwood, Alaska",
-     "time": "2026-12-06T02:14:36.577Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ychxkd",
-     "lon": -148.652,
-     "lat": 61.119,
-     "depth": 8
+     "mag": 2.85,
+     "place": "7 km SE of Maria Antonia, Puerto Rico",
+     "time": "2026-12-07T06:44:06.670Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/pr71541013",
+     "lon": -66.8448333333333,
+     "lat": 17.9248333333333,
+     "depth": 8.41,
+     "felt": null
     },
     {
-     "mag": 2.8,
-     "place": "79 km SE of Cantwell, Alaska",
-     "time": "2026-12-06T03:06:25.932Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ycjqia",
-     "lon": -147.75,
-     "lat": 62.925,
-     "depth": 65.2
-    },
-    {
-     "mag": 2.7,
-     "place": "54 km SSE of Denali National Park, Alaska",
-     "time": "2026-12-06T10:55:01.861Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yczgmi",
-     "lon": -151.204,
-     "lat": 63.116,
-     "depth": 134.1
+     "mag": 2.83,
+     "place": "28 km ENE of Pine Valley, CA",
+     "time": "2026-12-07T00:01:54.560Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41586560",
+     "lon": -116.25383,
+     "lat": 32.91217,
+     "depth": 6.34,
+     "felt": null
     },
     {
      "mag": 2.7,
-     "place": "11 km N of Eureka Roadhouse, Alaska",
-     "time": "2026-12-06T00:12:47.979Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ycdvpl",
-     "lon": -147.168,
-     "lat": 62.038,
-     "depth": 26.7
-    },
-    {
-     "mag": 2.7,
-     "place": "54 km WNW of Anchor Point, Alaska",
-     "time": "2026-12-05T21:24:17.658Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ybyfrc",
-     "lon": -152.765,
-     "lat": 59.922,
-     "depth": 96.4
-    },
-    {
-     "mag": 2.7,
-     "place": "52 km ENE of Pedro Bay, Alaska",
-     "time": "2026-12-05T19:43:00.780Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ybuvvr",
-     "lon": -153.196,
-     "lat": 59.887,
-     "depth": 127.4
+     "place": "18 km S of Glacier View, Alaska",
+     "time": "2026-12-07T08:22:32.113Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yeqeyh",
+     "lon": -147.71,
+     "lat": 61.645,
+     "depth": 10.1,
+     "felt": null
     },
     {
      "mag": 2.6,
-     "place": "39 km W of Mentone, Texas",
-     "time": "2026-12-06T13:49:25.130Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug43",
-     "lon": -104.0163,
-     "lat": 31.7093,
-     "depth": 10
+     "place": "59 km ESE of Pope-Vannoy Landing, Alaska",
+     "time": "2026-12-07T07:27:38.129Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yeojon",
+     "lon": -153.572,
+     "lat": 59.293,
+     "depth": 106.4,
+     "felt": null
     },
     {
      "mag": 2.6,
-     "place": "34 km S of Circle, Alaska",
-     "time": "2026-12-06T02:28:07.366Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ycijgx",
-     "lon": -143.944,
-     "lat": 65.518,
-     "depth": 0.2
+     "place": "98 km E of McCarthy, Alaska",
+     "time": "2026-12-07T02:48:01.382Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yefaxk",
+     "lon": -141.088,
+     "lat": 61.357,
+     "depth": 5,
+     "felt": null
     },
     {
      "mag": 2.6,
-     "place": "43 km W of Cantwell, Alaska",
-     "time": "2026-12-06T01:22:33.847Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ycgegf",
-     "lon": -149.804,
-     "lat": 63.451,
-     "depth": 108.2
+     "place": "56 km S of Whites City, New Mexico",
+     "time": "2026-12-07T02:00:46.373Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/tx2026yagxhs",
+     "lon": -104.412,
+     "lat": 31.671,
+     "depth": 5.3308,
+     "felt": null
     },
     {
      "mag": 2.6,
-     "place": "13 km NNE of Susitna North, Alaska",
-     "time": "2026-12-05T20:15:14.806Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ybvxuq",
-     "lon": -149.797,
-     "lat": 62.276,
-     "depth": 0
+     "place": "57 km S of Whites City, New Mexico",
+     "time": "2026-12-07T00:57:02.341Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/tx2026yaeudb",
+     "lon": -104.414,
+     "lat": 31.661,
+     "depth": 5.7922,
+     "felt": null
+    },
+    {
+     "mag": 2.51,
+     "place": "76 km NE of Tonopah, Nevada",
+     "time": "2026-12-07T00:08:32.073Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nn00927886",
+     "lon": -116.5064,
+     "lat": 38.455,
+     "depth": 9.6892,
+     "felt": null
     },
     {
      "mag": 2.5,
-     "place": "51 km E of Ugashik, Alaska",
-     "time": "2026-12-06T05:09:12.213Z",
-     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ycnstm",
-     "lon": -156.542,
-     "lat": 57.543,
-     "depth": 127.3
+     "place": "32 km WSW of Ferry, Alaska",
+     "time": "2026-12-07T08:10:41.379Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yepuqv",
+     "lon": -149.749,
+     "lat": 63.944,
+     "depth": 141.7,
+     "felt": null
+    },
+    {
+     "mag": 2.5,
+     "place": "57 km S of Whites City, New Mexico",
+     "time": "2026-12-06T18:46:57.105Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/tx2026xzsnjm",
+     "lon": -104.413,
+     "lat": 31.66,
+     "depth": 5.7922,
+     "felt": null
+    },
+    {
+     "mag": 2.5,
+     "place": "64 km NNE of Petersville, Alaska",
+     "time": "2026-12-06T18:20:47.217Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ydodce",
+     "lon": -150.44,
+     "lat": 63.052,
+     "depth": 104.1,
+     "felt": null
+    },
+    {
+     "mag": 2.47,
+     "place": "18 km N of Pāhala, Hawaii",
+     "time": "2026-12-07T03:22:43.140Z",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/hv75081597",
+     "lon": -155.50016784668,
+     "lat": 19.3683338165283,
+     "depth": 4.01999998092651,
+     "felt": null
     }
    ],
-   "fetchedAt": "2026-12-06T18:10:09.870Z",
+   "fetchedAt": "2026-12-07T14:24:26.700Z",
    "credit": "Data courtesy of the U.S. Geological Survey"
   },
   "alerts": {
