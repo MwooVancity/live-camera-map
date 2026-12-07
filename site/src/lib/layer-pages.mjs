@@ -85,6 +85,12 @@ const clamp01 = (x) => Math.max(0, Math.min(1, x));
 const ago = (t, now) => { const h = Math.round((now - Date.parse(t)) / 36e5); return !t ? 'Time unknown' : h < 1 ? 'Under an hour ago' : h < 48 ? h + ' hours ago' : Math.round(h / 24) + ' days ago'; };
 const title = (t) => String(t || '').toLowerCase().replace(/(^|[\s,(/-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
 const cams100 = (cams, r) => { const k = near(cams, r, 100); return k ? n(k) + ' road cameras within 100 km' : 'No road cameras listed within 100 km'; };
+const day = (t, back = 0) => new Date(Date.parse(t) - back * 864e5).toISOString().slice(0, 10);
+export function stormPics(r, half = 6) {
+  const box = [Math.max(-85, r.lat - half), r.lon - half, Math.min(85, r.lat + half), r.lon + half].map((x) => +x.toFixed(2)).join(',');
+  const url = (d) => 'https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&TIME=' + d + '&BBOX=' + box + '&CRS=EPSG:4326&LAYERS=VIIRS_NOAA21_CorrectedReflectance_TrueColor,Coastlines_15m&WRAP=day,x&FORMAT=image/jpeg&WIDTH=480&HEIGHT=480';
+  return [[url(day(r.at)), 'From space ' + day(r.at)], [url(day(r.at, 3)), '3 days before']];
+}
 const GLOBE = {
   news: { name: 'News', color: '#ffb703', item: (r, c, now) => [r.lat, r.lon, clamp01((Math.log10(Math.max(1, r.mentions || 1)) - 1) / 1.6), r.headline, [r.place, ago(r.time, now) + ' (' + when(r.time) + ')', r.mentions ? n(r.mentions) + ' reports mention it' : 'Reports not counted', 'Headline: ' + r.publisher, cams100(c, r)], r.url, 'Read at ' + r.publisher] },
   quakes: { name: 'Earthquakes', color: '#ff4d6d', item: (r, c, now) => [r.lat, r.lon, clamp01((r.mag - 2.5) / 4.5), `Magnitude ${r.mag.toFixed(1)}: ${r.place}`, [ago(r.time, now) + ' (' + when(r.time) + ')', r.depth === null ? 'Depth unknown' : 'Depth ' + Math.abs(r.depth).toFixed(0) + ' km', r.felt ? n(r.felt) + ' people told USGS they felt it' : 'No felt reports yet', cams100(c, r)], r.url, 'USGS event page'] },
@@ -93,7 +99,7 @@ const GLOBE = {
   aqhi: { name: 'Canada air quality', color: '#7cffb2', item: (r, c, now) => [r.lat, r.lon, clamp01(r.aqhi / 10), r.place + ': index ' + r.aqhi.toFixed(1), [r.aqhi <= 3 ? 'Low risk' : r.aqhi <= 6 ? 'Moderate risk' : r.aqhi <= 10 ? 'High risk' : 'Very high risk', 'Observed ' + ago(r.time, now), cams100(c, r)], '', ''] },
   caalerts: { name: 'Canada weather alerts', color: '#ff9ecb', item: (r, c, now) => [r.lat, r.lon, r.colour === 'red' ? 1 : r.colour === 'orange' ? .6 : .3, r.alert + ': ' + r.area, [r.type ? title(r.type) : 'Alert', 'Issued ' + ago(r.pub, now), r.ends ? 'Ends ' + when(r.ends) : 'End time not given', cams100(c, r)], '', ''] },
   wrecks: { name: 'Shipwrecks', color: '#9ad1ff', item: (r, c) => [r.lat, r.lon, .3, r.name, [r.type || 'Type unknown', r.year ? 'Lost ' + r.year : 'Year unknown', cams100(c, r)], r.url || '', 'Source record'] },
-  cyclones: { name: 'Storms', color: '#c77dff', item: (r, c, now) => [r.lat, r.lon, 1, r.name, [r.kind || 'Storm', r.wind ? 'Wind ' + r.wind : 'Wind not reported', 'Position ' + ago(r.at, now), cams100(c, r)], r.url || '', 'Official advisory'] },
+  cyclones: { name: 'Storms', color: '#c77dff', item: (r, c, now) => [r.lat, r.lon, 1, r.name, [r.kind || 'Storm', r.wind ? 'Wind ' + r.wind : 'Wind not reported', 'Position ' + ago(r.at, now), cams100(c, r)], r.url || '', 'Official advisory', stormPics(r)] },
   ships: { name: 'Ships', color: '#4cc9f0', item: (r, c, now) => [r.lat, r.lon, .25, r.name || 'Unnamed ship', [r.kind || 'Type unknown', r.knots === null ? 'Speed unknown' : r.knots + ' knots', r.to ? 'Heading for ' + r.to : 'Destination not given', 'Seen ' + ago(r.at, now)], '', ''] },
   flights: { name: 'Flights', color: '#e7e9ff', item: (r, c) => [r.lat, r.lon, .25, r.flight || 'Flight', [r.type || 'Aircraft type unknown', r.feet === null ? 'Altitude unknown' : n(r.feet) + ' ft', r.knots === null ? 'Speed unknown' : r.knots + ' knots', 'Near ' + r.hub], '', ''] },
   dams: { name: 'Dams', color: '#5ec8ff', item: (r, c) => [r.lat, r.lon, .2, r.name || 'Unnamed dam', [r.operator ? 'Run by ' + r.operator : 'Operator not listed', cams100(c, r)], '', ''] },

@@ -13,14 +13,14 @@ const total = layers.reduce((n, l) => n + l.items.length, 0);
   </ul>
   <div class="lg-earth" role="img" aria-label={`${label}: ${total} items on a 3D Earth. Drag to turn it, tap a dot for details.`} data-earth={earth}><canvas aria-hidden="true"></canvas></div>
   <div class="lg-zoom"><button type="button" data-z="1.5" aria-label="Zoom in">+</button><button type="button" data-z="0.667" aria-label="Zoom out">−</button></div>
-  <div class="lg-card" hidden role="dialog" aria-live="polite"><button type="button" class="lg-x" aria-label="Close">×</button><p class="lg-kind"></p><h3></h3><ul></ul><p class="lg-src"></p></div>
+  <div class="lg-card" hidden role="dialog" aria-live="polite"><button type="button" class="lg-x" aria-label="Close">×</button><p class="lg-kind"></p><h3></h3><ul></ul><div class="lg-pics"></div><p class="lg-src"></p></div>
   <p class="lg-help">Drag to turn. Tap a glowing dot for details.</p>
   <script type="application/json" class="lg-data" set:html={JSON.stringify(layers).replace(/</g, '\\u003c')}></script>
 </section>
 <script>
   for (const root of document.querySelectorAll<HTMLElement>('section.lg')) {
     const box = root.querySelector<HTMLElement>('.lg-earth')!, cv = box.querySelector('canvas')!, card = root.querySelector<HTMLElement>('.lg-card')!;
-    type Item = [number, number, number, string, string[], string, string];
+    type Item = [number, number, number, string, string[], string, string, [string, string][]?];
     type Layer = { id: string; name: string; color: string; checked: string; credit: string; items: Item[]; on?: boolean; buf?: WebGLBuffer; rgb?: number[] };
     const layers: Layer[] = JSON.parse(root.querySelector('.lg-data')!.textContent!);
     for (const l of layers) { l.on = true; l.rgb = [1, 3, 5].map((i) => parseInt(l.color.slice(i, i + 2), 16) / 255); }
@@ -46,11 +46,12 @@ const total = layers.reduce((n, l) => n + l.items.length, 0);
     };
     const open = (h: { l: Layer; i: Item } | null) => {
       card.hidden = !h; if (!h) return;
-      const [, , , title, lines, href, hrefText] = h.i;
+      const [, , , title, lines, href, hrefText, pics] = h.i;
       card.querySelector('.lg-kind')!.textContent = h.l.name;
       (card.querySelector('.lg-kind') as HTMLElement).style.color = h.l.color;
       card.querySelector('h3')!.textContent = title;
       const ul = card.querySelector('ul')!; ul.replaceChildren(...lines.map((t) => { const li = document.createElement('li'); li.textContent = t; return li; }));
+      const fig = card.querySelector('.lg-pics')!; fig.replaceChildren(...(pics || []).map(([u, cap]) => { const f = document.createElement('figure'), im = document.createElement('img'), c = document.createElement('figcaption'); im.src = u; im.alt = 'NASA satellite photo, ' + cap; im.loading = 'lazy'; im.width = 240; im.height = 240; c.textContent = cap; f.append(im, c); return f; }));
       const src = card.querySelector('.lg-src')!; src.replaceChildren();
       if (href) { const a = document.createElement('a'); a.href = href; a.rel = 'noopener'; a.textContent = (hrefText || 'Source') + ' ›'; src.append(a, document.createElement('br')); }
       src.append(`Checked ${when(h.l.checked)} · ${h.l.credit.replace(/^Source: /, '')}`);
@@ -132,6 +133,7 @@ const total = layers.reduce((n, l) => n + l.items.length, 0);
   .lg-zoom { position: absolute; z-index: 2; left: 12px; display: flex; flex-direction: column; gap: 6px; margin-top: -120px; } .lg-zoom button { width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; background: rgba(10,14,22,.85); color: var(--fg); font-size: 1.3rem; cursor: pointer; }
   .lg-card { position: absolute; right: 12px; bottom: 54px; z-index: 3; width: min(330px, calc(100% - 24px)); padding: 12px 14px; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; background: rgba(10,14,22,.94); box-shadow: 0 10px 30px rgba(0,0,0,.5); }
   .lg-card[hidden] { display: none; }
+  .lg-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 0 8px; } .lg-pics:empty { display: none; } .lg-pics figure { margin: 0; } .lg-pics img { display: block; width: 100%; height: auto; border-radius: 6px; background: #111; } .lg-pics figcaption { font-size: .78rem; color: var(--mut, #aaa); margin-top: 2px; }
   .lg-kind { margin: 0; font: .74rem var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
   .lg-card h3 { margin: 4px 36px 6px 0; font: 600 1.08rem/1.3 var(--font-body, sans-serif); overflow-wrap: anywhere; }
   .lg-card ul { margin: 0 0 8px; padding: 0; list-style: none; } .lg-card li { padding: 3px 0; margin: 0; border-bottom: 1px solid rgba(255,255,255,.06); }
