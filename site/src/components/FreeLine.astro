@@ -1,10 +1,10 @@
 ---
-// One line under each H1: the edges a visitor cannot see elsewhere (rival map: sign-up wall, paywall after ~2 views, sale popups).
+// One short line under each H1: the edges a visitor cannot see elsewhere (rival map: sign-up wall, paywall after ~2 views, sale popups).
 // Beats Argos by: stating, true today, that nothing here asks for an account or money. Never "free forever" (CLAUDE.md wording rule).
+// Critic 2026-12-06: one quiet line, not a row of pills. Separator " · " as GEV's own row text (gev/src/ui/layerRowText.js ROW_TEXT_SEPARATOR).
 ---
-<p class="freeline"><span>Free</span><span>No account</span><span>No view limit</span><span>No popups</span><span><a href="/data/">Free downloads</a></span></p>
+<p class="freeline">Free · No account · No view limit · <a href="/data/">Free downloads</a></p>
 <style>
-  .freeline { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; padding: 0; font-size: 0.78rem; }
-  .freeline span { padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(0, 212, 255, 0.35); background: rgba(0, 212, 255, 0.08); color: var(--fg); white-space: nowrap; }
-  .freeline a { color: inherit; text-decoration: none; }
+  .freeline { margin: 2px 0 12px; font-size: 0.85rem; opacity: 0.8; }
+  .freeline a { color: inherit; }
 </style>

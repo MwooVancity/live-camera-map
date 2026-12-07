@@ -50,7 +50,7 @@ const london = info.sourceId === 'tfl-jamcams' ? tflRoads(regionCams) : [];
   <h1>{shown} {word}: {regionCams.length.toLocaleString('en-US')}</h1>
   <FreeLine />
   <LiveWall cams={regionCams} health={loadHealth()} title={`Live in ${shown} now`} />
-  {(info.listAll || fi.length > 0 || london.length > 0) && <p class="jump">{info.listAll && <a href="#camera-list">Camera list</a>}{(fi.length > 0 || london.length > 0) && <a href="#alerts">Road alerts</a>}</p>}
+  {(info.listAll || fi.length > 0 || london.length > 0) && <p class="jump">{info.listAll && <a href="#camera-list">All {total} cameras</a>}{(fi.length > 0 || london.length > 0) && <a href="#alerts">Road alerts</a>}</p>}
   
   <div class="pick">
   {cities.length > 0 && <section data-block="cities" data-basis="registry" data-source={source.name} data-asof={regionDate}>

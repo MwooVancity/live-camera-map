@@ -1,33 +1,32 @@
 # Plan: God's Atlas (godsatlas.com)
 
-Goal: beat godsviewai.com, argosatlas.com, godseyeview.space. Old: docs/archive/.
+Goal: beat argosatlas.com, godsviewai.com, godseyeview.space on user value. Old plans: docs/archive/ (full: plan-2026-12-06-before-streamline.md).
 
 ## Next (top to bottom; the Stop hook reads this heading)
-A. NOW design (packet three-site-review.md): pictures+search above fold; slim phone header; free line under H1; tiles day/night+agency+fallback; count in H1.
-B. NOW coverage: queue = data/world-coverage.json. 12-06 keys in GH secrets: IDAHO511 UDOT ALASKA511 OHGO GOLEMIO; pending: MB NB WI AZ 511, NY form, TDX email; Sweden login. Licence 12-06: ID/UT/OHGO no terms (OFF unless owner OKs link-only like Georgia); Alaska needs written permission (OFF); Golemio OK but no cameras.
-0. WAITING HOLD DEPLOY: production.yml DISABLED 12-06 (re-enable: gh workflow enable production.yml) until gap hunt v3 merged. Done: Claude p1-6, Gemini v2-NA. Running: ChatGPT v1. Gemini resets 12-06 20:01: run v3 p1-6. Order: Gemini, ChatGPT, fresh Claude.
-1. WAITING 2026-12-06 go-live path: deploy, crawl live pages, fresh ChatGPT GO, Mike "go live", Search Console sitemap.
-2. WAITING go-live: domain moved 2026-12-06 (134 pages identical, all Cloudflare settings copied, contact@ + analytics). At go-live: OWNER adds godsatlas.com to Search Console + Bing; Claude adds 301 godseyeview.ca -> godsatlas.com (Change of Address needs it). Retire old names after 7 green days (OLD_MAP_HOST='').
-2b. OWNER optional: Ahrefs volumes per city to swap the 15 (INDEXED_CITIES).
-2d. WAITING gap hunt. THEN follow docs/chatgpt-prompts/2026-12-06-gap-hunt-integration-plan.md steps 1-7: merge to data/gap-candidates.json; GEV-first check (README, DATA_SOURCES, src/layers); licence gate; ChatGPT debate on structure; build in batches of 5; verify all (test + phone/desktop shots + critic PASS); deploy only on owner word.
-2h. WAITING gap merge: World Monitor features = debate first (ChatGPT vs Claude, packet world-monitor-features.md: A layers only / B /world-now/ hub + layer pages / C country "now" pages / D clone); build only the decided option, 5 features first, each with "Beats Argos by".
-2g. WAITING go-live: /argos-atlas-alternative/ built (details: docs/archive/).
-2e. OWNER later: area search, military bases need paid Overpass. Bikeshare: fixed feed list first (open-proxy risk).
-3. WAITING go-live: brand pages (guide-gate), camera pictures, Singapore+NZ cameras, per-camera uptime pages.
-5. WAITING go-live. Then (ChatGPT 12-05): improve road and corridor pages, then city pages, honest status labels, mobile finding, coverage page.
-6. WAITING: Estonia feed times out (cached page); iPhone map test; licence expiry 2027-05-21.
+0. OWNER HOLD DEPLOY (12-06): production.yml DISABLED (its 3-hourly cron ships main). Re-enable only on owner word: gh workflow enable production.yml.
+1. WAITING 12-06 (pre-commit tests running) commit + push design batch 1 (critic PASS round 2, 12-06). Commit needs a GEV: line naming a real interface file and text.
+2. WAITING item 1 (same files): critic nits: wall titles show place+road not raw IDs (GDOT-1328...); caption on solid backing over globe; desktop H1 2 lines so a full wall row shows; city with <=6 cams: list only, no wall repeat; Pause pinned at wall edge.
+3. WAITING 12-06 (agent building) importers, link-only like Georgia (owner OK 12-06 "Same as Georgia"): Idaho 511 + UDOT (one shared IBI-511 lib), OHGO. Keys in GH secrets IDAHO511_KEY UDOT_KEY OHGO_KEY; key never in any file/URL/log (test). Alaska OFF (copying prohibited); Golemio has no cameras.
+4. WAITING keys: Manitoba, New Brunswick, Wisconsin, Arizona 511 (pending approval); NY (Google form sent 12-06, manual review); Taiwan TDX (email sent 12-06, 1-3 days); Sweden Trafikverket (owner login).
+5. WAITING gap hunt v3 (packet master-gap-hunt-v3.md, 6 parts, world, every data type). Done: Claude parts 1-6, Gemini v2 USA+Canada. Running: ChatGPT v1. Gemini Deep Research resets 12-06 20:01: run v3 parts 1-6. Owner order per answer: Gemini, then ChatGPT, then fresh Claude.
+6. WAITING gap hunt: integration (packet gap-hunt-integration-plan.md): merge all answers to data/gap-candidates.json; GEV first (README, DATA_SOURCES, src/layers: enable before build); licence gate; ChatGPT debate on structure (home grid by 6 categories, hubs, layer pages only with demand); build batches of 5; verify: test that every approved row is on site + shots + critic PASS.
+6b. WAITING item 6 (owner 12-06 "looks like shit, boring"): redesign home + silos + internal links. Home shows EVERY layer as a card with a short real loop recorded from our globe (like Argos), grouped by category; hubs link down, pages link up/sideways. Gemini judges shots, fresh critic PASS.
+7. WAITING gap hunt: World Monitor features (packet world-monitor-features.md): debate A/B/C/D first; features via original sources, AGPL code never copied; sensitive layers (conflict, sirens, military) decided in debate, not dropped silently.
+8. OWNER go-live: re-enable deploy, crawl live pages, fresh ChatGPT GO, owner "go live", Search Console + Bing (owner), 301 godseyeview.ca -> godsatlas.com, retire old names after 7 green days (OLD_MAP_HOST='').
+9. WAITING go-live: road/corridor then city page upgrades, brand pages (guide-gate), camera pictures where licensed, Singapore+NZ cameras, per-camera uptime pages, coverage page; Argos re-check 2027-01-06.
+10. WAITING: Estonia feed timeout; licence expiry 2027-05-21.
+
+## Facts to keep
+- Server (Hetzner) live since 12-06: server-needing layers (ships, AIS key in secrets) are in scope.
+- Gemini 12-06 (unverified): Argos's 222,324 mixes road cams with tourist/beach/port/ski webcams; US road universe ~46,100. Match Argos on road agencies, beat it on layers. Biggest new road sources: FL511 ~5,000, MN 1,932, Ontario ~1,700, CO 1,145, NE 1,056, FAA WeatherCams 994 sites.
 
 ## 1. OWNER ONLY
-- Say "go live" after ChatGPT GO.
-- iPhone map test; 5 people find a named camera in 20 s.
-- Social accounts (post nothing before go-live). Keys via `gh secret set NAME --repo MwooVancity/live-camera-map`.
-- About page: name the operator? Brand: keep name, rename on complaint (owner 11-29). NEW 12-06: ChatGPT says GEV brand policy bars hosted copies using the name (launch blocker); rename to match godsatlas.com? (packet argos-alternative-seo.md)
+- Say "deploy" and later "go live" (after ChatGPT GO). Sweden Trafikverket login. iPhone map test; 5 people find a named camera in 20 s.
+- Social accounts (post nothing before go-live). Keys: gh secret set NAME --repo MwooVancity/live-camera-map.
+- About page: name the operator?
 
-## 2. PARKED (not now)
-- Satellite imagery debug (live site); Guides (0 of 5 pass), uses film (rights open), Spanish, border/ferry/hazard pages, sign-up keys (Ontario, WSDOT, Georgia...), ads.
+## 2. PARKED
+- Satellite imagery debug; guides (0 of 5 pass); uses film; Spanish; border/ferry/hazard pages; ads; area search + military bases (paid Overpass); bikeshare fixed feed list (open-proxy risk); Ahrefs city volumes.
 
 ## 9. DEBATE LOG (older rows: archive)
-| Date | Asked | Outcome (file) |
-|---|---|---|
-| 2026-12-06 | Parity with 37,761 pages? Yes by source cohorts; towns all kept | PROMPT: docs/chatgpt-prompts/2026-12-06-full-parity.md (decision at end). MISSING: gazetteer join, licence register, event thresholds. |
-| 2026-12-06 | Do skipped duplicates lose traffic? D: town pages via gazetteer, gated | PROMPT: docs/chatgpt-prompts/2026-12-06-traffic-coverage.md (decision at end). MISSING: gazetteer join, coord accuracy, demand per type. |
+(rows: docs/archive/plan-2026-12-06-before-streamline.md)

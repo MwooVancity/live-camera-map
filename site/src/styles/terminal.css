@@ -118,12 +118,13 @@ main .deck .side ul.plain .n { font: 0.86rem var(--font-mono); color: #9fb0ba; }
 /* command dock: the search bar; phone: search under the title, tab bar at the bottom */
 .search input { border-radius: 12px !important; background: rgba(0, 212, 255, 0.06) !important; border-color: rgba(120, 150, 165, 0.75) !important; }
 .search ul { background: #12121c !important; border-color: var(--glass-line) !important; border-radius: 12px !important; overflow: hidden; }
-#tabs { position: fixed; inset: auto 0 0 0; z-index: 20; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 0 4px env(safe-area-inset-bottom, 0); background: rgba(8, 14, 22, 0.97); border-top: 1px solid var(--glass-line); }
+#tabs { position: fixed; inset: auto 0 0 0; z-index: 20; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 0 4px env(safe-area-inset-bottom, 0); background: #080e16; border-top: 1px solid var(--glass-line); }
 @media (min-width: 721px) { #tabs { display: none; } }
 #tabs a { display: flex; align-items: center; justify-content: center; min-height: 58px; color: #b4c2ca; text-decoration: none; font: 500 0.82rem var(--font-mono); letter-spacing: 0.04em; }
 #tabs a[aria-current] { color: var(--cta); box-shadow: inset 0 2px 0 var(--cta); }
 @media (max-width: 720px) {
   #tabs { display: grid; }
+  body { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); } /* critic 12-06: the bottom tab bar covered the last lines */
   body > header:not(#x) a:not(.brand) { display: none; }
   body > header:not(#x) a.brand { font-size: 1.02rem; letter-spacing: 0.2em; }
   main section[data-block], main .panel { padding: 12px 12px 14px; }
@@ -132,7 +133,7 @@ main .deck .side ul.plain .n { font: 0.86rem var(--font-mono); color: #9fb0ba; }
   .tiles > div { padding: 7px 8px; }
   .tiles dt { font-size: 0.68rem; }
   .jump { display: flex; gap: 8px; margin: 0 0 10px; }
-  .jump a { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--accent-dim); border-radius: 10px; background: var(--accent-dim); color: var(--cta); font: 600 0.84rem var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; }
+  .jump a { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--accent-dim); border-radius: 10px; background: var(--accent-dim); color: var(--cta); font: 600 0.9rem var(--font-body); letter-spacing: 0.02em; text-decoration: none; }
   main .deck .side ul.road-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
   main .deck .side ul.road-chips a { white-space: nowrap; }
   main .deck .side ul.plain { max-height: 17rem; }

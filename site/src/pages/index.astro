@@ -47,7 +47,6 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
     <p class="kicker">Free. {nCountries} countries. {sourcesN} public sources.</p>
     <h1>Traffic cameras, weather and the live world on one&nbsp;globe.</h1>
     <p class="lead">{num(traffic)} official road cameras plus {LAYERS.length} live layers: radar, lightning, hurricanes, quakes, fires, flights, satellites and more. Free, no account.</p>
-    <p class="meta" data-free>Free to use: no account, no sign-up, no view limit. No paid plan is currently offered.</p>
     <div id="hero-search" class="search hero-search" role="search">
       <form hidden>
         <label class="sr" for="hero-search-box">Search cities, roads and places</label>
@@ -57,8 +56,8 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
       </form>
       <noscript>Search needs JavaScript. <a href="/cameras/">Cameras by place</a> <a href="/roads/">Cameras by road</a></noscript>
     </div>
-    <p class="actions"><a class="cta" href="/near/">What is near me</a> <a class="cta2" href="/map/">Open the globe</a> <a class="cta2" href="/cameras/">Browse all cameras</a></p>
     <LiveWall cams={cameras} health={loadHealth()} title="Live right now" spread="city" />
+    <p class="actions"><a class="cta" href="/near/">What is near me</a> <a class="cta2" href="/map/">Open the globe</a> <a class="cta2" href="/cameras/">Browse all cameras</a></p>
     <script type="application/json" id="near-data" set:html={JSON.stringify(near).replace(/</g, '\\u003c')}></script>
     <p class="quick">{[roads[0] && [`${roads[0]}`, `/roads/${roadSlug(roads[0])}/`, byRoad[roads[0]]], ['Donner Pass', '/passes/donner-pass/', 0], ...places.filter((p) => ['Los Angeles', 'Seattle', 'Atlanta'].includes(p.city)).map((p) => [p.city, cityRoute(p.region, p.city), p.n])].filter(Boolean).slice(0, 5).map(([name, href, k]) => <a href={href}>{name}{k > 0 && <> <span>{num(k)}</span></>}</a>)}</p>
     <dl class="tiles big"><div><dt>Traffic cameras</dt><dd>{num(traffic)}</dd></div><div><dt>Countries</dt><dd>{nCountries}</dd></div><div><dt>Public sources</dt><dd>{sourcesN}</dd></div>{check && <div><dt>Link checked</dt><dd>{num(total - unchecked)}</dd></div>}</dl>
@@ -133,6 +132,13 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
   .hero .quick a { display: inline-flex; gap: 8px; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--glass-line); border-radius: 999px; background: rgba(8, 14, 22, .7); color: #d7e3e9; text-decoration: none; font: 500 .82rem var(--font-mono); }
   .hero .quick a:hover { border-color: var(--cta); color: var(--cta); } .hero .quick span { color: var(--cta); }
   .hero .actions { margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 12px; }
+  @media (max-width: 720px) {
+    main .hero h1 { font-size: 2.1rem; max-width: none; margin: 8px 0 10px; }
+    .hero .lead { margin-bottom: 14px; font-size: 1rem; }
+    .hero { min-height: 0; }
+    .hero .actions { flex-direction: column; gap: 8px; }
+    .hero .actions a { display: block; text-align: center; } .hero .actions a.cta2 { background: #080e16; }
+  }
   .cta2 { display: inline-block; border: 1px solid var(--cta) !important; color: var(--cta) !important; text-decoration: none; }
   main ul.cards { list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
   main ul.cards.roads { grid-template-columns: repeat(4, minmax(0, 1fr)); } main ul.cards.guides { grid-template-columns: repeat(3, minmax(0, 1fr)); }

@@ -35,7 +35,7 @@ const regionWord = rows.length === 1 ? 'region' : 'regions';
 const noHub = total - rows.reduce((s, x) => s + x.n, 0); // cameras in regions with fewer than 3 cameras: counted, but no region page
 ---
 <Base title={`${name} ${kind} cameras: ${traffic || river} official links${traffic ? rivers : ''} in ${rows.length} ${regionWord} | ${SITE_NAME}`} description={`${what} linked to the official source: ${rows.map((x) => `${x.regionName} (${x.n}, ${x.info.agency})`).join(', ')}.`} route={countryRoute(country)} crumbs={[{ name: 'All cameras', route: '/cameras/' }, { name, route: countryRoute(country) }]} noindex={!countryIsIndexable(cameras, country)}>
-  <h1>{name} {kind} cameras</h1>
+  <h1>{name} {kind} cameras: {total.toLocaleString('en-US')}</h1>
   <FreeLine />
   <ul class="road-chips" aria-label="Regions">{[...rows].sort((a, b) => b.n - a.n).map((x) => <li><a href={regionRoute(x.r)}>{x.regionName} ({x.n})</a></li>)}</ul>
   <div class="deck two">

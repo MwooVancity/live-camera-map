@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import FreeLine from '../../components/FreeLine.astro';
 import CamPic from '../../components/CamPic.astro';
 import Scope from '../../components/Scope.astro';
 import RoadBlock from '../../components/RoadBlock.astro';
@@ -26,6 +27,7 @@ const when = (iso) => iso.slice(0, 16).replace('T', ' ') + ' UTC';
 ---
 <Base title={`${p.name} cameras on ${p.road} in order over the summit | ${SITE_NAME}`} description={`${n} Caltrans cameras at ${places.length} places on ${p.road} over ${p.name}, west to east, with the widest stretch that has no camera and links to the official chain control report.`} route={`/passes/${p.slug}/`} crumbs={[{ name: 'Roads', route: '/roads/' }, { name: p.name, route: `/passes/${p.slug}/` }]} noindex={!isIndexable(n)}>
   <h1>{p.name} cameras on {p.road}</h1>
+  <FreeLine />
   <p class="jump"><a href="#camera-list">Camera list</a>{live.length > 0 && <a href="#alerts">Alerts</a>}</p>
   <div class="deck two">
   <div class="side panel">
