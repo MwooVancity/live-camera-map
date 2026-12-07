@@ -1602,7 +1602,7 @@
       "category": "cameras",
       "name": "KartaView + Panoramax street photos",
       "from": "GEV",
-      "status": "approved",
+      "status": "off",
       "source": "KartaView, Panoramax",
       "feedUrl": "api.kartaview.org; api.panoramax.xyz",
       "licenceQuote": "KartaView: \"The images on KartaView can be used under the Creative Commons Attribution-ShareAlike 4.0 International License\". Panoramax (GEV DATA_SOURCES): per picture \"mostly CC BY-SA 4.0, IGN's Licence Ouverte 2.0\". Both licences permit commercial use. kartaview.org/terms did not render (JS only).",
@@ -1614,7 +1614,7 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 1,
-      "note": "2026-12-07: KartaView + Panoramax are default providers in the map street-level layer and both licence rows are on, but live.godsatlas.com at Paris (l=0) made no request to either host in 20 s: find why (layer token, CSP, zoom). 2026-12-06: keyless; credit each picture author and licence.",
+      "note": "2026-12-07 BLOCKED BY DESIGN: providers start only with the Mapillary source, and /api/mapillary/status answers 403 \"Proxied requests are not accepted\" (map security gate refuses forwarding headers on quota routes); CLAUDE.md forbids weakening it or stripping proxy headers. Not a licence issue. Lead 12-07: providers exist only when the Mapillary source is set (MAPILLARY_CLIENT_TOKEN is in secrets and server-deploy); the live hash came back l=0 for several layers, so test by turning Street level on in the map Layers panel. 2026-12-07: KartaView + Panoramax are default providers in the map street-level layer and both licence rows are on, but live.godsatlas.com at Paris (l=0) made no request to either host in 20 s: find why (layer token, CSP, zoom). 2026-12-06: keyless; credit each picture author and licence.",
       "attribution": "\"(c) KartaView contributors, CC BY-SA 4.0\"; \"(c) Panoramax contributors, licence per picture\" with author per picture",
       "licenceChecked": "2026-12-06"
     },
