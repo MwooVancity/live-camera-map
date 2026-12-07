@@ -54,8 +54,14 @@ test('commit: an interface change must name a real GEV file and text in it', () 
   const read = (f) => (f === 'gev/src/ui/styles/entity-card.css' ? '.entity-card__facts {}' : null), ui = ['site/src/layouts/Base.astro'];
   assert.deepEqual(commitErrors('x', ['plan.md'], read), []);
   assert.equal(commitErrors('x', ui, read).length, 1);
-  assert.deepEqual(commitErrors('x\n\nGEV: gev/src/ui/styles/entity-card.css | .entity-card__facts', ui, read), []);
-  for (const bad of ['GEV: gev/src/ui/styles/none.css | .entity-card__facts', 'GEV: gev/src/ui/styles/entity-card.css | .made-up-name', 'GEV: site/src/x.css | .entity-card__facts', 'GEV: gev/src/../../plan.md | .entity-card__facts', 'GEV: gev/src/ui/styles/entity-card.css | {}']) assert.equal(commitErrors('x\n' + bad, ui, read).length, 1, bad);
+  const P = 'GEV-PRIOR-ART: site/src/layouts/Base.astro => ';
+  assert.deepEqual(commitErrors(`x\n\n${P}gev/src/ui/styles/entity-card.css :: .entity-card__facts`, ui, read), []);
+  assert.deepEqual(commitErrors(`x\n${P}NONE :: searched gev/src for "stale" and docs/source-audits`, ui, read), []);
+  // the old fakeable form (any file, any 5 characters) no longer passes
+  assert.equal(commitErrors('x\nGEV: gev/src/ui/styles/entity-card.css | .entity-card__facts', ui, read).length, 1);
+  for (const bad of ['gev/src/ui/styles/none.css :: .entity-card__facts', 'gev/src/ui/styles/entity-card.css :: .made-up-name', 'site/src/x.css :: .entity-card__facts', 'gev/src/../../plan.md :: .entity-card__facts', 'gev/src/ui/styles/entity-card.css :: {}', 'NONE :: x']) assert.equal(commitErrors('x\n' + P + bad, ui, read).length, 1, bad);
+  // a line for another file does not cover this one
+  assert.equal(commitErrors('x\nGEV-PRIOR-ART: site/src/pages/x.astro => gev/src/ui/styles/entity-card.css :: .entity-card__facts', ui, read).length, 1);
 });
 test('wired: the edit hook, the commit hook, and a hook path that works from any folder', () => {
   const t = (f) => readFileSync(new URL('../../' + f, import.meta.url), 'utf8');

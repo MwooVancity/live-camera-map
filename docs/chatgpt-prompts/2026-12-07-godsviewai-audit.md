@@ -50,6 +50,33 @@ Free 2D map: 30 minutes per visit. Plus $10.99/month or $99.99/year (no ads, 3D,
 Licence note for us (UNVERIFIED for them): several of these are sources we switched OFF after reading their terms (OpenSky, TomTom, Open-Meteo free API, IMF PortWatch, TeleGeography, Global Fishing Watch pending). Their use does not make them licensed for us.
 Page pattern: one long marketing page under the map (hero, stats "~17,000 satellites, 100,000s cameras, 115 layers", sections Flights / Cameras / Space / Imagery / News / Layers / Popular searches / How it works / Plans / Apps / Who it is for / vs God's Eye View / FAQ). Layer list shows Free/Plus/Pro, name, source, group for all 115.
 
+## 2e. Recording pass (motion + flows), 2026-12-07, free account, desktop
+Recording: research-private/2026-12-07-godsviewai/godsviewai-free-2026-12-07.gif (50 frames, not in git).
+- Load: "LOADING GODSVIEW..." splash, then the 2D map with aircraft + vessels on; positions barely move between 1 s frames (feeds refresh every few seconds).
+- Popups on a return visit: a "New for Chrome" extension promo ("Check any address before you move"), app-download card, Plus rail; three interruptions before using the map.
+- Layers panel: search box "Find a layer" (typing "wind" filters to one row); tabs Live data / Imagery / Style; remembers the last tab.
+- Imagery tab: "NASA satellite imagery" (PLUS) date picker with Today / -7d / -30d / -90d / -1y and play; "Compare two dates" (PLUS swipe); groups Basemap, True Color, False Color, Nighttime.
+- Style tab: looks Normal, CRT, NVG, FLIR, Anime, Noir, Snow; "On the map" toggles News cards and Alerts.
+- Wind animation: thousands of fading white streaks flow continuously over the whole map, cyclones visible as swirls; a time card (model ECMWF / GFS / HRRR, "GFS 12z 7 Dec, updated 68 min ago", play, 10-day slider with day ticks, "Hover to inspect. Click empty map for the forecast there.", credit NOAA GFS / WAVEWATCH III public domain). Play steps the field forward hours/days (Tue 07:00 to Fri 11:00 in ~8 s); the swirls move.
+- Click on the map: a point forecast card (lat/lon, temperature, gusts, humidity, sunrise-sunset, a meteogram chart of cloud layers and temperature over days, model tabs).
+- Click on a plane: side card with a photo of that aircraft (credit shown), tabs Info / Route / History / News, callsign, hex, registration, type, altitudes, climb rate; buttons Track in 3D (PLUS), Ride along in 3D (PLUS), Watch (PLUS).
+- Click on a ship: popup with MMSI, Watch (PLUS) / Follow / Close plus a Data-panel card (speed, course, heading, status, coordinates, Track in 3D PLUS).
+- Watchlist click opens a checkout window "Watchlists are Premium": $10.99/month or $99.99/year ($8.33/month), Stripe checkout.
+- Menus seen: Help (tour, what's new, flight replays, apps, Chrome extension, tutorials, blog, guides); Scenes (top events list: tropical cyclones, fire clusters); Data panel "More" (Seismic, Weather free; Hazards, Ocean, Space, Sentinel, Alerts, Missions, Timeline, Reports PLUS).
+Lessons (ours, not theirs): every layer keeps a small live "time card" (source, model run, updated N min ago, play); clicking anywhere gives something useful (forecast at that point); item cards lead with a picture and tabs.
+
+## 2f. How freshness is shown (traced 2026-12-07)
+GodsView AI is closed source: no public repo (the "viralcode" GitHub repos are link pages with no code). Checked passively in the browser (their own page's requests, timestamp fields only; no code decompiled).
+- Their server proxies every feed under /api/live/* (flights polled every few seconds, cut to the visible map: lat, lon, zoom, width, height). Flights answer: aircraft, count, visible_count, coasting_count (planes shown from an old position), timestamp (ms), source, stale (true/false); HTTP cache max-age=5 with stale-while-revalidate=15. Vessels answer: vessels, count, total, timestamp. Breaking news: developing, latest; cached 60 s.
+- On screen: "Data LIVE" badge and "Live data connected"; wind card "GFS 12z 7 Dec, updated 68 min ago"; Scenes "Updated just now"; quake card "When 3 h ago"; dust card "monthly mean, 37 days behind".
+- Basemap: dark vector tiles from OpenFreeMap. Also calls an ads endpoint (/api/ads/serve) and funnel tracking (/api/funnel/hit, /pv, /ping).
+God's Eye View (open source, MIT, our gev/; README read first) does the same in code we can reuse as ideas:
+- gev/src/data/feedState.js: one feed state per layer from its stats: ON, LOADING, STALE, PARTIAL, FALLBACK, DEGRADED, UNAVAILABLE (gev/src/ui/layerRowState.js labels).
+- gev/src/ui/layerPanel.js (~line 940-1060): the row line reads "{source} · {N min ago}" (or "never"); on error "{STATE} · {source} · {error} · retry {N}s"; partial "{accepted} of {raw} records accepted"; fallback shows the fallback's coverage.
+- gev/src/ui/contextTime.js contextAgeText: "{n} s ago / min ago / h ago / d ago".
+- Per-layer stale limits, e.g. air quality 2 h (layers/airQuality/model.js), rail feed (layers/rail), radio directory 7 days (layers/radio/policy.js).
+For God's Atlas: every globe layer gets a state chip (ON / STALE / UNAVAILABLE ...) and "source · checked N min ago"; data older than its layer's limit says STALE instead of vanishing; never hide an error, say it and when we retry.
+
 ## 3. What this means for God's Atlas (claims checked only against the panel above)
 - Drought, aurora, air quality, dams, power plants, data centers, cameras, fire perimeters, US power outages: PAID or PRO there. If we show them free, that is a real "free, no account" advantage.
 - Earthquakes, fires, volcanoes, natural events, disaster alerts, weather alerts, storm tracks, clouds: FREE there too; we must win on presentation (cameras nearby, plain words), not on access.

@@ -17,6 +17,7 @@ const num = (v) => (Number.isFinite(v) ? v : null);
 const iso = (v) => { const t = typeof v === 'number' ? v : Date.parse(v); return Number.isFinite(t) && t > 0 ? new Date(t).toISOString() : null; };
 const list = (x, what) => { if (!Array.isArray(x)) throw new Error(`${what}: not a list`); return x; };
 const centre = (polys) => { const p = polys?.[0]?.[0]; if (!Array.isArray(p) || !p.length) return null; const lon = p.reduce((a, q) => a + q[0], 0) / p.length, lat = p.reduce((a, q) => a + q[1], 0) / p.length; return Number.isFinite(lat) && Number.isFinite(lon) ? { lat: +lat.toFixed(3), lon: +lon.toFixed(3) } : null; };
+const firstPt = (g) => { let c = g?.coordinates; while (Array.isArray(c?.[0])) c = c[0]; return c; };
 const top = (m, n) => [...m].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, n);
 const tally = (rows, key) => { const m = new Map(); for (const r of rows) { const k = key(r); if (k) m.set(k, (m.get(k) || 0) + 1); } return m; };
 
@@ -124,6 +125,14 @@ export const PARTS = {
     perm: ['noaa-nhc-cphc-advisories-www-nhc-noaa-gov-currentstorms-json-the-mapservices-wea', 'joint-typhoon-warning-center-jtwc-warnings-www-metoc-navy-mil-jtwc-rss-jtwc-rss-'], url: MAP + 'cyclones', mayBeEmpty: true,
     read: (d) => { if (d.unavailable) throw new Error('cyclones: unavailable'); return { asof: iso(d.fetchedAt), rows: list(d.storms, 'cyclones').map((r) => ({ name: s(r.name, 60), kind: s(r.classification, 10), basin: s(r.basin, 10), agency: s(r.agency, 10).toUpperCase(), wind: num(r.windKt), pressure: num(r.pressureHpa), at: iso(r.positionAt), lat: num(r.position?.latitude), lon: num(r.position?.longitude), url: /^https:\/\//.test(r.advisoryUrl || '') ? s(r.advisoryUrl, 200) : '' })).filter((r) => r.name && r.at && r.lat !== null && r.lon !== null).sort((a, b) => (b.wind ?? 0) - (a.wind ?? 0)) }; },
   },
+  // GDELT event records via GEV's news proxy: the publisher's headline verbatim with its link; GDELT's computer-coded type is not used (wrong too often).
+  news: {
+    perm: ['gdelt-2-0-events-and-gkg-data-gdeltproject-org-gdeltv2-no-key-used-only-without-'], url: MAP + 'news/feed',
+    read: (d) => {
+      const rows = list(d.reports, 'news').filter((r) => r.geo?.mappable && r.geo.precision === 'city' && /^https:\/\//.test(r.url || '') && r.titled === 'page').map((r) => ({ headline: s(r.title, 300), place: s(r.geo.place, 80), publisher: s(r.publisher, 60), url: s(r.url, 300), time: iso(r.publishedAt), mentions: num(r.mentions), lat: num(r.geo.lat), lon: num(r.geo.lon) })).filter((r) => r.headline.length > 15 && r.place && r.time && r.lat !== null && r.lon !== null).sort((a, b) => (b.mentions ?? 0) - (a.mentions ?? 0));
+      return { asof: rows.map((r) => r.time).sort().at(-1) ?? null, rows: rows.slice(0, 300) };
+    },
+  },
   radio: {
     perm: ['radio-browser'], url: MAP + 'radio/stations',
     read: (d) => { const all = list(d.stations, 'radio').filter((r) => r.name && r.country); return { asof: null, total: all.length, rows: top(tally(all, (r) => s(r.country, 60)), 60), langs: top(tally(all.flatMap((r) => (r.languages || []).slice(0, 1).map((l) => ({ l }))), (x) => s(x.l, 30)), 15) }; },
@@ -174,8 +183,8 @@ export const PARTS = {
     perm: ['vr-finland-rata-digitraffic-fi'], url: 'https://rata.digitraffic.fi/api/v1/train-locations/latest/', headers: { 'Digitraffic-User': 'godsatlas.com' },
     read: (d) => { const rows = list(d, 'trains').map((t) => ({ train: num(t.trainNumber), kmh: num(t.speed), lon: num(t.location?.coordinates?.[0]), lat: num(t.location?.coordinates?.[1]), at: iso(t.timestamp) })).filter((r) => r.train !== null && r.lat !== null && r.lon !== null && r.at); return { asof: rows.map((r) => r.at).sort().at(-1) ?? null, rows: rows.sort((a, b) => (b.kmh ?? 0) - (a.kmh ?? 0)) }; },
   },
-  dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25) }) },
-  datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25) }) },
+  dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
+  datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
 };
 const getOne = async (url, p) => { const r = await fetch(url, { headers: { 'User-Agent': UA, ...p.headers }, signal: AbortSignal.timeout(90000) }); if (!r.ok) throw new Error('HTTP ' + r.status); const t = await r.text(); return p.text ? t : JSON.parse(t); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

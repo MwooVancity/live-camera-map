@@ -7,7 +7,8 @@ Read first; never re-research a built/blocked row without new evidence: `data/ga
 A trusted, beautiful, free road-camera atlas with world layers and a 3D globe. Win on user value, not volume or keyword tricks. Before building, state the provable visitor advantage ("Beats Argos by: ..." only with evidence).
 
 ## Hard rules
-- GodsView Plus way (HARDEST, owner 12-07): every layer is a switch on a live glowing 3D globe; tap a dot = card (what, where, when checked, source, nearby cameras). Copy only what docs/chatgpt-prompts/2026-12-07-godsviewai-audit.md SAW in GodsView AI; never guess: unseen = UNVERIFIED, look first. Ideas only, never their code/icons/colours/text; licences win; pages keep a text summary.
+- GodsView Plus way (HARDEST, owner 12-07): every layer = a switch on a live glowing 3D globe with a time card (source, checked N min ago, play if forecast); tap a dot = card (picture if licensed, what, where, when, source, nearby cameras); tap empty map = useful. Copy only what docs/chatgpt-prompts/2026-12-07-godsviewai-audit.md SAW; unseen = UNVERIFIED, look first.
+- Rival audits: record motion (frames/GIF); real clicks only, never bulk-click their page (12-07 it opened a checkout). Ideas only, never their code/icons/colours/text; licences win; pages keep a text summary.
 - `gev/` immutable: never edit/patch/rename/reformat; Never weaken GEV security or strip proxy headers. A hidden button is not a disabled feature.
 - Brand: God's Atlas (owner 2026-12-06). MIT covers GEV code, not its name or logo: never present as God's Eye View; credit it only as "built on the open-source God's Eye View".
 - Licences: every source has a row in `data/source-permissions.json` quoting its terms; paid/non-commercial/no-reuse/permission-needed/unknown commercial use = OFF. Public is not licensed. Permission emails: data/permission-requests.json; a written yes ships once its row quotes it. OpenSky OFF until written yes; TeleGeography never ships.
@@ -18,13 +19,12 @@ A trusted, beautiful, free road-camera atlas with world layers and a 3D globe. W
 - Noindex until a fresh ChatGPT GO and Mike says "go live" in chat; never on silence.
 - Secrets never committed; `.env` ignored, `.env.example` current; keys via `gh secret set NAME --repo MwooVancity/live-camera-map`.
 - Never replace a good health.json with empty/partial data; a 200 proves nothing (check type/body).
-- Videos: upload only after `node ops/harness/video-gate.mjs --post` passes.
 
 ## Page standard (not lazy)
 - Phone first: check 390 px and desktop; no overflow; 44 px targets; keyboard focus; reduced motion respected.
 - First screen shows the product (real pictures or real-data map), the main action, one short line. No text walls or stock filler.
 - Motion only from real pictures/data, limited, with a pause.
-- Design before data: name the visitor's question and the answer they get in 3 s; pick the clearest truthful form, not the source's row shape. Plain units, date, limits. Answer + next action first; rest under "See all". Judgment, not a gate.
+- Design before data: name the visitor's question and the 3-second answer first, never the source's row shape; detail under "See all".
 - Sans-serif; monospace only for labels, IDs, times, numbers. Missing = "Unknown".
 
 ## SEO standard

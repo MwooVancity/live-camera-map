@@ -1,0 +1,142 @@
+---
+// A topic page's live globe (CLAUDE.md "GodsView Plus way"): each data layer is a switch, its items glow on the 3D Earth, a tap opens a card
+// (what, where, when checked, source, nearby cameras). Built from components/Earth.astro (same NASA picture, same shaders, own colours).
+// layers: [{ id, name, color: '#rrggbb', checked: ISO, credit, items: [[lat, lon, size 0..1, title, [lines], href, hrefText]] }]
+// Without WebGL or JavaScript the still Earth stays and the text below the globe still says everything.
+import earth from '../assets/earth.webp?url';
+const { layers, label } = Astro.props;
+const total = layers.reduce((n, l) => n + l.items.length, 0);
+---
+<section class="lg" aria-label={label}>
+  <ul class="lg-switches" aria-label="Layers on this globe">
+    {layers.map((l) => <li><button type="button" aria-pressed="true" data-id={l.id}><i style={`background:${l.color};box-shadow:0 0 10px ${l.color}`}></i>{l.name} <b>{l.items.length}</b></button></li>)}
+  </ul>
+  <div class="lg-earth" role="img" aria-label={`${label}: ${total} items on a 3D Earth. Drag to turn it, tap a dot for details.`} data-earth={earth}><canvas aria-hidden="true"></canvas></div>
+  <div class="lg-zoom"><button type="button" data-z="1.5" aria-label="Zoom in">+</button><button type="button" data-z="0.667" aria-label="Zoom out">−</button></div>
+  <div class="lg-card" hidden role="dialog" aria-live="polite"><button type="button" class="lg-x" aria-label="Close">×</button><p class="lg-kind"></p><h3></h3><ul></ul><p class="lg-src"></p></div>
+  <p class="lg-help">Drag to turn. Tap a glowing dot for details.</p>
+  <script type="application/json" class="lg-data" set:html={JSON.stringify(layers).replace(/</g, '\\u003c')}></script>
+</section>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('section.lg')) {
+    const box = root.querySelector<HTMLElement>('.lg-earth')!, cv = box.querySelector('canvas')!, card = root.querySelector<HTMLElement>('.lg-card')!;
+    type Item = [number, number, number, string, string[], string, string];
+    type Layer = { id: string; name: string; color: string; checked: string; credit: string; items: Item[]; on?: boolean; buf?: WebGLBuffer; rgb?: number[] };
+    const layers: Layer[] = JSON.parse(root.querySelector('.lg-data')!.textContent!);
+    for (const l of layers) { l.on = true; l.rgb = [1, 3, 5].map((i) => parseInt(l.color.slice(i, i + 2), 16) / 255); }
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const img = new Image();
+    const rad = Math.PI / 180;
+    const all = layers.flatMap((l) => l.items), mean = (k: number) => all.reduce((s, i) => s + i[k], 0) / Math.max(1, all.length);
+    let lo = mean(1) * rad, la = Math.max(-75, Math.min(75, mean(0))) * rad, W = 0, H = 0, cx = 0, cy = 0, R = 0, drag: [number, number] | null = null, moved = 0, hold = 0, seen = true, last = 0, queued = false;
+    const spread = Math.max(2, ...all.map((i) => Math.max(Math.abs(i[0] - mean(0)), Math.abs(i[1] - mean(1)) * Math.cos(mean(0) * rad))));
+    let zoom = Math.max(1, Math.min(2.2, 40 / spread)), place = () => {};
+    let draw = () => {};
+    for (const b of root.querySelectorAll<HTMLButtonElement>('.lg-zoom button')) b.addEventListener('click', () => { zoom = Math.max(1, Math.min(12, zoom * Number(b.dataset.z))); card.hidden = true; place(); });
+    const when = (t: string) => { const h = Math.round((Date.now() - Date.parse(t)) / 36e5); return !t ? 'Unknown' : h < 1 ? 'under an hour ago' : h < 48 ? h + ' hours ago' : Math.round(h / 24) + ' days ago'; };
+    const hit = (x: number, y: number) => {
+      // near counts distinct places: dots stacked on one point (news placed at a city) open a card instead of zooming forever
+      let best: { l: Layer; i: Item; near: number } | null = null, bd = 20; const spots = new Set<string>();
+      for (const l of layers) if (l.on) for (const i of l.items) {
+        const p = i[0] * rad, h = i[1] * rad - lo, X = Math.cos(p) * Math.sin(h), Y = Math.sin(p), Z = Math.cos(p) * Math.cos(h); if (Y * Math.sin(la) + Z * Math.cos(la) < 0.1) continue;
+        const d = Math.hypot(cx + X * R - x, cy - (Y * Math.cos(la) - Z * Math.sin(la)) * R - y); if (d < 14) spots.add(i[0] + ',' + i[1]); if (d < bd) { bd = d; best = { l, i, near: 0 }; }
+      }
+      if (best) best.near = spots.size;
+      return best;
+    };
+    const open = (h: { l: Layer; i: Item } | null) => {
+      card.hidden = !h; if (!h) return;
+      const [, , , title, lines, href, hrefText] = h.i;
+      card.querySelector('.lg-kind')!.textContent = h.l.name;
+      (card.querySelector('.lg-kind') as HTMLElement).style.color = h.l.color;
+      card.querySelector('h3')!.textContent = title;
+      const ul = card.querySelector('ul')!; ul.replaceChildren(...lines.map((t) => { const li = document.createElement('li'); li.textContent = t; return li; }));
+      const src = card.querySelector('.lg-src')!; src.replaceChildren();
+      if (href) { const a = document.createElement('a'); a.href = href; a.rel = 'noopener'; a.textContent = (hrefText || 'Source') + ' ›'; src.append(a, document.createElement('br')); }
+      src.append(`Checked ${when(h.l.checked)} · ${h.l.credit.replace(/^Source: /, '')}`);
+      hold = performance.now() + 8000;
+    };
+    card.querySelector('.lg-x')!.addEventListener('click', () => { card.hidden = true; });
+    for (const b of root.querySelectorAll<HTMLButtonElement>('.lg-switches button')) b.addEventListener('click', () => { const l = layers.find((x) => x.id === b.dataset.id)!; l.on = !l.on; b.setAttribute('aria-pressed', String(l.on)); card.hidden = true; draw(); });
+    const start = () => {
+      const gl = cv.getContext('webgl', { alpha: true, antialias: true, powerPreference: 'low-power' });
+      if (!gl) return;
+      const prog = (v: string, f: string) => { const p = gl.createProgram()!; for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]] as const) { const sh = gl.createShader(t)!; gl.shaderSource(sh, s); gl.compileShader(sh); gl.attachShader(p, sh); } gl.linkProgram(p); return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null; };
+      const globe = prog('attribute vec2 a;varying vec2 q;uniform vec2 c,s;void main(){q=(a-c)/s;gl_Position=vec4(a,0.,1.);}', `precision highp float;varying vec2 q;uniform sampler2D t;uniform float lo,la;
+        void main(){float r=length(q);
+          if(r>1.){float g=exp(-(r-1.)*14.)*.34*(.55+.45*dot(normalize(q),vec2(-.6,.8)));gl_FragColor=vec4(vec3(0.,.83,1.)*g,g);return;}
+          vec3 n=vec3(q,sqrt(1.-r*r));float y=n.y*cos(la)+n.z*sin(la),z=n.z*cos(la)-n.y*sin(la);
+          vec2 u=vec2(fract((atan(n.x,z)+lo)/6.2831853+.5),.5-asin(clamp(y,-1.,1.))/3.1415927);
+          vec3 k=texture2D(t,u).rgb;float d=.5+.75*max(0.,dot(n,normalize(vec3(-.45,.5,.75))));
+          float e=pow(1.-n.z,3.);float lum=dot(k,vec3(.3,.59,.11));gl_FragColor=vec4(mix(vec3(lum),k,.35)*d*.42+vec3(0.,.5,.68)*e*.8,1.);}`);
+      // each point: lat, lon, size; the glow takes the layer colour
+      const dots = prog('attribute vec3 p;uniform vec2 c,s;uniform float lo,la,w;varying float o;void main(){float h=p.y-lo;vec3 n=vec3(cos(p.x)*sin(h),sin(p.x),cos(p.x)*cos(h));vec3 m=vec3(n.x,n.y*cos(la)-n.z*sin(la),n.y*sin(la)+n.z*cos(la));o=m.z;gl_Position=vec4(c+m.xy*s,0.,1.);gl_PointSize=w*(.6+3.2*p.z*p.z);}',
+        'precision mediump float;varying float o;uniform vec3 k;void main(){if(o<.02)discard;float r=length(gl_PointCoord-.5)*2.;if(r>1.)discard;float a=(exp(-r*r*10.)*.95+exp(-r*r*2.5)*.3)*smoothstep(.02,.3,o);gl_FragColor=vec4(k*a+vec3(1.)*exp(-r*r*40.)*.5*a,a*.85);}');
+      // country outlines (Natural Earth, public domain), so a zoomed-in view still shows where you are
+      const edges = prog('attribute vec2 p;uniform vec2 c,s;uniform float lo,la;varying float o;void main(){float h=p.y-lo;vec3 n=vec3(cos(p.x)*sin(h),sin(p.x),cos(p.x)*cos(h));vec3 m=vec3(n.x,n.y*cos(la)-n.z*sin(la),n.y*sin(la)+n.z*cos(la));o=m.z;gl_Position=vec4(c+m.xy*s,0.,1.);}',
+        'precision mediump float;varying float o;void main(){if(o<0.)discard;float a=.42*smoothstep(0.,.25,o);gl_FragColor=vec4(vec3(.35,.85,1.)*a,a);}');
+      if (!globe || !dots || !edges) return;
+      let edgeBuf: WebGLBuffer | null = null, edgeN = 0;
+      fetch((document.querySelector<HTMLMetaElement>('meta[name=site-base]')?.content || '') + '/globe-borders.json').then((r) => (r.ok ? r.json() : [])).then((lines: number[][]) => {
+        const seg: number[] = [];
+        for (const l of lines) for (let i = 0; i + 3 < l.length; i += 2) seg.push(l[i + 1] * rad, l[i] * rad, l[i + 3] * rad, l[i + 2] * rad);
+        edgeBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, edgeBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(seg), gl.STATIC_DRAW); edgeN = seg.length / 2; draw();
+      }).catch(() => {});
+      const quad = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      for (const l of layers) { l.buf = gl.createBuffer()!; gl.bindBuffer(gl.ARRAY_BUFFER, l.buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(l.items.flatMap((i) => [i[0] * rad, i[1] * rad, i[2]])), gl.STATIC_DRAW); }
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      const set = (p: WebGLProgram) => { const u = (n: string) => gl.getUniformLocation(p, n); gl.uniform2f(u('c'), (cx / W) * 2 - 1, 1 - (cy / H) * 2); gl.uniform2f(u('s'), (R / W) * 2, (R / H) * 2); gl.uniform1f(u('lo'), lo); gl.uniform1f(u('la'), la); return u; };
+      draw = () => {
+        gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.useProgram(globe); gl.bindBuffer(gl.ARRAY_BUFFER, quad); let a = gl.getAttribLocation(globe, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0); set(globe); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        if (edgeBuf) { gl.useProgram(edges); gl.bindBuffer(gl.ARRAY_BUFFER, edgeBuf); a = gl.getAttribLocation(edges, 'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0); set(edges); gl.drawArrays(gl.LINES, 0, edgeN); }
+        gl.useProgram(dots); const u = set(dots); const w = Math.max(10, R / zoom / 22) * (cv.width / W); a = gl.getAttribLocation(dots, 'p'); gl.enableVertexAttribArray(a);
+        for (const l of layers) if (l.on && l.items.length) { gl.uniform1f(u('w'), w * (l.items.length > 1000 ? 0.6 : 1)); gl.bindBuffer(gl.ARRAY_BUFFER, l.buf!); gl.vertexAttribPointer(a, 3, gl.FLOAT, false, 0, 0); gl.uniform3f(u('k'), l.rgb![0], l.rgb![1], l.rgb![2]); gl.drawArrays(gl.POINTS, 0, l.items.length); }
+      };
+      place = () => { const r = box.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.5); W = r.width; H = r.height; if (!W || !H) return; cv.width = W * d; cv.height = H * d; R = Math.min(W, H) * 0.47 * zoom; cx = W / 2; cy = H / 2; draw(); };
+      const tick = (t: number) => { queued = false; if (!seen || document.hidden || calm.matches) { last = 0; return; } if (last && t - last < 30) { run(); return; } const dt = last ? Math.min(60, t - last) : 0; last = t; if (!drag && t > hold) lo += dt * 0.00005; draw(); run(); };
+      const run = () => { if (!queued) { queued = true; requestAnimationFrame(tick); } };
+      box.addEventListener('pointerdown', (e) => { drag = [e.clientX, e.clientY]; moved = 0; box.setPointerCapture(e.pointerId); });
+      box.addEventListener('pointermove', (e) => { if (!drag) { const b = box.getBoundingClientRect(); box.style.cursor = hit(e.clientX - b.left, e.clientY - b.top) ? 'pointer' : 'grab'; return; } const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; moved += Math.abs(dx) + Math.abs(dy); drag = [e.clientX, e.clientY]; lo -= dx / R; if (e.pointerType === 'mouse') la = Math.max(-1.2, Math.min(1.2, la + dy / R)); draw(); });
+      const end = (e: PointerEvent) => { if (!drag) return; drag = null; hold = performance.now() + 2500; if (moved > 6 || e.type !== 'pointerup') return; const b = box.getBoundingClientRect(), h = hit(e.clientX - b.left, e.clientY - b.top);
+        // a tap on a tight cluster turns the Earth to it and zooms in, so each dot becomes tappable
+        if (h && h.near > 2 && zoom < 12) { lo = h.i[1] * rad; la = Math.max(-1.3, Math.min(1.3, h.i[0] * rad)); zoom = Math.min(12, zoom * 2.2); card.hidden = true; place(); return; }
+        open(h); };
+      box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+      cv.addEventListener('webglcontextlost', () => { box.classList.remove('on'); seen = false; });
+      new IntersectionObserver((x) => { seen = x[0].isIntersecting && !gl.isContextLost(); if (seen) run(); }).observe(box);
+      document.addEventListener('visibilitychange', run); calm.addEventListener('change', run); new ResizeObserver(place).observe(box);
+      place(); box.classList.add('on'); run();
+    };
+    img.onload = start;
+    const go = () => { img.src = box.dataset.earth!; };
+    if (!(navigator as any).connection?.saveData) { if (document.readyState === 'complete') go(); else addEventListener('load', go); }
+  }
+</script>
+<style is:global>
+  .lg { position: relative; margin: 12px 0 18px; }
+  .lg-switches { list-style: none; padding: 0; margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .lg-switches button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--glass-line, rgba(255,255,255,.1)); border-radius: 999px; background: rgba(255,255,255,.04); color: var(--fg); font: 500 .92rem var(--font-body, sans-serif); white-space: nowrap; cursor: pointer; }
+  .lg-switches button[aria-pressed='false'] { opacity: .45; } .lg-switches button[aria-pressed='false'] i { box-shadow: none !important; background: transparent !important; outline: 1px solid currentColor; }
+  .lg-help { margin: 6px 0 0; font-size: .9rem; color: var(--label, #a9c3cc); }
+  .lg-switches i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; } .lg-switches b { color: var(--label, #a9c3cc); font-weight: 500; }
+  .lg-earth { position: relative; height: min(78vh, 680px); border-radius: 14px; overflow: hidden; touch-action: pan-y; cursor: grab; background: radial-gradient(circle at 50% 50%, rgba(0,212,255,.08), transparent 60%), #05060b; }
+  .lg-earth::before { content: ''; position: absolute; inset: 0; background: radial-gradient(1px 1px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 33% 72%, #bfe9ff, transparent), radial-gradient(1.5px 1.5px at 47% 12%, #fff, transparent), radial-gradient(1px 1px at 58% 88%, #fff, transparent), radial-gradient(1px 1px at 91% 22%, #cfefff, transparent), radial-gradient(1.5px 1.5px at 96% 70%, #fff, transparent), radial-gradient(1px 1px at 5% 82%, #fff, transparent); }
+  .lg-earth canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .8s; }
+  .lg-earth.on canvas { opacity: 1; }
+  .lg-earth:not(.on) { background: #05060b url('../assets/earth-still.webp') 50% 50% / auto 88% no-repeat; }
+  .lg-zoom { position: absolute; z-index: 2; left: 12px; display: flex; flex-direction: column; gap: 6px; margin-top: -120px; } .lg-zoom button { width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; background: rgba(10,14,22,.85); color: var(--fg); font-size: 1.3rem; cursor: pointer; }
+  .lg-card { position: absolute; right: 12px; bottom: 54px; z-index: 3; width: min(330px, calc(100% - 24px)); padding: 12px 14px; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; background: rgba(10,14,22,.94); box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  .lg-card[hidden] { display: none; }
+  .lg-kind { margin: 0; font: .74rem var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+  .lg-card h3 { margin: 4px 36px 6px 0; font: 600 1.08rem/1.3 var(--font-body, sans-serif); overflow-wrap: anywhere; }
+  .lg-card ul { margin: 0 0 8px; padding: 0; list-style: none; } .lg-card li { padding: 3px 0; margin: 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .lg-src { margin: 0; font-size: .82rem; color: var(--label, #a9c3cc); } .lg-src a { display: inline-flex; min-height: 44px; align-items: center; }
+  .lg-x { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; background: none; color: var(--fg); font-size: 1.4rem; cursor: pointer; }
+  @media (max-width: 720px) { .lg-switches { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .lg-switches::-webkit-scrollbar { display: none; } .lg-switches { mask-image: linear-gradient(90deg, #000 85%, transparent); } .lg-earth { height: 440px; } .lg-card { left: 12px; right: 12px; width: auto; bottom: 12px; } }
+  @media print { .lg-earth, .lg-card { display: none; } }
+</style>

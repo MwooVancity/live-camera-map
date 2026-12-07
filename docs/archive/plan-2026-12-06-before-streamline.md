@@ -74,3 +74,8 @@ Rule (owner 12-06): WAITING only as "WAITING <date> on: <outside who/what>"; wai
 
 ## 9. DEBATE LOG (older rows: archive)
 (rows: docs/archive/plan-2026-12-06-before-streamline.md)
+12-07 archived from plan.md: 1c. OWNER (asked 12-07): Plus trial or paid sign-in to audit GodsView paid tier, or build from the free-tier audit only. Then rebuild drought + felt quakes globe-first per CLAUDE.md "GodsView Plus way" (tables undone 12-07; audit in docs/chatgpt-prompts/2026-12-07-godsviewai-audit.md). Then HPWREN cams. OWNER: UCDP token, Fuel UK dev account. TfL: arrivals only (check). WI/MB/NB keys in secrets.
+12-07 archived (owner: delete stupid rules): 1b. WAITING 2026-12-09 on: iNaturalist reply (terms page bot-checked; emailed 12-07). Licence recheck done 12-07: EONET + GVP volcanoes ON, Google News stays OFF (no terms page; headlines are publishers' copyright).
+12-07 archived (owner: delete stupid rules): 7. WAITING 2026-12-08 on: next commit window: pre-commit slow = site/tests/health.test.mjs 507 s (4 tests ~90 s each rebuild the site), live 205 s, roads 130 s; share one build across those tests.
+12-07 archived 1c: GEV fully mapped 12-07 (graphify-out/graph.json, 34,794 nodes). Gap list: docs/chatgpt-prompts/2026-12-07-gev-feature-list.md (25 allowed gaps). Build its top 10 globe-first; time cards use GEV feedState words. Then HPWREN. OWNER: GodsView Plus audit?
+12-07 archived (owner: delete stupid rules): 8. WAITING 2026-12-06 on: Gemini Deep Research reset 20:01 + ChatGPT v1 run: then run v3 parts 1-6 (Gemini, then ChatGPT, then fresh Claude) and add rows.

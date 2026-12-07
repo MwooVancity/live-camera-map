@@ -16,3 +16,9 @@ Read first, never re-research a built/blocked row without new evidence: `data/ga
 (fragment) - Layer history: JSON snapshot files only (no database), kept 7 days, older auto-deleted on every write.
 (fragment) - Motion only from real pictures/data, limited (on screen, few rounds, data saver off), with a pause.
 (replaced by GodsView Plus way, owner 12-07) - GEV way (HARDEST, owner 12-07): before any visible block ask "how would the GEV repo do it?" Read the matching gev/src/ui/styles file, name it, build with site/src/styles/terminal.css classes (.panel, .tiles, [data-status], .road-chips). No GEV match: say so, same classes. Before commit: 390 px screenshot beside the GEV original; critic asks "same product?" (gate ops/harness/gev-first.mjs).
+(replaced after recording pass) - GodsView Plus way (HARDEST, owner 12-07): every layer is a switch on a live glowing 3D globe; tap a dot = card (what, where, when checked, source, nearby cameras). Copy only what docs/chatgpt-prompts/2026-12-07-godsviewai-audit.md SAW in GodsView AI; never guess: unseen = UNVERIFIED, look first. Ideas only, never their code/icons/colours/text; licences win; pages keep a text summary.
+(shortened) - Design before data: name the visitor's question and the answer they get in 3 s; pick the clearest truthful form, not the source's row shape. Plain units, date, limits. Answer + next action first; rest under "See all". Judgment, not a gate.
+(trimmed)  (it opened a checkout 12-07)
+(trimmed) - Rival audits: record motion (frames/GIF), not only stills;
+(trimmed) tap empty map = something useful.
+(trimmed) - Videos: upload only after `node ops/harness/video-gate.mjs --post` passes. (still enforced by ops/harness/video-gate.mjs)

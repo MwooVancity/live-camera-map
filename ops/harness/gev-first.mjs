@@ -79,20 +79,35 @@ export function editVerdict(j) {
 }
 
 // Commit message check. read(path) returns file text or null.
+// Owner 12-07 ("enforce it"): the old one-line "GEV: <any file> | <any text>" was fakeable (any 5 characters passed, unrelated
+// to what changed). Now EVERY staged interface file needs its own line naming the GEV file and the name it copies:
+//   GEV-PRIOR-ART: <staged file> => gev/src/... :: <function, const, class or CSS selector defined there>
+//   GEV-PRIOR-ART: <staged file> => NONE :: <what was searched in gev/src and docs/source-audits>   (reported to the owner)
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+export const defines = (src, name) => {
+  const n = esc(name.replace(/^\./, ''));
+  return new RegExp(`(?:function\\s*\\*?\\s*${n}\\b|(?:const|let|var|class)\\s+${n}\\b|\\b${n}\\s*[:=(]|\\.${n}\\b[^{;]*\\{|export\\s*\\{[^}]*\\b${n}\\b)`).test(src);
+};
 export function commitErrors(message, staged, read = (f) => (existsSync(resolve(ROOT, f)) ? readFileSync(resolve(ROOT, f), 'utf8') : null)) {
-  if (!staged.some(isUi)) return [];
-  const rows = [...message.matchAll(/^GEV:\s*(\S+)\s*\|\s*(.+?)\s*$/gm)];
-  if (!rows.length) return ['interface files are staged: add a line  GEV: gev/src/ui/... | <exact text in that file you follow>'];
+  const ui = staged.map((f) => f.replaceAll('\\', '/')).filter(isUi);
+  if (!ui.length) return [];
+  const rows = [...message.matchAll(/^GEV-PRIOR-ART:\s*(\S+)\s*=>\s*(\S+)\s*::\s*(.+?)\s*$/gm)].map(([, f, g, n]) => ({ f: f.replaceAll('\\', '/'), g: g.replaceAll('\\', '/'), n }));
   const out = [];
-  for (const [, f, text] of rows) {
-    const p = f.replaceAll('\\', '/');
-    if (!/^gev\/(?:src|docs|index\.html)/.test(p) || p.includes('..')) { out.push(`${f} is not a GEV source or docs file`); continue; }
-    const s = read(p);
-    if (s === null) out.push(`${f} does not exist`);
-    else if (text.length < 5 || !s.includes(text)) out.push(`"${text}" is not in ${f}`);
+  for (const f of ui) {
+    const mine = rows.filter((r) => r.f === f);
+    if (!mine.length) { out.push(`${f}: add  GEV-PRIOR-ART: ${f} => gev/src/... :: <name it copies>  (or => NONE :: <what you searched>)`); continue; }
+    for (const { g, n } of mine) {
+      if (g === 'NONE') { if (n.length < 8) out.push(`${f}: NONE needs the search you ran`); continue; }
+      if (!/^gev\/(?:src|docs)\//.test(g) || g.includes('..')) { out.push(`${g} is not a GEV source or docs file`); continue; }
+      const s = read(g);
+      if (s === null) out.push(`${g} does not exist`);
+      else if (n.length < 3 || !defines(s, n)) out.push(`${g} does not define "${n}"`);
+    }
   }
   return out;
 }
+// One line per interface file for the owner's report: "file => gev/... :: name" or "**NONE** ...".
+export const priorArtReport = (message) => [...message.matchAll(/^GEV-PRIOR-ART:\s*(.+)$/gm)].map(([, x]) => (/=>\s*NONE\b/.test(x) ? `**${x}**` : x));
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1] && process.argv[2] === 'commit') {
   const staged = execFileSync('git', ['diff', '--cached', '--name-only'], { encoding: 'utf8' }).split('\n').filter(Boolean);

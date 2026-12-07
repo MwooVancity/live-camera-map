@@ -1,24 +1,32 @@
 ---
 import Base from '../../layouts/Base.astro';
+import LayerGlobe from '../../components/LayerGlobe.astro';
 import { SITE_NAME } from '../../config.mjs';
 import { cameras } from '../../lib/data.mjs';
 import { regionRoute } from '../../lib/pages.mjs';
 import { LAYERS, SEEN, layerUrl } from '../../lib/layers.mjs';
-import { SILOS, loadLayers, tablesOf } from '../../lib/layer-pages.mjs';
+import { SILOS, loadLayers, tablesOf, globeOf, freshPart } from '../../lib/layer-pages.mjs';
 
 export function getStaticPaths() { return SILOS.map((silo) => ({ params: { silo: silo.slug }, props: { silo } })); }
 const { silo } = Astro.props;
 const roadCams = cameras.filter((c) => !c.regionSlug.endsWith('-rivers'));
-const tables = tablesOf(silo, loadLayers(), roadCams, regionRoute);
+const parts = loadLayers();
+const tables = tablesOf(silo, parts, roadCams, regionRoute);
+const globe = globeOf(silo, parts, roadCams);
 const layers = silo.layers.map((id) => LAYERS.find((l) => l.id === id));
 const route = `/layers/${silo.slug}/`;
+// News reads like a news front page: headlines first, white on black (owner 12-07); the globe follows.
+const news = silo.slug === 'news' ? (freshPart(parts, 'news')?.rows || []).slice(0, 40) : [];
+const hrs = (t) => { const h = Math.round((Date.now() - Date.parse(t)) / 36e5); return h < 1 ? 'under an hour ago' : h + ' h ago'; };
 ---
 <Base title={`${silo.title} | ${SITE_NAME}`} description={`${silo.lead} Free, no account, each row linked or credited to its source.`} route={route} crumbs={[{ name: 'Layers', route: '/layers/' }, { name: silo.name, route }]} noindex={Boolean(silo.noindex)}>
   <h1>{silo.h1}</h1>
   <p>{silo.lead}</p>
+  {news.length > 0 && <ol class="news">{news.map((r, i) => <li class={i === 0 ? 'top' : ''}><a href={r.url} rel="noopener">{r.headline}</a><span>{r.publisher} · {r.place} · {r.mentions} reports · {hrs(r.time)}</span></li>)}</ol>}
+  {globe.length > 0 && <LayerGlobe layers={globe} label={silo.h1} />}
   <ul class="road-chips" aria-label="Open on the globe">{layers.map((l) => <li><a href={layerUrl(l)}>Open on the globe: {l.name}</a></li>)}</ul>
   <p class="notice">{silo.not}</p>
-  {tables.map((t) => (
+  {tables.filter((t) => t.id !== 'news').map((t) => (
     <section class="panel" data-layer={t.id}>
       <h2 id={t.id}>{t.title}</h2>
       <p>{t.note}{t.link && <> <a href={t.link.href} rel="noopener">{t.link.text}</a></>}</p>
@@ -39,5 +47,11 @@ const route = `/layers/${silo.slug}/`;
   table { width: 100%; border-collapse: collapse; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
   thead th { position: sticky; top: 0; background: var(--panel); }
   section.panel { margin: 18px 0; }
+  .news { list-style: none; margin: 18px 0 28px; padding: 0; max-width: 860px; background: #000; color: #fff; }
+  .news li { padding: 14px 0; border-bottom: 1px solid #333; }
+  .news a { display: block; color: #fff; text-decoration: none; font: 700 1.15rem/1.35 var(--font-body, sans-serif); }
+  .news a:hover, .news a:focus-visible { text-decoration: underline; }
+  .news .top a { font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.15; }
+  .news span { display: block; margin-top: 6px; color: #bbb; font: 400 .92rem var(--font-body, sans-serif); }
   @media (max-width: 720px) { td::before { content: attr(data-h) ': '; color: var(--mut); font-size: .85rem; } .scroll { max-height: 40rem; } }
 </style>
