@@ -1959,7 +1959,7 @@
       "category": "weather+earth",
       "name": "Holocene volcanoes (Smithsonian GVP)",
       "from": "master-gap-hunt-claude-answer, GEV",
-      "status": "approved",
+      "status": "built",
       "source": "Smithsonian",
       "feedUrl": "webservices.volcano.si.edu",
       "licenceQuote": "personal, educational, non-commercial use",
@@ -1971,7 +1971,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 1,
-      "note": "2026-12-07 VERIFIED ALLOWED (Claude read the whole page): \"Except where otherwise indicated, content on the GVP Website is made available under the Creative Commons Zero (CC0) Public Domain Dedication license terms.\" (volcano.si.edu/gvp_termsofuse.cfm, updated 4 Dec 2026). Gallery photos excluded (own licences). The 12-07 agent quote \"Content may not be used for commercial purposes\" was WRONG. To switch on: move security-test fixtures from gvp to imf-portwatch, then un-disable. 2026-12-07 recheck (agent excerpt): \"Content may not be used for commercial purposes\" (volcano.si.edu/gvp_termsofuse.cfm). Use USGS volcano feed instead (public domain)."
+      "note": "2026-12-07 LIVE: live.godsatlas.com/api/library/data/gvp-holocene-volcanoes answered 200 JSON FeatureCollection (Stromboli first). 2026-12-07 VERIFIED ALLOWED (Claude read the whole page): \"Except where otherwise indicated, content on the GVP Website is made available under the Creative Commons Zero (CC0) Public Domain Dedication license terms.\" (volcano.si.edu/gvp_termsofuse.cfm, updated 4 Dec 2026). Gallery photos excluded (own licences). The 12-07 agent quote \"Content may not be used for commercial purposes\" was WRONG. To switch on: move security-test fixtures from gvp to imf-portwatch, then un-disable. 2026-12-07 recheck (agent excerpt): \"Content may not be used for commercial purposes\" (volcano.si.edu/gvp_termsofuse.cfm). Use USGS volcano feed instead (public domain).",
+      "onSite": "globe data library only"
     },
     {
       "id": "us-drought",
