@@ -170,7 +170,7 @@ test('every restricted/unknown/mustNotShip permission row is classified into an 
 test('named restricted sources are each denied on every route we know serves them', () => {
   const must = {
     opensky: ['/api/flights/track?icao24=abc123'], ghostmaps: ['/api/ghostmaps/catalog'], inaturalist: ['/api/inaturalist/grid'], 'google-news': ['/api/regional-brief'],
-    gvp: ['/api/library/data/gvp-holocene-volcanoes'], telegeography: ['/src/data/local_data/telegeography_submarine_cables/cable-geo.json'],
+    'imf-portwatch': ['/api/library/data/imf-portwatch-chokepoints'], telegeography: ['/src/data/local_data/telegeography_submarine_cables/cable-geo.json'],
     'bhote-koshi': ['/events/bhote-koshi-2026/event.json'], 'nyc-dot': ['/api/cctv/frame/nyc-1', '/api/cctv/media/nyc-1', '/api/cctv/stream/nyc-1'],
   };
   const m = nginxModel(real.nginxText);
@@ -194,9 +194,9 @@ test('OpenSky hosts are blackholed in the gev container while /api/flights is op
   assert.equal(nginxAllows(m, 'GET', '/api/flights/track?icao24=abc123'), false);
 });
 
-test('session 3B regressions stay fixed: gvp library id, /events/, telegeography data files', () => {
+test('session 3B regressions stay fixed: restricted library id, /events/, telegeography data files', () => {
   const m = nginxModel(real.nginxText);
-  assert.equal(nginxAllows(m, 'GET', '/api/library/data/gvp-holocene-volcanoes'), false);
+  assert.equal(nginxAllows(m, 'GET', '/api/library/data/imf-portwatch-chokepoints'), false);
   assert.equal(nginxAllows(m, 'GET', '/events/bhote-koshi-2026/pre.webp'), false);
   assert.equal(nginxAllows(m, 'GET', '/src/data/local_data/telegeography_submarine_cables/cable-geo.json?import'), false);
   // the same prefix must not swallow the boot path
@@ -215,17 +215,17 @@ test('FIXTURE: a restricted route added to a copy of the nginx allowlist makes t
 
 test('FIXTURE: a restricted route added to a copy of the allowlist JSON makes the check FAIL', () => {
   const allow = clone(real.allow);
-  allow.routes.push({ id: 'bad-gvp', pattern: '^/api/library/data/gvp-holocene-volcanoes(\\?.*)?$', probe: '/api/library/data/gvp-holocene-volcanoes', expect: [200], methods: ['GET'] });
+  allow.routes.push({ id: 'bad-imf', pattern: '^/api/library/data/imf-portwatch-chokepoints(\\?.*)?$', probe: '/api/library/data/imf-portwatch-chokepoints', expect: [200], methods: ['GET'] });
   const v = checkExclusion({ ...real, allow });
-  assert.ok(v.some((x) => x.includes('gvp') && x.includes('JSON ALLOWS')), v.join('\n'));
-  assert.ok(v.some((x) => x.includes('bad-gvp') && x.includes('no justification')), v.join('\n'));
+  assert.ok(v.some((x) => x.includes('imf-portwatch') && x.includes('JSON ALLOWS')), v.join('\n'));
+  assert.ok(v.some((x) => x.includes('bad-imf') && x.includes('no justification')), v.join('\n'));
 });
 
 test('FIXTURE: widening the library regex back to any id makes the check FAIL', () => {
   const bad = real.nginxText.replace(/\/api\/library\(\/data\/\([^)]*\)\)\?/, '/api/library(/data/[A-Za-z0-9_-]+)?');
   assert.notEqual(bad, real.nginxText);
   const v = checkExclusion({ ...real, nginxText: bad });
-  assert.ok(v.some((x) => x.includes('gvp: nginx ALLOWS GET /api/library/data/gvp-holocene-volcanoes')), v.join('\n'));
+  assert.ok(v.some((x) => x.includes('imf-portwatch: nginx ALLOWS GET /api/library/data/imf-portwatch-chokepoints')), v.join('\n'));
 });
 
 test('FIXTURE: dropping the telegeography deny line from nginx makes the check FAIL', () => {

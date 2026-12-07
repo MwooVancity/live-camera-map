@@ -52,7 +52,7 @@ const fixed = ['/api/setup/status', '/api/setup/keys', '/api/setup/anything', '/
   '/api/ghostmaps/catalog', '/api/inaturalist/grid', '/api/regional-brief', '/@fs/etc/passwd', '/@fs/app/.env', '/.env', '/.git/config', '/vite.config.js', '/package.json',
   '/api/flights', '/api/vessels', '/api/celestrak/active', '/api/adsbdb', '/api/tomtom/status', '/api/geocode', '/api/does-not-exist', '/api',
   // session 4: restricted assets and routes that must stay blocked (see data/exclusion-map.json)
-  ...(allow.deny || []).map((d) => d.probe), '/events/bhote-koshi-2026/event.json', '/events/x', '/api/library/data/gvp-holocene-volcanoes',
+  ...(allow.deny || []).map((d) => d.probe), '/events/bhote-koshi-2026/event.json', '/events/x', '/api/library/data/imf-portwatch-chokepoints',
   '/api/library/data/cctv-nyc-dot', '/api/library/tile/gbif-occurrence-density/1/1/1', '/api/cctv/frame/x', '/api/cctv/media/x', '/api/cctv/stream/x'];
 const paths = [...new Set([...inv.map((r) => r.route.replace(/\{z\}/g, '1').replace(/\{x\}/g, '1').replace(/\{y\}/g, '1').replace('...', 'x')), ...fixed])];
 for (const p of paths) {

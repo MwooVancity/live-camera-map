@@ -227,29 +227,6 @@
       ]
     },
     {
-      "id": "gvp",
-      "title": "Smithsonian GVP volcanoes (non-commercial)",
-      "mechanism": "library dataset, fetch=proxied",
-      "routes": [
-        {
-          "route": "/api/library/data/gvp-holocene-volcanoes",
-          "evidence": "gev/src/library/entries/gvp-holocene-volcanoes.json source.fetch=proxied; gev/server/providers/library.js:97"
-        }
-      ],
-      "probePaths": [
-        "/api/library/data/gvp-holocene-volcanoes",
-        "/api/library/data/gvp-holocene-volcanoes?bbox=0,0,1,1"
-      ],
-      "proxyEnforced": true,
-      "envEnforced": [
-        "GEV_LIBRARY_DISABLE"
-      ],
-      "note": "WAS REACHABLE in session 3B: allowlist regex /api/library/data/<any id> and the probe route was this very dataset. Fixed session 4 (id allowlist).",
-      "permissionIds": [
-        "holocene-volcanoes-smithsonian-gvp-gvp-holocene-volcanoes-webservices-volcano-si"
-      ]
-    },
-    {
       "id": "gbif",
       "title": "GBIF occurrence density (CC BY-NC records)",
       "mechanism": "library tiles, fetch=browser-direct (browser calls api.gbif.org itself)",
@@ -657,6 +634,7 @@
         "epa-toxic-release-facilities",
         "epc-england-wales",
         "fema-usa-structures",
+        "gvp-holocene-volcanoes",
         "nasa-eonet-events",
         "noaa-tide-stations",
         "ntad-national-bridges",
@@ -673,6 +651,7 @@
         "epa-toxic-release-facilities",
         "epc-england-wales",
         "fema-usa-structures",
+        "gvp-holocene-volcanoes",
         "nasa-eonet-events",
         "noaa-tide-stations",
         "ntad-national-bridges",
@@ -906,7 +885,6 @@
     "cctv-lithuania",
     "cctv-nyc-dot",
     "gbif-occurrence-density",
-    "gvp-holocene-volcanoes",
     "imf-portwatch-chokepoints",
     "imf-portwatch-disruptions"
   ],

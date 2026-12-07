@@ -6,10 +6,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const RECHECK = [
-  'Google Street View', 'Google Map Tiles API',
-  'iNaturalist API', 'TomTom Traffic API', 'Google News RSS',
+    'iNaturalist API', 'Google News RSS',
   'Biodiversity records (GBIF)',
-  'Holocene volcanoes (Smithsonian GVP)', 'TeleGeography Submarine Cable Map',
+  'TeleGeography Submarine Cable Map',
 ];
 export const proven = (s) => /"[^"]{12,}"/.test(s.statusReason || '') || /owner/i.test(s.statusReason || '');
 

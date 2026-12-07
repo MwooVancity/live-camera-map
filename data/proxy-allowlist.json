@@ -25,7 +25,6 @@
     "/api/cctv/media",
     "/api/cctv/stream",
     "/events/",
-    "/api/library/data/gvp-holocene-volcanoes",
     "/api/library/tile/",
     "/api/library/index/"
   ],
@@ -541,7 +540,7 @@
     },
     {
       "id": "library",
-      "pattern": "^/api/library(/data/(eia-power-plants|epa-superfund-sites|epa-toxic-release-facilities|epc-england-wales|fema-usa-structures|nasa-eonet-events|noaa-tide-stations|ntad-national-bridges|nws-active-alerts|wri-global-power-plants))?(\\?.*)?$",
+      "pattern": "^/api/library(/data/(eia-power-plants|epa-superfund-sites|epa-toxic-release-facilities|epc-england-wales|fema-usa-structures|gvp-holocene-volcanoes|nasa-eonet-events|noaa-tide-stations|ntad-national-bridges|nws-active-alerts|wri-global-power-plants))?(\\?.*)?$",
       "probe": "/api/library",
       "expect": [
         200,
@@ -556,7 +555,7 @@
     },
     {
       "id": "library-data",
-      "pattern": "^/api/library(/data/(eia-power-plants|epa-superfund-sites|epa-toxic-release-facilities|epc-england-wales|fema-usa-structures|nasa-eonet-events|noaa-tide-stations|ntad-national-bridges|nws-active-alerts|wri-global-power-plants))?(\\?.*)?$",
+      "pattern": "^/api/library(/data/(eia-power-plants|epa-superfund-sites|epa-toxic-release-facilities|epc-england-wales|fema-usa-structures|gvp-holocene-volcanoes|nasa-eonet-events|noaa-tide-stations|ntad-national-bridges|nws-active-alerts|wri-global-power-plants))?(\\?.*)?$",
       "probe": "/api/library/data/eia-power-plants",
       "expect": [
         200,

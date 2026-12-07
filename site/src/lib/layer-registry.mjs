@@ -26,7 +26,7 @@ const NAMES = {
   'wri-power-plants': 'Power plants (world)', 'eia-power-plants': 'Power plants (US)', 'buildings-3d': 'US buildings', 'us-bridges': 'US bridges',
   'epa-sites': 'EPA sites', 'epc-england-wales': 'Home energy ratings (England, Wales)',
   'eccc-canada': 'Canada weather warnings', 'usgs-dyfi': 'Earthquake felt reports', 'aurora-ovation': 'Aurora forecast', 'news-gdelt': 'News events',
-  'street-level-extra': 'Street photos (KartaView, Panoramax)',
+  'street-level-extra': 'Street photos (KartaView, Panoramax)', 'gvp-volcanoes': 'Volcanoes (Smithsonian)', 'iem-webcams': 'Iowa weather webcams',
 };
 
 const cardId = (r) => {
