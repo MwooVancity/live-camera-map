@@ -9338,6 +9338,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "iem-webcams-mesonet-agron-iastate-edu",
+      "name": "Iowa Environmental Mesonet webcam list (mesonet.agron.iastate.edu)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "IEM disclaimer: The materials found on this website are in the public domain and may be used freely by anyone for any lawful purpose. Pictures belong to TV stations and are not shown.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "IEM disclaimer: \"The materials found on this website are in the public domain and may be used freely by anyone for any lawful purpose.\" (read 2026-12-07); names, places and links only",
+      "attribution": "\"Iowa Environmental Mesonet, Iowa State University\"",
+      "provenance": "https://mesonet.agron.iastate.edu/disclaimer.php",
+      "reviewedAt": "2026-12-07",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "The materials found on this website are in the public domain and may be used freely by anyone for any lawful purpose.",
+        "url": "https://mesonet.agron.iastate.edu/disclaimer.php"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }

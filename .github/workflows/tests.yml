@@ -62,6 +62,7 @@ jobs:
           tests/registry/hongkong.test.mjs
           tests/registry/iceland.test.mjs
           tests/registry/importers-listed.test.mjs
+          tests/registry/iem.test.mjs
           tests/registry/iowa.test.mjs
           tests/registry/georgia.test.mjs
           tests/registry/ibi511-ohgo.test.mjs

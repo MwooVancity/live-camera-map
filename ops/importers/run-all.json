@@ -164,6 +164,13 @@
       "timeoutSec": 90,
       "required": false,
       "why": "needs a developer key secret (IDAHO511_KEY, UDOT_KEY / OHGO_KEY); without it the run says NOT WRITTEN: no key and the committed rows stay"
+    },
+    {
+      "id": "iem",
+      "script": "iem.mjs",
+      "timeoutSec": 60,
+      "required": false,
+      "why": "30 TV-station webcams in Iowa, link-only; a failed run keeps the committed rows"
     }
   ]
 }
