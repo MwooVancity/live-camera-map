@@ -129,6 +129,8 @@ export const BRAND = [
   [/Talk to GEV/g, 'Talk to the map'],
   [/\bask GEV\b/g, 'ask the map'],
   [/\bAsk GEV\b/g, 'Ask the map'],
+  [/\bMessage GEV\b/g, 'Message the map'], [/\bOpen(ed)? in GEV\b/g, 'Open$1 in the map'], [/\bOpen this moment in GEV\b/g, 'Open this moment in the map'],
+  [/\bBack to GEV\b/g, 'Back to the map'], [/\bGEV CHAT\b/g, 'MAP CHAT'], [/\bGEV Story\b/g, 'Map Story'],
 ];
 export function rebrand(text) { return BRAND.reduce((s, [re, to]) => s.replace(re, to), text); }
 
