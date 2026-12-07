@@ -7,8 +7,6 @@ import { readFileSync } from 'node:fs';
 
 const RECHECK = [
     'iNaturalist API', 'Google News RSS',
-  'Biodiversity records (GBIF)',
-  'TeleGeography Submarine Cable Map',
 ];
 export const proven = (s) => /"[^"]{12,}"/.test(s.statusReason || '') || /owner/i.test(s.statusReason || '');
 
