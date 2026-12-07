@@ -27,6 +27,7 @@ const NAMES = {
   'epa-sites': 'EPA sites', 'epc-england-wales': 'Home energy ratings (England, Wales)',
   'eccc-canada': 'Canada weather warnings', 'usgs-dyfi': 'Earthquake felt reports', 'aurora-ovation': 'Aurora forecast', 'news-gdelt': 'News events',
   'street-level-extra': 'Street photos (KartaView, Panoramax)', 'gvp-volcanoes': 'Volcanoes (Smithsonian)', 'aurora-ovation': 'Aurora forecast', 'iem-webcams': 'Iowa weather webcams',
+  'us-drought': 'US drought map', 'emsc-lastquake': 'Felt earthquakes (EMSC)', 'fuel-uk': 'Fuel prices (UK)', 'tfl-buses': 'London buses', 'ucdp-conflict': 'Conflict events (UCDP)', hpwren: 'Wildfire cameras (San Diego)',
 };
 
 export const NOTES = {

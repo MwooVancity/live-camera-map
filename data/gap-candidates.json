@@ -1068,7 +1068,7 @@
       "category": "cameras",
       "name": "HPWREN cams",
       "from": "gap-v3-part1-claude",
-      "status": "off",
+      "status": "approved",
       "source": "UC San Diego",
       "feedUrl": "",
       "licenceQuote": "real-time commercial use needs a UC San Diego licence",
@@ -1080,7 +1080,7 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": "2026-12-07 recheck (agent, unverified): archive data has a no-fee commercial permission; live images need a UCSD licence (hpwren.ucsd.edu/cc.html). Ask via form."
+      "note": "2026-12-07 recheck (agent, unverified): archive data has a no-fee commercial permission; live images need a UCSD licence (hpwren.ucsd.edu/cc.html). Ask via form. | written yes 2026-12-07 (data/permission-requests.json answerQuote); credit HPWREN, send them the link when live"
     },
     {
       "id": "aurorax",
@@ -1980,7 +1980,7 @@
       "category": "weather+earth",
       "name": "US Drought Monitor",
       "from": "gap-v3-part2-claude",
-      "status": "candidate",
+      "status": "approved",
       "source": "NDMC/USDA/NOAA",
       "feedUrl": "https://droughtmonitor.unl.edu/DmData/GISData.aspx",
       "licenceQuote": "cite NDMC, USDA, NOAA; permission page not read",
@@ -1992,7 +1992,7 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": ""
+      "note": "written yes 2026-12-07 (data/permission-requests.json answerQuote)"
     },
     {
       "id": "nohrsc-snow",
@@ -2113,7 +2113,7 @@
       "category": "weather+earth",
       "name": "EMSC felt earthquakes",
       "from": "gap-v3-part2-claude",
-      "status": "candidate",
+      "status": "approved",
       "source": "EMSC",
       "feedUrl": "https://www.emsc-csem.org/",
       "licenceQuote": "no terms seen",
@@ -2125,7 +2125,7 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": ""
+      "note": "written yes 2026-12-07 (data/permission-requests.json answerQuote); credit EMSC + link per event"
     },
     {
       "id": "nasa-gibs",
@@ -2163,7 +2163,7 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 1,
-      "note": ""
+      "note": "Open-Meteo replied 2026-12-07: free API not allowed on a commercial site; paid plan only."
     },
     {
       "id": "google-pollen",
@@ -3165,7 +3165,7 @@
       "category": "transport",
       "name": "Fuel prices UK (Fuel Finder)",
       "from": "gap-v3-part4-claude",
-      "status": "candidate",
+      "status": "approved",
       "source": "UK gov",
       "feedUrl": "",
       "licenceQuote": "OGL v3 on guidance page; feed terms not seen",
@@ -3177,7 +3177,7 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": ""
+      "note": "written yes 2026-12-07 (data/permission-requests.json answerQuote); OGL v3.0 wording, no raw API redistribution"
     },
     {
       "id": "fuel-nsw",
@@ -3253,7 +3253,7 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": ""
+      "note": "Swiss FEDRO 2026-12-07: road cameras internal only; transit question unanswered."
     },
     {
       "id": "sondehub-balloons",
@@ -3355,7 +3355,7 @@
       "category": "transport",
       "name": "London buses",
       "from": "gap-v3-part4-claude",
-      "status": "candidate",
+      "status": "approved",
       "source": "TfL Unified API",
       "feedUrl": "",
       "licenceQuote": "TfL Transport Data Service terms",
@@ -3367,7 +3367,7 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": ""
+      "note": "written yes 2026-12-07 (data/permission-requests.json answerQuote); acknowledge TfL"
     },
     {
       "id": "global-fishing-watch",
@@ -3855,7 +3855,7 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 3,
-      "note": ""
+      "note": "IAEA asked for details 2026-12-07; answered (PRIS, credit, monthly). Waiting."
     },
     {
       "id": "internet-outages-ioda",
@@ -4338,7 +4338,7 @@
       "category": "people+nature",
       "name": "Conflict events (UCDP)",
       "from": "gap-v3-part6-claude, world-monitor-features s6",
-      "status": "candidate",
+      "status": "approved",
       "source": "UCDP",
       "feedUrl": "https://ucdp.uu.se/apidocs/",
       "licenceQuote": "licence not stated",
@@ -4350,7 +4350,7 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": "token by email"
+      "note": "token by email | written yes 2026-12-07 (data/permission-requests.json answerQuote); CC BY 4.0"
     },
     {
       "id": "ticketmaster-events",
@@ -4388,7 +4388,7 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": ""
+      "note": "ACLED replied 2026-12-07: not possible under T&Cs/EULA. Never re-ask."
     },
     {
       "id": "wdpa-protected-areas",

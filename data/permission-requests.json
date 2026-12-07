@@ -205,8 +205,12 @@
    "contactType": "email",
    "contactSource": "https://open-meteo.com/en/pricing ; https://open-meteo.com/en/terms",
    "whatWeNeed": "display your weather and ERA5 anomaly data as a map layer with attribution on a free commercial site",
-   "status": "sent",
-   "sentAt": "2026-12-07"
+   "status": "answered",
+   "sentAt": "2026-12-07",
+   "answer": "no",
+   "answerQuote": "Open-Meteo: \"Our terms don't allow to use the free API on a commercial site, even if the website is free to use.\"",
+   "answeredAt": "2026-12-07",
+   "followUp": "paid plan only; no reply (owner)"
   },
   {
    "id": "fire-perimeters",
@@ -259,8 +263,12 @@
    "contactType": "email",
    "contactSource": "https://dinacon.ch/wp-content/uploads/sites/4/2023/12/Beschreibung_OJP_EN.pdf (2023 service description)",
    "whatWeNeed": "display your live Swiss transit positions as a map layer with attribution on a free commercial site",
-   "status": "sent",
-   "sentAt": "2026-12-07"
+   "status": "answered",
+   "sentAt": "2026-12-07",
+   "answer": "no",
+   "answerQuote": "Swiss FEDRO (OFROU): \"the cameras for road traffic monitoring are only usable for our traffic management teams. It is not on the priority activities to open them to the public.\"",
+   "answeredAt": "2026-12-07",
+   "followUp": "no reply (owner); transit positions not answered"
   },
   {
    "id": "global-fishing-watch",
@@ -325,8 +333,12 @@
    "contactType": "email",
    "contactSource": "https://www.uu.se/en/department/peace-and-conflict-research/research/ucdp/funders",
    "whatWeNeed": "display your conflict events as a map layer with attribution on a free commercial site",
-   "status": "sent",
-   "sentAt": "2026-12-06"
+   "status": "answered",
+   "sentAt": "2026-12-06",
+   "answer": "yes",
+   "answerQuote": "UCDP: \"UCDP data are published under the Creative Commons Attribution 4.0 International license (CC BY 4.0), which permits both commercial and non-commercial use\"",
+   "answeredAt": "2026-12-07",
+   "followUp": "thanked"
   },
   {
    "id": "freesound",
@@ -390,9 +402,13 @@
    "contactType": "email",
    "contactSource": "https://hpwren.ucsd.edu/",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "sent",
+   "status": "answered",
    "why": "form not yet tried 2026-12-07 (no general email on its page)",
-   "sentAt": "2026-12-07"
+   "sentAt": "2026-12-07",
+   "answer": "yes",
+   "answerQuote": "Greg Hidley (HPWREN): \"Yes, your described usage of and acknowledgement to HPWREN for our data is acceptable.\" (reply was in Gmail trash)",
+   "answeredAt": "2026-12-07",
+   "followUp": "thanked; promised a link once live"
   },
   {
    "id": "nz-nzta-cameras",
@@ -479,8 +495,12 @@
    "contactType": "email",
    "contactSource": "https://gov.ns.ca/tran/cameras (older page, confirm)",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "sent",
-   "sentAt": "2026-12-06"
+   "status": "answered",
+   "sentAt": "2026-12-06",
+   "answer": "no",
+   "answerQuote": "Nova Scotia: \"the Province of Nova Scotia does not allow third party companies to access their data or systems due to privacy and security concerns.\"",
+   "answeredAt": "2026-12-07",
+   "followUp": "no reply (owner)"
   },
   {
    "id": "cam-halifax",
@@ -642,8 +662,12 @@
    "contactType": "email",
    "contactSource": "https://iaea.org/publications/rights-and-permissions",
    "whatWeNeed": "display your nuclear facility data as a map layer with attribution on a free commercial site",
-   "status": "sent",
-   "sentAt": "2026-12-07"
+   "status": "answered",
+   "sentAt": "2026-12-07",
+   "answer": "more-info",
+   "answerQuote": "IAEA (M. Edvardsen) asked what \"map layer on a free commercial site\" means and which IAEA data site we use",
+   "answeredAt": "2026-12-07",
+   "followUp": "answered 2026-12-07: PRIS, one marker per plant, credit + link, no download, monthly refresh"
   },
   {
    "id": "poweroutage-us",
@@ -944,8 +968,12 @@
    "contactType": "email",
    "contactSource": "https://www.gov.uk/guidance/fuel-finder/help-and-support",
    "whatWeNeed": "display your fuel prices as a map layer with attribution on a free commercial site",
-   "status": "sent",
-   "sentAt": "2026-12-07"
+   "status": "answered",
+   "sentAt": "2026-12-07",
+   "answer": "yes",
+   "answerQuote": "Fuel Finder: \"you may display Fuel Finder fuel price data on your website for both commercial and non-commercial purposes\" (OGL v3.0 wording; obey rate limits; raw API data not redistributed)",
+   "answeredAt": "2026-12-07",
+   "followUp": "thanked"
   },
   {
    "id": "network-rail",
@@ -1020,8 +1048,12 @@
    "contactType": "email",
    "contactSource": "https://developer.acleddata.com/rehd/cms/views/acled_api/documents/FAQs_ACLED-Registration-and-Access-Model_11.2021.pdf; acleddata.com/contact returned 403",
    "whatWeNeed": "display your conflict and protest events as a map layer with attribution on a free commercial site",
-   "status": "sent",
-   "sentAt": "2026-12-07"
+   "status": "answered",
+   "sentAt": "2026-12-07",
+   "answer": "no",
+   "answerQuote": "ACLED: \"according to ACLED's Terms and Conditions (T&Cs) and End User License Agreement (EULA), what you are proposing is not possible.\"",
+   "answeredAt": "2026-12-07",
+   "followUp": "no reply (owner)"
   },
   {
    "id": "cdc-ecdc-health",
@@ -1226,8 +1258,12 @@
    "contactType": "email",
    "contactSource": "https://droughtmonitor.unl.edu/About/ContactUs.aspx",
    "whatWeNeed": "display your drought map as a map layer with attribution on a free commercial site",
-   "status": "sent",
-   "sentAt": "2026-12-07"
+   "status": "answered",
+   "sentAt": "2026-12-07",
+   "answer": "yes",
+   "answerQuote": "Brian Fuchs (NDMC): \"Yes, this is allowed and we would ask that you follow the guidance on our permission's page\" https://droughtmonitor.unl.edu/About/Permission.aspx",
+   "answeredAt": "2026-12-07",
+   "followUp": "thanked"
   },
   {
    "id": "emsc-lastquake",
@@ -1237,8 +1273,12 @@
    "contactType": "email",
    "contactSource": "https://seismicportal.eu/terms.html; https://emsc-csem.org/faq/data_confidentiality.php",
    "whatWeNeed": "display your felt earthquake data as a map layer with attribution on a free commercial site",
-   "status": "sent",
-   "sentAt": "2026-12-07"
+   "status": "answered",
+   "sentAt": "2026-12-07",
+   "answer": "yes",
+   "answerQuote": "EMSC: \"Your intended usage is permitted under our current terms and conditions. The data on the seismicportal.eu is distributed under a CC BY 4.0 license\" (credit EMSC + link per event; keep per-minute requests small)",
+   "answeredAt": "2026-12-07",
+   "followUp": "thanked"
   },
   {
    "id": "glofas",
@@ -1302,8 +1342,12 @@
    "contactType": "email",
    "contactSource": "https://tfl.gov.uk/info-for/open-data-users/our-open-data",
    "whatWeNeed": "display your live bus positions as a map layer with attribution on a free commercial site",
-   "status": "sent",
-   "sentAt": "2026-12-07"
+   "status": "answered",
+   "sentAt": "2026-12-07",
+   "answer": "yes",
+   "answerQuote": "TfL: \"In principle, it is ok to create your app for commercial purposes as long as you acknowledge TfL as the source of any data used.\"",
+   "answeredAt": "2026-12-07",
+   "followUp": "thanked"
   },
   {
    "id": "canada-511-events",
