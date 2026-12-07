@@ -45,6 +45,24 @@ export function auroraRows(d) {
   const at = iso(d['Forecast Time']); if (!at || pts.length < 1000) throw new Error('aurora: no forecast');
   return { asof: iso(d['Observation Time']), rows: [hemi(true), hemi(false)].map((r) => ({ ...r, forecastFor: at })) };
 }
+// EMSC felt reports (CC BY 4.0, written yes 2026-12-07): quakes people reported feeling, past 7 days, most reports first.
+export function emscRows(d, now = new Date()) {
+  const cut = now.getTime() - 7 * 864e5;
+  const rows = list(d, 'emscfelt').map((e) => ({ id: num(e.ev_id), mag: num(e.ev_mag_value), place: s(e.ev_region), time: iso(String(e.ev_event_time || '').replace(' UTC', 'Z')), felt: num(e.ev_nbtestimonies), lat: num(e.ev_latitude), lon: num(e.ev_longitude) }))
+    .filter((r) => r.id !== null && r.time && Date.parse(r.time) >= cut && r.lat !== null && r.lon !== null).sort((a, b) => b.felt - a.felt);
+  return { asof: rows.map((r) => r.time).sort().at(-1) ?? null, rows };
+}
+// US Drought Monitor (written yes 2026-12-07): weekly share of area in each class; columns are cumulative (D1 = D1 or worse).
+export function droughtRows(t) {
+  if (/^\s*</.test(t)) throw new Error('drought: a web page');
+  const [h, ...l] = t.trim().split(/\r?\n/), k = h.split(',');
+  if (k[0] !== 'MapDate' || !k.includes('D4')) throw new Error('drought: not the statistics table');
+  const rows = l.map((x) => Object.fromEntries(x.split(',').map((v, i) => [k[i], v]))).filter((r) => r.AreaOfInterest === 'CONUS' || r.AreaOfInterest === 'Total')
+    .map((r) => ({ area: r.AreaOfInterest === 'CONUS' ? 'Lower 48 states' : 'All US', week: iso(r.ValidStart), d0: num(+r.D0), d1: num(+r.D1), d2: num(+r.D2), d3: num(+r.D3), d4: num(+r.D4) }))
+    .filter((r) => r.week && r.d4 !== null).sort((a, b) => (a.week < b.week ? 1 : -1) || (a.area < b.area ? -1 : 1));
+  return { asof: rows[0]?.week ?? null, rows: rows.slice(0, 6) };
+}
+const usd = (d) => `${d.getUTCMonth() + 1}/${d.getUTCDate()}/${d.getUTCFullYear()}`;
 export const PARTS = {
   quakes: { perm: ['usgs'], url: 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson', read: (d) => ({ asof: iso(d.metadata?.generated), rows: list(d.features, 'quakes').map((f) => ({ mag: num(f.properties?.mag), place: s(f.properties?.place), time: iso(f.properties?.time), url: s(f.properties?.url, 200), lon: num(f.geometry?.coordinates?.[0]), lat: num(f.geometry?.coordinates?.[1]), depth: num(f.geometry?.coordinates?.[2]), felt: num(f.properties?.felt) })).filter((q) => q.mag !== null && q.time && q.lat !== null && q.lon !== null && q.url.startsWith('https://earthquake.usgs.gov/')).sort((a, b) => b.mag - a.mag) }) },
   alerts: {
@@ -68,6 +86,8 @@ export const PARTS = {
     },
   },
   // NOAA OVATION aurora: probability 0-100 on a 1-degree grid, ~30-90 min ahead (Forecast Time); Kp from the planetary index feed.
+  emscfelt: { perm: ['emsc-seismicportal-eu'], url: 'https://www.seismicportal.eu/testimonies-ws/api/search?minnbtestimonies=10&limit=100&format=json', read: (d) => emscRows(d) },
+  drought: { perm: ['us-drought-monitor-unl-edu'], text: true, get url() { const t = new Date(); return 'https://usdmdataservices.unl.edu/api/USStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=us&statisticsType=1&startdate=' + usd(new Date(t - 28 * 864e5)) + '&enddate=' + usd(t); }, read: droughtRows },
   aurora: { perm: ['noaa-swpc-ovation-aurora-services-swpc-noaa-gov'], url: 'https://services.swpc.noaa.gov/json/ovation_aurora_latest.json', read: auroraRows },
   wind: { perm: ['noaa-gfs-wind-noaa-gfs-bdp-pds-s3-amazonaws-com'], url: MAP + 'wind/manifest', read: (d) => { if (d.unavailable || !d.cycle?.validIso) throw new Error('wind: unavailable'); return { asof: iso(d.fetchedAt), rows: [{ model: s(d.model).toUpperCase(), run: iso(d.cycle.runIso), valid: iso(d.cycle.validIso) }] }; } },
   fires: { perm: ['nifc-wfigs-wildland-fire-interagency-geospatial-services-arcgis-feature-service'], url: MAP + 'fire-perimeters', mayBeEmpty: true, read: (d) => ({ asof: iso(d.fetchedAt), rows: list(d.rows, 'fires').map((r) => ({ name: s(r.name), state: s(r.state).replace('US-', ''), county: s(r.county), acres: num(r.acres), contained: num(r.containedPct), updated: iso(r.updatedTime), ...centre(r.polygons) })).filter((r) => r.name && r.updated && r.lat !== undefined).sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 60) }) },

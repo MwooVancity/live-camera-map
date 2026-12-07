@@ -1,19 +1,20 @@
 # CLAUDE.md: God's Atlas (godsatlas.com)
 
 Read `plan.md` `## Next` first; finish it or record owner + next action. Old versions: `docs/archive/`. Test-checkable rules: `ops/harness/rules.mjs`; corrections: `ops/harness/failures.jsonl` + test.
-Read first, never re-research a built/blocked row without new evidence: `data/gap-candidates.json` (THE tracker of every layer/source; add a row before building; check the site against it before go-live), `data/world-coverage.json` (cameras per country), `docs/chatgpt-prompts/` (decisions).
+Read first; never re-research a built/blocked row without new evidence: `data/gap-candidates.json` (THE layer/source tracker; add a row before building), `data/world-coverage.json`, `docs/chatgpt-prompts/` (decisions).
 
 ## Goal
-A trusted, beautiful, free road-camera atlas with world layers and a 3D globe. Win on user value, not volume or keyword tricks. Before building a page or block, one line "Beats Argos by: ..." with a provable user advantage; else do not build it.
+A trusted, beautiful, free road-camera atlas with world layers and a 3D globe. Win on user value, not volume or keyword tricks. Before building, state the provable visitor advantage ("Beats Argos by: ..." only with evidence).
 
 ## Hard rules
+- GodsView Plus way (HARDEST, owner 12-07): every layer is a switch on a live glowing 3D globe; tap a dot = card (what, where, when checked, source, nearby cameras). Copy only what docs/chatgpt-prompts/2026-12-07-godsviewai-audit.md SAW in GodsView AI; never guess: unseen = UNVERIFIED, look first. Ideas only, never their code/icons/colours/text; licences win; pages keep a text summary.
 - `gev/` immutable: never edit/patch/rename/reformat; Never weaken GEV security or strip proxy headers. A hidden button is not a disabled feature.
 - Brand: God's Atlas (owner 2026-12-06). MIT covers GEV code, not its name or logo: never present as God's Eye View; credit it only as "built on the open-source God's Eye View".
-- Licences: every source has a row in `data/source-permissions.json` quoting its terms; paid/non-commercial/no-reuse/permission-needed/unknown commercial use = OFF. Public is not licensed. Permission emails: data/permission-requests.json; a written yes ships once its row quotes it. OpenSky OFF until written commercial permission; TeleGeography never ships or is reachable.
-- OFF needs proof (owner 12-07): before switching a source OFF, quote the sentence that restricts it + URL in statusReason, after reading the page AND its publisher's data policy (US federal = public domain; NASA/NOAA/USGS open data). "No licence on this page" alone is not proof: search the parent policy, else email. Test: tests/licensing/off-needs-proof.test.mjs.
+- Licences: every source has a row in `data/source-permissions.json` quoting its terms; paid/non-commercial/no-reuse/permission-needed/unknown commercial use = OFF. Public is not licensed. Permission emails: data/permission-requests.json; a written yes ships once its row quotes it. OpenSky OFF until written yes; TeleGeography never ships.
+- OFF needs proof: before switching a source OFF, quote the sentence that restricts it + URL in statusReason, after reading the page AND its publisher's data policy (US federal = public domain). No licence on a page is not proof: search the parent policy, else email. Test: tests/licensing/off-needs-proof.test.mjs.
 - Agency `<img>` only when `sources.json` image_display is allowed (owner-approvals.json pictureDisplay); straight from the agency, never proxy/cache/store; obey rate limits.
 - Argos: copy ideas, page types, fields, UX; never prose, code, images, logos, brand. Never browse argosatlas.com (robots.txt); obey robots.txt, stop on 403/bot checks.
-- Layer history: JSON snapshot files only (no database), kept 7 days, older deleted automatically on every write (owner 12-06). No site backend or mass page generation. Index curated pages only; regions need 3+ cameras and unique value.
+- Layer history: JSON snapshots only (no database), 7 days, auto-deleted on write. No site backend or mass page generation. Index curated pages only; regions need 3+ cameras and unique value.
 - Noindex until a fresh ChatGPT GO and Mike says "go live" in chat; never on silence.
 - Secrets never committed; `.env` ignored, `.env.example` current; keys via `gh secret set NAME --repo MwooVancity/live-camera-map`.
 - Never replace a good health.json with empty/partial data; a 200 proves nothing (check type/body).
@@ -21,10 +22,10 @@ A trusted, beautiful, free road-camera atlas with world layers and a 3D globe. W
 
 ## Page standard (not lazy)
 - Phone first: check 390 px and desktop; no overflow; 44 px targets; keyboard focus; reduced motion respected.
-- First screen shows the product: real agency pictures (LiveWall) or real-data map, the main action, one short line of copy. No text walls, no stock filler.
-- Motion only from real pictures/data, limited (on screen, few rounds, data saver off), with a pause.
-- Sans-serif text; monospace only for labels, IDs, times, numbers. Cards over long lists.
-- Task first: short intro, scannable labels, agency link, place, check result and time; missing = "Unknown".
+- First screen shows the product (real pictures or real-data map), the main action, one short line. No text walls or stock filler.
+- Motion only from real pictures/data, limited, with a pause.
+- Design before data: name the visitor's question and the answer they get in 3 s; pick the clearest truthful form, not the source's row shape. Plain units, date, limits. Answer + next action first; rest under "See all". Judgment, not a gate.
+- Sans-serif; monospace only for labels, IDs, times, numbers. Missing = "Unknown".
 
 ## SEO standard
 - One search intent per page type: home = free cameras + all layers; country/region/city = local cameras; road/pass = that road; layer pages = that layer; /map/ = exploration. No near-duplicates.
@@ -37,8 +38,7 @@ A trusted, beautiful, free road-camera atlas with world layers and a 3D globe. W
 - Never promise "free forever"; "No paid plan is currently offered" while true.
 
 ## Review loop
-- GEV first: read gev/src/ui or gev/docs before a style change (gate `ops/harness/gev-first.mjs`).
-- Before/after screenshots (phone + desktop) per template change; a fresh critic told "REJECT if you would not want this" must PASS; machine tests prove rules, not quality.
-- Plan-changing decisions: ChatGPT packet `docs/chatgpt-prompts/YYYY-MM-DD-slug.md` from TEMPLATE.md (owner words, evidence, GAP CHECK); read it all; verify; log PROMPT:/MISSING: in plan.md section 9.
+- Phone + desktop screenshots per template change; fresh critic ("REJECT if you would not want this") must PASS; tests prove rules, not quality.
+- Plan-changing decisions: ChatGPT packet `docs/chatgpt-prompts/YYYY-MM-DD-slug.md` from TEMPLATE.md; read it all; verify; log it in plan.md section 9.
 - One plan: tasks in plan.md; no new .md except packets and docs/archive/. plan.md <= 4 KB, this file <= 5 KB, lines <= 400 chars.
-- Stack: Astro static `site/`, Cloudflare Pages, GEV iframe at /map/, JSON in `data/`, Node 22+ (GEV 24). Pre-commit runs site tests (~10 min). Deploy: `gh workflow run production.yml --ref main`. Dates ISO UTC; site name only in site/src/config.mjs.
+- Stack: Astro static `site/`, Cloudflare Pages, GEV at /map/, JSON in `data/`, Node 22+. Deploy: `gh workflow run production.yml --ref main`. Dates ISO UTC; site name only in site/src/config.mjs.

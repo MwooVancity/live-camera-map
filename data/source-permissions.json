@@ -9364,6 +9364,58 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "emsc-seismicportal-eu",
+      "name": "EMSC felt reports (seismicportal.eu testimonies API)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "The data on the seismicportal.eu is distributed under a CC BY 4.0 license",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Written yes from EMSC 2026-12-07 (data/permission-requests.json emsc-lastquake): \"The data on the seismicportal.eu is distributed under a CC BY 4.0 license\" (https://www.seismicportal.eu/terms.html, read 2026-12-07)",
+      "attribution": "\"EMSC\" with a link to the event page on emsc-csem.org",
+      "provenance": "https://www.seismicportal.eu/terms.html",
+      "reviewedAt": "2026-12-07",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "The data on the seismicportal.eu is distributed under a CC BY 4.0 license",
+        "url": "https://www.seismicportal.eu/terms.html"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "us-drought-monitor-unl-edu",
+      "name": "US Drought Monitor statistics (usdmdataservices.unl.edu)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "The U.S. Drought Monitor map and associated data are available and authorized for use by third parties, including by commercial and non-commercial entities.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Written yes from NDMC 2026-12-07 plus the Permission page: \"The U.S. Drought Monitor map and associated data are available and authorized for use by third parties, including by commercial and non-commercial entities.\" (https://droughtmonitor.unl.edu/About/Permission.aspx, read 2026-12-07)",
+      "attribution": "The U.S. Drought Monitor is jointly produced by the National Drought Mitigation Center at the University of Nebraska-Lincoln, the U.S. Department of Agriculture, the National Oceanic and Atmospheric Administration and NASA. Data courtesy of NDMC, via droughtmonitor.unl.edu",
+      "provenance": "https://droughtmonitor.unl.edu/About/Permission.aspx",
+      "reviewedAt": "2026-12-07",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "The U.S. Drought Monitor map and associated data are available and authorized for use by third parties, including by commercial and non-commercial entities.",
+        "url": "https://droughtmonitor.unl.edu/About/Permission.aspx"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }

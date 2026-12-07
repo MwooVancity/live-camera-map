@@ -32,3 +32,20 @@ test('quakes keep the USGS "Did You Feel It?" felt count (null when nobody repor
   const { rows } = PARTS.quakes.read({ metadata: { generated: 1765000000000 }, features: [f(413), f(null)] });
   assert.deepEqual(rows.map((r) => r.felt), [413, null]);
 });
+
+test('EMSC felt reports: past 7 days only, most reports first, bad rows dropped', async () => {
+  const { emscRows } = await import('../../ops/importers/layers.mjs');
+  const e = (id, n, t) => ({ ev_id: id, ev_mag_value: 4, ev_region: 'X', ev_event_time: t, ev_nbtestimonies: n, ev_latitude: 1, ev_longitude: 2 });
+  const { rows } = emscRows([e(1, 20, '2026-12-06T00:00:00.000 UTC'), e(2, 90, '2026-12-05T00:00:00.000 UTC'), e(3, 500, '2026-11-01T00:00:00.000 UTC'), e(null, 9, '2026-12-06T00:00:00.000 UTC')], new Date('2026-12-07T00:00:00Z'));
+  assert.deepEqual(rows.map((r) => r.id), [2, 1]);
+});
+
+test('US Drought Monitor CSV: newest week first, both areas; a web page or another table throws', async () => {
+  const { droughtRows } = await import('../../ops/importers/layers.mjs');
+  const csv = 'MapDate,AreaOfInterest,None,D0,D1,D2,D3,D4,ValidStart,ValidEnd,StatisticFormatID\n20261124,CONUS,1,64.16,40.19,20,9.24,2.57,2026-11-24,2026-11-30,1\n20261201,CONUS,1,58.15,37.83,17.76,8.16,2.88,2026-12-01,2026-12-07,1\n20261201,Total,1,48.92,31.64,14.85,6.82,2.40,2026-12-01,2026-12-07,1';
+  const { asof, rows } = droughtRows(csv);
+  assert.equal(asof, '2026-12-01T00:00:00.000Z');
+  assert.deepEqual(rows.map((r) => [r.area, r.d1]), [['All US', 31.64], ['Lower 48 states', 37.83], ['Lower 48 states', 40.19]]);
+  assert.throws(() => droughtRows('<html>'));
+  assert.throws(() => droughtRows('a,b\n1,2'));
+});
