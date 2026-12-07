@@ -1614,7 +1614,7 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 1,
-      "note": "2026-12-06: keyless; credit each picture author and licence.",
+      "note": "2026-12-07: KartaView + Panoramax are default providers in the map street-level layer and both licence rows are on, but live.godsatlas.com at Paris (l=0) made no request to either host in 20 s: find why (layer token, CSP, zoom). 2026-12-06: keyless; credit each picture author and licence.",
       "attribution": "\"(c) KartaView contributors, CC BY-SA 4.0\"; \"(c) Panoramax contributors, licence per picture\" with author per picture",
       "licenceChecked": "2026-12-06"
     },
