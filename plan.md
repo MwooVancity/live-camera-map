@@ -4,11 +4,10 @@ Goal: beat argosatlas.com, godsviewai.com, godseyeview.space on user value. Old 
 
 ## Next (top to bottom; the Stop hook reads this heading)
 Rule (owner 12-06): WAITING only as "WAITING <date> on: <outside who/what>"; waiting on another item = do it now.
-0. OWNER HOLD DEPLOY (12-06): production.yml DISABLED (its 3-hourly cron ships main). Re-enable only on owner word: gh workflow enable production.yml.
-1. Permission requests: 80 emails sent (70 + 10 found on form pages, 12-07). OWNER: 18 left that need phone/captcha/public post (status owner in data/permission-requests.json). 22 no-contact rows: find a contact or keep OFF.
+0. OWNER HOLD DEPLOY (12-06): production.yml DISABLED (its 3-hourly cron ships main). Re-enable only on owner word: gh workflow enable production.yml. 12-07: map-freshness red (hurricane data 12 h old) - owner asked to re-enable or keep holding.
+1. WAITING 2026-12-08 on: agency replies. Permission requests: 80 emails sent (70 + 10 found on form pages, 12-07). OWNER: 18 left that need phone/captcha/public post (status owner in data/permission-requests.json). 21 no-contact rows (USGS HIVIS not needed): find a contact or keep OFF.
 1a. WAITING 2026-12-08 on: agency replies to 70 emails (check Gmail daily; log each in its row).
 1b. WAITING 2026-12-09 on: iNaturalist reply (terms page bot-checked; emailed 12-07). Licence recheck done 12-07: EONET + GVP volcanoes ON, Google News stays OFF (no terms page; headlines are publishers' copyright).
-2. Redesign per ChatGPT answer (docs/chatgpt-prompts/2026-12-06-home-silo-structure-answer.md). R0 DONE 12-07: site/src/lib/layer-registry.mjs (43 cards from the tracker, 60 aerial sets = 1 card; EONET kept ON: NASA open data policy). R1 DONE 12-07 (c5e50a9): home shows 35 layers by topic, 4 + "Show all", critic PASS round 3. NOW R3 (item 3).
 3. R3 previews: recorder works (CSS hides UI, URL jump = flight, browser MediaRecorder ~20-26 KB per 3 s). Quakes REJECT x3 (globe draws 3 of 71); Wind at 300 px: hazy, streaks invisible = FAIL. Flights deep link loads no layer (l=0). Next: still posters from real data first, loops later. Then R4 gated layer pages, R5 geo links, R6 QA.
 4. Approved rows to build (batches of 5): IEM Iowa webcams (30, TV-station owned: links only), GBIF + iNaturalist CC0/CC BY-only filters, aurora, DYFI, KartaView+Panoramax, ECCC warnings, GDELT, ID/UT/OHGO cameras. Layer history (ops/history/snapshots.mjs) wired with timelines in R4. World Monitor: modified B (packet world-monitor-features.md).
 7. WAITING 2026-12-08 on: next commit window: pre-commit slow = site/tests/health.test.mjs 507 s (4 tests ~90 s each rebuild the site), live 205 s, roads 130 s; share one build across those tests.

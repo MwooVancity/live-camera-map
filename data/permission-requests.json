@@ -357,7 +357,8 @@
    "contactType": "none",
    "contactSource": "https://www.usgs.gov/connect/ask-usgs (404); web search for HIVIS contact",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "not-needed",
+   "why": "US federal work (USGS): 17 USC 105, no copyright; credit USGS. Check each camera page for third-party owners first."
   },
   {
    "id": "qldtraffic-cameras",
@@ -704,7 +705,7 @@
    "agency": "",
    "contact": "",
    "contactType": "none",
-   "contactSource": "https://www.jma.go.jp/jma/en/copyright.html (Public Data License v1.0; no contact listed)",
+   "contactSource": "https://www.jma.go.jp/jma/en/copyright.html (Public Data License v1.0; no contact listed) 2026-12-07: JMA page also cites Meteorological Service Act Art. 17 (forecasting licence) - check before showing JMA forecasts.",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
    "status": "to-send"
   },
