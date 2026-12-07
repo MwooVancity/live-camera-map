@@ -4090,7 +4090,7 @@
       "category": "people+nature",
       "name": "News / conflicts / protests (GDELT)",
       "from": "gap-v3-part6-claude, world-monitor-features s6, GEV",
-      "status": "approved",
+      "status": "built",
       "source": "GDELT",
       "feedUrl": "data.gdeltproject.org/gdeltv2",
       "licenceQuote": "available for unlimited and unrestricted use for any academic, commercial, or governmental use",
