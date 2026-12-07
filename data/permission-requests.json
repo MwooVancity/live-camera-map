@@ -1,5 +1,5 @@
 {
- "_note": "One licensing/permission contact per source needing a licence. Found on provider sites 2026-12-06; batch 1 (20 emails) sent 2026-12-06. Weak contacts (third-party docs, general inboxes) flagged in contactSource; verify before sending. Skipped: TeleGeography, OpenSky (owner decided); paid products (Google Maps, TomTom, Liveuamap, World News API): buy instead.",
+ "_note": "One licensing/permission contact per source needing a licence. Found on provider sites 2026-12-06; every email row sent by 2026-12-07 (70); forms and no-contact rows remain. Weak contacts (third-party docs, general inboxes) flagged in contactSource; verify before sending. Skipped: TeleGeography, OpenSky (owner decided); paid products (Google Maps, TomTom, Liveuamap, World News API): buy instead.",
  "generated": "2026-12-06",
  "requests": [
   {
@@ -21,7 +21,8 @@
    "contactType": "email",
    "contactSource": "https://www.nps.gov/airwebcams/Contact (air-quality webcam archive; park-specific cams list their own park contacts)",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "tourist-panomax",
@@ -41,7 +42,8 @@
    "contactType": "email",
    "contactSource": "https://alertcalifornia.org/faqs/ (contact form also at alertcalifornia.org)",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "traffic-scotland",
@@ -62,7 +64,8 @@
    "contactType": "email",
    "contactSource": "COtrip Planner app store listing (CDOT) found via search; codot.gov had no data-feed contact",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "511-sc",
@@ -133,7 +136,8 @@
    "contactType": "email",
    "contactSource": "https://edmonton.ca/OpenData",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "cam-alertwildfire",
@@ -143,7 +147,8 @@
    "contactType": "email",
    "contactSource": "https://ohaz.uoregon.edu/?p=4260 (Oregon Hazards Lab; other states run by UNR/UCSD)",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "pennsylvania-511pa",
@@ -196,7 +201,8 @@
    "contactType": "email",
    "contactSource": "https://open-meteo.com/en/pricing ; https://open-meteo.com/en/terms",
    "whatWeNeed": "display your weather and ERA5 anomaly data as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "fire-perimeters",
@@ -247,7 +253,8 @@
    "contactType": "email",
    "contactSource": "https://dinacon.ch/wp-content/uploads/sites/4/2023/12/Beschreibung_OJP_EN.pdf (2023 service description)",
    "whatWeNeed": "display your live Swiss transit positions as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "global-fishing-watch",
@@ -277,7 +284,8 @@
    "contactType": "email",
    "contactSource": "https://unstats.un.org/bigdata/events/2025/ai-data-science/webinar1/presentations/Mario and Alessandra - PortWatch - UNGP.pdf (IMF team slide)",
    "whatWeNeed": "display your chokepoint and port disruption data as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "eox-s2-cloudless",
@@ -298,7 +306,8 @@
    "contactType": "email",
    "contactSource": "https://www.inaturalist.org/terms (address unverified on page; Acartia not looked up)",
    "whatWeNeed": "display your wildlife sightings as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "ucdp-conflict",
@@ -510,7 +519,8 @@
    "contactType": "email",
    "contactSource": "https://www.usgs.gov/programs/VHP/connect",
    "whatWeNeed": "display your volcano alert levels as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "wmo-swic",
@@ -530,7 +540,8 @@
    "contactType": "email",
    "contactSource": "https://openaq.org/contact",
    "whatWeNeed": "display your air quality station data as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "canada-emergency-alerts",
@@ -550,7 +561,8 @@
    "contactType": "email",
    "contactSource": "https://catalog.data.gov/dataset/epic-daily-blue-marble-api (metadata contact)",
    "whatWeNeed": "display your EPIC whole-Earth images as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "digitraffic-marine-ais",
@@ -560,7 +572,8 @@
    "contactType": "email",
    "contactSource": "https://www.fintraffic.fi/fi/node/2233",
    "whatWeNeed": "display your ship positions (AIS) as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "bnetza-chargers",
@@ -570,7 +583,8 @@
    "contactType": "email",
    "contactSource": "https://www.bundesnetzagentur.de/DE/Service/Impressum/Impressum_Ladesaeulen/start.html",
    "whatWeNeed": "display your EV charger register as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "bikeshare",
@@ -580,7 +594,8 @@
    "contactType": "email",
    "contactSource": "https://github.com/MobilityData/gbfs/blob/v2.3/gbfs.md (spec body; each feed's own operator licenses its data)",
    "whatWeNeed": "display your bike share station data as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "adsbx-airplaneslive",
@@ -600,7 +615,8 @@
    "contactType": "email",
    "contactSource": "https://eta-publications.lbl.gov/sites/default/files/2026-10/uswtdb_v9_1_20260928_memo.pdf",
    "whatWeNeed": "display your wind turbine locations as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "iaea-nuclear",
@@ -610,7 +626,8 @@
    "contactType": "email",
    "contactSource": "https://iaea.org/publications/rights-and-permissions",
    "whatWeNeed": "display your nuclear facility data as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "poweroutage-us",
@@ -630,7 +647,8 @@
    "contactType": "email",
    "contactSource": "https://www.gbif.org/publisher/fbca90e3-8aed-48b1-84e3-369afbd000ce",
    "whatWeNeed": "display your species occurrence heat map as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "ticketmaster-events",
@@ -650,7 +668,8 @@
    "contactType": "email",
    "contactSource": "https://www.birds.cornell.edu/home/ebird-data-access-terms-of-use",
    "whatWeNeed": "display your bird sightings as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "inaturalist-api-api-inaturalist-org-v2-observations-v1-grid-z-x-y-grid-json",
@@ -680,7 +699,8 @@
    "contactType": "email",
    "contactSource": "https://www.birds.cornell.edu/home/contact-us",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "tourist-feratel",
@@ -690,7 +710,8 @@
    "contactType": "email",
    "contactSource": "https://www.feratel.com/en/contact.html",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "aurorax",
@@ -720,7 +741,8 @@
    "contactType": "email",
    "contactSource": "https://ieee-dataport.org/documents/nyc-real-time-traffic-speed-data-feed (cites NYC DOT, 2018); https://nyc.gov/html/dot/html/about/datafeeds.shtml",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "511-sd",
@@ -730,7 +752,8 @@
    "contactType": "email",
    "contactSource": "https://dotstaging.appssd.sd.gov/winter-info; https://sd511.org/static/help.html",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "511-ma",
@@ -790,7 +813,8 @@
    "contactType": "email",
    "contactSource": "https://www.donneesquebec.ca/recherche/fr/dataset/f1e7f552-278d-47d6-89c9-6aa9d3293bd1; https://www.gatineau.ca/donneesouvertes",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "houston-transtar",
@@ -810,7 +834,8 @@
    "contactType": "email",
    "contactSource": "https://www.content.dot.wi.gov/travel/docs/511programinfo.pdf; https://511wi.gov/developers/resources",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "avalanche-us",
@@ -820,7 +845,8 @@
    "contactType": "email",
    "contactSource": "https://avalanche.org/about/",
    "whatWeNeed": "display your avalanche danger forecasts as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "gvp-volcanoes",
@@ -870,7 +896,8 @@
    "contactType": "email",
    "contactSource": "https://aurorasaurus.org/",
    "whatWeNeed": "display your aurora sighting reports as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "gnss-integrity",
@@ -890,7 +917,8 @@
    "contactType": "email",
    "contactSource": "https://www.gov.uk/guidance/fuel-finder/help-and-support",
    "whatWeNeed": "display your fuel prices as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "network-rail",
@@ -900,7 +928,8 @@
    "contactType": "email",
    "contactSource": "https://www.networkrail.co.uk/who-we-are/transparency-and-ethics/transparency/open-data-feeds/",
    "whatWeNeed": "display your train movement data as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "airport-delays",
@@ -920,7 +949,8 @@
    "contactType": "email",
    "contactSource": "https://transparency.entsoe.eu/content/static_content/Static%20content/registered%20users/registered%20users.html",
    "whatWeNeed": "display your live generation data as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "internet-outages-ioda",
@@ -930,7 +960,8 @@
    "contactType": "email",
    "contactSource": "https://ioda.inetintel.cc.gatech.edu/reports/inside-our-new-brochure-journalists-guide-to-ioda-2/",
    "whatWeNeed": "display your internet outage signals as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "methane-plumes",
@@ -940,7 +971,8 @@
    "contactType": "email",
    "contactSource": "https://carbonmapper.org/terms",
    "whatWeNeed": "display your methane plume detections as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "google-news-rss",
@@ -960,7 +992,8 @@
    "contactType": "email",
    "contactSource": "https://developer.acleddata.com/rehd/cms/views/acled_api/documents/FAQs_ACLED-Registration-and-Access-Model_11.2021.pdf; acleddata.com/contact returned 403",
    "whatWeNeed": "display your conflict and protest events as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "cdc-ecdc-health",
@@ -1010,7 +1043,8 @@
    "contactType": "email",
    "contactSource": "https://www.skylinewebcams.com/en/contact.html",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "faa-weathercams",
@@ -1020,7 +1054,8 @@
    "contactType": "email",
    "contactSource": "https://www.faa.gov/blog/clearedfortakeoff/faa-weather-cameras-advancing-safety-27-years-and-running",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "mn-511",
@@ -1050,7 +1085,8 @@
    "contactType": "email",
    "contactSource": "https://www.dot.nv.gov/doing-business/contact-us",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "511-mo",
@@ -1080,7 +1116,8 @@
    "contactType": "email",
    "contactSource": "https://www.mdottraffic.com/faq.htm",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "cam-city-of-lubbock",
@@ -1100,7 +1137,8 @@
    "contactType": "email",
    "contactSource": "https://www.winnipeg.ca/node/37580",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "cam-parks-canada",
@@ -1120,7 +1158,8 @@
    "contactType": "email",
    "contactSource": "https://michigan.gov/mdot/travel/safety/efforts/its/its-data",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "la-511",
@@ -1150,7 +1189,8 @@
    "contactType": "email",
    "contactSource": "https://droughtmonitor.unl.edu/About/ContactUs.aspx",
    "whatWeNeed": "display your drought map as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "emsc-lastquake",
@@ -1160,7 +1200,8 @@
    "contactType": "email",
    "contactSource": "https://seismicportal.eu/terms.html; https://emsc-csem.org/faq/data_confidentiality.php",
    "whatWeNeed": "display your felt earthquake data as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "glofas",
@@ -1170,7 +1211,8 @@
    "contactType": "email",
    "contactSource": "https://data.jrc.ec.europa.eu/collection/id-0069",
    "whatWeNeed": "display your flood forecasts as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "eclipse-paths",
@@ -1180,7 +1222,8 @@
    "contactType": "email",
    "contactSource": "https://eclipse.gsfc.nasa.gov/SEpubs/5MKSE.html",
    "whatWeNeed": "display your eclipse path data as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "iss-live-video",
@@ -1200,7 +1243,8 @@
    "contactType": "email",
    "contactSource": "https://catalog.data.gov/dataset/cbp-border-wait-times",
    "whatWeNeed": "display your border wait times as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "transit",
@@ -1220,7 +1264,8 @@
    "contactType": "email",
    "contactSource": "https://tfl.gov.uk/info-for/open-data-users/our-open-data",
    "whatWeNeed": "display your live bus positions as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "canada-511-events",
@@ -1240,7 +1285,8 @@
    "contactType": "email",
    "contactSource": "https://iho.int/uploads/user/Inter-Regional%20Coordination/WEND-WG/WENDWG12/WENDWG12_2022_05.2C_EN_NGA_World_Port_Index.pdf; https://msi.nga.mil/Publications/WPI",
    "whatWeNeed": "display your World Port Index as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "electricity-maps",
@@ -1260,7 +1306,8 @@
    "contactType": "email",
    "contactSource": "https://www.who.int/about/policies/publishing/copyright/terms-and-conditions; form https://www.who.int/about/policies/publishing/permissions",
    "whatWeNeed": "display your Disease Outbreak News items as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "movebank-migration",
@@ -1270,7 +1317,8 @@
    "contactType": "email",
    "contactSource": "https://www.movebank.org/cms/movebank-content/manual",
    "whatWeNeed": "display your animal tracks as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "wdpa-protected-areas",
@@ -1280,7 +1328,8 @@
    "contactType": "email",
    "contactSource": "https://www.protectedplanet.net/c/terms-and-conditions; https://www.protectedplanet.net/en/resources/data-contributor-agreements",
    "whatWeNeed": "display your protected area boundaries as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "travel-advisories",
@@ -1300,7 +1349,18 @@
    "contactType": "email",
    "contactSource": "https://unstats.un.org/bigdata/events/2025/ai-data-science/webinar1/presentations/ (PortWatch slides)",
    "whatWeNeed": "display your chokepoint and port disruption data as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
+  },
+  {
+   "id": "spain-dgt",
+   "name": "Spain DGT road cameras",
+   "agency": "DGT (Direccion General de Trafico)",
+   "contactType": "none",
+   "contact": "",
+   "status": "to-send",
+   "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
+   "contactSource": "2026-12-07: dataset tagged CC BY on nap.dgt.es but the DGT legal notice restricts commercialisation (see evidence test); no contact email found on nap.dgt.es"
   }
  ]
 }

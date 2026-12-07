@@ -641,7 +641,7 @@
       "from": "checked, gap-v3-part1-claude",
       "status": "off",
       "onSite": false,
-      "note": "legal notice",
+      "note": "2026-12-07: nap.dgt.es tags the DATEX2 v3.7 camera dataset \"Creative Commons Attribution\" (VERIFIED) but our held legal-notice sentence restricts commercialisation; stays HOLD until DGT answers. legal notice",
       "gevHas": "no"
     },
     {
@@ -935,7 +935,7 @@
       "category": "cameras",
       "name": "Iowa Environmental Mesonet webcams",
       "from": "gap-v3-part1-claude",
-      "status": "off",
+      "status": "approved",
       "source": "IEM",
       "feedUrl": "https://mesonet.agron.iastate.edu/geojson/webcam.geojson",
       "licenceQuote": "All rights reserved (footer); TV-station cams third-party",
@@ -947,7 +947,7 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 2,
-      "note": ""
+      "note": "2026-12-07 VERIFIED ALLOWED: \"The materials found on this website are in the public domain and may be used freely by anyone for any lawful purpose.\" (mesonet.agron.iastate.edu/disclaimer.php). Check per-camera owner text (some are TV station cams) before showing."
     },
     {
       "id": "wa-coast-cam",
@@ -1080,7 +1080,7 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": ""
+      "note": "2026-12-07 recheck (agent, unverified): archive data has a no-fee commercial permission; live images need a UCSD licence (hpwren.ucsd.edu/cc.html). Ask via form."
     },
     {
       "id": "aurorax",
@@ -1971,7 +1971,7 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 1,
-      "note": ""
+      "note": "2026-12-07 recheck (agent excerpt): \"Content may not be used for commercial purposes\" (volcano.si.edu/gvp_termsofuse.cfm). Use USGS volcano feed instead (public domain)."
     },
     {
       "id": "us-drought",
@@ -4555,7 +4555,7 @@
       "argosHas": "unknown",
       "value": 1,
       "effort": 3,
-      "note": ""
+      "note": "2026-12-07 recheck (agent): \"use of SIPRI data on websites that generate revenue from online advertising\" counts as commercial (sipri.org/about/terms-and-conditions)."
     },
     {
       "id": "sanctions",
