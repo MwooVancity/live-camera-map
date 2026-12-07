@@ -7,13 +7,9 @@ Rule (owner 12-06): WAITING only as "WAITING <date> on: <outside who/what>"; wai
 0. OWNER HOLD DEPLOY (12-06): production.yml DISABLED (its 3-hourly cron ships main). Re-enable only on owner word: gh workflow enable production.yml.
 1. WAITING 2026-12-07 on: Gmail 20/day spam pacing. Permission emails: 20 sent 12-06. Left: 37 good emails (batch 2 = 20 on 12-07, batch 3 = 17 on 12-08), 13 weak contacts (find better address), 37 web forms, 21 with no contact (find one or keep OFF). Mark each row sent; quote any yes.
 1a. WAITING 2026-12-07 on: agency replies to batch 1.
-1b. WAITING 2026-12-07 on: ChatGPT structure answer (where timelines show): layer history: ops/history/snapshots.mjs done 12-06 (7-day auto-delete, 4 tests); wire into feeds with item 4.
-1c. WAITING 2026-12-06 on: GitHub tests run after push: nginx -t of the proxy config runs in GitHub tests; read the result after push.
-2. WAITING 2026-12-07 on: ChatGPT structure answer (chatgpt.com/c/6b16052a-8618-83e8-b1db-bc69b4ca0ab3; also gates 4, 5, 6). New approved: aurora, DYFI, KartaView+Panoramax, ECCC warnings, GDELT. adsb.lol key = OWNER.
-4. WAITING 2026-12-07 on: ChatGPT structure answer: World Monitor (modified B, packet world-monitor-features.md); GEV share links + clustering live; ECCC/GDELT reader lives outside gev/.
-5. WAITING 2026-12-07 on: ChatGPT structure answer: then integration per packet gap-hunt-integration-plan.md (batches of 5 from the tracker; test every approved row is on site; shots + critic PASS).
-6. WAITING 2026-12-07 on: ChatGPT structure answer: redesign home + silos + links: EVERY layer a card with a real loop from our globe, by category; Gemini judges shots; critic PASS.
-6c. WAITING 2026-12-07 on: ChatGPT structure answer: critic inputs for 6: phone 1-line copy, cameras under search, one bright action; captions "City, Region"; small driving note; nearby link as main button. Pretty like Argos: real loops + 3D globe visuals (owner 12-06).
+2. Redesign per ChatGPT answer (docs/chatgpt-prompts/2026-12-06-home-silo-structure-answer.md). R0 DONE 12-07: site/src/lib/layer-registry.mjs (43 cards from the tracker, 60 aerial sets = 1 card; EONET kept ON: NASA open data policy). NOW R1: 390 px + desktop wireframe of home (hero, camera wall, 6 category chips, poster cards, "View all N"); critic PASS.
+3. R2 category hubs /layers/<category>/ from the registry (merge old silos, 301 old URLs); R3 poster+WebM recorder from our globe (320x180, 2-4 s, play on view, pause, reduced motion); R4 layer pages only past the gates; R5 geo links layer<->cameras; R6 QA shots + Gemini judge.
+4. Approved rows to build (batches of 5): aurora, DYFI, KartaView+Panoramax, ECCC warnings, GDELT, ID/UT/OHGO cameras. Layer history (ops/history/snapshots.mjs) wired with timelines in R4. World Monitor: modified B (packet world-monitor-features.md).
 7. WAITING 2026-12-08 on: next commit window: pre-commit slow = site/tests/health.test.mjs 507 s (4 tests ~90 s each rebuild the site), live 205 s, roads 130 s; share one build across those tests.
 8. WAITING 2026-12-06 on: Gemini Deep Research reset 20:01 + ChatGPT v1 run: then run v3 parts 1-6 (Gemini, then ChatGPT, then fresh Claude) and add rows.
 9. WAITING 2026-12-09 on: agency key emails (MB, NB, WI, AZ 511; NY form; Taiwan TDX). OWNER: Sweden Trafikverket login.

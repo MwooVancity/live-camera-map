@@ -1,0 +1,60 @@
+// One list of every layer the site may show (ChatGPT structure answer 2026-12-06, Release 0:
+// docs/chatgpt-prompts/2026-12-06-home-silo-structure-answer.md). Built from data/gap-candidates.json, the one tracker:
+// no second hand-kept list. Home cards, category hubs and /layers/ read this.
+// Beats Argos by: every card says where its data comes from and whether it is on the globe now, no account.
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { LAYERS } from './layers.mjs';
+
+export const CATEGORIES = [
+  { id: 'cameras', name: 'Cameras', hub: '/cameras/' },
+  { id: 'weather+earth', name: 'Weather + Earth', hub: '/layers/weather-earth/' },
+  { id: 'sky+space', name: 'Sky + Space', hub: '/layers/sky-space/' },
+  { id: 'transport', name: 'Transport', hub: '/layers/transport/' },
+  { id: 'infrastructure', name: 'Infrastructure', hub: '/layers/infrastructure/' },
+  { id: 'people+nature', name: 'People + Nature', hub: '/layers/people-nature/' },
+];
+
+// Many globe library entries are one thing to a visitor: 60+ aerial photo sets are "aerial photos", map styles are "topo maps".
+const TOPO = /kartverket|usgs-topo|bkg-topplus|gsi-japan-map/;
+const FOLD = { 'lib-epa-toxic-release-facilities': 'epa-sites', 'lib-usgs-hydrography': 'jrc-surface-water' };
+
+const NAMES = {
+  'aerial-imagery': 'Aerial photos', 'topo-maps': 'Topographic maps', 'library-cameras': 'More camera sets (Lithuania)',
+  'nws-alerts': 'US weather warnings', gdacs: 'Disaster alerts (GDACS)', 'noaa-tides': 'Tide stations', 'nasa-eonet': 'Natural events (NASA)',
+  'jrc-surface-water': 'Surface water', 'macrostrat-geology': 'Geology', 'terrain-relief-topo': 'Terrain relief', 'light-pollution': 'Night lights',
+  'wri-power-plants': 'Power plants (world)', 'eia-power-plants': 'Power plants (US)', 'buildings-3d': 'US buildings', 'us-bridges': 'US bridges',
+  'epa-sites': 'EPA sites', 'epc-england-wales': 'Home energy ratings (England, Wales)',
+  'eccc-canada': 'Canada weather warnings', 'usgs-dyfi': 'Earthquake felt reports', 'aurora-ovation': 'Aurora forecast', 'news-gdelt': 'News events',
+  'street-level-extra': 'Street photos (KartaView, Panoramax)',
+};
+
+const cardId = (r) => {
+  if (!r.id.startsWith('lib-')) return r.id.replace(/^layer-/, '');
+  if (FOLD[r.id]) return FOLD[r.id];
+  if (r.id === 'lib-cctv-lithuania') return 'library-cameras';
+  if (TOPO.test(r.id)) return 'topo-maps';
+  return 'aerial-imagery'; // ponytail: every other library entry on 2026-12-07 is an aerial photo set; a new non-photo entry needs a line above
+};
+const categoryOf = (r, id) => (id === 'street-level-extra' ? 'people+nature' : r.category !== 'library' ? r.category
+  : id === 'library-cameras' ? 'cameras' : id === 'aerial-imagery' ? 'people+nature' : 'weather+earth');
+
+export function buildRegistry(rows) {
+  const cards = new Map();
+  for (const r of rows) {
+    if (r.status !== 'built' && r.status !== 'approved') continue;
+    if (r.category === 'cameras' && r.id !== 'street-level-extra') continue; // camera feeds live in the camera directory, not as layer cards
+    const id = cardId(r);
+    const c = cards.get(id) || { id, name: NAMES[id] || LAYERS.find((l) => l.id === id)?.name || id, page: LAYERS.find((l) => l.id === id)?.page, category: categoryOf(r, id), status: r.status, members: [] };
+    if (r.status === 'built') c.status = 'built';
+    c.members.push(r.id);
+    cards.set(id, c);
+  }
+  return [...cards.values()];
+}
+
+let cache;
+export function layerRegistry() {
+  cache ??= buildRegistry(JSON.parse(readFileSync(resolve(process.cwd(), process.cwd().endsWith('site') ? '../data/gap-candidates.json' : 'data/gap-candidates.json'), 'utf8')).rows);
+  return cache;
+}

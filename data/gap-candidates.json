@@ -2315,7 +2315,7 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 1,
-      "note": "2026-12-06: downgraded from allowed. EONET aggregates third-party sources with no licence stated; NASA media page covers imagery, not this API. 12-06: GEV library entry nasa-eonet-events already enabled; needs home card/page.",
+      "note": "2026-12-07 KEEP ON: NASA Earth science data policy: \"NASA promotes full and open sharing of data with research and applications communities, private industry, academia, and the general public.\" (earthdata.nasa.gov data-information-guidance). 2026-12-06: downgraded from allowed. EONET aggregates third-party sources with no licence stated; NASA media page covers imagery, not this API. 12-06: GEV library entry nasa-eonet-events already enabled; needs home card/page.",
       "attribution": "NASA EONET plus each event source",
       "licenceChecked": "2026-12-06",
       "onSite": "globe data library only",
