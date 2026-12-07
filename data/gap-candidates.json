@@ -2525,7 +2525,7 @@
       "category": "sky+space",
       "name": "Aurora forecast oval",
       "from": "gap-v3-part3-claude",
-      "status": "approved",
+      "status": "built",
       "source": "NOAA SWPC",
       "feedUrl": "https://services.swpc.noaa.gov/json/ovation_aurora_latest.json",
       "licenceQuote": "NWS web page information \"are in the public domain, unless specifically noted otherwise, and may be used without charge for any lawful purpose.\" Third parties incorporating NWS material \"must provide notice with such work(s) identifying the NWS material incorporated.\" NWS name/logo \"may not be used without permission from the NWS.\"",
@@ -2537,9 +2537,10 @@
       "argosHas": "unknown",
       "value": 5,
       "effort": 1,
-      "note": "2026-12-06: SWPC is an NWS centre; swpc.noaa.gov/disclaimers redirects to spaceweather.gov/disclaimers which returned 404, so the NWS policy is the quote. Keyless JSON.",
+      "note": "2026-12-07 BUILT: aurora part in ops/importers/layers.mjs, table on /layers/space/, licence row quotes the NWS disclaimer. 2026-12-06: SWPC is an NWS centre; swpc.noaa.gov/disclaimers redirects to spaceweather.gov/disclaimers which returned 404, so the NWS policy is the quote. Keyless JSON.",
       "attribution": "Source: NOAA Space Weather Prediction Center (NWS)",
-      "licenceChecked": "2026-12-06"
+      "licenceChecked": "2026-12-06",
+      "onSite": "/layers/space/ table"
     },
     {
       "id": "jpl-fireballs",

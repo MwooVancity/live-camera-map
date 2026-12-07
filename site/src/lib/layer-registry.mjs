@@ -26,7 +26,7 @@ const NAMES = {
   'wri-power-plants': 'Power plants (world)', 'eia-power-plants': 'Power plants (US)', 'buildings-3d': 'US buildings', 'us-bridges': 'US bridges',
   'epa-sites': 'EPA sites', 'epc-england-wales': 'Home energy ratings (England, Wales)',
   'eccc-canada': 'Canada weather warnings', 'usgs-dyfi': 'Earthquake felt reports', 'aurora-ovation': 'Aurora forecast', 'news-gdelt': 'News events',
-  'street-level-extra': 'Street photos (KartaView, Panoramax)', 'gvp-volcanoes': 'Volcanoes (Smithsonian)', 'iem-webcams': 'Iowa weather webcams',
+  'street-level-extra': 'Street photos (KartaView, Panoramax)', 'gvp-volcanoes': 'Volcanoes (Smithsonian)', 'aurora-ovation': 'Aurora forecast', 'iem-webcams': 'Iowa weather webcams',
 };
 
 export const NOTES = {
@@ -35,8 +35,11 @@ export const NOTES = {
   'terrain-relief-topo': 'hills and valleys shaded in 3D', 'topo-maps': 'contour maps from national mapping agencies', 'light-pollution': 'lit cities at night, NASA Black Marble',
   'wri-power-plants': 'power plants by fuel, worldwide, WRI (no longer updated)', 'eia-power-plants': 'US power plants by fuel, US EIA', 'buildings-3d': 'building footprints, FEMA',
   'us-bridges': '624,193 US bridges, US DOT', 'epa-sites': 'Superfund and toxic-release sites, US EPA', 'epc-england-wales': 'home energy ratings, England and Wales',
-  'aerial-imagery': 'sharp aerial photos from 60 state and national sets', 'gvp-volcanoes': 'volcanoes of the last ~11,700 years, Smithsonian',
+  'aerial-imagery': 'sharp aerial photos from 60 state and national sets', 'gvp-volcanoes': 'volcanoes of the last ~11,700 years, Smithsonian', 'aurora-ovation': 'chance of aurora in the next hour, NOAA',
 };
+
+// Built on our own pages, not on the globe: the card links there and shows no Globe link.
+export const PAGE_ONLY = { 'aurora-ovation': '/layers/space/#aurora' };
 
 const cardId = (r) => {
   if (!r.id.startsWith('lib-')) return r.id.replace(/^layer-/, '');

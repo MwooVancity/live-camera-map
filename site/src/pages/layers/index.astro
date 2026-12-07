@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { SITE_NAME } from '../../config.mjs';
 import { LAYERS, SEEN, layerUrl } from '../../lib/layers.mjs';
 import { SILOS } from '../../lib/layer-pages.mjs';
-import { layerRegistry, CATEGORIES, NOTES } from '../../lib/layer-registry.mjs';
+import { layerRegistry, CATEGORIES, NOTES, PAGE_ONLY } from '../../lib/layer-registry.mjs';
 // Beats Argos by: one free list of every layer on the globe, by topic, with what it shows and its source (redesign R2).
 const REG = layerRegistry().filter((c) => c.status === 'built' && c.category !== 'cameras');
 const TOPICS = CATEGORIES.map((k) => ({ ...k, slug: k.hub.split('/').filter(Boolean).pop(), cards: REG.filter((c) => c.category === k.id) })).filter((t) => t.cards.length);
@@ -24,7 +24,7 @@ const noteOf = (c) => LAYERS.find((l) => l.id === c.id)?.note || NOTES[c.id] || 
   {TOPICS.map((t) => (
     <section class="panel">
       <h3 id={t.slug}>{t.name}</h3>
-      <ul class="lrows">{t.cards.map((c) => { const l = LAYERS.find((x) => x.id === c.id); return <li>{l ? <a class="lname" href={l.page}>{c.name}</a> : <span class="lname">{c.name}</span>}<a class="lglobe" href={l ? layerUrl(l) : '/map/'}>Globe ›</a><span class="lnote">{noteOf(c)}</span></li>; })}</ul>
+      <ul class="lrows">{t.cards.map((c) => { const l = LAYERS.find((x) => x.id === c.id); return <li>{l ? <a class="lname" href={l.page}>{c.name}</a> : PAGE_ONLY[c.id] ? <a class="lname" href={PAGE_ONLY[c.id]}>{c.name}</a> : <span class="lname">{c.name}</span>}{!PAGE_ONLY[c.id] && <a class="lglobe" href={l ? layerUrl(l) : '/map/'}>Globe ›</a>}<span class="lnote">{noteOf(c)}</span></li>; })}</ul>
       <a class="ltop" href="#all">Back to topics</a>
     </section>
   ))}

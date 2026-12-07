@@ -39,6 +39,12 @@ async function loadOpenAq(key = process.env.OPENAQ_API_KEY) {
 }
 
 // part -> { source row ids, what to fetch, how to read it }. read(raw) returns { asof, rows } and throws on a wrong shape.
+export function auroraRows(d) {
+  const pts = list(d?.coordinates, 'aurora');
+  const hemi = (north) => { const p = pts.filter((q) => (north ? q[1] > 0 : q[1] < 0)); return { hemisphere: north ? 'North' : 'South', peak: Math.max(0, ...p.map((q) => q[2])), cells50: p.filter((q) => q[2] >= 50).length, southmost: p.filter((q) => q[2] >= 10).reduce((m, q) => (north ? Math.min(m, q[1]) : Math.max(m, q[1])), north ? 90 : -90) }; };
+  const at = iso(d['Forecast Time']); if (!at || pts.length < 1000) throw new Error('aurora: no forecast');
+  return { asof: iso(d['Observation Time']), rows: [hemi(true), hemi(false)].map((r) => ({ ...r, forecastFor: at })) };
+}
 export const PARTS = {
   quakes: { perm: ['usgs'], url: 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson', read: (d) => ({ asof: iso(d.metadata?.generated), rows: list(d.features, 'quakes').map((f) => ({ mag: num(f.properties?.mag), place: s(f.properties?.place), time: iso(f.properties?.time), url: s(f.properties?.url, 200), lon: num(f.geometry?.coordinates?.[0]), lat: num(f.geometry?.coordinates?.[1]), depth: num(f.geometry?.coordinates?.[2]) })).filter((q) => q.mag !== null && q.time && q.lat !== null && q.lon !== null && q.url.startsWith('https://earthquake.usgs.gov/')).sort((a, b) => b.mag - a.mag) }) },
   alerts: {
@@ -61,6 +67,8 @@ export const PARTS = {
       return { asof: rows.map((r) => r.time).sort().at(-1) ?? null, rows };
     },
   },
+  // NOAA OVATION aurora: probability 0-100 on a 1-degree grid, ~30-90 min ahead (Forecast Time); Kp from the planetary index feed.
+  aurora: { perm: ['noaa-swpc-ovation-aurora-services-swpc-noaa-gov'], url: 'https://services.swpc.noaa.gov/json/ovation_aurora_latest.json', read: auroraRows },
   wind: { perm: ['noaa-gfs-wind-noaa-gfs-bdp-pds-s3-amazonaws-com'], url: MAP + 'wind/manifest', read: (d) => { if (d.unavailable || !d.cycle?.validIso) throw new Error('wind: unavailable'); return { asof: iso(d.fetchedAt), rows: [{ model: s(d.model).toUpperCase(), run: iso(d.cycle.runIso), valid: iso(d.cycle.validIso) }] }; } },
   fires: { perm: ['nifc-wfigs-wildland-fire-interagency-geospatial-services-arcgis-feature-service'], url: MAP + 'fire-perimeters', mayBeEmpty: true, read: (d) => ({ asof: iso(d.fetchedAt), rows: list(d.rows, 'fires').map((r) => ({ name: s(r.name), state: s(r.state).replace('US-', ''), county: s(r.county), acres: num(r.acres), contained: num(r.containedPct), updated: iso(r.updatedTime), ...centre(r.polygons) })).filter((r) => r.name && r.updated && r.lat !== undefined).sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 60) }) },
   heat: { perm: ['nasa-firms-active-fires'], url: MAP + 'firms', read: (d) => ({ asof: iso(d.fetchedAt), rows: list(d.sources, 'heat').filter((x) => x.ok).map((x) => ({ source: s(x.source, 40), n: num(x.count) })) }) },

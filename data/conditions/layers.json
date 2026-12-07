@@ -12287,6 +12287,27 @@
    ],
    "fetchedAt": "2026-12-06T18:10:09.870Z",
    "credit": "© OpenStreetMap contributors (shared credit)"
+  },
+  "aurora": {
+   "asof": "2026-12-07T14:07:00.000Z",
+   "rows": [
+    {
+     "hemisphere": "North",
+     "peak": 13,
+     "cells50": 0,
+     "southmost": 70,
+     "forecastFor": "2026-12-07T14:56:00.000Z"
+    },
+    {
+     "hemisphere": "South",
+     "peak": 10,
+     "cells50": 0,
+     "southmost": -52,
+     "forecastFor": "2026-12-07T14:56:00.000Z"
+    }
+   ],
+   "fetchedAt": "2026-12-07T14:14:18.219Z",
+   "credit": "NOAA Space Weather Prediction Center (courtesy; not an endorsement)"
   }
  }
 }
