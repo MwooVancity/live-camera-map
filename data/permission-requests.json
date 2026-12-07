@@ -75,7 +75,8 @@
    "contactType": "form",
    "contactSource": "https://www.511sc.org/static/contact_us.html (says comments not actively monitored)",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "owner",
+   "why": "form needs phone, zip and county"
   },
   {
    "id": "511-mt",
@@ -85,7 +86,8 @@
    "contactType": "form",
    "contactSource": "https://511mt.net ; https://mdt.mt.gov/contact",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "owner",
+   "why": "2026-12-07: contact page checked; no general email and no plain name+email+message form (needs phone/address, captcha, report-a-problem form only, or JS-only). Owner: phone or their own site."
   },
   {
    "id": "511-hi",
@@ -116,7 +118,8 @@
    "contactType": "form",
    "contactSource": "https://www.thruway.ny.gov/about/contact-us ; camera display application form https://www.thruway.ny.gov/news/ta-w6800.pdf",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "owner",
+   "why": "2026-12-07: contact page checked; no general email and no plain name+email+message form (needs phone/address, captcha, report-a-problem form only, or JS-only). Owner: phone or their own site."
   },
   {
    "id": "cam-saskatchewan-highways",
@@ -165,11 +168,12 @@
    "id": "lithuania-cameras",
    "name": "Via Lietuva road cameras",
    "agency": "Via Lietuva",
-   "contact": "https://vialietuva.lt/en/contacts",
-   "contactType": "form",
-   "contactSource": "https://vialietuva.lt/en/contacts (Ask a question form; emails hidden)",
+   "contact": "info@vialietuva.lt",
+   "contactType": "email",
+   "contactSource": "https://vialietuva.lt/en/contacts (Ask a question form; emails hidden) 2026-12-07: address found on the contact page; emailed instead of the form.",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "usgs-river-gauges",
@@ -233,7 +237,8 @@
    "contactType": "form",
    "contactSource": "https://aisstream.io/ (footer Support link)",
    "whatWeNeed": "display your live AIS ship positions as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "owner",
+   "why": "only a public GitHub issue; posting publicly needs owner OK"
   },
   {
    "id": "open-charge-map",
@@ -243,7 +248,8 @@
    "contactType": "form",
    "contactSource": "https://beta.openchargemap.org/about/terms (points to Contact page)",
    "whatWeNeed": "display your EV charger locations as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "owner",
+   "why": "2026-12-07: contact page checked; no general email and no plain name+email+message form (needs phone/address, captcha, report-a-problem form only, or JS-only). Owner: phone or their own site."
   },
   {
    "id": "opentransportdata-swiss",
@@ -260,21 +266,23 @@
    "id": "global-fishing-watch",
    "name": "Fishing vessels",
    "agency": "Global Fishing Watch",
-   "contact": "https://globalfishingwatch.org/faqs/can-i-use-global-fishing-watch-apis-for-commercial-purposes/",
-   "contactType": "form",
-   "contactSource": "https://globalfishingwatch.org/faqs/can-i-use-global-fishing-watch-apis-for-commercial-purposes/ (email on page was obfuscated)",
+   "contact": "apis@globalfishingwatch.org",
+   "contactType": "email",
+   "contactSource": "https://globalfishingwatch.org/faqs/can-i-use-global-fishing-watch-apis-for-commercial-purposes/ (email on page was obfuscated) 2026-12-07: address found on the contact page; emailed instead of the form.",
    "whatWeNeed": "display your fishing activity data as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "gem-power-plants",
    "name": "Power plants all fuels (GEM)",
    "agency": "Global Energy Monitor",
-   "contact": "https://globalenergymonitor.org/contact-us/",
-   "contactType": "form",
-   "contactSource": "https://globalenergymonitor.org/projects/global-integrated-power-tracker/download-data/",
+   "contact": "info@globalenergymonitor.org",
+   "contactType": "email",
+   "contactSource": "https://globalenergymonitor.org/projects/global-integrated-power-tracker/download-data/ 2026-12-07: address found on the contact page; emailed instead of the form.",
    "whatWeNeed": "display your power plant data as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "imf-portwatch",
@@ -359,7 +367,8 @@
    "contactType": "form",
    "contactSource": "https://qldtraffic.qld.gov.au/more/Developers-and-Data/ ; https://www.qld.gov.au/data/contact",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "owner",
+   "why": "2026-12-07: contact page checked; no general email and no plain name+email+message form (needs phone/address, captcha, report-a-problem form only, or JS-only). Owner: phone or their own site."
   },
   {
    "id": "tourist-roundshot",
@@ -376,11 +385,13 @@
    "id": "hpwren",
    "name": "HPWREN cams",
    "agency": "",
-   "contact": "https://hpwren.ucsd.edu/contactForm4.html",
-   "contactType": "form",
+   "contact": "fback@hpwren.ucsd.edu",
+   "contactType": "email",
    "contactSource": "https://hpwren.ucsd.edu/",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "sent",
+   "why": "form not yet tried 2026-12-07 (no general email on its page)",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "nz-nzta-cameras",
@@ -441,11 +452,12 @@
    "id": "cam-ok-dot",
    "name": "OK DOT cameras",
    "agency": "OK DOT",
-   "contact": "https://oklahoma.gov/odot/about-us/contact-us.html",
-   "contactType": "form",
-   "contactSource": "oktraffic@odot.org seen only on third-party its-hub.pages.dev, not used; https://oklahoma.gov/odot/about-us/contact-us.html",
+   "contact": "leadership@odot.ok.gov",
+   "contactType": "email",
+   "contactSource": "oktraffic@odot.org seen only on third-party its-hub.pages.dev, not used; https://oklahoma.gov/odot/about-us/contact-us.html 2026-12-07: address found on the contact page; emailed instead of the form.",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "cam-mta-bridges-and-tunnels",
@@ -455,7 +467,8 @@
    "contactType": "form",
    "contactSource": "https://www.mta.info/developers ; https://www.mta.info/developers/licensing-info",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "owner",
+   "why": "only a public Google Group; posting publicly needs owner OK"
   },
   {
    "id": "cam-nova-scotia",
@@ -472,11 +485,12 @@
    "id": "cam-halifax",
    "name": "Halifax cameras",
    "agency": "Halifax",
-   "contact": "https://www.halifax.ca/form/open-data-feedback",
-   "contactType": "form",
-   "contactSource": "https://www.halifax.ca/form/open-data-feedback",
+   "contact": "contactus@311.halifax.ca",
+   "contactType": "email",
+   "contactSource": "https://www.halifax.ca/form/open-data-feedback 2026-12-07: address found on the contact page; emailed instead of the form.",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "ottawa-cameras",
@@ -656,11 +670,12 @@
    "id": "ticketmaster-events",
    "name": "Events tonight",
    "agency": "",
-   "contact": "https://developer.ticketmaster.com/support/contact-us/",
-   "contactType": "form",
-   "contactSource": "https://developer.ticketmaster.com/support/contact-us/",
+   "contact": "Nexus_CPP@ticketmaster.com",
+   "contactType": "email",
+   "contactSource": "https://developer.ticketmaster.com/support/contact-us/ 2026-12-07: address found on the contact page; emailed instead of the form.",
    "whatWeNeed": "display your event listings as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "ebird",
@@ -733,7 +748,8 @@
    "contactType": "form",
    "contactSource": "https://fl511.com/faq",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "owner",
+   "why": "2026-12-07: contact page checked; no general email and no plain name+email+message form (needs phone/address, captcha, report-a-problem form only, or JS-only). Owner: phone or their own site."
   },
   {
    "id": "nyc-dot-tmc",
@@ -761,11 +777,12 @@
    "id": "511-ma",
    "name": "MA 511 cameras",
    "agency": "MA state DOT",
-   "contact": "https://www.mass.gov/forms/contact-massdot",
-   "contactType": "form",
-   "contactSource": "https://www.mass.gov/info-details/highway-data-for-developers (cameras via TrafficLand)",
+   "contact": "massdotcommunications@dot.state.ma.us",
+   "contactType": "email",
+   "contactSource": "https://www.mass.gov/info-details/highway-data-for-developers (cameras via TrafficLand) 2026-12-07: address found on the contact page; emailed instead of the form.",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "cam-nc-dot",
@@ -775,7 +792,8 @@
    "contactType": "form",
    "contactSource": "https://www.drivenc.gov/developers/doc",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "owner",
+   "why": "developer key request (account)"
   },
   {
    "id": "cam-il-dot",
@@ -785,7 +803,8 @@
    "contactType": "form",
    "contactSource": "https://idot.illinois.gov/about-idot/contact-us.html",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "owner",
+   "why": "2026-12-07: contact page checked; no general email and no plain name+email+message form (needs phone/address, captcha, report-a-problem form only, or JS-only). Owner: phone or their own site."
   },
   {
    "id": "cam-santa-clara-county",
@@ -795,7 +814,8 @@
    "contactType": "form",
    "contactSource": "https://roads.santaclaracounty.gov/about-us/county-roads-department-contacts",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "owner",
+   "why": "2026-12-07: contact page checked; no general email and no plain name+email+message form (needs phone/address, captcha, report-a-problem form only, or JS-only). Owner: phone or their own site."
   },
   {
    "id": "cam-city-of-vancouver",
@@ -805,7 +825,8 @@
    "contactType": "form",
    "contactSource": "https://opendata.vancouver.ca/pages/contact/",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "owner",
+   "why": "2026-12-07: contact page checked; no general email and no plain name+email+message form (needs phone/address, captcha, report-a-problem form only, or JS-only). Owner: phone or their own site."
   },
   {
    "id": "cam-gatineau",
@@ -826,7 +847,8 @@
    "contactType": "form",
    "contactSource": "https://www.houstontranstar.org/about_transtar/",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "owner",
+   "why": "form has a visible reCAPTCHA"
   },
   {
    "id": "wi-511",
@@ -858,7 +880,8 @@
    "contactType": "form",
    "contactSource": "https://volcano.si.edu/gvp_contact.cfm",
    "whatWeNeed": "display your Holocene volcano list as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "not-needed",
+   "why": "GVP content is CC0 (volcano.si.edu/gvp_termsofuse.cfm, read 2026-12-07)"
   },
   {
    "id": "jma-warnings",
@@ -1003,11 +1026,12 @@
    "id": "cdc-ecdc-health",
    "name": "CDC/ECDC health notices",
    "agency": "",
-   "contact": "https://ecdc.europa.eu/en/about-us/contact-us",
-   "contactType": "form",
-   "contactSource": "https://www.ecdc.europa.eu/en/copyright; CDC not looked up",
+   "contact": "ecdc.info@ecdc.europa.eu",
+   "contactType": "email",
+   "contactSource": "https://www.ecdc.europa.eu/en/copyright; CDC not looked up 2026-12-07: address found on the contact page; emailed instead of the form.",
    "whatWeNeed": "display your health notices as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "bhote-koshi-event-pack-vantor-imagery-crops-geopera-river-centerline",
@@ -1071,7 +1095,8 @@
    "contactType": "form",
    "contactSource": "https://www.dot.state.mn.us/information/talk.html; 511mn.org/help 404",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "owner",
+   "why": "2026-12-07: contact page checked; no general email and no plain name+email+message form (needs phone/address, captcha, report-a-problem form only, or JS-only). Owner: phone or their own site."
   },
   {
    "id": "alberta-511",
@@ -1102,7 +1127,8 @@
    "contactType": "form",
    "contactSource": "https://www.modot.org/contact-us (403 to fetcher); https://www.modot.org/mo-go",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "owner",
+   "why": "2026-12-07: contact page checked; no general email and no plain name+email+message form (needs phone/address, captcha, report-a-problem form only, or JS-only). Owner: phone or their own site."
   },
   {
    "id": "cam-nj-dot",
@@ -1112,7 +1138,8 @@
    "contactType": "form",
    "contactSource": "https://dot.nj.gov/transportation/contact",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "owner",
+   "why": "2026-12-07: contact page checked; no general email and no plain name+email+message form (needs phone/address, captcha, report-a-problem form only, or JS-only). Owner: phone or their own site."
   },
   {
    "id": "cam-ms-dot",
@@ -1150,11 +1177,12 @@
    "id": "cam-parks-canada",
    "name": "Parks Canada cameras",
    "agency": "Parks Canada",
-   "contact": "https://parks.canada.ca/agence-agency/courriel-email",
-   "contactType": "form",
-   "contactSource": "https://parks.canada.ca/agence-agency/courriel-email",
+   "contact": "information@pc.gc.ca",
+   "contactType": "email",
+   "contactSource": "https://parks.canada.ca/agence-agency/courriel-email 2026-12-07: address found on the contact page; emailed instead of the form.",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "sent",
+   "sentAt": "2026-12-07"
   },
   {
    "id": "michigan-mdot",
@@ -1175,7 +1203,8 @@
    "contactType": "form",
    "contactSource": "https://511la.org/about/faq",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "owner",
+   "why": "2026-12-07: contact page checked; no general email and no plain name+email+message form (needs phone/address, captcha, report-a-problem form only, or JS-only). Owner: phone or their own site."
   },
   {
    "id": "hubeau-rivers",
@@ -1185,7 +1214,8 @@
    "contactType": "form",
    "contactSource": "https://hubeau.eaufrance.fr/",
    "whatWeNeed": "display your river level data as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "owner",
+   "why": "2026-12-07: contact page checked; no general email and no plain name+email+message form (needs phone/address, captcha, report-a-problem form only, or JS-only). Owner: phone or their own site."
   },
   {
    "id": "us-drought",
