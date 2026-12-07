@@ -1882,10 +1882,10 @@
       "category": "weather+earth",
       "name": "Canada weather alerts + data (ECCC)",
       "from": "gap-v3-part2-claude, world-monitor-features s6",
-      "status": "candidate",
+      "status": "approved",
       "source": "ECCC MSC",
       "feedUrl": "",
-      "licenceQuote": "including for commercial purposes; alerts must not be altered",
+      "licenceQuote": "including for commercial purposes, subject to the terms below ... there is no alteration of the content or intent of the alert.",
       "licenceUrl": "https://eccc-msc.github.io/open-data/licence/readme_en/",
       "commercial": "allowed",
       "key": false,
@@ -1894,7 +1894,8 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 2,
-      "note": ""
+      "note": "checked 12-06: warnings shown unaltered; no official-status implication; no ECCC logos.",
+      "attribution": "Data Source: Environment and Climate Change Canada"
     },
     {
       "id": "dwd-germany",
@@ -4085,11 +4086,11 @@
       "category": "people+nature",
       "name": "News / conflicts / protests (GDELT)",
       "from": "gap-v3-part6-claude, world-monitor-features s6, GEV",
-      "status": "candidate",
+      "status": "approved",
       "source": "GDELT",
       "feedUrl": "data.gdeltproject.org/gdeltv2",
-      "licenceQuote": "unlimited and unrestricted use for any academic, commercial, or governmental use ... without fee",
-      "licenceUrl": "https://www.gdeltproject.org/about.html",
+      "licenceQuote": "available for unlimited and unrestricted use for any academic, commercial, or governmental use",
+      "licenceUrl": "https://www.gdeltproject.org/about.html#termsofuse",
       "commercial": "allowed",
       "key": false,
       "server": true,
@@ -4097,7 +4098,8 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 2,
-      "note": "sensitive; machine-coded places can be wrong"
+      "note": "checked 12-06: protests shown as \"reported mentions\", never verified events (ChatGPT debate).",
+      "attribution": "Citation to the GDELT Project + link https://www.gdeltproject.org/"
     },
     {
       "id": "liveuamap",

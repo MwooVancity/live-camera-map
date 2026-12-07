@@ -14,6 +14,9 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24'
+      # The real nginx must accept the proxy config (sub_filter brand rewrite 2026-12-06); the laptop has no Docker, the runner does.
+      - name: nginx -t on ops/proxy/nginx.allowlist.conf
+        run: docker run --rm --add-host gev:127.0.0.1 -v "$PWD/ops/proxy/nginx.allowlist.conf:/etc/nginx/nginx.conf:ro" nginx:1.27-alpine nginx -t
       - run: git clone https://github.com/bilawalsidhu/gods-eye-view gev
       - run: git -C gev checkout "$(cut -d' ' -f1 ops/upstream-base.txt)"
       - run: npm ci
@@ -23,6 +26,7 @@ jobs:
       - run: >-
           node --test --test-concurrency=4
           tests/licensing/licensing.test.mjs
+          tests/history/snapshots.test.mjs
           tests/health/review-a-health.test.mjs
           tests/health/iceland-briefing.test.mjs
           tests/registry/review-a-audit.test.mjs
