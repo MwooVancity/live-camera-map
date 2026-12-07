@@ -29,6 +29,15 @@ const NAMES = {
   'street-level-extra': 'Street photos (KartaView, Panoramax)', 'gvp-volcanoes': 'Volcanoes (Smithsonian)', 'iem-webcams': 'Iowa weather webcams',
 };
 
+export const NOTES = {
+  'nws-alerts': 'warnings in force now, US National Weather Service', gdacs: 'floods, cyclones, quakes rated by impact, GDACS', 'noaa-tides': 'tide gauge stations, NOAA',
+  'nasa-eonet': 'storms, fires, volcanoes being tracked, NASA', 'jrc-surface-water': 'where water sits on land, EU JRC + USGS', 'macrostrat-geology': 'rock types under your feet, Macrostrat',
+  'terrain-relief-topo': 'hills and valleys shaded in 3D', 'topo-maps': 'contour maps from national mapping agencies', 'light-pollution': 'lit cities at night, NASA Black Marble',
+  'wri-power-plants': 'power plants by fuel, worldwide, WRI (no longer updated)', 'eia-power-plants': 'US power plants by fuel, US EIA', 'buildings-3d': 'building footprints, FEMA',
+  'us-bridges': '624,193 US bridges, US DOT', 'epa-sites': 'Superfund and toxic-release sites, US EPA', 'epc-england-wales': 'home energy ratings, England and Wales',
+  'aerial-imagery': 'sharp aerial photos from 60 state and national sets', 'gvp-volcanoes': 'volcanoes of the last ~11,700 years, Smithsonian',
+};
+
 const cardId = (r) => {
   if (!r.id.startsWith('lib-')) return r.id.replace(/^layer-/, '');
   if (FOLD[r.id]) return FOLD[r.id];

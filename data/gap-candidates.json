@@ -947,7 +947,7 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 2,
-      "note": "2026-12-07 VERIFIED ALLOWED: \"The materials found on this website are in the public domain and may be used freely by anyone for any lawful purpose.\" (mesonet.agron.iastate.edu/disclaimer.php). Check per-camera owner text (some are TV station cams) before showing."
+      "note": "2026-12-07: feed mesonet.agron.iastate.edu/geojson/webcam.geojson = 30 cams, ALL TV-station owned (KCRG, KCCI, ...); IEM public-domain notice covers IEM materials, not station pictures. Build names+locations+links only; pictures need each station's yes. 2026-12-07 VERIFIED ALLOWED: \"The materials found on this website are in the public domain and may be used freely by anyone for any lawful purpose.\" (mesonet.agron.iastate.edu/disclaimer.php). Check per-camera owner text (some are TV station cams) before showing."
     },
     {
       "id": "wa-coast-cam",
