@@ -765,7 +765,7 @@
       "folder": "",
       "licence": "U.S. public domain (interagency wildland-fire data published through the NIFC Open Data portal); fetched keyless through /api/fire-perimeters (5-minute server cache) with exceededTransferLimit paging",
       "commercialStatus": "allowed_per_doc",
-      "statusReason": "doc names a permissive licence",
+      "statusReason": "US federal data (NIFC, DOI/USDA), public domain; checked 2026-12-07 at https://www.arcgis.com/home/item.html?id=d1c32af3212341869b3c810f1a215824 whose licenseInfo is a disclaimer only: \"The National Interagency Fire Center shall not be held liable for improper or incorrect use of the data\"",
       "attribution": "\"Wildfire perimeters: National Interagency Fire Center (WFIGS)\"",
       "provenance": "gev/DATA_SOURCES.md:46",
       "reviewedAt": "2026-11-22",
