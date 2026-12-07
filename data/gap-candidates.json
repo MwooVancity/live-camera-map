@@ -1882,7 +1882,7 @@
       "category": "weather+earth",
       "name": "Canada weather alerts + data (ECCC)",
       "from": "gap-v3-part2-claude, world-monitor-features s6",
-      "status": "approved",
+      "status": "built",
       "source": "ECCC MSC",
       "feedUrl": "",
       "licenceQuote": "including for commercial purposes, subject to the terms below ... there is no alteration of the content or intent of the alert.",
@@ -1894,8 +1894,9 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 2,
-      "note": "checked 12-06: warnings shown unaltered; no official-status implication; no ECCC logos.",
-      "attribution": "Data Source: Environment and Climate Change Canada"
+      "note": "2026-12-07: already built as the caalerts part (api.weather.gc.ca weather-alerts, 237 rows 12-06); tracker was stale. checked 12-06: warnings shown unaltered; no official-status implication; no ECCC logos.",
+      "attribution": "Data Source: Environment and Climate Change Canada",
+      "onSite": "/layers/weather/ caalerts table"
     },
     {
       "id": "dwd-germany",
