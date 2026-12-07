@@ -698,6 +698,96 @@
       }
     },
     {
+      "id": "idaho-511-cameras",
+      "name": "Idaho 511 traffic cameras, Idaho Transportation Department (511.idaho.gov developer API /api/v2/get/cameras)",
+      "section": "Camera registry sources (read by ops/importers/ibi511.mjs)",
+      "folder": "",
+      "licence": "No terms of use page was found for the Idaho 511 developer API (read by Claude 2026-12-06): https://511.idaho.gov/developers/doc states only that a key query parameter is required and \"Throttling is enabled. Ten calls every 60 seconds.\"; the page links only a Privacy page. Feed: https://511.idaho.gov/api/v2/get/cameras (developer key on the owner account, kept in the IDAHO511_KEY secret, never written). OWNER APPROVAL: shown only under the owner decision of 2026-12-06 recorded in data/owner-approvals.json (sources[] entry idaho-511-cameras, this source only): link-only. Only Enabled views whose Url is https://511.idaho.gov/map/Cctv/<view Id> with the same Id are kept.",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "owner approval 2026-12-06 for this source only (data/owner-approvals.json sources[] idaho-511-cameras, 'Same as Georgia'): no terms of use were found, so nothing permits or forbids reuse; link-only (names, coordinates and the agency camera link), no pictures; needs human review: remove the same day if the agency objects",
+      "ownerApprovedAt": "2026-12-06",
+      "attribution": "Idaho Transportation Department (511 Idaho)",
+      "provenance": "https://511.idaho.gov/developers/doc and https://511.idaho.gov/help/endpoint/cameras, read 2026-12-06",
+      "imageStatus": "unverified: no licence or terms found for the picture files; link-out only, no picture is fetched, stored or shown",
+      "reviewedAt": "2026-12-06",
+      "reviewedBy": "claude-doc-read",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "metadataPermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": "https://511.idaho.gov/developers/doc"
+      },
+      "metadataGrandfather": {
+        "reason": "owner approval 2026-12-06 (data/owner-approvals.json sources[] idaho-511-cameras): no terms of use were found, so nothing permits or forbids reuse; shown link-only under that approval for this source only"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "udot-cameras",
+      "name": "UDOT Traffic cameras, Utah Department of Transportation (udottraffic.utah.gov developer API /api/v2/get/cameras)",
+      "section": "Camera registry sources (read by ops/importers/ibi511.mjs)",
+      "folder": "",
+      "licence": "No terms of use page was found for the UDOT Traffic developer API (read by Claude 2026-12-06); the site carries a disclaimer: \"Traveler information is provided by UDOT as a public service.\" https://udottraffic.utah.gov/help/endpoint/cameras documents the list (key required). Feed: https://www.udottraffic.utah.gov/api/v2/get/cameras (developer key on the owner account, kept in the UDOT_KEY secret, never written). OWNER APPROVAL: shown only under the owner decision of 2026-12-06 recorded in data/owner-approvals.json (sources[] entry udot-cameras, this source only): link-only. Only Enabled views whose Url is https://www.udottraffic.utah.gov/map/Cctv/<view Id> with the same Id are kept.",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "owner approval 2026-12-06 for this source only (data/owner-approvals.json sources[] udot-cameras, 'Same as Georgia'): no terms of use were found (only a public-service disclaimer), so nothing permits or forbids reuse; link-only (names, coordinates and the agency camera link), no pictures; needs human review: remove the same day if the agency objects",
+      "ownerApprovedAt": "2026-12-06",
+      "attribution": "Utah Department of Transportation (UDOT Traffic)",
+      "provenance": "https://udottraffic.utah.gov/developers/doc and https://udottraffic.utah.gov/help/endpoint/cameras, read 2026-12-06",
+      "imageStatus": "unverified: no licence or terms found for the picture files; link-out only, no picture is fetched, stored or shown",
+      "reviewedAt": "2026-12-06",
+      "reviewedBy": "claude-doc-read",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "metadataPermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": "https://udottraffic.utah.gov/developers/doc"
+      },
+      "metadataGrandfather": {
+        "reason": "owner approval 2026-12-06 (data/owner-approvals.json sources[] udot-cameras): no terms of use were found (only a public-service disclaimer), so nothing permits or forbids reuse; shown link-only under that approval for this source only"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "ohgo-cameras",
+      "name": "OHGO traffic cameras, Ohio Department of Transportation (publicapi.ohgo.com /api/v1/cameras)",
+      "section": "Camera registry sources (read by ops/importers/ohgo.mjs)",
+      "folder": "",
+      "licence": "OHGO API terms of use (https://publicapi.ohgo.com/docs/terms-of-use, read by Claude 2026-12-06): \"The OHGO API is provided as a free service with some stipulations to prevent abuse.\" The stipulations are an API key on every request, a rate limit at ODOT's discretion, and ODOT may revoke access; the terms say nothing about commercial reuse, attribution or caching. Feed: https://publicapi.ohgo.com/api/v1/cameras?page-all=true (key on the owner account, sent only in the Authorization header from the OHGO_KEY secret, never written). OWNER APPROVAL: shown only under the owner decision of 2026-12-06 recorded in data/owner-approvals.json (sources[] entry ohgo-cameras, this source only): link-only. ohgo.com has no documented per-camera page, so each link is the view's largeUrl picture address on an ODOT host.",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "owner approval 2026-12-06 for this source only (data/owner-approvals.json sources[] ohgo-cameras, 'Same as Georgia'): the terms only prevent abuse and say nothing about reuse; link-only (names, coordinates and the agency camera link), no pictures; needs human review: remove the same day if the agency objects",
+      "ownerApprovedAt": "2026-12-06",
+      "attribution": "Ohio Department of Transportation (OHGO)",
+      "provenance": "https://publicapi.ohgo.com/docs/terms-of-use and https://publicapi.ohgo.com/docs/v1/cameras and https://publicapi.ohgo.com/docs/api-key, read 2026-12-06",
+      "imageStatus": "unverified: no licence or terms found for the picture files; link-out only, no picture is fetched, stored or shown",
+      "reviewedAt": "2026-12-06",
+      "reviewedBy": "claude-doc-read",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "metadataPermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": "https://publicapi.ohgo.com/docs/terms-of-use"
+      },
+      "metadataGrandfather": {
+        "reason": "owner approval 2026-12-06 (data/owner-approvals.json sources[] ohgo-cameras): the terms only prevent abuse and say nothing about reuse; shown link-only under that approval for this source only"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
       "id": "maryland-chart-cameras",
       "name": "Traffic Cameras, MDOT State Highway Administration CHART, State of Maryland open data (Socrata dataset 4z3c-43ce)",
       "section": "Camera registry sources (read by ops/importers/mdchart.mjs)",

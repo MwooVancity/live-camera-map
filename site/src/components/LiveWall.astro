@@ -13,7 +13,8 @@ const ok = cams.filter((c) => c.feedType === 'still' && health?.cameras?.[c.id]?
 const seen = new Set(), picked = [];
 for (const c of ok) { const k = spread === "city" ? (c.city || c.regionSlug) + c.regionSlug : `${c.city || c.regionSlug}|${c.road || ""}`; if (!seen.has(k)) { seen.add(k); picked.push(c); } if (picked.length >= pool) break; }
 for (const c of ok) { if (picked.length >= pool) break; if (!picked.includes(c)) picked.push(c); }
-const items = picked.map((c) => ({ u: c.officialUrl, n: cleanLabel(c), p: c.city || c.regionName || '', a: sourceOf(c.sourceId)?.name || 'the agency', h: c.officialUrl }));
+const tileName = (c) => cleanLabel(c).replace(/^[A-Z]{2,6}-?\d+:\s*/, ''); // critic 12-06: "GDOT-1328: SR10Lp..." read as a code, not a place
+const items = picked.map((c) => ({ u: c.officialUrl, n: tileName(c), p: c.city || c.regionName || '', a: sourceOf(c.sourceId)?.name || 'the agency', h: c.officialUrl }));
 const first = items.slice(0, tiles);
 const agencies = [...new Set(items.map((it) => it.a))];
 const onePlace = new Set(items.map((it) => it.p)).size === 1; // a city page: the place name under every tile only repeats the H1
@@ -85,6 +86,6 @@ const cols = first.length === 4 ? 'lw-grid lw-4' : 'lw-grid';
   .lw-pause { margin-left: auto; font: inherit; font-size: 0.7rem; min-width: 44px; min-height: 44px; padding: 0; border-radius: 999px; border: 1px solid rgba(0, 212, 255, 0.5); background: transparent; color: inherit; cursor: pointer; }
   .lw-cap { position: absolute; inset: auto 0 0 0; padding: 10px 8px 5px; font-size: 0.72rem; line-height: 1.25; background: linear-gradient(transparent, rgba(0, 0, 0, 0.82)); }
   .lw-cap b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 0.8rem; }
-  .lw-credit { margin: 6px 0 0; font-size: 0.75rem; opacity: 0.75; }
+  .lw-credit { display: inline-block; margin: 6px 0 0; padding: 3px 8px; border-radius: 6px; background: rgba(8, 14, 22, 0.88); font-size: 0.75rem; color: #b4c2ca; }
   @media (prefers-reduced-motion: reduce) { .lw-dot, .lw-in { animation: none; } }
 </style>

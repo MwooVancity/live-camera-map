@@ -152,6 +152,17 @@ export const REGIONS = {
     cityText: () => '',
     caveats: ['The camera pictures belong to the Georgia Department of Transportation and are not shown here. Each link goes to one camera page on 511ga.org; it is a link only, and the live video streams are not linked. We found no licence or terms page for this camera list: it is a copy published by the Georgia Emergency Management Agency, and we show only names and links. If GDOT or the agency asks us to remove it, we remove it the same day. Our link check counts a camera as answering only when 511ga.org sends a date with it; a made-up number gets no date. The list was last edited by its publisher in September 2025, so a camera may have moved or been retired since. We do not suggest GDOT or the agency endorses this site.'],
   },
+  // Idaho, Utah (IBI 511 developer API) and Ohio (OHGO API): one region each, no place field, so no city pages. No terms found (Ohio: anti-abuse terms only): owner-approved link-out only (2026-12-06).
+  ...Object.fromEntries([
+    ['idaho', 'idaho-511', 'Idaho Transportation Department (511 Idaho)', '511 Idaho camera list', '511.idaho.gov', 'We found no terms of use for this list'],
+    ['utah', 'udot-traffic', 'Utah Department of Transportation (UDOT Traffic)', 'UDOT Traffic camera list', 'udottraffic.utah.gov', 'We found no terms of use for this list (UDOT says its traveler information is provided as a public service)'],
+    ['ohio', 'ohgo', 'Ohio Department of Transportation (OHGO)', 'OHGO camera list', 'an Ohio DOT picture address', 'The OHGO API terms only set rules against abuse and say nothing about reuse'],
+  ].map(([slug, sourceId, agency, list, host, terms]) => [slug, {
+    sourceId, agency, cityLimit: 0, credit: true, list, listAll: true,
+    placeText: (x) => sentence(`The list has no city or place field: each of the ${x.total} cameras is named as the agency names it, with its road and direction as text, so there are no city pages. Camera views the agency marks disabled are left out.`),
+    cityText: () => '',
+    caveats: [`The camera pictures belong to the ${agency.replace(/ \(.*/, '')} and are not shown here. Each link goes to one camera view on ${host}; it is a link only. ${terms}, and we show only names and links. If the agency asks us to remove it, we remove it the same day.`],
+  }])),
   // Singapore: one region from LTA's own data.gov.sg list; no road or city field, so no city pages; every row links LTA's OneMotoring camera page.
   [SG_REGION.slug]: {
     sourceId: 'singapore-lta', agency: 'Land Transport Authority (Singapore)', cityLimit: 0, credit: true, list: 'traffic camera list', listAll: true,

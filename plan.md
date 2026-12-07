@@ -3,18 +3,20 @@
 Goal: beat argosatlas.com, godsviewai.com, godseyeview.space on user value. Old plans: docs/archive/ (full: plan-2026-12-06-before-streamline.md).
 
 ## Next (top to bottom; the Stop hook reads this heading)
+Rule (owner 12-06): WAITING only as "WAITING <date> on: <outside who/what>"; waiting on another item = do it now.
 0. OWNER HOLD DEPLOY (12-06): production.yml DISABLED (its 3-hourly cron ships main). Re-enable only on owner word: gh workflow enable production.yml.
-1. WAITING 12-06 (pre-commit tests running) commit + push design batch 1 (critic PASS round 2, 12-06). Commit needs a GEV: line naming a real interface file and text.
-2. WAITING item 1 (same files): critic nits: wall titles show place+road not raw IDs (GDOT-1328...); caption on solid backing over globe; desktop H1 2 lines so a full wall row shows; city with <=6 cams: list only, no wall repeat; Pause pinned at wall edge.
-3. WAITING 12-06 (agent building) importers, link-only like Georgia (owner OK 12-06 "Same as Georgia"): Idaho 511 + UDOT (one shared IBI-511 lib), OHGO. Keys in GH secrets IDAHO511_KEY UDOT_KEY OHGO_KEY; key never in any file/URL/log (test). Alaska OFF (copying prohibited); Golemio has no cameras.
-4. WAITING keys: Manitoba, New Brunswick, Wisconsin, Arizona 511 (pending approval); NY (Google form sent 12-06, manual review); Taiwan TDX (email sent 12-06, 1-3 days); Sweden Trafikverket (owner login).
-5. WAITING gap hunt v3 (packet master-gap-hunt-v3.md, 6 parts, world, every data type). Done: Claude parts 1-6, Gemini v2 USA+Canada. Running: ChatGPT v1. Gemini Deep Research resets 12-06 20:01: run v3 parts 1-6. Owner order per answer: Gemini, then ChatGPT, then fresh Claude.
-6. WAITING gap hunt: integration (packet gap-hunt-integration-plan.md): merge all answers to data/gap-candidates.json; GEV first (README, DATA_SOURCES, src/layers: enable before build); licence gate; ChatGPT debate on structure (home grid by 6 categories, hubs, layer pages only with demand); build batches of 5; verify: test that every approved row is on site + shots + critic PASS.
-6b. WAITING item 6 (owner 12-06 "looks like shit, boring"): redesign home + silos + internal links. Home shows EVERY layer as a card with a short real loop recorded from our globe (like Argos), grouped by category; hubs link down, pages link up/sideways. Gemini judges shots, fresh critic PASS.
-7. WAITING gap hunt: World Monitor features (packet world-monitor-features.md): debate A/B/C/D first; features via original sources, AGPL code never copied; sensitive layers (conflict, sirens, military) decided in debate, not dropped silently.
-8. OWNER go-live: re-enable deploy, crawl live pages, fresh ChatGPT GO, owner "go live", Search Console + Bing (owner), 301 godseyeview.ca -> godsatlas.com, retire old names after 7 green days (OLD_MAP_HOST='').
-9. WAITING go-live: road/corridor then city page upgrades, brand pages (guide-gate), camera pictures where licensed, Singapore+NZ cameras, per-camera uptime pages, coverage page; Argos re-check 2027-01-06.
-10. WAITING: Estonia feed timeout; licence expiry 2027-05-21.
+1. WAITING 2026-12-06 on: pre-commit site tests (~10 min, background job) to land the importer commit (Idaho+UDOT shared IBI-511 lib, OHGO; link-only, owner OK 12-06) + tracker + CLAUDE.md pointer + flaky A2 test fix; push.
+2. WAITING 2026-12-06 on: licence-check agent (background), licence gate on data/gap-candidates.json (263 rows 12-06: 52 built, 3 approved, 171 candidate, 37 off): read terms for the top quick wins (GDACS, NOAA aurora, adsb.lol military/squawk, GEV transit feeds, EONET, NWS, tides, fire perimeters); day/night = GEV lighting switch.
+3. NOW critic nits applied in source 12-06; build + shots + critic after item 1: wall titles place+road not raw IDs; caption on solid backing; desktop H1 2 lines; city <=6 cams: no wall repeat; Pause at wall edge.
+4. WAITING 2026-12-06 on: ChatGPT still writing; then read debate (chatgpt.com/c/6b1602de-ee3c-83e8-a8b7-e0e5f5bee1b4), record DECISION in packet world-monitor-features.md, build its top 5 via original sources (AGPL code never copied).
+5. NOW integration (packet gap-hunt-integration-plan.md): licence gate per row; structure debate with ChatGPT; build batches of 5 from the tracker; test that every approved row is on site; shots + critic PASS.
+6. NOW after 5: redesign home + silos + internal links (owner 12-06 "boring"): EVERY layer a card with a short real loop from our globe (like Argos), grouped by category; Gemini judges shots; critic PASS.
+7. NOW speed: pre-commit takes 10-20 min; measure the slow steps and cut them (5-step rule).
+8. WAITING 2026-12-06 on: Gemini Deep Research reset 20:01 + ChatGPT v1 run: then run v3 parts 1-6 (Gemini, then ChatGPT, then fresh Claude) and add rows.
+9. WAITING 2026-12-09 on: agency key emails (MB, NB, WI, AZ 511; NY form; Taiwan TDX). OWNER: Sweden Trafikverket login.
+10. OWNER go-live: say deploy; then crawl, ChatGPT GO, "go live", Search Console + Bing, 301 godseyeview.ca, retire old names after 7 green days.
+11. WAITING 2026-12-20 on: go-live: road/corridor/city upgrades, brand pages, licensed pictures, Singapore+NZ, uptime pages; Argos re-check 2027-01-06.
+12. NOW Estonia feed timeout: find cause. WAITING 2027-05-21 on: licence expiry date.
 
 ## Facts to keep
 - Server (Hetzner) live since 12-06: server-needing layers (ships, AIS key in secrets) are in scope.

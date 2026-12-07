@@ -50,9 +50,11 @@ test('A1: a source whose every response is 403 never marks cameras unavailable, 
 });
 
 test('A2: a source that runs out of time marks only its own cameras unknown; the others keep fresh results and health.json is written', async () => {
-  handler = (req, res) => (req.url.startsWith('/slow') ? setTimeout(() => sendJpeg(res), 60) : sendJpeg(res));
+  // Wide margins (2026-12-06): with 60 ms / 1.5 s the 150 fast checks missed the budget when the machine was busy, so the
+  // pre-commit run failed at random. Slow source now needs 40 x 200 ms = 8 s serial; budget 4 s; fast checks need well under 1 s.
+  handler = (req, res) => (req.url.startsWith('/slow') ? setTimeout(() => sendJpeg(res), 200) : sendJpeg(res));
   const cams = [...Array.from({ length: 40 }, (_, i) => cam(i, 'slow', `/slow${i}.jpg`)), ...Array.from({ length: 150 }, (_, i) => cam(i, 'fast'))];
-  const r = await go(cams, { config: { budgetMs: 1500, concurrency: 6, perSource: { slow: { concurrency: 1, hostDelayMs: 0 } } } });
+  const r = await go(cams, { config: { budgetMs: 4000, concurrency: 6, perSource: { slow: { concurrency: 1, hostDelayMs: 0 } } } });
   const by = (s) => Object.values(r.doc.cameras).filter((c, i) => cams[i].sourceId === s);
   assert.ok(by('fast').every((c) => c.status === 'reachable'));
   assert.ok(by('slow').some((c) => c.status === 'unknown' && c.reason === 'time-budget'));

@@ -73,7 +73,7 @@ const plural = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
 <Base title={`${city} traffic cameras: ${n} official links | ${SITE_NAME}`} description={`${n} ${info.agency} traffic cameras near ${city}, ${regionName}${onRoads && `,${onRoads}`}${top ? `, mostly ${top}` : ''}. Official links, last updated ${regionDate}.`} route={cityRoute(region, city)} crumbs={[{ name: 'All cameras', route: '/cameras/' }, { name: country.countryName, route: countryRoute(country.countrySlug) }, { name: regionName, route: regionRoute(region) }, { name: city, route: cityRoute(region, city) }]} noindex={!isIndexable(n) || !cityIndexed(region, city) || !cityQuality(here).indexable}>
   <h1>{city} traffic cameras: {n}</h1>
   <FreeLine />
-  <LiveWall cams={here} health={loadHealth()} title={`Live in ${city} now`} pool={24} />
+  {here.length > 6 && <LiveWall cams={here} health={loadHealth()} title={`Live in ${city} now`} pool={24} />}
   <p class="jump"><a href="#camera-list">All {n} cameras</a>{live.length > 0 && <a href={`#b-${live[0].id}`}>Alerts</a>}</p>
   <p class="notice">Do not use this page while driving.</p>
   {ga.within > ga.exact && <p>{ga.exact} cameras listed under {city}, <a href="#greater">{ga.within} within {ga.km} km</a>.</p>}
