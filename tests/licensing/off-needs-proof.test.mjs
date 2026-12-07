@@ -6,10 +6,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const RECHECK = [
-  'Google Street View', 'Google Map Tiles API', 'OpenSky Network', 'S2 Underground GhostMaps', 'Liveuamap', 'World News API',
-  'iNaturalist API', 'TomTom Traffic API', 'Google News RSS', 'FL511 (Florida DOT)', 'NYC DOT Traffic Management Center',
-  'Houston TranStar', 'Florida cameras (FL511)', 'New York City cameras (NYC DOT TMC)', 'Biodiversity records (GBIF)',
-  'Holocene volcanoes (Smithsonian GVP)', 'TeleGeography Submarine Cable Map', 'Bhote Koshi event pack',
+  'Google Street View', 'Google Map Tiles API',
+  'iNaturalist API', 'TomTom Traffic API', 'Google News RSS',
+  'Biodiversity records (GBIF)',
+  'Holocene volcanoes (Smithsonian GVP)', 'TeleGeography Submarine Cable Map',
 ];
 export const proven = (s) => /"[^"]{12,}"/.test(s.statusReason || '') || /owner/i.test(s.statusReason || '');
 

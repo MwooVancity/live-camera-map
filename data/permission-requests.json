@@ -605,7 +605,8 @@
    "contactType": "form",
    "contactSource": "https://www.adsbexchange.com/contact/ ; https://github.com/adsbfi/opendata (no email); airplanes.live not found",
    "whatWeNeed": "display your aircraft positions as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "paid-later",
+   "why": "Sold as a paid product; buy once revenue starts (owner 2026-12-06)."
   },
   {
    "id": "us-wind-turbines",
@@ -637,7 +638,8 @@
    "contactType": "form",
    "contactSource": "https://poweroutage.us/products (email obfuscated) ; https://poweroutage.us/legal/apitermsofuse",
    "whatWeNeed": "display your power outage data as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "paid-later",
+   "why": "Sold as a paid product; buy once revenue starts (owner 2026-12-06)."
   },
   {
    "id": "gbif-occurrences",
@@ -886,7 +888,8 @@
    "contactType": "form",
    "contactSource": "https://cneos.jpl.nasa.gov/contact/",
    "whatWeNeed": "display your fireball events as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "not-needed",
+   "why": "US federal work (NASA JPL): 17 USC 105, no copyright; credit the agency. Check the page for third-party content first."
   },
   {
    "id": "aurorasaurus",
@@ -939,7 +942,8 @@
    "contactType": "form",
    "contactSource": "https://www.faa.gov/air_traffic/flight_info",
    "whatWeNeed": "display your airport delay and ground stop status as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "not-needed",
+   "why": "US federal work (FAA): 17 USC 105, no copyright; credit the agency. Check the page for third-party content first."
   },
   {
    "id": "entsoe",
@@ -1023,7 +1027,8 @@
    "contactType": "form",
    "contactSource": "https://www.usgs.gov/programs/VHP/multimedia/webcams",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "not-needed",
+   "why": "US federal work (USGS): 17 USC 105, no copyright; credit the agency. Check the page for third-party content first."
   },
   {
    "id": "earthcam",
@@ -1033,7 +1038,8 @@
    "contactType": "form",
    "contactSource": "https://www.earthcam.com/company/contact.php",
    "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-   "status": "to-send"
+   "status": "paid-later",
+   "why": "Sold as a paid product; buy once revenue starts (owner 2026-12-06)."
   },
   {
    "id": "tourist-skylinewebcams",
@@ -1233,7 +1239,8 @@
    "contactType": "form",
    "contactSource": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
    "whatWeNeed": "embed your ISS live video with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "not-needed",
+   "why": "US federal work (NASA): 17 USC 105, no copyright; credit the agency. Check the page for third-party content first."
   },
   {
    "id": "cbp-border-waits",
@@ -1296,7 +1303,8 @@
    "contactType": "form",
    "contactSource": "https://electricitymaps.com/contact-us",
    "whatWeNeed": "display your grid carbon data as a map layer with attribution on a free commercial site",
-   "status": "to-send"
+   "status": "paid-later",
+   "why": "Sold as a paid product; buy once revenue starts (owner 2026-12-06)."
   },
   {
    "id": "who-outbreaks",
