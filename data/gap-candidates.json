@@ -4387,7 +4387,7 @@
       "category": "infrastructure",
       "name": "Nuclear facilities",
       "from": "world-monitor-features s6, gap-v3-part5-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "IAEA PRIS",
       "feedUrl": "",
       "licenceQuote": "unknown (page rendered empty)",
@@ -4399,7 +4399,7 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 3,
-      "note": "IAEA asked for details 2026-12-07; answered (PRIS, credit, monthly). Waiting.",
+      "note": "IAEA asked for details 2026-12-07; answered (PRIS, credit, monthly). Waiting.; 12-08: built from Wikidata (CC0) because IAEA PRIS pages carry no coordinates; IAEA said yes with citation by email 12-08 for PRIS data (not used yet)",
       "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
       "helper12_08": {
         "verdict": "NOT FOUND",
