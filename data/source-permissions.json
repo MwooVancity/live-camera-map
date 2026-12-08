@@ -9468,6 +9468,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "nws-tsunami-warning-centers",
+      "name": "NWS Tsunami Warning Centers (NTWC Palmer, PTWC Honolulu) Atom feeds, tsunami.gov",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "US federal (NOAA/NWS). The information on National Weather Service (NWS) Web pages are in the public domain, unless specifically noted otherwise, and may be used without charge for any lawful purpose; do not claim it as your own or imply endorsement.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "US federal data, public domain; checked 2026-12-08 at https://www.weather.gov/disclaimer: \"The information on National Weather Service (NWS) Web pages are in the public domain, unless specifically noted otherwise, and may be used without charge for any lawful purpose\"",
+      "attribution": "\"Tsunami messages: NOAA/NWS Tsunami Warning Centers (tsunami.gov)\"",
+      "provenance": "https://www.weather.gov/disclaimer",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "The information on National Weather Service (NWS) Web pages are in the public domain, unless specifically noted otherwise, and may be used without charge for any lawful purpose",
+        "url": "https://www.weather.gov/disclaimer"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }

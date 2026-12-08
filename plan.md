@@ -4,11 +4,13 @@ Goal: every GEV layer on our own pages, globe-first, licensed. Old plans: docs/a
 
 ## Next (top to bottom; the Stop hook reads this heading)
 Source of truth: graphify-out/graph.json + docs/chatgpt-prompts/2026-12-07-gev-feature-list.md. Port rows in order; each = licence row check, globe layer, test, commit.
-1. OWNER: deploy hold (production.yml off); go-live word; UCDP token; Fuel UK; Roundshot partnership; Sweden login.
-2. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
+1. NOW: Build licence-allowed gap candidates, keyless first, re-check each licence on its own page: ea-flood-england, day-night-line, ourairports, wikipedia-geosearch, nasa-gibs, wikidata-landmarks, military-flights, visible-passes, pegelonline, dwd-germany, sondehub-balloons, safecast-radiation.
+2. OWNER: go-live word; London buses need a free Bus Open Data Service account (TfL API has arrivals only, no GPS; checked swagger 12-08) (deploy back on 12-08, noindex kept); UCDP token; Fuel UK; Roundshot partnership; Sweden login.
+3. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
 
 ## Facts to keep
-- PM2.5 globe dots built 12-07; appear on first production run with OPENAQ_API_KEY (held).
+- Gap tracker 12-08: 38 candidates licence-allowed, 106 unknown (check after). emsc-lastquake, us-drought marked built.
+-  built 12-07; appear on first production run with OPENAQ_API_KEY (held).
 - Bike share: AMBici (CC0) not added; nextbike system id unknown (gbfs.nextbike.net list 404 on 12-07).
 - Never rerun ops/audit/build-inventory.mjs blind: diff by id first. Server (Hetzner) live since 12-06.
 - Paid data waits for revenue (Google 3D, TomTom, Liveuamap, World News API, Windy).

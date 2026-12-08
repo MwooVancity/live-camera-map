@@ -261,6 +261,17 @@ export const PARTS = {
     perm: ['holocene-volcanoes-smithsonian-gvp-gvp-holocene-volcanoes-webservices-volcano-si'], url: 'https://webservices.volcano.si.edu/geoserver/GVP-VOTW/ows?service=WFS&version=2.0.0&request=GetFeature&typeName=GVP-VOTW:Smithsonian_VOTW_Holocene_Volcanoes&outputFormat=application/json',
     read: (d) => ({ asof: null, rows: list(d?.features, 'gvp').map((f) => ({ vn: num(f.properties?.Volcano_Number), name: s(f.properties?.Volcano_Name, 80), type: s(f.properties?.Primary_Volcano_Type, 60), country: s(f.properties?.Country, 60), last: num(f.properties?.Last_Eruption_Year), lon: num(f.geometry?.coordinates?.[0]), lat: num(f.geometry?.coordinates?.[1]) })).filter((r) => r.name && r.vn !== null && r.lat !== null && r.lon !== null) }),
   },
+  // tsunami messages from both US warning centres (warning, advisory, watch, information), last 30 days
+  tsunami: {
+    perm: ['nws-tsunami-warning-centers'], urls: ['https://www.tsunami.gov/events/xml/PAAQAtom.xml', 'https://www.tsunami.gov/events/xml/PHEBAtom.xml'], text: true,
+    read: (feeds) => {
+      const tag = (e, t) => (e.match(new RegExp('<' + t + '[^>]*>([\\s\\S]*?)</' + t + '>')) || [])[1]?.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() || '';
+      const field = (e, k) => (tag(e, 'summary').match(new RegExp(k + ':\\s*([^*]+?)(?=\\s+(Bulletin|Preliminary|Lat/Lon|Affected|Note|Definition)|$)')) || [])[1]?.trim() || '';
+      const rows = feeds.flatMap((t, i) => String(t).split('<entry>').slice(1).map((e) => ({ centre: i ? 'Pacific Tsunami Warning Center' : 'National Tsunami Warning Center', place: s(tag(e, 'title'), 120), category: s(field(e, 'Category'), 40), mag: s(field(e, 'Preliminary Magnitude'), 20), note: s((tag(e, 'summary').match(/Note:\s*\*?\s*([^.]*\.)/) || [])[1], 160), at: iso(tag(e, 'updated')), lat: num(+tag(e, 'geo:lat')), lon: num(+tag(e, 'geo:long')), url: s((e.match(/rel="alternate"[^>]*href="([^"]+)"/) || [])[1], 300) })))
+        .filter((r) => r.place && r.at && r.lat !== null && r.lon !== null && Date.now() - Date.parse(r.at) < 30 * 864e5);
+      return { asof: rows.map((r) => r.at).sort().at(-1) ?? null, rows };
+    },
+  },
   dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
   datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
 };
