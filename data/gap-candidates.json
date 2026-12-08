@@ -4205,7 +4205,7 @@
       "category": "people+nature",
       "name": "Citizen radiation readings",
       "from": "gap-v3-part6-claude, world-monitor-features s6",
-      "status": "candidate",
+      "status": "built",
       "source": "Safecast",
       "feedUrl": "https://api.safecast.org/system/measurements.csv",
       "licenceQuote": "CC0 ... public domain designation",
