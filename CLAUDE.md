@@ -11,6 +11,7 @@ Trusted, beautiful, free live-world atlas: every layer on a glowing 3D globe, pl
 - "Done", "fixed", "working", "live", "pushed": only after reading the real result (git log, the page, the file).
 - Not checked = say "I haven't checked" or "my guess", never a confident sentence. "I don't know yet; checking" is always fine.
 - Found I was wrong = first line of my next reply says so, unasked.
+- Enforced: Stop hook ops/harness/hook-truth.mjs blocks a claim with no tool run or no named proof (test in pre-commit).
 
 ## Hard rules
 - Globe way (owner 12-07): every layer = a switch on the glowing globe with a time card; tap a dot = card (picture if licensed, what, where, when, source, nearby cameras). Copy only what docs/chatgpt-prompts/2026-12-07-godsviewai-audit.md saw.

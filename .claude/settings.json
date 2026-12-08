@@ -3,6 +3,9 @@
     "UserPromptSubmit": [
       { "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/ops/harness/hook-prompt.mjs\"" }] }
     ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/ops/harness/hook-truth.mjs\"" }] }
+    ],
     "PreToolUse": [
       { "matcher": "Edit|Write|NotebookEdit|Bash|PowerShell", "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/ops/harness/hook-pretool.mjs\"" }] }
     ]
