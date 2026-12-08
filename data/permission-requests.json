@@ -330,8 +330,12 @@
       "contactType": "email",
       "contactSource": "https://www.inaturalist.org/terms (address unverified on page; Acartia not looked up)",
       "whatWeNeed": "display your wildlife sightings as a map layer with attribution on a free commercial site",
-      "status": "sent",
-      "sentAt": "2026-12-07"
+      "status": "answered",
+      "sentAt": "2026-12-07",
+      "answer": "yes-conditions",
+      "answeredAt": "2026-12-08",
+      "answerQuote": "iNaturalist Support (Tony): \"Please abide by the licenses of the data and photos, and by our recommended API limits.\"",
+      "followUp": "built with only CC0/CC BY/CC BY-SA records, observer credited, no photos; one request per run (200 records)"
     },
     {
       "id": "ucdp-conflict",

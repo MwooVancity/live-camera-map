@@ -10379,6 +10379,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "inaturalist-observations",
+      "name": "iNaturalist research-grade observations (api.inaturalist.org/v1/observations, license=cc0,cc-by,cc-by-sa)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Written answer from iNaturalist Support (email 2026-12-08, recorded in data/permission-requests.json): \"Please abide by the licenses of the data and photos, and by our recommended API limits.\" Each observation carries its own licence; we request only CC0, CC BY and CC BY-SA records (commercial reuse allowed), name the observer and the licence on every card, and show no photos.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "iNaturalist email 2026-12-08: \"Please abide by the licenses of the data and photos, and by our recommended API limits.\"; per-record licence filter cc0,cc-by,cc-by-sa",
+      "attribution": "\"Observations: iNaturalist (observer named on each card)\"",
+      "provenance": "https://www.inaturalist.org/pages/terms ; email 2026-12-08 (Gmail thread \"Permission to show Wildlife sightings (iNaturalist + Acartia) on godsatlas.com\")",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Please abide by the licenses of the data and photos, and by our recommended API limits.",
+        "url": "https://www.inaturalist.org/pages/terms"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }

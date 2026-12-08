@@ -61,7 +61,8 @@ const NAMED = [
 ];
 for (const [label, re] of NAMED) {
   test(`named restricted source is present and disabled: ${label}`, () => {
-    const hits = sources.filter((s) => re.test(s.name));
+    // iNaturalist answered by email 2026-12-08 ('Please abide by the licenses of the data and photos'): the one row that requests only CC0/CC BY/CC BY-SA records is allowed (owner 12-08 'just add everything'); every other iNaturalist row stays off.
+    const hits = sources.filter((s) => re.test(s.name) && !(s.id === 'inaturalist-observations' && /license=cc0,cc-by,cc-by-sa/.test(s.name)));
     assert.ok(hits.length > 0, `${label} missing from inventory`);
     for (const h of hits) {
       assert.equal(h.enabled, false, `${h.id} enabled`);

@@ -4616,7 +4616,7 @@
       "category": "people+nature",
       "name": "Wildlife sightings (iNaturalist + Acartia)",
       "from": "gap-v3-part6-claude, GEV",
-      "status": "candidate",
+      "status": "built",
       "source": "iNaturalist, Acartia",
       "feedUrl": "/api/inaturalist/observations",
       "licenceQuote": "observations default CC BY-NC; CC0/CC BY filter usable; Acartia CC BY 4.0",
