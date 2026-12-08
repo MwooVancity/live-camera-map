@@ -782,7 +782,8 @@
         "status": "unverified",
         "quote": "",
         "url": ""
-      }
+      },
+      "recheck20261208": "Read https://www.arcgis.com/sharing/rest/content/items/d1c32af3212341869b3c810f1a215824?f=json: licenseInfo is a liability/accuracy disclaimer only, no use restriction; accessInformation names US DOI Office of Wildland Fire, USDA Forest Service, NPS, FWS, BIA, BLM (federal) and a national association. Kept on: no restricting sentence found."
     },
     {
       "id": "s2-underground-ghostmaps-github-com-s2underground-ghostmaps",
@@ -9151,7 +9152,8 @@
       },
       "metadataGrandfather": {
         "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear, so no sentence permits publishing names and coordinates"
-      }
+      },
+      "recheck20261208": "Read https://docs.openaq.org/about/terms: \"utilizing our official, hosted API implementation to develop products or services that substantially duplicate or directly compete with OpenAQ’s core offerings is prohibited.\" Attribution to OpenAQ required. Whether our PM2.5 globe competes is an owner decision (plan.md OWNER)."
     },
     {
       "id": "european-air-quality-index-european-environment-agency-airindex-eea-europa-eu",
