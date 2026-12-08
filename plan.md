@@ -4,8 +4,8 @@ Goal: every GEV layer on our own pages, globe-first, licensed. Old plans: docs/a
 
 ## Next (top to bottom; the Stop hook reads this heading)
 Source of truth: graphify-out/graph.json + docs/chatgpt-prompts/2026-12-07-gev-feature-list.md. Port rows in order; each = licence row check, globe layer, test, commit.
-1. WAITING 2026-12-08 on: next scheduled production deploy (cron :47 every 3 h). Deploy 48087475134 checked 12-08: live pages show today's layers, noindex kept. NO2 + sea ice ship in the deploy after; that one is the first without the duplicate test run (3b751b8): measure its time (expect ~35 min). Picture layers: NO2 and sea ice done; LHASA skipped (GIBS has only a 2000 static map).
-2. OWNER: approve Iceland webcam pictures; go-live word; London buses: BODS account; GloFAS EWDS account; keys: 511NY, AISStream, NPS; accounts: Network Rail, opentransportdata.swiss; reply to IAEA PRIS with the page link once built; GBIF asked what "pictures" means; Estonia cameras: register at tarktee.ee DATEX II form; UCDP token; Fuel UK; Roundshot partnership; Sweden login.
+1. NOW: Build the email-yes sources not yet built: GBIF species map (needs 2-tile overlay, EPSG:4326 tiles), US snow depth (NOHRSC said public domain; find a point or picture feed), IAEA PRIS nuclear plants (no API: one snapshot from pris.iaea.org with their citation). Done 12-08: World ports, AZ/WI/MB/NB 511 (Alaska waits on its CI run).
+2. OWNER: go-live word; Iceland webcam pictures; keys: 511NY, NPS, Taiwan TDX (log in, copy Client Id+Secret; approved 12-08); accounts: London BODS, GloFAS EWDS, Network Rail, opentransportdata.swiss, Estonia DATEX II form (yes on file); replies: IAEA PRIS wants the page link, GBIF asks what "pictures" means; UCDP token; Fuel UK; Roundshot; Sweden login.
 3. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
 
 ## Facts to keep
