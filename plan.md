@@ -8,9 +8,9 @@ Source of truth: graphify-out/graph.json + docs/chatgpt-prompts/2026-12-07-gev-f
 2. OWNER (Chrome tabs open 12-08): finish BODS, Network Rail, opentransportdata.swiss, ECMWF (GloFAS) with a password; Estonia DATEX (tab reloaded 12-08: refill, tick terms, Register); sign in to TDX and 511NY (saved logins) to copy keys; go-live word; Iceland pictures; replies to IAEA (page link) and GBIF; UCDP token; Fuel UK; Roundshot; Sweden login.
 3. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
 5. WAITING 2026-12-08 on: the next production run (none since 14:56 UTC). Deploy speed: its timings timings (gate fixed 60ce540); then merge the two site builds (~3.6 min) and move the map build to its own parallel job (~3.7 min); set timeout 60.
-6. Phone width not checked for any new card or the camera video buttons (Chrome will not resize). Desktop 12-08: pictures from SDO, USGS river cams, PhenoCam, NOAA buoys, iNaturalist, USGS volcanoes all render with no-referrer; NPS needs the production key to check.
 
 ## Facts to keep
+- 12-08 phone check (390 px frame in Chrome): Delaware live video plays (217 px wide beside Save), 44 px buttons, no sideways scroll on camera and radio pages.
 - 12-08: rocket landing dots dropped: droneship landings have no coordinates in Launch Library (lat/lon null); launch cards already name the landing. Iceland Met Office webcams parked: 6 cams, pages give no positions.
 - AVO photos 12-08: staff photos public domain, third-party ones marked only on each details page (that page gave HTTP 500), so AVO photos stay off.
 - ChatGPT 12-08 licence audit: 22 allowed, 2 not, 13 need permission, 69 unverified. Rechecked 12-08: NIFC keep ON (arcgis licenseInfo is only a disclaimer); OpenAQ keep ON with written yes, but its terms bar "substantially duplicate or directly compete" use of the hosted API: owner aware.
