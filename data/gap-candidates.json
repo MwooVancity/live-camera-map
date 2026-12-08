@@ -1783,7 +1783,7 @@
       "category": "weather+earth",
       "name": "Germany river levels",
       "from": "gap-v3-part2-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "WSV PEGELONLINE",
       "feedUrl": "https://www.pegelonline.wsv.de/webservice/ueberblick",
       "licenceQuote": "DL-DE->Zero-2.0",

@@ -295,6 +295,11 @@ export const PARTS = {
     perm: ['safecast-measurements'], url: 'https://tt.safecast.org/devices',
     read: (d) => { const rows = list(d, 'safecast').map((x) => { const k = Object.keys(x).find((key) => /^lnd_/.test(key) && Number.isFinite(x[key])); return k && { cpm: num(x[k]), place: s([x.loc_name, x.loc_country].filter(Boolean).join(', '), 80), at: iso(x.when_captured), lat: num(x.loc_lat), lon: num(x.loc_lon) }; }).filter((r) => r && r.at && Date.now() - Date.parse(r.at) < 2 * 864e5 && r.lat !== null && r.lon !== null); return { asof: rows.map((r) => r.at).sort().at(-1) ?? null, rows }; },
   },
+  // German river gauges: level now and its state against the gauge's usual low/high water (PEGELONLINE)
+  pegel: {
+    perm: ['pegelonline-wsv'], url: 'https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations.json?includeTimeseries=true&includeCurrentMeasurement=true&timeseries=W',
+    read: (d) => { const rows = list(d, 'pegel').map((x) => { const m = x.timeseries?.[0]?.currentMeasurement; return m && { name: s(x.longname, 60), river: s(x.water?.longname, 60), cm: num(m.value), state: s(m.stateMnwMhw, 20), at: iso(m.timestamp), lat: num(x.latitude), lon: num(x.longitude), id: s(x.number, 20) }; }).filter((r) => r && r.name && r.at && r.lat !== null && r.lon !== null && Date.now() - Date.parse(r.at) < 864e5); return { asof: rows.map((r) => r.at).sort().at(-1) ?? null, rows }; },
+  },
   dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
   datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
 };

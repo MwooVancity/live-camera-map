@@ -9572,6 +9572,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "pegelonline-wsv",
+      "name": "PEGELONLINE (German Waterways and Shipping Administration) river gauges REST API",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Datenlizenz Deutschland Zero 2.0 (no conditions). Page text: \"Die Daten sind unter der Lizenz DL-DE->Zero-2.0 frei verfügbar.\"",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "DL-DE Zero 2.0 (free use, no attribution required); checked 2026-12-08 at https://www.pegelonline.wsv.de/webservice/ueberblick: \"Die Daten sind unter der Lizenz DL-DE->Zero-2.0 frei verfügbar.\"",
+      "attribution": "\"River levels: PEGELONLINE (WSV)\"",
+      "provenance": "https://www.pegelonline.wsv.de/webservice/ueberblick",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Die Daten sind unter der Lizenz DL-DE->Zero-2.0",
+        "url": "https://www.pegelonline.wsv.de/webservice/ueberblick"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }
