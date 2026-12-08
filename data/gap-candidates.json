@@ -722,7 +722,16 @@
       "value": 3,
       "effort": 2,
       "note": "AVO cams may be UAF-owned",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "ALLOWED",
+        "quote": "USGS-authored or produced data and information are considered to be in the U.S. Public Domain",
+        "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+        "commercialOk": true,
+        "pictures": "While the content of most USGS websites is in the U.S. Public Domain, not all information, illustrations, or photographs on our site are",
+        "note": "USGS copyrights page; AVO disclaimer page (avo.alaska.edu/about/disclaimer.php) returned an empty page, AVO-only cams unchecked",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "nps-webcams",
@@ -742,7 +751,16 @@
       "value": 3,
       "effort": 3,
       "note": "many partner (explore.org) streams; link-out only until terms read",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "ALLOWED",
+        "quote": "Thus, material created by the National Park Service and presented on this website, unless otherwise indicated, is generally considered in the public domain",
+        "url": "https://www.nps.gov/aboutus/disclaimer.htm",
+        "commercialOk": true,
+        "pictures": "However, not all materials appearing on this website, social media, and associated National Park Service material are in the public domain",
+        "note": "NPS disclaimer; API needs a free key; many park webcams are third-party hosted, check each",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "phenocam",
@@ -840,7 +858,16 @@
       "value": 2,
       "effort": 1,
       "note": "1 site",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NOT FOUND",
+        "quote": "",
+        "url": "",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "Tried irf.se/allsky/data.html, www2.irf.se/allsky/, irf.se/en/about-irf/ (31 bytes); no terms text found",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "ndbc-buoycams",
@@ -860,7 +887,16 @@
       "value": 2,
       "effort": 2,
       "note": "",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "ALLOWED",
+        "quote": "The information on National Weather Service (NWS) Web pages are in the public domain, unless specifically noted otherwise, and may be used without charge for any lawful purpose",
+        "url": "https://www.weather.gov/disclaimer",
+        "commercialOk": true,
+        "pictures": "",
+        "note": "NDBC buoycams page links to weather.gov/disclaimer; ndbc.noaa.gov/disclaimer.shtml gave permission denied",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "ontario-511-cameras",
@@ -978,7 +1014,16 @@
       "value": 1,
       "effort": 2,
       "note": "1 record, snippet only",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "ALLOWED",
+        "quote": "Creative Commons Attribution 4.0",
+        "url": "https://catalogue.data.wa.gov.au/dataset/coast-camera-dot-032",
+        "commercialOk": true,
+        "pictures": "",
+        "note": "Data WA dataset page Licence field = CC BY 4.0 (attribution required)",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "cornell-bird-cams",
@@ -998,7 +1043,16 @@
       "value": 3,
       "effort": 2,
       "note": "link-out only",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NOT FOUND",
+        "quote": "",
+        "url": "",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "allaboutbirds.org terms + cams pages and birds.cornell.edu/home/terms-of-use returned 403 bot block; stopped",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "windy-webcams",
@@ -1056,7 +1110,16 @@
       "value": 4,
       "effort": 5,
       "note": "ski/beach/tourism; Argos likely shows tourist webcams",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "RESTRICTED",
+        "quote": "Without VisioRay’s written authorisation, it is prohibited, for any purpose, including personal purposes: to record, download, copy, photograph, print, retransmit or republish the Content",
+        "url": "https://www.skylinewebcams.com/en/terms-of-use.html",
+        "commercialOk": false,
+        "pictures": "Without VisioRay’s written authorisation, it is prohibited, for any purpose, including personal purposes: to record, download, copy, photograph, print, retransmit or republish the Content",
+        "note": "SkylineWebcams terms; feratel imprint says contents protected by copyright; Panomax/Roundshot terms pages not found (404/no text)",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "alertcalifornia",
@@ -1232,7 +1295,16 @@
       "value": 4,
       "effort": 3,
       "note": "1,145",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NOT FOUND",
+        "quote": "",
+        "url": "",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "codot.gov/about/disclaimer and codot-disclaimer 404; cotrip.org help/terms and about/termsofuse are JS shells with no terms text",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "nebraska-511",
@@ -1252,7 +1324,16 @@
       "value": 3,
       "effort": 2,
       "note": "1,056",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NOT FOUND",
+        "quote": "",
+        "url": "",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "new.511.nebraska.gov (JS shell), dot.nebraska.gov/disclaimer/ and about/termsofuse: no licence text found",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "nyc-dot-tmc",
@@ -1291,7 +1372,16 @@
       "value": 3,
       "effort": 2,
       "note": "~350",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NEEDS KEY OR ACCOUNT",
+        "quote": "Requires a developer key",
+        "url": "https://511.alberta.ca/developers/doc",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "Developer doc says key needed; about/termsofuse 404 and about/disclaimer has no reuse terms",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "us-states-small-batch",
@@ -1311,7 +1401,16 @@
       "value": 4,
       "effort": 3,
       "note": "~4,080 total (third-party counts); check each 511 vendor agreement",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NEEDS KEY OR ACCOUNT",
+        "quote": "Requires a developer key",
+        "url": "https://www.nvroads.com/developers/doc",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "Only Nevada checked (key needed); 511sc.org/developers/doc returned 196 bytes; IN, SD, MT, KS, MA, MO, HI not opened",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "us-canada-unverified-batch",
@@ -1331,7 +1430,16 @@
       "value": 3,
       "effort": 4,
       "note": "counts unverified",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NOT FOUND",
+        "quote": "",
+        "url": "",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "Only 511virginia.org and drivenc.gov home pages opened, no terms found; 20 agencies need one-by-one checks",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "ottawa-cameras",
@@ -1351,7 +1459,16 @@
       "value": 3,
       "effort": 2,
       "note": "",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NOT FOUND",
+        "quote": "",
+        "url": "",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "traffic.ottawa.ca about-the-data page has no licence sentence (camera API needs certificate/email); open.ottawa.ca licence page is a JS app, text not readable",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "houston-transtar",
@@ -1390,7 +1507,16 @@
       "value": 4,
       "effort": 3,
       "note": "~780",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NOT FOUND",
+        "quote": "",
+        "url": "",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "michigan.gov its-data page returned 403 permission denied; stopped",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "pennsylvania-511pa",
@@ -1450,7 +1576,16 @@
       "value": 3,
       "effort": 2,
       "note": "reading this agreement may unlock ~15 states",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NEEDS KEY OR ACCOUNT",
+        "quote": "Requires a developer key",
+        "url": "https://511wi.gov/developers/doc",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "Developer doc says key needed; termsofuse/disclaimer pages 404",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "la-511",
@@ -1470,7 +1605,16 @@
       "value": 3,
       "effort": 2,
       "note": "we have Baton Rouge only",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NEEDS KEY OR ACCOUNT",
+        "quote": "Requires a developer key",
+        "url": "https://511la.org/developers/doc",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "Developer doc says key needed; 511la.org/about/disclaimer has only account terms, no reuse terms",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "ca-small-511",
@@ -1490,7 +1634,16 @@
       "value": 2,
       "effort": 2,
       "note": "",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NEEDS KEY OR ACCOUNT",
+        "quote": "Requires a developer key",
+        "url": "https://511.gnb.ca/developers/doc",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "NB and Yukon developer docs say key needed; PEI not opened; no reuse licence found",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "camera-aggregators",
@@ -1510,7 +1663,16 @@
       "value": 3,
       "effort": 2,
       "note": "discovery only; never copy the list as data source",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "ALLOWED",
+        "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction",
+        "url": "https://raw.githubusercontent.com/AidanWelch/OpenTrafficCamMap/master/LICENSE",
+        "commercialOk": true,
+        "pictures": "",
+        "note": "OpenTrafficCamMap MIT licence covers the repo only; underlying agency cameras still need their own terms; other aggregators not opened",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "lithuania-cameras",
@@ -1570,7 +1732,16 @@
       "value": 1,
       "effort": 1,
       "note": "1 cam",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NOT FOUND",
+        "quote": "",
+        "url": "",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "warendorf.de/impressum (no image licence text) and /webcam 404",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "webcam-romania-giroc",
@@ -1773,7 +1944,16 @@
       "value": 3,
       "effort": 2,
       "note": "",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NOT FOUND",
+        "quote": "",
+        "url": "",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "avalanche.org/terms-of-use/ and /avalanche-data-api/ returned same page with no terms text; /disclaimer/ 404",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "coral-reef-watch",
@@ -1851,7 +2031,16 @@
       "value": 3,
       "effort": 2,
       "note": "~5,000 stations",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "ALLOWED",
+        "quote": "La réutilisation des Jeux de données est régie par la licence ouverte Etalab",
+        "url": "https://hubeau.eaufrance.fr/page/conditions-generales",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "Hub'Eau CGU; Etalab Licence Ouverte (commercial reuse not quoted on this page, Etalab text itself not opened)",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "noaa-tides",
@@ -1974,7 +2163,16 @@
       "value": 2,
       "effort": 3,
       "note": "",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "ALLOWED",
+        "quote": "observation data, metadata, products, information, algorithms, including scientific source code, documentation, models, images, and research results are generally not copyrighted",
+        "url": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "Earthdata data-use guidance; gpm.nasa.gov landslide data page had no licence text",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "usgs-volcano-alerts",
@@ -2092,7 +2290,16 @@
       "value": 2,
       "effort": 3,
       "note": "Earthdata login",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "ALLOWED",
+        "quote": "Unless otherwise specified, you may use our photographs and imagery for commercial purposes; however, you may not re-sell them",
+        "url": "https://nsidc.org/about/data-use-and-copyright",
+        "commercialOk": true,
+        "pictures": "Photos and imagery may have different copyright restrictions and credits",
+        "note": "NSIDC data-use page; G02135 dataset page itself had no licence line; download may need Earthdata login",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "glims-glaciers",
@@ -2112,7 +2319,16 @@
       "value": 1,
       "effort": 3,
       "note": "",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NOT FOUND",
+        "quote": "",
+        "url": "",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "glims.org home, /about/ (404), /MapsAndDocs/datause.html (404), nsidc-0272 page: no terms text found",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "argo-floats",
@@ -2132,7 +2348,16 @@
       "value": 2,
       "effort": 3,
       "note": "",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "ALLOWED",
+        "quote": "If you use any Argo data, please cite the Argo DOI",
+        "url": "https://argo.ucsd.edu/data/",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "Argo data page; FAQ says files are freely available for download, although some require an account",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "jma-warnings",
@@ -2268,7 +2493,16 @@
       "value": 2,
       "effort": 3,
       "note": "",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NOT FOUND",
+        "quote": "",
+        "url": "",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "globalnaturewatch.org/terms and globalforestwatch.org/terms open the same terms; only says 'many of the datasets available without restriction'; per-dataset licence not opened",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "meteoalarm",
@@ -2288,7 +2522,16 @@
       "value": 4,
       "effort": 3,
       "note": "",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NOT FOUND",
+        "quote": "",
+        "url": "",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "meteoalarm.org redistribution-hub and terms pages are JS apps; no terms text extractable",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "glofas",
@@ -2477,7 +2720,16 @@
       "value": 2,
       "effort": 1,
       "note": "many operator-enable only",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "ALLOWED",
+        "quote": "The free geodata and geoservices of swisstopo may be used, distributed and made accessible",
+        "url": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices",
+        "commercialOk": true,
+        "pictures": "",
+        "note": "swisstopo only: 'may be enriched and processed and also used commercially'; IGN CGU says reuse follows each dataset licence; other agencies not checked",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "reservoir-levels",
@@ -2497,7 +2749,16 @@
       "value": 2,
       "effort": 3,
       "note": "50-70 day lag",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "ALLOWED",
+        "quote": "observation data, metadata, products, information, algorithms, including scientific source code, documentation, models, images, and research results are generally not copyrighted",
+        "url": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "Earthdata data-use guidance (ICESat-2 is NASA data); specific reservoir product page not identified",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "no2-sentinel5p",
@@ -2557,7 +2818,16 @@
       "value": 3,
       "effort": 2,
       "note": "",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NOT FOUND",
+        "quote": "",
+        "url": "",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "alerts.pelmorex.com/terms-and-conditions-of-use opened; only acceptance/revision sentences extracted, no reuse or redistribution sentence found in text",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "day-night-line",
@@ -2798,7 +3068,16 @@
       "value": 2,
       "effort": 3,
       "note": "",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NOT FOUND",
+        "quote": "",
+        "url": "",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "celestrak.org/SOCRATES/ and webmaster.php: no licence or terms text",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "satnogs",
@@ -2858,7 +3137,16 @@
       "value": 1,
       "effort": 3,
       "note": "",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NOT FOUND",
+        "quote": "",
+        "url": "",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "wikidata.org Wikidata:Licensing page loaded but CC0 sentence not extracted; MPC ObsCodes page has no terms",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "aurorasaurus",
@@ -2878,7 +3166,16 @@
       "value": 3,
       "effort": 3,
       "note": "answer marked OFF (no API)",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NOT FOUND",
+        "quote": "",
+        "url": "",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "aurorasaurus.org home (no terms), /terms (179 bytes) and /about (404)",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "imo-showers",
@@ -2918,7 +3215,16 @@
       "value": 2,
       "effort": 3,
       "note": "",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "ALLOWED",
+        "quote": "NASA content used in a factual manner that does not imply endorsement may be used without needing explicit permission",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "commercialOk": null,
+        "pictures": "The NASA Insignia, Logotype, identifiers, and imagery are not in the public domain",
+        "note": "neo-bolide.ndc.nasa.gov is a JS app that says data is publicly accessible; quote from NASA media guidelines",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "ams-fireball-reports",
@@ -2979,7 +3285,16 @@
       "note": "2026-12-06: downgraded from allowed; editorial use OK, commercial limited (endorsement, astronaut likeness); live video not addressed. Embedding NASA's own player is the safe route; check that player's terms.",
       "attribution": "Video: NASA",
       "licenceChecked": "2026-12-06",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "ALLOWED",
+        "quote": "NASA content used in a factual manner that does not imply endorsement may be used without needing explicit permission",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "commercialOk": null,
+        "pictures": "The NASA Insignia, Logotype, identifiers, and imagery are not in the public domain",
+        "note": "NASA media guidelines; video shown via YouTube embed",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "iss-telemetry",
@@ -2999,7 +3314,16 @@
       "value": 2,
       "effort": 1,
       "note": "off by default in GEV",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NOT FOUND",
+        "quote": "",
+        "url": "",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "isslive.com and nasa.gov ISS live page (404); no terms found for Lightstreamer telemetry",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "vessels",
@@ -3276,7 +3600,16 @@
       "value": 2,
       "effort": 2,
       "note": "",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NOT FOUND",
+        "quote": "",
+        "url": "",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "api.nsw.gov.au product page and fuelcheck terms are JS shells; no terms text extractable; API needs account",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "transit",
@@ -3296,7 +3629,16 @@
       "value": 5,
       "effort": 1,
       "note": "quick win: pick licensed feeds only",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NOT FOUND",
+        "quote": "",
+        "url": "",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "God's Eye View README is MIT for code only; each of 53 feeds needs its own licence check",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "transit-australia-nsw-vic",
@@ -3335,7 +3677,16 @@
       "value": 3,
       "effort": 2,
       "note": "Swiss FEDRO 2026-12-07: road cameras internal only; transit question unanswered.",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "ALLOWED",
+        "quote": "Open data: data that are freely available for anyone to use",
+        "url": "https://opentransportdata.swiss/en/terms-of-use/",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "Terms of use page; needs free API key; 'Use of the data service is free of charge below the limit'",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "sondehub-balloons",
@@ -3374,7 +3725,16 @@
       "value": 3,
       "effort": 1,
       "note": "quick win; p4 wrongly said layers.mjs ships bikes",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NOT FOUND",
+        "quote": "",
+        "url": "",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "systems.csv lists feeds only; api.citybik.es/v2 page has no licence text",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "ndw-netherlands",
@@ -3394,7 +3754,16 @@
       "value": 2,
       "effort": 3,
       "note": "",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "ALLOWED",
+        "quote": "Tenzij anders vermeld is op de inhoud van deze website de Creative Commons Zero (CC0 )  verklaring van toepassing",
+        "url": "https://www.ndw.nu/copyright",
+        "commercialOk": null,
+        "pictures": "Op foto's, video's, infographics en alle andere vormen van beeld is de CC0-verklaring niet van toepassing",
+        "note": "NDW copyright page (CC0 for site content; open data feed licence not separately confirmed)",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "mobility-database",
@@ -3414,7 +3783,16 @@
       "value": 2,
       "effort": 2,
       "note": "discovery only",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "ALLOWED",
+        "quote": "Metadata License: All metadata generated by MobilityData is licensed under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+        "url": "https://mobilitydatabase.org/terms-and-conditions",
+        "commercialOk": true,
+        "pictures": "",
+        "note": "Catalog metadata CC0; 'Content within the feeds is licensed by their respective data owners'",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "network-rail",
@@ -3434,7 +3812,16 @@
       "value": 3,
       "effort": 3,
       "note": "",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "ALLOWED",
+        "quote": "You are encouraged to use and re-use the Information that is available under this licence freely and flexibly, with only a few conditions",
+        "url": "https://www.networkrail.co.uk/who-we-are/transparency-and-ethics/transparency/open-data-feeds/network-rail-infrastructure-limited-data-feeds-licence/",
+        "commercialOk": true,
+        "pictures": "",
+        "note": "Network Rail data feeds licence (OGL-based); feed needs a free account",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "tfl-buses",
@@ -3531,7 +3918,16 @@
       "value": 3,
       "effort": 2,
       "note": "",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NEEDS KEY OR ACCOUNT",
+        "quote": "Requires a developer key",
+        "url": "https://511on.ca/developers/doc",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "Ontario only: developer doc says key needed; disclaimer page has warranty terms only; other provinces not opened",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "traffic-sim",
@@ -3570,7 +3966,16 @@
       "value": 1,
       "effort": 1,
       "note": "only for visitors with their own SDR",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "ALLOWED",
+        "quote": "License GPL-3.0",
+        "url": "https://github.com/wiedehopf/readsb",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "Data is the visitor's own receiver; readsb decoder licence shown; no third-party data licence applies",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "directions",
@@ -3590,7 +3995,16 @@
       "value": 2,
       "effort": 1,
       "note": "fair-use servers; public site load risk",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "RESTRICTED",
+        "quote": "No scraping, no heavy usage",
+        "url": "https://routing.openstreetmap.de/about.html",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "FOSSGIS usage policy: attribution and link required, light use only",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "gem-power-plants",
@@ -3610,7 +4024,16 @@
       "value": 4,
       "effort": 3,
       "note": "180,000+ facilities",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NOT FOUND",
+        "quote": "",
+        "url": "",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "GEM tracker page (download form) and /about/terms-of-use/, /creative-commons/ (404): no licence sentence found",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "wri-power-plants",
@@ -3731,7 +4154,16 @@
       "value": 3,
       "effort": 2,
       "note": "77,839 turbines",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "ALLOWED",
+        "quote": "Database are free and in the public domain",
+        "url": "https://energy.usgs.gov/uswtdb/",
+        "commercialOk": true,
+        "pictures": "",
+        "note": "USWTDB page 'License and Attribution' section",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "ember-energy",
@@ -3789,7 +4221,16 @@
       "value": 3,
       "effort": 3,
       "note": "",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NOT FOUND",
+        "quote": "",
+        "url": "",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "ENTSO-E transparency terms URL returned 400; entsoe.eu transparency page has no licence text; API needs account/token",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "us-bridges",
@@ -3868,7 +4309,16 @@
       "value": 3,
       "effort": 2,
       "note": "",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NOT FOUND",
+        "quote": "",
+        "url": "",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "msi.nga.mil WPI page returned 503 / JS shell; nga.mil privacy page no licence line",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "imf-portwatch",
@@ -3950,7 +4400,16 @@
       "value": 3,
       "effort": 3,
       "note": "IAEA asked for details 2026-12-07; answered (PRIS, credit, monthly). Waiting.",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NOT FOUND",
+        "quote": "",
+        "url": "",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "iaea.org/about/terms-of-use returned 403 bot block; PRIS home has no terms text; stopped",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "internet-outages-ioda",
@@ -3970,7 +4429,16 @@
       "value": 3,
       "effort": 3,
       "note": "answer: keep OFF until terms",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NOT FOUND",
+        "quote": "",
+        "url": "",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "ioda-api README raw URLs 404; ioda.inetintel.cc.gatech.edu/about is a JS shell",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "cloudflare-radar",
@@ -4393,7 +4861,16 @@
       "value": 2,
       "effort": 3,
       "note": "",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "ALLOWED",
+        "quote": "licence is one of 6 creative commons licences, and public domain",
+        "url": "https://aporee.org/maps/info/",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "Per-recording licence chosen by uploader; some may be non-commercial, check each",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "uk-crime",
@@ -4470,7 +4947,16 @@
       "value": 3,
       "effort": 2,
       "note": "",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "RESTRICTED",
+        "quote": "Sell, lease, or sublicense the Ticketmaster API or access thereto or derive revenues from the use or provision of the Ticketmaster API, whether for direct commercial or monetary gain or otherwise, except as set forth below",
+        "url": "https://developer.ticketmaster.com/support/terms-of-use/",
+        "commercialOk": false,
+        "pictures": "",
+        "note": "Ticketmaster developer terms; also 'Cache or store any Event Content other than for reasonable periods' forbidden",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "acled",
@@ -4684,7 +5170,16 @@
       "value": 1,
       "effort": 3,
       "note": "",
-      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
+      "helper12_08": {
+        "verdict": "NOT FOUND",
+        "quote": "",
+        "url": "",
+        "commercialOk": null,
+        "pictures": "",
+        "note": "Source unknown; OFAC search page and OpenSanctions licensing page (menu shows 'Non-commercial use' and commercial licensing) opened but no licence sentence extracted",
+        "status": "helper read the page 12-08; one quote (skylinewebcams) re-read by Claude and matched"
+      }
     },
     {
       "id": "lib-ak-statewide-imagery",
