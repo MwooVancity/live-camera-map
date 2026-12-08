@@ -21,7 +21,7 @@ const total = layers.reduce((n, l) => n + l.items.length, 0);
   for (const root of document.querySelectorAll<HTMLElement>('section.lg')) {
     const box = root.querySelector<HTMLElement>('.lg-earth')!, cv = box.querySelector('canvas')!, card = root.querySelector<HTMLElement>('.lg-card')!;
     type Item = [number, number, number, string, string[], string, string, [string, string][]?];
-    type Layer = { id: string; name: string; color: string; checked: string; credit: string; items: Item[]; on?: boolean; buf?: WebGLBuffer; rgb?: number[] };
+    type Layer = { id: string; name: string; color: string; checked: string; credit: string; items: Item[]; lines?: number[][]; on?: boolean; buf?: WebGLBuffer; lbuf?: WebGLBuffer; ln?: number; rgb?: number[] };
     const layers: Layer[] = JSON.parse(root.querySelector('.lg-data')!.textContent!);
     for (const l of layers) { l.on = true; l.rgb = [1, 3, 5].map((i) => parseInt(l.color.slice(i, i + 2), 16) / 255); }
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -76,7 +76,10 @@ const total = layers.reduce((n, l) => n + l.items.length, 0);
       // country outlines (Natural Earth, public domain), so a zoomed-in view still shows where you are
       const edges = prog('attribute vec2 p;uniform vec2 c,s;uniform float lo,la;varying float o;void main(){float h=p.y-lo;vec3 n=vec3(cos(p.x)*sin(h),sin(p.x),cos(p.x)*cos(h));vec3 m=vec3(n.x,n.y*cos(la)-n.z*sin(la),n.y*sin(la)+n.z*cos(la));o=m.z;gl_Position=vec4(c+m.xy*s,0.,1.);}',
         'precision mediump float;varying float o;void main(){if(o<0.)discard;float a=.42*smoothstep(0.,.25,o);gl_FragColor=vec4(vec3(.35,.85,1.)*a,a);}');
-      if (!globe || !dots || !edges) return;
+      // outlines a layer brings (fire perimeters), same projection as the borders, in the layer colour
+      const outline = prog('attribute vec2 p;uniform vec2 c,s;uniform float lo,la;varying float o;void main(){float h=p.y-lo;vec3 n=vec3(cos(p.x)*sin(h),sin(p.x),cos(p.x)*cos(h));vec3 m=vec3(n.x,n.y*cos(la)-n.z*sin(la),n.y*sin(la)+n.z*cos(la));o=m.z;gl_Position=vec4(c+m.xy*s,0.,1.);}',
+        'precision mediump float;varying float o;uniform vec3 k;void main(){if(o<0.)discard;float a=.95*smoothstep(0.,.2,o);gl_FragColor=vec4(k*a,a);}');
+      if (!globe || !dots || !edges || !outline) return;
       let edgeBuf: WebGLBuffer | null = null, edgeN = 0;
       fetch((document.querySelector<HTMLMetaElement>('meta[name=site-base]')?.content || '') + '/globe-borders.json').then((r) => (r.ok ? r.json() : [])).then((lines: number[][]) => {
         const seg: number[] = [];
@@ -85,6 +88,7 @@ const total = layers.reduce((n, l) => n + l.items.length, 0);
       }).catch(() => {});
       const quad = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      for (const l of layers) if (l.lines?.length) { const seg: number[] = []; for (const r of l.lines) for (let i = 0; i + 3 < r.length; i += 2) seg.push(r[i + 1] * rad, r[i] * rad, r[i + 3] * rad, r[i + 2] * rad); l.lbuf = gl.createBuffer()!; gl.bindBuffer(gl.ARRAY_BUFFER, l.lbuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(seg), gl.STATIC_DRAW); l.ln = seg.length / 2; }
       for (const l of layers) { l.buf = gl.createBuffer()!; gl.bindBuffer(gl.ARRAY_BUFFER, l.buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(l.items.flatMap((i) => [i[0] * rad, i[1] * rad, i[2]])), gl.STATIC_DRAW); }
       gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
       for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
@@ -95,6 +99,7 @@ const total = layers.reduce((n, l) => n + l.items.length, 0);
         gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
         gl.useProgram(globe); gl.bindBuffer(gl.ARRAY_BUFFER, quad); let a = gl.getAttribLocation(globe, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0); set(globe); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         if (edgeBuf) { gl.useProgram(edges); gl.bindBuffer(gl.ARRAY_BUFFER, edgeBuf); a = gl.getAttribLocation(edges, 'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0); set(edges); gl.drawArrays(gl.LINES, 0, edgeN); }
+        if (layers.some((l) => l.on && l.ln)) { gl.useProgram(outline); const uo = set(outline); a = gl.getAttribLocation(outline, 'p'); gl.enableVertexAttribArray(a); for (const l of layers) if (l.on && l.ln) { gl.bindBuffer(gl.ARRAY_BUFFER, l.lbuf!); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0); gl.uniform3f(uo('k'), l.rgb![0], l.rgb![1], l.rgb![2]); gl.drawArrays(gl.LINES, 0, l.ln); } }
         gl.useProgram(dots); const u = set(dots); const w = Math.max(10, R / zoom / 22) * (cv.width / W); a = gl.getAttribLocation(dots, 'p'); gl.enableVertexAttribArray(a);
         for (const l of layers) if (l.on && l.items.length) { gl.uniform1f(u('w'), w * (l.items.length > 1000 ? 0.6 : 1)); gl.bindBuffer(gl.ARRAY_BUFFER, l.buf!); gl.vertexAttribPointer(a, 3, gl.FLOAT, false, 0, 0); gl.uniform3f(u('k'), l.rgb![0], l.rgb![1], l.rgb![2]); gl.drawArrays(gl.POINTS, 0, l.items.length); }
       };

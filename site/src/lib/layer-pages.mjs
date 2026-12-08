@@ -113,8 +113,9 @@ export function globeOf(silo, parts, cams, now = new Date()) {
   for (const id of silo.parts) {
     const g = GLOBE[id], p = g && freshPart(parts, id, now);
     if (!p) continue;
-    const items = (p.pts || p.rows).filter((r) => Number.isFinite(r.lat) && Number.isFinite(r.lon)).filter((r) => id !== 'fires' || (r.contained !== 100 && now - Date.parse(r.updated) < 30 * 864e5)).map((r) => g.item(r, cams, now));
-    if (items.length) out.push({ id, name: g.name, color: g.color, checked: p.fetchedAt, credit: 'Source: ' + p.credit.split(' with a link')[0].replace(/\.$/, '') + '.', items });
+    const rows = (p.pts || p.rows).filter((r) => Number.isFinite(r.lat) && Number.isFinite(r.lon)).filter((r) => id !== 'fires' || (r.contained !== 100 && now - Date.parse(r.updated) < 30 * 864e5)), items = rows.map((r) => g.item(r, cams, now));
+    const lines = rows.flatMap((r) => r.rings || []); // fire outlines (NIFC), drawn as glowing lines
+    if (items.length) out.push({ id, name: g.name, color: g.color, checked: p.fetchedAt, credit: 'Source: ' + p.credit.split(' with a link')[0].replace(/\.$/, '') + '.', items, ...(lines.length ? { lines } : {}) });
   }
   return out;
 }

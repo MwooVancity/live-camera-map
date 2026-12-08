@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import LayerGlobe from '../../components/LayerGlobe.astro';
+import IssPass from '../../components/IssPass.astro';
 import { SITE_NAME } from '../../config.mjs';
 import { cameras } from '../../lib/data.mjs';
 import { regionRoute } from '../../lib/pages.mjs';
@@ -17,6 +18,7 @@ const layers = silo.layers.map((id) => LAYERS.find((l) => l.id === id));
 const route = `/layers/${silo.slug}/`;
 // News reads like a news front page: headlines first, white on black (owner 12-07); the globe follows.
 const news = silo.slug === 'news' ? (freshPart(parts, 'news')?.rows || []).slice(0, 40) : [];
+const iss = silo.slug === 'space' ? (freshPart(parts, 'stations')?.rows || []).find((r) => r.l1 && r.l2) : null;
 const hrs = (t) => { const h = Math.round((Date.now() - Date.parse(t)) / 36e5); return h < 1 ? 'under an hour ago' : h + ' h ago'; };
 ---
 <Base title={`${silo.title} | ${SITE_NAME}`} description={`${silo.lead} Free, no account, each row linked or credited to its source.`} route={route} crumbs={[{ name: 'Layers', route: '/layers/' }, { name: silo.name, route }]} noindex={Boolean(silo.noindex)}>
@@ -24,6 +26,7 @@ const hrs = (t) => { const h = Math.round((Date.now() - Date.parse(t)) / 36e5); 
   <p>{silo.lead}</p>
   {news.length > 0 && <ol class="news">{news.map((r, i) => <li class={i === 0 ? 'top' : ''}><a href={r.url} rel="noopener">{r.headline}</a><span>{r.publisher} · {r.place} · {r.mentions} reports · {hrs(r.time)}</span></li>)}</ol>}
   {globe.length > 0 && <LayerGlobe layers={globe} label={silo.h1} />}
+  {iss && <IssPass l1={iss.l1} l2={iss.l2} epoch={iss.epoch} />}
   <ul class="road-chips" aria-label="Open on the globe">{layers.map((l) => <li><a href={layerUrl(l)}>Open on the globe: {l.name}</a></li>)}</ul>
   <p class="notice">{silo.not}</p>
   {tables.filter((t) => t.id !== 'news').map((t) => (

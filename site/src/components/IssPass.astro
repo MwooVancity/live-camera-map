@@ -1,0 +1,54 @@
+---
+// "When will the ISS pass over me?" Orbit lines from CelesTrak (owner-approved 2026-11-24), maths by satellite.js (MIT), all in the visitor's browser.
+// The location never leaves the device.
+const { l1, l2, epoch } = Astro.props;
+---
+{l1 && l2 && (
+  <section class="iss" data-l1={l1} data-l2={l2}>
+    <h2>When will the space station pass over you?</h2>
+    <p>Times when the International Space Station is at least 10° above your horizon in the next 3 days. Your location stays on your device.</p>
+    <button type="button" class="iss-go">Find my next passes</button>
+    <p class="iss-msg" aria-live="polite"></p>
+    <ol class="iss-list"></ol>
+    <p class="iss-note">Calculated from the published orbit of {epoch ? epoch.slice(0, 10) : 'an unknown date'} (CelesTrak). Daytime passes are listed too; the station is easiest to see just after dusk or before dawn.</p>
+  </section>
+)}
+<script>
+  import { twoline2satrec, propagate, gstime, eciToEcf, ecfToLookAngles, degreesToRadians } from 'satellite.js';
+  for (const root of document.querySelectorAll<HTMLElement>('section.iss')) {
+    const msg = root.querySelector('.iss-msg')!, list = root.querySelector('.iss-list')!;
+    const rec = twoline2satrec(root.dataset.l1!, root.dataset.l2!);
+    const dirs = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
+    const dir = (az: number) => dirs[Math.round(((az * 180) / Math.PI + 360) % 360 / 45) % 8];
+    const look = (t: Date, obs: { longitude: number; latitude: number; height: number }) => {
+      const pv = propagate(rec, t); if (!pv || typeof pv.position === 'boolean' || !pv.position) return null;
+      return ecfToLookAngles(obs, eciToEcf(pv.position, gstime(t)));
+    };
+    const passes = (lat: number, lon: number) => {
+      const obs = { latitude: degreesToRadians(lat), longitude: degreesToRadians(lon), height: 0.05 }, min = degreesToRadians(10), out: { start: Date; peak: number; az0: number; az1: number; end: Date }[] = [];
+      let cur: (typeof out)[number] | null = null;
+      // ponytail: 20-second steps over 3 days (~13k orbit calls, a few ms); finer steps only if minute-accurate times are needed
+      for (let t = Date.now(); t < Date.now() + 3 * 864e5 && out.length < 8; t += 20e3) {
+        const a = look(new Date(t), obs); if (!a) continue;
+        if (a.elevation >= min) { if (!cur) cur = { start: new Date(t), peak: a.elevation, az0: a.azimuth, az1: a.azimuth, end: new Date(t) }; cur.peak = Math.max(cur.peak, a.elevation); cur.az1 = a.azimuth; cur.end = new Date(t); }
+        else if (cur) { out.push(cur); cur = null; }
+      }
+      return out;
+    };
+    root.querySelector('.iss-go')!.addEventListener('click', () => {
+      if (!navigator.geolocation) { msg.textContent = 'Your browser cannot share a location.'; return; }
+      msg.textContent = 'Finding your location…';
+      navigator.geolocation.getCurrentPosition((p) => {
+        const ps = passes(p.coords.latitude, p.coords.longitude);
+        const fmt = new Intl.DateTimeFormat(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+        msg.textContent = ps.length ? `Next ${ps.length} passes over you (your local time):` : 'No pass at least 10° high in the next 3 days.';
+        list.replaceChildren(...ps.map((x) => { const li = document.createElement('li'); li.textContent = `${fmt.format(x.start)}: rises in the ${dir(x.az0)}, up to ${Math.round((x.peak * 180) / Math.PI)}° high, sets in the ${dir(x.az1)} after ${Math.max(1, Math.round((+x.end - +x.start) / 6e4))} min`; return li; }));
+      }, () => { msg.textContent = 'Location not shared, so passes cannot be worked out.'; }, { maximumAge: 6e5, timeout: 15e3 });
+    });
+  }
+</script>
+<style>
+  .iss { margin: 20px 0; padding: 16px; background: var(--panel, #111); border-radius: 10px; }
+  .iss h2 { margin: 0 0 6px; } .iss-go { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--cta, #4cc2ff); color: var(--ctatext, #000); font: 600 1rem var(--font-body, sans-serif); cursor: pointer; }
+  .iss-list li { margin: 4px 0; } .iss-note, .iss-msg { color: var(--mut, #a3a3a3); font-size: .92rem; }
+</style>

@@ -35,11 +35,12 @@ A trusted, beautiful, free live-world atlas: every layer on a glowing 3D globe, 
 
 ## Facts and wording
 - Every figure from a source, file or command.
-- Say "answered our check at [time]", never "working" or "live" from HTTP alone; image time differs from check time.
+- Say "answered our check at [time]", never "working" or "live" from HTTP alone.
 - Never promise "free forever"; "No paid plan is currently offered" while true.
 
 ## Review loop
-- Phone + desktop screenshots per template change; fresh critic ("REJECT if you would not want this") must PASS; tests prove rules, not quality.
-- Plan-changing decisions: ChatGPT packet `docs/chatgpt-prompts/YYYY-MM-DD-slug.md` from TEMPLATE.md; read it all; verify; log it in plan.md section 9.
+- Phone + desktop screenshots per template change; fresh critic must PASS; tests prove rules, not quality.
+- Plan-changing decisions: ChatGPT packet `docs/chatgpt-prompts/YYYY-MM-DD-slug.md` (TEMPLATE.md); read all; verify.
+- Tasks (HARD, owner 12-07): one background job max; no second task to wait on or poll it.
 - One plan: tasks in plan.md; no new .md except packets and docs/archive/. plan.md <= 4 KB, this file <= 5 KB, lines <= 400 chars.
 - Stack: Astro static `site/`, Cloudflare Pages, GEV at /map/, JSON in `data/`, Node 22+. Deploy: `gh workflow run production.yml --ref main`. Dates ISO UTC; site name only in site/src/config.mjs.

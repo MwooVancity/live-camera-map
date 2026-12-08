@@ -16,6 +16,8 @@ const s = (v, n = 120) => (typeof v === 'string' || typeof v === 'number' ? Stri
 const num = (v) => (Number.isFinite(v) ? v : null);
 const iso = (v) => { const t = typeof v === 'number' ? v : Date.parse(v); return Number.isFinite(t) && t > 0 ? new Date(t).toISOString() : null; };
 const list = (x, what) => { if (!Array.isArray(x)) throw new Error(`${what}: not a list`); return x; };
+// outer outline of each polygon as flat [lon, lat, ...], every k-th point so a ring stays under 80 points
+const rings = (polys) => (Array.isArray(polys) ? polys : []).map((poly) => poly?.[0]).filter((r) => Array.isArray(r) && r.length > 2).map((r) => { const k = Math.ceil(r.length / 80); const pts = r.filter((_, i) => i % k === 0).concat([r[r.length - 1]]); return pts.flatMap((q) => [+(+q[0]).toFixed(3), +(+q[1]).toFixed(3)]).filter(Number.isFinite); }).filter((r) => r.length >= 6).slice(0, 4);
 const centre = (polys) => { const p = polys?.[0]?.[0]; if (!Array.isArray(p) || !p.length) return null; const lon = p.reduce((a, q) => a + q[0], 0) / p.length, lat = p.reduce((a, q) => a + q[1], 0) / p.length; return Number.isFinite(lat) && Number.isFinite(lon) ? { lat: +lat.toFixed(3), lon: +lon.toFixed(3) } : null; };
 const firstPt = (g) => { let c = g?.coordinates; while (Array.isArray(c?.[0])) c = c[0]; return c; };
 const top = (m, n) => [...m].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, n);
@@ -91,7 +93,7 @@ export const PARTS = {
   drought: { perm: ['us-drought-monitor-unl-edu'], text: true, get url() { const t = new Date(); return 'https://usdmdataservices.unl.edu/api/USStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=us&statisticsType=1&startdate=' + usd(new Date(t - 28 * 864e5)) + '&enddate=' + usd(t); }, read: droughtRows },
   aurora: { perm: ['noaa-swpc-ovation-aurora-services-swpc-noaa-gov'], url: 'https://services.swpc.noaa.gov/json/ovation_aurora_latest.json', read: auroraRows },
   wind: { perm: ['noaa-gfs-wind-noaa-gfs-bdp-pds-s3-amazonaws-com'], url: MAP + 'wind/manifest', read: (d) => { if (d.unavailable || !d.cycle?.validIso) throw new Error('wind: unavailable'); return { asof: iso(d.fetchedAt), rows: [{ model: s(d.model).toUpperCase(), run: iso(d.cycle.runIso), valid: iso(d.cycle.validIso) }] }; } },
-  fires: { perm: ['nifc-wfigs-wildland-fire-interagency-geospatial-services-arcgis-feature-service'], url: MAP + 'fire-perimeters', mayBeEmpty: true, read: (d) => ({ asof: iso(d.fetchedAt), rows: list(d.rows, 'fires').map((r) => ({ name: s(r.name), state: s(r.state).replace('US-', ''), county: s(r.county), acres: num(r.acres), contained: num(r.containedPct), updated: iso(r.updatedTime), ...centre(r.polygons) })).filter((r) => r.name && r.updated && r.lat !== undefined).sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 60) }) },
+  fires: { perm: ['nifc-wfigs-wildland-fire-interagency-geospatial-services-arcgis-feature-service'], url: MAP + 'fire-perimeters', mayBeEmpty: true, read: (d) => ({ asof: iso(d.fetchedAt), rows: list(d.rows, 'fires').map((r) => ({ name: s(r.name), state: s(r.state).replace('US-', ''), county: s(r.county), acres: num(r.acres), contained: num(r.containedPct), updated: iso(r.updatedTime), rings: rings(r.polygons), ...centre(r.polygons) })).filter((r) => r.name && r.updated && r.lat !== undefined).sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 60) }) },
   heat: { perm: ['nasa-firms-active-fires'], url: MAP + 'firms', read: (d) => ({ asof: iso(d.fetchedAt), rows: list(d.sources, 'heat').filter((x) => x.ok).map((x) => ({ source: s(x.source, 40), n: num(x.count) })) }) },
   launches: { perm: ['the-space-devs-launch-library-2-v2-3'], url: MAP + 'launches', read: (d) => ({ asof: null, rows: list(d.results, 'launches').map((r) => ({ name: s(r.name), status: s(r.status?.name, 60), net: iso(r.net), provider: s(r.launch_service_provider?.name, 80), pad: s(r.pad?.location?.name, 100) })).filter((r) => r.name && r.net).sort((a, b) => b.net.localeCompare(a.net)) }) },
   stations: {
@@ -102,7 +104,7 @@ export const PARTS = {
       for (let i = 0; i + 2 < l.length; i += 3) {
         if (!l[i + 1].startsWith('1 ') || !l[i + 2].startsWith('2 ')) throw new Error('stations: not orbit lines');
         const day = +l[i + 1].slice(18, 32), mm = +l[i + 2].slice(52, 63);
-        rows.push({ name: s(l[i]), id: l[i + 1].slice(2, 7).trim(), tilt: num(+l[i + 2].slice(8, 16)), minutes: mm > 0 ? Math.round(1440 / mm) : null, epoch: iso(Date.UTC(2000 + Math.floor(day / 1000), 0, 1) + (day % 1000 - 1) * 864e5) });
+        rows.push({ name: s(l[i]), id: l[i + 1].slice(2, 7).trim(), tilt: num(+l[i + 2].slice(8, 16)), minutes: mm > 0 ? Math.round(1440 / mm) : null, epoch: iso(Date.UTC(2000 + Math.floor(day / 1000), 0, 1) + (day % 1000 - 1) * 864e5), ...(l[i + 1].slice(2, 7).trim() === '25544' ? { l1: l[i + 1].trim(), l2: l[i + 2].trim() } : {}) });
       }
       return { asof: rows.map((r) => r.epoch).filter(Boolean).sort().at(-1) ?? null, rows };
     },
