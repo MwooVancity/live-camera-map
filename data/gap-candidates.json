@@ -1711,7 +1711,7 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 1,
-      "note": "GEV has it; we show Tallinn only; 12-08: tarktee.transpordiamet.ee is a script app with no terms in the page; avaandmed.eesti.ee search returned no API answer (301); stays unverified",
+      "note": "GEV has it; we show Tallinn only; 12-08: tarktee.transpordiamet.ee is a script app with no terms in the page; avaandmed.eesti.ee search returned no API answer (301); stays unverified; 12-08 later: WRITTEN YES by email from Transpordiamet (data/permission-requests.json estonia-tarktee): CC BY 4.0, commercial allowed, credit \"Source: Transpordiamet, tarktee.ee, CC BY 4.0\", data from the DATEX II gateway",
       "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
@@ -2472,7 +2472,7 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 2,
-      "note": "per-provider licences apply; 12-08: already live (part airquality); OpenAQ terms read at docs.openaq.org/about/terms forbid products that directly compete; owner decides (plan.md OWNER)",
+      "note": "per-provider licences apply; 12-08: already live (part airquality); OpenAQ terms read at docs.openaq.org/about/terms forbid products that directly compete; owner decides (plan.md OWNER); 12-08 later: CORRECTION: OpenAQ answered yes-with-conditions by email on 12-07 (data/permission-requests.json air-quality); not an owner decision",
       "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
