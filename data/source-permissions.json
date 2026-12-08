@@ -10353,6 +10353,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "nps-webcams-api",
+      "name": "National Park Service webcams list (developer.nps.gov/api/v1/webcams, key on the owner account)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Thus, material created by the National Park Service and presented on this website, unless otherwise indicated, is generally considered in the public domain. The same page warns that not all material on the site is public domain; we show only names, parks, positions and a link to the NPS webcam page, no pictures.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Read 2026-12-08 at https://www.nps.gov/aboutus/disclaimer.htm: \"Thus, material created by the National Park Service and presented on this website, unless otherwise indicated, is generally considered in the public domain.\"",
+      "attribution": "\"Webcams: U.S. National Park Service\"",
+      "provenance": "https://www.nps.gov/aboutus/disclaimer.htm ; data: https://developer.nps.gov/api/v1/webcams",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Thus, material created by the National Park Service and presented on this website, unless otherwise indicated, is generally considered in the public domain.",
+        "url": "https://www.nps.gov/aboutus/disclaimer.htm"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }

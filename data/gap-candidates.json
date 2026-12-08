@@ -738,7 +738,7 @@
       "category": "cameras",
       "name": "US National Park webcams",
       "from": "gap-v3-part1-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "NPS API",
       "feedUrl": "developer.nps.gov/api/v1/webcams",
       "licenceQuote": "terms not found",
