@@ -356,6 +356,19 @@ export const PARTS = {
     perm: ['noaa-coral-reef-watch'], url: 'https://coralreefwatch.noaa.gov/product/vs/vs_polygons.json',
     read: (d) => { const rows = list(d?.features, 'coral').filter((f) => f.geometry?.type === 'Point').map((f) => { const p = f.properties || {}; return { name: s(p.name, 80), level: num(+p.alert), dhw: num(+p.dhw), anom: num(+p.ssta), sst: num(+p.sst), date: s(p.date, 10), page: s(p.gauge_page, 80), lat: num(f.geometry.coordinates[1]), lon: num(f.geometry.coordinates[0]) }; }).filter((r) => r.name && r.level !== null && r.lat !== null && r.lon !== null); return { asof: rows.map((r) => r.date).sort().at(-1) ? rows.map((r) => r.date).sort().at(-1) + 'T12:00:00Z' : null, rows }; },
   },
+  // space weather now (NOAA SWPC): latest Kp, solar wind, today's NOAA scales and flare odds; a table, no places
+  spacewx: {
+    perm: ['noaa-swpc-ovation-aurora-services-swpc-noaa-gov'], urls: ['https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json', 'https://services.swpc.noaa.gov/products/summary/solar-wind-speed.json', 'https://services.swpc.noaa.gov/products/noaa-scales.json', 'https://services.swpc.noaa.gov/json/solar_probabilities.json'],
+    read: ([kp, wind, sc, pr]) => {
+      const k = list(kp, 'spacewx').filter((x) => x && Number.isFinite(+x.Kp)).at(-1), w = list(wind, 'spacewx')[0], now = sc?.['0'], p = [...list(pr, 'spacewx')].sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
+      const rows = [];
+      if (k) rows.push({ what: 'Kp index (geomagnetic activity, 0 to 9; 5 or more is a storm)', now: String(+k.Kp), at: iso(k.time_tag + 'Z') });
+      if (w && Number.isFinite(+w.proton_speed)) rows.push({ what: 'Solar wind speed', now: +w.proton_speed + ' km/s', at: iso(w.time_tag) });
+      if (now) for (const [x, name] of [['R', 'Radio blackout (R1 to R5)'], ['S', 'Solar radiation storm (S1 to S5)'], ['G', 'Geomagnetic storm (G1 to G5)']]) rows.push({ what: name, now: now[x]?.Scale && now[x].Scale !== '0' ? x + now[x].Scale + ' (' + s(now[x].Text, 20) + ')' : 'None', at: iso(now.DateStamp + 'T' + now.TimeStamp + 'Z') });
+      if (p) rows.push({ what: 'Chance of an M-class flare today', now: num(+p.m_class_1_day) + '%', at: iso(p.date + 'Z') }, { what: 'Chance of an X-class flare today', now: num(+p.x_class_1_day) + '%', at: iso(p.date + 'Z') });
+      return { asof: rows.map((r) => r.at).filter(Boolean).sort().at(-1) ?? null, rows };
+    },
+  },
   dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
   datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
 };

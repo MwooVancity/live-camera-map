@@ -4,7 +4,7 @@ Goal: every GEV layer on our own pages, globe-first, licensed. Old plans: docs/a
 
 ## Next (top to bottom; the Stop hook reads this heading)
 Source of truth: graphify-out/graph.json + docs/chatgpt-prompts/2026-12-07-gev-feature-list.md. Port rows in order; each = licence row check, globe layer, test, commit.
-1. NOW: Verify ChatGPT 12-08 ALLOWED claims on each page, then build, in its order: swpc-solar-panel, dscovr-epic, digitraffic-marine-ais, bnetza-chargers, then jma-warnings (needs area centres, see tracker note). Verdicts in gap-candidates field chatgpt12_08 (UNVERIFIED). Later: picture overlay on the globe (unlocks NO2 from GIBS TROPOMI tiles).
+1. NOW: Verify ChatGPT 12-08 ALLOWED claims on each page, then build, in its order: dscovr-epic, digitraffic-marine-ais, bnetza-chargers, then jma-warnings (needs area centres, see tracker note). Verdicts in gap-candidates field chatgpt12_08 (UNVERIFIED). Later: picture overlay on the globe (unlocks NO2 from GIBS TROPOMI tiles).
 2. OWNER: approve picture display for Icelandic Met Office webcams (6 cams, en.vedur.is 12-08); go-live word; London buses need a free Bus Open Data Service account; GloFAS flood forecasts need an EWDS account and accepting its licence (EWDS, 12-08); UCDP token; Fuel UK; Roundshot partnership; Sweden login.
 3. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
 

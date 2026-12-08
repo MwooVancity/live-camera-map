@@ -2765,7 +2765,7 @@
       "category": "sky+space",
       "name": "Sunspots, flare odds, Kp",
       "from": "gap-v3-part3-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "NOAA SWPC",
       "feedUrl": "services.swpc.noaa.gov/json",
       "licenceQuote": "NWS public domain (inferred)",
