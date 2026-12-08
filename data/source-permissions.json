@@ -10016,6 +10016,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "usgs-uswtdb",
+      "name": "US Wind Turbine Database (energy.usgs.gov/api/uswtdb/v1/turbines)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "License and Attribution: Map services and data downloaded from the U.S. Wind Turbine Database are free and in the public domain.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Read 2026-12-08 at https://energy.usgs.gov/uswtdb/: \"...U.S. Wind Turbine Database are free and in the public domain.\"",
+      "attribution": "\"U.S. Wind Turbine Database (USGS, LBNL, ACP)\"",
+      "provenance": "https://energy.usgs.gov/uswtdb/ ; data: https://energy.usgs.gov/api/uswtdb/v1/turbines",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Wind Turbine Database are free and in the public domain.",
+        "url": "https://energy.usgs.gov/uswtdb/"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }

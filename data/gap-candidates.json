@@ -4141,7 +4141,7 @@
       "category": "infrastructure",
       "name": "US wind turbines",
       "from": "gap-v3-part5-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "USGS/LBNL",
       "feedUrl": "",
       "licenceQuote": "public domain (snippet; site 403)",
