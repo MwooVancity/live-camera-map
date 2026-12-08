@@ -2162,7 +2162,7 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 3,
-      "note": "",
+      "note": "12-08: GIBS has only NDH_Landslide_Hazard_Distribution_2000 (static, year 2000), no live LHASA layer; skipped",
       "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
       "helper12_08": {
         "verdict": "ALLOWED",
