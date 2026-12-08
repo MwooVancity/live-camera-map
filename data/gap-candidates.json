@@ -825,7 +825,7 @@
       "category": "sky+space",
       "name": "NASA SDO latest sun images",
       "from": "gap-v3-part1-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "NASA SDO",
       "feedUrl": "sdo.gsfc.nasa.gov",
       "licenceQuote": "not copyrighted unless explicitly noted",

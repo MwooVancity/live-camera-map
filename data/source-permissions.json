@@ -10431,6 +10431,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "nasa-sdo-sun",
+      "name": "NASA Solar Dynamics Observatory latest pictures (sdo.gsfc.nasa.gov/assets/img/latest/)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "NASA content guidelines: \"NASA content used in a factual manner that does not imply endorsement may be used without needing explicit permission.\" Pictures are loaded straight from sdo.gsfc.nasa.gov with the credit \"NASA/SDO and the AIA, EVE, and HMI science teams\"; no NASA logo, no endorsement wording.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "NASA content guidelines: \"NASA content used in a factual manner that does not imply endorsement may be used without needing explicit permission.\"",
+      "attribution": "\"Sun pictures: NASA/SDO and the AIA, EVE, and HMI science teams\"",
+      "provenance": "https://www.nasa.gov/nasa-brand-center/images-and-media/ ; data: https://sdo.gsfc.nasa.gov/data/",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "NASA content used in a factual manner that does not imply endorsement may be used without needing explicit permission.",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "imagePermission": {
+        "status": "allowed",
+        "quote": "NASA content used in a factual manner that does not imply endorsement may be used without needing explicit permission.",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      }
     }
   ]
 }

@@ -398,6 +398,12 @@ export const PARTS = {
       return { asof, stations: st.size, rows };
     },
   },
+  // the Sun now: NASA SDO's three latest pictures (time read from each file's Last-Modified); the dot is the point on Earth under the Sun
+  sun: {
+    perm: ['nasa-sdo-sun'],
+    load: async () => { const V = [['0193', 'Corona and hot flare plasma (19.3 nm)'], ['0171', 'Quiet corona and loops (17.1 nm)'], ['HMIIC', 'Visible surface and sunspots']]; const out = []; for (const [w, what] of V) { const u = 'https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_' + w + '.jpg'; const r = await fetch(u, { method: 'HEAD', headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(30000) }); if (!r.ok || !/image\/jpeg/.test(r.headers.get('content-type') || '')) throw new Error('SDO ' + w + ' HTTP ' + r.status); out.push({ u, what, at: new Date(r.headers.get('last-modified') || Date.now()).toISOString() }); } return out; },
+    read: (pics) => { const at = pics.map((p) => p.at).sort().at(-1), t = new Date(at), doy = (t - Date.UTC(t.getUTCFullYear(), 0, 0)) / 864e5, lat = -23.44 * Math.cos(2 * Math.PI / 365 * (doy + 10)), lon = ((-(t.getUTCHours() + t.getUTCMinutes() / 60 - 12) * 15) + 540) % 360 - 180; return { asof: at, rows: [{ at, pics, lat: Math.round(lat * 100) / 100, lon: Math.round(lon * 100) / 100 }] }; },
+  },
   // Japan warnings and advisories in force per forecast area (JMA); code table from JMA's own warning page script, read 2026-12-08
   jmawarn: {
     perm: ['jma-bosai-warnings'], urls: ['https://www.jma.go.jp/bosai/warning/data/r8/map.json', 'https://www.jma.go.jp/bosai/common/const/geojson/class10s.json'],
