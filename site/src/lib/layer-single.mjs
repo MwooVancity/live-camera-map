@@ -1,7 +1,7 @@
 // One page per layer that answers its own search (owner 2026-12-08: "Make pages for that shit now." / "We need to be SEO optimized
 // from the very beginning"). Each page: its own phrase in title/H1/meta, the globe with only that layer, and the list of what is on it.
 // A layer is listed here only when it has a clear search intent and enough rows to be useful (the page builds only if it has >= MIN rows).
-import { SILOS, GLOBE, globeOf } from './layer-pages.mjs';
+import { SILOS, GLOBE, globeOf, MAX_AGE_H } from './layer-pages.mjs';
 
 export const MIN = 10;
 export const LAYER_PAGES = [
@@ -25,6 +25,14 @@ export const LAYER_PAGES = [
   { id: 'cyclones', slug: 'hurricane-tracker', h1: 'Hurricane and cyclone tracker', title: 'Hurricane tracker: active storms and satellite photos', lead: 'Active hurricanes, typhoons and cyclones on a 3D globe with wind, pressure, track and NASA satellite photos of each storm.' },
 ];
 
+// every other globe layer gets a page too (owner 2026-12-08 "Don't leave any layers out" / "site-wide"): text from the layer's own name
+const slugify = (t) => t.toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const hand = new Set(LAYER_PAGES.map((p) => p.id));
+for (const [id, g] of Object.entries(GLOBE)) {
+  if (hand.has(id) || !SILOS.some((s) => s.parts.includes(id))) continue;
+  const base = g.name;
+  LAYER_PAGES.push({ id, slug: slugify(base) + '-map', h1: base + ' map', title: (base + (MAX_AGE_H[id] === null ? ' map on a 3D globe' : ' map: live on a 3D globe')).slice(0, 70), lead: (g.overlay ? base + ': the latest picture laid on a 3D globe, with its date and what the colours mean. Free, no account.' : base + ' on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.'), auto: true });
+}
 const siloOf = (id) => SILOS.find((s) => s.parts.includes(id));
 export const layerPageRoute = (p) => `/layers/${siloOf(p.id).slug}/${p.slug}/`;
 export const layerPagesFor = (siloSlug) => LAYER_PAGES.filter((p) => GLOBE[p.id] && siloOf(p.id)?.slug === siloSlug);
@@ -35,6 +43,7 @@ export function layerPage(p, parts, cams, now = new Date()) {
   if (!silo || !GLOBE[p.id]) return null;
   const globe = globeOf({ ...silo, parts: [p.id] }, parts, cams, now);
   const items = globe[0]?.items || [];
-  if (items.length < MIN) return null;
+  if (!globe[0]?.overlay && items.length < MIN) return null; // picture layers (overlay) have no dots but still get a page
+  if (!globe[0]) return null;
   return { silo, globe, credit: globe[0].credit, checked: globe[0].checked, rows: items.map((it) => ({ title: it[3], facts: it[4] || [], href: it[5] || null, hrefText: it[6] || 'Source' })) };
 }

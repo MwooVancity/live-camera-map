@@ -22,12 +22,12 @@ const checked = d.checked ? d.checked.slice(0, 16).replace('T', ' ') + ' UTC' : 
   <h1>{p.h1}</h1>
   <p>{p.lead}</p>
   <LayerGlobe layers={d.globe} label={p.h1} />
-  <section class="panel">
+  {d.rows.length > 0 && <section class="panel">
     <h2>All {d.rows.length.toLocaleString('en-US')} on the map</h2>
     <p class="meta">{checked ? `Data checked ${checked}. ` : ''}{d.credit}</p>
     {d.rows.length > LIST_MAX && <p class="meta">The first {LIST_MAX.toLocaleString('en-US')} are listed here; all {d.rows.length.toLocaleString('en-US')} are on the globe above.</p>}
     <ol class="items">{d.rows.slice(0, LIST_MAX).map((r) => <li><b>{r.title}</b><span>{r.facts.slice(0, 3).join(' · ')}</span>{r.href && <a href={r.href} rel="nofollow noopener">{r.hrefText} ›</a>}</li>)}</ol>
-  </section>
+  </section>}
   <h2>More on this globe</h2>
   <ul class="road-chips"><li><a href={`/layers/${d.silo.slug}/`}>{d.silo.name}: all layers</a></li>{siblings.map((x) => <li><a href={layerPageRoute(x)}>{x.h1}</a></li>)}<li><a href="/cameras/">Traffic cameras</a></li></ul>
 </Base>
