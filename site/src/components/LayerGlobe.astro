@@ -82,6 +82,18 @@ const total = layers.reduce((n, l) => n + l.items.length, 0);
         ul.replaceChildren(...g.map((a: { title: string; dist: number }) => { const x = document.createElement('li'), l = document.createElement('a'); l.href = 'https://en.wikipedia.org/wiki/' + encodeURIComponent(a.title.replace(/ /g, '_')); l.rel = 'nofollow noopener'; l.textContent = a.title; x.append(l, ` (${a.dist < 1000 ? Math.round(a.dist) + ' m' : (a.dist / 1000).toFixed(1) + ' km'})`); return x; }));
         src.append('Articles from Wikipedia (CC BY-SA 4.0)');
       } catch { ul.replaceChildren(li('Wikipedia could not be reached; try again.')); }
+      // England, Wales and Northern Ireland: street crime reported within about a mile, latest month the police published (data.police.uk, OGL v3)
+      if (lat > 49.8 && lat < 60.9 && lon > -8.7 && lon < 1.9) try {
+        const r = await fetch(`https://data.police.uk/api/crimes-street/all-crime?lat=${lat.toFixed(4)}&lng=${lon.toFixed(4)}`);
+        const c = r.ok ? await r.json() : null;
+        if (Array.isArray(c) && c.length) {
+          const by: Record<string, number> = {}; for (const x of c) by[x.category] = (by[x.category] || 0) + 1;
+          const top = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${k.replace(/-/g, ' ')} ${v}`).join(', ');
+          const m = String(c[0].month || ''), mo = m ? new Date(m + '-01T00:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : 'the latest month';
+          ul.append(li(`Street crimes reported within about a mile in ${mo}: ${c.length.toLocaleString('en-GB')} (most: ${top})`));
+          src.append(document.createElement('br'), 'Crime: data.police.uk (Open Government Licence v3.0)');
+        }
+      } catch { /* no crime line when the police API does not answer */ }
     };
     for (const b of root.querySelectorAll<HTMLButtonElement>('.lg-switches button')) b.addEventListener('click', () => { const l = layers.find((x) => x.id === b.dataset.id)!; l.on = !l.on; b.setAttribute('aria-pressed', String(l.on)); card.hidden = true; draw(); });
     const start = () => {

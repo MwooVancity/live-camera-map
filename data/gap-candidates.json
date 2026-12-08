@@ -4300,7 +4300,7 @@
       "category": "people+nature",
       "name": "UK street crime",
       "from": "gap-v3-part6-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "data.police.uk",
       "feedUrl": "JSON API",
       "licenceQuote": "Open Government Licence v3.0",

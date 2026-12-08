@@ -9728,6 +9728,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "data-police-uk-street-crime",
+      "name": "data.police.uk street-level crime API (England, Wales, Northern Ireland)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Open Government Licence v3.0 (commercial use allowed with attribution). Page metadata: licence: Open Government Licence v3.0",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "OGL v3.0; checked 2026-12-08 at https://data.police.uk/about/: \"licence: Open Government Licence v3.0\"",
+      "attribution": "\"Crime: data.police.uk (Open Government Licence v3.0)\"",
+      "provenance": "https://data.police.uk/about/",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "licence: Open Government Licence v3.0",
+        "url": "https://data.police.uk/about/"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }

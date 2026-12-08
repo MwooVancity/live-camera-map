@@ -4,7 +4,7 @@ Goal: every GEV layer on our own pages, globe-first, licensed. Old plans: docs/a
 
 ## Next (top to bottom; the Stop hook reads this heading)
 Source of truth: graphify-out/graph.json + docs/chatgpt-prompts/2026-12-07-gev-feature-list.md. Port rows in order; each = licence row check, globe layer, test, commit.
-1. NOW: Build licence-allowed gap candidates, keyless first, re-check each licence on its own page: irve-france, imo-iceland-webcams, uk-crime, mines, kontur-population. Then the 106 unknown-licence candidates.
+1. NOW: Big point sets as per-tap answers in What is here (not dots): irve-france EV chargers, mines, kontur-population; imo-iceland-webcams via the camera registry. Then the 106 unknown-licence candidates.
 2. OWNER: go-live word; London buses need a free Bus Open Data Service account (TfL API has arrivals only, no GPS; checked swagger 12-08) (deploy back on 12-08, noindex kept); UCDP token; Fuel UK; Roundshot partnership; Sweden login.
 3. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
 
