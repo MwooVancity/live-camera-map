@@ -10509,6 +10509,32 @@
         "quote": "USGS-authored or produced data and information are considered to be in the U.S. Public Domain.",
         "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
       }
+    },
+    {
+      "id": "plane-alert-db",
+      "name": "plane-alert-db notable aircraft list (github.com/sdr-enthusiasts/plane-alert-db)",
+      "section": "Reference data stored in this repo",
+      "folder": "data/reference",
+      "licence": "LICENSE file read 2026-12-08: \"This {DATA(BASE)-NAME} is made available under the Open Database License: http://opendatacommons.org/licenses/odbl/1.0/.\" Kept only government, military, police and public-service rows; civil private aircraft dropped. Credit plane-alert-db contributors (ODbL).",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "ODbL 1.0: \"This {DATA(BASE)-NAME} is made available under the Open Database License: http://opendatacommons.org/licenses/odbl/1.0/.\"",
+      "attribution": "\"Aircraft names: plane-alert-db contributors (ODbL)\"",
+      "provenance": "https://raw.githubusercontent.com/sdr-enthusiasts/plane-alert-db/main/LICENSE",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "This {DATA(BASE)-NAME} is made available under the Open Database License: http://opendatacommons.org/licenses/odbl/1.0/.",
+        "url": "https://raw.githubusercontent.com/sdr-enthusiasts/plane-alert-db/main/LICENSE"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }

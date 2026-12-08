@@ -3391,7 +3391,7 @@
       "category": "transport",
       "name": "Private/billionaire jets",
       "from": "gap-v3-part4-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "adsb.lol + registers",
       "feedUrl": "",
       "licenceQuote": "\"license: ODbL 1.0\". No key 500 requests/day per IP; free ad-hoc key 1,000/day.",
@@ -3403,7 +3403,7 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 3,
-      "note": "2026-12-06: same key/quota barrier as military-flights.",
+      "note": "12-08: built as names on the military aircraft layer (plane-alert-db, ODbL), government/military/police/public-service only; civil private jets left out on purpose (privacy)",
       "attribution": "adsb.lol, ODbL 1.0",
       "licenceChecked": "2026-12-06"
     },

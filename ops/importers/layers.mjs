@@ -307,8 +307,8 @@ export const PARTS = {
   },
   // military aircraft broadcasting their position now (adsb.lol /v2/mil)
   milair: {
-    perm: ['adsb-lol'], url: 'https://api.adsb.lol/v2/mil',
-    read: (d) => { const rows = list(d?.ac, 'milair').map((a) => ({ flight: s(String(a.flight || '').trim(), 12), reg: s(a.r, 16), type: s(a.t, 12), feet: typeof a.alt_baro === 'number' ? a.alt_baro : null, knots: num(a.gs == null ? null : Math.round(a.gs)), squawk: s(a.squawk, 6), lat: num(a.lat), lon: num(a.lon) })).filter((r) => r.lat !== null && r.lon !== null); return { asof: new Date().toISOString(), rows }; },
+    perm: ['adsb-lol', 'plane-alert-db'], url: 'https://api.adsb.lol/v2/mil',
+    read: (d) => { const PA = JSON.parse(readFileSync(join(ROOT, 'data', 'reference', 'plane-alert.json'), 'utf8')).rows; const rows = list(d?.ac, 'milair').map((a) => ({ pa: PA[String(a.hex || '').toLowerCase()] || null, flight: s(String(a.flight || '').trim(), 12), reg: s(a.r, 16), type: s(a.t, 12), feet: typeof a.alt_baro === 'number' ? a.alt_baro : null, knots: num(a.gs == null ? null : Math.round(a.gs)), squawk: s(a.squawk, 6), lat: num(a.lat), lon: num(a.lon) })).filter((r) => r.lat !== null && r.lon !== null); return { asof: new Date().toISOString(), rows }; },
   },
   // Germany weather warnings in force, one per county and warning, at the county's centre (DWD, CC BY 4.0)
   dwdwarn: {
