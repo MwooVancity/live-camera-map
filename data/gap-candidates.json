@@ -3282,7 +3282,7 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 1,
-      "note": "2026-12-06: downgraded from allowed; editorial use OK, commercial limited (endorsement, astronaut likeness); live video not addressed. Embedding NASA's own player is the safe route; check that player's terms.; 12-08: YouTube oEmbed confirms ROboUHfPUrU is NASA official live stream (isLiveContent true); build = tap-to-load player on /layers/space/, needs CSP frame check + phone/desktop screenshots + critic",
+      "note": "2026-12-06: downgraded from allowed; editorial use OK, commercial limited (endorsement, astronaut likeness); live video not addressed. Embedding NASA's own player is the safe route; check that player's terms.; 12-08: YouTube oEmbed confirms ROboUHfPUrU is NASA official live stream (isLiveContent true); build = tap-to-load player on /layers/space/, needs CSP frame check + phone/desktop screenshots + critic; 12-08 later: built a tap-to-load player and tapped it in Chrome at 390px: YouTube said \"This live stream recording is not available\" (ROboUHfPUrU ended; oEmbed still answers for ended streams). NASA restarts the stream under new IDs, so a fixed embed breaks; reverted, not shipped. Needs a stable source (e.g. a channel live URL) checked first",
       "attribution": "Video: NASA",
       "licenceChecked": "2026-12-06",
       "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
