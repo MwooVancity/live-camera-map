@@ -9416,6 +9416,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "us-census-gazetteer-counties",
+      "name": "US Census Bureau Gazetteer files (county centre points)",
+      "section": "Reference files (stored in this repo)",
+      "folder": "data/reference",
+      "licence": "US federal government work (public domain, 17 U.S.C. 105). Census public-use statement: Data users who create their own estimates using data from disseminated tables and other data should cite the Census Bureau as the source of the original data only.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "US federal data, public domain; checked 2026-12-08 at https://www.census.gov/about/policies/citation.html: \"Data users who create their own estimates using data from disseminated tables and other data should cite the Census Bureau as the source of the original data only.\"",
+      "attribution": "\"County centres: US Census Bureau\"",
+      "provenance": "https://www.census.gov/about/policies/citation.html",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Data users who create their own estimates using data from disseminated tables and other data should cite the Census Bureau as the source of the original data only.",
+        "url": "https://www.census.gov/about/policies/citation.html"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }

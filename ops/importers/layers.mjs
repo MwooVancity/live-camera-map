@@ -72,13 +72,16 @@ export const PARTS = {
     perm: ['nws-alerts'], url: 'https://api.weather.gov/alerts/active?status=actual',
     read: (d) => {
       const rows = list(d.features, 'alerts').map((f) => f.properties).filter((p) => p?.event && p.messageType !== 'Cancel'), by = new Map();
+      // one globe point per alert: mean of its counties' centres (Census gazetteer); marine-only alerts have no county and are left off
+      const C = JSON.parse(readFileSync(join(ROOT, 'data', 'reference', 'us-county-centres.json'), 'utf8')).centres;
+      const pts = rows.map((p) => { const cs = (p.geocode?.SAME || []).map((x) => C[String(x).slice(1)]).filter(Boolean); if (!cs.length) return null; return { event: s(p.event, 60), severity: s(p.severity, 20), area: s(p.areaDesc, 160), ends: iso(p.ends || p.expires), lat: +(cs.reduce((t, c) => t + c[0], 0) / cs.length).toFixed(3), lon: +(cs.reduce((t, c) => t + c[1], 0) / cs.length).toFixed(3) }; }).filter(Boolean);
       for (const p of rows) {
         const k = s(p.event, 60);
         if (!by.has(k)) by.set(k, { event: k, n: 0, severity: s(p.severity, 20), areas: new Set() });
         const e = by.get(k); e.n++;
         for (const u of p.geocode?.UGC || []) if (/^[A-Z]{2}[CZ]\d{3}$/.test(u)) e.areas.add(u.slice(0, 2));
       }
-      return { asof: iso(d.updated), total: rows.length, rows: [...by.values()].map((e) => ({ ...e, areas: [...e.areas].sort() })).sort((a, b) => b.n - a.n) };
+      return { asof: iso(d.updated), total: rows.length, pts, rows: [...by.values()].map((e) => ({ ...e, areas: [...e.areas].sort() })).sort((a, b) => b.n - a.n) };
     },
   },
   aqhi: {
