@@ -204,6 +204,17 @@ export const PARTS = {
       return { asof: mb.map((r) => r.at).filter(Boolean).sort().at(-1) ?? null, rows };
     },
   },
+  // Boston buses (MBTA) and Philadelphia trolleys (SEPTA trolley routes only)
+  transitus: {
+    perm: ['mbta-massdot-cdn-mbta-com', 'septa-trolleys-www3-septa-org-github-com'], urls: ['https://cdn.mbta.com/realtime/VehiclePositions_enhanced.json', 'https://www3.septa.org/api/TransitViewAll/index.php'],
+    read: ([m, p]) => {
+      const bus = list(m?.entity, 'mbta').map((e) => e.vehicle).filter((v) => v?.trip?.route_id && !/^(CR-|Red|Orange|Blue|Mattapan|Green)/.test(v.trip.route_id)).map((v) => ({ city: 'Boston', kind: 'Bus', route: s(v.trip.route_id, 20), id: s(v.vehicle?.label, 20), lat: num(v.position?.latitude), lon: num(v.position?.longitude), at: iso((v.timestamp || 0) * 1000) }));
+      const TROLLEY = /^(10|11|13|34|36|101|102|D1|D2|T1|T2|T3|T4|T5)$/;
+      const trol = (Array.isArray(p?.routes) ? p.routes : []).flatMap((o) => Object.entries(o || {})).filter(([r]) => TROLLEY.test(r)).flatMap(([r, vs]) => (Array.isArray(vs) ? vs : []).map((v) => ({ city: 'Philadelphia', kind: 'Trolley', route: s(r, 20), id: s(v.label, 20), to: s(v.destination, 60), late: num(v.late), lat: num(+v.lat), lon: num(+v.lng), at: null })));
+      const rows = [...bus, ...trol].filter((r) => r.id && r.lat !== null && r.lon !== null);
+      return { asof: bus.map((r) => r.at).filter(Boolean).sort().at(-1) ?? null, rows };
+    },
+  },
   dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
   datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
 };
