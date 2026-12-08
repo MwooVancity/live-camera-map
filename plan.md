@@ -4,8 +4,8 @@ Goal: every GEV layer on our own pages, globe-first, licensed. Old plans: docs/a
 
 ## Next (top to bottom; the Stop hook reads this heading)
 Source of truth: graphify-out/graph.json + docs/chatgpt-prompts/2026-12-07-gev-feature-list.md. Port rows in order; each = licence row check, globe layer, test, commit.
-1. NOW: Build the other helper-ALLOWED rows (ISS video reverted 12-08: stream ID ended, see tracker) from gap-candidates field helper12_08 (20; re-read each quote on its page first; WA Coast Cam and readsb quotes need a full re-read). RESTRICTED: SkylineWebcams, Ticketmaster, OSRM stay off. Later: picture overlay on the globe (unlocks NO2 from GIBS TROPOMI tiles).
-2. OWNER: approve Iceland webcam pictures; go-live word; London buses need a BODS account; GloFAS needs EWDS account + licence acceptance; approve NASA pictures on cards (EPIC photos; storm-card photos already show unapproved); OpenAQ terms forbid products that "directly compete" with OpenAQ: keep the PM2.5 globe?; keys: 511NY, AISStream; UCDP token; Fuel UK; Roundshot partnership; Sweden login.
+1. NOW: Camera-pipeline rows (helper12_08 ALLOWED): usgs-volcano-cams, ndbc-buoycams, nps-webcams (key), wa-coast-cam (re-read CC BY quote) as camera sources, not layers. Not layer-ready: lhasa, nsidc, reservoirs, swisstopo need a picture overlay; ndw feed licence unconfirmed; mobility-database and radio-aporee licence per item; local-adsb needs a receiver.
+2. OWNER: approve Iceland webcam pictures; go-live word; London buses need a BODS account; GloFAS EWDS account; approve NASA pictures on cards (EPIC + storm cards); OpenAQ no-compete clause: keep air quality?; keys: 511NY, AISStream; accounts: Network Rail, opentransportdata.swiss; UCDP token; Fuel UK; Roundshot partnership; Sweden login.
 3. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
 
 ## Facts to keep
