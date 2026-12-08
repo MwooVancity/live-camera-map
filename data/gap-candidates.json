@@ -2561,7 +2561,7 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 1,
-      "note": "888 located events"
+      "note": "888 located events | licence check 2026-12-08: JPL Image Use Policy (jpl.nasa.gov/jpl-image-use-policy, read in Chrome) covers images and video only, not SSD/CNEOS API data; JPL is Caltech-run, so US-federal public domain is not automatic. Unchecked for data; not built."
     },
     {
       "id": "eclipse-paths",
@@ -2639,7 +2639,7 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 1,
-      "note": "list, not map"
+      "note": "list, not map | licence check 2026-12-08: same JPL SSD API as jpl-fireballs; no data terms found; not built."
     },
     {
       "id": "reentry-predictions",
