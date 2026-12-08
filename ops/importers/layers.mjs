@@ -407,6 +407,16 @@ export const PARTS = {
       return { asof: iso(String(xml).match(/<Update_Time>([^<]*)<\/Update_Time>/)?.[1]) || new Date().toISOString(), rows: [...by.values()] };
     },
   },
+  // US State Department travel advisory level per country; dot at the WMO member position for that country (names matched, a few aliased); places with no WMO entry are left out
+  travel: {
+    perm: ['state-dept-travel-advisories', 'wmo-swic'], urls: ['https://cadataapi.state.gov/api/TravelAdvisories', 'https://severeweather.wmo.int/json/wmo_member.json'],
+    read: ([t, m]) => {
+      const A = {"iran":"iran (islamic republic of)","syria":"syrian arab republic","tanzania":"united republic of tanzania","united kingdom":"united kingdom of great britain and northern ireland","hong kong":"hong kong, china","macau":"macao, china","libya":"libya (state of)","bolivia":"bolivia (plurinational state of)","netherlands":"netherlands (kingdom of the)","the bahamas":"bahamas","laos":"lao people's democratic republic","federated states of micronesia":"micronesia (federated states of)","moldova":"republic of moldova","venezuela":"venezuela, bolivarian republic of","vietnam":"viet nam","turkey":"türkiye","burma":"myanmar","côte d’ivoire":"côte d'ivoire","the kyrgyz republic":"kyrgyzstan","the gambia":"gambia (the)","russia":"russian federation","south korea":"republic of korea","north korea":"democratic people's republic of korea","republic of congo":"congo","brunei":"brunei darussalam","são tomé and príncipe":"sao tome and principe","naoero":"nauru"};
+      const pos = new Map(); for (const ra of list(m, 'travel')) for (const x of ra.members || []) pos.set(String(x.name).toLowerCase(), x);
+      const rows = list(t, 'travel').map((a) => { const name = String(a.Title || '').split(' - ')[0].trim(); const lv = +(String(a.Title).match(/Level (\d)/)?.[1]); const p = pos.get(A[name.toLowerCase()] || name.toLowerCase()); return p && lv >= 1 && lv <= 4 && { name: s(name, 60), level: lv, text: s(String(a.Title).split(': ').slice(1).join(': '), 60), at: iso(a.Updated), url: /^https:\/\/travel\.state\.gov\//.test(a.Link) ? a.Link : 'https://travel.state.gov/', lat: num(p.lat), lon: num(p.lng) }; }).filter((r) => r && r.lat !== null && r.lon !== null);
+      return { asof: rows.map((r) => r.at).filter(Boolean).sort().at(-1) ?? null, rows };
+    },
+  },
   dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
   datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
 };

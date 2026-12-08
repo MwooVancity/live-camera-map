@@ -9964,6 +9964,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "state-dept-travel-advisories",
+      "name": "US State Department travel advisories (cadataapi.state.gov/api/TravelAdvisories)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Unless a copyright is indicated, information on State Department websites is in the public domain and may be copied and distributed without permission. (State Department photos are a separate matter; we use text only.)",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Read 2026-12-08 at https://www.state.gov/copyright-information/: \"Unless a copyright is indicated, information on State Department websites is in the public domain and may be copied and distributed without permission.\"",
+      "attribution": "\"Travel advisories: U.S. Department of State\"",
+      "provenance": "https://www.state.gov/copyright-information/ ; data: https://cadataapi.state.gov/api/TravelAdvisories",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Unless a copyright is indicated, information on State Department websites is in the public domain and may be copied and distributed without permission.",
+        "url": "https://www.state.gov/copyright-information/"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }

@@ -4613,7 +4613,7 @@
       "category": "people+nature",
       "name": "Travel advisories (US, AU, UK)",
       "from": "world-monitor-features s6",
-      "status": "candidate",
+      "status": "built",
       "source": "State Dept, Smartraveller, FCDO",
       "feedUrl": "",
       "licenceQuote": "unknown",
