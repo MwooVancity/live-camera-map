@@ -7,6 +7,7 @@ import { cameras } from '../../lib/data.mjs';
 import { regionRoute } from '../../lib/pages.mjs';
 import { LAYERS, SEEN, layerUrl } from '../../lib/layers.mjs';
 import { SILOS, loadLayers, tablesOf, globeOf, freshPart } from '../../lib/layer-pages.mjs';
+import { layerPagesFor, layerPage, layerPageRoute } from '../../lib/layer-single.mjs';
 
 export function getStaticPaths() { return SILOS.map((silo) => ({ params: { silo: silo.slug }, props: { silo } })); }
 const { silo } = Astro.props;
@@ -15,6 +16,7 @@ const parts = loadLayers();
 const tables = tablesOf(silo, parts, roadCams, regionRoute);
 const globe = globeOf(silo, parts, roadCams);
 const layers = silo.layers.map((id) => LAYERS.find((l) => l.id === id));
+const singles = layerPagesFor(silo.slug).filter((p) => layerPage(p, parts, roadCams)); // only pages that were built
 const route = `/layers/${silo.slug}/`;
 // News reads like a news front page: headlines first, white on black (owner 12-07); the globe follows.
 const news = silo.slug === 'news' ? (freshPart(parts, 'news')?.rows || []).slice(0, 40) : [];
@@ -27,6 +29,7 @@ const hrs = (t) => { const h = Math.round((Date.now() - Date.parse(t)) / 36e5); 
   {news.length > 0 && <ol class="news">{news.map((r, i) => <li class={i === 0 ? 'top' : ''}><a href={r.url} rel="noopener">{r.headline}</a><span>{r.publisher} · {r.place} · {r.mentions} reports · {hrs(r.time)}</span></li>)}</ol>}
   {globe.length > 0 && <LayerGlobe layers={globe} label={silo.h1} />}
   {iss && <IssPass l1={iss.l1} l2={iss.l2} epoch={iss.epoch} />}
+  {singles.length > 0 && <ul class="road-chips" aria-label="One map per layer">{singles.map((p) => <li><a href={layerPageRoute(p)}>{p.h1}</a></li>)}</ul>}
   <ul class="road-chips" aria-label="Open on the globe">{layers.map((l) => <li><a href={layerUrl(l)}>Open on the globe: {l.name}</a></li>)}</ul>
   <p class="notice">{silo.not}</p>
   {tables.filter((t) => t.id !== 'news').map((t) => (

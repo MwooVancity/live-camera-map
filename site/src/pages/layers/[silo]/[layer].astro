@@ -1,0 +1,37 @@
+---
+// One layer, one search: its own title, H1, description, globe and full list (owner 2026-12-08, SEO from the start).
+import Base from '../../../layouts/Base.astro';
+import LayerGlobe from '../../../components/LayerGlobe.astro';
+import { SITE_NAME } from '../../../config.mjs';
+import { cameras } from '../../../lib/data.mjs';
+import { loadLayers } from '../../../lib/layer-pages.mjs';
+import { LAYER_PAGES, layerPage, layerPageRoute, layerPagesFor } from '../../../lib/layer-single.mjs';
+
+export function getStaticPaths() {
+  const parts = loadLayers(), cams = cameras.filter((c) => !c.regionSlug.endsWith('-rivers'));
+  return LAYER_PAGES.map((p) => ({ p, d: layerPage(p, parts, cams) })).filter((x) => x.d).map(({ p, d }) => ({ params: { silo: d.silo.slug, layer: p.slug }, props: { p, d } }));
+}
+const { p, d } = Astro.props;
+const route = layerPageRoute(p);
+const parts = loadLayers(), cams = cameras.filter((c) => !c.regionSlug.endsWith('-rivers'));
+const siblings = layerPagesFor(d.silo.slug).filter((x) => x !== p && layerPage(x, parts, cams)); // only pages that were built
+const checked = d.checked ? d.checked.slice(0, 16).replace('T', ' ') + ' UTC' : null;
+---
+<Base title={`${p.title} | ${SITE_NAME}`} description={p.lead} route={route} crumbs={[{ name: 'Layers', route: '/layers/' }, { name: d.silo.name, route: `/layers/${d.silo.slug}/` }, { name: p.h1, route }]}>
+  <h1>{p.h1}</h1>
+  <p>{p.lead}</p>
+  <LayerGlobe layers={d.globe} label={p.h1} />
+  <section class="panel">
+    <h2>All {d.rows.length.toLocaleString('en-US')} on the map</h2>
+    <p class="meta">{checked ? `Data checked ${checked}. ` : ''}{d.credit}</p>
+    <ol class="items">{d.rows.map((r) => <li><b>{r.title}</b><span>{r.facts.slice(0, 3).join(' · ')}</span>{r.href && <a href={r.href} rel="nofollow noopener">{r.hrefText} ›</a>}</li>)}</ol>
+  </section>
+  <h2>More on this globe</h2>
+  <ul class="road-chips"><li><a href={`/layers/${d.silo.slug}/`}>{d.silo.name}: all layers</a></li>{siblings.map((x) => <li><a href={layerPageRoute(x)}>{x.h1}</a></li>)}<li><a href="/cameras/">Traffic cameras</a></li></ul>
+</Base>
+<style>
+  .items { list-style: none; margin: 0; padding: 0; max-height: 40rem; overflow-y: auto; }
+  .items li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .items b { display: block; } .items span { display: block; color: var(--mut); font-size: .92rem; margin: 2px 0; }
+  .items a { display: inline-block; min-height: 44px; line-height: 44px; }
+</style>

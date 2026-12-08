@@ -50,6 +50,22 @@ Every line carries "Beats Argos by:". The Argos pages for the same places were n
 - `/layers/` Beats Argos by: every working layer by topic in one place, each opening the globe with only that layer on, no account, and a plain line on what does not run.
 - `/layers/weather/` Beats Argos by: US alerts in force counted by kind with the states, linked to that state's cameras, plus Canadian air quality, as plain HTML with data time.
 - `/layers/hazards/` Beats Argos by: each earthquake and mapped fire carries the number of road cameras near it and a link to the map there.
+- `/layers/hazards/earthquake-map/` Beats Argos by: every quake of the past day in plain HTML with magnitude, depth and the road cameras near it, on a globe that needs no account.
+- `/layers/hazards/volcano-map/` Beats Argos by: all 1,209 Holocene volcanoes listed with type, country and last eruption, a public-domain photo where one exists, and nearby road cameras.
+- `/layers/hazards/wildfire-map/` Beats Argos by: each active US fire with its mapped outline, acres, containment and the closest road cameras.
+- `/layers/space/fireball-map/` Beats Argos by: NASA satellite-detected fireballs of the last 90 days, listed and on a globe.
+- `/layers/space/rocket-launch-map/` Beats Argos by: recent launches at their real pads, with outcome and where the booster landed.
+- `/layers/radio/world-radio-map/` Beats Argos by: 750 stations you can play on the card itself, straight from the broadcaster.
+- `/layers/weather/river-cameras/` Beats Argos by: about 950 USGS river cameras with the newest picture and a link to water level and flow.
+- `/layers/sea-and-outdoors/nature-cameras/` Beats Argos by: about 470 research cameras on forests and fields with their latest picture.
+- `/layers/sea-and-outdoors/ocean-buoy-cameras/` Beats Argos by: NOAA buoy panoramas from the open sea with time and position.
+- `/layers/sea-and-outdoors/national-park-webcams/` Beats Argos by: every NPS webcam on one map with park, state and a picture where given.
+- `/layers/sea-and-outdoors/wildlife-sightings-map/` Beats Argos by: the newest openly licensed iNaturalist sightings with species, place, photo and observer.
+- `/layers/sea-and-outdoors/shipwreck-map/` Beats Argos by: recorded wrecks listed with what is known of each, on a globe.
+- `/layers/infrastructure/ev-charging-france/` Beats Argos by: stations, charge points, fast chargers and operators per departement from the national file.
+- `/layers/infrastructure/ev-charging-germany/` Beats Argos by: stations, charge points and fast chargers per district from the federal register.
+- `/layers/infrastructure/nuclear-power-plants-map/` Beats Argos by: every plant with status and capacity, linked to its record.
+- `/layers/cyclones/hurricane-tracker/` Beats Argos by: each active storm with wind, pressure and NASA satellite photos.
 - `/layers/space/` Beats Argos by: station objects with orbit data time and recent launches as a readable table, not only dots.
 - `/layers/cyclones/` Beats Argos by: every official storm advisory worldwide (NHC, CPHC, JTWC) with wind, pressure and the road cameras near it.
 - `/layers/radio/` Beats Argos by: world radio stations counted by country and language, each played straight from its broadcaster on the globe.
