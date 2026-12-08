@@ -414,7 +414,7 @@ export const PARTS = {
     perm: ['usgs-hivis'], url: 'https://api.waterdata.usgs.gov/nims/v0/cameras?format=json',
     read: (d) => { const cut = Date.now() - 2 * 864e5; const rows = list(d, 'rivercams').filter((x) => !x.hideCam && /^[A-Za-z0-9_-]+$/.test(x.camId || '') && Date.parse(x.newestImageDT) >= cut && /^https:\/\/usgs-nims-images\.s3\.amazonaws\.com\/720\//.test(x.smallDir || '')).map((x) => ({ id: x.camId, name: s(x.camDesc || x.camName, 100), site: /^\d{8,15}$/.test(x.nwisId || '') ? x.nwisId : null, at: iso(x.newestImageDT), img: x.smallDir + x.camId + '_newest.jpg', lat: num(+x.lat), lon: num(+x.lng) })).filter((r) => r.lat !== null && r.lon !== null); if (rows.length < 200) throw new Error('rivercams: only ' + rows.length); return { asof: rows.map((r) => r.at).filter(Boolean).sort().at(-1) ?? null, rows }; },
   },
-  // power plants of 200 MW or more from OpenStreetMap (ODbL): snapshot in data/reference/osm-power-plants.json, refreshed by hand (one Overpass query)
+  // every named power plant with a known output from OpenStreetMap (ODbL): snapshot in data/reference/osm-power-plants.json, refreshed by hand (one Overpass query)
   powerplants: {
     perm: ['openstreetmap'], load: async () => JSON.parse(readFileSync(join(ROOT, 'data', 'reference', 'osm-power-plants.json'), 'utf8')),
     read: (d) => ({ asof: null, rows: list(d?.rows, 'powerplants').filter((r) => r.name && Number.isFinite(r.lat) && Number.isFinite(r.lon)) }),
