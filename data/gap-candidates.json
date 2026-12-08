@@ -1529,7 +1529,7 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 1,
-      "note": "GEV pack off by default",
+      "note": "GEV pack off by default; 12-08: eismoinfo.lt is a 561-byte script shell, no terms; data.gov.lt search returned 500; stays unverified",
       "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
@@ -1549,7 +1549,7 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 1,
-      "note": "GEV has it; we show Tallinn only",
+      "note": "GEV has it; we show Tallinn only; 12-08: tarktee.transpordiamet.ee is a script app with no terms in the page; avaandmed.eesti.ee search returned no API answer (301); stays unverified",
       "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
