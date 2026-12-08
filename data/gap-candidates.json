@@ -2608,7 +2608,7 @@
       "category": "sky+space",
       "name": "Global Meteor Network",
       "from": "gap-v3-part3-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "GMN",
       "feedUrl": "https://globalmeteornetwork.org/data/",
       "licenceQuote": "The data are released under the CC BY 4.0 license.",

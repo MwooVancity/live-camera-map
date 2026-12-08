@@ -325,6 +325,17 @@ export const PARTS = {
     perm: ['prix-carburants-france'], url: 'https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/exports/json?select=id,latitude,longitude,ville,adresse,gazole_prix,gazole_maj,sp95_prix,e10_prix,sp98_prix',
     read: (d) => { const all = list(d, 'fuelfr').filter((x) => Number.isFinite(x.gazole_prix) && x.gazole_maj && Date.now() - Date.parse(x.gazole_maj) < 7 * 864e5).map((x) => ({ id: s(String(x.id), 12), town: s(x.ville, 60), address: s(x.adresse, 100), diesel: num(x.gazole_prix), e10: num(x.e10_prix), sp95: num(x.sp95_prix), sp98: num(x.sp98_prix), at: iso(x.gazole_maj), lat: num(+x.latitude / 1e5), lon: num(+x.longitude / 1e5) })).filter((r) => r.lat !== null && r.lon !== null && Math.abs(r.lat) <= 90); const med = [...all].sort((a, b) => a.diesel - b.diesel)[all.length >> 1]?.diesel ?? null; const rows = [...all].sort((a, b) => a.diesel - b.diesel).slice(0, 1500); return { asof: rows.map((r) => r.at).sort().at(-1) ?? null, total: all.length, median: med, rows }; },
   },
+  // bright meteors (peak magnitude -1 or brighter) seen by the Global Meteor Network yesterday; columns read by header name
+  meteors: {
+    perm: ['gmn-trajectories'], url: 'https://globalmeteornetwork.org/data/traj_summary_data/daily/traj_summary_yesterday.txt', text: true,
+    read: (t) => {
+      const L = String(t).split(/\r?\n/), h1 = (L[1] || '').split(';').map((x) => x.trim()), h2 = (L[2] || '').split(';').map((x) => x.trim()), col = (a, b) => h1.findIndex((x, i) => x === a && (!b || h2[i] === b));
+      const c = { time: col('Beginning', 'UTC Time'), code: col('IAU', 'code'), lat: col('LatBeg'), lon: col('LonBeg'), ht: col('HtBeg'), mag: col('Peak', 'AbsMag'), dur: col('Duration'), st: col('Num', 'stat') };
+      if (Object.values(c).some((i) => i < 0)) throw new Error('meteors: unexpected columns');
+      const rows = L.filter((l) => l && !l.startsWith('#')).map((l) => l.split(';').map((x) => x.trim())).filter((r) => r.length > c.st).map((r) => ({ at: iso(r[c.time].replace(' ', 'T') + 'Z'), shower: r[c.code] && r[c.code] !== '...' ? s(r[c.code], 6) : null, mag: num(+r[c.mag]), km: num(Math.round(+r[c.ht])), sec: num(+(+r[c.dur]).toFixed(1)), stations: num(+r[c.st]), lat: num(+(+r[c.lat]).toFixed(2)), lon: num(+(+r[c.lon]).toFixed(2)) })).filter((r) => r.at && r.mag !== null && r.mag <= -1 && r.lat !== null && r.lon !== null);
+      return { asof: rows.map((r) => r.at).sort().at(-1) ?? null, rows };
+    },
+  },
   dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
   datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
 };

@@ -9702,6 +9702,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "gmn-trajectories",
+      "name": "Global Meteor Network daily trajectory summary",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "CC BY 4.0. The data are released under the CC BY 4.0 license.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "CC BY 4.0 (commercial use allowed with credit); checked 2026-12-08 at https://globalmeteornetwork.org/data/: \"The data are released under the CC BY 4.0 license\"",
+      "attribution": "\"Meteors: Global Meteor Network (CC BY 4.0)\"",
+      "provenance": "https://globalmeteornetwork.org/data/",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "The data are released under the CC BY 4.0 license",
+        "url": "https://globalmeteornetwork.org/data/"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }
