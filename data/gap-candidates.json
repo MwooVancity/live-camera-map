@@ -2132,7 +2132,7 @@
       "category": "weather+earth",
       "name": "Daily satellite imagery (NASA GIBS)",
       "from": "gap-v3-part2-claude, gap-v3-part5-claude, GEV",
-      "status": "candidate",
+      "status": "built",
       "source": "NASA GIBS",
       "feedUrl": "https://nasa-gibs.github.io/gibs-api-docs/",
       "licenceQuote": "NASA promotes full and open sharing of data; GEV: U.S. public domain",
