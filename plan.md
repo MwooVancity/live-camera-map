@@ -4,7 +4,7 @@ Goal: every GEV layer on our own pages, globe-first, licensed. Old plans: docs/a
 
 ## Next (top to bottom; the Stop hook reads this heading)
 Source of truth: graphify-out/graph.json + docs/chatgpt-prompts/2026-12-07-gev-feature-list.md. Port rows in order; each = licence row check, globe layer, test, commit.
-1. NOW: Build the email-yes sources not yet built: GBIF species map (needs 2-tile overlay, EPSG:4326 tiles), US snow depth (NOHRSC said public domain; find a point or picture feed), IAEA PRIS nuclear plants (no API: one snapshot from pris.iaea.org with their citation). Done 12-08: World ports, AZ/WI/MB/NB 511 (Alaska waits on its CI run).
+1. WAITING 2026-12-08 on: next scheduled production deploy (first without the duplicate test run, 3b751b8): time it, then check live pages for NO2, sea ice, GBIF, ports, snow depth, nuclear plants and the AZ/WI/MB/NB/AK 511 cameras; noindex kept. Email-yes sources all built 12-08 except ones needing owner keys or accounts (line 2).
 2. OWNER: go-live word; Iceland webcam pictures; keys: 511NY, NPS, Taiwan TDX (log in, copy Client Id+Secret; approved 12-08); accounts: London BODS, GloFAS EWDS, Network Rail, opentransportdata.swiss, Estonia DATEX II form (yes on file); replies: IAEA PRIS wants the page link, GBIF asks what "pictures" means; UCDP token; Fuel UK; Roundshot; Sweden login.
 3. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
 
