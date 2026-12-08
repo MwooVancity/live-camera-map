@@ -3260,7 +3260,7 @@
       "category": "transport",
       "name": "Weather balloons (radiosondes)",
       "from": "gap-v3-part4-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "SondeHub",
       "feedUrl": "API + MQTT",
       "licenceQuote": "Creative Commons BY-SA 2.0",

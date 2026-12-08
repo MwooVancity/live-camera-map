@@ -9598,6 +9598,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "sondehub-radiosondes",
+      "name": "SondeHub radiosonde telemetry API (api.v2.sondehub.org)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Creative Commons BY-SA 2.0 (commercial use allowed with credit and share-alike). Radiosonde and Amateur balloon telemetry data captured in the SondeHub database is licensed under Creative Commons BY-SA v2.0",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "CC BY-SA 2.0; checked 2026-12-08 at https://github.com/projecthorus/sondehub-infra/wiki/API-Beta: \"Radiosonde and Amateur balloon telemetry data captured in the SondeHub database is licensed under Creative Commons BY-SA v2.0\"",
+      "attribution": "\"Weather balloons: SondeHub (CC BY-SA 2.0)\"",
+      "provenance": "https://github.com/projecthorus/sondehub-infra/wiki/API-Beta",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Radiosonde and Amateur balloon telemetry data captured in the SondeHub database is licensed under Creative Commons BY-SA v2.0",
+        "url": "https://github.com/projecthorus/sondehub-infra/wiki/API-Beta"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }

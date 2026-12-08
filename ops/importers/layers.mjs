@@ -300,6 +300,11 @@ export const PARTS = {
     perm: ['pegelonline-wsv'], url: 'https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations.json?includeTimeseries=true&includeCurrentMeasurement=true&timeseries=W',
     read: (d) => { const rows = list(d, 'pegel').map((x) => { const m = x.timeseries?.[0]?.currentMeasurement; return m && { name: s(x.longname, 60), river: s(x.water?.longname, 60), cm: num(m.value), state: s(m.stateMnwMhw, 20), at: iso(m.timestamp), lat: num(x.latitude), lon: num(x.longitude), id: s(x.number, 20) }; }).filter((r) => r && r.name && r.at && r.lat !== null && r.lon !== null && Date.now() - Date.parse(r.at) < 864e5); return { asof: rows.map((r) => r.at).sort().at(-1) ?? null, rows }; },
   },
+  // weather balloons heard in the last 3 hours, latest position each (SondeHub, CC BY-SA 2.0)
+  sondes: {
+    perm: ['sondehub-radiosondes'], url: 'https://api.v2.sondehub.org/sondes?last=10800',
+    read: (d) => { const rows = Object.values(d && typeof d === 'object' ? d : {}).map((x) => ({ serial: s(x.serial, 20), type: s([x.manufacturer, x.subtype || x.type].filter(Boolean).join(' '), 40), m: num(Math.round(x.alt)), up: num(x.vel_v), tempC: num(x.temp), at: iso(x.datetime), lat: num(x.lat), lon: num(x.lon) })).filter((r) => r.serial && r.at && r.lat !== null && r.lon !== null); return { asof: rows.map((r) => r.at).sort().at(-1) ?? null, rows }; },
+  },
   dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
   datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
 };
