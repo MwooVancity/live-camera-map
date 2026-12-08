@@ -2139,7 +2139,7 @@
       "category": "weather+earth",
       "name": "Japan warnings (JMA XML)",
       "from": "gap-v3-part2-claude, world-monitor-features s6",
-      "status": "candidate",
+      "status": "built",
       "source": "JMA",
       "feedUrl": "https://www.data.jma.go.jp/developer/index.html",
       "licenceQuote": "terms PDF not read",

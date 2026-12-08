@@ -9858,6 +9858,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "jma-bosai-warnings",
+      "name": "Japan Meteorological Agency warnings (www.jma.go.jp/bosai/warning/data/r8/map.json + common/const/geojson/class10s.json)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Public Data Terms of Use 1.0 (公共データ利用規約 第1.0版), with the source named: 気象庁ホームページで公開している情報（以下「コンテンツ」といいます。）は、権利表記の記載がない限り「公共データ利用規約（第1.0版）」に準拠した利用条件の下で、利用することができます。 Credit: 出典：気象庁ホームページ.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Read 2026-12-08 at https://www.jma.go.jp/jma/kishou/info/coment.html: \"気象庁ホームページで公開している情報（以下「コンテンツ」といいます。）は、権利表記の記載がない限り「公共データ利用規約（第1.0版）」に準拠した利用条件の下で、利用することができます。\"",
+      "attribution": "\"出典：気象庁ホームページ (Japan Meteorological Agency)\"",
+      "provenance": "https://www.jma.go.jp/jma/kishou/info/coment.html ; data: https://www.jma.go.jp/bosai/warning/",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "気象庁ホームページで公開している情報（以下「コンテンツ」といいます。）は、権利表記の記載がない限り「公共データ利用規約（第1.0版）」に準拠した利用条件の下で、利用することができます。",
+        "url": "https://www.jma.go.jp/jma/kishou/info/coment.html"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }
