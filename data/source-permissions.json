@@ -10042,6 +10042,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "argo-gdac",
+      "name": "Argo GDAC weekly profile index (data-argo.ifremer.fr/ar_index_this_week_prof.txt)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "CC BY 4.0, from the licence field of the Argo GDAC dataset page \"Argo float data and metadata from Global Data Assembly Centre (Argo GDAC)\": \"license\":\"https://creativecommons.org/licenses/by/4.0/\". Cite the Argo DOI (argo.ucsd.edu/data).",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Read 2026-12-08 at https://www.seanoe.org/data/00311/42182/: \"license\":\"https://creativecommons.org/licenses/by/4.0/\"",
+      "attribution": "\"Argo float data: Argo (2000), Argo GDAC, SEANOE, doi:10.17882/42182\"",
+      "provenance": "https://www.seanoe.org/data/00311/42182/ ; data: https://data-argo.ifremer.fr/ar_index_this_week_prof.txt",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "\"license\":\"https://creativecommons.org/licenses/by/4.0/\"",
+        "url": "https://www.seanoe.org/data/00311/42182/"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }

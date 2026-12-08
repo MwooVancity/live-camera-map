@@ -2335,7 +2335,7 @@
       "category": "weather+earth",
       "name": "Argo ocean floats",
       "from": "gap-v3-part2-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "Argo GDAC",
       "feedUrl": "https://argo.ucsd.edu/data/",
       "licenceQuote": "please cite the Argo DOI",
