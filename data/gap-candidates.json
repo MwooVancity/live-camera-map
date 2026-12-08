@@ -798,7 +798,7 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 1,
-      "note": "7 cams"
+      "note": "6 cams (2026-12-08); pictures /photos/cam<Name>/<yyyymmdd_hhmm>.jpg on en.vedur.is, terms allow commercial use; pages give no coordinates: needs a station-position source"
     },
     {
       "id": "noaa-suvi-sun",
@@ -942,19 +942,19 @@
       "category": "cameras",
       "name": "Hong Kong Observatory weather photos",
       "from": "gap-v3-part1-claude",
-      "status": "candidate",
+      "status": "blocked",
       "source": "HKO",
       "feedUrl": "https://www.hko.gov.hk/en/wxinfo/ts/index_webcam.htm",
-      "licenceQuote": "not read",
-      "licenceUrl": "",
-      "commercial": "unknown",
+      "licenceQuote": "the use of the Materials for commercial purposes is strictly prohibited unless all the conditions provided in the Conditions of the Use of Materials available on the Hong Kong Observatory Website for Commercial Purposes (which can be found at here ) are complied with and prior written authorisation is obtained from the Hong Kong Observatory",
+      "licenceUrl": "https://www.hko.gov.hk/en/readme/readme.htm",
+      "commercial": "not allowed",
       "key": false,
       "server": false,
       "gevHas": "no",
       "argosHas": "unknown",
       "value": 2,
       "effort": 2,
-      "note": "26 sites (2017)",
+      "note": "OFF 2026-12-08: commercial use needs prior written authorisation; ask HKO by email to unlock",
       "chatgpt12_08": "NEEDS PERMISSION (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
