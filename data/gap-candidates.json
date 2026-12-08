@@ -672,16 +672,16 @@
       "status": "candidate",
       "source": "USGS",
       "feedUrl": "apps.usgs.gov/hivis; api.waterdata.usgs.gov/nims/v0/docs",
-      "licenceQuote": "for the most part, in the public domain",
-      "licenceUrl": "https://api.waterdata.usgs.gov/docs/nims/hivis",
-      "commercial": "unknown",
+      "licenceQuote": "USGS-authored or produced data and information are considered to be in the U.S. Public Domain.",
+      "licenceUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "commercial": "allowed",
       "key": false,
       "server": false,
       "gevHas": "no",
       "argosHas": "unknown",
       "value": 4,
       "effort": 3,
-      "note": "1,000+ cams; some copyrighted per camera; key need unconfirmed",
+      "note": "1,000+ cams; some copyrighted per camera; key need unconfirmed; 12-08 licence read this session; build needs a camera-picture source row (camera pipeline)",
       "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
@@ -1123,16 +1123,16 @@
       "status": "candidate",
       "source": "FAA",
       "feedUrl": "weathercams.faa.gov/api/sites (unofficial)",
-      "licenceQuote": "FAA supplementary product; US federal likely PD (unchecked)",
-      "licenceUrl": "",
-      "commercial": "unknown",
+      "licenceQuote": "Copyright protection under this title is not available for any work of the United States Government",
+      "licenceUrl": "https://www.copyright.gov/title17/92chap1.html",
+      "commercial": "allowed",
       "key": false,
       "server": false,
       "gevHas": "no",
       "argosHas": "unknown",
       "value": 4,
       "effort": 3,
-      "note": "994 sites; 530+ are third-party hosted; faa.gov 403",
+      "note": "994 sites; 530+ are third-party hosted; faa.gov 403; 12-08: FAA work, 17 USC 105; API is unofficial (row note) so not built until an official endpoint is found",
       "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
@@ -1211,7 +1211,7 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 2,
-      "note": "1,932 (third party)",
+      "note": "1,932 (third party); 12-08: no reuse terms found (511mn.org/help/terms is a script page; dot.state.mn.us/information/disclaimer.html has no reuse clause) = stays unverified",
       "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
@@ -1429,7 +1429,7 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 2,
-      "note": "",
+      "note": "12-08: needs an API key (row key=true); owner must register at 511ny.org",
       "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
@@ -2247,7 +2247,7 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 2,
-      "note": "per-provider licences apply",
+      "note": "per-provider licences apply; 12-08: already live (part airquality); OpenAQ terms read at docs.openaq.org/about/terms forbid products that directly compete; owner decides (plan.md OWNER)",
       "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
@@ -3018,7 +3018,7 @@
       "argosHas": "unknown",
       "value": 5,
       "effort": 3,
-      "note": "Hetzner server live; needs existing key",
+      "note": "Hetzner server live; needs existing key; 12-08: needs an AISStream.io API key (row key=true); owner must register",
       "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
