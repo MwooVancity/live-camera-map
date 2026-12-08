@@ -54,7 +54,7 @@ Every line carries "Beats Argos by:". The Argos pages for the same places were n
 - `/layers/cyclones/` Beats Argos by: every official storm advisory worldwide (NHC, CPHC, JTWC) with wind, pressure and the road cameras near it.
 - `/layers/radio/` Beats Argos by: world radio stations counted by country and language, each played straight from its broadcaster on the globe.
 - `/layers/news/` Beats Argos by: the most reported world news stories of the last two days as a headline list and on a 3D globe, each linked to its publisher with the road cameras near it.
-- `/layers/bike-share/` Beats Argos by: every Oslo, Bergen and Trondheim city bike station with free bikes and docks right now on a 3D globe, from the operators’ open feeds.
+- `/layers/bike-share/` Beats Argos by: every Barcelona, Madrid, Oslo, Bergen and Trondheim city bike station with free bikes and docks right now on a 3D globe, from the operators’ open feeds.
 - `/layers/ships/` Beats Argos by: ships moving around Finland now with speed, destination and the road cameras within 15 km.
 - `/layers/trains/` Beats Argos by: every Finnish train moving now with speed and the road cameras within 5 km, from the rail agency feed.
 - `/layers/flights/` Beats Argos by: civil flights over five busy airports in plain HTML with height, speed and the road cameras under each, no account.

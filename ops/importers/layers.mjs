@@ -217,10 +217,10 @@ export const PARTS = {
   },
   // city bike stations: bikes and free docks now (Oslo, Bergen, Trondheim; Urban Sharing GBFS, NLOD 2.0)
   bikes: {
-    perm: ['oslo-bergen-trondheim-bysykkel-urban-sharing-gbfs-urbansharing-com'], headers: { 'Client-Identifier': 'godsatlas-bikes' },
-    urls: ["https://gbfs.urbansharing.com/oslobysykkel.no/station_information.json","https://gbfs.urbansharing.com/oslobysykkel.no/station_status.json","https://gbfs.urbansharing.com/bergenbysykkel.no/station_information.json","https://gbfs.urbansharing.com/bergenbysykkel.no/station_status.json","https://gbfs.urbansharing.com/trondheimbysykkel.no/station_information.json","https://gbfs.urbansharing.com/trondheimbysykkel.no/station_status.json"],
+    perm: ['oslo-bergen-trondheim-bysykkel-urban-sharing-gbfs-urbansharing-com', 'bicing-barcelona-publicbikesystem-net', 'bicimad-madrid-publicbikesystem-net'], headers: { 'Client-Identifier': 'godsatlas-bikes' },
+    urls: ["https://gbfs.urbansharing.com/oslobysykkel.no/station_information.json","https://gbfs.urbansharing.com/oslobysykkel.no/station_status.json","https://gbfs.urbansharing.com/bergenbysykkel.no/station_information.json","https://gbfs.urbansharing.com/bergenbysykkel.no/station_status.json","https://gbfs.urbansharing.com/trondheimbysykkel.no/station_information.json","https://gbfs.urbansharing.com/trondheimbysykkel.no/station_status.json","https://barcelona.publicbikesystem.net/customer/gbfs/v2/en/station_information","https://barcelona.publicbikesystem.net/customer/gbfs/v2/en/station_status","https://madrid.publicbikesystem.net/customer/gbfs/v2/en/station_information","https://madrid.publicbikesystem.net/customer/gbfs/v2/en/station_status"],
     read: (all) => {
-      const CITY = ['Oslo', 'Bergen', 'Trondheim'], rows = [];
+      const CITY = ['Oslo', 'Bergen', 'Trondheim', 'Barcelona', 'Madrid'], rows = [];
       for (let i = 0; i < CITY.length; i++) {
         const info = list(all[2 * i]?.data?.stations, 'bikes'), stat = new Map(list(all[2 * i + 1]?.data?.stations, 'bikes').map((x) => [x.station_id, x]));
         for (const x of info) { const st = stat.get(x.station_id); if (!st || st.is_installed === false) continue; rows.push({ city: CITY[i], name: s(x.name, 80), bikes: num(st.num_bikes_available), docks: num(st.num_docks_available), lat: num(x.lat), lon: num(x.lon), at: iso((st.last_reported || 0) * 1000) }); }
