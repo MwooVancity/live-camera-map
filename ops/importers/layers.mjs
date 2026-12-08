@@ -72,9 +72,10 @@ export const PARTS = {
     perm: ['nws-alerts'], url: 'https://api.weather.gov/alerts/active?status=actual',
     read: (d) => {
       const rows = list(d.features, 'alerts').map((f) => f.properties).filter((p) => p?.event && p.messageType !== 'Cancel'), by = new Map();
-      // one globe point per alert: mean of its counties' centres (Census gazetteer); marine-only alerts have no county and are left off
+      // one globe point per alert: mean of its counties' centres (Census gazetteer); marine alerts use their marine zones' centres (ops/importers/nws-marine-centres.mjs)
       const C = JSON.parse(readFileSync(join(ROOT, 'data', 'reference', 'us-county-centres.json'), 'utf8')).centres;
-      const pts = rows.map((p) => { const cs = (p.geocode?.SAME || []).map((x) => C[String(x).slice(1)]).filter(Boolean); if (!cs.length) return null; return { event: s(p.event, 60), severity: s(p.severity, 20), area: s(p.areaDesc, 160), ends: iso(p.ends || p.expires), lat: +(cs.reduce((t, c) => t + c[0], 0) / cs.length).toFixed(3), lon: +(cs.reduce((t, c) => t + c[1], 0) / cs.length).toFixed(3) }; }).filter(Boolean);
+      const mf = join(ROOT, 'data', 'reference', 'nws-marine-centres.json'), M = existsSync(mf) ? JSON.parse(readFileSync(mf, 'utf8')).centres : {};
+      const pts = rows.map((p) => { let cs = (p.geocode?.SAME || []).map((x) => C[String(x).slice(1)]).filter(Boolean); if (!cs.length) cs = (p.geocode?.UGC || []).map((u) => M[u]).filter(Boolean); if (!cs.length) return null; return { event: s(p.event, 60), severity: s(p.severity, 20), area: s(p.areaDesc, 160), ends: iso(p.ends || p.expires), lat: +(cs.reduce((t, c) => t + c[0], 0) / cs.length).toFixed(3), lon: +(cs.reduce((t, c) => t + c[1], 0) / cs.length).toFixed(3) }; }).filter(Boolean);
       for (const p of rows) {
         const k = s(p.event, 60);
         if (!by.has(k)) by.set(k, { event: k, n: 0, severity: s(p.severity, 20), areas: new Set() });

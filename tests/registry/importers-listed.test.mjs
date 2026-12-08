@@ -11,6 +11,7 @@ const DIR = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'ops', 'im
 const EXEMPT = {
   'places.mjs': 'city names copied by hand from the pinned Natural Earth file, not a camera source',
   'run-all.mjs': 'the runner itself',
+  'nws-marine-centres.mjs': 'one-time reference build of NWS marine zone centres (data/reference); re-run by hand only when an alert names an unknown zone',
   'new-source.mjs': 'the scaffold for new sources, not an importer',
   'caltrans.mjs': 'large static list, imported by hand (3,263 cameras; its conditions feed is in run-all)',
   'digitraffic.mjs': 'imported by hand, 1 request a minute pace on its pictures',
