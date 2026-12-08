@@ -9450,7 +9450,7 @@
       "name": "USGS Volcano Hazards Program alert levels (HANS public API)",
       "section": "Live sources (fetched at runtime — not stored in this repo)",
       "folder": "",
-      "licence": "US federal (USGS). USGS-authored or produced data and information are considered to be in the U.S. Public Domain. Credit asked: \"Credit: U.S. Geological Survey\".",
+      "licence": "US federal (USGS). USGS-authored or produced data and information are considered to be in the U.S. Public Domain. Credit asked: \"Credit: U.S. Geological Survey\". Pictures: only photos hosted on volcanoes.usgs.gov (US federal work) are shown, loaded straight from there; photos on observatory partner hosts (for example avo.alaska.edu) stay off until their terms are read.",
       "commercialStatus": "allowed_per_doc",
       "statusReason": "US federal data, public domain; checked 2026-12-08 at https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits (HTTP 200): \"USGS-authored or produced data and information are considered to be in the U.S. Public Domain.\"",
       "attribution": "\"Credit: U.S. Geological Survey\"",
@@ -9466,9 +9466,9 @@
         "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
       },
       "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
+        "status": "allowed",
+        "quote": "USGS-authored or produced data and information are considered to be in the U.S. Public Domain.",
+        "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
       }
     },
     {
