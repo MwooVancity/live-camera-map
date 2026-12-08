@@ -425,7 +425,7 @@ export const PARTS = {
   // fireballs (bolides) seen by the GOES lightning mappers, published by NASA's bolide team, last 90 days
   bolides: {
     perm: ['nasa-glm-bolides'], url: 'https://neo-bolide.ndc.nasa.gov/service/event/public',
-    read: (d) => { const cut = Date.now() - 90 * 864e5; const rows = list(d?.data, 'bolides').filter((x) => x.status === 'PUBLISHED' && +x.datetime > cut).map((x) => ({ at: new Date(+x.datetime).toISOString(), by: s(x.detectedBy, 40), pics: list(x.images, 'bolides').filter((i) => /^\/img\/[\w.-]+\.png$/.test(i.url || '') && /^(Map|Energy Chart)$/.test(i.name)).slice(0, 2).map((i) => ({ url: 'https://neo-bolide.ndc.nasa.gov' + i.url, name: i.name })), lat: num(x.latitude), lon: num(x.longitude) })).filter((r) => r.lat !== null && r.lon !== null).sort((a, b) => b.at.localeCompare(a.at)); return { asof: rows[0]?.at ?? null, rows }; },
+    read: (d) => { const cut = Date.now() - 90 * 864e5; const rows = list(d?.data, 'bolides').filter((x) => x.status === 'PUBLISHED' && +x.datetime > cut).map((x) => ({ at: new Date(+x.datetime).toISOString(), by: s(x.detectedBy, 40), lat: num(x.latitude), lon: num(x.longitude) })).filter((r) => r.lat !== null && r.lon !== null).sort((a, b) => b.at.localeCompare(a.at)); return { asof: rows[0]?.at ?? null, rows }; },
   },
   // US wind projects: turbines, total capacity and year per project (US Wind Turbine Database, updated quarterly)
   wind_us: {

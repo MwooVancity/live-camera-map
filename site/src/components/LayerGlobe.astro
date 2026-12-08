@@ -56,7 +56,7 @@ const total = layers.reduce((n, l) => n + l.items.length, 0);
       (card.querySelector('.lg-kind') as HTMLElement).style.color = h.l.color;
       card.querySelector('h3')!.textContent = title;
       const ul = card.querySelector('ul')!; ul.replaceChildren(...lines.map((t) => { const li = document.createElement('li'); li.textContent = t; return li; }));
-      const fig = card.querySelector('.lg-pics')!; fig.replaceChildren(...(pics || []).map(([u, cap]) => { const f = document.createElement('figure'), im = document.createElement('img'), c = document.createElement('figcaption'); im.src = u; im.alt = cap; im.loading = 'lazy'; im.width = 240; im.height = 240; c.textContent = cap; f.append(im, c); return f; }));
+      const fig = card.querySelector('.lg-pics')!; fig.replaceChildren(...(pics || []).map(([u, cap]) => { const f = document.createElement('figure'), im = document.createElement('img'), c = document.createElement('figcaption'); im.referrerPolicy = 'no-referrer'; im.src = u; im.alt = cap; im.loading = 'lazy'; im.width = 240; im.height = 240; c.textContent = cap; f.append(im, c); return f; }));
       const src = card.querySelector('.lg-src')!; src.replaceChildren();
       if (href) { const a = document.createElement('a'); a.href = href; a.rel = 'nofollow noopener'; a.textContent = (hrefText || 'Source') + ' ›'; src.append(a, document.createElement('br')); }
       src.append(`Checked ${when(h.l.checked)} · ${h.l.credit.replace(/^Source: /, '')}`);
