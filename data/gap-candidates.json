@@ -2837,7 +2837,7 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 1,
-      "note": "",
+      "note": "12-08: api/natural works (13 photos/day, centroid lat/lon); epic.gsfc.nasa.gov/about: \"freely available for re-production or re-use, including commercial purposes\"; picture on card needs owner image approval (tests/licensing/evidence.test.mjs rule 2); script ready",
       "chatgpt12_08": "ALLOWED (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
@@ -3026,7 +3026,7 @@
       "category": "transport",
       "name": "Ships in Finnish/Baltic waters",
       "from": "gap-v3-part4-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "Fintraffic Digitraffic",
       "feedUrl": "Marine AIS REST + MQTT",
       "licenceQuote": "licence not on page; Digitraffic open data CC BY 4.0",
@@ -3038,7 +3038,7 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": "row exists in source-permissions",
+      "note": "row exists in source-permissions; 12-08: already live as part ships (ops/importers/layers.mjs, perm digitraffic-marine-ais), /layers/ships/",
       "chatgpt12_08": "ALLOWED (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
