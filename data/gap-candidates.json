@@ -3712,7 +3712,7 @@
       "category": "transport",
       "name": "Bike share stations (GBFS)",
       "from": "gap-v3-part4-claude, GEV",
-      "status": "candidate",
+      "status": "built",
       "source": "GBFS operators; CityBikes",
       "feedUrl": "per feed; api.citybik.es/v2",
       "licenceQuote": "per-feed (attribution-only); several feeds publish no licence",
