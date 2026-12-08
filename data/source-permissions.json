@@ -9780,6 +9780,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "nws-river-gauges",
+      "name": "NWS river gauges (mapservices.weather.noaa.gov water/riv_gauges MapServer)",
+      "section": "Live conditions feeds (read by ops/importers/nws.mjs)",
+      "folder": "",
+      "licence": "weather.gov/disclaimer: \"The information on National Weather Service (NWS) Web pages are in the public domain, unless specifically noted otherwise, and may be used without charge for any lawful purpose so long as you do not: 1) claim it is your own ..., 2) use it in a manner that implies an endorsement or affiliation with NOAA/NWS, or 3) modify its content and then present it as official government material.\" API page (https://www.weather.gov/documentation/services-web-api): \"All of the information presented via the API is intended to be open data, free to use for any purpose.\" Rate limit not public; a User-Agent header is required.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Read 2026-12-08 at https://www.weather.gov/disclaimer: \"The information on National Weather Service (NWS) Web pages are in the public domain, unless specifically noted otherwise, and may be used without charge for any lawful purpose so long as you do not: 1) claim it is your own ..., 2) use it in a manner that implies an endorsement or affiliation with NOAA/NWS, or 3) modify its content and then present it as official government material.\"",
+      "attribution": "\"River data: NOAA National Weather Service\"",
+      "provenance": "https://www.weather.gov/disclaimer ; data: https://mapservices.weather.noaa.gov/eventdriven/rest/services/water/riv_gauges/MapServer",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "The information on National Weather Service (NWS) Web pages are in the public domain, unless specifically noted otherwise, and may be used without charge for any lawful purpose so long as you do not: 1) claim it is your own ..., 2) use it in a manner that implies an endorsement or affiliation with NOAA/NWS, or 3) modify its content and then present it as official government material.",
+        "url": "https://www.weather.gov/disclaimer"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      },
+      "enabled": true
     }
   ]
 }

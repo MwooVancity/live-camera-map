@@ -346,6 +346,11 @@ export const PARTS = {
       return { asof: new Date().toISOString(), rows };
     },
   },
+  // US river gauges at action stage or above now (NWS): reading, flood stages and status
+  rivflood: {
+    perm: ['nws-river-gauges'], mayBeEmpty: true, url: "https://mapservices.weather.noaa.gov/eventdriven/rest/services/water/riv_gauges/MapServer/0/query?where=status%20in%20('action','minor','moderate','major')&outFields=gaugelid,status,location,waterbody,state,obstime,units,action,flood,moderate,major,observed,latitude,longitude&returnGeometry=false&f=json",
+    read: (d) => { const rows = list(d?.features, 'rivflood').map((f) => f.attributes || {}).map((a) => ({ id: s(a.gaugelid, 12), status: s(a.status, 12), name: s(a.location, 80), river: s(a.waterbody, 80), state: s(a.state, 4), at: iso(String(a.obstime || '').replace(' ', 'T') + 'Z'), units: s(a.units, 6), obs: num(+a.observed), flood: +a.flood > 0 ? num(+a.flood) : null, moderate: +a.moderate > 0 ? num(+a.moderate) : null, major: +a.major > 0 ? num(+a.major) : null, lat: num(a.latitude), lon: num(a.longitude) })).filter((r) => r.id && r.status && r.at && Date.now() - Date.parse(r.at) < 12 * 36e5 && r.lat !== null && r.lon !== null); return { asof: rows.map((r) => r.at).filter(Boolean).sort().at(-1) ?? new Date().toISOString(), rows }; },
+  },
   dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
   datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
 };

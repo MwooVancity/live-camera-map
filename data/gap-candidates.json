@@ -1881,7 +1881,7 @@
       "category": "weather+earth",
       "name": "US river gauges",
       "from": "gap-v3-part2-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "USGS",
       "feedUrl": "api.waterdata.usgs.gov",
       "licenceQuote": "unverified",
