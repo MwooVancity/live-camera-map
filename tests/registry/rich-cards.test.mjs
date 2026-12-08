@@ -30,3 +30,12 @@ test('real layers: no card hides a picture, video or stream its row carries', { 
   const parts = JSON.parse(readFileSync('data/conditions/layers.json', 'utf8')).parts || {};
   assert.deepEqual(hiddenMedia(parts), [], 'cards drop media the source gave; show it (CLAUDE.md RICHEST CARD)');
 });
+
+// Cameras: a video camera whose agency gives an HLS stream on its own https host must carry it (pages play it in place).
+test('road cameras: DelDOT video cameras carry their live stream address', { skip: !existsSync('data/camera-registry/cameras.json') }, () => {
+  const all = JSON.parse(readFileSync('data/camera-registry/cameras.json', 'utf8'));
+  const del = (all.cameras || all).filter((c) => c.sourceId === 'delaware-deldot' && c.feedType === 'video');
+  const bad = del.filter((c) => !/^https:\/\/video\.deldot\.gov\/\S+\.m3u8$/.test(c.videoUrl || ''));
+  assert.ok(del.length > 0, 'no DelDOT video cameras in the registry');
+  assert.ok(bad.length <= del.length * 0.05, bad.length + ' of ' + del.length + ' DelDOT video cameras have no stream (CLAUDE.md Media)');
+});

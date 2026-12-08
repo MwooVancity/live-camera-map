@@ -1,0 +1,24 @@
+---
+// Live camera video in place (CLAUDE.md Media rule, owner 2026-12-08): a button carries the agency's own HLS address;
+// tapping it plays the stream straight from the agency in this browser (never proxied, never stored). hls.js loads only on tap.
+---
+<script>
+  document.addEventListener('click', async (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-hls]');
+    if (!b) return;
+    const url = b.dataset.hls!, v = document.createElement('video');
+    v.controls = true; v.muted = true; v.autoplay = true; v.playsInline = true; v.className = 'live-video';
+    v.setAttribute('aria-label', b.getAttribute('aria-label') || 'Live camera video');
+    b.replaceWith(v);
+    // hls.js first: Chrome answers "maybe" for native HLS but stalled at 0 s on DelDOT (12-08); Safari/iOS have no MSE, so they use native
+    const { default: Hls } = await import('hls.js');
+    if (!Hls.isSupported() && v.canPlayType('application/vnd.apple.mpegurl')) { v.src = url; return; }
+    if (!Hls.isSupported()) { v.replaceWith(Object.assign(document.createElement('span'), { className: 'meta', textContent: 'This browser cannot play the live video; use the official link.' })); return; }
+    const h = new Hls(); h.loadSource(url); h.attachMedia(v);
+  });
+</script>
+<style is:global>
+  span.live { display: block; } button[data-hls] { min-height: 44px; min-width: 44px; margin: .3em 0; padding: 0 .8em; border: 1px solid rgba(255,255,255,.25); border-radius: 22px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+  button[data-hls]:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  video.live-video { display: block; width: 100%; max-width: 480px; aspect-ratio: 16 / 9; margin: .4em 0; background: #000; border-radius: 8px; }
+</style>

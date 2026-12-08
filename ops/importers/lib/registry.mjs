@@ -25,7 +25,7 @@ import { GEV_REGION_COUNTRY } from './gevpacks.mjs';
 
 export const CA_BOUNDS = { latMin: 32.3, latMax: 42.1, lonMin: -124.6, lonMax: -114.0 };
 // Optional text field (one source gives it, another does not): the source's own words for where the camera is. Text only, never a picture.
-export const OPTIONAL_FIELDS = ['locationText', 'firstSeen']; // firstSeen: ISO time this camera id first appeared in our registry (set by commitSource, never by an importer)
+export const OPTIONAL_FIELDS = ['locationText', 'firstSeen', 'videoUrl']; // videoUrl: the agency's own https HLS stream, played in place (CLAUDE.md Media, owner 2026-12-08) // firstSeen: ISO time this camera id first appeared in our registry (set by commitSource, never by an importer)
 export const FORBIDDEN_FIELDS = ['thumbnail', 'imageUrl', 'image', 'imageData', 'streamUrl', 'previewUrl'];
 export const CAMERA_FIELDS = ['id', 'sourceId', 'name', 'road', 'direction', 'city', 'regionSlug', 'regionName',
   'lat', 'lon', 'feedType', 'officialUrl', 'officialUrlLastVerified', 'lastSeen'];
@@ -95,6 +95,7 @@ export function validateCamera(c) {
   for (const f of Object.keys(c)) if (!CAMERA_FIELDS.includes(f) && !OPTIONAL_FIELDS.includes(f)) p.push(`unknown field ${f}`);
   if ('firstSeen' in c && !(typeof c.firstSeen === 'string' && Number.isFinite(Date.parse(c.firstSeen)))) p.push('bad firstSeen');
   if ('locationText' in c && (typeof c.locationText !== 'string' || !c.locationText || c.locationText.length > 300)) p.push('bad locationText');
+  if ('videoUrl' in c && !(typeof c.videoUrl === 'string' && c.videoUrl.startsWith('https://') && c.videoUrl.split('?')[0].endsWith('.m3u8') && c.feedType === 'video')) p.push('bad videoUrl');
   if (typeof c.id !== 'string' || !c.id.startsWith(`${c.sourceId}-`)) p.push('id not prefixed by sourceId');
   if (!Number.isFinite(c.lat) || c.lat < -90 || c.lat > 90) p.push('bad lat');
   if (!Number.isFinite(c.lon) || c.lon < -180 || c.lon > 180) p.push('bad lon');

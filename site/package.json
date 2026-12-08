@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "astro": "5.18.1",
+    "hls.js": "^1.7.4",
     "satellite.js": "^6.0.2"
   }
 }

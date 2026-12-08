@@ -1,4 +1,5 @@
 ---
+import VideoPlay from '../../../../components/VideoPlay.astro';
 import AltCams from '../../../../components/AltCams.astro';
 import CameraListTools from '../../../../components/CameraListTools.astro';
 import { foldsOf } from '../../../../lib/folds.mjs';
@@ -69,7 +70,7 @@ const london = info.sourceId === 'tfl-jamcams' ? tflRoads(regionCams) : [];
     {hb && <p class="meta">Status words. {statusWords()}</p>}</details>
     <CameraListTools n={sorted.length} roads={Object.entries(countsBy(sorted, 'road')).filter(([r]) => r).sort((a, b) => a[0].localeCompare(b[0]))} hb={hb} />
     {folds.map(({ name: fold, list, open }) => <details class="fold" data-fold open={open}><summary><b>{fold}</b> <span>{list.length}</span></summary><ul data-camera-list>{list.map((c) => (
-      <li><a href={c.officialUrl} rel="noopener" title={c.name} data-ll={`${c.lat},${c.lon}`}>{cleanLabel(c)}</a> <span class="meta">{[c.road, c.direction, c.feedType === 'still' ? 'still image' : 'video'].filter(Boolean).join(', ')}.</span>{c.locationText && <span class="meta"> {c.locationText}</span>}{c.sharedLink && <span class="meta" data-shared-link> Link {SHARED_LINK_NOTE}.</span>}{hb && <> <span class="meta" data-status={hb.statusOf(c.id)} title={`${MEANING[hb.statusOf(c.id)]}${hb.record(c.id)?.lastChecked ? '; last checked ' + when(hb.record(c.id).lastChecked) : ''}`}>Status: {hb.statusOf(c.id)}.{hb.statusOf(c.id) === 'unavailable' && signText(hb.record(c.id))}</span>{hb.checkedText(c.id) && <span class="meta"> {hb.checkedText(c.id)}.</span>}<AltCams c={c} pool={regionCams} hb={hb} /></>}</li>
+      <li><a href={c.officialUrl} rel="noopener" title={c.name} data-ll={`${c.lat},${c.lon}`}>{cleanLabel(c)}</a>{c.videoUrl && <span class="live"><button type="button" data-hls={c.videoUrl} aria-label={`Play live video: ${c.name}`}>▶ Live video</button></span>} <span class="meta">{[c.road, c.direction, c.feedType === 'still' ? 'still image' : 'video'].filter(Boolean).join(', ')}.</span>{c.locationText && <span class="meta"> {c.locationText}</span>}{c.sharedLink && <span class="meta" data-shared-link> Link {SHARED_LINK_NOTE}.</span>}{hb && <> <span class="meta" data-status={hb.statusOf(c.id)} title={`${MEANING[hb.statusOf(c.id)]}${hb.record(c.id)?.lastChecked ? '; last checked ' + when(hb.record(c.id).lastChecked) : ''}`}>Status: {hb.statusOf(c.id)}.{hb.statusOf(c.id) === 'unavailable' && signText(hb.record(c.id))}</span>{hb.checkedText(c.id) && <span class="meta"> {hb.checkedText(c.id)}.</span>}<AltCams c={c} pool={regionCams} hb={hb} /></>}</li>
     ))}</ul></details>)}
   </section>}
   <div class="deck">
@@ -94,4 +95,5 @@ const london = info.sourceId === 'tfl-jamcams' ? tflRoads(regionCams) : [];
   </section>}
   <p><a class="cta" href="/map/">Open the map</a>{isCA && <> <a href="/roads/">Traffic cameras by road</a></>}</p>
   {corridors.length > 0 && <p>Roads in order along the road: {corridors.map((k, i) => <>{i > 0 && ', '}<a href={`/corridors/${k.def.slug}/`}>{k.def.title} traffic cameras</a> ({k.n})</>)}.</p>}
+<VideoPlay />
 </Base>

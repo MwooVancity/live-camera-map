@@ -94,6 +94,8 @@ export function normalizeGev(pack, r, lastSeen, drop = {}, seen = new Set()) {
     regionSlug: pack.region.slug, regionName: pack.region.name, lat, lon,
     feedType: r.feedType === 'hls' || r.feedType === 'mjpeg' ? 'video' : 'still',
     officialUrl: pack.link || picture, officialUrlLastVerified: null, lastSeen,
+    // HLS stream straight from the agency host (Media rule 2026-12-08): pages play it in place, never proxied
+    ...(r.feedType === 'hls' && /\.m3u8(\?|$)/.test(picture) && (pack.hosts || []).includes(new URL(picture).host) ? { videoUrl: picture } : {}),
     ...(locationText ? { locationText } : {}),
   };
 }

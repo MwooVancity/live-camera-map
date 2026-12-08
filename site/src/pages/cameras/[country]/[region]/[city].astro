@@ -1,4 +1,5 @@
 ---
+import VideoPlay from '../../../../components/VideoPlay.astro';
 import AltCams from '../../../../components/AltCams.astro';
 import CamPic from '../../../../components/CamPic.astro';
 import { sharedCheckText, signText } from '../../../../lib/health.mjs';
@@ -90,7 +91,7 @@ const plural = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
     {sharedTime && <p class="meta" data-shared-time>Every link on this page: {sharedTime}.</p>}
     {folds.map(({ name: fold, list, open }) => <details class="fold" data-fold open={open}><summary><b>{fold}</b> <span>{hb && list.some(down) ? `${list.length} cameras, ${list.filter(down).length} not answering` : `${list.length} ${list.length === 1 ? 'camera' : 'cameras'}`}</span></summary><ul data-camera-list>
       {list.map((c) => (
-        <li><a href={c.officialUrl} rel="noopener" title={c.name} data-ll={`${c.lat},${c.lon}`}>{cleanLabel(c)}</a> <span class="meta">{[c.road, c.direction, c.feedType === 'still' ? 'still image' : 'video'].filter(Boolean).join(', ')}.</span>{c.locationText && <span class="meta"> {c.locationText}</span>}{c.sharedLink && <span class="meta" data-shared-link> Link {SHARED_LINK_NOTE}.</span>}{hb && <> <span class="meta" data-status={hb.statusOf(c.id)} title={`${MEANING[hb.statusOf(c.id)]}${hb.record(c.id)?.lastChecked ? '; last checked ' + when(hb.record(c.id).lastChecked) : ''}`}>Status: {hb.statusOf(c.id)}.{hb.statusOf(c.id) === 'unavailable' && signText(hb.record(c.id))}</span>{!sharedTime && hb.checkedText(c.id) && <span class="meta"> {hb.checkedText(c.id)}.</span>}<AltCams c={c} pool={regionCams} hb={hb} /></>}<CamPic c={c} record={hb?.record(c.id)} /></li>
+        <li><a href={c.officialUrl} rel="noopener" title={c.name} data-ll={`${c.lat},${c.lon}`}>{cleanLabel(c)}</a>{c.videoUrl && <span class="live"><button type="button" data-hls={c.videoUrl} aria-label={`Play live video: ${c.name}`}>▶ Live video</button></span>} <span class="meta">{[c.road, c.direction, c.feedType === 'still' ? 'still image' : 'video'].filter(Boolean).join(', ')}.</span>{c.locationText && <span class="meta"> {c.locationText}</span>}{c.sharedLink && <span class="meta" data-shared-link> Link {SHARED_LINK_NOTE}.</span>}{hb && <> <span class="meta" data-status={hb.statusOf(c.id)} title={`${MEANING[hb.statusOf(c.id)]}${hb.record(c.id)?.lastChecked ? '; last checked ' + when(hb.record(c.id).lastChecked) : ''}`}>Status: {hb.statusOf(c.id)}.{hb.statusOf(c.id) === 'unavailable' && signText(hb.record(c.id))}</span>{!sharedTime && hb.checkedText(c.id) && <span class="meta"> {hb.checkedText(c.id)}.</span>}<AltCams c={c} pool={regionCams} hb={hb} /></>}<CamPic c={c} record={hb?.record(c.id)} /></li>
       ))}
     </ul></details>)}
   </section>
@@ -162,4 +163,5 @@ const plural = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
   <ul>{related.map((p) => <li><a href={cityRoute(p.region, p.city)}>{p.city} traffic cameras</a> ({p.n})</li>)}</ul>
   {roadsHere.length > 0 && <><h2>Roads in {city}: this city and the whole road</h2>
   <ul>{roadsHere.map(([r, k]) => <li><a href={`/roads/${roadSlug(r)}/`}>{r} traffic cameras</a>: {k} in {city}, {wholeRoad[r]} on the whole road</li>)}</ul></>}
+<VideoPlay />
 </Base>
