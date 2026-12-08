@@ -4,7 +4,7 @@ Goal: every GEV layer on our own pages, globe-first, licensed. Old plans: docs/a
 
 ## Next (top to bottom; the Stop hook reads this heading)
 Source of truth: graphify-out/graph.json + docs/chatgpt-prompts/2026-12-07-gev-feature-list.md. Port rows in order; each = licence row check, globe layer, test, commit.
-1. WAITING 2026-12-08 on: production deploy 48087475134 (started 14:56 UTC, commit 17fb418): then open godsatlas.com layer pages, confirm today's layers and noindex; NO2 + sea ice ship in the deploy after; that one is the first without the duplicate test run (3b751b8): measure its time (expect ~35 min). Picture layers: NO2 and sea ice done; LHASA skipped (GIBS has only a 2000 static map).
+1. WAITING 2026-12-08 on: next scheduled production deploy (cron :47 every 3 h). Deploy 48087475134 checked 12-08: live pages show today's layers, noindex kept. NO2 + sea ice ship in the deploy after; that one is the first without the duplicate test run (3b751b8): measure its time (expect ~35 min). Picture layers: NO2 and sea ice done; LHASA skipped (GIBS has only a 2000 static map).
 2. OWNER: approve Iceland webcam pictures; go-live word; London buses: BODS account; GloFAS EWDS account; keys: 511NY, AISStream, NPS; accounts: Network Rail, opentransportdata.swiss; reply to IAEA PRIS with the page link once built; GBIF asked what "pictures" means; Estonia cameras: register at tarktee.ee DATEX II form; UCDP token; Fuel UK; Roundshot partnership; Sweden login.
 3. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
 
