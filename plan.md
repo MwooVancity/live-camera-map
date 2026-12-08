@@ -5,11 +5,12 @@ Goal: every GEV layer on our own pages, globe-first, licensed. Old plans: docs/a
 ## Next (top to bottom; the Stop hook reads this heading)
 Source of truth: graphify-out/graph.json + docs/chatgpt-prompts/2026-12-07-gev-feature-list.md. Port rows in order; each = licence row check, globe layer, test, commit.
 1. WAITING 2026-12-08 on: next scheduled production deploy (first without the duplicate test run, 3b751b8): time it, then check live pages for NO2, sea ice, GBIF, ports, snow depth, nuclear plants and the AZ/WI/MB/NB/AK 511 cameras; noindex kept. Email-yes sources all built 12-08 except ones needing owner keys or accounts (line 2).
-2. OWNER (Chrome tabs open 12-08): finish BODS, Network Rail, opentransportdata.swiss, ECMWF (GloFAS) with a password; Estonia DATEX (tab reloaded 12-08: refill, tick terms, Register); sign in to TDX and 511NY (saved logins) to copy keys; go-live word; Iceland pictures; replies to IAEA (page link) and GBIF; UCDP token; Fuel UK; Roundshot; Sweden login.
+2. OWNER (Chrome tabs open 12-08): finish BODS, Network Rail, opentransportdata.swiss, ECMWF (GloFAS) with a password; Estonia DATEX (tab reloaded 12-08: refill, tick terms, Register); sign in to TDX and 511NY (saved logins) to copy keys; go-live word; Iceland pictures; replies to IAEA (page link) and GBIF; UCDP token; Fuel UK; Roundshot; Sweden login.; email FAA WeatherCams for permission
 3. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
 5. WAITING 2026-12-08 on: the next production run (none since 14:56 UTC). Deploy speed: its timings timings (gate fixed 60ce540); then merge the two site builds (~3.6 min) and move the map build to its own parallel job (~3.7 min); set timeout 60.
 
 ## Facts to keep
+- 12-08 candidates: FAA WeatherCams need FAA permission (API is Referer-gated; 674 of 999 sites third-party): owner email to 9-AJO-WCAM-IT@faa.gov. Mines (Maus) too thin (no names). OSM peaks too big for Overpass (1.1M). Notable aircraft: enrich milair with plane-alert-db (ODbL), no civil private jets.
 - 12-08 decision (owner unsure, Claude decided): keep topic pages. Single-layer pages (volcanoes, launches, fireballs) only after go-live, if Search Console shows those searches.
 - 12-08 phone check (390 px frame in Chrome): Delaware live video plays (217 px wide beside Save), 44 px buttons, no sideways scroll on camera and radio pages.
 - 12-08: rocket landing dots dropped: droneship landings have no coordinates in Launch Library (lat/lon null); launch cards already name the landing. Iceland Met Office webcams parked: 6 cams, pages give no positions.

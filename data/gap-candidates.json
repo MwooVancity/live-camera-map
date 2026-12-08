@@ -4082,7 +4082,7 @@
       "category": "infrastructure",
       "name": "Grid lines, substations, pipelines, masts (OSM)",
       "from": "gap-v3-part5-claude, world-monitor-features s6",
-      "status": "candidate",
+      "status": "built",
       "source": "OpenStreetMap",
       "feedUrl": "own extract",
       "licenceQuote": "ODbL",
