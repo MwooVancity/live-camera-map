@@ -616,8 +616,9 @@
       "contactType": "email",
       "contactSource": "https://catalog.data.gov/dataset/epic-daily-blue-marble-api (metadata contact)",
       "whatWeNeed": "display your EPIC whole-Earth images as a map layer with attribution on a free commercial site",
-      "status": "sent",
-      "sentAt": "2026-12-07"
+      "status": "bounced",
+      "sentAt": "2026-12-07",
+      "followUp": "bounced 2026-12-06 (address not found at nasa.gov, seen in Gmail 12-08); not needed: NASA public pages allow reuse (epic.gsfc.nasa.gov/about); owner approved pictures 12-08"
     },
     {
       "id": "digitraffic-marine-ais",
@@ -1335,8 +1336,9 @@
       "contactType": "email",
       "contactSource": "https://eclipse.gsfc.nasa.gov/SEpubs/5MKSE.html",
       "whatWeNeed": "display your eclipse path data as a map layer with attribution on a free commercial site",
-      "status": "sent",
-      "sentAt": "2026-12-07"
+      "status": "bounced",
+      "sentAt": "2026-12-07",
+      "followUp": "bounced 2026-12-06 (address not found at nasa.gov, seen in Gmail 12-08); not needed: NASA public pages allow reuse"
     },
     {
       "id": "iss-live-video",
