@@ -33,6 +33,7 @@ jobs:
           tests/registry/review-a-audit.test.mjs
           tests/registry/review-a-importers.test.mjs
           tests/registry/review-a-robots.test.mjs
+          tests/registry/rich-cards.test.mjs
           tests/conditions/aurora.test.mjs
           tests/conditions/conditions.test.mjs
           tests/conditions/drivebc-events.test.mjs

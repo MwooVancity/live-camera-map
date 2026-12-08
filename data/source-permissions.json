@@ -10089,9 +10089,9 @@
         "url": "https://www.weather.gov/disclaimer"
       },
       "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
+        "status": "allowed",
+        "quote": "The information on National Weather Service (NWS) Web pages are in the public domain, unless specifically noted otherwise, and may be used without charge for any lawful purpose so long as you do not: 1) claim it is your own ..., 2) use it in a manner that implies an endorsement or affiliation with NOAA/NWS, or 3) modify its content and then present it as official government material.",
+        "url": "https://www.weather.gov/disclaimer"
       },
       "enabled": true
     },
@@ -10375,9 +10375,9 @@
         "url": "https://www.nps.gov/aboutus/disclaimer.htm"
       },
       "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
+        "status": "allowed",
+        "quote": "Thus, material created by the National Park Service and presented on this website, unless otherwise indicated, is generally considered in the public domain.",
+        "url": "https://www.nps.gov/aboutus/disclaimer.htm"
       }
     },
     {
@@ -10401,9 +10401,9 @@
         "url": "https://www.inaturalist.org/pages/terms"
       },
       "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
+        "status": "allowed",
+        "quote": "Please abide by the licenses of the data and photos, and by our recommended API limits.",
+        "url": "https://www.inaturalist.org/pages/terms"
       }
     }
   ]

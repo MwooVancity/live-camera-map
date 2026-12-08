@@ -140,7 +140,10 @@
   "imageApprovals": [
     "nasa-epic",
     "nasa-gibs-wmts-tiles-worldview-snapshots-and-nasa-cmr-granule-catalog",
-    "gbif-maps-api"
+    "gbif-maps-api",
+    "ndbc-buoycams",
+    "nps-webcams-api",
+    "inaturalist-observations"
   ],
-  "imageApprovalsBy": "Mike (owner), in chat 2026-12-08, asked whether to show NASA pictures (EPIC whole-Earth photos and storm-card GIBS photos): \"Yes if they complain shut it down\" | gbif-maps-api: owner in chat 2026-12-08 \"just add everything\" after GBIF said yes by email with its citation"
+  "imageApprovalsBy": "Mike (owner), in chat 2026-12-08, asked whether to show NASA pictures (EPIC whole-Earth photos and storm-card GIBS photos): \"Yes if they complain shut it down\" | gbif-maps-api: owner in chat 2026-12-08 \"just add everything\" after GBIF said yes by email with its citation | ndbc-buoycams, nps-webcams-api, inaturalist-observations: Mike (owner), in chat 2026-12-08: \"No photos, what the fuck?\" (asked for photos on the new layer cards)"
 }

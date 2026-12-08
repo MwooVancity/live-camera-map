@@ -1,0 +1,32 @@
+// RICHEST CARD (CLAUDE.md hard rule, owner 2026-12-08 "Stop hiding content."): when a layer row carries a picture,
+// video, stream or GIF, its globe card must show it. A card that drops media the row already has fails here.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { GLOBE } from '../../site/src/lib/layer-pages.mjs';
+
+const MEDIA = /^(img|image|images|photo|photos|picture|pic|pics|thumb|thumbnail|video|videoUrl|stream|streamUrl|gif|snapshot|cam|camera|webcam|camUrl|liveUrl|hls|m3u8|embed|youtube|webm|mp4)$/i;
+const hasMedia = (r) => Object.entries(r || {}).some(([k, v]) => MEDIA.test(k) && v && (typeof v !== 'object' || Object.keys(v).length));
+const pics = (it) => Array.isArray(it?.[7]) && it[7].length > 0;
+
+export function hiddenMedia(parts, now = new Date()) {
+  const bad = [];
+  for (const [id, g] of Object.entries(GLOBE)) {
+    const rows = parts[id]?.rows || parts[id]?.pts || [];
+    for (const r of rows) {
+      if (!hasMedia(r) || !Number.isFinite(r.lat) || !Number.isFinite(r.lon)) continue;
+      if (!pics(g.item(r, [], now))) { bad.push(id); break; }
+    }
+  }
+  return bad;
+}
+
+test('the check bites: a row with a photo whose card shows none fails', () => {
+  const r = { lat: 1, lon: 1, id: 'Q1', name: 'Plant', country: 'X', status: 'operating', mw: 900, photo: { url: 'https://example.org/a.jpg' } };
+  assert.deepEqual(hiddenMedia({ nuclear: { rows: [r] } }), ['nuclear']);
+});
+
+test('real layers: no card hides a picture, video or stream its row carries', { skip: !existsSync('data/conditions/layers.json') }, () => {
+  const parts = JSON.parse(readFileSync('data/conditions/layers.json', 'utf8')).parts || {};
+  assert.deepEqual(hiddenMedia(parts), [], 'cards drop media the source gave; show it (CLAUDE.md RICHEST CARD)');
+});

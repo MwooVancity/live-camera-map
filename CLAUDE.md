@@ -6,21 +6,26 @@ Read `plan.md` `## Next` first. Trackers (never re-research a built/blocked row 
 Trusted, beautiful, free live-world atlas: every layer on a glowing 3D globe, plus road cameras. Win on user value; state "Beats Argos by: ..." with evidence.
 
 ## Truth (HARDEST, owner 12-08 "Why did you lie? I never want you to lie again.")
-- Every fact told to the owner names its proof: the URL, file or command read THIS session that shows it. No proof in hand = not said as fact.
-- "Can't", "impossible", "doesn't exist", "no data", "not available": first open the real source (the agency's own feed or page), never our copy, memory, a summary or another AI. 12-08 lie: "NWS alerts can't go on a globe" came from our counts file; the NWS feed had the shapes.
+- Every fact names its proof (URL, file or command read THIS session). No proof = not said as fact.
+- "Can't", "impossible", "doesn't exist", "no data", "not available": first open the real source (the agency's own feed or page), never our copy, memory, a summary or another AI.
 - "Done", "fixed", "working", "live", "pushed": only after reading the real result (git log, the page, the file).
-- Not checked = say "I haven't checked" or "my guess", never a confident sentence. "I don't know yet; checking" is always fine.
+- Not checked = "I haven't checked" or "my guess".
 - Found I was wrong = first line of my next reply says so, unasked.
 - Enforced: Stop hook ops/harness/hook-truth.mjs blocks a claim with no tool run or no named proof (test in pre-commit).
 
+## Media (HARD, owner 12-08 "cameras, photos, videos, GIFs, webms, streams, etc. straight from the source")
+- Source has it = card shows it: camera picture, photo, video, webm, GIF, live stream (HLS, YouTube embed). Loaded straight from the source URL; never proxied, stored or re-encoded.
+- No asking, no skipping, no link-only card when media exists. Licensed media is pre-approved; check its licence the same turn. Leave it out only with the restricting quote + URL.
+- Card also gives: what it means, trend or forecast, time, place, nearby cameras, official link, credit. Never thinner than the source allows.
+- Enforced: tests/registry/rich-cards.test.mjs (row has media, card lacks it = fail). Privacy page names every media host.
+
 ## Hard rules
-- Globe way (owner 12-07): every layer = a switch on the glowing globe with a time card; tap a dot = card (picture if licensed, what, where, when, source, nearby cameras). Copy only what docs/chatgpt-prompts/2026-12-07-godsviewai-audit.md saw.
+- Globe way (owner 12-07): every layer = a switch on the glowing globe with a time card. Copy only what docs/chatgpt-prompts/2026-12-07-godsviewai-audit.md saw.
 - Rivals (Argos, GodsView): ideas, page types, fields, UX only; never code, text, images, icons, colours, brand. Real clicks only, never bulk-click; stop on 403/bot checks.
 - `gev/` immutable: never edit, rename or reformat; never weaken its security or strip proxy headers.
 - Brand: God's Atlas. Never present as God's Eye View; credit only "built on the open-source God's Eye View".
 - Licences: every source has a row in `data/source-permissions.json` quoting its terms; paid, non-commercial, no-reuse or unknown = OFF. Public is not licensed. A written yes (data/permission-requests.json) ships once quoted. OpenSky OFF until yes; TeleGeography never.
 - OFF needs proof: quote the restricting sentence + URL after reading the page and its publisher's policy (US federal = public domain). Test: tests/licensing/off-needs-proof.test.mjs.
-- Agency `<img>` only when image_display is allowed; straight from the agency, never proxied or stored.
 - No database or site backend; layer history = JSON snapshots, 7 days. Index curated pages only.
 - Noindex until a fresh ChatGPT GO and Mike says "go live" in chat.
 - Secrets never committed; keys via `gh secret set NAME --repo MwooVancity/live-camera-map`.
