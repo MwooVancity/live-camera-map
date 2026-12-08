@@ -419,6 +419,11 @@ export const PARTS = {
     perm: ['openstreetmap'], load: async () => JSON.parse(readFileSync(join(ROOT, 'data', 'reference', 'osm-power-plants.json'), 'utf8')),
     read: (d) => ({ asof: null, rows: list(d?.rows, 'powerplants').filter((r) => r.name && Number.isFinite(r.lat) && Number.isFinite(r.lon)) }),
   },
+  // mining areas (Maus et al. 2022, CC BY-SA 4.0): every mapped mine footprint as a point (centre of its outline box); data/reference/mining-areas.json
+  mines: {
+    perm: ['maus-mining-polygons'], load: async () => JSON.parse(readFileSync(join(ROOT, 'data', 'reference', 'mining-areas.json'), 'utf8')),
+    read: (d) => ({ asof: null, rows: list(d?.rows, 'mines').filter((r) => Number.isFinite(r.lat) && Number.isFinite(r.lon)) }),
+  },
   // Japan warnings and advisories in force per forecast area (JMA); code table from JMA's own warning page script, read 2026-12-08
   jmawarn: {
     perm: ['jma-bosai-warnings'], urls: ['https://www.jma.go.jp/bosai/warning/data/r8/map.json', 'https://www.jma.go.jp/bosai/common/const/geojson/class10s.json'],

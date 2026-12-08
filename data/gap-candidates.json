@@ -4258,7 +4258,7 @@
       "category": "infrastructure",
       "name": "Mines (Maus et al.) + critical minerals (USGS/BGS)",
       "from": "gap-v3-part5-claude, world-monitor-features s6",
-      "status": "candidate",
+      "status": "built",
       "source": "PANGAEA, USGS, BGS",
       "feedUrl": "",
       "licenceQuote": "CC-BY-SA-4.0 (mines); USGS public domain, BGS attribution",

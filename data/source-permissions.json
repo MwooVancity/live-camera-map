@@ -10535,6 +10535,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "maus-mining-polygons",
+      "name": "Global-scale mining polygons v2 (Maus et al. 2022, PANGAEA)",
+      "section": "Reference data stored in this repo",
+      "folder": "data/reference",
+      "licence": "PANGAEA record read 2026-12-08, License: \"Creative Commons Attribution-ShareAlike 4.0 International (CC-BY-SA-4.0)\". Points derived from the polygons are offered under the same licence (share-alike), credited on every card.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "CC BY-SA 4.0 (commercial use allowed with credit and share-alike): \"Creative Commons Attribution-ShareAlike 4.0 International (CC-BY-SA-4.0)\"",
+      "attribution": "\"Mining areas: Maus et al. (2022), PANGAEA, CC BY-SA 4.0\"",
+      "provenance": "https://doi.pangaea.de/10.1594/PANGAEA.942325",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Creative Commons Attribution-ShareAlike 4.0 International (CC-BY-SA-4.0)",
+        "url": "https://doi.pangaea.de/10.1594/PANGAEA.942325"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }
