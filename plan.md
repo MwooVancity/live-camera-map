@@ -4,14 +4,13 @@ Goal: every GEV layer on our own pages, globe-first, licensed. Old plans: docs/a
 
 ## Next (top to bottom; the Stop hook reads this heading)
 Source of truth: graphify-out/graph.json + docs/chatgpt-prompts/2026-12-07-gev-feature-list.md. Port rows in order; each = licence row check, globe layer, test, commit.
-1. NOW: Launch landings (Launch Library): add to /layers/space/.
-2. Rail beyond Finland: MBTA, SEPTA (owner-approved rows only).
-3. Transit vehicles: licensed GTFS-RT feeds only, one row each.
-4. Bike share: only feeds whose own licence allows commercial reuse (MobilityData 12-07).
-5. Air quality on globe (OpenAQ yes 12-07): needs OPENAQ_API_KEY in CI; provider + licence on every station.
-6. Data Library layers (NWS alerts, tides, EONET, volcanoes) as globe layers.
-7. OWNER: deploy hold (production.yml off); go-live word; UCDP token; Fuel UK; Roundshot partnership; Sweden login.
-8. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
+1. NOW: Rail beyond Finland: MBTA, SEPTA (owner-approved rows only).
+2. Transit vehicles: licensed GTFS-RT feeds only, one row each.
+3. Bike share: only feeds whose own licence allows commercial reuse (MobilityData 12-07).
+4. Air quality on globe (OpenAQ yes 12-07): needs OPENAQ_API_KEY in CI; provider + licence on every station.
+5. Data Library layers (NWS alerts, tides, EONET, volcanoes) as globe layers.
+6. OWNER: deploy hold (production.yml off); go-live word; UCDP token; Fuel UK; Roundshot partnership; Sweden login.
+7. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
 
 ## Facts to keep
 - ISS pass box on /layers/space/ checked on desktop 12-07 (8 passes, Vancouver); phone width not checked (Chrome would not resize).

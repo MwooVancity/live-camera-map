@@ -1,9 +1,9 @@
 {
  "feed": "layers",
- "generatedAt": "2026-12-08T00:14:51.033Z",
+ "generatedAt": "2026-12-08T00:28:20.868Z",
  "parts": {
   "quakes": {
-   "asof": "2026-12-08T00:14:11.000Z",
+   "asof": "2026-12-08T00:28:11.000Z",
    "rows": [
     {
      "mag": 5,
@@ -243,7 +243,7 @@
      "lon": -118.49783,
      "lat": 33.8455,
      "depth": 10.51,
-     "felt": 1561
+     "felt": 1612
     },
     {
      "mag": 3.37,
@@ -293,7 +293,7 @@
      "lon": -118.49667,
      "lat": 33.85367,
      "depth": 11.39,
-     "felt": 426
+     "felt": 428
     },
     {
      "mag": 2.97,
@@ -496,12 +496,12 @@
      "felt": null
     }
    ],
-   "fetchedAt": "2026-12-08T00:14:51.033Z",
+   "fetchedAt": "2026-12-08T00:28:20.868Z",
    "credit": "Data courtesy of the U.S. Geological Survey"
   },
   "alerts": {
-   "asof": "2026-12-08T00:13:39.000Z",
-   "total": 532,
+   "asof": "2026-12-08T00:23:36.000Z",
+   "total": 530,
    "rows": [
     {
      "event": "Small Craft Advisory",
@@ -612,13 +612,12 @@
      ]
     },
     {
-     "event": "Special Weather Statement",
+     "event": "High Wind Warning",
      "n": 3,
-     "severity": "Moderate",
+     "severity": "Severe",
      "areas": [
-      "AK",
-      "FL",
-      "GA"
+      "MT",
+      "WY"
      ]
     },
     {
@@ -627,15 +626,6 @@
      "severity": "Severe",
      "areas": [
       "MT"
-     ]
-    },
-    {
-     "event": "High Wind Warning",
-     "n": 3,
-     "severity": "Severe",
-     "areas": [
-      "MT",
-      "WY"
      ]
     },
     {
@@ -653,6 +643,14 @@
      "areas": [
       "CA",
       "FL"
+     ]
+    },
+    {
+     "event": "Special Weather Statement",
+     "n": 2,
+     "severity": "Moderate",
+     "areas": [
+      "AK"
      ]
     },
     {
@@ -752,42 +750,62 @@
      "areas": [
       "PK"
      ]
-    },
-    {
-     "event": "Hydrologic Outlook",
-     "n": 1,
-     "severity": "Unknown",
-     "areas": [
-      "WA"
-     ]
     }
    ],
-   "fetchedAt": "2026-12-08T00:14:51.033Z",
+   "fetchedAt": "2026-12-08T00:28:20.868Z",
    "credit": "Source: NOAA National Weather Service (api.weather.gov). Not an endorsement by NOAA/NWS; alert text not modified."
   },
   "aqhi": {
    "asof": "2026-12-08T00:00:00.000Z",
    "rows": [
     {
+     "place": "Edmonton",
+     "aqhi": 9,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -113.490277777778,
+     "lat": 53.5344444444444
+    },
+    {
      "place": "Halifax Downtown",
-     "aqhi": 2.82,
-     "time": "2026-12-07T23:00:00.000Z",
+     "aqhi": 2.85,
+     "time": "2026-12-08T00:00:00.000Z",
      "lon": -63.590651,
      "lat": 44.647401
     },
     {
+     "place": "Lamont County",
+     "aqhi": 2.68,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -112.7844444,
+     "lat": 53.7591666
+    },
+    {
      "place": "Halifax",
      "aqhi": 2.67,
-     "time": "2026-12-07T23:00:00.000Z",
+     "time": "2026-12-08T00:00:00.000Z",
      "lon": -63.57392,
      "lat": 44.64625
     },
     {
-     "place": "Lamont County",
+     "place": "Edson",
+     "aqhi": 2.67,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -116.4327778,
+     "lat": 53.5836111
+    },
+    {
+     "place": "St. Albert",
      "aqhi": 2.61,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -112.7844444,
-     "lat": 53.7591666
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -113.6202778,
+     "lat": 53.6369444
+    },
+    {
+     "place": "Regina",
+     "aqhi": 2.59,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -104.606666666667,
+     "lat": 50.4547222222222
     },
     {
      "place": "St. Andrews",
@@ -797,13 +815,6 @@
      "lat": 45.079907
     },
     {
-     "place": "Edmonton",
-     "aqhi": 2.57,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -113.490277777778,
-     "lat": 53.5344444444444
-    },
-    {
      "place": "Fort McMurray",
      "aqhi": 2.57,
      "time": "2026-12-07T23:00:00.000Z",
@@ -811,11 +822,11 @@
      "lat": 56.7263888888889
     },
     {
-     "place": "Lake Major",
-     "aqhi": 2.52,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -63.467261,
-     "lat": 44.71338
+     "place": "Hinton",
+     "aqhi": 2.56,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -117.5627778,
+     "lat": 53.4111111
     },
     {
      "place": "St. John's",
@@ -823,6 +834,20 @@
      "time": "2026-12-08T00:00:00.000Z",
      "lon": -52.7252777777778,
      "lat": 47.5658333333333
+    },
+    {
+     "place": "Lake Major",
+     "aqhi": 2.5,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -63.467261,
+     "lat": 44.71338
+    },
+    {
+     "place": "Drayton Valley",
+     "aqhi": 2.5,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -114.9808333,
+     "lat": 53.2241666
     },
     {
      "place": "Grande Prairie",
@@ -840,24 +865,38 @@
     },
     {
      "place": "Port Hawkesbury",
-     "aqhi": 2.41,
-     "time": "2026-12-07T23:00:00.000Z",
+     "aqhi": 2.42,
+     "time": "2026-12-08T00:00:00.000Z",
      "lon": -61.356111,
      "lat": 45.6161111
     },
     {
+     "place": "Strathcona County",
+     "aqhi": 2.41,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -113.1438889,
+     "lat": 53.5522222
+    },
+    {
      "place": "Charlottetown",
      "aqhi": 2.4,
-     "time": "2026-12-07T23:00:00.000Z",
+     "time": "2026-12-08T00:00:00.000Z",
      "lon": -63.1347222222222,
      "lat": 46.2402777777778
     },
     {
-     "place": "Regina",
-     "aqhi": 2.37,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -104.606666666667,
-     "lat": 50.4547222222222
+     "place": "Prince Albert",
+     "aqhi": 2.4,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -105.714722,
+     "lat": 53.216111
+    },
+    {
+     "place": "Saskatoon",
+     "aqhi": 2.39,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -106.686111111111,
+     "lat": 52.1397222222222
     },
     {
      "place": "Miramichi",
@@ -881,46 +920,11 @@
      "lat": 43.6758333
     },
     {
-     "place": "Edson",
-     "aqhi": 2.33,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -116.4327778,
-     "lat": 53.5836111
-    },
-    {
      "place": "Brooks",
      "aqhi": 2.32,
      "time": "2026-12-07T23:00:00.000Z",
      "lon": -111.895,
      "lat": 50.567222
-    },
-    {
-     "place": "Pictou",
-     "aqhi": 2.3,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -62.7091666666667,
-     "lat": 45.6758333333333
-    },
-    {
-     "place": "Prince Albert",
-     "aqhi": 2.3,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -105.714722,
-     "lat": 53.216111
-    },
-    {
-     "place": "St. Albert",
-     "aqhi": 2.3,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -113.6202778,
-     "lat": 53.6369444
-    },
-    {
-     "place": "Hinton",
-     "aqhi": 2.3,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -117.5627778,
-     "lat": 53.4111111
     },
     {
      "place": "Edmundston",
@@ -931,10 +935,24 @@
     },
     {
      "place": "Sydney",
-     "aqhi": 2.27,
-     "time": "2026-12-07T23:00:00.000Z",
+     "aqhi": 2.29,
+     "time": "2026-12-08T00:00:00.000Z",
      "lon": -60.1952777777778,
      "lat": 46.1380555555556
+    },
+    {
+     "place": "Swift Current",
+     "aqhi": 2.28,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -107.81689,
+     "lat": 50.285833
+    },
+    {
+     "place": "Pictou",
+     "aqhi": 2.27,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -62.7091666666667,
+     "lat": 45.6758333333333
     },
     {
      "place": "Airdrie",
@@ -944,46 +962,11 @@
      "lat": 51.2922222
     },
     {
-     "place": "Saskatoon",
-     "aqhi": 2.25,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -106.686111111111,
-     "lat": 52.1397222222222
-    },
-    {
-     "place": "Strathcona County",
-     "aqhi": 2.25,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -113.1438889,
-     "lat": 53.5522222
-    },
-    {
      "place": "Toronto West",
      "aqhi": 2.24,
      "time": "2026-12-07T23:00:00.000Z",
      "lon": -79.56589,
      "lat": 43.71823
-    },
-    {
-     "place": "Drayton Valley",
-     "aqhi": 2.23,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -114.9808333,
-     "lat": 53.2241666
-    },
-    {
-     "place": "Swift Current",
-     "aqhi": 2.23,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -107.81689,
-     "lat": 50.285833
-    },
-    {
-     "place": "Kentville",
-     "aqhi": 2.19,
-     "time": "2026-12-07T21:00:00.000Z",
-     "lon": -64.4952777777778,
-     "lat": 45.0775
     },
     {
      "place": "Saint John",
@@ -1000,6 +983,13 @@
      "lat": 52.9605694
     },
     {
+     "place": "Fort St. John",
+     "aqhi": 2.16,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -120.846667,
+     "lat": 56.2525
+    },
+    {
      "place": "Moncton",
      "aqhi": 2.15,
      "time": "2026-12-07T23:00:00.000Z",
@@ -1012,13 +1002,6 @@
      "time": "2026-12-07T23:00:00.000Z",
      "lon": -66.666667,
      "lat": 45.945278
-    },
-    {
-     "place": "Fort St. John",
-     "aqhi": 2.11,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -120.846667,
-     "lat": 56.2525
     },
     {
      "place": "Toronto",
@@ -1035,11 +1018,11 @@
      "lat": 42.3081
     },
     {
-     "place": "Sturgeon County",
-     "aqhi": 2.09,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -113.3283333,
-     "lat": 53.8297222
+     "place": "Summerside (Wellington)",
+     "aqhi": 2.05,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -64,
+     "lat": 46.45
     },
     {
      "place": "Campbellton",
@@ -1077,13 +1060,6 @@
      "lat": 47.082841
     },
     {
-     "place": "Summerside (Wellington)",
-     "aqhi": 2.01,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -64,
-     "lat": 46.45
-    },
-    {
      "place": "Brantford",
      "aqhi": 2,
      "time": "2026-12-07T23:00:00.000Z",
@@ -1096,13 +1072,6 @@
      "time": "2026-12-08T00:00:00.000Z",
      "lon": -126.8316,
      "lat": 65.2811
-    },
-    {
-     "place": "Smithers",
-     "aqhi": 1.98,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -127.176111,
-     "lat": 54.779167
     },
     {
      "place": "Windsor West",
@@ -1127,10 +1096,17 @@
     },
     {
      "place": "Lethbridge",
-     "aqhi": 1.95,
-     "time": "2026-12-07T23:00:00.000Z",
+     "aqhi": 1.96,
+     "time": "2026-12-08T00:00:00.000Z",
      "lon": -112.841944444444,
      "lat": 49.6936111111111
+    },
+    {
+     "place": "Kitimat",
+     "aqhi": 1.96,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -128.652222,
+     "lat": 54.053333
     },
     {
      "place": "Grand Falls - Windsor",
@@ -1217,13 +1193,6 @@
      "lat": 43.2644444
     },
     {
-     "place": "Prince George",
-     "aqhi": 1.83,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -122.75,
-     "lat": 53.9166666666667
-    },
-    {
      "place": "Thunder Bay",
      "aqhi": 1.83,
      "time": "2026-12-07T23:00:00.000Z",
@@ -1245,11 +1214,11 @@
      "lat": 48.9521
     },
     {
-     "place": "Sparwood",
-     "aqhi": 1.82,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -114.885833,
-     "lat": 49.733333
+     "place": "Terrace",
+     "aqhi": 1.83,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -128.599722,
+     "lat": 54.516389
     },
     {
      "place": "Mississauga",
@@ -1257,13 +1226,6 @@
      "time": "2026-12-07T23:00:00.000Z",
      "lon": -79.6572222222222,
      "lat": 43.5855555555556
-    },
-    {
-     "place": "Kamloops",
-     "aqhi": 1.81,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -120.327222222222,
-     "lat": 50.6733333333333
     },
     {
      "place": "Barrie",
@@ -1280,11 +1242,11 @@
      "lat": 43.9005555555556
     },
     {
-     "place": "Kitimat",
+     "place": "Sparwood",
      "aqhi": 1.81,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -128.652222,
-     "lat": 54.053333
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -114.885833,
+     "lat": 49.733333
     },
     {
      "place": "Guelph",
@@ -1322,6 +1284,13 @@
      "lat": 44.3011111
     },
     {
+     "place": "Kamloops",
+     "aqhi": 1.79,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -120.327222222222,
+     "lat": 50.6733333333333
+    },
+    {
      "place": "Grand Bend",
      "aqhi": 1.77,
      "time": "2026-12-07T23:00:00.000Z",
@@ -1329,18 +1298,25 @@
      "lat": 43.3025
     },
     {
-     "place": "Terrace",
-     "aqhi": 1.76,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -128.599722,
-     "lat": 54.516389
-    },
-    {
      "place": "Belleville",
      "aqhi": 1.76,
      "time": "2026-12-07T23:00:00.000Z",
      "lon": -77.3697222,
      "lat": 44.2566666
+    },
+    {
+     "place": "Prince George",
+     "aqhi": 1.76,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -122.75,
+     "lat": 53.9166666666667
+    },
+    {
+     "place": "Smithers",
+     "aqhi": 1.76,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -127.176111,
+     "lat": 54.779167
     },
     {
      "place": "Oakville",
@@ -1357,18 +1333,18 @@
      "lat": 46.5588888
     },
     {
+     "place": "Genesee",
+     "aqhi": 1.75,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -114.37,
+     "lat": 53.3458334
+    },
+    {
      "place": "Hamilton Mountain",
      "aqhi": 1.74,
      "time": "2026-12-07T23:00:00.000Z",
      "lon": -79.82235,
      "lat": 43.23039
-    },
-    {
-     "place": "Genesee",
-     "aqhi": 1.73,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -114.37,
-     "lat": 53.3458334
     },
     {
      "place": "Kitchener",
@@ -1386,17 +1362,10 @@
     },
     {
      "place": "Buffalo Narrows",
-     "aqhi": 1.71,
-     "time": "2026-12-07T23:00:00.000Z",
+     "aqhi": 1.72,
+     "time": "2026-12-08T00:00:00.000Z",
      "lon": -108.5243083,
      "lat": 55.8769833
-    },
-    {
-     "place": "Estevan",
-     "aqhi": 1.71,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -102.9859847,
-     "lat": 49.1392833
     },
     {
      "place": "Port Stanley",
@@ -1406,11 +1375,25 @@
      "lat": 42.6663888
     },
     {
+     "place": "Brandon",
+     "aqhi": 1.69,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -99.9522222222222,
+     "lat": 49.8469444444444
+    },
+    {
      "place": "Metro Vancouver - SE",
      "aqhi": 1.68,
      "time": "2026-12-08T00:00:00.000Z",
      "lon": -122.75,
      "lat": 49.1166666666667
+    },
+    {
+     "place": "Estevan",
+     "aqhi": 1.68,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -102.9859847,
+     "lat": 49.1392833
     },
     {
      "place": "Nanaimo / Parksville",
@@ -1441,6 +1424,13 @@
      "lat": 45.3538889
     },
     {
+     "place": "Fort Smith",
+     "aqhi": 1.66,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -111.8829,
+     "lat": 60.0053
+    },
+    {
      "place": "Sudbury",
      "aqhi": 1.65,
      "time": "2026-12-07T23:00:00.000Z",
@@ -1462,25 +1452,18 @@
      "lat": 49.0583333333333
     },
     {
-     "place": "Fort Smith",
-     "aqhi": 1.63,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -111.8829,
-     "lat": 60.0053
-    },
-    {
-     "place": "Brandon",
-     "aqhi": 1.62,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -99.9522222222222,
-     "lat": 49.8469444444444
-    },
-    {
      "place": "North Bay",
      "aqhi": 1.59,
      "time": "2026-12-07T23:00:00.000Z",
      "lon": -79.459167,
      "lat": 46.314444
+    },
+    {
+     "place": "South Okanagan",
+     "aqhi": 1.55,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -119.45,
+     "lat": 49.0333333333333
     },
     {
      "place": "Fort Chipewyan",
@@ -1490,25 +1473,11 @@
      "lat": 58.7144444444444
     },
     {
-     "place": "South Okanagan",
-     "aqhi": 1.52,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -119.45,
-     "lat": 49.0333333333333
-    },
-    {
      "place": "North Okanagan",
-     "aqhi": 1.51,
-     "time": "2026-12-07T23:00:00.000Z",
+     "aqhi": 1.52,
+     "time": "2026-12-08T00:00:00.000Z",
      "lon": -119.266666666667,
      "lat": 50.2583333333333
-    },
-    {
-     "place": "Cranbrook",
-     "aqhi": 1.5,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -115.7667,
-     "lat": 49.5
     },
     {
      "place": "Kingston",
@@ -1519,59 +1488,59 @@
     },
     {
      "place": "Central Okanagan",
-     "aqhi": 1.47,
-     "time": "2026-12-07T23:00:00.000Z",
+     "aqhi": 1.48,
+     "time": "2026-12-08T00:00:00.000Z",
      "lon": -119.483333333333,
      "lat": 49.8833333333333
     },
     {
-     "place": "Williams Lake",
-     "aqhi": 1.42,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -122.141666666667,
-     "lat": 52.1416666666667
+     "place": "Cranbrook",
+     "aqhi": 1.47,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -115.7667,
+     "lat": 49.5
     },
     {
-     "place": "Whistler",
-     "aqhi": 1.4,
-     "time": "2026-12-07T22:00:00.000Z",
-     "lon": -122.966666666667,
-     "lat": 50.1166666666667
-    },
-    {
-     "place": "Victoria / Saanich",
-     "aqhi": 1.4,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -123.366666666667,
-     "lat": 48.4333333333333
-    },
-    {
-     "place": "Castlegar",
-     "aqhi": 1.38,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -117.666667,
-     "lat": 49.324722
-    },
-    {
-     "place": "Quesnel",
-     "aqhi": 1.37,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -122.5,
-     "lat": 53
+     "place": "Winnipeg",
+     "aqhi": 1.46,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -97.1463888888889,
+     "lat": 49.8844444444444
     },
     {
      "place": "Duncan",
-     "aqhi": 1.37,
-     "time": "2026-12-07T23:00:00.000Z",
+     "aqhi": 1.46,
+     "time": "2026-12-08T00:00:00.000Z",
      "lon": -123.7,
      "lat": 48.783333
     },
     {
-     "place": "Winnipeg",
+     "place": "Williams Lake",
+     "aqhi": 1.46,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -122.141666666667,
+     "lat": 52.1416666666667
+    },
+    {
+     "place": "Victoria / Saanich",
+     "aqhi": 1.42,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -123.366666666667,
+     "lat": 48.4333333333333
+    },
+    {
+     "place": "Quesnel",
      "aqhi": 1.36,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -97.1463888888889,
-     "lat": 49.8844444444444
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -122.5,
+     "lat": 53
+    },
+    {
+     "place": "Castlegar",
+     "aqhi": 1.36,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -117.666667,
+     "lat": 49.324722
     },
     {
      "place": "Ottawa",
@@ -1596,8 +1565,8 @@
     },
     {
      "place": "WestShore",
-     "aqhi": 1.14,
-     "time": "2026-12-07T23:00:00.000Z",
+     "aqhi": 1.22,
+     "time": "2026-12-08T00:00:00.000Z",
      "lon": -123.493333,
      "lat": 48.423611
     },
@@ -1609,35 +1578,56 @@
      "lat": 45.0263889
     },
     {
-     "place": "Flin Flon",
-     "aqhi": 1,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -101.8641699,
-     "lat": 54.768056
-    },
-    {
-     "place": "Fort Saskatchewan",
-     "aqhi": 1,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -113.217777777778,
-     "lat": 53.7111111111111
-    },
-    {
-     "place": "Yellowknife",
-     "aqhi": 1,
-     "time": "2026-12-07T23:00:00.000Z",
-     "lon": -114.37,
-     "lat": 62.4536
-    },
-    {
      "place": "Red Deer",
      "aqhi": 1,
      "time": "2026-12-07T23:00:00.000Z",
      "lon": -113.810277777778,
      "lat": 52.2686111111111
+    },
+    {
+     "place": "Kentville",
+     "aqhi": 1,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -64.4952777777778,
+     "lat": 45.0775
+    },
+    {
+     "place": "Flin Flon",
+     "aqhi": 1,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -101.8641699,
+     "lat": 54.768056
+    },
+    {
+     "place": "Sturgeon County",
+     "aqhi": 1,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -113.3283333,
+     "lat": 53.8297222
+    },
+    {
+     "place": "Fort Saskatchewan",
+     "aqhi": 1,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -113.217777777778,
+     "lat": 53.7111111111111
+    },
+    {
+     "place": "Whistler",
+     "aqhi": 1,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -122.966666666667,
+     "lat": 50.1166666666667
+    },
+    {
+     "place": "Yellowknife",
+     "aqhi": 1,
+     "time": "2026-12-08T00:00:00.000Z",
+     "lon": -114.37,
+     "lat": 62.4536
     }
    ],
-   "fetchedAt": "2026-12-08T00:14:51.033Z",
+   "fetchedAt": "2026-12-08T00:28:20.868Z",
    "credit": "Contains information licensed under the Environment and Climate Change Canada Data Servers End-use Licence"
   },
   "emscfelt": {
@@ -1887,7 +1877,7 @@
      "lon": 99.8925
     }
    ],
-   "fetchedAt": "2026-12-08T00:14:51.033Z",
+   "fetchedAt": "2026-12-08T00:28:20.868Z",
    "credit": "EMSC with a link to the event page on emsc-csem.org"
   },
   "drought": {
@@ -1948,28 +1938,28 @@
      "d4": 2.42
     }
    ],
-   "fetchedAt": "2026-12-08T00:14:51.033Z",
+   "fetchedAt": "2026-12-08T00:28:20.868Z",
    "credit": "The U.S. Drought Monitor is jointly produced by the National Drought Mitigation Center at the University of Nebraska-Lincoln, the U.S. Department of Agriculture, the National Oceanic and Atmospheric Administration and NASA. Data courtesy of NDMC, via droughtmonitor.unl.edu"
   },
   "aurora": {
-   "asof": "2026-12-08T00:08:00.000Z",
+   "asof": "2026-12-08T00:23:00.000Z",
    "rows": [
     {
      "hemisphere": "North",
-     "peak": 15,
+     "peak": 16,
      "cells50": 0,
-     "southmost": 61,
-     "forecastFor": "2026-12-08T01:00:00.000Z"
+     "southmost": 60,
+     "forecastFor": "2026-12-08T01:15:00.000Z"
     },
     {
      "hemisphere": "South",
      "peak": 13,
      "cells50": 0,
-     "southmost": -65,
-     "forecastFor": "2026-12-08T01:00:00.000Z"
+     "southmost": -66,
+     "forecastFor": "2026-12-08T01:15:00.000Z"
     }
    ],
-   "fetchedAt": "2026-12-08T00:14:51.033Z",
+   "fetchedAt": "2026-12-08T00:28:20.868Z",
    "credit": "NOAA Space Weather Prediction Center (courtesy; not an endorsement)"
   },
   "wind": {
@@ -1981,7 +1971,7 @@
      "valid": "2026-12-06T19:00:00.000Z"
     }
    ],
-   "fetchedAt": "2026-12-08T00:14:51.033Z",
+   "fetchedAt": "2026-12-08T00:28:20.868Z",
    "credit": "NOAA Global Forecast System (GFS) (courtesy; not an endorsement)"
   },
   "fires": {
@@ -3154,7 +3144,7 @@
      "lon": -118.034
     }
    ],
-   "fetchedAt": "2026-12-08T00:14:51.033Z",
+   "fetchedAt": "2026-12-08T00:28:20.868Z",
    "credit": "Wildfire perimeters: National Interagency Fire Center (WFIGS)"
   },
   "heat": {
@@ -3173,7 +3163,7 @@
      "n": 3275
     }
    ],
-   "fetchedAt": "2026-12-08T00:14:51.033Z",
+   "fetchedAt": "2026-12-08T00:28:20.868Z",
    "credit": "We acknowledge the use of data and/or imagery from NASA's Fire Information for Resource Management System (FIRMS), part of NASA's Earth Observing System Data and Information System (EOSDIS)."
   },
   "launches": {
@@ -3184,206 +3174,235 @@
      "status": "Launch Successful",
      "net": "2026-12-05T21:00:00.000Z",
      "provider": "SpaceX",
-     "pad": "Vandenberg SFB, CA, USA"
+     "pad": "Vandenberg SFB, CA, USA",
+     "landing": "Landed on Of Course I Still Love You"
     },
     {
      "name": "Falcon 9 Block 5 | CHORUS",
      "status": "Launch Successful",
      "net": "2026-12-04T12:55:00.000Z",
      "provider": "SpaceX",
-     "pad": "Cape Canaveral SFS, FL, USA"
+     "pad": "Cape Canaveral SFS, FL, USA",
+     "landing": "Landed on Landing Zone 40"
     },
     {
      "name": "Soyuz 2.1b | 16 x Rassvet-3",
      "status": "Launch Successful",
      "net": "2026-12-03T03:30:00.000Z",
      "provider": "Russian Federal Space Agency (ROSCOSMOS)",
-     "pad": "Plesetsk Cosmodrome, Russian Federation"
+     "pad": "Plesetsk Cosmodrome, Russian Federation",
+     "landing": null
     },
     {
      "name": "Kuaizhou 11 | DEAR-6 & DEAR-11",
      "status": "Launch Successful",
      "net": "2026-12-02T11:56:00.000Z",
      "provider": "ExPace",
-     "pad": "Jiuquan Satellite Launch Center, People's Republic of China"
+     "pad": "Jiuquan Satellite Launch Center, People's Republic of China",
+     "landing": null
     },
     {
      "name": "Kinetica 1 | Tiangang Group 01",
      "status": "Launch Successful",
      "net": "2026-12-01T01:49:00.000Z",
      "provider": "CAS Space",
-     "pad": "Haiyang Oriental Spaceport"
+     "pad": "Haiyang Oriental Spaceport",
+     "landing": null
     },
     {
      "name": "Falcon 9 Block 5 | USSF-380",
      "status": "Launch Successful",
      "net": "2026-11-30T04:22:05.000Z",
      "provider": "SpaceX",
-     "pad": "Vandenberg SFB, CA, USA"
+     "pad": "Vandenberg SFB, CA, USA",
+     "landing": "Landed on Of Course I Still Love You"
     },
     {
      "name": "Falcon 9 Block 5 | Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
      "status": "Launch Successful",
      "net": "2026-11-29T15:47:23.000Z",
      "provider": "SpaceX",
-     "pad": "Cape Canaveral SFS, FL, USA"
+     "pad": "Cape Canaveral SFS, FL, USA",
+     "landing": "Landed on Landing Zone 40"
     },
     {
      "name": "Long March 6C | 4 satellites",
      "status": "Launch Successful",
      "net": "2026-11-29T03:53:00.000Z",
      "provider": "China Aerospace Science and Technology Corporation",
-     "pad": "Taiyuan Satellite Launch Center, People's Republic of China"
+     "pad": "Taiyuan Satellite Launch Center, People's Republic of China",
+     "landing": null
     },
     {
      "name": "Long March 6A | Yaogan 50-04",
      "status": "Launch Successful",
      "net": "2026-11-27T13:05:00.000Z",
      "provider": "China Aerospace Science and Technology Corporation",
-     "pad": "Taiyuan Satellite Launch Center, People's Republic of China"
+     "pad": "Taiyuan Satellite Launch Center, People's Republic of China",
+     "landing": null
     },
     {
      "name": "Electron | Night Owls Never Sleep (StriX Launch 14)",
      "status": "Launch Successful",
      "net": "2026-11-27T00:15:00.000Z",
      "provider": "Rocket Lab",
-     "pad": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
+     "pad": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+     "landing": null
     },
     {
      "name": "Long March 2D | Yaogan 49 Group 01",
      "status": "Launch Successful",
      "net": "2026-11-26T09:38:00.000Z",
      "provider": "China Aerospace Science and Technology Corporation",
-     "pad": "Xichang Satellite Launch Center, People's Republic of China"
+     "pad": "Xichang Satellite Launch Center, People's Republic of China",
+     "landing": null
     },
     {
      "name": "Long March 2F/G | Shenzhou 24",
      "status": "Launch Successful",
      "net": "2026-11-25T00:18:52.000Z",
      "provider": "China Aerospace Science and Technology Corporation",
-     "pad": "Jiuquan Satellite Launch Center, People's Republic of China"
+     "pad": "Jiuquan Satellite Launch Center, People's Republic of China",
+     "landing": null
     },
     {
      "name": "Falcon 9 Block 5 | USSF-266",
      "status": "Launch Successful",
      "net": "2026-11-24T16:08:59.000Z",
      "provider": "SpaceX",
-     "pad": "Vandenberg SFB, CA, USA"
+     "pad": "Vandenberg SFB, CA, USA",
+     "landing": "Landed on Of Course I Still Love You"
     },
     {
      "name": "Ariane 64 Block 2 | Amazon Leo (LE-04)",
      "status": "Launch Successful",
      "net": "2026-11-24T11:14:52.000Z",
      "provider": "Arianespace",
-     "pad": "Guiana Space Centre, French Guiana"
+     "pad": "Guiana Space Centre, French Guiana",
+     "landing": null
     },
     {
      "name": "Soyuz 2.1b | Progress MS-36 (97P)",
      "status": "Launch Successful",
      "net": "2026-11-24T10:17:46.000Z",
      "provider": "Russian Federal Space Agency (ROSCOSMOS)",
-     "pad": "Baikonur Cosmodrome, Republic of Kazakhstan"
+     "pad": "Baikonur Cosmodrome, Republic of Kazakhstan",
+     "landing": null
     },
     {
      "name": "Falcon 9 Block 5 | NROL-136",
      "status": "Launch Successful",
      "net": "2026-11-22T12:23:56.000Z",
      "provider": "SpaceX",
-     "pad": "Vandenberg SFB, CA, USA"
+     "pad": "Vandenberg SFB, CA, USA",
+     "landing": "Landed on Landing Zone 4"
     },
     {
      "name": "Falcon 9 Block 5 | USSF-317",
      "status": "Launch Successful",
      "net": "2026-11-21T04:20:35.000Z",
      "provider": "SpaceX",
-     "pad": "Vandenberg SFB, CA, USA"
+     "pad": "Vandenberg SFB, CA, USA",
+     "landing": "Landed on Of Course I Still Love You"
     },
     {
      "name": "Long March 8A | SatNet LEO Group 30",
      "status": "Launch Successful",
      "net": "2026-11-20T11:59:00.000Z",
      "provider": "China Aerospace Science and Technology Corporation",
-     "pad": "Wenchang Space Launch Site, People's Republic of China"
+     "pad": "Wenchang Space Launch Site, People's Republic of China",
+     "landing": null
     },
     {
      "name": "Long March 2D | Shijian 24",
      "status": "Launch Successful",
      "net": "2026-11-18T22:51:00.000Z",
      "provider": "China Aerospace Science and Technology Corporation",
-     "pad": "Taiyuan Satellite Launch Center, People's Republic of China"
+     "pad": "Taiyuan Satellite Launch Center, People's Republic of China",
+     "landing": null
     },
     {
      "name": "Vulcan VC6L | Amazon Leo (LV-01)",
      "status": "Launch Failure",
      "net": "2026-11-15T17:40:30.000Z",
      "provider": "United Launch Alliance",
-     "pad": "Cape Canaveral SFS, FL, USA"
+     "pad": "Cape Canaveral SFS, FL, USA",
+     "landing": null
     },
     {
      "name": "Electron | The Mountain God Rises (iQPS Launch 10)",
      "status": "Launch Successful",
      "net": "2026-11-14T05:30:00.000Z",
      "provider": "Rocket Lab",
-     "pad": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
+     "pad": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+     "landing": null
     },
     {
      "name": "Soyuz 2.1b/Fregat-M | MKA Kinosputnik, KOEN and others",
      "status": "Launch Successful",
      "net": "2026-11-14T01:16:00.000Z",
      "provider": "Russian Federal Space Agency (ROSCOSMOS)",
-     "pad": "Vostochny Cosmodrome, Siberia, Russian Federation"
+     "pad": "Vostochny Cosmodrome, Siberia, Russian Federation",
+     "landing": null
     },
     {
      "name": "Starship | Starlink Group 31-2 (Starship Flight 15)",
      "status": "Launch Successful",
      "net": "2026-11-13T22:47:36.000Z",
      "provider": "SpaceX",
-     "pad": "SpaceX Starbase, TX, USA"
+     "pad": "SpaceX Starbase, TX, USA",
+     "landing": "Landing failed at Orbital Launch Mount B"
     },
     {
      "name": "Falcon 9 Block 5 | USSF-627",
      "status": "Launch Successful",
      "net": "2026-11-12T04:36:30.000Z",
      "provider": "SpaceX",
-     "pad": "Vandenberg SFB, CA, USA"
+     "pad": "Vandenberg SFB, CA, USA",
+     "landing": "Landed on Of Course I Still Love You"
     },
     {
      "name": "Long March 2D | CAS Pathfinder-1",
      "status": "Launch Successful",
      "net": "2026-11-11T11:41:00.000Z",
      "provider": "China Aerospace Science and Technology Corporation",
-     "pad": "Jiuquan Satellite Launch Center, People's Republic of China"
+     "pad": "Jiuquan Satellite Launch Center, People's Republic of China",
+     "landing": null
     },
     {
      "name": "Long March 12 | SatNet LEO Group 29",
      "status": "Launch Successful",
      "net": "2026-11-08T20:24:00.000Z",
      "provider": "China Aerospace Science and Technology Corporation",
-     "pad": "Wenchang Space Launch Site, People's Republic of China"
+     "pad": "Wenchang Space Launch Site, People's Republic of China",
+     "landing": null
     },
     {
      "name": "Soyuz 2.1b/Fregat | Glonass-K1? (Kosmos 2621?)",
      "status": "Launch Successful",
      "net": "2026-11-07T13:22:00.000Z",
      "provider": "Russian Space Forces",
-     "pad": "Plesetsk Cosmodrome, Russian Federation"
+     "pad": "Plesetsk Cosmodrome, Russian Federation",
+     "landing": null
     },
     {
      "name": "Falcon 9 Block 5 | USSF-432",
      "status": "Launch Successful",
      "net": "2026-11-07T00:48:42.000Z",
      "provider": "SpaceX",
-     "pad": "Vandenberg SFB, CA, USA"
+     "pad": "Vandenberg SFB, CA, USA",
+     "landing": "Landed on Of Course I Still Love You"
     },
     {
      "name": "Ceres-2 | 4 satellites",
      "status": "Launch Successful",
      "net": "2026-11-06T23:37:00.000Z",
      "provider": "Galactic Energy",
-     "pad": "Jiuquan Satellite Launch Center, People's Republic of China"
+     "pad": "Jiuquan Satellite Launch Center, People's Republic of China",
+     "landing": null
     }
    ],
-   "fetchedAt": "2026-12-08T00:14:51.033Z",
+   "fetchedAt": "2026-12-08T00:28:20.868Z",
    "credit": "Launch Library 2 — The Space Devs (courtesy attribution)"
   },
   "stations": {
@@ -3476,7 +3495,7 @@
      "epoch": "2026-12-06T03:17:03.225Z"
     }
    ],
-   "fetchedAt": "2026-12-08T00:14:51.033Z",
+   "fetchedAt": "2026-12-08T00:28:20.868Z",
    "credit": "CelesTrak (celestrak.org), Dr. T.S. Kelso"
   },
   "airspace": {
@@ -3770,7 +3789,7 @@
      "times": "CONTINUOUS"
     }
    ],
-   "fetchedAt": "2026-12-08T00:14:51.033Z",
+   "fetchedAt": "2026-12-08T00:28:20.868Z",
    "credit": "Prohibited & restricted airspace: FAA Special Use Airspace"
   },
   "wrecks": {
@@ -4098,7 +4117,7 @@
      "url": "https://en.wikipedia.org/wiki/MV_Erika"
     }
    ],
-   "fetchedAt": "2026-12-08T00:14:51.033Z",
+   "fetchedAt": "2026-12-08T00:28:20.868Z",
    "credit": "Shipwrecks (Europe): EMODnet Human Activities (data originator AND-International, …), CC BY 4.0 — shown in-app; Shipwrecks (worldwide): Wikidata (CC0) — shown in-app"
   },
   "cyclones": {
@@ -4117,7 +4136,7 @@
      "url": "https://www.metoc.navy.mil/jtwc/products/sh0527web.txt"
     }
    ],
-   "fetchedAt": "2026-12-08T00:14:51.033Z",
+   "fetchedAt": "2026-12-08T00:28:20.868Z",
    "credit": "NOAA/NWS NHC / CPHC; Joint Typhoon Warning Center"
   },
   "news": {
@@ -5834,12 +5853,20 @@
      "lon": 34.3333
     }
    ],
-   "fetchedAt": "2026-12-08T00:14:51.033Z",
+   "fetchedAt": "2026-12-08T00:28:20.868Z",
    "credit": "GDELT Project with a link to gdeltproject.org in the Data attribution popover; via GDELT Project, the publisher's domain and the article link on every card"
   },
   "whales": {
-   "asof": "2026-12-08T00:08:00.000Z",
+   "asof": "2026-12-08T00:11:00.000Z",
    "rows": [
+    {
+     "kind": "Southern Resident Orca",
+     "n": 34,
+     "time": "2026-12-08T00:11:00.000Z",
+     "by": "Conserve.io",
+     "lat": 47.17,
+     "lon": -122.65
+    },
     {
      "kind": "Southern Resident Orca",
      "n": 34,
@@ -6489,7 +6516,7 @@
      "lon": -122.75
     }
    ],
-   "fetchedAt": "2026-12-08T00:14:51.033Z",
+   "fetchedAt": "2026-12-08T00:28:20.868Z",
    "credit": "Wildlife sightings: Acartia (CC BY 4.0; each provider credited per sighting) · Be Whale Wise"
   },
   "radio": {
@@ -6799,20 +6826,20 @@
      8
     ]
    ],
-   "fetchedAt": "2026-12-08T00:14:51.033Z",
+   "fetchedAt": "2026-12-08T00:28:20.868Z",
    "credit": "Radio Browser plus a link to the selected broadcaster"
   },
   "ships": {
-   "asof": "2026-12-08T00:13:45.000Z",
+   "asof": "2026-12-08T00:27:09.000Z",
    "total": 950,
    "byKind": [
     [
      "Cargo",
-     296
+     297
     ],
     [
      "Other",
-     294
+     293
     ],
     [
      "Passenger",
@@ -6820,7 +6847,7 @@
     ],
     [
      "Tanker",
-     124
+     125
     ],
     [
      "Tug",
@@ -6828,18 +6855,18 @@
     ],
     [
      "Sailing or pleasure",
-     8
+     7
     ]
    ],
    "rows": [
     {
      "name": "REGLAMENT",
      "kind": "Tanker",
-     "knots": 49.7,
+     "knots": 56.7,
      "to": "FOR ORDERS",
-     "lon": 30.455317,
-     "lat": 60.671405,
-     "at": "2026-12-08T00:06:35.209Z"
+     "lon": 30.457783,
+     "lat": 60.672117,
+     "at": "2026-12-08T00:22:15.052Z"
     },
     {
      "name": "CAMEL",
@@ -6860,15 +6887,6 @@
      "at": "2026-12-07T19:54:59.250Z"
     },
     {
-     "name": "REYHAN SARI",
-     "kind": "Cargo",
-     "knots": 47.2,
-     "to": "RUULU",
-     "lon": 32.529783,
-     "lat": 57.672057,
-     "at": "2026-12-07T23:07:18.387Z"
-    },
-    {
      "name": "NAVIK",
      "kind": "Tanker",
      "knots": 47.1,
@@ -6876,6 +6894,15 @@
      "lon": 32.529185,
      "lat": 57.671642,
      "at": "2026-12-07T01:45:03.219Z"
+    },
+    {
+     "name": "REYHAN SARI",
+     "kind": "Cargo",
+     "knots": 46.4,
+     "to": "RUULU",
+     "lon": 32.529677,
+     "lat": 57.672027,
+     "at": "2026-12-08T00:24:15.783Z"
     },
     {
      "name": "FINNMAID",
@@ -6887,31 +6914,31 @@
      "at": "2026-12-07T21:04:20.170Z"
     },
     {
-     "name": "KRAFTCA",
-     "kind": "Cargo",
-     "knots": 19.8,
-     "to": "FIRAU",
-     "lon": 22.053033,
-     "lat": 59.539875,
-     "at": "2026-12-08T00:13:42.793Z"
-    },
-    {
      "name": "VIKING GRACE",
      "kind": "Passenger",
-     "knots": 19.3,
+     "knots": 19.4,
      "to": "FITKU-FILAN-SESTO",
-     "lon": 19.944845,
-     "lat": 59.94407,
-     "at": "2026-12-08T00:13:44.167Z"
+     "lon": 19.822297,
+     "lat": 59.907185,
+     "at": "2026-12-08T00:27:03.187Z"
     },
     {
-     "name": "SILJA SYMPHONY",
-     "kind": "Passenger",
+     "name": "KRAFTCA",
+     "kind": "Cargo",
+     "knots": 19.3,
+     "to": "FIRAU",
+     "lon": 21.911353,
+     "lat": 59.53925,
+     "at": "2026-12-08T00:27:06.927Z"
+    },
+    {
+     "name": "FINNPULP",
+     "kind": "Cargo",
      "knots": 18.5,
-     "to": "SESTO<>FIMHQ<>FIHEL",
-     "lon": 20.699692,
-     "lat": 59.642542,
-     "at": "2026-12-08T00:13:40.072Z"
+     "to": "FIHKO",
+     "lon": 21.707108,
+     "lat": 59.004057,
+     "at": "2026-12-08T00:27:05.875Z"
     },
     {
      "name": "FINNSEA",
@@ -6923,58 +6950,58 @@
      "at": "2026-12-07T15:38:48.036Z"
     },
     {
+     "name": "SILJA SYMPHONY",
+     "kind": "Passenger",
+     "knots": 18.2,
+     "to": "SESTO<>FIMHQ<>FIHEL",
+     "lon": 20.832348,
+     "lat": 59.629192,
+     "at": "2026-12-08T00:27:03.857Z"
+    },
+    {
      "name": "VIKING CINDERELLA",
      "kind": "Passenger",
-     "knots": 18.1,
+     "knots": 17.9,
      "to": "FIHEL<>FIMHQ<>SESTO",
-     "lon": 21.228122,
-     "lat": 59.577928,
-     "at": "2026-12-08T00:13:42.079Z"
+     "lon": 21.357375,
+     "lat": 59.564913,
+     "at": "2026-12-08T00:27:05.959Z"
     },
     {
      "name": "GENCA",
      "kind": "Cargo",
-     "knots": 18,
+     "knots": 17.9,
      "to": "DELBC",
-     "lon": 21.80812,
-     "lat": 59.227022,
-     "at": "2026-12-08T00:13:39.469Z"
-    },
-    {
-     "name": "VIKING GLORY",
-     "kind": "Passenger",
-     "knots": 17.3,
-     "to": "FITKU<>FIMHQ/FILAN<>",
-     "lon": 20.098223,
-     "lat": 59.966255,
-     "at": "2026-12-08T00:13:40.011Z"
+     "lon": 21.706242,
+     "lat": 59.186738,
+     "at": "2026-12-08T00:27:03.145Z"
     },
     {
      "name": "BALTIC QUEEN",
      "kind": "Passenger",
      "knots": 17.1,
      "to": "EEVAN><FIMHQ><SESTO",
-     "lon": 20.231325,
-     "lat": 59.785563,
-     "at": "2026-12-08T00:13:41.437Z"
+     "lon": 20.334985,
+     "lat": 59.750775,
+     "at": "2026-12-08T00:27:04.873Z"
     },
     {
      "name": "VENTA MAERSK",
      "kind": "Cargo",
      "knots": 17.1,
      "to": "LTKLJ-FIKTK",
-     "lon": 24.811417,
-     "lat": 59.758867,
-     "at": "2026-12-08T00:13:40.497Z"
+     "lon": 24.933583,
+     "lat": 59.77315,
+     "at": "2026-12-08T00:27:04.570Z"
     },
     {
      "name": "BALTIC PRINCESS",
      "kind": "Passenger",
-     "knots": 16.8,
+     "knots": 16.9,
      "to": "FITKU-FILAN-SESTO",
-     "lon": 19.701873,
-     "lat": 59.873115,
-     "at": "2026-12-08T00:13:43.439Z"
+     "lon": 19.59516,
+     "lat": 59.841018,
+     "at": "2026-12-08T00:27:07.208Z"
     },
     {
      "name": "BALTIC PERFORMER",
@@ -6986,130 +7013,121 @@
      "at": "2026-12-07T17:49:27.967Z"
     },
     {
+     "name": "VIKING GLORY",
+     "kind": "Passenger",
+     "knots": 16.4,
+     "to": "FITKU<>FIMHQ/FILAN<>",
+     "lon": 20.213425,
+     "lat": 59.970137,
+     "at": "2026-12-08T00:27:04.444Z"
+    },
+    {
      "name": "GABRIELLA",
      "kind": "Passenger",
-     "knots": 16.2,
+     "knots": 15.7,
      "to": "FIHEL<>FIMHQ<>SESTO",
-     "lon": 20.4824,
-     "lat": 59.72421,
-     "at": "2026-12-08T00:13:43.021Z"
+     "lon": 20.384695,
+     "lat": 59.757385,
+     "at": "2026-12-08T00:27:04.822Z"
     },
     {
      "name": "SIRENA SEAWAYS",
      "kind": "Passenger",
-     "knots": 15.8,
+     "knots": 15.7,
      "to": "EEPLN <=> SEKPS",
-     "lon": 22.08741,
-     "lat": 59.545142,
-     "at": "2026-12-08T00:13:40.964Z"
-    },
-    {
-     "name": "SILJA SERENADE",
-     "kind": "Passenger",
-     "knots": 15.5,
-     "to": "FIHEL<>FIMHQ<>SESTO",
-     "lon": 20.323032,
-     "lat": 59.77458,
-     "at": "2026-12-08T00:13:42.617Z"
-    },
-    {
-     "name": "FINNSIRIUS",
-     "kind": "Passenger",
-     "knots": 15.1,
-     "to": "FINLI<>FILAN<>SEKAP",
-     "lon": 20.835623,
-     "lat": 60.079792,
-     "at": "2026-12-08T00:13:43.999Z"
+     "lon": 21.971785,
+     "lat": 59.55081,
+     "at": "2026-12-08T00:27:05.624Z"
     },
     {
      "name": "BALTICBORG",
      "kind": "Cargo",
-     "knots": 14.9,
+     "knots": 15.1,
      "to": "PIETERSAARI",
-     "lon": 20.590795,
-     "lat": 63.430522,
-     "at": "2026-12-08T00:13:41.520Z"
+     "lon": 20.663727,
+     "lat": 63.475867,
+     "at": "2026-12-08T00:27:05.741Z"
     },
     {
-     "name": "BORE SONG",
-     "kind": "Cargo",
-     "knots": 14.7,
-     "to": "HANKO",
-     "lon": 21.792628,
-     "lat": 59.102135,
-     "at": "2026-12-08T00:13:41.912Z"
-    },
-    {
-     "name": "ALEXANDER B",
-     "kind": "Cargo",
-     "knots": 14.7,
-     "to": "FIHEL",
-     "lon": 25.20312,
-     "lat": 60.134198,
-     "at": "2026-12-08T00:13:39.418Z"
+     "name": "SILJA SERENADE",
+     "kind": "Passenger",
+     "knots": 14.9,
+     "to": "FIHEL<>FIMHQ<>SESTO",
+     "lon": 20.22219,
+     "lat": 59.79948,
+     "at": "2026-12-08T00:27:06.471Z"
     },
     {
      "name": "TERNSUND",
      "kind": "Tanker",
-     "knots": 14.5,
+     "knots": 14.7,
      "to": "FI INK",
-     "lon": 22.91207,
-     "lat": 59.499435,
-     "at": "2026-12-08T00:13:44.209Z"
+     "lon": 23.014262,
+     "lat": 59.515807,
+     "at": "2026-12-08T00:27:06.877Z"
     },
     {
-     "name": "LAKEWAY EXPRESS",
+     "name": "FINNSIRIUS",
+     "kind": "Passenger",
+     "knots": 14.6,
+     "to": "FINLI<>FILAN<>SEKAP",
+     "lon": 20.728765,
+     "lat": 60.095342,
+     "at": "2026-12-08T00:27:07.826Z"
+    },
+    {
+     "name": "BORE SONG",
      "kind": "Cargo",
-     "knots": 14.3,
-     "to": "SE IGG",
-     "lon": 18.962977,
-     "lat": 60.520875,
-     "at": "2026-12-08T00:13:43.247Z"
+     "knots": 14.6,
+     "to": "HANKO",
+     "lon": 21.867542,
+     "lat": 59.140218,
+     "at": "2026-12-08T00:27:05.210Z"
     },
     {
      "name": "BALTIC ENABLER",
      "kind": "Cargo",
-     "knots": 14.3,
+     "knots": 14.6,
      "to": "SEHUS",
-     "lon": 19.990913,
-     "lat": 59.671182,
-     "at": "2026-12-08T00:13:43.483Z"
+     "lon": 19.917635,
+     "lat": 59.710528,
+     "at": "2026-12-08T00:27:06.827Z"
     },
     {
-     "name": "FINNCANOPUS",
-     "kind": "Passenger",
-     "knots": 13.9,
-     "to": "FINLI<>FILAN<>SEKAP",
-     "lon": 20.347608,
-     "lat": 60.114102,
-     "at": "2026-12-08T00:13:41.520Z"
+     "name": "LAKEWAY EXPRESS",
+     "kind": "Cargo",
+     "knots": 14.2,
+     "to": "SE IGG",
+     "lon": 18.88205,
+     "lat": 60.556027,
+     "at": "2026-12-08T00:27:01.439Z"
     },
     {
      "name": "ELBWAVE",
      "kind": "Cargo",
      "knots": 13.8,
      "to": "FIHEL",
-     "lon": 22.106503,
-     "lat": 59.213027,
-     "at": "2026-12-08T00:13:37.957Z"
+     "lon": 22.186733,
+     "lat": 59.244878,
+     "at": "2026-12-08T00:27:07.208Z"
+    },
+    {
+     "name": "FINNCANOPUS",
+     "kind": "Passenger",
+     "knots": 13.8,
+     "to": "FINLI<>FILAN<>SEKAP",
+     "lon": 20.45154,
+     "lat": 60.100335,
+     "at": "2026-12-08T00:27:06.649Z"
     },
     {
      "name": "LOVISA",
      "kind": "Cargo",
-     "knots": 13.8,
+     "knots": 13.7,
      "to": "FITOR",
-     "lon": 19.038622,
-     "lat": 60.249875,
-     "at": "2026-12-08T00:13:41.870Z"
-    },
-    {
-     "name": "BORE WAY",
-     "kind": "Cargo",
-     "knots": 13.5,
-     "to": "FIKTK",
-     "lon": 19.141613,
-     "lat": 60.53324,
-     "at": "2026-12-08T00:13:40.114Z"
+     "lon": 19.008448,
+     "lat": 60.29908,
+     "at": "2026-12-08T00:27:00.869Z"
     },
     {
      "name": "MERITA",
@@ -7125,9 +7143,18 @@
      "kind": "Cargo",
      "knots": 13.3,
      "to": "RU LED",
-     "lon": 27.285975,
-     "lat": 60.027912,
-     "at": "2026-12-08T00:13:37.873Z"
+     "lon": 27.368958,
+     "lat": 60.054502,
+     "at": "2026-12-08T00:26:57.455Z"
+    },
+    {
+     "name": "FJARDVAGEN",
+     "kind": "Cargo",
+     "knots": 13.3,
+     "to": "FILAN<>FINLI",
+     "lon": 21.234633,
+     "lat": 60.104567,
+     "at": "2026-12-08T00:27:01.876Z"
     },
     {
      "name": "MSC MANDY III",
@@ -7139,49 +7166,40 @@
      "at": "2026-12-07T07:23:55.323Z"
     },
     {
-     "name": "FJARDVAGEN",
+     "name": "BORE WAY",
      "kind": "Cargo",
      "knots": 13.1,
-     "to": "FILAN<>FINLI",
-     "lon": 21.3192,
-     "lat": 60.127917,
-     "at": "2026-12-08T00:13:40.240Z"
+     "to": "FIKTK",
+     "lon": 19.059173,
+     "lat": 60.506097,
+     "at": "2026-12-08T00:27:00.319Z"
+    },
+    {
+     "name": "AMALTHEA",
+     "kind": "Tanker",
+     "knots": 13,
+     "to": "SINGAPORE FOR ORDER",
+     "lon": 24.603327,
+     "lat": 59.80787,
+     "at": "2026-12-08T00:27:05.126Z"
     },
     {
      "name": "ANNETTE ESSBERGER",
      "kind": "Tanker",
      "knots": 13,
      "to": "FI PRV>FI KTK",
-     "lon": 26.592977,
-     "lat": 60.318098,
-     "at": "2026-12-08T00:13:43.826Z"
+     "lon": 26.661442,
+     "lat": 60.352848,
+     "at": "2026-12-08T00:27:03.456Z"
     },
     {
-     "name": "JAARLI",
-     "kind": "Tanker",
-     "knots": 13,
-     "to": "NO MON>FI SKV",
-     "lon": 24.208162,
-     "lat": 59.696063,
-     "at": "2026-12-08T00:13:40.623Z"
-    },
-    {
-     "name": "GEBE OLDENDORFF",
+     "name": "ALISA",
      "kind": "Cargo",
-     "knots": 13,
-     "to": "GIGIB",
-     "lon": 20.722962,
-     "lat": 63.537,
-     "at": "2026-12-08T00:13:40.539Z"
-    },
-    {
-     "name": "AMALTHEA",
-     "kind": "Tanker",
      "knots": 12.9,
-     "to": "SINGAPORE FOR ORDER",
-     "lon": 24.693853,
-     "lat": 59.816823,
-     "at": "2026-12-08T00:13:44.083Z"
+     "to": "RU BLT",
+     "lon": 25.045067,
+     "lat": 59.845083,
+     "at": "2026-12-08T00:27:06.969Z"
     },
     {
      "name": "CLEAN RAIDER",
@@ -7193,22 +7211,31 @@
      "at": "2026-12-07T17:39:21.732Z"
     },
     {
-     "name": "ALISA",
-     "kind": "Cargo",
+     "name": "JAARLI",
+     "kind": "Tanker",
      "knots": 12.8,
-     "to": "RU BLT",
-     "lon": 25.137683,
-     "lat": 59.854683,
-     "at": "2026-12-08T00:13:37.730Z"
+     "to": "NO MON>FI SKV",
+     "lon": 24.298603,
+     "lat": 59.709898,
+     "at": "2026-12-08T00:27:00.319Z"
+    },
+    {
+     "name": "ECO PAMPERO",
+     "kind": "Cargo",
+     "knots": 12.7,
+     "to": "DENOK",
+     "lon": 25.167928,
+     "lat": 59.873555,
+     "at": "2026-12-08T00:27:00.662Z"
     },
     {
      "name": "MARBURG",
      "kind": "Cargo",
-     "knots": 12.8,
+     "knots": 12.7,
      "to": "FIKTK",
-     "lon": 22.429175,
-     "lat": 59.352937,
-     "at": "2026-12-08T00:13:42.442Z"
+     "lon": 22.501363,
+     "lat": 59.382913,
+     "at": "2026-12-08T00:27:02.635Z"
     },
     {
      "name": "MINERVA GEORGIA",
@@ -7247,24 +7274,6 @@
      "at": "2026-12-07T12:37:51.208Z"
     },
     {
-     "name": "SCA ORTVIKEN",
-     "kind": "Cargo",
-     "knots": 12.6,
-     "to": "KIEL",
-     "lon": 20.462682,
-     "lat": 63.35461,
-     "at": "2026-12-08T00:13:42.391Z"
-    },
-    {
-     "name": "MIA",
-     "kind": "Cargo",
-     "knots": 12.6,
-     "to": "RUVYS",
-     "lon": 26.897698,
-     "lat": 59.975043,
-     "at": "2026-12-08T00:13:34.944Z"
-    },
-    {
      "name": "TORM NEW ZEALAND",
      "kind": "Tanker",
      "knots": 12.6,
@@ -7272,15 +7281,6 @@
      "lon": 20.641487,
      "lat": 58.353643,
      "at": "2026-12-07T21:21:46.946Z"
-    },
-    {
-     "name": "ECO PAMPERO",
-     "kind": "Cargo",
-     "knots": 12.5,
-     "to": "DENOK",
-     "lon": 25.260153,
-     "lat": 59.881865,
-     "at": "2026-12-08T00:13:39.236Z"
     },
     {
      "name": "KAURI",
@@ -7292,13 +7292,40 @@
      "at": "2026-12-07T06:35:20.873Z"
     },
     {
+     "name": "MIA",
+     "kind": "Cargo",
+     "knots": 12.4,
+     "to": "RUVYS",
+     "lon": 26.99064,
+     "lat": 59.968728,
+     "at": "2026-12-08T00:27:05.378Z"
+    },
+    {
+     "name": "SCA ORTVIKEN",
+     "kind": "Cargo",
+     "knots": 12.4,
+     "to": "KIEL",
+     "lon": 20.411457,
+     "lat": 63.314498,
+     "at": "2026-12-08T00:27:02.846Z"
+    },
+    {
+     "name": "GEBE OLDENDORFF",
+     "kind": "Cargo",
+     "knots": 12.2,
+     "to": "GIGIB",
+     "lon": 20.670513,
+     "lat": 63.501047,
+     "at": "2026-12-08T00:27:00.187Z"
+    },
+    {
      "name": "HONFU",
      "kind": "Cargo",
      "knots": 12.2,
      "to": "RU LED",
-     "lon": 27.873645,
-     "lat": 60.168852,
-     "at": "2026-12-08T00:13:43.615Z"
+     "lon": 27.961812,
+     "lat": 60.15698,
+     "at": "2026-12-08T00:27:07.401Z"
     },
     {
      "name": "KATTEGAT",
@@ -7310,6 +7337,33 @@
      "at": "2026-12-07T07:53:09.083Z"
     },
     {
+     "name": "PENDA LOTUS",
+     "kind": "Cargo",
+     "knots": 12,
+     "to": "UST-LUGA",
+     "lon": 26.4486,
+     "lat": 59.969133,
+     "at": "2026-12-08T00:27:01.547Z"
+    },
+    {
+     "name": "HON FA",
+     "kind": "Cargo",
+     "knots": 12,
+     "to": "ST PETERSBURG",
+     "lon": 24.207505,
+     "lat": 59.692127,
+     "at": "2026-12-08T00:26:58.358Z"
+    },
+    {
+     "name": "LODESTAR BINGO",
+     "kind": "Cargo",
+     "knots": 12,
+     "to": "RULED",
+     "lon": 23.937878,
+     "lat": 59.646232,
+     "at": "2026-12-08T00:27:06.239Z"
+    },
+    {
      "name": "HEINRICH",
      "kind": "Tanker",
      "knots": 12,
@@ -7319,67 +7373,40 @@
      "at": "2026-12-07T11:27:00.091Z"
     },
     {
-     "name": "JUMEIRAH",
+     "name": "KARIN LEHMANN",
      "kind": "Cargo",
-     "knots": 11.9,
-     "to": "TRALI",
-     "lon": 21.47179,
-     "lat": 59.071588,
-     "at": "2026-12-08T00:07:42.212Z"
-    },
-    {
-     "name": "PENDA LOTUS",
-     "kind": "Cargo",
-     "knots": 11.9,
-     "to": "UST-LUGA",
-     "lon": 26.363733,
-     "lat": 59.958733,
-     "at": "2026-12-08T00:13:42.484Z"
-    },
-    {
-     "name": "HON FA",
-     "kind": "Cargo",
-     "knots": 11.9,
-     "to": "ST PETERSBURG",
-     "lon": 24.124697,
-     "lat": 59.678308,
-     "at": "2026-12-08T00:13:38.576Z"
+     "knots": 11.7,
+     "to": "PARNU",
+     "lon": 23.01922,
+     "lat": 59.549432,
+     "at": "2026-12-08T00:27:00.145Z"
     },
     {
      "name": "MSC POLINA",
      "kind": "Cargo",
-     "knots": 11.8,
-     "to": "TRMER",
-     "lon": 25.464357,
-     "lat": 59.888813,
-     "at": "2026-12-08T00:13:43.957Z"
-    },
-    {
-     "name": "LODESTAR BINGO",
-     "kind": "Cargo",
      "knots": 11.7,
-     "to": "RULED",
-     "lon": 23.854162,
-     "lat": 59.633222,
-     "at": "2026-12-08T00:13:37.006Z"
+     "to": "TRMER",
+     "lon": 25.378832,
+     "lat": 59.886517,
+     "at": "2026-12-08T00:27:05.126Z"
     },
     {
      "name": "STEN NEPTUN",
      "kind": "Tanker",
-     "knots": 11.6,
+     "knots": 11.7,
      "to": "FIKOK",
-     "lon": 21.117738,
-     "lat": 59.54491,
-     "at": "2026-12-08T00:13:43.615Z"
+     "lon": 21.033937,
+     "lat": 59.551552,
+     "at": "2026-12-08T00:27:04.025Z"
     },
     {
-     "name": "STOC MARCIA",
-     "kind": "Tanker",
+     "name": "JUMEIRAH",
+     "kind": "Cargo",
      "knots": 11.6,
-     "to": "BEZEL",
-     "lon": 21.27079,
-     "lat": 63.756092,
-     "at": "2026-12-08T00:13:35.626Z"
+     "to": "TRALI",
+     "lon": 21.420535,
+     "lat": 59.039783,
+     "at": "2026-12-08T00:20:22.994Z"
     },
     {
      "name": "EBBA",
@@ -7395,36 +7422,36 @@
      "kind": "Tanker",
      "knots": 11.5,
      "to": "PRIMORSK",
-     "lon": 26.411725,
-     "lat": 59.955145,
-     "at": "2026-12-08T00:13:40.779Z"
+     "lon": 26.493292,
+     "lat": 59.968303,
+     "at": "2026-12-08T00:27:00.869Z"
     },
     {
-     "name": "NOVIK MARIA",
-     "kind": "Cargo",
+     "name": "STOC MARCIA",
+     "kind": "Tanker",
      "knots": 11.5,
-     "to": "RULED",
-     "lon": 27.013383,
-     "lat": 59.959727,
-     "at": "2026-12-08T00:13:35.626Z"
+     "to": "BEZEL",
+     "lon": 21.223595,
+     "lat": 63.718138,
+     "at": "2026-12-08T00:27:05.252Z"
     },
     {
      "name": "DIM",
      "kind": "Tanker",
      "knots": 11.5,
      "to": "TALLIN OPL",
-     "lon": 24.20179,
-     "lat": 59.680272,
-     "at": "2026-12-08T00:13:38.942Z"
+     "lon": 24.280808,
+     "lat": 59.694767,
+     "at": "2026-12-08T00:26:59.585Z"
     },
     {
-     "name": "HELME",
-     "kind": "Cargo",
+     "name": "OSANA",
+     "kind": "Tanker",
      "knots": 11.5,
-     "to": "PLGDN",
-     "lon": 23.329477,
-     "lat": 59.63168,
-     "at": "2026-12-08T00:13:40.114Z"
+     "to": "PORT SAID",
+     "lon": 26.806383,
+     "lat": 60.00785,
+     "at": "2026-12-08T00:26:52.858Z"
     },
     {
      "name": "LADY HANNAH",
@@ -7436,13 +7463,22 @@
      "at": "2026-12-07T10:15:39.405Z"
     },
     {
+     "name": "HELME",
+     "kind": "Cargo",
+     "knots": 11.4,
+     "to": "PLGDN",
+     "lon": 23.249808,
+     "lat": 59.620213,
+     "at": "2026-12-08T00:27:01.597Z"
+    },
+    {
      "name": "ZANTE DAWN",
      "kind": "Cargo",
      "knots": 11.4,
      "to": "VITORIA",
-     "lon": 26.288328,
-     "lat": 59.986307,
-     "at": "2026-12-08T00:13:44.300Z"
+     "lon": 26.207217,
+     "lat": 59.974957,
+     "at": "2026-12-08T00:27:03.773Z"
     },
     {
      "name": "SWE-FREIGHTER",
@@ -7452,15 +7488,6 @@
      "lon": 22.787733,
      "lat": 65.196168,
      "at": "2026-12-07T10:11:50.863Z"
-    },
-    {
-     "name": "ADRIATA",
-     "kind": "Cargo",
-     "knots": 11.3,
-     "to": "SESSR",
-     "lon": 24.231782,
-     "lat": 65.10743,
-     "at": "2026-12-08T00:13:40.922Z"
     },
     {
      "name": "NIMBUS SPB",
@@ -7490,24 +7517,6 @@
      "at": "2026-12-07T12:45:51.312Z"
     },
     {
-     "name": "GUNMETAL JAG",
-     "kind": "Tanker",
-     "knots": 11.2,
-     "to": "SANTOS",
-     "lon": 25.697267,
-     "lat": 59.917483,
-     "at": "2026-12-08T00:13:37.425Z"
-    },
-    {
-     "name": "OSANA",
-     "kind": "Tanker",
-     "knots": 11.2,
-     "to": "PORT SAIDE",
-     "lon": 26.8888,
-     "lat": 60.0018,
-     "at": "2026-12-08T00:13:41.520Z"
-    },
-    {
      "name": "FESCO NOVIK",
      "kind": "Cargo",
      "knots": 11.2,
@@ -7515,6 +7524,24 @@
      "lon": 21.3589,
      "lat": 58.89437,
      "at": "2026-12-07T23:02:43.569Z"
+    },
+    {
+     "name": "MISSISSIPPIBORG",
+     "kind": "Cargo",
+     "knots": 11.2,
+     "to": "DZTEN",
+     "lon": 19.166967,
+     "lat": 60.07745,
+     "at": "2026-12-08T00:27:00.319Z"
+    },
+    {
+     "name": "GUNMETAL JAG",
+     "kind": "Tanker",
+     "knots": 11.2,
+     "to": "SANTOS",
+     "lon": 25.614608,
+     "lat": 59.910742,
+     "at": "2026-12-08T00:27:08.301Z"
     },
     {
      "name": "DUX",
@@ -7526,22 +7553,13 @@
      "at": "2026-12-07T07:34:15.191Z"
     },
     {
-     "name": "LADY MENNA",
+     "name": "NOVIK MARIA",
      "kind": "Cargo",
-     "knots": 11,
-     "to": "LVRIX",
-     "lon": 20.760475,
-     "lat": 61.076515,
-     "at": "2026-12-08T00:13:39.068Z"
-    },
-    {
-     "name": "WILHELMINE ESSBERGER",
-     "kind": "Tanker",
-     "knots": 11,
-     "to": "SEOST",
-     "lon": 19.029558,
-     "lat": 60.454757,
-     "at": "2026-12-08T00:13:40.964Z"
+     "knots": 11.1,
+     "to": "RULED",
+     "lon": 27.09174,
+     "lat": 59.969333,
+     "at": "2026-12-08T00:27:04.959Z"
     },
     {
      "name": "SKAGENBANK",
@@ -7562,58 +7580,58 @@
      "at": "2026-12-07T12:57:18.782Z"
     },
     {
-     "name": "AMEINON",
-     "kind": "Tanker",
-     "knots": 10.9,
-     "to": "EGPSD",
-     "lon": 26.137932,
-     "lat": 59.965332,
-     "at": "2026-12-08T00:13:39.664Z"
-    },
-    {
-     "name": "MISSISSIPPIBORG",
+     "name": "GARDENIA S",
      "kind": "Cargo",
-     "knots": 10.9,
-     "to": "DZTEN",
-     "lon": 19.113578,
-     "lat": 60.108715,
-     "at": "2026-12-08T00:13:41.174Z"
-    },
-    {
-     "name": "LARISSA B",
-     "kind": "Cargo",
-     "knots": 10.9,
-     "to": "GBDUN",
-     "lon": 26.392678,
-     "lat": 60.207313,
-     "at": "2026-12-08T00:13:42.121Z"
-    },
-    {
-     "name": "XANTHIA",
-     "kind": "Tanker",
      "knots": 10.8,
-     "to": "NO ELN>FI OUL",
-     "lon": 21.590658,
-     "lat": 63.833197,
-     "at": "2026-12-08T00:13:43.297Z"
+     "to": "RU LED",
+     "lon": 22.535993,
+     "lat": 59.386555,
+     "at": "2026-12-08T00:27:06.197Z"
+    },
+    {
+     "name": "WILHELMINE ESSBERGER",
+     "kind": "Tanker",
+     "knots": 10.7,
+     "to": "SEOST",
+     "lon": 19.014702,
+     "lat": 60.49375,
+     "at": "2026-12-08T00:27:00.229Z"
     },
     {
      "name": "GOLDEN GATE",
      "kind": "Cargo",
-     "knots": 10.8,
+     "knots": 10.7,
      "to": "TURKEY",
-     "lon": 25.687882,
-     "lat": 59.900205,
-     "at": "2026-12-08T00:13:37.646Z"
+     "lon": 25.608553,
+     "lat": 59.893205,
+     "at": "2026-12-08T00:27:07.492Z"
     },
     {
-     "name": "KURLAND",
+     "name": "BRABUS",
      "kind": "Cargo",
      "knots": 10.7,
-     "to": "SKULTE",
-     "lon": 20.583578,
-     "lat": 59.030895,
-     "at": "2026-12-08T00:13:34.534Z"
+     "to": "RU LED",
+     "lon": 27.743518,
+     "lat": 60.173033,
+     "at": "2026-12-08T00:27:01.743Z"
+    },
+    {
+     "name": "XANTHIA",
+     "kind": "Tanker",
+     "knots": 10.7,
+     "to": "NO ELN>FI OUL",
+     "lon": 21.651567,
+     "lat": 63.862568,
+     "at": "2026-12-08T00:27:02.972Z"
+    },
+    {
+     "name": "LARISSA B",
+     "kind": "Cargo",
+     "knots": 10.7,
+     "to": "GBDUN",
+     "lon": 26.349173,
+     "lat": 60.1743,
+     "at": "2026-12-08T00:27:06.513Z"
     },
     {
      "name": "FLANDRIA",
@@ -7634,31 +7652,40 @@
      "at": "2026-12-07T10:16:34.523Z"
     },
     {
+     "name": "KURLAND",
+     "kind": "Cargo",
+     "knots": 10.6,
+     "to": "SKULTE",
+     "lon": 20.614728,
+     "lat": 58.998013,
+     "at": "2026-12-08T00:26:14.491Z"
+    },
+    {
      "name": "TRANSOSPREY",
      "kind": "Cargo",
      "knots": 10.6,
      "to": "SE UME",
-     "lon": 21.657957,
-     "lat": 64.136003,
-     "at": "2026-12-08T00:13:40.198Z"
+     "lon": 21.623513,
+     "lat": 64.104302,
+     "at": "2026-12-08T00:25:38.819Z"
     },
     {
-     "name": "BRABUS",
+     "name": "ELBSTROM",
      "kind": "Cargo",
      "knots": 10.6,
-     "to": "RU LED",
-     "lon": 27.674618,
-     "lat": 60.153653,
-     "at": "2026-12-08T00:13:41.437Z"
+     "to": "FIHEL",
+     "lon": 24.777327,
+     "lat": 59.773942,
+     "at": "2026-12-08T00:27:05.168Z"
     },
     {
-     "name": "GARDENIA S",
+     "name": "CANAKKALE S",
      "kind": "Cargo",
      "knots": 10.6,
-     "to": "RU LED",
-     "lon": 22.473483,
-     "lat": 59.36267,
-     "at": "2026-12-08T00:13:37.425Z"
+     "to": "TRIZT",
+     "lon": 21.940082,
+     "lat": 59.364898,
+     "at": "2026-12-08T00:26:59.634Z"
     },
     {
      "name": "CHRYSANTHE",
@@ -7724,15 +7751,6 @@
      "at": "2026-12-07T15:34:23.379Z"
     },
     {
-     "name": "MARLA SAMURAI",
-     "kind": "Cargo",
-     "knots": 10.5,
-     "to": "RULED",
-     "lon": 29.357543,
-     "lat": 60.092068,
-     "at": "2026-12-08T00:13:41.257Z"
-    },
-    {
      "name": "LINK SUN",
      "kind": "Cargo",
      "knots": 10.5,
@@ -7742,13 +7760,13 @@
      "at": "2026-12-07T06:50:36.235Z"
     },
     {
-     "name": "CANAKKALE S",
-     "kind": "Cargo",
+     "name": "AMEINON",
+     "kind": "Tanker",
      "knots": 10.5,
-     "to": "TRIZT",
-     "lon": 22.009597,
-     "lat": 59.381573,
-     "at": "2026-12-08T00:13:38.376Z"
+     "to": "EGPSD",
+     "lon": 26.061783,
+     "lat": 59.954715,
+     "at": "2026-12-08T00:27:00.408Z"
     },
     {
      "name": "AEOLIAN ARROW",
@@ -7760,49 +7778,22 @@
      "at": "2026-12-07T23:03:56.180Z"
     },
     {
-     "name": "ELBSTROM",
+     "name": "CAPE GEORGE",
      "kind": "Cargo",
      "knots": 10.4,
-     "to": "FIHEL",
-     "lon": 24.702618,
-     "lat": 59.764868,
-     "at": "2026-12-08T00:13:44.167Z"
+     "to": "ID LSW",
+     "lon": 22.296053,
+     "lat": 59.431045,
+     "at": "2026-12-08T00:27:04.067Z"
     },
     {
      "name": "SVEA",
      "kind": "Other",
      "knots": 10.4,
      "to": "SURVEY",
-     "lon": 22.726463,
-     "lat": 65.058335,
-     "at": "2026-12-08T00:13:44.167Z"
-    },
-    {
-     "name": "SILVA",
-     "kind": "Cargo",
-     "knots": 10.3,
-     "to": "EEHLT",
-     "lon": 21.277942,
-     "lat": 59.506018,
-     "at": "2026-12-08T00:13:35.221Z"
-    },
-    {
-     "name": "CAPE GEORGE",
-     "kind": "Cargo",
-     "knots": 10.3,
-     "to": "ID LSW",
-     "lon": 22.35719,
-     "lat": 59.45309,
-     "at": "2026-12-08T00:13:44.357Z"
-    },
-    {
-     "name": "TORNEDALEN",
-     "kind": "Cargo",
-     "knots": 10.3,
-     "to": "EEPRN",
-     "lon": 26.061883,
-     "lat": 60.023848,
-     "at": "2026-12-08T00:13:42.879Z"
+     "lon": 22.811803,
+     "lat": 65.0758,
+     "at": "2026-12-08T00:27:08.784Z"
     },
     {
      "name": "LE HANG",
@@ -7823,6 +7814,24 @@
      "at": "2026-12-07T15:36:30.013Z"
     },
     {
+     "name": "FINBO CARGO",
+     "kind": "Passenger",
+     "knots": 10.2,
+     "to": "FIVSS<>EEMUG",
+     "lon": 24.980552,
+     "lat": 59.836148,
+     "at": "2026-12-08T00:26:59.164Z"
+    },
+    {
+     "name": "SILVA",
+     "kind": "Cargo",
+     "knots": 10.2,
+     "to": "EEHLT",
+     "lon": 21.347043,
+     "lat": 59.490978,
+     "at": "2026-12-08T00:27:06.555Z"
+    },
+    {
      "name": "ORIOLE",
      "kind": "Tanker",
      "knots": 10.2,
@@ -7832,13 +7841,22 @@
      "at": "2026-12-07T09:43:48.212Z"
     },
     {
+     "name": "TORNEDALEN",
+     "kind": "Cargo",
+     "knots": 10.1,
+     "to": "EEPRN",
+     "lon": 26.017848,
+     "lat": 59.993268,
+     "at": "2026-12-08T00:27:02.635Z"
+    },
+    {
      "name": "RG ATHENA",
      "kind": "Cargo",
      "knots": 10.1,
      "to": "EG PSD",
-     "lon": 22.280625,
-     "lat": 59.418233,
-     "at": "2026-12-08T00:13:40.779Z"
+     "lon": 22.22156,
+     "lat": 59.395947,
+     "at": "2026-12-08T00:27:00.869Z"
     },
     {
      "name": "BREB TIMBER",
@@ -7850,49 +7868,31 @@
      "at": "2026-12-07T06:41:45.586Z"
     },
     {
-     "name": "FINBO CARGO",
-     "kind": "Passenger",
+     "name": "BEYZA",
+     "kind": "Cargo",
      "knots": 10,
-     "to": "FIVSS<>EEMUG",
-     "lon": 25.009097,
-     "lat": 59.801632,
-     "at": "2026-12-08T00:13:38.624Z"
+     "to": "RULED",
+     "lon": 22.859242,
+     "lat": 59.455005,
+     "at": "2026-12-08T00:27:05.085Z"
+    },
+    {
+     "name": "LADY MENNA",
+     "kind": "Cargo",
+     "knots": 10,
+     "to": "LVRIX",
+     "lon": 20.68756,
+     "lat": 61.05939,
+     "at": "2026-12-08T00:26:58.550Z"
     },
     {
      "name": "ZEA AUGUSTA",
      "kind": "Tanker",
-     "knots": 10,
+     "knots": 9.9,
      "to": "NLRTM>FIPRV",
-     "lon": 22.769375,
-     "lat": 59.4527,
-     "at": "2026-12-08T00:13:39.777Z"
-    },
-    {
-     "name": "STAVFJORD",
-     "kind": "Tanker",
-     "knots": 9.9,
-     "to": "SE GVX",
-     "lon": 19.156825,
-     "lat": 60.15169,
-     "at": "2026-12-08T00:13:40.539Z"
-    },
-    {
-     "name": "CHRISTINA V",
-     "kind": "Cargo",
-     "knots": 9.9,
-     "to": "EG PSD",
-     "lon": 25.79788,
-     "lat": 59.920325,
-     "at": "2026-12-08T00:13:40.011Z"
-    },
-    {
-     "name": "BEYZA",
-     "kind": "Cargo",
-     "knots": 9.9,
-     "to": "RULED",
-     "lon": 22.789772,
-     "lat": 59.443302,
-     "at": "2026-12-08T00:13:43.915Z"
+     "lon": 22.838935,
+     "lat": 59.463648,
+     "at": "2026-12-08T00:27:00.361Z"
     },
     {
      "name": "TIIU",
@@ -7913,49 +7913,40 @@
      "at": "2026-12-07T09:22:24.199Z"
     },
     {
-     "name": "LIVLAND",
-     "kind": "Cargo",
+     "name": "SUOKKI",
+     "kind": "Passenger",
      "knots": 9.8,
-     "to": "VENTSPILS",
-     "lon": 25.020552,
-     "lat": 59.853755,
-     "at": "2026-12-08T00:13:39.278Z"
-    },
-    {
-     "name": "PILOT L144",
-     "kind": "Other",
-     "knots": 9.8,
-     "to": "OULU PILOT CH67",
-     "lon": 24.302645,
-     "lat": 65.103188,
-     "at": "2026-12-08T00:13:41.954Z"
+     "to": "SUOMENLINNA FERRY",
+     "lon": 24.981253,
+     "lat": 60.156942,
+     "at": "2026-12-08T00:27:08.696Z"
     },
     {
      "name": "PANAMANIAN",
      "kind": "Cargo",
-     "knots": 9.7,
+     "knots": 9.8,
      "to": "EETLL",
-     "lon": 25.58101,
-     "lat": 59.90198,
-     "at": "2026-12-08T00:13:36.565Z"
+     "lon": 25.508683,
+     "lat": 59.897193,
+     "at": "2026-12-08T00:27:06.769Z"
     },
     {
-     "name": "PRIMA VIKING",
+     "name": "CHRISTINA V",
      "kind": "Cargo",
-     "knots": 9.7,
-     "to": "PLSZZ",
-     "lon": 25.044005,
-     "lat": 59.896805,
-     "at": "2026-12-08T00:13:37.873Z"
+     "knots": 9.8,
+     "to": "EG PSD",
+     "lon": 25.727613,
+     "lat": 59.912492,
+     "at": "2026-12-08T00:26:59.977Z"
     },
     {
-     "name": "SOFIA VG",
-     "kind": "Cargo",
+     "name": "STAVFJORD",
+     "kind": "Tanker",
      "knots": 9.7,
-     "to": "FIRAU",
-     "lon": 21.12422,
-     "lat": 60.418603,
-     "at": "2026-12-08T00:13:37.090Z"
+     "to": "SE GVX",
+     "lon": 19.114653,
+     "lat": 60.180805,
+     "at": "2026-12-08T00:27:01.355Z"
     },
     {
      "name": "BOTHNIAMAR",
@@ -7994,6 +7985,42 @@
      "at": "2026-12-07T09:31:28.393Z"
     },
     {
+     "name": "PILOT L153",
+     "kind": "Other",
+     "knots": 9.6,
+     "to": "",
+     "lon": 25.052245,
+     "lat": 60.113042,
+     "at": "2026-12-08T00:27:01.692Z"
+    },
+    {
+     "name": "SCA OSTRAND",
+     "kind": "Cargo",
+     "knots": 9.6,
+     "to": "SEHAH",
+     "lon": 21.787057,
+     "lat": 64.445008,
+     "at": "2026-12-08T00:27:04.360Z"
+    },
+    {
+     "name": "BAOSHAN SUCCESS",
+     "kind": "Cargo",
+     "knots": 9.6,
+     "to": "EG PSD",
+     "lon": 25.436793,
+     "lat": 59.893097,
+     "at": "2026-12-08T00:27:03.103Z"
+    },
+    {
+     "name": "PRIMA VIKING",
+     "kind": "Cargo",
+     "knots": 9.6,
+     "to": "PLSZZ",
+     "lon": 24.973785,
+     "lat": 59.888955,
+     "at": "2026-12-08T00:27:08.410Z"
+    },
+    {
      "name": "MSC ZLATA R",
      "kind": "Cargo",
      "knots": 9.6,
@@ -8003,42 +8030,6 @@
      "at": "2026-12-07T21:21:48.173Z"
     },
     {
-     "name": "OHIOBORG",
-     "kind": "Cargo",
-     "knots": 9.5,
-     "to": "EEKUN",
-     "lon": 25.06433,
-     "lat": 59.722625,
-     "at": "2026-12-08T00:13:39.469Z"
-    },
-    {
-     "name": "PILOT L153",
-     "kind": "Other",
-     "knots": 9.5,
-     "to": "",
-     "lon": 25.11735,
-     "lat": 60.1039,
-     "at": "2026-12-08T00:13:41.702Z"
-    },
-    {
-     "name": "BAOSHAN SUCCESS",
-     "kind": "Cargo",
-     "knots": 9.5,
-     "to": "EG PSD",
-     "lon": 25.506012,
-     "lat": 59.898252,
-     "at": "2026-12-08T00:13:43.573Z"
-    },
-    {
-     "name": "LUNNI",
-     "kind": "Tanker",
-     "knots": 9.5,
-     "to": "NL RTM > FI SKV",
-     "lon": 22.912635,
-     "lat": 59.487242,
-     "at": "2026-12-08T00:13:44.167Z"
-    },
-    {
      "name": "LAGANBORG",
      "kind": "Cargo",
      "knots": 9.5,
@@ -8046,6 +8037,42 @@
      "lon": 18.661973,
      "lat": 61.09247,
      "at": "2026-12-07T23:08:36.779Z"
+    },
+    {
+     "name": "MINOAN BAY",
+     "kind": "Cargo",
+     "knots": 9.5,
+     "to": "ZACPT",
+     "lon": 25.363555,
+     "lat": 59.876267,
+     "at": "2026-12-08T00:27:02.128Z"
+    },
+    {
+     "name": "LIVLAND",
+     "kind": "Cargo",
+     "knots": 9.5,
+     "to": "VENTSPILS",
+     "lon": 24.952725,
+     "lat": 59.843675,
+     "at": "2026-12-08T00:26:58.997Z"
+    },
+    {
+     "name": "SOFIA VG",
+     "kind": "Cargo",
+     "knots": 9.5,
+     "to": "FIRAU",
+     "lon": 21.130615,
+     "lat": 60.454777,
+     "at": "2026-12-08T00:27:06.927Z"
+    },
+    {
+     "name": "LUNNI",
+     "kind": "Tanker",
+     "knots": 9.5,
+     "to": "NL RTM > FI SKV",
+     "lon": 22.977412,
+     "lat": 59.498917,
+     "at": "2026-12-08T00:27:02.720Z"
     },
     {
      "name": "GULF PETROLEUM 4",
@@ -8066,42 +8093,6 @@
      "at": "2026-12-07T07:01:37.431Z"
     },
     {
-     "name": "MINOAN BAY",
-     "kind": "Cargo",
-     "knots": 9.4,
-     "to": "ZACPT",
-     "lon": 25.431628,
-     "lat": 59.88243,
-     "at": "2026-12-08T00:13:41.702Z"
-    },
-    {
-     "name": "SCA OSTRAND",
-     "kind": "Cargo",
-     "knots": 9.4,
-     "to": "SEHAH",
-     "lon": 21.77051,
-     "lat": 64.410177,
-     "at": "2026-12-08T00:13:35.171Z"
-    },
-    {
-     "name": "SVYATAYA VARVARA",
-     "kind": "Cargo",
-     "knots": 9.4,
-     "to": "RU VYG",
-     "lon": 26.374662,
-     "lat": 59.952127,
-     "at": "2026-12-08T00:13:39.110Z"
-    },
-    {
-     "name": "LARUS",
-     "kind": "Other",
-     "knots": 9.3,
-     "to": "RU VYS",
-     "lon": 21.936667,
-     "lat": 59.12998,
-     "at": "2026-12-08T00:13:31.497Z"
-    },
-    {
      "name": "ZELENOGRADSK",
      "kind": "Cargo",
      "knots": 9.3,
@@ -8109,6 +8100,24 @@
      "lon": 21.176243,
      "lat": 58.548063,
      "at": "2026-12-07T10:57:14.733Z"
+    },
+    {
+     "name": "ALEXANDER B",
+     "kind": "Cargo",
+     "knots": 9.3,
+     "to": "FIHEL",
+     "lon": 25.218558,
+     "lat": 60.183402,
+     "at": "2026-12-08T00:27:02.170Z"
+    },
+    {
+     "name": "EMS LIBERTY",
+     "kind": "Cargo",
+     "knots": 9.3,
+     "to": "MUUGA",
+     "lon": 23.013185,
+     "lat": 59.470485,
+     "at": "2026-12-08T00:27:02.635Z"
     },
     {
      "name": "JIADA",
@@ -8131,29 +8140,11 @@
     {
      "name": "PLEVNE",
      "kind": "Tanker",
-     "knots": 9.1,
+     "knots": 9.2,
      "to": "FISKV",
-     "lon": 24.303017,
-     "lat": 59.710328,
-     "at": "2026-12-08T00:13:36.272Z"
-    },
-    {
-     "name": "OSTERBOTTEN",
-     "kind": "Cargo",
-     "knots": 9.1,
-     "to": "SKUTSKAER",
-     "lon": 21.679012,
-     "lat": 59.57547,
-     "at": "2026-12-08T00:13:35.626Z"
-    },
-    {
-     "name": "ZIJLBORG",
-     "kind": "Cargo",
-     "knots": 9.1,
-     "to": "FIOUL",
-     "lon": 20.605512,
-     "lat": 63.431353,
-     "at": "2026-12-08T00:13:41.048Z"
+     "lon": 24.369315,
+     "lat": 59.718597,
+     "at": "2026-12-08T00:27:06.281Z"
     },
     {
      "name": "TOLL",
@@ -8165,6 +8156,33 @@
      "at": "2026-12-07T12:11:15.836Z"
     },
     {
+     "name": "SVYATAYA VARVARA",
+     "kind": "Cargo",
+     "knots": 9.1,
+     "to": "RU VYG",
+     "lon": 26.442672,
+     "lat": 59.961078,
+     "at": "2026-12-08T00:27:08.511Z"
+    },
+    {
+     "name": "OSTERBOTTEN",
+     "kind": "Cargo",
+     "knots": 9.1,
+     "to": "SKUTSKAER",
+     "lon": 21.611387,
+     "lat": 59.572947,
+     "at": "2026-12-08T00:27:05.043Z"
+    },
+    {
+     "name": "OHIOBORG",
+     "kind": "Cargo",
+     "knots": 9.1,
+     "to": "EEKUN",
+     "lon": 25.132675,
+     "lat": 59.722028,
+     "at": "2026-12-08T00:27:08.784Z"
+    },
+    {
      "name": "MIA",
      "kind": "Other",
      "knots": 9.1,
@@ -8174,40 +8192,31 @@
      "at": "2026-12-07T07:23:58.531Z"
     },
     {
-     "name": "EMS LIBERTY",
-     "kind": "Cargo",
-     "knots": 9,
-     "to": "MUUGA",
-     "lon": 22.951467,
-     "lat": 59.458773,
-     "at": "2026-12-08T00:13:42.533Z"
-    },
-    {
      "name": "HAVELLAND",
      "kind": "Cargo",
      "knots": 9,
      "to": "FI OUL",
-     "lon": 23.62221,
-     "lat": 64.72727,
-     "at": "2026-12-08T00:13:36.230Z"
+     "lon": 23.675388,
+     "lat": 64.752075,
+     "at": "2026-12-08T00:27:07.492Z"
     },
     {
-     "name": "FORTY-TWO G.",
+     "name": "ZIJLBORG",
      "kind": "Cargo",
      "knots": 9,
-     "to": "NOAVE",
-     "lon": 20.663473,
-     "lat": 63.497542,
-     "at": "2026-12-08T00:13:42.979Z"
+     "to": "FIOUL",
+     "lon": 20.646478,
+     "lat": 63.459793,
+     "at": "2026-12-08T00:27:01.960Z"
     },
     {
-     "name": "DONGEBORG",
-     "kind": "Cargo",
+     "name": "LARUS",
+     "kind": "Other",
      "knots": 9,
-     "to": "PT SET>FI KOK",
-     "lon": 20.131327,
-     "lat": 59.44861,
-     "at": "2026-12-08T00:13:40.329Z"
+     "to": "RU VYS",
+     "lon": 21.98892,
+     "lat": 59.151587,
+     "at": "2026-12-08T00:26:52.520Z"
     },
     {
      "name": "FUHAI",
@@ -8219,13 +8228,13 @@
      "at": "2026-12-07T14:44:24.858Z"
     },
     {
-     "name": "KARIN LEHMANN",
+     "name": "FORTY-TWO G.",
      "kind": "Cargo",
      "knots": 8.9,
-     "to": "PARNU",
-     "lon": 23.031165,
-     "lat": 59.586348,
-     "at": "2026-12-08T00:13:40.198Z"
+     "to": "NOAVE",
+     "lon": 20.63457,
+     "lat": 63.466355,
+     "at": "2026-12-08T00:27:08.461Z"
     },
     {
      "name": "SAMANYOLU",
@@ -8255,13 +8264,31 @@
      "at": "2026-12-07T19:50:45.692Z"
     },
     {
-     "name": "UGAH BREEZE",
+     "name": "PILOT L144",
+     "kind": "Other",
+     "knots": 8.8,
+     "to": "OULU PILOT CH67",
+     "lon": 24.373675,
+     "lat": 65.083847,
+     "at": "2026-12-08T00:27:05.126Z"
+    },
+    {
+     "name": "DONGEBORG",
      "kind": "Cargo",
      "knots": 8.8,
-     "to": "RULED",
-     "lon": 23.544102,
-     "lat": 59.577237,
-     "at": "2026-12-08T00:13:39.469Z"
+     "to": "PT SET>FI KOK",
+     "lon": 20.164068,
+     "lat": 59.477375,
+     "at": "2026-12-08T00:27:08.259Z"
+    },
+    {
+     "name": "AMBER STAR",
+     "kind": "Cargo",
+     "knots": 8.8,
+     "to": "ALEXANDRIA",
+     "lon": 25.804403,
+     "lat": 59.921598,
+     "at": "2026-12-08T00:27:07.350Z"
     },
     {
      "name": "VYATICH",
@@ -8282,6 +8309,15 @@
      "at": "2026-12-07T15:03:14.300Z"
     },
     {
+     "name": "UGAH BREEZE",
+     "kind": "Cargo",
+     "knots": 8.7,
+     "to": "RULED",
+     "lon": 23.603497,
+     "lat": 59.58796,
+     "at": "2026-12-08T00:26:57.831Z"
+    },
+    {
      "name": "TAMARA",
      "kind": "Tanker",
      "knots": 8.6,
@@ -8291,58 +8327,49 @@
      "at": "2026-12-07T18:15:02.114Z"
     },
     {
-     "name": "DORRY",
-     "kind": "Tanker",
-     "knots": 8.5,
-     "to": "TALLIN OPL",
-     "lon": 23.67379,
-     "lat": 59.597748,
-     "at": "2026-12-08T00:13:43.347Z"
-    },
-    {
      "name": "ALAND",
      "kind": "Cargo",
-     "knots": 8.5,
-     "to": "SELLA",
-     "lon": 19.041635,
-     "lat": 60.26797,
-     "at": "2026-12-08T00:13:43.615Z"
-    },
-    {
-     "name": "AMBER STAR",
-     "kind": "Cargo",
      "knots": 8.4,
-     "to": "ALEXANDRIA",
-     "lon": 25.86643,
-     "lat": 59.930952,
-     "at": "2026-12-08T00:13:36.180Z"
-    },
-    {
-     "name": "RYMO",
-     "kind": "Tanker",
-     "knots": 8.3,
-     "to": "RUULU",
-     "lon": 27.419687,
-     "lat": 60.068947,
-     "at": "2026-12-08T00:13:38.251Z"
+     "to": "SELLA",
+     "lon": 19.022407,
+     "lat": 60.298068,
+     "at": "2026-12-08T00:27:03.506Z"
     },
     {
      "name": "RAUTARUUKKI",
      "kind": "Cargo",
-     "knots": 8.3,
+     "knots": 8.4,
      "to": "SEOXE",
-     "lon": 22.918322,
-     "lat": 64.5665,
-     "at": "2026-12-08T00:13:39.827Z"
+     "lon": 22.847493,
+     "lat": 64.560393,
+     "at": "2026-12-08T00:26:58.691Z"
+    },
+    {
+     "name": "DORRY",
+     "kind": "Tanker",
+     "knots": 8.3,
+     "to": "TALLIN OPL",
+     "lon": 23.731758,
+     "lat": 59.60827,
+     "at": "2026-12-08T00:27:03.145Z"
     },
     {
      "name": "BAYMAR",
      "kind": "Cargo",
-     "knots": 8.2,
+     "knots": 8.3,
      "to": "SEOXE",
-     "lon": 23.973202,
-     "lat": 64.653663,
-     "at": "2026-12-08T00:13:39.110Z"
+     "lon": 23.905688,
+     "lat": 64.651495,
+     "at": "2026-12-08T00:26:59.122Z"
+    },
+    {
+     "name": "RYMO",
+     "kind": "Tanker",
+     "knots": 8.2,
+     "to": "RUULU",
+     "lon": 27.472675,
+     "lat": 60.085122,
+     "at": "2026-12-08T00:27:08.410Z"
     },
     {
      "name": "EBRU",
@@ -8390,24 +8417,6 @@
      "at": "2026-12-08T00:12:32.967Z"
     },
     {
-     "name": "EUROSAILOR",
-     "kind": "Tanker",
-     "knots": 7.9,
-     "to": "TALLIN FOR ORDERS",
-     "lon": 22.14479,
-     "lat": 59.242185,
-     "at": "2026-12-08T00:13:41.828Z"
-    },
-    {
-     "name": "ANNIKA",
-     "kind": "Cargo",
-     "knots": 7.8,
-     "to": "SEKLR",
-     "lon": 26.089508,
-     "lat": 60.080352,
-     "at": "2026-12-08T00:13:36.084Z"
-    },
-    {
      "name": "MADAM",
      "kind": "Passenger",
      "knots": 7.8,
@@ -8426,6 +8435,24 @@
      "at": "2026-12-07T04:25:58.302Z"
     },
     {
+     "name": "EUROSAILOR",
+     "kind": "Tanker",
+     "knots": 7.7,
+     "to": "TALLIN FOR ORDERS",
+     "lon": 22.189168,
+     "lat": 59.260008,
+     "at": "2026-12-08T00:27:02.720Z"
+    },
+    {
+     "name": "SAFI ELA",
+     "kind": "Cargo",
+     "knots": 7.7,
+     "to": "GTU",
+     "lon": 26.7487,
+     "lat": 60.018903,
+     "at": "2026-12-08T00:27:05.666Z"
+    },
+    {
      "name": "ICE CRYSTAL",
      "kind": "Cargo",
      "knots": 7.7,
@@ -8435,40 +8462,13 @@
      "at": "2026-12-08T00:01:24.038Z"
     },
     {
-     "name": "KEY STREAM",
-     "kind": "Tanker",
-     "knots": 7.6,
-     "to": "FIUKI>SEGOT",
-     "lon": 19.473428,
-     "lat": 60.591462,
-     "at": "2026-12-08T00:13:41.437Z"
-    },
-    {
-     "name": "PACIFIC MOON",
-     "kind": "Tanker",
-     "knots": 7.6,
-     "to": "RUULU",
-     "lon": 28.615303,
-     "lat": 59.920823,
-     "at": "2026-12-08T00:13:40.880Z"
-    },
-    {
-     "name": "LONGEDEN",
+     "name": "MIKHAIL LOMONOSOV",
      "kind": "Cargo",
-     "knots": 7.5,
-     "to": "DKAVE PEC-1012",
-     "lon": 21.447117,
-     "lat": 59.03194,
-     "at": "2026-12-08T00:12:18.871Z"
-    },
-    {
-     "name": "SAFI ELA",
-     "kind": "Cargo",
-     "knots": 7.5,
-     "to": "GTU",
-     "lon": 27.016663,
-     "lat": 59.991268,
-     "at": "2026-12-07T23:20:54.615Z"
+     "knots": 7.6,
+     "to": "RULED",
+     "lon": 27.768402,
+     "lat": 60.170707,
+     "at": "2026-12-08T00:27:05.535Z"
     },
     {
      "name": "PILOT 151 SE",
@@ -8489,31 +8489,49 @@
      "at": "2026-12-07T14:08:20.956Z"
     },
     {
-     "name": "MIKHAIL LOMONOSOV",
+     "name": "ANNIKA",
      "kind": "Cargo",
      "knots": 7.4,
-     "to": "RULED",
-     "lon": 27.71954,
-     "lat": 60.156123,
-     "at": "2026-12-08T00:13:36.481Z"
+     "to": "SEKLR",
+     "lon": 26.042912,
+     "lat": 60.064312,
+     "at": "2026-12-08T00:27:05.741Z"
     },
     {
      "name": "SEA BEAUTY",
      "kind": "Tanker",
      "knots": 7.2,
      "to": "RU ULU",
-     "lon": 26.555945,
-     "lat": 59.978075,
-     "at": "2026-12-08T00:13:37.174Z"
+     "lon": 26.60676,
+     "lat": 59.986262,
+     "at": "2026-12-08T00:27:07.450Z"
+    },
+    {
+     "name": "LONGEDEN",
+     "kind": "Cargo",
+     "knots": 7.1,
+     "to": "DKAVE PEC-1012",
+     "lon": 21.414412,
+     "lat": 59.009172,
+     "at": "2026-12-08T00:26:40.028Z"
+    },
+    {
+     "name": "KEY STREAM",
+     "kind": "Tanker",
+     "knots": 7.1,
+     "to": "FIUKI>SEGOT",
+     "lon": 19.422413,
+     "lat": 60.581635,
+     "at": "2026-12-08T00:26:59.935Z"
     },
     {
      "name": "SILVER WIND",
      "kind": "Cargo",
-     "knots": 7.1,
+     "knots": 7,
      "to": "RU ULU",
-     "lon": 22.312648,
-     "lat": 59.293703,
-     "at": "2026-12-08T00:13:05.584Z"
+     "lon": 22.35651,
+     "lat": 59.309998,
+     "at": "2026-12-08T00:27:06.239Z"
     },
     {
      "name": "AGAPY",
@@ -8534,22 +8552,22 @@
      "at": "2026-12-07T07:33:37.712Z"
     },
     {
-     "name": "SVETLOGORSK",
-     "kind": "Cargo",
-     "knots": 6.8,
-     "to": "RU LED",
-     "lon": 29.22523,
-     "lat": 60.025727,
-     "at": "2026-12-07T23:54:55.654Z"
-    },
-    {
      "name": "OSTELAND",
      "kind": "Cargo",
-     "knots": 6.6,
+     "knots": 6.8,
      "to": "SEUME",
-     "lon": 20.352715,
-     "lat": 63.308177,
-     "at": "2026-12-08T00:13:44.492Z"
+     "lon": 20.389165,
+     "lat": 63.327048,
+     "at": "2026-12-08T00:27:07.492Z"
+    },
+    {
+     "name": "SVETLOGORSK",
+     "kind": "Cargo",
+     "knots": 6.5,
+     "to": "RU LED",
+     "lon": 29.323682,
+     "lat": 60.024577,
+     "at": "2026-12-08T00:24:29.472Z"
     },
     {
      "name": "ETERNAL BRIGHT",
@@ -8581,11 +8599,11 @@
     {
      "name": "FLAT",
      "kind": "Cargo",
-     "knots": 6.3,
+     "knots": 6.4,
      "to": "FOR ORDER",
-     "lon": 26.077502,
-     "lat": 59.833952,
-     "at": "2026-12-08T00:13:44.300Z"
+     "lon": 26.05954,
+     "lat": 59.817528,
+     "at": "2026-12-08T00:27:05.378Z"
     },
     {
      "name": "CAPTAIN ADAMS",
@@ -8597,15 +8615,6 @@
      "at": "2026-12-07T15:13:07.660Z"
     },
     {
-     "name": "ASTERI",
-     "kind": "Tanker",
-     "knots": 6.1,
-     "to": "BALTIC SEA FOR ORDER",
-     "lon": 27.142948,
-     "lat": 59.986972,
-     "at": "2026-12-08T00:13:35.221Z"
-    },
-    {
      "name": "MALVA",
      "kind": "Tanker",
      "knots": 6.1,
@@ -8613,6 +8622,15 @@
      "lon": 28.731048,
      "lat": 60.321155,
      "at": "2026-12-07T16:01:01.851Z"
+    },
+    {
+     "name": "ASTERI",
+     "kind": "Tanker",
+     "knots": 6.1,
+     "to": "BALTIC SEA FOR ORDER",
+     "lon": 27.18238,
+     "lat": 59.998618,
+     "at": "2026-12-08T00:27:06.239Z"
     },
     {
      "name": "XIN SHUN",
@@ -8631,6 +8649,15 @@
      "lon": 18.412408,
      "lat": 59.356908,
      "at": "2026-12-07T09:25:46.518Z"
+    },
+    {
+     "name": "CASTOR",
+     "kind": "Tug",
+     "knots": 5.9,
+     "to": "HARBOUR TOWAGE",
+     "lon": 25.219413,
+     "lat": 60.203848,
+     "at": "2026-12-08T00:27:00.537Z"
     },
     {
      "name": "SHABDIS",
@@ -8660,13 +8687,22 @@
      "at": "2026-12-07T12:53:22.970Z"
     },
     {
-     "name": "GELIOS",
-     "kind": "Tanker",
+     "name": "MURGASH",
+     "kind": "Cargo",
      "knots": 5.3,
-     "to": "FOR ORDERS",
-     "lon": 28.625318,
-     "lat": 59.900892,
-     "at": "2026-12-08T00:13:41.351Z"
+     "to": "RU ULU",
+     "lon": 28.428262,
+     "lat": 59.865398,
+     "at": "2026-12-08T00:23:41.665Z"
+    },
+    {
+     "name": "STELLAMAR",
+     "kind": "Cargo",
+     "knots": 5.2,
+     "to": "SEHUS",
+     "lon": 20.148025,
+     "lat": 63.315033,
+     "at": "2026-12-08T00:27:03.103Z"
     },
     {
      "name": "ARIES",
@@ -8676,24 +8712,6 @@
      "lon": 28.386178,
      "lat": 59.720813,
      "at": "2026-12-07T16:45:22.767Z"
-    },
-    {
-     "name": "STELLAMAR",
-     "kind": "Cargo",
-     "knots": 5,
-     "to": "SEHUS",
-     "lon": 20.188765,
-     "lat": 63.32047,
-     "at": "2026-12-08T00:13:43.347Z"
-    },
-    {
-     "name": "RHJ NOURSEEN",
-     "kind": "Cargo",
-     "knots": 5,
-     "to": "RULED",
-     "lon": 29.33443,
-     "lat": 60.072067,
-     "at": "2026-12-07T23:32:56.969Z"
     },
     {
      "name": "MSC YOSHEEN",
@@ -8750,24 +8768,6 @@
      "at": "2026-12-07T20:26:41.054Z"
     },
     {
-     "name": "MURGASH",
-     "kind": "Cargo",
-     "knots": 3.9,
-     "to": "RU ULU",
-     "lon": 28.454865,
-     "lat": 59.872325,
-     "at": "2026-12-08T00:02:01.225Z"
-    },
-    {
-     "name": "SUOKKI",
-     "kind": "Passenger",
-     "knots": 3.8,
-     "to": "SUOMENLINNA FERRY",
-     "lon": 24.956085,
-     "lat": 60.16682,
-     "at": "2026-12-08T00:13:42.835Z"
-    },
-    {
      "name": "LV WARSHIP P-06",
      "kind": "Other",
      "knots": 3.8,
@@ -8786,13 +8786,13 @@
      "at": "2026-12-07T23:36:12.961Z"
     },
     {
-     "name": "CASTOR",
-     "kind": "Tug",
-     "knots": 3.3,
-     "to": "HARBOUR TOWAGE",
-     "lon": 25.198787,
-     "lat": 60.220853,
-     "at": "2026-12-08T00:13:42.793Z"
+     "name": "VALIDE",
+     "kind": "Tanker",
+     "knots": 3.5,
+     "to": "PRIMORSK",
+     "lon": 25.641963,
+     "lat": 59.842828,
+     "at": "2026-12-08T00:27:04.696Z"
     },
     {
      "name": "DRAKEN",
@@ -8813,24 +8813,6 @@
      "at": "2026-12-07T10:12:41.794Z"
     },
     {
-     "name": "UBC BARI",
-     "kind": "Cargo",
-     "knots": 2.8,
-     "to": "SEGOT > FIPOR",
-     "lon": 20.322857,
-     "lat": 61.12224,
-     "at": "2026-12-08T00:13:36.817Z"
-    },
-    {
-     "name": "VALIDE",
-     "kind": "Tanker",
-     "knots": 2.8,
-     "to": "PRIMORSK",
-     "lon": 25.644685,
-     "lat": 59.83186,
-     "at": "2026-12-08T00:13:34.389Z"
-    },
-    {
      "name": "PUFFIN S",
      "kind": "Cargo",
      "knots": 2.7,
@@ -8838,6 +8820,15 @@
      "lon": 29.42001,
      "lat": 60.092507,
      "at": "2026-12-07T19:27:40.226Z"
+    },
+    {
+     "name": "BIRKA GOTLAND",
+     "kind": "Passenger",
+     "knots": 2.6,
+     "to": "SE STO<->FI MHQ",
+     "lon": 19.417308,
+     "lat": 59.87742,
+     "at": "2026-12-08T00:27:07.401Z"
     },
     {
      "name": "RYURIK",
@@ -8849,15 +8840,6 @@
      "at": "2026-12-07T15:02:11.482Z"
     },
     {
-     "name": "BIRKA GOTLAND",
-     "kind": "Passenger",
-     "knots": 2.5,
-     "to": "SE STO<->FI MHQ",
-     "lon": 19.399578,
-     "lat": 59.88063,
-     "at": "2026-12-08T00:13:36.733Z"
-    },
-    {
      "name": "GESSONIT",
      "kind": "Tanker",
      "knots": 2.5,
@@ -8865,6 +8847,15 @@
      "lon": 28.418942,
      "lat": 59.833343,
      "at": "2026-12-07T18:54:37.495Z"
+    },
+    {
+     "name": "MARLA SAMURAI",
+     "kind": "Cargo",
+     "knots": 2.4,
+     "to": "RULED",
+     "lon": 29.355542,
+     "lat": 60.090773,
+     "at": "2026-12-08T00:25:01.342Z"
     },
     {
      "name": "ARCADIA",
@@ -8894,13 +8885,13 @@
      "at": "2026-12-07T22:11:37.186Z"
     },
     {
-     "name": "29 EKIM",
+     "name": "UBC BARI",
      "kind": "Cargo",
-     "knots": 2.4,
-     "to": "RUULU",
-     "lon": 28.800942,
-     "lat": 59.958658,
-     "at": "2026-12-08T00:13:35.500Z"
+     "knots": 2.3,
+     "to": "SEGOT > FIPOR",
+     "lon": 20.333345,
+     "lat": 61.127977,
+     "at": "2026-12-08T00:27:06.597Z"
     },
     {
      "name": "TEN YUAN",
@@ -8921,13 +8912,22 @@
      "at": "2026-12-07T23:52:59.835Z"
     },
     {
+     "name": "NUNAVIK",
+     "kind": "Cargo",
+     "knots": 2.1,
+     "to": "FIPOR",
+     "lon": 20.914418,
+     "lat": 61.594835,
+     "at": "2026-12-08T00:27:03.356Z"
+    },
+    {
      "name": "EVA DIAMOND",
      "kind": "Tanker",
-     "knots": 1.9,
+     "knots": 2,
      "to": "PORI",
-     "lon": 21.125797,
-     "lat": 61.52097,
-     "at": "2026-12-08T00:13:34.898Z"
+     "lon": 21.140378,
+     "lat": 61.516702,
+     "at": "2026-12-08T00:27:04.780Z"
     },
     {
      "name": "RONGHE",
@@ -8948,15 +8948,6 @@
      "at": "2026-12-07T17:32:18.194Z"
     },
     {
-     "name": "NUNAVIK",
-     "kind": "Cargo",
-     "knots": 1.6,
-     "to": "FIPOR",
-     "lon": 20.9211,
-     "lat": 61.588427,
-     "at": "2026-12-08T00:13:43.573Z"
-    },
-    {
      "name": "MSC VANQUISH II",
      "kind": "Cargo",
      "knots": 1.6,
@@ -8973,15 +8964,6 @@
      "lon": 28.372117,
      "lat": 60.572233,
      "at": "2026-12-07T22:51:45.196Z"
-    },
-    {
-     "name": "BYZANTIUM",
-     "kind": "Tanker",
-     "knots": 1.5,
-     "to": "RUULU",
-     "lon": 28.652393,
-     "lat": 59.898412,
-     "at": "2026-12-08T00:13:20.153Z"
     },
     {
      "name": "BALTIC HEATHER",
@@ -9020,15 +9002,6 @@
      "at": "2026-12-07T15:46:52.857Z"
     },
     {
-     "name": "NINA",
-     "kind": "Cargo",
-     "knots": 1.4,
-     "to": "FI SVL",
-     "lon": 28.927438,
-     "lat": 61.85598,
-     "at": "2026-12-08T00:13:43.826Z"
-    },
-    {
      "name": "STAR SYDNEY",
      "kind": "Cargo",
      "knots": 1.4,
@@ -9047,31 +9020,13 @@
      "at": "2026-12-07T11:49:58.546Z"
     },
     {
-     "name": "BALTIC SUMMER",
-     "kind": "Cargo",
+     "name": "BYZANTIUM",
+     "kind": "Tanker",
      "knots": 1.3,
-     "to": "UST LUGA",
-     "lon": 28.450838,
-     "lat": 60.01806,
-     "at": "2026-12-08T00:11:14.670Z"
-    },
-    {
-     "name": "MANTA HATICE",
-     "kind": "Cargo",
-     "knots": 1.3,
-     "to": "RU ULU",
-     "lon": 26.152765,
-     "lat": 59.903355,
-     "at": "2026-12-08T00:11:14.772Z"
-    },
-    {
-     "name": "MARIA TOPIC",
-     "kind": "Cargo",
-     "knots": 1.3,
-     "to": "FI THK",
-     "lon": 20.711262,
-     "lat": 61.62921,
-     "at": "2026-12-08T00:13:38.041Z"
+     "to": "RUULU",
+     "lon": 28.65266,
+     "lat": 59.899355,
+     "at": "2026-12-08T00:26:32.450Z"
     },
     {
      "name": "MAINA",
@@ -9090,15 +9045,6 @@
      "lon": 28.434992,
      "lat": 59.724235,
      "at": "2026-12-07T18:48:05.041Z"
-    },
-    {
-     "name": "CAROLA",
-     "kind": "Cargo",
-     "knots": 1.2,
-     "to": "RU ULU",
-     "lon": 26.065752,
-     "lat": 59.86129,
-     "at": "2026-12-08T00:11:38.079Z"
     },
     {
      "name": "ZULFIKAR",
@@ -9128,22 +9074,22 @@
      "at": "2026-12-08T00:13:26.454Z"
     },
     {
-     "name": "IKARIA ANGEL",
+     "name": "MARIA TOPIC",
      "kind": "Cargo",
      "knots": 1.1,
-     "to": "RUULU",
-     "lon": 25.983505,
-     "lat": 59.826433,
-     "at": "2026-12-08T00:13:30.615Z"
+     "to": "FI THK",
+     "lon": 20.704027,
+     "lat": 61.63124,
+     "at": "2026-12-08T00:27:07.058Z"
     },
     {
      "name": "AMIS DOLPHIN",
      "kind": "Cargo",
      "knots": 1.1,
      "to": "FI RAA",
-     "lon": 23.448447,
-     "lat": 64.68977,
-     "at": "2026-12-08T00:13:40.665Z"
+     "lon": 23.45015,
+     "lat": 64.685202,
+     "at": "2026-12-08T00:26:59.676Z"
     },
     {
      "name": "BROAD YUAN",
@@ -9155,13 +9101,31 @@
      "at": "2026-12-07T08:32:47.304Z"
     },
     {
-     "name": "CROWN SAPPHIRE",
+     "name": "CAPTAIN SITARAS",
+     "kind": "Cargo",
+     "knots": 1,
+     "to": "RU ULU",
+     "lon": 28.63647,
+     "lat": 59.920348,
+     "at": "2026-12-08T00:26:59.837Z"
+    },
+    {
+     "name": "ENJOY PROSPERITY",
      "kind": "Cargo",
      "knots": 1,
      "to": "RUULU",
-     "lon": 28.465197,
-     "lat": 60.023932,
-     "at": "2026-12-08T00:13:39.827Z"
+     "lon": 26.141312,
+     "lat": 59.884988,
+     "at": "2026-12-08T00:25:14.895Z"
+    },
+    {
+     "name": "BALTIC SUMMER",
+     "kind": "Cargo",
+     "knots": 1,
+     "to": "UST LUGA",
+     "lon": 28.451198,
+     "lat": 60.018085,
+     "at": "2026-12-08T00:23:14.109Z"
     },
     {
      "name": "ANATOLY KOLODKIN",
@@ -9182,1858 +9146,1822 @@
      "at": "2026-12-07T16:43:54.072Z"
     },
     {
-     "name": "G PIONEER",
+     "name": "AAI EVOLUTION",
      "kind": "Cargo",
      "knots": 1,
-     "to": "RU ULU",
-     "lon": 26.08366,
-     "lat": 59.848258,
-     "at": "2026-12-08T00:13:02.323Z"
+     "to": "TO ORDER",
+     "lon": 25.782352,
+     "lat": 59.836003,
+     "at": "2026-12-08T00:27:02.213Z"
     }
    ],
-   "fetchedAt": "2026-12-08T00:14:51.033Z",
+   "fetchedAt": "2026-12-08T00:28:20.868Z",
    "credit": "Source: Fintraffic / digitraffic.fi, license CC 4.0 BY"
   },
   "flights": {
-   "asof": "2026-12-08T00:14:56.000Z",
+   "asof": "2026-12-08T00:28:25.001Z",
    "rows": [
     {
-     "flight": "CXK452",
-     "type": "C172",
-     "feet": -125,
-     "knots": 75.7,
-     "hub": "Los Angeles",
-     "lat": 33.8134,
-     "lon": -118.146076
+     "flight": "N444NW",
+     "type": "R44",
+     "feet": -400,
+     "knots": 1.2,
+     "hub": "Seattle",
+     "lat": 47.879349,
+     "lon": -122.111276
     },
     {
      "flight": "N25976",
      "type": "C152",
      "feet": -100,
-     "knots": 24,
+     "knots": 9,
      "hub": "Los Angeles",
-     "lat": 33.813904,
-     "lon": -118.149551
+     "lat": 33.922714,
+     "lon": -118.3292
     },
     {
-     "flight": "N35GK",
-     "type": "PA34",
+     "flight": "N273SH",
+     "type": "R22",
      "feet": -100,
-     "knots": 2.3,
+     "knots": 0.7,
      "hub": "Los Angeles",
-     "lat": 33.674057,
-     "lon": -117.867158
+     "lat": 33.813217,
+     "lon": -118.161827
     },
     {
-     "flight": "SWA2586",
-     "type": "B737",
-     "feet": -50,
-     "knots": 140.9,
-     "hub": "Los Angeles",
-     "lat": 33.937233,
-     "lon": -118.384094
-    },
-    {
-     "flight": "DAL1412",
-     "type": "BCS3",
+     "flight": "N51840",
+     "type": "C172",
      "feet": 0,
-     "knots": 127,
+     "knots": 70.7,
+     "hub": "Los Angeles",
+     "lat": 33.67511,
+     "lon": -117.867438
+    },
+    {
+     "flight": "ASA601",
+     "type": "B739",
+     "feet": 100,
+     "knots": 144,
      "hub": "Seattle",
-     "lat": 47.458969,
-     "lon": -122.317932
+     "lat": 47.465872,
+     "lon": -122.317834
     },
     {
      "flight": "N6331G",
      "type": "C150",
      "feet": 100,
-     "knots": 54.2,
+     "knots": 49,
      "hub": "Seattle",
-     "lat": 47.315927,
-     "lon": -122.226985
+     "lat": 47.342788,
+     "lon": -122.226915
     },
     {
-     "flight": "N7530M",
-     "type": "R44",
-     "feet": 100,
-     "knots": 34.2,
+     "flight": "N683HB",
+     "type": "H500",
+     "feet": 325,
+     "knots": 48,
      "hub": "Los Angeles",
-     "lat": 33.889297,
-     "lon": -118.236545
-    },
-    {
-     "flight": "N84823",
-     "type": "C172",
-     "feet": 200,
-     "knots": 58,
-     "hub": "Seattle",
-     "lat": 47.111889,
-     "lon": -122.287128
+     "lat": 33.679753,
+     "lon": -117.922153
     },
     {
      "flight": "N224LA",
      "type": "AS50",
-     "feet": 200,
-     "knots": 59.2,
+     "feet": 350,
+     "knots": 88.1,
      "hub": "Los Angeles",
-     "lat": 34.008598,
-     "lon": -118.491955
-    },
-    {
-     "flight": "N20496",
-     "type": "C172",
-     "feet": 200,
-     "knots": 55.5,
-     "hub": "Los Angeles",
-     "lat": 33.874603,
-     "lon": -117.966763
-    },
-    {
-     "flight": "N947SF",
-     "type": "C152",
-     "feet": 325,
-     "knots": 82,
-     "hub": "Seattle",
-     "lat": 47.915588,
-     "lon": -122.119286
-    },
-    {
-     "flight": "N307FD",
-     "type": "B505",
-     "feet": 475,
-     "knots": 113.8,
-     "hub": "Los Angeles",
-     "lat": 33.768481,
-     "lon": -118.281155
-    },
-    {
-     "flight": "N713DM",
-     "type": "RV7",
-     "feet": 500,
-     "knots": 81,
-     "hub": "Los Angeles",
-     "lat": 33.877879,
-     "lon": -117.95042
-    },
-    {
-     "flight": "N950LA",
-     "type": "AS50",
-     "feet": 575,
-     "knots": 74.6,
-     "hub": "Los Angeles",
-     "lat": 33.935697,
-     "lon": -118.166313
+     "lat": 34.033503,
+     "lon": -118.541222
     },
     {
      "flight": "N233LA",
      "type": "AS50",
-     "feet": 700,
-     "knots": 53.4,
+     "feet": 400,
+     "knots": 57.3,
      "hub": "Los Angeles",
-     "lat": 34.059433,
-     "lon": -118.274975
+     "lat": 33.968674,
+     "lon": -118.461933
     },
     {
-     "flight": "CXK386",
-     "type": "C72R",
-     "feet": 700,
-     "knots": 74.1,
+     "flight": "N307FD",
+     "type": "B505",
+     "feet": 400,
+     "knots": 103.9,
      "hub": "Los Angeles",
-     "lat": 33.813309,
-     "lon": -118.18038
+     "lat": 33.874807,
+     "lon": -118.297176
     },
     {
-     "flight": "CBT91",
-     "type": "C208",
-     "feet": 800,
-     "knots": 92.2,
+     "flight": "N543WB",
+     "type": "SLG4",
+     "feet": 450,
+     "knots": 74,
      "hub": "Los Angeles",
-     "lat": 33.801673,
-     "lon": -118.152351
+     "lat": 33.797562,
+     "lon": -118.328752
     },
     {
-     "flight": "N205TK",
-     "type": "UH1",
-     "feet": 800,
-     "knots": 0.7,
-     "hub": "Los Angeles",
-     "lat": 34.088837,
-     "lon": -117.778482
+     "flight": "N5452C",
+     "type": "C170",
+     "feet": 500,
+     "knots": 56,
+     "hub": "Seattle",
+     "lat": 47.196075,
+     "lon": -122.029884
     },
     {
-     "flight": "SWA1053",
-     "type": "B737",
-     "feet": 800,
-     "knots": 149,
+     "flight": "N950LA",
+     "type": "AS50",
+     "feet": 525,
+     "knots": 68.8,
      "hub": "Los Angeles",
-     "lat": 34.056872,
-     "lon": -117.632103
+     "lat": 34.011017,
+     "lon": -117.927695
+    },
+    {
+     "flight": "N64815",
+     "type": "C172",
+     "feet": 675,
+     "knots": 69,
+     "hub": "Los Angeles",
+     "lat": 34.22081,
+     "lon": -119.13535
+    },
+    {
+     "flight": "N220WC",
+     "type": "C172",
+     "feet": 750,
+     "knots": 89,
+     "hub": "Los Angeles",
+     "lat": 33.802643,
+     "lon": -118.135146
+    },
+    {
+     "flight": "N731ND",
+     "type": "P28A",
+     "feet": 775,
+     "knots": 97.1,
+     "hub": "Los Angeles",
+     "lat": 34.199695,
+     "lon": -119.114227
+    },
+    {
+     "flight": "N34727",
+     "type": "C177",
+     "feet": 825,
+     "knots": 96.8,
+     "hub": "Seattle",
+     "lat": 47.265558,
+     "lon": -122.54587
+    },
+    {
+     "flight": "AAL2808",
+     "type": "A321",
+     "feet": 825,
+     "knots": 148.1,
+     "hub": "Los Angeles",
+     "lat": 33.942726,
+     "lon": -118.33065
     },
     {
      "flight": "N23HS",
      "type": "AS50",
      "feet": 850,
-     "knots": 127.2,
+     "knots": 128.8,
      "hub": "Los Angeles",
-     "lat": 34.030757,
-     "lon": -118.345413
+     "lat": 33.715073,
+     "lon": -117.924443
     },
     {
-     "flight": "DAL395",
-     "type": "",
-     "feet": 875,
-     "knots": 133,
-     "hub": "Atlanta",
-     "lat": 33.64954,
-     "lon": -84.409733
-    },
-    {
-     "flight": "N39CL",
-     "type": "B407",
-     "feet": 900,
-     "knots": 116.2,
-     "hub": "Los Angeles",
-     "lat": 33.918915,
-     "lon": -118.204707
-    },
-    {
-     "flight": "N646CB",
-     "type": "C172",
-     "feet": 900,
-     "knots": 95,
-     "hub": "Los Angeles",
-     "lat": 33.801301,
-     "lon": -118.124599
-    },
-    {
-     "flight": "N220WC",
-     "type": "C172",
-     "feet": 900,
-     "knots": 95,
-     "hub": "Los Angeles",
-     "lat": 33.802092,
-     "lon": -118.104515
-    },
-    {
-     "flight": "N52364",
-     "type": "C172",
-     "feet": 900,
-     "knots": 88.5,
-     "hub": "Los Angeles",
-     "lat": 33.804745,
-     "lon": -118.079395
-    },
-    {
-     "flight": "N965MS",
-     "type": "C172",
-     "feet": 900,
-     "knots": 52.1,
-     "hub": "Los Angeles",
-     "lat": 34.091274,
-     "lon": -117.780933
-    },
-    {
-     "flight": "QXE2146",
-     "type": "E75L",
-     "feet": 925,
-     "knots": 108,
-     "hub": "Seattle",
-     "lat": 47.507676,
-     "lon": -122.317481
-    },
-    {
-     "flight": "WSN95",
-     "type": "J328",
-     "feet": 1000,
-     "knots": 119.1,
-     "hub": "Los Angeles",
-     "lat": 33.925362,
-     "lon": -118.273945
-    },
-    {
-     "flight": "DAL957",
-     "type": "A321",
-     "feet": 1025,
-     "knots": 139,
-     "hub": "Atlanta",
-     "lat": 33.631897,
-     "lon": -84.408703
-    },
-    {
-     "flight": "N947HH",
-     "type": "SLG2",
-     "feet": 1050,
-     "knots": 68.1,
-     "hub": "Los Angeles",
-     "lat": 33.82338,
-     "lon": -118.182678
-    },
-    {
-     "flight": "N337EE",
-     "type": "P337",
-     "feet": 1100,
-     "knots": 101,
-     "hub": "Los Angeles",
-     "lat": 33.836401,
-     "lon": -118.128777
-    },
-    {
-     "flight": "N6473A",
-     "type": "C182",
-     "feet": 1125,
-     "knots": 86,
-     "hub": "Seattle",
-     "lat": 48.006317,
-     "lon": -122.142838
-    },
-    {
-     "flight": "N1545E",
-     "type": "C172",
-     "feet": 1125,
-     "knots": 59.5,
-     "hub": "Atlanta",
-     "lat": 33.618896,
-     "lon": -85.147855
-    },
-    {
-     "flight": "ASA529",
-     "type": "B39M",
-     "feet": 1200,
-     "knots": 151.1,
-     "hub": "Los Angeles",
-     "lat": 34.198484,
-     "lon": -118.408642
-    },
-    {
-     "flight": "JBU520",
-     "type": "BCS3",
-     "feet": 1225,
-     "knots": 149,
-     "hub": "Atlanta",
-     "lat": 33.634737,
-     "lon": -84.435425
-    },
-    {
-     "flight": "FFT4082",
-     "type": "A21N",
-     "feet": 1250,
-     "knots": 131,
-     "hub": "Los Angeles",
-     "lat": 33.96023,
-     "lon": -118.321095
-    },
-    {
-     "flight": "FIH10",
-     "type": "EC35",
-     "feet": 1250,
-     "knots": 103.8,
-     "hub": "Helsinki",
-     "lat": 60.213593,
-     "lon": 24.279785
-    },
-    {
-     "flight": "FNG220",
-     "type": "AS32",
-     "feet": 1250,
-     "knots": 110,
-     "hub": "Helsinki",
-     "lat": 60.220642,
-     "lon": 24.985278
-    },
-    {
-     "flight": "N4409X",
-     "type": "P28A",
-     "feet": 1275,
-     "knots": 111.9,
-     "hub": "Los Angeles",
-     "lat": 34.180252,
-     "lon": -118.476058
-    },
-    {
-     "flight": "PD20",
-     "type": "AS50",
-     "feet": 1275,
-     "knots": 61.4,
-     "hub": "Los Angeles",
-     "lat": 34.026194,
-     "lon": -117.624092
-    },
-    {
-     "flight": "N4390S",
-     "type": "P28A",
-     "feet": 1300,
-     "knots": 88.6,
-     "hub": "Los Angeles",
-     "lat": 33.705139,
-     "lon": -118.16362
-    },
-    {
-     "flight": "RFS709",
-     "type": "C172",
-     "feet": 1325,
-     "knots": 53,
-     "hub": "Seattle",
-     "lat": 47.486801,
-     "lon": -122.767685
-    },
-    {
-     "flight": "BOE101",
-     "type": "B3XM",
-     "feet": 1375,
-     "knots": 132.5,
-     "hub": "Seattle",
-     "lat": 47.616669,
-     "lon": -122.375748
-    },
-    {
-     "flight": "N3968Y",
-     "type": "C210",
-     "feet": 1400,
-     "knots": 133.3,
-     "hub": "Seattle",
-     "lat": 47.199733,
-     "lon": -122.098037
-    },
-    {
-     "flight": "N8234U",
-     "type": "C172",
-     "feet": 1400,
-     "knots": 56.9,
-     "hub": "Atlanta",
-     "lat": 33.972382,
-     "lon": -83.976185
-    },
-    {
-     "flight": "DAL753",
-     "type": "A21N",
-     "feet": 1450,
-     "knots": 181.5,
-     "hub": "Los Angeles",
-     "lat": 33.946152,
-     "lon": -118.295793
-    },
-    {
-     "flight": "JCY600",
-     "type": "E550",
-     "feet": 1550,
-     "knots": 182.7,
-     "hub": "Seattle",
-     "lat": 47.506,
-     "lon": -122.281846
-    },
-    {
-     "flight": "KEN46",
-     "type": "PC12",
-     "feet": 1575,
-     "knots": 151.1,
-     "hub": "Seattle",
-     "lat": 47.406281,
-     "lon": -122.553177
-    },
-    {
-     "flight": "N7532S",
-     "type": "R22",
-     "feet": 1600,
-     "knots": 75.7,
-     "hub": "Los Angeles",
-     "lat": 34.071487,
-     "lon": -118.31188
-    },
-    {
-     "flight": "N47CD",
-     "type": "R22",
-     "feet": 1600,
-     "knots": 76,
-     "hub": "Los Angeles",
-     "lat": 34.096115,
-     "lon": -117.984868
-    },
-    {
-     "flight": "N26LA",
-     "type": "R44",
-     "feet": 1600,
-     "knots": 96,
-     "hub": "Atlanta",
-     "lat": 33.750232,
-     "lon": -84.40236
-    },
-    {
-     "flight": "N2A",
-     "type": "SHIP",
-     "feet": 1625,
-     "knots": 10.8,
-     "hub": "Los Angeles",
-     "lat": 33.635559,
-     "lon": -117.852192
-    },
-    {
-     "flight": "CTX62",
-     "type": "P28A",
-     "feet": 1650,
-     "knots": 77.8,
-     "hub": "Atlanta",
-     "lat": 33.832764,
-     "lon": -84.321638
-    },
-    {
-     "flight": "DAL1693",
-     "type": "B739",
-     "feet": 1725,
-     "knots": 143,
-     "hub": "Atlanta",
-     "lat": 33.64954,
-     "lon": -84.356117
-    },
-    {
-     "flight": "N8PM",
-     "type": "BL8",
-     "feet": 1800,
-     "knots": 63.5,
-     "hub": "Los Angeles",
-     "lat": 33.798601,
-     "lon": -118.208427
-    },
-    {
-     "flight": "N7395P",
-     "type": "PA24",
-     "feet": 1875,
-     "knots": 87.4,
-     "hub": "Atlanta",
-     "lat": 33.318466,
-     "lon": -84.721729
-    },
-    {
-     "flight": "N963MS",
-     "type": "C152",
-     "feet": 1900,
-     "knots": 79.6,
-     "hub": "Los Angeles",
-     "lat": 34.041412,
-     "lon": -117.820634
-    },
-    {
-     "flight": "CXK497",
+     "flight": "CXK386",
      "type": "C72R",
-     "feet": 1900,
-     "knots": 89.2,
+     "feet": 900,
+     "knots": 95.4,
      "hub": "Los Angeles",
-     "lat": 34.072678,
-     "lon": -117.795634
-    },
-    {
-     "flight": "N9915H",
-     "type": "C82R",
-     "feet": 1950,
-     "knots": 96.6,
-     "hub": "Los Angeles",
-     "lat": 34.251042,
-     "lon": -118.476791
-    },
-    {
-     "flight": "JSL41",
-     "type": "LJ60",
-     "feet": 1975,
-     "knots": 202.2,
-     "hub": "Atlanta",
-     "lat": 33.89415,
-     "lon": -84.292154
-    },
-    {
-     "flight": "N744WG",
-     "type": "R44",
-     "feet": 2000,
-     "knots": 117,
-     "hub": "Atlanta",
-     "lat": 33.752755,
-     "lon": -84.376167
-    },
-    {
-     "flight": "RFS718",
-     "type": "C172",
-     "feet": 2100,
-     "knots": 127.5,
-     "hub": "Seattle",
-     "lat": 47.122742,
-     "lon": -122.232239
-    },
-    {
-     "flight": "N8408E",
-     "type": "P28A",
-     "feet": 2100,
-     "knots": 83.7,
-     "hub": "Los Angeles",
-     "lat": 33.361954,
-     "lon": -118.3784
-    },
-    {
-     "flight": "ASA330",
-     "type": "B39M",
-     "feet": 2125,
-     "knots": 152,
-     "hub": "Seattle",
-     "lat": 47.569885,
-     "lon": -122.316833
-    },
-    {
-     "flight": "N6184J",
-     "type": "P28A",
-     "feet": 2150,
-     "knots": 75.1,
-     "hub": "Atlanta",
-     "lat": 33.223434,
-     "lon": -84.676465
-    },
-    {
-     "flight": "DAL1842",
-     "type": "B712",
-     "feet": 2225,
-     "knots": 141,
-     "hub": "Atlanta",
-     "lat": 33.631897,
-     "lon": -84.336147
-    },
-    {
-     "flight": "UPS9788",
-     "type": "B763",
-     "feet": 2250,
-     "knots": 160,
-     "hub": "Los Angeles",
-     "lat": 34.056733,
-     "lon": -117.709007
-    },
-    {
-     "flight": "N546JB",
-     "type": "SLG2",
-     "feet": 2275,
-     "knots": 83.4,
-     "hub": "Los Angeles",
-     "lat": 33.750046,
-     "lon": -118.258125
-    },
-    {
-     "flight": "N6137Q",
-     "type": "C172",
-     "feet": 2300,
-     "knots": 85,
-     "hub": "Los Angeles",
-     "lat": 33.913212,
-     "lon": -118.099136
-    },
-    {
-     "flight": "N4171X",
-     "type": "P28A",
-     "feet": 2300,
-     "knots": 114.2,
-     "hub": "Los Angeles",
-     "lat": 33.636925,
-     "lon": -117.708778
-    },
-    {
-     "flight": "N403JL",
-     "type": "DA62",
-     "feet": 2325,
-     "knots": 137,
-     "hub": "Los Angeles",
-     "lat": 34.118228,
-     "lon": -118.475018
-    },
-    {
-     "flight": "N422V",
-     "type": "BE35",
-     "feet": 2325,
-     "knots": 113.2,
-     "hub": "Atlanta",
-     "lat": 33.766852,
-     "lon": -84.818516
-    },
-    {
-     "flight": "N81BV",
-     "type": "SLG4",
-     "feet": 2350,
-     "knots": 91,
-     "hub": "Los Angeles",
-     "lat": 33.694427,
-     "lon": -118.220962
-    },
-    {
-     "flight": "N131AG",
-     "type": "PA44",
-     "feet": 2375,
-     "knots": 102.4,
-     "hub": "Atlanta",
-     "lat": 33.20343,
-     "lon": -84.430975
-    },
-    {
-     "flight": "N1264U",
-     "type": "C172",
-     "feet": 2400,
-     "knots": 83.9,
-     "hub": "Los Angeles",
-     "lat": 33.8936,
-     "lon": -117.793953
-    },
-    {
-     "flight": "N7607G",
-     "type": "C172",
-     "feet": 2450,
-     "knots": 97.7,
-     "hub": "Los Angeles",
-     "lat": 33.776535,
-     "lon": -118.234806
-    },
-    {
-     "flight": "N86RS",
-     "type": "",
-     "feet": 2500,
-     "knots": 131.2,
-     "hub": "Los Angeles",
-     "lat": 34.155237,
-     "lon": -118.538475
-    },
-    {
-     "flight": "N883ES",
-     "type": "SR22",
-     "feet": 2500,
-     "knots": 123.2,
-     "hub": "Los Angeles",
-     "lat": 34.219482,
-     "lon": -118.40532
-    },
-    {
-     "flight": "N7876U",
-     "type": "C172",
-     "feet": 2525,
-     "knots": 107.6,
-     "hub": "Los Angeles",
-     "lat": 34.22818,
-     "lon": -118.936531
-    },
-    {
-     "flight": "N802SC",
-     "type": "SLG4",
-     "feet": 2575,
-     "knots": 85.3,
-     "hub": "Los Angeles",
-     "lat": 33.764012,
-     "lon": -118.022518
-    },
-    {
-     "flight": "N605JG",
-     "type": "BE30",
-     "feet": 2625,
-     "knots": 200.8,
-     "hub": "Seattle",
-     "lat": 47.437196,
-     "lon": -122.613549
-    },
-    {
-     "flight": "JBU200",
-     "type": "A321",
-     "feet": 2750,
-     "knots": 219.6,
-     "hub": "Los Angeles",
-     "lat": 33.939328,
-     "lon": -118.496819
-    },
-    {
-     "flight": "N53614",
-     "type": "C172",
-     "feet": 2800,
-     "knots": 89.5,
-     "hub": "Los Angeles",
-     "lat": 33.642105,
-     "lon": -118.019845
-    },
-    {
-     "flight": "N6793G",
-     "type": "C150",
-     "feet": 2800,
-     "knots": 89.4,
-     "hub": "Los Angeles",
-     "lat": 33.964513,
-     "lon": -117.773266
-    },
-    {
-     "flight": "N7425G",
-     "type": "C172",
-     "feet": 2800,
-     "knots": 98,
-     "hub": "Los Angeles",
-     "lat": 33.897949,
-     "lon": -117.759424
-    },
-    {
-     "flight": "DAL2600",
-     "type": "B739",
-     "feet": 2800,
-     "knots": 181,
-     "hub": "Atlanta",
-     "lat": 33.649384,
-     "lon": -84.29193
-    },
-    {
-     "flight": "N123GJ",
-     "type": "C172",
-     "feet": 2850,
-     "knots": 80.5,
-     "hub": "Los Angeles",
-     "lat": 34.114318,
-     "lon": -117.917404
-    },
-    {
-     "flight": "N55935",
-     "type": "P28R",
-     "feet": 2900,
-     "knots": 129.2,
-     "hub": "Atlanta",
-     "lat": 33.324829,
-     "lon": -84.619556
-    },
-    {
-     "flight": "N229WC",
-     "type": "C172",
-     "feet": 2925,
-     "knots": 100.7,
-     "hub": "Los Angeles",
-     "lat": 33.662842,
-     "lon": -118.15908
-    },
-    {
-     "flight": "ASA658",
-     "type": "B739",
-     "feet": 2950,
-     "knots": 193.9,
-     "hub": "Los Angeles",
-     "lat": 33.982622,
-     "lon": -118.221989
-    },
-    {
-     "flight": "DAL1756",
-     "type": "B752",
-     "feet": 2950,
-     "knots": 187,
-     "hub": "Atlanta",
-     "lat": 33.631944,
-     "lon": -84.178104
-    },
-    {
-     "flight": "AMX642",
-     "type": "B38M",
-     "feet": 3100,
-     "knots": 193.3,
-     "hub": "Los Angeles",
-     "lat": 33.95668,
-     "lon": -118.192207
-    },
-    {
-     "flight": "N4607R",
-     "type": "P28A",
-     "feet": 3200,
-     "knots": 84.9,
-     "hub": "Los Angeles",
-     "lat": 33.652939,
-     "lon": -118.330879
-    },
-    {
-     "flight": "N857ER",
-     "type": "C152",
-     "feet": 3300,
-     "knots": 68,
-     "hub": "Los Angeles",
-     "lat": 34.176744,
-     "lon": -118.919106
-    },
-    {
-     "flight": "N737QF",
-     "type": "C172",
-     "feet": 3300,
-     "knots": 84.8,
-     "hub": "Los Angeles",
-     "lat": 34.139456,
-     "lon": -118.213692
-    },
-    {
-     "flight": "N299PB",
-     "type": "",
-     "feet": 3375,
-     "knots": 97.3,
-     "hub": "Los Angeles",
-     "lat": 33.904134,
-     "lon": -117.766743
+     "lat": 33.83194,
+     "lon": -118.159024
     },
     {
      "flight": "N5218F",
      "type": "C172",
-     "feet": 3400,
-     "knots": 85.3,
+     "feet": 900,
+     "knots": 82.7,
      "hub": "Los Angeles",
-     "lat": 33.632675,
-     "lon": -118.325893
+     "lat": 33.724777,
+     "lon": -118.125561
     },
     {
-     "flight": "N951LA",
-     "type": "AS50",
-     "feet": 3400,
-     "knots": 86.4,
-     "hub": "Los Angeles",
-     "lat": 33.820434,
-     "lon": -117.922268
-    },
-    {
-     "flight": "DAL2984",
-     "type": "B739",
-     "feet": 3400,
-     "knots": 265.6,
-     "hub": "Atlanta",
-     "lat": 33.607224,
-     "lon": -84.538422
-    },
-    {
-     "flight": "DAL985",
-     "type": "B738",
-     "feet": 3400,
-     "knots": 192,
-     "hub": "Atlanta",
-     "lat": 33.63199,
-     "lon": -84.262047
-    },
-    {
-     "flight": "UAL433",
-     "type": "B39M",
-     "feet": 3525,
-     "knots": 176.3,
-     "hub": "Seattle",
-     "lat": 47.640955,
-     "lon": -122.316636
-    },
-    {
-     "flight": "N9057H",
+     "flight": "N646CB",
      "type": "C172",
-     "feet": 3600,
-     "knots": 91,
-     "hub": "Atlanta",
-     "lat": 34.039719,
-     "lon": -84.498372
+     "feet": 925,
+     "knots": 95.7,
+     "hub": "Los Angeles",
+     "lat": 33.803696,
+     "lon": -118.194673
     },
     {
-     "flight": "QTR54Y",
-     "type": "B77W",
-     "feet": 3650,
-     "knots": 211.2,
-     "hub": "Seattle",
-     "lat": 47.346605,
-     "lon": -122.296354
-    },
-    {
-     "flight": "N214A",
+     "flight": "N229WC",
      "type": "C172",
-     "feet": 3800,
-     "knots": 48,
+     "feet": 950,
+     "knots": 92.9,
      "hub": "Los Angeles",
-     "lat": 34.009482,
-     "lon": -118.686733
+     "lat": 33.796005,
+     "lon": -118.166423
     },
     {
-     "flight": "SKW4623",
-     "type": "E75L",
-     "feet": 3800,
-     "knots": 182,
+     "flight": "N39CL",
+     "type": "B407",
+     "feet": 1000,
+     "knots": 2.1,
      "hub": "Los Angeles",
-     "lat": 34.037926,
-     "lon": -117.820816
+     "lat": 33.902298,
+     "lon": -118.322642
     },
     {
-     "flight": "DAL1630",
-     "type": "B739",
-     "feet": 3825,
-     "knots": 238,
-     "hub": "Atlanta",
-     "lat": 33.518417,
-     "lon": -84.031952
-    },
-    {
-     "flight": "N559DS",
-     "type": "DA40",
-     "feet": 3850,
-     "knots": 105.2,
-     "hub": "Los Angeles",
-     "lat": 34.103704,
-     "lon": -118.035908
-    },
-    {
-     "flight": "DAL2143",
+     "flight": "AAL757",
      "type": "A321",
-     "feet": 3875,
-     "knots": 184.4,
-     "hub": "Atlanta",
-     "lat": 33.580811,
-     "lon": -84.121193
-    },
-    {
-     "flight": "N216RG",
-     "type": "C172",
-     "feet": 3975,
-     "knots": 84.4,
-     "hub": "Los Angeles",
-     "lat": 34.128051,
-     "lon": -118.713741
-    },
-    {
-     "flight": "VOI7780",
-     "type": "A320",
-     "feet": 4075,
-     "knots": 174.2,
-     "hub": "Los Angeles",
-     "lat": 33.956131,
-     "lon": -118.111099
-    },
-    {
-     "flight": "GFY164",
-     "type": "DA42",
-     "feet": 4275,
-     "knots": 165.5,
+     "feet": 1100,
+     "knots": 142.1,
      "hub": "Seattle",
-     "lat": 47.088364,
-     "lon": -122.795357
+     "lat": 47.431503,
+     "lon": -122.30825
     },
     {
-     "flight": "N408EP",
-     "type": "C172",
-     "feet": 4350,
-     "knots": 114.5,
-     "hub": "Atlanta",
-     "lat": 33.039963,
-     "lon": -84.769739
-    },
-    {
-     "flight": "N502LA",
-     "type": "DA62",
-     "feet": 4375,
-     "knots": 170.3,
-     "hub": "Atlanta",
-     "lat": 33.939285,
-     "lon": -84.545624
-    },
-    {
-     "flight": "ASA575",
-     "type": "B738",
-     "feet": 4400,
-     "knots": 249.4,
-     "hub": "Seattle",
-     "lat": 47.790341,
-     "lon": -122.389526
-    },
-    {
-     "flight": "N970CF",
-     "type": "SLG2",
-     "feet": 4400,
-     "knots": 88.1,
+     "flight": "N7532S",
+     "type": "R22",
+     "feet": 1100,
+     "knots": 31.1,
      "hub": "Los Angeles",
-     "lat": 33.717646,
-     "lon": -118.351364
+     "lat": 34.139099,
+     "lon": -118.36115
     },
     {
-     "flight": "DAL1002",
-     "type": "B739",
-     "feet": 4475,
-     "knots": 232,
-     "hub": "Atlanta",
-     "lat": 33.53714,
-     "lon": -84.196088
+     "flight": "N4607R",
+     "type": "P28A",
+     "feet": 1100,
+     "knots": 78.7,
+     "hub": "Los Angeles",
+     "lat": 33.768951,
+     "lon": -118.28845
+    },
+    {
+     "flight": "N8PM",
+     "type": "BL8",
+     "feet": 1100,
+     "knots": 77,
+     "hub": "Los Angeles",
+     "lat": 33.722534,
+     "lon": -118.246536
+    },
+    {
+     "flight": "N2A",
+     "type": "SHIP",
+     "feet": 1150,
+     "knots": 22.8,
+     "hub": "Los Angeles",
+     "lat": 33.671539,
+     "lon": -117.816094
+    },
+    {
+     "flight": "N550SG",
+     "type": "C550",
+     "feet": 1225,
+     "knots": 180.1,
+     "hub": "Los Angeles",
+     "lat": 33.698979,
+     "lon": -117.858353
+    },
+    {
+     "flight": "N4409X",
+     "type": "P28A",
+     "feet": 1250,
+     "knots": 83.4,
+     "hub": "Los Angeles",
+     "lat": 34.237335,
+     "lon": -118.489735
+    },
+    {
+     "flight": "PD20",
+     "type": "AS50",
+     "feet": 1250,
+     "knots": 70.6,
+     "hub": "Los Angeles",
+     "lat": 34.029922,
+     "lon": -117.6226
     },
     {
      "flight": "N238F",
      "type": "SLG2",
-     "feet": 4525,
-     "knots": 86.4,
+     "feet": 1275,
+     "knots": 68.5,
      "hub": "Los Angeles",
-     "lat": 33.692182,
-     "lon": -118.308907
+     "lat": 33.698502,
+     "lon": -118.255266
     },
     {
-     "flight": "ASA405",
-     "type": "B39M",
-     "feet": 4625,
-     "knots": 175.8,
-     "hub": "Seattle",
-     "lat": 47.722549,
-     "lon": -122.301865
+     "flight": "N365ES",
+     "type": "C72R",
+     "feet": 1275,
+     "knots": 71.3,
+     "hub": "Los Angeles",
+     "lat": 34.090027,
+     "lon": -117.760489
     },
     {
-     "flight": "N30PX",
-     "type": "",
-     "feet": 4700,
-     "knots": 264.4,
+     "flight": "N47CD",
+     "type": "R22",
+     "feet": 1300,
+     "knots": 74.2,
+     "hub": "Los Angeles",
+     "lat": 34.145645,
+     "lon": -118.228697
+    },
+    {
+     "flight": "N224KB",
+     "type": "B06",
+     "feet": 1400,
+     "knots": 78.9,
+     "hub": "Los Angeles",
+     "lat": 34.140108,
+     "lon": -118.016911
+    },
+    {
+     "flight": "DAL31",
+     "type": "A332",
+     "feet": 1400,
+     "knots": 131,
      "hub": "Atlanta",
-     "lat": 33.954712,
-     "lon": -84.293948
+     "lat": 33.649587,
+     "lon": -84.377232
     },
     {
-     "flight": "UAL1866",
-     "type": "B739",
-     "feet": 4825,
-     "knots": 230.8,
+     "flight": "N744WG",
+     "type": "R44",
+     "feet": 1400,
+     "knots": 82,
      "hub": "Atlanta",
-     "lat": 33.68454,
-     "lon": -84.155049
+     "lat": 33.868808,
+     "lon": -84.346797
     },
     {
-     "flight": "ACA554",
-     "type": "BCS3",
-     "feet": 5025,
-     "knots": 203.7,
-     "hub": "Los Angeles",
-     "lat": 34.032712,
-     "lon": -118.302155
-    },
-    {
-     "flight": "N471BK",
-     "type": "G280",
-     "feet": 5175,
-     "knots": 267.1,
-     "hub": "Atlanta",
-     "lat": 34.105682,
-     "lon": -84.142325
-    },
-    {
-     "flight": "N737PT",
-     "type": "SLG4",
-     "feet": 5350,
-     "knots": 105.4,
-     "hub": "Los Angeles",
-     "lat": 33.554672,
-     "lon": -117.857236
-    },
-    {
-     "flight": "C9003",
-     "type": "C337",
-     "feet": 5400,
-     "knots": 136,
-     "hub": "Los Angeles",
-     "lat": 33.349351,
-     "lon": -118.18203
-    },
-    {
-     "flight": "N98714",
+     "flight": "N965MS",
      "type": "C172",
-     "feet": 5400,
-     "knots": 103.1,
-     "hub": "Atlanta",
-     "lat": 33.927979,
-     "lon": -84.018673
+     "feet": 1475,
+     "knots": 79.3,
+     "hub": "Los Angeles",
+     "lat": 34.088993,
+     "lon": -117.804565
     },
     {
-     "flight": "N7878S",
+     "flight": "RFS709",
+     "type": "C172",
+     "feet": 1575,
+     "knots": 132.2,
+     "hub": "Seattle",
+     "lat": 47.425372,
+     "lon": -122.627704
+    },
+    {
+     "flight": "N65GP",
+     "type": "BE20",
+     "feet": 1575,
+     "knots": 141.3,
+     "hub": "Los Angeles",
+     "lat": 34.227997,
+     "lon": -118.469724
+    },
+    {
+     "flight": "GFY164",
+     "type": "DA42",
+     "feet": 1600,
+     "knots": 79.1,
+     "hub": "Seattle",
+     "lat": 47.407654,
+     "lon": -122.553658
+    },
+    {
+     "flight": "N728AM",
+     "type": "EC30",
+     "feet": 1600,
+     "knots": 135.8,
+     "hub": "Atlanta",
+     "lat": 33.825508,
+     "lon": -84.324589
+    },
+    {
+     "flight": "CXK497",
+     "type": "C72R",
+     "feet": 1700,
+     "knots": 65.3,
+     "hub": "Los Angeles",
+     "lat": 34.084259,
+     "lon": -117.73308
+    },
+    {
+     "flight": "N382AM",
+     "type": "EC30",
+     "feet": 1700,
+     "knots": null,
+     "hub": "Atlanta",
+     "lat": 33.76215,
+     "lon": -83.937721
+    },
+    {
+     "flight": "SKW4145",
+     "type": "E75L",
+     "feet": 1825,
+     "knots": 154,
+     "hub": "Seattle",
+     "lat": 47.554647,
+     "lon": -122.31727
+    },
+    {
+     "flight": "N6137Q",
+     "type": "C172",
+     "feet": 1850,
+     "knots": 99,
+     "hub": "Los Angeles",
+     "lat": 34.081266,
+     "lon": -117.765484
+    },
+    {
+     "flight": "N605VA",
+     "type": "P06T",
+     "feet": 1850,
+     "knots": 85.4,
+     "hub": "Atlanta",
+     "lat": 33.785614,
+     "lon": -84.546465
+    },
+    {
+     "flight": "N802SC",
      "type": "SLG4",
-     "feet": 5425,
+     "feet": 1875,
+     "knots": 83.2,
+     "hub": "Los Angeles",
+     "lat": 33.705682,
+     "lon": -118.192577
+    },
+    {
+     "flight": "N52364",
+     "type": "C172",
+     "feet": 1900,
+     "knots": 101.2,
+     "hub": "Los Angeles",
+     "lat": 33.677379,
+     "lon": -118.049068
+    },
+    {
+     "flight": "N4171X",
+     "type": "P28A",
+     "feet": 1950,
+     "knots": 84.9,
+     "hub": "Los Angeles",
+     "lat": 33.63913,
+     "lon": -117.707744
+    },
+    {
+     "flight": "N559DS",
+     "type": "DA40",
+     "feet": 2000,
+     "knots": 95.9,
+     "hub": "Los Angeles",
+     "lat": 33.870338,
+     "lon": -117.704258
+    },
+    {
+     "flight": "N1490E",
+     "type": "C172",
+     "feet": 2025,
+     "knots": 81.4,
+     "hub": "Los Angeles",
+     "lat": 34.098956,
+     "lon": -117.693214
+    },
+    {
+     "flight": "SWA2554",
+     "type": "B738",
+     "feet": 2050,
+     "knots": 201.3,
+     "hub": "Los Angeles",
+     "lat": 33.964792,
+     "lon": -118.276634
+    },
+    {
+     "flight": "N216RG",
+     "type": "C172",
+     "feet": 2350,
+     "knots": 81,
+     "hub": "Los Angeles",
+     "lat": 34.065159,
+     "lon": -118.468208
+    },
+    {
+     "flight": "LPE2482",
+     "type": "B763",
+     "feet": 2375,
+     "knots": 142,
+     "hub": "Atlanta",
+     "lat": 33.631944,
+     "lon": -84.326591
+    },
+    {
+     "flight": "N83KL",
+     "type": "P32R",
+     "feet": 2400,
+     "knots": 123.5,
+     "hub": "Los Angeles",
+     "lat": 33.678542,
+     "lon": -118.291111
+    },
+    {
+     "flight": "N6184J",
+     "type": "P28A",
+     "feet": 2400,
+     "knots": 64.8,
+     "hub": "Atlanta",
+     "lat": 33.258595,
+     "lon": -84.716081
+    },
+    {
+     "flight": "CNS1738",
+     "type": "PC12",
+     "feet": 2400,
+     "knots": 93,
+     "hub": "Atlanta",
+     "lat": 33.97348,
+     "lon": -83.868172
+    },
+    {
+     "flight": "N55935",
+     "type": "P28R",
+     "feet": 2500,
+     "knots": 123.2,
+     "hub": "Atlanta",
+     "lat": 33.266098,
+     "lon": -84.666193
+    },
+    {
+     "flight": "N737AF",
+     "type": "C172",
+     "feet": 2550,
+     "knots": 71.3,
+     "hub": "Los Angeles",
+     "lat": 33.679194,
+     "lon": -118.156528
+    },
+    {
+     "flight": "TDY1738",
+     "type": "PC12",
+     "feet": 2575,
+     "knots": 158.2,
+     "hub": "Seattle",
+     "lat": 47.796295,
+     "lon": -122.2183
+    },
+    {
+     "flight": "N53614",
+     "type": "C172",
+     "feet": 2700,
+     "knots": 86.3,
+     "hub": "Los Angeles",
+     "lat": 33.684219,
+     "lon": -118.060988
+    },
+    {
+     "flight": "SWA764",
+     "type": "B737",
+     "feet": 2775,
+     "knots": 190.1,
+     "hub": "Los Angeles",
+     "lat": 33.485275,
+     "lon": -117.955756
+    },
+    {
+     "flight": "SKW6208",
+     "type": "E75L",
+     "feet": 2825,
+     "knots": 190.8,
+     "hub": "Los Angeles",
+     "lat": 33.955215,
+     "lon": -118.208855
+    },
+    {
+     "flight": "UPS2908",
+     "type": "B763",
+     "feet": 2850,
+     "knots": 181.6,
+     "hub": "Los Angeles",
+     "lat": 33.691949,
+     "lon": -117.993336
+    },
+    {
+     "flight": "N951LA",
+     "type": "AS50",
+     "feet": 2850,
+     "knots": 89.3,
+     "hub": "Los Angeles",
+     "lat": 33.946869,
+     "lon": -117.690926
+    },
+    {
+     "flight": "BPX284",
+     "type": "C172",
+     "feet": 2850,
+     "knots": 114.5,
+     "hub": "Atlanta",
+     "lat": 33.836494,
+     "lon": -84.752884
+    },
+    {
+     "flight": "N866SL",
+     "type": "SLG4",
+     "feet": 2875,
+     "knots": 85.2,
+     "hub": "Los Angeles",
+     "lat": 33.791428,
+     "lon": -118.204595
+    },
+    {
+     "flight": "N214A",
+     "type": "C172",
+     "feet": 2900,
+     "knots": 75.8,
+     "hub": "Los Angeles",
+     "lat": 34.024519,
+     "lon": -118.623676
+    },
+    {
+     "flight": "N737QF",
+     "type": "C172",
+     "feet": 2900,
+     "knots": 83.4,
+     "hub": "Los Angeles",
+     "lat": 34.045002,
+     "lon": -117.84399
+    },
+    {
+     "flight": "DAL877",
+     "type": "B739",
+     "feet": 3000,
+     "knots": 143,
+     "hub": "Seattle",
+     "lat": 47.617353,
+     "lon": -122.316425
+    },
+    {
+     "flight": "N32WB",
+     "type": "SR22",
+     "feet": 3000,
+     "knots": 131.2,
+     "hub": "Los Angeles",
+     "lat": 34.047775,
+     "lon": -117.935262
+    },
+    {
+     "flight": "DAL176",
+     "type": "A332",
+     "feet": 3075,
+     "knots": 256.3,
+     "hub": "Atlanta",
+     "lat": 33.612066,
+     "lon": -84.528122
+    },
+    {
+     "flight": "DAL2072",
+     "type": "B739",
+     "feet": 3200,
+     "knots": 163.3,
+     "hub": "Atlanta",
+     "lat": 33.649475,
+     "lon": -84.268051
+    },
+    {
+     "flight": "N970CF",
+     "type": "SLG2",
+     "feet": 3225,
+     "knots": 89.2,
+     "hub": "Los Angeles",
+     "lat": 33.368454,
+     "lon": -118.423938
+    },
+    {
+     "flight": "N12577",
+     "type": "C172",
+     "feet": 3225,
+     "knots": 47.4,
+     "hub": "Los Angeles",
+     "lat": 34.111496,
+     "lon": -117.908693
+    },
+    {
+     "flight": "N123GJ",
+     "type": "C172",
+     "feet": 3250,
+     "knots": 90.5,
+     "hub": "Los Angeles",
+     "lat": 34.106357,
+     "lon": -118.132782
+    },
+    {
+     "flight": "N241TD",
+     "type": "SLG2",
+     "feet": 3350,
+     "knots": 93.7,
+     "hub": "Los Angeles",
+     "lat": 33.665405,
+     "lon": -118.021527
+    },
+    {
+     "flight": "QXE2321",
+     "type": "E75L",
+     "feet": 3375,
+     "knots": 217,
+     "hub": "Seattle",
+     "lat": 47.372721,
+     "lon": -122.310016
+    },
+    {
+     "flight": "N1872J",
+     "type": "P28A",
+     "feet": 3400,
+     "knots": 61.7,
+     "hub": "Los Angeles",
+     "lat": 34.045234,
+     "lon": -118.763466
+    },
+    {
+     "flight": "N857ER",
+     "type": "C152",
+     "feet": 3400,
+     "knots": 68.9,
+     "hub": "Los Angeles",
+     "lat": 34.113573,
+     "lon": -118.612232
+    },
+    {
+     "flight": "N4900L",
+     "type": "C152",
+     "feet": 3400,
+     "knots": 76.6,
+     "hub": "Los Angeles",
+     "lat": 33.964325,
+     "lon": -117.706847
+    },
+    {
+     "flight": "N9057H",
+     "type": "C172",
+     "feet": 3400,
+     "knots": 83,
+     "hub": "Atlanta",
+     "lat": 34.111679,
+     "lon": -84.137897
+    },
+    {
+     "flight": "DAL3146",
+     "type": "B752",
+     "feet": 3800,
+     "knots": 189.2,
+     "hub": "Atlanta",
+     "lat": 33.618759,
+     "lon": -84.218389
+    },
+    {
+     "flight": "AFR024",
+     "type": "B77W",
+     "feet": 3825,
+     "knots": 228.6,
+     "hub": "Los Angeles",
+     "lat": 33.978699,
+     "lon": -118.139349
+    },
+    {
+     "flight": "N947HH",
+     "type": "SLG2",
+     "feet": 3975,
+     "knots": 85.1,
+     "hub": "Los Angeles",
+     "lat": 33.668564,
+     "lon": -118.21816
+    },
+    {
+     "flight": "N822MS",
+     "type": "SR22",
+     "feet": 4100,
+     "knots": 136.6,
+     "hub": "Atlanta",
+     "lat": 34.062561,
+     "lon": -84.553192
+    },
+    {
+     "flight": "DAL1722",
+     "type": "B712",
+     "feet": 4275,
+     "knots": 260.9,
+     "hub": "Atlanta",
+     "lat": 33.681519,
+     "lon": -84.54938
+    },
+    {
+     "flight": "N401LP",
+     "type": "C172",
+     "feet": 4300,
      "knots": 102.1,
      "hub": "Los Angeles",
-     "lat": 33.584702,
-     "lon": -117.904264
+     "lat": 33.581155,
+     "lon": -117.981663
     },
     {
-     "flight": "UAL1945",
-     "type": "B739",
-     "feet": 5600,
-     "knots": 200.1,
-     "hub": "Los Angeles",
-     "lat": 33.974289,
-     "lon": -118.015823
-    },
-    {
-     "flight": "N216MM",
+     "flight": "N1723A",
      "type": "",
-     "feet": 5850,
-     "knots": 143.8,
-     "hub": "Los Angeles",
-     "lat": 33.779755,
-     "lon": -118.095012
-    },
-    {
-     "flight": "DAL175",
-     "type": "B764",
-     "feet": 5875,
-     "knots": 273.1,
+     "feet": 4375,
+     "knots": 108.9,
      "hub": "Atlanta",
-     "lat": 33.727003,
-     "lon": -84.101486
-    },
-    {
-     "flight": "SKW3952",
-     "type": "E75L",
-     "feet": 6100,
-     "knots": 276.2,
-     "hub": "Los Angeles",
-     "lat": 33.933701,
-     "lon": -118.620618
-    },
-    {
-     "flight": "VOI7964",
-     "type": "A20N",
-     "feet": 6175,
-     "knots": 192.4,
-     "hub": "Los Angeles",
-     "lat": 33.826538,
-     "lon": -118.035372
-    },
-    {
-     "flight": "N283MK",
-     "type": "P28A",
-     "feet": 6275,
-     "knots": 105.5,
-     "hub": "Los Angeles",
-     "lat": 34.210007,
-     "lon": -119.132211
-    },
-    {
-     "flight": "N464DA",
-     "type": "DV20",
-     "feet": 6400,
-     "knots": 98.8,
-     "hub": "Atlanta",
-     "lat": 34.035461,
-     "lon": -84.142774
-    },
-    {
-     "flight": "ASA733",
-     "type": "B739",
-     "feet": 7200,
-     "knots": 280.2,
-     "hub": "Seattle",
-     "lat": 47.571533,
-     "lon": -122.157875
-    },
-    {
-     "flight": "N4DW",
-     "type": "PA46",
-     "feet": 7625,
-     "knots": 189.5,
-     "hub": "Los Angeles",
-     "lat": 33.577571,
-     "lon": -117.812004
-    },
-    {
-     "flight": "SKW3799",
-     "type": "E75L",
-     "feet": 7650,
-     "knots": 218.6,
-     "hub": "Los Angeles",
-     "lat": 34.013253,
-     "lon": -118.489037
-    },
-    {
-     "flight": "DAL2504",
-     "type": "B739",
-     "feet": 7800,
-     "knots": 290.8,
-     "hub": "Atlanta",
-     "lat": 33.509604,
-     "lon": -84.58374
-    },
-    {
-     "flight": "ASA384",
-     "type": "B739",
-     "feet": 7900,
-     "knots": 266,
-     "hub": "Seattle",
-     "lat": 47.364854,
-     "lon": -122.455374
-    },
-    {
-     "flight": "N175AA",
-     "type": "",
-     "feet": 8475,
-     "knots": 234.4,
-     "hub": "Seattle",
-     "lat": 47.420471,
-     "lon": -122.222694
-    },
-    {
-     "flight": "DAL2714",
-     "type": "A320",
-     "feet": 8850,
-     "knots": 251.9,
-     "hub": "Atlanta",
-     "lat": 33.904786,
-     "lon": -84.07568
-    },
-    {
-     "flight": "DAL940",
-     "type": "B739",
-     "feet": 8925,
-     "knots": 251,
-     "hub": "Atlanta",
-     "lat": 33.73288,
-     "lon": -84.410481
-    },
-    {
-     "flight": "DAL1292",
-     "type": "B712",
-     "feet": 9175,
-     "knots": 313.2,
-     "hub": "Atlanta",
-     "lat": 33.456894,
-     "lon": -84.499969
-    },
-    {
-     "flight": "SKW3968",
-     "type": "E75L",
-     "feet": 9325,
-     "knots": 307.8,
-     "hub": "Seattle",
-     "lat": 47.920268,
-     "lon": -122.780597
-    },
-    {
-     "flight": "RPA4689",
-     "type": "E75L",
-     "feet": 9625,
-     "knots": 231.2,
-     "hub": "Atlanta",
-     "lat": 34.04512,
-     "lon": -84.012675
-    },
-    {
-     "flight": "ASA601",
-     "type": "B739",
-     "feet": 9775,
-     "knots": 273.4,
-     "hub": "Seattle",
-     "lat": 47.228549,
-     "lon": -122.473966
-    },
-    {
-     "flight": "DAL2974",
-     "type": "B739",
-     "feet": 9925,
-     "knots": 304.2,
-     "hub": "Los Angeles",
-     "lat": 34.023913,
-     "lon": -117.692242
-    },
-    {
-     "flight": "AAL1688",
-     "type": "A321",
-     "feet": 10125,
-     "knots": 299.2,
-     "hub": "Los Angeles",
-     "lat": 33.701306,
-     "lon": -118.506889
-    },
-    {
-     "flight": "ASA1407",
-     "type": "B738",
-     "feet": 10150,
-     "knots": 310.9,
-     "hub": "Los Angeles",
-     "lat": 33.492828,
-     "lon": -118.528198
-    },
-    {
-     "flight": "CPA882",
-     "type": "B77W",
-     "feet": 10200,
-     "knots": 296,
-     "hub": "Los Angeles",
-     "lat": 34.078766,
-     "lon": -118.717029
-    },
-    {
-     "flight": "SWA2357",
-     "type": "B737",
-     "feet": 10650,
-     "knots": 284,
-     "hub": "Atlanta",
-     "lat": 33.536682,
-     "lon": -84.517438
-    },
-    {
-     "flight": "DAL1170",
-     "type": "A321",
-     "feet": 10950,
-     "knots": 309.6,
-     "hub": "Atlanta",
-     "lat": 33.652659,
-     "lon": -84.835567
-    },
-    {
-     "flight": "DAL3169",
-     "type": "B739",
-     "feet": 11200,
-     "knots": 284.3,
-     "hub": "Atlanta",
-     "lat": 33.733288,
-     "lon": -84.537277
-    },
-    {
-     "flight": "DAL2009",
-     "type": "A321",
-     "feet": 11850,
-     "knots": 277.2,
-     "hub": "Atlanta",
-     "lat": 33.509583,
-     "lon": -84.616479
-    },
-    {
-     "flight": "FFT3097",
-     "type": "A20N",
-     "feet": 11900,
-     "knots": 310.8,
-     "hub": "Atlanta",
-     "lat": 33.698776,
-     "lon": -84.75599
-    },
-    {
-     "flight": "DAL1058",
-     "type": "A321",
-     "feet": 12575,
-     "knots": 371.2,
-     "hub": "Atlanta",
-     "lat": 33.356308,
-     "lon": -84.592709
-    },
-    {
-     "flight": "DAL703",
-     "type": "A320",
-     "feet": 12675,
-     "knots": 386,
-     "hub": "Atlanta",
-     "lat": 33.456581,
-     "lon": -84.365079
-    },
-    {
-     "flight": "EJA452",
-     "type": "E55P",
-     "feet": 14000,
-     "knots": 346.6,
-     "hub": "Seattle",
-     "lat": 47.167694,
-     "lon": -122.651367
-    },
-    {
-     "flight": "QXE2511",
-     "type": "E75L",
-     "feet": 15000,
-     "knots": 373.1,
-     "hub": "Seattle",
-     "lat": 47.427658,
-     "lon": -121.581436
-    },
-    {
-     "flight": "DAL1457",
-     "type": "A321",
-     "feet": 15050,
-     "knots": 405,
-     "hub": "Atlanta",
-     "lat": 33.146118,
-     "lon": -84.47558
-    },
-    {
-     "flight": "DAL54",
-     "type": "A359",
-     "feet": 15325,
-     "knots": 437.2,
-     "hub": "Atlanta",
-     "lat": 33.564423,
-     "lon": -83.906175
-    },
-    {
-     "flight": "ASA637",
-     "type": "",
-     "feet": 16050,
-     "knots": 378,
-     "hub": "Seattle",
-     "lat": 46.94593,
-     "lon": -122.309664
-    },
-    {
-     "flight": "EDV4997",
-     "type": "CRJ9",
-     "feet": 18075,
-     "knots": 332.7,
-     "hub": "Atlanta",
-     "lat": 33.796319,
-     "lon": -85.11898
+     "lat": 34.122986,
+     "lon": -84.058583
     },
     {
      "flight": "ATN3355",
      "type": "B763",
-     "feet": 18500,
-     "knots": 312.6,
+     "feet": 4425,
+     "knots": 192.1,
      "hub": "Seattle",
-     "lat": 47.112634,
-     "lon": -121.599004
+     "lat": 47.69664,
+     "lon": -122.303719
     },
     {
-     "flight": "SKW3175",
-     "type": "E75L",
-     "feet": 19900,
-     "knots": 345.4,
-     "hub": "Seattle",
-     "lat": 47.224777,
-     "lon": -123.060951
+     "flight": "JCO2",
+     "type": "GLEX",
+     "feet": 4725,
+     "knots": 278.8,
+     "hub": "London",
+     "lat": 52.023788,
+     "lon": -0.321884
     },
     {
-     "flight": "JZA652",
-     "type": "DH8D",
-     "feet": 20025,
-     "knots": 261.2,
-     "hub": "Seattle",
-     "lat": 47.934494,
-     "lon": -122.280029
-    },
-    {
-     "flight": "N200WB",
-     "type": "BE20",
-     "feet": 22000,
-     "knots": 240.6,
+     "flight": "N8408E",
+     "type": "P28A",
+     "feet": 4800,
+     "knots": 84.1,
      "hub": "Los Angeles",
-     "lat": 34.381577,
-     "lon": -118.400387
+     "lat": 33.645035,
+     "lon": -118.233294
     },
     {
-     "flight": "VJA357",
-     "type": "CL35",
-     "feet": 23000,
-     "knots": 406,
-     "hub": "Los Angeles",
-     "lat": 33.644165,
-     "lon": -117.837001
-    },
-    {
-     "flight": "SWA174",
-     "type": "B737",
-     "feet": 23175,
-     "knots": 383.2,
-     "hub": "Los Angeles",
-     "lat": 34.338501,
-     "lon": -118.206276
-    },
-    {
-     "flight": "SKW3334",
-     "type": "E75L",
-     "feet": 25025,
-     "knots": 413.1,
-     "hub": "Los Angeles",
-     "lat": 33.544189,
-     "lon": -117.876687
-    },
-    {
-     "flight": "ENY3492",
-     "type": "E75L",
-     "feet": 29350,
-     "knots": 463.4,
-     "hub": "Atlanta",
-     "lat": 33.721882,
-     "lon": -84.243221
-    },
-    {
-     "flight": "DAL2572",
+     "flight": "DAL729",
      "type": "",
-     "feet": 30000,
-     "knots": 403.3,
-     "hub": "Los Angeles",
-     "lat": 34.336624,
-     "lon": -118.597636
-    },
-    {
-     "flight": "AAE4190",
-     "type": "B744",
-     "feet": 30000,
-     "knots": 452.6,
-     "hub": "London",
-     "lat": 51.579071,
-     "lon": -0.848694
-    },
-    {
-     "flight": "MXY266",
-     "type": "BCS3",
-     "feet": 31000,
-     "knots": 376.9,
+     "feet": 4875,
+     "knots": 200.1,
      "hub": "Atlanta",
-     "lat": 33.333298,
-     "lon": -84.375385
+     "lat": 33.718552,
+     "lon": -84.229936
     },
     {
-     "flight": "SWA1667",
-     "type": "B738",
-     "feet": 31125,
-     "knots": 439.8,
+     "flight": "SWA503",
+     "type": "B737",
+     "feet": 4900,
+     "knots": 220.6,
      "hub": "Los Angeles",
-     "lat": 33.515609,
-     "lon": -118.246803
+     "lat": 33.561951,
+     "lon": -118.195346
     },
     {
-     "flight": "TOM3HC",
+     "flight": "ASA683",
      "type": "B38M",
-     "feet": 32125,
-     "knots": 445.5,
-     "hub": "London",
-     "lat": 51.197267,
-     "lon": -1.254349
+     "feet": 5150,
+     "knots": 246,
+     "hub": "Seattle",
+     "lat": 47.573639,
+     "lon": -122.455605
     },
     {
-     "flight": "SWA2806",
-     "type": "B738",
-     "feet": 34000,
-     "knots": 443.3,
+     "flight": "EDV5043",
+     "type": "CRJ9",
+     "feet": 5250,
+     "knots": 236.4,
      "hub": "Atlanta",
-     "lat": 33.668106,
-     "lon": -84.443833
+     "lat": 33.701889,
+     "lon": -84.04995
     },
     {
-     "flight": "BCS5NR",
-     "type": "A306",
-     "feet": 34000,
-     "knots": 404.3,
-     "hub": "London",
-     "lat": 51.271052,
-     "lon": 0.485229
+     "flight": "FFT2081",
+     "type": "A20N",
+     "feet": 5325,
+     "knots": 266,
+     "hub": "Atlanta",
+     "lat": 33.384891,
+     "lon": -84.036386
     },
     {
-     "flight": "JBU938",
+     "flight": "QXE2008",
+     "type": "E75L",
+     "feet": 5475,
+     "knots": 264,
+     "hub": "Seattle",
+     "lat": 47.475927,
+     "lon": -122.455303
+    },
+    {
+     "flight": "DAL472",
+     "type": "B739",
+     "feet": 5500,
+     "knots": 175,
+     "hub": "Seattle",
+     "lat": 47.744797,
+     "lon": -122.209854
+    },
+    {
+     "flight": "SWA1137",
+     "type": "B737",
+     "feet": 5550,
+     "knots": 225,
+     "hub": "Los Angeles",
+     "lat": 34.337265,
+     "lon": -118.572805
+    },
+    {
+     "flight": "DAL718",
      "type": "A21N",
-     "feet": 35000,
-     "knots": 558.9,
-     "hub": "Atlanta",
-     "lat": 33.84613,
-     "lon": -84.221821
+     "feet": 5625,
+     "knots": 270,
+     "hub": "Los Angeles",
+     "lat": 33.860655,
+     "lon": -118.525887
     },
     {
-     "flight": "ACA599",
+     "flight": "DAL2468",
+     "type": "A321",
+     "feet": 5650,
+     "knots": 220.8,
+     "hub": "Atlanta",
+     "lat": 33.542284,
+     "lon": -84.22039
+    },
+    {
+     "flight": "LXJ450",
+     "type": "GLF4",
+     "feet": 5850,
+     "knots": 184.5,
+     "hub": "Los Angeles",
+     "lat": 34.238938,
+     "lon": -118.745384
+    },
+    {
+     "flight": "SKW3707",
+     "type": "E75L",
+     "feet": 6075,
+     "knots": 244.1,
+     "hub": "Seattle",
+     "lat": 47.314158,
+     "lon": -122.359877
+    },
+    {
+     "flight": "N464DA",
+     "type": "DV20",
+     "feet": 6300,
+     "knots": 99.8,
+     "hub": "Atlanta",
+     "lat": 34.090576,
+     "lon": -84.579817
+    },
+    {
+     "flight": "N350TV",
+     "type": "PA46",
+     "feet": 6375,
+     "knots": 160.3,
+     "hub": "Los Angeles",
+     "lat": 33.980072,
+     "lon": -117.720468
+    },
+    {
+     "flight": "N72NG",
+     "type": "BE30",
+     "feet": 6850,
+     "knots": 236.8,
+     "hub": "Los Angeles",
+     "lat": 34.025253,
+     "lon": -118.586202
+    },
+    {
+     "flight": "SKW5577",
+     "type": "E75L",
+     "feet": 6850,
+     "knots": 267.4,
+     "hub": "Los Angeles",
+     "lat": 34.018204,
+     "lon": -117.68409
+    },
+    {
+     "flight": "DAL1793",
+     "type": "B752",
+     "feet": 7125,
+     "knots": 280.5,
+     "hub": "Atlanta",
+     "lat": 33.633041,
+     "lon": -84.638952
+    },
+    {
+     "flight": "DAL1753",
+     "type": "B739",
+     "feet": 7875,
+     "knots": 272.4,
+     "hub": "Atlanta",
+     "lat": 33.680191,
+     "lon": -84.641923
+    },
+    {
+     "flight": "RYR266H",
+     "type": "B738",
+     "feet": 8075,
+     "knots": 285.7,
+     "hub": "London",
+     "lat": 51.875998,
+     "lon": 0.094604
+    },
+    {
+     "flight": "N2028W",
+     "type": "BE95",
+     "feet": 8325,
+     "knots": 169.4,
+     "hub": "Los Angeles",
+     "lat": 34.480911,
+     "lon": -118.65268
+    },
+    {
+     "flight": "AAY1714",
+     "type": "A319",
+     "feet": 8550,
+     "knots": 229.1,
+     "hub": "Los Angeles",
+     "lat": 33.720346,
+     "lon": -117.727947
+    },
+    {
+     "flight": "QXE2221",
+     "type": "E75L",
+     "feet": 8625,
+     "knots": 308.3,
+     "hub": "Seattle",
+     "lat": 47.320541,
+     "lon": -122.112968
+    },
+    {
+     "flight": "SWA2179",
+     "type": "B737",
+     "feet": 8875,
+     "knots": 271.3,
+     "hub": "Los Angeles",
+     "lat": 33.508534,
+     "lon": -118.441474
+    },
+    {
+     "flight": "EJA235",
+     "type": "CL60",
+     "feet": 8900,
+     "knots": 289.7,
+     "hub": "Seattle",
+     "lat": 47.383381,
+     "lon": -122.579463
+    },
+    {
+     "flight": "DAL2329",
+     "type": "B752",
+     "feet": 8900,
+     "knots": 272.9,
+     "hub": "Atlanta",
+     "lat": 33.260503,
+     "lon": -83.906343
+    },
+    {
+     "flight": "EDV5314",
+     "type": "CRJ9",
+     "feet": 9475,
+     "knots": 272,
+     "hub": "Atlanta",
+     "lat": 33.536453,
+     "lon": -84.473547
+    },
+    {
+     "flight": "ASA80",
+     "type": "B739",
+     "feet": 9500,
+     "knots": 322.6,
+     "hub": "Seattle",
+     "lat": 47.799957,
+     "lon": -122.550842
+    },
+    {
+     "flight": "DAL880",
+     "type": "B739",
+     "feet": 9600,
+     "knots": 284.5,
+     "hub": "Atlanta",
+     "lat": 33.798935,
+     "lon": -84.580041
+    },
+    {
+     "flight": "ABX880",
+     "type": "B763",
+     "feet": 9675,
+     "knots": 305.6,
+     "hub": "Los Angeles",
+     "lat": 34.002365,
+     "lon": -117.726746
+    },
+    {
+     "flight": "ASA533",
+     "type": "B39M",
+     "feet": 9725,
+     "knots": 282.2,
+     "hub": "Seattle",
+     "lat": 47.256134,
+     "lon": -122.470093
+    },
+    {
+     "flight": "DAL1284",
+     "type": "A321",
+     "feet": 9800,
+     "knots": 279.6,
+     "hub": "Atlanta",
+     "lat": 33.684315,
+     "lon": -84.783897
+    },
+    {
+     "flight": "EDV5374",
+     "type": "CRJ9",
+     "feet": 9850,
+     "knots": 337.9,
+     "hub": "Atlanta",
+     "lat": 33.171216,
+     "lon": -84.728132
+    },
+    {
+     "flight": "QXE2117",
+     "type": "E75L",
+     "feet": 10175,
+     "knots": 266.2,
+     "hub": "Seattle",
+     "lat": 47.380309,
+     "lon": -122.174941
+    },
+    {
+     "flight": "JSX403",
+     "type": "E145",
+     "feet": 10275,
+     "knots": 200.5,
+     "hub": "Los Angeles",
+     "lat": 34.318915,
+     "lon": -118.425694
+    },
+    {
+     "flight": "SKW6464",
+     "type": "E75L",
+     "feet": 10400,
+     "knots": 299.7,
+     "hub": "Los Angeles",
+     "lat": 33.685364,
+     "lon": -118.484242
+    },
+    {
+     "flight": "DAL2813",
+     "type": "B712",
+     "feet": 10450,
+     "knots": 354.4,
+     "hub": "Atlanta",
+     "lat": 33.455017,
+     "lon": -84.440863
+    },
+    {
+     "flight": "DAL904",
+     "type": "B739",
+     "feet": 10625,
+     "knots": 284,
+     "hub": "Atlanta",
+     "lat": 33.733246,
+     "lon": -84.514515
+    },
+    {
+     "flight": "ASA589",
+     "type": "B38M",
+     "feet": 10750,
+     "knots": 338.3,
+     "hub": "Los Angeles",
+     "lat": 33.597635,
+     "lon": -118.625736
+    },
+    {
+     "flight": "EJA872",
+     "type": "C700",
+     "feet": 11100,
+     "knots": 256.3,
+     "hub": "Seattle",
+     "lat": 47.431516,
+     "lon": -122.350159
+    },
+    {
+     "flight": "UPS2982",
+     "type": "B752",
+     "feet": 11400,
+     "knots": 292.3,
+     "hub": "Seattle",
+     "lat": 47.877347,
+     "lon": -121.554002
+    },
+    {
+     "flight": "FFT2144",
+     "type": "A20N",
+     "feet": 11825,
+     "knots": 292.7,
+     "hub": "Atlanta",
+     "lat": 33.943863,
+     "lon": -84.778579
+    },
+    {
+     "flight": "EDV5281",
+     "type": "CRJ9",
+     "feet": 11825,
+     "knots": 279.3,
+     "hub": "Atlanta",
+     "lat": 33.844391,
+     "lon": -84.686877
+    },
+    {
+     "flight": "DAL2345",
+     "type": "B752",
+     "feet": 11850,
+     "knots": 275.1,
+     "hub": "Atlanta",
+     "lat": 33.498385,
+     "lon": -84.629423
+    },
+    {
+     "flight": "DAL2021",
+     "type": "B752",
+     "feet": 11850,
+     "knots": 267.1,
+     "hub": "Atlanta",
+     "lat": 33.769505,
+     "lon": -84.615498
+    },
+    {
+     "flight": "DAL2533",
+     "type": "BCS3",
+     "feet": 12675,
+     "knots": 296.4,
+     "hub": "Seattle",
+     "lat": 47.057097,
+     "lon": -122.510094
+    },
+    {
+     "flight": "ASA696",
+     "type": "B739",
+     "feet": 13100,
+     "knots": 357.9,
+     "hub": "Seattle",
+     "lat": 47.057749,
+     "lon": -122.200646
+    },
+    {
+     "flight": "FFT2342",
+     "type": "A21N",
+     "feet": 13500,
+     "knots": 293.1,
+     "hub": "Los Angeles",
+     "lat": 33.929599,
+     "lon": -118.437939
+    },
+    {
+     "flight": "ASA9801",
+     "type": "B39M",
+     "feet": 13925,
+     "knots": 256.3,
+     "hub": "Seattle",
+     "lat": 47.301544,
+     "lon": -122.012718
+    },
+    {
+     "flight": "UAL757",
+     "type": "B739",
+     "feet": 14325,
+     "knots": 384.9,
+     "hub": "Seattle",
+     "lat": 47.427373,
+     "lon": -121.715839
+    },
+    {
+     "flight": "DAL422",
+     "type": "B763",
+     "feet": 14525,
+     "knots": 338.9,
+     "hub": "Los Angeles",
+     "lat": 33.335592,
+     "lon": -118.316252
+    },
+    {
+     "flight": "DAL2817",
+     "type": "B738",
+     "feet": 14675,
+     "knots": 285.5,
+     "hub": "Seattle",
+     "lat": 47.20504,
+     "lon": -121.799575
+    },
+    {
+     "flight": "UAL1671",
+     "type": "A319",
+     "feet": 14775,
+     "knots": 374.1,
+     "hub": "Atlanta",
+     "lat": 33.480927,
+     "lon": -84.305676
+    },
+    {
+     "flight": "DAL2493",
+     "type": "B739",
+     "feet": 14825,
+     "knots": 441.9,
+     "hub": "Atlanta",
+     "lat": 33.474609,
+     "lon": -84.097815
+    },
+    {
+     "flight": "SWA225",
+     "type": "B737",
+     "feet": 15050,
+     "knots": 279.1,
+     "hub": "Los Angeles",
+     "lat": 33.664996,
+     "lon": -117.825565
+    },
+    {
+     "flight": "UAL301",
+     "type": "A320",
+     "feet": 15600,
+     "knots": 352.7,
+     "hub": "Los Angeles",
+     "lat": 34.456009,
+     "lon": -118.608454
+    },
+    {
+     "flight": "SKW3412",
+     "type": "E75L",
+     "feet": 15675,
+     "knots": 345.6,
+     "hub": "Seattle",
+     "lat": 46.871841,
+     "lon": -122.636948
+    },
+    {
+     "flight": "SWA392",
+     "type": "B38M",
+     "feet": 16150,
+     "knots": 360.3,
+     "hub": "Los Angeles",
+     "lat": 33.6595,
+     "lon": -118.949647
+    },
+    {
+     "flight": "SKW5786",
+     "type": "E75L",
+     "feet": 16675,
+     "knots": 365.5,
+     "hub": "Los Angeles",
+     "lat": 34.359043,
+     "lon": -118.987198
+    },
+    {
+     "flight": "DAL1501",
+     "type": "B739",
+     "feet": 16800,
+     "knots": 411.9,
+     "hub": "Atlanta",
+     "lat": 34.168625,
+     "lon": -84.448597
+    },
+    {
+     "flight": "QXE2345",
+     "type": "E75L",
+     "feet": 16825,
+     "knots": 371.7,
+     "hub": "Seattle",
+     "lat": 46.830048,
+     "lon": -122.21935
+    },
+    {
+     "flight": "N968FA",
+     "type": "GLF6",
+     "feet": 17825,
+     "knots": 387,
+     "hub": "Los Angeles",
+     "lat": 33.644485,
+     "lon": -118.296465
+    },
+    {
+     "flight": "DAL2498",
+     "type": "B739",
+     "feet": 18100,
+     "knots": 439.8,
+     "hub": "Atlanta",
+     "lat": 33.720245,
+     "lon": -84.013404
+    },
+    {
+     "flight": "RYR8849",
+     "type": "B738",
+     "feet": 19150,
+     "knots": 352.9,
+     "hub": "London",
+     "lat": 51.157464,
+     "lon": 0.147247
+    },
+    {
+     "flight": "ASA773",
+     "type": "B738",
+     "feet": 22725,
+     "knots": 395.7,
+     "hub": "Los Angeles",
+     "lat": 33.743729,
+     "lon": -118.215245
+    },
+    {
+     "flight": "N83HS",
+     "type": "",
+     "feet": 22900,
+     "knots": 435.3,
+     "hub": "Los Angeles",
+     "lat": 34.364909,
+     "lon": -118.940907
+    },
+    {
+     "flight": "ASA67",
+     "type": "B737",
+     "feet": 23475,
+     "knots": 377.2,
+     "hub": "Seattle",
+     "lat": 47.702264,
+     "lon": -122.950322
+    },
+    {
+     "flight": "BCS7015",
+     "type": "B752",
+     "feet": 25800,
+     "knots": 331.9,
+     "hub": "London",
+     "lat": 51.747095,
+     "lon": -0.07576
+    },
+    {
+     "flight": "UAL2794",
+     "type": "B39M",
+     "feet": 26300,
+     "knots": 416.9,
+     "hub": "Los Angeles",
+     "lat": 33.707474,
+     "lon": -117.677924
+    },
+    {
+     "flight": "AAL928",
+     "type": "B738",
+     "feet": 28000,
+     "knots": 462.6,
+     "hub": "Atlanta",
+     "lat": 33.505417,
+     "lon": -84.406531
+    },
+    {
+     "flight": "JIA5040",
+     "type": "CRJ9",
+     "feet": 30975,
+     "knots": 520.6,
+     "hub": "Atlanta",
+     "lat": 33.561324,
+     "lon": -84.77623
+    },
+    {
+     "flight": "PDT5994",
+     "type": "E145",
+     "feet": 33000,
+     "knots": 543.4,
+     "hub": "Atlanta",
+     "lat": 33.209518,
+     "lon": -84.586871
+    },
+    {
+     "flight": "BCS428",
+     "type": "B738",
+     "feet": 33000,
+     "knots": 446.8,
+     "hub": "London",
+     "lat": 51.791061,
+     "lon": -0.56149
+    },
+    {
+     "flight": "00A30000",
+     "type": "CL35",
+     "feet": 33700,
+     "knots": 419.3,
+     "hub": "Los Angeles",
+     "lat": 33.358887,
+     "lon": -118.059137
+    },
+    {
+     "flight": "DAL856",
+     "type": "B738",
+     "feet": 35000,
+     "knots": 568.4,
+     "hub": "Atlanta",
+     "lat": 33.67543,
+     "lon": -84.720789
+    },
+    {
+     "flight": "ACA567",
      "type": "BCS3",
      "feet": 36000,
-     "knots": 321.8,
+     "knots": 404,
      "hub": "Seattle",
-     "lat": 47.089096,
-     "lon": -121.823959
+     "lat": 47.041855,
+     "lon": -122.261215
     },
     {
-     "flight": "SWA2990",
+     "flight": "MXY752",
+     "type": "BCS3",
+     "feet": 36000,
+     "knots": 426.6,
+     "hub": "Atlanta",
+     "lat": 33.68129,
+     "lon": -84.226853
+    },
+    {
+     "flight": "UAL1586",
+     "type": "B39M",
+     "feet": 36000,
+     "knots": 413.1,
+     "hub": "Atlanta",
+     "lat": 34.207096,
+     "lon": -84.201508
+    },
+    {
+     "flight": "SWA4823",
+     "type": "B38M",
+     "feet": 36000,
+     "knots": 427.9,
+     "hub": "Atlanta",
+     "lat": 33.319244,
+     "lon": -83.994434
+    },
+    {
+     "flight": "RYR36PQ",
      "type": "B738",
      "feet": 36000,
-     "knots": 425.8,
-     "hub": "Atlanta",
-     "lat": 34.119095,
-     "lon": -84.463171
+     "knots": 397.7,
+     "hub": "London",
+     "lat": 51.33143,
+     "lon": -0.722122
     },
     {
-     "flight": "AAL2205",
-     "type": "B738",
-     "feet": 37000,
-     "knots": 443.9,
-     "hub": "Atlanta",
-     "lat": 33.29393,
-     "lon": -84.675751
+     "flight": "UAL2117",
+     "type": "",
+     "feet": 38000,
+     "knots": 416,
+     "hub": "Los Angeles",
+     "lat": 34.156448,
+     "lon": -119.166584
     },
     {
-     "flight": "WJA2177",
-     "type": "B738",
-     "feet": 37650,
-     "knots": 374.3,
-     "hub": "Seattle",
-     "lat": 47.288681,
-     "lon": -122.415436
+     "flight": "VOI1770",
+     "type": "A320",
+     "feet": 38000,
+     "knots": 416.6,
+     "hub": "Los Angeles",
+     "lat": 33.99408,
+     "lon": -117.617275
     },
     {
-     "flight": "N2XT",
-     "type": "CL35",
-     "feet": 45000,
-     "knots": 399.7,
+     "flight": "AAY1070",
+     "type": "B38M",
+     "feet": 38000,
+     "knots": 382,
      "hub": "Atlanta",
-     "lat": 33.832397,
-     "lon": -83.680687
+     "lat": 33.254545,
+     "lon": -84.935807
+    },
+    {
+     "flight": "UAL2420",
+     "type": "B739",
+     "feet": 38000,
+     "knots": 417.5,
+     "hub": "Atlanta",
+     "lat": 33.752421,
+     "lon": -84.2906
+    },
+    {
+     "flight": "SWA1897",
+     "type": "B38M",
+     "feet": 40150,
+     "knots": 475.9,
+     "hub": "Los Angeles",
+     "lat": 34.125211,
+     "lon": -118.661213
+    },
+    {
+     "flight": "N797HD",
+     "type": "F2TH",
+     "feet": 41000,
+     "knots": 507.8,
+     "hub": "Atlanta",
+     "lat": 33.328563,
+     "lon": -84.886425
     }
    ],
-   "fetchedAt": "2026-12-08T00:14:51.033Z",
+   "fetchedAt": "2026-12-08T00:28:20.868Z",
    "credit": "adsb.lol (ODbL); adsb.lol contributors; api.adsb.lol/v2/lat/{lat}/lon/{lon}/dist/{radius}"
   },
   "cityplanes": {
-   "asof": "2026-12-08T00:17:00.501Z",
+   "asof": "2026-12-08T00:30:29.501Z",
    "rows": [
     {
      "key": "georgia/Atlanta",
-     "n": 23,
+     "n": 15,
      "top": [
       {
-       "flight": "DAL957",
-       "type": "A321",
-       "feet": 800
+       "flight": "DAL31",
+       "type": "A332",
+       "feet": 1125
       },
       {
-       "flight": "DAL395",
-       "type": "",
-       "feet": 800
-      },
-      {
-       "flight": "DAL3044",
-       "type": "B712",
-       "feet": 850
-      },
-      {
-       "flight": "DAL1693",
-       "type": "B739",
-       "feet": 1450
-      },
-      {
-       "flight": "N26LA",
+       "flight": "N744WG",
        "type": "R44",
-       "feet": 1500
+       "feet": 1400
+      },
+      {
+       "flight": "N728AM",
+       "type": "EC30",
+       "feet": 1625
+      },
+      {
+       "flight": "N605VA",
+       "type": "P06T",
+       "feet": 1825
+      },
+      {
+       "flight": "LPE2482",
+       "type": "B763",
+       "feet": 2125
       }
      ]
     },
     {
      "key": "oregon/Portland",
-     "n": 26,
+     "n": 32,
      "top": [
       {
-       "flight": "N149PR",
-       "type": "RV7",
-       "feet": -225
+       "flight": "N172MR",
+       "type": "C172",
+       "feet": -500
+      },
+      {
+       "flight": "ASA452",
+       "type": "B39M",
+       "feet": 0
       },
       {
        "flight": "N8340S",
        "type": "R22",
-       "feet": -225
+       "feet": 200
       },
       {
-       "flight": "N89312",
+       "flight": "N6286M",
        "type": "C152",
-       "feet": -200
+       "feet": 450
       },
       {
-       "flight": "N172MR",
-       "type": "C172",
-       "feet": 300
-      },
-      {
-       "flight": "N48286",
+       "flight": "N48440",
        "type": "C152",
-       "feet": 350
+       "feet": 475
       }
      ]
     },
     {
      "key": "washington-state/Seattle",
-     "n": 13,
+     "n": 12,
      "top": [
       {
-       "flight": "N91CW",
-       "type": "G280",
-       "feet": -375
+       "flight": "DAL849",
+       "type": "A21N",
+       "feet": 25
       },
       {
-       "flight": "QXE2146",
+       "flight": "SKW4145",
        "type": "E75L",
-       "feet": 475
+       "feet": 1225
       },
       {
-       "flight": "SKW829E",
-       "type": "E75L",
-       "feet": 525
+       "flight": "TDY1738",
+       "type": "PC12",
+       "feet": 1850
       },
       {
-       "flight": "BOE101",
-       "type": "B3XM",
-       "feet": 900
+       "flight": "AAL757",
+       "type": "A321",
+       "feet": 2325
       },
       {
-       "flight": "ASA330",
-       "type": "B39M",
-       "feet": 1525
+       "flight": "DAL877",
+       "type": "B739",
+       "feet": 2475
       }
      ]
     },
     {
      "key": "california/San Diego",
-     "n": 19,
+     "n": 21,
      "top": [
       {
-       "flight": "N6706Y",
-       "type": "BE76",
-       "feet": 400
+       "flight": "ASA1516",
+       "type": "B39M",
+       "feet": -150
       },
       {
-       "flight": "N80616",
+       "flight": "N473CA",
        "type": "C172",
-       "feet": 500
+       "feet": 325
       },
       {
-       "flight": "TSU7122",
-       "type": "AT75",
-       "feet": 525
+       "flight": "N789FA",
+       "type": "C172",
+       "feet": 550
       },
       {
-       "flight": "N299VM",
-       "type": "BE9L",
-       "feet": 575
+       "flight": "N386US",
+       "type": "P06T",
+       "feet": 750
       },
       {
-       "flight": "SWA2962",
-       "type": "B738",
-       "feet": 800
+       "flight": "N95173",
+       "type": "P28A",
+       "feet": 900
       }
      ]
     },
     {
      "key": "california/Los Angeles",
-     "n": 27,
+     "n": 21,
      "top": [
       {
-       "flight": "N224LA",
+       "flight": "N25976",
+       "type": "C152",
+       "feet": -100
+      },
+      {
+       "flight": "AAL2808",
+       "type": "A321",
+       "feet": 150
+      },
+      {
+       "flight": "N233LA",
        "type": "AS50",
-       "feet": 100
-      },
-      {
-       "flight": "N2028W",
-       "type": "BE95",
-       "feet": 100
-      },
-      {
-       "flight": "WSN95",
-       "type": "J328",
-       "feet": 300
-      },
-      {
-       "flight": "N951LB",
-       "type": "AS32",
        "feet": 325
       },
       {
-       "flight": "ASA529",
-       "type": "B39M",
-       "feet": 525
+       "flight": "N224LA",
+       "type": "AS50",
+       "feet": 375
+      },
+      {
+       "flight": "N307FD",
+       "type": "B505",
+       "feet": 375
       }
      ]
     },
     {
      "key": "california/Sacramento",
-     "n": 16,
+     "n": 15,
      "top": [
       {
-       "flight": "N6264R",
-       "type": "C150",
-       "feet": -200
+       "flight": "ES803",
+       "type": "DA40",
+       "feet": -250
       },
       {
-       "flight": "N279LH",
-       "type": "RV12",
-       "feet": -100
+       "flight": "N1920F",
+       "type": "C172",
+       "feet": -25
       },
       {
-       "flight": "N759NG",
-       "type": "C182",
-       "feet": 25
+       "flight": "ES807",
+       "type": "DA40",
+       "feet": 300
       },
       {
-       "flight": "ES809",
-       "type": "",
-       "feet": 375
+       "flight": "N916SP",
+       "type": "B06",
+       "feet": 450
       },
       {
        "flight": "CXK539",
        "type": "C172",
-       "feet": 700
+       "feet": 725
       }
      ]
     },
@@ -11042,139 +10970,154 @@
      "n": 18,
      "top": [
       {
-       "flight": "SKW3697",
-       "type": "E75L",
-       "feet": -275
-      },
-      {
-       "flight": "N51RE",
-       "type": "S22T",
-       "feet": -50
+       "flight": "N879HZ",
+       "type": "C172",
+       "feet": 150
       },
       {
        "flight": "N934MT",
        "type": "C72R",
-       "feet": 0
+       "feet": 500
       },
       {
-       "flight": "N9627H",
+       "flight": "N3288",
        "type": "C172",
-       "feet": 200
+       "feet": 1450
       },
       {
-       "flight": "N15MJ",
-       "type": "C172",
-       "feet": 400
+       "flight": "N408DC",
+       "type": "K100",
+       "feet": 1600
+      },
+      {
+       "flight": "N611BY",
+       "type": "M7",
+       "feet": 1675
       }
      ]
     },
     {
      "key": "california/Oakland",
-     "n": 21,
+     "n": 19,
      "top": [
       {
-       "flight": "WCC36",
-       "type": "BE30",
-       "feet": -325
-      },
-      {
-       "flight": "N84DL",
-       "type": "C172",
+       "flight": "N211WW",
+       "type": "SLG4",
        "feet": -300
       },
       {
-       "flight": "N24998",
-       "type": "C152",
-       "feet": 200
+       "flight": "N736RZ",
+       "type": "C172",
+       "feet": -250
+      },
+      {
+       "flight": "SWA2919",
+       "type": "B737",
+       "feet": 300
+      },
+      {
+       "flight": "N4543A",
+       "type": "AA5",
+       "feet": 300
       },
       {
        "flight": "N562AC",
        "type": "C172",
        "feet": 300
-      },
-      {
-       "flight": "N42SL",
-       "type": "B06",
-       "feet": 600
       }
      ]
     },
     {
      "key": "california/Anaheim",
-     "n": 26,
+     "n": 31,
      "top": [
       {
-       "flight": "N35GK",
-       "type": "PA34",
+       "flight": "N273SH",
+       "type": "R22",
        "feet": -100
       },
       {
-       "flight": "N713DM",
-       "type": "RV7",
-       "feet": -25
-      },
-      {
-       "flight": "CBT91",
-       "type": "C208",
-       "feet": 0
+       "flight": "N220WC",
+       "type": "C172",
+       "feet": 25
       },
       {
        "flight": "N683HB",
        "type": "H500",
-       "feet": 25
+       "feet": 275
       },
       {
-       "flight": "CXK459",
+       "flight": "N23HS",
+       "type": "AS50",
+       "feet": 425
+      },
+      {
+       "flight": "N6295D",
        "type": "C172",
-       "feet": 100
+       "feet": 500
       }
      ]
     },
     {
      "key": "iowa/Des Moines",
-     "n": 4,
+     "n": 3,
      "top": [
+      {
+       "flight": "N782JC",
+       "type": "PC12",
+       "feet": 800
+      },
       {
        "flight": "N736XS",
        "type": "C172",
-       "feet": 750
+       "feet": 3275
       },
       {
-       "flight": "JBU615",
-       "type": "A21N",
-       "feet": 32100
-      },
-      {
-       "flight": "DAL771",
-       "type": "B764",
-       "feet": 34000
-      },
-      {
-       "flight": "UAL1396",
-       "type": "",
-       "feet": 35000
+       "flight": "SKW5532",
+       "type": "CRJ7",
+       "feet": 8950
       }
      ]
     },
     {
      "key": "iowa/Cedar Rapids",
-     "n": 1,
+     "n": 4,
      "top": [
       {
-       "flight": "DAL1606",
-       "type": "A320",
-       "feet": 33650
+       "flight": "N673JH",
+       "type": "C172",
+       "feet": 2500
+      },
+      {
+       "flight": "AAL306",
+       "type": "A321",
+       "feet": 32000
+      },
+      {
+       "flight": "SWA4393",
+       "type": "B738",
+       "feet": 34000
+      },
+      {
+       "flight": "UAL3903",
+       "type": "B789",
+       "feet": 39975
       }
      ]
     },
     {
      "key": "washington-state/Tacoma",
-     "n": 11,
+     "n": 13,
      "top": [
       {
        "flight": "N6331G",
        "type": "C150",
-       "feet": 700
+       "feet": -100
+      },
+      {
+       "flight": "N34727",
+       "type": "C177",
+       "feet": 225
       },
       {
        "flight": "N84823",
@@ -11182,35 +11125,45 @@
        "feet": 1100
       },
       {
-       "flight": "KEN46",
-       "type": "PC12",
-       "feet": 1175
-      },
-      {
-       "flight": "RFS718",
+       "flight": "RFS709",
        "type": "C172",
-       "feet": 2100
+       "feet": 1575
       },
       {
-       "flight": "N605JG",
-       "type": "BE30",
-       "feet": 2425
+       "flight": "GFY164",
+       "type": "DA42",
+       "feet": 1600
       }
      ]
     },
     {
      "key": "washington-state/Spokane",
-     "n": 2,
+     "n": 6,
      "top": [
       {
-       "flight": "AAL2871",
-       "type": "A320",
+       "flight": "SKW3179",
+       "type": "E75L",
+       "feet": 2500
+      },
+      {
+       "flight": "N660LF",
+       "type": "PC12",
+       "feet": 5050
+      },
+      {
+       "flight": "DAL1503",
+       "type": "BCS1",
        "feet": 5600
       },
       {
-       "flight": "QXE2410",
+       "flight": "ASA253",
+       "type": "B39M",
+       "feet": 29000
+      },
+      {
+       "flight": "QXE2444",
        "type": "E75L",
-       "feet": 33000
+       "feet": 32000
       }
      ]
     },
@@ -11219,55 +11172,50 @@
      "n": 4,
      "top": [
       {
-       "flight": "N947SF",
-       "type": "C152",
-       "feet": -225
+       "flight": "N444NW",
+       "type": "R44",
+       "feet": -300
       },
       {
-       "flight": "N6473A",
-       "type": "C182",
-       "feet": 1100
+       "flight": "TDY1738",
+       "type": "PC12",
+       "feet": 1650
       },
       {
-       "flight": "ASA733",
+       "flight": "DAL472",
        "type": "B739",
-       "feet": 4625
+       "feet": 4600
       },
       {
-       "flight": "JZA652",
-       "type": "DH8D",
-       "feet": 20025
+       "flight": "ASA80",
+       "type": "B739",
+       "feet": 6600
       }
      ]
     },
     {
      "key": "georgia/Savannah",
-     "n": 4,
+     "n": 3,
      "top": [
       {
-       "flight": "EJA932",
-       "type": "C68A",
-       "feet": 2425
+       "flight": "CGOHI",
+       "type": "PC12",
+       "feet": 6650
       },
       {
-       "flight": "FFT3699",
-       "type": "A21N",
-       "feet": 33975
+       "flight": "DAL2994",
+       "type": "A319",
+       "feet": 34000
       },
       {
-       "flight": "JBU1244",
-       "type": "A320",
-       "feet": 34975
-      },
-      {
-       "flight": "HTT103",
-       "type": "ASTR",
-       "feet": 41000
+       "flight": "EJA474",
+       "type": "E55P",
+       "feet": 38000
       }
      ]
     }
    ],
-   "fetchedAt": "2026-12-08T00:14:51.033Z",
+   "fetchedAt": "2026-12-08T00:28:20.868Z",
    "credit": "adsb.lol (ODbL); adsb.lol contributors; api.adsb.lol/v2/lat/{lat}/lon/{lon}/dist/{radius}"
   },
   "caalerts": {
@@ -12913,343 +12861,350 @@
      "lon": -67.255
     }
    ],
-   "fetchedAt": "2026-12-08T00:14:51.033Z",
+   "fetchedAt": "2026-12-08T00:28:20.868Z",
    "credit": "Contains information licensed under the Environment and Climate Change Canada Data Servers End-use Licence"
   },
   "trains": {
-   "asof": "2026-12-08T00:17:05.000Z",
+   "asof": "2026-12-08T00:30:36.000Z",
    "rows": [
     {
-     "train": 265,
-     "kmh": 126,
-     "lon": 23.050895,
-     "lat": 63.735052,
-     "at": "2026-12-08T00:17:02.000Z"
+     "train": 266,
+     "kmh": 115,
+     "lon": 23.431594,
+     "lat": 61.714716,
+     "at": "2026-12-08T00:30:36.000Z"
     },
     {
      "train": 264,
-     "kmh": 121,
-     "lon": 23.04976,
-     "lat": 62.137297,
-     "at": "2026-12-08T00:17:05.000Z"
+     "kmh": 111,
+     "lon": 23.22721,
+     "lat": 61.9174,
+     "at": "2026-12-08T00:30:33.000Z"
     },
     {
      "train": 269,
-     "kmh": 118,
-     "lon": 23.031748,
-     "lat": 63.103472,
-     "at": "2026-12-08T00:17:02.000Z"
-    },
-    {
-     "train": 266,
-     "kmh": 111,
-     "lon": 23.232737,
-     "lat": 61.912479,
-     "at": "2026-12-08T00:17:02.000Z"
-    },
-    {
-     "train": 4023,
-     "kmh": 87,
-     "lon": 26.788982,
-     "lat": 61.093378,
-     "at": "2026-12-08T00:17:05.000Z"
-    },
-    {
-     "train": 3496,
-     "kmh": 86,
-     "lon": 23.926027,
-     "lat": 61.479587,
-     "at": "2026-12-08T00:17:05.000Z"
-    },
-    {
-     "train": 5405,
-     "kmh": 86,
-     "lon": 25.252215,
-     "lat": 65.550828,
-     "at": "2026-12-08T00:17:02.000Z"
-    },
-    {
-     "train": 3500,
-     "kmh": 82,
-     "lon": 23.762161,
-     "lat": 61.225126,
-     "at": "2026-12-08T00:17:02.000Z"
-    },
-    {
-     "train": 3503,
-     "kmh": 82,
-     "lon": 27.466176,
-     "lat": 62.737359,
-     "at": "2026-12-08T00:17:05.000Z"
-    },
-    {
-     "train": 3730,
-     "kmh": 80,
-     "lon": 23.364282,
-     "lat": 61.470072,
-     "at": "2026-12-08T00:17:05.000Z"
-    },
-    {
-     "train": 4773,
-     "kmh": 78,
-     "lon": 27.522576,
-     "lat": 63.21292,
-     "at": "2026-12-08T00:17:02.000Z"
-    },
-    {
-     "train": 5295,
-     "kmh": 77,
-     "lon": 27.196313,
-     "lat": 63.641254,
-     "at": "2026-12-08T00:17:02.000Z"
-    },
-    {
-     "train": 58613,
-     "kmh": 75,
-     "lon": 25.425419,
-     "lat": 65.087508,
-     "at": "2026-12-08T00:17:05.000Z"
-    },
-    {
-     "train": 55585,
-     "kmh": 74,
-     "lon": 26.578817,
-     "lat": 60.843559,
-     "at": "2026-12-08T00:17:05.000Z"
-    },
-    {
-     "train": 2766,
-     "kmh": 73,
-     "lon": 29.347811,
-     "lat": 61.418878,
-     "at": "2026-12-08T00:17:02.000Z"
-    },
-    {
-     "train": 55980,
-     "kmh": 73,
-     "lon": 25.884624,
-     "lat": 62.370562,
-     "at": "2026-12-08T00:17:05.000Z"
+     "kmh": 99,
+     "lon": 22.822977,
+     "lat": 63.287511,
+     "at": "2026-12-08T00:30:33.000Z"
     },
     {
      "train": 3061,
-     "kmh": 71,
-     "lon": 24.964094,
-     "lat": 64.347527,
-     "at": "2026-12-08T00:17:03.000Z"
-    },
-    {
-     "train": 5286,
-     "kmh": 67,
-     "lon": 24.557386,
-     "lat": 64.082275,
-     "at": "2026-12-08T00:17:02.000Z"
-    },
-    {
-     "train": 3493,
-     "kmh": 66,
-     "lon": 25.185354,
-     "lat": 61.918988,
-     "at": "2026-12-08T00:17:05.000Z"
-    },
-    {
-     "train": 7012,
-     "kmh": 64,
-     "lon": 27.951979,
-     "lat": 64.288179,
-     "at": "2026-12-08T00:17:02.000Z"
-    },
-    {
-     "train": 53636,
-     "kmh": 63,
-     "lon": 26.074037,
-     "lat": 60.929705,
-     "at": "2026-12-08T00:17:02.000Z"
-    },
-    {
-     "train": 4772,
-     "kmh": 58,
-     "lon": 27.406968,
-     "lat": 60.913788,
-     "at": "2026-12-08T00:17:02.000Z"
-    },
-    {
-     "train": 4782,
-     "kmh": 57,
-     "lon": 28.830693,
-     "lat": 61.22044,
-     "at": "2026-12-08T00:17:03.000Z"
-    },
-    {
-     "train": 4036,
-     "kmh": 54,
-     "lon": 22.520672,
-     "lat": 60.594527,
-     "at": "2026-12-08T00:17:02.000Z"
-    },
-    {
-     "train": 4201,
-     "kmh": 54,
-     "lon": 27.226582,
-     "lat": 63.538225,
-     "at": "2026-12-08T00:17:05.000Z"
-    },
-    {
-     "train": 2620,
-     "kmh": 52,
-     "lon": 26.899267,
-     "lat": 60.531942,
-     "at": "2026-12-08T00:17:02.000Z"
-    },
-    {
-     "train": 5629,
-     "kmh": 51,
-     "lon": 26.191388,
-     "lat": 64.78894,
-     "at": "2026-12-08T00:17:05.000Z"
-    },
-    {
-     "train": 3823,
-     "kmh": 50,
-     "lon": 26.671645,
-     "lat": 62.308625,
-     "at": "2026-12-08T00:17:05.000Z"
-    },
-    {
-     "train": 5036,
-     "kmh": 49,
-     "lon": 27.210059,
-     "lat": 62.123006,
-     "at": "2026-12-08T00:17:05.000Z"
-    },
-    {
-     "train": 4778,
-     "kmh": 39,
-     "lon": 26.764156,
-     "lat": 60.861009,
-     "at": "2026-12-08T00:17:02.000Z"
-    },
-    {
-     "train": 2654,
-     "kmh": 35,
-     "lon": 26.921629,
-     "lat": 60.46026,
-     "at": "2026-12-08T00:17:02.000Z"
-    },
-    {
-     "train": 4059,
-     "kmh": 32,
-     "lon": 24.34584,
-     "lat": 63.998089,
-     "at": "2026-12-08T00:17:05.000Z"
-    },
-    {
-     "train": 54038,
-     "kmh": 30,
-     "lon": 23.774039,
-     "lat": 61.487631,
-     "at": "2026-12-08T00:17:02.000Z"
-    },
-    {
-     "train": 2210,
-     "kmh": 22,
-     "lon": 26.891833,
-     "lat": 60.439843,
-     "at": "2026-12-08T00:17:05.000Z"
-    },
-    {
-     "train": 11819,
-     "kmh": 18,
-     "lon": 27.167837,
-     "lat": 62.311423,
-     "at": "2026-12-08T00:17:05.000Z"
-    },
-    {
-     "train": 27124,
-     "kmh": 18,
-     "lon": 25.232388,
-     "lat": 61.949376,
-     "at": "2026-12-08T00:17:02.000Z"
-    },
-    {
-     "train": 3702,
-     "kmh": 14,
-     "lon": 23.75066,
-     "lat": 61.504563,
-     "at": "2026-12-08T00:17:02.000Z"
-    },
-    {
-     "train": 52032,
-     "kmh": 7,
-     "lon": 24.823149,
-     "lat": 60.741355,
-     "at": "2026-12-08T00:17:02.000Z"
-    },
-    {
-     "train": 4482,
-     "kmh": 6,
-     "lon": 24.541042,
-     "lat": 64.070756,
-     "at": "2026-12-08T00:17:02.000Z"
-    },
-    {
-     "train": 9745,
-     "kmh": 4,
-     "lon": 25.060782,
-     "lat": 60.324248,
-     "at": "2026-12-08T00:17:02.000Z"
+     "kmh": 95,
+     "lon": 25.004149,
+     "lat": 64.526546,
+     "at": "2026-12-08T00:30:36.000Z"
     },
     {
      "train": 274,
-     "kmh": 0,
-     "lon": 23.032197,
-     "lat": 63.72004,
-     "at": "2026-12-08T00:17:05.000Z"
+     "kmh": 92,
+     "lon": 22.775777,
+     "lat": 63.587786,
+     "at": "2026-12-08T00:30:35.000Z"
+    },
+    {
+     "train": 5405,
+     "kmh": 85,
+     "lon": 25.00973,
+     "lat": 65.666704,
+     "at": "2026-12-08T00:30:33.000Z"
+    },
+    {
+     "train": 3823,
+     "kmh": 84,
+     "lon": 26.970782,
+     "lat": 62.301448,
+     "at": "2026-12-08T00:30:36.000Z"
+    },
+    {
+     "train": 3493,
+     "kmh": 83,
+     "lon": 25.297624,
+     "lat": 61.965527,
+     "at": "2026-12-08T00:30:36.000Z"
+    },
+    {
+     "train": 4482,
+     "kmh": 80,
+     "lon": 24.68583,
+     "lat": 64.050893,
+     "at": "2026-12-08T00:30:36.000Z"
+    },
+    {
+     "train": 5295,
+     "kmh": 80,
+     "lon": 27.314978,
+     "lat": 63.764863,
+     "at": "2026-12-08T00:30:33.000Z"
+    },
+    {
+     "train": 3503,
+     "kmh": 79,
+     "lon": 27.624187,
+     "lat": 62.877851,
+     "at": "2026-12-08T00:30:33.000Z"
+    },
+    {
+     "train": 58613,
+     "kmh": 79,
+     "lon": 25.427658,
+     "lat": 65.243814,
+     "at": "2026-12-08T00:30:36.000Z"
+    },
+    {
+     "train": 3730,
+     "kmh": 75,
+     "lon": 23.654533,
+     "lat": 61.505228,
+     "at": "2026-12-08T00:30:36.000Z"
+    },
+    {
+     "train": 5629,
+     "kmh": 72,
+     "lon": 25.885676,
+     "lat": 64.844103,
+     "at": "2026-12-08T00:30:33.000Z"
+    },
+    {
+     "train": 4773,
+     "kmh": 71,
+     "lon": 27.418191,
+     "lat": 63.34159,
+     "at": "2026-12-08T00:29:41.000Z"
+    },
+    {
+     "train": 4023,
+     "kmh": 70,
+     "lon": 26.785217,
+     "lat": 61.230194,
+     "at": "2026-12-08T00:30:36.000Z"
+    },
+    {
+     "train": 27124,
+     "kmh": 69,
+     "lon": 25.419075,
+     "lat": 61.99315,
+     "at": "2026-12-08T00:30:36.000Z"
     },
     {
      "train": 2643,
-     "kmh": 0,
-     "lon": 26.900005,
-     "lat": 60.448474,
-     "at": "2026-12-08T00:17:05.000Z"
+     "kmh": 64,
+     "lon": 26.917803,
+     "lat": 60.486686,
+     "at": "2026-12-08T00:30:36.000Z"
+    },
+    {
+     "train": 2766,
+     "kmh": 63,
+     "lon": 29.15287,
+     "lat": 61.343515,
+     "at": "2026-12-08T00:30:33.000Z"
+    },
+    {
+     "train": 53636,
+     "kmh": 60,
+     "lon": 25.805578,
+     "lat": 60.947188,
+     "at": "2026-12-08T00:30:33.000Z"
+    },
+    {
+     "train": 4778,
+     "kmh": 59,
+     "lon": 26.812512,
+     "lat": 60.75432,
+     "at": "2026-12-08T00:30:33.000Z"
+    },
+    {
+     "train": 52001,
+     "kmh": 59,
+     "lon": 26.784871,
+     "lat": 60.869788,
+     "at": "2026-12-08T00:30:35.000Z"
     },
     {
      "train": 3059,
+     "kmh": 58,
+     "lon": 24.375141,
+     "lat": 61.044558,
+     "at": "2026-12-08T00:30:36.000Z"
+    },
+    {
+     "train": 5286,
+     "kmh": 55,
+     "lon": 24.506449,
+     "lat": 64.051436,
+     "at": "2026-12-08T00:30:36.000Z"
+    },
+    {
+     "train": 4059,
+     "kmh": 54,
+     "lon": 24.14821,
+     "lat": 63.913662,
+     "at": "2026-12-08T00:30:33.000Z"
+    },
+    {
+     "train": 55980,
+     "kmh": 50,
+     "lon": 25.799633,
+     "lat": 62.259623,
+     "at": "2026-12-08T00:30:33.000Z"
+    },
+    {
+     "train": 4772,
+     "kmh": 48,
+     "lon": 27.186321,
+     "lat": 60.903174,
+     "at": "2026-12-08T00:30:36.000Z"
+    },
+    {
+     "train": 4036,
+     "kmh": 47,
+     "lon": 22.307573,
+     "lat": 60.517156,
+     "at": "2026-12-08T00:30:36.000Z"
+    },
+    {
+     "train": 55585,
+     "kmh": 25,
+     "lon": 26.725895,
+     "lat": 60.86613,
+     "at": "2026-12-08T00:27:25.000Z"
+    },
+    {
+     "train": 4782,
+     "kmh": 24,
+     "lon": 28.790357,
+     "lat": 61.199193,
+     "at": "2026-12-08T00:30:36.000Z"
+    },
+    {
+     "train": 3496,
+     "kmh": 23,
+     "lon": 23.764267,
+     "lat": 61.469602,
+     "at": "2026-12-08T00:30:36.000Z"
+    },
+    {
+     "train": 2620,
+     "kmh": 14,
+     "lon": 26.919056,
+     "lat": 60.470631,
+     "at": "2026-12-08T00:30:36.000Z"
+    },
+    {
+     "train": 7012,
+     "kmh": 1,
+     "lon": 27.771391,
+     "lat": 64.224573,
+     "at": "2026-12-08T00:30:33.000Z"
+    },
+    {
+     "train": 265,
      "kmh": 0,
-     "lon": 24.478115,
-     "lat": 61.003019,
-     "at": "2026-12-08T00:17:05.000Z"
+     "lon": 23.138682,
+     "lat": 63.8349,
+     "at": "2026-12-08T00:27:41.000Z"
+    },
+    {
+     "train": 273,
+     "kmh": 0,
+     "lon": 23.773384,
+     "lat": 61.500411,
+     "at": "2026-12-08T00:30:33.000Z"
+    },
+    {
+     "train": 2210,
+     "kmh": 0,
+     "lon": 26.900369,
+     "lat": 60.431287,
+     "at": "2026-12-08T00:24:19.000Z"
+    },
+    {
+     "train": 2654,
+     "kmh": 0,
+     "lon": 26.901583,
+     "lat": 60.430619,
+     "at": "2026-12-08T00:30:22.000Z"
+    },
+    {
+     "train": 3500,
+     "kmh": 0,
+     "lon": 23.864264,
+     "lat": 61.169765,
+     "at": "2026-12-08T00:30:33.000Z"
+    },
+    {
+     "train": 3702,
+     "kmh": 0,
+     "lon": 23.773871,
+     "lat": 61.496529,
+     "at": "2026-12-08T00:23:44.000Z"
+    },
+    {
+     "train": 4201,
+     "kmh": 0,
+     "lon": 27.199553,
+     "lat": 63.565803,
+     "at": "2026-12-08T00:30:36.000Z"
+    },
+    {
+     "train": 4445,
+     "kmh": 0,
+     "lon": 27.200619,
+     "lat": 63.56491,
+     "at": "2026-12-08T00:30:36.000Z"
+    },
+    {
+     "train": 5036,
+     "kmh": 0,
+     "lon": 27.202425,
+     "lat": 62.022779,
+     "at": "2026-12-08T00:30:33.000Z"
     },
     {
      "train": 5162,
      "kmh": 0,
      "lon": 27.523219,
-     "lat": 66.722684,
-     "at": "2026-12-08T00:17:02.000Z"
+     "lat": 66.722693,
+     "at": "2026-12-08T00:30:33.000Z"
     },
     {
-     "train": 52001,
+     "train": 9745,
      "kmh": 0,
-     "lon": 26.729205,
-     "lat": 60.867712,
-     "at": "2026-12-08T00:17:05.000Z"
+     "lon": 25.106413,
+     "lat": 60.404844,
+     "at": "2026-12-08T00:29:11.000Z"
     },
     {
-     "train": 64401,
+     "train": 11819,
      "kmh": 0,
-     "lon": 24.922811,
-     "lat": 60.214832,
-     "at": "2026-12-08T00:06:08.000Z"
+     "lon": 27.168442,
+     "lat": 62.312625,
+     "at": "2026-12-08T00:20:26.000Z"
+    },
+    {
+     "train": 52032,
+     "kmh": 0,
+     "lon": 24.820501,
+     "lat": 60.741472,
+     "at": "2026-12-08T00:30:33.000Z"
+    },
+    {
+     "train": 54038,
+     "kmh": 0,
+     "lon": 23.762891,
+     "lat": 61.46789,
+     "at": "2026-12-08T00:24:30.000Z"
     },
     {
      "train": 76043,
      "kmh": 0,
-     "lon": 25.059536,
-     "lat": 60.322619,
-     "at": "2026-12-08T00:17:02.000Z"
+     "lon": 24.969108,
+     "lat": 60.22986,
+     "at": "2026-12-08T00:30:36.000Z"
     }
    ],
-   "fetchedAt": "2026-12-08T00:14:51.033Z",
+   "fetchedAt": "2026-12-08T00:28:20.868Z",
    "credit": "Trains (Source: Fintraffic / digitraffic.fi, license CC 4.0 BY): CC BY 4.0"
   },
   "dams": {
@@ -17595,7 +17550,7 @@
      "operator": ""
     }
    ],
-   "fetchedAt": "2026-12-08T00:14:51.033Z",
+   "fetchedAt": "2026-12-08T00:28:20.868Z",
    "credit": "© OpenStreetMap contributors (shared credit) + Open Infrastructure Map"
   },
   "datacenters": {
@@ -43817,7 +43772,7 @@
      "operator": "Troll Housing AS"
     }
    ],
-   "fetchedAt": "2026-12-08T00:14:51.033Z",
+   "fetchedAt": "2026-12-08T00:28:20.868Z",
    "credit": "© OpenStreetMap contributors (shared credit)"
   }
  }
