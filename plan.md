@@ -5,7 +5,7 @@ Goal: every GEV layer on our own pages, globe-first, licensed. Old plans: docs/a
 ## Next (top to bottom; the Stop hook reads this heading)
 Source of truth: graphify-out/graph.json + docs/chatgpt-prompts/2026-12-07-gev-feature-list.md. Port rows in order; each = licence row check, globe layer, test, commit.
 1. WAITING 2026-12-08 on: next scheduled production deploy (first without the duplicate test run, 3b751b8): time it, then check live pages for NO2, sea ice, GBIF, ports, snow depth, nuclear plants and the AZ/WI/MB/NB/AK 511 cameras; noindex kept. Email-yes sources all built 12-08 except ones needing owner keys or accounts (line 2).
-2. OWNER: go-live word; Iceland webcam pictures; keys: 511NY, NPS, Taiwan TDX (log in, copy Client Id+Secret; approved 12-08); accounts: London BODS, GloFAS EWDS, Network Rail, opentransportdata.swiss, Estonia DATEX II form (yes on file); replies: IAEA PRIS wants the page link, GBIF asks what "pictures" means; UCDP token; Fuel UK; Roundshot; Sweden login.
+2. OWNER (tabs left open in Chrome 12-08, everything but the password/terms filled): finish BODS, Network Rail, opentransportdata.swiss, ECMWF (GloFAS) with a password; tick terms + Register on Estonia DATEX; sign in to TDX and 511NY (saved logins) to copy keys; go-live word; Iceland pictures; replies to IAEA (page link) and GBIF; UCDP token; Fuel UK; Roundshot; Sweden login.
 3. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
 
 ## Facts to keep
