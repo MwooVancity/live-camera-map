@@ -5436,11 +5436,11 @@
       "name": "Holocene volcanoes (Smithsonian GVP) (gvp-holocene-volcanoes, webservices.volcano.si.edu)",
       "section": "Data Library entries (fetched at runtime — not stored in this repo)",
       "folder": "",
-      "licence": "GVP terms of use (updated 2026-12-04): Except where otherwise indicated, content on the GVP Website is made available under the Creative Commons Zero (CC0) Public Domain Dedication license terms. Gallery photos excluded.",
+      "licence": "GVP terms of use (updated 2026-12-04): Except where otherwise indicated, content on the GVP Website is made available under the Creative Commons Zero (CC0) Public Domain Dedication license terms. Gallery photos excluded. Pictures: USGS-authored or produced data and information are considered to be in the U.S. Public Domain. Only primary photos whose GVP credit names USGS, NASA or NOAA (US federal work) are shown, loaded straight from volcano.si.edu with the credit line; other gallery photos stay off.",
       "commercialStatus": "allowed_per_doc",
       "statusReason": "GVP terms: \"Except where otherwise indicated, content on the GVP Website is made available under the Creative Commons Zero (CC0) Public Domain Dedication license terms.\" (read 2026-12-07)",
       "attribution": "\"Global Volcanism Program, Smithsonian Institution — Volcanoes of the World\"",
-      "provenance": "gev/DATA_SOURCES.md:335; https://volcano.si.edu/gvp_termsofuse.cfm",
+      "provenance": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits ; gev/DATA_SOURCES.md:335; https://volcano.si.edu/gvp_termsofuse.cfm",
       "reviewedAt": "2026-12-07",
       "reviewedBy": "claude-doc-parse",
       "needsHumanReview": true,
@@ -5452,9 +5452,9 @@
         "url": "https://volcano.si.edu/gvp_termsofuse.cfm"
       },
       "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
+        "status": "allowed",
+        "quote": "USGS-authored or produced data and information are considered to be in the U.S. Public Domain.",
+        "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
       }
     },
     {
@@ -10012,9 +10012,9 @@
         "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
       },
       "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
+        "status": "allowed",
+        "quote": "NASA content used in a factual manner that does not imply endorsement may be used without needing explicit permission.",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
       }
     },
     {
