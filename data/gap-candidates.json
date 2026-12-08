@@ -1941,7 +1941,7 @@
       "category": "weather+earth",
       "name": "US volcano alert levels",
       "from": "gap-v3-part2-claude, master-gap-hunt-claude-answer",
-      "status": "candidate",
+      "status": "built",
       "source": "USGS VHP",
       "feedUrl": "https://www.usgs.gov/programs/VHP/volcano-updates",
       "licenceQuote": "USGS PD assumed, unverified",

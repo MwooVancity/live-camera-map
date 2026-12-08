@@ -4,7 +4,7 @@ Goal: every GEV layer on our own pages, globe-first, licensed. Old plans: docs/a
 
 ## Next (top to bottom; the Stop hook reads this heading)
 Source of truth: graphify-out/graph.json + docs/chatgpt-prompts/2026-12-07-gev-feature-list.md. Port rows in order; each = licence row check, globe layer, test, commit.
-1. NOW: Data Library layers: tides, volcanoes. Done 12-08: US land + marine alerts (442/443 placed), NASA EONET (not screenshotted: Chrome offline).
+1. NOW: Tides on globe (NOAA CO-OPS, allowed). Then check Smithsonian GVP terms: tracker quote says non-commercial but row says allowed. Done 12-08: US land+marine alerts, NASA EONET, USGS volcano alerts.
 2. OWNER: deploy hold (production.yml off); go-live word; UCDP token; Fuel UK; Roundshot partnership; Sweden login.
 3. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
 
