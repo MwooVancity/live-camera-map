@@ -2508,7 +2508,7 @@
       "category": "sky+space",
       "name": "Day/night line, sun + moon",
       "from": "gap-v3-part3-claude, world-monitor-features s6",
-      "status": "candidate",
+      "status": "built",
       "source": "computed in browser",
       "feedUrl": "",
       "licenceQuote": "no data licence needed",
