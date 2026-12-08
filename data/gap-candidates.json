@@ -2030,7 +2030,7 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": "~5,000 stations",
+      "note": "~5,000 stations; 12-08: Etalab quote re-read on hubeau.eaufrance.fr/page/conditions-generales; NOT built: observations_tr gives raw heights (mm) with no flood level, a dot would mean nothing; France flood meaning lives in Vigicrues (check that instead)",
       "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
       "helper12_08": {
         "verdict": "ALLOWED",
@@ -3282,7 +3282,7 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 1,
-      "note": "2026-12-06: downgraded from allowed; editorial use OK, commercial limited (endorsement, astronaut likeness); live video not addressed. Embedding NASA's own player is the safe route; check that player's terms.",
+      "note": "2026-12-06: downgraded from allowed; editorial use OK, commercial limited (endorsement, astronaut likeness); live video not addressed. Embedding NASA's own player is the safe route; check that player's terms.; 12-08: YouTube oEmbed confirms ROboUHfPUrU is NASA official live stream (isLiveContent true); build = tap-to-load player on /layers/space/, needs CSP frame check + phone/desktop screenshots + critic",
       "attribution": "Video: NASA",
       "licenceChecked": "2026-12-06",
       "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
