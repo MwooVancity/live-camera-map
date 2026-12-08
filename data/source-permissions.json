@@ -9676,6 +9676,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "prix-carburants-france",
+      "name": "Prix des carburants en France, flux instantané v2 (data.economie.gouv.fr)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Licence Ouverte v2.0 (Etalab), per the dataset metadata. Le « Concédant » concède au « Réutilisateur » un droit non exclusif et gratuit de libre « Réutilisation » de l’« Information » objet de la présente licence, à des fins commerciales ou non; condition: name the source and the date of the last update.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Licence Ouverte 2.0; read in Chrome 2026-12-08 at https://www.data.gouv.fr/pages/legal/licences/etalab-2-0: \"Le « Concédant » concède au « Réutilisateur » un droit non exclusif et gratuit de libre « Réutilisation » de l’« Information » objet de la présente licence, à des fins commerciales ou non\"",
+      "attribution": "\"Fuel prices: Ministère de l’Économie, prix-carburants (Licence Ouverte 2.0)\"",
+      "provenance": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Le « Concédant » concède au « Réutilisateur » un droit non exclusif et gratuit de libre « Réutilisation » de l’« Information » objet de la présente licence, à des fins commerciales ou non",
+        "url": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }

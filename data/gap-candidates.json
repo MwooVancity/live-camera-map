@@ -3127,7 +3127,7 @@
       "category": "transport",
       "name": "Fuel prices France",
       "from": "gap-v3-part4-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "prix-carburants.gouv.fr",
       "feedUrl": "instant feed",
       "licenceQuote": "Licence Ouverte / Etalab 2.0",
