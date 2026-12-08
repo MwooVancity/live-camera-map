@@ -128,17 +128,16 @@ jobs:
           command: pages deploy ${{ steps.mapbuild.outputs.dir }} --project-name=worldtrafficcameras-map --branch=main
       - run: npm ci
         working-directory: site
-      - name: Refresh the 15-minute feeds right before the test build (closures, chain controls, signs, BC events; fetched at the start they were always too old and never shown)
-        continue-on-error: true
-        run: node ops/importers/run-all.mjs --only=caltrans-conditions,drivebc-events
       # Owner 2026-12-08 ("K"): the full site test suite (about 40 min) already runs on every push in site.yml; the deploy
       # no longer repeats it. Instead it refuses to ship unless the latest site.yml run on main passed.
       - name: Site tests passed on main (site.yml), else stop the deploy
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          c=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow site.yml --branch main --status completed --limit 1 --json conclusion -q '.[0].conclusion')
-          echo "latest completed site.yml on main: $c"
+          # site.yml jobs use continue-on-error, so the run says success even when the job failed: read the job itself
+          id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow site.yml --branch main --status completed --limit 1 --json databaseId -q '.[0].databaseId')
+          c=$(gh run view "$id" --repo "$GITHUB_REPOSITORY" --json jobs -q '.jobs[0].conclusion')
+          echo "latest completed site.yml job on main (run $id): $c"
           test "$c" = success
       - name: Build the normal site for the page gate (indexable build)
         run: npm run build
