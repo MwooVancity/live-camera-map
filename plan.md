@@ -4,11 +4,12 @@ Goal: every GEV layer on our own pages, globe-first, licensed. Old plans: docs/a
 
 ## Next (top to bottom; the Stop hook reads this heading)
 Source of truth: graphify-out/graph.json + docs/chatgpt-prompts/2026-12-07-gev-feature-list.md. Port rows in order; each = licence row check, globe layer, test, commit.
-1. NOW: Big point sets as per-tap answers in What is here (not dots): irve-france EV chargers, mines, kontur-population; imo-iceland-webcams via the camera registry. Then the 106 unknown-licence candidates.
-2. OWNER: go-live word; London buses need a free Bus Open Data Service account (TfL API has arrivals only, no GPS; checked swagger 12-08) (deploy back on 12-08, noindex kept); UCDP token; Fuel UK; Roundshot partnership; Sweden login.
+1. NOW: Licence-check the 106 unknown-licence gap candidates, category by category (each needs its own terms page quoted). Mines and population hexes need per-1-degree static files (no backend) before they can be per-tap answers.
+2. OWNER: approve picture display for Icelandic Met Office webcams (6 cams; licence allows photos with IMO credit + download date, en.vedur.is conditions page 12-08); go-live word; London buses need a free Bus Open Data Service account (TfL API has arrivals only, no GPS; checked swagger 12-08) (deploy back on 12-08, noindex kept); UCDP token; Fuel UK; Roundshot partnership; Sweden login.
 3. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
 
 ## Facts to keep
+- irve-france: bornes-irve (odre) last modified 2019-09-20 and returned 0 chargers near Paris (12-08): too old to show; needs a current IRVE source.
 - 12-08: adsb.lol answered 429 to flights, cityplanes and milair after many local importer runs (old rows kept); watch production runs. Tides came back empty once.
 - Day-night line 12-08: critic PASS; phone width not checked (Chrome would not resize).
 - Production deploy 12-08 hit the 75-min limit: CI site tests 47+ min (build-spawning tests 4-8 min each) vs 8.5 min locally. Limit now 120. near() made 16x faster 12-08 (not the main cause: local build 31 s). Guess to check: --test-concurrency=4 on a 2-core CI runner.
