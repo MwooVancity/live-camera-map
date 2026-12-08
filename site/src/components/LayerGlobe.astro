@@ -21,7 +21,7 @@ const total = layers.reduce((n, l) => n + l.items.length, 0);
 <script>
   for (const root of document.querySelectorAll<HTMLElement>('section.lg')) {
     const box = root.querySelector<HTMLElement>('.lg-earth')!, cv = box.querySelector('canvas')!, card = root.querySelector<HTMLElement>('.lg-card')!;
-    type Item = [number, number, number, string, string[], string, string, [string, string][]?];
+    type Item = [number, number, number, string, string[], string, string, [string, string][]?, string?];
     type Layer = { id: string; name: string; color: string; checked: string; credit: string; items: Item[]; lines?: number[][]; overlay?: { url: string; note: string; mask?: boolean; raw?: boolean }; on?: boolean; buf?: WebGLBuffer; lbuf?: WebGLBuffer; ln?: number; rgb?: number[] };
     const layers: Layer[] = JSON.parse(root.querySelector('.lg-data')!.textContent!);
     for (const l of layers) { l.on = !l.overlay; l.rgb = [1, 3, 5].map((i) => parseInt(l.color.slice(i, i + 2), 16) / 255); }
@@ -49,14 +49,16 @@ const total = layers.reduce((n, l) => n + l.items.length, 0);
       if (best) best.near = spots.size;
       return best;
     };
+    let seq = 0; // every tap bumps it; a late Wikipedia/police answer from an older tap is dropped (it overwrote dot cards, 12-08)
     const open = (h: { l: Layer; i: Item } | null) => {
-      card.hidden = !h; if (!h) return;
-      const [, , , title, lines, href, hrefText, pics] = h.i;
+      seq++; card.hidden = !h; if (!h) return;
+      const [, , , title, lines, href, hrefText, pics, audio] = h.i;
       card.querySelector('.lg-kind')!.textContent = h.l.name;
       (card.querySelector('.lg-kind') as HTMLElement).style.color = h.l.color;
       card.querySelector('h3')!.textContent = title;
       const ul = card.querySelector('ul')!; ul.replaceChildren(...lines.map((t) => { const li = document.createElement('li'); li.textContent = t; return li; }));
       const fig = card.querySelector('.lg-pics')!; fig.replaceChildren(...(pics || []).map(([u, cap]) => { const f = document.createElement('figure'), im = document.createElement('img'), c = document.createElement('figcaption'); im.referrerPolicy = 'no-referrer'; im.src = u; im.alt = cap; im.loading = 'lazy'; im.width = 240; im.height = 240; c.textContent = cap; f.append(im, c); return f; }));
+      if (audio) { const au = document.createElement('audio'); au.controls = true; au.preload = 'none'; au.src = audio; au.setAttribute('aria-label', 'Listen live: ' + title); au.className = 'lg-audio'; fig.append(au); } // live station sound, straight from the broadcaster, only when played
       const src = card.querySelector('.lg-src')!; src.replaceChildren();
       if (href) { const a = document.createElement('a'); a.href = href; a.rel = 'nofollow noopener'; a.textContent = (hrefText || 'Source') + ' ›'; src.append(a, document.createElement('br')); }
       src.append(`Checked ${when(h.l.checked)} · ${h.l.credit.replace(/^Source: /, '')}`);
@@ -71,6 +73,7 @@ const total = layers.reduce((n, l) => n + l.items.length, 0);
       return [Math.asin(Math.max(-1, Math.min(1, Y))) / rad, ((((Math.atan2(X, Z) + lo) / rad) + 540) % 360) - 180];
     };
     const whatHere = async (lat: number, lon: number) => {
+      const my = ++seq;
       card.hidden = false; card.querySelector('.lg-kind')!.textContent = 'What is here'; (card.querySelector('.lg-kind') as HTMLElement).style.color = '';
       card.querySelector('h3')!.textContent = `${Math.abs(lat).toFixed(2)}° ${lat < 0 ? 'S' : 'N'}, ${Math.abs(lon).toFixed(2)}° ${lon < 0 ? 'W' : 'E'}`;
       const ul = card.querySelector('ul')!, src = card.querySelector('.lg-src')!; card.querySelector('.lg-pics')!.replaceChildren(); src.replaceChildren(); hold = performance.now() + 8000;
@@ -79,15 +82,17 @@ const total = layers.reduce((n, l) => n + l.items.length, 0);
       try {
         const r = await fetch(`https://en.wikipedia.org/w/api.php?action=query&list=geosearch&gscoord=${lat.toFixed(4)}%7C${lon.toFixed(4)}&gsradius=10000&gslimit=5&format=json&origin=*`);
         const g = r.ok ? (await r.json())?.query?.geosearch || [] : null;
+        if (my !== seq) return;
         if (!g) { ul.replaceChildren(li('Wikipedia did not answer; try again.')); return; }
         if (!g.length) { ul.replaceChildren(li('No Wikipedia article is pinned within 10 km of this spot.')); return; }
         ul.replaceChildren(...g.map((a: { title: string; dist: number }) => { const x = document.createElement('li'), l = document.createElement('a'); l.href = 'https://en.wikipedia.org/wiki/' + encodeURIComponent(a.title.replace(/ /g, '_')); l.rel = 'nofollow noopener'; l.textContent = a.title; x.append(l, ` (${a.dist < 1000 ? Math.round(a.dist) + ' m' : (a.dist / 1000).toFixed(1) + ' km'})`); return x; }));
         src.append('Articles from Wikipedia (CC BY-SA 4.0)');
-      } catch { ul.replaceChildren(li('Wikipedia could not be reached; try again.')); }
+      } catch { if (my !== seq) return; ul.replaceChildren(li('Wikipedia could not be reached; try again.')); }
       // England, Wales and Northern Ireland: street crime reported within about a mile, latest month the police published (data.police.uk, OGL v3)
       if (lat > 49.8 && lat < 60.9 && lon > -8.7 && lon < 1.9) try {
         const r = await fetch(`https://data.police.uk/api/crimes-street/all-crime?lat=${lat.toFixed(4)}&lng=${lon.toFixed(4)}`);
         const c = r.ok ? await r.json() : null;
+        if (my !== seq) return;
         if (Array.isArray(c) && c.length) {
           const by: Record<string, number> = {}; for (const x of c) by[x.category] = (by[x.category] || 0) + 1;
           const top = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${k.replace(/-/g, ' ')} ${v}`).join(', ');
@@ -191,7 +196,7 @@ const total = layers.reduce((n, l) => n + l.items.length, 0);
   .lg-zoom { position: absolute; z-index: 2; left: 12px; display: flex; flex-direction: column; gap: 6px; margin-top: -120px; } .lg-zoom button { width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; background: rgba(10,14,22,.85); color: var(--fg); font-size: 1.3rem; cursor: pointer; }
   .lg-card { position: absolute; right: 12px; bottom: 54px; z-index: 3; width: min(330px, calc(100% - 24px)); padding: 12px 14px; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; background: rgba(10,14,22,.94); box-shadow: 0 10px 30px rgba(0,0,0,.5); }
   .lg-card[hidden] { display: none; }
-  .lg-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 0 8px; } .lg-pics:empty { display: none; } .lg-pics figure { margin: 0; } .lg-pics figure:only-child { grid-column: 1 / -1; } .lg-pics img { display: block; width: 100%; height: auto; border-radius: 6px; background: #111; } .lg-pics figcaption { font-size: .78rem; color: var(--mut, #aaa); margin-top: 2px; }
+  .lg-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 0 8px; } .lg-pics:empty { display: none; } .lg-pics figure { margin: 0; } .lg-audio { grid-column: 1 / -1; width: 100%; min-height: 44px; } .lg-pics figure:only-child { grid-column: 1 / -1; } .lg-pics img { display: block; width: 100%; height: auto; border-radius: 6px; background: #111; } .lg-pics figcaption { font-size: .78rem; color: var(--mut, #aaa); margin-top: 2px; }
   .lg-kind { margin: 0; font: 600 .8rem var(--font-body); letter-spacing: 0; text-transform: none; }
   .lg-card h3 { margin: 4px 36px 6px 0; font: 600 1.08rem/1.3 var(--font-body, sans-serif); overflow-wrap: anywhere; }
   .lg-card ul { margin: 0 0 8px; padding: 0; list-style: none; } .lg-card li { padding: 3px 0; margin: 0; border-bottom: 1px solid rgba(255,255,255,.06); }

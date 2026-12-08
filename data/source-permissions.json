@@ -10405,6 +10405,32 @@
         "quote": "Please abide by the licenses of the data and photos, and by our recommended API limits.",
         "url": "https://www.inaturalist.org/pages/terms"
       }
+    },
+    {
+      "id": "irve-france",
+      "name": "Base nationale des IRVE (data.gouv.fr dataset 5448d3e0c751df01f85d0572), consolidated static file",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Licence Ouverte 2.0 (Etalab), read 2026-12-08 in the English PDF: \"The \"Grantor\" grants the \"Reuser\" the free, non-exclusive right to \"Reuse\" the \"Information\" subject of this licence, for commercial or non-commercial purposes, worldwide and for an unlimited period, in accordance with the conditions stated below.\" Condition: acknowledge the source and the date of its last update; we credit data.gouv.fr and show the file date.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Licence Ouverte 2.0 (fr-lo on the dataset): \"The \"Grantor\" grants the \"Reuser\" the free, non-exclusive right to \"Reuse\" the \"Information\" subject of this licence, for commercial or non-commercial purposes, worldwide and for an unlimited period, in accordance with the conditions stated below.\"",
+      "attribution": "\"Charging points: Base nationale des IRVE, data.gouv.fr (Licence Ouverte 2.0)\"",
+      "provenance": "https://www.etalab.gouv.fr/wp-content/uploads/2018/11/open-licence.pdf ; data: https://www.data.gouv.fr/api/1/datasets/5448d3e0c751df01f85d0572/",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "The \"Grantor\" grants the \"Reuser\" the free, non-exclusive right to \"Reuse\" the \"Information\" subject of this licence, for commercial or non-commercial purposes, worldwide and for an unlimited period, in accordance with the conditions stated below.",
+        "url": "https://www.etalab.gouv.fr/wp-content/uploads/2018/11/open-licence.pdf"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }

@@ -3511,7 +3511,7 @@
       "category": "transport",
       "name": "EV chargers France (IRVE)",
       "from": "gap-v3-part4-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "data.gouv / transport.data.gouv",
       "feedUrl": "",
       "licenceQuote": "Licence Ouverte",

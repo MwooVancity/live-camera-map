@@ -7,7 +7,7 @@ import { GLOBE } from '../../site/src/lib/layer-pages.mjs';
 
 const MEDIA = /^(img|image|images|photo|photos|picture|pic|pics|thumb|thumbnail|video|videoUrl|stream|streamUrl|gif|snapshot|cam|camera|webcam|camUrl|liveUrl|hls|m3u8|embed|youtube|webm|mp4)$/i;
 const hasMedia = (r) => Object.entries(r || {}).some(([k, v]) => MEDIA.test(k) && v && (typeof v !== 'object' || Object.keys(v).length));
-const pics = (it) => Array.isArray(it?.[7]) && it[7].length > 0;
+const pics = (it) => (Array.isArray(it?.[7]) && it[7].length > 0) || /^https:\/\//.test(it?.[8] || ''); // pictures, or a live sound/video address
 
 export function hiddenMedia(parts, now = new Date()) {
   const bad = [];

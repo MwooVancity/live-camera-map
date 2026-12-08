@@ -10,7 +10,7 @@ const walk = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return
 const privacy = readFileSync(join(DIST, 'privacy', 'index.html'), 'utf8');
 const OWN = new URL(SITE_URL).hostname;
 // Format identifiers, not requests.
-const NAMESPACES = ['schema.org', 'www.w3.org', 'www.sitemaps.org'];
+const NAMESPACES = ['schema.org', 'www.w3.org', 'www.sitemaps.org', 'aomedia.org']; // aomedia.org: AV1 codec label inside hls.js (12-08), never requested
 // Hosts inside the built site, excluding <a> tags (links the visitor clicks are not requests) and the CSV downloads (they list official camera links as data).
 export function externalHosts(dist) {
   const found = new Map();

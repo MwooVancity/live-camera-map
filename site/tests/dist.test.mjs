@@ -281,7 +281,9 @@ test('country hubs hold their own data, not swapped names: the sources and count
 // ---- world sources: Finland (Fintraffic) and Quebec (MTMD), added 2026-11-23 ----
 const body = (route) => pages.get(route).replace(/<footer[\s\S]*<\/footer>/, ''); // the footer names every source on every page
 const finlandRoutes = [...pages.keys()].filter((r) => r.startsWith('/cameras/finland/'));
-const quebecRoutes = [...pages.keys()].filter((r) => /^\/cameras\/canada\/(?!british-columbia\/|toronto\/|calgary\/|montreal-city\/)[a-z-]+\/$/.test(r));
+// Quebec regions = the regions the ministry feed's own cameras sit in (Manitoba and New Brunswick 511 pages joined Canada 12-08)
+const QC_SLUGS = new Set(cameras.filter((c) => c.sourceId === 'quebec-mtmd').map((c) => c.regionSlug));
+const quebecRoutes = [...pages.keys()].filter((r) => /^\/cameras\/canada\/[a-z-]+\/$/.test(r) && QC_SLUGS.has(r.split('/')[3]));
 test('Finland pages: world hub, country, region, 8 city pages; they name Fintraffic and never another source', () => {
   assert.equal(finlandRoutes.length, 1 + 1 + 8, 'country + region + 8 cities');
   for (const r of finlandRoutes) {
