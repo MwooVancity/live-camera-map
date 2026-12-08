@@ -37,7 +37,15 @@ const n = (x) => x.toLocaleString('en-US');
 const STATES = { CA: ['california', 'California'], WA: ['washington-state', 'Washington'], OR: ['oregon', 'Oregon'], GA: ['georgia', 'Georgia'], IA: ['iowa', 'Iowa'], MD: ['maryland', 'Maryland'], DE: ['delaware', 'Delaware'], LA: ['louisiana', 'Louisiana'], TX: ['texas-highways', 'Texas'] };
 // the 50 states and DC; every other two-letter code in the feed is a sea area or a territory
 const US = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
-export function near(cams, p, km) { let k = 0; const d = km / 111 + 0.05; for (const c of cams) if (Math.abs(c.lat - p.lat) <= d && distKm(c.lat, c.lon, p.lat, p.lon) <= km) k++; return k; }
+// cameras bucketed in 1-degree cells once per camera list: ~13,000 globe dots x 24,000 cameras made every build slow (CI deploy hit 75 min, 2026-12-08)
+const GRID = new WeakMap();
+const grid = (cams) => { let g = GRID.get(cams); if (!g) { g = new Map(); for (const c of cams) { if (!Number.isFinite(c.lat) || !Number.isFinite(c.lon)) continue; const key = Math.floor(c.lat) + ',' + Math.floor(c.lon); if (!g.has(key)) g.set(key, []); g.get(key).push(c); } GRID.set(cams, g); } return g; };
+export function near(cams, p, km) {
+  const g = grid(cams), dl = Math.ceil(km / 111) + 1, dn = Math.min(180, Math.ceil(km / (111 * Math.max(0.05, Math.cos(p.lat * Math.PI / 180)))) + 1), la = Math.floor(p.lat), lo = Math.floor(p.lon);
+  let k = 0;
+  for (let i = la - dl; i <= la + dl; i++) for (let j = lo - dn; j <= lo + dn; j++) for (const c of g.get(i + ',' + (((j + 180) % 360 + 360) % 360 - 180)) || []) if (distKm(c.lat, c.lon, p.lat, p.lon) <= km) k++;
+  return k;
+}
 const camCell = (cams, p, km) => { const k = near(cams, p, km); return k ? { text: `${n(k)} within ${km} km`, href: mapUrl(p.lat, p.lon) } : 'none listed'; };
 
 // tables for one topic page: { id, title, note, head, rows: [cell], more, asof, credit }; a cell is text or { text, href } or a list of them

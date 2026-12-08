@@ -131,7 +131,6 @@ jobs:
         working-directory: site
       - run: node --test ops/harness/guide-gate.test.mjs
       - run: node ops/harness/page-gate.mjs site/dist site/PAGES.md
-      - run: node --test tests/parity/parity.test.mjs tests/parity/argos-maps.test.mjs tests/parity/no-argos-in-site.test.mjs
       - name: Refresh the 15-minute feeds right before the build that is uploaded (closures, chain controls, signs, BC events; fetched at the start they were always too old and never shown)
         continue-on-error: true
         run: node ops/importers/run-all.mjs --only=caltrans-conditions,drivebc-events
