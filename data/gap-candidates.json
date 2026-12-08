@@ -2151,7 +2151,7 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 3,
-      "note": "",
+      "note": "12-08: old bosai/warning/data/warning/map.json frozen at 2026-05-28; live feed is bosai/warning/data/r8/map.json (303 entries, 16:22 JST 12-08) with new kind codes and area codes only (no coordinates): needs a code-name table and area centres; licence page jma.go.jp/jma/kishou/info/coment.html not yet read",
       "chatgpt12_08": "ALLOWED (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
