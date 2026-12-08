@@ -9520,6 +9520,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "ourairports-data",
+      "name": "OurAirports open data (airports.csv)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Public domain. All data is released to the Public Domain (ourairports.com/data, read 2026-12-08).",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Public domain; checked 2026-12-08 at https://ourairports.com/data/: \"All data is released to the Public Domain\"",
+      "attribution": "\"Airports: OurAirports\"",
+      "provenance": "https://ourairports.com/data/",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "All data is released to the Public Domain",
+        "url": "https://ourairports.com/data/"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }

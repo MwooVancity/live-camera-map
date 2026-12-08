@@ -3587,7 +3587,7 @@
       "category": "infrastructure",
       "name": "Airports, runways, heliports",
       "from": "gap-v3-part5-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "OurAirports",
       "feedUrl": "https://ourairports.com/data",
       "licenceQuote": "released to the Public Domain",

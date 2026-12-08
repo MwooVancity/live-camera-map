@@ -26,7 +26,7 @@ const NAMES = {
   'wri-power-plants': 'Power plants (world)', 'eia-power-plants': 'Power plants (US)', 'buildings-3d': 'US buildings', 'us-bridges': 'US bridges',
   'epa-sites': 'EPA sites', 'epc-england-wales': 'Home energy ratings (England, Wales)',
   'eccc-canada': 'Canada weather warnings', 'usgs-dyfi': 'Earthquake felt reports', 'aurora-ovation': 'Aurora forecast', 'news-gdelt': 'News events',
-  'street-level-extra': 'Street photos (KartaView, Panoramax)', 'gvp-volcanoes': 'Volcanoes (Smithsonian)', 'usgs-volcano-alerts': 'US volcano alerts', 'tsunami-warnings': 'Tsunami messages', 'ea-flood-england': 'England flood warnings', 'day-night-line': 'Day and night line', 'aurora-ovation': 'Aurora forecast', 'iem-webcams': 'Iowa weather webcams',
+  'street-level-extra': 'Street photos (KartaView, Panoramax)', 'gvp-volcanoes': 'Volcanoes (Smithsonian)', 'usgs-volcano-alerts': 'US volcano alerts', 'tsunami-warnings': 'Tsunami messages', 'ea-flood-england': 'England flood warnings', 'day-night-line': 'Day and night line', ourairports: 'Airports', 'aurora-ovation': 'Aurora forecast', 'iem-webcams': 'Iowa weather webcams',
   'us-drought': 'US drought map', 'emsc-lastquake': 'Felt earthquakes (EMSC)', 'fuel-uk': 'Fuel prices (UK)', 'tfl-buses': 'London buses', 'ucdp-conflict': 'Conflict events (UCDP)', hpwren: 'Wildfire cameras (San Diego)',
 };
 
@@ -36,7 +36,7 @@ export const NOTES = {
   'terrain-relief-topo': 'hills and valleys shaded in 3D', 'topo-maps': 'contour maps from national mapping agencies', 'light-pollution': 'lit cities at night, NASA Black Marble',
   'wri-power-plants': 'power plants by fuel, worldwide, WRI (no longer updated)', 'eia-power-plants': 'US power plants by fuel, US EIA', 'buildings-3d': 'building footprints, FEMA',
   'us-bridges': '624,193 US bridges, US DOT', 'epa-sites': 'Superfund and toxic-release sites, US EPA', 'epc-england-wales': 'home energy ratings, England and Wales',
-  'aerial-imagery': 'sharp aerial photos from 60 state and national sets', 'gvp-volcanoes': 'volcanoes of the last ~11,700 years, Smithsonian', 'usgs-volcano-alerts': 'US volcanoes above normal, alert level and colour code, USGS', 'tsunami-warnings': 'tsunami warnings and statements, US warning centres', 'ea-flood-england': 'flood alerts and warnings in force, Environment Agency', 'day-night-line': 'where the sun is rising or setting now, on every layer globe', 'aurora-ovation': 'chance of aurora in the next hour, NOAA',
+  'aerial-imagery': 'sharp aerial photos from 60 state and national sets', 'gvp-volcanoes': 'volcanoes of the last ~11,700 years, Smithsonian', 'usgs-volcano-alerts': 'US volcanoes above normal, alert level and colour code, USGS', 'tsunami-warnings': 'tsunami warnings and statements, US warning centres', 'ea-flood-england': 'flood alerts and warnings in force, Environment Agency', 'day-night-line': 'where the sun is rising or setting now, on every layer globe', ourairports: 'large and medium airports worldwide, OurAirports', 'aurora-ovation': 'chance of aurora in the next hour, NOAA',
 };
 
 // Built on our own pages, not on the globe: the card links there and shows no Globe link.

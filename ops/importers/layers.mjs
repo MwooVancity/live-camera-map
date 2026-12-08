@@ -278,6 +278,17 @@ export const PARTS = {
     load: async () => { const get = async (u) => { const r = await fetch(u, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(60000) }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }; const fl = list((await get('https://environment.data.gov.uk/flood-monitoring/id/floods')).items, 'floodeng'); const out = []; for (const f of fl) { try { const a = (await get('https://environment.data.gov.uk/flood-monitoring/id/floodAreas/' + encodeURIComponent(f.floodAreaID))).items; out.push({ ...f, lat: a?.lat, long: a?.long }); } catch {} } return out; },
     read: (all) => { const rows = all.filter((f) => f.severityLevel && f.severityLevel <= 3).map((f) => ({ area: s(f.description, 120), county: s(f.floodArea?.county, 120), severity: s(f.severity, 40), level: num(f.severityLevel), message: s(f.message, 300), at: iso(f.timeMessageChanged || f.timeRaised), id: s(f.floodAreaID, 40), lat: num(f.lat), lon: num(f.long) })).filter((r) => r.area && r.lat !== null && r.lon !== null); return { asof: new Date().toISOString(), rows }; },
   },
+  // large and medium airports worldwide (OurAirports, public domain)
+  airports: {
+    perm: ['ourairports-data'], url: 'https://davidmegginson.github.io/ourairports-data/airports.csv', text: true,
+    read: (t) => {
+      const row = (l) => { const out = []; let cur = '', q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === ',' && !q) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out; };
+      const L = String(t).split(/\r?\n/).filter(Boolean), h = row(L[0]), ix = (k) => h.indexOf(k);
+      if (ix('type') < 0 || ix('latitude_deg') < 0) throw new Error('airports: unexpected columns');
+      const rows = L.slice(1).map(row).filter((c) => c[ix('type')] === 'large_airport' || c[ix('type')] === 'medium_airport').map((c) => ({ name: s(c[ix('name')], 100), big: c[ix('type')] === 'large_airport', iata: s(c[ix('iata_code')], 4), icao: s(c[ix('icao_code')], 5), city: s(c[ix('municipality')], 60), country: s(c[ix('iso_country')], 3), scheduled: c[ix('scheduled_service')] === 'yes', lat: num(+c[ix('latitude_deg')]), lon: num(+c[ix('longitude_deg')]) })).filter((r) => r.name && r.lat !== null && r.lon !== null);
+      return { asof: null, rows };
+    },
+  },
   dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
   datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
 };
