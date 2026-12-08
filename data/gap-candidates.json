@@ -767,7 +767,7 @@
       "category": "cameras",
       "name": "PhenoCam nature cams",
       "from": "gap-v3-part1-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "PhenoCam Network",
       "feedUrl": "https://phenocam.nau.edu",
       "licenceQuote": "made publicly available, without restriction, following the CC BY 4.0 license",

@@ -10457,6 +10457,32 @@
         "quote": "NASA content used in a factual manner that does not imply endorsement may be used without needing explicit permission.",
         "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
       }
+    },
+    {
+      "id": "phenocam",
+      "name": "PhenoCam Network cameras (phenocam.nau.edu/api/cameras, latest pictures)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "PhenoCam fair use statement, read 2026-12-08: \"imagery and data from the PhenoCam archive are made publicly available, without restriction\", under the CC BY 4.0 Attribution licence; they ask that the source be acknowledged. Each card credits the PhenoCam Network and the site; pictures load straight from phenocam.nau.edu.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Read https://phenocam.nau.edu/webcam/fairuse_statement/: \"imagery and data from the PhenoCam archive are made publicly available, without restriction\" (CC BY 4.0)",
+      "attribution": "\"Pictures: PhenoCam Network (CC BY 4.0)\"",
+      "provenance": "https://phenocam.nau.edu/webcam/fairuse_statement/ ; data: https://phenocam.nau.edu/api/cameras/",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "imagery and data from the PhenoCam archive are made publicly available, without restriction",
+        "url": "https://phenocam.nau.edu/webcam/fairuse_statement/"
+      },
+      "imagePermission": {
+        "status": "allowed",
+        "quote": "imagery and data from the PhenoCam archive are made publicly available, without restriction",
+        "url": "https://phenocam.nau.edu/webcam/fairuse_statement/"
+      }
     }
   ]
 }

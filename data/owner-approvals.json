@@ -147,7 +147,8 @@
     "holocene-volcanoes-smithsonian-gvp-gvp-holocene-volcanoes-webservices-volcano-si",
     "nasa-glm-bolides",
     "usgs-volcano-alerts-hans",
-    "nasa-sdo-sun"
+    "nasa-sdo-sun",
+    "phenocam"
   ],
-  "imageApprovalsBy": "Mike (owner), in chat 2026-12-08, asked whether to show NASA pictures (EPIC whole-Earth photos and storm-card GIBS photos): \"Yes if they complain shut it down\" | gbif-maps-api: owner in chat 2026-12-08 \"just add everything\" after GBIF said yes by email with its citation | ndbc-buoycams, nps-webcams-api, inaturalist-observations: Mike (owner), in chat 2026-12-08: \"No photos, what the fuck?\" (asked for photos on the new layer cards) | GVP (federal-credited only), nasa-glm-bolides: Mike (owner), CLAUDE.md Media rule 2026-12-08: \"cameras, photos, videos, GIFs, webms, streams, etc. straight from the source.\" | usgs-volcano-alerts-hans (volcanoes.usgs.gov photos only): Mike (owner), CLAUDE.md Media rule 2026-12-08 | nasa-sdo-sun: Mike (owner), in chat 2026-12-08 on NASA pictures: \"Yes if they complain shut it down\""
+  "imageApprovalsBy": "Mike (owner), in chat 2026-12-08, asked whether to show NASA pictures (EPIC whole-Earth photos and storm-card GIBS photos): \"Yes if they complain shut it down\" | gbif-maps-api: owner in chat 2026-12-08 \"just add everything\" after GBIF said yes by email with its citation | ndbc-buoycams, nps-webcams-api, inaturalist-observations: Mike (owner), in chat 2026-12-08: \"No photos, what the fuck?\" (asked for photos on the new layer cards) | GVP (federal-credited only), nasa-glm-bolides: Mike (owner), CLAUDE.md Media rule 2026-12-08: \"cameras, photos, videos, GIFs, webms, streams, etc. straight from the source.\" | usgs-volcano-alerts-hans (volcanoes.usgs.gov photos only): Mike (owner), CLAUDE.md Media rule 2026-12-08 | nasa-sdo-sun: Mike (owner), in chat 2026-12-08 on NASA pictures: \"Yes if they complain shut it down\" | phenocam: Mike (owner), CLAUDE.md Media rule 2026-12-08 \"cameras, photos, videos ... straight from the source\""
 }
