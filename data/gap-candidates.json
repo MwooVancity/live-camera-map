@@ -3995,7 +3995,7 @@
       "category": "people+nature",
       "name": "What is here: Wikipedia pins",
       "from": "gap-v3-part6-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "Wikipedia GeoData",
       "feedUrl": "MediaWiki list=geosearch",
       "licenceQuote": "CC BY-SA 4.0, link-back attribution",

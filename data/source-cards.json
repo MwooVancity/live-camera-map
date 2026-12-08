@@ -34,6 +34,9 @@
   "taiwan-thb": "taiwan-thb-cameras",
   "taiwan-wra-cameras": "taiwan-wra-cameras",
   "tfl-jamcams": "tfl-jamcam-cameras",
-  "toronto-traffic": "toronto-traffic-cameras"
+  "toronto-traffic": "toronto-traffic-cameras",
+  "idaho-511": "idaho-511-cameras",
+  "udot-traffic": "udot-cameras",
+  "ohgo": "ohgo-cameras"
  }
 }

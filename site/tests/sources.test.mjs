@@ -13,11 +13,13 @@ const cams = J('data/camera-registry/cameras.json');
 const rows = new Map(J('data/source-permissions.json').sources.map((r) => [r.id, r]));
 const map = J('data/source-cards.json').map;
 const withCams = sources.filter((s) => cams.some((c) => c.sourceId === s.id));
+const KEYED = ['idaho-511', 'udot-traffic', 'ohgo'];
 
 test('every registry source with cameras maps to an existing licence row', () => {
   for (const s of withCams) { assert.ok(map[s.id], `no mapping for ${s.id}`); assert.ok(rows.has(map[s.id]), `row ${map[s.id]} missing for ${s.id}`); }
   // a GEV pack is mapped before its first successful download (ops/importers/lib/gevpacks.mjs): its row must exist even then
-  for (const id of Object.keys(map)) assert.ok(sources.some((s) => s.id === id) || (GEV_PACKS.some((p) => p.sourceId === id) && rows.has(map[id])), `mapping for unknown source ${id}`);
+  // keyed importers (Idaho, Utah, Ohio) write cameras only in CI where their keys live, so they too are mapped before a local copy has them
+  for (const id of Object.keys(map)) assert.ok(sources.some((s) => s.id === id) || ((GEV_PACKS.some((p) => p.sourceId === id) || KEYED.includes(id)) && rows.has(map[id])), `mapping for unknown source ${id}`);
 });
 
 test('/sources/ renders one card per source with the data-file numbers, no pictures, no Argos name, in the sitemap', () => {
