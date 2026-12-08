@@ -9886,6 +9886,58 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "cbp-border-wait-times",
+      "name": "US CBP Border Wait Times (bwt.cbp.gov/api/bwtnew)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Unless a copyright is indicated, information on the U.S. Customs and Border Protection website is in the public domain and may be reproduced, published or otherwise used without the permission of the CBP.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Read 2026-12-08 at https://www.cbp.gov/site-policy-notices/copyright-notice: \"Unless a copyright is indicated, information on the U.S. Customs and Border Protection website is in the public domain and may be reproduced, published or otherwise used without the permission of the CBP.\"",
+      "attribution": "\"Border wait times: U.S. Customs and Border Protection\"",
+      "provenance": "https://www.cbp.gov/site-policy-notices/copyright-notice ; data: https://bwt.cbp.gov/api/bwtnew",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Unless a copyright is indicated, information on the U.S. Customs and Border Protection website is in the public domain and may be reproduced, published or otherwise used without the permission of the CBP.",
+        "url": "https://www.cbp.gov/site-policy-notices/copyright-notice"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "bts-border-crossing-ports",
+      "name": "BTS Border Crossing Entry Data, port coordinates (data.bts.gov keg4-3bc2)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Public Domain",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Read 2026-12-08 at https://data.bts.gov/api/views/keg4-3bc2.json: \"Public Domain\"",
+      "attribution": "\"Port locations: Bureau of Transportation Statistics\"",
+      "provenance": "https://data.bts.gov/api/views/keg4-3bc2.json",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Public Domain",
+        "url": "https://data.bts.gov/api/views/keg4-3bc2.json"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }

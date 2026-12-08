@@ -387,6 +387,16 @@ export const PARTS = {
       return { asof: last || null, rows };
     },
   },
+  // US land border wait times now (CBP), at BTS port coordinates; crossings whose port code is not in the BTS list are left out
+  borderwait: {
+    perm: ['cbp-border-wait-times', 'bts-border-crossing-ports'], urls: ['https://bwt.cbp.gov/api/bwtnew', 'https://data.bts.gov/resource/keg4-3bc2.json?$select=port_code,latitude,longitude&$group=port_code,latitude,longitude&$limit=1000'],
+    read: ([w, b]) => {
+      const pos = new Map(list(b, 'borderwait').map((x) => [String(x.port_code), { lat: num(+x.latitude), lon: num(+x.longitude) }]));
+      const lane = (l) => (l && l.operational_status !== 'Update Pending' && l.operational_status !== 'N/A' && l.delay_minutes !== '' ? { min: num(+l.delay_minutes), open: num(+l.lanes_open), status: s(l.operational_status, 30) } : null);
+      const rows = list(w, 'borderwait').map((x) => { const p = pos.get(String(x.port_number).slice(0, 4)); const t = (() => { const [m, d, y] = String(x.date).split('/'); const v = Date.parse(y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0') + 'T' + String(x.time).padStart(8, '0')); return Number.isFinite(v) ? new Date(v).toISOString() : null; })(); return p && { port: s(x.port_name, 60), crossing: s(x.crossing_name, 80), border: s(x.border, 30), status: s(x.port_status, 20), car: lane(x.passenger_vehicle_lanes?.standard_lanes), truck: lane(x.commercial_vehicle_lanes?.standard_lanes), walk: lane(x.pedestrian_lanes?.standard_lanes), postedLocal: s(x.date + ' ' + x.time, 30), lat: p.lat, lon: p.lon }; }).filter((r) => r && r.lat !== null && r.lon !== null);
+      return { asof: new Date().toISOString(), rows };
+    },
+  },
   dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
   datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
 };
