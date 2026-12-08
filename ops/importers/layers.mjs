@@ -215,6 +215,20 @@ export const PARTS = {
       return { asof: bus.map((r) => r.at).filter(Boolean).sort().at(-1) ?? null, rows };
     },
   },
+  // city bike stations: bikes and free docks now (Oslo, Bergen, Trondheim; Urban Sharing GBFS, NLOD 2.0)
+  bikes: {
+    perm: ['oslo-bergen-trondheim-bysykkel-urban-sharing-gbfs-urbansharing-com'], headers: { 'Client-Identifier': 'godsatlas-bikes' },
+    urls: ["https://gbfs.urbansharing.com/oslobysykkel.no/station_information.json","https://gbfs.urbansharing.com/oslobysykkel.no/station_status.json","https://gbfs.urbansharing.com/bergenbysykkel.no/station_information.json","https://gbfs.urbansharing.com/bergenbysykkel.no/station_status.json","https://gbfs.urbansharing.com/trondheimbysykkel.no/station_information.json","https://gbfs.urbansharing.com/trondheimbysykkel.no/station_status.json"],
+    read: (all) => {
+      const CITY = ['Oslo', 'Bergen', 'Trondheim'], rows = [];
+      for (let i = 0; i < CITY.length; i++) {
+        const info = list(all[2 * i]?.data?.stations, 'bikes'), stat = new Map(list(all[2 * i + 1]?.data?.stations, 'bikes').map((x) => [x.station_id, x]));
+        for (const x of info) { const st = stat.get(x.station_id); if (!st || st.is_installed === false) continue; rows.push({ city: CITY[i], name: s(x.name, 80), bikes: num(st.num_bikes_available), docks: num(st.num_docks_available), lat: num(x.lat), lon: num(x.lon), at: iso((st.last_reported || 0) * 1000) }); }
+      }
+      const ok = rows.filter((r) => r.name && r.lat !== null && r.lon !== null);
+      return { asof: ok.map((r) => r.at).filter(Boolean).sort().at(-1) ?? null, rows: ok };
+    },
+  },
   dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
   datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
 };

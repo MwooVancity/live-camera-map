@@ -4,7 +4,7 @@ Goal: every GEV layer on our own pages, globe-first, licensed. Old plans: docs/a
 
 ## Next (top to bottom; the Stop hook reads this heading)
 Source of truth: graphify-out/graph.json + docs/chatgpt-prompts/2026-12-07-gev-feature-list.md. Port rows in order; each = licence row check, globe layer, test, commit.
-1. NOW: Bike share: only feeds whose own licence allows commercial reuse (MobilityData 12-07).
+1. NOW: Bike share more cities: AMBici (CC0), Madrid, Barcelona (own licences); Oslo/Bergen/Trondheim done 12-07.
 2. Air quality on globe (OpenAQ yes 12-07): needs OPENAQ_API_KEY in CI; provider + licence on every station.
 3. Data Library layers (NWS alerts, tides, EONET, volcanoes) as globe layers.
 4. OWNER: deploy hold (production.yml off); go-live word; UCDP token; Fuel UK; Roundshot partnership; Sweden login.
