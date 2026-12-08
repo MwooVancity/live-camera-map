@@ -442,6 +442,11 @@ export const PARTS = {
     perm: ['nasa-epic'], url: 'https://epic.gsfc.nasa.gov/api/natural',
     read: (d) => { const rows = list(d, 'epic').map((x) => ({ image: s(x.image, 40), at: iso(String(x.date || '').replace(' ', 'T') + 'Z'), lat: num(x.centroid_coordinates?.lat), lon: num(x.centroid_coordinates?.lon) })).filter((r) => /^epic_1b_\d{14}$/.test(r.image) && r.at && r.lat !== null && r.lon !== null); return { asof: rows.map((r) => r.at).sort().at(-1) ?? null, rows }; },
   },
+  // NO2 pollution picture: latest day NASA GIBS has for the TROPOMI tropospheric NO2 layer (read from its capabilities file); the globe loads the picture from GIBS
+  no2: {
+    perm: ['nasa-gibs-wmts-tiles-worldview-snapshots-and-nasa-cmr-granule-catalog'], text: true, url: 'https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/wmts.cgi?SERVICE=WMTS&REQUEST=GetCapabilities',
+    read: (xml) => { const s = String(xml), i = s.indexOf('<ows:Identifier>TROPOMI_L2_Nitrogen_Dioxide_Tropospheric_Column<'); if (i < 0) throw new Error('NO2 layer not in GIBS capabilities'); const blk = s.slice(i, s.indexOf('</Layer>', i)); const ends = [...blk.matchAll(/<Value>[^<]*?\/(\d{4}-\d{2}-\d{2})\/P1D<\/Value>/g)].map((m) => m[1]).sort(); const day = ends.at(-1); if (!day) throw new Error('no NO2 dates'); return { asof: day + 'T12:00:00Z', rows: [{ day }] }; },
+  },
   dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
   datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
 };

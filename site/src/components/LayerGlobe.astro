@@ -9,8 +9,9 @@ const total = layers.reduce((n, l) => n + l.items.length, 0);
 ---
 <section class="lg" aria-label={label}>
   <ul class="lg-switches" aria-label="Layers on this globe">
-    {layers.map((l) => <li><button type="button" aria-pressed="true" data-id={l.id}><i style={`background:${l.color};box-shadow:0 0 10px ${l.color}`}></i>{l.name} <b>{l.items.length}</b></button></li>)}
+    {layers.map((l) => <li><button type="button" aria-pressed={l.overlay ? 'false' : 'true'} data-id={l.id}><i style={`background:${l.color};box-shadow:0 0 10px ${l.color}`}></i>{l.name} <b>{l.overlay ? 'map' : l.items.length}</b></button></li>)}
   </ul>
+  <p class="lg-ovnote" hidden></p>
   <div class="lg-earth" role="img" aria-label={`${label}: ${total} items on a 3D Earth. Drag to turn it, tap a dot for details.`} data-earth={earth}><canvas aria-hidden="true"></canvas></div>
   <div class="lg-zoom"><button type="button" data-z="1.5" aria-label="Zoom in">+</button><button type="button" data-z="0.667" aria-label="Zoom out">−</button></div>
   <div class="lg-card" hidden role="dialog" aria-live="polite"><button type="button" class="lg-x" aria-label="Close">×</button><p class="lg-kind"></p><h3></h3><ul></ul><div class="lg-pics"></div><p class="lg-src"></p></div>
@@ -21,9 +22,9 @@ const total = layers.reduce((n, l) => n + l.items.length, 0);
   for (const root of document.querySelectorAll<HTMLElement>('section.lg')) {
     const box = root.querySelector<HTMLElement>('.lg-earth')!, cv = box.querySelector('canvas')!, card = root.querySelector<HTMLElement>('.lg-card')!;
     type Item = [number, number, number, string, string[], string, string, [string, string][]?];
-    type Layer = { id: string; name: string; color: string; checked: string; credit: string; items: Item[]; lines?: number[][]; on?: boolean; buf?: WebGLBuffer; lbuf?: WebGLBuffer; ln?: number; rgb?: number[] };
+    type Layer = { id: string; name: string; color: string; checked: string; credit: string; items: Item[]; lines?: number[][]; overlay?: { url: string; note: string }; on?: boolean; buf?: WebGLBuffer; lbuf?: WebGLBuffer; ln?: number; rgb?: number[] };
     const layers: Layer[] = JSON.parse(root.querySelector('.lg-data')!.textContent!);
-    for (const l of layers) { l.on = true; l.rgb = [1, 3, 5].map((i) => parseInt(l.color.slice(i, i + 2), 16) / 255); }
+    for (const l of layers) { l.on = !l.overlay; l.rgb = [1, 3, 5].map((i) => parseInt(l.color.slice(i, i + 2), 16) / 255); }
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     const img = new Image();
     const rad = Math.PI / 180;
@@ -31,9 +32,10 @@ const total = layers.reduce((n, l) => n + l.items.length, 0);
     // ponytail: simple declination formula, no equation of time (up to ~4 degrees east-west); use a full solar model if the line must be exact
     const sun = (ms: number): [number, number] => { const d = new Date(ms), n = (ms - Date.UTC(d.getUTCFullYear(), 0, 0)) / 864e5, h = d.getUTCHours() + d.getUTCMinutes() / 60; return [-23.44 * rad * Math.cos((2 * Math.PI / 365) * (n + 10)), ((((12 - h) * 15 + 540) % 360) - 180) * rad]; };
     const all = layers.flatMap((l) => l.items), mean = (k: number) => all.reduce((s, i) => s + i[k], 0) / Math.max(1, all.length);
-    let lo = mean(1) * rad, la = Math.max(-75, Math.min(75, mean(0))) * rad, W = 0, H = 0, cx = 0, cy = 0, R = 0, drag: [number, number] | null = null, moved = 0, hold = 0, seen = true, last = 0, queued = false;
+    // ponytail: a picture-only globe opens over Eurasia (most people and most NO2); per-layer start view if another picture layer needs one
+    let lo = (all.length ? mean(1) : 80) * rad, la = (all.length ? Math.max(-75, Math.min(75, mean(0))) : 30) * rad, W = 0, H = 0, cx = 0, cy = 0, R = 0, drag: [number, number] | null = null, moved = 0, hold = 0, seen = true, last = 0, queued = false;
     const spread = Math.max(2, ...all.map((i) => Math.max(Math.abs(i[0] - mean(0)), Math.abs(i[1] - mean(1)) * Math.cos(mean(0) * rad))));
-    let zoom = Math.max(1, Math.min(2.2, 40 / spread)), place = () => {};
+    let zoom = all.length ? Math.max(1, Math.min(2.2, 40 / spread)) : 1, place = () => {};
     let draw = () => {};
     for (const b of root.querySelectorAll<HTMLButtonElement>('.lg-zoom button')) b.addEventListener('click', () => { zoom = Math.max(1, Math.min(12, zoom * Number(b.dataset.z))); card.hidden = true; place(); });
     const when = (t: string) => { const h = Math.round((Date.now() - Date.parse(t)) / 36e5); return !t ? 'Unknown' : h < 1 ? 'under an hour ago' : h < 48 ? h + ' hours ago' : Math.round(h / 24) + ' days ago'; };
@@ -95,19 +97,20 @@ const total = layers.reduce((n, l) => n + l.items.length, 0);
         }
       } catch { /* no crime line when the police API does not answer */ }
     };
-    for (const b of root.querySelectorAll<HTMLButtonElement>('.lg-switches button')) b.addEventListener('click', () => { const l = layers.find((x) => x.id === b.dataset.id)!; l.on = !l.on; b.setAttribute('aria-pressed', String(l.on)); card.hidden = true; draw(); });
+    for (const b of root.querySelectorAll<HTMLButtonElement>('.lg-switches button')) b.addEventListener('click', () => { const l = layers.find((x) => x.id === b.dataset.id)!; l.on = !l.on; b.setAttribute('aria-pressed', String(l.on)); card.hidden = true; const on = layers.find((x) => x.on && x.overlay), note = root.querySelector<HTMLElement>('.lg-ovnote')!; const help = root.querySelector<HTMLElement>('.lg-help')!; help.dataset.d ??= help.textContent!; help.textContent = layers.some((x) => x.on && x.items.length) ? help.dataset.d : help.dataset.d.replace('Tap a glowing dot for details, or an empty spot to see what is there.', 'Tap anywhere to see what is there.'); note.hidden = !on; note.replaceChildren(); if (on) { const sc = document.createElement('span'); sc.className = 'lg-scale'; sc.append('clean', document.createElement('i'), 'heavy'); const t = document.createElement('span'); t.textContent = on.overlay!.note; note.append(sc, t); } draw(); });
     const start = () => {
       const gl = cv.getContext('webgl', { alpha: true, antialias: true, powerPreference: 'low-power' });
       if (!gl) return;
       const prog = (v: string, f: string) => { const p = gl.createProgram()!; for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]] as const) { const sh = gl.createShader(t)!; gl.shaderSource(sh, s); gl.compileShader(sh); gl.attachShader(p, sh); } gl.linkProgram(p); return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null; };
-      const globe = prog('attribute vec2 a;varying vec2 q;uniform vec2 c,s;void main(){q=(a-c)/s;gl_Position=vec4(a,0.,1.);}', `precision highp float;varying vec2 q;uniform sampler2D t;uniform float lo,la,sla,slo;
+      const globe = prog('attribute vec2 a;varying vec2 q;uniform vec2 c,s;void main(){q=(a-c)/s;gl_Position=vec4(a,0.,1.);}', `precision highp float;varying vec2 q;uniform sampler2D t,ov;uniform float lo,la,sla,slo,ovOn;
         void main(){float r=length(q);
           if(r>1.){float g=exp(-(r-1.)*14.)*.34*(.55+.45*dot(normalize(q),vec2(-.6,.8)));gl_FragColor=vec4(vec3(0.,.83,1.)*g,g);return;}
           vec3 n=vec3(q,sqrt(1.-r*r));float y=n.y*cos(la)+n.z*sin(la),z=n.z*cos(la)-n.y*sin(la);
           vec2 u=vec2(fract((atan(n.x,z)+lo)/6.2831853+.5),.5-asin(clamp(y,-1.,1.))/3.1415927);
           vec3 k=texture2D(t,u).rgb;float d=.5+.75*max(0.,dot(n,normalize(vec3(-.45,.5,.75))));
           float gp=asin(clamp(y,-1.,1.)),gl=(u.x-.5)*6.2831853,cz=sin(gp)*sin(sla)+cos(gp)*cos(sla)*cos(gl-slo);d*=mix(.35,1.35,smoothstep(-.1,.12,cz));
-          float e=pow(1.-n.z,3.);float lum=dot(k,vec3(.3,.59,.11));gl_FragColor=vec4(mix(vec3(lum),k,.35)*d*.42+vec3(0.,.5,.68)*e*.8+vec3(1.,.75,.35)*exp(-cz*cz*9000.)*.25,1.);}`);
+          float e=pow(1.-n.z,3.);float lum=dot(k,vec3(.3,.59,.11));vec3 c=mix(vec3(lum),k,.35)*d*.42+vec3(0.,.5,.68)*e*.8+vec3(1.,.75,.35)*exp(-cz*cz*9000.)*.25*(1.-.75*ovOn);
+          vec4 o=texture2D(ov,u);float q=o.r-o.g,w=ovOn*o.a*smoothstep(.03,.3,q);vec3 hot=mix(vec3(1.,.72,.18),vec3(1.,.18,.08),smoothstep(.25,.7,q));gl_FragColor=vec4(mix(c,hot,w)+hot*w*.25,1.);}`);
       // each point: lat, lon, size; the glow takes the layer colour
       const dots = prog('attribute vec3 p;uniform vec2 c,s;uniform float lo,la,w;varying float o;void main(){float h=p.y-lo;vec3 n=vec3(cos(p.x)*sin(h),sin(p.x),cos(p.x)*cos(h));vec3 m=vec3(n.x,n.y*cos(la)-n.z*sin(la),n.y*sin(la)+n.z*cos(la));o=m.z;gl_Position=vec4(c+m.xy*s,0.,1.);gl_PointSize=w*(.6+3.2*p.z*p.z);}',
         'precision mediump float;varying float o;uniform vec3 k;void main(){if(o<.02)discard;float r=length(gl_PointCoord-.5)*2.;if(r>1.)discard;float a=(exp(-r*r*10.)*.95+exp(-r*r*2.5)*.3)*smoothstep(.02,.3,o);gl_FragColor=vec4(k*a+vec3(1.)*exp(-r*r*40.)*.5*a,a*.85);}');
@@ -131,11 +134,15 @@ const total = layers.reduce((n, l) => n + l.items.length, 0);
       gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
       for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      // picture layer (one at a time): loaded only when its switch is first turned on, straight from the provider, never stored by us
+      const ovTex = gl.createTexture(); let ovReady = '', ovWant = '';
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, ovTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); gl.activeTexture(gl.TEXTURE0);
+      const ovLoad = (url: string) => { if (ovWant === url) return; ovWant = url; const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => { if (ovWant !== url) return; gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, ovTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.activeTexture(gl.TEXTURE0); ovReady = url; draw(); }; im.src = url; };
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       const set = (p: WebGLProgram) => { const u = (n: string) => gl.getUniformLocation(p, n); gl.uniform2f(u('c'), (cx / W) * 2 - 1, 1 - (cy / H) * 2); gl.uniform2f(u('s'), (R / W) * 2, (R / H) * 2); gl.uniform1f(u('lo'), lo); gl.uniform1f(u('la'), la); return u; };
       draw = () => {
         gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-        gl.useProgram(globe); gl.bindBuffer(gl.ARRAY_BUFFER, quad); let a = gl.getAttribLocation(globe, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0); { const ug = set(globe), [sa, so] = sun(Date.now()); gl.uniform1f(ug('sla'), sa); gl.uniform1f(ug('slo'), so); } gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        gl.useProgram(globe); gl.bindBuffer(gl.ARRAY_BUFFER, quad); let a = gl.getAttribLocation(globe, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0); { const ug = set(globe), [sa, so] = sun(Date.now()); gl.uniform1f(ug('sla'), sa); gl.uniform1f(ug('slo'), so); const ovl = layers.find((l) => l.on && l.overlay); if (ovl) ovLoad(ovl.overlay!.url); gl.uniform1i(ug('t'), 0); gl.uniform1i(ug('ov'), 1); gl.uniform1f(ug('ovOn'), ovl && ovReady === ovl.overlay!.url ? 1 : 0); } gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         if (edgeBuf) { gl.useProgram(edges); gl.bindBuffer(gl.ARRAY_BUFFER, edgeBuf); a = gl.getAttribLocation(edges, 'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0); set(edges); gl.drawArrays(gl.LINES, 0, edgeN); }
         if (layers.some((l) => l.on && l.ln)) { gl.useProgram(outline); const uo = set(outline); a = gl.getAttribLocation(outline, 'p'); gl.enableVertexAttribArray(a); for (const l of layers) if (l.on && l.ln) { gl.bindBuffer(gl.ARRAY_BUFFER, l.lbuf!); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0); gl.uniform3f(uo('k'), l.rgb![0], l.rgb![1], l.rgb![2]); gl.drawArrays(gl.LINES, 0, l.ln); } }
         gl.useProgram(dots); const u = set(dots); const w = Math.max(10, R / zoom / 22) * (cv.width / W); a = gl.getAttribLocation(dots, 'p'); gl.enableVertexAttribArray(a);
@@ -167,6 +174,9 @@ const total = layers.reduce((n, l) => n + l.items.length, 0);
   .lg-switches { list-style: none; padding: 0; margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 8px; }
   .lg-switches button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--glass-line, rgba(255,255,255,.1)); border-radius: 999px; background: rgba(255,255,255,.04); color: var(--fg); font: 500 .92rem var(--font-body, sans-serif); white-space: nowrap; cursor: pointer; }
   .lg-switches button[aria-pressed='false'] { opacity: .45; } .lg-switches button[aria-pressed='false'] i { box-shadow: none !important; background: transparent !important; outline: 1px solid currentColor; }
+  .lg-ovnote { margin: 8px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: .95rem; }
+  .lg-scale { display: inline-flex; align-items: center; gap: 6px; font: .8rem var(--font-mono, monospace); color: var(--label, #a9c3cc); }
+  .lg-scale i { display: inline-block; width: 96px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, transparent, #ffb82e 35%, #ff2e14); border: 1px solid #333; }
   .lg-help { margin: 6px 0 0; font-size: .9rem; color: var(--label, #a9c3cc); }
   .lg-switches i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; } .lg-switches b { color: var(--label, #a9c3cc); font-weight: 500; }
   .lg-earth { position: relative; height: min(78vh, 680px); border-radius: 14px; overflow: hidden; touch-action: pan-y; cursor: grab; background: radial-gradient(circle at 50% 50%, rgba(0,212,255,.08), transparent 60%), #05060b; }

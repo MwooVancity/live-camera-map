@@ -2765,7 +2765,7 @@
       "category": "weather+earth",
       "name": "NO2 pollution (Sentinel-5P)",
       "from": "world-monitor-features s6",
-      "status": "candidate",
+      "status": "built",
       "source": "ESA/Copernicus",
       "feedUrl": "",
       "licenceQuote": "unknown",
