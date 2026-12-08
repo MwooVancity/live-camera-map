@@ -4,8 +4,8 @@ Goal: every GEV layer on our own pages, globe-first, licensed. Old plans: docs/a
 
 ## Next (top to bottom; the Stop hook reads this heading)
 Source of truth: graphify-out/graph.json + docs/chatgpt-prompts/2026-12-07-gev-feature-list.md. Port rows in order; each = licence row check, globe layer, test, commit.
-1. WAITING 2026-12-08 on: owner NASA picture approval (GIBS imagery is NASA pictures; tests/licensing/evidence.test.mjs rule 2) for: Picture overlay on the globe (phone+desktop screenshots, critic) to unlock NO2 (GIBS TROPOMI), LHASA landslides, NSIDC sea ice. Camera rows done 12-08 (tracker notes). Licence per item: mobility-database, radio-aporee; ndw feed licence unconfirmed.
-2. OWNER: approve Iceland webcam pictures; go-live word; London buses need a BODS account; GloFAS EWDS account; approve NASA pictures on cards (EPIC + storm cards); keys: 511NY, AISStream, NPS; accounts: Network Rail, opentransportdata.swiss; reply to IAEA PRIS with the page link once built; GBIF asked what "pictures" means; UCDP token; Fuel UK; Roundshot partnership; Sweden login.
+1. NOW: Picture overlay (NASA approved 12-08) on the globe (phone+desktop screenshots, critic) to unlock NO2 (GIBS TROPOMI), LHASA landslides, NSIDC sea ice. Camera rows done 12-08 (tracker notes). Licence per item: mobility-database, radio-aporee; ndw feed licence unconfirmed.
+2. OWNER: approve Iceland webcam pictures; go-live word; London buses: BODS account; GloFAS EWDS account; keys: 511NY, AISStream, NPS; accounts: Network Rail, opentransportdata.swiss; reply to IAEA PRIS with the page link once built; GBIF asked what "pictures" means; Estonia cameras: register at tarktee.ee DATEX II form; UCDP token; Fuel UK; Roundshot partnership; Sweden login.
 3. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
 
 ## Facts to keep
