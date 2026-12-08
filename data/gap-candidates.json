@@ -2277,7 +2277,7 @@
       "category": "weather+earth",
       "name": "Sea ice extent",
       "from": "gap-v3-part2-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "NSIDC",
       "feedUrl": "/data/G02135",
       "licenceQuote": "cite as condition of use",
@@ -2289,7 +2289,7 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 3,
-      "note": "Earthdata login",
+      "note": "Earthdata login; 12-08: built from GHRSST MUR25 sea ice concentration via NASA GIBS (shown as ice extent), not NSIDC files",
       "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
       "helper12_08": {
         "verdict": "ALLOWED",
