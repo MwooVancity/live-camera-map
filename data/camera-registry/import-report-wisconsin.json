@@ -1,0 +1,9 @@
+{
+ "generatedAt": "2026-12-08T17:34:43.810Z",
+ "source": "https://511wi.gov/api/v2/get/cameras",
+ "raw": 495,
+ "dropped": {
+  "badCoords": 34
+ },
+ "total": 461
+}

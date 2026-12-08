@@ -98,7 +98,7 @@ export function cctvSources(rows, cap = CAMERA_CAP) {
 export function mapOnlySources(perms, now = new Date()) {
   const rowed = new Set(perms.map((p) => p.id));
   const open = new Set(GEV_PACKS.map((p) => p.sourceId).filter((id) => !rowed.has(PERMISSION_ROW[id] || id)));
-  for (const [row, src] of [['georgia-511-cameras', 'georgia-511'], ['idaho-511-cameras', 'idaho-511'], ['udot-cameras', 'udot-traffic'], ['ohgo-cameras', 'ohgo']]) if (isEnabled(perms.find((p) => p.id === row), now)) open.add(src); // owner-approved link-only rows (2026-11-25, 2026-12-06)
+  for (const [row, src] of [['georgia-511-cameras', 'georgia-511'], ['idaho-511-cameras', 'idaho-511'], ['udot-cameras', 'udot-traffic'], ['az-511-cameras', 'az-511'], ['wi-511-cameras', 'wi-511'], ['ak-511-cameras', 'ak-511'], ['mb-511-cameras', 'mb-511'], ['nb-511-cameras', 'nb-511'], ['ohgo-cameras', 'ohgo']]) if (isEnabled(perms.find((p) => p.id === row), now)) open.add(src); // owner-approved link-only rows (2026-11-25, 2026-12-06)
   return open;
 }
 

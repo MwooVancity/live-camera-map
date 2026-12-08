@@ -36,6 +36,11 @@
   "tfl-jamcams": "tfl-jamcam-cameras",
   "toronto-traffic": "toronto-traffic-cameras",
   "idaho-511": "idaho-511-cameras",
+  "az-511": "az-511-cameras",
+  "wi-511": "wi-511-cameras",
+  "ak-511": "ak-511-cameras",
+  "mb-511": "mb-511-cameras",
+  "nb-511": "nb-511-cameras",
   "udot-traffic": "udot-cameras",
   "ohgo": "ohgo-cameras"
  }

@@ -57,6 +57,36 @@
       "quote": "Yes",
       "by": "Mike (owner), in chat 2026-11-25: asked 'Taiwan's Water Resources Agency has an explicit open licence (Government Open Data License 1.0), and 132 river cameras are ready to turn on. Open them link-only like the other two?' he answered 'Yes'",
       "scope": "THIS SOURCE ID ONLY (taiwan-wra-cameras): the row may be allowed_per_doc (Government Open Data License 1.0) and only link-only, with the attribution shown wherever its cameras appear; imagePermission stays unverified. Does not open any other source."
+    },
+    {
+      "id": "az-511-cameras",
+      "approvedAt": "2026-12-08",
+      "by": "Mike (owner), in chat 2026-12-08: \"just add everything\" (asked to add every source we hold keys for; same terms as Idaho/Utah)",
+      "scope": "This source id only. Link-only: camera names, coordinates and the link to the agency's own camera page; no pictures, no image embed, no image cache. Removed the same day if the agency objects."
+    },
+    {
+      "id": "wi-511-cameras",
+      "approvedAt": "2026-12-08",
+      "by": "Mike (owner), in chat 2026-12-08: \"just add everything\" (asked to add every source we hold keys for; same terms as Idaho/Utah)",
+      "scope": "This source id only. Link-only: camera names, coordinates and the link to the agency's own camera page; no pictures, no image embed, no image cache. Removed the same day if the agency objects."
+    },
+    {
+      "id": "ak-511-cameras",
+      "approvedAt": "2026-12-08",
+      "by": "Mike (owner), in chat 2026-12-08: \"just add everything\" (asked to add every source we hold keys for; same terms as Idaho/Utah)",
+      "scope": "This source id only. Link-only: camera names, coordinates and the link to the agency's own camera page; no pictures, no image embed, no image cache. Removed the same day if the agency objects."
+    },
+    {
+      "id": "mb-511-cameras",
+      "approvedAt": "2026-12-08",
+      "by": "Mike (owner), in chat 2026-12-08: \"just add everything\" (asked to add every source we hold keys for; same terms as Idaho/Utah)",
+      "scope": "This source id only. Link-only: camera names, coordinates and the link to the agency's own camera page; no pictures, no image embed, no image cache. Removed the same day if the agency objects."
+    },
+    {
+      "id": "nb-511-cameras",
+      "approvedAt": "2026-12-08",
+      "by": "Mike (owner), in chat 2026-12-08: \"just add everything\" (asked to add every source we hold keys for; same terms as Idaho/Utah)",
+      "scope": "This source id only. Link-only: camera names, coordinates and the link to the agency's own camera page; no pictures, no image embed, no image cache. Removed the same day if the agency objects."
     }
   ],
   "pictureDisplay": {

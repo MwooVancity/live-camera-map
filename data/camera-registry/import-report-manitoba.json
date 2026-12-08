@@ -1,0 +1,9 @@
+{
+ "generatedAt": "2026-12-08T17:34:45.049Z",
+ "source": "https://www.manitoba511.ca/api/v2/get/cameras",
+ "raw": 59,
+ "dropped": {
+  "notEnabled": 12
+ },
+ "total": 47
+}

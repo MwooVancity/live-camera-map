@@ -35,6 +35,11 @@ jobs:
           OPENAQ_API_KEY: ${{ secrets.OPENAQ_API_KEY }}
           IDAHO511_KEY: ${{ secrets.IDAHO511_KEY }}
           UDOT_KEY: ${{ secrets.UDOT_KEY }}
+          AZ511_KEY: ${{ secrets.AZ511_KEY }}
+          WISCONSIN511_KEY: ${{ secrets.WISCONSIN511_KEY }}
+          ALASKA511_KEY: ${{ secrets.ALASKA511_KEY }}
+          MANITOBA511_KEY: ${{ secrets.MANITOBA511_KEY }}
+          NEWBRUNSWICK511_KEY: ${{ secrets.NEWBRUNSWICK511_KEY }}
           OHGO_KEY: ${{ secrets.OHGO_KEY }}
         run: node ops/importers/run-all.mjs
       - name: Camera health check (previous result from the deployed site, 18 min time budget shared fairly by source)

@@ -10146,6 +10146,161 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "az-511-cameras",
+      "name": "Arizona 511 traffic cameras, Arizona Department of Transportation (AZ511) (az511.com developer API /api/v2/get/cameras)",
+      "section": "Camera registry sources (read by ops/importers/ibi511.mjs)",
+      "folder": "",
+      "licence": "No terms of use page was found for the Arizona 511 developer API (read by Claude 2026-12-08): https://az511.com/developers/doc states only that a key is required and \"Throttling is enabled.\" Feed: https://az511.com/api/v2/get/cameras (developer key on the owner account, kept in the AZ511_KEY secret, never written). OWNER APPROVAL: shown only under the owner decision of 2026-12-08 recorded in data/owner-approvals.json (sources[] entry az-511-cameras, this source only): link-only. Only Enabled views whose Url is the agency map Cctv/<view Id> with the same Id are kept.",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "owner approval 2026-12-08 for this source only (data/owner-approvals.json sources[] az-511-cameras, \"just add everything\"): no terms of use were found, so nothing permits or forbids reuse; link-only (names, coordinates and the agency camera link), no pictures; remove the same day if the agency objects",
+      "ownerApprovedAt": "2026-12-08",
+      "attribution": "Arizona Department of Transportation (AZ511)",
+      "provenance": "https://az511.com/developers/doc, read 2026-12-08",
+      "imageStatus": "unverified: no licence or terms found for the picture files; link-out only, no picture is fetched, stored or shown",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude-doc-read",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "metadataPermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": "https://az511.com/developers/doc"
+      },
+      "metadataGrandfather": {
+        "reason": "owner approval 2026-12-06 (data/owner-approvals.json sources[] idaho-511-cameras): no terms of use were found, so nothing permits or forbids reuse; shown link-only under that approval for this source only"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      },
+      "enabled": true
+    },
+    {
+      "id": "wi-511-cameras",
+      "name": "Wisconsin 511 traffic cameras, Wisconsin Department of Transportation (511WI) (511wi.gov developer API /api/v2/get/cameras)",
+      "section": "Camera registry sources (read by ops/importers/ibi511.mjs)",
+      "folder": "",
+      "licence": "No terms of use page was found for the Wisconsin 511 developer API (read by Claude 2026-12-08): https://511wi.gov/developers/doc states only that a key is required and \"Throttling is enabled.\" Feed: https://511wi.gov/api/v2/get/cameras (developer key on the owner account, kept in the WISCONSIN511_KEY secret, never written). OWNER APPROVAL: shown only under the owner decision of 2026-12-08 recorded in data/owner-approvals.json (sources[] entry wi-511-cameras, this source only): link-only. Only Enabled views whose Url is the agency map Cctv/<view Id> with the same Id are kept.",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "owner approval 2026-12-08 for this source only (data/owner-approvals.json sources[] wi-511-cameras, \"just add everything\"): no terms of use were found, so nothing permits or forbids reuse; link-only (names, coordinates and the agency camera link), no pictures; remove the same day if the agency objects",
+      "ownerApprovedAt": "2026-12-08",
+      "attribution": "Wisconsin Department of Transportation (511WI)",
+      "provenance": "https://511wi.gov/developers/doc, read 2026-12-08",
+      "imageStatus": "unverified: no licence or terms found for the picture files; link-out only, no picture is fetched, stored or shown",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude-doc-read",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "metadataPermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": "https://511wi.gov/developers/doc"
+      },
+      "metadataGrandfather": {
+        "reason": "owner approval 2026-12-06 (data/owner-approvals.json sources[] idaho-511-cameras): no terms of use were found, so nothing permits or forbids reuse; shown link-only under that approval for this source only"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      },
+      "enabled": true
+    },
+    {
+      "id": "ak-511-cameras",
+      "name": "Alaska 511 traffic cameras, Alaska Department of Transportation and Public Facilities (511 Alaska) (511.alaska.gov developer API /api/v2/get/cameras)",
+      "section": "Camera registry sources (read by ops/importers/ibi511.mjs)",
+      "folder": "",
+      "licence": "No terms of use page was found for the Alaska 511 developer API (read by Claude 2026-12-08): https://511.alaska.gov/developers/doc states only that a key is required and \"Throttling is enabled.\" Feed: https://511.alaska.gov/api/v2/get/cameras (developer key on the owner account, kept in the ALASKA511_KEY secret, never written). OWNER APPROVAL: shown only under the owner decision of 2026-12-08 recorded in data/owner-approvals.json (sources[] entry ak-511-cameras, this source only): link-only. Only Enabled views whose Url is the agency map Cctv/<view Id> with the same Id are kept.",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "owner approval 2026-12-08 for this source only (data/owner-approvals.json sources[] ak-511-cameras, \"just add everything\"): no terms of use were found, so nothing permits or forbids reuse; link-only (names, coordinates and the agency camera link), no pictures; remove the same day if the agency objects",
+      "ownerApprovedAt": "2026-12-08",
+      "attribution": "Alaska Department of Transportation and Public Facilities (511 Alaska)",
+      "provenance": "https://511.alaska.gov/developers/doc, read 2026-12-08",
+      "imageStatus": "unverified: no licence or terms found for the picture files; link-out only, no picture is fetched, stored or shown",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude-doc-read",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "metadataPermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": "https://511.alaska.gov/developers/doc"
+      },
+      "metadataGrandfather": {
+        "reason": "owner approval 2026-12-06 (data/owner-approvals.json sources[] idaho-511-cameras): no terms of use were found, so nothing permits or forbids reuse; shown link-only under that approval for this source only"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      },
+      "enabled": true
+    },
+    {
+      "id": "mb-511-cameras",
+      "name": "Manitoba 511 traffic cameras, Manitoba Transportation and Infrastructure (Manitoba 511) (manitoba511.ca developer API /api/v2/get/cameras)",
+      "section": "Camera registry sources (read by ops/importers/ibi511.mjs)",
+      "folder": "",
+      "licence": "No terms of use page was found for the Manitoba 511 developer API (read by Claude 2026-12-08): https://www.manitoba511.ca/developers/doc states only that a key is required and \"Throttling is enabled.\" The same page names the Government of Manitoba's OpenMB Information and Data Use Licence for its datasets. Feed: https://www.manitoba511.ca/api/v2/get/cameras (developer key on the owner account, kept in the MANITOBA511_KEY secret, never written). OWNER APPROVAL: shown only under the owner decision of 2026-12-08 recorded in data/owner-approvals.json (sources[] entry mb-511-cameras, this source only): link-only. Only Enabled views whose Url is the agency map Cctv/<view Id> with the same Id are kept.",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "owner approval 2026-12-08 for this source only (data/owner-approvals.json sources[] mb-511-cameras, \"just add everything\"): no terms of use were found, so nothing permits or forbids reuse; link-only (names, coordinates and the agency camera link), no pictures; remove the same day if the agency objects",
+      "ownerApprovedAt": "2026-12-08",
+      "attribution": "Manitoba Transportation and Infrastructure (Manitoba 511)",
+      "provenance": "https://www.manitoba511.ca/developers/doc, read 2026-12-08",
+      "imageStatus": "unverified: no licence or terms found for the picture files; link-out only, no picture is fetched, stored or shown",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude-doc-read",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "metadataPermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": "https://www.manitoba511.ca/developers/doc"
+      },
+      "metadataGrandfather": {
+        "reason": "owner approval 2026-12-06 (data/owner-approvals.json sources[] idaho-511-cameras): no terms of use were found, so nothing permits or forbids reuse; shown link-only under that approval for this source only"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      },
+      "enabled": true
+    },
+    {
+      "id": "nb-511-cameras",
+      "name": "New Brunswick 511 traffic cameras, New Brunswick Department of Transportation and Infrastructure (511 New Brunswick) (511.gnb.ca developer API /api/v2/get/cameras)",
+      "section": "Camera registry sources (read by ops/importers/ibi511.mjs)",
+      "folder": "",
+      "licence": "No terms of use page was found for the New Brunswick 511 developer API (read by Claude 2026-12-08): https://511.gnb.ca/developers/doc states only that a key is required and \"Throttling is enabled.\" Feed: https://511.gnb.ca/api/v2/get/cameras (developer key on the owner account, kept in the NEWBRUNSWICK511_KEY secret, never written). OWNER APPROVAL: shown only under the owner decision of 2026-12-08 recorded in data/owner-approvals.json (sources[] entry nb-511-cameras, this source only): link-only. Only Enabled views whose Url is the agency map Cctv/<view Id> with the same Id are kept.",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "owner approval 2026-12-08 for this source only (data/owner-approvals.json sources[] nb-511-cameras, \"just add everything\"): no terms of use were found, so nothing permits or forbids reuse; link-only (names, coordinates and the agency camera link), no pictures; remove the same day if the agency objects",
+      "ownerApprovedAt": "2026-12-08",
+      "attribution": "New Brunswick Department of Transportation and Infrastructure (511 New Brunswick)",
+      "provenance": "https://511.gnb.ca/developers/doc, read 2026-12-08",
+      "imageStatus": "unverified: no licence or terms found for the picture files; link-out only, no picture is fetched, stored or shown",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude-doc-read",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "metadataPermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": "https://511.gnb.ca/developers/doc"
+      },
+      "metadataGrandfather": {
+        "reason": "owner approval 2026-12-06 (data/owner-approvals.json sources[] idaho-511-cameras): no terms of use were found, so nothing permits or forbids reuse; shown link-only under that approval for this source only"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      },
+      "enabled": true
     }
   ]
 }

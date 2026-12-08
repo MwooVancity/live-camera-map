@@ -78,7 +78,7 @@ export const CONFIG = { concurrency: 6, hostDelayMs: 100, maxRequests: 14000, bu
     // Georgia goes 500 ms apart (at most 2 a second): 3,829 cameras, about 1,900 a run, the whole set every 2 runs = 6 h.
     'georgia-511': { concurrency: 1, hostDelayMs: 500, staleHours: 6, zeroLengthHead: true, needValidators: true, placeholders: [{ contentType: 'image/png', contentLength: 7574 }] },
     // Idaho 511, UDOT Traffic, OHGO (2026-12-06): picture hosts not yet tested by HEAD with a made-up id (no key here, no rows yet), so no request until someone does, like Georgia's 2026-11-28 test.
-    'idaho-511': { skip: 'picture-host-not-reviewed' }, 'udot-traffic': { skip: 'picture-host-not-reviewed' }, ohgo: { skip: 'picture-host-not-reviewed' },
+    'idaho-511': { skip: 'picture-host-not-reviewed' }, 'udot-traffic': { skip: 'picture-host-not-reviewed' }, 'az-511': { skip: 'picture-host-not-reviewed' }, 'wi-511': { skip: 'picture-host-not-reviewed' }, 'ak-511': { skip: 'picture-host-not-reviewed' }, 'mb-511': { skip: 'picture-host-not-reviewed' }, 'nb-511': { skip: 'picture-host-not-reviewed' }, ohgo: { skip: 'picture-host-not-reviewed' },
     'brla-dotd': { concurrency: 1, hostDelayMs: 250, staleHours: 6, zeroLengthHead: true, needValidators: true },
     // taiwan-thb: cctv-ss01..08.thb.gov.tw answers a HEAD with 404. A GET with Range: bytes=0-0 was tested 2026-11-28: the host ignores Range and answers 200 with the
     // whole JPEG (11-24 KB), a made-up camera and every robots.txt drop the connection. No tiny request exists, and 2,354 whole pictures a run is too heavy: unknown by design.

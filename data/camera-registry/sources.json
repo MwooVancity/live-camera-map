@@ -698,5 +698,85 @@
   "license": "IEM disclaimer: public domain for IEM materials; pictures belong to the TV stations (not shown)",
   "licenseUrl": "https://mesonet.agron.iastate.edu/disclaimer.php",
   "reviewedAt": "2026-12-07"
+ },
+ {
+  "id": "az-511",
+  "name": "Arizona 511 traffic cameras (Arizona Department of Transportation (AZ511), az511.com developer API)",
+  "status": "active",
+  "api": {
+   "auth": "developer key (owner account, env only)",
+   "rateLimit": "one call per run; the host allows ten calls every 60 seconds",
+   "docsUrl": "https://az511.com/developers/doc"
+  },
+  "permissions": {
+   "metadata_commercial": "unverified",
+   "image_display": "unverified",
+   "image_caching": "unverified",
+   "image_redistribution": "unverified"
+  },
+  "attribution": "Arizona Department of Transportation (AZ511)",
+  "license": "No terms of use found (checked 2026-12-06); names and links only",
+  "licenseUrl": "https://az511.com/developers/doc",
+  "reviewedAt": "2026-12-06"
+ },
+ {
+  "id": "wi-511",
+  "name": "Wisconsin 511 traffic cameras (Wisconsin Department of Transportation (511WI), 511wi.gov developer API)",
+  "status": "active",
+  "api": {
+   "auth": "developer key (owner account, env only)",
+   "rateLimit": "one call per run; the host allows ten calls every 60 seconds",
+   "docsUrl": "https://511wi.gov/developers/doc"
+  },
+  "permissions": {
+   "metadata_commercial": "unverified",
+   "image_display": "unverified",
+   "image_caching": "unverified",
+   "image_redistribution": "unverified"
+  },
+  "attribution": "Wisconsin Department of Transportation (511WI)",
+  "license": "No terms of use found (checked 2026-12-06); names and links only",
+  "licenseUrl": "https://511wi.gov/developers/doc",
+  "reviewedAt": "2026-12-06"
+ },
+ {
+  "id": "mb-511",
+  "name": "Manitoba 511 traffic cameras (Manitoba Transportation and Infrastructure (Manitoba 511), manitoba511.ca developer API)",
+  "status": "active",
+  "api": {
+   "auth": "developer key (owner account, env only)",
+   "rateLimit": "one call per run; the host allows ten calls every 60 seconds",
+   "docsUrl": "https://www.manitoba511.ca/developers/doc"
+  },
+  "permissions": {
+   "metadata_commercial": "unverified",
+   "image_display": "unverified",
+   "image_caching": "unverified",
+   "image_redistribution": "unverified"
+  },
+  "attribution": "Manitoba Transportation and Infrastructure (Manitoba 511)",
+  "license": "No terms of use found (checked 2026-12-06); names and links only",
+  "licenseUrl": "https://www.manitoba511.ca/developers/doc",
+  "reviewedAt": "2026-12-06"
+ },
+ {
+  "id": "nb-511",
+  "name": "New Brunswick 511 traffic cameras (New Brunswick Department of Transportation and Infrastructure (511 New Brunswick), 511.gnb.ca developer API)",
+  "status": "active",
+  "api": {
+   "auth": "developer key (owner account, env only)",
+   "rateLimit": "one call per run; the host allows ten calls every 60 seconds",
+   "docsUrl": "https://511.gnb.ca/developers/doc"
+  },
+  "permissions": {
+   "metadata_commercial": "unverified",
+   "image_display": "unverified",
+   "image_caching": "unverified",
+   "image_redistribution": "unverified"
+  },
+  "attribution": "New Brunswick Department of Transportation and Infrastructure (511 New Brunswick)",
+  "license": "No terms of use found (checked 2026-12-06); names and links only",
+  "licenseUrl": "https://511.gnb.ca/developers/doc",
+  "reviewedAt": "2026-12-06"
  }
 ]

@@ -1,0 +1,9 @@
+{
+ "generatedAt": "2026-12-08T17:34:45.523Z",
+ "source": "https://511.gnb.ca/api/v2/get/cameras",
+ "raw": 58,
+ "dropped": {
+  "notEnabled": 1
+ },
+ "total": 66
+}

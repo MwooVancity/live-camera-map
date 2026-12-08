@@ -156,6 +156,11 @@ export const REGIONS = {
   ...Object.fromEntries([
     ['idaho', 'idaho-511', 'Idaho Transportation Department (511 Idaho)', '511 Idaho camera list', '511.idaho.gov', 'We found no terms of use for this list'],
     ['utah', 'udot-traffic', 'Utah Department of Transportation (UDOT Traffic)', 'UDOT Traffic camera list', 'udottraffic.utah.gov', 'We found no terms of use for this list (UDOT says its traveler information is provided as a public service)'],
+    ['arizona', 'az-511', 'Arizona Department of Transportation (AZ511)', 'AZ511 camera list', 'az511.com', 'We found no terms of use for this list'],
+    ['wisconsin', 'wi-511', 'Wisconsin Department of Transportation (511WI)', '511WI camera list', '511wi.gov', 'We found no terms of use for this list'],
+    ['alaska', 'ak-511', 'Alaska Department of Transportation and Public Facilities (511 Alaska)', '511 Alaska camera list', '511.alaska.gov', 'We found no terms of use for this list'],
+    ['manitoba', 'mb-511', 'Manitoba Transportation and Infrastructure (Manitoba 511)', 'Manitoba 511 camera list', 'manitoba511.ca', 'We found no terms of use for this list (its developer page names the Manitoba OpenMB open data licence for its datasets)'],
+    ['new-brunswick', 'nb-511', 'New Brunswick Department of Transportation and Infrastructure (511 New Brunswick)', '511 New Brunswick camera list', '511.gnb.ca', 'We found no terms of use for this list'],
     ['ohio', 'ohgo', 'Ohio Department of Transportation (OHGO)', 'OHGO camera list', 'an Ohio DOT picture address', 'The OHGO API terms only set rules against abuse and say nothing about reuse'],
   ].map(([slug, sourceId, agency, list, host, terms]) => [slug, {
     sourceId, agency, cityLimit: 0, credit: true, list, listAll: true,

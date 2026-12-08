@@ -13,7 +13,7 @@ const cams = J('data/camera-registry/cameras.json');
 const rows = new Map(J('data/source-permissions.json').sources.map((r) => [r.id, r]));
 const map = J('data/source-cards.json').map;
 const withCams = sources.filter((s) => cams.some((c) => c.sourceId === s.id));
-const KEYED = ['idaho-511', 'udot-traffic', 'ohgo'];
+const KEYED = ['idaho-511', 'udot-traffic', 'ohgo', 'ak-511'];
 
 test('every registry source with cameras maps to an existing licence row', () => {
   for (const s of withCams) { assert.ok(map[s.id], `no mapping for ${s.id}`); assert.ok(rows.has(map[s.id]), `row ${map[s.id]} missing for ${s.id}`); }

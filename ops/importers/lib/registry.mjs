@@ -120,7 +120,7 @@ export const REGION_COUNTRY = {
   [TW_REGION.slug]: TW_COUNTRY, // Taiwan: one region, the Highway Bureau provincial-road CCTV list (road code and kilometre mark kept as text, no city field, so no city pages)
   [IA_REGION.slug]: IA_COUNTRY, // Iowa: one region, the Iowa DOT's own camera list (route kept as road, DOT type and function kept as text, no city field, so no city pages)
   [GA_REGION.slug]: GA_COUNTRY, // Georgia: one region, GDOT 511GA's camera list as copied by Georgia Emergency Management (road kept as road, direction kept as text, no city field, so no city pages); owner-approved link-out, no licence found
-  [IBI.idaho.region.slug]: US, [IBI.udot.region.slug]: US, // Idaho 511 and UDOT Traffic: one region each, the agency's own IBI 511 camera list (owner-approved link-out, no terms found)
+  [IBI.idaho.region.slug]: US, [IBI.udot.region.slug]: US, [IBI.arizona.region.slug]: US, [IBI.wisconsin.region.slug]: US, [IBI.alaska.region.slug]: US, [IBI.manitoba.region.slug]: CANADA, [IBI.newbrunswick.region.slug]: CANADA, // Idaho 511 and UDOT Traffic: one region each, the agency's own IBI 511 camera list (owner-approved link-out, no terms found)
   ohio: US, // OHGO (Ohio DOT): one region, ODOT's own camera list (ops/importers/ohgo.mjs; owner-approved link-out)
   [SG_REGION.slug]: SG_COUNTRY, // Singapore: one region, LTA's own data.gov.sg camera list (no road or city field, so no city pages)
   [A22_REGION.slug]: A22_COUNTRY, // A22 Brenner motorway (Italy): one region, Autobrennero's own webcams from the Open Data Hub (kilometre mark and carriageway side kept as text, no city field, so no city pages)
