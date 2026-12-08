@@ -2237,7 +2237,7 @@
       "category": "weather+earth",
       "name": "US snow depth",
       "from": "gap-v3-part2-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "NOAA NOHRSC",
       "feedUrl": "https://www.nohrsc.noaa.gov/",
       "licenceQuote": "NOAA PD assumed, unverified",

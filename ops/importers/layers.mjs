@@ -462,6 +462,12 @@ export const PARTS = {
     perm: ['gbif-maps-api'], url: 'https://api.gbif.org/v1/occurrence/search?limit=0',
     read: (d) => { const n = num(d?.count); if (!n) throw new Error('no GBIF count'); return { asof: new Date().toISOString(), rows: [{ count: n }] }; },
   },
+  // US snow depth at stations from the NOHRSC daily 06 UTC report (today's, else yesterday's); stations with snow only
+  snowdepth: {
+    perm: ['nohrsc-snow-depth'],
+    load: async () => { for (const back of [0, 1]) { const d = new Date(Date.now() - back * 864e5), y = d.getUTCFullYear(), m = String(d.getUTCMonth() + 1).padStart(2, '0'), dd = String(d.getUTCDate()).padStart(2, '0'); const r = await fetch(`https://www.nohrsc.noaa.gov/nsa/discussions_text/National/snowdepth/${y}${m}/snowdepth_${y}${m}${dd}06_e.txt`, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(90000) }); if (r.ok) { const t = await r.text(); if (t.includes('Station_Id|')) return t; } } throw new Error('no snow depth report today or yesterday'); },
+    read: (t) => { const rows = String(t).split(/\r?\n/).map((l) => l.split('|')).filter((c) => c.length >= 9 && c[5] === 'snowdepth' && c[8] === 'in').map((c) => ({ id: s(c[0], 20), name: s(c[1], 60), lat: num(+c[2]), lon: num(+c[3]), elev: s(c[4], 20), at: iso(c[6].replace(' ', 'T') + ':00:00Z'), inch: num(+c[7]) })).filter((r) => r.inch !== null && r.inch > 0 && r.inch < 600 && r.lat !== null && r.lon !== null); return { asof: rows.map((r) => r.at).filter(Boolean).sort().at(-1) ?? null, rows }; },
+  },
   dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
   datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
 };

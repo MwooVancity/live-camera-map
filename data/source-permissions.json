@@ -10327,6 +10327,32 @@
         "quote": "If you intend to use the general map with all occurrences, you can use the DOI of the latest occurrence snapshots and the citation will be something like this: Occurrence data: GBIF.org (2026), GBIF Occurrence Download, doi: 10.15468/dl.kbnnz3. Map reproduced from GBIF.org; basemap © OpenStreetMap contributors (https://www.openstreetmap.org/copyright); map tiles © OpenMapTiles(https://openmaptiles.org/). With that citation, then you can use the Maps API",
         "url": "https://www.gbif.org/developer/maps"
       }
+    },
+    {
+      "id": "nohrsc-snow-depth",
+      "name": "NOAA NOHRSC snow depth station report (nohrsc.noaa.gov/nsa/discussions_text/National/snowdepth)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Written answer from NOHRSC (Shawn, email 2026-12-07, recorded in data/permission-requests.json nohrsc-snow): \"Our data is produced by US Federal resources and personnel which makes it Public Domain. You are free to use it how you wish.\" The file itself says: \"THESE DATA ARE UNOFFICIAL AND PROVISIONAL\"; the card says so.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "NOHRSC email 2026-12-07: \"Our data is produced by US Federal resources and personnel which makes it Public Domain. You are free to use it how you wish.\"",
+      "attribution": "\"Snow depth: NOAA National Operational Hydrologic Remote Sensing Center (unofficial, provisional)\"",
+      "provenance": "https://www.nohrsc.noaa.gov/nsa/ ; email 2026-12-07 (Gmail thread \"Permission to show US snow depth on godsatlas.com\")",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Our data is produced by US Federal resources and personnel which makes it Public Domain. You are free to use it how you wish.",
+        "url": "https://www.nohrsc.noaa.gov/nsa/"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }
