@@ -194,6 +194,16 @@ export const PARTS = {
     perm: ['vr-finland-rata-digitraffic-fi'], url: 'https://rata.digitraffic.fi/api/v1/train-locations/latest/', headers: { 'Digitraffic-User': 'godsatlas.com' },
     read: (d) => { const rows = list(d, 'trains').map((t) => ({ train: num(t.trainNumber), kmh: num(t.speed), lon: num(t.location?.coordinates?.[0]), lat: num(t.location?.coordinates?.[1]), at: iso(t.timestamp) })).filter((r) => r.train !== null && r.lat !== null && r.lon !== null && r.at); return { asof: rows.map((r) => r.at).sort().at(-1) ?? null, rows: rows.sort((a, b) => (b.kmh ?? 0) - (a.kmh ?? 0)) }; },
   },
+  // US trains: MBTA commuter rail and subway, SEPTA Regional Rail; one row per moving train
+  trainsus: {
+    perm: ['mbta-rail-cdn-mbta-com', 'septa-regional-rail-www3-septa-org-github-com'], urls: ['https://cdn.mbta.com/realtime/VehiclePositions_enhanced.json', 'https://www3.septa.org/api/TrainView/index.php'],
+    read: ([m, p]) => {
+      const mb = list(m?.entity, 'mbta').map((e) => e.vehicle).filter((v) => /^(CR-|Red|Orange|Blue|Mattapan|Green)/.test(v?.trip?.route_id || '')).map((v) => ({ city: 'Boston', train: s(v.vehicle?.label, 20), line: s(v.trip.route_id.replace(/^CR-/, '') + (v.trip.route_id.startsWith('CR-') ? ' Line' : ' Line'), 40), kmh: v.position?.speed == null ? null : Math.round(v.position.speed * 3.6), lat: num(v.position?.latitude), lon: num(v.position?.longitude), at: iso((v.timestamp || 0) * 1000) }));
+      const se = list(p, 'septa').map((t) => ({ city: 'Philadelphia', train: s(t.trainno, 20), line: s(t.line, 40), to: s(t.dest, 60), late: num(t.late), kmh: null, lat: num(+t.lat), lon: num(+t.lon), at: null }));
+      const rows = [...mb, ...se].filter((r) => r.train && r.lat !== null && r.lon !== null);
+      return { asof: mb.map((r) => r.at).filter(Boolean).sort().at(-1) ?? null, rows };
+    },
+  },
   dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
   datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
 };
