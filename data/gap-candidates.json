@@ -4014,7 +4014,7 @@
       "category": "people+nature",
       "name": "Landmarks, peaks, UNESCO sites (Wikidata)",
       "from": "gap-v3-part6-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "Wikidata",
       "feedUrl": "query.wikidata.org",
       "licenceQuote": "released into the public domain under Creative Commons Zero",

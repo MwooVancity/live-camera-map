@@ -9650,6 +9650,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "wikidata-sparql",
+      "name": "Wikidata Query Service (query.wikidata.org SPARQL)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "CC0. Wikidata requires a CC0 license, which is equivalent to public domain.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "CC0 (public domain); checked 2026-12-08 at https://www.wikidata.org/wiki/Wikidata:Licensing: \"Wikidata requires a CC0 license, which is equivalent to public domain\"",
+      "attribution": "\"Places: Wikidata\"",
+      "provenance": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Wikidata requires a CC0 license, which is equivalent to public domain",
+        "url": "https://www.wikidata.org/wiki/Wikidata:Licensing"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }
