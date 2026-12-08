@@ -199,12 +199,7 @@ export function gate(dist, pagesMd = '', now = new Date()) {
     else if (!/href=["']\/cameras\/["']/.test(ns) || !/href=["']\/roads\/["']/.test(ns)) errors.push(`${route}: search box has no <noscript> fallback linking /cameras/ and /roads/`);
   }
 
-  // 5) "Beats Argos by:" per indexable page
-  for (const [route, p] of pages) {
-    if (p.noindex || route === '/404/' || route === '/404.html') continue;
-    const line = pagesMd.split('\n').find((l) => l.includes('`' + route + '`') || l.includes('(' + route + ')') || new RegExp(`(^|\\s)${route.replace(/[/.]/g, '\\$&')}(\\s|$)`).test(l));
-    if (!line || !/Beats Argos by:\s*\S+/.test(line)) errors.push(`${route}: PAGES.md has no "Beats Argos by:" line for this page`);
-  }
+  // (owner 2026-12-08: the per-page "Beats Argos by" line was deleted; only /argos-atlas-alternative/ compares with Argos)
   return errors;
 }
 

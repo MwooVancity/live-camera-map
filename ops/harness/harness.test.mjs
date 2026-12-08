@@ -78,7 +78,6 @@ test('swapped-city-name pages fail the duplicate check', () => {
   const errs = gate(site({ city: (c, b) => page(b.replace(/<section[\s\S]*<\/section>/, `<section data-block="cameras" data-source="s" data-asof="d">${same}</section>`)) }), md);
   assert.ok(errs.some((e) => /near-duplicate/.test(e)));
 });
-test('missing Beats Argos line fails', () => assert.ok(gate(site(), md.split('\n').slice(0, 4).join('\n')).some((e) => /Beats Argos/.test(e))));
 test('hub missing a child link fails', () => {
   const d = site();
   writeFileSync(join(d, 'cameras', 'us', 'ca', 'index.html'), page(a('/cameras/us/ca/la/') + a('/cameras/us/ca/sf/') + a('/cameras/us/ca/sd/')));
@@ -116,7 +115,6 @@ test('road pages that share their sentences fail the duplicate check', () => {
   const same = '<p>This road has cameras in driving order for every direction it runs.</p><p>Each closure lists the cameras that are nearest to it on the map.</p>';
   assert.ok(gate(roadSite({ mut: (r, b) => b.replace(/<p>[\s\S]*<\/p>/, same) }), roadMd).some((e) => /near-duplicate/.test(e) && /roads/.test(e)));
 });
-test('road page without a Beats Argos line fails', () => assert.ok(gate(roadSite(), roadMd.split('\n').filter((l) => !l.includes('/roads/sr-1/')).join('\n')).some((e) => /\/roads\/sr-1\/: PAGES.md/.test(e))));
 
 // ---- British Columbia (second region): link-out for drivebc.ca pictures, and the silo rule for a region with few cities ----
 test('a DriveBC camera picture in a video tag fails the link-out rule (failing fixture); a plain link to it is fine', () => {
@@ -209,7 +207,6 @@ test('a shared footer alone is not a near-duplicate (only body sentences count)'
   writeFileSync(join(d, 'cameras', 'cn', 'index.html'), page(a('/cameras/') + a('/cameras/cn/bc/') + '<p>British Columbia lists cameras from the provincial DriveBC feed.</p>' + foot));
   assert.ok(!gate(d, bcMd).some((x) => /near-duplicate/.test(x)));
 });
-test('failing fixture: an indexable country hub without a Beats Argos line fails', () => assert.ok(gate(bcSite(true), bcMd.split('\n').filter((l) => !l.includes('`/cameras/cn/`')).join('\n')).some((x) => /\/cameras\/cn\/: PAGES.md/.test(x))));
 
 // ---- reader-first rules on city and road pages ----
 test('failing fixture: a city page without the driving notice fails', () => assert.ok(gate(site({ city: (c, b) => page(b.replace('Do not use this page while driving.', 'Hello.')) }), md).some((e) => /no "Do not use this page while driving" notice/.test(e))));

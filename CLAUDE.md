@@ -3,7 +3,7 @@
 Read `plan.md` `## Next` first. Trackers (never re-research a built/blocked row without new evidence): `data/gap-candidates.json` (add a row before building), `data/world-coverage.json`, `docs/chatgpt-prompts/`. Rule tests: `ops/harness/rules.mjs`; mistakes: `ops/harness/failures.jsonl`. Old text: `docs/archive/`.
 
 ## Goal
-Trusted, beautiful, free live-world atlas: every layer on a glowing 3D globe, plus road cameras. Win on user value; state "Beats Argos by: ..." with evidence.
+Trusted, beautiful, free live-world atlas: every layer on a glowing 3D globe, plus road cameras. Win on user value and information gain. Argos is compared only on /argos-atlas-alternative/ (owner 12-08).
 
 ## Truth (HARDEST, owner 12-08 "Why did you lie? I never want you to lie again.")
 - Every fact names its proof (URL, file or command read THIS session). No proof = not said as fact.
