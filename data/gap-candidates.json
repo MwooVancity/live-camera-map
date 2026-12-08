@@ -1764,7 +1764,7 @@
       "category": "weather+earth",
       "name": "England river levels + flood warnings",
       "from": "gap-v3-part2-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "Environment Agency",
       "feedUrl": "https://environment.data.gov.uk/flood-monitoring/",
       "licenceQuote": "OGL v3",
