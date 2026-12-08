@@ -2874,7 +2874,7 @@
       "category": "sky+space",
       "name": "Visible satellite passes for your spot",
       "from": "gap-v3-part3-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "computed from CelesTrak TLEs",
       "feedUrl": "",
       "licenceQuote": "US-government-origin data, no license; citation requested",
