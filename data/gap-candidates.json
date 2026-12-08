@@ -1903,7 +1903,7 @@
       "category": "weather+earth",
       "name": "Germany warnings + radar (DWD)",
       "from": "gap-v3-part2-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "DWD",
       "feedUrl": "opendata.dwd.de",
       "licenceQuote": "CC BY 4.0",

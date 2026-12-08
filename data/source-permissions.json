@@ -9624,6 +9624,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "dwd-warnings-geoserver",
+      "name": "Deutscher Wetterdienst warnings by county (maps.dwd.de GeoServer WFS dwd:Warnungen_Landkreise)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "CC BY 4.0. All open spatial data and spatial data services of the DWD as well as all DWD services that are defined as high-value datasets (HVD) may be re-used under the Creative Commons licence conditions CC BY 4.0 providing the source is acknowledged. County shapes: Geobasisdaten Copyright Bundesamt fuer Kartographie und Geodaesie (used only for each county centre).",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "CC BY 4.0 with source credit; checked 2026-12-08 at https://www.dwd.de/EN/service/legal_notice/legal_notice_node.html: \"All open spatial data and spatial data services of the DWD as well as all DWD services that are defined as high-value datasets (HVD) may be re-used under the Creative Commons licence conditions CC BY 4.0 providing the source is acknowledged.\"",
+      "attribution": "\"Weather warnings: Deutscher Wetterdienst (CC BY 4.0); county shapes: BKG\"",
+      "provenance": "https://www.dwd.de/EN/service/legal_notice/legal_notice_node.html",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "All open spatial data and spatial data services of the DWD as well as all DWD services that are defined as high-value datasets (HVD) may be re-used under the Creative Commons licence conditions CC BY 4.0 providing the source is acknowledged.",
+        "url": "https://www.dwd.de/EN/service/legal_notice/legal_notice_node.html"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }
