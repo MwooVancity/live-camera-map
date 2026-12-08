@@ -681,7 +681,8 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 3,
-      "note": "1,000+ cams; some copyrighted per camera; key need unconfirmed"
+      "note": "1,000+ cams; some copyrighted per camera; key need unconfirmed",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "jma-volcano-cams",
@@ -700,7 +701,8 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 2,
-      "note": "95 cams; licence page does not name commercial use"
+      "note": "95 cams; licence page does not name commercial use",
+      "chatgpt12_08": "ALLOWED (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "usgs-volcano-cams",
@@ -719,7 +721,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": "AVO cams may be UAF-owned"
+      "note": "AVO cams may be UAF-owned",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "nps-webcams",
@@ -738,7 +741,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 3,
-      "note": "many partner (explore.org) streams; link-out only until terms read"
+      "note": "many partner (explore.org) streams; link-out only until terms read",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "phenocam",
@@ -795,7 +799,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 1,
-      "note": "every ~4 min"
+      "note": "every ~4 min",
+      "chatgpt12_08": "ALLOWED (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "nasa-sdo-sun",
@@ -814,7 +819,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 1,
-      "note": "credit NASA/SDO teams"
+      "note": "credit NASA/SDO teams",
+      "chatgpt12_08": "ALLOWED (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "kiruna-allsky",
@@ -833,7 +839,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 1,
-      "note": "1 site"
+      "note": "1 site",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "ndbc-buoycams",
@@ -852,7 +859,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 2,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "ontario-511-cameras",
@@ -890,7 +898,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "NOT ALLOWED (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "hko-weather-photos",
@@ -909,7 +918,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 2,
-      "note": "26 sites (2017)"
+      "note": "26 sites (2017)",
+      "chatgpt12_08": "NEEDS PERMISSION (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "cfht-maunakea-cams",
@@ -928,7 +938,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 2,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "ALLOWED (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "iem-webcams",
@@ -966,7 +977,8 @@
       "argosHas": "unknown",
       "value": 1,
       "effort": 2,
-      "note": "1 record, snippet only"
+      "note": "1 record, snippet only",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "cornell-bird-cams",
@@ -985,7 +997,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": "link-out only"
+      "note": "link-out only",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "windy-webcams",
@@ -1042,7 +1055,8 @@
       "argosHas": "likely (Gemini: YouTube/Brickroad reviews, UNVERIFIED)",
       "value": 4,
       "effort": 5,
-      "note": "ski/beach/tourism; Argos likely shows tourist webcams"
+      "note": "ski/beach/tourism; Argos likely shows tourist webcams",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "alertcalifornia",
@@ -1118,7 +1132,8 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 3,
-      "note": "994 sites; 530+ are third-party hosted; faa.gov 403"
+      "note": "994 sites; 530+ are third-party hosted; faa.gov 403",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "traffic-scotland",
@@ -1137,7 +1152,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 3,
-      "note": "415 locations, no image per data.europa.eu post"
+      "note": "415 locations, no image per data.europa.eu post",
+      "chatgpt12_08": "NEEDS PERMISSION (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "nz-nzta-cameras",
@@ -1156,7 +1172,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "NEEDS PERMISSION (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "fl511-cameras",
@@ -1194,7 +1211,8 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 2,
-      "note": "1,932 (third party)"
+      "note": "1,932 (third party)",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "colorado-cotrip",
@@ -1213,7 +1231,8 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 3,
-      "note": "1,145"
+      "note": "1,145",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "nebraska-511",
@@ -1232,7 +1251,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": "1,056"
+      "note": "1,056",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "nyc-dot-tmc",
@@ -1270,7 +1290,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": "~350"
+      "note": "~350",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "us-states-small-batch",
@@ -1289,7 +1310,8 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 3,
-      "note": "~4,080 total (third-party counts); check each 511 vendor agreement"
+      "note": "~4,080 total (third-party counts); check each 511 vendor agreement",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "us-canada-unverified-batch",
@@ -1308,7 +1330,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 4,
-      "note": "counts unverified"
+      "note": "counts unverified",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "ottawa-cameras",
@@ -1327,7 +1350,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "houston-transtar",
@@ -1365,7 +1389,8 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 3,
-      "note": "~780"
+      "note": "~780",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "pennsylvania-511pa",
@@ -1384,7 +1409,8 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 3,
-      "note": "~500+"
+      "note": "~500+",
+      "chatgpt12_08": "NEEDS PERMISSION (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "ny-511",
@@ -1403,7 +1429,8 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 2,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "wi-511",
@@ -1422,7 +1449,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": "reading this agreement may unlock ~15 states"
+      "note": "reading this agreement may unlock ~15 states",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "la-511",
@@ -1441,7 +1469,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": "we have Baton Rouge only"
+      "note": "we have Baton Rouge only",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "ca-small-511",
@@ -1460,7 +1489,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 2,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "camera-aggregators",
@@ -1479,7 +1509,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": "discovery only; never copy the list as data source"
+      "note": "discovery only; never copy the list as data source",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "lithuania-cameras",
@@ -1498,7 +1529,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 1,
-      "note": "GEV pack off by default"
+      "note": "GEV pack off by default",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "estonia-tarktee",
@@ -1517,7 +1549,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 1,
-      "note": "GEV has it; we show Tallinn only"
+      "note": "GEV has it; we show Tallinn only",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "warendorf-webcam",
@@ -1536,7 +1569,8 @@
       "argosHas": "unknown",
       "value": 1,
       "effort": 1,
-      "note": "1 cam"
+      "note": "1 cam",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "webcam-romania-giroc",
@@ -1738,7 +1772,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "coral-reef-watch",
@@ -1757,7 +1792,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 3,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "ALLOWED (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "ea-flood-england",
@@ -1814,7 +1850,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": "~5,000 stations"
+      "note": "~5,000 stations",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "noaa-tides",
@@ -1856,7 +1893,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": "old service shuts 2027-02-22"
+      "note": "old service shuts 2027-02-22",
+      "chatgpt12_08": "ALLOWED (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "ioc-sea-level",
@@ -1875,7 +1913,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 2,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "NOT ALLOWED (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "eccc-canada",
@@ -1934,7 +1973,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 3,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "usgs-volcano-alerts",
@@ -2011,7 +2051,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 3,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "ALLOWED (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "wmo-swic",
@@ -2030,7 +2071,8 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 3,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "ALLOWED (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "nsidc-sea-ice",
@@ -2049,7 +2091,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 3,
-      "note": "Earthdata login"
+      "note": "Earthdata login",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "glims-glaciers",
@@ -2068,7 +2111,8 @@
       "argosHas": "unknown",
       "value": 1,
       "effort": 3,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "argo-floats",
@@ -2087,7 +2131,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 3,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "jma-warnings",
@@ -2106,7 +2151,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 3,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "ALLOWED (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "emsc-lastquake",
@@ -2201,7 +2247,8 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 2,
-      "note": "per-provider licences apply"
+      "note": "per-provider licences apply",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "global-forest-watch",
@@ -2220,7 +2267,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 3,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "meteoalarm",
@@ -2239,7 +2287,8 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 3,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "glofas",
@@ -2258,7 +2307,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 4,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "ALLOWED (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "cams-dust-smoke",
@@ -2343,7 +2393,8 @@
       "effort": 1,
       "note": "2026-12-06: downgraded from allowed; no licence text on the item. Likely US-federal public domain but not quoted anywhere.",
       "attribution": "NIFC WFIGS (if approved)",
-      "licenceChecked": "2026-12-06"
+      "licenceChecked": "2026-12-06",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "jrc-surface-water",
@@ -2425,7 +2476,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 1,
-      "note": "many operator-enable only"
+      "note": "many operator-enable only",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "reservoir-levels",
@@ -2444,7 +2496,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 3,
-      "note": "50-70 day lag"
+      "note": "50-70 day lag",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "no2-sentinel5p",
@@ -2463,7 +2516,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 4,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "ALLOWED (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "wpac-cyclones-hko-jma",
@@ -2482,7 +2536,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 2,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "NEEDS PERMISSION (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "canada-emergency-alerts",
@@ -2501,7 +2556,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "day-night-line",
@@ -2561,7 +2617,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 1,
-      "note": "888 located events | licence check 2026-12-08: JPL Image Use Policy (jpl.nasa.gov/jpl-image-use-policy, read in Chrome) covers images and video only, not SSD/CNEOS API data; JPL is Caltech-run, so US-federal public domain is not automatic. Unchecked for data; not built."
+      "note": "888 located events | licence check 2026-12-08: JPL Image Use Policy (jpl.nasa.gov/jpl-image-use-policy, read in Chrome) covers images and video only, not SSD/CNEOS API data; JPL is Caltech-run, so US-federal public domain is not automatic. Unchecked for data; not built.",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "eclipse-paths",
@@ -2580,7 +2637,8 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 3,
-      "note": "2027 path must be computed"
+      "note": "2027 path must be computed",
+      "chatgpt12_08": "ALLOWED (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "light-pollution",
@@ -2639,7 +2697,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 1,
-      "note": "list, not map | licence check 2026-12-08: same JPL SSD API as jpl-fireballs; no data terms found; not built."
+      "note": "list, not map | licence check 2026-12-08: same JPL SSD API as jpl-fireballs; no data terms found; not built.",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "reentry-predictions",
@@ -2658,7 +2717,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 3,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "NEEDS PERMISSION (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "ll2-landings",
@@ -2677,7 +2737,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 1,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "ALLOWED (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "swpc-drap",
@@ -2696,7 +2757,8 @@
       "argosHas": "unknown",
       "value": 1,
       "effort": 1,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "ALLOWED (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "swpc-solar-panel",
@@ -2715,7 +2777,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 1,
-      "note": "panel, not map"
+      "note": "panel, not map",
+      "chatgpt12_08": "ALLOWED (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "celestrak-socrates",
@@ -2734,7 +2797,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 3,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "satnogs",
@@ -2753,7 +2817,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 3,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "ALLOWED (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "dscovr-epic",
@@ -2772,7 +2837,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 1,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "ALLOWED (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "observatories",
@@ -2791,7 +2857,8 @@
       "argosHas": "unknown",
       "value": 1,
       "effort": 3,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "aurorasaurus",
@@ -2810,7 +2877,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 3,
-      "note": "answer marked OFF (no API)"
+      "note": "answer marked OFF (no API)",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "imo-showers",
@@ -2829,7 +2897,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 2,
-      "note": "answer marked OFF"
+      "note": "answer marked OFF",
+      "chatgpt12_08": "ALLOWED (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "glm-bolides",
@@ -2848,7 +2917,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 3,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "ams-fireball-reports",
@@ -2867,7 +2937,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 2,
-      "note": "answer marked OFF"
+      "note": "answer marked OFF",
+      "chatgpt12_08": "NEEDS PERMISSION (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "visible-passes",
@@ -2907,7 +2978,8 @@
       "effort": 1,
       "note": "2026-12-06: downgraded from allowed; editorial use OK, commercial limited (endorsement, astronaut likeness); live video not addressed. Embedding NASA's own player is the safe route; check that player's terms.",
       "attribution": "Video: NASA",
-      "licenceChecked": "2026-12-06"
+      "licenceChecked": "2026-12-06",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "iss-telemetry",
@@ -2926,7 +2998,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 1,
-      "note": "off by default in GEV"
+      "note": "off by default in GEV",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "vessels",
@@ -2945,7 +3018,8 @@
       "argosHas": "unknown",
       "value": 5,
       "effort": 3,
-      "note": "Hetzner server live; needs existing key"
+      "note": "Hetzner server live; needs existing key",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "digitraffic-marine-ais",
@@ -2964,7 +3038,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": "row exists in source-permissions"
+      "note": "row exists in source-permissions",
+      "chatgpt12_08": "ALLOWED (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "military-flights",
@@ -3025,7 +3100,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 1,
-      "note": "sensitive; anomalies != jamming"
+      "note": "sensitive; anomalies != jamming",
+      "chatgpt12_08": "ALLOWED (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "cbp-border-waits",
@@ -3044,7 +3120,8 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 2,
-      "note": "64+ ports"
+      "note": "64+ ports",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "afdc-ev-chargers",
@@ -3082,7 +3159,8 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 2,
-      "note": "CC BY rows only"
+      "note": "CC BY rows only",
+      "chatgpt12_08": "NEEDS PERMISSION (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "bnetza-chargers",
@@ -3101,7 +3179,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "ALLOWED (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "irve-france",
@@ -3196,7 +3275,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 2,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "transit",
@@ -3215,7 +3295,8 @@
       "argosHas": "unknown",
       "value": 5,
       "effort": 1,
-      "note": "quick win: pick licensed feeds only"
+      "note": "quick win: pick licensed feeds only",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "transit-australia-nsw-vic",
@@ -3253,7 +3334,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": "Swiss FEDRO 2026-12-07: road cameras internal only; transit question unanswered."
+      "note": "Swiss FEDRO 2026-12-07: road cameras internal only; transit question unanswered.",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "sondehub-balloons",
@@ -3291,7 +3373,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 1,
-      "note": "quick win; p4 wrongly said layers.mjs ships bikes"
+      "note": "quick win; p4 wrongly said layers.mjs ships bikes",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "ndw-netherlands",
@@ -3310,7 +3393,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 3,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "mobility-database",
@@ -3329,7 +3413,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 2,
-      "note": "discovery only"
+      "note": "discovery only",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "network-rail",
@@ -3348,7 +3433,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 3,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "tfl-buses",
@@ -3424,7 +3510,8 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 2,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "canada-511-events",
@@ -3443,7 +3530,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "traffic-sim",
@@ -3481,7 +3569,8 @@
       "argosHas": "unknown",
       "value": 1,
       "effort": 1,
-      "note": "only for visitors with their own SDR"
+      "note": "only for visitors with their own SDR",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "directions",
@@ -3500,7 +3589,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 1,
-      "note": "fair-use servers; public site load risk"
+      "note": "fair-use servers; public site load risk",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "gem-power-plants",
@@ -3519,7 +3609,8 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 3,
-      "note": "180,000+ facilities"
+      "note": "180,000+ facilities",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "wri-power-plants",
@@ -3639,7 +3730,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": "77,839 turbines"
+      "note": "77,839 turbines",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "ember-energy",
@@ -3696,7 +3788,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 3,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "us-bridges",
@@ -3774,7 +3867,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "imf-portwatch",
@@ -3855,7 +3949,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 3,
-      "note": "IAEA asked for details 2026-12-07; answered (PRIS, credit, monthly). Waiting."
+      "note": "IAEA asked for details 2026-12-07; answered (PRIS, credit, monthly). Waiting.",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "internet-outages-ioda",
@@ -3874,7 +3969,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 3,
-      "note": "answer: keep OFF until terms"
+      "note": "answer: keep OFF until terms",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "cloudflare-radar",
@@ -4064,7 +4160,8 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 2,
-      "note": "must filter to CC0/CC BY before shipping"
+      "note": "must filter to CC0/CC BY before shipping",
+      "chatgpt12_08": "NEEDS PERMISSION (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "gbif-occurrences",
@@ -4083,7 +4180,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 1,
-      "note": "filter license=CC0_1_0,CC_BY_4_0"
+      "note": "filter license=CC0_1_0,CC_BY_4_0",
+      "chatgpt12_08": "NEEDS PERMISSION (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "news-gdelt",
@@ -4236,7 +4334,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 3,
-      "note": "curate CC0/CC BY studies"
+      "note": "curate CC0/CC BY studies",
+      "chatgpt12_08": "NEEDS PERMISSION (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "osm-outdoors",
@@ -4293,7 +4392,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 3,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "uk-crime",
@@ -4369,7 +4469,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "acled",
@@ -4445,7 +4546,8 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 2,
-      "note": "likely OFF"
+      "note": "likely OFF",
+      "chatgpt12_08": "NEEDS PERMISSION (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "displacement",
@@ -4464,7 +4566,8 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 3,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "NEEDS PERMISSION (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "demographics",
@@ -4502,7 +4605,8 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "ALLOWED (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "travel-advisories",
@@ -4521,7 +4625,8 @@
       "argosHas": "unknown",
       "value": 4,
       "effort": 2,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "oref-sirens",
@@ -4578,7 +4683,8 @@
       "argosHas": "unknown",
       "value": 1,
       "effort": 3,
-      "note": ""
+      "note": "",
+      "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
       "id": "lib-ak-statewide-imagery",
