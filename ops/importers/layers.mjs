@@ -232,6 +232,11 @@ export const PARTS = {
       return { asof: ok.map((r) => r.at).filter(Boolean).sort().at(-1) ?? null, rows: ok };
     },
   },
+  // NASA EONET: natural events still open, latest position of each
+  eonet: {
+    perm: ['nasa-eonet-open-natural-events-nasa-eonet-events-eonet-gsfc-nasa-gov'], url: 'https://eonet.gsfc.nasa.gov/api/v3/events?status=open&days=30',
+    read: (d) => { const rows = list(d?.events, 'eonet').map((e) => { const g = (e.geometry || []).filter((x) => x.type === 'Point').at(-1); return { title: s(e.title, 120), kind: s(e.categories?.[0]?.title, 40), size: g?.magnitudeValue == null ? null : s(g.magnitudeValue + ' ' + (g.magnitudeUnit || ''), 30), at: iso(g?.date), lon: num(g?.coordinates?.[0]), lat: num(g?.coordinates?.[1]), url: s(e.sources?.[0]?.url, 300) }; }).filter((r) => r.title && r.at && r.lat !== null && r.lon !== null); return { asof: rows.map((r) => r.at).sort().at(-1) ?? null, rows }; },
+  },
   dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
   datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
 };
