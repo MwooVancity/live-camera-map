@@ -10483,6 +10483,32 @@
         "quote": "imagery and data from the PhenoCam archive are made publicly available, without restriction",
         "url": "https://phenocam.nau.edu/webcam/fairuse_statement/"
       }
+    },
+    {
+      "id": "usgs-hivis",
+      "name": "USGS river and stream cameras (HIVIS, api.waterdata.usgs.gov/nims/v0/cameras)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "USGS copyrights and credits page: \"USGS-authored or produced data and information are considered to be in the U.S. Public Domain.\" Credit asked: \"Credit: U.S. Geological Survey\". The NIMS camera list has no ownership or copyright field and the HIVIS app shows none (checked 2026-12-08); cameras the app hides (hideCam) are left out. Pictures load straight from usgs-nims-images.s3.amazonaws.com.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "US federal (USGS): \"USGS-authored or produced data and information are considered to be in the U.S. Public Domain.\"",
+      "attribution": "\"River cameras: U.S. Geological Survey (HIVIS)\"",
+      "provenance": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits ; data: https://api.waterdata.usgs.gov/nims/v0/cameras",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "USGS-authored or produced data and information are considered to be in the U.S. Public Domain.",
+        "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+      },
+      "imagePermission": {
+        "status": "allowed",
+        "quote": "USGS-authored or produced data and information are considered to be in the U.S. Public Domain.",
+        "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+      }
     }
   ]
 }

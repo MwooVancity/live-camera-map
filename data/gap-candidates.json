@@ -669,7 +669,7 @@
       "category": "cameras",
       "name": "USGS HIVIS river/streamgage webcams",
       "from": "gap-v3-part1-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "USGS",
       "feedUrl": "apps.usgs.gov/hivis; api.waterdata.usgs.gov/nims/v0/docs",
       "licenceQuote": "USGS-authored or produced data and information are considered to be in the U.S. Public Domain.",
