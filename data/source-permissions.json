@@ -10120,6 +10120,32 @@
         "quote": "Materials published by the NASA EPIC Team, including imagery, are freely available for re-production or re-use, including commercial purposes.",
         "url": "https://epic.gsfc.nasa.gov/about"
       }
+    },
+    {
+      "id": "nga-world-port-index",
+      "name": "NGA World Port Index (Pub 150) snapshot in data/reference/wpi-ports.json",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Written answer from NGA (Dick Johnson, WPI Ops Lead, email 2026-12-07, recorded in data/permission-requests.json nga-ports): NGA claims no copyright or other intellectual property right in the nautical products posted on this website for public use. Required disclaimer shown with the layer: \"This reproduction, partial or complete, of any National Geospatial-Intelligence Agency (NGA), National Imagery and Mapping Agency (NIMA) or Defense Mapping Agency (DMA) product, information or data is not approved, authorized or endorsed by the Secretary of Defense, the Director of National Intelligence, the Director, NGA or any other element of the US Government. The US Government and NGA accept no liability for the accuracy or quality of this reproduction or the use of any NGA, NIMA or DMA products, information or data.\" No NGA name, seal or initials used to suggest endorsement.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "NGA email 2026-12-07 quotes its MSI conditions: \"NGA claims no copyright or other intellectual property right in the nautical products posted on this website for public use.\"",
+      "attribution": "\"World Port Index: US National Geospatial-Intelligence Agency (not approved or endorsed by NGA)\"",
+      "provenance": "email 2026-12-07 (Gmail thread \"Permission to show World ports (NGA WPI) on godsatlas.com\"); data: https://msi.nga.mil/apology_objects/WPI.zip",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "NGA claims no copyright or other intellectual property right in the nautical products posted on this website for public use.",
+        "url": "https://msi.nga.mil/"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }

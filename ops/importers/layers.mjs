@@ -452,6 +452,11 @@ export const PARTS = {
     perm: ['nasa-gibs-wmts-tiles-worldview-snapshots-and-nasa-cmr-granule-catalog'], text: true, url: 'https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/wmts.cgi?SERVICE=WMTS&REQUEST=GetCapabilities',
     read: (xml) => { const s = String(xml), i = s.indexOf('<ows:Identifier>GHRSST_L4_MUR25_Sea_Ice_Concentration<'); if (i < 0) throw new Error('sea ice layer not in GIBS capabilities'); const blk = s.slice(i, s.indexOf('</Layer>', i)); const day = [...blk.matchAll(/<Value>[^<]*?\/(\d{4}-\d{2}-\d{2})\/P1D<\/Value>/g)].map((m) => m[1]).sort().at(-1); if (!day) throw new Error('no sea ice dates'); return { asof: day + 'T12:00:00Z', rows: [{ day }] }; },
   },
+  // world ports from the NGA World Port Index snapshot (data/reference/wpi-ports.json; MSI site blocks scripts, refresh by re-running the snapshot)
+  ports: {
+    perm: ['nga-world-port-index'], load: async () => JSON.parse(readFileSync(join(ROOT, 'data', 'reference', 'wpi-ports.json'), 'utf8')),
+    read: (d) => ({ asof: d.asof, rows: list(d.rows, 'ports') }),
+  },
   dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
   datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
 };

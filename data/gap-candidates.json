@@ -4296,7 +4296,7 @@
       "category": "infrastructure",
       "name": "World ports (NGA WPI)",
       "from": "gap-v3-part5-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "NGA",
       "feedUrl": "msi.nga.mil",
       "licenceQuote": "US gov, likely PD, unverified",
