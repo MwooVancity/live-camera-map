@@ -1013,7 +1013,7 @@
       "argosHas": "unknown",
       "value": 1,
       "effort": 2,
-      "note": "1 record, snippet only",
+      "note": "1 record, snippet only; 12-08: catalogue.data.wa.gov.au page shows Licence Creative Commons Attribution 4.0, but the Coast Cam resource sits behind a check-license-agreement step (accepting terms = owner). Value 1: not pursued",
       "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
       "helper12_08": {
         "verdict": "ALLOWED",
