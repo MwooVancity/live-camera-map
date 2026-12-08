@@ -7,11 +7,11 @@ Source of truth: graphify-out/graph.json + docs/chatgpt-prompts/2026-12-07-gev-f
 1. WAITING 2026-12-08 on: next scheduled production deploy (first without the duplicate test run, 3b751b8): time it, then check live pages for NO2, sea ice, GBIF, ports, snow depth, nuclear plants and the AZ/WI/MB/NB/AK 511 cameras; noindex kept. Email-yes sources all built 12-08 except ones needing owner keys or accounts (line 2).
 2. OWNER (Chrome tabs open 12-08): finish BODS, Network Rail, opentransportdata.swiss, ECMWF (GloFAS) with a password; Estonia DATEX (tab reloaded 12-08: refill, tick terms, Register); sign in to TDX and 511NY (saved logins) to copy keys; go-live word; Iceland pictures; replies to IAEA (page link) and GBIF; UCDP token; Fuel UK; Roundshot; Sweden login.
 3. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
-4. NEXT BUILDS (fresh debate 12-08, skeptic-checked, best first): new camera layers allowed by quote: IMO Iceland webcams (6, needs station positions); ll2-landings.
-5. Deploy speed: next production run timings (gate fixed 60ce540); then merge the two site builds (~3.6 min) and move the map build to its own parallel job (~3.7 min); set timeout 60.
-6. Not yet seen in a browser: buoy, park webcam and iNaturalist card photos (hosts answer 200 with no cross-origin block); launch cards. Volcano photo card checked 12-08 (desktop only). Fireball NASA pictures cannot be shown (CORP same-origin).
+5. WAITING 2026-12-08 on: the next production run (none since 14:56 UTC). Deploy speed: its timings timings (gate fixed 60ce540); then merge the two site builds (~3.6 min) and move the map build to its own parallel job (~3.7 min); set timeout 60.
+6. Phone width not checked for any new card or the camera video buttons (Chrome will not resize). Desktop 12-08: pictures from SDO, USGS river cams, PhenoCam, NOAA buoys, iNaturalist, USGS volcanoes all render with no-referrer; NPS needs the production key to check.
 
 ## Facts to keep
+- 12-08: rocket landing dots dropped: droneship landings have no coordinates in Launch Library (lat/lon null); launch cards already name the landing. Iceland Met Office webcams parked: 6 cams, pages give no positions.
 - AVO photos 12-08: staff photos public domain, third-party ones marked only on each details page (that page gave HTTP 500), so AVO photos stay off.
 - ChatGPT 12-08 licence audit: 22 allowed, 2 not, 13 need permission, 69 unverified. Rechecked 12-08: NIFC keep ON (arcgis licenseInfo is only a disclaimer); OpenAQ keep ON with written yes, but its terms bar "substantially duplicate or directly compete" use of the hosted API: owner aware.
 - 12-08: adsb.lol answered 429 to flights, cityplanes and milair after many local importer runs (old rows kept); watch production runs. Tides came back empty once.
