@@ -737,11 +737,11 @@
       "name": "NASA GIBS (WMTS tiles + Worldview Snapshots) and NASA CMR (granule catalog)",
       "section": "Live sources (fetched at runtime — not stored in this repo)",
       "folder": "",
-      "licence": "U.S. public domain (NASA data); keyless, browser-direct (CORS *); no bulk use — one 30-day catalog query per box, tiles bounded to the box, six tile requests in flight",
+      "licence": "U.S. public domain (NASA data); keyless, browser-direct (CORS *); no bulk use — one 30-day catalog query per box, tiles bounded to the box, six tile requests in flight Images (read 2026-12-08 at https://www.nasa.gov/nasa-brand-center/images-and-media/): NASA content used in a factual manner that does not imply endorsement may be used without needing explicit permission.",
       "commercialStatus": "allowed_per_doc",
       "statusReason": "doc names a permissive licence",
       "attribution": "\"We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).\" — gibs.earthdata.nasa.gov, HLS",
-      "provenance": "gev/DATA_SOURCES.md:45",
+      "provenance": "gev/DATA_SOURCES.md:45 ; images: https://www.nasa.gov/nasa-brand-center/images-and-media/",
       "reviewedAt": "2026-11-22",
       "reviewedBy": "claude-doc-parse",
       "needsHumanReview": true,
@@ -753,9 +753,9 @@
         "url": "gev/DATA_SOURCES.md:45"
       },
       "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
+        "status": "allowed",
+        "quote": "NASA content used in a factual manner that does not imply endorsement may be used without needing explicit permission.",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
       }
     },
     {
@@ -10094,6 +10094,32 @@
         "url": ""
       },
       "enabled": true
+    },
+    {
+      "id": "nasa-epic",
+      "name": "NASA EPIC (DSCOVR) natural-colour Earth images (epic.gsfc.nasa.gov/api/natural + archive jpg)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Image Use Policy: Materials published by the NASA EPIC Team, including imagery, are freely available for re-production or re-use, including commercial purposes. We ask that the NASA EPIC Team be given credit for the original materials.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Read 2026-12-08 at https://epic.gsfc.nasa.gov/about: \"Materials published by the NASA EPIC Team, including imagery, are freely available for re-production or re-use, including commercial purposes.\"",
+      "attribution": "\"Image: NASA EPIC Team (DSCOVR)\"",
+      "provenance": "https://epic.gsfc.nasa.gov/about ; data: https://epic.gsfc.nasa.gov/api/natural",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Materials published by the NASA EPIC Team, including imagery, are freely available for re-production or re-use, including commercial purposes.",
+        "url": "https://epic.gsfc.nasa.gov/about"
+      },
+      "imagePermission": {
+        "status": "allowed",
+        "quote": "Materials published by the NASA EPIC Team, including imagery, are freely available for re-production or re-use, including commercial purposes.",
+        "url": "https://epic.gsfc.nasa.gov/about"
+      }
     }
   ]
 }

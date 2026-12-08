@@ -3104,7 +3104,7 @@
       "category": "sky+space",
       "name": "Whole-Earth daily photo (EPIC)",
       "from": "gap-v3-part3-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "NASA",
       "feedUrl": "https://epic.gsfc.nasa.gov/about/api",
       "licenceQuote": "NASA media rule",

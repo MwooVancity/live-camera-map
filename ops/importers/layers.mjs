@@ -437,6 +437,11 @@ export const PARTS = {
     perm: ['ndbc-buoycams'], url: 'https://www.ndbc.noaa.gov/buoycams.php',
     read: (d) => { const rows = list(d, 'buoycams').filter((x) => /^[A-Z0-9]{5}$/i.test(String(x.id)) && x.img).map((x) => { const m = String(x.img).match(/_(\d{4})_(\d{2})_(\d{2})_(\d{2})(\d{2})\.jpg$/); return { id: s(String(x.id), 8), name: s(x.name, 80), at: m ? m[1] + '-' + m[2] + '-' + m[3] + 'T' + m[4] + ':' + m[5] + ':00Z' : null, lat: num(x.lat), lon: num(x.lng) }; }).filter((r) => r.lat !== null && r.lon !== null); return { asof: rows.map((r) => r.at).filter(Boolean).sort().at(-1) ?? new Date().toISOString(), rows }; },
   },
+  // whole-Earth photos from DSCOVR EPIC, latest day (about a dozen, each centred on the point below the spacecraft)
+  epic: {
+    perm: ['nasa-epic'], url: 'https://epic.gsfc.nasa.gov/api/natural',
+    read: (d) => { const rows = list(d, 'epic').map((x) => ({ image: s(x.image, 40), at: iso(String(x.date || '').replace(' ', 'T') + 'Z'), lat: num(x.centroid_coordinates?.lat), lon: num(x.centroid_coordinates?.lon) })).filter((r) => /^epic_1b_\d{14}$/.test(r.image) && r.at && r.lat !== null && r.lon !== null); return { asof: rows.map((r) => r.at).sort().at(-1) ?? null, rows }; },
+  },
   dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
   datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
 };

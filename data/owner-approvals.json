@@ -106,5 +106,10 @@
         "reason": "terms forbid: CITA site footer \"Copyright 2012 CITA - All rights reserved\" (and the link is a web page)"
       }
     ]
-  }
+  },
+  "imageApprovals": [
+    "nasa-epic",
+    "nasa-gibs-wmts-tiles-worldview-snapshots-and-nasa-cmr-granule-catalog"
+  ],
+  "imageApprovalsBy": "Mike (owner), in chat 2026-12-08, asked whether to show NASA pictures (EPIC whole-Earth photos and storm-card GIBS photos): \"Yes if they complain shut it down\""
 }
