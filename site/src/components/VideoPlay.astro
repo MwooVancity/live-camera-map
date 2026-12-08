@@ -10,6 +10,7 @@
     v.controls = true; v.muted = true; v.autoplay = true; v.playsInline = true; v.className = 'live-video';
     v.setAttribute('aria-label', b.getAttribute('aria-label') || 'Live camera video');
     b.replaceWith(v);
+    if (!url.split('?')[0].endsWith('.m3u8')) { v.loop = true; v.src = url; return; } // a short MP4 clip: the browser plays it itself
     // hls.js first: Chrome answers "maybe" for native HLS but stalled at 0 s on DelDOT (12-08); Safari/iOS have no MSE, so they use native
     const { default: Hls } = await import('hls.js');
     if (!Hls.isSupported() && v.canPlayType('application/vnd.apple.mpegurl')) { v.src = url; return; }

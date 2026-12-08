@@ -74,5 +74,7 @@ export function normalizeQuebec(f, lastSeen, drop = {}) {
     officialUrl: link,
     officialUrlLastVerified: null,
     lastSeen,
+    // the ministry's own latest few-second MP4 clip for this camera (what its video window plays), loaded straight from quebec511.info
+    ...(/^\d+$/.test(String(id)) ? { videoUrl: `https://www.quebec511.info/Carte/Fenetres/camera.ashx?id=${id}&format=mp4` } : {}),
   };
 }

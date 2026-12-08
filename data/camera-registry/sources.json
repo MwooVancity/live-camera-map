@@ -80,26 +80,6 @@
   "reviewedAt": "2026-11-23"
  },
  {
-  "id": "quebec-mtmd",
-  "name": "Camera de circulation (Ministere des Transports et de la Mobilite durable du Quebec, via Donnees Quebec)",
-  "status": "active",
-  "api": {
-   "auth": "none",
-   "rateLimit": "one request for the list per run; the camera links are never requested",
-   "docsUrl": "https://www.donneesquebec.ca/recherche/dataset/camera-de-circulation"
-  },
-  "permissions": {
-   "metadata_commercial": "unverified",
-   "image_display": "allowed",
-   "image_caching": "unverified",
-   "image_redistribution": "unverified"
-  },
-  "attribution": "Contains data from the Ministere des Transports et de la Mobilite durable du Quebec, Donnees Quebec, licence CC-BY 4.0",
-  "license": "Attribution (CC-BY 4.0)",
-  "licenseUrl": "https://www.donneesquebec.ca/licence/#cc-by",
-  "reviewedAt": "2026-11-23"
- },
- {
   "id": "toronto-traffic",
   "name": "Traffic Cameras (City of Toronto Open Data)",
   "status": "active",
@@ -778,5 +758,25 @@
   "license": "Mixed: MTQ locations CC BY 4.0; Montréal camera nodes ODbL 1.0; scenic records retain per-record provenance. No video files are bundled or cached.",
   "licenseUrl": "https://www.openstreetmap.org/copyright",
   "reviewedAt": "2026-11-22"
+ },
+ {
+  "id": "quebec-mtmd",
+  "name": "Camera de circulation (Ministere des Transports et de la Mobilite durable du Quebec, via Donnees Quebec)",
+  "status": "active",
+  "api": {
+   "auth": "none",
+   "rateLimit": "one request for the list per run; the camera links are never requested",
+   "docsUrl": "https://www.donneesquebec.ca/recherche/dataset/camera-de-circulation"
+  },
+  "permissions": {
+   "metadata_commercial": "unverified",
+   "image_display": "allowed",
+   "image_caching": "unverified",
+   "image_redistribution": "unverified"
+  },
+  "attribution": "Contains data from the Ministere des Transports et de la Mobilite durable du Quebec, Donnees Quebec, licence CC-BY 4.0",
+  "license": "Attribution (CC-BY 4.0)",
+  "licenseUrl": "https://www.donneesquebec.ca/licence/#cc-by",
+  "reviewedAt": "2026-11-23"
  }
 ]

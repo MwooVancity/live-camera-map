@@ -95,7 +95,7 @@ export function validateCamera(c) {
   for (const f of Object.keys(c)) if (!CAMERA_FIELDS.includes(f) && !OPTIONAL_FIELDS.includes(f)) p.push(`unknown field ${f}`);
   if ('firstSeen' in c && !(typeof c.firstSeen === 'string' && Number.isFinite(Date.parse(c.firstSeen)))) p.push('bad firstSeen');
   if ('locationText' in c && (typeof c.locationText !== 'string' || !c.locationText || c.locationText.length > 300)) p.push('bad locationText');
-  if ('videoUrl' in c && !(typeof c.videoUrl === 'string' && c.videoUrl.startsWith('https://') && c.videoUrl.split('?')[0].endsWith('.m3u8') && c.feedType === 'video')) p.push('bad videoUrl');
+  if ('videoUrl' in c && !(typeof c.videoUrl === 'string' && c.videoUrl.startsWith('https://') && (c.videoUrl.split('?')[0].endsWith('.m3u8') || c.videoUrl.split('?')[0].endsWith('.mp4') || c.videoUrl.endsWith('format=mp4')) && c.feedType === 'video')) p.push('bad videoUrl');
   if (typeof c.id !== 'string' || !c.id.startsWith(`${c.sourceId}-`)) p.push('id not prefixed by sourceId');
   if (!Number.isFinite(c.lat) || c.lat < -90 || c.lat > 90) p.push('bad lat');
   if (!Number.isFinite(c.lon) || c.lon < -180 || c.lon > 180) p.push('bad lon');
