@@ -4,12 +4,12 @@ Goal: every GEV layer on our own pages, globe-first, licensed. Old plans: docs/a
 
 ## Next (top to bottom; the Stop hook reads this heading)
 Source of truth: graphify-out/graph.json + docs/chatgpt-prompts/2026-12-07-gev-feature-list.md. Port rows in order; each = licence row check, globe layer, test, commit.
-1. NOW: Air quality on globe (OpenAQ yes 12-07): needs OPENAQ_API_KEY in CI; provider + licence on every station.
-2. Data Library layers (NWS alerts, tides, EONET, volcanoes) as globe layers.
-3. OWNER: deploy hold (production.yml off); go-live word; UCDP token; Fuel UK; Roundshot partnership; Sweden login.
-4. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
+1. NOW: Data Library layers (NWS alerts, tides, EONET, volcanoes) as globe layers.
+2. OWNER: deploy hold (production.yml off); go-live word; UCDP token; Fuel UK; Roundshot partnership; Sweden login.
+3. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
 
 ## Facts to keep
+- PM2.5 globe dots built 12-07; appear on first production run with OPENAQ_API_KEY (held).
 - Bike share: AMBici (CC0) not added; nextbike system id unknown (gbfs.nextbike.net list 404 on 12-07).
 - ISS pass box on /layers/space/ checked on desktop 12-07 (8 passes, Vancouver); phone width not checked (Chrome would not resize).
 - Fire outlines (NIFC) built 12-07; not seen on screen yet: fires part is >24 h old while the deploy hold stops snapshots.
