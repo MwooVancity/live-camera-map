@@ -721,7 +721,7 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 2,
-      "note": "AVO cams may be UAF-owned",
+      "note": "AVO cams may be UAF-owned; 12-08: no camera feed with positions: usgs.gov/programs/VHP/multimedia/webcams lists only picture URLs (volcanoes.usgs.gov/.../cams/<id>/images/M.jpg); HANS API has no webcam route (webcam/getWebcams -> \"Did not find\"). Needs hand-placed positions from each observatory page",
       "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
       "helper12_08": {
         "verdict": "ALLOWED",
@@ -874,7 +874,7 @@
       "category": "cameras",
       "name": "NOAA NDBC BuoyCAMs",
       "from": "gap-v3-part1-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "NOAA NDBC",
       "feedUrl": "buoycam.php?station=ID",
       "licenceQuote": "not read (403)",
