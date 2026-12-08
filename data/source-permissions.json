@@ -9832,6 +9832,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "bnetza-ladesaeulenregister",
+      "name": "Bundesnetzagentur Ladesaeulenregister (monthly CSV linked from the Ladesaeulenkarte page)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "CC BY 4.0. Die Daten sind durch eine Creative Commons Namensnennung 4.0 International Lizenz lizenziert.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Read 2026-12-08 at https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Ladesaeulenkarte/start.html: \"Die Daten sind durch eine Creative Commons Namensnennung 4.0 International Lizenz lizenziert\"",
+      "attribution": "\"Ladesäulenregister: Bundesnetzagentur, CC BY 4.0\"",
+      "provenance": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Ladesaeulenkarte/start.html",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Die Daten sind durch eine Creative Commons Namensnennung 4.0 International Lizenz lizenziert",
+        "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Ladesaeulenkarte/start.html"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }

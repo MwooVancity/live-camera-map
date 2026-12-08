@@ -3167,7 +3167,7 @@
       "category": "transport",
       "name": "EV chargers Germany",
       "from": "gap-v3-part4-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "Bundesnetzagentur",
       "feedUrl": "CSV",
       "licenceQuote": "licence not stated",
