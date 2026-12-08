@@ -10561,6 +10561,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "imo-iceland-webcams",
+      "name": "Icelandic Met Office web cameras (en.vedur.is/weather/observations/webcams)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "IMO conditions read 2026-12-08: \"Unless stated otherwise, there are no restrictions on the use of IMO data, neither for private nor commercial use.\" and \"Anyone can download images (photos) as they appear on our web-site (low resolution) but IMO does not fullfill requests for images in higher resolution.\" Photos load straight from en.vedur.is at the size IMO shows them; credit IMO. Camera positions are the places’ Wikidata coordinates (CC0).",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Read https://en.vedur.is/about-imo/the-web/conditions: \"Unless stated otherwise, there are no restrictions on the use of IMO data, neither for private nor commercial use.\"",
+      "attribution": "\"Webcams: Icelandic Meteorological Office (vedur.is)\"",
+      "provenance": "https://en.vedur.is/about-imo/the-web/conditions ; data: https://en.vedur.is/weather/observations/webcams/",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Unless stated otherwise, there are no restrictions on the use of IMO data, neither for private nor commercial use.",
+        "url": "https://en.vedur.is/about-imo/the-web/conditions"
+      },
+      "imagePermission": {
+        "status": "allowed",
+        "quote": "Anyone can download images (photos) as they appear on our web-site (low resolution) but IMO does not fullfill requests for images in higher resolution.",
+        "url": "https://en.vedur.is/about-imo/the-web/conditions"
+      }
     }
   ]
 }

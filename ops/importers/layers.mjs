@@ -424,6 +424,12 @@ export const PARTS = {
     perm: ['maus-mining-polygons'], load: async () => JSON.parse(readFileSync(join(ROOT, 'data', 'reference', 'mining-areas.json'), 'utf8')),
     read: (d) => ({ asof: null, rows: list(d?.rows, 'mines').filter((r) => Number.isFinite(r.lat) && Number.isFinite(r.lon)) }),
   },
+  // Icelandic Met Office webcams: the newest photo named on each camera page; positions are the places' Wikidata coordinates (Q ids below)
+  imocams: {
+    perm: ['imo-iceland-webcams'],
+    load: async () => { const C = [['reykjavik', 'Reykjavik', 64.1475, -21.935], ['hveravellir', 'Hveravellir', 64.8653, -19.5567], ['hofn', 'Hofn', 64.25, -15.2167], ['manarbakki', 'Manarbakki', 66.1996, -17.1036], ['myvatn', 'Lake Myvatn', 65.6, -17], ['surtsey', 'Surtsey', 63.304, -20.6047]]; const out = []; for (const [slug, name, lat, lon] of C) { try { const page = 'https://en.vedur.is/weather/observations/webcams/' + slug + '/'; const r = await fetch(page, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(30000) }); if (!r.ok) continue; const m = [...(await r.text()).matchAll(/'(\/photos\/[A-Za-z0-9_]+\/(\d{8})_(\d{4})\.jpg)'/g)].at(-1); if (!m) continue; out.push({ name, page, img: 'https://en.vedur.is' + m[1], at: m[2].slice(0, 4) + '-' + m[2].slice(4, 6) + '-' + m[2].slice(6) + 'T' + m[3].slice(0, 2) + ':' + m[3].slice(2) + ':00Z', lat, lon }); } catch { /* one camera page down: skip it */ } } return out; },
+    read: (rows) => { if (rows.length < 3) throw new Error('imocams: only ' + rows.length); return { asof: rows.map((r) => r.at).sort().at(-1), rows }; },
+  },
   // Japan warnings and advisories in force per forecast area (JMA); code table from JMA's own warning page script, read 2026-12-08
   jmawarn: {
     perm: ['jma-bosai-warnings'], urls: ['https://www.jma.go.jp/bosai/warning/data/r8/map.json', 'https://www.jma.go.jp/bosai/common/const/geojson/class10s.json'],

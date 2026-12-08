@@ -786,7 +786,7 @@
       "category": "cameras",
       "name": "Icelandic Met Office webcams",
       "from": "gap-v3-part1-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "IMO",
       "feedUrl": "https://en.vedur.is/weather/observations/webcams",
       "licenceQuote": "no restrictions on the use of IMO data, neither for private nor commercial use",
