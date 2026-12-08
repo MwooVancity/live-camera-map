@@ -4,7 +4,7 @@ Goal: every GEV layer on our own pages, globe-first, licensed. Old plans: docs/a
 
 ## Next (top to bottom; the Stop hook reads this heading)
 Source of truth: graphify-out/graph.json + docs/chatgpt-prompts/2026-12-07-gev-feature-list.md. Port rows in order; each = licence row check, globe layer, test, commit.
-1. NOW: More picture layers on the built overlay (NO2 done 12-08): sea ice (GIBS GHRSST_L4_MUR25_Sea_Ice_Concentration) on the sea page, LHASA landslides; each needs phone+desktop screenshots and a critic. Camera rows done 12-08 (tracker notes). Licence per item: mobility-database, radio-aporee; ndw feed licence unconfirmed.
+1. NOW: More picture layers on the built overlay (NO2 done 12-08): (sea ice done 12-08) LHASA landslides (check GIBS has it; else skip); each needs phone+desktop screenshots and a critic. Camera rows done 12-08 (tracker notes). Licence per item: mobility-database, radio-aporee; ndw feed licence unconfirmed.
 2. OWNER: approve Iceland webcam pictures; go-live word; London buses: BODS account; GloFAS EWDS account; keys: 511NY, AISStream, NPS; accounts: Network Rail, opentransportdata.swiss; reply to IAEA PRIS with the page link once built; GBIF asked what "pictures" means; Estonia cameras: register at tarktee.ee DATEX II form; UCDP token; Fuel UK; Roundshot partnership; Sweden login.
 3. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
 
