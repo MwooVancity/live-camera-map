@@ -417,6 +417,11 @@ export const PARTS = {
       return { asof: rows.map((r) => r.at).filter(Boolean).sort().at(-1) ?? null, rows };
     },
   },
+  // fireballs (bolides) seen by the GOES lightning mappers, published by NASA's bolide team, last 90 days
+  bolides: {
+    perm: ['nasa-glm-bolides'], url: 'https://neo-bolide.ndc.nasa.gov/service/event/public',
+    read: (d) => { const cut = Date.now() - 90 * 864e5; const rows = list(d?.data, 'bolides').filter((x) => x.status === 'PUBLISHED' && +x.datetime > cut).map((x) => ({ at: new Date(+x.datetime).toISOString(), by: s(x.detectedBy, 40), lat: num(x.latitude), lon: num(x.longitude) })).filter((r) => r.lat !== null && r.lon !== null).sort((a, b) => b.at.localeCompare(a.at)); return { asof: rows[0]?.at ?? null, rows }; },
+  },
   dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
   datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
 };

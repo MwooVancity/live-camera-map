@@ -9990,6 +9990,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "nasa-glm-bolides",
+      "name": "NASA GLM bolide detections (neo-bolide.ndc.nasa.gov/service/event/public)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "NASA content guidelines: NASA content used in a factual manner that does not imply endorsement may be used without needing explicit permission. Event facts only; no NASA logos or images used.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Read 2026-12-08 at https://www.nasa.gov/nasa-brand-center/images-and-media/: \"NASA content used in a factual manner that does not imply endorsement may be used without needing explicit permission.\"",
+      "attribution": "\"Bolide detections: NASA GLM bolide team\"",
+      "provenance": "https://www.nasa.gov/nasa-brand-center/images-and-media/ ; data: https://neo-bolide.ndc.nasa.gov/service/event/public",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "NASA content used in a factual manner that does not imply endorsement may be used without needing explicit permission.",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }
