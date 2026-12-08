@@ -9806,6 +9806,32 @@
         "url": ""
       },
       "enabled": true
+    },
+    {
+      "id": "noaa-coral-reef-watch",
+      "name": "NOAA Coral Reef Watch 5km virtual stations (coralreefwatch.noaa.gov/product/vs/vs_polygons.json)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Coral Reef Watch program statement: The data produced by Coral Reef Watch are available for use without restriction, but Coral Reef Watch relies on the ethics and integrity of the user to ensure that the source of the data and products is appropriately cited and credited. Credit NOAA Coral Reef Watch. (The same licence field restricts only the OSTIA 1985-2002 sea temperature input to academic use; we use the current station alert levels, not that historical grid.)",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Read 2026-12-08 in the license attribute of https://coastwatch.pfeg.noaa.gov/erddap/info/NOAA_DHW/index.html: \"The data produced by Coral Reef Watch are available for use without restriction, but Coral Reef Watch relies on the ethics and integrity of the user to ensure that the source of the data and products is appropriately cited and credited.\"",
+      "attribution": "\"Coral bleaching heat stress: NOAA Coral Reef Watch\"",
+      "provenance": "https://coastwatch.pfeg.noaa.gov/erddap/info/NOAA_DHW/index.html ; data: https://coralreefwatch.noaa.gov/product/vs/vs_polygons.json",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "The data produced by Coral Reef Watch are available for use without restriction, but Coral Reef Watch relies on the ethics and integrity of the user to ensure that the source of the data and products is appropriately cited and credited.",
+        "url": "https://coastwatch.pfeg.noaa.gov/erddap/info/NOAA_DHW/index.html"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }

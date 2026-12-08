@@ -1780,7 +1780,7 @@
       "category": "weather+earth",
       "name": "Coral bleaching alerts",
       "from": "gap-v3-part2-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "NOAA CRW",
       "feedUrl": "ERDDAP",
       "licenceQuote": "NOAA public domain assumed, unverified",
@@ -2307,7 +2307,7 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 4,
-      "note": "",
+      "note": "12-08: data only via ewds.climate.copernicus.eu, which says \"Free access upon acceptance of applicable licences and terms of use\" = account + owner accepts terms; GRIB rasters",
       "chatgpt12_08": "ALLOWED (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
@@ -2516,7 +2516,7 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 4,
-      "note": "",
+      "note": "12-08: NASA GIBS has TROPOMI_L2_Nitrogen_Dioxide_Tropospheric_Column tiles (GetCapabilities read); globe draws dots only, needs a picture-overlay feature + screenshot review first",
       "chatgpt12_08": "ALLOWED (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)"
     },
     {
