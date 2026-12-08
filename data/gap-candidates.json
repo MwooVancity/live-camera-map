@@ -2059,7 +2059,7 @@
       "category": "weather+earth",
       "name": "World severe weather warnings (WMO SWIC)",
       "from": "gap-v3-part2-claude, world-monitor-features s6",
-      "status": "candidate",
+      "status": "built",
       "source": "WMO / HKO",
       "feedUrl": "https://severeweather.wmo.int/",
       "licenceQuote": "disclaimer not read",

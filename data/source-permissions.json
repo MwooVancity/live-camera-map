@@ -9754,6 +9754,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "wmo-swic",
+      "name": "WMO Severe Weather Information Centre (severeweather.wmo.int json/wmo_all.json + wmo_member.json)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Free re-use by other websites, naming the issuing service. The information is free for re-use by media or other websites. When doing so, it should be indicated that they are issued by the respective Tropical Cyclone RSMCs, TCWCs or NMHSs.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Read 2026-12-08 at https://severeweather.wmo.int/note.html: \"The information is free for re-use by media or other websites. When doing so, it should be indicated that they are issued by the respective Tropical Cyclone RSMCs, TCWCs or NMHSs.\"",
+      "attribution": "\"Warnings issued by each national weather service, via WMO Severe Weather Information Centre\"",
+      "provenance": "https://severeweather.wmo.int/note.html",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "The information is free for re-use by media or other websites. When doing so, it should be indicated that they are issued by the respective Tropical Cyclone RSMCs, TCWCs or NMHSs.",
+        "url": "https://severeweather.wmo.int/note.html"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }

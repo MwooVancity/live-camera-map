@@ -336,6 +336,16 @@ export const PARTS = {
       return { asof: rows.map((r) => r.at).sort().at(-1) ?? null, rows };
     },
   },
+  // world weather warnings by country (WMO SWIC): count, main event types and the issuing service; US, Canada and Germany have their own detailed layers
+  wmowarn: {
+    perm: ['wmo-swic'], urls: ['https://severeweather.wmo.int/json/wmo_all.json', 'https://severeweather.wmo.int/json/wmo_member.json'],
+    read: ([w, m]) => {
+      const mem = new Map(); for (const ra of list(m, 'wmowarn')) for (const x of ra.members || []) mem.set(String(x.mid), x);
+      const by = new Map(); for (const a of list(w?.items || w, 'wmowarn')) { const x = mem.get(String(a.mid)); if (!x || /^(United States|Canada|Germany)/i.test(x.name || '')) continue; const e = by.get(a.mid) || { name: s(x.name, 60), dept: s(x.dept, 100), lat: num(x.lat), lon: num(x.lng), n: 0, ev: {}, last: '' }; e.n++; const k = s(a.event, 60); if (k) e.ev[k] = (e.ev[k] || 0) + 1; const t = iso(String(a.sent || '').replace(' ', 'T') + 'Z'); if (t && t > e.last) e.last = t; by.set(a.mid, e); }
+      const rows = [...by.values()].filter((r) => r.lat !== null && r.lon !== null).map((r) => ({ name: r.name, dept: r.dept, n: r.n, top: Object.entries(r.ev).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => k + (v > 1 ? ' (' + v + ')' : '')).join(', '), at: r.last || null, lat: r.lat, lon: r.lon }));
+      return { asof: new Date().toISOString(), rows };
+    },
+  },
   dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
   datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
 };
