@@ -2971,7 +2971,7 @@
       "category": "transport",
       "name": "Military flights + squawk 7500/7600/7700",
       "from": "gap-v3-part4-claude, world-monitor-features s6, GEV",
-      "status": "candidate",
+      "status": "built",
       "source": "adsb.lol",
       "feedUrl": "adsb.lol API",
       "licenceQuote": "\"license: ODbL 1.0\". Limits: no key 500 requests/day per IP; free ad-hoc key 1,000/day; \"over quota returns 429 with Retry-After\".",

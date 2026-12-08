@@ -305,6 +305,11 @@ export const PARTS = {
     perm: ['sondehub-radiosondes'], url: 'https://api.v2.sondehub.org/sondes?last=10800',
     read: (d) => { const rows = Object.values(d && typeof d === 'object' ? d : {}).map((x) => ({ serial: s(x.serial, 20), type: s([x.manufacturer, x.subtype || x.type].filter(Boolean).join(' '), 40), m: num(Math.round(x.alt)), up: num(x.vel_v), tempC: num(x.temp), at: iso(x.datetime), lat: num(x.lat), lon: num(x.lon) })).filter((r) => r.serial && r.at && r.lat !== null && r.lon !== null); return { asof: rows.map((r) => r.at).sort().at(-1) ?? null, rows }; },
   },
+  // military aircraft broadcasting their position now (adsb.lol /v2/mil)
+  milair: {
+    perm: ['adsb-lol'], url: 'https://api.adsb.lol/v2/mil',
+    read: (d) => { const rows = list(d?.ac, 'milair').map((a) => ({ flight: s(String(a.flight || '').trim(), 12), reg: s(a.r, 16), type: s(a.t, 12), feet: typeof a.alt_baro === 'number' ? a.alt_baro : null, knots: num(a.gs == null ? null : Math.round(a.gs)), squawk: s(a.squawk, 6), lat: num(a.lat), lon: num(a.lon) })).filter((r) => r.lat !== null && r.lon !== null); return { asof: new Date().toISOString(), rows }; },
+  },
   dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
   datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
 };
