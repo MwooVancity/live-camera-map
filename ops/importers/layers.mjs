@@ -457,6 +457,11 @@ export const PARTS = {
     perm: ['nga-world-port-index'], load: async () => JSON.parse(readFileSync(join(ROOT, 'data', 'reference', 'wpi-ports.json'), 'utf8')),
     read: (d) => ({ asof: d.asof, rows: list(d.rows, 'ports') }),
   },
+  // GBIF all-species density picture: only the total record count is fetched here (for the caption); the globe loads the two world tiles from GBIF
+  gbif: {
+    perm: ['gbif-maps-api'], url: 'https://api.gbif.org/v1/occurrence/search?limit=0',
+    read: (d) => { const n = num(d?.count); if (!n) throw new Error('no GBIF count'); return { asof: new Date().toISOString(), rows: [{ count: n }] }; },
+  },
   dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
   datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
 };

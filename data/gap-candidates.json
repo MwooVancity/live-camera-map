@@ -4636,7 +4636,7 @@
       "category": "people+nature",
       "name": "All species heat map (GBIF)",
       "from": "gap-v3-part6-claude, GEV",
-      "status": "candidate",
+      "status": "built",
       "source": "GBIF",
       "feedUrl": "api.gbif.org maps",
       "licenceQuote": "records under CC0, CC BY or CC BY-NC",

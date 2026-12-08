@@ -10301,6 +10301,32 @@
         "url": ""
       },
       "enabled": true
+    },
+    {
+      "id": "gbif-maps-api",
+      "name": "GBIF Maps API, all-occurrence density tiles (api.gbif.org/v2/map/occurrence/density, EPSG:4326) + occurrence count",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Written answer from GBIF (helpdesk, Esteban Marentes Herrera, email 2026-12-08, recorded in data/permission-requests.json gbif-occurrences): \"If you intend to use the general map with all occurrences, you can use the DOI of the latest occurrence snapshots and the citation will be something like this: Occurrence data: GBIF.org (2026), GBIF Occurrence Download, doi: 10.15468/dl.kbnnz3. Map reproduced from GBIF.org; basemap © OpenStreetMap contributors (https://www.openstreetmap.org/copyright); map tiles © OpenMapTiles(https://openmaptiles.org/). With that citation, then you can use the Maps API\". We show that citation with the layer. The density picture has no basemap (our own globe is underneath), so the OpenStreetMap and OpenMapTiles credits are kept in the citation as GBIF wrote it.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "GBIF email 2026-12-08: \"If you intend to use the general map with all occurrences, you can use the DOI of the latest occurrence snapshots and the citation will be something like this: Occurrence data: GBIF.org (2026), GBIF Occurrence Download, doi: 10.15468/dl.kbnnz3. Map reproduced from GBIF.org; basemap © OpenStreetMap contributors (https://www.openstreetmap.org/copyright); map tiles © OpenMapTiles(https://openmaptiles.org/). With that citation, then you can use the Maps API\"",
+      "attribution": "\"Occurrence data: GBIF.org (2026), GBIF Occurrence Download, doi: 10.15468/dl.kbnnz3. Map reproduced from GBIF.org\"",
+      "provenance": "https://www.gbif.org/developer/maps ; email 2026-12-08 (Gmail thread \"Permission to show All species heat map (GBIF) on godsatlas.com\"); data: https://api.gbif.org/v2/map/occurrence/density/0/{x}/0@1x.png?srs=EPSG:4326",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "If you intend to use the general map with all occurrences, you can use the DOI of the latest occurrence snapshots and the citation will be something like this: Occurrence data: GBIF.org (2026), GBIF Occurrence Download, doi: 10.15468/dl.kbnnz3. Map reproduced from GBIF.org; basemap © OpenStreetMap contributors (https://www.openstreetmap.org/copyright); map tiles © OpenMapTiles(https://openmaptiles.org/). With that citation, then you can use the Maps API",
+        "url": "https://www.gbif.org/developer/maps"
+      },
+      "imagePermission": {
+        "status": "allowed",
+        "quote": "If you intend to use the general map with all occurrences, you can use the DOI of the latest occurrence snapshots and the citation will be something like this: Occurrence data: GBIF.org (2026), GBIF Occurrence Download, doi: 10.15468/dl.kbnnz3. Map reproduced from GBIF.org; basemap © OpenStreetMap contributors (https://www.openstreetmap.org/copyright); map tiles © OpenMapTiles(https://openmaptiles.org/). With that citation, then you can use the Maps API",
+        "url": "https://www.gbif.org/developer/maps"
+      }
     }
   ]
 }
