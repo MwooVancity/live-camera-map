@@ -397,6 +397,16 @@ export const PARTS = {
       return { asof: new Date().toISOString(), rows };
     },
   },
+  // ponytail: positions come from the airports part of the last run (OurAirports); FAA airport status now: every listed airport with its delay type and the FAA's own fields; closures limited to a kind of traffic ("CLSD TO ...") are left out; positions from OurAirports
+  faastatus: {
+    perm: ['faa-nas-airport-status', 'ourairports-data'], text: true, mayBeEmpty: true, url: 'https://nasstatus.faa.gov/api/airport-status-information',
+    read: (xml) => {
+      const ap = new Map(); for (const r of JSON.parse(readFileSync(join(ROOT, 'data', 'conditions', 'layers.json'), 'utf8')).parts.airports?.rows || []) if (r.iata && r.country === 'US') ap.set(r.iata, r);
+      const by = new Map();
+      for (const blk of String(xml).split('<Delay_type>').slice(1)) { const type = s(blk.match(/<Name>([^<]*)<\/Name>/)?.[1], 40); for (const m of blk.matchAll(/<ARPT>(\w{3,4})<\/ARPT>((?:<(\w+)>[^<]*<\/\3>)*)/g)) { const f = Object.fromEntries([...m[2].matchAll(/<(\w+)>([^<]*)<\/\1>/g)].map((x) => [x[1], x[2].trim()])); if (/clos/i.test(type) && / CLSD TO /.test(f.Reason || '')) continue; const a = ap.get(m[1]); if (!a) continue; const e = by.get(m[1]) || { code: m[1], name: s(a.name, 80), items: [], lat: a.lat, lon: a.lon }; e.items.push(s(type + ': ' + Object.entries(f).map(([k, v]) => k.replaceAll('_', ' ') + ' ' + v).join('; '), 300)); by.set(m[1], e); } }
+      return { asof: iso(String(xml).match(/<Update_Time>([^<]*)<\/Update_Time>/)?.[1]) || new Date().toISOString(), rows: [...by.values()] };
+    },
+  },
   dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
   datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
 };

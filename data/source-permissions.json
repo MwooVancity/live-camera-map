@@ -9938,6 +9938,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "faa-nas-airport-status",
+      "name": "FAA NAS Status airport status information (nasstatus.faa.gov/api/airport-status-information)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Work of the US Government (FAA): 17 U.S.C. 105. Copyright protection under this title is not available for any work of the United States Government. No other terms found on faa.gov/web_policies (read 2026-12-08).",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Read 2026-12-08 at https://www.copyright.gov/title17/92chap1.html (section 105): \"Copyright protection under this title is not available for any work of the United States Government\"",
+      "attribution": "\"Airport status: Federal Aviation Administration\"",
+      "provenance": "https://www.copyright.gov/title17/92chap1.html ; data: https://nasstatus.faa.gov/api/airport-status-information",
+      "reviewedAt": "2026-12-08",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Copyright protection under this title is not available for any work of the United States Government",
+        "url": "https://www.copyright.gov/title17/92chap1.html"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }

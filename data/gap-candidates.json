@@ -3498,7 +3498,7 @@
       "category": "transport",
       "name": "Airport delays / ground stops",
       "from": "world-monitor-features s6",
-      "status": "candidate",
+      "status": "built",
       "source": "FAA ASWS",
       "feedUrl": "",
       "licenceQuote": "unknown",
