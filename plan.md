@@ -7,8 +7,8 @@ Source of truth: graphify-out/graph.json + docs/chatgpt-prompts/2026-12-07-gev-f
 1. WAITING 2026-12-08 on: next scheduled production deploy (first without the duplicate test run, 3b751b8): time it, then check live pages for NO2, sea ice, GBIF, ports, snow depth, nuclear plants and the AZ/WI/MB/NB/AK 511 cameras; noindex kept. Email-yes sources all built 12-08 except ones needing owner keys or accounts (line 2).
 2. OWNER (Chrome tabs open 12-08): finish BODS, Network Rail, opentransportdata.swiss, ECMWF (GloFAS) with a password; Estonia DATEX (tab reloaded 12-08: refill, tick terms, Register); sign in to TDX and 511NY (saved logins) to copy keys; go-live word; Iceland pictures; replies to IAEA (page link) and GBIF; UCDP token; Fuel UK; Roundshot; Sweden login.; email FAA WeatherCams for permission
 3. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
-4. WAITING 2026-12-10 on: server job /root/osm (2.29.115.21) streaming the planet through osmium to points.osm.pbf (viewpoints, peaks, masts; file "status" = done). Then viewpoints layer. Ways (parks, trails, lines) need another plan: 1 GB RAM. Thin 18.9 MB peaks file.
-6. WAITING 2026-12-11 (Fri, owner home, new internet) on: owner. Overpass: run our own (bigger server, cost first), not public servers from the new IP (dodging the ban risks another).
+4. WAITING 2026-12-10 on: server job /root/osm (2.29.115.21) streaming the planet through osmium to points.osm.pbf. Then viewpoints layer. Ways (parks, trails, lines) need another plan: 1 GB RAM. Thin 18.9 MB peaks file.
+6. OWNER: OSM verdict (packet 2026-12-10-own-overpass.md): no Overpass, no new-IP trick. Own weekly pipeline on our server (official OSM files + osmium, JSON). Needs a bigger disk: read Hetzner price, owner yes before buying.
 5. WAITING 2026-12-08 on: the next production run (none since 14:56 UTC). Deploy speed: its timings timings (gate fixed 60ce540); then merge the two site builds (~3.6 min) and move the map build to its own parallel job (~3.7 min); set timeout 60.
 
 ## Facts to keep
