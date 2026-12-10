@@ -36,7 +36,7 @@ jobs:
     needs: configured
     if: needs.configured.outputs.ok == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 60 # runs of 2026-12-09 took 40 min; site tests run in site.yml, not here
+    timeout-minutes: 75 # runs of 2026-12-09 took 40 min; lower after the speed fix (590f8a0) is measured
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4

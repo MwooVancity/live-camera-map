@@ -24,5 +24,5 @@ if [ $RC -eq 0 ] && [ "$SIZE" -gt 40000000 ]; then
   osmium tags-filter points.osm.pbf n/tourism=viewpoint -o vp.osm.pbf --overwrite && osmium export vp.osm.pbf -f geojsonseq --add-unique-id=type_id -o vp.geojsonseq --overwrite && gzip -f vp.geojsonseq && rm -f vp.osm.pbf
   echo "done $(date -u +%FT%TZ) $SIZE" > status
 else
-  rm -f points.new.osm.pbf; echo "failed rc=$RC size=$SIZE, old file kept" > status
+  rm -f points.new.osm.pbf; echo "failed rc=$RC size=$SIZE, old file kept" >> status # >>: keeps a watchdog "aborted" line
 fi

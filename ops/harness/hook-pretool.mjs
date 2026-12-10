@@ -35,7 +35,7 @@ export function politeness(tool, input) {
   const text = ['Bash', 'PowerShell'].includes(tool) ? String(input.command || '') : ['Write', 'Edit'].includes(tool) ? String(input.content || input.new_string || '') : '';
   if (!text) return null;
   if (PUBLIC_OVERPASS.test(text) && !/ops[\\/]harness[\\/]/.test(String(input.file_path || ''))) return 'public Overpass servers are banned (they banned our IP 2026-12-09). Use our own OSM extract or Overpass on the Hetzner server, or Wikidata.';
-  const loop = /\b(for|while)\b[\s\S]*\b(curl|wget|Invoke-WebRequest|iwr|fetch)\b/i.test(text) && /https?:\/\/(?!localhost|127\.0\.0\.1)/i.test(text);
+  const loop = /(\bfor\s+\S+\s+in\b|\bwhile\s*[[(:]|\bwhile\s+(true|read)\b|\bforeach\b|ForEach-Object|\bfor\s*\()[\s\S]*\b(curl|wget|Invoke-WebRequest|iwr|fetch)\b/i.test(text) && /https?:\/\/(?!localhost|127\.0\.0\.1)/i.test(text);
   if (['Bash', 'PowerShell'].includes(tool) && loop && !/RATE-OK:\s*\S+/.test(text)) return 'looped downloads from another server need "RATE-OK: <the source\'s published rate limit + URL>" in the command, read this session. No limit published = one request at a time, one try, stop on any 429/403/ban text.';
   // adsb.lol answered 429 after repeated local importer runs (12-08): importers run on the CI schedule; a hand run states its budget.
   if (['Bash', 'PowerShell'].includes(tool) && /(^|[;&|(]\s*)node\s+(?!--test)\S*ops[\\/]importers[\\/]/.test(text) && !/RATE-OK:\s*\S+/.test(text)) return 'importers run on the CI schedule. A hand run needs "RATE-OK: <why one more run is within the source\'s limit>" in the command; never loop it.';
