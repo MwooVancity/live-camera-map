@@ -45,3 +45,10 @@ test('every importer retry loop stops on 429/403', () => {
   const bad = files.filter((f) => { const t = readFileSync(f, 'utf8'); return /catch \(e\) \{ err = e;/.test(t) && !/HTTP \(429\|403\)/.test(t); });
   assert.deepEqual(bad, [], 'a retry loop must break on HTTP 429/403 (they asked us to stop)');
 });
+
+test('built site fits Cloudflare Pages: every file under 24 MB, under 19,000 files (limits 25 MiB and 20,000, read 2026-12-10 at developers.cloudflare.com/pages/platform/limits/)', () => {
+  let files; try { files = walk('site/dist'); } catch { return; } // no build here: CI builds before deploy
+  const big = files.filter((f) => statSync(f).size > 24e6);
+  assert.deepEqual(big, [], 'a file is near the 25 MiB Cloudflare limit: split it or thin it');
+  assert.ok(files.length < 19000, files.length + ' files: near the 20,000 Cloudflare limit');
+});
