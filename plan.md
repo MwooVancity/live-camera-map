@@ -8,10 +8,10 @@ Source of truth: graphify-out/graph.json + docs/chatgpt-prompts/2026-12-07-gev-f
 2. OWNER (Chrome tabs open 12-08): finish BODS, Network Rail, opentransportdata.swiss, ECMWF (GloFAS) with a password; Estonia DATEX (tab reloaded 12-08: refill, tick terms, Register); sign in to TDX and 511NY (saved logins) to copy keys; go-live word; Iceland pictures; replies to IAEA (page link) and GBIF; UCDP token; Fuel UK; Roundshot; Sweden login.; email FAA WeatherCams for permission
 3. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
 4. WAITING 2026-12-10 on: server parks job (ops/deploy/osm-parks.sh, 2 planet passes, /root/osm/parks.status). Then: parks layer + page. Viewpoints built 12-10; monthly points job in cron. Trails, power lines: later. Thin peaks/viewpoints files (18-19 MB).
-6. OSM verdict 12-10 (packet 2026-12-10-own-overpass.md): no Overpass, no new IP; own server passes only. Owner: no new spend.
 5. WAITING 2026-12-08 on: the next production run (none since 14:56 UTC). Deploy speed: its timings timings (gate fixed 60ce540); then merge the two site builds (~3.6 min) and move the map build to its own parallel job (~3.7 min); set timeout 60.
 
 ## Facts to keep
+- OSM verdict 12-10 (packet 2026-12-10-own-overpass.md): no Overpass, no new IP; own server passes only. Owner: no new spend.
 - 12-08 candidates: FAA WeatherCams need FAA permission (API is Referer-gated; 674 of 999 sites third-party): owner email to 9-AJO-WCAM-IT@faa.gov. Mines built 12-08 (44,929 footprints). Peaks built 12-09 from Wikidata (87,573, CC0, normalized metres). Notable aircraft: enrich milair with plane-alert-db (ODbL), no civil private jets.
 - 12-08 decision (owner unsure, Claude decided): keep topic pages. Single-layer pages (volcanoes, launches, fireballs) only after go-live, if Search Console shows those searches.
 - 12-08 phone check (390 px frame in Chrome): Delaware live video plays (217 px wide beside Save), 44 px buttons, no sideways scroll on camera and radio pages.
