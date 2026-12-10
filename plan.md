@@ -7,7 +7,7 @@ Source of truth: graphify-out/graph.json + docs/chatgpt-prompts/2026-12-07-gev-f
 2. OWNER (Chrome tabs open 12-08): finish BODS, Network Rail, opentransportdata.swiss, ECMWF (GloFAS) with a password; Estonia DATEX (tab reloaded 12-08: refill, tick terms, Register); sign in to TDX and 511NY (saved logins) to copy keys; go-live word; Iceland pictures; replies to IAEA (page link) and GBIF; UCDP token; Fuel UK; Roundshot; Sweden login.; email FAA WeatherCams for permission
 3. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
 4. WAITING 2026-12-10 on: server parks job (ops/deploy/osm-parks.sh, 2 planet passes, /root/osm/parks.status). Then: parks layer + page. Viewpoints built 12-10; monthly points job in cron. Trails and power lines cut: a dot is useless and real lines need more memory than the 1.9 GB server. Check Cloudflare gzips layer-data.
-5. WAITING 2026-12-08 on: the next production run (none since 14:56 UTC). Deploy speed: its timings timings (gate fixed 60ce540); then merge the two site builds (~3.6 min) and move the map build to its own parallel job (~3.7 min); set timeout 60.
+5. WAITING 2026-12-10 on: next scheduled production run after 590f8a0 (road counts once, map built in parallel, limit 60): read its step times; expect about 30 min (was 40).
 
 ## Facts to keep
 - 12-10 live check (curl godsatlas.com): noindex on; NO2, sea ice, GBIF, ports, snow depth, nuclear layers live; cameras AZ 678, WI 461, AK 658, MB 47, NB 66.
