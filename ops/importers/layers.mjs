@@ -424,6 +424,11 @@ export const PARTS = {
     perm: ['maus-mining-polygons'], load: async () => JSON.parse(readFileSync(join(ROOT, 'data', 'reference', 'mining-areas.json'), 'utf8')),
     read: (d) => ({ asof: null, rows: list(d?.rows, 'mines').filter((r) => Number.isFinite(r.lat) && Number.isFinite(r.lon)) }),
   },
+  // named viewpoints from OpenStreetMap (ODbL), filtered from the planet file with osmium on our own server: data/reference/osm-viewpoints.json
+  viewpoints: {
+    perm: ['openstreetmap'], load: async () => JSON.parse(readFileSync(join(ROOT, 'data', 'reference', 'osm-viewpoints.json'), 'utf8')),
+    read: (d) => ({ asof: null, rows: list(d?.rows, 'viewpoints').filter((r) => r.name && Number.isFinite(r.lat) && Number.isFinite(r.lon)) }),
+  },
   // mountains with a height from Wikidata (CC0), heights in metres (normalized): data/reference/wikidata-peaks.json, refreshed by hand (SPARQL in height bands)
   peaks: {
     perm: ['wikidata-sparql'], load: async () => JSON.parse(readFileSync(join(ROOT, 'data', 'reference', 'wikidata-peaks.json'), 'utf8')),

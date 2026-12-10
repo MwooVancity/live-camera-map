@@ -4844,6 +4844,25 @@
       "note": "87,573 mountains (Q8502) with normalized metres; data/reference/wikidata-peaks.json"
     },
     {
+      "id": "osm-viewpoints",
+      "category": "people+nature",
+      "name": "Viewpoints (OSM, own planet filter)",
+      "from": "osm-outdoors 2026-12-10",
+      "status": "built",
+      "source": "OpenStreetMap",
+      "feedUrl": "planet file, filtered on our server",
+      "licenceQuote": "ODbL; credit OpenStreetMap and its contributors",
+      "licenceUrl": "https://www.openstreetmap.org/copyright",
+      "commercial": "allowed",
+      "key": false,
+      "server": true,
+      "gevHas": "no",
+      "argosHas": "unknown",
+      "value": 2,
+      "effort": 1,
+      "note": "90,281 named of 259,651 viewpoints; data/reference/osm-viewpoints.json"
+    },
+    {
       "id": "osm-places",
       "category": "people+nature",
       "name": "OSM place search (hospitals in X)",
