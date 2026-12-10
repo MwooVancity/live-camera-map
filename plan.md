@@ -5,6 +5,7 @@ Goal: every GEV layer on our own pages, globe-first, licensed. Old plans: docs/a
 ## Next (top to bottom; the Stop hook reads this heading)
 Source of truth: graphify-out/graph.json + docs/chatgpt-prompts/2026-12-07-gev-feature-list.md. Port rows in order; each = licence row check, globe layer, test, commit.
 2. OWNER (Chrome tabs open 12-08): finish BODS, Network Rail, opentransportdata.swiss, ECMWF (GloFAS) with a password; Estonia DATEX (tab reloaded 12-08: refill, tick terms, Register); sign in to TDX and 511NY (saved logins) to copy keys; go-live word; Iceland pictures; replies to IAEA (page link) and GBIF; UCDP token; Fuel UK; Roundshot; Sweden login.; email FAA WeatherCams for permission
+4. OWNER before go-live (packet 2026-12-10-go-live-review.md): decide Google Analytics consent banner (EU); send a test mail to the contact address; Search Console. Then say "go live".
 3. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
 5. WAITING 2026-12-10 on: next scheduled production run after 590f8a0 (road counts once, map built in parallel, limit 60): read its step times; expect about 30 min (was 40).
 
