@@ -7,9 +7,9 @@ Source of truth: graphify-out/graph.json + docs/chatgpt-prompts/2026-12-07-gev-f
 2. OWNER (Chrome tabs open 12-08): finish BODS, Network Rail, opentransportdata.swiss, ECMWF (GloFAS) with a password; Estonia DATEX (tab reloaded 12-08: refill, tick terms, Register); sign in to TDX and 511NY (saved logins) to copy keys; go-live word; Iceland pictures; replies to IAEA (page link) and GBIF; UCDP token; Fuel UK; Roundshot; Sweden login.; email FAA WeatherCams for permission
 4. OWNER before go-live (packet 2026-12-10-go-live-review.md): decide Google Analytics consent banner (EU); send a test mail to the contact address; Search Console. Then say "go live".
 3. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
-5. WAITING 2026-12-10 on: site.yml run for 4a071c6 (each slow test builds with its own env, cannot share; cityHealth fix should cut them) and the production run after it (road counts once, map built in parallel, limit 60): read its step times; expect about 30 min (was 40).
 
 ## Facts to keep
+- 12-10 deploy 48488359762: site tests 35 min, deploy 36 min (was 40); mountains, viewpoints, parks pages live; layer-data served brotli. Scheduled deploys skipped runs on 12-09: watch.
 - 12-10 OSM: viewpoints from our planet pass (cron 2nd monthly, ops/deploy/osm-monthly.sh); parks from Wikidata (OSM outlines need >1.7 GB RAM); trails/power lines cut. ODbL layers offered at /data/odbl/.
 - 12-10 live check (curl godsatlas.com): noindex on; NO2, sea ice, GBIF, ports, snow depth, nuclear layers live; cameras AZ 678, WI 461, AK 658, MB 47, NB 66.
 - OSM verdict 12-10 (packet 2026-12-10-own-overpass.md): no Overpass, no new IP; own server passes only. Owner: no new spend.
