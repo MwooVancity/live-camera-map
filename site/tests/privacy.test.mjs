@@ -108,8 +108,11 @@ test('no ad network code in the built site; the check catches a planted tag', ()
 });
 
 // Owner 2026-12-03 chose Google Analytics on every page without a consent pop-up; the privacy page must then say so plainly.
-test('Google Analytics without a pop-up: the privacy page says it runs on every page, names both cookies and how to block it', () => {
-  assert.ok(privacy.includes('Every page loads Google Analytics when it opens; we do not ask first'));
+test('Google Analytics only after consent: the privacy page says so, names both cookies, the stored choice and how to change it; the layout loads the Google script only after Allow', () => {
+  assert.ok(privacy.includes('Google Analytics runs only if you tap "Allow"') && privacy.includes('ga-consent') && privacy.includes('ga-reset'));
+  const base = readFileSync(resolve('src/layouts/Base.astro'), 'utf8');
+  assert.ok(!/<script[^>]+src=[^>]*gtag\/js/.test(base), 'no Google script tag before consent');
+  assert.ok(base.includes("localStorage.getItem(KEY)") && base.includes('data-v="no"'), 'banner with Decline, choice read before loading');
   assert.ok(privacy.includes('_ga_BWG2QY8MM1') && privacy.includes('tools.google.com/dlpage/gaoptout'));
 });
 

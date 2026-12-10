@@ -91,9 +91,24 @@ const ld = JSON.stringify({
     :global(.map-wrap) { position:relative; } :global(.map-bar) { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin:8px 0; } :global(.map-bar a) { display:inline-flex; align-items:center; min-height:44px; }
     :global(.map-loading) { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:16px; background:var(--bg, #0b0d10); border:1px solid var(--line); }
   </style>
-  <!-- Google Analytics on every page, no consent pop-up: owner's choice 2026-12-03, risk accepted by him (docs/chatgpt-prompts/2026-12-03-go-live-final-check.md). -->
-  <script async src={`https://${GA_HOST}/gtag/js?id=${GA_ID}`}></script>
-  <script is:inline data-ga define:vars={{ GA_ID }}>window.dataLayer = window.dataLayer || []; function gtag(){ dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', GA_ID);</script>
+  <!-- Google Analytics only after the visitor taps "Allow" (owner 2026-12-10, go-live review). Until then no Google script loads and no cookie is set; events wait in dataLayer and are dropped if never allowed. -->
+  <script is:inline data-ga define:vars={{ GA_ID, GA_HOST }}>window.dataLayer = window.dataLayer || []; function gtag(){ dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', GA_ID);
+  (() => {
+    const KEY = 'ga-consent', load = () => { if (document.getElementById('ga-js')) return; const s = document.createElement('script'); s.id = 'ga-js'; s.async = true; s.src = 'https://' + GA_HOST + '/gtag/js?id=' + GA_ID; document.head.appendChild(s); };
+    let v = null; try { v = localStorage.getItem(KEY); } catch {}
+    if (v === 'yes') return load();
+    if (v === 'no') return;
+    addEventListener('DOMContentLoaded', () => {
+      const b = document.createElement('div'); b.id = 'ga-ask'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Analytics choice');
+      b.innerHTML = '<p>May we count your visit with Google Analytics? It sets two cookies. <a href="/privacy/">Details</a></p><button type="button" data-v="yes">Allow</button><button type="button" data-v="no">Decline</button>';
+      b.addEventListener('click', (e) => { const x = e.target.closest('button'); if (!x) return; try { localStorage.setItem(KEY, x.dataset.v); } catch {} if (x.dataset.v === 'yes') load(); b.remove(); });
+      document.body.appendChild(b);
+    });
+  })();</script>
+  <style is:global>#ga-ask { position:fixed; left:8px; right:8px; bottom:8px; z-index:50; display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:10px 12px; background:#111418; color:#e8eaed; border:1px solid #2a2f36; border-radius:10px; max-width:640px; margin:0 auto; font-size:.95rem; }
+    #ga-ask p { margin:0; flex:1 1 220px; } #ga-ask a { color:inherit; }
+    #ga-ask button { min-height:44px; min-width:96px; padding:0 14px; border-radius:8px; border:1px solid #3a4150; background:#1b2028; color:#e8eaed; font:inherit; cursor:pointer; }
+    #ga-ask button:focus-visible { outline:2px solid #4cc9f0; outline-offset:2px; }</style>
   <!-- Three events, no personal data, no query strings: site_search, official_link_click, map_open (named on /privacy/). -->
   <script is:inline data-ga>(() => {
     const ev = (n, p) => gtag('event', n, { ...p, transport_type: 'beacon' }), path = location.pathname, sent = new Set();

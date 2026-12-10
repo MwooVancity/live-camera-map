@@ -1153,13 +1153,13 @@
     {
       "id": "faa-weathercams",
       "name": "FAA WeatherCams",
-      "agency": "",
-      "contact": "9-AJO-WCAM-ProgramOffice@faa.gov",
+      "agency": "Federal Aviation Administration",
+      "contact": "9-AJO-WCAM-IT@faa.gov",
       "contactType": "email",
-      "contactSource": "https://www.faa.gov/blog/clearedfortakeoff/faa-weather-cameras-advancing-safety-27-years-and-running",
-      "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
+      "contactSource": "plan.md 12-08 (FAA WeatherCams IT contact)",
+      "whatWeNeed": "show FAA-operated WeatherCams sites as a map layer with links, credit, and the newest picture where allowed",
       "status": "sent",
-      "sentAt": "2026-12-07"
+      "sentAt": "2026-12-10"
     },
     {
       "id": "mn-511",
