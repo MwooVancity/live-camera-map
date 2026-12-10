@@ -237,3 +237,12 @@ test('a region page says "unknown by design" only when its source is really neve
     if (/unknown by design|live status is not checked|not checked whether/i.test((i?.caveats || []).join(' '))) assert.ok(CHECK.perSource[i.sourceId]?.skip, r + ' is checked but says it is not');
   }
 });
+
+test('cityHealth road rows: same as one filter per road, and fast on the whole registry', async () => {
+  const { cityHealth: ch, tally: ta } = await import('../src/lib/health.mjs');
+  const cams = REGISTRY_CAMERAS; const now = new Date('2026-12-10T00:00:00Z');
+  const h = { runOk: true, generatedAt: '2026-12-09T23:00:00Z', cameras: Object.fromEntries(cams.slice(0, 500).map((c) => [c.id, { status: 'reachable', checkedAt: '2026-12-09T23:00:00Z' }])) };
+  const t = Date.now(); const rows = ch(cams, h, now).block.roads; const ms = Date.now() - t;
+  for (const r of rows.slice(0, 50)) { const here = cams.filter((c) => String(c.road) === r.road); assert.equal(r.n, here.length); assert.deepEqual(r.counts, ta(here, h, now)); }
+  assert.ok(ms < 5000, 'cityHealth took ' + ms + ' ms on ' + cams.length + ' cameras');
+});

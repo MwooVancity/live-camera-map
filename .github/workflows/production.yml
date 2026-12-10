@@ -36,7 +36,7 @@ jobs:
     needs: configured
     if: needs.configured.outputs.ok == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 120 # 75 was hit on 2026-12-08: site tests ran 47+ min on CI (8.5 min locally); see plan.md
+    timeout-minutes: 60 # runs of 2026-12-09 took 40 min; site tests run in site.yml, not here
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -76,6 +76,17 @@ jobs:
           NEWBRUNSWICK511_KEY: ${{ secrets.NEWBRUNSWICK511_KEY }}
           OHGO_KEY: ${{ secrets.OHGO_KEY }}
         run: node ops/importers/run-all.mjs
+      - name: Map - start the keyless engine build in the background (CPU work while the health check mostly waits on the network; collected below)
+        env:
+          LAUNCH: ${{ vars.LAUNCH }}
+          PUPPETEER_SKIP_DOWNLOAD: '1'
+          # The one key here: Mapillary's client token is public by design (gev/SECURITY.md:37) and ends up in the browser anyway.
+          MAPILLARY_CLIENT_TOKEN: ${{ secrets.MAPILLARY_CLIENT_TOKEN }}
+          # Used only at build time by the fire snapshot; it never reaches the browser.
+          FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
+        run: |
+          # same inputs as before (after the feed refresh); 2026-12-09 it ran 3 min in series after the 15-min health check
+          nohup sh -c 'sh ops/deploy/build-map-sandboxed.sh "$RUNNER_TEMP/map" && node tests/immutability/check.mjs; echo $? > "$RUNNER_TEMP/map.rc"' > "$RUNNER_TEMP/map.log" 2>&1 &
       - name: Camera health check (fair budget by source, previous result from the live site or, on the first run, from staging)
         timeout-minutes: 22
         run: |
@@ -94,20 +105,14 @@ jobs:
           if [ -f data/health/health.json ]; then cp data/health/health.json site/public/health.json; else echo "no health.json to publish"; fi
       # The map (God's Eye View as static files, no server) is its own Pages project. Every map step may fail without stopping the directory
       # deploy; the LAST step of the job turns the run red. Keyless: the build step gets no secrets and the fresh clone has no .env.
-      - name: Map - keyless engine build in the CI clone, then the static folder (restricted data removed and checked)
+      - name: Map - wait for the background engine build and the static folder (restricted data removed and checked)
         id: mapbuild
         continue-on-error: true
         timeout-minutes: 14
-        env:
-          LAUNCH: ${{ vars.LAUNCH }}
-          PUPPETEER_SKIP_DOWNLOAD: '1'
-          # The one key here: Mapillary's client token is public by design (gev/SECURITY.md:37) and ends up in the browser anyway.
-          MAPILLARY_CLIENT_TOKEN: ${{ secrets.MAPILLARY_CLIENT_TOKEN }}
-          # Used only at build time by the fire snapshot; it never reaches the browser.
-          FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
         run: |
-          sh ops/deploy/build-map-sandboxed.sh "$RUNNER_TEMP/map"
-          node tests/immutability/check.mjs
+          while [ ! -f "$RUNNER_TEMP/map.rc" ]; do sleep 5; done
+          cat "$RUNNER_TEMP/map.log"
+          rc=$(cat "$RUNNER_TEMP/map.rc"); echo "map build exit: $rc"; [ "$rc" = 0 ]
           echo "dir=$RUNNER_TEMP/map/map-dist" >> "$GITHUB_OUTPUT"
       - name: Map - create the Cloudflare Pages project if it does not exist yet (harmless when it does)
         if: steps.mapbuild.outcome == 'success'

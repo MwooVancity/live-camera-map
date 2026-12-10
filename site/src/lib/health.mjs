@@ -67,8 +67,11 @@ export function cityHealth(cams, health, now = new Date()) {
   if (!health) return { block: null, reason: 'missing' };
   const age = (new Date(now).getTime() - Date.parse(health.generatedAt)) / 3600000;
   if (age > HEALTH_MAX_AGE_H || age < -1) return { block: null, reason: 'stale' };
-  const roads = Object.keys(countsBy(cams, 'road')).sort((a, b) => countsBy(cams, 'road')[b] - countsBy(cams, 'road')[a] || a.localeCompare(b))
-    .map((road) => { const here = cams.filter((c) => c.road === road); return { road, n: here.length, counts: tally(here, health, now) }; });
+  // count once and group once (was a recount per sort comparison and a full filter per road: ~2 min per page on 25,808 cameras)
+  const byRoad = countsBy(cams, 'road'), groups = new Map();
+  for (const c of cams) { const k = c.road ? String(c.road) : null; if (!k) continue; let g = groups.get(k); if (!g) groups.set(k, (g = [])); g.push(c); }
+  const roads = Object.keys(byRoad).sort((a, b) => byRoad[b] - byRoad[a] || a.localeCompare(b))
+    .map((road) => { const here = groups.get(road) || []; return { road, n: here.length, counts: tally(here, health, now) }; });
   return { block: { asof: health.generatedAt, total: cams.length, counts: tally(cams, health, now), roads, statusOf: (id) => statusOf(id, health, now), checkedText: (id) => checkedText(id, health, now), record: (id) => health.cameras[id] || null }, reason: null };
 }
 
