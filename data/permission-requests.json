@@ -1045,9 +1045,9 @@
       "status": "answered",
       "sentAt": "2026-12-07",
       "answeredAt": "2026-12-08",
-      "answer": "per-item",
-      "answerQuote": "ENTSO-E Transparency Platform (Atanas Monchovski): \"any ENTSO-E Transparency Platform (TP) data under the CC license may be freely downloaded and shared with third parties without restrictions. However, some of the data items are not covered by this license\" ... \"recommend you to contact the respective data providers directly\"",
-      "followUp": "check the free re-use list on the TP Legal Terms page per data item"
+      "answer": "partial",
+      "answerQuote": "ENTSO-E TP support (Atanas Monchovski, ticket 9482783): \"any ENTSO-E Transparency Platform (TP) data under the CC license may be freely downloaded and shared with third parties without restrictions. However, some of the data items are not covered by this license ... Primary Data Owners claim proprietary rights\"",
+      "followUp": "use only items on the Legal Terms free re-use list; others need each TSO"
     },
     {
       "id": "internet-outages-ioda",
@@ -1490,6 +1490,28 @@
       "status": "to-send",
       "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
       "contactSource": "2026-12-07: dataset tagged CC BY on nap.dgt.es but the DGT legal notice restricts commercialisation (see evidence test); no contact email found on nap.dgt.es"
+    },
+    {
+      "id": "dresel-overpass",
+      "name": "Dresel Systems Overpass (regional servers)",
+      "agency": "Christian Dresel",
+      "contact": "kontakt@dresel.systems",
+      "contactType": "email",
+      "contactSource": "https://ovp.dresel.systems/faq.html",
+      "whatWeNeed": "monthly worldwide power=line and route=hiking, one query per regional server, one at a time; FAQ asks notice before whole countries/continents",
+      "status": "sent",
+      "sentAt": "2026-12-10"
+    },
+    {
+      "id": "private-coffee-overpass",
+      "name": "Private.coffee Overpass",
+      "agency": "Private.coffee (Austrian non-profit)",
+      "contact": "support@private.coffee",
+      "contactType": "email",
+      "contactSource": "https://overpass.kumi.systems/",
+      "whatWeNeed": "confirm the military-applications clause does not exclude a general atlas; monthly power lines and hiking routes",
+      "status": "sent",
+      "sentAt": "2026-12-10"
     }
   ]
 }

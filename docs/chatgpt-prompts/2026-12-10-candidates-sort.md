@@ -125,3 +125,11 @@ One table: id | group A-E | licence quote or blocker (short) | URL | what the ow
 
 ## 7. GAP CHECK
 GAP CHECK before you answer: list what is MISSING from my situation or this prompt that would change your answer (facts, numbers, files, constraints, risks, alternatives, and the questions an expert reviewer would ask me first), ranked by how much each would change your verdict. For each item say how I can check it (command, file, URL or person). Name the assumption in my prompt most likely to be wrong. If nothing is missing, say 'nothing missing' and list what you checked. Do not fill gaps with guesses.
+
+## REPLY (ChatGPT temporary chat 2026-12-10, read in full)
+A build now (3): natural-earth ("You may use the maps in any manner ... commercial purposes", naturalearthdata.com terms); jma-volcano-cams ("Commercial use of Content is also permitted", JMA legal notice; skip third-party material); kiruna-allsky (current IRF page: CC BY 4.0, older KAGO text said commercial needs permission: ChatGPT moved it A).
+B after a free key (4): eia-grid, opencellid (CC BY-SA 4.0), open-charge-map (opendata=true rows only), opentransportdata-swiss (open datasets only, not ASTRA TDP).
+C ask (4): usgs-volcano-cams, traffic-scotland (no direct image hotlinks), ottawa-cameras, pennsylvania-511pa (separate video licence).
+D can't (1): cornell-bird-cams ("not reproduce, distribute ... re-post on another site ... without specific written authorization").
+E unknown (80): everything else, incl. batch rows that must be split per publisher.
+Checks: NOT VERIFIED by us yet; each A/B row must have its licence page opened by us before a licence row is written (CLAUDE.md "public is not licensed").
