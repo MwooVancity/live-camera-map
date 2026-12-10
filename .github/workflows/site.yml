@@ -14,7 +14,7 @@ jobs:
   site:
     continue-on-error: true # no failure email (owner 2026-11-29); ops/harness/ci-state.mjs reports it at the next prompt
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 70 # 2026-12-10 the 40-min limit cancelled a run: 8+ tests each do a full build (4-9 min on CI); plan: make them share one build
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       # the build reads country outlines from the pinned upstream map (globe-borders.json); without it every build failed (12-08)
