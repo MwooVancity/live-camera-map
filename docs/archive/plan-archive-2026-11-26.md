@@ -323,3 +323,6 @@ When: before any plan-changing decision, for big research (source hunts, licence
 - Gitignored, not in the repo: `docs/research/`, `research-private/`, `prompts/`.
 - Day-night line 12-08: critic PASS; phone width not checked (Chrome would not resize).
 - Never rerun ops/audit/build-inventory.mjs blind: diff by id first. Server (Hetzner) live since 12-06.
+- 12-08 decision (owner unsure, Claude decided): keep topic pages. Single-layer pages (volcanoes, launches, fireballs) only after go-live, if Search Console shows those searches.
+- AVO photos 12-08: staff photos public domain, third-party ones marked only on each details page (that page gave HTTP 500), so AVO photos stay off.
+- Bike share: AMBici (CC0) not added; nextbike system id unknown (gbfs.nextbike.net list 404 on 12-07).
