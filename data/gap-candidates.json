@@ -4810,7 +4810,7 @@
       "category": "people+nature",
       "name": "Parks, trails, viewpoints, peaks (OSM)",
       "from": "gap-v3-part6-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "OpenStreetMap",
       "feedUrl": "own extract",
       "licenceQuote": "ODbL; credit OpenStreetMap and its contributors",
@@ -4822,7 +4822,7 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 3,
-      "note": "2026-12-09: overpass-api.de permanently banned our IP after sliced peak downloads; peaks built from Wikidata instead (row wikidata-peaks). Parks, trails and viewpoints need an OSM extract on our own server."
+      "note": "2026-12-09: overpass-api.de permanently banned our IP after sliced peak downloads; peaks built from Wikidata instead (row wikidata-peaks). Parks, trails and viewpoints need an OSM extract on our own server. 2026-12-10: viewpoints (OSM, own server) and parks (Wikidata) built; trails cut (lines need more RAM than our 1.9 GB server)."
     },
     {
       "id": "wikidata-peaks",
@@ -4886,7 +4886,7 @@
       "category": "people+nature",
       "name": "OSM place search (hospitals in X)",
       "from": "GEV",
-      "status": "candidate",
+      "status": "off",
       "source": "OpenStreetMap via Overpass",
       "feedUrl": "own Overpass server",
       "licenceQuote": "ODbL 1.0",
@@ -4898,7 +4898,7 @@
       "argosHas": "unknown",
       "value": 2,
       "effort": 3,
-      "note": "needs our own Overpass"
+      "note": "needs our own Overpass 2026-12-10: needs our own Overpass; owner: no new spend."
     },
     {
       "id": "radio-aporee",
