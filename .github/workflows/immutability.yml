@@ -16,7 +16,7 @@ jobs:
       - run: git -C gev checkout "$(cut -d' ' -f1 ops/upstream-base.txt)"
       - run: node tests/immutability/check.mjs
       - run: node --test tests/immutability/immutability.test.mjs
-      - run: node --test tests/licensing/licensing.test.mjs
+      - run: node --test tests/licensing/licensing.test.mjs tests/licensing/odbl-offer.test.mjs
       - run: node ops/lint/preflight.mjs
       - run: node --test ops/lint/preflight.test.mjs
       - run: node --test tests/exclusion/exclusion.test.mjs tests/deploy/compose-lint.test.mjs tests/deploy/static-map.test.mjs tests/deploy/map-sw.test.mjs tests/deploy/deploy-keys.test.mjs

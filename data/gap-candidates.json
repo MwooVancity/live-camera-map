@@ -4863,6 +4863,25 @@
       "note": "90,281 named of 259,651 viewpoints; data/reference/osm-viewpoints.json"
     },
     {
+      "id": "wikidata-parks",
+      "category": "people+nature",
+      "name": "Parks and national parks (Wikidata)",
+      "from": "osm-outdoors 2026-12-10 (OSM outlines need 1.7 GB+ RAM on our server)",
+      "status": "built",
+      "source": "Wikidata",
+      "feedUrl": "https://query.wikidata.org/sparql",
+      "licenceQuote": "Wikidata requires a CC0 license, which is equivalent to public domain",
+      "licenceUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "commercial": "allowed",
+      "key": false,
+      "server": false,
+      "gevHas": "no",
+      "argosHas": "unknown",
+      "value": 2,
+      "effort": 1,
+      "note": "87,535 named (2,391 national parks); area left out: Wikidata areas wrong by 100x on some rows"
+    },
+    {
       "id": "osm-places",
       "category": "people+nature",
       "name": "OSM place search (hospitals in X)",

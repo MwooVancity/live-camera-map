@@ -8,6 +8,8 @@ import { resolve } from 'node:path';
 // Same manifest the build step wrote next to the CSVs, so the counts here are the files' own counts.
 const m = JSON.parse(readFileSync(resolve(process.cwd(), 'public/data/manifest.json'), 'utf8'));
 const mb = (b) => (b / 1048576).toFixed(1) + ' MB';
+import { ODBL, GLOBE, loadLayers } from '../../lib/layer-pages.mjs';
+const layerParts = loadLayers(); const odbl = ODBL.filter((id) => layerParts[id]);
 ---
 <Base title={`Download camera lists as CSV | ${SITE_NAME}`} description={`${m.total} official traffic camera links as spreadsheet files, one per country, each row with its source, licence and credit.`} ld2={{ '@type': 'Dataset', name: 'Official traffic camera links', description: `${m.total} official traffic camera links, one row per camera, with source, licence, credit and position. Each source keeps its own licence.`, url: SITE_URL + '/data/', dateModified: m.asof, distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: SITE_URL + '/data/cameras-all.csv' }] }} route="/data/" crumbs={[{ name: 'Camera list downloads', route: '/data/' }]}>
   <h1>Camera list downloads (CSV)</h1>
@@ -34,6 +36,12 @@ const mb = (b) => (b / 1048576).toFixed(1) + ' MB';
     <h2>Columns</h2>
     <p>{m.columns.join(', ')}.</p>
     <p>health_status is our own link check (reachable, stale, unavailable or unknown) and health_last_checked says when; an unknown status means we did not check that link in time, not that it is broken. Text cells that start with a formula character are prefixed with an apostrophe so a spreadsheet never runs them.</p>
+  </section>
+  <section data-block="odbl-layers" data-basis="registry" data-source="God's Atlas globe layers built from ODbL sources" data-asof={m.asof} data-count={odbl.length}>
+    <h2>Map layer data under the Open Database License</h2>
+    <p>These globe layers are built from databases under the Open Database License (ODbL) 1.0: OpenStreetMap, adsb.lol and plane-alert-db. The data behind each layer is offered here under the same licence. Credit the source named in each file.</p>
+    <ul>{odbl.map((id) => <li><a href={`/data/odbl/${id}.json`}>{GLOBE[id]?.name || (id === 'cityplanes' ? 'Aircraft over big cities' : id)}</a></li>)}</ul>
+    <p class="meta">Licence text: <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="nofollow noopener">opendatacommons.org/licenses/odbl/1-0</a>. Map data © OpenStreetMap contributors.</p>
   </section>
   <p><a href="/observability/iceland/">Iceland road camera coverage</a> | <a href="/briefing/iceland/">Iceland camera briefing</a> | <a href="/cameras/">All countries and regions</a> | <a href="/status/">Camera network status</a></p>
 </Base>

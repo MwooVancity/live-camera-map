@@ -46,6 +46,8 @@ const embedHost = embedded ? new URL(embedUrl).host : '';
   <p>If you play a radio station, the sound comes straight from that broadcaster, which sees your IP address. The map host installs one small script in your browser (a service worker) that asks these sources for you; it sets no cookie and sends us nothing.</p>
   <p>Each of those hosts sees your IP address and your browser's details, as any web server does. Other map layers you switch on inside the engine load tiles or data from that layer's own public provider; we have not audited every such host, so this list is not complete for layers you turn on. We have not verified whether the engine stores its own settings or cookies in your browser; we found no cookie-writing code in its files, which is not a guarantee. Some layers (hurricanes, fire outlines, restricted airspace, shipwrecks, satellites and space launches) are copies our build downloads from the public providers every three hours and serves from the map host, so your browser does not contact those providers for them.</p>
 
+  <p>Some sources ask to be credited with their web address. Those addresses appear as text only, so your browser does not contact them: <code>www.emtmadrid.es</code> (Madrid bike share).</p>
+
   <h2>Hosting and logs</h2>
   <p>The site is hosted on Cloudflare Pages; a test copy runs on GitHub Pages. Like any web host, they receive your IP address and the page you request, and keep server logs under their own policies, which we do not control. On 2026-11-29 we read the response headers of the home page, a city page and a road page: the host set no cookie.</p>
 

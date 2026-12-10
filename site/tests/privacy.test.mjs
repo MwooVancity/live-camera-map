@@ -21,7 +21,7 @@ export function externalHosts(dist) {
     // links and the globe's card data (JSON: link targets a visitor clicks) are not requests
     if (f.endsWith('.html')) t = t.replace(/<a\s[^>]*>/gi, '').replace(/<script type="application\/json"[^>]*>[\s\S]*?<\/script>/gi, '');
     for (const m of t.matchAll(/https?:\/\/([a-z0-9.-]+)/gi)) {
-      const h = m[1].toLowerCase();
+      const h = m[1].toLowerCase().replace(/[.-]+$/, ''); // a sentence's full stop after an address is not part of the host
       if (h !== OWN && !NAMESPACES.includes(h)) found.set(h, f);
     }
   }

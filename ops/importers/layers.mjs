@@ -429,6 +429,11 @@ export const PARTS = {
     perm: ['openstreetmap'], load: async () => JSON.parse(readFileSync(join(ROOT, 'data', 'reference', 'osm-viewpoints.json'), 'utf8')),
     read: (d) => ({ asof: null, rows: list(d?.rows, 'viewpoints').filter((r) => r.name && Number.isFinite(r.lat) && Number.isFinite(r.lon)) }),
   },
+  // parks and national parks with coordinates from Wikidata (CC0): data/reference/wikidata-parks.json, refreshed by hand (two SPARQL queries)
+  parks: {
+    perm: ['wikidata-sparql'], load: async () => JSON.parse(readFileSync(join(ROOT, 'data', 'reference', 'wikidata-parks.json'), 'utf8')),
+    read: (d) => ({ asof: null, rows: list(d?.rows, 'parks').filter((r) => r.name && Number.isFinite(r.lat) && Number.isFinite(r.lon)) }),
+  },
   // mountains with a height from Wikidata (CC0), heights in metres (normalized): data/reference/wikidata-peaks.json, refreshed by hand (SPARQL in height bands)
   peaks: {
     perm: ['wikidata-sparql'], load: async () => JSON.parse(readFileSync(join(ROOT, 'data', 'reference', 'wikidata-peaks.json'), 'utf8')),
