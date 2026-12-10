@@ -143,6 +143,7 @@ jobs:
         run: npm run build
         working-directory: site
       - run: node --test ops/harness/guide-gate.test.mjs
+      - run: node --test ops/harness/politeness.test.mjs
       - run: node ops/harness/page-gate.mjs site/dist site/PAGES.md
       - name: Refresh the 15-minute feeds right before the build that is uploaded (closures, chain controls, signs, BC events; fetched at the start they were always too old and never shown)
         continue-on-error: true

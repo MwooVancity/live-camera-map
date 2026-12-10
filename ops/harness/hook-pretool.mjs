@@ -27,7 +27,21 @@ export function overBudget(tool, input, slow, exists = existsSync) {
   return `SLOW DEPLOY (${slow.join(', ')}): no new features until it is back under budget. Measure its steps and cut them first (edits to existing files are allowed).`;
 }
 
+// Owner 2026-12-09 after overpass-api.de banned our IP ("You almost got us banned from everything"):
+// 1) no public Overpass servers, ever (ours on the Hetzner server only); 2) no looped downloads from someone else's server
+// unless the command carries "RATE-OK: <published limit + URL>" proving we stay under that source's own written limit.
+export const PUBLIC_OVERPASS = /overpass-api\.de|overpass\.kumi\.systems|overpass\.private\.coffee|overpass\.openstreetmap\.(fr|ru)|maps\.mail\.ru\/osm|overpass\.osm\.ch/i;
+export function politeness(tool, input) {
+  const text = ['Bash', 'PowerShell'].includes(tool) ? String(input.command || '') : ['Write', 'Edit'].includes(tool) ? String(input.content || input.new_string || '') : '';
+  if (!text) return null;
+  if (PUBLIC_OVERPASS.test(text) && !/ops[\\/]harness[\\/]/.test(String(input.file_path || ''))) return 'public Overpass servers are banned (they banned our IP 2026-12-09). Use our own OSM extract or Overpass on the Hetzner server, or Wikidata.';
+  const loop = /\b(for|while)\b[\s\S]*\b(curl|wget|Invoke-WebRequest|iwr|fetch)\b/i.test(text) && /https?:\/\/(?!localhost|127\.0\.0\.1)/i.test(text);
+  if (['Bash', 'PowerShell'].includes(tool) && loop && !/RATE-OK:\s*\S+/.test(text)) return 'looped downloads from another server need "RATE-OK: <the source\'s published rate limit + URL>" in the command, read this session. No limit published = one request at a time, one try, stop on any 429/403/ban text.';
+  return null;
+}
+
 export function decide(tool, input) {
+  const p = politeness(tool, input); if (p) return p;
   const inGev = (p) => typeof p === 'string' && /(^|[\\/])gev[\\/]/i.test(p.replace(/^\.[\\/]/, ''));
   if (['Edit', 'Write', 'NotebookEdit'].includes(tool) && inGev(input.file_path || input.notebook_path)) {
     return 'gev/ is immutable. Explain the blocker to Mike and use an external workaround.';

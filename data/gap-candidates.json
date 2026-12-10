@@ -4822,7 +4822,26 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 3,
-      "note": ""
+      "note": "2026-12-09: overpass-api.de permanently banned our IP after sliced peak downloads; peaks built from Wikidata instead (row wikidata-peaks). Parks, trails and viewpoints need an OSM extract on our own server."
+    },
+    {
+      "id": "wikidata-peaks",
+      "category": "people+nature",
+      "name": "Mountains and peaks with height (Wikidata)",
+      "from": "osm-outdoors fallback 2026-12-09",
+      "status": "built",
+      "source": "Wikidata",
+      "feedUrl": "https://query.wikidata.org/sparql",
+      "licenceQuote": "Wikidata requires a CC0 license, which is equivalent to public domain",
+      "licenceUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "commercial": "allowed",
+      "key": false,
+      "server": false,
+      "gevHas": "no",
+      "argosHas": "unknown",
+      "value": 2,
+      "effort": 1,
+      "note": "87,573 mountains (Q8502) with normalized metres; data/reference/wikidata-peaks.json"
     },
     {
       "id": "osm-places",

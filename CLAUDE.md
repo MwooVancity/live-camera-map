@@ -30,6 +30,7 @@ Trusted, beautiful, free live-world atlas: every layer on a glowing 3D globe, pl
 - Noindex until a fresh ChatGPT GO and Mike says "go live" in chat.
 - Secrets never committed; keys via `gh secret set NAME --repo MwooVancity/live-camera-map`.
 - Never replace good data with empty or partial data; a 200 proves nothing.
+- Other people's servers (owner 12-09, after the public Overpass server banned our IP): never public Overpass (our own extract or server only); bulk or looped downloads only under the source's published limit, quoted as RATE-OK in the command; stop on the first 429/403/ban text. Enforced: ops/harness/hook-pretool.mjs politeness().
 - One background job max; no second task to wait on or poll it (owner 12-07).
 
 ## Pages and SEO

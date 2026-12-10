@@ -424,6 +424,11 @@ export const PARTS = {
     perm: ['maus-mining-polygons'], load: async () => JSON.parse(readFileSync(join(ROOT, 'data', 'reference', 'mining-areas.json'), 'utf8')),
     read: (d) => ({ asof: null, rows: list(d?.rows, 'mines').filter((r) => Number.isFinite(r.lat) && Number.isFinite(r.lon)) }),
   },
+  // mountains with a height from Wikidata (CC0), heights in metres (normalized): data/reference/wikidata-peaks.json, refreshed by hand (SPARQL in height bands)
+  peaks: {
+    perm: ['wikidata-sparql'], load: async () => JSON.parse(readFileSync(join(ROOT, 'data', 'reference', 'wikidata-peaks.json'), 'utf8')),
+    read: (d) => ({ asof: null, rows: list(d?.rows, 'peaks').filter((r) => Number.isFinite(r.lat) && Number.isFinite(r.lon) && r.ele > 0) }),
+  },
   // Icelandic Met Office webcams: the newest photo named on each camera page; positions are the places' Wikidata coordinates (Q ids below)
   imocams: {
     perm: ['imo-iceland-webcams'],
