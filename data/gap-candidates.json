@@ -589,9 +589,9 @@
       "category": "cameras",
       "name": "Idaho 511",
       "from": "keys 12-06, master-gap-hunt-claude-answer",
-      "status": "approved",
+      "status": "built",
       "onSite": false,
-      "note": "link-only, owner OK 12-06; importer built, not merged",
+      "note": "link-only, owner OK 12-06; importer built, not merged; live 2026-12-10 (ID 714, UT 2091, OH 1126 on godsatlas.com)",
       "gevHas": "no"
     },
     {
@@ -599,9 +599,9 @@
       "category": "cameras",
       "name": "UDOT Utah",
       "from": "keys 12-06",
-      "status": "approved",
+      "status": "built",
       "onSite": false,
-      "note": "link-only, owner OK 12-06; importer built, not merged",
+      "note": "link-only, owner OK 12-06; importer built, not merged; live 2026-12-10 (ID 714, UT 2091, OH 1126 on godsatlas.com)",
       "gevHas": "no"
     },
     {
@@ -609,9 +609,9 @@
       "category": "cameras",
       "name": "OHGO Ohio",
       "from": "keys 12-06, master-gap-hunt-claude-answer",
-      "status": "approved",
+      "status": "built",
       "onSite": false,
-      "note": "link-only, owner OK 12-06; importer built, not merged",
+      "note": "link-only, owner OK 12-06; importer built, not merged; live 2026-12-10 (ID 714, UT 2091, OH 1126 on godsatlas.com)",
       "gevHas": "no"
     },
     {
