@@ -26,7 +26,7 @@ export async function fetchJson(url) {
       const body = await r.text();
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       try { return JSON.parse(body); } catch (e) { throw new Error(`invalid JSON from source: ${e.message}`); }
-    } catch (e) { err = e; if (i < 2) await new Promise((r) => setTimeout(r, 2000 * (i + 1))); }
+    } catch (e) { err = e; if (/HTTP (429|403)/.test(e?.message)) break; if (i < 2) await new Promise((r) => setTimeout(r, 2000 * (i + 1))); }
   }
   throw err;
 }

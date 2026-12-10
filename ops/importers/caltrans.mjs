@@ -22,7 +22,7 @@ export async function fetchDistrict(nn, tries = 4) {
       const r = await fetch(url(nn), { signal: AbortSignal.timeout(30000) });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return JSON.parse(await r.text());
-    } catch (e) { err = e; if (i < tries - 1) await sleep(2000 * (i + 1)); }
+    } catch (e) { err = e; if (/HTTP (429|403)/.test(e?.message)) break; if (i < tries - 1) await sleep(2000 * (i + 1)); }
   }
   throw err;
 }

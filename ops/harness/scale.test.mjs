@@ -38,3 +38,10 @@ test('running importers by hand needs RATE-OK', () => {
   assert.equal(decide('Bash', { command: 'node ops/importers/layers.mjs # RATE-OK: one run, adsb.lol 1 req/6 s' }), null);
   assert.equal(decide('Bash', { command: 'node --test ops/importers/lib/x.test.mjs' }), null);
 });
+
+test('every importer retry loop stops on 429/403', () => {
+  const dir = 'ops/importers';
+  const files = walk(dir).filter((p) => /\.mjs$/.test(p) && !/\.test\.mjs$/.test(p));
+  const bad = files.filter((f) => { const t = readFileSync(f, 'utf8'); return /catch \(e\) \{ err = e;/.test(t) && !/HTTP \(429\|403\)/.test(t); });
+  assert.deepEqual(bad, [], 'a retry loop must break on HTTP 429/403 (they asked us to stop)');
+});

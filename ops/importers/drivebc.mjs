@@ -30,7 +30,7 @@ export async function fetchText(url, tries = 3) {
       const body = await r.text();
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return body;
-    } catch (e) { err = e; if (i < tries - 1) await sleep(2000 * (i + 1)); }
+    } catch (e) { err = e; if (/HTTP (429|403)/.test(e?.message)) break; if (i < tries - 1) await sleep(2000 * (i + 1)); }
   }
   throw err;
 }
