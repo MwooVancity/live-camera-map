@@ -30,7 +30,8 @@ Trusted, beautiful, free live-world atlas: every layer on a glowing 3D globe, pl
 - Noindex until a fresh ChatGPT GO and Mike says "go live" in chat.
 - Secrets never committed; keys via `gh secret set NAME --repo MwooVancity/live-camera-map`.
 - Never replace good data with empty or partial data; a 200 proves nothing.
-- Other people's servers (owner 12-09, after the public Overpass server banned our IP): never public Overpass (our own extract or server only); bulk or looped downloads only under the source's published limit, quoted as RATE-OK in the command; stop on the first 429/403/ban text. Enforced: ops/harness/hook-pretool.mjs politeness().
+- Other servers (12-09, public Overpass banned our IP): never public Overpass; loops or hand-run importers only with RATE-OK (source's published limit) in the command; never retry 429/403. Guard: hook-pretool.mjs politeness().
+- Scale (12-09): upstream calls never grow with visitors or servers: scheduled jobs write static JSON, one shared cache; browser APIs allowlisted, hotlinked pictures lazy. Guard: ops/harness/scale.test.mjs.
 - One background job max; no second task to wait on or poll it (owner 12-07).
 
 ## Pages and SEO
