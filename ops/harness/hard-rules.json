@@ -1,17 +1,89 @@
 {
   "_note": "Hard rules from the ChatGPT review 2026-12-10 (docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md section 5). A rule is 'built' only when its guard file exists and fails on the mistake. ops/harness/hard-rules.test.mjs checks this file; the number of 'todo' rules may only go down. Work them top to bottom.",
   "rules": [
-    { "id": "R1", "rule": "Every data job has one valid engine destination (engine layer with a one-click route, or a Data Library entry).", "guard": "tests/registry/layer-looks.test.mjs", "status": "built", "catches": "dot globe counted as done; 4 mappings with no route; heat mapped to the wrong layer" },
-    { "id": "R7", "rule": "Engine entries only from sources whose EVERY licence row is on, shippable and names real terms.", "guard": "tests/registry/engine-layers.test.mjs", "status": "built", "catches": "privacy page used as licence link; only first licence row checked" },
-    { "id": "R8", "rule": "No public Overpass; no retry on 429/403; hand-run importers need RATE-OK.", "guard": "ops/harness/politeness.test.mjs", "status": "built", "catches": "Overpass IP ban 2026-12-09" },
-    { "id": "R2", "rule": "A layer is not done until a browser opens its route or lib= token in the real engine and sees it drawn (desktop + phone screenshot).", "guard": "tests/browser/engine-layers.browser.test.mjs", "status": "todo", "catches": "registry entry counted as a working layer" },
-    { "id": "R4", "rule": "Keep the source's shape and media: lines, areas, pictures never silently become dots.", "guard": "tests/registry/geometry.test.mjs", "status": "todo", "catches": "fire outlines, warning areas, camera photos dropped" },
-    { "id": "R5", "rule": "Validate data before publishing: no 0,0, no duplicates, values in range, dates sane.", "guard": "tests/registry/data-quality.test.mjs", "status": "todo", "catches": "argo at 0,0; dwdwarn and news duplicates; meteor magnitude -55" },
-    { "id": "R6", "rule": "Never show stale data as current; one clock per build; true age visible.", "guard": "tests/registry/freshness.test.mjs", "status": "todo", "catches": "travel stuck at 12-02; orphan page from two clocks" },
-    { "id": "R3", "rule": "An engine mapping must draw the SAME data as our job (declared data contract, sample rows checked).", "guard": "tests/registry/mapping-contract.test.mjs", "status": "todo", "catches": "heat -> local-firms" },
-    { "id": "R9", "rule": "CI reports what really happened: a failed required job or step is red, never green.", "guard": "tests/registry/ci-truth.test.mjs", "status": "todo", "catches": "deploy job failed while the run showed success" },
-    { "id": "R10", "rule": "Engine upstream pin: build-time additions, tokens and stubs tested on the current and the candidate pin before moving it.", "guard": "tests/immutability/pin-update.test.mjs", "status": "todo", "catches": "future engine update silently breaking our layers" },
-    { "id": "R11", "rule": "Output fits hosting and phone budgets: file sizes, file count, deploy time, phone load.", "guard": "ops/harness/scale.test.mjs", "status": "built", "catches": "Cloudflare limits found after deploy" },
-    { "id": "R12", "rule": "Weekly automatic 'what are we still missing' report (jobs, engine layers, licences, freshness, browser results, candidates), triggered from the server, alert if missing.", "guard": "ops/reports/atlas-gap.mjs", "status": "todo", "catches": "owner having to ask what is missing" }
+    {
+      "id": "R1",
+      "rule": "Every data job has one valid engine destination (engine layer with a one-click route, or a Data Library entry).",
+      "guard": "tests/registry/layer-looks.test.mjs",
+      "status": "built",
+      "catches": "dot globe counted as done; 4 mappings with no route; heat mapped to the wrong layer"
+    },
+    {
+      "id": "R7",
+      "rule": "Engine entries only from sources whose EVERY licence row is on, shippable and names real terms.",
+      "guard": "tests/registry/engine-layers.test.mjs",
+      "status": "built",
+      "catches": "privacy page used as licence link; only first licence row checked"
+    },
+    {
+      "id": "R8",
+      "rule": "No public Overpass; no retry on 429/403; hand-run importers need RATE-OK.",
+      "guard": "ops/harness/politeness.test.mjs",
+      "status": "built",
+      "catches": "Overpass IP ban 2026-12-09"
+    },
+    {
+      "id": "R2",
+      "rule": "A layer is not done until a browser opens its route or lib= token in the real engine and sees it drawn (desktop + phone screenshot).",
+      "guard": "tests/browser/engine-layers.browser.test.mjs",
+      "status": "todo",
+      "catches": "registry entry counted as a working layer"
+    },
+    {
+      "id": "R4",
+      "rule": "Keep the source's shape and media: lines, areas, pictures never silently become dots.",
+      "guard": "tests/registry/geometry.test.mjs",
+      "status": "todo",
+      "catches": "fire outlines, warning areas, camera photos dropped"
+    },
+    {
+      "id": "R5",
+      "rule": "Validate data before publishing: no 0,0, no duplicates, values in range, dates sane.",
+      "guard": "tests/registry/data-quality.test.mjs",
+      "status": "built",
+      "catches": "12-10: argo 34 at 0,0; bolides 7 past the date line (wrapped); exact duplicates meteors 50, alerts 162, dwdwarn 6. NOT yet checked: per-field value ranges (meteor magnitude -55) and near-duplicates (news). Gate: ops/importers/layers.mjs clean()."
+    },
+    {
+      "id": "R6",
+      "rule": "Never show stale data as current; one clock per build; true age visible.",
+      "guard": "tests/registry/freshness.test.mjs",
+      "status": "todo",
+      "catches": "travel stuck at 12-02; orphan page from two clocks"
+    },
+    {
+      "id": "R3",
+      "rule": "An engine mapping must draw the SAME data as our job (declared data contract, sample rows checked).",
+      "guard": "tests/registry/mapping-contract.test.mjs",
+      "status": "todo",
+      "catches": "heat -> local-firms"
+    },
+    {
+      "id": "R9",
+      "rule": "CI reports what really happened: a failed required job or step is red, never green.",
+      "guard": "tests/registry/ci-truth.test.mjs",
+      "status": "todo",
+      "catches": "deploy job failed while the run showed success"
+    },
+    {
+      "id": "R10",
+      "rule": "Engine upstream pin: build-time additions, tokens and stubs tested on the current and the candidate pin before moving it.",
+      "guard": "tests/immutability/pin-update.test.mjs",
+      "status": "todo",
+      "catches": "future engine update silently breaking our layers"
+    },
+    {
+      "id": "R11",
+      "rule": "Output fits hosting and phone budgets: file sizes, file count, deploy time, phone load.",
+      "guard": "ops/harness/scale.test.mjs",
+      "status": "built",
+      "catches": "Cloudflare limits found after deploy"
+    },
+    {
+      "id": "R12",
+      "rule": "Weekly automatic 'what are we still missing' report (jobs, engine layers, licences, freshness, browser results, candidates), triggered from the server, alert if missing.",
+      "guard": "ops/reports/atlas-gap.mjs",
+      "status": "todo",
+      "catches": "owner having to ask what is missing"
+    }
   ]
 }

@@ -38,6 +38,7 @@ jobs:
           tests/registry/layer-looks.test.mjs
           tests/registry/engine-layers.test.mjs
           ops/harness/hard-rules.test.mjs
+          tests/registry/data-quality.test.mjs
           tests/conditions/aurora.test.mjs
           tests/conditions/conditions.test.mjs
           tests/conditions/drivebc-events.test.mjs

@@ -602,6 +602,22 @@ export const PARTS = {
 const getOne = async (url, p) => { const r = await fetch(url, { headers: { 'User-Agent': UA, ...p.headers }, signal: AbortSignal.timeout(90000) }); if (!r.ok) throw new Error('HTTP ' + r.status); const t = await r.text(); return p.text ? t : JSON.parse(t); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // serial parts: one request at a time, 6 s apart (adsb.lol answered 429 after about 10 quick requests, 2026-12-06)
+// Hard rule R5: one gate for every job. Drops rows off the globe or at 0,0 (no real place) and exact duplicate rows;
+// logs what it dropped. Guard: tests/registry/data-quality.test.mjs.
+const okPos = (r) => !('lat' in r || 'lon' in r) || r.lat == null || r.lon == null || (Math.abs(r.lat) <= 90 && Math.abs(r.lon) <= 180 && !(r.lat === 0 && r.lon === 0));
+// longitudes past the date line (bolides: -187) are real places: wrap into -180..180
+const wrapLon = (r) => (r && typeof r === 'object' && Number.isFinite(r.lon) && Math.abs(r.lon) > 180 && Math.abs(r.lon) < 540 ? { ...r, lon: ((r.lon + 540) % 360) - 180 } : r);
+const dedupe = (list) => { const seen = new Set(); return list.filter((r) => { if (!r || typeof r !== 'object' || Array.isArray(r)) return true; const k = JSON.stringify(r); return seen.has(k) ? false : (seen.add(k), true); }); };
+export function clean(id, x, log = console.log) {
+  const out = { ...x };
+  for (const key of ['rows', 'pts']) {
+    if (!Array.isArray(x[key])) continue;
+    const kept = dedupe(x[key].map(wrapLon).filter((r) => !r || typeof r !== 'object' || Array.isArray(r) || okPos(r)));
+    if (kept.length < x[key].length) log(`layers ${id}: dropped ${x[key].length - kept.length} ${key} (off the globe, 0,0 or duplicate)`);
+    out[key] = kept;
+  }
+  return out;
+}
 const getUrl = async (p) => { if (!p.urls) return getOne(p.url, p); if (!p.serial) return Promise.all(p.urls.map((u) => getOne(u, p))); const out = []; for (const u of p.urls) { out.push(await getOne(u, p)); await sleep(6000); } return out; };
 const getFile = (p) => { if (!existsSync(p.file)) throw new Error('no upstream folder'); return readFileSync(p.file, 'utf8').split('\n').filter(Boolean).map((x) => JSON.parse(x)); };
 
@@ -614,7 +630,7 @@ export async function run({ get, outFile = join(ROOT, 'data', 'conditions', 'lay
     const rows = p.perm.map((x) => perms.find((q) => q.id === x));
     if (!rows.every((r) => isEnabled(r, now))) { log(`layers ${id}: licence closed, not fetched, not kept`); continue; }
     try {
-      const x = p.read(await get(p, id));
+      const x = clean(id, p.read(await get(p, id)), log);
       if (!x.rows.length && !p.mayBeEmpty) throw new Error('empty');
       if (x.asof && Date.parse(x.asof) > now.getTime() + 36e5) throw new Error('time in the future');
       parts[id] = { ...x, fetchedAt: now.toISOString(), credit: rows.map((r) => r.attribution.replace(/["“”]/g, '')).join('; ') };
