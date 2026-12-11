@@ -3,12 +3,12 @@
 Goal: every GEV layer on our own pages, globe-first, licensed. Old plans: docs/archive/plan-2026-12-06-before-streamline.md.
 
 ## Next (top to bottom; the Stop hook reads this heading)
-Source of truth: graphify-out/graph.json + docs/chatgpt-prompts/2026-12-07-gev-feature-list.md. Port rows in order; each = licence row check, globe layer, test, commit.
+Source of truth for HOW to build: ops/harness/hard-rules.json (12 rules, test ops/harness/hard-rules.test.mjs) + docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md (prompts, definition of done). No layer is done until R2 browser proof.
 2. OWNER (Chrome tabs open 12-08): finish BODS, Network Rail, opentransportdata.swiss, ECMWF (GloFAS) with a password; Estonia DATEX (tab reloaded 12-08: refill, tick terms, Register); sign in to TDX and 511NY (saved logins) to copy keys; go-live word; Iceland pictures; replies to IAEA (page link) and GBIF; UCDP token; Fuel UK; Roundshot; Sweden login.; email FAA WeatherCams for permission
-4. OWNER before go-live: send a test mail to the contact address; Search Console; then say "go live". Consent box built 12-10. IAEA wants the nuclear page link (s.m.r.zaidi@iaea.org): reply with it. 511WI key in Gmail 12-07: gh secret set WI511_KEY.
+4. OWNER before go-live: send a test mail to the contact address; Search Console; then say "go live". Consent box built 12-10. IAEA wants the nuclear page link (s.m.r.zaidi@iaea.org): reply with it.
 6. WAITING 2026-12-11 on: Dresel (kontakt@dresel.systems) and Private.coffee replies (sent 12-10) for trails + power lines; Dresel test worked (Luxembourg 1,004 power-line ways, 731 hiking routes). If both say no, owner runs public Overpass from his home internet himself (his decision); Claude does not (hook blocks).
 7. OWNER: GitHub drops our schedules (24 h: health 2/48, freshness 1/24, deploy 1/8). Server cron now triggers them (ops/deploy/gh-trigger.sh) once the owner puts a fine-grained token (Actions read+write, this repo) in /root/.gh-dispatch-token.
-8. NOW (ChatGPT review 12-10, docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md): 46 Data Library + 14 engine layers; 18 not in engine (ratchet). Next in order: deploy + see lib= draw live; browser test of every route/token; keep lines/areas/pictures in engine-data; per-job data checks (argo 0,0, dupes); weekly gap report; upstream pin test.
+8. NOW: build the todo rules in ops/harness/hard-rules.json top to bottom (R2 browser proof first, then R4 shapes, R5 data checks, R6 freshness, R3, R9, R10, R12). Each = guard test that fails on the old mistake, then fix, then status built and lower TODO_MAX. Fire outlines as areas: done locally, not committed yet.
 3. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
 
 ## Facts to keep
