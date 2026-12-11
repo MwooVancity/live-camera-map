@@ -31,10 +31,17 @@
     },
     {
       "id": "R4",
-      "rule": "Keep the source's shape and media: lines, areas, pictures never silently become dots.",
+      "rule": "Shapes our data already holds (fire outlines) reach the engine as areas, never dots.",
       "guard": "tests/registry/geometry.test.mjs",
+      "status": "built",
+      "catches": "12-10: engine-data turned fire outlines into dots."
+    },
+    {
+      "id": "R4b",
+      "rule": "Warning areas (dwdwarn, alerts, floodeng, jmawarn, wmowarn) keep their polygons from the importer, and camera/photo layers show their picture in the engine card. Photos: the engine Data Library manifest has no image display field (DISPLAY_KEYS in the engine library manifest.js), so photos need a link field or stay BLOCKED until upstream adds one.",
+      "guard": "tests/registry/geometry-areas.test.mjs",
       "status": "todo",
-      "catches": "fire outlines, warning areas, camera photos dropped"
+      "catches": "importer reduces warning polygons to centre points; camera layers lose their pictures"
     },
     {
       "id": "R5",

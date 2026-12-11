@@ -40,6 +40,7 @@ jobs:
           ops/harness/hard-rules.test.mjs
           tests/registry/data-quality.test.mjs
           tests/registry/freshness.test.mjs
+          tests/registry/geometry.test.mjs
           tests/conditions/aurora.test.mjs
           tests/conditions/conditions.test.mjs
           tests/conditions/drivebc-events.test.mjs
