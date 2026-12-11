@@ -12,4 +12,4 @@ export const ENGINE = {
 // Not drawn by the engine yet. The engine's own way to add one is a Data Library entry
 // (gev/src/library/entries/<id>.json + one import line + a ledger token), which needs the owner to allow additive gev
 // changes. This number may only go DOWN (test fails if it rises): every new layer must arrive engine-drawn.
-export const NOT_IN_ENGINE_MAX = 59;
+export const NOT_IN_ENGINE_MAX = 6;

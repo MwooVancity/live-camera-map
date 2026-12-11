@@ -25,6 +25,12 @@
   ! Cache-Control
   Cache-Control: public, max-age=300, must-revalidate
 
+# Our layers' GeoJSON for the 3D engine, which runs on its own host (ops/deploy/engine-layers.mjs)
+/engine-data/*
+  Access-Control-Allow-Origin: *
+  ! Cache-Control
+  Cache-Control: public, max-age=300, must-revalidate
+
 /health.json
   ! Cache-Control
   Cache-Control: public, max-age=300, must-revalidate

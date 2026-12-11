@@ -229,6 +229,9 @@ export function buildStaticMap({ gevDir, outDir, launch = '', rows = registryRow
   writeFileSync(join(out, 'api', 'cctv', 'sources'), JSON.stringify(catalog));
   writeFileSync(join(out, 'api', 'cctv', 'health'), '{"cameras":[]}'); // GEV polls this every 7 s; empty = status unknown
   const lib = libraryHosts(gevDir, JSON.parse(readFileSync(join(ROOT, 'data', 'source-permissions.json'), 'utf8')).sources);
+  // our own layers' GeoJSON (ops/deploy/engine-layers.mjs) comes from our site
+  for (const e of JSON.parse(readFileSync(join(ROOT, 'ops', 'deploy', 'engine-entries.json'), 'utf8')).entries) lib.hosts.push(new URL(e.source.url).origin);
+  lib.hosts = [...new Set(lib.hosts)];
   // GEV opens the CCTV layer on the camera nearest the view (gev/src/layers/cctv/navigation.js), so a card nobody asked for covered
   // the phone map. ponytail: hide it until a real click or key press inside the map; a drag does not count.
   const calm = `<style>html:not([data-used]) .qci-panel{display:none!important}.cesium-widget-credits{background:rgba(10,10,15,.82);padding:2px 6px;border-radius:4px}</style><script>(()=>{let x=0,y=0;const use=()=>document.documentElement.setAttribute('data-used','');addEventListener('pointerdown',(e)=>{x=e.clientX;y=e.clientY},true);addEventListener('pointerup',(e)=>{if(Math.hypot(e.clientX-x,e.clientY-y)<6)use()},true);addEventListener('keydown',(e)=>{if(e.key==='Enter'||e.key===' ')use()},true)})()</script>`;

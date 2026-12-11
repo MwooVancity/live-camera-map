@@ -4,6 +4,7 @@
 // bundle, so deleting events/ is not enough. Those two data modules are swapped for empty stand-ins at load time; no file in gev/ changes.
 // build-static-map.mjs fails the deploy if the data is still in the output (also if GEV renames these modules).
 import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 export const STUBS = {
@@ -24,9 +25,24 @@ export const stubRestricted = () => ({
   },
 });
 
+// Our layers as engine Data Library entries (ops/deploy/engine-layers.mjs writes engine-entries.json; a test keeps it current).
+// Appended to the engine's catalog and ledger in memory at build time; the engine validates them like its own.
+export const addOurLayers = (file = new URL('./engine-entries.json', import.meta.url)) => ({
+  name: 'ga-engine-layers',
+  enforce: 'pre',
+  transform(code, id) {
+    if (!id.split('?')[0].replace(/\\/g, '/').endsWith('/src/library/catalog.js')) return null;
+    const { entries, ledger } = JSON.parse(readFileSync(file, 'utf8'));
+    const a = 'const validated = validateLibraryCatalog(LIBRARY_MANIFESTS);', b = 'ledgerRows.map(';
+    if (!code.includes(a) || !code.includes(b)) throw new Error('ga-engine-layers: engine catalog.js changed shape; update addOurLayers');
+    return code.replace(a, `const validated = validateLibraryCatalog([...LIBRARY_MANIFESTS, ...${JSON.stringify(entries)}]);`)
+      .replace(b, `[...ledgerRows, ...${JSON.stringify(ledger)}].map(`);
+  },
+});
+
 export default async (env) => {
   const gev = process.env.GEV_DIR || process.cwd();
   const base = (await import(pathToFileURL(join(gev, 'server/standalone/vite.config.js')).href)).default;
   const config = await (typeof base === 'function' ? base(env) : base);
-  return { ...config, plugins: [stubRestricted(), ...(config.plugins || [])] };
+  return { ...config, plugins: [stubRestricted(), addOurLayers(), ...(config.plugins || [])] };
 };

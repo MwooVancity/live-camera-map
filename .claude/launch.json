@@ -8,6 +8,13 @@
       "port": 5173
     },
     {
+      "name": "gev-ours",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["gev/node_modules/vite/bin/vite.js", "gev", "--configLoader", "native", "--config", "ops/deploy/gev-static.vite.config.mjs", "--port", "5174", "--host", "127.0.0.1"],
+      "env": { "GEV_DIR": "C:/Users/mwoo7/Desktop/live-camera-map/gev" },
+      "port": 5174
+    },
+    {
       "name": "site-dist",
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "4321", "--directory", "site/dist"],

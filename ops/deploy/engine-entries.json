@@ -1,0 +1,2974 @@
+{
+ "entries": [
+  {
+   "id": "ga-airports",
+   "kind": "dataset",
+   "family": "infrastructure",
+   "title": "Airports",
+   "provider": "OurAirports open data",
+   "description": "Airports, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/airports.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#bde0fe",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "Public domain",
+    "url": "https://ourairports.com/data/"
+   },
+   "attribution": {
+    "text": "\"Airports: OurAirports\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-airquality",
+   "kind": "dataset",
+   "family": "environment",
+   "title": "PM2.5 stations",
+   "provider": "OpenAQ",
+   "description": "PM2.5 stations, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/airquality.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#a0e7a0",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "OpenAQ terms; the originating network's licence applies to each station",
+    "url": "https://godsatlas.com/privacy/"
+   },
+   "attribution": {
+    "text": "Air quality data: OpenAQ (openaq.org); each station shows its own provider and licence"
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-alerts",
+   "kind": "dataset",
+   "family": "weather",
+   "title": "US weather alerts",
+   "provider": "NWS active alerts by point",
+   "description": "US weather alerts, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/alerts.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#ff5d8f",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "weather",
+    "url": "https://www.weather.gov/disclaimer"
+   },
+   "attribution": {
+    "text": "Source: NOAA National Weather Service (api.weather.gov). Not an endorsement by NOAA/NWS; alert text not modified."
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-aqhi",
+   "kind": "dataset",
+   "family": "weather",
+   "title": "Canada air quality",
+   "provider": "Environment and Climate Change …",
+   "description": "Canada air quality, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/aqhi.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#7cffb2",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "ECCC Data Servers End-use Licence (open, attribution required, no endorsement i…",
+    "url": "https://godsatlas.com/privacy/"
+   },
+   "attribution": {
+    "text": "\"Contains information licensed under the Environment and Climate Change Canada Data Servers End-use Licence\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-argo",
+   "kind": "dataset",
+   "family": "environment",
+   "title": "Ocean robot floats (Argo)",
+   "provider": "Argo GDAC weekly profile index",
+   "description": "Ocean robot floats (Argo), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/argo.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#4cc9f0",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "CC BY 4",
+    "url": "https://www.seanoe.org/data/00311/42182/"
+   },
+   "attribution": {
+    "text": "\"Argo float data: Argo (2000), Argo GDAC, SEANOE, doi:10.17882/42182\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-bolides",
+   "kind": "dataset",
+   "family": "events",
+   "title": "Fireballs seen from orbit",
+   "provider": "NASA GLM bolide detections",
+   "description": "Fireballs seen from orbit, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/bolides.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#ffd166",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "NASA content guidelines",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+   },
+   "attribution": {
+    "text": "\"Bolide detections: NASA GLM bolide team\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-borderwait",
+   "kind": "dataset",
+   "family": "infrastructure",
+   "title": "US border wait times",
+   "provider": "US CBP Border Wait Times",
+   "description": "US border wait times, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/borderwait.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#f15bb5",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "Unless a copyright is indicated, information on the U",
+    "url": "https://www.cbp.gov/site-policy-notices/copyright-notice"
+   },
+   "attribution": {
+    "text": "\"Border wait times: U.S. Customs and Border Protection\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-buoycams",
+   "kind": "dataset",
+   "family": "environment",
+   "title": "Buoy cameras at sea",
+   "provider": "NOAA NDBC buoy camera list",
+   "description": "Buoy cameras at sea, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/buoycams.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#a0c4ff",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "weather",
+    "url": "https://www.weather.gov/disclaimer"
+   },
+   "attribution": {
+    "text": "\"Buoy cameras: NOAA National Data Buoy Center\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-caalerts",
+   "kind": "dataset",
+   "family": "weather",
+   "title": "Canada weather alerts",
+   "provider": "Environment and Climate Change …",
+   "description": "Canada weather alerts, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/caalerts.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#ff9ecb",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "ECCC Data Servers End-use Licence (open, attribution required, no endorsement i…",
+    "url": "https://godsatlas.com/privacy/"
+   },
+   "attribution": {
+    "text": "\"Contains information licensed under the Environment and Climate Change Canada Data Servers End-use Licence\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-coral",
+   "kind": "dataset",
+   "family": "environment",
+   "title": "Coral bleaching heat stress",
+   "provider": "NOAA Coral Reef Watch 5km virtu…",
+   "description": "Coral bleaching heat stress, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/coral.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#ff7f50",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "Coral Reef Watch program statement",
+    "url": "https://coastwatch.pfeg.noaa.gov/erddap/info/NOAA_DHW/index.html"
+   },
+   "attribution": {
+    "text": "\"Coral bleaching heat stress: NOAA Coral Reef Watch\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-dwdwarn",
+   "kind": "dataset",
+   "family": "weather",
+   "title": "Germany weather warnings",
+   "provider": "Deutscher Wetterdienst warnings…",
+   "description": "Germany weather warnings, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/dwdwarn.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#f4a261",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "CC BY 4",
+    "url": "https://www.dwd.de/EN/service/legal_notice/legal_notice_node.html"
+   },
+   "attribution": {
+    "text": "\"Weather warnings: Deutscher Wetterdienst (CC BY 4.0); county shapes: BKG\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-emscfelt",
+   "kind": "dataset",
+   "family": "events",
+   "title": "Felt reports",
+   "provider": "EMSC felt reports",
+   "description": "Felt reports, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/emscfelt.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#ffd166",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "The data on the seismicportal",
+    "url": "https://www.seismicportal.eu/terms.html"
+   },
+   "attribution": {
+    "text": "\"EMSC\" with a link to the event page on emsc-csem.org"
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-eonet",
+   "kind": "dataset",
+   "family": "events",
+   "title": "Open natural events (NASA)",
+   "provider": "NASA EONET open natural events",
+   "description": "Open natural events (NASA), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/eonet.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#ffb703",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "NASA data",
+    "url": "https://godsatlas.com/privacy/"
+   },
+   "attribution": {
+    "text": "\"NASA Earth Observatory Natural Event Tracker (EONET)\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-epic",
+   "kind": "dataset",
+   "family": "events",
+   "title": "Whole Earth photos (DSCOVR)",
+   "provider": "NASA EPIC",
+   "description": "Whole Earth photos (DSCOVR), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/epic.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#9bf6ff",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "Image Use Policy",
+    "url": "https://epic.gsfc.nasa.gov/about"
+   },
+   "attribution": {
+    "text": "\"Image: NASA EPIC Team (DSCOVR)\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-evde",
+   "kind": "dataset",
+   "family": "infrastructure",
+   "title": "EV charging in Germany",
+   "provider": "Bundesnetzagentur Ladesaeulenre…",
+   "description": "EV charging in Germany, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/evde.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#80ffdb",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "CC BY 4",
+    "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Ladesaeulenkarte/start.html"
+   },
+   "attribution": {
+    "text": "\"Ladesäulenregister: Bundesnetzagentur, CC BY 4.0\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-evfr",
+   "kind": "dataset",
+   "family": "infrastructure",
+   "title": "EV charging in France",
+   "provider": "Base nationale des IRVE",
+   "description": "EV charging in France, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/evfr.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#64dfdf",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "Licence Ouverte 2",
+    "url": "https://www.etalab.gouv.fr/wp-content/uploads/2018/11/open-licence.pdf"
+   },
+   "attribution": {
+    "text": "\"Charging points: Base nationale des IRVE, data.gouv.fr (Licence Ouverte 2.0)\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-evocm",
+   "kind": "dataset",
+   "family": "infrastructure",
+   "title": "EV chargers (world)",
+   "provider": "Open Charge Map API v3",
+   "description": "EV chargers (world), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/evocm.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#06d6a0",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "Data contributed to us by our users which we then redistribute is licensed unde…",
+    "url": "https://openchargemap.org/site/about/terms"
+   },
+   "attribution": {
+    "text": "\"Charging locations: Open Charge Map contributors (CC BY 4.0 / CC BY-SA 4.0)\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-faastatus",
+   "kind": "dataset",
+   "family": "movement",
+   "title": "US airport delays and closures",
+   "provider": "FAA NAS Status airport status i…",
+   "description": "US airport delays and closures, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/faastatus.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#fee440",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "Work of the US Government (FAA)",
+    "url": "https://www.copyright.gov/title17/92chap1.html"
+   },
+   "attribution": {
+    "text": "\"Airport status: Federal Aviation Administration\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-floodeng",
+   "kind": "dataset",
+   "family": "weather",
+   "title": "England flood warnings",
+   "provider": "Environment Agency flood-monito…",
+   "description": "England flood warnings, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/floodeng.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#4895ef",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "Open Government Licence v3",
+    "url": "https://environment.data.gov.uk/flood-monitoring/doc/reference"
+   },
+   "attribution": {
+    "text": "\"this uses Environment Agency flood and river level data from the real-time data API (Beta)\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-fuelfr",
+   "kind": "dataset",
+   "family": "infrastructure",
+   "title": "Cheapest diesel (France)",
+   "provider": "Prix des carburants en France, …",
+   "description": "Cheapest diesel (France), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/fuelfr.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#80ed99",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "Licence Ouverte v2",
+    "url": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0"
+   },
+   "attribution": {
+    "text": "\"Fuel prices: Ministère de l’Économie, prix-carburants (Licence Ouverte 2.0)\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-gvp",
+   "kind": "dataset",
+   "family": "events",
+   "title": "Volcanoes (Smithsonian)",
+   "provider": "Holocene volcanoes",
+   "description": "Volcanoes (Smithsonian), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/gvp.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#e85d04",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "GVP terms of use (updated 2026-12-04)",
+    "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+   },
+   "attribution": {
+    "text": "\"Global Volcanism Program, Smithsonian Institution — Volcanoes of the World\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-heritage",
+   "kind": "dataset",
+   "family": "environment",
+   "title": "World Heritage sites",
+   "provider": "Wikidata Query Service",
+   "description": "World Heritage sites, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/heritage.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#e9c46a",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "CC0",
+    "url": "https://www.wikidata.org/wiki/Wikidata:Licensing"
+   },
+   "attribution": {
+    "text": "\"Places: Wikidata\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-imocams",
+   "kind": "dataset",
+   "family": "weather",
+   "title": "Iceland weather webcams (IMO)",
+   "provider": "Icelandic Met Office web cameras",
+   "description": "Iceland weather webcams (IMO), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/imocams.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#90e0ef",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "IMO conditions read 2026-12-08",
+    "url": "https://en.vedur.is/about-imo/the-web/conditions"
+   },
+   "attribution": {
+    "text": "\"Webcams: Icelandic Meteorological Office (vedur.is)\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-inat",
+   "kind": "dataset",
+   "family": "environment",
+   "title": "Wildlife sightings (iNaturalist)",
+   "provider": "iNaturalist research-grade obse…",
+   "description": "Wildlife sightings (iNaturalist), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/inat.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#ffafcc",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "Written answer from iNaturalist Support (email 2026-12-08, recorded in data/per…",
+    "url": "https://www.inaturalist.org/pages/terms"
+   },
+   "attribution": {
+    "text": "\"Observations: iNaturalist (observer named on each card)\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-jmacams",
+   "kind": "dataset",
+   "family": "events",
+   "title": "Volcano cameras (Japan)",
+   "provider": "Japan Meteorological Agency vol…",
+   "description": "Volcano cameras (Japan), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/jmacams.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#ff6b35",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "Public Data Terms of Use 1",
+    "url": "https://www.jma.go.jp/jma/kishou/info/coment.html"
+   },
+   "attribution": {
+    "text": "\"出典：気象庁ホームページ (Japan Meteorological Agency)\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-jmawarn",
+   "kind": "dataset",
+   "family": "weather",
+   "title": "Japan weather warnings",
+   "provider": "Japan Meteorological Agency war…",
+   "description": "Japan weather warnings, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/jmawarn.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#ff006e",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "Public Data Terms of Use 1",
+    "url": "https://www.jma.go.jp/jma/kishou/info/coment.html"
+   },
+   "attribution": {
+    "text": "\"出典：気象庁ホームページ (Japan Meteorological Agency)\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-meteors",
+   "kind": "dataset",
+   "family": "events",
+   "title": "Bright meteors (yesterday)",
+   "provider": "Global Meteor Network daily tra…",
+   "description": "Bright meteors (yesterday), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/meteors.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#fff3b0",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "CC BY 4",
+    "url": "https://globalmeteornetwork.org/data/"
+   },
+   "attribution": {
+    "text": "\"Meteors: Global Meteor Network (CC BY 4.0)\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-milair",
+   "kind": "dataset",
+   "family": "movement",
+   "title": "Military aircraft",
+   "provider": "adsb.lol",
+   "description": "Military aircraft, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/milair.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#ff8fa3",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "ODbL 1",
+    "url": "https://www.adsb.lol/docs/privacy-license"
+   },
+   "attribution": {
+    "text": "\"adsb.lol\" (ODbL)"
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-mines",
+   "kind": "dataset",
+   "family": "infrastructure",
+   "title": "Mining areas",
+   "provider": "Global-scale mining polygons v2",
+   "description": "Mining areas, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/mines.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#d4a373",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "PANGAEA record read 2026-12-08, License",
+    "url": "https://doi.pangaea.de/10.1594/PANGAEA.942325"
+   },
+   "attribution": {
+    "text": "\"Mining areas: Maus et al. (2022), PANGAEA, CC BY-SA 4.0\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-npscams",
+   "kind": "dataset",
+   "family": "environment",
+   "title": "National park webcams (US)",
+   "provider": "National Park Service webcams l…",
+   "description": "National park webcams (US), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/npscams.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#95d5b2",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "Thus, material created by the National Park Service and presented on this websi…",
+    "url": "https://www.nps.gov/aboutus/disclaimer.htm"
+   },
+   "attribution": {
+    "text": "\"Webcams: U.S. National Park Service\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-nuclear",
+   "kind": "dataset",
+   "family": "infrastructure",
+   "title": "Nuclear power plants",
+   "provider": "Wikidata Query Service",
+   "description": "Nuclear power plants, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/nuclear.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#c6ff00",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "CC0",
+    "url": "https://www.wikidata.org/wiki/Wikidata:Licensing"
+   },
+   "attribution": {
+    "text": "\"Places: Wikidata\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-nukeout",
+   "kind": "dataset",
+   "family": "infrastructure",
+   "title": "US nuclear plants out today",
+   "provider": "US Energy Information Administr…",
+   "description": "US nuclear plants out today, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/nukeout.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#c77dff",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "US government publication, public domain",
+    "url": "https://www.eia.gov/about/copyrights_reuse.php"
+   },
+   "attribution": {
+    "text": "\"Source: U.S. Energy Information Administration\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-parks",
+   "kind": "dataset",
+   "family": "environment",
+   "title": "Parks and national parks",
+   "provider": "Wikidata Query Service",
+   "description": "Parks and national parks, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/parks.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#52b788",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "CC0",
+    "url": "https://www.wikidata.org/wiki/Wikidata:Licensing"
+   },
+   "attribution": {
+    "text": "\"Places: Wikidata\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-peaks",
+   "kind": "dataset",
+   "family": "environment",
+   "title": "Mountains and peaks",
+   "provider": "Wikidata Query Service",
+   "description": "Mountains and peaks, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/peaks.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#e9ecef",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "CC0",
+    "url": "https://www.wikidata.org/wiki/Wikidata:Licensing"
+   },
+   "attribution": {
+    "text": "\"Places: Wikidata\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-pegel",
+   "kind": "dataset",
+   "family": "weather",
+   "title": "Germany river levels",
+   "provider": "PEGELONLINE",
+   "description": "Germany river levels, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/pegel.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#90e0ef",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "Datenlizenz Deutschland Zero 2",
+    "url": "https://www.pegelonline.wsv.de/webservice/ueberblick"
+   },
+   "attribution": {
+    "text": "\"River levels: PEGELONLINE (WSV)\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-phenocam",
+   "kind": "dataset",
+   "family": "environment",
+   "title": "Nature cameras (PhenoCam)",
+   "provider": "PhenoCam Network cameras",
+   "description": "Nature cameras (PhenoCam), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/phenocam.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#b5e48c",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "PhenoCam fair use statement, read 2026-12-08",
+    "url": "https://phenocam.nau.edu/webcam/fairuse_statement/"
+   },
+   "attribution": {
+    "text": "\"Pictures: PhenoCam Network (CC BY 4.0)\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-ports",
+   "kind": "dataset",
+   "family": "environment",
+   "title": "World ports",
+   "provider": "NGA World Port Index",
+   "description": "World ports, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/ports.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#ffd6a5",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "Written answer from NGA (Dick Johnson, WPI Ops Lead, email 2026-12-07, recorded…",
+    "url": "https://msi.nga.mil/apology_objects/WPI.zip"
+   },
+   "attribution": {
+    "text": "\"World Port Index: US National Geospatial-Intelligence Agency (not approved or endorsed by NGA)\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-powerplants",
+   "kind": "dataset",
+   "family": "infrastructure",
+   "title": "Power plants",
+   "provider": "OpenStreetMap",
+   "description": "Power plants, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/powerplants.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#ffd60a",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "ODbL 1",
+    "url": "https://godsatlas.com/privacy/"
+   },
+   "attribution": {
+    "text": "© OpenStreetMap contributors"
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-rivercams",
+   "kind": "dataset",
+   "family": "weather",
+   "title": "River cameras (USGS)",
+   "provider": "USGS river and stream cameras",
+   "description": "River cameras (USGS), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/rivercams.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#48cae4",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "USGS copyrights and credits page",
+    "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+   },
+   "attribution": {
+    "text": "\"River cameras: U.S. Geological Survey (HIVIS)\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-rivflood",
+   "kind": "dataset",
+   "family": "weather",
+   "title": "US rivers in flood",
+   "provider": "NWS river gauges",
+   "description": "US rivers in flood, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/rivflood.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#3a86ff",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "weather",
+    "url": "https://www.weather.gov/disclaimer"
+   },
+   "attribution": {
+    "text": "\"River data: NOAA National Weather Service\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-safecast",
+   "kind": "dataset",
+   "family": "events",
+   "title": "Radiation readings (Safecast)",
+   "provider": "Safecast radiation measurements…",
+   "description": "Radiation readings (Safecast), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/safecast.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#c7f464",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "CC0 designation",
+    "url": "https://safecast.org/data/"
+   },
+   "attribution": {
+    "text": "\"Radiation readings: Safecast\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-ships",
+   "kind": "dataset",
+   "family": "movement",
+   "title": "Ships",
+   "provider": "Fintraffic / Digitraffic marine…",
+   "description": "Ships, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/ships.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#4cc9f0",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "CC BY 4",
+    "url": "https://www.digitraffic.fi/en/terms-of-service/"
+   },
+   "attribution": {
+    "text": "\"Source: Fintraffic / digitraffic.fi, license CC 4.0 BY\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-snowdepth",
+   "kind": "dataset",
+   "family": "weather",
+   "title": "Snow depth (US stations)",
+   "provider": "NOAA NOHRSC snow depth station …",
+   "description": "Snow depth (US stations), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/snowdepth.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#e0f7ff",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "Written answer from NOHRSC (Shawn, email 2026-12-07, recorded in data/permissio…",
+    "url": "https://www.nohrsc.noaa.gov/nsa/"
+   },
+   "attribution": {
+    "text": "\"Snow depth: NOAA National Operational Hydrologic Remote Sensing Center (unofficial, provisional)\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-sondes",
+   "kind": "dataset",
+   "family": "movement",
+   "title": "Weather balloons",
+   "provider": "SondeHub radiosonde telemetry A…",
+   "description": "Weather balloons, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/sondes.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#ffd6ff",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "Creative Commons BY-SA 2",
+    "url": "https://github.com/projecthorus/sondehub-infra/wiki/API-Beta"
+   },
+   "attribution": {
+    "text": "\"Weather balloons: SondeHub (CC BY-SA 2.0)\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-sun",
+   "kind": "dataset",
+   "family": "events",
+   "title": "The Sun now (NASA SDO)",
+   "provider": "NASA Solar Dynamics Observatory…",
+   "description": "The Sun now (NASA SDO), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/sun.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#ffbe0b",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "NASA content guidelines",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+   },
+   "attribution": {
+    "text": "\"Sun pictures: NASA/SDO and the AIA, EVE, and HMI science teams\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-tides",
+   "kind": "dataset",
+   "family": "environment",
+   "title": "Tide stations (US)",
+   "provider": "US tide stations",
+   "description": "Tide stations (US), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/tides.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#48cae4",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "NOAA data",
+    "url": "https://godsatlas.com/privacy/"
+   },
+   "attribution": {
+    "text": "\"NOAA Center for Operational Oceanographic Products and Services (CO-OPS)\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-travel",
+   "kind": "dataset",
+   "family": "events",
+   "title": "US travel advisories",
+   "provider": "US State Department travel advi…",
+   "description": "US travel advisories, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/travel.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#ff9e00",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "Unless a copyright is indicated, information on State Department websites is in…",
+    "url": "https://www.state.gov/copyright-information/"
+   },
+   "attribution": {
+    "text": "\"Travel advisories: U.S. Department of State\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-tsunami",
+   "kind": "dataset",
+   "family": "events",
+   "title": "Tsunami messages",
+   "provider": "NWS Tsunami Warning Centers",
+   "description": "Tsunami messages, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/tsunami.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#00b4d8",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "US federal (NOAA/NWS)",
+    "url": "https://www.weather.gov/disclaimer"
+   },
+   "attribution": {
+    "text": "\"Tsunami messages: NOAA/NWS Tsunami Warning Centers (tsunami.gov)\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-viewpoints",
+   "kind": "dataset",
+   "family": "environment",
+   "title": "Viewpoints",
+   "provider": "OpenStreetMap",
+   "description": "Viewpoints, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/viewpoints.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#90e0ef",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "ODbL 1",
+    "url": "https://godsatlas.com/privacy/"
+   },
+   "attribution": {
+    "text": "© OpenStreetMap contributors"
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-volcanoes",
+   "kind": "dataset",
+   "family": "events",
+   "title": "US volcanoes on alert",
+   "provider": "USGS Volcano Hazards Program al…",
+   "description": "US volcanoes on alert, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/volcanoes.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#ff3d00",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "US federal (USGS)",
+    "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+   },
+   "attribution": {
+    "text": "\"Credit: U.S. Geological Survey\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-whales",
+   "kind": "dataset",
+   "family": "environment",
+   "title": "Whale sightings",
+   "provider": "Acartia",
+   "description": "Whale sightings, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/whales.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#7cf3ff",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "CC BY 4",
+    "url": "https://godsatlas.com/privacy/"
+   },
+   "attribution": {
+    "text": "\"Wildlife sightings: Acartia (CC BY 4.0; each provider credited per sighting) · Be Whale Wise\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-wind-us",
+   "kind": "dataset",
+   "family": "infrastructure",
+   "title": "US wind farms",
+   "provider": "US Wind Turbine Database",
+   "description": "US wind farms, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/wind_us.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#e0fbfc",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "License and Attribution",
+    "url": "https://energy.usgs.gov/uswtdb/"
+   },
+   "attribution": {
+    "text": "\"U.S. Wind Turbine Database (USGS, LBNL, ACP)\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  },
+  {
+   "id": "ga-wmowarn",
+   "kind": "dataset",
+   "family": "weather",
+   "title": "World weather warnings",
+   "provider": "WMO Severe Weather Information …",
+   "description": "World weather warnings, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/wmowarn.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#ffbe0b",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "Free re-use by other websites, naming the issuing service",
+    "url": "https://severeweather.wmo.int/note.html"
+   },
+   "attribution": {
+    "text": "\"Warnings issued by each national weather service, via WMO Severe Weather Information Centre\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-11"
+  }
+ ],
+ "ledger": [
+  [
+   "ga-airports",
+   "w0"
+  ],
+  [
+   "ga-airquality",
+   "w1"
+  ],
+  [
+   "ga-alerts",
+   "w2"
+  ],
+  [
+   "ga-aqhi",
+   "w3"
+  ],
+  [
+   "ga-argo",
+   "w4"
+  ],
+  [
+   "ga-bolides",
+   "w5"
+  ],
+  [
+   "ga-borderwait",
+   "w6"
+  ],
+  [
+   "ga-buoycams",
+   "w7"
+  ],
+  [
+   "ga-caalerts",
+   "w8"
+  ],
+  [
+   "ga-coral",
+   "w9"
+  ],
+  [
+   "ga-dwdwarn",
+   "wa"
+  ],
+  [
+   "ga-emscfelt",
+   "wb"
+  ],
+  [
+   "ga-eonet",
+   "wc"
+  ],
+  [
+   "ga-epic",
+   "wd"
+  ],
+  [
+   "ga-evde",
+   "we"
+  ],
+  [
+   "ga-evfr",
+   "wf"
+  ],
+  [
+   "ga-evocm",
+   "wg"
+  ],
+  [
+   "ga-faastatus",
+   "wh"
+  ],
+  [
+   "ga-floodeng",
+   "wi"
+  ],
+  [
+   "ga-fuelfr",
+   "wj"
+  ],
+  [
+   "ga-gvp",
+   "wk"
+  ],
+  [
+   "ga-heritage",
+   "wl"
+  ],
+  [
+   "ga-imocams",
+   "wm"
+  ],
+  [
+   "ga-inat",
+   "wn"
+  ],
+  [
+   "ga-jmacams",
+   "wo"
+  ],
+  [
+   "ga-jmawarn",
+   "wp"
+  ],
+  [
+   "ga-meteors",
+   "wq"
+  ],
+  [
+   "ga-milair",
+   "wr"
+  ],
+  [
+   "ga-mines",
+   "ws"
+  ],
+  [
+   "ga-npscams",
+   "wt"
+  ],
+  [
+   "ga-nuclear",
+   "wu"
+  ],
+  [
+   "ga-nukeout",
+   "wv"
+  ],
+  [
+   "ga-parks",
+   "ww"
+  ],
+  [
+   "ga-peaks",
+   "wx"
+  ],
+  [
+   "ga-pegel",
+   "wy"
+  ],
+  [
+   "ga-phenocam",
+   "wz"
+  ],
+  [
+   "ga-ports",
+   "x0"
+  ],
+  [
+   "ga-powerplants",
+   "x1"
+  ],
+  [
+   "ga-rivercams",
+   "x2"
+  ],
+  [
+   "ga-rivflood",
+   "x3"
+  ],
+  [
+   "ga-safecast",
+   "x4"
+  ],
+  [
+   "ga-ships",
+   "x5"
+  ],
+  [
+   "ga-snowdepth",
+   "x6"
+  ],
+  [
+   "ga-sondes",
+   "x7"
+  ],
+  [
+   "ga-sun",
+   "x8"
+  ],
+  [
+   "ga-tides",
+   "x9"
+  ],
+  [
+   "ga-travel",
+   "xa"
+  ],
+  [
+   "ga-tsunami",
+   "xb"
+  ],
+  [
+   "ga-viewpoints",
+   "xc"
+  ],
+  [
+   "ga-volcanoes",
+   "xd"
+  ],
+  [
+   "ga-whales",
+   "xe"
+  ],
+  [
+   "ga-wind-us",
+   "xf"
+  ],
+  [
+   "ga-wmowarn",
+   "xg"
+  ]
+ ]
+}

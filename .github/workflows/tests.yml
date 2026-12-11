@@ -36,6 +36,7 @@ jobs:
           tests/registry/rich-cards.test.mjs
           tests/registry/layer-completeness.test.mjs
           tests/registry/layer-looks.test.mjs
+          tests/registry/engine-layers.test.mjs
           tests/conditions/aurora.test.mjs
           tests/conditions/conditions.test.mjs
           tests/conditions/drivebc-events.test.mjs

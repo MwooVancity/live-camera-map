@@ -1,0 +1,18 @@
+// Our engine layer entries must pass the engine's OWN validator, or the map build would throw (catalog.js validates on load).
+import assert from 'node:assert/strict';
+import { engineEntries } from '../../ops/deploy/engine-layers.mjs';
+import { validateLibraryCatalog } from '../../gev/src/library/manifest.js';
+import { LIBRARY_MANIFESTS, LIBRARY_LEDGER } from '../../gev/src/library/catalog.js';
+import { readLibraryLedger } from '../../gev/src/library/selection.js';
+
+const { entries, ledger } = engineEntries();
+const v = validateLibraryCatalog([...LIBRARY_MANIFESTS, ...entries]);
+assert.ok(v.ok, 'engine rejects our entries:\n' + v.errors.slice(0, 10).join('\n'));
+const l = readLibraryLedger([...LIBRARY_LEDGER, ...ledger]);
+assert.ok(l.ok, 'engine ledger rejects our tokens:\n' + l.errors.join('\n'));
+assert.ok(entries.length >= 50, `only ${entries.length} engine entries`);
+console.log(`engine-layers: ${entries.length} entries pass the engine validator`);
+// the build reads the committed file; it must match what the generator makes now
+import { readFileSync } from 'node:fs';
+const saved = JSON.parse(readFileSync(new URL('../../ops/deploy/engine-entries.json', import.meta.url), 'utf8'));
+assert.deepEqual(saved, { entries, ledger }, 'ops/deploy/engine-entries.json is stale: run node ops/deploy/engine-layers.mjs');
