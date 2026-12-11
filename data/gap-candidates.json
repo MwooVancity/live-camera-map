@@ -4189,7 +4189,7 @@
       "category": "infrastructure",
       "name": "US hourly grid + nuclear outages (EIA)",
       "from": "gap-v3-part5-claude",
-      "status": "candidate",
+      "status": "built",
       "source": "EIA",
       "feedUrl": "EIA Open Data API",
       "licenceQuote": "public domain, cite EIA",
@@ -4201,7 +4201,7 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 3,
-      "note": ""
+      "note": "2026-12-11: nuclear outages per plant (55 plants, EIA_KEY); hourly grid not built yet"
     },
     {
       "id": "entsoe",

@@ -75,6 +75,7 @@ jobs:
           MANITOBA511_KEY: ${{ secrets.MANITOBA511_KEY }}
           NEWBRUNSWICK511_KEY: ${{ secrets.NEWBRUNSWICK511_KEY }}
           OHGO_KEY: ${{ secrets.OHGO_KEY }}
+          EIA_KEY: ${{ secrets.EIA_KEY }}
         run: node ops/importers/run-all.mjs
       - name: Map - start the keyless engine build in the background (CPU work while the health check mostly waits on the network; collected below)
         env:

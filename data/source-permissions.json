@@ -10613,6 +10613,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "eia-api",
+      "name": "US Energy Information Administration API v2 (api.eia.gov/v2: nuclear outages, generator positions)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "US government publication, public domain: \"U.S. government publications are in the public domain and are not subject to copyright protection.\" Free key required (EIA API Terms of Service).",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Read 2026-12-11 at https://www.eia.gov/about/copyrights_reuse.php: \"U.S. government publications are in the public domain and are not subject to copyright protection.\"",
+      "attribution": "\"Source: U.S. Energy Information Administration\"",
+      "provenance": "https://www.eia.gov/about/copyrights_reuse.php ; data: https://www.eia.gov/opendata/",
+      "reviewedAt": "2026-12-11",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "U.S. government publications are in the public domain and are not subject to copyright protection.",
+        "url": "https://www.eia.gov/about/copyrights_reuse.php"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }

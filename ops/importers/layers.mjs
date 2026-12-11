@@ -446,6 +446,24 @@ export const PARTS = {
     read: (rows) => { if (rows.length < 3) throw new Error('imocams: only ' + rows.length); return { asof: rows.map((r) => r.at).sort().at(-1), rows }; },
   },
   // Japan warnings and advisories in force per forecast area (JMA); code table from JMA's own warning page script, read 2026-12-08
+  // US nuclear plants out of service today (EIA API v2, US federal = public domain; key EIA_KEY). Two requests per run.
+  nukeout: {
+    perm: ['eia-api'],
+    load: async () => {
+      const key = process.env.EIA_KEY; if (!key) throw new Error('no EIA_KEY');
+      const get = async (u) => { const r = await fetch(u + '&api_key=' + key, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(60000) }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
+      const out = await get('https://api.eia.gov/v2/nuclear-outages/facility-nuclear-outages/data/?frequency=daily&data%5B%5D=capacity&data%5B%5D=outage&data%5B%5D=percentOutage&sort%5B0%5D%5Bcolumn%5D=period&sort%5B0%5D%5Bdirection%5D=desc&length=200');
+      const pos = await get('https://api.eia.gov/v2/electricity/operating-generator-capacity/data/?frequency=monthly&data%5B%5D=latitude&data%5B%5D=longitude&facets%5Benergy_source_code%5D%5B%5D=NUC&sort%5B0%5D%5Bcolumn%5D=period&sort%5B0%5D%5Bdirection%5D=desc&length=300');
+      return { out: out?.response?.data, pos: pos?.response?.data };
+    },
+    read: (d) => {
+      const rows = list(d?.out, 'nukeout'); const day = rows.map((r) => r.period).filter(Boolean).sort().at(-1);
+      const at = new Map(); for (const p of list(d?.pos, 'nukeout')) { const k = String(p.plantid); if (!at.has(k) && Number.isFinite(+p.latitude) && Number.isFinite(+p.longitude)) at.set(k, [num(+p.latitude), num(+p.longitude)]); }
+      const outRows = rows.filter((r) => r.period === day).map((r) => { const ll = at.get(String(r.facility)) || []; return { id: s(String(r.facility), 10), name: s(r.facilityName, 80), cap: num(+r.capacity), out: num(+r.outage), pct: num(+r.percentOutage), day, lat: ll[0] ?? null, lon: ll[1] ?? null }; }).filter((r) => r.lat !== null && r.lon !== null);
+      if (outRows.length < 20) throw new Error('nukeout: only ' + outRows.length + ' plants with a position');
+      return { asof: day + 'T00:00:00Z', rows: outRows };
+    },
+  },
   // JMA volcano monitoring cameras (Public Data License 1.0): positions from JMA's own map file, one request per run. Pictures are not stored: JMA replaces each picture with a placeholder after about an hour, so the card links to the camera page (newest picture every 2 minutes).
   jmacams: {
     perm: ['jma-volcano-cams'], url: 'https://www.data.jma.go.jp/vois/data/obs/volcam/param/geojson/camicon.geojson',
