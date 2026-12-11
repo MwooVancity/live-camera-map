@@ -326,3 +326,4 @@ When: before any plan-changing decision, for big research (source hunts, licence
 - 12-08 decision (owner unsure, Claude decided): keep topic pages. Single-layer pages (volcanoes, launches, fireballs) only after go-live, if Search Console shows those searches.
 - AVO photos 12-08: staff photos public domain, third-party ones marked only on each details page (that page gave HTTP 500), so AVO photos stay off.
 - Bike share: AMBici (CC0) not added; nextbike system id unknown (gbfs.nextbike.net list 404 on 12-07).
+- 12-08 candidates: FAA WeatherCams need FAA permission (API is Referer-gated; 674 of 999 sites third-party): owner email to 9-AJO-WCAM-IT@faa.gov. Mines built 12-08 (44,929 footprints). Peaks built 12-09 from Wikidata (87,573, CC0, normalized metres). Notable aircraft: enrich milair with plane-alert-db (ODbL), no civil private jets.
