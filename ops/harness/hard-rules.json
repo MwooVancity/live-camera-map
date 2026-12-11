@@ -47,8 +47,8 @@
       "id": "R6",
       "rule": "Never show stale data as current; one clock per build; true age visible.",
       "guard": "tests/registry/freshness.test.mjs",
-      "status": "todo",
-      "catches": "travel stuck at 12-02; orphan page from two clocks"
+      "status": "built",
+      "catches": "old source time + new fetch counted as fresh; future times; per-page clocks (12-10 orphan page). Prints the stale list each run. NOT yet: a visible age/stale label for visitors on hidden layers."
     },
     {
       "id": "R3",
