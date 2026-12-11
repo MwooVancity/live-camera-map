@@ -2,16 +2,23 @@
 import Base from '../../layouts/Base.astro';
 import { SITE_NAME } from '../../config.mjs';
 import { LAYERS, SEEN, layerUrl } from '../../lib/layers.mjs';
-import { SILOS } from '../../lib/layer-pages.mjs';
+import { SILOS, loadLayers } from '../../lib/layer-pages.mjs';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { layerRegistry, CATEGORIES, NOTES, PAGE_ONLY } from '../../lib/layer-registry.mjs';
 // Beats Argos by: one free list of every layer on the globe, by topic, with what it shows and its source (redesign R2).
 const REG = layerRegistry().filter((c) => c.status === 'built' && c.category !== 'cameras');
 const TOPICS = CATEGORIES.map((k) => ({ ...k, slug: k.hub.split('/').filter(Boolean).pop(), cards: REG.filter((c) => c.category === k.id) })).filter((t) => t.cards.length);
+// the count comes from data/layer-index.json (THE layer list) and only counts layers that have data right now
+const INDEX = JSON.parse(readFileSync(resolve(process.cwd(), '../data/layer-index.json'), 'utf8')).layers;
+const PARTS = loadLayers();
+const LIVE = Object.keys(INDEX).filter((id) => PARTS[id]?.rows?.length).length;
 const noteOf = (c) => LAYERS.find((l) => l.id === c.id)?.note || NOTES[c.id] || '';
 ---
 <Base title={`Map layers: weather, quakes, fires, satellites, airspace | ${SITE_NAME}`} description="Every map layer that works here, by topic: weather alerts, earthquakes, wildfires, satellites, launches, airspace, data centers, dams and shipwrecks. Free, no account." route="/layers/" crumbs={[{ name: 'Layers', route: '/layers/' }]}>
   <h1>Map layers</h1>
   <p>Read the list, then open the same layer on the 3D globe. No account.</p>
+  <p class="meta" data-layer-count={LIVE}>{LIVE} data layers with data at this build, on {SILOS.length} topic globes, plus traffic cameras.</p>
   {SILOS.map((x) => (
     <section class="panel">
       <h2><a href={`/layers/${x.slug}/`}>{x.name}</a></h2>

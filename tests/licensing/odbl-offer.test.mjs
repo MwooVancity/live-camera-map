@@ -7,6 +7,6 @@ import { ODBL } from '../../site/src/lib/layer-pages.mjs';
 
 test('every layer with an ODbL source is in the ODbL download list', () => {
   const P = JSON.parse(readFileSync('data/source-permissions.json', 'utf8')).sources;
-  const odbl = Object.entries(PARTS).filter(([, p]) => p.perm.some((x) => /odbl|open database/i.test((P.find((r) => r.id === x) || {}).licence || ''))).map(([id]) => id).sort();
+  const odbl = Object.entries(PARTS).filter(([, p]) => p.perm.some((x) => /odbl|open database|by-sa|share-?alike/i.test((P.find((r) => r.id === x) || {}).licence || ''))).map(([id]) => id).sort();
   assert.deepEqual([...ODBL].sort(), odbl);
 });

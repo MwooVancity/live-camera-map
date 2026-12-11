@@ -6090,6 +6090,44 @@
       "homeCard": false,
       "gevHas": "library entry wv-statewide-imagery",
       "note": "enabled in source-permissions; needs a home card/page decision (6b)"
+    },
+    {
+      "id": "acartia-whales",
+      "category": "people+nature",
+      "name": "Whale sightings (Acartia, Salish Sea)",
+      "from": "layer-index 2026-12-11 (layer was built before it had a tracker row)",
+      "status": "built",
+      "source": "Acartia",
+      "feedUrl": "",
+      "licenceQuote": "see data/source-permissions.json rows used by this layer",
+      "licenceUrl": "",
+      "commercial": "allowed",
+      "key": false,
+      "server": false,
+      "gevHas": "unknown",
+      "argosHas": "unknown",
+      "value": 2,
+      "effort": 1,
+      "note": ""
+    },
+    {
+      "id": "us-transit-mbta-septa",
+      "category": "transport",
+      "name": "US buses and trolleys (MBTA, SEPTA)",
+      "from": "layer-index 2026-12-11 (layer was built before it had a tracker row)",
+      "status": "built",
+      "source": "MBTA, SEPTA",
+      "feedUrl": "",
+      "licenceQuote": "see data/source-permissions.json rows used by this layer",
+      "licenceUrl": "",
+      "commercial": "allowed",
+      "key": false,
+      "server": false,
+      "gevHas": "unknown",
+      "argosHas": "unknown",
+      "value": 2,
+      "effort": 1,
+      "note": ""
     }
   ]
 }

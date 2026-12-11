@@ -38,8 +38,8 @@ const layerParts = loadLayers(); const odbl = ODBL.filter((id) => layerParts[id]
     <p>health_status is our own link check (reachable, stale, unavailable or unknown) and health_last_checked says when; an unknown status means we did not check that link in time, not that it is broken. Text cells that start with a formula character are prefixed with an apostrophe so a spreadsheet never runs them.</p>
   </section>
   <section data-block="odbl-layers" data-basis="registry" data-source="God's Atlas globe layers built from ODbL sources" data-asof={odbl.map((id) => layerParts[id].fetchedAt || '').sort().at(-1)?.slice(0, 10) || m.asof} data-count={odbl.length}>
-    <h2>Map layer data under the Open Database License</h2>
-    <p>These globe layers are built from databases under the Open Database License (ODbL) 1.0: OpenStreetMap, adsb.lol and plane-alert-db. The data behind each layer is offered here under the same licence. Credit the source named in each file.</p>
+    <h2>Map layer data under share-alike licences (ODbL, CC BY-SA)</h2>
+    <p>These globe layers are built from data under share-alike licences: the Open Database License (ODbL) 1.0 (OpenStreetMap, adsb.lol, plane-alert-db) and Creative Commons BY-SA (mine footprints, weather balloons, some wildlife records). The data behind each layer is offered here under the same licence as its source; each file names its source and licence.</p>
     <ul>{odbl.map((id) => <li><a href={`/data/odbl/${id}.json`}>{GLOBE[id]?.name || (id === 'cityplanes' ? 'Aircraft over big cities' : id)}</a></li>)}</ul>
     <p class="meta">Licence text: <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="nofollow noopener">opendatacommons.org/licenses/odbl/1-0</a>. Map data © OpenStreetMap contributors.</p>
   </section>
