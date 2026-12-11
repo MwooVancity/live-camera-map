@@ -446,6 +446,30 @@ export const PARTS = {
     read: (rows) => { if (rows.length < 3) throw new Error('imocams: only ' + rows.length); return { asof: rows.map((r) => r.at).sort().at(-1), rows }; },
   },
   // Japan warnings and advisories in force per forecast area (JMA); code table from JMA's own warning page script, read 2026-12-08
+  // EV chargers worldwide, Open Charge Map open data only (opendata=true; CC BY 4.0 user data, some rows CC BY-SA 4.0; key OCM_KEY).
+  // Load on them stays small: one full fetch the first time, then only rows modified since our last fetch, merged by id.
+  evocm: {
+    perm: ['open-charge-map'],
+    load: async () => {
+      const key = process.env.OCM_KEY; if (!key) throw new Error('no OCM_KEY');
+      let prev = null; try { prev = JSON.parse(readFileSync(join(ROOT, 'data', 'conditions', 'layers.json'), 'utf8')).parts?.evocm; } catch { /* first run */ }
+      const since = prev?.fetchedAt && prev.rows?.length > 1000 ? '&modifiedsince=' + encodeURIComponent(prev.fetchedAt.slice(0, 19)) : '';
+      const r = await fetch('https://api.openchargemap.io/v3/poi/?output=json&opendata=true&compact=true&verbose=false&maxresults=500000' + since, { headers: { 'User-Agent': UA, 'X-API-Key': key }, signal: AbortSignal.timeout(300000) });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return { fresh: await r.json(), prev: since ? prev.rows : [] };
+    },
+    read: (d) => {
+      const byId = new Map((d?.prev || []).map((r) => [r.id, r]));
+      for (const p of list(d?.fresh, 'evocm')) {
+        const a = p.AddressInfo || {}; const kw = Math.max(0, ...(p.Connections || []).map((c) => +c.PowerKW || 0));
+        const row = { id: num(+p.ID), name: s(a.Title, 80), lat: num(+a.Latitude), lon: num(+a.Longitude), kw: kw || null, points: num(+p.NumberOfPoints) || (p.Connections || []).length || null, town: s(a.Town, 60) };
+        if (row.id && row.lat !== null && row.lon !== null) byId.set(row.id, row);
+      }
+      const rows = [...byId.values()];
+      if (rows.length < 1000) throw new Error('evocm: only ' + rows.length);
+      return { asof: null, rows };
+    },
+  },
   // US nuclear plants out of service today (EIA API v2, US federal = public domain; key EIA_KEY). Two requests per run.
   nukeout: {
     perm: ['eia-api'],

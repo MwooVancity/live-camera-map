@@ -17,7 +17,7 @@ const pagesSrc = readFileSync('site/src/lib/layer-pages.mjs', 'utf8');
 const TABLES = new Set([...pagesSrc.matchAll(/if \(id === '([a-z_0-9]+)'\)/g)].map((m) => m[1]));
 const CARDS = buildRegistry([...TRACK.values()]);
 // a layer with no rows yet must say why (key held, feed empty this season); everything else must have data
-const NO_DATA = { airquality: 'OpenAQ key held until the owner adds OPENAQ_API_KEY' };
+const NO_DATA = { airquality: 'OpenAQ key held until the owner adds OPENAQ_API_KEY', evocm: 'first fetch needs OCM_KEY, which only CI has (stored 2026-12-11); filled by the next production run' };
 const ids = Object.keys(PARTS);
 
 test('layer index lists every data job, and nothing else', () => {

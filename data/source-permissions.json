@@ -10639,6 +10639,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "open-charge-map",
+      "name": "Open Charge Map API v3 (api.openchargemap.io/v3/poi, opendata=true only)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Data contributed to us by our users which we then redistribute is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0). Some open rows carry CC BY-SA 4.0 (share-alike); third-party provider data is excluded with opendata=true. Free key required.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Read 2026-12-11 at https://openchargemap.org/site/about/terms: \"Data contributed to us by our users which we then redistribute is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0)\" and \"Data imported from 3rd party Data Providers ... is not provided under the same terms\"; API spec: \"Use opendata=true for only OCM provided (\\\"Open\\\") data.\"",
+      "attribution": "\"Charging locations: Open Charge Map contributors (CC BY 4.0 / CC BY-SA 4.0)\"",
+      "provenance": "https://openchargemap.org/site/about/terms ; https://raw.githubusercontent.com/openchargemap/ocm-docs/master/Model/schema/ocm-openapi-spec.yaml",
+      "reviewedAt": "2026-12-11",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Data contributed to us by our users which we then redistribute is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0)",
+        "url": "https://openchargemap.org/site/about/terms"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }
