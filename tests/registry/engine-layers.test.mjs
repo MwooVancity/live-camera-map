@@ -10,7 +10,7 @@ const v = validateLibraryCatalog([...LIBRARY_MANIFESTS, ...entries]);
 assert.ok(v.ok, 'engine rejects our entries:\n' + v.errors.slice(0, 10).join('\n'));
 const l = readLibraryLedger([...LIBRARY_LEDGER, ...ledger]);
 assert.ok(l.ok, 'engine ledger rejects our tokens:\n' + l.errors.join('\n'));
-assert.ok(entries.length >= 50, `only ${entries.length} engine entries`);
+assert.ok(entries.length >= 40, `only ${entries.length} engine entries`);
 console.log(`engine-layers: ${entries.length} entries pass the engine validator`);
 // the build reads the committed file; it must match what the generator makes now
 import { readFileSync } from 'node:fs';

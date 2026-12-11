@@ -7,9 +7,13 @@ const root = new URL('../../', import.meta.url);
 const index = JSON.parse(readFileSync(new URL('data/layer-index.json', root), 'utf8')).layers;
 const registry = readFileSync(new URL('gev/src/data/layerState.js', root), 'utf8');
 
+const { LAYERS } = await import('../../site/src/lib/layers.mjs');
+const routes = new Set(LAYERS.map((l) => l.id));
 for (const [part, engineId] of Object.entries(ENGINE)) {
   assert.ok(part in index, `layer-looks ENGINE names unknown data job "${part}"`);
   assert.ok(registry.includes(`'${engineId}'`), `engine has no layer "${engineId}" (for ${part})`);
+  // a mapping only counts if a visitor can open it: the id must be a one-click route (ChatGPT review 12-10 found 4 that were not)
+  assert.ok(routes.has(engineId), `"${part}" maps to engine layer "${engineId}", which has no one-click route in site/src/lib/layers.mjs LAYERS`);
 }
 const lib = new Set(JSON.parse(readFileSync(new URL('ops/deploy/engine-entries.json', root), 'utf8')).entries.map((e) => e.id.replace(/^ga-/, '').replace(/-/g, '_')));
 const missing = Object.keys(index).filter((p) => !(p in ENGINE) && !lib.has(p));

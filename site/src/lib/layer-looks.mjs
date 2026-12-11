@@ -1,15 +1,17 @@
 // Every layer must be drawn by the real 3D engine (owner 2026-12-11: "B like GEV", "I want you to prompt yourself").
 // Tested by tests/registry/layer-looks.test.mjs. No hand-made dot globe counts as done.
 
-// data job -> engine layer id (gev/src/data/layerState.js) that already draws this data on our hosted engine
+// data job -> engine layer that draws THE SAME data, and that the site can open in one click (an id in LAYERS, layers.mjs).
+// Removed 12-10 after the ChatGPT review (docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md):
+//   heat -> local-firms: heat holds counts per satellite, not the fire detections the engine draws.
+//   fires, news, bikes, transitus: their engine layers have no one-click route in LAYERS yet (not seen drawing on our copy).
 export const ENGINE = {
-  quakes: 'earthquakes', heat: 'local-firms', fires: 'fire-perimeters', wind: 'wind', cyclones: 'weather-cyclones',
-  stations: 'satellites', launches: 'rocket-launches', radio: 'radio', news: 'news', flights: 'flights', cityplanes: 'flights',
-  airspace: 'drone-airspace', dams: 'local-dams', datacenters: 'local-datacenters', wrecks: 'shipwrecks', bikes: 'bikeshare',
-  trains: 'rail', trainsus: 'rail', transitus: 'transit',
+  quakes: 'earthquakes', wind: 'wind', cyclones: 'weather-cyclones',
+  stations: 'satellites', launches: 'rocket-launches', radio: 'radio', flights: 'flights', cityplanes: 'flights',
+  airspace: 'drone-airspace', dams: 'local-dams', datacenters: 'local-datacenters', wrecks: 'shipwrecks',
+  trains: 'rail', trainsus: 'rail',
 };
 
-// Not drawn by the engine yet. The engine's own way to add one is a Data Library entry
-// (gev/src/library/entries/<id>.json + one import line + a ledger token), which needs the owner to allow additive gev
-// changes. This number may only go DOWN (test fails if it rises): every new layer must arrive engine-drawn.
-export const NOT_IN_ENGINE_MAX = 6;
+// Layers not drawn by the engine. May only go DOWN (the test fails if the count differs): new layers arrive engine-drawn.
+// 12-10: was 6, a miscount (it counted wrong mappings and licence-less entries as done). True count after the fix: 18.
+export const NOT_IN_ENGINE_MAX = 18;

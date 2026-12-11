@@ -16,14 +16,26 @@ const LEVELS = { colors: { high: '#ff5a5f', mid: '#ffb547', low: '#39d0ff' }, la
 const cut = (s, n) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
 const httpsUrl = (...t) => (t.join(' ').match(/https:\/\/[^\s"')<>]+/) || [])[0]?.replace(/[.,;:]+$/, '');
 
-// two-character share tokens, ours from 'w0' up (upstream counts up from '00'; at 2026-12-11 it is at '2k')
+// two-character share tokens, ours from 'w0' up (upstream counts up from '00'; at 2026-12-11 it is at '2k').
+// Permanent like the engine's own ledger: an id keeps its token forever, a removed id keeps its row, new ids get the next one.
 const token = (i) => (32 + Math.floor(i / 36)).toString(36) + (i % 36).toString(36);
+const SAVED = fileURLToPath(new URL('./engine-entries.json', import.meta.url));
+const savedLedger = () => { try { return JSON.parse(readFileSync(SAVED, 'utf8')).ledger; } catch { return []; } };
+function ledgerFor(ids) {
+  const rows = [...savedLedger()], have = new Set(rows.map((r) => r[0]));
+  for (const id of ids) if (!have.has(id)) rows.push([id, token(rows.length)]);
+  return rows;
+}
 
 export function engineEntries() {
-  const ids = Object.keys(GLOBE).filter((id) => !(id in ENGINE) && GLOBE[id].item && PARTS[id]).sort();
+  // Fail closed (ChatGPT review 12-10): EVERY licence row of the job must exist, be on, shippable, and name a real terms URL.
+  const rows = (id) => (PARTS[id].perm || []).map((p) => permRows.find((r) => r.id === p));
+  const termsUrl = (r) => r && httpsUrl(r.statusReason || '', r.provenance || '', r.licence || '');
+  const ok = (id) => rows(id).length > 0 && rows(id).every((r) => r && r.enabled !== false && !r.mustNotShip && termsUrl(r));
+  const ids = Object.keys(GLOBE).filter((id) => !(id in ENGINE) && GLOBE[id].item && PARTS[id] && ok(id)).sort();
   const entries = ids.map((id) => {
     const g = GLOBE[id], silo = SILOS.find((s) => s.parts.includes(id));
-    const lic = permRows.find((r) => r.id === PARTS[id].perm?.[0]) || {};
+    const lic = rows(id)[0];
     return {
       id: 'ga-' + id.replace(/_/g, '-'), kind: 'dataset', family: FAMILY[silo?.id || silo?.slug] || 'events',
       title: cut(g.name, 60), provider: cut(String(lic.name || 'Source').split(/[(:]/)[0].trim(), 32),
@@ -31,12 +43,13 @@ export function engineEntries() {
       icon: '●', maintainer: "God's Atlas", coverage: { global: true },
       source: { format: 'geojson', url: `${SITE}/engine-data/${id}.geojson`, fetch: 'browser-direct', cacheSeconds: 3600, maxFeatures: 20000 },
       display: { color: /^#[0-9a-f]{6}$/i.test(g.color || '') ? g.color : '#39d0ff', label: 'name', fields: ['info1', 'info2', 'info3', 'link'], colorBy: { field: 'level', ...LEVELS } },
-      licence: { name: cut(String(lic.licence || 'See source').split(/[.:]/)[0], 80), url: httpsUrl(lic.statusReason || '', lic.provenance || '', lic.licence || '') || `${SITE}/privacy/` },
+      licence: { name: cut(String(lic.licence || 'See source').split(/[.:]/)[0], 80), url: termsUrl(lic) },
       attribution: { text: cut(String(lic.attribution || lic.name || 'Source'), 200) },
-      status: 'community', reviewed: '2026-12-11',
+      // the date our licence row was really reviewed, not a made-up one
+      status: 'community', reviewed: String(lic.reviewedAt || '').slice(0, 10),
     };
   });
-  return { entries, ledger: entries.map((e, i) => [e.id, token(i)]) };
+  return { entries, ledger: ledgerFor(entries.map((e) => e.id)) };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

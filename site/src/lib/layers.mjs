@@ -25,7 +25,12 @@ export const LAYERS = [
   { id: 'street-level', page: '/layers/sea-and-outdoors/', words: 'street level photos street photos mapillary', token: '0', name: 'Street-level photo coverage', note: 'Mapillary lines; opens at Amsterdam', at: [52.37, 4.9, 3000] },
 ];
 // /map/?layer=<id>: only an id in the list above; anything else is no layer
-export const layerOf = (search) => LAYERS.find((l) => l.id === new URLSearchParams(search).get('layer')) || null;
+// /map/?lib=<2-char token>: one of our layers in the engine's Data Library (ops/deploy/engine-entries.json)
+export const layerOf = (search) => {
+  const q = new URLSearchParams(search), lib = q.get('lib');
+  if (lib && /^[0-9a-z]{2}$/.test(lib)) return { id: 'lib', token: '', lib, name: (q.get('name') || 'Map').slice(0, 80) };
+  return LAYERS.find((l) => l.id === q.get('layer')) || null;
+};
 export const layerUrl = (l) => `/map/?layer=${l.id}`;
 // same complete hash as map-params.mjs, with one layer instead of the cameras
-export const layerHash = ({ token, at: [lat, lon, alt] = [35, -82.5, 23000000] }) => `#v=2&lat=${lat}&lon=${lon}&alt=${alt}&heading=360&pitch=-90&roll=0&style=normal&map=osm&l=${token}&sc=0`;
+export const layerHash = ({ token, lib, at: [lat, lon, alt] = [35, -82.5, 23000000] }) => `#v=2&lat=${lat}&lon=${lon}&alt=${alt}&heading=360&pitch=-90&roll=0&style=normal&map=osm&l=${token}&sc=0${lib ? '&lib=' + lib : ''}`;

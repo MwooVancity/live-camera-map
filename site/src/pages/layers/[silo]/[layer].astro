@@ -6,6 +6,11 @@ import { SITE_NAME } from '../../../config.mjs';
 import { cameras } from '../../../lib/data.mjs';
 import { loadLayers } from '../../../lib/layer-pages.mjs';
 import { LAYER_PAGES, layerPage, layerPageRoute, layerPagesFor } from '../../../lib/layer-single.mjs';
+import { ENGINE } from '../../../lib/layer-looks.mjs';
+import { LAYERS, layerUrl } from '../../../lib/layers.mjs';
+import engineEntries from '../../../../../ops/deploy/engine-entries.json';
+const live = new Set(engineEntries.entries.map((e) => e.id)); // retired rows keep their token but are not layers any more
+const LEDGER = new Map(engineEntries.ledger.filter(([id]) => live.has(id)));
 
 export function getStaticPaths() {
   const parts = loadLayers(), cams = cameras.filter((c) => !c.regionSlug.endsWith('-rivers'));
@@ -16,11 +21,17 @@ const route = layerPageRoute(p);
 const LIST_MAX = 3000; // ponytail: the written list stops at 3,000 so the page loads on phones; the globe shows every item
 const parts = loadLayers(), cams = cameras.filter((c) => !c.regionSlug.endsWith('-rivers'));
 const siblings = layerPagesFor(d.silo.slug).filter((x) => x !== p && layerPage(x, parts, cams)); // only pages that were built
-const checked = d.checked ? d.checked.slice(0, 16).replace('T', ' ') + ' UTC' : null;
+// the real 3D engine with this layer on: its own layer (layer-looks ENGINE) or our Data Library entry (engine-entries.json)
+const ids = d.globe.map((g) => g.id);
+const engineId = ids.map((id) => ENGINE[id]).find(Boolean), core = engineId && LAYERS.find((l) => l.id === engineId);
+const libTokens = ids.map((id) => LEDGER.get('ga-' + id.replace(/_/g, '-'))).filter(Boolean);
+const open3d = core ? layerUrl(core) : libTokens.length ? `/map/?lib=${libTokens[0]}&name=${encodeURIComponent(p.h1)}` : null;
+const checked = d.checked ?d.checked.slice(0, 16).replace('T', ' ') + ' UTC' : null;
 ---
 <Base title={`${p.title} | ${SITE_NAME}`} description={p.lead} route={route} crumbs={[{ name: 'Layers', route: '/layers/' }, { name: d.silo.name, route: `/layers/${d.silo.slug}/` }, { name: p.h1, route }]}>
   <h1>{p.h1}</h1>
   <p>{p.lead}</p>
+  {open3d && <p><a class="cta" href={open3d}>Open on the 3D globe</a></p>}
   <LayerGlobe layers={d.globe} label={p.h1} />
   {d.rows.length > 0 && <section class="panel">
     <h2>All {d.rows.length.toLocaleString('en-US')} on the map</h2>

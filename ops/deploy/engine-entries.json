@@ -50,59 +50,7 @@
     "text": "\"Airports: OurAirports\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
-  },
-  {
-   "id": "ga-airquality",
-   "kind": "dataset",
-   "family": "environment",
-   "title": "PM2.5 stations",
-   "provider": "OpenAQ",
-   "description": "PM2.5 stations, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
-   "icon": "●",
-   "maintainer": "God's Atlas",
-   "coverage": {
-    "global": true
-   },
-   "source": {
-    "format": "geojson",
-    "url": "https://godsatlas.com/engine-data/airquality.geojson",
-    "fetch": "browser-direct",
-    "cacheSeconds": 3600,
-    "maxFeatures": 20000
-   },
-   "display": {
-    "color": "#a0e7a0",
-    "label": "name",
-    "fields": [
-     "info1",
-     "info2",
-     "info3",
-     "link"
-    ],
-    "colorBy": {
-     "field": "level",
-     "colors": {
-      "high": "#ff5a5f",
-      "mid": "#ffb547",
-      "low": "#39d0ff"
-     },
-     "labels": {
-      "high": "High",
-      "mid": "Medium",
-      "low": "Low"
-     }
-    }
-   },
-   "licence": {
-    "name": "OpenAQ terms; the originating network's licence applies to each station",
-    "url": "https://godsatlas.com/privacy/"
-   },
-   "attribution": {
-    "text": "Air quality data: OpenAQ (openaq.org); each station shows its own provider and licence"
-   },
-   "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-alerts",
@@ -154,59 +102,7 @@
     "text": "Source: NOAA National Weather Service (api.weather.gov). Not an endorsement by NOAA/NWS; alert text not modified."
    },
    "status": "community",
-   "reviewed": "2026-12-11"
-  },
-  {
-   "id": "ga-aqhi",
-   "kind": "dataset",
-   "family": "weather",
-   "title": "Canada air quality",
-   "provider": "Environment and Climate Change …",
-   "description": "Canada air quality, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
-   "icon": "●",
-   "maintainer": "God's Atlas",
-   "coverage": {
-    "global": true
-   },
-   "source": {
-    "format": "geojson",
-    "url": "https://godsatlas.com/engine-data/aqhi.geojson",
-    "fetch": "browser-direct",
-    "cacheSeconds": 3600,
-    "maxFeatures": 20000
-   },
-   "display": {
-    "color": "#7cffb2",
-    "label": "name",
-    "fields": [
-     "info1",
-     "info2",
-     "info3",
-     "link"
-    ],
-    "colorBy": {
-     "field": "level",
-     "colors": {
-      "high": "#ff5a5f",
-      "mid": "#ffb547",
-      "low": "#39d0ff"
-     },
-     "labels": {
-      "high": "High",
-      "mid": "Medium",
-      "low": "Low"
-     }
-    }
-   },
-   "licence": {
-    "name": "ECCC Data Servers End-use Licence (open, attribution required, no endorsement i…",
-    "url": "https://godsatlas.com/privacy/"
-   },
-   "attribution": {
-    "text": "\"Contains information licensed under the Environment and Climate Change Canada Data Servers End-use Licence\""
-   },
-   "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-11-22"
   },
   {
    "id": "ga-argo",
@@ -258,7 +154,7 @@
     "text": "\"Argo float data: Argo (2000), Argo GDAC, SEANOE, doi:10.17882/42182\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-bolides",
@@ -310,7 +206,7 @@
     "text": "\"Bolide detections: NASA GLM bolide team\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-borderwait",
@@ -362,7 +258,7 @@
     "text": "\"Border wait times: U.S. Customs and Border Protection\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-buoycams",
@@ -414,59 +310,7 @@
     "text": "\"Buoy cameras: NOAA National Data Buoy Center\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
-  },
-  {
-   "id": "ga-caalerts",
-   "kind": "dataset",
-   "family": "weather",
-   "title": "Canada weather alerts",
-   "provider": "Environment and Climate Change …",
-   "description": "Canada weather alerts, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
-   "icon": "●",
-   "maintainer": "God's Atlas",
-   "coverage": {
-    "global": true
-   },
-   "source": {
-    "format": "geojson",
-    "url": "https://godsatlas.com/engine-data/caalerts.geojson",
-    "fetch": "browser-direct",
-    "cacheSeconds": 3600,
-    "maxFeatures": 20000
-   },
-   "display": {
-    "color": "#ff9ecb",
-    "label": "name",
-    "fields": [
-     "info1",
-     "info2",
-     "info3",
-     "link"
-    ],
-    "colorBy": {
-     "field": "level",
-     "colors": {
-      "high": "#ff5a5f",
-      "mid": "#ffb547",
-      "low": "#39d0ff"
-     },
-     "labels": {
-      "high": "High",
-      "mid": "Medium",
-      "low": "Low"
-     }
-    }
-   },
-   "licence": {
-    "name": "ECCC Data Servers End-use Licence (open, attribution required, no endorsement i…",
-    "url": "https://godsatlas.com/privacy/"
-   },
-   "attribution": {
-    "text": "\"Contains information licensed under the Environment and Climate Change Canada Data Servers End-use Licence\""
-   },
-   "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-coral",
@@ -518,7 +362,7 @@
     "text": "\"Coral bleaching heat stress: NOAA Coral Reef Watch\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-dwdwarn",
@@ -570,7 +414,7 @@
     "text": "\"Weather warnings: Deutscher Wetterdienst (CC BY 4.0); county shapes: BKG\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-emscfelt",
@@ -622,59 +466,7 @@
     "text": "\"EMSC\" with a link to the event page on emsc-csem.org"
    },
    "status": "community",
-   "reviewed": "2026-12-11"
-  },
-  {
-   "id": "ga-eonet",
-   "kind": "dataset",
-   "family": "events",
-   "title": "Open natural events (NASA)",
-   "provider": "NASA EONET open natural events",
-   "description": "Open natural events (NASA), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
-   "icon": "●",
-   "maintainer": "God's Atlas",
-   "coverage": {
-    "global": true
-   },
-   "source": {
-    "format": "geojson",
-    "url": "https://godsatlas.com/engine-data/eonet.geojson",
-    "fetch": "browser-direct",
-    "cacheSeconds": 3600,
-    "maxFeatures": 20000
-   },
-   "display": {
-    "color": "#ffb703",
-    "label": "name",
-    "fields": [
-     "info1",
-     "info2",
-     "info3",
-     "link"
-    ],
-    "colorBy": {
-     "field": "level",
-     "colors": {
-      "high": "#ff5a5f",
-      "mid": "#ffb547",
-      "low": "#39d0ff"
-     },
-     "labels": {
-      "high": "High",
-      "mid": "Medium",
-      "low": "Low"
-     }
-    }
-   },
-   "licence": {
-    "name": "NASA data",
-    "url": "https://godsatlas.com/privacy/"
-   },
-   "attribution": {
-    "text": "\"NASA Earth Observatory Natural Event Tracker (EONET)\""
-   },
-   "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-07"
   },
   {
    "id": "ga-epic",
@@ -726,7 +518,7 @@
     "text": "\"Image: NASA EPIC Team (DSCOVR)\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-evde",
@@ -778,7 +570,7 @@
     "text": "\"Ladesäulenregister: Bundesnetzagentur, CC BY 4.0\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-evfr",
@@ -830,7 +622,7 @@
     "text": "\"Charging points: Base nationale des IRVE, data.gouv.fr (Licence Ouverte 2.0)\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-evocm",
@@ -934,7 +726,59 @@
     "text": "\"Airport status: Federal Aviation Administration\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
+  },
+  {
+   "id": "ga-fires",
+   "kind": "dataset",
+   "family": "events",
+   "title": "Active US wildfires",
+   "provider": "NIFC WFIGS",
+   "description": "Active US wildfires, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/fires.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#ff6b35",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    }
+   },
+   "licence": {
+    "name": "U",
+    "url": "https://www.arcgis.com/home/item.html?id=d1c32af3212341869b3c810f1a215824"
+   },
+   "attribution": {
+    "text": "\"Wildfire perimeters: National Interagency Fire Center (WFIGS)\""
+   },
+   "status": "community",
+   "reviewed": "2026-11-22"
   },
   {
    "id": "ga-floodeng",
@@ -986,7 +830,7 @@
     "text": "\"this uses Environment Agency flood and river level data from the real-time data API (Beta)\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-fuelfr",
@@ -1038,7 +882,7 @@
     "text": "\"Fuel prices: Ministère de l’Économie, prix-carburants (Licence Ouverte 2.0)\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-gvp",
@@ -1090,7 +934,7 @@
     "text": "\"Global Volcanism Program, Smithsonian Institution — Volcanoes of the World\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-07"
   },
   {
    "id": "ga-heritage",
@@ -1142,7 +986,7 @@
     "text": "\"Places: Wikidata\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-imocams",
@@ -1194,7 +1038,7 @@
     "text": "\"Webcams: Icelandic Meteorological Office (vedur.is)\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-inat",
@@ -1246,7 +1090,7 @@
     "text": "\"Observations: iNaturalist (observer named on each card)\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-jmacams",
@@ -1298,7 +1142,7 @@
     "text": "\"出典：気象庁ホームページ (Japan Meteorological Agency)\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-10"
   },
   {
    "id": "ga-jmawarn",
@@ -1350,7 +1194,7 @@
     "text": "\"出典：気象庁ホームページ (Japan Meteorological Agency)\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-meteors",
@@ -1402,7 +1246,7 @@
     "text": "\"Meteors: Global Meteor Network (CC BY 4.0)\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-milair",
@@ -1454,7 +1298,7 @@
     "text": "\"adsb.lol\" (ODbL)"
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-11-22"
   },
   {
    "id": "ga-mines",
@@ -1506,7 +1350,7 @@
     "text": "\"Mining areas: Maus et al. (2022), PANGAEA, CC BY-SA 4.0\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-npscams",
@@ -1558,7 +1402,7 @@
     "text": "\"Webcams: U.S. National Park Service\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-nuclear",
@@ -1610,7 +1454,7 @@
     "text": "\"Places: Wikidata\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-nukeout",
@@ -1714,7 +1558,7 @@
     "text": "\"Places: Wikidata\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-peaks",
@@ -1766,7 +1610,7 @@
     "text": "\"Places: Wikidata\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-pegel",
@@ -1818,7 +1662,7 @@
     "text": "\"River levels: PEGELONLINE (WSV)\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-phenocam",
@@ -1870,7 +1714,7 @@
     "text": "\"Pictures: PhenoCam Network (CC BY 4.0)\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-ports",
@@ -1922,59 +1766,7 @@
     "text": "\"World Port Index: US National Geospatial-Intelligence Agency (not approved or endorsed by NGA)\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
-  },
-  {
-   "id": "ga-powerplants",
-   "kind": "dataset",
-   "family": "infrastructure",
-   "title": "Power plants",
-   "provider": "OpenStreetMap",
-   "description": "Power plants, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
-   "icon": "●",
-   "maintainer": "God's Atlas",
-   "coverage": {
-    "global": true
-   },
-   "source": {
-    "format": "geojson",
-    "url": "https://godsatlas.com/engine-data/powerplants.geojson",
-    "fetch": "browser-direct",
-    "cacheSeconds": 3600,
-    "maxFeatures": 20000
-   },
-   "display": {
-    "color": "#ffd60a",
-    "label": "name",
-    "fields": [
-     "info1",
-     "info2",
-     "info3",
-     "link"
-    ],
-    "colorBy": {
-     "field": "level",
-     "colors": {
-      "high": "#ff5a5f",
-      "mid": "#ffb547",
-      "low": "#39d0ff"
-     },
-     "labels": {
-      "high": "High",
-      "mid": "Medium",
-      "low": "Low"
-     }
-    }
-   },
-   "licence": {
-    "name": "ODbL 1",
-    "url": "https://godsatlas.com/privacy/"
-   },
-   "attribution": {
-    "text": "© OpenStreetMap contributors"
-   },
-   "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-rivercams",
@@ -2026,7 +1818,7 @@
     "text": "\"River cameras: U.S. Geological Survey (HIVIS)\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-rivflood",
@@ -2078,7 +1870,7 @@
     "text": "\"River data: NOAA National Weather Service\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-safecast",
@@ -2130,7 +1922,7 @@
     "text": "\"Radiation readings: Safecast\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-ships",
@@ -2182,7 +1974,7 @@
     "text": "\"Source: Fintraffic / digitraffic.fi, license CC 4.0 BY\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-06"
   },
   {
    "id": "ga-snowdepth",
@@ -2234,7 +2026,7 @@
     "text": "\"Snow depth: NOAA National Operational Hydrologic Remote Sensing Center (unofficial, provisional)\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-sondes",
@@ -2286,7 +2078,7 @@
     "text": "\"Weather balloons: SondeHub (CC BY-SA 2.0)\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-sun",
@@ -2338,59 +2130,7 @@
     "text": "\"Sun pictures: NASA/SDO and the AIA, EVE, and HMI science teams\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
-  },
-  {
-   "id": "ga-tides",
-   "kind": "dataset",
-   "family": "environment",
-   "title": "Tide stations (US)",
-   "provider": "US tide stations",
-   "description": "Tide stations (US), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
-   "icon": "●",
-   "maintainer": "God's Atlas",
-   "coverage": {
-    "global": true
-   },
-   "source": {
-    "format": "geojson",
-    "url": "https://godsatlas.com/engine-data/tides.geojson",
-    "fetch": "browser-direct",
-    "cacheSeconds": 3600,
-    "maxFeatures": 20000
-   },
-   "display": {
-    "color": "#48cae4",
-    "label": "name",
-    "fields": [
-     "info1",
-     "info2",
-     "info3",
-     "link"
-    ],
-    "colorBy": {
-     "field": "level",
-     "colors": {
-      "high": "#ff5a5f",
-      "mid": "#ffb547",
-      "low": "#39d0ff"
-     },
-     "labels": {
-      "high": "High",
-      "mid": "Medium",
-      "low": "Low"
-     }
-    }
-   },
-   "licence": {
-    "name": "NOAA data",
-    "url": "https://godsatlas.com/privacy/"
-   },
-   "attribution": {
-    "text": "\"NOAA Center for Operational Oceanographic Products and Services (CO-OPS)\""
-   },
-   "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-travel",
@@ -2442,7 +2182,7 @@
     "text": "\"Travel advisories: U.S. Department of State\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-tsunami",
@@ -2494,59 +2234,7 @@
     "text": "\"Tsunami messages: NOAA/NWS Tsunami Warning Centers (tsunami.gov)\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
-  },
-  {
-   "id": "ga-viewpoints",
-   "kind": "dataset",
-   "family": "environment",
-   "title": "Viewpoints",
-   "provider": "OpenStreetMap",
-   "description": "Viewpoints, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
-   "icon": "●",
-   "maintainer": "God's Atlas",
-   "coverage": {
-    "global": true
-   },
-   "source": {
-    "format": "geojson",
-    "url": "https://godsatlas.com/engine-data/viewpoints.geojson",
-    "fetch": "browser-direct",
-    "cacheSeconds": 3600,
-    "maxFeatures": 20000
-   },
-   "display": {
-    "color": "#90e0ef",
-    "label": "name",
-    "fields": [
-     "info1",
-     "info2",
-     "info3",
-     "link"
-    ],
-    "colorBy": {
-     "field": "level",
-     "colors": {
-      "high": "#ff5a5f",
-      "mid": "#ffb547",
-      "low": "#39d0ff"
-     },
-     "labels": {
-      "high": "High",
-      "mid": "Medium",
-      "low": "Low"
-     }
-    }
-   },
-   "licence": {
-    "name": "ODbL 1",
-    "url": "https://godsatlas.com/privacy/"
-   },
-   "attribution": {
-    "text": "© OpenStreetMap contributors"
-   },
-   "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-volcanoes",
@@ -2598,59 +2286,7 @@
     "text": "\"Credit: U.S. Geological Survey\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
-  },
-  {
-   "id": "ga-whales",
-   "kind": "dataset",
-   "family": "environment",
-   "title": "Whale sightings",
-   "provider": "Acartia",
-   "description": "Whale sightings, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
-   "icon": "●",
-   "maintainer": "God's Atlas",
-   "coverage": {
-    "global": true
-   },
-   "source": {
-    "format": "geojson",
-    "url": "https://godsatlas.com/engine-data/whales.geojson",
-    "fetch": "browser-direct",
-    "cacheSeconds": 3600,
-    "maxFeatures": 20000
-   },
-   "display": {
-    "color": "#7cf3ff",
-    "label": "name",
-    "fields": [
-     "info1",
-     "info2",
-     "info3",
-     "link"
-    ],
-    "colorBy": {
-     "field": "level",
-     "colors": {
-      "high": "#ff5a5f",
-      "mid": "#ffb547",
-      "low": "#39d0ff"
-     },
-     "labels": {
-      "high": "High",
-      "mid": "Medium",
-      "low": "Low"
-     }
-    }
-   },
-   "licence": {
-    "name": "CC BY 4",
-    "url": "https://godsatlas.com/privacy/"
-   },
-   "attribution": {
-    "text": "\"Wildlife sightings: Acartia (CC BY 4.0; each provider credited per sighting) · Be Whale Wise\""
-   },
-   "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-wind-us",
@@ -2702,7 +2338,7 @@
     "text": "\"U.S. Wind Turbine Database (USGS, LBNL, ACP)\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   },
   {
    "id": "ga-wmowarn",
@@ -2754,7 +2390,7 @@
     "text": "\"Warnings issued by each national weather service, via WMO Severe Weather Information Centre\""
    },
    "status": "community",
-   "reviewed": "2026-12-11"
+   "reviewed": "2026-12-08"
   }
  ],
  "ledger": [
@@ -2969,6 +2605,10 @@
   [
    "ga-wmowarn",
    "xg"
+  ],
+  [
+   "ga-fires",
+   "xh"
   ]
  ]
 }
