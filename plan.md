@@ -8,7 +8,7 @@ Source of truth: graphify-out/graph.json + docs/chatgpt-prompts/2026-12-07-gev-f
 4. OWNER before go-live: send a test mail to the contact address; Search Console; then say "go live". Consent box built 12-10. IAEA wants the nuclear page link (s.m.r.zaidi@iaea.org): reply with it. 511WI key in Gmail 12-07: gh secret set WI511_KEY.
 6. WAITING 2026-12-11 on: Dresel (kontakt@dresel.systems) and Private.coffee replies (sent 12-10) for trails + power lines; Dresel test worked (Luxembourg 1,004 power-line ways, 731 hiking routes). If both say no, owner runs public Overpass from his home internet himself (his decision); Claude does not (hook blocks).
 7. OWNER: GitHub drops our schedules (24 h: health 2/48, freshness 1/24, deploy 1/8). Server cron now triggers them (ops/deploy/gh-trigger.sh) once the owner puts a fine-grained token (Actions read+write, this repo) in /root/.gh-dispatch-token.
-8. OWNER decide (12-11): beautiful layers. Engine study done (it draws ripples, streamlines, cones, fills, trails, legends); our page globe is a 2D canvas of dots. A = upgrade our globe, B = open the 3D map engine per layer page, or both (recommended). Keys stored: OCM (EV chargers built 12-11), OpenCellID, Swiss to build.
+8. WAITING 2026-12-10 on: GitHub deploy run 48692118505 (owner chose B 12-11, OK to add layers to the engine): 53 layers built as engine Data Library entries (017c577, deploy 48692118505); check live map, then layer pages open the engine (lib=token), then the last 6 (picture overlays, ships). Ratchet test: tests/registry/layer-looks.test.mjs.
 3. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
 
 ## Facts to keep
