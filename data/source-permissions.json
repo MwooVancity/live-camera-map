@@ -10587,6 +10587,32 @@
         "quote": "Anyone can download images (photos) as they appear on our web-site (low resolution) but IMO does not fullfill requests for images in higher resolution.",
         "url": "https://en.vedur.is/about-imo/the-web/conditions"
       }
+    },
+    {
+      "id": "jma-volcano-cams",
+      "name": "Japan Meteorological Agency volcano monitoring cameras (www.data.jma.go.jp/vois/data/obs/volcam/param/geojson/camicon.geojson)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Public Data Terms of Use 1.0 (公共データ利用規約 第1.0版), with the source named: 気象庁ホームページで公開している情報（以下「コンテンツ」といいます。）は、権利表記の記載がない限り「公共データ利用規約（第1.0版）」に準拠した利用条件の下で、利用することができます。 Credit: 出典：気象庁ホームページ.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Read 2026-12-08 at https://www.jma.go.jp/jma/kishou/info/coment.html: \"気象庁ホームページで公開している情報（以下「コンテンツ」といいます。）は、権利表記の記載がない限り「公共データ利用規約（第1.0版）」に準拠した利用条件の下で、利用することができます。\"",
+      "attribution": "\"出典：気象庁ホームページ (Japan Meteorological Agency)\"",
+      "provenance": "https://www.jma.go.jp/jma/kishou/info/coment.html ; data: https://www.data.jma.go.jp/vois/data/obs/volcam/volcam.php",
+      "reviewedAt": "2026-12-10",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "気象庁ホームページで公開している情報（以下「コンテンツ」といいます。）は、権利表記の記載がない限り「公共データ利用規約（第1.0版）」に準拠した利用条件の下で、利用することができます。",
+        "url": "https://www.jma.go.jp/jma/kishou/info/coment.html"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }

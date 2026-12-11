@@ -446,6 +446,11 @@ export const PARTS = {
     read: (rows) => { if (rows.length < 3) throw new Error('imocams: only ' + rows.length); return { asof: rows.map((r) => r.at).sort().at(-1), rows }; },
   },
   // Japan warnings and advisories in force per forecast area (JMA); code table from JMA's own warning page script, read 2026-12-08
+  // JMA volcano monitoring cameras (Public Data License 1.0): positions from JMA's own map file, one request per run. Pictures are not stored: JMA replaces each picture with a placeholder after about an hour, so the card links to the camera page (newest picture every 2 minutes).
+  jmacams: {
+    perm: ['jma-volcano-cams'], url: 'https://www.data.jma.go.jp/vois/data/obs/volcam/param/geojson/camicon.geojson',
+    read: (d) => { const rows = list(d?.features, 'jmacams').map((f) => ({ code: /^\d{4,6}$/.test(f.properties?.code || '') ? f.properties.code : null, name: s(f.properties?.name, 60), lon: num(+f.geometry?.coordinates?.[0]), lat: num(+f.geometry?.coordinates?.[1]) })).filter((r) => r.code && r.lat !== null && r.lon !== null); if (rows.length < 30) throw new Error('jmacams: only ' + rows.length); return { asof: null, rows }; },
+  },
   jmawarn: {
     perm: ['jma-bosai-warnings'], urls: ['https://www.jma.go.jp/bosai/warning/data/r8/map.json', 'https://www.jma.go.jp/bosai/common/const/geojson/class10s.json'],
     read: ([m, g]) => {
