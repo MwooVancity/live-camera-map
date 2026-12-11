@@ -1,7 +1,7 @@
 // One page per layer that answers its own search (owner 2026-12-08: "Make pages for that shit now." / "We need to be SEO optimized
 // from the very beginning"). Each page: its own phrase in title/H1/meta, the globe with only that layer, and the list of what is on it.
 // A layer is listed here only when it has a clear search intent and enough rows to be useful (the page builds only if it has >= MIN rows).
-import { SILOS, GLOBE, globeOf, MAX_AGE_H } from './layer-pages.mjs';
+import { SILOS, GLOBE, globeOf, MAX_AGE_H, BUILD_NOW } from './layer-pages.mjs';
 
 export const MIN = 10;
 export const LAYER_PAGES = [
@@ -41,7 +41,7 @@ export const layerPageRoute = (p) => `/layers/${siloOf(p.id).slug}/${p.slug}/`;
 export const layerPagesFor = (siloSlug) => LAYER_PAGES.filter((p) => GLOBE[p.id] && siloOf(p.id)?.slug === siloSlug);
 
 // what each page shows: its globe layer and a plain list of every item (title, first fact, source link)
-export function layerPage(p, parts, cams, now = new Date()) {
+export function layerPage(p, parts, cams, now = BUILD_NOW) {
   const silo = siloOf(p.id);
   if (!silo || !GLOBE[p.id]) return null;
   const globe = globeOf({ ...silo, parts: [p.id] }, parts, cams, now);

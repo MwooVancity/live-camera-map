@@ -27,8 +27,10 @@ export const SILOS = [
 export const ODBL = ['flights', 'cityplanes', 'milair', 'powerplants', 'viewpoints', 'dams', 'datacenters', 'inat', 'mines', 'sondes', 'evocm']; // share-alike: ODbL and CC BY-SA
 export const MAX_AGE_H = { evocm: 2160, nukeout: 72, jmacams: null, parks: null, viewpoints: null, peaks: null, imocams: 12, mines: null, powerplants: null, rivercams: 12, phenocam: 72, sun: 6, evfr: 1440, inat: 24, npscams: 48, nuclear: null, snowdepth: 36, gbif: 240, ports: null, seaice: 120, no2: 120, epic: 168, buoycams: 6, argo: 72, wind_us: null, bolides: 2160, travel: 72, faastatus: 3, borderwait: 3, jmawarn: 6, evde: 1440, spacewx: 6, coral: 96, rivflood: 6, wmowarn: 6, meteors: 72, fuelfr: 24, heritage: null, dwdwarn: 6, milair: 6, sondes: 6, pegel: 6, safecast: 48, airports: null, floodeng: 6, tsunami: null, gvp: null, tides: 24, volcanoes: null, eonet: 240, bikes: 3, transitus: 3, trainsus: 3, whales: 96, news: 36, emscfelt: 24, drought: 240, aurora: 3, cityplanes: 6, caalerts: 6, trains: 3, flights: 6, airquality: 12, ships: 6, cyclones: 12, radio: 720, alerts: 6, aqhi: 12, wind: 24, quakes: 24, fires: 24, heat: 24, stations: 96, launches: 72, airspace: 168, wrecks: 720, dams: null, datacenters: null };
 export const loadLayers = (file = process.env.LAYERS_FILE || resolve('..', 'data', 'conditions', 'layers.json')) => { try { return JSON.parse(readFileSync(file, 'utf8')).parts || {}; } catch { return {}; } };
+// One clock for the whole build: a layer near its age limit must not be fresh on one page and stale on the next (12-10: an orphan page failed the site tests).
+export const BUILD_NOW = new Date();
 // the older of the data's own time and the fetch, so a re-fetch of an old file does not look new
-export function freshPart(parts, id, now = new Date()) {
+export function freshPart(parts, id, now = BUILD_NOW) {
   const p = parts[id], max = MAX_AGE_H[id];
   if (!p || !Array.isArray(p.rows)) return null;
   if (max === null) return p;
@@ -52,7 +54,7 @@ export function near(cams, p, km) {
 const camCell = (cams, p, km) => { const k = near(cams, p, km); return k ? { text: `${n(k)} within ${km} km`, href: mapUrl(p.lat, p.lon) } : 'none listed'; };
 
 // tables for one topic page: { id, title, note, head, rows: [cell], more, asof, credit }; a cell is text or { text, href } or a list of them
-export function tablesOf(silo, parts, cams, regionHref, now = new Date()) {
+export function tablesOf(silo, parts, cams, regionHref, now = BUILD_NOW) {
   const out = [];
   const add = (id, t) => { const p = freshPart(parts, id, now); if (p && (p.rows.length || id === 'fires' || id === 'cyclones' || id === 'airquality')) out.push({ id, asof: p.asof || (MAX_AGE_H[id] === null ? null : p.fetchedAt), credit: p.credit, ...t(p) }); };
   for (const id of silo.parts) {
@@ -84,7 +86,7 @@ export function tablesOf(silo, parts, cams, regionHref, now = new Date()) {
   return out;
 }
 // the homepage strip: one line per fresh part, nothing when a part is old
-export function nowRows(parts, now = new Date()) {
+export function nowRows(parts, now = BUILD_NOW) {
   const p = (id) => freshPart(parts, id, now), out = [], add = (id, f) => { const x = p(id); if (x?.rows.length) out.push({ asof: x.asof || x.fetchedAt, ...f(x) }); };
   add('alerts', (x) => ({ big: n(x.total), text: 'US weather alerts in force', href: '/layers/weather/#alerts' }));
   add('quakes', (x) => ({ big: 'M ' + x.rows[0].mag.toFixed(1), text: 'strongest quake of the past day: ' + x.rows[0].place, href: '/layers/hazards/#quakes' }));
@@ -179,7 +181,7 @@ export const GLOBE = {
   wmowarn: { name: 'World weather warnings', color: '#ffbe0b', item: (r, c, now) => [r.lat, r.lon, .2 + .6 * clamp01(Math.log10(r.n + 1) / 2.5), r.name + ': ' + n(r.n) + ' warning' + (r.n === 1 ? '' : 's') + ' in force', [r.top || 'Types not given', 'Issued by ' + (r.dept || 'the national weather service'), r.at ? 'Latest issued ' + ago(r.at, now) : 'Issue time not given', 'Dot placed at the centre of the country'], 'https://severeweather.wmo.int/', 'WMO Severe Weather'] },
   trains: { name: 'Trains', color: '#90ee90', item: (r, c, now) => [r.lat, r.lon, .25, 'Train ' + r.train, [r.kmh === null ? 'Speed unknown' : r.kmh + ' km/h', 'Seen ' + ago(r.at, now), cams100(c, r)], '', ''] },
 };
-export function globeOf(silo, parts, cams, now = new Date()) {
+export function globeOf(silo, parts, cams, now = BUILD_NOW) {
   const out = [];
   for (const id of silo.parts) {
     const g = GLOBE[id], p = g && freshPart(parts, id, now);
