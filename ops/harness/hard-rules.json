@@ -59,10 +59,10 @@
     },
     {
       "id": "R9",
-      "rule": "CI reports what really happened: a failed required job or step is red, never green.",
-      "guard": "tests/registry/ci-truth.test.mjs",
-      "status": "todo",
-      "catches": "deploy job failed while the run showed success"
+      "rule": "CI reports what really happened: only JOB results count, never the run result (continue-on-error runs say success when a job failed). Claude checks job results (gh run view --json jobs), never gh run watch alone.",
+      "guard": "ops/harness/ci-state.mjs",
+      "status": "built",
+      "catches": "12-10: production run 48692118505 said success while its deploy job failed; ci-state.mjs flagged GITHUB RED at the next prompt."
     },
     {
       "id": "R10",
