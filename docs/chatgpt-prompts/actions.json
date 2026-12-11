@@ -1,0 +1,39 @@
+{
+  "_note": "Every ChatGPT answer becomes actions, not reading. One row per recommendation: decision do | reject (reason required) | owner (needs Mike). status done | todo. Checked by tests/registry/chatgpt-actions.test.mjs: every answer file from 2026-12-10 on must have rows here, no row may be undecided, todo count may only go down. Hard rules live in ops/harness/hard-rules.json (rows with rule ids point there).",
+  "answers": {
+    "2026-12-10-be-like-gev-master-answer.md": [
+      { "id": "M1", "item": "4 engine mappings had no one-click route (fire-perimeters, news, bikeshare, transit)", "decision": "do", "status": "done", "ref": "R1" },
+      { "id": "M2", "item": "heat mapped to local-firms draws different data", "decision": "do", "status": "done", "ref": "R1" },
+      { "id": "M3", "item": "8 entries used our privacy page as licence; only first licence row checked; 3 owner-only metadata rows", "decision": "do", "status": "done", "ref": "R7" },
+      { "id": "M4", "item": "generated 'reviewed' date not a real review", "decision": "do", "status": "done", "ref": "ops/deploy/engine-layers.mjs" },
+      { "id": "M5", "item": "share tokens must be permanent", "decision": "do", "status": "done", "ref": "ops/deploy/engine-layers.mjs ledgerFor" },
+      { "id": "M6", "item": "layer-looks test uses a string search of layerState.js; import the real registry", "decision": "do", "status": "done", "ref": "tests/registry/layer-looks.test.mjs" },
+      { "id": "M7", "item": "aurora, spacewx, drought need charts; gbif, no2, seaice need tile entries (not points)", "decision": "do", "status": "todo", "ref": "layer-looks NOT_IN_ENGINE_MAX" },
+      { "id": "M8", "item": "ships is a point dataset, not native vessel tracking with trails", "decision": "reject", "status": "done", "reason": "native AIS layer is 'not available' on our hosted engine (site/src/pages/globe/index.astro); Finland AIS points are the licensed data we have. Labelled a limitation, not parity." },
+      { "id": "M9", "item": "photos/media from GLOBE.item never reach engine cards", "decision": "do", "status": "todo", "ref": "R4c" },
+      { "id": "M10", "item": "warning areas reduced to centre points", "decision": "do", "status": "todo", "ref": "R4b done (dwdwarn), R4c rest" },
+      { "id": "M11", "item": "dot globe must be removed or labelled a limited preview, never counted as parity", "decision": "do", "status": "todo", "ref": "Prompt 12" },
+      { "id": "P1", "item": "Prompt 1: per-layer visual parity matrix vs the real renderer", "decision": "do", "status": "todo", "ref": "R2 browser test produces it" },
+      { "id": "P2", "item": "Prompt 2: authoritative 78-job integration matrix", "decision": "do", "status": "todo", "ref": "R12 gap report section A" },
+      { "id": "P3", "item": "Prompt 3: real runtime engine layer inventory (39 state ids, 34 layer folders)", "decision": "do", "status": "todo", "ref": "R12 section B" },
+      { "id": "P4", "item": "Prompt 4: sub-layers, switches, sliders vs what the Data Library manifest can express", "decision": "do", "status": "todo", "ref": "engine library manifest colorBy/legend; native controls BLOCKED by immutable engine" },
+      { "id": "P5", "item": "Prompt 5: time and history per job; no fake playback", "decision": "owner", "status": "todo", "reason": "Mike decides per layer: last-updated label, history chart or playback (ChatGPT gap 7)" },
+      { "id": "P6", "item": "Prompt 6: context cards and media through the pipeline", "decision": "do", "status": "todo", "ref": "R4c" },
+      { "id": "P7", "item": "Prompt 7: data correctness on full snapshots", "decision": "do", "status": "done", "ref": "R5 (value ranges + near-duplicates still open, written in R5)" },
+      { "id": "P8", "item": "Prompt 8: freshness and failure handling", "decision": "do", "status": "done", "ref": "R6 (visible stale label still open)" },
+      { "id": "P9", "item": "Prompt 9: per-host politeness budget for every importer", "decision": "do", "status": "todo", "ref": "R8 covers Overpass + 429/403; per-host published limit per importer not yet" },
+      { "id": "P10", "item": "Prompt 10: every licence row checked, fail closed", "decision": "do", "status": "done", "ref": "R7" },
+      { "id": "P11", "item": "Prompt 11: phone performance and WebGL fallback on a real phone", "decision": "do", "status": "todo", "ref": "R2 phone screenshots" },
+      { "id": "P12", "item": "Prompt 12: SEO pages as front door, one verified Open on the 3D globe link", "decision": "do", "status": "todo", "ref": "button built in [layer].astro; verify live under R2" },
+      { "id": "P13", "item": "Prompt 13: upstream pin and injection anchors tested", "decision": "do", "status": "todo", "ref": "R10" },
+      { "id": "P14", "item": "Prompt 14: measure deploy stages, 55 min site run, schedules", "decision": "do", "status": "todo", "ref": "plan 7 (owner token) + deploy speed" },
+      { "id": "P15", "item": "Prompt 15: weekly gap report", "decision": "do", "status": "todo", "ref": "R12" },
+      { "id": "D1", "item": "Definition of done per layer as machine checklist in each job's metadata", "decision": "do", "status": "todo", "ref": "R12 report reads it" },
+      { "id": "G7", "item": "what 'time card' means per layer", "decision": "owner", "status": "todo", "reason": "Mike decides per layer what the time card shows (same decision as P5)" },
+      { "id": "G8", "item": "prototype one line, one polygon, one tile, one time layer in the pinned engine", "decision": "do", "status": "todo", "ref": "R2 + M7" },
+      { "id": "G13", "item": "agree the next 10-20 candidates with the owner", "decision": "owner", "status": "todo", "reason": "Mike picks from data/gap-candidates.json (89 candidates)" },
+      { "id": "G15", "item": "is our camera feed connected to the engine CCTV pack", "decision": "do", "status": "todo", "ref": "R2 browser test" },
+      { "id": "G1", "item": "map-params.mjs missing from the zip", "decision": "reject", "status": "done", "reason": "file exists in the repo (site/src/lib/map-params.mjs); only left out of the zip" }
+    ]
+  }
+}

@@ -8,7 +8,7 @@ Source of truth for HOW to build: ops/harness/hard-rules.json (12 rules, test op
 4. OWNER before go-live: send a test mail to the contact address; Search Console; then say "go live". Consent box built 12-10. IAEA wants the nuclear page link (s.m.r.zaidi@iaea.org): reply with it.
 6. WAITING 2026-12-11 on: Dresel (kontakt@dresel.systems) and Private.coffee replies (sent 12-10) for trails + power lines; Dresel test worked (Luxembourg 1,004 power-line ways, 731 hiking routes). If both say no, owner runs public Overpass from his home internet himself (his decision); Claude does not (hook blocks).
 7. OWNER: GitHub drops our schedules (24 h: health 2/48, freshness 1/24, deploy 1/8). Server cron now triggers them (ops/deploy/gh-trigger.sh) once the owner puts a fine-grained token (Actions read+write, this repo) in /root/.gh-dispatch-token.
-8. NOW: build the todo rules in ops/harness/hard-rules.json top to bottom (R2 browser proof first, then R4b warning areas + photos, R3, R10, R12). Each = guard test that fails on the old mistake, then fix, then status built and lower TODO_MAX.
+8. OWNER 2026-12-10: decide SPEC.md (owner: "we need to write a spec first"); new building paused until the spec is approved. Then: ChatGPT to-do rows in docs/chatgpt-prompts/actions.json + rules in ops/harness/hard-rules.json, in order: R2 browser proof, R4c warning areas + photos, R3, R10, R12, then the other todo rows. Each = guard test, fix, mark done, lower the ratchet.
 3. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
 
 ## Facts to keep

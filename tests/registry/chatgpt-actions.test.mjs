@@ -1,0 +1,29 @@
+// ChatGPT answers turn into actions, not reading (owner 12-10: "I don't want just a debate. We need actions after.").
+// Every answer file from 2026-12-10 on needs rows in docs/chatgpt-prompts/actions.json; every row decided; todo only goes down.
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import assert from 'node:assert/strict';
+
+const root = new URL('../../', import.meta.url);
+const dir = new URL('docs/chatgpt-prompts/', root);
+const { answers } = JSON.parse(readFileSync(new URL('actions.json', dir), 'utf8'));
+const TODO_MAX = 21; // ratchet: lower it as rows are done; raise it only by the rows of a NEW answer file
+
+// 1. every answer since the rule started has an action list
+const files = readdirSync(dir).filter((f) => /-answer\.md$/.test(f) && f.slice(0, 10) >= '2026-12-10');
+for (const f of files) assert.ok(answers[f]?.length, `${f}: ChatGPT answer with no action rows in actions.json (turn each recommendation into do/reject/owner)`);
+// 2. every row decided, rejects explain why, done rows point at something real
+let todo = 0;
+for (const [f, rows] of Object.entries(answers)) {
+  assert.ok(existsSync(new URL(f, dir)), `actions.json names missing answer ${f}`);
+  for (const r of rows) {
+    assert.ok(r.id && r.item, `${f}: row needs id and item`);
+    assert.ok(['do', 'reject', 'owner'].includes(r.decision), `${f} ${r.id}: decision must be do, reject or owner`);
+    assert.ok(['done', 'todo'].includes(r.status), `${f} ${r.id}: status must be done or todo`);
+    if (r.decision !== 'do') assert.ok(r.reason?.length > 20, `${f} ${r.id}: ${r.decision} needs a real reason`);
+    if (r.decision === 'do') assert.ok(r.ref, `${f} ${r.id}: a 'do' row names the rule, file or test that carries it`);
+    if (r.status === 'todo') todo++;
+  }
+}
+assert.equal(todo, TODO_MAX, `ratchet: ${todo} todo action rows, TODO_MAX ${TODO_MAX}. Finish rows to lower it.`);
+assert.ok(readFileSync(new URL('plan.md', root), 'utf8').includes('docs/chatgpt-prompts/actions.json'), 'plan.md must point to docs/chatgpt-prompts/actions.json');
+console.log(`chatgpt-actions: ${files.length} answer(s), ${todo} todo rows`);

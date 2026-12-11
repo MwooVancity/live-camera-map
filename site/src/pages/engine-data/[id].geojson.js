@@ -26,7 +26,7 @@ export function GET({ params }) {
     .sort((a, b) => b[0][2] - a[0][2]).slice(0, MAX) // biggest first, so a cut keeps the most important
     .map(([[lat, lon, size, title, lines = [], href], r]) => ({
       // keep the real shape (fire outlines: flat [lon,lat,...] rings) instead of a dot (ChatGPT review 12-10)
-      type: 'Feature', geometry: r.rings?.length ? { type: 'Polygon', coordinates: r.rings.map(ring) } : { type: 'Point', coordinates: [+lon.toFixed(5), +lat.toFixed(5)] },
+      type: 'Feature', geometry: r.rings?.length === 1 ? { type: 'Polygon', coordinates: [ring(r.rings[0])] } : r.rings?.length > 1 ? { type: 'MultiPolygon', coordinates: r.rings.map((x) => [ring(x)]) } : { type: 'Point', coordinates: [+lon.toFixed(5), +lat.toFixed(5)] },
       properties: { name: text(title), level: level(size), ...Object.fromEntries(lines.filter(Boolean).map(text).filter((t) => t && !t.startsWith('No road cameras')).slice(0, 3).map((t, i) => ['info' + (i + 1), t])), ...(href ? { link: href } : {}) },
     }));
   return new Response(JSON.stringify({ type: 'FeatureCollection', features }), { headers: { 'Content-Type': 'application/geo+json' } });

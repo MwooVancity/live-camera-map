@@ -38,8 +38,15 @@
     },
     {
       "id": "R4b",
-      "rule": "Warning areas (dwdwarn, alerts, floodeng, jmawarn, wmowarn) keep their polygons from the importer, and camera/photo layers show their picture in the engine card. Photos: the engine Data Library manifest has no image display field (DISPLAY_KEYS in the engine library manifest.js), so photos need a link field or stay BLOCKED until upstream adds one.",
+      "rule": "German weather warnings (dwdwarn) keep their area outlines from the importer to the engine.",
       "guard": "tests/registry/geometry-areas.test.mjs",
+      "status": "built",
+      "catches": "12-10: dwdwarn importer reduced warning polygons to centre points."
+    },
+    {
+      "id": "R4c",
+      "rule": "Warning areas (alerts, floodeng, jmawarn, wmowarn) keep their polygons from the importer, and camera/photo layers show their picture in the engine card. Photos: the engine Data Library manifest has no image display field (DISPLAY_KEYS in the engine library manifest.js), so photos need a link field or stay BLOCKED until upstream adds one.",
+      "guard": "tests/registry/geometry-areas-rest.test.mjs",
       "status": "todo",
       "catches": "importer reduces warning polygons to centre points; camera layers lose their pictures"
     },

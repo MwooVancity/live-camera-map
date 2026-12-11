@@ -44,6 +44,6 @@ Trusted, beautiful, free live-world atlas: every layer on a glowing 3D globe, pl
 
 ## Review
 - Screenshots phone + desktop per template change; fresh critic must PASS.
-- Plan-changing decisions: ChatGPT packet in docs/chatgpt-prompts/ (TEMPLATE.md); read it all; verify.
+- Plan-changing decisions: ChatGPT packet (docs/chatgpt-prompts/TEMPLATE.md); read all; verify; every answer = rows in docs/chatgpt-prompts/actions.json (test).
 - plan.md <= 4 KB, this file <= 5 KB, lines <= 400 chars; no other .md files.
 - Stack: Astro static `site/`, Cloudflare Pages, GEV at /map/, JSON in `data/`, Node 22+. Dates ISO UTC; site name only in site/src/config.mjs.

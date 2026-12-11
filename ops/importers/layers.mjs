@@ -313,7 +313,7 @@ export const PARTS = {
   // Germany weather warnings in force, one per county and warning, at the county's centre (DWD, CC BY 4.0)
   dwdwarn: {
     perm: ['dwd-warnings-geoserver'], url: 'https://maps.dwd.de/geoserver/dwd/ows?service=WFS&version=2.0.0&request=GetFeature&typeName=dwd:Warnungen_Landkreise&outputFormat=application/json',
-    read: (d) => { const ring = (g) => (g?.type === 'Polygon' ? g.coordinates[0] : g?.type === 'MultiPolygon' ? g.coordinates.flatMap((p) => p[0]) : []); const rows = list(d?.features, 'dwdwarn').map((f) => { const p = f.properties || {}, pts = ring(f.geometry); return { event: s(p.EVENT, 60), headline: s(p.HEADLINE, 160), area: s(p.AREADESC, 100), severity: s(p.SEVERITY, 20), ends: iso(p.EXPIRES), lat: pts.length ? +(pts.reduce((t, q) => t + q[1], 0) / pts.length).toFixed(3) : null, lon: pts.length ? +(pts.reduce((t, q) => t + q[0], 0) / pts.length).toFixed(3) : null }; }).filter((r) => r.event && r.lat !== null && r.lon !== null); return { asof: new Date().toISOString(), rows }; },
+    read: (d) => { const ring = (g) => (g?.type === 'Polygon' ? g.coordinates[0] : g?.type === 'MultiPolygon' ? g.coordinates.flatMap((p) => p[0]) : []); const rows = list(d?.features, 'dwdwarn').map((f) => { const p = f.properties || {}, pts = ring(f.geometry); return { event: s(p.EVENT, 60), headline: s(p.HEADLINE, 160), area: s(p.AREADESC, 100), severity: s(p.SEVERITY, 20), ends: iso(p.EXPIRES), lat: pts.length ? +(pts.reduce((t, q) => t + q[1], 0) / pts.length).toFixed(3) : null, lon: pts.length ? +(pts.reduce((t, q) => t + q[0], 0) / pts.length).toFixed(3) : null, rings: outerRings(f.geometry) }; }).filter((r) => r.event && r.lat !== null && r.lon !== null); return { asof: new Date().toISOString(), rows }; },
   },
   // UNESCO World Heritage sites (Wikidata heritage designation Q9259), one dot per site (Wikidata, CC0)
   heritage: {
@@ -602,6 +602,10 @@ export const PARTS = {
 const getOne = async (url, p) => { const r = await fetch(url, { headers: { 'User-Agent': UA, ...p.headers }, signal: AbortSignal.timeout(90000) }); if (!r.ok) throw new Error('HTTP ' + r.status); const t = await r.text(); return p.text ? t : JSON.parse(t); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // serial parts: one request at a time, 6 s apart (adsb.lol answered 429 after about 10 quick requests, 2026-12-06)
+// outer rings of a (Multi)Polygon as flat [lon,lat,...] arrays, thinned to at most 80 points, 3 decimals (hard rule R4b)
+export const outerRings = (g) => (g?.type === 'Polygon' ? [g.coordinates[0]] : g?.type === 'MultiPolygon' ? g.coordinates.map((p) => p[0]) : [])
+  .filter((r) => Array.isArray(r) && r.length >= 4)
+  .map((r) => { const step = Math.max(1, Math.ceil(r.length / 80)); const pts = r.filter((_, i) => i % step === 0); if ((r.length - 1) % step) pts.push(r.at(-1)); return pts.flatMap((q) => [+q[0].toFixed(3), +q[1].toFixed(3)]); });
 // Hard rule R5: one gate for every job. Drops rows off the globe or at 0,0 (no real place) and exact duplicate rows;
 // logs what it dropped. Guard: tests/registry/data-quality.test.mjs.
 const okPos = (r) => !('lat' in r || 'lon' in r) || r.lat == null || r.lon == null || (Math.abs(r.lat) <= 90 && Math.abs(r.lon) <= 180 && !(r.lat === 0 && r.lon === 0));
