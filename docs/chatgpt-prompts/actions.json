@@ -335,10 +335,10 @@
       },
       {
         "id": "S16",
-        "item": "Flights on the static map copy: engine fetches /api/flights from its host (404 on static). Options: snapshot file (stale, breaks S20), browser fetch from adsb.lol (limits and CORS unchecked), or mark flights unavailable on the page (S15)",
-        "decision": "owner",
+        "item": "Owner 2026-12-11: keep the Hetzner server (\"We'll probably need it for everything else\"). Plan: the server runs the PRODUCTION engine build (our 46 layers + GOD'S ATLAS header + live /api routes such as flights) instead of the Vite dev server; then /map/ frames it again.",
+        "decision": "do",
         "status": "todo",
-        "reason": "adsb.lol sends no CORS header (checked 2026-12-11), so live flights need a server; owner picks: keep the Hetzner server only for flights, or show flights as unavailable"
+        "ref": "ARCHITECTURE.md; plan item 10"
       }
     ]
   }

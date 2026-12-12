@@ -165,10 +165,12 @@ jobs:
         run: |
           if [ "$LAUNCH" = "live" ]; then export PUBLIC_NOINDEX=0; else export PUBLIC_NOINDEX=1; fi
           echo "LAUNCH=$LAUNCH -> PUBLIC_NOINDEX=$PUBLIC_NOINDEX"
-          # Prefer the static map build (owner 2026-12-11, SPEC S10: it has our added layers, no stuck loads in the side-by-side test,
-          # no server dependency; results in docs/chatgpt-prompts/2026-12-11-spec-and-infra-answer.md). The live dev server is only a fallback.
-          if [ "$MAP_DEPLOY" = "success" ] || curl -sf --max-time 20 -o /dev/null "$MAP_URL"; then export PUBLIC_GEV_EMBED_URL="$MAP_URL";
-          elif node ../ops/monitoring/healthcheck.mjs "$LIVE_MAP_URL"; then export PUBLIC_GEV_EMBED_URL="$LIVE_MAP_URL/"; fi
+          # Map choice (owner 2026-12-11, SPEC S10/S16): the server copy only when it is healthy AND is the finished build
+          # (a Vite dev server answers /@vite/client; the finished build does not). It has our layers plus live /api feeds
+          # such as flights. Else the static Pages copy (our layers, no live feeds). Test: docs/chatgpt-prompts/2026-12-11-spec-and-infra-answer.md.
+          devserver=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$LIVE_MAP_URL/@vite/client" || echo 000)
+          if [ "$devserver" != "200" ] && node ../ops/monitoring/healthcheck.mjs "$LIVE_MAP_URL"; then export PUBLIC_GEV_EMBED_URL="$LIVE_MAP_URL/";
+          elif [ "$MAP_DEPLOY" = "success" ] || curl -sf --max-time 20 -o /dev/null "$MAP_URL"; then export PUBLIC_GEV_EMBED_URL="$MAP_URL"; fi
           echo "PUBLIC_GEV_EMBED_URL=$PUBLIC_GEV_EMBED_URL"
           npm run build -- --outDir dist-deploy
         working-directory: site

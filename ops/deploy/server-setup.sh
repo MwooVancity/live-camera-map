@@ -51,9 +51,11 @@ old="$(docker image inspect gev-pinned:current --format '{{.Id}}' 2>/dev/null ||
 # Free keys (AISSTREAM_API_KEY, FIRMS_MAP_KEY, MAPILLARY_CLIENT_TOKEN, OPENAQ_API_KEY) and TUNNEL_TOKEN arrive as environment variables
 # from the deploy workflow (`sudo -E`); compose reads them from the environment, so they are never written to disk here.
 profile=""; [ -n "${TUNNEL_TOKEN:-}" ] && profile="--profile tunnel"
-docker compose -f ops/deploy/docker-compose.yml $profile up -d --build --wait --wait-timeout 600
+# Finished build with our layers and God's Atlas name, not the Vite dev server (owner 2026-12-11 kept the server; SPEC S16).
+files="-f ops/deploy/docker-compose.yml -f ops/deploy/docker-compose.preview.yml"
+docker compose $files $profile up -d --build --wait --wait-timeout 900
 # The proxy rules are a mounted file: a running nginx keeps the old ones (and gev's old address) until it is recreated.
-docker compose -f ops/deploy/docker-compose.yml $profile up -d --no-deps --force-recreate --wait --wait-timeout 120 proxy
+docker compose $files $profile up -d --no-deps --force-recreate --wait --wait-timeout 120 proxy
 # Only a healthy deploy of a NEW image moves the rollback copy; a re-run of the same image must not overwrite it.
 new="$(docker image inspect gev-pinned:current --format '{{.Id}}')"
 if [ -n "$old" ] && [ "$old" != "$new" ]; then docker tag gev-pinned:pending-rollback gev-pinned:previous; fi

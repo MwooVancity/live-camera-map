@@ -1,13 +1,20 @@
 # Production-style GEV: `vite build` once at start, then `vite preview` (no /@vite, /src or /server source served).
-# Use WITH the base file:  docker compose -f ops/deploy/docker-compose.yml -f ops/deploy/docker-compose.preview.yml up -d --build --wait
-# The pinned upstream Dockerfile is untouched; only the start command changes here. Vite docs say preview is not an official
-# production server, so this is a tested, constrained setup (see plan.md section 9, 2026-11-24 debate), not a supported one.
-# The build needs RAM: measure `docker stats` in the session6-preview run before choosing a 1 GB host.
+# Used by ops/deploy/server-setup.sh by default since 2026-12-11 (owner kept the server; SPEC S10/S16, plan item 10):
+#   docker compose -f ops/deploy/docker-compose.yml -f ops/deploy/docker-compose.preview.yml up -d --build --wait
+# The pinned upstream Dockerfile and gev/ stay untouched. The build uses OUR vite config (read-only mount of this repo at /ga):
+# it adds our Data Library layers (ops/deploy/engine-entries.json) and stubs restricted data; then the built files are
+# renamed to God's Atlas (ops/deploy/rebrand-dist.mjs). The engine's live /api routes (flights etc.) run in preview mode too.
+# Vite says preview is not an official production server: a tested, constrained setup, not a supported one.
 services:
   gev:
+    volumes:
+      - ../..:/ga:ro
+    environment:
+      GEV_DIR: /app
+      NODE_OPTIONS: --max-old-space-size=1536
     command:
       - sh
       - -c
-      - ./node_modules/.bin/vite build && exec ./node_modules/.bin/vite preview --host 0.0.0.0 --port 4173 --strictPort
+      - ./node_modules/.bin/vite build --configLoader native --config /ga/ops/deploy/gev-static.vite.config.mjs && node /ga/ops/deploy/rebrand-dist.mjs /app/dist && exec ./node_modules/.bin/vite preview --configLoader native --config /ga/ops/deploy/gev-static.vite.config.mjs --host 0.0.0.0 --port 4173 --strictPort
     healthcheck:
-      start_period: 300s
+      start_period: 600s
