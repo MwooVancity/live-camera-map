@@ -116,7 +116,7 @@ export const PARTS = {
   drought: { perm: ['us-drought-monitor-unl-edu'], text: true, get url() { const t = new Date(); return 'https://usdmdataservices.unl.edu/api/USStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=us&statisticsType=1&startdate=' + usd(new Date(t - 28 * 864e5)) + '&enddate=' + usd(t); }, read: droughtRows },
   aurora: { perm: ['noaa-swpc-ovation-aurora-services-swpc-noaa-gov'], url: 'https://services.swpc.noaa.gov/json/ovation_aurora_latest.json', read: auroraRows },
   wind: { perm: ['noaa-gfs-wind-noaa-gfs-bdp-pds-s3-amazonaws-com'], url: MAP + 'wind/manifest', read: (d) => { if (d.unavailable || !d.cycle?.validIso) throw new Error('wind: unavailable'); return { asof: iso(d.fetchedAt), rows: [{ model: s(d.model).toUpperCase(), run: iso(d.cycle.runIso), valid: iso(d.cycle.validIso) }] }; } },
-  fires: { perm: ['nifc-wfigs-wildland-fire-interagency-geospatial-services-arcgis-feature-service'], url: MAP + 'fire-perimeters', mayBeEmpty: true, read: (d) => ({ asof: iso(d.fetchedAt), rows: list(d.rows, 'fires').map((r) => ({ name: s(r.name), state: s(r.state).replace('US-', ''), county: s(r.county), acres: num(r.acres), contained: num(r.containedPct), updated: iso(r.updatedTime), rings: rings(r.polygons), ...centre(r.polygons) })).filter((r) => r.name && r.updated && r.lat !== undefined).sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 60) }) },
+  fires: { perm: ['nifc-wfigs-wildland-fire-interagency-geospatial-services-arcgis-feature-service'], url: MAP + 'fire-perimeters', mayBeEmpty: true, read: (d) => ({ asof: iso(d.fetchedAt), rows: list(d.rows, 'fires').map((r) => ({ name: s(r.name), state: s(r.state).replace('US-', ''), county: s(r.county), acres: num(r.acres), contained: num(r.containedPct), updated: iso(r.updatedTime), rings: rings(r.polygons), ...centre(r.polygons) })).filter((r) => r.name && r.updated && r.lat !== undefined).sort((a, b) => b.updated.localeCompare(a.updated)) }) },
   heat: { perm: ['nasa-firms-active-fires'], url: MAP + 'firms', read: (d) => ({ asof: iso(d.fetchedAt), rows: list(d.sources, 'heat').filter((x) => x.ok).map((x) => ({ source: s(x.source, 40), n: num(x.count) })) }) },
   launches: { perm: ['the-space-devs-launch-library-2-v2-3'], url: MAP + 'launches', read: (d) => ({ asof: null, rows: list(d.results, 'launches').map((r) => ({ name: s(r.name), status: s(r.status?.name, 60), net: iso(r.net), provider: s(r.launch_service_provider?.name, 80), pad: s(r.pad?.location?.name, 100), lat: num(+r.pad?.latitude), lon: num(+r.pad?.longitude), landing: (r.rocket?.launcher_stage || []).map((x) => x.landing).filter((l) => l && l.attempt !== false).map((l) => (l.success === true ? 'Landed on ' : l.success === false ? 'Landing failed at ' : 'Landing planned at ') + (l.landing_location?.name || 'an unnamed site')).map((x) => s(x, 120)).join('; ') || null })).filter((r) => r.name && r.net).sort((a, b) => b.net.localeCompare(a.net)) }) },
   stations: {
@@ -143,7 +143,7 @@ export const PARTS = {
     perm: ['emodnet-human-activities-ship-wrecks-ows-emodnet-humanactivities-eu-wfs-layer-em', 'wikidata-shipwrecks-query-wikidata-org-sparql'], url: MAP + 'shipwrecks',
     read: (d) => {
       const all = list(d.records, 'wrecks');
-      return { asof: iso(d.fetchedAt), total: all.length, rows: all.filter((r) => r.source === 'wikidata' && /^https:\/\/en\.wikipedia\.org\//.test(r.url || '') && Number.isInteger(r.year) && r.name).map((r) => ({ name: s(r.name), type: s(r.vesselType, 60), year: r.year, lat: num(r.lat), lon: num(r.lon), url: s(r.url, 200) })).sort((a, b) => b.year - a.year).slice(0, 40) };
+      return { asof: iso(d.fetchedAt), total: all.length, rows: all.filter((r) => r.source === 'wikidata' && /^https:\/\/en\.wikipedia\.org\//.test(r.url || '') && Number.isInteger(r.year) && r.name).map((r) => ({ name: s(r.name), type: s(r.vesselType, 60), year: r.year, lat: num(r.lat), lon: num(r.lon), url: s(r.url, 200) })).sort((a, b) => b.year - a.year) };
     },
   },
   cyclones: {
@@ -155,7 +155,7 @@ export const PARTS = {
     perm: ['gdelt-2-0-events-and-gkg-data-gdeltproject-org-gdeltv2-no-key-used-only-without-'], url: MAP + 'news/feed',
     read: (d) => {
       const rows = list(d.reports, 'news').filter((r) => r.geo?.mappable && r.geo.precision === 'city' && /^https:\/\//.test(r.url || '') && r.titled === 'page').map((r) => ({ headline: s(r.title, 300), place: s(r.geo.place, 80), publisher: s(r.publisher, 60), url: s(r.url, 300), time: iso(r.publishedAt), mentions: num(r.mentions), lat: num(r.geo.lat), lon: num(r.geo.lon) })).filter((r) => r.headline.length > 15 && r.place && r.time && r.lat !== null && r.lon !== null).sort((a, b) => (b.mentions ?? 0) - (a.mentions ?? 0));
-      return { asof: rows.map((r) => r.time).sort().at(-1) ?? null, rows: rows.slice(0, 300) };
+      return { asof: rows.map((r) => r.time).sort().at(-1) ?? null, rows: rows };
     },
   },
   // Acartia whale and dolphin sightings, Salish Sea (CC BY 4.0, provider credited per sighting). Same rules as GEV: positions rounded to 0.01 degrees, no free-text comments.
@@ -163,7 +163,7 @@ export const PARTS = {
     perm: ['acartia-acartia-io-api-v1-sightings-current'], url: 'https://acartia.io/api/v1/sightings/current', mayBeEmpty: true,
     read: (d) => {
       const r2 = (x) => (Number.isFinite(+x) ? Math.round(+x * 100) / 100 : null);
-      const rows = list(d, 'whales').map((r) => ({ kind: s(r.type, 40), n: num(r.no_sighted), time: iso(String(r.created || '').replace(' ', 'T') + 'Z'), by: s(r.data_source_entity || r.data_source_name, 60), lat: r2(r.latitude), lon: r2(r.longitude) })).filter((r) => r.kind && r.time && r.lat !== null && r.lon !== null).sort((a, b) => b.time.localeCompare(a.time)).slice(0, 200);
+      const rows = list(d, 'whales').map((r) => ({ kind: s(r.type, 40), n: num(r.no_sighted), time: iso(String(r.created || '').replace(' ', 'T') + 'Z'), by: s(r.data_source_entity || r.data_source_name, 60), lat: r2(r.latitude), lon: r2(r.longitude) })).filter((r) => r.kind && r.time && r.lat !== null && r.lon !== null).sort((a, b) => b.time.localeCompare(a.time));
       return { asof: rows[0]?.time ?? null, rows };
     },
   },
@@ -178,7 +178,7 @@ export const PARTS = {
       const kind = (t) => (t >= 60 && t < 70 ? 'Passenger' : t >= 70 && t < 80 ? 'Cargo' : t >= 80 && t < 90 ? 'Tanker' : t === 30 ? 'Fishing' : t === 52 ? 'Tug' : t === 36 || t === 37 ? 'Sailing or pleasure' : 'Other');
       const all = list(loc.features, 'ships').map((f) => { const m = meta.get(f.mmsi) || {}; return { name: s(m.name, 40), kind: kind(m.shipType), knots: num(f.properties?.sog), to: s(m.destination, 40), lon: num(f.geometry?.coordinates?.[0]), lat: num(f.geometry?.coordinates?.[1]), at: iso(f.properties?.timestampExternal) }; }).filter((r) => r.lat !== null && r.lon !== null && r.at);
       const moving = all.filter((r) => r.name && r.knots !== null && r.knots >= 1 && r.knots < 60);
-      return { asof: iso(loc.dataUpdatedTime) || all.map((r) => r.at).sort().at(-1), total: all.length, byKind: top(tally(all, (r) => r.kind), 10), rows: moving.sort((a, b) => b.knots - a.knots).slice(0, 300) };
+      return { asof: iso(loc.dataUpdatedTime) || all.map((r) => r.at).sort().at(-1), total: all.length, byKind: top(tally(all, (r) => r.kind), 10), rows: moving.sort((a, b) => b.knots - a.knots) };
     },
   },
   flights: {
@@ -346,7 +346,7 @@ export const PARTS = {
   // France: the 1,500 cheapest stations for diesel now, with petrol prices (prix-carburants, Licence Ouverte 2.0); the full list is ~9,800 stations
   fuelfr: {
     perm: ['prix-carburants-france'], url: 'https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/exports/json?select=id,latitude,longitude,ville,adresse,gazole_prix,gazole_maj,sp95_prix,e10_prix,sp98_prix',
-    read: (d) => { const all = list(d, 'fuelfr').filter((x) => Number.isFinite(x.gazole_prix) && x.gazole_maj && Date.now() - Date.parse(x.gazole_maj) < 7 * 864e5).map((x) => ({ id: s(String(x.id), 12), town: s(x.ville, 60), address: s(x.adresse, 100), diesel: num(x.gazole_prix), e10: num(x.e10_prix), sp95: num(x.sp95_prix), sp98: num(x.sp98_prix), at: iso(x.gazole_maj), lat: num(+x.latitude / 1e5), lon: num(+x.longitude / 1e5) })).filter((r) => r.lat !== null && r.lon !== null && Math.abs(r.lat) <= 90); const med = [...all].sort((a, b) => a.diesel - b.diesel)[all.length >> 1]?.diesel ?? null; const rows = [...all].sort((a, b) => a.diesel - b.diesel).slice(0, 1500); return { asof: rows.map((r) => r.at).sort().at(-1) ?? null, total: all.length, median: med, rows }; },
+    read: (d) => { const all = list(d, 'fuelfr').filter((x) => Number.isFinite(x.gazole_prix) && x.gazole_maj && Date.now() - Date.parse(x.gazole_maj) < 7 * 864e5).map((x) => ({ id: s(String(x.id), 12), town: s(x.ville, 60), address: s(x.adresse, 100), diesel: num(x.gazole_prix), e10: num(x.e10_prix), sp95: num(x.sp95_prix), sp98: num(x.sp98_prix), at: iso(x.gazole_maj), lat: num(+x.latitude / 1e5), lon: num(+x.longitude / 1e5) })).filter((r) => r.lat !== null && r.lon !== null && Math.abs(r.lat) <= 90); const med = [...all].sort((a, b) => a.diesel - b.diesel)[all.length >> 1]?.diesel ?? null; const rows = [...all].sort((a, b) => a.diesel - b.diesel); return { asof: rows.map((r) => r.at).sort().at(-1) ?? null, total: all.length, median: med, rows }; },
   },
   // bright meteors (peak magnitude -1 or brighter) seen by the Global Meteor Network yesterday; columns read by header name
   meteors: {
