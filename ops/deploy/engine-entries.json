@@ -335,7 +335,7 @@
    "family": "events",
    "title": "City bike stations",
    "provider": "Oslo / Bergen / Trondheim Bysyk…",
-   "description": "City bike stations, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "City bike stations, refreshed by God's Atlas from the source.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -368,9 +368,9 @@
       "low": "#39d0ff"
      },
      "labels": {
-      "high": "High",
-      "mid": "Medium",
-      "low": "Low"
+      "high": "12+ bikes free",
+      "mid": "12+ bikes free",
+      "low": "Under 12 bikes"
      }
     },
     "rank": {
@@ -954,7 +954,7 @@
    "family": "infrastructure",
    "title": "EV charging in Germany",
    "provider": "Bundesnetzagentur Ladesaeulenre…",
-   "description": "EV charging in Germany, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "EV charging in Germany, refreshed by God's Atlas from the source.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -987,9 +987,9 @@
       "low": "#39d0ff"
      },
      "labels": {
-      "high": "High",
-      "mid": "Medium",
-      "low": "Low"
+      "high": "56+ stations",
+      "mid": "3 to 55 stations",
+      "low": "Under 3 stations"
      }
     },
     "rank": {
@@ -1013,7 +1013,7 @@
    "family": "infrastructure",
    "title": "EV charging in France",
    "provider": "Base nationale des IRVE",
-   "description": "EV charging in France, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "EV charging in France, refreshed by God's Atlas from the source.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1046,9 +1046,9 @@
       "low": "#39d0ff"
      },
      "labels": {
-      "high": "High",
-      "mid": "Medium",
-      "low": "Low"
+      "high": "70+ stations",
+      "mid": "3 to 69 stations",
+      "low": "Under 3 stations"
      }
     },
     "rank": {
@@ -1842,7 +1842,7 @@
    "family": "infrastructure",
    "title": "Mining areas",
    "provider": "Global-scale mining polygons v2",
-   "description": "Mining areas, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "Mining areas, refreshed by God's Atlas from the source.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1870,9 +1870,9 @@
       "low": "#39d0ff"
      },
      "labels": {
-      "high": "High",
-      "mid": "Medium",
-      "low": "Low"
+      "high": "22+ km²",
+      "mid": "0.17 to 22 km²",
+      "low": "Under 0.17 km²"
      }
     },
     "rank": {
@@ -1896,7 +1896,7 @@
    "family": "events",
    "title": "News",
    "provider": "GDELT 2.0 events and GKG",
-   "description": "News, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "News, refreshed by God's Atlas from the source.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1924,9 +1924,9 @@
       "low": "#39d0ff"
      },
      "labels": {
-      "high": "High",
-      "mid": "Medium",
-      "low": "Low"
+      "high": "64+ reports",
+      "mid": "26 to 63 reports",
+      "low": "Under 26 reports"
      }
     },
     "rank": {
@@ -2807,7 +2807,7 @@
    "family": "movement",
    "title": "Weather balloons",
    "provider": "SondeHub radiosonde telemetry A…",
-   "description": "Weather balloons, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "Weather balloons, refreshed by God's Atlas from the source.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2835,9 +2835,9 @@
       "low": "#39d0ff"
      },
      "labels": {
-      "high": "High",
-      "mid": "Medium",
-      "low": "Low"
+      "high": "22,500+ m up",
+      "mid": "3,750 to 22,499 m",
+      "low": "Under 3,750 m"
      }
     },
     "rank": {
@@ -3303,7 +3303,7 @@
    "family": "environment",
    "title": "Whale sightings",
    "provider": "Acartia",
-   "description": "Whale sightings, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "Whale sightings, refreshed by God's Atlas from the source.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -3336,9 +3336,9 @@
       "low": "#39d0ff"
      },
      "labels": {
-      "high": "High",
-      "mid": "Medium",
-      "low": "Low"
+      "high": "11+ animals",
+      "mid": "11+ animals",
+      "low": "Under 11 animals"
      }
     },
     "rank": {
@@ -3362,7 +3362,7 @@
    "family": "infrastructure",
    "title": "US wind farms",
    "provider": "US Wind Turbine Database",
-   "description": "US wind farms, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "US wind farms, refreshed by God's Atlas from the source.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -3390,9 +3390,9 @@
       "low": "#39d0ff"
      },
      "labels": {
-      "high": "High",
-      "mid": "Medium",
-      "low": "Low"
+      "high": "32+ turbines",
+      "mid": "2 to 31 turbines",
+      "low": "1 turbine"
      }
     },
     "rank": {
@@ -3416,7 +3416,7 @@
    "family": "weather",
    "title": "World weather warnings",
    "provider": "WMO Severe Weather Information …",
-   "description": "World weather warnings, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "World weather warnings, refreshed by God's Atlas from the source.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -3444,9 +3444,9 @@
       "low": "#39d0ff"
      },
      "labels": {
-      "high": "High",
-      "mid": "Medium",
-      "low": "Low"
+      "high": "17+ warnings",
+      "mid": "1 to 16 warnings",
+      "low": "1 to 16 warnings"
      }
     },
     "rank": {

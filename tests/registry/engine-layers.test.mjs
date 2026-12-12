@@ -46,3 +46,19 @@ t5('legend thresholds match the size formulas', () => {
   assert5.deepEqual([at('fires', { acres: 317, name: 'x' }), at('fires', { acres: 316, name: 'x' }), at('fires', { acres: 18, name: 'x' }), at('fires', { acres: 17, name: 'x' })], ['high', 'mid', 'mid', 'low']);
   assert5.ok(Object.keys(LEGEND).every((id) => G6[id] && LEGEND[id].length === 3 && LEGEND[id].every((t) => t.length <= 40)));
 });
+
+t5('legend edges for count layers match their formulas', () => {
+  const lv = (s) => (s >= 0.5 ? 'high' : s >= 0.25 ? 'mid' : 'low');
+  const base = { lat: 0, lon: 0, name: 'x', kind: 'x', time: '2026-01-01T00:00:00Z', headline: 'x', place: 'x', serial: 'x', code: '1', town: 'x', docks: 0, pts: 0, fast: 0, free: 0, ops: [], up: 0, tempC: 0, at: '2026-01-01T00:00:00Z' };
+  const at = (id, r) => lv(G6[id].item({ ...base, ...r }, [], Date.now())[2]);
+  const E = [['whales', 'n', null, null, 11, 10], ['news', 'mentions', 64, 63, 26, 25], ['bikes', 'bikes', null, null, 12, 11], ['evfr', 'n', 70, 69, 3, 2], ['evde', 'n', 56, 55, 3, 2],
+    ['mines', 'km2', 22, 21, 0.17, 0.16], ['wind_us', 'n', 32, 31, 2, 1], ['sondes', 'm', 22500, 22499, 3750, 3749], ['wmowarn', 'n', 17, 16, 1, null]];
+  const bad = [];
+  for (const [id, f, h, h1, m, m1] of E) {
+    if (h !== null && at(id, { [f]: h }) !== 'high') bad.push(`${id} ${h} not high`);
+    if (h1 !== null && at(id, { [f]: h1 }) !== 'mid') bad.push(`${id} ${h1} not mid`);
+    if (m !== null && at(id, { [f]: m }) !== 'mid') bad.push(`${id} ${m} not mid`);
+    if (m1 !== null && at(id, { [f]: m1 }) !== 'low') bad.push(`${id} ${m1} not low`);
+  }
+  assert5.deepEqual(bad, []);
+});

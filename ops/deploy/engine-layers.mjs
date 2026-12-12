@@ -60,6 +60,15 @@ export const LEGEND = {
   gvp: ['Erupted since year 0', 'Erupted since year 0', 'Older or unknown'],
   airports: ['Large airport', 'Large airport', 'Medium airport'],
   evocm: ['150 kW+', '150 kW+', 'Under 150 kW'],
+  whales: ['11+ animals', '11+ animals', 'Under 11 animals'],
+  news: ['64+ reports', '26 to 63 reports', 'Under 26 reports'],
+  bikes: ['12+ bikes free', '12+ bikes free', 'Under 12 bikes'],
+  evfr: ['70+ stations', '3 to 69 stations', 'Under 3 stations'],
+  evde: ['56+ stations', '3 to 55 stations', 'Under 3 stations'],
+  mines: ['22+ km²', '0.17 to 22 km²', 'Under 0.17 km²'],
+  wind_us: ['32+ turbines', '2 to 31 turbines', '1 turbine'],
+  sondes: ['22,500+ m up', '3,750 to 22,499 m', 'Under 3,750 m'],
+  wmowarn: ['17+ warnings', '1 to 16 warnings', '1 to 16 warnings'],
 };
 const cut = (s, n) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
 const httpsUrl = (...t) => (t.join(' ').match(/https:\/\/[^\s"')<>]+/) || [])[0]?.replace(/[.,;:]+$/, '');
