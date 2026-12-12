@@ -83,8 +83,8 @@
                 "id": "P1",
                 "item": "Prompt 1: per-layer visual parity matrix vs the real renderer",
                 "decision": "do",
-                "status": "todo",
-                "ref": "R2 browser test produces it"
+                "status": "done",
+                "ref": "R2 browser test produces it; data/visual-parity.json + tests/registry/visual-parity.test.mjs (runs 48928016910, 48934432910)"
             },
             {
                 "id": "P2",

@@ -9,7 +9,7 @@ Source of truth for HOW to build: ops/harness/hard-rules.json (16 rules, test ha
 4. OWNER before go-live: send a test mail to the contact address; Search Console; then say "go live". Consent box built 12-10. IAEA wants the nuclear page link (s.m.r.zaidi@iaea.org): reply with it.
 6. WAITING 2026-12-12 on: overpass-api.de queue (502 at 07:5x UTC; retry by hand later). (S21) trails + power lines: ops/importers/osm-lines.mjs + monthly osm-lines.yml (Luxembourg only), overpass-api.de (owner 12-12). Next: run it once, then add trails/powerlines layers (index, ODBL, line shape on globe + engine), screenshots.
 8. OWNER 2026-12-11: approve SPEC.md (8 PROPOSED decisions at its end). Building paused, except S10 below. Then work docs/chatgpt-prompts/actions.json rows in SPEC order.
-12. WAITING 2026-12-12 on: workflow run wf_ced2f86e-41a (sole writer). (S11) master prompts (2026-12-10-be-like-gev-master-answer.md), one per batch: P1 P4 P6 P9 P11 P12 P14 (P5 OWNER).
+12. WAITING 2026-12-12 on: workflow run wf_ced2f86e-41a (sole writer). (S11) master prompts (2026-12-10-be-like-gev-master-answer.md), one per batch: P4 P6 P9 P11 P12 P14 (P5 OWNER).
 13. WAITING 2026-12-12 on: workflow run wf_ced2f86e-41a. (S40) run .claude/workflows/atlas-finish.js until its critic finds nothing.
 9. WAITING 2026-12-11 on: calcscrape and this session closing. Then: move calcscrape(+wt1/wt2, worktree repair), live-camera-map(+worktrees, backup), tank-royale-* to Desktop/Claude projects; rename matching ~/.claude/projects dirs. Keystores stay.
 3. WAITING 2026-12-09 on: agency replies (permission-requests.json). OWNER 12-11: Freesound wants its form freesound.org/contact/; Traffic Scotland: Data Hub sign-up; Edmonton: call 780-496-5656.

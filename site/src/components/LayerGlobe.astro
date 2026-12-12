@@ -12,6 +12,7 @@ const layers = given.map((l) => l.items.length > BIG ? { ...l, items: [], n: l.i
 const total = layers.reduce((n, l) => n + l.n, 0);
 ---
 <section class="lg" aria-label={label}>
+  <p class="lg-limited"><b>Limited preview:</b> simple dots on a still Earth, not the full 3D map. Use "Open on the 3D globe" for the real view.</p>
   <ul class="lg-switches" aria-label="Layers on this globe">
     {layers.map((l) => <li><button type="button" aria-pressed={l.overlay ? 'false' : 'true'} data-id={l.id}><i style={`background:${l.color};box-shadow:0 0 10px ${l.color}`}></i>{l.name} <b>{l.overlay ? 'map' : l.n.toLocaleString('en-US')}</b></button></li>)}
   </ul>
@@ -193,6 +194,7 @@ const total = layers.reduce((n, l) => n + l.n, 0);
   .lg-scale.mask { font: .9rem var(--font-body, sans-serif); color: inherit; }
   .lg-scale.mask i { width: 24px; background: #d1edff; }
   .lg-scale.raw i { background: linear-gradient(90deg, #5c0d8a, #c23b75, #fde725); }
+  .lg-limited { margin: 0 0 6px; font-size: .9rem; color: var(--label, #a9c3cc); }
   .lg-help { margin: 6px 0 0; font-size: .9rem; color: var(--label, #a9c3cc); }
   .lg-switches i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; } .lg-switches b { color: var(--label, #a9c3cc); font-weight: 500; }
   .lg-earth { position: relative; height: min(78vh, 680px); border-radius: 14px; overflow: hidden; touch-action: pan-y; cursor: grab; background: radial-gradient(circle at 50% 50%, rgba(0,212,255,.08), transparent 60%), #05060b; }
