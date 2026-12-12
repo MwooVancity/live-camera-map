@@ -2,3 +2,5 @@
 - Gap tracker 12-08: 38 candidates licence-allowed, 106 unknown (check after). emsc-lastquake, us-drought marked built.
 - Paid data waits for revenue (Google 3D, TomTom, Liveuamap, Windy).
 - 12-10 live check (curl godsatlas.com): noindex on; NO2, sea ice, GBIF, ports, snow depth, nuclear layers live; cameras AZ 678, WI 461, AK 658, MB 47, NB 66.
+
+- ChatGPT 12-08 licence audit: 22 allowed, 2 not, 13 need permission, 69 unverified. 12-08: NIFC ON (licenseInfo only a disclaimer); OpenAQ keep ON with written yes, but its terms bar "substantially duplicate or directly compete" use of the hosted API: owner aware.
