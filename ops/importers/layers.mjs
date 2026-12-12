@@ -158,13 +158,13 @@ export const PARTS = {
       return { asof: rows.map((r) => r.time).sort().at(-1) ?? null, rows: rows };
     },
   },
-  // Acartia whale and dolphin sightings, Salish Sea (CC BY 4.0, provider credited per sighting). Same rules as GEV: positions rounded to 0.01 degrees, no free-text comments.
+  // Acartia whale and dolphin sightings, Salish Sea (CC BY 4.0, provider credited). Engine way (ARCHITECTURE.md rule 1): read our copy of the engine's
+  // /api/acartia/sightings (gev-snapshots.mjs); the engine fetches, caches, backs off, coarsens positions and drops unknown species and old rows.
   whales: {
-    perm: ['acartia-acartia-io-api-v1-sightings-current'], url: 'https://acartia.io/api/v1/sightings/current', mayBeEmpty: true,
+    perm: ['acartia-acartia-io-api-v1-sightings-current'], url: MAP + 'acartia/sightings', mayBeEmpty: true,
     read: (d) => {
-      const r2 = (x) => (Number.isFinite(+x) ? Math.round(+x * 100) / 100 : null);
-      const rows = list(d, 'whales').map((r) => ({ kind: s(r.type, 40), n: num(r.no_sighted), time: iso(String(r.created || '').replace(' ', 'T') + 'Z'), by: s(r.data_source_entity || r.data_source_name, 60), lat: r2(r.latitude), lon: r2(r.longitude) })).filter((r) => r.kind && r.time && r.lat !== null && r.lon !== null).sort((a, b) => b.time.localeCompare(a.time));
-      return { asof: rows[0]?.time ?? null, rows };
+      const rows = list(d.rows, 'whales').map((r) => ({ kind: s(r.commonName, 40), n: null, time: iso(r.observedAt), by: s(r.provider?.entity || r.provider?.name, 60), lat: num(r.lat), lon: num(r.lon) })).filter((r) => r.kind && r.time && r.lat !== null && r.lon !== null).sort((a, b) => b.time.localeCompare(a.time));
+      return { asof: iso(d.fetchedAt), rows };
     },
   },
   radio: {
@@ -325,8 +325,8 @@ export const PARTS = {
   },
   // military aircraft broadcasting their position now (adsb.lol /v2/mil)
   milair: {
-    perm: ['adsb-lol', 'plane-alert-db'], url: 'https://api.adsb.lol/v2/mil',
-    read: (d) => { const PA = JSON.parse(readFileSync(join(ROOT, 'data', 'reference', 'plane-alert.json'), 'utf8')).rows; const rows = list(d?.ac, 'milair').map((a) => ({ pa: PA[String(a.hex || '').toLowerCase()] || null, flight: s(String(a.flight || '').trim(), 12), reg: s(a.r, 16), type: s(a.t, 12), feet: typeof a.alt_baro === 'number' ? a.alt_baro : null, knots: num(a.gs == null ? null : Math.round(a.gs)), squawk: s(a.squawk, 6), lat: num(a.lat), lon: num(a.lon) })).filter((r) => r.lat !== null && r.lon !== null); return { asof: new Date().toISOString(), rows }; },
+    perm: ['adsb-lol', 'plane-alert-db'], url: MAP + 'military', // engine way: our copy of GEV's /api/military (gev-snapshots.mjs)
+    read: (d) => { const PA = JSON.parse(readFileSync(join(ROOT, 'data', 'reference', 'plane-alert.json'), 'utf8')).rows; const rows = list(d?.ac, 'milair').map((a) => ({ pa: PA[String(a.hex || '').toLowerCase()] || null, flight: s(String(a.flight || '').trim(), 12), reg: s(a.r, 16), type: s(a.t, 12), feet: typeof a.alt_baro === 'number' ? a.alt_baro : null, knots: num(a.gs == null ? null : Math.round(a.gs)), squawk: s(a.squawk, 6), lat: num(a.lat), lon: num(a.lon) })).filter((r) => r.lat !== null && r.lon !== null); return { asof: iso(d?.now), rows }; },
   },
   // Germany weather warnings in force, one per county and warning, at the county's centre (DWD, CC BY 4.0)
   dwdwarn: {

@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { outerPoints, sampleRing, parseFeature, buildDoc, usableWildfire, wildfiresNear, WILDFIRE_SOURCE_ID, WILDFIRE_MAX_AGE_MIN, pageUrl } from '../../ops/importers/lib/wildfire.mjs';
-import { run, fetchAll, placesOf } from '../../ops/importers/wildfire.mjs';
+import { run, toCollection, placesOf } from '../../ops/importers/wildfire.mjs';
 import { isEnabled } from '../licensing/gate.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -100,12 +100,11 @@ test('run: feed-licence guard: closed row (mustNotShip) or missing row means no 
     assert.equal(r.written, false); assert.equal(calls, 0); assert.equal(existsSync(f), false);
   }
 });
-test('fetchAll: follows exceededTransferLimit with offset pages; endless paging is refused as partial', async () => {
-  const urls = [];
-  const two = async (u) => { urls.push(u); const off = Number(new URL(u).searchParams.get('resultOffset')); return { type: 'FeatureCollection', features: off === 0 ? [{ n: 1 }, { n: 2 }] : [{ n: 3 }], ...(off === 0 ? { properties: { exceededTransferLimit: true } } : {}) }; };
-  const all = await fetchAll(two);
-  assert.equal(all.features.length, 3); assert.match(urls[1], /resultOffset=2\b/);
-  await assert.rejects(fetchAll(async () => ({ type: 'FeatureCollection', features: [{ n: 1 }], exceededTransferLimit: true })), /partial/);
+test('toCollection: engine fire-perimeter rows become NIFC features buildDoc accepts', () => {
+  const c = toCollection({ fetchedAt: 1, rows: [{ stableId: 'X1', name: 'Dugger', acres: 567, containedPct: 100, state: 'US-AL', category: 'WF', discoveredTime: 1795560323000, polygonTime: 1795909101693, polygons: [[[[-85.56, 33.87], [-85.57, 33.87], [-85.57, 33.88], [-85.56, 33.87]]]] }] });
+  const f = parseFeature(c.features[0]);
+  assert.equal(f.name, 'Dugger'); assert.equal(f.state, 'AL'); assert.equal(f.acres, 567); assert.equal(f.percentContained, 100); assert.ok(f.ring.length > 0);
+  const fc = { type: 'FeatureCollection', features: [] }; assert.equal(toCollection(fc), fc);
 });
 test('placesOf: California only, city centres plus road cameras on a 0.1 degree grid (small, not one per camera)', () => {
   const p = placesOf(cams);

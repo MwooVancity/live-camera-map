@@ -1,20 +1,27 @@
 # CLAUDE.md: God's Atlas (godsatlas.com)
 
-Read `plan.md` `## Next` first. Trackers: `data/gap-candidates.json`, `data/world-coverage.json`, `docs/chatgpt-prompts/`. Mistakes: `ops/harness/failures.jsonl`. Old text: `docs/archive/` (full pre-trim copy: CLAUDE-archive-2026-12-12.md).
+## Brain map (brain-map.test.mjs: every doc/tracker listed, no dead paths)
+Start: `plan.md` `## Next`. Precedence: SPEC > ARCHITECTURE > layers.spec.json > plan > this file. New doc or tracker = listed here in the same commit.
+- What: `SPEC.md`. How: `ARCHITECTURE.md` (engine-way data rule). Layers: `layers.spec.json`, `data/layer-index.json`. Ops: `docs/deploy/runbook.md`. Pages: `site/PAGES.md`. Repo: `README.md`, `data/camera-registry/README.md`.
+- Done-ness: `data/scoreboard.json`, `data/coverage.json`, `data/browser-proof.json`, `data/world-coverage.json`, `data/gap-candidates.json`, `data/gap-report.json`.
+- Licences: `data/source-permissions.json`, `data/source-permissions.manual.json`, `data/permission-requests.json`, `data/owner-approvals.json`, `data/source-cards.json`, `docs/source-audits/` (evidence).
+- Engine: `data/engine-docs-read.json`, `data/engine-runtime-inventory.json`, `data/route-inventory.json`, `data/gev-parity.json`, `data/gev-parity-overrides.json`, `data/gev-design-tokens.json`, `data/visual-parity.json`, `data/traffic-parity.json`, `data/argos-maps-matrix.json`.
+- Server: `data/host-limits.json`, `data/proxy-allowlist.json`, `data/exclusion-map.json`, `data/places.json`.
+- Rules and mistakes: `ops/harness/hard-rules.json`, `ops/harness/failures.jsonl`. AI debates: `docs/chatgpt-prompts/` (`docs/chatgpt-prompts/actions.json`). Old text: `docs/archive/`.
 
 ## Goal
-Trusted, beautiful, free live-world atlas: every layer on a glowing 3D globe, plus road cameras. Win on user value and information gain. Argos compared only on /argos-atlas-alternative/.
+Trusted, beautiful, free live-world atlas: every layer on a glowing 3D globe, plus road cameras.
 
-## Layer done (owner 12-12: air quality was called "closed" at 5 of thousands of stations)
+## Layer done
 - Done = our live count next to the source's own total (its meta/total field or docs), ratio named, plus browser card. "More than 0 rows" is never done.
 - A hub list, bounding box, first page or cap that drops most of the source is a bug, not a scope choice, unless the owner chose it.
 
-## Decide, don't ask (owner 12-12 "Stop asking me for shit... What's best for the user?")
+## Decide, don't ask
 - Product and design choices: pick what is best for the user, build the smallest test of it, prove it with screenshots or numbers, report. Ask only for passwords, payment, go-live or an irreversible step.
 
-## Engine first (owner 12-12 "read every doc... port this GitHub repo into a website")
-- Before building any feature, read the engine's own docs and code for it to the last line; data/engine-docs-read.json lists every engine docs file, its line count and the date read (test checks it is complete). A feature the engine already has is used, never rebuilt.
-- Owner 12-12: do everything the engine's way, including how data is fetched, cached and throttled (our own Overpass importer got the IP banned; the engine has its own Overpass handling).
+## Engine first
+- Before any feature, read the engine's docs and code for it to the last line (data/engine-docs-read.json). A feature the engine has is used, never rebuilt.
+- Fetch, cache and throttle the engine's way (ARCHITECTURE.md data rule; our Overpass job got the IP banned).
 
 ## Truth (owner 12-08 "I never want you to lie again")
 - Every fact names its proof read THIS session. "Done/live/pushed" only after reading the real result. Unchecked = "I haven't checked". Wrong = say so first, unasked.
@@ -40,8 +47,6 @@ Trusted, beautiful, free live-world atlas: every layer on a glowing 3D globe, pl
 - One intent per page type; unique title, one H1, factual meta, canonical; JSON-LD WebSite + BreadcrumbList only; external links nofollow noopener.
 - Say "answered our check at [time]", never "live" from HTTP alone.
 
-## Docs and review
-- Only docs: SPEC.md, ARCHITECTURE.md, layers.spec.json, plan.md (4 KB), this file, docs/deploy/runbook.md, docs/chatgpt-prompts/, docs/archive/.
-- Precedence: SPEC (what) > ARCHITECTURE (how) > layers.spec.json > plan.md > this file. New product idea = SPEC proposal for Mike.
+## Review
+- New product idea = SPEC proposal for Mike.
 - Template change = phone + desktop screenshots and a fresh critic PASS. Plan-changing decision = ChatGPT packet (TEMPLATE.md), answer into actions.json.
-- Stack: Astro static `site/`, Cloudflare Pages, engine at /map/, JSON in `data/`, Node 22+, ISO UTC dates.

@@ -16,6 +16,8 @@ export const SNAPSHOTS = [
   { route: '/api/drone-airspace', file: 'droneAirspace.js', factory: 'droneAirspaceProxy', permId: 'faa-special-use-airspace-services6-arcgis-com-featureserver-special-use-airspace' },
   { route: '/api/shipwrecks', file: 'shipwrecks.js', factory: 'shipwrecksProxy', permId: ['emodnet-human-activities-ship-wrecks-ows-emodnet-humanactivities-eu-wfs-layer-em', 'wikidata-shipwrecks-query-wikidata-org-sparql'] },
   { route: '/api/acartia/sightings', mount: '/api/acartia', path: '/sightings', file: 'acartia.js', factory: 'acartiaProxy', permId: 'acartia-acartia-io-api-v1-sightings-current' },
+  // Military aircraft: GEV passes adsb.lol /v2/mil through with its own 12 s cache and 429 cooldown (aircraft/adsb-lol.js).
+  { route: '/api/military', mount: '/api/military', path: '/', file: 'aircraft/adsb-lol.js', factory: 'adsbLolProxy', permId: 'adsb-lol' },
   // Wind: the default view only (GFS, no overlay). GEV's client checks that the answer echoes its query, so other models and
   // overlays cannot be served as files and keep saying unavailable. The grid file named in the manifest is written beside it.
   { route: '/api/wind/manifest', mount: '/api/wind', path: '/manifest?model=gfs', follow: 'gridUrl', file: 'wind.js', factory: 'windProxy', permId: 'noaa-gfs-wind-noaa-gfs-bdp-pds-s3-amazonaws-com' },

@@ -1,5 +1,5 @@
-// NIFC WFIGS current wildfire perimeters (US public domain row in data/source-permissions.json), kept only near our California city and road pages.
-// Run: node ops/importers/wildfire.mjs      Writes data/conditions/wildfire.json (one request per 2000 perimeters; about 50 to a few hundred exist).
+// NIFC WFIGS current wildfire perimeters, via the engine, (US public domain row in data/source-permissions.json), kept only near our California city and road pages.
+// Run: node ops/importers/wildfire.mjs      Writes data/conditions/wildfire.json from our copy of the engine's fire-perimeters route.
 // A run that errors, returns HTML, an empty list or under half the previous count refuses and keeps the old file.
 // Beats Argos by: the city and road page show the fires near that place with distance from the nearest edge of the perimeter, acres and
 // percent contained, and hide the block when the file is older than 6 hours.
@@ -16,7 +16,6 @@ import { isEnabled } from '../../tests/licensing/gate.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const OUT_FILE = join(ROOT, 'data', 'conditions', 'wildfire.json');
-const MAX_PAGES = 5;
 
 export async function fetchJson(url) {
   const r = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/geo+json, application/json' }, signal: AbortSignal.timeout(60000) });
@@ -25,18 +24,14 @@ export async function fetchJson(url) {
   try { return JSON.parse(body); } catch (e) { throw new Error(`invalid JSON (HTML or cut-off body?): ${e.message}`); }
 }
 
-// Follows exceededTransferLimit with offset pages; more than MAX_PAGES means a partial list, so it throws.
-export async function fetchAll(fetcher = fetchJson) {
-  let all = null;
-  for (let page = 0; page < MAX_PAGES; page++) {
-    const part = await fetcher(pageUrl(all ? all.features.length : 0));
-    if (!part || !Array.isArray(part.features)) return part; // buildDoc names what is wrong with it
-    all = all ? { ...all, features: all.features.concat(part.features) } : part;
-    const more = part.exceededTransferLimit === true || (part.properties && part.properties.exceededTransferLimit === true);
-    if (!more) return all;
-    if (!part.features.length) break;
-  }
-  throw new Error('still more pages after the page cap: partial list refused');
+// Engine way (ARCHITECTURE.md rule 1): our copy of the engine's /api/fire-perimeters (gev-snapshots.mjs); the engine pages NIFC, caches and backs off.
+export const ENGINE_URL = 'https://worldtrafficcameras-map.pages.dev/api/fire-perimeters';
+// Engine rows -> the NIFC feature shape buildDoc checks; a FeatureCollection passes through (fixtures).
+export function toCollection(d) {
+  if (!d || !Array.isArray(d.rows)) return d;
+  return { type: 'FeatureCollection', features: d.rows.map((r) => ({ type: 'Feature', geometry: { type: 'MultiPolygon', coordinates: r.polygons }, properties: {
+    attr_UniqueFireIdentifier: r.stableId, poly_IncidentName: r.name, attr_POOState: r.state, attr_IncidentSize: r.acres, attr_PercentContained: r.containedPct,
+    attr_IncidentTypeCategory: r.category, attr_FireDiscoveryDateTime: r.discoveredTime, poly_DateCurrent: r.polygonTime ?? r.updatedTime } })) };
 }
 
 // Page places: California city centres plus one point per 0.1 degree cell of every camera on a road page (the road block measures from its cameras).
@@ -58,7 +53,7 @@ export async function run({ fetcher = fetchJson, outFile = OUT_FILE, now = new D
   if (!isEnabled(perms.find((s) => s.id === WILDFIRE_SOURCE_ID), now)) { log('wildfire: NOT FETCHED: licence row is not enabled'); return { written: false, reason: 'licence closed' }; }
   const prev = readJsonOrNull(outFile);
   try {
-    const doc = buildDoc({ collection: await fetchAll(fetcher), places: placesOf(cams), prev, now });
+    const doc = buildDoc({ collection: toCollection(await fetcher(ENGINE_URL)), places: placesOf(cams), prev, now });
     writeJsonAtomic(outFile, doc); // only after every page and every check passed
     const r = { written: true, reason: null, fetched: doc.fetchedCount, kept: doc.items.length, drop: doc.drop };
     log(`wildfire: ${JSON.stringify(r)}`);

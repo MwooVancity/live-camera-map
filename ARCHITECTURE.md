@@ -25,12 +25,12 @@ How, not what (that is SPEC.md). Every line checked against files or the live si
 
 ## Data: the engine way (owner 12-12)
 Why: our Overpass job got the IP banned; the engine has polite fetch, cache, backoff. Audit: docs/archive/importer-vs-engine-2026-12-12.md; engine read: docs/archive/engine-read-2026-12-12.md.
-Engine's own app (app.godseyeview.ai, REA capture 12-12): page load fetches no layer data, only `/api/capabilities` and `/api/gate-live`; layers load later from its own `/api/*`; assets on a CDN, `immutable`.
+Engine's own app (app.godseyeview.ai, REA 12-12) is paid and signed-in; page load fetches no layer data, layers load later from its `/api/*`.
 Rule for every data part, in this order:
 1. Engine has a route or library entry: use it (live server serves it; static copy via `gev-snapshots.mjs`). Delete our fetch.
 2. Engine loader runs at build (camera packs): use `gevpacks.mjs`. Delete our importer.
 3. Engine has nothing: keep our job, but copy the engine's rules for that host (operator-set servers, its limits, cache, backoff, no public fallback).
-Status 12-12: 12 parts on the engine; switch now: whales, milair, airquality, inat, wildfire; MERGE 26 (13 layers + 13 camera importers); KEEP 68. osm-lines on rule 3 (25568f3).
+Status 12-12: 15 parts on the engine (whales, milair, wildfire switched); airquality, inat stay ours (engine is per view; snapshot = partial); MERGE 26 (13 layers + 13 camera importers); KEEP 68. osm-lines on rule 3 (25568f3).
 
 ## Schedules
 - `production.yml` `47 */3`; `health.yml` :17/:47; `map-freshness.yml` hourly; `gev-update.yml` daily.

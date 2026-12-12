@@ -22,7 +22,7 @@ const RESTRICTED_NAME = /(^|\/)(cable-geo|landing-point-geo|ucs_satellites|imagi
 export const RESTRICTED_SOURCES = ['src/data/local_data/telegeography_submarine_cables', 'src/data/local_data/ucs_satellites', 'src/data/local_data/imaging_sensors', 'src/data/local_data/cctv_ground_heights', 'public/events'];
 
 // A safety ceiling only. GEV's own server stops at 8,000 (CCTV_MAX_SOURCES_CEILING) but its client has no cap, and 8,000
-// left whole cities (Seattle, Atlanta) off the static map (docs/human-testing-2026-11-26.md). The tests fail if any camera is dropped.
+// left whole cities (Seattle, Atlanta) off the static map (docs/archive/human-testing-2026-11-26.md). The tests fail if any camera is dropped.
 export const CAMERA_CAP = 40000;
 
 export const FRAME_ANCESTORS = 'https://godsatlas.com https://www.godsatlas.com https://worldtrafficcameras.pages.dev';
