@@ -1,7 +1,7 @@
 // Truth hook: the 12-08 lie must be blocked; a proven claim and a plain reply must pass.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { check } from './hook-truth.mjs';
+import { check, untrackedEdges, emptyDelete } from './hook-truth.mjs';
 
 const user = (t) => ({ type: 'user', message: { content: t } });
 const say = (t) => ({ type: 'assistant', message: { content: [{ type: 'text', text: t }] } });
@@ -18,4 +18,15 @@ test('claim with a tool run and named proof passes', () => {
 });
 test('reply with no claim passes', () => {
   assert.equal(check([user('hi'), say('Building the alerts layer next.')]), null);
+});
+// owner 2026-12-12: edge cases and the 5-step Delete must be acted on, not just named
+test('edge case with no tracking reference blocks the reply', () => {
+  const r = check([user('status?'), tool(), say('**Edge cases**\n- Planes take 30 seconds to appear.\n- Empty layer shows blank (SPEC S15).\n\nDone.')]);
+  assert.match(r, /EDGE CASES NOT TRACKED/);
+  assert.deepEqual(untrackedEdges('Edge cases\n- a (plan item 10)\n- b fixed in 3050eeb\n- c R2\n'), []);
+});
+test('5-step Delete must name what was deleted or why not', () => {
+  assert.ok(emptyDelete('**5-step**\n1. Question: x\n2. Delete: the old stuff\n'));
+  assert.equal(emptyDelete('2. Delete: docs/decisions archived\n'), null);
+  assert.equal(emptyDelete('2. Delete: nothing to delete because the check is new\n'), null);
 });
