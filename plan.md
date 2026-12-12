@@ -15,7 +15,7 @@ HOW: ops/harness/hard-rules.json (16 rules, test hard-rules.test.mjs) + docs/cha
 9. WAITING 2026-12-11 on: this session closing. Then move projects to Desktop/Claude projects; keystores stay.
 3. WAITING 2026-12-09 on: agency replies (permission-requests.json). OWNER 12-11: Freesound wants its form freesound.org/contact/; Traffic Scotland: Data Hub sign-up; Edmonton: call 780-496-5656.
 
-14. (S11) Engine refactor + build list (docs/archive/engine-read-2026-12-12.md, whole engine read 12-12). Done: R1 gev:ready (b0f170f), R4 card description+website (18d7653). Next by visitor value: R7 camera pictures (licence per source), R9 YouTube frame-src, R1b gev:view instead of src reloads, an= pins + sl= street photos, Photon search, R5 coverage/status values, R6 legends, R8 camera health.
+14. (S11) Engine refactor list (docs/archive/engine-read-2026-12-12.md). Done: R1 gev:ready, R4 card text+link. Next: R7 globe camera card -> our camera page anchor (engine pictures need its proxy: cctv source.js:35; rules forbid), R9 YouTube, R1b gev:view, an= pins, sl= photos, Photon search, R5 R6 R8.
 
 ## Facts to keep
 - 12-12 SPEC approved by owner. Speed plan (2026-12-12-speed-plan.md) a-f done 12-12 (deploy 21 min, browser 11 min); g health schedule skipped: hand deploys already reuse health (production.yml:98). Then docs/chatgpt-prompts/actions.json rows in SPEC order.
