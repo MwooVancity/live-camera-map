@@ -1,42 +1,34 @@
 # Deploy runbook
 
-Everything here is written but not yet run on a real host. Proof so far: the offline lint (`tests/deploy/compose-lint.test.mjs`). The Docker proof is the manual workflow `session5-compose` (run it first and read it).
+What runs today (2026-12-11). Old hand-run Docker steps: docs/archive/runbook-before-trim-2026-12-11.md.
 
-Stack: `ops/deploy/docker-compose.yml` = `gev` (pinned upstream, built from `./gev`, no published port) + `proxy` (nginx allowlist, only `127.0.0.1:8080`). A tunnel or host proxy connects to `127.0.0.1:8080`; nothing else ever connects to gev.
+## How production deploys
+- `.github/workflows/production.yml`: every 3 h (cron `47 */3 * * *`) or by hand. Skips unless secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID exist.
+- Order: gates (noindex, immutability, licensing, preflight) -> importers (`ops/importers/run-all.mjs`) -> camera health check -> map build -> stops unless the latest site.yml job on main passed -> page gates -> build -> deploy.
+- Site goes to Cloudflare Pages project `worldtrafficcameras` (godsatlas.com, www). Static map goes to project `worldtrafficcameras-map`.
+- Hidden from search unless repo variable LAUNCH is exactly `live`.
+- The map server (live.godsatlas.com) deploys only by hand: `.github/workflows/server-deploy.yml` (SSH to SERVER_HOST, runs `ops/deploy/server-setup.sh` with docker compose, then a health check and a browser check).
 
-## Deploy
-One command on a fresh Ubuntu server, from a clone of this repo (does steps 1 to 3; CI workflow `session5-compose` runs the same script):
-`sudo bash ops/deploy/server-setup.sh <map hostname> https://godseyeview.ca`
-Then steps 4 and 5. By hand:
-1. On the host: clone the repo, then clone upstream into `gev/` and check out the hash in `ops/upstream-base.txt` (`git clone https://github.com/bilawalsidhu/gods-eye-view gev && git -C gev checkout <hash>`). Never edit `gev/`.
-2. `cp ops/deploy/.env.example ops/deploy/.env`, set `GEV_ALLOWED_HOSTS` (public hostname) and `GEV_EMBED_FRAME_ANCESTORS` (the Astro site origin). No keys or passwords in that file.
-3. `docker compose -f ops/deploy/docker-compose.yml up -d --build --wait`
-4. `node ops/monitoring/healthcheck.mjs http://127.0.0.1:8080 <your hostname>` must print four `HEALTH OK`.
-5. Point the tunnel/proxy at `127.0.0.1:8080`, then run the healthcheck against the public URL and set the repo variable `HEALTH_BASE_URL`.
+## Re-run a failed deploy
+- `gh workflow run production.yml` (or Actions tab > production > Run workflow). Runs queue, never cancel (concurrency group `production`).
+- A hand-started run reuses a live health.json under 3 h old, so it is faster than the scheduled one.
+- Jobs use continue-on-error, so a run can say "success" while a step failed: read the steps, not the badge.
 
 ## Rollback
-Fast (previous image still on the host): before every deploy run `docker tag gev-pinned:current gev-pinned:previous`. To roll back: `GEV_IMAGE_TAG=previous docker compose -f ops/deploy/docker-compose.yml up -d --no-build --force-recreate --wait`.
-By digest: note `docker image inspect gev-pinned:current --format '{{.Id}}'` after each good deploy (keep it in the commit message or a note); to return, `docker tag <that id> gev-pinned:previous` and use the command above.
-Config/code change: `git revert <commit>`, push, pull on the host, redeploy (step 3). Then run the healthcheck.
+- Site or static map: Cloudflare dashboard > Workers & Pages > the project > Deployments > an earlier one > Rollback. (Cloudflare Pages feature; not yet tried on this project.)
+- Code, config or committed data: `git revert <commit>`, push, re-run production.yml. Files in `data/` are in git, so the older snapshot comes back with the revert.
+- Map server: `ops/deploy/server-setup.sh` keeps the last good image as `gev-pinned:previous`. On the server: `GEV_IMAGE_TAG=previous docker compose -f ops/deploy/docker-compose.yml up -d --no-build --force-recreate --wait`, then `node ops/monitoring/healthcheck.mjs https://live.godsatlas.com`.
 
-## Kill switch (turn the public site off, keep gev private)
-- Fastest: `docker compose -f ops/deploy/docker-compose.yml stop proxy`. Public gets a connection error; gev stays unreachable.
-- Or stop the tunnel / remove the DNS record (Mike). Do not publish gev's port as a "temporary fix".
-- Back on: `docker compose -f ops/deploy/docker-compose.yml start proxy`.
+## Kill switch
+- Map server: `docker compose -f ops/deploy/docker-compose.yml stop proxy` on the server (back on: `start proxy`). Never publish the engine's port.
+- A restricted source found live: switch it off first, then add it to `deny` in `data/proxy-allowlist.json` and `ops/proxy/nginx.allowlist.conf` (keep both in sync) and to `data/exclusion-map.json`; run `tests/exclusion`. Never edit the upstream folder.
 
-## A restricted source is found live
-1. Kill switch first (above). Do not debug while it is public.
-2. Find the route/asset; add it to `deny` in `data/proxy-allowlist.json` and the matching `$deny_asset` line in `ops/proxy/nginx.allowlist.conf` (both, they must stay in sync), and the source's switch to `ops/deploy/gev-exclusion.env` if one exists. Never edit `gev/`.
-3. Add the path to `data/exclusion-map.json`; run `tests/exclusion` and `tests/security/methods.mjs` (the `session4-exclusion` workflow); confirm a failing-then-passing result.
-4. Redeploy, run the healthcheck, switch the proxy back on. Record what happened in `docs/decisions/`.
-5. If the source's permission is unknown, it stays disabled (CLAUDE.md rule). Austin and Caltrans packs have no env switch (gap CCTV-NOSWITCH): only the proxy blocks them.
+## When Docker Hub or an importer fails
+- The map build pulls `node:24-bookworm` from Docker Hub (`ops/deploy/build-map-sandboxed.sh`). Run 48865792779 (2026-12-11): auth.docker.io answered 504, map build exit 125, map not deployed, site still deployed, run red from the last step. Fix: wait, re-run production.yml once. The previous map deploy keeps serving.
+- A failed importer keeps its last committed rows and never stops the deploy (`required` in `ops/importers/run-all.json` only picks error vs warning). Read its annotation; never retry a 429 or 403 (CLAUDE.md).
 
-## Mike-only steps
-- Choose the host and domain/subdomain; create the host account (spending decision).
-- Cloudflare Tunnel and DNS (account, tunnel token stays on the host, never in git).
-- Decide the final `GEV_ALLOWED_HOSTS` and `GEV_EMBED_FRAME_ANCESTORS` values.
-- Set the GitHub repo variable `HEALTH_BASE_URL` after the site is live.
-- Run `session5-compose` once from the Actions tab and say whether it is green.
-
-## Known unverified
-`read_only` is deliberately off for gev (Vite writes next to its config); not tested whether it could be on. The `proxy` read-only root and tmpfs list are untested until `session5-compose` runs. The nginx image is pinned by tag, not digest.
+## Server cron (2.29.115.21)
+GitHub drops most scheduled runs, so the server starts them (`ops/deploy/gh-trigger.sh`; needs `/root/.gh-dispatch-token`; one request per run, no retries):
+- `47 */3 * * *` production.yml; `17,47 * * * *` health.yml; `17 * * * *` map-freshness.yml.
+- `0 3 2 * *` `ops/deploy/osm-monthly.sh` (monthly OpenStreetMap points, disk and memory guards).
+- `/etc/cron.weekly/wtc-docker-prune`: prunes Docker images and build cache older than 7 days (from `server-setup.sh`).

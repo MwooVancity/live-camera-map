@@ -6,98 +6,112 @@
       "rule": "Every data job has one valid engine destination (engine layer with a one-click route, or a Data Library entry).",
       "guard": "tests/registry/layer-looks.test.mjs",
       "status": "built",
-      "catches": "dot globe counted as done; 4 mappings with no route; heat mapped to the wrong layer"
+      "catches": "dot globe counted as done; 4 mappings with no route; heat mapped to the wrong layer",
+      "spec": "S11"
     },
     {
       "id": "R7",
       "rule": "Engine entries only from sources whose EVERY licence row is on, shippable and names real terms.",
       "guard": "tests/registry/engine-layers.test.mjs",
       "status": "built",
-      "catches": "privacy page used as licence link; only first licence row checked"
+      "catches": "privacy page used as licence link; only first licence row checked",
+      "spec": "S18"
     },
     {
       "id": "R8",
       "rule": "No public Overpass; no retry on 429/403; hand-run importers need RATE-OK.",
       "guard": "ops/harness/politeness.test.mjs",
       "status": "built",
-      "catches": "Overpass IP ban 2026-12-09"
+      "catches": "Overpass IP ban 2026-12-09",
+      "spec": "S21"
     },
     {
       "id": "R2",
       "rule": "A layer is not done until a browser opens its route or lib= token in the real engine and sees it drawn (desktop + phone screenshot).",
       "guard": "tests/browser/engine-layers.browser.test.mjs",
       "status": "todo",
-      "catches": "registry entry counted as a working layer"
+      "catches": "registry entry counted as a working layer",
+      "spec": "S11"
     },
     {
       "id": "R4",
       "rule": "Shapes our data already holds (fire outlines) reach the engine as areas, never dots.",
       "guard": "tests/registry/geometry.test.mjs",
       "status": "built",
-      "catches": "12-10: engine-data turned fire outlines into dots."
+      "catches": "12-10: engine-data turned fire outlines into dots.",
+      "spec": "S11"
     },
     {
       "id": "R4b",
       "rule": "German weather warnings (dwdwarn) keep their area outlines from the importer to the engine.",
       "guard": "tests/registry/geometry-areas.test.mjs",
       "status": "built",
-      "catches": "12-10: dwdwarn importer reduced warning polygons to centre points."
+      "catches": "12-10: dwdwarn importer reduced warning polygons to centre points.",
+      "spec": "S11"
     },
     {
       "id": "R4c",
       "rule": "Warning areas (alerts, floodeng, jmawarn, wmowarn) keep their polygons from the importer, and camera/photo layers show their picture in the engine card. Photos: the engine Data Library manifest has no image display field (DISPLAY_KEYS in the engine library manifest.js), so photos need a link field or stay BLOCKED until upstream adds one.",
       "guard": "tests/registry/geometry-areas-rest.test.mjs",
       "status": "todo",
-      "catches": "importer reduces warning polygons to centre points; camera layers lose their pictures"
+      "catches": "importer reduces warning polygons to centre points; camera layers lose their pictures",
+      "spec": "S12"
     },
     {
       "id": "R5",
       "rule": "Validate data before publishing: no 0,0, no duplicates, values in range, dates sane.",
       "guard": "tests/registry/data-quality.test.mjs",
       "status": "built",
-      "catches": "12-10: argo 34 at 0,0; bolides 7 past the date line (wrapped); exact duplicates meteors 50, alerts 162, dwdwarn 6. NOT yet checked: per-field value ranges (meteor magnitude -55) and near-duplicates (news). Gate: ops/importers/layers.mjs clean()."
+      "catches": "12-10: argo 34 at 0,0; bolides 7 past the date line (wrapped); exact duplicates meteors 50, alerts 162, dwdwarn 6. NOT yet checked: per-field value ranges (meteor magnitude -55) and near-duplicates (news). Gate: ops/importers/layers.mjs clean().",
+      "spec": "S19"
     },
     {
       "id": "R6",
       "rule": "Never show stale data as current; one clock per build; true age visible.",
       "guard": "tests/registry/freshness.test.mjs",
       "status": "built",
-      "catches": "old source time + new fetch counted as fresh; future times; per-page clocks (12-10 orphan page). Prints the stale list each run. NOT yet: a visible age/stale label for visitors on hidden layers."
+      "catches": "old source time + new fetch counted as fresh; future times; per-page clocks (12-10 orphan page). Prints the stale list each run. NOT yet: a visible age/stale label for visitors on hidden layers.",
+      "spec": "S20"
     },
     {
       "id": "R3",
       "rule": "An engine mapping must draw the SAME data as our job (declared data contract, sample rows checked).",
       "guard": "tests/registry/mapping-contract.test.mjs",
       "status": "todo",
-      "catches": "heat -> local-firms"
+      "catches": "heat -> local-firms",
+      "spec": "S11"
     },
     {
       "id": "R9",
       "rule": "CI reports what really happened: only JOB results count, never the run result (continue-on-error runs say success when a job failed). Claude checks job results (gh run view --json jobs), never gh run watch alone.",
       "guard": "ops/harness/ci-state.mjs",
       "status": "built",
-      "catches": "12-10: production run 48692118505 said success while its deploy job failed; ci-state.mjs flagged GITHUB RED at the next prompt."
+      "catches": "12-10: production run 48692118505 said success while its deploy job failed; ci-state.mjs flagged GITHUB RED at the next prompt.",
+      "spec": "S26"
     },
     {
       "id": "R10",
       "rule": "Engine upstream pin: build-time additions, tokens and stubs tested on the current and the candidate pin before moving it.",
       "guard": "tests/immutability/pin-update.test.mjs",
       "status": "todo",
-      "catches": "future engine update silently breaking our layers"
+      "catches": "future engine update silently breaking our layers",
+      "spec": "S10"
     },
     {
       "id": "R11",
       "rule": "Output fits hosting and phone budgets: file sizes, file count, deploy time, phone load.",
       "guard": "ops/harness/scale.test.mjs",
       "status": "built",
-      "catches": "Cloudflare limits found after deploy"
+      "catches": "Cloudflare limits found after deploy",
+      "spec": "S25"
     },
     {
       "id": "R12",
       "rule": "Weekly automatic 'what are we still missing' report (jobs, engine layers, licences, freshness, browser results, candidates), triggered from the server, alert if missing.",
       "guard": "ops/reports/atlas-gap.mjs",
       "status": "todo",
-      "catches": "owner having to ask what is missing"
+      "catches": "owner having to ask what is missing",
+      "spec": "S40"
     }
   ]
 }

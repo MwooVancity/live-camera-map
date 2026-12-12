@@ -365,7 +365,7 @@ test('B8 control: an own-origin image and a plain style attribute still pass', (
 });
 
 // Commit gate for both files (owner 2026-11-29: "a hard rule enforced"). Smaller than the global Stop hook on purpose.
-const LIMITS = { 'plan.md': 4096, 'CLAUDE.md': 5120 };
+const LIMITS = { 'plan.md': 4096, 'CLAUDE.md': 5120, 'SPEC.md': 8192, 'ARCHITECTURE.md': 4096 };
 export const trimErrors = (name, text) => {
   const lines = text.split(/\r?\n/), out = [], n = Buffer.byteLength(text.replaceAll('\r\n', '\n'));
   if (n > LIMITS[name]) out.push(name + ' is ' + n + ' bytes, limit ' + LIMITS[name]);
@@ -376,7 +376,8 @@ export const trimErrors = (name, text) => {
   return out;
 };
 test('plan.md and CLAUDE.md stay trimmed; too big, long line, finished item, repeated line each fail', () => {
-  for (const f of Object.keys(LIMITS)) assert.deepEqual(trimErrors(f, readFileSync(new URL('../../' + f, import.meta.url), 'utf8')), []);
+  // ponytail: SPEC.md/ARCHITECTURE.md not written yet; tests/registry/spec-links.test.mjs fails on a missing SPEC.md.
+  for (const f of Object.keys(LIMITS)) if (existsSync(new URL('../../' + f, import.meta.url))) assert.deepEqual(trimErrors(f, readFileSync(new URL('../../' + f, import.meta.url), 'utf8')), []);
   for (const bad of ['x\n'.repeat(2100), 'y'.repeat(401), '1. DONE: a', '2. **Fixed** b', '- [x] c', '## Done', ('z'.repeat(50) + '\n').repeat(2)]) assert.equal(trimErrors('plan.md', bad).length, 1, bad.slice(0, 20));
   assert.equal(trimErrors('CLAUDE.md', 'x\n'.repeat(2600)).length, 1);
   assert.deepEqual(trimErrors('plan.md', '1. WAITING deploy: read the page, then mark DONE'), []);

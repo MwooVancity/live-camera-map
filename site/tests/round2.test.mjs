@@ -1,4 +1,4 @@
-// Big-picture round 2 items 1, 3, 4, 5 (docs/decisions/2026-11-28-big-picture-round2.md).
+// Big-picture round 2 items 1, 3, 4, 5 (docs/archive/decisions/2026-11-28-big-picture-round2.md).
 // Unit tests on the pure functions, then built-page checks (run after npm run build). Run from site/: node --test tests/round2.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';

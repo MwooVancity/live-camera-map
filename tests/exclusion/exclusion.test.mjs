@@ -155,7 +155,7 @@ const clone = (o) => JSON.parse(JSON.stringify(o));
 test('real config: no restricted/unknown source is reachable, every route justified (0 violations)', () => {
   const v = checkExclusion(real);
   const open = real.map.knownGaps.filter((g) => g.status === 'open').map((g) => g.id);
-  console.log(`open documented gaps (not violations, see docs/decisions/session4-findings.md): ${open.join(', ')}`);
+  console.log(`open documented gaps (not violations, see docs/archive/decisions/session4-findings.md): ${open.join(', ')}`);
   assert.deepEqual(v, []);
 });
 

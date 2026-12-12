@@ -1,6 +1,6 @@
 // Scaffold for a new camera source (plan item 28 stage 4).
 // Usage: node ops/importers/new-source.mjs <short-id> --licence=<evidence.json> --name=... --region-slug=... --country-slug=...   (generate: checks the licence evidence first, then scaffolds and writes ops/importers/patches/<id>.patch.json)
-//        node ops/importers/new-source.mjs <short-id> --apply [--stage=import]   (merger tree only: applies the patch to the shared files; docs/decisions/worktrees.md)
+//        node ops/importers/new-source.mjs <short-id> --apply [--stage=import]   (merger tree only: applies the patch to the shared files; docs/archive/decisions/worktrees.md)
 // scaffold() below is the old copy-only step, still used by generate().
 //   <short-id> lowercase letters and digits only, e.g. "wsdot" or "oregon"
 // Copies the template source's importer, helper library and offline test to ops/importers/<id>.mjs, ops/importers/lib/<id>.mjs and

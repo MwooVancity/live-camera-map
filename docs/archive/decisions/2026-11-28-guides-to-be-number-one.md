@@ -8,7 +8,7 @@ Packet: docs/chatgpt-prompts/2026-11-28-guides-to-be-number-one.md. ChatGPT temp
 - "photocraft.im is #1 because of guides": UNKNOWN. No traffic or ranking data for any Photocraft site. Guess only.
 - So "tons of screenshots" is not what Photocraft does. The lesson kept: a well-organised library of practical guides. Not kept: screenshot count as a goal.
 
-## Ranked build list (ChatGPT ranking, Claude agrees; merges with docs/decisions/2026-11-28-guides-plan.md, which stays the master list)
+## Ranked build list (ChatGPT ranking, Claude agrees; merges with docs/archive/decisions/2026-11-28-guides-plan.md, which stays the master list)
 0. (Before guides) Cut time to usable globe on /map/ (~20 s vs godseyeview.space ~8 s). Beats Argos by: no wait, no sign-in. Measure: HTML shown, globe visible, globe interactive, cameras clickable.
 1. Find traffic cameras near you or along your route. Beats Argos by: free, no cap, road search in driving order with last-checked status. Screenshots (3): search box with "Seattle"/"I-5", results list, camera card with link-out.
 2. Why is a traffic camera black, frozen or showing an old picture? Beats Argos by: our own health-check states and nearest working alternative. Screenshots (2): status words on a camera, the alternative-camera block.

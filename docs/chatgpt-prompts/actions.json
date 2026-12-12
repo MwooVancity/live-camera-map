@@ -261,7 +261,7 @@
         "item": "Mark the 25 docs/decisions files Accepted / Superseded / Historical; new ADRs with problem, alternatives, decision, reversal conditions, SPEC ids",
         "decision": "do",
         "status": "todo",
-        "ref": "docs/decisions/"
+        "ref": "docs/archive/decisions/"
       },
       {
         "id": "S6",
@@ -293,14 +293,14 @@
       },
       {
         "id": "S10",
-        "item": "Release blocker: GEV runs on the Vite dev server on Hetzner",
-        "decision": "reject",
-        "status": "done",
-        "reason": "Verified false: production map is a static build deployed to Cloudflare Pages project worldtrafficcameras-map (.github/workflows/production.yml:118,135). The claim came from my own wrong packet line."
+        "item": "CORRECT (Claude was wrong): the live map live.godsatlas.com is the engine Vite DEV server on Hetzner via tunnel (/@vite/client answers); our 46 added layers are not on it. Decide what /map/ frames: the static Pages build (has our layers) or a fixed server.",
+        "decision": "do",
+        "status": "todo",
+        "ref": "ARCHITECTURE.md Parts; SPEC S10/S11"
       },
       {
         "id": "S11",
-        "item": "Delete or archive the unused Docker/Vite server path (ops/deploy/docker-compose.yml, runbook parts never run on a real host)",
+        "item": "Retire whichever map copy loses the S10 decision (dev server path: docker-compose + server-deploy.yml; or the unused static Pages project)",
         "decision": "do",
         "status": "todo",
         "ref": "ARCHITECTURE.md decides; runbook line 3"

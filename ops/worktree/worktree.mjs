@@ -17,7 +17,7 @@ export const SHARED_FILES = [
   'ops/importers/run-all.json', 'data/world-coverage.json', 'plan.md', 'site/PAGES.md', 'site/src/layouts/Base.astro', 'site/src/lib/pages.mjs',
 ];
 // Shared files that are generated or lists naming every source: the scaffold's patch (ops/importers/patches/<id>.patch.json) edits them in the merger's tree.
-export const RULE = `FILE OWNERSHIP (docs/decisions/worktrees.md):
+export const RULE = `FILE OWNERSHIP (docs/archive/decisions/worktrees.md):
 - An agent edits only its own files: ops/importers/<id>.mjs, ops/importers/lib/<id>.mjs, tests/registry/<id>.test.mjs, tests/registry/fixtures/<id>-*, docs for its source, ops/importers/patches/<id>.patch.json.
 - NEVER edit the shared files (${SHARED_FILES.join(', ')}) or ${UP}/ in a worktree. Shared edits come from the scaffold patch, applied by the merger (node ops/importers/new-source.mjs <id> --apply).
 - The merge helper refuses a branch that touches ${UP}/ or a shared file (--allow-shared overrides the second only).`;

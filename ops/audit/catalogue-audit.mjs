@@ -1,7 +1,7 @@
 // Read-only catalogue audit of data/camera-registry/cameras.json (round 2 item 2). Changes no data.
 // Reports: duplicate ids, cameras of one source within 10 m of another camera, missing name / coordinates / official URL,
 // coordinates outside the country the camera's region belongs to (rough boxes below).
-// Run from the repo root: node ops/audit/catalogue-audit.mjs > docs/decisions/2026-11-28-catalogue-audit.md
+// Run from the repo root: node ops/audit/catalogue-audit.mjs > docs/archive/decisions/2026-11-28-catalogue-audit.md
 import { readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';

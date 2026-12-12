@@ -49,4 +49,4 @@ Counts reconcile; known city/road searches land right; filters return correct su
 ## Corrections (later the same day)
 - Owner keeps the name; the brand section above is closed.
 - Weather "154*" is deliberate (the star note says the agency states no unit), so build item 1 "hide readings" is withdrawn.
-- Superseded by docs/decisions/2026-11-28-beautiful-design-seo-helpfulness.md where they differ.
+- Superseded by docs/archive/decisions/2026-11-28-beautiful-design-seo-helpfulness.md where they differ.

@@ -329,3 +329,5 @@ When: before any plan-changing decision, for big research (source hunts, licence
 - 12-08 candidates: FAA WeatherCams need FAA permission (API is Referer-gated; 674 of 999 sites third-party): owner email to 9-AJO-WCAM-IT@faa.gov. Mines built 12-08 (44,929 footprints). Peaks built 12-09 from Wikidata (87,573, CC0, normalized metres). Notable aircraft: enrich milair with plane-alert-db (ODbL), no civil private jets.
 
 - 12-08: rocket landing dots dropped: droneship landings have no coordinates in Launch Library (lat/lon null); launch cards already name the landing. Iceland Met Office webcams built 12-08 (positions from Wikidata places).
+
+- 12-08: adsb.lol answered 429 to flights, cityplanes and milair after many local importer runs (old rows kept); watch production runs. Tides came back empty once.

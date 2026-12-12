@@ -1,4 +1,4 @@
-// Step 1 of docs/decisions/2026-11-28-four-way-plan-beat-competitors.md: city pages for regions with no city field (nearest Natural Earth place),
+// Step 1 of docs/archive/decisions/2026-11-28-four-way-plan-beat-competitors.md: city pages for regions with no city field (nearest Natural Earth place),
 // I-5 as one road across WA/OR/CA plus Washington's numbered routes, search finds them, road weather units, Austin-only Texas wording.
 // Run from site/ after npm run build: node --test tests/city-roads.test.mjs
 import test from 'node:test';

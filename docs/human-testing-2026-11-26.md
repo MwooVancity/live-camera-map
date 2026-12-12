@@ -33,7 +33,7 @@
 | Paid testers | Possible, not needed yet. Userbrain: a search summary says plans from about 49 USD a month; per-tester price unclear (UNVERIFIED, https://www.userbrain.com/pricing). Check that the service's rules and Argos terms allow the task; testers do not make banned automation or extraction acceptable. Needs owner payment. Better spent first on testing our site. |
 | Public reviews, posts, videos | Useful leads, weak proof. Used below. Videos were not watched. |
 | Ask Argos for permission | Legitimate. Low chance from a rival and it announces us (my guess). Owner's decision; nothing sent. |
-| Our notes | docs/source-audits/argos-feature-inventory-2026-11-24.md is detailed; also docs/decisions/ and data/argos-maps-matrix.json. Their map itself was not seen. The 11-23/24 notes came from loading their pages; CLAUDE.md still permits "studying", which conflicts with their robots.txt and terms as recorded on 11-25. Owner/lead should reconcile that line. |
+| Our notes | docs/source-audits/argos-feature-inventory-2026-11-24.md is detailed; also docs/archive/decisions/ and data/argos-maps-matrix.json. Their map itself was not seen. The 11-23/24 notes came from loading their pages; CLAUDE.md still permits "studying", which conflicts with their robots.txt and terms as recorded on 11-25. Owner/lead should reconcile that line. |
 
 ## Third-party leads (all UNVERIFIED)
 Not found in the files above (word search of docs, matrix, plan):

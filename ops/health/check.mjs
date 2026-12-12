@@ -30,7 +30,7 @@ export const CONFIG = { concurrency: 6, hostDelayMs: 100, maxRequests: 14000, bu
   maxCheckAgeH: MAX_CHECK_AGE_H, runEveryHours: 3, retrySlack: 0.9,
   // Per-source overrides (concurrency, hostDelayMs = minimum gap between requests to that source's host, staleHours).
   // drivebc: www.drivebc.ca publishes no rate limit and its API terms say limits may change without notice, so it gets its own
-  // gentler pace (3 workers, 300 ms between requests = at most ~3 requests/s, HEAD only) and a 4 h stale limit (see docs/decisions/bc-health-stale-limit.md).
+  // gentler pace (3 workers, 300 ms between requests = at most ~3 requests/s, HEAD only) and a 4 h stale limit (see docs/archive/decisions/bc-health-stale-limit.md).
   // digitraffic (Finland): Digitraffic limits weather camera images to 60 requests a minute per IP without its Digitraffic-User header, so one worker
   // 1100 ms apart (54 a minute) is used whatever the header allows; 805 cameras take about 15 minutes, which is why the time budget is 18 minutes and the cap 7000 (raised to 9000 on 2026-11-24 when the Hong Kong list added 1,011 cameras, then to 10000 the same day when the Austin list added 823: the health test needs 1.2 x the probed cameras under the cap).
   // It answers a camera with no picture with a grey "Image not available" JPEG (200, image/jpeg, no Last-Modified, no ETag): needValidators counts that as unavailable.

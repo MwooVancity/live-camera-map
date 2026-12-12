@@ -36,6 +36,7 @@ jobs:
           tests/registry/rich-cards.test.mjs
           tests/registry/layer-completeness.test.mjs
           tests/registry/layer-looks.test.mjs
+          tests/registry/layers-spec.test.mjs
           tests/registry/engine-layers.test.mjs
           ops/harness/hard-rules.test.mjs
           tests/registry/data-quality.test.mjs
@@ -43,6 +44,7 @@ jobs:
           tests/registry/geometry.test.mjs
           tests/registry/geometry-areas.test.mjs
           tests/registry/chatgpt-actions.test.mjs
+          tests/registry/spec-links.test.mjs
           ops/harness/hook-skills.test.mjs
           tests/conditions/aurora.test.mjs
           tests/conditions/conditions.test.mjs

@@ -1,0 +1,1652 @@
+[
+ {
+  "id": "airports",
+  "tracker": "ourairports",
+  "engine": {
+   "mode": "library",
+   "target": "ga-airports"
+  },
+  "geometry": "point",
+  "time": "static",
+  "perm": [
+   "ourairports-data"
+  ],
+  "page": "/layers/infrastructure/airports-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "airquality",
+  "tracker": "air-quality",
+  "engine": {
+   "mode": "none",
+   "target": null
+  },
+  "geometry": "unknown",
+  "time": "observed",
+  "perm": [
+   "openaq-api-openaq-org-v3"
+  ],
+  "page": "/layers/air-quality/pm2-5-stations-map/",
+  "done": {
+   "data": false,
+   "licence": true,
+   "engineDrawn": false,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "airspace",
+  "tracker": "layer-drone-airspace",
+  "engine": {
+   "mode": "native",
+   "target": "drone-airspace"
+  },
+  "geometry": "unknown",
+  "time": "observed",
+  "perm": [
+   "faa-special-use-airspace-services6-arcgis-com-featureserver-special-use-airspace"
+  ],
+  "page": null,
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "alerts",
+  "tracker": "nws-alerts",
+  "engine": {
+   "mode": "library",
+   "target": "ga-alerts"
+  },
+  "geometry": "unknown",
+  "time": "observed",
+  "perm": [
+   "nws-alerts"
+  ],
+  "page": "/layers/weather/us-weather-alerts-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "aqhi",
+  "tracker": "eccc-canada",
+  "engine": {
+   "mode": "none",
+   "target": null
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "environment-and-climate-change-canada-msc-geomet-ogc-api"
+  ],
+  "page": "/layers/weather/canada-air-quality-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": false,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "argo",
+  "tracker": "argo-floats",
+  "engine": {
+   "mode": "library",
+   "target": "ga-argo"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "argo-gdac"
+  ],
+  "page": "/layers/sea-and-outdoors/ocean-robot-floats-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "aurora",
+  "tracker": "aurora-ovation",
+  "engine": {
+   "mode": "none",
+   "target": null
+  },
+  "geometry": "unknown",
+  "time": "observed",
+  "perm": [
+   "noaa-swpc-ovation-aurora-services-swpc-noaa-gov"
+  ],
+  "page": null,
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": false,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "bikes",
+  "tracker": "bikeshare",
+  "engine": {
+   "mode": "none",
+   "target": null
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "oslo-bergen-trondheim-bysykkel-urban-sharing-gbfs-urbansharing-com",
+   "bicing-barcelona-publicbikesystem-net",
+   "bicimad-madrid-publicbikesystem-net"
+  ],
+  "page": "/layers/bike-share/city-bike-stations-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": false,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "bolides",
+  "tracker": "glm-bolides",
+  "engine": {
+   "mode": "library",
+   "target": "ga-bolides"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "nasa-glm-bolides"
+  ],
+  "page": "/layers/space/fireball-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "borderwait",
+  "tracker": "cbp-border-waits",
+  "engine": {
+   "mode": "library",
+   "target": "ga-borderwait"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "cbp-border-wait-times",
+   "bts-border-crossing-ports"
+  ],
+  "page": "/layers/infrastructure/us-border-wait-times-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "buoycams",
+  "tracker": "ndbc-buoycams",
+  "engine": {
+   "mode": "library",
+   "target": "ga-buoycams"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "ndbc-buoycams"
+  ],
+  "page": "/layers/sea-and-outdoors/ocean-buoy-cameras/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "caalerts",
+  "tracker": "eccc-canada",
+  "engine": {
+   "mode": "none",
+   "target": null
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "environment-and-climate-change-canada-msc-geomet-ogc-api"
+  ],
+  "page": "/layers/weather/canada-weather-alerts-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": false,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "cityplanes",
+  "tracker": "layer-flights",
+  "engine": {
+   "mode": "native",
+   "target": "flights"
+  },
+  "geometry": "unknown",
+  "time": "observed",
+  "perm": [
+   "adsb-lol",
+   "adsb-lol-point-api"
+  ],
+  "page": null,
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "coral",
+  "tracker": "coral-reef-watch",
+  "engine": {
+   "mode": "library",
+   "target": "ga-coral"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "noaa-coral-reef-watch"
+  ],
+  "page": "/layers/sea-and-outdoors/coral-bleaching-heat-stress-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "cyclones",
+  "tracker": "layer-weather-cyclones",
+  "engine": {
+   "mode": "native",
+   "target": "weather-cyclones"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "noaa-nhc-cphc-advisories-www-nhc-noaa-gov-currentstorms-json-the-mapservices-wea",
+   "joint-typhoon-warning-center-jtwc-warnings-www-metoc-navy-mil-jtwc-rss-jtwc-rss-"
+  ],
+  "page": "/layers/cyclones/hurricane-tracker/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "dams",
+  "tracker": "layer-local-dams",
+  "engine": {
+   "mode": "native",
+   "target": "local-dams"
+  },
+  "geometry": "unknown",
+  "time": "static",
+  "perm": [
+   "dams-706"
+  ],
+  "page": "/layers/infrastructure/dams-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "datacenters",
+  "tracker": "layer-local-datacenters",
+  "engine": {
+   "mode": "native",
+   "target": "local-datacenters"
+  },
+  "geometry": "unknown",
+  "time": "static",
+  "perm": [
+   "datacenters-4-352"
+  ],
+  "page": "/layers/infrastructure/data-centers-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "drought",
+  "tracker": "us-drought",
+  "engine": {
+   "mode": "none",
+   "target": null
+  },
+  "geometry": "unknown",
+  "time": "observed",
+  "perm": [
+   "us-drought-monitor-unl-edu"
+  ],
+  "page": null,
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": false,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "dwdwarn",
+  "tracker": "dwd-germany",
+  "engine": {
+   "mode": "library",
+   "target": "ga-dwdwarn"
+  },
+  "geometry": "area",
+  "time": "observed",
+  "perm": [
+   "dwd-warnings-geoserver"
+  ],
+  "page": "/layers/weather/germany-weather-warnings-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "emscfelt",
+  "tracker": "emsc-lastquake",
+  "engine": {
+   "mode": "library",
+   "target": "ga-emscfelt"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "emsc-seismicportal-eu"
+  ],
+  "page": "/layers/hazards/felt-reports-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "eonet",
+  "tracker": "nasa-eonet",
+  "engine": {
+   "mode": "none",
+   "target": null
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "nasa-eonet-open-natural-events-nasa-eonet-events-eonet-gsfc-nasa-gov"
+  ],
+  "page": "/layers/hazards/open-natural-events-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": false,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "epic",
+  "tracker": "dscovr-epic",
+  "engine": {
+   "mode": "library",
+   "target": "ga-epic"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "nasa-epic"
+  ],
+  "page": "/layers/space/whole-earth-photos-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "evde",
+  "tracker": "bnetza-chargers",
+  "engine": {
+   "mode": "library",
+   "target": "ga-evde"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "bnetza-ladesaeulenregister"
+  ],
+  "page": "/layers/infrastructure/ev-charging-germany/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "evfr",
+  "tracker": "irve-france",
+  "engine": {
+   "mode": "library",
+   "target": "ga-evfr"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "irve-france"
+  ],
+  "page": "/layers/infrastructure/ev-charging-france/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "evocm",
+  "tracker": "open-charge-map",
+  "engine": {
+   "mode": "library",
+   "target": "ga-evocm"
+  },
+  "geometry": "unknown",
+  "time": "observed",
+  "perm": [
+   "open-charge-map"
+  ],
+  "page": "/layers/infrastructure/ev-chargers-map/",
+  "done": {
+   "data": false,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "faastatus",
+  "tracker": "airport-delays",
+  "engine": {
+   "mode": "library",
+   "target": "ga-faastatus"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "faa-nas-airport-status",
+   "ourairports-data"
+  ],
+  "page": "/layers/flights/us-airport-delays-and-closures-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "fires",
+  "tracker": "fire-perimeters",
+  "engine": {
+   "mode": "library",
+   "target": "ga-fires"
+  },
+  "geometry": "area",
+  "time": "observed",
+  "perm": [
+   "nifc-wfigs-wildland-fire-interagency-geospatial-services-arcgis-feature-service"
+  ],
+  "page": "/layers/hazards/wildfire-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "flights",
+  "tracker": "layer-flights",
+  "engine": {
+   "mode": "native",
+   "target": "flights"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "adsb-lol",
+   "adsb-lol-point-api"
+  ],
+  "page": "/layers/flights/flights-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "floodeng",
+  "tracker": "ea-flood-england",
+  "engine": {
+   "mode": "library",
+   "target": "ga-floodeng"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "ea-flood-monitoring-england"
+  ],
+  "page": "/layers/weather/england-flood-warnings-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "fuelfr",
+  "tracker": "fuel-france",
+  "engine": {
+   "mode": "library",
+   "target": "ga-fuelfr"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "prix-carburants-france"
+  ],
+  "page": "/layers/fuel-france/cheapest-diesel-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "gbif",
+  "tracker": "gbif-occurrences",
+  "engine": {
+   "mode": "none",
+   "target": null
+  },
+  "geometry": "unknown",
+  "time": "observed",
+  "perm": [
+   "gbif-maps-api"
+  ],
+  "page": "/layers/sea-and-outdoors/wildlife-records-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": false,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "gvp",
+  "tracker": "gvp-volcanoes",
+  "engine": {
+   "mode": "library",
+   "target": "ga-gvp"
+  },
+  "geometry": "point",
+  "time": "static",
+  "perm": [
+   "holocene-volcanoes-smithsonian-gvp-gvp-holocene-volcanoes-webservices-volcano-si"
+  ],
+  "page": "/layers/hazards/volcano-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "heat",
+  "tracker": "layer-local-firms",
+  "engine": {
+   "mode": "none",
+   "target": null
+  },
+  "geometry": "unknown",
+  "time": "observed",
+  "perm": [
+   "nasa-firms-active-fires"
+  ],
+  "page": null,
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": false,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "heritage",
+  "tracker": "wikidata-landmarks",
+  "engine": {
+   "mode": "library",
+   "target": "ga-heritage"
+  },
+  "geometry": "point",
+  "time": "static",
+  "perm": [
+   "wikidata-sparql"
+  ],
+  "page": "/layers/sea-and-outdoors/world-heritage-sites-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "imocams",
+  "tracker": "imo-iceland-webcams",
+  "engine": {
+   "mode": "library",
+   "target": "ga-imocams"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "imo-iceland-webcams"
+  ],
+  "page": "/layers/weather/iceland-weather-webcams-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "inat",
+  "tracker": "wildlife-sightings",
+  "engine": {
+   "mode": "library",
+   "target": "ga-inat"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "inaturalist-observations"
+  ],
+  "page": "/layers/sea-and-outdoors/wildlife-sightings-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "jmacams",
+  "tracker": "jma-volcano-cams",
+  "engine": {
+   "mode": "library",
+   "target": "ga-jmacams"
+  },
+  "geometry": "point",
+  "time": "static",
+  "perm": [
+   "jma-volcano-cams"
+  ],
+  "page": "/layers/hazards/volcano-cameras-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "jmawarn",
+  "tracker": "jma-warnings",
+  "engine": {
+   "mode": "library",
+   "target": "ga-jmawarn"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "jma-bosai-warnings"
+  ],
+  "page": "/layers/weather/japan-weather-warnings-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "launches",
+  "tracker": "layer-rocket-launches",
+  "engine": {
+   "mode": "native",
+   "target": "rocket-launches"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "the-space-devs-launch-library-2-v2-3"
+  ],
+  "page": "/layers/space/rocket-launch-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "meteors",
+  "tracker": "gmn-meteors",
+  "engine": {
+   "mode": "library",
+   "target": "ga-meteors"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "gmn-trajectories"
+  ],
+  "page": "/layers/space/bright-meteors-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "milair",
+  "tracker": "military-flights",
+  "engine": {
+   "mode": "library",
+   "target": "ga-milair"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "adsb-lol",
+   "plane-alert-db"
+  ],
+  "page": "/layers/flights/military-aircraft-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "mines",
+  "tracker": "mines",
+  "engine": {
+   "mode": "library",
+   "target": "ga-mines"
+  },
+  "geometry": "point",
+  "time": "static",
+  "perm": [
+   "maus-mining-polygons"
+  ],
+  "page": "/layers/infrastructure/mining-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "news",
+  "tracker": "news-gdelt",
+  "engine": {
+   "mode": "none",
+   "target": null
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "gdelt-2-0-events-and-gkg-data-gdeltproject-org-gdeltv2-no-key-used-only-without-"
+  ],
+  "page": "/layers/news/news-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": false,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "no2",
+  "tracker": "no2-sentinel5p",
+  "engine": {
+   "mode": "none",
+   "target": null
+  },
+  "geometry": "unknown",
+  "time": "observed",
+  "perm": [
+   "nasa-gibs-wmts-tiles-worldview-snapshots-and-nasa-cmr-granule-catalog"
+  ],
+  "page": "/layers/air-quality/no2-pollution-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": false,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "npscams",
+  "tracker": "nps-webcams",
+  "engine": {
+   "mode": "library",
+   "target": "ga-npscams"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "nps-webcams-api"
+  ],
+  "page": "/layers/sea-and-outdoors/national-park-webcams/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "nuclear",
+  "tracker": "iaea-nuclear",
+  "engine": {
+   "mode": "library",
+   "target": "ga-nuclear"
+  },
+  "geometry": "point",
+  "time": "static",
+  "perm": [
+   "wikidata-sparql"
+  ],
+  "page": "/layers/infrastructure/nuclear-power-plants-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "nukeout",
+  "tracker": "eia-grid",
+  "engine": {
+   "mode": "library",
+   "target": "ga-nukeout"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "eia-api"
+  ],
+  "page": "/layers/infrastructure/us-nuclear-plants-out-today-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "parks",
+  "tracker": "wikidata-parks",
+  "engine": {
+   "mode": "library",
+   "target": "ga-parks"
+  },
+  "geometry": "point",
+  "time": "static",
+  "perm": [
+   "wikidata-sparql"
+  ],
+  "page": "/layers/sea-and-outdoors/national-parks-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "peaks",
+  "tracker": "wikidata-peaks",
+  "engine": {
+   "mode": "library",
+   "target": "ga-peaks"
+  },
+  "geometry": "point",
+  "time": "static",
+  "perm": [
+   "wikidata-sparql"
+  ],
+  "page": "/layers/sea-and-outdoors/mountain-height-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "pegel",
+  "tracker": "pegelonline",
+  "engine": {
+   "mode": "library",
+   "target": "ga-pegel"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "pegelonline-wsv"
+  ],
+  "page": "/layers/weather/germany-river-levels-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "phenocam",
+  "tracker": "phenocam",
+  "engine": {
+   "mode": "library",
+   "target": "ga-phenocam"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "phenocam"
+  ],
+  "page": "/layers/sea-and-outdoors/nature-cameras/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "ports",
+  "tracker": "nga-ports",
+  "engine": {
+   "mode": "library",
+   "target": "ga-ports"
+  },
+  "geometry": "point",
+  "time": "static",
+  "perm": [
+   "nga-world-port-index"
+  ],
+  "page": "/layers/sea-and-outdoors/world-ports-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "powerplants",
+  "tracker": "osm-energy-telecom",
+  "engine": {
+   "mode": "none",
+   "target": null
+  },
+  "geometry": "point",
+  "time": "static",
+  "perm": [
+   "openstreetmap"
+  ],
+  "page": "/layers/infrastructure/power-plants-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": false,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "quakes",
+  "tracker": "layer-earthquakes",
+  "engine": {
+   "mode": "native",
+   "target": "earthquakes"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "usgs"
+  ],
+  "page": "/layers/hazards/earthquake-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "radio",
+  "tracker": "layer-radio",
+  "engine": {
+   "mode": "native",
+   "target": "radio"
+  },
+  "geometry": "unknown",
+  "time": "observed",
+  "perm": [
+   "radio-browser"
+  ],
+  "page": "/layers/radio/world-radio-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "rivercams",
+  "tracker": "usgs-hivis",
+  "engine": {
+   "mode": "library",
+   "target": "ga-rivercams"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "usgs-hivis"
+  ],
+  "page": "/layers/weather/river-cameras/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "rivflood",
+  "tracker": "usgs-river-gauges",
+  "engine": {
+   "mode": "library",
+   "target": "ga-rivflood"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "nws-river-gauges"
+  ],
+  "page": "/layers/weather/us-rivers-in-flood-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "safecast",
+  "tracker": "safecast-radiation",
+  "engine": {
+   "mode": "library",
+   "target": "ga-safecast"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "safecast-measurements"
+  ],
+  "page": "/layers/hazards/radiation-readings-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "seaice",
+  "tracker": "nsidc-sea-ice",
+  "engine": {
+   "mode": "none",
+   "target": null
+  },
+  "geometry": "unknown",
+  "time": "observed",
+  "perm": [
+   "nasa-gibs-wmts-tiles-worldview-snapshots-and-nasa-cmr-granule-catalog"
+  ],
+  "page": "/layers/sea-and-outdoors/sea-ice-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": false,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "ships",
+  "tracker": "digitraffic-marine-ais",
+  "engine": {
+   "mode": "library",
+   "target": "ga-ships"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "digitraffic-marine-ais"
+  ],
+  "page": "/layers/ships/ships-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "snowdepth",
+  "tracker": "nohrsc-snow",
+  "engine": {
+   "mode": "library",
+   "target": "ga-snowdepth"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "nohrsc-snow-depth"
+  ],
+  "page": "/layers/weather/snow-depth-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "sondes",
+  "tracker": "sondehub-balloons",
+  "engine": {
+   "mode": "library",
+   "target": "ga-sondes"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "sondehub-radiosondes"
+  ],
+  "page": "/layers/flights/weather-balloons-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "spacewx",
+  "tracker": "swpc-solar-panel",
+  "engine": {
+   "mode": "none",
+   "target": null
+  },
+  "geometry": "unknown",
+  "time": "observed",
+  "perm": [
+   "noaa-swpc-ovation-aurora-services-swpc-noaa-gov"
+  ],
+  "page": null,
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": false,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "stations",
+  "tracker": "layer-satellites",
+  "engine": {
+   "mode": "native",
+   "target": "satellites"
+  },
+  "geometry": "unknown",
+  "time": "observed",
+  "perm": [
+   "celestrak"
+  ],
+  "page": null,
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "sun",
+  "tracker": "nasa-sdo-sun",
+  "engine": {
+   "mode": "library",
+   "target": "ga-sun"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "nasa-sdo-sun"
+  ],
+  "page": "/layers/space/the-sun-now-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "tides",
+  "tracker": "noaa-tides",
+  "engine": {
+   "mode": "none",
+   "target": null
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "us-tide-stations-noaa-co-ops-noaa-tide-stations-api-tidesandcurrents-noaa-gov"
+  ],
+  "page": "/layers/sea-and-outdoors/tide-stations-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": false,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "trains",
+  "tracker": "layer-rail",
+  "engine": {
+   "mode": "native",
+   "target": "rail"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "vr-finland-rata-digitraffic-fi"
+  ],
+  "page": "/layers/trains/trains-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "trainsus",
+  "tracker": "layer-rail",
+  "engine": {
+   "mode": "native",
+   "target": "rail"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "mbta-rail-cdn-mbta-com",
+   "septa-regional-rail-www3-septa-org-github-com"
+  ],
+  "page": "/layers/trains/us-trains-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "transitus",
+  "tracker": "us-transit-mbta-septa",
+  "engine": {
+   "mode": "none",
+   "target": null
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "mbta-massdot-cdn-mbta-com",
+   "septa-trolleys-www3-septa-org-github-com"
+  ],
+  "page": "/layers/trains/buses-and-trolleys-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": false,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "travel",
+  "tracker": "travel-advisories",
+  "engine": {
+   "mode": "library",
+   "target": "ga-travel"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "state-dept-travel-advisories",
+   "wmo-swic"
+  ],
+  "page": "/layers/news/us-travel-advisories-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "tsunami",
+  "tracker": "tsunami-warnings",
+  "engine": {
+   "mode": "library",
+   "target": "ga-tsunami"
+  },
+  "geometry": "point",
+  "time": "static",
+  "perm": [
+   "nws-tsunami-warning-centers"
+  ],
+  "page": "/layers/hazards/tsunami-messages-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "viewpoints",
+  "tracker": "osm-viewpoints",
+  "engine": {
+   "mode": "none",
+   "target": null
+  },
+  "geometry": "point",
+  "time": "static",
+  "perm": [
+   "openstreetmap"
+  ],
+  "page": "/layers/sea-and-outdoors/viewpoint-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": false,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "volcanoes",
+  "tracker": "usgs-volcano-alerts",
+  "engine": {
+   "mode": "library",
+   "target": "ga-volcanoes"
+  },
+  "geometry": "point",
+  "time": "static",
+  "perm": [
+   "usgs-volcano-alerts-hans"
+  ],
+  "page": "/layers/hazards/us-volcanoes-on-alert-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "whales",
+  "tracker": "acartia-whales",
+  "engine": {
+   "mode": "none",
+   "target": null
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "acartia-acartia-io-api-v1-sightings-current"
+  ],
+  "page": "/layers/sea-and-outdoors/whale-sightings-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": false,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "wind",
+  "tracker": "layer-wind",
+  "engine": {
+   "mode": "native",
+   "target": "wind"
+  },
+  "geometry": "unknown",
+  "time": "observed",
+  "perm": [
+   "noaa-gfs-wind-noaa-gfs-bdp-pds-s3-amazonaws-com"
+  ],
+  "page": null,
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "wind_us",
+  "tracker": "us-wind-turbines",
+  "engine": {
+   "mode": "library",
+   "target": "ga-wind-us"
+  },
+  "geometry": "point",
+  "time": "static",
+  "perm": [
+   "usgs-uswtdb"
+  ],
+  "page": "/layers/infrastructure/us-wind-farms-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "wmowarn",
+  "tracker": "wmo-swic",
+  "engine": {
+   "mode": "library",
+   "target": "ga-wmowarn"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "wmo-swic"
+  ],
+  "page": "/layers/weather/world-weather-warnings-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ },
+ {
+  "id": "wrecks",
+  "tracker": "layer-shipwrecks",
+  "engine": {
+   "mode": "native",
+   "target": "shipwrecks"
+  },
+  "geometry": "point",
+  "time": "observed",
+  "perm": [
+   "emodnet-human-activities-ship-wrecks-ows-emodnet-humanactivities-eu-wfs-layer-em",
+   "wikidata-shipwrecks-query-wikidata-org-sparql"
+  ],
+  "page": "/layers/sea-and-outdoors/shipwreck-map/",
+  "done": {
+   "data": true,
+   "licence": true,
+   "engineDrawn": true,
+   "browserProof": false,
+   "phoneProof": false
+  }
+ }
+]

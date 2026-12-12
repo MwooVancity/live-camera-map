@@ -1,0 +1,24 @@
+# Archived decisions (moved from docs/decisions/ on 2026-12-11)
+Judged against code on 2026-12-11. STILL-TRUE = code still works this way; SUPERSEDED = later rule/file replaced it; HISTORICAL = record of a past session or research.
+- 2026-11-28-beautiful-design-seo-helpfulness.md, 2026-11-28: design/SEO spec. SUPERSEDED: keeps name "God's Eye View" (line 3); CLAUDE.md brand is God's Atlas.
+- 2026-11-28-big-picture-round1.md, 2026-11-28: info-gain debate 1. HISTORICAL: plan.md holds the order.
+- 2026-11-28-big-picture-round2.md, 2026-11-28: split river vs traffic cameras, build order. HISTORICAL: items tested in site/tests/round2.test.mjs.
+- 2026-11-28-catalogue-audit.md, 2026-11-28: catalogue-audit.mjs output (24,382 cameras). HISTORICAL snapshot.
+- 2026-11-28-four-way-plan-beat-competitors.md, 2026-11-28: beat Argos/clones plan. SUPERSEDED by CLAUDE.md Goal (owner 12-08).
+- 2026-11-28-gev-layer-parity.md, 2026-11-28: GEV layer port check. SUPERSEDED by data/layer-index.json + layer-completeness test.
+- 2026-11-28-guides-plan.md, 2026-11-28: ranked guide list. HISTORICAL: order in plan.md.
+- 2026-11-28-guides-to-be-number-one.md, 2026-11-28: guides ranking. HISTORICAL.
+- 2026-11-28-website-design.md, 2026-11-28: design debate. SUPERSEDED (its line 52 defers to beautiful-design, itself superseded).
+- argos-camera-supply-sample-2026-11-25.md / argos-infrastructure-2026-11-24.md / argos-rea-2026-11-25.md / argos-teardown-2026-11-23.md: rival research. HISTORICAL.
+- baseline.md, 2026-11-21: GEV baseline exit codes. HISTORICAL: gev-baseline.yml runs it now.
+- bc-health-stale-limit.md, 2026-11-22: DriveBC 3 workers/300 ms/HEAD/4 h. STILL-TRUE: ops/health/check.mjs:86.
+- code-review-2026-11-25.md, 2026-11-25: whole-project review. HISTORICAL.
+- day4-search-design.md, 2026-11-23: static sharded search index. STILL-TRUE (partly checked): search-core.mjs shards.
+- github-repos-2026-11-26.md, 2026-11-26: repo leads + licences. HISTORICAL: recheck licences before use.
+- red-team-round3.md, 2026-11-21: kill criteria, session order. HISTORICAL: gev/ rule now in CLAUDE.md.
+- review-2026-11-22-chatgpt-vs-argos.md, 2026-11-22: page comparison. HISTORICAL except road order (roads.mjs:5).
+- scan-policy.md, 2026-11-22: release blockers. STILL-TRUE: session3b-scan.yml exists.
+- session3-findings.md, 2026-11-22: deploy spike. HISTORICAL: runbook.md is current.
+- session4-findings.md, 2026-11-22: restricted-source exclusion. STILL-TRUE: exclusion-map.json + passing test.
+- url-map.md, 2026-11-23: country-level URLs, no redirects. STILL-TRUE: pages/cameras/[country], pages/roads.
+- worktrees.md, 2026-11-25: per-agent worktrees. STILL-TRUE: ops/worktree/worktree.mjs + passing test.

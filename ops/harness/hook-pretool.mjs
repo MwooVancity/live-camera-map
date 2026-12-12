@@ -55,7 +55,8 @@ export function decide(tool, input) {
   // A NEW .md file in this project is refused, except the ChatGPT packets, the archive and one-page site docs that already exist.
   if (tool === 'Write' && typeof input.file_path === 'string' && /\.md$/i.test(input.file_path)) {
     const full = resolve(ROOT, input.file_path), rel = relative(ROOT, full).replaceAll('\\', '/');
-    if (!rel.startsWith('..') && !isAbsolute(rel) && !/^docs\/(archive|chatgpt-prompts)\//.test(rel) && !existsSync(full)) {
+    // 2026-12-11 owner approved six planning documents ("ok. do it all"): SPEC.md and ARCHITECTURE.md join plan.md and CLAUDE.md.
+    if (!rel.startsWith('..') && !isAbsolute(rel) && !/^docs\/(archive|chatgpt-prompts)\//.test(rel) && !/^(SPEC|ARCHITECTURE)\.md$/.test(rel) && !existsSync(full)) {
       return 'no new .md files. Tasks and decisions go in plan.md (one line each); long evidence goes at the end of its packet in docs/chatgpt-prompts/.';
     }
   }

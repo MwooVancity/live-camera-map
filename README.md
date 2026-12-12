@@ -2,7 +2,7 @@
 
 A fully free live world map and camera directory (no paywall, no account wall), built on God's Eye View with Argos Atlas as the blueprint.
 
-Read first: `CLAUDE.md` (rules), `plan.md` (decisions and build order), `docs/decisions/red-team-round3.md` (gates and kill criteria).
+Read first: `CLAUDE.md` (rules), `plan.md` (decisions and build order), `docs/archive/decisions/red-team-round3.md` (gates and kill criteria).
 
 ## Layout
 - `gev/` upstream God's Eye View. NOT in this folder yet. Clone it and pin: `git clone https://github.com/bilawalsidhu/gods-eye-view gev && cd gev && git checkout $(cut -d' ' -f1 ../ops/upstream-base.txt)`. Never edit it.
