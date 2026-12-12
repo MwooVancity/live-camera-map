@@ -24,8 +24,8 @@
   "id": "airquality",
   "tracker": "air-quality",
   "engine": {
-   "mode": "none",
-   "target": null
+   "mode": "library",
+   "target": "ga-airquality"
   },
   "geometry": "unknown",
   "time": "observed",
@@ -36,7 +36,7 @@
   "done": {
    "data": false,
    "licence": true,
-   "engineDrawn": false,
+   "engineDrawn": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -87,8 +87,8 @@
   "id": "aqhi",
   "tracker": "eccc-canada",
   "engine": {
-   "mode": "none",
-   "target": null
+   "mode": "library",
+   "target": "ga-aqhi"
   },
   "geometry": "point",
   "time": "observed",
@@ -99,7 +99,7 @@
   "done": {
    "data": true,
    "licence": true,
-   "engineDrawn": false,
+   "engineDrawn": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -237,8 +237,8 @@
   "id": "caalerts",
   "tracker": "eccc-canada",
   "engine": {
-   "mode": "none",
-   "target": null
+   "mode": "library",
+   "target": "ga-caalerts"
   },
   "geometry": "point",
   "time": "observed",
@@ -249,7 +249,7 @@
   "done": {
    "data": true,
    "licence": true,
-   "engineDrawn": false,
+   "engineDrawn": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -893,8 +893,8 @@
   "id": "news",
   "tracker": "news-gdelt",
   "engine": {
-   "mode": "none",
-   "target": null
+   "mode": "library",
+   "target": "ga-news"
   },
   "geometry": "point",
   "time": "observed",
@@ -905,7 +905,7 @@
   "done": {
    "data": true,
    "licence": true,
-   "engineDrawn": false,
+   "engineDrawn": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1103,8 +1103,8 @@
   "id": "powerplants",
   "tracker": "osm-energy-telecom",
   "engine": {
-   "mode": "none",
-   "target": null
+   "mode": "library",
+   "target": "ga-powerplants"
   },
   "geometry": "point",
   "time": "static",
@@ -1115,7 +1115,7 @@
   "done": {
    "data": true,
    "licence": true,
-   "engineDrawn": false,
+   "engineDrawn": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1376,8 +1376,8 @@
   "id": "tides",
   "tracker": "noaa-tides",
   "engine": {
-   "mode": "none",
-   "target": null
+   "mode": "library",
+   "target": "ga-tides"
   },
   "geometry": "point",
   "time": "observed",
@@ -1388,7 +1388,7 @@
   "done": {
    "data": true,
    "licence": true,
-   "engineDrawn": false,
+   "engineDrawn": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1505,8 +1505,8 @@
   "id": "viewpoints",
   "tracker": "osm-viewpoints",
   "engine": {
-   "mode": "none",
-   "target": null
+   "mode": "library",
+   "target": "ga-viewpoints"
   },
   "geometry": "point",
   "time": "static",
@@ -1517,7 +1517,7 @@
   "done": {
    "data": true,
    "licence": true,
-   "engineDrawn": false,
+   "engineDrawn": true,
    "browserProof": false,
    "phoneProof": false
   }

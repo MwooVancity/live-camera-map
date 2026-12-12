@@ -260,7 +260,8 @@
         "status": "unverified",
         "quote": "",
         "url": ""
-      }
+      },
+      "termsUrl": "https://www.openstreetmap.org/copyright"
     },
     {
       "id": "google-map-tiles-api-photorealistic-3d-tiles-places-geocoding",
@@ -730,7 +731,8 @@
       },
       "metadataGrandfather": {
         "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear, so no sentence permits publishing names and coordinates"
-      }
+      },
+      "termsUrl": "https://eccc-msc.github.io/open-data/licence/readme_en/"
     },
     {
       "id": "nasa-gibs-wmts-tiles-worldview-snapshots-and-nasa-cmr-granule-catalog",
@@ -869,7 +871,8 @@
       },
       "metadataGrandfather": {
         "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear, so no sentence permits publishing names and coordinates"
-      }
+      },
+      "termsUrl": "https://www.gdeltproject.org/about.html"
     },
     {
       "id": "liveuamap-a-liveuamap-com-api-liveuamap-api-key-optional-paid-used-only-without-",
@@ -6695,7 +6698,8 @@
         "status": "unverified",
         "quote": "",
         "url": ""
-      }
+      },
+      "termsUrl": "https://tidesandcurrents.noaa.gov/disclaimers.html"
     },
     {
       "id": "digitale-orthophotos-nrw-dop-10-cm-nrw-dop-www-wms-nrw-de",
@@ -9153,7 +9157,8 @@
       "metadataGrandfather": {
         "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear, so no sentence permits publishing names and coordinates"
       },
-      "recheck20261208": "Read https://docs.openaq.org/about/terms: \"utilizing our official, hosted API implementation to develop products or services that substantially duplicate or directly compete with OpenAQ’s core offerings is prohibited.\" Attribution to OpenAQ required. Whether our PM2.5 globe competes is an owner decision (plan.md OWNER). CORRECTION 12-08: OpenAQ (Russ Biggs) answered by email 12-07: \"Anyone can use OpenAQ data, including for commercial purposes if the license permits it, and as long as they follow our Terms of Use\"; conditions: registered key, rate limits, credit \"Air quality data: OpenAQ (openaq.org)\", each station shows its provider and licence. Recorded in data/permission-requests.json. Layer card now shows both."
+      "recheck20261208": "Read https://docs.openaq.org/about/terms: \"utilizing our official, hosted API implementation to develop products or services that substantially duplicate or directly compete with OpenAQ’s core offerings is prohibited.\" Attribution to OpenAQ required. Whether our PM2.5 globe competes is an owner decision (plan.md OWNER). CORRECTION 12-08: OpenAQ (Russ Biggs) answered by email 12-07: \"Anyone can use OpenAQ data, including for commercial purposes if the license permits it, and as long as they follow our Terms of Use\"; conditions: registered key, rate limits, credit \"Air quality data: OpenAQ (openaq.org)\", each station shows its provider and licence. Recorded in data/permission-requests.json. Layer card now shows both.",
+      "termsUrl": "https://docs.openaq.org/about/terms"
     },
     {
       "id": "european-air-quality-index-european-environment-agency-airindex-eea-europa-eu",

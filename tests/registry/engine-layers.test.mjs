@@ -16,3 +16,5 @@ console.log(`engine-layers: ${entries.length} entries pass the engine validator`
 import { readFileSync } from 'node:fs';
 const saved = JSON.parse(readFileSync(new URL('../../ops/deploy/engine-entries.json', import.meta.url), 'utf8'));
 assert.deepEqual(saved, { entries, ledger }, 'ops/deploy/engine-entries.json is stale: run node ops/deploy/engine-layers.mjs');
+// T2 edge case: a licence row's termsUrl that is not a plain https link (http, javascript:, blank) must not open a layer
+for (const e of entries) assert.match(e.licence.url, /^https:\/\/\S+$/, `${e.id}: licence url is not https`);

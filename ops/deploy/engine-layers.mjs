@@ -30,7 +30,8 @@ function ledgerFor(ids) {
 export function engineEntries() {
   // Fail closed (ChatGPT review 12-10): EVERY licence row of the job must exist, be on, shippable, and name a real terms URL.
   const rows = (id) => (PARTS[id].perm || []).map((p) => permRows.find((r) => r.id === p));
-  const termsUrl = (r) => r && httpsUrl(r.statusReason || '', r.provenance || '', r.licence || '');
+  // termsUrl: the source's own terms page, opened and read before it is added (T2 2026-12-12); only https counts
+  const termsUrl = (r) => r && (/^https:\/\/\S+$/.test(r.termsUrl || '') ? r.termsUrl : httpsUrl(r.statusReason || '', r.provenance || '', r.licence || ''));
   const ok = (id) => rows(id).length > 0 && rows(id).every((r) => r && r.enabled !== false && !r.mustNotShip && termsUrl(r));
   const ids = Object.keys(GLOBE).filter((id) => !(id in ENGINE) && GLOBE[id].item && PARTS[id] && ok(id)).sort();
   const entries = ids.map((id) => {

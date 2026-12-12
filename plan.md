@@ -15,7 +15,7 @@ Source of truth for HOW to build: ops/harness/hard-rules.json (12 rules, test op
 3. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
 
 ## Facts to keep
-- 12-12 curl: 27 ex-empty layers (run 48918226412) >0 features live (deploy 48924988674): alerts 474 borderwait 76 buoycams 62 dwdwarn 639 emscfelt 27 evocm 20000 faastatus 3 fires 24 floodeng 4 fuelfr 1500 imocams 6 inat 200 jmawarn 39 meteors 1614 milair 46 npscams 234 pegel 691 phenocam 440 rivercams 964 rivflood 39 safecast 159 ships 244 snowdepth 1965 sondes 213 sun 1 travel 193 wmowarn 55.
+- 12-12 T2: browser run 48928016910: 132/132 ok. +7 engine layers (airquality aqhi caalerts news powerplants tides viewpoints; termsUrl read). Not in engine: bikes transitus eonet whales (no terms page read: bicing, MBTA, NASA 403, Acartia); aurora drought heat spacewx gbif no2 seaice (no point item).
 - 12-10 OSM: viewpoints from our planet pass (cron 2nd monthly, ops/deploy/osm-monthly.sh); parks from Wikidata (OSM outlines need >1.7 GB RAM); trails/power lines cut. ODbL layers offered at /data/odbl/.
 - 12-10 live check (curl godsatlas.com): noindex on; NO2, sea ice, GBIF, ports, snow depth, nuclear layers live; cameras AZ 678, WI 461, AK 658, MB 47, NB 66.
 - OSM verdict 12-10 (packet 2026-12-10-own-overpass.md): no Overpass, no new IP; own server passes only. Owner: no new spend.

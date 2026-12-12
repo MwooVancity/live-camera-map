@@ -57,6 +57,62 @@
    "reviewed": "2026-12-08"
   },
   {
+   "id": "ga-airquality",
+   "kind": "dataset",
+   "family": "environment",
+   "title": "PM2.5 stations",
+   "provider": "OpenAQ",
+   "description": "PM2.5 stations, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/airquality.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#a0e7a0",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    },
+    "rank": {
+     "field": "rank",
+     "order": "desc"
+    }
+   },
+   "licence": {
+    "name": "OpenAQ terms; the originating network's licence applies to each station",
+    "url": "https://docs.openaq.org/about/terms"
+   },
+   "attribution": {
+    "text": "Air quality data: OpenAQ (openaq.org); each station shows its own provider and licence"
+   },
+   "status": "community",
+   "reviewed": "2026-12-01"
+  },
+  {
    "id": "ga-alerts",
    "kind": "dataset",
    "family": "weather",
@@ -111,6 +167,62 @@
    },
    "status": "community",
    "reviewed": "2026-11-22"
+  },
+  {
+   "id": "ga-aqhi",
+   "kind": "dataset",
+   "family": "weather",
+   "title": "Canada air quality",
+   "provider": "Environment and Climate Change …",
+   "description": "Canada air quality, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/aqhi.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#7cffb2",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    },
+    "rank": {
+     "field": "rank",
+     "order": "desc"
+    }
+   },
+   "licence": {
+    "name": "ECCC Data Servers End-use Licence (open, attribution required, no endorsement i…",
+    "url": "https://eccc-msc.github.io/open-data/licence/readme_en/"
+   },
+   "attribution": {
+    "text": "\"Contains information licensed under the Environment and Climate Change Canada Data Servers End-use Licence\""
+   },
+   "status": "community",
+   "reviewed": "2026-11-24"
   },
   {
    "id": "ga-argo",
@@ -335,6 +447,62 @@
    },
    "status": "community",
    "reviewed": "2026-12-08"
+  },
+  {
+   "id": "ga-caalerts",
+   "kind": "dataset",
+   "family": "weather",
+   "title": "Canada weather alerts",
+   "provider": "Environment and Climate Change …",
+   "description": "Canada weather alerts, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/caalerts.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#ff9ecb",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    },
+    "rank": {
+     "field": "rank",
+     "order": "desc"
+    }
+   },
+   "licence": {
+    "name": "ECCC Data Servers End-use Licence (open, attribution required, no endorsement i…",
+    "url": "https://eccc-msc.github.io/open-data/licence/readme_en/"
+   },
+   "attribution": {
+    "text": "\"Contains information licensed under the Environment and Climate Change Canada Data Servers End-use Licence\""
+   },
+   "status": "community",
+   "reviewed": "2026-11-24"
   },
   {
    "id": "ga-coral",
@@ -1457,6 +1625,62 @@
    "reviewed": "2026-12-08"
   },
   {
+   "id": "ga-news",
+   "kind": "dataset",
+   "family": "events",
+   "title": "News",
+   "provider": "GDELT 2.0 events and GKG",
+   "description": "News, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/news.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#ffb703",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    },
+    "rank": {
+     "field": "rank",
+     "order": "desc"
+    }
+   },
+   "licence": {
+    "name": "GDELT Terms of Use",
+    "url": "https://www.gdeltproject.org/about.html"
+   },
+   "attribution": {
+    "text": "\"GDELT Project\" with a link to gdeltproject.org in the Data attribution popover; \"via GDELT Project\", the publisher's domain and the article link on every card"
+   },
+   "status": "community",
+   "reviewed": "2026-11-24"
+  },
+  {
    "id": "ga-npscams",
    "kind": "dataset",
    "family": "environment",
@@ -1905,6 +2129,62 @@
    "reviewed": "2026-12-08"
   },
   {
+   "id": "ga-powerplants",
+   "kind": "dataset",
+   "family": "infrastructure",
+   "title": "Power plants",
+   "provider": "OpenStreetMap",
+   "description": "Power plants, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/powerplants.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#ffd60a",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    },
+    "rank": {
+     "field": "rank",
+     "order": "desc"
+    }
+   },
+   "licence": {
+    "name": "ODbL 1",
+    "url": "https://www.openstreetmap.org/copyright"
+   },
+   "attribution": {
+    "text": "© OpenStreetMap contributors"
+   },
+   "status": "community",
+   "reviewed": "2026-11-22"
+  },
+  {
    "id": "ga-rivercams",
    "kind": "dataset",
    "family": "weather",
@@ -2297,6 +2577,62 @@
    "reviewed": "2026-12-08"
   },
   {
+   "id": "ga-tides",
+   "kind": "dataset",
+   "family": "environment",
+   "title": "Tide stations (US)",
+   "provider": "US tide stations",
+   "description": "Tide stations (US), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/tides.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#48cae4",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    },
+    "rank": {
+     "field": "rank",
+     "order": "desc"
+    }
+   },
+   "licence": {
+    "name": "NOAA data",
+    "url": "https://tidesandcurrents.noaa.gov/disclaimers.html"
+   },
+   "attribution": {
+    "text": "\"NOAA Center for Operational Oceanographic Products and Services (CO-OPS)\""
+   },
+   "status": "community",
+   "reviewed": "2026-11-22"
+  },
+  {
    "id": "ga-travel",
    "kind": "dataset",
    "family": "events",
@@ -2407,6 +2743,62 @@
    },
    "status": "community",
    "reviewed": "2026-12-08"
+  },
+  {
+   "id": "ga-viewpoints",
+   "kind": "dataset",
+   "family": "environment",
+   "title": "Viewpoints",
+   "provider": "OpenStreetMap",
+   "description": "Viewpoints, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/viewpoints.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#90e0ef",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    },
+    "rank": {
+     "field": "rank",
+     "order": "desc"
+    }
+   },
+   "licence": {
+    "name": "ODbL 1",
+    "url": "https://www.openstreetmap.org/copyright"
+   },
+   "attribution": {
+    "text": "© OpenStreetMap contributors"
+   },
+   "status": "community",
+   "reviewed": "2026-11-22"
   },
   {
    "id": "ga-volcanoes",
@@ -2793,6 +3185,10 @@
   [
    "ga-fires",
    "xh"
+  ],
+  [
+   "ga-news",
+   "xi"
   ]
  ]
 }
