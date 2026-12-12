@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const THIN_MAX = 8; // 12-12: 20000 cap x5; inat, fuelfr, wrecks fixed in code, live after the next deploy (were unknown, now measured)
-const UNKNOWN_MAX = 64; // 12-12: no source total checked yet (fuelfr, wrecks measured)
+const UNKNOWN_MAX = 59; // 12-12: no source total checked yet (fuelfr, wrecks, evde, wind_us, radio, datacenters, dams measured)
 const NARROW_MAX = 5; // 12-12: cityplanes bikes transitus ships imocams, scope not approved by the owner
 const read = (p) => JSON.parse(readFileSync(new URL('../../' + p, import.meta.url), 'utf8'));
 const cov = read('data/coverage.json'), ids = Object.keys(read('data/layer-index.json').layers);

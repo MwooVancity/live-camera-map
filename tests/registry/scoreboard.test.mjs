@@ -23,3 +23,8 @@ test('0 rows and an empty browser view is FAIL', () => assert.equal(by(score(cov
 test('a missing licence is FAIL even with full data', () => assert.equal(by(score(cov, proof, spec)).nolic, 'FAIL'));
 test('an unknown source total is UNKNOWN, not PASS', () => assert.equal(by(score(cov, proof, spec)).unk, 'UNKNOWN'));
 test('no browser run at all: nothing is PASS', () => assert.ok(!Object.values(by(score(cov, null, spec))).includes('PASS')));
+test('grouped (every source row counted into a group) passes coverage; an empty group layer fails', () => {
+  const s = score({ min: 0.9, layers: { g: { kind: 'grouped', live: 401, total: 118916 }, z: { kind: 'grouped', live: 0, total: 5 } } }, null, []);
+  assert.equal(s.rows.find((r) => r.id === 'g').checks.coverage, 'PASS');
+  assert.equal(s.rows.find((r) => r.id === 'z').checks.coverage, 'FAIL');
+});

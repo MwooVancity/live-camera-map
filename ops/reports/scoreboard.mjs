@@ -12,7 +12,7 @@ export function score(cov, proof, spec) {
   const rows = Object.entries(cov.layers).map(([id, c]) => {
     const s = specById.get(id), checks = {};
     checks.coverage = c.kind === 'known' ? (c.live > 0 && c.live >= cov.min * c.total ? 'PASS' : c.live > 0 ? 'PARTIAL' : 'FAIL')
-      : c.kind === 'by-design' ? (c.ownerApproved ? 'PASS' : 'UNKNOWN') : 'UNKNOWN';
+      : c.kind === 'grouped' ? (c.total > 0 && c.live > 0 ? 'PASS' : 'FAIL') : c.kind === 'by-design' ? (c.ownerApproved ? 'PASS' : 'UNKNOWN') : 'UNKNOWN';
     const p = proof?.layers?.[s?.engine?.target] || proof?.layers?.[id];
     const views = p ? Object.values(p.views) : [];
     checks.browser = !views.length ? 'UNKNOWN' : views.every((v) => v.status === 'ok') && views.length >= 2 ? 'PASS' : views.some((v) => v.status === 'broken' || v.status === 'empty') ? 'FAIL' : 'UNKNOWN';

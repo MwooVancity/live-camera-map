@@ -323,27 +323,27 @@
    "id": "dams",
    "status": "UNKNOWN",
    "checks": {
-    "coverage": "UNKNOWN",
+    "coverage": "PASS",
     "browser": "PASS",
     "card": "UNKNOWN",
     "licence": "PASS"
    },
-   "live": null,
-   "total": null,
-   "why": "drawn by the engine itself (no engine-data file); not checked"
+   "live": 705,
+   "total": 706,
+   "why": "engine-drawn layer: live = rows in our snapshot"
   },
   {
    "id": "datacenters",
    "status": "UNKNOWN",
    "checks": {
-    "coverage": "UNKNOWN",
+    "coverage": "PASS",
     "browser": "PASS",
     "card": "UNKNOWN",
     "licence": "PASS"
    },
-   "live": null,
-   "total": null,
-   "why": "drawn by the engine itself (no engine-data file); not checked"
+   "live": 4352,
+   "total": 4352,
+   "why": "engine-drawn layer: live = rows in our snapshot"
   },
   {
    "id": "drought",
@@ -414,14 +414,14 @@
    "id": "evde",
    "status": "UNKNOWN",
    "checks": {
-    "coverage": "UNKNOWN",
+    "coverage": "PASS",
     "browser": "PASS",
     "card": "UNKNOWN",
     "licence": "PASS"
    },
    "live": 401,
-   "total": null,
-   "why": "no source total checked yet"
+   "total": 118916,
+   "why": "every charger counted into its district (401 groups)"
   },
   {
    "id": "evfr",
@@ -752,14 +752,14 @@
    "id": "radio",
    "status": "UNKNOWN",
    "checks": {
-    "coverage": "UNKNOWN",
+    "coverage": "PASS",
     "browser": "PASS",
     "card": "UNKNOWN",
     "licence": "PASS"
    },
-   "live": null,
-   "total": null,
-   "why": "drawn by the engine itself (no engine-data file); not checked"
+   "live": 750,
+   "total": 750,
+   "why": "engine-drawn layer: live = rows in our snapshot"
   },
   {
    "id": "rivercams",
@@ -999,14 +999,14 @@
    "id": "wind_us",
    "status": "UNKNOWN",
    "checks": {
-    "coverage": "UNKNOWN",
+    "coverage": "PASS",
     "browser": "PASS",
     "card": "UNKNOWN",
     "licence": "PASS"
    },
    "live": 1825,
-   "total": null,
-   "why": "no source total checked yet"
+   "total": 77839,
+   "why": "every turbine counted into its wind farm (1,825 groups)"
   },
   {
    "id": "wmowarn",
