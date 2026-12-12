@@ -27,7 +27,7 @@
     },
     {
       "id": "R2",
-      "rule": "A layer is not done until a browser opens its route or lib= token in the real engine and sees it drawn (desktop + phone screenshot).",
+      "rule": "A layer is not done until a browser opens its route or lib= token in the real engine and sees it drawn (desktop + phone screenshot). Acceptance (A8) = that layer's OWN report entry, status ok and card seen, per view (acceptance() in ops/deploy/layers-spec.mjs, tested by tests/registry/layers-spec.test.mjs); open-globe 4/4 never counts.",
       "guard": "tests/browser/engine-layers.browser.test.mjs",
       "status": "built",
       "catches": "12-10/11: 46 layers counted done while visitors could not see them; live map was a dev server without them. Runs in .github/workflows/browser-layers.yml (desktop + phone screenshots, report.json).",

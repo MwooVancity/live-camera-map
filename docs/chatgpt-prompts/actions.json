@@ -532,8 +532,8 @@
                 "id": "A8",
                 "item": "Acceptance for a layer = its own browser draw + card, never the open-globe 4/4 test",
                 "decision": "do",
-                "status": "todo",
-                "ref": "plan.md item 13 round 3 definition"
+                "status": "done",
+                "ref": "T09 round 3: acceptance() in ops/deploy/layers-spec.mjs, guard tests/registry/layers-spec.test.mjs"
             },
             {
                 "id": "A9",

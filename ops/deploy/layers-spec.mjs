@@ -1,6 +1,6 @@
 // Builds layers.spec.json: one record per data job in data/layer-index.json. Run: node ops/deploy/layers-spec.mjs
 // Checked by tests/registry/layers-spec.test.mjs (committed file must equal this output).
-import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = new URL('../../', import.meta.url);
@@ -20,8 +20,8 @@ export async function build() {
   const routes = new Map(LAYERS.map((l) => [l.id, l]));
   const perms = new Map(json('data/source-permissions.json').sources.map((s) => [s.id, s.commercialStatus]));
   const parts = json('data/conditions/layers.json').parts;
-  const browserDir = new URL('tests/browser/', root);
-  const browserFiles = existsSync(browserDir) ? readdirSync(browserDir) : [];
+  const proofFile = new URL('data/browser-proof.json', root); // committed copy of a browser-layers report.json (results[])
+  const results = existsSync(proofFile) ? JSON.parse(readFileSync(proofFile, 'utf8')).results || [] : [];
   const out = [];
   for (const [id, tracker] of Object.entries(index)) {
     const p = PARTS[id] || {};
@@ -47,11 +47,17 @@ export async function build() {
       licence: perm.length > 0 && perm.every((k) => String(perms.get(k)).startsWith('allowed')),
       engineDrawn: engine.mode !== 'none', // same rule as tests/registry/layer-looks.test.mjs
       route: url !== null,
-      browserProof: browserFiles.some((f) => f.startsWith(id + '.')),
-      phoneProof: false,
+      ...acceptance(results, engine.target),
     } });
   }
   return JSON.stringify(out, null, 1) + '\n';
+}
+
+// A8 (round2-attack): a layer is accepted only by ITS OWN browser-layers entry (id = engine target), drawn ok AND its card seen,
+// per view. A shared smoke test (open-globe 4/4), a file name under tests/browser/, an empty or broken entry never counts.
+export function acceptance(results, target) {
+  const seen = (view) => !!target && results.some((r) => r.id === target && r.view === view && r.status === 'ok' && r.card === true);
+  return { browserProof: seen('desktop'), phoneProof: seen('phone') };
 }
 
 // D1: every job carries this checklist; P2: every engine job has a working link, and no two jobs share a target unless listed here.

@@ -1,7 +1,7 @@
 // layers.spec.json must cover every data job, name only real engine targets, claim browser proof only with a file, and match its generator.
-import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { build, matrixProblems } from '../../ops/deploy/layers-spec.mjs';
+import { build, matrixProblems, acceptance } from '../../ops/deploy/layers-spec.mjs';
 
 const root = new URL('../../', import.meta.url);
 const committed = readFileSync(new URL('layers.spec.json', root), 'utf8').replace(/\r\n/g, '\n'); // Windows checkouts are CRLF
@@ -12,14 +12,11 @@ for (const id of Object.keys(index)) assert.ok(ids.has(id), `layers.spec.json ha
 const { REGISTERED_LAYER_IDS } = await import(new URL('gev/src/data/layerState.js', root).href);
 const native = new Set(REGISTERED_LAYER_IDS);
 const lib = new Set(JSON.parse(readFileSync(new URL('ops/deploy/engine-entries.json', root), 'utf8')).entries.map((e) => e.id));
-const browserDir = new URL('tests/browser/', root);
-const browserFiles = existsSync(browserDir) ? readdirSync(browserDir) : [];
 for (const r of spec) {
   const { mode, target } = r.engine;
   if (mode === 'native') assert.ok(native.has(target), `${r.id}: unknown engine target "${target}"`);
   else if (mode === 'library') assert.ok(lib.has(target), `${r.id}: unknown library entry "${target}"`);
   else assert.equal(target, null, `${r.id}: mode none must have no target`);
-  if (r.done.browserProof) assert.ok(browserFiles.some((f) => f.startsWith(r.id + '.')), `${r.id}: browserProof true but no file under tests/browser/`);
 }
 // P2 integration matrix + D1 checklist. Edge cases, each a fixture that must fail without its guard:
 assert.equal(spec.length, Object.keys(index).length, 'matrix must have exactly one row per data job (78 on 12-12)');
@@ -31,5 +28,15 @@ assert.equal(matrixProblems([row('a', 'x', '/m'), row('b', 'x', '/m')]).length, 
 assert.equal(matrixProblems([row('a', 'flights', '/m'), row('b', 'flights', '/m')]).length, 0, 'SHARED reason allows flights');
 assert.equal(matrixProblems([{ ...row('a', 'x', '/m'), done: { data: 1 } }]).length, 1, 'guard: D1 checklist keys missing');
 assert.equal(matrixProblems([{ ...row('a', null, '/m') }]).length, 1, 'guard: no target but claims a link');
+// A8 acceptance edges: each fails without its guard in acceptance()
+const ok = (id, view, extra = {}) => ({ id, view, status: 'ok', card: true, ...extra });
+assert.deepEqual(acceptance([ok('x', 'desktop'), ok('x', 'phone')], 'x'), { browserProof: true, phoneProof: true }, 'own entry, both views = done');
+assert.deepEqual(acceptance([ok('open-globe', 'desktop'), ok('open-globe', 'phone')], 'x'), { browserProof: false, phoneProof: false }, 'guard: open-globe 4/4 never counts for a layer');
+assert.deepEqual(acceptance([ok('x', 'desktop')], 'x'), { browserProof: true, phoneProof: false }, 'guard: desktop alone is not phone proof');
+assert.equal(acceptance([ok('x', 'desktop', { card: undefined })], 'x').browserProof, false, 'guard: drawn without a card seen is not done');
+assert.equal(acceptance([ok('x', 'desktop', { status: 'empty' })], 'x').browserProof, false, 'guard: empty entry is not done');
+assert.equal(acceptance([ok('x', 'desktop', { status: 'broken' })], 'x').browserProof, false, 'guard: broken entry is not done');
+assert.equal(acceptance([ok(null, 'desktop')], null).browserProof, false, 'guard: layer with no engine target is never done');
+for (const r of spec) if (r.done.browserProof || r.done.phoneProof) assert.ok(r.engine.target, `${r.id}: proof claimed with no engine target`);
 assert.equal(committed, await build(), 'layers.spec.json differs from generator: run node ops/deploy/layers-spec.mjs');
 console.log(`layers-spec: ${spec.length} records OK`);
