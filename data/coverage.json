@@ -9,9 +9,9 @@
    "why": "no source total checked yet"
   },
   "airquality": {
-   "live": 5,
+   "live": 9850,
    "kind": "unknown",
-   "why": "no source total checked yet"
+   "why": "12-12 deploy 48978667939: worldwide pages, 9,850 fresh stations live (was 5); OpenAQ publishes no total of reporting stations: unknown"
   },
   "airspace": {
    "live": null,
@@ -24,11 +24,11 @@
    "why": "no source total checked yet"
   },
   "aqhi": {
-   "live": 0,
+   "live": 121,
    "kind": "known",
    "total": 121,
    "from": "api.weather.gc.ca aqhi-observations-realtime latest=true numberMatched (12-12)",
-   "why": "fixed 12-12: was 0 (stale latest flag); real feed run gave 118 of 121 stations, live after next deploy"
+   "why": "12-12 13:37 deploy 48978667939: 121 of 121 live"
   },
   "argo": {
    "live": 3120,
@@ -62,9 +62,9 @@
    "why": "no source total checked yet"
   },
   "caalerts": {
-   "live": 0,
+   "live": 52,
    "kind": "unknown",
-   "why": "no source total checked yet"
+   "why": "12-12 deploy: 52 live; feed numberMatched 52 at 13:3x but kind stays unknown until measured each deploy"
   },
   "cityplanes": {
    "live": null,
@@ -340,7 +340,7 @@
    "why": "drawn by the engine itself (no engine-data file); not checked"
   },
   "sun": {
-   "live": 0,
+   "live": 1,
    "kind": "unknown",
    "why": "no source total checked yet"
   },

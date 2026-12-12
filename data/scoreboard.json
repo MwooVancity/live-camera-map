@@ -11,14 +11,14 @@
    "id": "aqhi",
    "status": "FAIL",
    "checks": {
-    "coverage": "FAIL",
+    "coverage": "PASS",
     "browser": "FAIL",
     "card": "UNKNOWN",
     "licence": "PASS"
    },
-   "live": 0,
+   "live": 121,
    "total": 121,
-   "why": "fixed 12-12: was 0 (stale latest flag); real feed run gave 118 of 121 stations, live after next deploy"
+   "why": "12-12 13:37 deploy 48978667939: 121 of 121 live"
   },
   {
    "id": "caalerts",
@@ -29,9 +29,9 @@
     "card": "UNKNOWN",
     "licence": "PASS"
    },
-   "live": 0,
+   "live": 52,
    "total": null,
-   "why": "no source total checked yet"
+   "why": "12-12 deploy: 52 live; feed numberMatched 52 at 13:3x but kind stays unknown until measured each deploy"
   },
   {
    "id": "sun",
@@ -42,7 +42,7 @@
     "card": "UNKNOWN",
     "licence": "PASS"
    },
-   "live": 0,
+   "live": 1,
    "total": null,
    "why": "no source total checked yet"
   },
@@ -146,9 +146,9 @@
     "card": "UNKNOWN",
     "licence": "PASS"
    },
-   "live": 5,
+   "live": 9850,
    "total": null,
-   "why": "no source total checked yet"
+   "why": "12-12 deploy 48978667939: worldwide pages, 9,850 fresh stations live (was 5); OpenAQ publishes no total of reporting stations: unknown"
   },
   {
    "id": "airspace",

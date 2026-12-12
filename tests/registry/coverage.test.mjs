@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const THIN_MAX = 7; // 12-12: viewpoints peaks parks mines powerplants (20000 cap), inat 200/5417, aqhi 0/121
+const THIN_MAX = 6; // 12-12: viewpoints peaks parks mines powerplants (20000 cap), inat 200/5417 (fixed, not deployed); aqhi fixed live 121/121
 const UNKNOWN_MAX = 66; // 12-12: no source total checked yet
 const NARROW_MAX = 5; // 12-12: cityplanes bikes transitus ships imocams, scope not approved by the owner
 const read = (p) => JSON.parse(readFileSync(new URL('../../' + p, import.meta.url), 'utf8'));
