@@ -332,6 +332,13 @@
         "decision": "do",
         "status": "todo",
         "ref": "SPEC.md sections 2-6"
+      },
+      {
+        "id": "S16",
+        "item": "Flights on the static map copy: engine fetches /api/flights from its host (404 on static). Options: snapshot file (stale, breaks S20), browser fetch from adsb.lol (limits and CORS unchecked), or mark flights unavailable on the page (S15)",
+        "decision": "owner",
+        "status": "todo",
+        "reason": "adsb.lol sends no CORS header (checked 2026-12-11), so live flights need a server; owner picks: keep the Hetzner server only for flights, or show flights as unavailable"
       }
     ]
   }
