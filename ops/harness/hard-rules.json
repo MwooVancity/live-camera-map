@@ -128,6 +128,14 @@
       "status": "built",
       "catches": "12-08: site.yml had no map clone; every build failed yet showed green and the deploy gate read the run (failures.jsonl). The site.yml before 60ce540 fails this test.",
       "spec": "S26"
+    },
+    {
+      "id": "R15",
+      "rule": "Every engine data file says sourceCount and keptCount; a cut (kept < source) sets capped and puts a note on every card.",
+      "guard": "tests/registry/data-integrity.test.mjs",
+      "status": "built",
+      "catches": "12-12 round2-attack A1: evocm silently cut to 20000 of 121517+ rows (MAX in engine-data/[id].geojson.js).",
+      "spec": "S40"
     }
   ]
 }

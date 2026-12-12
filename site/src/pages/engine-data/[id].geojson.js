@@ -15,6 +15,9 @@ export const ring = (flat) => { const pts = line(flat); if (pts.length && pts[0]
 // Unparseable times fall through, never "Invalid Date"; nothing at all = "Unknown" (CLAUDE.md: missing = "Unknown").
 const iso = (t) => { const ms = typeof t === 'string' ? Date.parse(t) : NaN; return Number.isFinite(ms) ? new Date(ms).toISOString() : ''; };
 export const timeOf = (r, p) => { const t = [r.time, r.updated, r.at, r.obs, p?.asof, p?.fetchedAt].map(iso).find(Boolean); return t ? at(t) : 'Unknown'; };
+// A1 data-integrity: how many map rows the source gave vs how many we kept; a cut is said on every card, never silent
+export const integrity = (sourceCount, keptCount) => ({ sourceCount, keptCount, capped: keptCount < sourceCount,
+  ...(keptCount < sourceCount ? { note: `Showing the ${keptCount.toLocaleString('en-US')} biggest of ${sourceCount.toLocaleString('en-US')} source rows (map limit)` } : {}) });
 export const level =(s) => (s >= 0.5 ? 'high' : s >= 0.25 ? 'mid' : 'low');
 
 export function getStaticPaths() {
@@ -43,12 +46,13 @@ export function GET({ params }) {
   const cams = cameras.filter((c) => !c.regionSlug.endsWith('-rivers'));
   const now = BUILD_NOW;
   const rows = rowsOf(params.id, p, now);
+  const kept = Math.min(rows.length, MAX), gate = integrity(rows.length, kept);
   const features = rows.map((r) => [g.item(r, cams, now), r])
     .sort((a, b) => b[0][2] - a[0][2]).slice(0, MAX) // biggest first, so a cut keeps the most important
     .map(([[lat, lon, size, title, lines = [], href, , media], r]) => ({
       // keep the real shape (fire outlines: flat [lon,lat,...] rings) instead of a dot (ChatGPT review 12-10)
       type: 'Feature', geometry: r.line?.length >= 4 ? { type: 'LineString', coordinates: line(r.line) } : r.rings?.length === 1 ? { type: 'Polygon', coordinates: [ring(r.rings[0])] } : r.rings?.length > 1 ? { type: 'MultiPolygon', coordinates: r.rings.map((x) => [ring(x)]) } : { type: 'Point', coordinates: [+lon.toFixed(5), +lat.toFixed(5)] },
-      properties: { name: text(title), time: timeOf(r, p), level: level(size), rank: Math.round(size * 1000), ...Object.fromEntries(lines.filter(Boolean).map(text).filter((t) => t && !t.startsWith('No road cameras')).slice(0, 3).map((t, i) => ['info' + (i + 1), t])), ...(href ? { link: href } : {}), ...(/^https:\/\//.test(media?.[0]?.[0] || '') ? { photo: media[0][0] } : {}) },
+      properties: { name: text(title), time: timeOf(r, p), level: level(size), rank: Math.round(size * 1000), ...Object.fromEntries(lines.filter(Boolean).map(text).filter((t) => t && !t.startsWith('No road cameras')).slice(0, 3).map((t, i) => ['info' + (i + 1), t])), ...(gate.note ? { note: gate.note } : {}), ...(href ? { link: href } : {}), ...(/^https:\/\//.test(media?.[0]?.[0] || '') ? { photo: media[0][0] } : {}) },
     }));
-  return new Response(JSON.stringify({ type: 'FeatureCollection', features }), { headers: { 'Content-Type': 'application/geo+json' } });
+  return new Response(JSON.stringify({ type: 'FeatureCollection', sourceCount: gate.sourceCount, keptCount: features.length, capped: gate.capped, features }), { headers: { 'Content-Type': 'application/geo+json' } });
 }

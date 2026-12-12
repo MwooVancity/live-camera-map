@@ -3,15 +3,15 @@
 Goal: every GEV layer on our own pages, globe-first, licensed. Old: docs/archive/.
 
 ## Next (top to bottom; the Stop hook reads this heading)
-HOW: ops/harness/hard-rules.json (16 rules, test hard-rules.test.mjs) + docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md (prompts, definition of done). No layer is done until R2 browser proof.
-1. WAITING 2026-12-12 on: wf_05f1e4eb. (S40) Round-3 left 12-12 (wf_d78bd0bd): NOT committed: T02 airquality tests + A2 close; T07 A1 sourceCount/keptCount; T13 heat engine route. T11 P6 `video` field: GEV-first hook blocks subagents, main session edits [id].geojson.js. T06 T07 T08 T10 UI edits not done.
-1b. WAITING 2026-12-12 on: wf_05f1e4eb. (S40) Proof gaps: browser-layers 48969899659 cancelled 12:21Z (155 ok, no report.json; fix timeout). evocm 20000 = MAX cut in engine-data/[id].geojson.js, source 121517+ rows. A8 needs card:true + data/browser-proof.json. T7: refuted tests are on main (earlier commits); guard commit-tests.test.mjs.
+HOW: ops/harness/hard-rules.json (17 rules, test hard-rules.test.mjs) + docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md (prompts, definition of done). No layer is done until R2 browser proof.
+1. WAITING 2026-12-12 on: wf_05f1e4eb. (S40) Round-3 left 12-12 (wf_d78bd0bd): NOT committed: T02 airquality tests + A2 close; T13 heat engine route. T11 P6 `video` field: GEV-first hook blocks subagents, main session edits [id].geojson.js. T06 T07 T08 T10 UI edits not done.
+1b. WAITING 2026-12-12 on: wf_05f1e4eb. (S40) Proof gaps: browser-layers 48969899659 cancelled 12:21Z (155 ok, no report.json; fix timeout). A1 done (T5): evocm card note "20,000 of N" needs a deploy + live read. A8 needs card:true + data/browser-proof.json. T7: refuted tests are on main (earlier commits); guard commit-tests.test.mjs.
 2. OWNER: finish BODS, Network Rail, opentransportdata.swiss, ECMWF (GloFAS) with a password; Estonia DATEX; sign in to TDX and 511NY (saved logins) to copy keys; go-live word; Iceland pictures; replies to IAEA (page link) and GBIF; UCDP token; Fuel UK; Roundshot; Sweden login; FAA WeatherCams email
 4. OWNER before go-live: send a test mail to the contact address; Search Console; then say "go live". IAEA wants the nuclear page link.
 6. WAITING 2026-12-12 on: wf_05f1e4eb. (S21) trails + power lines: run 12-12 11:21 UTC wrote data/reference/osm-lines.json (LU: 482 hiking routes, 429 power-line ways). Next: globe layers reading it + phone/desktop screenshots.
 8. OWNER 2026-12-11: approve SPEC.md (8 PROPOSED decisions at its end). Building paused, except S10 below. Then work docs/chatgpt-prompts/actions.json rows in SPEC order.
 12. WAITING 2026-12-12 on: wf_05f1e4eb. (S11) master prompts (2026-12-10-be-like-gev-master-answer.md), one per batch: P6 P11(phone) (P5 OWNER).
-13. WAITING 2026-12-12 on: wf_05f1e4eb. (S40) Round 3 trust audit (2026-12-12-round2-attack.md): A1 A2 commit (item 1), A8 card proof (1b). A7 done (T08).
+13. WAITING 2026-12-12 on: wf_05f1e4eb. (S40) Round 3 trust audit (2026-12-12-round2-attack.md): A2 commit (item 1), A8 card proof (1b). A7 done (T08).
 9. WAITING 2026-12-11 on: calcscrape and this session closing. Then move calcscrape, live-camera-map, tank-royale-* (+worktrees) to Desktop/Claude projects; rename ~/.claude/projects dirs. Keystores stay.
 3. WAITING 2026-12-09 on: agency replies (permission-requests.json). OWNER 12-11: Freesound wants its form freesound.org/contact/; Traffic Scotland: Data Hub sign-up; Edmonton: call 780-496-5656.
 

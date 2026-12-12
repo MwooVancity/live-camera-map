@@ -483,8 +483,8 @@
                 "id": "A1",
                 "item": "Data-integrity gate per layer: source count vs kept count, pagination done, cap hit flagged on the card, zero-row and last-known-good checks",
                 "decision": "do",
-                "status": "todo",
-                "ref": "ops/deploy/engine-layers.mjs maxFeatures 20000 (6 layers at cap, gap-report T01)"
+                "status": "done",
+                "ref": "T5 12-12: engine-data/[id].geojson.js sourceCount/keptCount/capped + card note; guard tests/registry/data-integrity.test.mjs. ops/deploy/engine-layers.mjs maxFeatures 20000 (6 layers at cap, gap-report T01)"
             },
             {
                 "id": "A2",
