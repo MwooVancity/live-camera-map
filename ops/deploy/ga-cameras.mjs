@@ -15,9 +15,17 @@ export const ENGINE_FILE_CAP = 2400; // ponytail: leaves its ~5,500 own cameras 
 // Our sources the engine already serves from its own packs (sourceKind counts read from live.godsatlas.com/api/cctv/sources
 // 2026-12-12: austin, caltrans, fintraffic, drivebc, nsw, iceland, calgary, toronto-rescu, quebec-511, a22): they would show twice.
 export const ENGINE_SERVES = ['a22-brennero', 'austin-traffic', 'calgary-traffic', 'caltrans', 'digitraffic', 'drivebc', 'iceland-vegagerdin', 'nsw-live-traffic', 'quebec-mtmd', 'toronto-traffic'];
-export function engineCameras(rows, cap = ENGINE_FILE_CAP) {
+// 12-12 rules rewrite: our own rows of sources whose terms quote redistribution allowed (data/camera-registry/sources.json
+// image_redistribution 'allowed' with evidence) give the engine their picture URL, so its server shows the picture (it fetches
+// source.url for an image feed: engine server/providers/cctv.js frame handler). Left out on purpose: taiwan-thb (publishes
+// one fetch per 60 s, so a per-visitor relay breaks our scale rule), medellin-simm-cameras (answered 403 to us 12-12).
+export const PICTURE_SOURCES = ['hongkong-traffic', 'taiwan-wra-cameras', 'brla-dotd'];
+export function engineCameras(rows, cap = ENGINE_FILE_CAP, pictures = PICTURE_SOURCES) {
   const own = new Set([...GEV_PACKS.map((p) => p.sourceId), ...ENGINE_SERVES]);
-  return cctvSources(rows.filter((r) => !own.has(r.source_id)), cap).sources;
+  const byId = new Map(rows.map((r) => [r.camera_id, r]));
+  return cctvSources(rows.filter((r) => !own.has(r.source_id)), cap).sources.map((c) => (pictures.includes(c.pack)
+    ? { ...c, sourceKind: 'ga-open-image', feedType: 'image', url: byId.get(c.id).official_url }
+    : c));
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {

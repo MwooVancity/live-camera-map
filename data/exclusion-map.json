@@ -885,9 +885,12 @@
         "fintraffic-digitraffic-weathercams",
         "drivebc-government-of-british-columbia",
         "icelandic-road-and-coastal-administration-vegager-in-irca",
-        "city-of-toronto-open-data-opendata-toronto-ca"
+        "city-of-toronto-open-data-opendata-toronto-ca",
+        "hongkong-traffic-cameras",
+        "taiwan-wra-cameras",
+        "brla-dotd-cameras"
       ],
-      "reason": "camera pictures via the engine pass-through (no storing, no converting) for the 4 sources whose agency terms quote redistribution allowed: data/camera-registry/sources.json image_redistribution_evidence, read 12-12"
+      "reason": "camera pictures via the engine pass-through (no storing, no converting) for the 4 sources whose agency terms quote redistribution allowed: data/camera-registry/sources.json image_redistribution_evidence, read 12-12; plus our own rows of Hong Kong TD, Taiwan WRA and Baton Rouge DOTD (ops/deploy/ga-cameras.mjs PICTURE_SOURCES)"
     }
   },
   "libraryDisabledIds": [

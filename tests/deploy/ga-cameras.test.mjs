@@ -12,11 +12,24 @@ assert.ok(cams.length <= ENGINE_FILE_CAP, `over cap: ${cams.length}`);
 // 3. sources the engine already serves would show twice
 const dup = cams.filter((c) => ENGINE_SERVES.includes(c.pack));
 assert.equal(dup.length, 0, `duplicate engine packs: ${[...new Set(dup.map((c) => c.pack))]}`);
-// 4. link-only: quebec- kind (engine asks for no frame), https link, never a media url
+// 4. link-only (quebec- kind, no media url), except 12-12 picture sources whose terms quote redistribution allowed:
+//    they carry their https picture url, and only those; their frame ids are the only ones nginx opens.
+const sources = JSON.parse(readFileSync(new URL('../../data/camera-registry/sources.json', import.meta.url), 'utf8'));
+const cleared = new Set(sources.filter((s) => s.permissions.image_redistribution === 'allowed').map((s) => s.id));
+const nginx = readFileSync(new URL('../../ops/proxy/nginx.allowlist.conf', import.meta.url), 'utf8');
 for (const c of cams) {
-  assert.ok(c.sourceKind.startsWith('quebec-') && c.sourceUrl.startsWith('https://'), `${c.id} not link-only`);
-  assert.ok(!c.url && !c.snapshotUrl, `${c.id} carries a media url`);
+  assert.ok(c.sourceUrl.startsWith('https://'), `${c.id} has no https link`);
+  if (c.sourceKind === 'ga-open-image') {
+    assert.ok(cleared.has(c.pack), `${c.id}: picture for a source without redistribution evidence`);
+    assert.ok(/^https:\/\//.test(c.url) && !c.snapshotUrl, `${c.id}: picture url`);
+    assert.ok(nginx.includes(c.pack + '-'), `${c.id}: frame id not opened in nginx`);
+  } else {
+    assert.ok(c.sourceKind.startsWith('quebec-'), `${c.id} not link-only`);
+    assert.ok(!c.url && !c.snapshotUrl, `${c.id} carries a media url`);
+  }
 }
+assert.ok(cams.some((c) => c.sourceKind === 'ga-open-image'), 'cleared sources should show pictures');
+assert.ok(!engineCameras(registryRows(), ENGINE_FILE_CAP, []).some((c) => c.sourceKind === 'ga-open-image'), 'no picture sources = all link-only');
 // 5. a file source switches the engine's own packs OFF unless CCTV_FORCE_AUSTIN=1 (gev cctv/catalog.js needsLiveSources)
 const y = readFileSync(new URL('../../ops/deploy/docker-compose.preview.yml', import.meta.url), 'utf8');
 assert.match(y, /CCTV_SOURCES_FILE: \/tmp\/ga-cameras\.json/);
