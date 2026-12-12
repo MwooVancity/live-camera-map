@@ -58,7 +58,7 @@ export async function run({ fetch = globalThis.fetch, regions = REGIONS, out = O
     log(`osm-lines ${iso}: ${x.trails.length} hiking routes, ${x.power.length} power-line ways`);
   }
   if (stopped) log(`osm-lines: stopped, not retried: ${stopped}`);
-  if (fresh) writeJsonAtomic(out, { source: 'OpenStreetMap contributors (ODbL), via the Private.coffee Overpass API: hiking route relations and power=line ways, lines thinned to 3 decimals', regions: got });
+  if (fresh) writeJsonAtomic(out, { source: 'OpenStreetMap contributors (ODbL), via the Overpass API (overpass-api.de): hiking route relations and power=line ways, lines thinned to 3 decimals', regions: got });
   return { fresh, stopped };
 }
 
