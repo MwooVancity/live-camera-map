@@ -8,7 +8,7 @@ HOW: ops/harness/hard-rules.json (16 rules, test hard-rules.test.mjs) + docs/cha
 1b. (S40) Edge tests proven to fail with guard reverted: T04 T05 T09 T13 (T11: no test, record only). Left: T02 no commit.
 2. OWNER: finish BODS, Network Rail, opentransportdata.swiss, ECMWF (GloFAS) with a password; Estonia DATEX; sign in to TDX and 511NY (saved logins) to copy keys; go-live word; Iceland pictures; replies to IAEA (page link) and GBIF; UCDP token; Fuel UK; Roundshot; Sweden login; FAA WeatherCams email
 4. OWNER before go-live: send a test mail to the contact address; Search Console; then say "go live". IAEA wants the nuclear page link.
-6. WAITING 2026-12-12 on: overpass-api.de queue (502 08:5x). (S21) trails + power lines: Overpass run 12-12 08:47 UTC wrote data/reference/osm-lines.json (LU: 429 power-line ways, 0 hiking routes: query fixed to out body geom). Rerun when Overpass has room, then add layers + screenshots.
+6. (S21) trails + power lines: run 12-12 11:21 UTC wrote data/reference/osm-lines.json (LU: 482 hiking routes, 429 power-line ways). Next: globe layers reading it + phone/desktop screenshots.
 8. OWNER 2026-12-11: approve SPEC.md (8 PROPOSED decisions at its end). Building paused, except S10 below. Then work docs/chatgpt-prompts/actions.json rows in SPEC order.
 12. WAITING 2026-12-12 on: workflow wf_d78bd0bd-c5b (sole writer). (S11) master prompts (2026-12-10-be-like-gev-master-answer.md), one per batch: P6 P11(phone) (P5 OWNER).
 13. WAITING 2026-12-12 on: wf_d78bd0bd. (S40) T18 ChatGPT attack done (2026-12-12-round2-attack.md). Round 3 = trust audit, not broad rerun: A1 A2 (A7 T08; A8 T09 guard; browser test must record card).

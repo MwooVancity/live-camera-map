@@ -62,3 +62,11 @@ test('query asks Overpass for relation members (out body geom), not tags only', 
   assert.match(q12('LU'), /out body geom;/);
   assert.doesNotMatch(q12('LU'), /out tags/);
 });
+
+// T10 12-12 11:21 UTC hand run: the committed file must carry trails (the 08:47 file had 0 hiking routes).
+import { OUT as OUT12 } from '../../ops/importers/osm-lines.mjs';
+import { readFileSync as rf12 } from 'node:fs';
+test('committed osm-lines.json has hiking routes and power lines', () => {
+  const lu = JSON.parse(rf12(OUT12, 'utf8')).regions.LU;
+  assert.ok(lu.trails.length > 0, 'no hiking routes'); assert.ok(lu.power.length > 0, 'no power lines');
+});
