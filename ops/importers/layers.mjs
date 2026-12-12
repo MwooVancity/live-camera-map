@@ -650,7 +650,11 @@ export function clean(id, x, log = console.log) {
 const getUrl = async (p) => { if (!p.urls) return getOne(p.url, p); if (!p.serial) return Promise.all(p.urls.map((u) => getOne(u, p))); const out = []; for (const u of p.urls) { out.push(await getOne(u, p)); await sleep(6000); } return out; };
 const getFile = (p) => { if (!existsSync(p.file)) throw new Error('no upstream folder'); return readFileSync(p.file, 'utf8').split('\n').filter(Boolean).map((x) => JSON.parse(x)); };
 
-export async function run({ get, outFile = join(ROOT, 'data', 'conditions', 'layers.json'), now = new Date(), perms, log = console.log } = {}) {
+// 12-12: the live deploy (48969015408) lost aqhi, caalerts, sun, eonet, epic, bolides to one-off 'fetch failed' network errors
+// and fell back to the 12-10 copy, too old to show: the layers went blank. A network error (never a 429/403 answer) gets
+// ONE more try after retryMs; the polite lane still spaces it.
+export const NETWORK_ERROR = /fetch failed|timeout|aborted|ECONNRESET|ETIMEDOUT|EAI_AGAIN|socket/i;
+export async function run({ get, outFile = join(ROOT, 'data', 'conditions', 'layers.json'), now = new Date(), perms, log = console.log, retryMs = 15000 } = {}) {
   perms ??= JSON.parse(readFileSync(join(ROOT, 'data', 'source-permissions.json'), 'utf8')).sources;
   get ??= async (p) => (p.load ? p.load() : p.file ? getFile(p) : getUrl(p));
   SEEN.clear(); REFUSED.clear(); LANE.clear();
@@ -665,7 +669,15 @@ export async function run({ get, outFile = join(ROOT, 'data', 'conditions', 'lay
     const rows = p.perm.map((x) => perms.find((q) => q.id === x));
     if (!rows.every((r) => isEnabled(r, now))) { log(`layers ${id}: licence closed, not fetched, not kept`); return null; }
     try {
-      const x = clean(id, p.read(await get(p, id)), log);
+      let d;
+      try { d = await get(p, id); } catch (e) {
+        if (!NETWORK_ERROR.test(e.message)) throw e;
+        log(`layers ${id}: ${e.message}, one more try in ${retryMs / 1000} s`);
+        for (const u of [p.url, ...(p.urls || [])].filter(Boolean)) { SEEN.delete(u); SEEN.delete(u + '|t'); }
+        await sleep(retryMs);
+        d = await get(p, id);
+      }
+      const x = clean(id, p.read(d), log);
       if (!x.rows.length && !p.mayBeEmpty) throw new Error('empty');
       if (x.asof && Date.parse(x.asof) > now.getTime() + 36e5) throw new Error('time in the future');
       return { fresh: 1, part: { ...x, fetchedAt: now.toISOString(), credit: rows.map((r) => r.attribution.replace(/["“”]/g, '')).join('; ') } };
