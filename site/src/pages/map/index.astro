@@ -13,7 +13,7 @@ import engineEntries from '../../../../ops/deploy/engine-entries.json';
 // S15: /map/?lib=<token> for a layer whose file has 0 features says so, with the reason (the engine itself shows nothing)
 const tokenOf = new Map(engineEntries.ledger);
 const parts = loadLayers();
-const empty = Object.fromEntries(engineEntries.entries.filter((e) => e.kind !== 'tiles').map((e) => [tokenOf.get(e.id), emptyReason(e.source.url.match(/engine-data\/([^/]+)\.geojson$/)[1], parts)]).filter(([t, r]) => t && r));
+const empty = Object.fromEntries(engineEntries.entries.filter((e) => e.kind !== 'tiles').map((e) => [tokenOf.get(e.id), [e.title, emptyReason(e.source.url.match(/engine-data\/([^/]+)\.geojson$/)[1], parts)]]).filter(([t, [, r]]) => t && r));
 import { curatedPlaces, regionsWithPages, countriesWithPages, countryName, countryRoute, regionRoute, cityRoute } from '../../lib/pages.mjs';
 
 // Iframe src always ends in ?embed=1; empty env means the engine is not deployed yet.
@@ -60,7 +60,9 @@ const near = buildEntries(cameras).filter((e) => e.kind === 'city' || e.kind ===
     import { parseMapParams, gevHash, nearest } from '../../lib/map-params.mjs';
     import { layerOf, layerHash } from '../../lib/layers.mjs';
     const layer = layerOf(location.search);
-    const why = layer?.lib && JSON.parse(document.getElementById('map-empty').textContent)[layer.lib];
+    const [title, why] = (layer?.lib && JSON.parse(document.getElementById('map-empty').textContent)[layer.lib]) || [];
+    // bare ?lib= links have no &name=: use the engine title, not 'Map'
+    if (why && !new URLSearchParams(location.search).has('name')) layer.name = title;
     if (why) { const n = document.getElementById('layer-empty'); n.textContent = `${layer.name}: not available yet. Reason: ${why}`; n.hidden = false; }
     const p = parseMapParams(location.search);
     const frame = document.querySelector('iframe.map');

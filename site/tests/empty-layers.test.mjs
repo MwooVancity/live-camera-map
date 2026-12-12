@@ -23,3 +23,8 @@ test('/map/ shows the reason for ?lib= layers, as text (no HTML injection)', () 
   assert.match(s, /emptyReason\(/);
   assert.match(s, /n\.textContent = `\$\{layer\.name\}: not available yet\. Reason: \$\{why\}`/);
 });
+test('bare /map/?lib= (no &name=) names the layer by its engine title, not "Map" (T04 live 12-12)', () => {
+  const s = readFileSync(new URL('../src/pages/map/index.astro', import.meta.url), 'utf8');
+  assert.match(s, /\[e\.title, emptyReason\(/);
+  assert.match(s, /has\('name'\)\) layer\.name = title/);
+});

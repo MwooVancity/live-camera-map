@@ -16,9 +16,9 @@ Source of truth for HOW to build: ops/harness/hard-rules.json (16 rules, test op
 
 ## Facts to keep
 - 12-12 T11: P2+D1 matrix = layers.spec.json (url feeds fields card done.route), test layers-spec. 70/78 linked; 14 native = engine's own fetch.
-- 12-12 T2: browser run 48928016910: 132/132 ok. +6 engine layers drawn live (run 48934432910 after server-deploy 48934116839): aqhi caalerts news powerplants tides viewpoints. airquality 0 rows; T02 fix: live check pending.
+- 12-12 T2: browser run 48928016910: 132/132 ok. +6 engine layers drawn live (run 48934432910): aqhi caalerts news powerplants tides viewpoints. airquality 0 rows; T02 fix: live check pending.
 - 12-12 T03: +eonet transitus whales bikes + no2 seaice (GIBS tiles) in engine; ratchet 5. Left: aurora spacewx drought need chart route; heat (GIBS fire = .mvt); gbif (map CSP test bans api.gbif.org); browser proof.
-- 12-12 T3 (S15): /map/?lib= shows "not available yet" + reason for 0-feature layers (R13). T08: R14 guard ops/harness/site-ci.test.mjs (map clone, gate reads job).
+- 12-12 T3 (S15): /map/?lib= shows "not available yet" + reason for 0-feature layers (R13); T04 bare ?lib= uses title. T08: R14 guard ops/harness/site-ci.test.mjs (map clone, gate reads job).
 - 12-12 T12: P3 data/engine-runtime-inventory.json; G15 cameras->engine (ga-cameras.mjs, live after deploy); G8 line unproven, time blocked.
 - 12-12 T09: packet 2 answer saved in 2026-12-11-parity-and-refactor.md; rows Q1-Q16 (9 todo). Verdict: not near parity; browser-prove every layer first.
 - 12-10 OSM: viewpoints from our planet pass (cron 2nd monthly, ops/deploy/osm-monthly.sh); parks from Wikidata (OSM outlines need >1.7 GB RAM); trails/power lines cut. ODbL layers offered at /data/odbl/.
