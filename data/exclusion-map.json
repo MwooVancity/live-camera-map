@@ -878,6 +878,16 @@
     "view-sprites": {
       "basis": "static-boot",
       "reason": "icon sprite sheets from the project's own procedural models (MIT, no third-party artwork)"
+    },
+    "cctv-frame-licensed": {
+      "basis": "enabled-source",
+      "sourceIds": [
+        "fintraffic-digitraffic-weathercams",
+        "drivebc-government-of-british-columbia",
+        "icelandic-road-and-coastal-administration-vegager-in-irca",
+        "city-of-toronto-open-data-opendata-toronto-ca"
+      ],
+      "reason": "camera pictures via the engine pass-through (no storing, no converting) for the 4 sources whose agency terms quote redistribution allowed: data/camera-registry/sources.json image_redistribution_evidence, read 12-12"
     }
   },
   "libraryDisabledIds": [

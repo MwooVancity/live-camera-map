@@ -136,6 +136,14 @@ test('real sources.json: every source has all four permissions, none set to allo
     for (const k of ['metadata_commercial', 'image_display', 'image_caching', 'image_redistribution']) {
       // Owner 2026-12-05 (data/owner-approvals.json pictureDisplay): image_display may be allowed only for a source on that record's on-list; everything else stays unverified.
       const on = (JSON.parse(readFileSync(new URL('../../data/owner-approvals.json', import.meta.url), 'utf8')).pictureDisplay?.on || []);
+      // 12-12 (rules rewrite after the whole-engine read): image_redistribution may be allowed/refused, but only with the agency's
+      // own page and quote read that day (it gates the engine's picture pass-through); a bare "allowed" stays refused.
+      const ev = s.permissions.image_redistribution_evidence;
+      if (k === 'image_redistribution' && s.permissions[k] !== 'unverified') {
+        assert.ok(['allowed', 'refused'].includes(s.permissions[k]), `${s.id}.${k}`);
+        assert.ok(/^https:\/\//.test(ev?.url || '') && (ev?.quote || '').length >= 15 && /^\d{4}-\d\d-\d\d$/.test(ev?.readOn || ''), `${s.id}: ${k} needs url, quote and readOn`);
+        continue;
+      }
       assert.equal(s.permissions[k], k === 'image_display' && on.includes(s.id) ? 'allowed' : 'unverified', `${s.id}.${k}`);
     }
   }

@@ -193,6 +193,19 @@
       "note": "catalog METADATA only (name, lat/lon, sourceUrl); frame/media/stream are not allowlisted. Which packs appear is set by env (ops/deploy/gev-exclusion.env). Austin and Caltrans have no kill switch (session4 gap CCTV-NOSWITCH)"
     },
     {
+      "id": "cctv-frame-licensed",
+      "pattern": "^/api/cctv/frame/(fi-c|drivebc-|is-vegagerdin-|toronto-)[A-Za-z0-9_.-]+(\\?.*)?$",
+      "probe": "/api/cctv/frame/fi-c1455101",
+      "expect": [
+        200
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "note": "12-12 rules rewrite: camera pictures through the engine pass-through only for sources whose data/camera-registry/sources.json row quotes redistribution allowed (Fintraffic CC BY 4.0, DriveBC OGL-BC, Iceland CC BY 4.0, Toronto OGL). Any other camera id, /media and /stream stay denied (neverAllowed)."
+    },
+    {
       "id": "cctv-health",
       "pattern": "^/api/cctv/(sources|health)(\\?.*)?$",
       "probe": "/api/cctv/health",

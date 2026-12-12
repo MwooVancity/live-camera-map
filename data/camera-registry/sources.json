@@ -72,7 +72,12 @@
    "metadata_commercial": "unverified",
    "image_display": "allowed",
    "image_caching": "unverified",
-   "image_redistribution": "unverified"
+   "image_redistribution": "allowed",
+   "image_redistribution_evidence": {
+    "url": "https://www.digitraffic.fi/en/terms-of-service/",
+    "quote": "right to distribute, remix, tweak, and build upon our data (CC BY 4.0)",
+    "readOn": "2026-12-12"
+   }
   },
   "attribution": "Source: Fintraffic / digitraffic.fi, license CC 4.0 BY",
   "license": "Creative Commons 4.0 BY",
@@ -92,7 +97,12 @@
    "metadata_commercial": "unverified",
    "image_display": "allowed",
    "image_caching": "unverified",
-   "image_redistribution": "unverified"
+   "image_redistribution": "allowed",
+   "image_redistribution_evidence": {
+    "url": "https://open.toronto.ca/open-data-licence/",
+    "quote": "Copy, modify, publish, translate, adapt, distribute or otherwise use the Information",
+    "readOn": "2026-12-12"
+   }
   },
   "attribution": "Contains information licensed under the Open Government Licence – Toronto",
   "license": "Open Government Licence - Toronto",
@@ -132,7 +142,12 @@
    "metadata_commercial": "unverified",
    "image_display": "allowed",
    "image_caching": "unverified",
-   "image_redistribution": "unverified"
+   "image_redistribution": "allowed",
+   "image_redistribution_evidence": {
+    "url": "https://data.gov.hk/en/terms-and-conditions",
+    "quote": "browse, download, distribute, reproduce, hyperlink to, and print the Data",
+    "readOn": "2026-12-12"
+   }
   },
   "attribution": "Source: Transport Department, The Government of the Hong Kong Special Administrative Region, via DATA.GOV.HK.",
   "license": "DATA.GOV.HK Terms and Conditions Version 1.2",
@@ -152,7 +167,12 @@
    "metadata_commercial": "unverified",
    "image_display": "allowed",
    "image_caching": "unverified",
-   "image_redistribution": "unverified"
+   "image_redistribution": "allowed",
+   "image_redistribution_evidence": {
+    "url": "https://www.vegagerdin.is/",
+    "quote": "All IRCA data made available for reuse is licensed under CC BY 4.0 (covers photographs)",
+    "readOn": "2026-12-12"
+   }
   },
   "attribution": "Source: Icelandic Road and Coastal Administration (Vegagerðin), road camera list, CC BY 4.0.",
   "license": "CC BY 4.0 (Icelandic Road and Coastal Administration terms of use, Act No. 45/2018)",
@@ -192,7 +212,12 @@
    "metadata_commercial": "unverified",
    "image_display": "allowed",
    "image_caching": "unverified",
-   "image_redistribution": "unverified"
+   "image_redistribution": "allowed",
+   "image_redistribution_evidence": {
+    "url": "https://www2.gov.bc.ca/gov/content/data/policy-standards/open-data/open-government-licence-bc",
+    "quote": "Copy, modify, publish, translate, adapt, distribute",
+    "readOn": "2026-12-12"
+   }
   },
   "attribution": "Contains information licensed under the Open Government Licence - British Columbia",
   "license": "Open Government Licence - British Columbia",
@@ -252,7 +277,12 @@
    "metadata_commercial": "unverified",
    "image_display": "allowed",
    "image_caching": "unverified",
-   "image_redistribution": "unverified"
+   "image_redistribution": "allowed",
+   "image_redistribution_evidence": {
+    "url": "https://thbapp.thb.gov.tw/opendata/",
+    "quote": "redistribute with credit to the bureau as original source; max one fetch per 60 s",
+    "readOn": "2026-12-12"
+   }
   },
   "attribution": "Source: Highway Bureau, MOTC, Taiwan (thbapp.thb.gov.tw/opendata), provincial road CCTV list.",
   "license": "Highway Bureau, MOTC open traffic data notice: free public use, original source must be stated as the Bureau",
@@ -312,7 +342,12 @@
    "metadata_commercial": "unverified",
    "image_display": "allowed",
    "image_caching": "unverified",
-   "image_redistribution": "unverified"
+   "image_redistribution": "allowed",
+   "image_redistribution_evidence": {
+    "url": "https://data.brla.gov/",
+    "quote": "licence field: Public Domain",
+    "readOn": "2026-12-12"
+   }
   },
   "attribution": "Source: LA Department of Transportation and Development (DOTD), Traffic Camera dataset, via City of Baton Rouge open data (data.brla.gov), tagged Public Domain by the City portal.",
   "license": "Public Domain (a tag set by the City of Baton Rouge open data portal on LADOTD-owned data; not a licence read from LADOTD)",
@@ -412,7 +447,12 @@
    "metadata_commercial": "unverified",
    "image_display": "allowed",
    "image_caching": "unverified",
-   "image_redistribution": "unverified"
+   "image_redistribution": "allowed",
+   "image_redistribution_evidence": {
+    "url": "https://www.medellin.gov.co/",
+    "quote": "Abierta CC BY SA (share alike)",
+    "readOn": "2026-12-12"
+   }
   },
   "attribution": "Source: Distrito Especial de Ciencia, Tecnología e Innovación de Medellín, GeoMedellín (Departamento Administrativo de Planeación), Cámaras CCTV (SIMM), CC BY-SA 4.0. Our list of these points is shared under the same licence.",
   "license": "CC BY SA (CC BY-SA 4.0), GeoMedellín catalogue record; joint circular 202660000054 of 2026",
@@ -432,7 +472,12 @@
    "metadata_commercial": "unverified",
    "image_display": "allowed",
    "image_caching": "unverified",
-   "image_redistribution": "unverified"
+   "image_redistribution": "allowed",
+   "image_redistribution_evidence": {
+    "url": "https://data.gov.tw/license",
+    "quote": "copyright license to reproduce, distribute, publicly transmit",
+    "readOn": "2026-12-12"
+   }
   },
   "attribution": "Source: Water Resources Agency, Ministry of Economic Affairs (Taiwan), river CCTV list, Government Open Data License 1.0 (https://data.gov.tw/license).",
   "license": "Government Open Data License 1.0 (data.gov.tw dataset 36687): use for any purpose, royalty-free, with attribution",
@@ -572,7 +617,12 @@
    "metadata_commercial": "unverified",
    "image_display": "allowed",
    "image_caching": "unverified",
-   "image_redistribution": "unverified"
+   "image_redistribution": "allowed",
+   "image_redistribution_evidence": {
+    "url": "https://www.tripcheck.com/",
+    "quote": "allows businesses, private citizens and organizations to use data and images (credit: Camera courtesy of ODOT; weak: redistribution not named)",
+    "readOn": "2026-12-12"
+   }
   },
   "attribution": "Camera courtesy of ODOT",
   "license": "Mixed: ODOT TripCheck public images (ODOT permits use with credit) and MLIT site content under terms compatible with CC BY 4.0. Frames are not bundled or persisted; the server holds a bounded in-memory cache.",
@@ -712,7 +762,12 @@
    "metadata_commercial": "unverified",
    "image_display": "allowed",
    "image_caching": "unverified",
-   "image_redistribution": "unverified"
+   "image_redistribution": "refused",
+   "image_redistribution_evidence": {
+    "url": "https://wsdot.wa.gov/about/policies/web-privacy-notice",
+    "quote": "contact us for permission to use any content contained on this site",
+    "readOn": "2026-12-12"
+   }
   },
   "attribution": "Washington State Department of Transportation (Travel Center)",
   "license": "WSDOT travel information disclaimer — public \"low volume\" feed; catalog cached, frames on WSDOT's own image host only",
