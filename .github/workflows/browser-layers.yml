@@ -1,0 +1,36 @@
+# Hard rule R2 / SPEC S11: open every layer in the LIVE 3D map in a real browser (desktop + phone size) and keep the
+# screenshots + report as an artifact. Run by hand (Actions tab) or weekly. Script: tests/browser/engine-layers.browser.test.mjs
+name: browser-layers
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Comma-separated layer ids (empty = all)'
+        required: false
+        default: ''
+  schedule:
+    - cron: '23 6 * * 1'
+permissions:
+  contents: read
+jobs:
+  layers:
+    continue-on-error: true # no failure email (owner 2026-11-29); ops/harness/ci-state.mjs reports it at the next prompt
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install a browser (in the runner only)
+        run: npm install --no-save --no-audit --no-fund playwright@1.49.1 && npx playwright install --with-deps chromium
+      - name: Open every layer in the live map
+        env:
+          MAP_URL: https://live.godsatlas.com
+        run: node tests/browser/engine-layers.browser.test.mjs ${{ inputs.only && format('--only={0}', inputs.only) || '' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-layers
+          path: browser-report/
+          retention-days: 14

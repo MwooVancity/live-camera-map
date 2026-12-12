@@ -29,8 +29,8 @@
       "id": "R2",
       "rule": "A layer is not done until a browser opens its route or lib= token in the real engine and sees it drawn (desktop + phone screenshot).",
       "guard": "tests/browser/engine-layers.browser.test.mjs",
-      "status": "todo",
-      "catches": "registry entry counted as a working layer",
+      "status": "built",
+      "catches": "12-10/11: 46 layers counted done while visitors could not see them; live map was a dev server without them. Runs in .github/workflows/browser-layers.yml (desktop + phone screenshots, report.json).",
       "spec": "S11"
     },
     {

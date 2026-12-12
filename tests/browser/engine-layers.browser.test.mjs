@@ -1,0 +1,59 @@
+// Hard rule R2 (ops/harness/hard-rules.json, SPEC S11): a layer is not done until a real browser opens it in the LIVE engine
+// and its data arrives. Runs in GitHub Actions (.github/workflows/browser-layers.yml), never on the owner's laptop.
+// For every Data Library layer (ops/deploy/engine-entries.json) and every one-click engine layer (site/src/lib/layers.mjs):
+//   open MAP_URL with that layer on, wait, record: data request status + feature count (library layers), page errors,
+//   and a desktop + phone screenshot. Writes browser-report/report.json. Fails on a broken layer; an EMPTY layer
+//   (0 features: data stale or none today) is reported, not failed (SPEC S15 message is a separate task).
+// Usage: MAP_URL=https://live.godsatlas.com node tests/browser/engine-layers.browser.test.mjs [--only=id,id]
+import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { chromium } from 'playwright';
+
+const MAP = (process.env.MAP_URL || 'https://live.godsatlas.com').replace(/\/$/, '');
+const OUT = 'browser-report';
+const only = (process.argv.find((a) => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
+const entries = JSON.parse(readFileSync(new URL('../../ops/deploy/engine-entries.json', import.meta.url), 'utf8'));
+const live = new Set(entries.entries.map((e) => e.id));
+const { LAYERS, layerHash } = await import('../../site/src/lib/layers.mjs');
+
+const jobs = [
+  ...entries.ledger.filter(([id]) => live.has(id)).map(([id, token]) => ({ id, kind: 'library', hash: layerHash({ token: '', lib: token, at: [20, 0, 20000000] }), data: id.replace(/^ga-/, '').replace(/-/g, '_') })),
+  ...LAYERS.map((l) => ({ id: l.id, kind: 'engine', hash: layerHash(l) })),
+].filter((j) => !only.length || only.includes(j.id));
+
+mkdirSync(OUT, { recursive: true });
+const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const results = [];
+const VIEWS = [{ name: 'desktop', width: 1536, height: 864 }, { name: 'phone', width: 390, height: 844 }];
+const work = jobs.flatMap((job) => VIEWS.map((view) => ({ job, view })));
+// ponytail: 4 pages at once on one runner (~17 min for 66 layers x 2 views); raise if the runner has room.
+const pool = Array.from({ length: 4 }, async () => { while (work.length) { const { job, view } = work.shift(); await check(job, view); } });
+await Promise.all(pool);
+async function check(job, view) {
+  {
+    const page = await browser.newPage({ viewport: { width: view.width, height: view.height } });
+    const errors = [];
+    let data = null;
+    page.on('pageerror', (e) => errors.push(String(e.message).slice(0, 200)));
+    page.on('response', async (r) => {
+      if (job.kind === 'library' && r.url().includes('/engine-data/')) {
+        let features = null;
+        try { features = (await r.json()).features?.length ?? null; } catch { /* not json */ }
+        data = { status: r.status(), features };
+      }
+    });
+    await page.goto(`${MAP}/?browser-test=${encodeURIComponent(job.id)}${job.hash}`, { waitUntil: 'load', timeout: 90000 }).catch((e) => errors.push('load: ' + e.message.slice(0, 120)));
+    await page.waitForTimeout(25000); // planes and many feeds update on a 30 s cycle; 25 s covers the first paint
+    await page.screenshot({ path: `${OUT}/${job.id}-${view.name}.png` });
+    await page.close();
+    const status = errors.some((e) => e.startsWith('load:')) ? 'broken'
+      : job.kind === 'library' && (!data || data.status !== 200) ? 'broken'
+        : job.kind === 'library' && data.features === 0 ? 'empty' : 'ok';
+    results.push({ id: job.id, kind: job.kind, view: view.name, status, data, errors });
+    console.log(`${status.padEnd(6)} ${job.kind.padEnd(7)} ${view.name.padEnd(7)} ${job.id} ${data ? `data ${data.status} features ${data.features}` : ''}`);
+  }
+}
+await browser.close();
+writeFileSync(`${OUT}/report.json`, JSON.stringify({ map: MAP, checkedAt: new Date().toISOString(), results }, null, 1));
+const broken = results.filter((r) => r.status === 'broken');
+console.log(`browser layers: ${results.length - broken.length} of ${results.length} views ok or empty; broken: ${[...new Set(broken.map((b) => b.id))].join(' ') || 'none'}`);
+process.exit(broken.length ? 1 : 0);
