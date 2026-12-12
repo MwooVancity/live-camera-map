@@ -5,7 +5,7 @@ Goal: every GEV layer on our own pages, globe-first, licensed. Old: docs/archive
 ## Next (top to bottom; the Stop hook reads this heading)
 0. WAITING 2026-12-12 on: owner pick A/B/C for the 20k cap + browser run 48980453048. (S40) THE PLAN = data/scoreboard.json (PASS only if coverage, browser, card, licence pass; unknown never green). 12-12: PASS 0, FAIL 3, PARTIAL 6, UNKNOWN 69. No new layers until UNKNOWN is gone. Reopened A1 A2 P1 A8 P8.
 HOW: ops/harness/hard-rules.json (16 rules, test hard-rules.test.mjs) + docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md (prompts, definition of done). No layer is done until R2 browser proof.
-1. (S40) Left 12-12: A1 importer caps deleted (1014b64, 75c3397), live after next deploy; T13 heat engine route; P6 `video` field; T06 T07 T08 T10 UI edits not done.
+1. (S40) Left 12-12: A1 importer caps deleted (1014b64, 75c3397), live after next deploy; T13 heat engine route; P6 video: engine card has no media key (library manifest DISPLAY_KEYS line 200), so video goes on our layer pages; T06 T07 T08 T10 UI edits not done.
 1b. (S40) Proof gaps: A8 browser card proof (data/browser-proof.json); T05 390 px reason shot; deploy continue-on-error hides fails.
 2. OWNER: finish BODS, Network Rail, opentransportdata.swiss, ECMWF (GloFAS) with a password; Estonia DATEX; sign in to TDX and 511NY (saved logins) to copy keys; go-live word; Iceland pictures; replies to IAEA (page link) and GBIF; UCDP token; Fuel UK; Roundshot; Sweden login; FAA WeatherCams email
 4. OWNER before go-live: send a test mail to the contact address; Search Console; then say "go live". IAEA wants the nuclear page link.
