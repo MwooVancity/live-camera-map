@@ -39,6 +39,7 @@ jobs:
           tests/registry/layers-spec.test.mjs
           tests/registry/engine-layers.test.mjs
           ops/harness/hard-rules.test.mjs
+          ops/harness/site-ci.test.mjs
           tests/registry/data-quality.test.mjs
           tests/registry/freshness.test.mjs
           tests/registry/geometry.test.mjs

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { build } from '../../ops/deploy/layers-spec.mjs';
 
 const root = new URL('../../', import.meta.url);
-const committed = readFileSync(new URL('layers.spec.json', root), 'utf8');
+const committed = readFileSync(new URL('layers.spec.json', root), 'utf8').replace(/\r\n/g, '\n'); // Windows checkouts are CRLF
 const spec = JSON.parse(committed);
 const index = JSON.parse(readFileSync(new URL('data/layer-index.json', root), 'utf8')).layers;
 const ids = new Set(spec.map((r) => r.id));

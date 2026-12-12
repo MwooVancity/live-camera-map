@@ -74,7 +74,7 @@ test('site/public/_headers is well formed and has the required headers', () => {
 });
 
 test('failing fixtures: each defect is caught', () => {
-  const good = readFileSync(FILE, 'utf8');
+  const good = readFileSync(FILE, 'utf8').replace(/\r\n/g, '\n'); // Windows checkouts are CRLF
   const bad = (re, to) => headerProblems(good.replace(re, to)).length;
   assert.ok(bad(/  X-Content-Type-Options: nosniff\n/, '') > 0, 'missing nosniff');
   assert.ok(bad(/  X-Content-Type-Options: nosniff/, '  X-Content-Type-Options') > 0, 'header with no value');

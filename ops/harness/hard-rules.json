@@ -120,6 +120,14 @@
       "status": "built",
       "catches": "airquality opened as an empty globe with no word why (T2 2026-12-12)",
       "spec": "S15"
+    },
+    {
+      "id": "R14",
+      "rule": "site.yml clones the pinned upstream map before building, no step has continue-on-error, and the deploy gate reads the site.yml JOB conclusion (jobs[0].conclusion = success).",
+      "guard": "ops/harness/site-ci.test.mjs",
+      "status": "built",
+      "catches": "12-08: site.yml had no map clone; every build failed yet showed green and the deploy gate read the run (failures.jsonl). The site.yml before 60ce540 fails this test.",
+      "spec": "S26"
     }
   ]
 }
