@@ -27,6 +27,10 @@ test('hook blocks Bash writes in gev/, allows reads', () => {
   assert.strictEqual(decide('Bash', { command: 'git -C gev status --porcelain' }), null);
   assert.strictEqual(decide('Bash', { command: 'cat gev/SECURITY.md' }), null);
   assert.strictEqual(decide('Bash', { command: 'node tests/immutability/check.mjs' }), null);
+  // 12-12: words in a commit message or a heredoc are not writes into the engine folder
+  assert.strictEqual(decide('Bash', { command: 'git add a.js && git commit -m "follows gev/src/app/embed.js"' }), null);
+  assert.strictEqual(decide('Bash', { command: "cat > notes.txt <<'X'\nsee gev/docs/DATA-LIBRARY.md\nX" }), null);
+  assert.ok(decide('Bash', { command: 'git commit -m "x" && rm gev/a' }), 'a real write after a message still blocks');
 });
 
 // ---- page gate ----

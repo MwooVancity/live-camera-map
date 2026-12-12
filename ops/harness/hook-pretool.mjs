@@ -82,7 +82,9 @@ export function decide(tool, input) {
     }
   }
   if ((tool === 'Bash' || tool === 'PowerShell') && typeof input.command === 'string') {
-    const c = input.command;
+    // 12-12 rules audit: commit-message text (-m "...") and heredoc bodies are words, not paths; a message that names an engine
+    // file blocked plain commits. They are removed before looking for an engine path next to a write.
+    const c = String(input.command).replace(/<<-?\s*['"]?(\w+)['"]?[^\n]*\n[\s\S]*?\n\s*\1\b/g, '').replace(/\s-m\s+("[^"]*"|'[^']*')/g, ' -m MSG');
     if (process.env.GEV_BASELINE === '1') return null;
     const touchesGev = /(^|[\s"'=(\\/])gev([\\/]|[\s"';&)]|$)/i.test(c);
     const writes = /\b(rm|mv|cp|touch|mkdir|tee|patch|truncate|ln|perl|dd|unzip|rsync)\b|sed\s+(-\w+\s+)*-\w*i|open\([^)]*['"][wa]b?['"]|>>?\s*\S*gev|git\s+(-C\s+\S*gev\s+)?(checkout|reset|apply|commit|clean|restore|stash|merge|rebase|update-index|add|rm|config|gc|prune|worktree|submodule|fetch|pull)|\b(Add-Content|Set-Content|Out-File|Remove-Item|Move-Item|Copy-Item|New-Item|Clear-Content|Rename-Item|Set-ItemProperty)\b|(append|write)File(Sync)?|createWriteStream|\b(rmSync|unlinkSync|renameSync|copyFileSync|mkdirSync)\b|npm\s+(install|i|ci|update)\b|prettier\s+--write|eslint\s+--fix/.test(c);
