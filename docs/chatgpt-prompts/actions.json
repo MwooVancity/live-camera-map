@@ -295,7 +295,7 @@
         "id": "S10",
         "item": "CORRECT (Claude was wrong): the live map live.godsatlas.com is the engine Vite DEV server on Hetzner via tunnel (/@vite/client answers); our 46 added layers are not on it. Decide what /map/ frames: the static Pages build (has our layers) or a fixed server.",
         "decision": "do",
-        "status": "todo",
+        "status": "done",
         "ref": "ARCHITECTURE.md Parts; SPEC S10/S11"
       },
       {
@@ -337,7 +337,7 @@
         "id": "S16",
         "item": "Owner 2026-12-11: keep the Hetzner server (\"We'll probably need it for everything else\"). Plan: the server runs the PRODUCTION engine build (our 46 layers + GOD'S ATLAS header + live /api routes such as flights) instead of the Vite dev server; then /map/ frames it again.",
         "decision": "do",
-        "status": "todo",
+        "status": "done",
         "ref": "ARCHITECTURE.md; plan item 10"
       }
     ]

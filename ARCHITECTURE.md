@@ -3,11 +3,12 @@ How, not what (that is SPEC.md). Every line checked against files or the live si
 
 ## Parts
 - Site: Astro static site in `site/`. Cloudflare Pages project `worldtrafficcameras` (godsatlas.com). No backend, no database.
-- 3D map, TWO copies (decision open, SPEC S10/S11):
-  - LIVE one visitors see: `godsatlas.com/map/` frames `live.godsatlas.com`, which is the engine's Vite DEV server on the Hetzner server behind a Cloudflare tunnel (checked: its page loads `/@vite/client`). Deployed by hand with `server-deploy.yml` -> `ops/deploy/server-setup.sh` -> `ops/deploy/docker-compose.yml`. Our 46 added layers are NOT on it (its catalog has 0 `ga-` entries).
-  - Static build: `production.yml` builds the engine as files into Pages project `worldtrafficcameras-map` (worldtrafficcameras-map.pages.dev) WITH our added layers. Not linked from the site.
+- 3D map, two copies (owner 2026-12-11: keep the server; SPEC S10/S16):
+  - MAIN: `godsatlas.com/map/` frames `live.godsatlas.com` = the Hetzner server behind a Cloudflare tunnel, running the FINISHED engine build (`ops/deploy/docker-compose.preview.yml`: vite build with our config + `ops/deploy/rebrand-dist.mjs`, then vite preview).
+  - It has our layers, the God's Atlas header and the engine's live `/api` feeds (flights from adsb.lol). Deployed by hand: `server-deploy.yml` -> `ops/deploy/server-setup.sh`. Seen working 2026-12-12 (run 48916533955).
+  - FALLBACK: `production.yml` builds the same engine as files into Pages project `worldtrafficcameras-map` (our layers, no live `/api` feeds, so no flights). The site frames it only if the server copy is unhealthy or a dev server.
 - Data: JSON in `data/` written by `ops/importers/` (list: `run-all.json`). Layer snapshots: `data/conditions/layers.json`.
-- Hetzner server: the live map dev server (docker compose + cloudflared tunnel), cron `ops/deploy/gh-trigger.sh`, monthly OSM job.
+- Hetzner server: the main map (docker compose + cloudflared tunnel), cron `ops/deploy/gh-trigger.sh`, monthly OSM job.
 
 ## Static map build (production.yml)
 1. `ops/deploy/build-map-sandboxed.sh` in Docker (node:24): `vite build` with `ops/deploy/gev-static.vite.config.mjs`; engine code gets only the public Mapillary token.
