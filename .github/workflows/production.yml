@@ -39,6 +39,8 @@ jobs:
     timeout-minutes: 75 # runs of 2026-12-09 took 40 min; lower after the speed fix (590f8a0) is measured
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 50 # deploy gate compares the tested commit with this one (speed plan f)
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24'
@@ -141,11 +143,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # site.yml jobs use continue-on-error, so the run says success even when the job failed: read the job itself
-          id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow site.yml --branch main --status completed --limit 1 --json databaseId -q '.[0].databaseId')
-          c=$(gh run view "$id" --repo "$GITHUB_REPOSITORY" --json jobs -q '.jobs[0].conclusion')
-          echo "latest completed site.yml job on main (run $id): $c"
-          test "$c" = success
+          # site.yml jobs use continue-on-error, so the run says success even when the job failed: read the job itself.
+          # Speed plan f (12-12): the tested commit must be THIS commit, or an earlier one with no change since in
+          # site/, data/camera-registry/ or ops/importers/lib/ (the paths that trigger site.yml). Before, any newer push could ship on an older green run.
+          ok=""
+          for row in $(gh run list --repo "$GITHUB_REPOSITORY" --workflow site.yml --branch main --status completed --limit 20 --json databaseId,headSha -q '.[] | "\(.databaseId):\(.headSha)"'); do
+            rid=${row%%:*}; sha=${row##*:}
+            git cat-file -e "$sha^{commit}" 2>/dev/null || continue
+            git merge-base --is-ancestor "$sha" "$GITHUB_SHA" || continue
+            if [ -n "$(git diff --name-only "$sha" "$GITHUB_SHA" -- site data/camera-registry ops/importers/lib)" ]; then continue; fi
+            c=$(gh run view "$rid" --repo "$GITHUB_REPOSITORY" --json jobs -q '.jobs[0].conclusion')
+            echo "site tests for $GITHUB_SHA: run $rid on $sha (no change since in the paths site.yml tests): $c"
+            [ "$c" = success ] && ok=1
+            break
+          done
+          test -n "$ok" || { echo "no passing site.yml run covers $GITHUB_SHA (paths site.yml tests changed since its last tested commit; wait for site.yml)"; exit 1; }
       - name: Refresh the 15-minute feeds right before the build (closures, chain controls, signs, BC events; fetched at the start they were always too old and never shown)
         continue-on-error: true
         run: node ops/importers/run-all.mjs --only=caltrans-conditions,drivebc-events
