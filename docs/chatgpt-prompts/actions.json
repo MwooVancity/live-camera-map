@@ -437,7 +437,7 @@
                 "id": "Q14",
                 "item": "Regenerate data/gev-parity.json against the pinned engine (it says complete:false, 2026-11-24)",
                 "decision": "do",
-                "status": "todo",
+                "status": "done",
                 "ref": "data/gev-parity.json"
             },
             {

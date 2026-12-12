@@ -65,6 +65,7 @@ jobs:
           tests/licensing/evidence.test.mjs
           tests/observability/observability.test.mjs
           tests/parity/world-coverage.test.mjs
+          tests/parity/gev-parity.test.mjs
           tests/registry/layer-registry.test.mjs
           tests/registry/a22.test.mjs
           tests/registry/singapore.test.mjs
