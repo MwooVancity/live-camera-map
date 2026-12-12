@@ -98,7 +98,7 @@
                 "item": "Prompt 3: real runtime engine layer inventory (39 state ids, 34 layer folders)",
                 "decision": "do",
                 "status": "todo",
-                "ref": "R12 section B"
+                "ref": "12-12 probe: 39 state ids (layerState.js), 34 layer folders; 11 folders have no same-name state id (aircraft awareness cyclones firms ghostMaps installations launches osmPlaces perimeters submarineCables vessels: most map to differently named ids). Our routes use only real ids (M6 test). Left: rendered-or-not per id from the browser-layers rerun (plan 10)."
             },
             {
                 "id": "P4",
