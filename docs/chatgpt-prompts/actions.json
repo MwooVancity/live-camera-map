@@ -302,8 +302,8 @@
                 "id": "S11",
                 "item": "Retire whichever map copy loses the S10 decision (dev server path: docker-compose + server-deploy.yml; or the unused static Pages project)",
                 "decision": "do",
-                "status": "todo",
-                "ref": "ARCHITECTURE.md decides; runbook line 3"
+                "status": "done",
+                "ref": "12-12 T14: nothing to retire. S16 kept the server and it now runs the finished build (server-setup.sh: docker-compose.yml + docker-compose.preview.yml); ARCHITECTURE.md keeps the Pages copy as the deliberate FALLBACK. No dev-server-only copy remains."
             },
             {
                 "id": "S12",
@@ -374,8 +374,8 @@
                 "id": "Q5",
                 "item": "Audit the 19 workflows: triggers and last successful run before deleting any (session3-6)",
                 "decision": "do",
-                "status": "todo",
-                "ref": ".github/workflows/"
+                "status": "done",
+                "ref": "12-12 T14: gh run list per workflow (20 audited). Deleted 3 one-off manual spikes (last success 11-22/11-25, findings kept in docs/archive/decisions/session3-findings.md): session3-deploy-spike, session3b-allowlist, session3b-e2e. Kept session3b-scan (runs scan-summary.mjs, the no-secrets enforcer in rules.mjs). Guard tests/ci/workflow-audit.test.mjs."
             },
             {
                 "id": "Q6",
@@ -388,8 +388,8 @@
                 "id": "Q7",
                 "item": "Move camera health out of deploy only if a separate job publishes a complete health.json with no backend or spend; otherwise keep the step",
                 "decision": "do",
-                "status": "todo",
-                "ref": ".github/workflows/production.yml line 103 (ops/health/check.mjs)"
+                "status": "done",
+                "ref": "12-12 T14: KEEP the step. No separate job can publish health.json (static site, no backend; health.yml only probes HEALTH_BASE_URL). Guard tests/ci/workflow-audit.test.mjs E3."
             },
             {
                 "id": "Q8",

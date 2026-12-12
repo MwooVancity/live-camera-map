@@ -25,6 +25,7 @@ jobs:
         working-directory: site
       - run: >-
           node --test --test-concurrency=4
+          tests/ci/workflow-audit.test.mjs
           tests/licensing/licensing.test.mjs
           tests/licensing/off-needs-proof.test.mjs
           tests/browser/no-webgl.test.mjs
