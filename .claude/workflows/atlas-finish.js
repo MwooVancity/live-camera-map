@@ -28,7 +28,10 @@ const TASKS = {
 const DONE = { type: 'object', properties: {
   id: { type: 'string' }, status: { type: 'string', enum: ['done', 'partial', 'blocked'] },
   commit: { type: 'string' }, evidence: { type: 'string' }, left: { type: 'string' },
-}, required: ['id', 'status', 'evidence', 'left'] }
+  // Owner 12-12 "are you just naming them, then breezing by?": each edge case names the test file in the commit that fails without its guard.
+  edges: { type: 'array', items: { type: 'object', properties: { case: { type: 'string' }, test: { type: 'string' } }, required: ['case', 'test'] } },
+  deleted: { type: 'string' },
+}, required: ['id', 'status', 'evidence', 'left', 'edges', 'deleted'] }
 const VERDICT = { type: 'object', properties: { id: { type: 'string' }, real: { type: 'boolean' }, why: { type: 'string' } }, required: ['id', 'real', 'why'] }
 const MISSING = { type: 'object', properties: { missing: { type: 'array', items: { type: 'string' } } }, required: ['missing'] }
 
@@ -83,16 +86,19 @@ ${t.blockedBy ? 'Possible blocker: ' + t.blockedBy : ''}
 
 Do it fully. Write edge cases first, each with the test that fails without its guard. Run the project's tests that touch your change.
 Update the matching row (actions.json status, hard-rules.json status and its ratchet, plan.md line) in the same commit. Commit and push.
-Return the commit hash, the evidence you read (command + output line, or URL + what it showed), and anything left.`, { label: `do:${t.id}`, phase: 'Do', schema: DONE, isolation: 'worktree' })
+Return the commit hash, the evidence you read (command + output line, or URL + what it showed), anything left, edges (each edge case
+with the test file in your commit that fails without its guard), and deleted (what your commit removed, or "nothing because <reason>").`, { label: `do:${t.id}`, phase: 'Do', schema: DONE, isolation: 'worktree' })
   return r || { id: t.id, status: 'blocked', evidence: 'agent died', left: t.title }
 }
 
 phase('Verify')
 const verdicts = await parallel(results.filter((r) => r.status !== 'blocked').map((r) => () =>
   agent(`${RULES}
-A worker claims task ${r.id} is ${r.status}: commit ${r.commit || 'none'}; evidence: ${r.evidence}; left: ${r.left}.
+A worker claims task ${r.id} is ${r.status}: commit ${r.commit || 'none'}; evidence: ${r.evidence}; left: ${r.left};
+edge cases: ${JSON.stringify(r.edges || [])}; deleted: ${r.deleted || 'not stated'}.
 Try to REFUTE it: open the commit on origin/main, re-run the named test or re-read the URL yourself. Default real=false if you cannot
-reproduce the evidence.`, { label: `verify:${r.id}`, phase: 'Verify', schema: VERDICT })))
+reproduce the evidence. Also real=false if any edge case's test file is not changed in that commit (git show --name-only), or the
+Delete claim does not match the commit's removed lines (git show --numstat).`, { label: `verify:${r.id}`, phase: 'Verify', schema: VERDICT })))
 
 phase('Critic')
 const critic = await agent(`${RULES}

@@ -7,19 +7,8 @@ import { readFileSync } from 'node:fs';
 export const CLAIM = /\b(can'?t|cannot|impossible|does ?n[o']t exist|doesn'?t exist|no data|not available|(is|are|now) (done|fixed|working|live)|it works|pushed|verified)\b/i;
 export const PROOF = /(https?:\/\/\S+|[\w./-]+\.(mjs|js|json|astro|md|ts|css|txt|yml|html)\b|`[^`]+`|\b[0-9a-f]{7,40}\b)/i;
 
-// Owner 2026-12-12: "Do we have enforcements to actually act upon edge cases and 5-step principle, or are you just naming
-// them, then breezing by?" An edge case named in a reply must point at where it is tracked or how it was fixed, or it is
-// forgotten next session. TRACKED = plan item, SPEC/rule/action id, mistake log, or a commit hash.
-export const TRACKED = /(plan\.md|plan item \d+|actions\.json|failures\.jsonl|hard-rules|\bSPEC S\d+|\bS\d{1,2}\b|\bR\d{1,2}[a-c]?\b|\b[MPDG]\d{1,2}\b|\b[0-9a-f]{7,40}\b|fixed in |owner decides)/i;
-export function untrackedEdges(text) {
-  const m = text.match(/edge cases?[^\n]*\n([\s\S]*?)(\n\s*\n(?!\s*[-*] )|\n\*\*|\n#|$)/i);
-  if (!m) return [];
-  return m[1].split('\n').filter((l) => /^\s*[-*] \S/.test(l)).filter((l) => !TRACKED.test(l)).map((l) => l.trim().slice(0, 80));
-}
-export function emptyDelete(text) {
-  const m = text.match(/^\s*2\.?\s*\**delete\**:?([^\n]*)/im);
-  return m && !/[\w./-]+\.(mjs|js|json|md|yml|astro|sh)\b|deleted|removed|archived|nothing to delete because|\bno .+ because\b|[0-9a-f]{7}/i.test(m[1]) ? m[0].trim().slice(0, 80) : null;
-}
+// Edge cases and the 5-step Delete line are checked by the global Stop hook ~/.claude/hooks/five-step-reply.mjs (verified refs),
+// so this hook no longer keeps its own weaker copy.
 
 // entries: parsed transcript lines. Returns a reason string to block, or null.
 export function check(entries) {
@@ -33,10 +22,6 @@ export function check(entries) {
   const parts = turn.flatMap((e) => (Array.isArray(e.message?.content) ? e.message.content : []));
   const tools = parts.filter((c) => c.type === 'tool_use').length;
   const last = [...turn].reverse().map((e) => (e.message?.content || []).filter((c) => c.type === 'text').map((c) => c.text).join('\n')).find((t) => t.trim()) || '';
-  const loose = untrackedEdges(last);
-  if (loose.length) return `EDGE CASES NOT TRACKED: ${loose.length} edge case(s) name no plan item, SPEC/rule/action id, failures.jsonl row or fixing commit: "${loose[0]}". Add each to plan.md or docs/chatgpt-prompts/actions.json (or fix it) and cite it.`;
-  const del = emptyDelete(last);
-  if (del) return `5-STEP DELETE IS EMPTY: "${del}". Name what was deleted (file or commit), or "nothing to delete because <reason>".`;
   const m = last.match(CLAIM);
   if (!m) return null;
   if (!tools) return `TRUTH RULE (CLAUDE.md): reply says "${m[0]}" but no tool ran this turn. Check the real source now, or say "I haven't checked".`;
