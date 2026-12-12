@@ -28,7 +28,7 @@
    "kind": "known",
    "total": 121,
    "from": "api.weather.gc.ca aqhi-observations-realtime latest=true numberMatched (12-12)",
-   "why": "read() drops every row: field-name bug"
+   "why": "fixed 12-12: was 0 (stale latest flag); real feed run gave 118 of 121 stations, live after next deploy"
   },
   "argo": {
    "live": 3120,

@@ -100,9 +100,13 @@ export const PARTS = {
     },
   },
   aqhi: {
-    perm: ['environment-and-climate-change-canada-msc-geomet-ogc-api'], url: 'https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&latest=true&limit=500',
+    // 12-12: the feed's latest=true flag stayed on the previous evening's readings (121 rows at 23:00Z while 13:00Z existed), so
+    // every row was older than MAX_AGE_H and the layer showed 0. Now: every reading of the last 3 h, newest per station (118 on 12-12).
+    perm: ['environment-and-climate-change-canada-msc-geomet-ogc-api'], get url() { return 'https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&limit=1000&datetime=' + new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 19) + 'Z/..'; },
     read: (d) => {
-      const rows = list(d.features, 'aqhi').map((f) => ({ place: s(f.properties?.location_name_en), aqhi: num(f.properties?.aqhi), time: iso(f.properties?.observation_datetime), lon: num(f.geometry?.coordinates?.[0]), lat: num(f.geometry?.coordinates?.[1]) })).filter((r) => r.place && r.aqhi !== null && r.time).sort((a, b) => b.aqhi - a.aqhi);
+      const newest = new Map();
+      for (const f of list(d.features, 'aqhi')) { const k = f.properties?.location_id || f.properties?.location_name_en, t = f.properties?.observation_datetime; if (k && !(newest.has(k) && newest.get(k).properties.observation_datetime >= t)) newest.set(k, f); }
+      const rows = [...newest.values()].map((f) => ({ place: s(f.properties?.location_name_en), aqhi: num(f.properties?.aqhi), time: iso(f.properties?.observation_datetime), lon: num(f.geometry?.coordinates?.[0]), lat: num(f.geometry?.coordinates?.[1]) })).filter((r) => r.place && r.aqhi !== null && r.time).sort((a, b) => b.aqhi - a.aqhi);
       return { asof: rows.map((r) => r.time).sort().at(-1) ?? null, rows };
     },
   },
