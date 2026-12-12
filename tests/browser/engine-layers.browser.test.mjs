@@ -7,6 +7,7 @@
 // Usage: MAP_URL=https://live.godsatlas.com node tests/browser/engine-layers.browser.test.mjs [--only=id,id]
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
+import { shard } from './shard.mjs';
 
 const MAP = (process.env.MAP_URL || 'https://live.godsatlas.com').replace(/\/$/, '');
 const OUT = 'browser-report';
@@ -26,7 +27,8 @@ mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const results = [];
 const VIEWS = [{ name: 'desktop', width: 1536, height: 864 }, { name: 'phone', width: 390, height: 844 }];
-const work = jobs.flatMap((job) => VIEWS.map((view) => ({ job, view })));
+// --shard=i/n: CI splits the ~316 page views over parallel jobs (one job hit the 40 min limit, run 48969899659)
+const work = shard(jobs.flatMap((job) => VIEWS.map((view) => ({ job, view }))), (process.argv.find((a) => a.startsWith('--shard=')) || '').slice(8));
 // ponytail: 4 pages at once on one runner (~17 min for 66 layers x 2 views); raise if the runner has room.
 const pool = Array.from({ length: 4 }, async () => { while (work.length) { const { job, view } = work.shift(); await check(job, view); } });
 await Promise.all(pool);
@@ -44,7 +46,9 @@ async function check(job, view) {
       } else if (tileHost.has(job.id) && r.url().startsWith(tileHost.get(job.id)) && !(data?.status === 200)) data = { status: r.status(), features: null };
     });
     await page.goto(`${MAP}/?browser-test=${encodeURIComponent(job.id)}${job.hash}`, { waitUntil: 'load', timeout: 90000 }).catch((e) => errors.push('load: ' + e.message.slice(0, 120)));
-    await page.waitForTimeout(25000); // planes and many feeds update on a 30 s cycle; 25 s covers the first paint
+    // library layer: its data answer is the ready signal, then 8 s to draw; else (or no answer) the old 25 s cap
+    for (let t = 0; t < 25000 && !(job.kind === 'library' && data); t += 500) await page.waitForTimeout(500);
+    if (job.kind === 'library' && data) await page.waitForTimeout(8000);
     // a slow WebGL frame must not crash the whole run (run 48918226412 died on one 30 s screenshot timeout)
     await page.screenshot({ path: `${OUT}/${job.id}-${view.name}.png`, timeout: 60000 }).catch((e) => errors.push('screenshot: ' + e.message.slice(0, 80)));
     const cardSeen = await clickForCard(page, view).catch((e) => ({ card: false, why: 'click: ' + String(e.message).slice(0, 80) }));
