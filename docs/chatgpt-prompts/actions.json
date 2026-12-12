@@ -90,7 +90,7 @@
                 "id": "P2",
                 "item": "Prompt 2: authoritative 78-job integration matrix",
                 "decision": "do",
-                "status": "todo",
+                "status": "done",
                 "ref": "R12 gap report section A"
             },
             {
@@ -188,7 +188,7 @@
                 "id": "D1",
                 "item": "Definition of done per layer as machine checklist in each job's metadata",
                 "decision": "do",
-                "status": "todo",
+                "status": "done",
                 "ref": "R12 report reads it"
             },
             {

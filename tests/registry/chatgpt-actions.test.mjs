@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 const root = new URL('../../', import.meta.url);
 const dir = new URL('docs/chatgpt-prompts/', root);
 const { answers } = JSON.parse(readFileSync(new URL('actions.json', dir), 'utf8'));
-const TODO_MAX = 41; // 12-12: +9 todo rows from the 2026-12-11 parity-and-refactor answer (T09) // ratchet: lower it as rows are done; raise it only by the rows of a NEW answer file
+const TODO_MAX = 39; // 12-12: T09 +9 rows, T11 -2 (P2, D1) // ratchet: lower it as rows are done; raise it only by the rows of a NEW answer file
 
 // 1. every answer since the rule started has an action list
 // an answer is a *-answer.md file, or a packet with the answer appended under "# ANSWER" (hook blocks new .md files)

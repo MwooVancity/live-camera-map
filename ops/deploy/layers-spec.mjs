@@ -12,7 +12,12 @@ export async function build() {
   const { PARTS } = await import(new URL('ops/importers/layers.mjs', root).href);
   const { LAYER_PAGES, layerPageRoute } = await import(new URL('site/src/lib/layer-single.mjs', root).href);
   const { MAX_AGE_H } = await import(new URL('site/src/lib/layer-pages.mjs', root).href);
-  const lib = new Map(json('ops/deploy/engine-entries.json').entries.map((e) => [e.id.replace(/^ga-/, '').replace(/-/g, '_'), e.id]));
+  const ee = json('ops/deploy/engine-entries.json');
+  const lib = new Map(ee.entries.map((e) => [e.id.replace(/^ga-/, '').replace(/-/g, '_'), e.id]));
+  const entry = new Map(ee.entries.map((e) => [e.id, e]));
+  const token = new Map(ee.ledger);
+  const { LAYERS, layerUrl } = await import(new URL('site/src/lib/layers.mjs', root).href);
+  const routes = new Map(LAYERS.map((l) => [l.id, l]));
   const perms = new Map(json('data/source-permissions.json').sources.map((s) => [s.id, s.commercialStatus]));
   const parts = json('data/conditions/layers.json').parts;
   const browserDir = new URL('tests/browser/', root);
@@ -30,15 +35,38 @@ export async function build() {
     const page = LAYER_PAGES.find((x) => x.id === id);
     let route = null;
     try { route = page ? layerPageRoute(page) : null; } catch { route = null; }
-    out.push({ id, tracker, engine, geometry, time, perm, page: route, done: {
+    // P2 matrix: the exact link a visitor clicks, whose data the engine draws, and what the card shows
+    const e = entry.get(engine.target);
+    const url = engine.mode === 'native' ? (routes.has(engine.target) ? layerUrl(routes.get(engine.target)) : null)
+      : engine.mode === 'library' ? (token.has(engine.target) ? `/map/?lib=${token.get(engine.target)}` : null) : null;
+    const feeds = engine.mode === 'native' ? 'engine-own-fetch' : engine.mode === 'library' ? (String(e.source?.url).includes(`/engine-data/`) ? 'our-job' : 'other') : null;
+    const fields = Object.keys(rows[0] || {}).sort();
+    const card = e?.display?.fields || null;
+    out.push({ id, tracker, engine, geometry, time, perm, page: route, url, feeds, fields, card, done: {
       data: rows.length > 0,
       licence: perm.length > 0 && perm.every((k) => String(perms.get(k)).startsWith('allowed')),
       engineDrawn: engine.mode !== 'none', // same rule as tests/registry/layer-looks.test.mjs
+      route: url !== null,
       browserProof: browserFiles.some((f) => f.startsWith(id + '.')),
       phoneProof: false,
     } });
   }
   return JSON.stringify(out, null, 1) + '\n';
+}
+
+// D1: every job carries this checklist; P2: every engine job has a working link, and no two jobs share a target unless listed here.
+export const DONE_KEYS = ['data', 'licence', 'engineDrawn', 'route', 'browserProof', 'phoneProof'];
+export const SHARED = { flights: 'flights and cityplanes are the same ADS-B aircraft feed', rail: 'trains and trainsus are both live train positions' };
+export function matrixProblems(spec, shared = SHARED) {
+  const bad = [], by = {};
+  for (const r of spec) {
+    if (JSON.stringify(Object.keys(r.done || {})) !== JSON.stringify(DONE_KEYS)) bad.push(`${r.id}: done checklist keys must be ${DONE_KEYS}`);
+    if (r.engine.mode !== 'none' && !r.url) bad.push(`${r.id}: engine target ${r.engine.target} has no one-click link`);
+    if (r.engine.mode === 'none' && (r.url || r.done?.engineDrawn)) bad.push(`${r.id}: no engine target but claims a link or engineDrawn`);
+    if (r.engine.target) (by[r.engine.target] ||= []).push(r.id);
+  }
+  for (const [t, ids] of Object.entries(by)) if (ids.length > 1 && !shared[t]) bad.push(`${ids.join(' + ')} share engine target ${t} with no reason in SHARED`);
+  return bad;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

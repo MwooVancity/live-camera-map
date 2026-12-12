@@ -12,10 +12,30 @@
    "ourairports-data"
   ],
   "page": "/layers/infrastructure/airports-map/",
+  "url": "/map/?lib=w0",
+  "feeds": "our-job",
+  "fields": [
+   "big",
+   "city",
+   "country",
+   "iata",
+   "icao",
+   "lat",
+   "lon",
+   "name",
+   "scheduled"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -33,10 +53,20 @@
    "openaq-api-openaq-org-v3"
   ],
   "page": "/layers/air-quality/pm2-5-stations-map/",
+  "url": "/map/?lib=w1",
+  "feeds": "our-job",
+  "fields": [],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": false,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -54,10 +84,22 @@
    "faa-special-use-airspace-services6-arcgis-com-featureserver-special-use-airspace"
   ],
   "page": null,
+  "url": "/map/?layer=drone-airspace",
+  "feeds": "engine-own-fetch",
+  "fields": [
+   "high",
+   "low",
+   "name",
+   "place",
+   "state",
+   "times"
+  ],
+  "card": null,
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -75,10 +117,25 @@
    "nws-alerts"
   ],
   "page": "/layers/weather/us-weather-alerts-map/",
+  "url": "/map/?lib=w2",
+  "feeds": "our-job",
+  "fields": [
+   "areas",
+   "event",
+   "n",
+   "severity"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -96,10 +153,26 @@
    "environment-and-climate-change-canada-msc-geomet-ogc-api"
   ],
   "page": "/layers/weather/canada-air-quality-map/",
+  "url": "/map/?lib=w3",
+  "feeds": "our-job",
+  "fields": [
+   "aqhi",
+   "lat",
+   "lon",
+   "place",
+   "time"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -117,10 +190,26 @@
    "argo-gdac"
   ],
   "page": "/layers/sea-and-outdoors/ocean-robot-floats-map/",
+  "url": "/map/?lib=w4",
+  "feeds": "our-job",
+  "fields": [
+   "at",
+   "id",
+   "lat",
+   "lon",
+   "ocean"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -138,10 +227,21 @@
    "noaa-swpc-ovation-aurora-services-swpc-noaa-gov"
   ],
   "page": null,
+  "url": null,
+  "feeds": null,
+  "fields": [
+   "cells50",
+   "forecastFor",
+   "hemisphere",
+   "peak",
+   "southmost"
+  ],
+  "card": null,
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": false,
+   "route": false,
    "browserProof": false,
    "phoneProof": false
   }
@@ -161,10 +261,23 @@
    "bicimad-madrid-publicbikesystem-net"
   ],
   "page": "/layers/bike-share/city-bike-stations-map/",
+  "url": null,
+  "feeds": null,
+  "fields": [
+   "at",
+   "bikes",
+   "city",
+   "docks",
+   "lat",
+   "lon",
+   "name"
+  ],
+  "card": null,
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": false,
+   "route": false,
    "browserProof": false,
    "phoneProof": false
   }
@@ -182,10 +295,25 @@
    "nasa-glm-bolides"
   ],
   "page": "/layers/space/fireball-map/",
+  "url": "/map/?lib=w5",
+  "feeds": "our-job",
+  "fields": [
+   "at",
+   "by",
+   "lat",
+   "lon"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -204,10 +332,31 @@
    "bts-border-crossing-ports"
   ],
   "page": "/layers/infrastructure/us-border-wait-times-map/",
+  "url": "/map/?lib=w6",
+  "feeds": "our-job",
+  "fields": [
+   "border",
+   "car",
+   "crossing",
+   "lat",
+   "lon",
+   "port",
+   "postedLocal",
+   "status",
+   "truck",
+   "walk"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -225,10 +374,27 @@
    "ndbc-buoycams"
   ],
   "page": "/layers/sea-and-outdoors/ocean-buoy-cameras/",
+  "url": "/map/?lib=w7",
+  "feeds": "our-job",
+  "fields": [
+   "at",
+   "id",
+   "img",
+   "lat",
+   "lon",
+   "name"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -246,10 +412,30 @@
    "environment-and-climate-change-canada-msc-geomet-ogc-api"
   ],
   "page": "/layers/weather/canada-weather-alerts-map/",
+  "url": "/map/?lib=w8",
+  "feeds": "our-job",
+  "fields": [
+   "alert",
+   "area",
+   "colour",
+   "ends",
+   "lat",
+   "lon",
+   "prov",
+   "pub",
+   "type"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -268,10 +454,19 @@
    "adsb-lol-point-api"
   ],
   "page": null,
+  "url": "/map/?layer=flights",
+  "feeds": "engine-own-fetch",
+  "fields": [
+   "key",
+   "n",
+   "top"
+  ],
+  "card": null,
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -289,10 +484,30 @@
    "noaa-coral-reef-watch"
   ],
   "page": "/layers/sea-and-outdoors/coral-bleaching-heat-stress-map/",
+  "url": "/map/?lib=w9",
+  "feeds": "our-job",
+  "fields": [
+   "anom",
+   "date",
+   "dhw",
+   "lat",
+   "level",
+   "lon",
+   "name",
+   "page",
+   "sst"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -311,10 +526,26 @@
    "joint-typhoon-warning-center-jtwc-warnings-www-metoc-navy-mil-jtwc-rss-jtwc-rss-"
   ],
   "page": "/layers/cyclones/hurricane-tracker/",
+  "url": "/map/?layer=weather-cyclones",
+  "feeds": "engine-own-fetch",
+  "fields": [
+   "agency",
+   "at",
+   "basin",
+   "kind",
+   "lat",
+   "lon",
+   "name",
+   "pressure",
+   "url",
+   "wind"
+  ],
+  "card": null,
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -332,10 +563,18 @@
    "dams-706"
   ],
   "page": "/layers/infrastructure/dams-map/",
+  "url": "/map/?layer=local-dams",
+  "feeds": "engine-own-fetch",
+  "fields": [
+   "0",
+   "1"
+  ],
+  "card": null,
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -353,10 +592,18 @@
    "datacenters-4-352"
   ],
   "page": "/layers/infrastructure/data-centers-map/",
+  "url": "/map/?layer=local-datacenters",
+  "feeds": "engine-own-fetch",
+  "fields": [
+   "0",
+   "1"
+  ],
+  "card": null,
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -374,10 +621,23 @@
    "us-drought-monitor-unl-edu"
   ],
   "page": null,
+  "url": null,
+  "feeds": null,
+  "fields": [
+   "area",
+   "d0",
+   "d1",
+   "d2",
+   "d3",
+   "d4",
+   "week"
+  ],
+  "card": null,
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": false,
+   "route": false,
    "browserProof": false,
    "phoneProof": false
   }
@@ -395,10 +655,28 @@
    "dwd-warnings-geoserver"
   ],
   "page": "/layers/weather/germany-weather-warnings-map/",
+  "url": "/map/?lib=wa",
+  "feeds": "our-job",
+  "fields": [
+   "area",
+   "ends",
+   "event",
+   "headline",
+   "lat",
+   "lon",
+   "severity"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -416,10 +694,28 @@
    "emsc-seismicportal-eu"
   ],
   "page": "/layers/hazards/felt-reports-map/",
+  "url": "/map/?lib=wb",
+  "feeds": "our-job",
+  "fields": [
+   "felt",
+   "id",
+   "lat",
+   "lon",
+   "mag",
+   "place",
+   "time"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -437,10 +733,28 @@
    "nasa-eonet-open-natural-events-nasa-eonet-events-eonet-gsfc-nasa-gov"
   ],
   "page": "/layers/hazards/open-natural-events-map/",
+  "url": "/map/?lib=wc",
+  "feeds": "our-job",
+  "fields": [
+   "at",
+   "kind",
+   "lat",
+   "lon",
+   "size",
+   "title",
+   "url"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -458,10 +772,25 @@
    "nasa-epic"
   ],
   "page": "/layers/space/whole-earth-photos-map/",
+  "url": "/map/?lib=wd",
+  "feeds": "our-job",
+  "fields": [
+   "at",
+   "image",
+   "lat",
+   "lon"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -479,10 +808,28 @@
    "bnetza-ladesaeulenregister"
   ],
   "page": "/layers/infrastructure/ev-charging-germany/",
+  "url": "/map/?lib=we",
+  "feeds": "our-job",
+  "fields": [
+   "fast",
+   "lat",
+   "lon",
+   "n",
+   "name",
+   "pts",
+   "state"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -500,10 +847,30 @@
    "irve-france"
   ],
   "page": "/layers/infrastructure/ev-charging-france/",
+  "url": "/map/?lib=wf",
+  "feeds": "our-job",
+  "fields": [
+   "code",
+   "fast",
+   "free",
+   "lat",
+   "lon",
+   "n",
+   "ops",
+   "pts",
+   "town"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -521,10 +888,20 @@
    "open-charge-map"
   ],
   "page": "/layers/infrastructure/ev-chargers-map/",
+  "url": "/map/?lib=wg",
+  "feeds": "our-job",
+  "fields": [],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": false,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -543,10 +920,26 @@
    "ourairports-data"
   ],
   "page": "/layers/flights/us-airport-delays-and-closures-map/",
+  "url": "/map/?lib=wh",
+  "feeds": "our-job",
+  "fields": [
+   "code",
+   "items",
+   "lat",
+   "lon",
+   "name"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -564,10 +957,30 @@
    "nifc-wfigs-wildland-fire-interagency-geospatial-services-arcgis-feature-service"
   ],
   "page": "/layers/hazards/wildfire-map/",
+  "url": "/map/?lib=xh",
+  "feeds": "our-job",
+  "fields": [
+   "acres",
+   "contained",
+   "county",
+   "lat",
+   "lon",
+   "name",
+   "rings",
+   "state",
+   "updated"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -586,10 +999,23 @@
    "adsb-lol-point-api"
   ],
   "page": "/layers/flights/flights-map/",
+  "url": "/map/?layer=flights",
+  "feeds": "engine-own-fetch",
+  "fields": [
+   "feet",
+   "flight",
+   "hub",
+   "knots",
+   "lat",
+   "lon",
+   "type"
+  ],
+  "card": null,
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -607,10 +1033,30 @@
    "ea-flood-monitoring-england"
   ],
   "page": "/layers/weather/england-flood-warnings-map/",
+  "url": "/map/?lib=wi",
+  "feeds": "our-job",
+  "fields": [
+   "area",
+   "at",
+   "county",
+   "id",
+   "lat",
+   "level",
+   "lon",
+   "message",
+   "severity"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -628,10 +1074,31 @@
    "prix-carburants-france"
   ],
   "page": "/layers/fuel-france/cheapest-diesel-map/",
+  "url": "/map/?lib=wj",
+  "feeds": "our-job",
+  "fields": [
+   "address",
+   "at",
+   "diesel",
+   "e10",
+   "id",
+   "lat",
+   "lon",
+   "sp95",
+   "sp98",
+   "town"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -649,10 +1116,17 @@
    "gbif-maps-api"
   ],
   "page": "/layers/sea-and-outdoors/wildlife-records-map/",
+  "url": null,
+  "feeds": null,
+  "fields": [
+   "count"
+  ],
+  "card": null,
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": false,
+   "route": false,
    "browserProof": false,
    "phoneProof": false
   }
@@ -670,10 +1144,29 @@
    "holocene-volcanoes-smithsonian-gvp-gvp-holocene-volcanoes-webservices-volcano-si"
   ],
   "page": "/layers/hazards/volcano-map/",
+  "url": "/map/?lib=wk",
+  "feeds": "our-job",
+  "fields": [
+   "country",
+   "last",
+   "lat",
+   "lon",
+   "name",
+   "photo",
+   "type",
+   "vn"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -691,10 +1184,18 @@
    "nasa-firms-active-fires"
   ],
   "page": null,
+  "url": null,
+  "feeds": null,
+  "fields": [
+   "n",
+   "source"
+  ],
+  "card": null,
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": false,
+   "route": false,
    "browserProof": false,
    "phoneProof": false
   }
@@ -712,10 +1213,26 @@
    "wikidata-sparql"
   ],
   "page": "/layers/sea-and-outdoors/world-heritage-sites-map/",
+  "url": "/map/?lib=wl",
+  "feeds": "our-job",
+  "fields": [
+   "country",
+   "id",
+   "lat",
+   "lon",
+   "name"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -733,10 +1250,27 @@
    "imo-iceland-webcams"
   ],
   "page": "/layers/weather/iceland-weather-webcams-map/",
+  "url": "/map/?lib=wm",
+  "feeds": "our-job",
+  "fields": [
+   "at",
+   "img",
+   "lat",
+   "lon",
+   "name",
+   "page"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -754,10 +1288,31 @@
    "inaturalist-observations"
   ],
   "page": "/layers/sea-and-outdoors/wildlife-sightings-map/",
+  "url": "/map/?lib=wn",
+  "feeds": "our-job",
+  "fields": [
+   "at",
+   "by",
+   "id",
+   "lat",
+   "lic",
+   "lon",
+   "name",
+   "photo",
+   "place",
+   "sci"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -775,10 +1330,25 @@
    "jma-volcano-cams"
   ],
   "page": "/layers/hazards/volcano-cameras-map/",
+  "url": "/map/?lib=wo",
+  "feeds": "our-job",
+  "fields": [
+   "code",
+   "lat",
+   "lon",
+   "name"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -796,10 +1366,27 @@
    "jma-bosai-warnings"
   ],
   "page": "/layers/weather/japan-weather-warnings-map/",
+  "url": "/map/?lib=wp",
+  "feeds": "our-job",
+  "fields": [
+   "at",
+   "kinds",
+   "lat",
+   "lon",
+   "name",
+   "top"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -817,10 +1404,24 @@
    "the-space-devs-launch-library-2-v2-3"
   ],
   "page": "/layers/space/rocket-launch-map/",
+  "url": "/map/?layer=rocket-launches",
+  "feeds": "engine-own-fetch",
+  "fields": [
+   "landing",
+   "lat",
+   "lon",
+   "name",
+   "net",
+   "pad",
+   "provider",
+   "status"
+  ],
+  "card": null,
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -838,10 +1439,29 @@
    "gmn-trajectories"
   ],
   "page": "/layers/space/bright-meteors-map/",
+  "url": "/map/?lib=wq",
+  "feeds": "our-job",
+  "fields": [
+   "at",
+   "km",
+   "lat",
+   "lon",
+   "mag",
+   "sec",
+   "shower",
+   "stations"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -860,10 +1480,30 @@
    "plane-alert-db"
   ],
   "page": "/layers/flights/military-aircraft-map/",
+  "url": "/map/?lib=wr",
+  "feeds": "our-job",
+  "fields": [
+   "feet",
+   "flight",
+   "knots",
+   "lat",
+   "lon",
+   "pa",
+   "reg",
+   "squawk",
+   "type"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -881,10 +1521,27 @@
    "maus-mining-polygons"
   ],
   "page": "/layers/infrastructure/mining-map/",
+  "url": "/map/?lib=ws",
+  "feeds": "our-job",
+  "fields": [
+   "country",
+   "id",
+   "iso",
+   "km2",
+   "lat",
+   "lon"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -902,10 +1559,29 @@
    "gdelt-2-0-events-and-gkg-data-gdeltproject-org-gdeltv2-no-key-used-only-without-"
   ],
   "page": "/layers/news/news-map/",
+  "url": "/map/?lib=xi",
+  "feeds": "our-job",
+  "fields": [
+   "headline",
+   "lat",
+   "lon",
+   "mentions",
+   "place",
+   "publisher",
+   "time",
+   "url"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -923,10 +1599,17 @@
    "nasa-gibs-wmts-tiles-worldview-snapshots-and-nasa-cmr-granule-catalog"
   ],
   "page": "/layers/air-quality/no2-pollution-map/",
+  "url": null,
+  "feeds": null,
+  "fields": [
+   "day"
+  ],
+  "card": null,
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": false,
+   "route": false,
    "browserProof": false,
    "phoneProof": false
   }
@@ -944,10 +1627,28 @@
    "nps-webcams-api"
   ],
   "page": "/layers/sea-and-outdoors/national-park-webcams/",
+  "url": "/map/?lib=wt",
+  "feeds": "our-job",
+  "fields": [
+   "lat",
+   "live",
+   "lon",
+   "park",
+   "state",
+   "title",
+   "url"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -965,10 +1666,28 @@
    "wikidata-sparql"
   ],
   "page": "/layers/infrastructure/nuclear-power-plants-map/",
+  "url": "/map/?lib=wu",
+  "feeds": "our-job",
+  "fields": [
+   "country",
+   "id",
+   "lat",
+   "lon",
+   "mw",
+   "name",
+   "status"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -986,10 +1705,29 @@
    "eia-api"
   ],
   "page": "/layers/infrastructure/us-nuclear-plants-out-today-map/",
+  "url": "/map/?lib=wv",
+  "feeds": "our-job",
+  "fields": [
+   "cap",
+   "day",
+   "id",
+   "lat",
+   "lon",
+   "name",
+   "out",
+   "pct"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1007,10 +1745,27 @@
    "wikidata-sparql"
   ],
   "page": "/layers/sea-and-outdoors/national-parks-map/",
+  "url": "/map/?lib=ww",
+  "feeds": "our-job",
+  "fields": [
+   "lat",
+   "lon",
+   "name",
+   "np",
+   "q",
+   "wiki"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1028,10 +1783,27 @@
    "wikidata-sparql"
   ],
   "page": "/layers/sea-and-outdoors/mountain-height-map/",
+  "url": "/map/?lib=wx",
+  "feeds": "our-job",
+  "fields": [
+   "ele",
+   "lat",
+   "lon",
+   "name",
+   "q",
+   "wiki"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1049,10 +1821,29 @@
    "pegelonline-wsv"
   ],
   "page": "/layers/weather/germany-river-levels-map/",
+  "url": "/map/?lib=wy",
+  "feeds": "our-job",
+  "fields": [
+   "at",
+   "cm",
+   "id",
+   "lat",
+   "lon",
+   "name",
+   "river",
+   "state"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1070,10 +1861,30 @@
    "phenocam"
   ],
   "page": "/layers/sea-and-outdoors/nature-cameras/",
+  "url": "/map/?lib=wz",
+  "feeds": "our-job",
+  "fields": [
+   "elev",
+   "facing",
+   "last",
+   "lat",
+   "lon",
+   "site",
+   "species",
+   "veg",
+   "what"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1091,10 +1902,31 @@
    "nga-world-port-index"
   ],
   "page": "/layers/sea-and-outdoors/world-ports-map/",
+  "url": "/map/?lib=x0",
+  "feeds": "our-job",
+  "fields": [
+   "cc",
+   "depth",
+   "id",
+   "lat",
+   "len",
+   "lon",
+   "name",
+   "region",
+   "size",
+   "type"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1112,10 +1944,29 @@
    "openstreetmap"
   ],
   "page": "/layers/infrastructure/power-plants-map/",
+  "url": "/map/?lib=x1",
+  "feeds": "our-job",
+  "fields": [
+   "fuel",
+   "lat",
+   "lon",
+   "mw",
+   "name",
+   "op",
+   "osm",
+   "start"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1133,10 +1984,24 @@
    "usgs"
   ],
   "page": "/layers/hazards/earthquake-map/",
+  "url": "/map/?layer=earthquakes",
+  "feeds": "engine-own-fetch",
+  "fields": [
+   "depth",
+   "felt",
+   "lat",
+   "lon",
+   "mag",
+   "place",
+   "time",
+   "url"
+  ],
+  "card": null,
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1154,10 +2019,18 @@
    "radio-browser"
   ],
   "page": "/layers/radio/world-radio-map/",
+  "url": "/map/?layer=radio",
+  "feeds": "engine-own-fetch",
+  "fields": [
+   "0",
+   "1"
+  ],
+  "card": null,
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1175,10 +2048,28 @@
    "usgs-hivis"
   ],
   "page": "/layers/weather/river-cameras/",
+  "url": "/map/?lib=x2",
+  "feeds": "our-job",
+  "fields": [
+   "at",
+   "id",
+   "img",
+   "lat",
+   "lon",
+   "name",
+   "site"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1196,10 +2087,34 @@
    "nws-river-gauges"
   ],
   "page": "/layers/weather/us-rivers-in-flood-map/",
+  "url": "/map/?lib=x3",
+  "feeds": "our-job",
+  "fields": [
+   "at",
+   "flood",
+   "id",
+   "lat",
+   "lon",
+   "major",
+   "moderate",
+   "name",
+   "obs",
+   "river",
+   "state",
+   "status",
+   "units"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1217,10 +2132,26 @@
    "safecast-measurements"
   ],
   "page": "/layers/hazards/radiation-readings-map/",
+  "url": "/map/?lib=x4",
+  "feeds": "our-job",
+  "fields": [
+   "at",
+   "cpm",
+   "lat",
+   "lon",
+   "place"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1238,10 +2169,17 @@
    "nasa-gibs-wmts-tiles-worldview-snapshots-and-nasa-cmr-granule-catalog"
   ],
   "page": "/layers/sea-and-outdoors/sea-ice-map/",
+  "url": null,
+  "feeds": null,
+  "fields": [
+   "day"
+  ],
+  "card": null,
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": false,
+   "route": false,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1259,10 +2197,28 @@
    "digitraffic-marine-ais"
   ],
   "page": "/layers/ships/ships-map/",
+  "url": "/map/?lib=x5",
+  "feeds": "our-job",
+  "fields": [
+   "at",
+   "kind",
+   "knots",
+   "lat",
+   "lon",
+   "name",
+   "to"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1280,10 +2236,28 @@
    "nohrsc-snow-depth"
   ],
   "page": "/layers/weather/snow-depth-map/",
+  "url": "/map/?lib=x6",
+  "feeds": "our-job",
+  "fields": [
+   "at",
+   "elev",
+   "id",
+   "inch",
+   "lat",
+   "lon",
+   "name"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1301,10 +2275,29 @@
    "sondehub-radiosondes"
   ],
   "page": "/layers/flights/weather-balloons-map/",
+  "url": "/map/?lib=x7",
+  "feeds": "our-job",
+  "fields": [
+   "at",
+   "lat",
+   "lon",
+   "m",
+   "serial",
+   "tempC",
+   "type",
+   "up"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1322,10 +2315,19 @@
    "noaa-swpc-ovation-aurora-services-swpc-noaa-gov"
   ],
   "page": null,
+  "url": null,
+  "feeds": null,
+  "fields": [
+   "at",
+   "now",
+   "what"
+  ],
+  "card": null,
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": false,
+   "route": false,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1343,10 +2345,23 @@
    "celestrak"
   ],
   "page": null,
+  "url": "/map/?layer=satellites",
+  "feeds": "engine-own-fetch",
+  "fields": [
+   "epoch",
+   "id",
+   "l1",
+   "l2",
+   "minutes",
+   "name",
+   "tilt"
+  ],
+  "card": null,
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1364,10 +2379,25 @@
    "nasa-sdo-sun"
   ],
   "page": "/layers/space/the-sun-now-map/",
+  "url": "/map/?lib=x8",
+  "feeds": "our-job",
+  "fields": [
+   "at",
+   "lat",
+   "lon",
+   "pics"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1385,10 +2415,30 @@
    "us-tide-stations-noaa-co-ops-noaa-tide-stations-api-tidesandcurrents-noaa-gov"
   ],
   "page": "/layers/sea-and-outdoors/tide-stations-map/",
+  "url": "/map/?lib=x9",
+  "feeds": "our-job",
+  "fields": [
+   "high",
+   "highM",
+   "id",
+   "lat",
+   "lon",
+   "low",
+   "lowM",
+   "name",
+   "state"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1406,10 +2456,21 @@
    "vr-finland-rata-digitraffic-fi"
   ],
   "page": "/layers/trains/trains-map/",
+  "url": "/map/?layer=rail",
+  "feeds": "engine-own-fetch",
+  "fields": [
+   "at",
+   "kmh",
+   "lat",
+   "lon",
+   "train"
+  ],
+  "card": null,
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1428,10 +2489,23 @@
    "septa-regional-rail-www3-septa-org-github-com"
   ],
   "page": "/layers/trains/us-trains-map/",
+  "url": "/map/?layer=rail",
+  "feeds": "engine-own-fetch",
+  "fields": [
+   "at",
+   "city",
+   "kmh",
+   "lat",
+   "line",
+   "lon",
+   "train"
+  ],
+  "card": null,
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1450,10 +2524,28 @@
    "septa-trolleys-www3-septa-org-github-com"
   ],
   "page": "/layers/trains/buses-and-trolleys-map/",
+  "url": "/map/?lib=xj",
+  "feeds": "our-job",
+  "fields": [
+   "at",
+   "city",
+   "id",
+   "kind",
+   "lat",
+   "lon",
+   "route"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1472,10 +2564,28 @@
    "wmo-swic"
   ],
   "page": "/layers/news/us-travel-advisories-map/",
+  "url": "/map/?lib=xa",
+  "feeds": "our-job",
+  "fields": [
+   "at",
+   "lat",
+   "level",
+   "lon",
+   "name",
+   "text",
+   "url"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1493,10 +2603,30 @@
    "nws-tsunami-warning-centers"
   ],
   "page": "/layers/hazards/tsunami-messages-map/",
+  "url": "/map/?lib=xb",
+  "feeds": "our-job",
+  "fields": [
+   "at",
+   "category",
+   "centre",
+   "lat",
+   "lon",
+   "mag",
+   "note",
+   "place",
+   "url"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1514,10 +2644,27 @@
    "openstreetmap"
   ],
   "page": "/layers/sea-and-outdoors/viewpoint-map/",
+  "url": "/map/?lib=xc",
+  "feeds": "our-job",
+  "fields": [
+   "dir",
+   "ele",
+   "lat",
+   "lon",
+   "name",
+   "osm"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1535,10 +2682,33 @@
    "usgs-volcano-alerts-hans"
   ],
   "page": "/layers/hazards/us-volcanoes-on-alert-map/",
+  "url": "/map/?lib=xd",
+  "feeds": "our-job",
+  "fields": [
+   "at",
+   "colour",
+   "elev",
+   "img",
+   "lat",
+   "level",
+   "lon",
+   "name",
+   "observatory",
+   "region",
+   "threat",
+   "url"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1556,10 +2726,27 @@
    "acartia-acartia-io-api-v1-sightings-current"
   ],
   "page": "/layers/sea-and-outdoors/whale-sightings-map/",
+  "url": "/map/?lib=xe",
+  "feeds": "our-job",
+  "fields": [
+   "by",
+   "kind",
+   "lat",
+   "lon",
+   "n",
+   "time"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1577,10 +2764,19 @@
    "noaa-gfs-wind-noaa-gfs-bdp-pds-s3-amazonaws-com"
   ],
   "page": null,
+  "url": "/map/?layer=wind",
+  "feeds": "engine-own-fetch",
+  "fields": [
+   "model",
+   "run",
+   "valid"
+  ],
+  "card": null,
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1598,10 +2794,28 @@
    "usgs-uswtdb"
   ],
   "page": "/layers/infrastructure/us-wind-farms-map/",
+  "url": "/map/?lib=xf",
+  "feeds": "our-job",
+  "fields": [
+   "lat",
+   "lon",
+   "mw",
+   "n",
+   "name",
+   "state",
+   "year"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1619,10 +2833,28 @@
    "wmo-swic"
   ],
   "page": "/layers/weather/world-weather-warnings-map/",
+  "url": "/map/?lib=xg",
+  "feeds": "our-job",
+  "fields": [
+   "at",
+   "dept",
+   "lat",
+   "lon",
+   "n",
+   "name",
+   "top"
+  ],
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1641,10 +2873,22 @@
    "wikidata-shipwrecks-query-wikidata-org-sparql"
   ],
   "page": "/layers/sea-and-outdoors/shipwreck-map/",
+  "url": "/map/?layer=shipwrecks",
+  "feeds": "engine-own-fetch",
+  "fields": [
+   "lat",
+   "lon",
+   "name",
+   "type",
+   "url",
+   "year"
+  ],
+  "card": null,
   "done": {
    "data": true,
    "licence": true,
    "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }

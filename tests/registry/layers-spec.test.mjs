@@ -1,7 +1,7 @@
 // layers.spec.json must cover every data job, name only real engine targets, claim browser proof only with a file, and match its generator.
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { build } from '../../ops/deploy/layers-spec.mjs';
+import { build, matrixProblems } from '../../ops/deploy/layers-spec.mjs';
 
 const root = new URL('../../', import.meta.url);
 const committed = readFileSync(new URL('layers.spec.json', root), 'utf8').replace(/\r\n/g, '\n'); // Windows checkouts are CRLF
@@ -21,5 +21,15 @@ for (const r of spec) {
   else assert.equal(target, null, `${r.id}: mode none must have no target`);
   if (r.done.browserProof) assert.ok(browserFiles.some((f) => f.startsWith(r.id + '.')), `${r.id}: browserProof true but no file under tests/browser/`);
 }
+// P2 integration matrix + D1 checklist. Edge cases, each a fixture that must fail without its guard:
+assert.equal(spec.length, Object.keys(index).length, 'matrix must have exactly one row per data job (78 on 12-12)');
+assert.deepEqual(matrixProblems(spec), [], 'integration matrix problems');
+const row = (id, target, url, done = { data: 1, licence: 1, engineDrawn: target !== null, route: !!url, browserProof: 0, phoneProof: 0 }) =>
+  ({ id, engine: { mode: target ? 'native' : 'none', target }, url, done });
+assert.equal(matrixProblems([row('a', 'x', null)]).length, 1, 'guard: engine target without a one-click link');
+assert.equal(matrixProblems([row('a', 'x', '/m'), row('b', 'x', '/m')]).length, 1, 'guard: two jobs silently share one engine layer');
+assert.equal(matrixProblems([row('a', 'flights', '/m'), row('b', 'flights', '/m')]).length, 0, 'SHARED reason allows flights');
+assert.equal(matrixProblems([{ ...row('a', 'x', '/m'), done: { data: 1 } }]).length, 1, 'guard: D1 checklist keys missing');
+assert.equal(matrixProblems([{ ...row('a', null, '/m') }]).length, 1, 'guard: no target but claims a link');
 assert.equal(committed, await build(), 'layers.spec.json differs from generator: run node ops/deploy/layers-spec.mjs');
 console.log(`layers-spec: ${spec.length} records OK`);
