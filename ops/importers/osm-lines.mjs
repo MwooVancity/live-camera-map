@@ -17,7 +17,7 @@ export const ENDPOINT = 'https://overpass-api.de/api/interpreter';
 // ponytail: Luxembourg only so the first live run is tiny; more countries = more ISO codes here (owner decision)
 export const REGIONS = ['LU'];
 export const PAUSE_MS = 30000;
-const query = (iso) => `[out:json][timeout:180];area["ISO3166-1"="${iso}"][admin_level=2]->.a;(relation["route"="hiking"](area.a);way["power"="line"](area.a););out tags geom;`;
+export const query = (iso) => `[out:json][timeout:180];area["ISO3166-1"="${iso}"][admin_level=2]->.a;(relation["route"="hiking"](area.a);way["power"="line"](area.a););out body geom;`;
 
 // one line: 3-decimal points (about 100 m), repeats dropped, at most 120 points (every k-th kept, ends kept)
 export function thin(geom) {

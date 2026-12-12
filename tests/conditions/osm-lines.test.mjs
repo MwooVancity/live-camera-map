@@ -55,3 +55,10 @@ test('rows keep lines (3 decimals, repeats dropped), not dots', () => {
   assert.equal(power[0].kv, 220); assert.equal(power[0].operator, 'Creos'); assert.deepEqual(power[0].lines, [[6.131, 49.611, 6.2, 49.7]]);
   assert.equal(trails[0].name, 'Mullerthal Trail'); assert.equal(trails[0].osm, 'r9'); assert.equal(trails[0].lines.length, 1);
 });
+
+// 12-12 live run: `out tags geom` drops relation members, so 483 hiking routes came back as 0. Members need `out body geom`.
+import { query as q12 } from '../../ops/importers/osm-lines.mjs';
+test('query asks Overpass for relation members (out body geom), not tags only', () => {
+  assert.match(q12('LU'), /out body geom;/);
+  assert.doesNotMatch(q12('LU'), /out tags/);
+});
