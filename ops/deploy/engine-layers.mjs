@@ -42,7 +42,7 @@ export function engineEntries() {
       description: cut(`${g.name}, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.`, 240),
       icon: '●', maintainer: "God's Atlas", coverage: { global: true },
       source: { format: 'geojson', url: `${SITE}/engine-data/${id}.geojson`, fetch: 'browser-direct', cacheSeconds: 3600, maxFeatures: 20000 },
-      display: { color: /^#[0-9a-f]{6}$/i.test(g.color || '') ? g.color : '#39d0ff', label: 'name', fields: ['info1', 'info2', 'info3', 'link'], colorBy: { field: 'level', ...LEVELS } },
+      display: { color: /^#[0-9a-f]{6}$/i.test(g.color || '') ? g.color : '#39d0ff', label: 'name', fields: ['info1', 'info2', 'info3', 'link'], colorBy: { field: 'level', ...LEVELS }, rank: { field: 'rank', order: 'desc' } },
       licence: { name: cut(String(lic.licence || 'See source').split(/[.:]/)[0], 80), url: termsUrl(lic) },
       attribution: { text: cut(String(lic.attribution || lic.name || 'Source'), 200) },
       // the date our licence row was really reviewed, not a made-up one
