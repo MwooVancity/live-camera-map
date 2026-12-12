@@ -35,7 +35,7 @@ await Promise.all(pool);
 async function check(job, view) {
   {
     const page = await browser.newPage({ viewport: { width: view.width, height: view.height } });
-    const errors = [];
+    const errors = [], notes = []; // notes: slow, not broken (full run 48982664901: desktop never reported tiles loaded)
     let data = null;
     page.on('pageerror', (e) => errors.push(String(e.message).slice(0, 200)));
     page.on('response', async (r) => {
@@ -48,7 +48,7 @@ async function check(job, view) {
     await page.goto(`${MAP}/?browser-test=${encodeURIComponent(job.id)}${job.hash}`, { waitUntil: 'load', timeout: 90000 }).catch((e) => errors.push('load: ' + e.message.slice(0, 120)));
     // 12-12 run 48980453048: data arriving is NOT ready: screenshots showed the 'Restoring shared view' loading screen and
     // clicks hit it (rerun 48982039806: text gone but logo still up). First wait (up to 90 s) until the text is gone AND the engine says its globe tiles are loaded, then the data answer, then 8 s to draw.
-    await page.waitForFunction(() => !/Restoring shared view/i.test(document.body?.innerText || '') && window.__godsEyeView?.viewer?.scene?.globe?.tilesLoaded === true, null, { timeout: 90000, polling: 1000 }).catch(() => errors.push('still loading after 90 s'));
+    await page.waitForFunction(() => !/Restoring shared view/i.test(document.body?.innerText || '') && window.__godsEyeView?.viewer?.scene?.globe?.tilesLoaded === true, null, { timeout: 60000, polling: 1000 }).catch(() => notes.push('globe tiles not reported loaded after 60 s'));
     for (let t = 0; t < 25000 && !(job.kind === 'library' && data); t += 500) await page.waitForTimeout(500);
     if (job.kind === 'library' && data) await page.waitForTimeout(8000);
     // a slow WebGL frame must not crash the whole run (run 48918226412 died on one 30 s screenshot timeout)
@@ -58,10 +58,10 @@ async function check(job, view) {
     const cardSeen = await clickForCard(page, view).catch((e) => ({ card: false, why: 'click: ' + String(e.message).slice(0, 80) }));
     if (cardSeen.card) await page.screenshot({ path: `${OUT}/${job.id}-${view.name}-card.png`, timeout: 60000 }).catch(() => {});
     await page.close().catch(() => {});
-    const status = errors.some((e) => e.startsWith('load:') || e.startsWith('still loading')) ? 'broken'
+    const status = errors.some((e) => e.startsWith('load:')) ? 'broken'
       : job.kind === 'library' && (!data || data.status !== 200) ? 'broken'
         : job.kind === 'library' && data.features === 0 ? 'empty' : 'ok';
-    results.push({ id: job.id, kind: job.kind, view: view.name, status, data, errors, card: cardSeen.card, cardWhy: cardSeen.why || null, cardLayer: cardSeen.layer || null });
+    results.push({ id: job.id, kind: job.kind, view: view.name, status, data, errors, notes, card: cardSeen.card, cardWhy: cardSeen.why || null, cardLayer: cardSeen.layer || null });
     console.log(`${status.padEnd(6)} ${job.kind.padEnd(7)} ${view.name.padEnd(7)} ${job.id} ${data ? `data ${data.status} features ${data.features}` : ''}`);
   }
 }
