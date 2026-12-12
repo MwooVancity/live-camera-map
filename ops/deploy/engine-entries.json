@@ -281,6 +281,62 @@
    "reviewed": "2026-12-08"
   },
   {
+   "id": "ga-aurora",
+   "kind": "dataset",
+   "family": "events",
+   "title": "Aurora forecast (northern and southern lights)",
+   "provider": "NOAA SWPC aurora forecast",
+   "description": "Aurora forecast (northern and southern lights), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/aurora.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#7cff9e",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    },
+    "rank": {
+     "field": "rank",
+     "order": "desc"
+    }
+   },
+   "licence": {
+    "name": "NWS web pages are in the public domain, unless specifically noted otherwise, an…",
+    "url": "https://www.weather.gov/disclaimer"
+   },
+   "attribution": {
+    "text": "\"NOAA Space Weather Prediction Center\" (courtesy; not an endorsement)"
+   },
+   "status": "community",
+   "reviewed": "2026-12-07"
+  },
+  {
    "id": "ga-bikes",
    "kind": "dataset",
    "family": "events",
@@ -615,6 +671,62 @@
    },
    "status": "community",
    "reviewed": "2026-12-08"
+  },
+  {
+   "id": "ga-drought",
+   "kind": "dataset",
+   "family": "weather",
+   "title": "US drought (share of area)",
+   "provider": "US Drought Monitor statistics",
+   "description": "US drought (share of area), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/drought.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#d4a373",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    },
+    "rank": {
+     "field": "rank",
+     "order": "desc"
+    }
+   },
+   "licence": {
+    "name": "The U",
+    "url": "https://droughtmonitor.unl.edu/About/Permission.aspx"
+   },
+   "attribution": {
+    "text": "The U.S. Drought Monitor is jointly produced by the National Drought Mitigation Center at the University of Nebraska-Lincoln, the U.S. Department of Agriculture, the National Oceanic and Atmospheric …"
+   },
+   "status": "community",
+   "reviewed": "2026-12-07"
   },
   {
    "id": "ga-dwdwarn",
@@ -1228,6 +1340,39 @@
    },
    "attribution": {
     "text": "\"Fuel prices: Ministère de l’Économie, prix-carburants (Licence Ouverte 2.0)\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-08"
+  },
+  {
+   "id": "ga-gbif",
+   "kind": "tiles",
+   "family": "environment",
+   "title": "Wildlife records (GBIF)",
+   "provider": "GBIF Maps API, all-occurrence d…",
+   "description": "Wildlife records (GBIF): the source's own newest map picture, drawn by the engine.",
+   "icon": "▦",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "xyz",
+    "url": "https://api.gbif.org/v2/map/occurrence/density/{z}/{x}/{y}@1x.png?style=purpleYellow.point",
+    "fetch": "browser-direct",
+    "cacheSeconds": 86400,
+    "minZoom": 0,
+    "maxZoom": 14
+   },
+   "display": {
+    "opacity": 0.8
+   },
+   "licence": {
+    "name": "Written answer from GBIF (helpdesk, Esteban Marentes Herrera, email 2026-12-08,…",
+    "url": "https://www.openstreetmap.org/copyright"
+   },
+   "attribution": {
+    "text": "\"Occurrence data: GBIF.org (2026), GBIF Occurrence Download, doi: 10.15468/dl.kbnnz3. Map reproduced from GBIF.org\""
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -2699,6 +2844,62 @@
    "reviewed": "2026-12-08"
   },
   {
+   "id": "ga-spacewx",
+   "kind": "dataset",
+   "family": "events",
+   "title": "Space weather now",
+   "provider": "NOAA SWPC aurora forecast",
+   "description": "Space weather now, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/spacewx.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#ffd166",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    },
+    "rank": {
+     "field": "rank",
+     "order": "desc"
+    }
+   },
+   "licence": {
+    "name": "NWS web pages are in the public domain, unless specifically noted otherwise, an…",
+    "url": "https://www.weather.gov/disclaimer"
+   },
+   "attribution": {
+    "text": "\"NOAA Space Weather Prediction Center\" (courtesy; not an endorsement)"
+   },
+   "status": "community",
+   "reviewed": "2026-12-07"
+  },
+  {
    "id": "ga-sun",
    "kind": "dataset",
    "family": "events",
@@ -3499,6 +3700,18 @@
   [
    "ga-seaice",
    "xn"
+  ],
+  [
+   "ga-aurora",
+   "xo"
+  ],
+  [
+   "ga-drought",
+   "xp"
+  ],
+  [
+   "ga-spacewx",
+   "xq"
   ]
  ]
 }

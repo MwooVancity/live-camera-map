@@ -14,4 +14,4 @@ export const ENGINE = {
 
 // Layers not drawn by the engine. May only go DOWN (the test fails if the count differs): new layers arrive engine-drawn.
 // 12-10: was 6, a miscount (it counted wrong mappings and licence-less entries as done). True count after the fix: 18.
-export const NOT_IN_ENGINE_MAX = 5;
+export const NOT_IN_ENGINE_MAX = 1;

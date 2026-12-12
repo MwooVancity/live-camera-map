@@ -48,8 +48,8 @@
                 "id": "M7",
                 "item": "aurora, spacewx, drought need charts; gbif, no2, seaice need tile entries (not points)",
                 "decision": "do",
-                "status": "todo",
-                "ref": "layer-looks NOT_IN_ENGINE_MAX (12-12: no2 seaice tile entries done; gbif blocked by map CSP test; aurora spacewx drought charts left)"
+                "status": "done",
+                "ref": "layer-looks NOT_IN_ENGINE_MAX 1 (12-12 T09: aurora spacewx drought = one-card datasets site/src/lib/engine-charts.mjs; gbif + no2 + seaice tile entries; tests/registry/engine-charts.test.mjs)"
             },
             {
                 "id": "M8",

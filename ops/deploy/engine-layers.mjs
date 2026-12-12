@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { PARTS } from '../importers/layers.mjs';
 import { SILOS, GLOBE } from '../../site/src/lib/layer-pages.mjs';
 import { ENGINE } from '../../site/src/lib/layer-looks.mjs';
+import { CHARTS } from '../../site/src/lib/engine-charts.mjs';
 
 const SITE = process.env.ENGINE_DATA_BASE || 'https://godsatlas.com';
 const perms = JSON.parse(readFileSync(fileURLToPath(new URL('../../data/source-permissions.json', import.meta.url)), 'utf8'));
@@ -15,11 +16,13 @@ const FAMILY = { weather: 'weather', hazards: 'events', space: 'events', infrast
 const LEVELS = { colors: { high: '#ff5a5f', mid: '#ffb547', low: '#39d0ff' }, labels: { high: 'High', mid: 'Medium', low: 'Low' } };
 // Picture layers (page overlay, no rows with lat/lon): the engine draws the source's own tiles, browser-direct (T03 12-12).
 // GIBS: WMTS capabilities read 12-12 (GoogleMapsCompatible_Level6, CORS *, Time=default = newest day).
-// ponytail: gbif left out: tests/deploy/static-map.test.mjs keeps api.gbif.org out of the map CSP (restricted engine row).
+// GBIF: the all-occurrence density map, the exact use GBIF wrote yes to (gbif-maps-api row); default srs is EPSG:3857 (T09 12-12).
+// heat stays out: every GIBS fire layer is vector tiles (.mvt), none is a picture (WMTS capabilities read 12-12).
 const GIBS = (layer) => `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${layer}/default/default/GoogleMapsCompatible_Level6/{z}/{y}/{x}.png`;
 export const TILES = {
   no2: { url: GIBS('TROPOMI_L2_Nitrogen_Dioxide_Tropospheric_Column'), maxZoom: 6 },
   seaice: { url: GIBS('GHRSST_L4_MUR25_Sea_Ice_Concentration'), maxZoom: 6 },
+  gbif: { url: 'https://api.gbif.org/v2/map/occurrence/density/{z}/{x}/{y}@1x.png?style=purpleYellow.point', maxZoom: 14 },
 };
 const cut = (s, n) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
 const httpsUrl = (...t) => (t.join(' ').match(/https:\/\/[^\s"')<>]+/) || [])[0]?.replace(/[.,;:]+$/, '');
@@ -41,9 +44,9 @@ export function engineEntries() {
   // termsUrl: the source's own terms page, opened and read before it is added (T2 2026-12-12); only https counts
   const termsUrl = (r) => r && (/^https:\/\/\S+$/.test(r.termsUrl || '') ? r.termsUrl : httpsUrl(r.statusReason || '', r.provenance || '', r.licence || ''));
   const ok = (id) => rows(id).length > 0 && rows(id).every((r) => r && r.enabled !== false && !r.mustNotShip && termsUrl(r));
-  const ids = Object.keys(GLOBE).filter((id) => !(id in ENGINE) && (GLOBE[id].item || TILES[id]) && PARTS[id] && ok(id)).sort();
+  const ids = [...new Set([...Object.keys(GLOBE), ...Object.keys(CHARTS)])].filter((id) => !(id in ENGINE) && (GLOBE[id]?.item || TILES[id] || CHARTS[id]) && PARTS[id] && ok(id)).sort();
   const entries = ids.map((id) => {
-    const g = GLOBE[id], silo = SILOS.find((s) => s.parts.includes(id));
+    const g = CHARTS[id] || GLOBE[id], silo = SILOS.find((s) => s.parts.includes(id));
     const lic = rows(id)[0];
     return {
       id: 'ga-' + id.replace(/_/g, '-'), kind: 'dataset', family: FAMILY[silo?.id || silo?.slug] || 'events',

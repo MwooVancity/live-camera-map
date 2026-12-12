@@ -17,7 +17,7 @@ Source of truth for HOW to build: ops/harness/hard-rules.json (16 rules, test ha
 ## Facts to keep
 - 12-12 T11 (T05 corrected): layers.spec.json 78 rows: 73 engine-linked (59 library + 14 native), 5 none; 70 have a page. Test layers-spec 78 OK.
 - 12-12 T2: browser run 48928016910: 132/132 ok. +6 engine layers drawn live (run 48934432910): aqhi caalerts news powerplants tides viewpoints. airquality 0 rows; T02 fix: live check pending.
-- 12-12 T03: +eonet transitus whales bikes + no2 seaice (GIBS tiles) in engine-entries.json (T05: test pass); ratchet 5. Left: aurora spacewx drought need chart route; heat (GIBS fire = .mvt); gbif (map CSP test bans api.gbif.org); browser proof.
+- 12-12 T09: engine draws aurora spacewx drought (one-card datasets) + gbif tiles (CSP: api.gbif.org only); ratchet 1. Left: heat (every GIBS fire layer is .mvt, read 12-12); browser proof of the 4.
 - 12-12 T3 (S15): /map/?lib= shows "not available yet" + reason for 0-feature layers (R13); T04 bare ?lib= uses title. T08: R14 guard site-ci.test.mjs. Rebuilt dist open-globe 4/4; visual-parity +run 48940846115. T05: R3 guard mapping-contract.test.mjs. T07: one-background hook.
 - 12-12 T15 (P9): data/host-limits.json spaces requests; H3: verify iNat, adsb.lol, EIA, NWS, 511.
 - 12-12 T12 (T05: 38 switch ids, ga-cameras test pass): P3 data/engine-runtime-inventory.json; G15 cameras->engine; G8 line unproven, time blocked.

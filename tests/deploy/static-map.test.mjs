@@ -29,7 +29,10 @@ test('restricted files and events/ are removed; headers, 404, robots and camera 
   assert.match(page, /<meta http-equiv="Content-Security-Policy" content="default-src 'self';[^"]*connect-src 'self'/);
   assert.match(page, /\.cesium-widget-credits\{background:/, 'map credits stay readable on a light map');
   assert.match(page, /html:not\(\[data-used\]\) \.qci-panel\{display:none!important\}/, 'no camera card before the visitor clicks');
-  assert.doesNotMatch(page + h, /open-meteo|gbif|google\.com|news\./, 'restricted hosts are not in the CSP allowlist');
+  assert.doesNotMatch(page + h, /open-meteo|google\.com|news\./, 'restricted hosts are not in the CSP allowlist');
+  // T09: GBIF wrote yes to its all-occurrence density map (data/permission-requests.json gbif-occurrences), so only api.gbif.org
+  // (ga-gbif tile entry) is allowed; any other GBIF host (occurrence downloads, per-record media) stays blocked
+  assert.deepEqual([...new Set((page + h).match(/[\w.-]*gbif[\w.-]*/g) || [])], ['api.gbif.org'], 'only api.gbif.org may be in the CSP');
   assert.equal(JSON.parse(readFileSync(join(f.out, 'api/military-installations'), 'utf8')).unavailable, true);
   assert.ok(h.split('\n').every((l) => l.length <= 2000), 'Cloudflare Pages line limit');
   assert.match(h, /\/api\/cctv\/sources\n {2}Content-Type: application\/json/);

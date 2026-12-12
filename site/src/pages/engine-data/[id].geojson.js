@@ -3,6 +3,7 @@
 import { GLOBE, loadLayers, freshPart, BUILD_NOW } from '../../lib/layer-pages.mjs';
 import { cameras } from '../../lib/data.mjs';
 import { ENGINE } from '../../lib/layer-looks.mjs';
+import { CHARTS } from '../../lib/engine-charts.mjs';
 
 export const MAX = 20000; // engine limit per dataset (gev/src/library/manifest.js MAX_MAX_FEATURES)
 // card text is HTML on our pages (ruby readings, spans); the engine shows plain text
@@ -12,7 +13,7 @@ export const ring = (flat) => { const pts = []; for (let i = 0; i + 1 < flat.len
 export const level =(s) => (s >= 0.5 ? 'high' : s >= 0.25 ? 'mid' : 'low');
 
 export function getStaticPaths() {
-  return Object.keys(GLOBE).filter((id) => !(id in ENGINE) && GLOBE[id].item).map((id) => ({ params: { id } }));
+  return [...Object.keys(GLOBE).filter((id) => !(id in ENGINE) && GLOBE[id].item), ...Object.keys(CHARTS)].map((id) => ({ params: { id } }));
 }
 
 // same rows as the page globe (globeOf): fires only while burning and updated in the last 30 days
@@ -22,7 +23,7 @@ const at = (t) => String(t).slice(0, 16).replace('T', ' ') + ' UTC';
 // S15: why a layer's file has 0 features, in plain words for the map page; null when it has features
 export function emptyReason(id, parts = loadLayers(), now = BUILD_NOW) {
   const raw = parts[id], p = freshPart(parts, id, now);
-  if (rowsOf(id, p, now).length) return null;
+  if (CHARTS[id] ? p?.rows && CHARTS[id].features(p).length : rowsOf(id, p, now).length) return null;
   if (!raw || !Array.isArray(raw.rows)) return 'our scheduled job has not fetched this source yet.';
   const t = raw.asof || raw.fetchedAt;
   if (!p) return `our last copy from the source${t ? ` (${at(t)})` : ''} is too old to show, so we hide it until the next good fetch.`;
@@ -32,6 +33,8 @@ export function emptyReason(id, parts = loadLayers(), now = BUILD_NOW) {
 
 export function GET({ params }) {
   const g = GLOBE[params.id], p = freshPart(loadLayers(), params.id);
+  // one-reading layers (engine-charts.mjs): stale or missing = 0 features, same as the rest
+  if (CHARTS[params.id]) return new Response(JSON.stringify({ type: 'FeatureCollection', features: p?.rows ? CHARTS[params.id].features(p) : [] }), { headers: { 'Content-Type': 'application/geo+json' } });
   const cams = cameras.filter((c) => !c.regionSlug.endsWith('-rivers'));
   const now = BUILD_NOW;
   const rows = rowsOf(params.id, p, now);

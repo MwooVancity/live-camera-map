@@ -40,6 +40,7 @@ jobs:
           tests/registry/mapping-contract.test.mjs
           tests/registry/layers-spec.test.mjs
           tests/registry/engine-layers.test.mjs
+          tests/registry/engine-charts.test.mjs
           ops/harness/hard-rules.test.mjs
           ops/harness/site-ci.test.mjs
           tests/registry/data-quality.test.mjs
