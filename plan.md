@@ -18,9 +18,8 @@ Source of truth for HOW to build: ops/harness/hard-rules.json (16 rules, test op
 - 12-12 T2: browser run 48928016910: 132/132 ok. +6 engine layers drawn live (run 48934432910 after server-deploy 48934116839): aqhi caalerts news powerplants tides viewpoints. airquality in engine but 0 rows.
 - 12-12 T03: +eonet transitus whales in engine (terms pages read, ratchet 8). Left: bikes (Bicing+BiciMAD terms pages not found); aurora drought heat spacewx gbif no2 seaice need a chart/tile route; no browser proof yet.
 - 12-12 T3 (S15): /map/?lib= shows "not available yet" + reason for 0-feature layers (R13). T08: R14 guard ops/harness/site-ci.test.mjs (map clone, gate reads job).
+- 12-12 T09: packet 2 answer saved in 2026-12-11-parity-and-refactor.md; rows Q1-Q16 (9 todo). Verdict: not near parity; browser-prove every layer first.
 - 12-10 OSM: viewpoints from our planet pass (cron 2nd monthly, ops/deploy/osm-monthly.sh); parks from Wikidata (OSM outlines need >1.7 GB RAM); trails/power lines cut. ODbL layers offered at /data/odbl/.
 - 12-10 live check (curl godsatlas.com): noindex on; NO2, sea ice, GBIF, ports, snow depth, nuclear layers live; cameras AZ 678, WI 461, AK 658, MB 47, NB 66.
 - OSM verdict 12-10 (packet 2026-12-10-own-overpass.md): no Overpass, no new IP; own server passes only. Owner: no new spend.
 - ChatGPT 12-08 licence audit: 22 allowed, 2 not, 13 need permission, 69 unverified. Rechecked 12-08: NIFC keep ON (arcgis licenseInfo is only a disclaimer); OpenAQ keep ON with written yes, but its terms bar "substantially duplicate or directly compete" use of the hosted API: owner aware.
-- Gap tracker 12-08: 38 candidates licence-allowed, 106 unknown (check after). emsc-lastquake, us-drought marked built.
-- Paid data waits for revenue (Google 3D, TomTom, Liveuamap, Windy).

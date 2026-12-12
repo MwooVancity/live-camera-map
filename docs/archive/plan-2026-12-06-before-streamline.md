@@ -95,3 +95,7 @@ Rule (owner 12-06): WAITING only as "WAITING <date> on: <outside who/what>"; wai
 12-07 archived (owner: trim, graph list only): 12. WAITING 2026-12-13 on: Tarktee DATEX API (times out 12-06; 179 cams). Licence expiry 2027-05-21.
 12-07 archived OWNER ONLY: Say "deploy" and later "go live" (after ChatGPT GO). Sweden Trafikverket login. iPhone map test; 5 people find a named camera in 20 s. Social accounts (post nothing before go-live). About page: name the operator?
 12-07 archived PARKED: Satellite imagery debug; guides; film; Spanish; border/ferry/hazard pages; ads; area search + military bases (paid Overpass); bikeshare fixed feed list (open-proxy risk); Ahrefs city volumes. IMF PortWatch OFF.
+
+## Moved from plan.md 2026-12-12 (T09 trim, 4 KB cap)
+- Gap tracker 12-08: 38 candidates licence-allowed, 106 unknown (check after). emsc-lastquake, us-drought marked built.
+- Paid data waits for revenue (Google 3D, TomTom, Liveuamap, World News API, Windy).

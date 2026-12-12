@@ -6,10 +6,11 @@ import assert from 'node:assert/strict';
 const root = new URL('../../', import.meta.url);
 const dir = new URL('docs/chatgpt-prompts/', root);
 const { answers } = JSON.parse(readFileSync(new URL('actions.json', dir), 'utf8'));
-const TODO_MAX = 32; // 12-11: +1 because S10 was wrongly rejected and is reopened // ratchet: lower it as rows are done; raise it only by the rows of a NEW answer file
+const TODO_MAX = 41; // 12-12: +9 todo rows from the 2026-12-11 parity-and-refactor answer (T09) // ratchet: lower it as rows are done; raise it only by the rows of a NEW answer file
 
 // 1. every answer since the rule started has an action list
-const files = readdirSync(dir).filter((f) => /-answer\.md$/.test(f) && f.slice(0, 10) >= '2026-12-10');
+// an answer is a *-answer.md file, or a packet with the answer appended under "# ANSWER" (hook blocks new .md files)
+const files = readdirSync(dir).filter((f) => /\.md$/.test(f) && f.slice(0, 10) >= '2026-12-10' && (/-answer\.md$/.test(f) || /^# ANSWER/m.test(readFileSync(new URL(f, dir), 'utf8'))));
 for (const f of files) assert.ok(answers[f]?.length, `${f}: ChatGPT answer with no action rows in actions.json (turn each recommendation into do/reject/owner)`);
 // 2. every row decided, rejects explain why, done rows point at something real
 let todo = 0;

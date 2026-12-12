@@ -340,6 +340,120 @@
                 "status": "done",
                 "ref": "ARCHITECTURE.md; plan item 10"
             }
+        ],
+        "2026-12-11-parity-and-refactor.md": [
+            {
+                "id": "Q1",
+                "item": "Remove LayerGlobe.astro (second renderer) from layers/[silo].astro and layers/[silo]/[layer].astro; keep SEO page + link to /map/; delete layer-data/[id].json.js only when no consumer",
+                "decision": "do",
+                "status": "todo",
+                "ref": "site/src/pages/layers/"
+            },
+            {
+                "id": "Q2",
+                "item": "One canonical JSON metadata file per job; generate layer-index/layer-looks/layers/engine-entries; tokens permanent",
+                "decision": "reject",
+                "status": "done",
+                "reason": "Duplicate of S3 (layers.spec.json replaces layer-index + layer-looks), already a todo row in 2026-12-11-spec-and-infra-answer.md"
+            },
+            {
+                "id": "Q3",
+                "item": "Browser parity test of every connected destination on desktop AND 390 px phone: right layer/token, features drawn, card + source link, legend, empty state, no JS errors",
+                "decision": "do",
+                "status": "todo",
+                "ref": "hard rule R2 test tests/browser/engine-layers.browser.test.mjs + phone viewport"
+            },
+            {
+                "id": "Q4",
+                "item": "Index of decision/prompt docs with status, originals kept",
+                "decision": "reject",
+                "status": "done",
+                "reason": "Duplicate of S5 (mark docs/decisions Accepted/Superseded/Historical), already a todo row"
+            },
+            {
+                "id": "Q5",
+                "item": "Audit the 19 workflows: triggers and last successful run before deleting any (session3-6)",
+                "decision": "do",
+                "status": "todo",
+                "ref": ".github/workflows/"
+            },
+            {
+                "id": "Q6",
+                "item": "Measure deploy step timings before optimising",
+                "decision": "reject",
+                "status": "done",
+                "reason": "Duplicate of S14 (ARCHITECTURE.md gaps include deploy stage timings), already a todo row"
+            },
+            {
+                "id": "Q7",
+                "item": "Move camera health out of deploy only if a separate job publishes a complete health.json with no backend or spend; otherwise keep the step",
+                "decision": "do",
+                "status": "todo",
+                "ref": ".github/workflows/production.yml line 103 (ops/health/check.mjs)"
+            },
+            {
+                "id": "Q8",
+                "item": "Freeze new layers until the spec is approved",
+                "decision": "reject",
+                "status": "done",
+                "reason": "Duplicate of S9 (no approved requirement = no building) and plan item 8 (building paused)"
+            },
+            {
+                "id": "Q9",
+                "item": "Prototype four representations (point, line, polygon, raster tile); exporter emits tile entries and uses engine library colorBy legends",
+                "decision": "do",
+                "status": "todo",
+                "ref": "ops/deploy/engine-layers.mjs"
+            },
+            {
+                "id": "Q10",
+                "item": "Pass source timestamps through to globe rows and cards for every library dataset",
+                "decision": "do",
+                "status": "todo",
+                "ref": "ops/deploy/engine-layers.mjs"
+            },
+            {
+                "id": "Q11",
+                "item": "Owner approves what done means for static, live, forecast, historical and no-media layers",
+                "decision": "owner",
+                "status": "todo",
+                "reason": "Changes the definition of done in SPEC; only Mike can approve (folds into SPEC.md sign-off, plan item 8)"
+            },
+            {
+                "id": "Q12",
+                "item": "Mapping contract for all 78 jobs (geometry, renderer, permission, age, browser result)",
+                "decision": "reject",
+                "status": "done",
+                "reason": "Duplicate of hard rule R3 (tests/registry/mapping-contract.test.mjs), todo in ops/harness/hard-rules.json"
+            },
+            {
+                "id": "Q13",
+                "item": "plan.md over its 4096-byte cap: trim",
+                "decision": "do",
+                "status": "done",
+                "ref": "plan.md (4,100 bytes before; trimmed in this commit)"
+            },
+            {
+                "id": "Q14",
+                "item": "Regenerate data/gev-parity.json against the pinned engine (it says complete:false, 2026-11-24)",
+                "decision": "do",
+                "status": "todo",
+                "ref": "data/gev-parity.json"
+            },
+            {
+                "id": "Q15",
+                "item": "Never restore removed native mappings just to raise a count",
+                "decision": "do",
+                "status": "done",
+                "ref": "tests/registry/layer-looks.test.mjs (mapping ratchet)"
+            },
+            {
+                "id": "Q16",
+                "item": "Fresh rival audits incl. 390 px phone and real layer clicks (real clicks only, stop on bot checks)",
+                "decision": "do",
+                "status": "todo",
+                "ref": "docs/chatgpt-prompts/2026-12-07-godsviewai-audit.md (to refresh)"
+            }
         ]
     }
 }
