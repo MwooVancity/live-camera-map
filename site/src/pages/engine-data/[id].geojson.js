@@ -34,6 +34,13 @@ export function spread(items, max, cellOf) {
   }
   return out;
 }
+// 12-12 whole-engine read: the engine card shows only the first 2 display fields (gev library formats.js
+// presentLibraryProperties) but renders a 'description' paragraph (up to 1,000 chars) and a 'website' link
+// (gev data/entityContext.js recordDescription, recordLinks). So info lines go into description, the link into website.
+export const forCard = (f) => {
+  const pr = f.properties || {}, info = ['info1', 'info2', 'info3'].map((k) => pr[k]).filter(Boolean);
+  return { ...f, properties: { ...pr, ...(info.length ? { description: info.join('. ').replace(/\.\./g, '.') } : {}), ...(/^https?:\/\//.test(pr.link || '') ? { website: pr.link } : {}) } };
+};
 export const level =(s) => (s >= 0.5 ? 'high' : s >= 0.25 ? 'mid' : 'low');
 
 export function getStaticPaths() {
@@ -58,7 +65,7 @@ export function emptyReason(id, parts = loadLayers(), now = BUILD_NOW) {
 export function GET({ params }) {
   const g = GLOBE[params.id], p = freshPart(loadLayers(), params.id);
   // one-reading layers (engine-charts.mjs): stale or missing = 0 features, same as the rest
-  if (CHARTS[params.id]) return new Response(JSON.stringify({ type: 'FeatureCollection', features: p?.rows ? CHARTS[params.id].features(p) : [] }), { headers: { 'Content-Type': 'application/geo+json' } });
+  if (CHARTS[params.id]) return new Response(JSON.stringify({ type: 'FeatureCollection', features: p?.rows ? CHARTS[params.id].features(p).map(forCard) : [] }), { headers: { 'Content-Type': 'application/geo+json' } });
   const cams = cameras.filter((c) => !c.regionSlug.endsWith('-rivers'));
   const now = BUILD_NOW;
   const rows = rowsOf(params.id, p, now);
@@ -72,5 +79,5 @@ export function GET({ params }) {
       type: 'Feature', geometry: r.line?.length >= 4 ? { type: 'LineString', coordinates: line(r.line) } : r.rings?.length === 1 ? { type: 'Polygon', coordinates: [ring(r.rings[0])] } : r.rings?.length > 1 ? { type: 'MultiPolygon', coordinates: r.rings.map((x) => [ring(x)]) } : { type: 'Point', coordinates: [+lon.toFixed(5), +lat.toFixed(5)] },
       properties: { name: text(title), time: timeOf(r, p), level: level(size), rank: Math.round(size * 1000), ...Object.fromEntries(lines.filter(Boolean).map(text).filter((t) => t && !t.startsWith('No road cameras')).slice(0, 3).map((t, i) => ['info' + (i + 1), t])), ...(gate.note ? { note: gate.note } : {}), ...(href ? { link: href } : {}), ...(/^https:\/\//.test(media?.[0]?.[0] || '') ? { photo: media[0][0] } : {}) },
     }));
-  return new Response(JSON.stringify({ type: 'FeatureCollection', sourceCount: gate.sourceCount, keptCount: features.length, capped: gate.capped, features }), { headers: { 'Content-Type': 'application/geo+json' } });
+  return new Response(JSON.stringify({ type: 'FeatureCollection', sourceCount: gate.sourceCount, keptCount: features.length, capped: gate.capped, features: features.map(forCard) }), { headers: { 'Content-Type': 'application/geo+json' } });
 }

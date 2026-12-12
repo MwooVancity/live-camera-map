@@ -49,6 +49,11 @@ try {
   const ds = engineEntries().entries.find((e) => e.kind === 'dataset');
   const det = (p) => presentLibraryProperties(p, ds.display).__gevDetails;
   assert.deepEqual(det({ time: 't', note: cut.note, info1: 'x' })[1], `note: ${cut.note}`, 'cap note must be on the card');
-  assert.deepEqual(det({ time: 't', info1: 'x' })[1], 'info1: x', 'uncut card must keep its info line');
+  // 12-12: info lines and link live in description + website, which the card renders (only 2 fields show)
+  const { forCard } = route;
+  const fc = forCard({ properties: { time: 't', info1: 'Lost 1911', info2: 'Submarine', link: 'https://en.wikipedia.org/wiki/X' } }).properties;
+  assert.equal(fc.description, 'Lost 1911. Submarine', 'info lines become the card paragraph');
+  assert.equal(fc.website, 'https://en.wikipedia.org/wiki/X', 'the link becomes the card Website link');
+  assert.equal(forCard({ properties: { link: 'javascript:x' } }).properties.website, undefined, 'only http(s) links');
   console.log('data-integrity: cap flag, counts, zero-row reason and card note pass');
 } finally { rmSync(dir, { recursive: true, force: true }); }
