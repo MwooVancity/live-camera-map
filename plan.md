@@ -16,7 +16,7 @@ Source of truth for HOW to build: ops/harness/hard-rules.json (16 rules, test ha
 
 ## Facts to keep
 - 12-12 T11 (T05 corrected): layers.spec.json 78 rows: 73 engine-linked (59 library + 14 native), 5 none; 70 have a page. Test layers-spec 78 OK.
-- 12-12 T2: browser run 48928016910: 132/132 ok. +6 engine layers drawn live (run 48934432910): aqhi caalerts news powerplants tides viewpoints. airquality 0 rows; T02 fix: live check pending.
+- 12-12 T11 (P11) phone: emulator Android 15 (API 35) Chrome 124, SwiftShader. Cold: /layers/hazards/ load 1.3 s, preview globe 2.4 s; /map/ load 0.4-8.9 s; engine page load 3.7-4.8 s; Cesium globe BLACK at 70 s (3.8 fps, tiles fetched). Real phone needed.
 - 12-12 T09: engine draws aurora spacewx drought (one-card datasets) + gbif tiles (CSP: api.gbif.org only); ratchet 1. Left: heat (every GIBS fire layer is .mvt, read 12-12); browser proof of the 4.
 - 12-12 T3 (S15): /map/?lib= shows "not available yet" + reason for 0-feature layers (R13); T04 bare ?lib= uses title. T08: R14 guard site-ci.test.mjs. Rebuilt dist open-globe 4/4; visual-parity +run 48940846115. T05: R3 guard mapping-contract.test.mjs. T07: one-background hook.
 - 12-12 T12: P3 engine-runtime-inventory.json; G15 cameras->engine; Q9 Q10 source-time.test.mjs: every feature has time (card line 1), LineString. Left: browser shot.

@@ -154,7 +154,7 @@
                 "item": "Prompt 11: phone performance and WebGL fallback on a real phone",
                 "decision": "do",
                 "status": "todo",
-                "ref": "R2 phone screenshots. 12-12: no-WebGL text on layer globes + tests/browser/no-webgl.test.mjs done; phone run TODO (AVD low35 + unity35 (API 35) both hung on boot 12-12, qemu 1.6 s CPU in 4 min, adb saw no device; no real phone attached; OWNER: plug in a phone with USB debugging)"
+                "ref": "R2 phone screenshots. 12-12: no-WebGL text on layer globes + tests/browser/no-webgl.test.mjs done; T11 12-12: AVD low35 boots with -no-snapshot -gpu swiftshader_indirect (Android 15, Chrome 124); timings in plan.md Facts; layer page + preview globe draw; live.godsatlas.com Cesium globe stays black on SwiftShader (3.8 fps) - gev/ immutable, needs a real phone to tell emulator GPU from bug. OWNER: plug in a phone with USB debugging"
             },
             {
                 "id": "P12",
