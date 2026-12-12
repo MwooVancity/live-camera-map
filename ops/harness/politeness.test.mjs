@@ -2,14 +2,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { decide } from './hook-pretool.mjs';
 
-test('public Overpass is refused in commands and written code', () => {
+test('public Overpass (owner 12-12) needs RATE-OK in commands, like every Overpass', () => {
   assert.ok(decide('Bash', { command: 'curl https://overpass-api.de/api/interpreter' }));
-  assert.ok(decide('Write', { file_path: 'ops/importers/x.mjs', content: "fetch('https://overpass.openstreetmap.fr/api/interpreter')" }));
+  assert.equal(decide('Bash', { command: 'curl https://overpass-api.de/api/status # RATE-OK: 1 query, wiki.openstreetmap.org/wiki/Overpass_API' }), null);
 });
 test('the second operator (kumi) only with RATE-OK, the banned main server never', () => {
   assert.ok(decide('Bash', { command: 'curl https://overpass.kumi.systems/api/interpreter' }));
   assert.equal(decide('Bash', { command: 'curl https://overpass.kumi.systems/api/status # RATE-OK: 1 query, limit https://overpass.kumi.systems' }), null);
-  assert.ok(decide('Bash', { command: 'curl https://overpass-api.de/api/status # RATE-OK: anything' }));
 });
 test('looped downloads need RATE-OK', () => {
   assert.ok(decide('Bash', { command: 'for w in 1 2 3; do curl -s https://example.org/a?$w; done' }));

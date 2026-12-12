@@ -19,7 +19,7 @@
     },
     {
       "id": "R8",
-      "rule": "No public Overpass; no retry on 429/403; hand-run importers need RATE-OK.",
+      "rule": "Overpass (public allowed again, owner 12-12) one query at a time with RATE-OK; no retry on 429/403; hand-run importers need RATE-OK.",
       "guard": "ops/harness/politeness.test.mjs",
       "status": "built",
       "catches": "Overpass IP ban 2026-12-09",

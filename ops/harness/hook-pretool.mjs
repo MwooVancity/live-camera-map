@@ -28,16 +28,16 @@ export function overBudget(tool, input, slow, exists = existsSync) {
 }
 
 // Owner 2026-12-09 after overpass-api.de banned our IP ("You almost got us banned from everything"):
-// 1) no public Overpass servers, ever (ours on the Hetzner server only); 2) no looped downloads from someone else's server
+// 1) [replaced 2026-12-12, see below] no public Overpass; 2) no looped downloads from someone else's server
 // unless the command carries "RATE-OK: <published limit + URL>" proving we stay under that source's own written limit.
 // owner 2026-12-10 "Yeah, try it. Gently test it.": overpass.kumi.systems (a separate operator) is allowed, but only with RATE-OK naming its published limit
-export const OVERPASS_ALLOWED = /overpass\.kumi\.systems|overpass\.private\.coffee/i; // same operator (Private.coffee); terms read 2026-12-10: commercial use allowed, be kind, notify before >10 req/s or >10 at once
-export const PUBLIC_OVERPASS = /overpass-api\.de|overpass\.openstreetmap\.(fr|ru)|maps\.mail\.ru\/osm|overpass\.osm\.ch/i;
+// owner 2026-12-12 (new IP, "This is an operator decision. Delete the old rules."): public Overpass allowed again on the same
+// gentle terms as Private.coffee: RATE-OK in the command, one query at a time, never retry 429/403.
+export const OVERPASS_ALLOWED = /overpass\.kumi\.systems|overpass\.private\.coffee|overpass-api\.de|overpass\.openstreetmap\.(fr|ru)|maps\.mail\.ru\/osm|overpass\.osm\.ch/i; // Private.coffee terms read 2026-12-10: commercial use allowed, be kind, notify before >10 req/s or >10 at once
 export function politeness(tool, input) {
   const text = ['Bash', 'PowerShell'].includes(tool) ? String(input.command || '') : ['Write', 'Edit'].includes(tool) ? String(input.content || input.new_string || '') : '';
   if (!text) return null;
-  if (OVERPASS_ALLOWED.test(text) && ['Bash', 'PowerShell'].includes(tool) && !/RATE-OK:\s*\S+/.test(text)) return 'the Private.coffee Overpass is allowed only gently: put "RATE-OK: <its published limit + URL>" in the command, one query at a time, stop on any 429/403.';
-  if (PUBLIC_OVERPASS.test(text) && !/ops[\\/]harness[\\/]/.test(String(input.file_path || ''))) return 'public Overpass servers are banned (they banned our IP 2026-12-09). Use our own OSM extract or Overpass on the Hetzner server, or Wikidata.';
+  if (OVERPASS_ALLOWED.test(text) && ['Bash', 'PowerShell'].includes(tool) && !/RATE-OK:\s*\S+/.test(text)) return 'Overpass is allowed only gently: put "RATE-OK: <its published limit + URL>" in the command, one query at a time, stop on any 429/403.';
   const loop = /(\bfor\s+\S+\s+in\b|\bwhile\s*[[(:]|\bwhile\s+(true|read)\b|\bforeach\b|ForEach-Object|\bfor\s*\()[\s\S]*\b(curl|wget|Invoke-WebRequest|iwr|fetch)\b/i.test(text) && /https?:\/\/(?!localhost|127\.0\.0\.1)/i.test(text);
   if (['Bash', 'PowerShell'].includes(tool) && loop && !/RATE-OK:\s*\S+/.test(text)) return 'looped downloads from another server need "RATE-OK: <the source\'s published rate limit + URL>" in the command, read this session. No limit published = one request at a time, one try, stop on any 429/403/ban text.';
   // adsb.lol answered 429 after repeated local importer runs (12-08): importers run on the CI schedule; a hand run states its budget.
