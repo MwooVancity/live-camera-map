@@ -1080,7 +1080,8 @@
         "status": "unverified",
         "quote": "",
         "url": ""
-      }
+      },
+      "termsUrl": "https://github.com/salish-sea/acartia"
     },
     {
       "id": "openfreemap-openmaptiles",
@@ -2338,7 +2339,8 @@
       },
       "metadataGrandfather": {
         "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear, so no sentence permits publishing names and coordinates"
-      }
+      },
+      "termsUrl": "https://www.mbta.com/developers/v3-api"
     },
     {
       "id": "capmetro-data-texas-gov",
@@ -2945,7 +2947,8 @@
         "status": "unverified",
         "quote": "",
         "url": ""
-      }
+      },
+      "termsUrl": "https://www3.septa.org/developer/"
     },
     {
       "id": "marc-mdotmta-gtfs-rt-s3-amazonaws-com-feeds-mta-maryland-gov",
@@ -6496,7 +6499,8 @@
         "status": "unverified",
         "quote": "",
         "url": ""
-      }
+      },
+      "termsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
     },
     {
       "id": "north-carolina-statewide-imagery-2023-nc-statewide-imagery-services-nconemap-gov",

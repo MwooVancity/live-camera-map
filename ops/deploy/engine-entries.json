@@ -673,6 +673,62 @@
    "reviewed": "2026-12-07"
   },
   {
+   "id": "ga-eonet",
+   "kind": "dataset",
+   "family": "events",
+   "title": "Open natural events (NASA)",
+   "provider": "NASA EONET open natural events",
+   "description": "Open natural events (NASA), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/eonet.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#ffb703",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    },
+    "rank": {
+     "field": "rank",
+     "order": "desc"
+    }
+   },
+   "licence": {
+    "name": "NASA data",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+   },
+   "attribution": {
+    "text": "\"NASA Earth Observatory Natural Event Tracker (EONET)\""
+   },
+   "status": "community",
+   "reviewed": "2026-11-22"
+  },
+  {
    "id": "ga-epic",
    "kind": "dataset",
    "family": "events",
@@ -2633,6 +2689,62 @@
    "reviewed": "2026-11-22"
   },
   {
+   "id": "ga-transitus",
+   "kind": "dataset",
+   "family": "events",
+   "title": "Buses and trolleys",
+   "provider": "MBTA / MassDOT",
+   "description": "Buses and trolleys, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/transitus.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#ffe66d",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    },
+    "rank": {
+     "field": "rank",
+     "order": "desc"
+    }
+   },
+   "licence": {
+    "name": "MBTA / MassDOT open realtime vehicle data, used for the live view and up to fif…",
+    "url": "https://www.mbta.com/developers/v3-api"
+   },
+   "attribution": {
+    "text": "Attribution to MBTA / MassDOT (courtesy text)"
+   },
+   "status": "community",
+   "reviewed": "2026-11-24"
+  },
+  {
    "id": "ga-travel",
    "kind": "dataset",
    "family": "events",
@@ -2855,6 +2967,62 @@
    },
    "status": "community",
    "reviewed": "2026-12-08"
+  },
+  {
+   "id": "ga-whales",
+   "kind": "dataset",
+   "family": "environment",
+   "title": "Whale sightings",
+   "provider": "Acartia",
+   "description": "Whale sightings, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/whales.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#7cf3ff",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    },
+    "rank": {
+     "field": "rank",
+     "order": "desc"
+    }
+   },
+   "licence": {
+    "name": "CC BY 4",
+    "url": "https://github.com/salish-sea/acartia"
+   },
+   "attribution": {
+    "text": "\"Wildlife sightings: Acartia (CC BY 4.0; each provider credited per sighting) · Be Whale Wise\""
+   },
+   "status": "community",
+   "reviewed": "2026-11-22"
   },
   {
    "id": "ga-wind-us",
@@ -3189,6 +3357,10 @@
   [
    "ga-news",
    "xi"
+  ],
+  [
+   "ga-transitus",
+   "xj"
   ]
  ]
 }
