@@ -477,6 +477,85 @@
                 "status": "done",
                 "ref": "data/host-limits.json rows (T15 12-12): iNat 60/min 10k/day, adsb.lol /v2 500/day, EIA + NWS no number, 5 IBI 511 hosts 10/min; quebec511 + www.inaturalist.org 403 not retried"
             }
+        ],
+        "2026-12-12-round2-attack.md": [
+            {
+                "id": "A1",
+                "item": "Data-integrity gate per layer: source count vs kept count, pagination done, cap hit flagged on the card, zero-row and last-known-good checks",
+                "decision": "do",
+                "status": "todo",
+                "ref": "ops/deploy/engine-layers.mjs maxFeatures 20000 (6 layers at cap, gap-report T01)"
+            },
+            {
+                "id": "A2",
+                "item": "Fix airquality 0 rows live, or show the real reason on the layer",
+                "decision": "do",
+                "status": "todo",
+                "ref": "gap-report T02; site/tests/empty-layers.test.mjs (R13)"
+            },
+            {
+                "id": "A3",
+                "item": "Read the failure report of every one of the 12 failed layers in browser run 48955903239 and fix each",
+                "decision": "reject",
+                "status": "done",
+                "reason": "duplicate of an open row already tracked (Q3 in 2026-12-11-parity-and-refactor.md, 146/158); keeping one row avoids double counting"
+            },
+            {
+                "id": "A4",
+                "item": "Restore warning polygons where the source gives them (alerts floodeng jmawarn)",
+                "decision": "reject",
+                "status": "done",
+                "reason": "duplicate of an open row already tracked (T06 / R4c in plan.md facts); keeping one row avoids double counting"
+            },
+            {
+                "id": "A5",
+                "item": "Prove media on a real rendered card, not only a field in data",
+                "decision": "reject",
+                "status": "done",
+                "reason": "duplicate of an open row already tracked (P6 live shot in the master answer); keeping one row avoids double counting"
+            },
+            {
+                "id": "A6",
+                "item": "Real 390 px phone check of every template",
+                "decision": "reject",
+                "status": "done",
+                "reason": "duplicate of an open row already tracked (Q16 and P11 phone rows); keeping one row avoids double counting"
+            },
+            {
+                "id": "A7",
+                "item": "Source-time test checks freshness (max age per layer), not only that a time exists",
+                "decision": "do",
+                "status": "todo",
+                "ref": "tests/registry/source-time.test.mjs"
+            },
+            {
+                "id": "A8",
+                "item": "Acceptance for a layer = its own browser draw + card, never the open-globe 4/4 test",
+                "decision": "do",
+                "status": "todo",
+                "ref": "plan.md item 13 round 3 definition"
+            },
+            {
+                "id": "A9",
+                "item": "Owner decides the 8 PROPOSED SPEC decisions, in parallel with bug fixes",
+                "decision": "owner",
+                "status": "todo",
+                "reason": "only the owner can approve SPEC.md; already plan.md item 8, owner-only"
+            },
+            {
+                "id": "A10",
+                "item": "Stop broad atlas-finish reruns until critic is empty; round 3 is an evidence-first trust audit (A1 A2 A7 A8 first)",
+                "decision": "do",
+                "status": "done",
+                "ref": "plan.md item 13 rewritten in this commit"
+            },
+            {
+                "id": "A11",
+                "item": "Refine the rule \"never thinner than the source\" to \"never silently omit eligible records; every limit visible\"",
+                "decision": "owner",
+                "status": "done",
+                "reason": "the media rule is the owner's own words in CLAUDE.md; A1 already makes every limit visible, so no rule change without the owner asking"
+            }
         ]
     }
 }

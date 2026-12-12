@@ -12,8 +12,7 @@ test('slow feeds run side by side, one failure keeps the rest', async (tc) => {
   const get = async () => { calls++; open++; peak = Math.max(peak, open); await new Promise((r) => setTimeout(r, 20)); open--; if (calls === 3) throw new Error('boom'); throw new Error('fake feed'); };
   const dir = mkdtempSync(join(tmpdir(), 'lp-')), out = join(dir, 'layers.json');
   tc.after(() => { rmSync(dir, { recursive: true, force: true }); assert.ok(!existsSync(dir), 'temp folder left behind'); });
-  const t = Date.now();
   await run({ get, outFile: out, log: () => {} });
+  // peak >= 2 already proves side by side; the old wall-clock check failed under the full pre-commit load (gap-report "flaky")
   assert.ok(peak >= 2 && peak <= 6, `peak ${peak} parts at once`);
-  assert.ok(Date.now() - t < calls * 20, 'not one after another');
 });

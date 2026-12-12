@@ -6,12 +6,18 @@ import assert from 'node:assert/strict';
 const root = new URL('../../', import.meta.url);
 const dir = new URL('docs/chatgpt-prompts/', root);
 const { answers } = JSON.parse(readFileSync(new URL('actions.json', dir), 'utf8'));
-const TODO_MAX = 22; // 12-12: T15 -1 (H3), T14 -3 (Q5, Q7, S11), T13 -1 (Q14), T12b -2 (Q9, Q10), T10 -1 (M9), T09 +9 rows, T11 -2 (P2, D1), T12 -3 (P3, G8, G15), T06 -1 (M10), P1 -1, T13 -1 (P4), T17 -1 (P12), T18 -1 (P14), T09 -1 (M7) // ratchet: lower it as rows are done; raise it only by the rows of a NEW answer file
+const TODO_MAX = 27; // 12-12: T18 +5 (round2-attack A1 A2 A7 A8 A9), T15 -1 (H3), T14 -3 (Q5, Q7, S11), T13 -1 (Q14), T12b -2 (Q9, Q10), T10 -1 (M9), T09 +9 rows, T11 -2 (P2, D1), T12 -3 (P3, G8, G15), T06 -1 (M10), P1 -1, T13 -1 (P4), T17 -1 (P12), T18 -1 (P14), T09 -1 (M7) // ratchet: lower it as rows are done; raise it only by the rows of a NEW answer file
 
 // 1. every answer since the rule started has an action list
 // an answer is a *-answer.md file, or a packet with the answer appended under "# ANSWER" (hook blocks new .md files)
 const files = readdirSync(dir).filter((f) => /\.md$/.test(f) && f.slice(0, 10) >= '2026-12-10' && (/-answer\.md$/.test(f) || /^# ANSWER/m.test(readFileSync(new URL(f, dir), 'utf8'))));
 for (const f of files) assert.ok(answers[f]?.length, `${f}: ChatGPT answer with no action rows in actions.json (turn each recommendation into do/reject/owner)`);
+// T18 12-12: from the round-2 attack on, a packet must ask the GAP CHECK and its answer must carry one (12-12 rate-limits answer skipped it unseen).
+for (const f of files.filter((f) => f >= '2026-12-12-round2')) {
+  const [ask, ans = ''] = readFileSync(new URL(f, dir), 'utf8').split(/^# ANSWER/m);
+  assert.match(ask, /GAP CHECK before you answer/, `${f}: packet lacks the GAP CHECK block`);
+  assert.match(ans, /GAP CHECK/i, `${f}: answer has no GAP CHECK section (ask again before acting)`);
+}
 // 2. every row decided, rejects explain why, done rows point at something real
 let todo = 0;
 for (const [f, rows] of Object.entries(answers)) {
