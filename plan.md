@@ -15,7 +15,7 @@ HOW: ops/harness/hard-rules.json (16 rules, test hard-rules.test.mjs) + docs/cha
 9. WAITING 2026-12-11 on: this session closing. Then move projects to Desktop/Claude projects; keystores stay.
 3. WAITING 2026-12-09 on: agency replies (permission-requests.json). OWNER 12-11: Freesound wants its form freesound.org/contact/; Traffic Scotland: Data Hub sign-up; Edmonton: call 780-496-5656.
 
-14. WAITING 2026-12-12 on: importer-vs-engine audit agent. (S11) Engine refactor (docs/archive/engine-read-2026-12-12.md). Done 12-12: R1 R4 R7 R9, Photon, rules rewrite, live camera pictures (7 sources). Next: swap importers the engine covers; terms for 20 UNKNOWN camera sources; gev:view, an= pins, sl= photos, legends, camera health.
+14. (S11) Engine-way refactor = ARCHITECTURE.md 'Data: the engine way'. Order: a) whales milair airquality inat wildfire to gev-snapshots.mjs, delete our fetches; b) 13 camera importers into gevpacks.mjs; c) 13 MERGE layers; d) R3 R5 R6 R8, gev:view, an=, sl=; e) terms for 20 UNKNOWN cameras.
 
 ## Facts to keep
 - 12-12 SPEC approved by owner. Speed plan (2026-12-12-speed-plan.md) a-f done 12-12 (deploy 21 min, browser 11 min); g health schedule skipped: hand deploys already reuse health (production.yml:98). Then docs/chatgpt-prompts/actions.json rows in SPEC order.

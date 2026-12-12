@@ -21,8 +21,8 @@ jobs:
           node-version: '24'
       - run: node ops/importers/osm-lines.mjs
         env:
-          # engine way: the operator names the Overpass servers (owner chose overpass-api.de 12-12); none = the job skips
-          OVERPASS_UPSTREAMS: ${{ vars.OVERPASS_UPSTREAMS || 'https://overpass-api.de/api/interpreter' }}
+          # engine way (overpass/constants.js): only operator-set servers, never a public fallback; unset = job skips, old data kept
+          OVERPASS_UPSTREAMS: ${{ vars.OVERPASS_UPSTREAMS }}
       - name: Commit the file if it changed
         run: |
           git add data/reference/osm-lines.json 2>/dev/null || exit 0

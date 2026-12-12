@@ -83,3 +83,9 @@ test('committed osm-lines.json has hiking routes and power lines', () => {
   const lu = JSON.parse(rf12(OUT12, 'utf8')).regions.LU;
   assert.ok(lu.trails.length > 0, 'no hiking routes'); assert.ok(lu.power.length > 0, 'no power lines');
 });
+test('workflow never falls back to a public Overpass server (engine: operator-set only)', () => {
+  const wf = rf12(new URL('../../.github/workflows/osm-lines.yml', import.meta.url), 'utf8');
+  const line = wf.split('\n').find((l) => l.includes('OVERPASS_UPSTREAMS:'));
+  assert.ok(line, 'workflow must pass OVERPASS_UPSTREAMS');
+  assert.doesNotMatch(line, /https?:/, 'no default server in the workflow');
+});
