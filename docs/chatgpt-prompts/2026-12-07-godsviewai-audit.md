@@ -95,3 +95,13 @@ For God's Atlas: every globe layer gets a state chip (ON / STALE / UNAVAILABLE .
 
 ## 6. Still not captured (UNVERIFIED)
 Phone 390 px (Chrome window would not shrink); paid tiers; Imagery and Style tab contents; Data panel tabs beyond Overview; ads and the 30-minute limit in practice; cards for fire, volcano, news, ship; Atmosphere (CAMS) and Airports/Navaids rendering; 3D mode.
+
+## 7. Refresh 2026-12-12 (Q16): real clicks, Claude in Chrome, 1536x695
+Not done: 390 px phone again (resize_window 390x844 said success; two later screenshots still 1536x695); Argos (robots.txt, owner access only); paid tiers. No bot check met.
+- GodsView plans (page article text): Free "30 minutes on the live map per visit"; Plus $10.99/month or $99.99/year; claims "115 live layers", "110,000+ people have signed up". Layer list now names a source per layer; counts Traffic 11, Live cameras 1, City safety 4, Weather 13, Earth & environment 19, Earth from space 9, Local life 5, Energy 2, Space 9, Places 15, Aviation 11, Signals & media 14, Other 2.
+- Layers panel: "Find a layer" search (typed Earthquakes -> one row), ON NOW chips Aircraft 7,177 / Vessels 6,000. Earthquakes on: orange dots, layer count 2 -> 3, no legend.
+- Quake tap: card Mag / Place / Depth / When "22 h" / Watch (PLUS); Data panel M4.3 "HINDU KUSH REGION, AFGH..." (CAPS, cut), Depth "-125 km" (sign bug still there), 12/11/2026 5:22:37 AM, "Source: EMSC" while the list says USGS. Still no felt reports, source link or nearby cameras. Data tiles: Quakes 567.
+- Flight tap: card with aircraft photo + credit, tabs Info/Route/History/News, EVN -> DXB, airline, reg, type; Track in 3D, Ride along, Watch all PLUS. Their flight card is the bar for our rich cards.
+- Red circles off Guinea and Somalia: hover label "Piracy" (default overlay).
+- godseyeview.space ("Sentinel Eye"): fake terminal boot; "click to skip" opened a payhip.com ebook pop-under tab (closed). Globe with Aircraft 0 + "FEED FAULT: FLIGHTS", Seismic (USGS 24h) 226, Natural events 300, ISS; modes Space/Orbit/Street, optics Optical/NVG/Thermal/Noir; ebook ad rail.
+- For us: quake card with full place, positive depth, linked source, felt reports, cameras; plain "not available yet" for dead feeds; no pop-unders or time limit.

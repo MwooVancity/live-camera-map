@@ -452,7 +452,7 @@
                 "item": "Fresh rival audits incl. 390 px phone and real layer clicks (real clicks only, stop on bot checks)",
                 "decision": "do",
                 "status": "todo",
-                "ref": "docs/chatgpt-prompts/2026-12-07-godsviewai-audit.md (to refresh)"
+                "ref": "docs/chatgpt-prompts/2026-12-07-godsviewai-audit.md section 7 (desktop refreshed 12-12; 390 px left: Chrome window would not shrink)"
             }
         ],
         "2026-12-12-host-rate-limits.md": [

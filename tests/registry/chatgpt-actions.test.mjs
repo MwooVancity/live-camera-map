@@ -32,3 +32,8 @@ console.log(`chatgpt-actions: ${files.length} answer(s), ${todo} todo rows`);
 const plan = readFileSync(new URL('plan.md', root), 'utf8');
 for (const r of answers['2026-12-10-be-like-gev-master-answer.md'].filter((r) => /^P\d+$/.test(r.id) && r.status === 'todo'))
   assert.match(plan, new RegExp(`\\b${r.id}\\b`), `master prompt ${r.id} is open but not in plan.md`);
+// T17 12-12: Q16 (rival audit incl. 390 px) may only be done once its packet records a phone view actually seen.
+const q16 = Object.values(answers).flat().find((r) => r.id === 'Q16');
+const q16doc = readFileSync(new URL('2026-12-07-godsviewai-audit.md', dir), 'utf8');
+assert.match(q16doc, /Refresh 2026-12-12/, 'Q16: dated refresh section missing from the audit packet');
+if (q16.status === 'done') assert.match(q16doc, /390 px phone seen/, 'Q16 done but no 390 px phone view recorded');
