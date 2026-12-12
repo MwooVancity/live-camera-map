@@ -4,10 +4,11 @@
 // layers: [{ id, name, color: '#rrggbb', checked: ISO, credit, items: [[lat, lon, size 0..1, title, [lines], href, hrefText]] }]
 // Without WebGL or JavaScript the still Earth stays and the text below the globe still says everything.
 import earth from '../assets/earth.webp?url';
+import { pieces } from '../lib/layer-pages.mjs';
 const { layers: given, label } = Astro.props;
 // layers with more than BIG dots load them from /layer-data/<id>.json after the page opens, so pages stay small (44k power plants = 26 MB inline, 12-08)
 const BIG = 3000;
-const layers = given.map((l) => l.items.length > BIG ? { ...l, items: [], n: l.items.length, src: `/layer-data/${l.id}.json` } : { ...l, n: l.items.length });
+const layers = given.map((l) => l.items.length > BIG ? { ...l, items: [], n: l.items.length, src: pieces(l.items).map((_, i) => `/layer-data/${l.id}${i ? '-' + i : ''}.json`).join(' ') } : { ...l, n: l.items.length });
 const total = layers.reduce((n, l) => n + l.n, 0);
 ---
 <section class="lg" aria-label={label}>
@@ -27,7 +28,7 @@ const total = layers.reduce((n, l) => n + l.n, 0);
     type Item = [number, number, number, string, string[], string, string, [string, string][]?, string?];
     type Layer = { id: string; name: string; color: string; checked: string; credit: string; items: Item[]; src?: string; n?: number; lines?: number[][]; overlay?: { url: string; note: string; mask?: boolean; raw?: boolean }; on?: boolean; buf?: WebGLBuffer; lbuf?: WebGLBuffer; ln?: number; rgb?: number[] };
     const layers: Layer[] = JSON.parse(root.querySelector('.lg-data')!.textContent!);
-    await Promise.all(layers.filter((l) => l.src).map(async (l) => { try { const r = await fetch(l.src!); l.items = r.ok ? await r.json() : []; } catch { l.items = []; } }));
+    await Promise.all(layers.filter((l) => l.src).map(async (l) => { try { const got = await Promise.all(l.src!.split(' ').map(async (u) => { const r = await fetch(u); return r.ok ? r.json() : []; })); l.items = got.flat(); } catch { l.items = []; } }));
     for (const l of layers) { l.on = !l.overlay; l.rgb = [1, 3, 5].map((i) => parseInt(l.color.slice(i, i + 2), 16) / 255); }
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     const img = new Image();
