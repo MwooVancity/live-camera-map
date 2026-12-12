@@ -46,7 +46,9 @@ async function check(job, view) {
       } else if (tileHost.has(job.id) && r.url().startsWith(tileHost.get(job.id)) && !(data?.status === 200)) data = { status: r.status(), features: null };
     });
     await page.goto(`${MAP}/?browser-test=${encodeURIComponent(job.id)}${job.hash}`, { waitUntil: 'load', timeout: 90000 }).catch((e) => errors.push('load: ' + e.message.slice(0, 120)));
-    // library layer: its data answer is the ready signal, then 8 s to draw; else (or no answer) the old 25 s cap
+    // 12-12 run 48980453048: data arriving is NOT ready: screenshots showed the 'Restoring shared view' loading screen and
+    // clicks hit it. First wait (up to 90 s) until the loading screen is gone, then the data answer, then 8 s to draw.
+    await page.waitForFunction(() => !/Restoring shared view/i.test(document.body?.innerText || ''), null, { timeout: 90000 }).catch(() => errors.push('still loading after 90 s'));
     for (let t = 0; t < 25000 && !(job.kind === 'library' && data); t += 500) await page.waitForTimeout(500);
     if (job.kind === 'library' && data) await page.waitForTimeout(8000);
     // a slow WebGL frame must not crash the whole run (run 48918226412 died on one 30 s screenshot timeout)
@@ -54,7 +56,7 @@ async function check(job, view) {
     const cardSeen = await clickForCard(page, view).catch((e) => ({ card: false, why: 'click: ' + String(e.message).slice(0, 80) }));
     if (cardSeen.card) await page.screenshot({ path: `${OUT}/${job.id}-${view.name}-card.png`, timeout: 60000 }).catch(() => {});
     await page.close().catch(() => {});
-    const status = errors.some((e) => e.startsWith('load:')) ? 'broken'
+    const status = errors.some((e) => e.startsWith('load:') || e.startsWith('still loading')) ? 'broken'
       : job.kind === 'library' && (!data || data.status !== 200) ? 'broken'
         : job.kind === 'library' && data.features === 0 ? 'empty' : 'ok';
     results.push({ id: job.id, kind: job.kind, view: view.name, status, data, errors, card: cardSeen.card, cardWhy: cardSeen.why || null, cardLayer: cardSeen.layer || null });
