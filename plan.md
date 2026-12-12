@@ -3,7 +3,7 @@
 Goal: every GEV layer on our own pages, globe-first, licensed. Old: docs/archive/.
 
 ## Next (top to bottom; the Stop hook reads this heading)
-0. WAITING 2026-12-12 on: browser run 48985466628. (S40) PLAN = data/scoreboard.json (PASS = coverage+browser+card+licence; unknown never green). 20k cap: spread over globe (bc212c2); next: 1-layer GeoParquet partition prototype (engine DATA-LIBRARY.md). No new layers until UNKNOWN is 0. Reopened A1 A2 P1 A8 P8.
+0. WAITING 2026-12-12 on: browser run 48985466628. (S40) PLAN = data/scoreboard.json (unknown never green). 20k cap: spread over globe (bc212c2); next: 1-layer GeoParquet partition prototype (engine DATA-LIBRARY.md). No new layers until UNKNOWN is 0. Reopened A1 A2 P1 A8 P8.
 HOW: ops/harness/hard-rules.json (16 rules, test hard-rules.test.mjs) + docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md (prompts, definition of done). No layer is done until R2 browser proof.
 1. WAITING 2026-12-12 on: deploy 48984080545. (S40) Left 12-12: A1 importer caps deleted (1014b64, 75c3397), live after next deploy; T13 heat engine route; P6 video: engine card has no media key (library manifest DISPLAY_KEYS line 200), so video goes on our layer pages; T06 T07 T08 T10 UI edits not done.
 1b. WAITING 2026-12-12 on: browser run 48982664901. (S40) Proof gaps: A8 browser card proof (data/browser-proof.json); T05 390 px reason shot.
@@ -15,7 +15,7 @@ HOW: ops/harness/hard-rules.json (16 rules, test hard-rules.test.mjs) + docs/cha
 9. WAITING 2026-12-11 on: this session closing. Then move projects to Desktop/Claude projects; keystores stay.
 3. WAITING 2026-12-09 on: agency replies (permission-requests.json). OWNER 12-11: Freesound wants its form freesound.org/contact/; Traffic Scotland: Data Hub sign-up; Edmonton: call 780-496-5656.
 
-14. (S11) Unused engine features (docs audit 12-12, partial read): view-bounded via agency ArcGIS (lifts 20k cap); legend on NO2/sea ice/GBIF; real colorBy; Map Stories packs; embed gev:view + follow links; camera video. Read the rest of the docs first.
+14. (S11) Engine refactor + build list (docs/archive/engine-read-2026-12-12.md, whole engine read 12-12). Done: R1 gev:ready (b0f170f), R4 card description+website (18d7653). Next by visitor value: R7 camera pictures (licence per source), R9 YouTube frame-src, R1b gev:view instead of src reloads, an= pins + sl= street photos, Photon search, R5 coverage/status values, R6 legends, R8 camera health.
 
 ## Facts to keep
 - 12-12 SPEC approved by owner. Speed plan (2026-12-12-speed-plan.md) a-f done 12-12 (deploy 21 min, browser 11 min); g health schedule skipped: hand deploys already reuse health (production.yml:98). Then docs/chatgpt-prompts/actions.json rows in SPEC order.
