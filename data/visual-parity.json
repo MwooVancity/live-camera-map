@@ -2,7 +2,8 @@
  "_note": "P1 visual parity matrix, made by ops/reports/visual-parity.mjs; test tests/registry/visual-parity.test.mjs. \"limited-preview\" = only our hand-made dot globe: never counted as done (M11).",
  "runs": [
   48928016910,
-  48934432910
+  48934432910,
+  48940846115
  ],
  "rows": [
   {
@@ -14,7 +15,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 phone ok 5282 features (ga-airports-phone.png); run 48928016910 desktop ok 5282 features (ga-airports-desktop.png)"
+   "proof": "browser-layers: run 48940846115 phone ok 5282 features (ga-airports-phone.png); run 48940846115 desktop ok 5282 features (ga-airports-desktop.png)"
   },
   {
    "id": "airquality",
@@ -25,7 +26,7 @@
    "status": "engine-empty",
    "missing": "engine route works but 0 features at the check",
    "path": "fix the feed or show the S15 empty reason",
-   "proof": "browser-layers: run 48934432910 phone empty 0 features (ga-airquality-phone.png); run 48934432910 desktop empty 0 features (ga-airquality-desktop.png)"
+   "proof": "browser-layers: run 48940846115 phone empty 0 features (ga-airquality-phone.png); run 48940846115 desktop empty 0 features (ga-airquality-desktop.png)"
   },
   {
    "id": "airspace",
@@ -36,7 +37,7 @@
    "status": "engine-drawn",
    "missing": "none known; drawing seen by route load, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok (drone-airspace-desktop.png); run 48928016910 phone ok (drone-airspace-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok (drone-airspace-desktop.png); run 48940846115 phone ok (drone-airspace-phone.png)"
   },
   {
    "id": "alerts",
@@ -47,7 +48,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok 474 features (ga-alerts-desktop.png); run 48928016910 phone ok 474 features (ga-alerts-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 483 features (ga-alerts-desktop.png); run 48940846115 phone ok 483 features (ga-alerts-phone.png)"
   },
   {
    "id": "aqhi",
@@ -58,7 +59,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48934432910 phone ok 124 features (ga-aqhi-phone.png); run 48934432910 desktop ok 124 features (ga-aqhi-desktop.png)"
+   "proof": "browser-layers: run 48940846115 phone ok 124 features (ga-aqhi-phone.png); run 48940846115 desktop ok 124 features (ga-aqhi-desktop.png)"
   },
   {
    "id": "argo",
@@ -69,7 +70,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok 3143 features (ga-argo-desktop.png); run 48928016910 phone ok 3143 features (ga-argo-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 3116 features (ga-argo-desktop.png); run 48940846115 phone ok 3116 features (ga-argo-phone.png)"
   },
   {
    "id": "aurora",
@@ -84,14 +85,14 @@
   },
   {
    "id": "bikes",
-   "gevRenders": "nothing: the engine does not draw this layer",
+   "gevRenders": "Data Library entry ga-bikes (lib=xk)",
    "siteRenders": "LayerGlobe.astro dots (limited preview)",
    "sourceSupports": "points with name, level and up to 3 facts",
    "gevPrimitive": "Data Library GeoJSON: draw.points 6 px dots coloured by level, polygons draw.shapes 45% fill, lines draped (gev src/library/layers.js L770-822); click card = name + info1-3 + link",
-   "status": "limited-preview",
-   "missing": "not in the real engine; only our dot/image preview",
-   "path": "add a Data Library entry in ops/deploy/engine-layers.mjs",
-   "proof": "none: not in the engine"
+   "status": "not-browser-checked",
+   "missing": "no desktop + phone result in the browser run",
+   "path": "rerun browser-layers for this id",
+   "proof": "not in the browser runs read"
   },
   {
    "id": "bolides",
@@ -102,7 +103,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 phone ok 78 features (ga-bolides-phone.png); run 48928016910 desktop ok 78 features (ga-bolides-desktop.png)"
+   "proof": "browser-layers: run 48940846115 phone ok 78 features (ga-bolides-phone.png); run 48940846115 desktop ok 78 features (ga-bolides-desktop.png)"
   },
   {
    "id": "borderwait",
@@ -113,7 +114,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 phone ok 76 features (ga-borderwait-phone.png); run 48928016910 desktop ok 76 features (ga-borderwait-desktop.png)"
+   "proof": "browser-layers: run 48940846115 phone ok 76 features (ga-borderwait-phone.png); run 48940846115 desktop ok 76 features (ga-borderwait-desktop.png)"
   },
   {
    "id": "buoycams",
@@ -124,7 +125,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok 62 features (ga-buoycams-desktop.png); run 48928016910 phone ok 62 features (ga-buoycams-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 62 features (ga-buoycams-desktop.png); run 48940846115 phone ok 62 features (ga-buoycams-phone.png)"
   },
   {
    "id": "caalerts",
@@ -135,7 +136,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48934432910 desktop ok 335 features (ga-caalerts-desktop.png); run 48934432910 phone ok 335 features (ga-caalerts-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 332 features (ga-caalerts-desktop.png); run 48940846115 phone ok 332 features (ga-caalerts-phone.png)"
   },
   {
    "id": "cityplanes",
@@ -146,7 +147,7 @@
    "status": "engine-drawn",
    "missing": "none known; drawing seen by route load, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok (flights-desktop.png); run 48928016910 phone ok (flights-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok (flights-desktop.png); run 48940846115 phone ok (flights-phone.png)"
   },
   {
    "id": "coral",
@@ -157,7 +158,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 phone ok 214 features (ga-coral-phone.png); run 48928016910 desktop ok 214 features (ga-coral-desktop.png)"
+   "proof": "browser-layers: run 48940846115 phone ok 214 features (ga-coral-phone.png); run 48940846115 desktop ok 214 features (ga-coral-desktop.png)"
   },
   {
    "id": "cyclones",
@@ -168,7 +169,7 @@
    "status": "engine-drawn",
    "missing": "none known; drawing seen by route load, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok (weather-cyclones-desktop.png); run 48928016910 phone ok (weather-cyclones-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok (weather-cyclones-desktop.png); run 48940846115 phone ok (weather-cyclones-phone.png)"
   },
   {
    "id": "dams",
@@ -179,7 +180,7 @@
    "status": "engine-drawn",
    "missing": "none known; drawing seen by route load, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok (local-dams-desktop.png); run 48928016910 phone ok (local-dams-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok (local-dams-desktop.png); run 48940846115 phone ok (local-dams-phone.png)"
   },
   {
    "id": "datacenters",
@@ -190,7 +191,7 @@
    "status": "engine-drawn",
    "missing": "none known; drawing seen by route load, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok (local-datacenters-desktop.png); run 48928016910 phone ok (local-datacenters-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok (local-datacenters-desktop.png); run 48940846115 phone ok (local-datacenters-phone.png)"
   },
   {
    "id": "drought",
@@ -212,7 +213,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 phone ok 639 features (ga-dwdwarn-phone.png); run 48928016910 desktop ok 639 features (ga-dwdwarn-desktop.png)"
+   "proof": "browser-layers: run 48940846115 phone ok 612 features (ga-dwdwarn-phone.png); run 48940846115 desktop ok 612 features (ga-dwdwarn-desktop.png)"
   },
   {
    "id": "emscfelt",
@@ -223,7 +224,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 phone ok 27 features (ga-emscfelt-phone.png); run 48928016910 desktop ok 27 features (ga-emscfelt-desktop.png)"
+   "proof": "browser-layers: run 48940846115 phone ok 27 features (ga-emscfelt-phone.png); run 48940846115 desktop ok 27 features (ga-emscfelt-desktop.png)"
   },
   {
    "id": "eonet",
@@ -245,7 +246,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok 5 features (ga-epic-desktop.png); run 48928016910 phone ok 5 features (ga-epic-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 5 features (ga-epic-desktop.png); run 48940846115 phone ok 5 features (ga-epic-phone.png)"
   },
   {
    "id": "evde",
@@ -256,7 +257,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 phone ok 401 features (ga-evde-phone.png); run 48928016910 desktop ok 401 features (ga-evde-desktop.png)"
+   "proof": "browser-layers: run 48940846115 phone ok 401 features (ga-evde-phone.png); run 48940846115 desktop ok 401 features (ga-evde-desktop.png)"
   },
   {
    "id": "evfr",
@@ -267,7 +268,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 phone ok 99 features (ga-evfr-phone.png); run 48928016910 desktop ok 99 features (ga-evfr-desktop.png)"
+   "proof": "browser-layers: run 48940846115 phone ok 99 features (ga-evfr-phone.png); run 48940846115 desktop ok 99 features (ga-evfr-desktop.png)"
   },
   {
    "id": "evocm",
@@ -278,7 +279,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok 20000 features (ga-evocm-desktop.png); run 48928016910 phone ok 20000 features (ga-evocm-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 20000 features (ga-evocm-desktop.png); run 48940846115 phone ok 20000 features (ga-evocm-phone.png)"
   },
   {
    "id": "faastatus",
@@ -289,7 +290,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 phone ok 3 features (ga-faastatus-phone.png); run 48928016910 desktop ok 3 features (ga-faastatus-desktop.png)"
+   "proof": "browser-layers: run 48940846115 phone ok 2 features (ga-faastatus-phone.png); run 48940846115 desktop ok 2 features (ga-faastatus-desktop.png)"
   },
   {
    "id": "fires",
@@ -300,7 +301,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok 24 features (ga-fires-desktop.png); run 48928016910 phone ok 24 features (ga-fires-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 24 features (ga-fires-desktop.png); run 48940846115 phone ok 24 features (ga-fires-phone.png)"
   },
   {
    "id": "flights",
@@ -311,7 +312,7 @@
    "status": "engine-drawn",
    "missing": "none known; drawing seen by route load, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok (flights-desktop.png); run 48928016910 phone ok (flights-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok (flights-desktop.png); run 48940846115 phone ok (flights-phone.png)"
   },
   {
    "id": "floodeng",
@@ -322,7 +323,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok 4 features (ga-floodeng-desktop.png); run 48928016910 phone ok 4 features (ga-floodeng-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 4 features (ga-floodeng-desktop.png); run 48940846115 phone ok 4 features (ga-floodeng-phone.png)"
   },
   {
    "id": "fuelfr",
@@ -333,7 +334,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 phone ok 1500 features (ga-fuelfr-phone.png); run 48928016910 desktop ok 1500 features (ga-fuelfr-desktop.png)"
+   "proof": "browser-layers: run 48940846115 phone ok 1500 features (ga-fuelfr-phone.png); run 48940846115 desktop ok 1500 features (ga-fuelfr-desktop.png)"
   },
   {
    "id": "gbif",
@@ -355,7 +356,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok 1209 features (ga-gvp-desktop.png); run 48928016910 phone ok 1209 features (ga-gvp-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 1209 features (ga-gvp-desktop.png); run 48940846115 phone ok 1209 features (ga-gvp-phone.png)"
   },
   {
    "id": "heat",
@@ -377,7 +378,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 phone ok 1884 features (ga-heritage-phone.png); run 48928016910 desktop ok 1884 features (ga-heritage-desktop.png)"
+   "proof": "browser-layers: run 48940846115 phone ok 1884 features (ga-heritage-phone.png); run 48940846115 desktop ok 1884 features (ga-heritage-desktop.png)"
   },
   {
    "id": "imocams",
@@ -388,7 +389,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok 6 features (ga-imocams-desktop.png); run 48928016910 phone ok 6 features (ga-imocams-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 6 features (ga-imocams-desktop.png); run 48940846115 phone ok 6 features (ga-imocams-phone.png)"
   },
   {
    "id": "inat",
@@ -399,7 +400,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok 200 features (ga-inat-desktop.png); run 48928016910 phone ok 200 features (ga-inat-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 200 features (ga-inat-desktop.png); run 48940846115 phone ok 200 features (ga-inat-phone.png)"
   },
   {
    "id": "jmacams",
@@ -410,7 +411,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 phone ok 95 features (ga-jmacams-phone.png); run 48928016910 desktop ok 95 features (ga-jmacams-desktop.png)"
+   "proof": "browser-layers: run 48940846115 phone ok 95 features (ga-jmacams-phone.png); run 48940846115 desktop ok 95 features (ga-jmacams-desktop.png)"
   },
   {
    "id": "jmawarn",
@@ -421,7 +422,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok 39 features (ga-jmawarn-desktop.png); run 48928016910 phone ok 39 features (ga-jmawarn-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 37 features (ga-jmawarn-desktop.png); run 48940846115 phone ok 37 features (ga-jmawarn-phone.png)"
   },
   {
    "id": "launches",
@@ -432,7 +433,7 @@
    "status": "engine-drawn",
    "missing": "none known; drawing seen by route load, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok (rocket-launches-desktop.png); run 48928016910 phone ok (rocket-launches-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok (rocket-launches-desktop.png); run 48940846115 phone ok (rocket-launches-phone.png)"
   },
   {
    "id": "meteors",
@@ -443,7 +444,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok 1614 features (ga-meteors-desktop.png); run 48928016910 phone ok 1614 features (ga-meteors-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 1614 features (ga-meteors-desktop.png); run 48940846115 phone ok 1614 features (ga-meteors-phone.png)"
   },
   {
    "id": "milair",
@@ -454,7 +455,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok 46 features (ga-milair-desktop.png); run 48928016910 phone ok 46 features (ga-milair-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 22 features (ga-milair-desktop.png); run 48940846115 phone ok 22 features (ga-milair-phone.png)"
   },
   {
    "id": "mines",
@@ -465,7 +466,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok 20000 features (ga-mines-desktop.png); run 48928016910 phone ok 20000 features (ga-mines-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 20000 features (ga-mines-desktop.png); run 48940846115 phone ok 20000 features (ga-mines-phone.png)"
   },
   {
    "id": "news",
@@ -476,18 +477,18 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48934432910 desktop ok 136 features (ga-news-desktop.png); run 48934432910 phone ok 136 features (ga-news-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 151 features (ga-news-desktop.png); run 48940846115 phone ok 151 features (ga-news-phone.png)"
   },
   {
    "id": "no2",
-   "gevRenders": "nothing: the engine does not draw this layer",
+   "gevRenders": "Data Library entry ga-no2 (lib=xm)",
    "siteRenders": "LayerGlobe.astro image overlay (limited preview)",
    "sourceSupports": "raster image (satellite / density tiles)",
-   "gevPrimitive": "imagery layer (raster tiles)",
-   "status": "limited-preview",
-   "missing": "not in the real engine; only our dot/image preview",
-   "path": "add a GIBS/tile imagery entry to the engine (licence row first)",
-   "proof": "none: not in the engine"
+   "gevPrimitive": "Data Library GeoJSON: draw.points 6 px dots coloured by level, polygons draw.shapes 45% fill, lines draped (gev src/library/layers.js L770-822); click card = name + info1-3 + link",
+   "status": "not-browser-checked",
+   "missing": "no desktop + phone result in the browser run",
+   "path": "rerun browser-layers for this id",
+   "proof": "not in the browser runs read"
   },
   {
    "id": "npscams",
@@ -498,7 +499,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok 234 features (ga-npscams-desktop.png); run 48928016910 phone ok 234 features (ga-npscams-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 234 features (ga-npscams-desktop.png); run 48940846115 phone ok 234 features (ga-npscams-phone.png)"
   },
   {
    "id": "nuclear",
@@ -509,7 +510,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok 373 features (ga-nuclear-desktop.png); run 48928016910 phone ok 373 features (ga-nuclear-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 373 features (ga-nuclear-desktop.png); run 48940846115 phone ok 373 features (ga-nuclear-phone.png)"
   },
   {
    "id": "nukeout",
@@ -520,7 +521,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok 55 features (ga-nukeout-desktop.png); run 48928016910 phone ok 55 features (ga-nukeout-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 55 features (ga-nukeout-desktop.png); run 48940846115 phone ok 55 features (ga-nukeout-phone.png)"
   },
   {
    "id": "parks",
@@ -531,7 +532,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok 20000 features (ga-parks-desktop.png); run 48928016910 phone ok 20000 features (ga-parks-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 20000 features (ga-parks-desktop.png); run 48940846115 phone ok 20000 features (ga-parks-phone.png)"
   },
   {
    "id": "peaks",
@@ -542,7 +543,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok 20000 features (ga-peaks-desktop.png); run 48928016910 phone ok 20000 features (ga-peaks-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 20000 features (ga-peaks-desktop.png); run 48940846115 phone ok 20000 features (ga-peaks-phone.png)"
   },
   {
    "id": "pegel",
@@ -553,7 +554,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 phone ok 691 features (ga-pegel-phone.png); run 48928016910 desktop ok 691 features (ga-pegel-desktop.png)"
+   "proof": "browser-layers: run 48940846115 phone ok 689 features (ga-pegel-phone.png); run 48940846115 desktop ok 689 features (ga-pegel-desktop.png)"
   },
   {
    "id": "phenocam",
@@ -564,7 +565,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 phone ok 440 features (ga-phenocam-phone.png); run 48928016910 desktop ok 440 features (ga-phenocam-desktop.png)"
+   "proof": "browser-layers: run 48940846115 phone ok 440 features (ga-phenocam-phone.png); run 48940846115 desktop ok 440 features (ga-phenocam-desktop.png)"
   },
   {
    "id": "ports",
@@ -575,7 +576,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok 3809 features (ga-ports-desktop.png); run 48928016910 phone ok 3809 features (ga-ports-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 3809 features (ga-ports-desktop.png); run 48940846115 phone ok 3809 features (ga-ports-phone.png)"
   },
   {
    "id": "powerplants",
@@ -586,7 +587,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48934432910 phone ok 20000 features (ga-powerplants-phone.png); run 48934432910 desktop ok 20000 features (ga-powerplants-desktop.png)"
+   "proof": "browser-layers: run 48940846115 phone ok 20000 features (ga-powerplants-phone.png); run 48940846115 desktop ok 20000 features (ga-powerplants-desktop.png)"
   },
   {
    "id": "quakes",
@@ -597,7 +598,7 @@
    "status": "engine-drawn",
    "missing": "none known; drawing seen by route load, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 phone ok (earthquakes-phone.png); run 48928016910 desktop ok (earthquakes-desktop.png)"
+   "proof": "browser-layers: run 48940846115 phone ok (earthquakes-phone.png); run 48940846115 desktop ok (earthquakes-desktop.png)"
   },
   {
    "id": "radio",
@@ -608,7 +609,7 @@
    "status": "engine-drawn",
    "missing": "none known; drawing seen by route load, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok (radio-desktop.png); run 48928016910 phone ok (radio-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok (radio-desktop.png); run 48940846115 phone ok (radio-phone.png)"
   },
   {
    "id": "rivercams",
@@ -619,7 +620,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok 964 features (ga-rivercams-desktop.png); run 48928016910 phone ok 964 features (ga-rivercams-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 964 features (ga-rivercams-desktop.png); run 48940846115 phone ok 964 features (ga-rivercams-phone.png)"
   },
   {
    "id": "rivflood",
@@ -630,7 +631,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok 39 features (ga-rivflood-desktop.png); run 48928016910 phone ok 39 features (ga-rivflood-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 39 features (ga-rivflood-desktop.png); run 48940846115 phone ok 39 features (ga-rivflood-phone.png)"
   },
   {
    "id": "safecast",
@@ -641,18 +642,18 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok 159 features (ga-safecast-desktop.png); run 48928016910 phone ok 159 features (ga-safecast-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 159 features (ga-safecast-desktop.png); run 48940846115 phone ok 159 features (ga-safecast-phone.png)"
   },
   {
    "id": "seaice",
-   "gevRenders": "nothing: the engine does not draw this layer",
+   "gevRenders": "Data Library entry ga-seaice (lib=xn)",
    "siteRenders": "LayerGlobe.astro image overlay (limited preview)",
    "sourceSupports": "raster image (satellite / density tiles)",
-   "gevPrimitive": "imagery layer (raster tiles)",
-   "status": "limited-preview",
-   "missing": "not in the real engine; only our dot/image preview",
-   "path": "add a GIBS/tile imagery entry to the engine (licence row first)",
-   "proof": "none: not in the engine"
+   "gevPrimitive": "Data Library GeoJSON: draw.points 6 px dots coloured by level, polygons draw.shapes 45% fill, lines draped (gev src/library/layers.js L770-822); click card = name + info1-3 + link",
+   "status": "not-browser-checked",
+   "missing": "no desktop + phone result in the browser run",
+   "path": "rerun browser-layers for this id",
+   "proof": "not in the browser runs read"
   },
   {
    "id": "ships",
@@ -663,7 +664,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok 244 features (ga-ships-desktop.png); run 48928016910 phone ok 244 features (ga-ships-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 234 features (ga-ships-desktop.png); run 48940846115 phone ok 234 features (ga-ships-phone.png)"
   },
   {
    "id": "snowdepth",
@@ -674,7 +675,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok 1965 features (ga-snowdepth-desktop.png); run 48928016910 phone ok 1965 features (ga-snowdepth-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 1977 features (ga-snowdepth-desktop.png); run 48940846115 phone ok 1977 features (ga-snowdepth-phone.png)"
   },
   {
    "id": "sondes",
@@ -685,7 +686,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok 213 features (ga-sondes-desktop.png); run 48928016910 phone ok 213 features (ga-sondes-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 26 features (ga-sondes-desktop.png); run 48940846115 phone ok 26 features (ga-sondes-phone.png)"
   },
   {
    "id": "spacewx",
@@ -707,7 +708,7 @@
    "status": "engine-drawn",
    "missing": "none known; drawing seen by route load, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok (satellites-desktop.png); run 48928016910 phone ok (satellites-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok (satellites-desktop.png); run 48940846115 phone ok (satellites-phone.png)"
   },
   {
    "id": "sun",
@@ -718,7 +719,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok 1 features (ga-sun-desktop.png); run 48928016910 phone ok 1 features (ga-sun-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 1 features (ga-sun-desktop.png); run 48940846115 phone ok 1 features (ga-sun-phone.png)"
   },
   {
    "id": "tides",
@@ -729,7 +730,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48934432910 phone ok 239 features (ga-tides-phone.png); run 48934432910 desktop ok 239 features (ga-tides-desktop.png)"
+   "proof": "browser-layers: run 48940846115 phone ok 239 features (ga-tides-phone.png); run 48940846115 desktop ok 239 features (ga-tides-desktop.png)"
   },
   {
    "id": "trains",
@@ -740,7 +741,7 @@
    "status": "engine-drawn",
    "missing": "none known; drawing seen by route load, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok (rail-desktop.png); run 48928016910 phone ok (rail-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok (rail-desktop.png); run 48940846115 phone ok (rail-phone.png)"
   },
   {
    "id": "trainsus",
@@ -751,7 +752,7 @@
    "status": "engine-drawn",
    "missing": "none known; drawing seen by route load, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok (rail-desktop.png); run 48928016910 phone ok (rail-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok (rail-desktop.png); run 48940846115 phone ok (rail-phone.png)"
   },
   {
    "id": "transitus",
@@ -773,7 +774,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok 193 features (ga-travel-desktop.png); run 48928016910 phone ok 193 features (ga-travel-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 193 features (ga-travel-desktop.png); run 48940846115 phone ok 193 features (ga-travel-phone.png)"
   },
   {
    "id": "tsunami",
@@ -784,7 +785,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 phone ok 2 features (ga-tsunami-phone.png); run 48928016910 desktop ok 2 features (ga-tsunami-desktop.png)"
+   "proof": "browser-layers: run 48940846115 phone ok 2 features (ga-tsunami-phone.png); run 48940846115 desktop ok 2 features (ga-tsunami-desktop.png)"
   },
   {
    "id": "viewpoints",
@@ -795,7 +796,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48934432910 desktop ok 20000 features (ga-viewpoints-desktop.png); run 48934432910 phone ok 20000 features (ga-viewpoints-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 20000 features (ga-viewpoints-desktop.png); run 48940846115 phone ok 20000 features (ga-viewpoints-phone.png)"
   },
   {
    "id": "volcanoes",
@@ -806,7 +807,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 phone ok 3 features (ga-volcanoes-phone.png); run 48928016910 desktop ok 3 features (ga-volcanoes-desktop.png)"
+   "proof": "browser-layers: run 48940846115 phone ok 3 features (ga-volcanoes-phone.png); run 48940846115 desktop ok 3 features (ga-volcanoes-desktop.png)"
   },
   {
    "id": "whales",
@@ -828,7 +829,7 @@
    "status": "engine-drawn",
    "missing": "none known; drawing seen by route load, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 phone ok (wind-phone.png); run 48928016910 desktop ok (wind-desktop.png)"
+   "proof": "browser-layers: run 48940846115 phone ok (wind-phone.png); run 48940846115 desktop ok (wind-desktop.png)"
   },
   {
    "id": "wind_us",
@@ -839,7 +840,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok 1825 features (ga-wind-us-desktop.png); run 48928016910 phone ok 1825 features (ga-wind-us-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok 1825 features (ga-wind-us-desktop.png); run 48940846115 phone ok 1825 features (ga-wind-us-phone.png)"
   },
   {
    "id": "wmowarn",
@@ -850,7 +851,7 @@
    "status": "engine-drawn",
    "missing": "generic 6 px dots: no layer-specific icon, size or trend; per-view drawing seen only by data arrival, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 phone ok 55 features (ga-wmowarn-phone.png); run 48928016910 desktop ok 55 features (ga-wmowarn-desktop.png)"
+   "proof": "browser-layers: run 48940846115 phone ok 52 features (ga-wmowarn-phone.png); run 48940846115 desktop ok 52 features (ga-wmowarn-desktop.png)"
   },
   {
    "id": "wrecks",
@@ -861,7 +862,7 @@
    "status": "engine-drawn",
    "missing": "none known; drawing seen by route load, not pixel check",
    "path": "pixel check of the screenshot (follow-up)",
-   "proof": "browser-layers: run 48928016910 desktop ok (shipwrecks-desktop.png); run 48928016910 phone ok (shipwrecks-phone.png)"
+   "proof": "browser-layers: run 48940846115 desktop ok (shipwrecks-desktop.png); run 48940846115 phone ok (shipwrecks-phone.png)"
   }
  ]
 }
