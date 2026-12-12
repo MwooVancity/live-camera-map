@@ -70,15 +70,21 @@ async function clickForCard(page, view) {
     const G = window.__godsEyeView, C = window.__CESIUM__, V = G?.viewer;
     if (!V || !C) return null;
     const now = V.clock.currentTime, out = [];
-    const add = (e) => { const p = e?.position?.getValue?.(now); if (!p) return;
+    const toScreen = (p) => { if (!p) return;
       const s = (C.SceneTransforms.worldToWindowCoordinates || C.SceneTransforms.wgs84ToWindowCoordinates)(V.scene, p);
       if (s && s.x > 5 && s.y > 60 && s.x < w - 5 && s.y < h - 60) out.push([Math.round(s.x), Math.round(s.y)]); };
+    const add = (e) => toScreen(e?.position?.getValue?.(now));
+    // 12-12: run 48976584906 found 0 clickable points on all 83 layers: library layers are drawn as point/billboard
+    // primitives, not entities. Walk the primitive tree too (collections with length + get(i), items with .position).
+    const walk = (c, depth) => { if (!c || depth > 6 || out.length > 40) return; if (c.show === false) return;
+      if (typeof c.length === 'number' && typeof c.get === 'function') { for (let i = 0; i < Math.min(c.length, 400); i++) { const x = c.get(i); if (x?.position && !x.get) { if (x.show !== false) toScreen(x.position); } else walk(x, depth + 1); } } };
+    walk(V.scene.primitives, 0);
     V.entities.values.forEach(add);
     for (let i = 0; i < V.dataSources.length; i++) V.dataSources.get(i).entities.values.forEach(add);
     for (const r of window.__gevContextStore?.entities?.values?.() || []) add(r.entity);
     window.__gaCard = null;
     window.addEventListener('gev:entity-selected', (e) => { window.__gaCard = e.detail?.layerId || 'selected'; });
-    return out.slice(0, 5);
+    return out.slice(-5);
   }, [view.width, view.height]);
   if (!pts) return { card: false, why: 'no-engine-handle' };
   if (!pts.length) return { card: false, why: 'no-clickable-point' };
