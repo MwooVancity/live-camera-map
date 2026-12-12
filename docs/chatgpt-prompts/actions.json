@@ -140,7 +140,7 @@
                 "item": "Prompt 9: per-host politeness budget for every importer",
                 "decision": "do",
                 "status": "todo",
-                "ref": "R8 covers Overpass + 429/403; per-host published limit per importer not yet"
+                "ref": "layers importer: 429/403 stops the host for the run, 1 request at a time per host, 1 fetch per URL (tests/conditions/layers-polite.test.mjs); left: each source published limit (ChatGPT research packet)"
             },
             {
                 "id": "P10",

@@ -8,6 +8,10 @@ import { writeJsonAtomic, readJsonOrNull } from './lib/registry.mjs';
 import { UA } from './lib/conditions.mjs';
 import { isEnabled } from '../../tests/licensing/gate.mjs';
 import { enrich } from '../../site/src/lib/places-assign.mjs';
+// every fetch in this file: a host that answered 429/403 is not asked again this run (P9; never retry 429/403)
+// and one request at a time per host (6 parts run at once, some share a host)
+const LANE = new Map();
+const fetch = (u, o) => { const host = new URL(String(u)).host; const go = (LANE.get(host) || Promise.resolve()).catch(() => {}).then(async () => { if (REFUSED.has(host)) throw new Error('host refused earlier this run, not asked again'); const r = await globalThis.fetch(u, o); if (r.status === 429 || r.status === 403) REFUSED.add(host); return r; }); LANE.set(host, go); return go; };
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const MAP = 'https://worldtrafficcameras-map.pages.dev/api/'; // our own copies, made by ops/deploy/gev-snapshots.mjs from the agencies' feeds
@@ -599,7 +603,10 @@ export const PARTS = {
   dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
   datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
 };
-const getOne = async (url, p) => { const r = await fetch(url, { headers: { 'User-Agent': UA, ...p.headers }, signal: AbortSignal.timeout(90000) }); if (!r.ok) throw new Error('HTTP ' + r.status); const t = await r.text(); return p.text ? t : JSON.parse(t); };
+// one fetch per URL per run: trainsus and transitus share MBTA's file, and a refusal (429/403) is never asked again (P9)
+const SEEN = new Map(), REFUSED = new Set(); // REFUSED: hosts that answered 429/403 this run; not asked again
+const getOne = (url, p) => { const k = url + (p.text ? '|t' : ''); if (!SEEN.has(k)) SEEN.set(k, fetchOne(url, p)); return SEEN.get(k); };
+const fetchOne = async (url, p) => { const r = await fetch(url, { headers: { 'User-Agent': UA, ...p.headers }, signal: AbortSignal.timeout(90000) }); if (!r.ok) throw new Error('HTTP ' + r.status); const t = await r.text(); return p.text ? t : JSON.parse(t); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // serial parts: one request at a time, 6 s apart (adsb.lol answered 429 after about 10 quick requests, 2026-12-06)
 // outer rings of a (Multi)Polygon as flat [lon,lat,...] arrays, thinned to at most 80 points, 3 decimals (hard rule R4b)
@@ -628,6 +635,7 @@ const getFile = (p) => { if (!existsSync(p.file)) throw new Error('no upstream f
 export async function run({ get, outFile = join(ROOT, 'data', 'conditions', 'layers.json'), now = new Date(), perms, log = console.log } = {}) {
   perms ??= JSON.parse(readFileSync(join(ROOT, 'data', 'source-permissions.json'), 'utf8')).sources;
   get ??= async (p) => (p.load ? p.load() : p.file ? getFile(p) : getUrl(p));
+  SEEN.clear(); REFUSED.clear(); LANE.clear();
   const prev = readJsonOrNull(outFile)?.parts || {}, parts = {};
   let fresh = 0;
   // 6 parts at once (each part is its own server; one request each, so no host sees more load). One after another,
