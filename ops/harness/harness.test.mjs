@@ -472,3 +472,9 @@ test('link-out gate sees srcset, unquoted and poster addresses, a quoted > and <
   const s = readFileSync(new URL('./page-gate.mjs', import.meta.url), 'utf8');
   assert.ok(s.includes('src|srcset|data|poster') && s.includes('<style>'));
 });
+
+// every mistake row names its guard (T06 2026-12-12; the 12-08 site.yml row had none)
+test('every failures.jsonl row has a guard', () => {
+  const rows = readFileSync(new URL('./failures.jsonl', import.meta.url), 'utf8').trim().split('\n').map(l => JSON.parse(l));
+  assert.deepStrictEqual(rows.filter(r => !String(r.guard || '').trim()).map(r => r.date), []);
+});
