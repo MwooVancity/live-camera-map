@@ -31,6 +31,8 @@ export const slugify = (s) => s.toLowerCase().normalize('NFKD').replace(/[\u0300
 export const countryRoute = (countrySlug) => `/cameras/${countrySlug}/`;
 export const regionRoute = (region) => { const c = countryOf(region); return c ? `/cameras/${c.countrySlug}/${region}/` : null; };
 export const cityRoute = (region, city) => { const r = regionRoute(region); return r ? `${r}${slugify(city)}/` : null; };
+// 12-12 R7: one anchor per camera on its city page, so a globe card can link to the camera's own picture there
+export const camAnchor = (id) => 'cam-' + String(id).replace(/[^A-Za-z0-9_-]/g, '-');
 
 // The one noindex rule.
 export const isIndexable = (count) => count >= MIN_CAMERAS;

@@ -178,3 +178,16 @@ test('an agency that mostly vanishes from the map is named; a small loss is not;
   const perms = read('source-permissions.json').sources, c = read('camera-registry/cameras.json'), s = read('camera-registry/sources.json');
   assert.deepEqual(missingFromMap(c.cameras || c, cctvSources(buildRows(c.cameras || c, s.sources || s, {}, perms, new Date(), NaN, mapOnlySources(perms)).rows).sources), []);
 });
+
+// 12-12 R7: the engine shows camera pictures only via its own server; a globe card links to the camera's own picture on
+// our city page instead (anchor cam-<id>), and keeps the agency link when the city has no page.
+test('globe camera card links to its own city-page picture when the city has a page', async () => {
+  const { ownCameraPages, cctvSources } = await import('../../ops/deploy/build-static-map.mjs');
+  const { camAnchor } = await import('../../site/src/lib/pages.mjs');
+  assert.equal(camAnchor('drivebc:9/39'), 'cam-drivebc-9-39', 'anchor is a safe id');
+  const pages = ownCameraPages([]);
+  assert.equal(pages.size, 0);
+  const row = { camera_id: 'x1', source_id: 's', name: 'Cam', city: 'C', region: 'r', source_name: 'S', lat: 1, lon: 2, official_url: 'https://agency.example/cam', licence: 'L', attribution: 'A' };
+  assert.equal(cctvSources([row], 5, new Map([['x1', 'https://godsatlas.com/cameras/a/b/c/#cam-x1']])).sources[0].sourceUrl, 'https://godsatlas.com/cameras/a/b/c/#cam-x1');
+  assert.equal(cctvSources([row], 5).sources[0].sourceUrl, 'https://agency.example/cam', 'no city page: agency link');
+});

@@ -12,6 +12,7 @@ import { isEnabled } from '../../tests/licensing/gate.mjs';
 import { SNAPSHOTS, contentType, writeSnapshots } from './gev-snapshots.mjs';
 import { buildMapWorker } from './map-sw/build.mjs';
 import { MAP_LAYER_HOSTS } from '../../site/src/lib/privacy-facts.mjs';
+import { curatedPlaces, cityRoute, camAnchor } from '../../site/src/lib/pages.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -77,7 +78,16 @@ ${Object.keys(STATIC_ANSWERS).map((r) => `\n${r}\n  Content-Type: application/js
 // sourceKind starts with 'quebec-': GEV's switch (cctv/model.js isBrowserOverlayCamera) for "browser overlay camera": it then asks for NO frame
 // (cards, hover, projection and the panel all skip it) and shows the credit plus a link to sourceUrl. With browserMediaUrl '' it plays no media.
 // No url / snapshotUrl is ever written. GEV shows the link only for https, so http-only rows are left out.
-export function cctvSources(rows, cap = CAMERA_CAP) {
+// 12-12 R7 (whole-engine read): the engine shows a camera picture only through its own server (cctv source.js frame
+// endpoint) or straight from www.quebec511.info; our rules forbid a proxy and visitor-scaled calls. So a globe card links
+// to the camera on its city page here, which shows the picture straight from the source; no city page = the agency link.
+export function ownCameraPages(list, site = 'https://godsatlas.com') {
+  const cams = Array.isArray(list) ? list : list?.cameras || [];
+  const places = new Set(curatedPlaces(cams).map((p) => p.region + '|' + p.city)), out = new Map();
+  for (const c of cams) if (c.city && places.has(c.regionSlug + '|' + c.city)) { const r = cityRoute(c.regionSlug, c.city); if (r) out.set(c.id, site + r + '#' + camAnchor(c.id)); }
+  return out;
+}
+export function cctvSources(rows, cap = CAMERA_CAP, pages = new Map()) {
   const lanes = new Map();
   for (const r of rows) if (String(r.official_url).startsWith('https://')) (lanes.get(r.source_id) || lanes.set(r.source_id, []).get(r.source_id)).push(r);
   const picked = [], queues = [...lanes.values()];
@@ -86,7 +96,7 @@ export function cctvSources(rows, cap = CAMERA_CAP) {
     trimmedPacks: [],
     sources: picked.map((r) => ({
       id: r.camera_id, pack: r.source_id, name: r.name, city: r.city || r.region, cityId: '', provider: r.source_name,
-      lat: r.lat, lon: r.lon, feedType: 'image', sourceKind: 'quebec-link-only', sourceUrl: r.official_url, browserMediaUrl: '',
+      lat: r.lat, lon: r.lon, feedType: 'image', sourceKind: 'quebec-link-only', sourceUrl: pages.get(r.camera_id) || r.official_url, browserMediaUrl: '',
       headingConfidence: 'low', license: r.licence, credit: r.attribution, groundHeights: null,
     })),
   };
@@ -227,7 +237,7 @@ export function buildStaticMap({ gevDir, outDir, launch = '', rows = registryRow
   for (const f of walk(out)) if (RESTRICTED_NAME.test(rel(out, f))) rmSync(f);
   const problems = restrictedProblems(out, gevDir);
   if (problems.length) throw new Error(`restricted data in the static map:\n${problems.join('\n')}`);
-  const catalog = cctvSources(rows);
+  const catalog = cctvSources(rows, CAMERA_CAP, ownCameraPages(JSON.parse(readFileSync(join(ROOT, 'data', 'camera-registry', 'cameras.json'), 'utf8'))));
   if (!catalog.sources.length) throw new Error('no licensed cameras: refusing to publish an empty camera layer');
   mkdirSync(join(out, 'api', 'cctv'), { recursive: true });
   writeFileSync(join(out, 'api', 'cctv', 'sources'), JSON.stringify(catalog));
