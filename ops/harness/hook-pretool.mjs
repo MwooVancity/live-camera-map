@@ -1,7 +1,8 @@
 // Claude Code PreToolUse hook: refuse any write under gev/. Reads the hook JSON on stdin. Exit 2 = blocked.
 // Reads of gev/ are fine. Set GEV_BASELINE=1 to allow the baseline script's npm install inside gev/.
 import { fileURLToPath } from 'node:url';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { editVerdict } from './gev-first.mjs';
 import { dirname, isAbsolute, relative, resolve } from 'node:path';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -11,9 +12,29 @@ if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === resolve(
   process.stdin.on('end', () => {
     let j = {};
     try { j = JSON.parse(raw); } catch { process.exit(0); }
-    const msg = decide(j.tool_name, j.tool_input || {}) || editVerdict(j) || overBudget(j.tool_name, j.tool_input || {}, slowNow());
+    const msg = decide(j.tool_name, j.tool_input || {}) || editVerdict(j) || overBudget(j.tool_name, j.tool_input || {}, slowNow())
+      || (j.tool_input?.run_in_background ? oneBackground(j.tool_input, lastBg(), procs()) : null);
+    if (!msg && j.tool_input?.run_in_background) { mkdirSync(dirname(BG), { recursive: true }); writeFileSync(BG, JSON.stringify({ command: j.tool_input.command, started: new Date().toISOString() })); }
     if (msg) { console.error(`BLOCKED by ops/harness/hook-pretool.mjs: ${msg}`); process.exit(2); }
   });
+}
+
+// One background job max (owner 12-07; failures.jsonl 2026-12-11: a 2nd job started while deploy-chain ran).
+// The hook records each allowed background command in ops/logs/bg-job.json; a new one is blocked while that command is
+// still in the OS process list. ponytail: matches on the command's longest word; a job whose words never reach argv
+// (pure shell builtins) is not seen. Process list unreadable = no block.
+const BG = resolve(ROOT, 'ops/logs/bg-job.json');
+const lastBg = () => { try { return JSON.parse(readFileSync(BG, 'utf8')).command || null; } catch { return null; } };
+const procs = () => { try {
+  return (process.platform === 'win32'
+    ? execFileSync('powershell', ['-NoProfile', '-Command', 'Get-CimInstance Win32_Process | ForEach-Object CommandLine'], { encoding: 'utf8', timeout: 15000 })
+    : execFileSync('ps', ['-eo', 'args'], { encoding: 'utf8' })).split(/\r?\n/);
+} catch { return []; } };
+export function oneBackground(input, prev, lines) {
+  if (!input.run_in_background || !prev) return null;
+  const key = prev.split(/\s+/).map((w) => w.replace(/^["']+|["']+$/g, '')).sort((a, b) => b.length - a.length)[0];
+  if (!key || key.length < 4 || !lines.some((l) => l && l.includes(key))) return null;
+  return `one background job max: "${prev.slice(0, 120)}" is still running. Wait for its finish notice (or stop it) before starting another.`;
 }
 
 // 5-step gate B (ChatGPT 2026-12-06-enforce-five-step.md): while a deploy is over its time budget, no NEW feature files
