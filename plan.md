@@ -10,7 +10,7 @@ HOW: ops/harness/hard-rules.json (16 rules, test hard-rules.test.mjs) + docs/cha
 2. OWNER: finish BODS, Network Rail, opentransportdata.swiss, ECMWF (GloFAS) with a password; Estonia DATEX; sign in to TDX and 511NY (saved logins) to copy keys; go-live word; Iceland pictures; replies to IAEA (page link) and GBIF; UCDP token; Fuel UK; Roundshot; Sweden login; FAA WeatherCams email
 4. OWNER before go-live: send a test mail to the contact address; Search Console; then say "go live". IAEA wants the nuclear page link.
 6. WAITING 2026-12-12 on: no new layers until scoreboard UNKNOWN is 0. (S21) trails + power lines: data/reference/osm-lines.json has LU 482 routes, 429 power lines.
-8. (S11) SPEC approved by owner 12-12. Speed plan agreed (2026-12-12-speed-plan.md): a one build, b browser shards, c layer state file, d done-check, e parity to CI, f deploy SHA gate, g health schedule. Then docs/chatgpt-prompts/actions.json rows in SPEC order.
+8. (S11) SPEC approved 12-12. Speed plan (2026-12-12-speed-plan.md) a-f done 12-12 (deploy 21 min, browser 11 min); g health schedule skipped: hand deploys already reuse health (production.yml:98). Then docs/chatgpt-prompts/actions.json rows in SPEC order.
 12. (S11) master prompts P6 (video on layer pages) P11 (phone, OWNER) P5 (OWNER).
 13. WAITING 2026-12-12 on: browser run 48982664901. (S40) Trust audit rows A1 A8 (items 1, 1b).
 9. WAITING 2026-12-11 on: calcscrape and this session closing. Then move calcscrape, live-camera-map, tank-royale-* (+worktrees) to Desktop/Claude projects; rename ~/.claude/projects dirs. Keystores stay.
