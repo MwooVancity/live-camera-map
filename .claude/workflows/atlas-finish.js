@@ -62,9 +62,17 @@ const run = mine.slice(0, MAX)
 log(`${all.length} open items: ${mine.length} for Claude, ${all.length - mine.length} owner-only. This run takes ${run.length}; ${mine.length - run.length} left for the next run.`)
 
 phase('Do')
-const results = []
-for (const t of run) { // one at a time: tasks share plan.md, actions.json and the importers
+// Owner 12-12 "do it": tasks run 3 at a time, each in its own worktree; shared files (plan.md, actions.json, hard-rules.json)
+// are rebased, never overwritten. ponytail: 3 lanes because disk is ~20 GB free and each worktree needs npm ci + the gev clone.
+const LANES = (args && args.lanes) || 3
+const queue = run.slice(), results = []
+await Promise.all(Array.from({ length: LANES }, async () => { while (queue.length) { const t = queue.shift(); results.push(await doTask(t)) } }))
+async function doTask(t) {
   const r = await agent(`${RULES}
+You work in your own git worktree. First: cd site && npm ci; clone the pinned engine with plain \`git clone https://github.com/bilawalsidhu/gods-eye-view gev\`
+then \`git -C gev checkout $(cut -d' ' -f1 ops/upstream-base.txt)\` (gitignored). Other workers push to main at the same time: before push run
+\`git pull --rebase origin main\`; if plan.md, actions.json or hard-rules.json conflict, keep BOTH sides' changes (re-apply yours on top, re-lower
+ratchets to the real todo count), re-run their tests, then push. Delete your worktree's node_modules when done (disk is tight).
 
 Task ${t.id}: ${t.title}
 Sources: ${t.source}
@@ -75,8 +83,8 @@ ${t.blockedBy ? 'Possible blocker: ' + t.blockedBy : ''}
 
 Do it fully. Write edge cases first, each with the test that fails without its guard. Run the project's tests that touch your change.
 Update the matching row (actions.json status, hard-rules.json status and its ratchet, plan.md line) in the same commit. Commit and push.
-Return the commit hash, the evidence you read (command + output line, or URL + what it showed), and anything left.`, { label: `do:${t.id}`, phase: 'Do', schema: DONE })
-  results.push(r || { id: t.id, status: 'blocked', evidence: 'agent died', left: t.title })
+Return the commit hash, the evidence you read (command + output line, or URL + what it showed), and anything left.`, { label: `do:${t.id}`, phase: 'Do', schema: DONE, isolation: 'worktree' })
+  return r || { id: t.id, status: 'blocked', evidence: 'agent died', left: t.title }
 }
 
 phase('Verify')
