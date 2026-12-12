@@ -4,6 +4,7 @@ Goal: every GEV layer on our own pages, globe-first, licensed. Old plans: docs/a
 
 ## Next (top to bottom; the Stop hook reads this heading)
 Source of truth for HOW to build: ops/harness/hard-rules.json (16 rules, test ops/harness/hard-rules.test.mjs) + docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md (prompts, definition of done). No layer is done until R2 browser proof.
+1. WAITING 2026-12-12 on: hook fix (worktree engine pin blocks commits). Gaps T01-T26: data/gap-report.json.
 2. OWNER: finish BODS, Network Rail, opentransportdata.swiss, ECMWF (GloFAS) with a password; Estonia DATEX; sign in to TDX and 511NY (saved logins) to copy keys; go-live word; Iceland pictures; replies to IAEA (page link) and GBIF; UCDP token; Fuel UK; Roundshot; Sweden login.; email FAA WeatherCams for permission
 4. OWNER before go-live: send a test mail to the contact address; Search Console; then say "go live". Consent box built 12-10. IAEA wants the nuclear page link (s.m.r.zaidi@iaea.org): reply with it.
 6. WAITING 2026-12-12 on: overpass-api.de queue (502 at 07:5x UTC; retry by hand later). (S21) trails + power lines: ops/importers/osm-lines.mjs + monthly osm-lines.yml (Luxembourg only), overpass-api.de (owner 12-12). Next: run it once, then add trails/powerlines layers (index, ODBL, line shape on globe + engine), screenshots.

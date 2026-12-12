@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-12-12",
+  "source": "atlas-finish run wf_9ec6c095 worker results + verifier verdicts",
+  "rootBlocker": "Worktree engine copy off pin adced13; hook-pretool.mjs allows only a bare clone, blocks checkout of the pin. Fix: allow checkout of the hash in ops/upstream-base.txt, then commit the staged worktree work.",
+  "items": [
+    {"id":"T01","status":"blocked","left":"OpenAQ empty-stage diagnostics staged, not pushed; 6 layers at 20000 cap (evocm mines parks peaks powerplants viewpoints) maybe truncated"},
+    {"id":"T02","status":"blocked","left":"airquality 0 rows live; fix (keep stations with no datetimeLast) staged, not pushed; then deploy + live count > 0"},
+    {"id":"T03","status":"partial","left":"aurora spacewx drought need chart route; heat (.mvt); gbif CSP needs owner/ChatGPT call; browser proof bikes no2 seaice; verifier: named tests static-map/layer-looks unchanged in 0c9370d"},
+    {"id":"T04","status":"blocked","left":"bare /map/?lib=w1 says 'Map'; fix staged wt 2dd-5; phone shot + critic not done"},
+    {"id":"T05","status":"blocked","left":"R3 mapping-contract test staged, not pushed"},
+    {"id":"T06","status":"partial","left":"deploy + live screenshot of warning polygon and camera photo; vite build not run locally; jmacams 0 pictures; verifier refuted deletion/edge claims"},
+    {"id":"T07","status":"blocked","left":"one-background guard staged wt 2dd-8, not pushed"},
+    {"id":"T08","status":"verify","left":"verifier: deletion claim wrong (afb27ec removed plan + CRLF lines); actions.json row + CI result unread"},
+    {"id":"T10","status":"blocked","left":"visual-parity matrix staged wt 2dd-11; screenshots + critic"},
+    {"id":"T11","status":"verify","left":"verifier: TODO_MAX was 41->39 not 32->30; test rerun gave no output"},
+    {"id":"T12","status":"partial","left":"G8 line unproven, time blocked; G15 live URL unchecked; 38 vs 39 switch ids; verifier refuted 'deleted nothing'"},
+    {"id":"T13","status":"blocked","left":"engine-controls test staged wt 2dd-14; switches/sliders need an upstream PR"},
+    {"id":"T14","status":"blocked","left":"engine-data drops pictures/streams; gev-first hook cannot see subagent reads; link field is 4th so never shown; P6 M9 R4c todo"},
+    {"id":"T15","status":"blocked","left":"host-limits staged, not pushed; ChatGPT answer lacked GAP CHECK; iNat adsb.lol EIA NWS 511 limits unknown"},
+    {"id":"T16","status":"blocked","left":"no-WebGL message staged wt 2dd-17; OWNER: Android phone or Windows Hypervisor Platform (emulators hang)"},
+    {"id":"T17","status":"blocked","left":"open-globe test staged; eonet page globe link after deploy; /map/ tab title says Traffic camera map"},
+    {"id":"T18","status":"blocked","left":"P14 4m11s (run 48931243032) staged, not pushed"},
+    {"id":"T19","status":"blocked","left":"waits on T22 SPEC approval"},
+    {"id":"T20","status":"not-run","left":"atlas-finish until critic finds nothing; pick next of 132 unbuilt (G13)"},
+    {"id":"T21-T26","status":"owner/waiting","left":"P5/G7 time card, S12/S13; SPEC approval; logins/keys/replies; dispatch token; go-live; Dresel/Private.coffee/agency replies; folder move"},
+    {"id":"CRLF","status":"todo","left":"Windows worktrees break headers.test + layers-spec.test: add .gitattributes eol=lf"},
+    {"id":"flaky","status":"todo","left":"tests/conditions/layers-pool.test.mjs flaky under the full hook run"}
+  ]
+}
