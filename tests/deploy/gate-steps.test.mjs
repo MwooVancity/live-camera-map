@@ -1,0 +1,21 @@
+// T2 (12-12): a gating step in the deploy must fail its job. Job-level continue-on-error stays (owner 2026-11-29: no failure email);
+// ops/harness/ci-state.mjs reads JOB conclusions, so a failed gate still shows. A step-level continue-on-error on a gate would hide it.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const GATES = ['Gates that must pass before anything deploys', 'Check the build that is uploaded', 'node ops/harness/page-gate.mjs', 'The live domain must load', 'Map result'];
+
+export function hiddenGates(yml) {
+  const steps = yml.split(/\n\s{6}- /).slice(1); // ponytail: text split on step starts; a YAML parser if steps nest deeper
+  return GATES.filter((g) => { const s = steps.find((x) => x.includes(g)); return !s || /\n\s+continue-on-error:\s*true/.test(s.split('\n      - ')[0]) || /^continue-on-error/.test(s); });
+}
+
+test('deploy gates have no step-level continue-on-error', () => {
+  assert.deepEqual(hiddenGates(readFileSync(new URL('../../.github/workflows/production.yml', import.meta.url), 'utf8')), []);
+});
+
+test('guard catches a hidden gate (fails without the regex)', () => {
+  const bad = 'jobs:\n  d:\n    steps:\n      - name: Gates that must pass before anything deploys\n        continue-on-error: true\n        run: x\n';
+  assert.ok(hiddenGates(bad).includes('Gates that must pass before anything deploys'));
+});
