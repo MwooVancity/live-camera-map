@@ -24,16 +24,55 @@
    "engine": "gbif-occurrence-density",
    "engineBlocked": "GBIF email 2026-12-08 (row gbif-maps-api): \"With that citation, then you can use the Maps API\" (Occurrence data: GBIF.org (2026), GBIF Occurrence Download, doi: 10.15468/dl.kbnnz3). The engine entry credits only 'GBIF.org — Global Biodiversity Information Facility' and gev/ is not edited; our ga-gbif entry carries the citation.",
    "why": "Licence condition, checked 12-12."
+  },
+  {
+   "id": "quakes",
+   "engine": "earthquakes (native)",
+   "engineHasNone": true,
+   "why": "Globe already draws the engine's earthquakes layer (layer-looks ENGINE). Our USGS fetch only feeds the page list; the engine has no pages. Checked 12-12."
+  },
+  {
+   "id": "trains",
+   "engine": "rail (native)",
+   "engineHasNone": true,
+   "why": "Globe already draws the engine's rail layer. Our Digitraffic fetch only feeds the page list. Checked 12-12."
+  },
+  {
+   "id": "heritage",
+   "engine": "none",
+   "engineHasNone": true,
+   "why": "Engine uses query.wikidata.org only in server/providers/shipwrecks.js; it has no World Heritage layer. Checked 12-12."
+  },
+  {
+   "id": "nuclear",
+   "engine": "none",
+   "engineHasNone": true,
+   "why": "Engine uses query.wikidata.org only for shipwrecks; it has no nuclear plant layer. Checked 12-12."
+  },
+  {
+   "id": "rivflood",
+   "engine": "none",
+   "engineHasNone": true,
+   "why": "Engine uses mapservices.weather.noaa.gov only in server/providers/cyclones.js; it has no river flood layer. Checked 12-12."
+  },
+  {
+   "id": "jmacams",
+   "engine": "none",
+   "engineHasNone": true,
+   "why": "Engine's only data.jma.go.jp use is a Himawari satellite sensor in imaging_sensors.json; it has no volcano cameras (ours 95). Checked 12-12."
+  },
+  {
+   "id": "no2",
+   "engine": "none",
+   "engineHasNone": true,
+   "why": "Engine uses gibs.earthdata.nasa.gov only for nasa-black-marble; it has no NO2 layer. Checked 12-12."
+  },
+  {
+   "id": "seaice",
+   "engine": "none",
+   "engineHasNone": true,
+   "why": "Engine uses gibs.earthdata.nasa.gov only for nasa-black-marble; it has no sea ice layer. Checked 12-12."
   }
  ],
- "todo": [
-  "quakes",
-  "trains",
-  "heritage",
-  "nuclear",
-  "rivflood",
-  "jmacams",
-  "no2",
-  "seaice"
- ]
+ "todo": []
 }
