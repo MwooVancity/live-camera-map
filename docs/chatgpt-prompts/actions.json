@@ -525,7 +525,7 @@
                 "id": "A7",
                 "item": "Source-time test checks freshness (max age per layer), not only that a time exists",
                 "decision": "do",
-                "status": "todo",
+                "status": "done",
                 "ref": "tests/registry/source-time.test.mjs"
             },
             {
