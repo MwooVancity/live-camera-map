@@ -154,7 +154,7 @@ jobs:
             if [ -n "$(git diff --name-only "$sha" "$GITHUB_SHA" -- site data/camera-registry ops/importers/lib)" ]; then continue; fi
             c=$(gh run view "$rid" --repo "$GITHUB_REPOSITORY" --json jobs -q '.jobs[0].conclusion')
             echo "site tests for $GITHUB_SHA: run $rid on $sha (no change since in the paths site.yml tests): $c"
-            [ "$c" = success ] && ok=1
+            test "$c" = success && ok=1
             break
           done
           test -n "$ok" || { echo "no passing site.yml run covers $GITHUB_SHA (paths site.yml tests changed since its last tested commit; wait for site.yml)"; exit 1; }

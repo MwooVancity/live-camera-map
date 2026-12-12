@@ -9,6 +9,9 @@ Trusted, beautiful, free live-world atlas: every layer on a glowing 3D globe, pl
 - Done = our live count next to the source's own total (its meta/total field or docs), ratio named, plus browser card. "More than 0 rows" is never done.
 - A hub list, bounding box, first page or cap that drops most of the source is a bug, not a scope choice, unless the owner chose it.
 
+## Decide, don't ask (owner 12-12 "Stop asking me for shit... What's best for the user?")
+- Product and design choices: pick what is best for the user, build the smallest test of it, prove it with screenshots or numbers, report. Ask only for passwords, payment, go-live or an irreversible step.
+
 ## Truth (owner 12-08 "I never want you to lie again")
 - Every fact names its proof read THIS session. "Done/live/pushed" only after reading the real result. Unchecked = "I haven't checked". Wrong = say so first, unasked.
 - "Can't / no data": first open the agency's own feed or page.
