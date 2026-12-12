@@ -281,6 +281,62 @@
    "reviewed": "2026-12-08"
   },
   {
+   "id": "ga-bikes",
+   "kind": "dataset",
+   "family": "events",
+   "title": "City bike stations",
+   "provider": "Oslo / Bergen / Trondheim Bysyk…",
+   "description": "City bike stations, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geojson",
+    "url": "https://godsatlas.com/engine-data/bikes.geojson",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000
+   },
+   "display": {
+    "color": "#ff7eb6",
+    "label": "name",
+    "fields": [
+     "info1",
+     "info2",
+     "info3",
+     "link"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    },
+    "rank": {
+     "field": "rank",
+     "order": "desc"
+    }
+   },
+   "licence": {
+    "name": "NLOD 2",
+    "url": "https://oslobysykkel.no/en/open-data"
+   },
+   "attribution": {
+    "text": "\"Contains data under the Norwegian licence for Open Government data (NLOD) made available by Oslo Bysykkel, Bergen Bysykkel and Trondheim Bysykkel\""
+   },
+   "status": "community",
+   "reviewed": "2026-11-24"
+  },
+  {
    "id": "ga-bolides",
    "kind": "dataset",
    "family": "events",
@@ -1737,6 +1793,39 @@
    "reviewed": "2026-11-24"
   },
   {
+   "id": "ga-no2",
+   "kind": "tiles",
+   "family": "environment",
+   "title": "NO2 pollution (satellite)",
+   "provider": "NASA GIBS",
+   "description": "NO2 pollution (satellite): the source's own newest map picture, drawn by the engine.",
+   "icon": "▦",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "xyz",
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/TROPOMI_L2_Nitrogen_Dioxide_Tropospheric_Column/default/default/GoogleMapsCompatible_Level6/{z}/{y}/{x}.png",
+    "fetch": "browser-direct",
+    "cacheSeconds": 86400,
+    "minZoom": 0,
+    "maxZoom": 6
+   },
+   "display": {
+    "opacity": 0.8
+   },
+   "licence": {
+    "name": "U",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+   },
+   "attribution": {
+    "text": "\"We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).\" — gibs.earthdata.nasa.gov…"
+   },
+   "status": "community",
+   "reviewed": "2026-11-22"
+  },
+  {
    "id": "ga-npscams",
    "kind": "dataset",
    "family": "environment",
@@ -2407,6 +2496,39 @@
    },
    "status": "community",
    "reviewed": "2026-12-08"
+  },
+  {
+   "id": "ga-seaice",
+   "kind": "tiles",
+   "family": "environment",
+   "title": "Sea ice (satellite)",
+   "provider": "NASA GIBS",
+   "description": "Sea ice (satellite): the source's own newest map picture, drawn by the engine.",
+   "icon": "▦",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "xyz",
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/GHRSST_L4_MUR25_Sea_Ice_Concentration/default/default/GoogleMapsCompatible_Level6/{z}/{y}/{x}.png",
+    "fetch": "browser-direct",
+    "cacheSeconds": 86400,
+    "minZoom": 0,
+    "maxZoom": 6
+   },
+   "display": {
+    "opacity": 0.8
+   },
+   "licence": {
+    "name": "U",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+   },
+   "attribution": {
+    "text": "\"We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).\" — gibs.earthdata.nasa.gov…"
+   },
+   "status": "community",
+   "reviewed": "2026-11-22"
   },
   {
    "id": "ga-ships",
@@ -3361,6 +3483,22 @@
   [
    "ga-transitus",
    "xj"
+  ],
+  [
+   "ga-bikes",
+   "xk"
+  ],
+  [
+   "ga-gbif",
+   "xl"
+  ],
+  [
+   "ga-no2",
+   "xm"
+  ],
+  [
+   "ga-seaice",
+   "xn"
   ]
  ]
 }

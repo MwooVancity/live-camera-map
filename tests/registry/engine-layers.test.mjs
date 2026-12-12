@@ -1,6 +1,6 @@
 // Our engine layer entries must pass the engine's OWN validator, or the map build would throw (catalog.js validates on load).
 import assert from 'node:assert/strict';
-import { engineEntries } from '../../ops/deploy/engine-layers.mjs';
+import { engineEntries, TILES } from '../../ops/deploy/engine-layers.mjs';
 import { validateLibraryCatalog } from '../../gev/src/library/manifest.js';
 import { LIBRARY_MANIFESTS, LIBRARY_LEDGER } from '../../gev/src/library/catalog.js';
 import { readLibraryLedger } from '../../gev/src/library/selection.js';
@@ -18,3 +18,10 @@ const saved = JSON.parse(readFileSync(new URL('../../ops/deploy/engine-entries.j
 assert.deepEqual(saved, { entries, ledger }, 'ops/deploy/engine-entries.json is stale: run node ops/deploy/engine-layers.mjs');
 // T2 edge case: a licence row's termsUrl that is not a plain https link (http, javascript:, blank) must not open a layer
 for (const e of entries) assert.match(e.licence.url, /^https:\/\/\S+$/, `${e.id}: licence url is not https`);
+// T03 edge: a picture layer (TILES) must reach the engine as the source's own xyz tiles, never an /engine-data/ file
+// (the site builds no geojson for it, so that link would 404 and draw nothing)
+for (const id of Object.keys(TILES)) {
+  const e = entries.find((x) => x.id === 'ga-' + id);
+  assert.ok(e, `${id}: tile layer missing from engine entries`);
+  assert.ok(e.kind === 'tiles' && e.source.format === 'xyz' && !e.source.url.includes('/engine-data/'), `${id}: tile layer points at our geojson`);
+}

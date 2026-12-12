@@ -250,8 +250,8 @@
   "id": "bikes",
   "tracker": "bikeshare",
   "engine": {
-   "mode": "none",
-   "target": null
+   "mode": "library",
+   "target": "ga-bikes"
   },
   "geometry": "point",
   "time": "observed",
@@ -261,8 +261,8 @@
    "bicimad-madrid-publicbikesystem-net"
   ],
   "page": "/layers/bike-share/city-bike-stations-map/",
-  "url": null,
-  "feeds": null,
+  "url": "/map/?lib=xk",
+  "feeds": "our-job",
   "fields": [
    "at",
    "bikes",
@@ -272,12 +272,17 @@
    "lon",
    "name"
   ],
-  "card": null,
+  "card": [
+   "info1",
+   "info2",
+   "info3",
+   "link"
+  ],
   "done": {
    "data": true,
    "licence": true,
-   "engineDrawn": false,
-   "route": false,
+   "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -1590,8 +1595,8 @@
   "id": "no2",
   "tracker": "no2-sentinel5p",
   "engine": {
-   "mode": "none",
-   "target": null
+   "mode": "library",
+   "target": "ga-no2"
   },
   "geometry": "unknown",
   "time": "observed",
@@ -1599,8 +1604,8 @@
    "nasa-gibs-wmts-tiles-worldview-snapshots-and-nasa-cmr-granule-catalog"
   ],
   "page": "/layers/air-quality/no2-pollution-map/",
-  "url": null,
-  "feeds": null,
+  "url": "/map/?lib=xm",
+  "feeds": "other",
   "fields": [
    "day"
   ],
@@ -1608,8 +1613,8 @@
   "done": {
    "data": true,
    "licence": true,
-   "engineDrawn": false,
-   "route": false,
+   "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }
@@ -2160,8 +2165,8 @@
   "id": "seaice",
   "tracker": "nsidc-sea-ice",
   "engine": {
-   "mode": "none",
-   "target": null
+   "mode": "library",
+   "target": "ga-seaice"
   },
   "geometry": "unknown",
   "time": "observed",
@@ -2169,8 +2174,8 @@
    "nasa-gibs-wmts-tiles-worldview-snapshots-and-nasa-cmr-granule-catalog"
   ],
   "page": "/layers/sea-and-outdoors/sea-ice-map/",
-  "url": null,
-  "feeds": null,
+  "url": "/map/?lib=xn",
+  "feeds": "other",
   "fields": [
    "day"
   ],
@@ -2178,8 +2183,8 @@
   "done": {
    "data": true,
    "licence": true,
-   "engineDrawn": false,
-   "route": false,
+   "engineDrawn": true,
+   "route": true,
    "browserProof": false,
    "phoneProof": false
   }

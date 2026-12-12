@@ -2141,7 +2141,8 @@
         "status": "unverified",
         "quote": "",
         "url": ""
-      }
+      },
+      "termsUrl": "https://opendata-ajuntament.barcelona.cat/data/en/dataset/estat-estacions-bicing"
     },
     {
       "id": "bicimad-madrid-publicbikesystem-net",
@@ -2167,7 +2168,8 @@
         "status": "restricted",
         "quote": "",
         "url": ""
-      }
+      },
+      "termsUrl": "https://mobilitylabs.emtmadrid.es/sip/terms-of-use"
     },
     {
       "id": "spanish-city-bikes-on-pbsc-publicbikesystem-net-zaragoza-valladolid-a-coru-a-don",
@@ -2249,7 +2251,8 @@
       },
       "metadataGrandfather": {
         "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear, so no sentence permits publishing names and coordinates"
-      }
+      },
+      "termsUrl": "https://oslobysykkel.no/en/open-data"
     },
     {
       "id": "kolumbus-farte-bysykkel-entur-mobility-api-entur-io-mobility-v2-gbfs",

@@ -13,7 +13,7 @@ import engineEntries from '../../../../ops/deploy/engine-entries.json';
 // S15: /map/?lib=<token> for a layer whose file has 0 features says so, with the reason (the engine itself shows nothing)
 const tokenOf = new Map(engineEntries.ledger);
 const parts = loadLayers();
-const empty = Object.fromEntries(engineEntries.entries.map((e) => [tokenOf.get(e.id), emptyReason(e.source.url.match(/engine-data\/([^/]+)\.geojson$/)[1], parts)]).filter(([t, r]) => t && r));
+const empty = Object.fromEntries(engineEntries.entries.filter((e) => e.kind !== 'tiles').map((e) => [tokenOf.get(e.id), emptyReason(e.source.url.match(/engine-data\/([^/]+)\.geojson$/)[1], parts)]).filter(([t, r]) => t && r));
 import { curatedPlaces, regionsWithPages, countriesWithPages, countryName, countryRoute, regionRoute, cityRoute } from '../../lib/pages.mjs';
 
 // Iframe src always ends in ?embed=1; empty env means the engine is not deployed yet.

@@ -16,7 +16,7 @@ Source of truth for HOW to build: ops/harness/hard-rules.json (16 rules, test op
 ## Facts to keep
 - 12-12 T11: P2+D1 matrix = layers.spec.json (url feeds fields card done.route), test layers-spec. 70/78 linked; 14 native = engine's own fetch.
 - 12-12 T2: browser run 48928016910: 132/132 ok. +6 engine layers drawn live (run 48934432910 after server-deploy 48934116839): aqhi caalerts news powerplants tides viewpoints. airquality in engine but 0 rows.
-- 12-12 T03: +eonet transitus whales in engine (terms pages read, ratchet 8). Left: bikes (Bicing+BiciMAD terms pages not found); aurora drought heat spacewx gbif no2 seaice need a chart/tile route; no browser proof yet.
+- 12-12 T03: +eonet transitus whales bikes + no2 seaice (GIBS tiles) in engine; ratchet 5. Left: aurora spacewx drought need chart route; heat (GIBS fire = .mvt); gbif (map CSP test bans api.gbif.org); browser proof.
 - 12-12 T3 (S15): /map/?lib= shows "not available yet" + reason for 0-feature layers (R13). T08: R14 guard ops/harness/site-ci.test.mjs (map clone, gate reads job).
 - 12-12 T12: P3 data/engine-runtime-inventory.json; G15 cameras->engine (ga-cameras.mjs, live after deploy); G8 line unproven, time blocked.
 - 12-12 T09: packet 2 answer saved in 2026-12-11-parity-and-refactor.md; rows Q1-Q16 (9 todo). Verdict: not near parity; browser-prove every layer first.

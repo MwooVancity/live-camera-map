@@ -13,6 +13,8 @@ const OUT = 'browser-report';
 const only = (process.argv.find((a) => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
 const entries = JSON.parse(readFileSync(new URL('../../ops/deploy/engine-entries.json', import.meta.url), 'utf8'));
 const live = new Set(entries.entries.map((e) => e.id));
+// tile entries (T03): proof is a 200 picture from the source's own tile host, not an /engine-data/ file
+const tileHost = new Map(entries.entries.filter((e) => e.kind === 'tiles').map((e) => [e.id, new URL(e.source.url.replace(/[{}]/g, '')).origin]));
 const { LAYERS, layerHash } = await import('../../site/src/lib/layers.mjs');
 
 const jobs = [
@@ -39,7 +41,7 @@ async function check(job, view) {
         let features = null;
         try { features = (await r.json()).features?.length ?? null; } catch { /* not json */ }
         data = { status: r.status(), features };
-      }
+      } else if (tileHost.has(job.id) && r.url().startsWith(tileHost.get(job.id)) && !(data?.status === 200)) data = { status: r.status(), features: null };
     });
     await page.goto(`${MAP}/?browser-test=${encodeURIComponent(job.id)}${job.hash}`, { waitUntil: 'load', timeout: 90000 }).catch((e) => errors.push('load: ' + e.message.slice(0, 120)));
     await page.waitForTimeout(25000); // planes and many feeds update on a 30 s cycle; 25 s covers the first paint
