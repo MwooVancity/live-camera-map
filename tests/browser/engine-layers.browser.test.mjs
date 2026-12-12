@@ -53,6 +53,8 @@ async function check(job, view) {
     if (job.kind === 'library' && data) await page.waitForTimeout(8000);
     // a slow WebGL frame must not crash the whole run (run 48918226412 died on one 30 s screenshot timeout)
     await page.screenshot({ path: `${OUT}/${job.id}-${view.name}.png`, timeout: 60000 }).catch((e) => errors.push('screenshot: ' + e.message.slice(0, 80)));
+    // 12-12 rerun 48982335611: the 'Map Stories' pop-up covered the phone globe; a visitor closes it, so the test does too
+    await page.getByRole('button', { name: /^not now$/i }).click({ timeout: 2000 }).catch(() => {});
     const cardSeen = await clickForCard(page, view).catch((e) => ({ card: false, why: 'click: ' + String(e.message).slice(0, 80) }));
     if (cardSeen.card) await page.screenshot({ path: `${OUT}/${job.id}-${view.name}-card.png`, timeout: 60000 }).catch(() => {});
     await page.close().catch(() => {});
