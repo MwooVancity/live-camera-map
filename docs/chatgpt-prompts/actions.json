@@ -174,8 +174,8 @@
                 "id": "P14",
                 "item": "Prompt 14: measure deploy stages, 55 min site run, schedules",
                 "decision": "do",
-                "status": "todo",
-                "ref": "measured run 48916067647: health 14.7 m, importers 9 m, builds 3.1+3.1 m of 32; health reuse 3 h -> 12 h on hand deploys; heartbeat for missed schedules = plan 7 (owner token); importers 6-at-once 1631965"
+                "status": "done",
+                "ref": "T18 12-12: site.yml run 48931243032 (a42410a) 4m11s vs 55 min, run 48924925735 before it 40m48s; measured run 48916067647: health 14.7 m, importers 9 m, builds 3.1+3.1 m of 32; health reuse 3 h -> 12 h on hand deploys; heartbeat for missed schedules = plan 7 (owner token); importers 6-at-once 1631965"
             },
             {
                 "id": "P15",
