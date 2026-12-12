@@ -104,8 +104,8 @@
                 "id": "P4",
                 "item": "Prompt 4: sub-layers, switches, sliders vs what the Data Library manifest can express",
                 "decision": "do",
-                "status": "todo",
-                "ref": "engine library manifest colorBy/legend; native controls BLOCKED by immutable engine"
+                "status": "done",
+                "ref": "T13 12-12: the engine manifest's display keys are aerial color colorBy fields label legend noDataColor opacity outline rank (manifest.js DISPLAY_KEYS); legend is display-only. Our entries use colorBy(level)+rank+label+fields. Sub-layer switches, filters, sliders, ranges: BLOCKED (not in manifest; engine immutable; route = upstream PR). Test tests/registry/engine-controls.test.mjs"
             },
             {
                 "id": "P5",
