@@ -15,8 +15,8 @@ HOW: ops/harness/hard-rules.json (16 rules, test hard-rules.test.mjs) + docs/cha
 9. WAITING 2026-12-11 on: this session closing. Then move projects to Desktop/Claude projects; keystores stay.
 3. WAITING 2026-12-09 on: agency replies (permission-requests.json). OWNER 12-11: Freesound wants its form freesound.org/contact/; Traffic Scotland: Data Hub sign-up; Edmonton: call 780-496-5656.
 
-14. (S11) Engine-way refactor (ARCHITECTURE.md data rule). a) after deploy 49024041457: whales milair wildfire read engine copies.
-14b. (S11) Cameras toronto drivebc iceland a22 nsw: importer takes its list from the GEV loader (12-12 counts match, caps raised), keeps our road/city/id. caltrans tfl austin calgary stay (GEV caps). c) 13 MERGE layers; d) R3 R5 R6 R8, gev:view, an=, sl=; e) terms, 20 UNKNOWN cameras.
+14. WAITING 2026-12-12 on: deploy 49024041457. (S11) Engine-way refactor (ARCHITECTURE.md data rule). a) then check whales milair wildfire read engine copies.
+14b. (S11) Next: c) 13 MERGE layers (audit file); d) R3 R5 R6 R8, gev:view, an=, sl=; e) terms, 20 UNKNOWN cameras. Cameras stay ours 12-12: GEV loaders give raw codes as names, no road, no licence recheck (Toronto checked); caltrans tfl austin calgary GEV-capped.
 
 ## Facts to keep
 - 12-12 SPEC approved by owner. Speed plan (2026-12-12-speed-plan.md) a-f done 12-12 (deploy 21 min, browser 11 min); g health schedule skipped: hand deploys already reuse health (production.yml:98). Then docs/chatgpt-prompts/actions.json rows in SPEC order.
