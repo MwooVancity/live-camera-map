@@ -72,8 +72,9 @@ const queue = run.slice(), results = []
 await Promise.all(Array.from({ length: LANES }, async () => { while (queue.length) { const t = queue.shift(); results.push(await doTask(t)) } }))
 async function doTask(t) {
   const r = await agent(`${RULES}
-You work in your own git worktree. First: cd site && npm ci; clone the pinned engine with plain \`git clone https://github.com/bilawalsidhu/gods-eye-view gev\`
-then \`git -C gev checkout $(cut -d' ' -f1 ops/upstream-base.txt)\` (gitignored). Other workers push to main at the same time: before push run
+You work in your own git worktree. First link (never clone) the pinned engine and installed packages from the main checkout, as
+ops/worktree/worktree.mjs does: Windows junctions C:/Users/mwoo7/Desktop/live-camera-map/{gev,node_modules,site/node_modules} into your
+worktree (run 2026-12-12: a fresh clone was off-pin and blocked 11 commits). Never git-checkout inside gev/. Other workers push to main at the same time: before push run
 \`git pull --rebase origin main\`; if plan.md, actions.json or hard-rules.json conflict, keep BOTH sides' changes (re-apply yours on top, re-lower
 ratchets to the real todo count), re-run their tests, then push. Delete your worktree's node_modules when done (disk is tight).
 
