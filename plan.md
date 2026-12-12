@@ -12,7 +12,7 @@ Source of truth for HOW to build: ops/harness/hard-rules.json (16 rules, test op
 12. WAITING 2026-12-12 on: workflow run wf_ced2f86e-41a (sole writer). (S11) master prompts (2026-12-10-be-like-gev-master-answer.md), one per batch: P1 P4 P6 P9 P11 P12 P14 (P5 OWNER).
 13. WAITING 2026-12-12 on: workflow run wf_ced2f86e-41a. (S40) run .claude/workflows/atlas-finish.js until its critic finds nothing.
 9. WAITING 2026-12-11 on: calcscrape and this session closing. Then: move calcscrape(+wt1/wt2, worktree repair), live-camera-map(+worktrees, backup), tank-royale-* to Desktop/Claude projects; rename matching ~/.claude/projects dirs. Keystores stay.
-3. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
+3. WAITING 2026-12-09 on: agency replies (permission-requests.json). OWNER 12-11: Freesound wants its form freesound.org/contact/; Traffic Scotland: Data Hub sign-up; Edmonton: call 780-496-5656.
 
 ## Facts to keep
 - 12-12 T11: P2+D1 matrix = layers.spec.json (url feeds fields card done.route), test layers-spec. 70/78 linked; 14 native = engine's own fetch.
