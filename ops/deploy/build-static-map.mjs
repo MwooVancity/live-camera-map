@@ -32,18 +32,21 @@ const DATA_HOSTS = 'https://tile.openstreetmap.org https://services.arcgisonline
 const LAYER_HOSTS = MAP_LAYER_HOSTS.map((h) => `https://${h.host}`).join(' ');
 // The full policy goes in a <meta> tag in every page (no length limit), so each Data Library host can be listed.
 // The header keeps only what a meta tag cannot carry (frame-ancestors) plus the hard blocks; two policies only ever narrow each other.
-export const HEADER_CSP = `frame-src 'none'; object-src 'none'; base-uri 'self'; frame-ancestors ${FRAME_ANCESTORS}`;
+// 12-12 R9 (whole-engine read): the engine's NASA ISS live players embed www.youtube-nocookie.com (engine data/liveStreams.js
+// YOUTUBE_EMBED_HOST) and load https://www.youtube.com/iframe_api (data/youtubeApi.js); licence row nasa-iss-live-streams-on-youtube-*.
+export const YT_FRAME = 'https://www.youtube-nocookie.com', YT_SCRIPT = 'https://www.youtube.com';
+export const HEADER_CSP = `frame-src ${YT_FRAME}; object-src 'none'; base-uri 'self'; frame-ancestors ${FRAME_ANCESTORS}`;
 export const cspFor = (extra = []) => CSP.replace(/(img-src|connect-src) ([^;]*)/g, (m) => [m, ...extra].join(' ')).replace(/; frame-ancestors [^;]*/, '');
 export const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:",
+  `script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: ${YT_SCRIPT}`,
   "worker-src 'self' blob:",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
   `img-src 'self' data: blob: ${DATA_HOSTS} ${LAYER_HOSTS}`,
   `connect-src 'self' data: blob: ${DATA_HOSTS} ${LAYER_HOSTS}`,
   "media-src 'self' blob: https:",
-  "frame-src 'none'",
+  `frame-src ${YT_FRAME}`,
   "object-src 'none'",
   "base-uri 'self'",
   `frame-ancestors ${FRAME_ANCESTORS}`,

@@ -191,3 +191,12 @@ test('globe camera card links to its own city-page picture when the city has a p
   assert.equal(cctvSources([row], 5, new Map([['x1', 'https://godsatlas.com/cameras/a/b/c/#cam-x1']])).sources[0].sourceUrl, 'https://godsatlas.com/cameras/a/b/c/#cam-x1');
   assert.equal(cctvSources([row], 5).sources[0].sourceUrl, 'https://agency.example/cam', 'no city page: agency link');
 });
+
+// 12-12 R9: the engine's NASA live players need the YouTube privacy host; it is opened in both content policies and named on /privacy/
+test('NASA live players: youtube-nocookie frames and the player script are allowed and named on the privacy page', async () => {
+  const { CSP, HEADER_CSP } = await import('../../ops/deploy/build-static-map.mjs');
+  const { MAP_LAYER_HOSTS } = await import('../../site/src/lib/privacy-facts.mjs');
+  for (const c of [CSP, HEADER_CSP]) assert.match(c, /frame-src https:\/\/www\.youtube-nocookie\.com/);
+  assert.match(CSP, /script-src [^;]*https:\/\/www\.youtube\.com/);
+  assert.ok(['www.youtube-nocookie.com', 'www.youtube.com'].every((h) => MAP_LAYER_HOSTS.some((x) => x.host === h)));
+});

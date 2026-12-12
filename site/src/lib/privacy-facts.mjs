@@ -11,6 +11,8 @@ export const MAP_BROWSER_HOSTS = [
 // Hosts the engine contacts only when a visitor turns the layer on. This same list opens them in the static map's content policy
 // (ops/deploy/build-static-map.mjs), so a layer cannot be opened without being named on /privacy/. permId = the enabled row in data/source-permissions.json.
 export const MAP_LAYER_HOSTS = [
+  { host: 'www.youtube-nocookie.com', what: 'NASA ISS live video players, loaded only when a visitor presses Play (YouTube privacy-enhanced embed)', permId: 'nasa-iss-live-streams-on-youtube-youtube-nocookie-com-embed-robouhfpuru-m3hklzjv' },
+  { host: 'www.youtube.com', what: 'the YouTube player script for those NASA live videos, loaded with the player', permId: 'nasa-iss-live-streams-on-youtube-youtube-nocookie-com-embed-robouhfpuru-m3hklzjv' },
   { host: 'earthquake.usgs.gov', what: 'the Earthquakes layer (US Geological Survey)', permId: 'usgs' },
   { host: 'api.weather.gov', what: 'the US weather alerts dataset (National Weather Service)', permId: 'nws-alerts' },
   { host: 'eonet.gsfc.nasa.gov', what: 'the open natural events dataset (NASA EONET)', permId: 'nasa-eonet-open-natural-events-nasa-eonet-events-eonet-gsfc-nasa-gov' },
