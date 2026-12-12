@@ -6,9 +6,9 @@ import assert from 'node:assert/strict';
 import { readFileSync, mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { execFileSync } from 'node:child_process';
 import { cityBlocks, loadLive } from '../src/lib/live.mjs';
-import { readPages, buildOutDir, CAMERA_HOSTS, stripPics } from './helpers.mjs';
+import { CAMERA_HOSTS, stripPics } from './helpers.mjs';
+import { renderPages, builtRoutes } from './render.mjs';
 
 const cameras = REGISTRY_CAMERAS;
 const sd = cameras.filter((c) => c.city === 'San Diego');
@@ -57,17 +57,16 @@ test('nothing near the city: road blocks omitted', () => {
   assert.deepEqual(cityBlocks({ ...C, lat: C.lat + 3 }, loadLive()).map((b) => b.id), ['forecast', 'weather-alerts']);
 });
 
-function build(env) {
-  const out = buildOutDir('liveout-');
-  execFileSync(process.execPath, ['node_modules/astro/astro.js', 'build', '--outDir', out], { env: { ...process.env, ...env }, stdio: 'pipe' });
-  return readPages(out);
-}
+// The pages a conditions fixture can change, rendered with its env (a full build per fixture took ~3 min).
+const CA = () => builtRoutes('/cameras/united-states/california/', '/roads/');
+const BC = () => builtRoutes('/cameras/canada/british-columbia/');
+const build = (env, routes = CA()) => renderPages(routes, env);
 const blocksOn = (html) => [...html.matchAll(/<section data-block="([a-z-]+)"[^>]*data-source="[^"]+"[^>]*data-asof="([^"]+)"/g)].map((m) => m[1]);
 const LIVE = ['road-conditions', 'message-signs', 'road-weather', 'forecast', 'weather-alerts'];
 const sdRoute = '/cameras/united-states/california/san-diego/';
 
-test('built page: fresh fixture shows each block with source, as-of, Updated text, no camera images, count = list length', () => {
-  const pages = build(fixture().env);
+test('built page: fresh fixture shows each block with source, as-of, Updated text, no camera images, count = list length', async () => {
+  const pages = await build(fixture().env);
   const html = pages.get(sdRoute);
   for (const id of LIVE) {
     const sec = html.match(new RegExp(`<section data-block="${id}"[\\s\\S]*?</section>`));
@@ -82,26 +81,26 @@ test('built page: fresh fixture shows each block with source, as-of, Updated tex
   assert.ok(pages.get('/cameras/united-states/california/').includes('data-block="feed-freshness"'));
 });
 
-test('built page: stale fixture drops every live block; region page says so', () => {
-  const pages = build(fixture({ ageMin: 400 }).env);
+test('built page: stale fixture drops every live block; region page says so', async () => {
+  const pages = await build(fixture({ ageMin: 400 }).env);
   for (const [route, html] of pages) for (const id of LIVE) assert.ok(!blocksOn(html).includes(id), `${route}: ${id} shown with stale data`);
   assert.match(pages.get('/cameras/united-states/california/'), /older than its limit/);
 });
 
-test('built page: closed licence drops every live block; region page says so', () => {
-  const pages = build(fixture({ closed: true }).env);
+test('built page: closed licence drops every live block; region page says so', async () => {
+  const pages = await build(fixture({ closed: true }).env);
   for (const [route, html] of pages) for (const id of LIVE) assert.ok(!blocksOn(html).includes(id), `${route}: ${id} shown with closed licence`);
   assert.match(pages.get('/cameras/united-states/california/'), /licence not enabled/);
 });
 
-test('built page: HTML in feed text is escaped, never rendered', () => {
+test('built page: HTML in feed text is escaped, never rendered', async () => {
   const { dir, env } = fixture();
   const evil = '<script>alert(1)</script><img src=x onerror=alert(2)>';
   for (const f of ['ca-cms', 'ca-lcs', 'ca-cc']) {
     const p = join(dir, `${f}.json`); const j = JSON.parse(readFileSync(p, 'utf8')); j.items[0].text = evil; writeFileSync(p, JSON.stringify(j));
   }
   const p = join(dir, 'nws-san-diego.json'); const j = JSON.parse(readFileSync(p, 'utf8')); j.alerts.items[0].headline = evil; writeFileSync(p, JSON.stringify(j));
-  const html = build(env).get(sdRoute);
+  const html = (await build(env, [sdRoute])).get(sdRoute);
   assert.ok(!html.includes('<script>alert(1)'), 'raw script tag leaked');
   assert.ok(!/<img[^>]*onerror/i.test(html), 'raw img leaked');
   assert.ok(html.includes('&lt;script&gt;alert(1)'), 'escaped text should be present');
@@ -143,17 +142,17 @@ test('BC never gets Caltrans or NWS blocks, and California never gets bc-events,
   assert.deepEqual(cityBlocks({ ...M, region: 'ontario' }, loadLive()), [], 'an unknown region gets no live block');
 });
 
-test('built BC page: bc-events block has source, as-of, Updated text, count = list length, text escaped, no images; stale build drops it', () => {
+test('built BC page: bc-events block has source, as-of, Updated text, count = list length, text escaped, no images; stale build drops it', async () => {
   const { dir, env } = bcFixture();
   const p = join(dir, 'bc-events.json'); const j = JSON.parse(readFileSync(p, 'utf8'));
   j.items[1].text = '<script>alert(1)</script><img src=x onerror=alert(2)>'; writeFileSync(p, JSON.stringify(j));
-  const html = build(env).get(missionRoute);
+  const html = (await build(env, [missionRoute])).get(missionRoute);
   const sec = html.match(/<section data-block="bc-events"[\s\S]*?<\/section>/);
   assert.ok(sec, 'block missing');
   assert.match(sec[0], /data-source="DriveBC Open511/); assert.match(sec[0], /data-asof="\d{4}-\d\d-\d\dT/); assert.match(sec[0], /Feed updated <time datetime="[^"]+">[^<]+<\/time>; page built <time datetime="\d{4}-\d\d-\d\dT[^"]+">[^<]+<\/time>; each item shows its own record time/);
   assert.equal(Number(sec[0].match(/data-rows="(\d+)"/)[1]), (sec[0].match(/<li>/g) || []).length);
   assert.ok(!html.includes('<script>alert(1)') && !/<img[^>]*onerror/i.test(html) && html.includes('&lt;script&gt;alert(1)'));
-  const stale = build(bcFixture({ ageMin: 400 }).env);
+  const stale = await build(bcFixture({ ageMin: 400 }).env, BC());
   for (const [route, h] of stale) assert.ok(!blocksOn(h).includes('bc-events'), `${route}: bc-events shown with stale data`);
   assert.match(stale.get('/cameras/canada/british-columbia/'), /older than its limit/);
 });
@@ -215,14 +214,14 @@ test('wildfires on a road: measured from the road cameras, nearest first, titled
   assert.ok(!roadBlocks('i-5', cams, [], loadLive(), new Date(), { road: 'I-5' }).some((x) => x.id === 'wildfires'));
 });
 
-test('built pages: city and road wildfire block with source, as-of, safety text, InciWeb link, no road-closed claim, escaped name, count = rows; stale build drops both', () => {
+test('built pages: city and road wildfire block with source, as-of, safety text, InciWeb link, no road-closed claim, escaped name, count = rows; stale build drops both', async () => {
   const { dir, env } = fireFixture();
   const evil = '<script>alert(1)</script><img src=x onerror=alert(2)>';
   const p = join(dir, 'wildfire.json'); const j = JSON.parse(readFileSync(p, 'utf8')); j.items[1].name = evil; writeFileSync(p, JSON.stringify(j));
   const road = cameras.find((c) => c.regionSlug === 'california' && c.city === 'San Diego' && c.road === 'I-5');
   assert.ok(road, 'fixture road');
-  const pages = build(env);
   const roadRoute = '/roads/i-5/';
+  const pages = await build(env, [sdRoute, roadRoute]);
   for (const [route, h] of [[sdRoute, pages.get(sdRoute)], [roadRoute, pages.get(roadRoute)]]) {
     const sec = h.match(/<section data-block="wildfires"[\s\S]*?<\/section>/);
     assert.ok(sec, `${route}: wildfires block missing`);
@@ -235,6 +234,6 @@ test('built pages: city and road wildfire block with source, as-of, safety text,
   }
   assert.ok(pages.get(sdRoute).includes('Wildfires near San Diego (2)'));
   assert.ok(!pages.get(sdRoute).includes('<script>alert(1)') && !/<img[^>]*onerror/i.test(pages.get(sdRoute)) && pages.get(sdRoute).includes('&lt;script&gt;alert(1)'));
-  const stale = build(fireFixture({ ageMin: 400 }).env);
+  const stale = await build(fireFixture({ ageMin: 400 }).env);
   for (const [route, h] of stale) assert.ok(!blocksOn(h).includes('wildfires'), `${route}: wildfires shown with a stale file`);
 });

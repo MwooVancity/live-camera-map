@@ -7,13 +7,13 @@ import assert from 'node:assert/strict';
 import { readFileSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { execFileSync } from 'node:child_process';
 import { orderAlongRoad, relatedRoads, nearestCities } from '../src/lib/roads.mjs';
 import { nearestCameras, roadBlocks, loadLive, NEAR_KM } from '../src/lib/live.mjs';
 import { curatedRoads, pageList } from '../src/lib/pages.mjs';
 import { roadSlug, countsBy } from '../../ops/importers/lib/registry.mjs';
 import { cityHealth, STATUSES } from '../src/lib/health.mjs';
-import { readPages, buildOutDir, isNoindex, stripPics } from './helpers.mjs';
+import { readPages, isNoindex, stripPics } from './helpers.mjs';
+import { renderPages, builtRoutes, siteWith } from './render.mjs';
 import { gate } from '../../ops/harness/page-gate.mjs';
 
 const cameras = REGISTRY_CAMERAS;
@@ -160,11 +160,8 @@ test('roadBlocks: stale feeds give no blocks; a road with no matching items give
 });
 
 // ---- built pages ----
-function build(env) {
-  const out = buildOutDir('roadout-');
-  execFileSync(process.execPath, ['node_modules/astro/astro.js', 'build', '--outDir', out], { env: { ...process.env, ...env }, stdio: 'pipe' });
-  return { out, pages: readPages(out) };
-}
+// The routes a test reads, rendered with its env (a full build per fixture took ~3 min).
+const build = async (env, routes) => ({ pages: await renderPages(routes, env) });
 function healthFile() {
   const cams = {};
   cameras.forEach((c, i) => { cams[c.id] = { status: STATUSES[i % 3], httpStatus: 200, lastChecked: ago(1), feedKind: 'still' }; });
@@ -175,11 +172,11 @@ function healthFile() {
 }
 const section = (html, id) => (html.match(new RegExp(`<section data-block="${id}"[\\s\\S]*?</section>`)) || [''])[0];
 
-test('built road pages: one per curated road plus the hub, counts equal countsBy, list lengths match, gate passes', () => {
+test('built road pages: one per curated road plus the hub, counts equal countsBy, list lengths match, gate passes', async () => {
   const evil = '<script>alert(1)</script>';
   const { dir, env } = fixture({ evil });
   const hf = healthFile();
-  const { out, pages } = build({ ...env, HEALTH_FILE: hf });
+  const { pages } = await build({ ...env, HEALTH_FILE: hf }, [...builtRoutes('/roads/'), '/sitemap.xml']);
   const roads = curatedRoads(cameras);
   const byRoad = countsBy(cameras.filter((c) => ['california', 'oregon', 'washington-state'].includes(c.regionSlug)), 'road'); // road pages: California, Oregon, Washington; Iowa's I-80 and I-35 stay corridor pages
   assert.ok(pages.has('/roads/'));
@@ -220,10 +217,11 @@ test('built road pages: one per curated road plus the hub, counts equal countsBy
     assert.equal(m[1], block.statusOf(c.id), c.id);
   }
   assert.ok(html.includes(`out of ${i405.length} cameras`), 'health total equals the road count');
-  // silo and PAGES.md checks on the whole built fixture site
+  // silo and PAGES.md checks on the whole site with the fixture road pages
+  const out = siteWith(new Map([...pages].filter(([r]) => r.endsWith('/'))));
   assert.deepEqual(gate(out, readFileSync('PAGES.md', 'utf8')), []);
   // sitemap lists the road pages
-  const xml = readFileSync(join(out, 'sitemap.xml'), 'utf8');
+  const xml = pages.get('/sitemap.xml');
   for (const road of roads) assert.equal(xml.includes(`/roads/${roadSlug(road)}/</loc>`), byRoad[road] >= 25, `${road}: in the sitemap only with ROAD_INDEX_MIN cameras`);
   assert.ok(xml.includes('/roads/</loc>'));
   // a closure with its camera links removed fails the gate
@@ -232,9 +230,9 @@ test('built road pages: one per curated road plus the hub, counts equal countsBy
   assert.ok(gate(out, readFileSync('PAGES.md', 'utf8')).some((e) => /lists no nearest camera/.test(e)));
 });
 
-test('built road pages: without a health file the page says not checked and shows no status marker; no live blocks with stale feeds', () => {
+test('built road pages: without a health file the page says not checked and shows no status marker; no live blocks with stale feeds', async () => {
   const { env } = fixture({ ageMin: 400 });
-  const { pages } = build({ ...env, HEALTH_FILE: join(tmpdir(), 'no-such-health.json') });
+  const { pages } = await build({ ...env, HEALTH_FILE: join(tmpdir(), 'no-such-health.json') }, ['/roads/i-405/']);
   const html = pages.get('/roads/i-405/');
   assert.ok(section(html, 'health').includes('Not checked yet'));
   assert.ok(!html.includes('data-status='));
@@ -242,7 +240,7 @@ test('built road pages: without a health file the page says not checked and show
 });
 
 test('city pages link the road pages that pass their cameras; home, region hub and map link the roads hub', () => {
-  const { pages } = build({});
+  const pages = readPages(); // default env: the one site/dist build covers it
   const la = pages.get('/cameras/united-states/california/los-angeles/');
   assert.ok(la.includes('Roads in Los Angeles') && la.includes('href="/roads/i-405/"'));
   for (const r of ['/', '/cameras/united-states/california/', '/map/']) assert.ok(pages.get(r).includes('href="/roads/"'), `${r} does not link /roads/`);

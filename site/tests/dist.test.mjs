@@ -5,8 +5,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync, mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { execFileSync } from 'node:child_process';
-import { DIST, SITE_URL, CAMERA_HOSTS, stripPics, readPages, buildOutDir, titleOf, isNoindex, sitemapViolations } from './helpers.mjs';
+import { renderPages, templateOf } from './render.mjs';
+import { DIST, SITE_URL, CAMERA_HOSTS, stripPics, readPages, titleOf, isNoindex, sitemapViolations } from './helpers.mjs';
 import { countsBy, countryOf } from '../../ops/importers/lib/registry.mjs';
 import { curatedPlaces, regionInfo, cityQuality, cityIndexed } from '../src/lib/pages.mjs';
 
@@ -140,16 +140,14 @@ test('failing fixture: the sitemap check catches a noindex page that is listed',
   assert.match(v[0], /noindex page \/tiny\/ is in the sitemap/);
 });
 
-test('map page: works without JS, fallback when no engine, iframe src ends ?embed=1', () => {
+test('map page: works without JS, fallback when no engine, iframe src ends ?embed=1', async () => {
   const map = pages.get('/map/');
   assert.ok(!/<iframe/.test(map) && map.includes('The map engine is not deployed yet'));
   // JS only enhances (search box, /map/?lat= position): every script is data (ld+json, application/json) or a first-party module, and the lists below work without it.
   assert.ok(!/<script\b(?![^>]*(ld\+json|application\/json|type="module"|googletagmanager\.com\/gtag|data-ga))/.test(map), 'map page needs no JS (only data, first-party modules and the analytics tag)');
   assert.ok(!/<script\b[^>]*\bsrc="(?!\/|https:\/\/www\.googletagmanager\.com\/gtag\/js)/.test(map), 'no third-party script but the analytics tag');
   assert.ok(/<noscript>/.test(map) && /<ul class="cols">/.test(map), 'the plain link lists and the search fallback are in the HTML');
-  const out = buildOutDir('embed-');
-  execFileSync(process.execPath, ['node_modules/astro/astro.js', 'build', '--outDir', out], { env: { ...process.env, PUBLIC_GEV_EMBED_URL: 'https://gev.example/app?x=1#h' }, stdio: 'pipe' });
-  const built = readFileSync(join(out, 'map', 'index.html'), 'utf8');
+  const built = (await renderPages(['/map/'], { PUBLIC_GEV_EMBED_URL: 'https://gev.example/app?x=1#h' })).get('/map/');
   const src = built.match(/<iframe[^>]*\bsrc="([^"]+)"/)[1];
   assert.equal(src.replace(/&#38;|&amp;/g, '&'), 'https://gev.example/app?embed=1#v=2&lat=35&lon=-82.5&alt=23000000&heading=360&pitch=-90&roll=0&style=normal&map=osm&l=c&sc=0', 'iframe src: embed shape plus a complete hash that selects the OSM basemap (not the default Esri)');
   assert.match(built, /<iframe[^>]*sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"/);
@@ -457,15 +455,16 @@ test('footer credits link to the licence terms and say what we changed (CC BY: l
 const countryOfRegion = (slug) => { if (!slug) return null; const c = countryOf(slug); if (!c) throw new Error(`region ${slug} has no country in REGION_COUNTRY (ops/importers/lib/registry.mjs)`); return c.countrySlug; };
 
 // ---- launch switch (owner 2026-11-23): PUBLIC_NOINDEX=1 hides EVERY page, robots disallows all, sitemap is empty ----
-test('launch switch: PUBLIC_NOINDEX=1 build hides every page and offers no URL to search engines', () => {
-  const out = buildOutDir('noindex-');
-  execFileSync(process.execPath, ['node_modules/astro/astro.js', 'build', '--outDir', out], { env: { ...process.env, PUBLIC_NOINDEX: '1' }, stdio: 'pipe' });
-  const pages = readPages(out);
-  assert.ok(pages.size > 20, 'built pages: ' + pages.size);
-  for (const [route, html] of pages) assert.match(html, /<meta name="robots" content="noindex,nofollow"/, route + ' is not noindex,nofollow');
-  assert.doesNotMatch(readFileSync(join(out, 'robots.txt'), 'utf8'), /Disallow/, 'crawling allowed so Google can read noindex');
-  assert.doesNotMatch(readFileSync(join(out, 'robots.txt'), 'utf8'), /Sitemap:/);
-  assert.doesNotMatch(readFileSync(join(out, 'sitemap.xml'), 'utf8'), /<loc>/);
+// One built route per page template (every template has its own head), rendered with the switch on; a full build per env took ~3 min.
+test('launch switch: PUBLIC_NOINDEX=1 hides every page template and offers no URL to search engines', async () => {
+  const seen = new Set(), sample = [];
+  for (const r of pages.keys()) { const t = templateOf(r === '/404/' ? '/404' : r); if (!seen.has(t)) { seen.add(t); sample.push(r === '/404/' ? '/404' : r); } }
+  const out = await renderPages([...sample, '/robots.txt', '/sitemap.xml'], { PUBLIC_NOINDEX: '1' });
+  assert.ok(sample.length > 20 && !seen.has(undefined), 'templates: ' + sample.length);
+  for (const r of sample) assert.match(out.get(r), /<meta name="robots" content="noindex,nofollow"/, r + ' is not noindex,nofollow');
+  assert.doesNotMatch(out.get('/robots.txt'), /Disallow/, 'crawling allowed so Google can read noindex');
+  assert.doesNotMatch(out.get('/robots.txt'), /Sitemap:/);
+  assert.doesNotMatch(out.get('/sitemap.xml'), /<loc>/);
 });
 test('default build (launch switch off) is indexable and has a real sitemap', () => {
   assert.match(readFileSync(join(DIST, 'robots.txt'), 'utf8'), /Allow: \//);

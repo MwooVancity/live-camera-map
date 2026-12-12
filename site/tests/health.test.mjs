@@ -6,9 +6,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { execFileSync } from 'node:child_process';
 import { cityHealth, tally, STATUSES } from '../src/lib/health.mjs';
-import { readPages, buildOutDir } from './helpers.mjs';
+import { renderPages, builtRoutes, siteWith } from './render.mjs';
 import { gate } from '../../ops/harness/page-gate.mjs';
 
 const cameras = REGISTRY_CAMERAS;
@@ -27,11 +26,8 @@ function healthFile({ ageH = 1, runOk = true } = {}) {
 }
 const load = (f) => JSON.parse(readFileSync(f, 'utf8'));
 
-function build(file) {
-  const out = buildOutDir('healthout-');
-  execFileSync(process.execPath, ['node_modules/astro/astro.js', 'build', '--outDir', out], { env: { ...process.env, HEALTH_FILE: file }, stdio: 'pipe' });
-  return { out, pages: readPages(out) };
-}
+// The routes a test reads, rendered with this health file (a full build per file took ~3 min); siteWith(pages) for the whole-site gate.
+const build = async (file, routes) => ({ pages: await renderPages(routes, { HEALTH_FILE: file }) });
 const healthSection = (html) => html.match(/<section data-block="health"[\s\S]*?<\/section>/)[0];
 
 test('cityHealth: counts are one tally; roads add up to the city; a camera missing from the file is unknown', () => {
@@ -53,10 +49,10 @@ test('cityHealth: missing, incomplete-run and older-than-24h files give no block
   assert.equal(cityHealth(sd, load(healthFile({ ageH: 23 }))).reason, null);
 });
 
-test('built page, fresh health file: counts, per-road lines and per-camera markers all equal the file', () => {
+test('built page, fresh health file: counts, per-road lines and per-camera markers all equal the file', async () => {
   const f = healthFile();
   const h = load(f);
-  const { out, pages } = build(f);
+  const { pages } = await build(f, [route]);
   const html = pages.get(route);
   const sec = healthSection(html);
   assert.match(sec, /data-source="God's Atlas health checker"/);
@@ -87,12 +83,13 @@ test('built page, fresh health file: counts, per-road lines and per-camera marke
   }
   assert.deepEqual(marks, want, 'marker counts equal the block counts');
   assert.ok(!/<img\b/i.test(sec));
-  const g = gate(out, readFileSync('PAGES.md', 'utf8'));
+  const g = gate(siteWith(pages), readFileSync('PAGES.md', 'utf8'));
   assert.deepEqual(g, [], 'whole page gate passes with the health block (near-duplicates, stale, proof)');
 });
 
-test('built page, missing file: honest "not checked yet", no counts, no markers', () => {
-  const { pages } = build(join(tmpdir(), 'no-such-health.json'));
+test('built page, missing file: honest "not checked yet", no counts, no markers', async () => {
+  const { pages } = await build(join(tmpdir(), 'no-such-health.json'), builtRoutes('/cameras/united-states/california/').filter((r) => r.split('/').filter(Boolean).length === 4));
+  assert.ok(pages.size > 3, 'California city pages: ' + pages.size);
   for (const [r, html] of pages) {
     if (!r.startsWith('/cameras/united-states/california/') || r.split('/').filter(Boolean).length !== 4) continue;
     const sec = healthSection(html);
@@ -101,25 +98,25 @@ test('built page, missing file: honest "not checked yet", no counts, no markers'
   }
 });
 
-test('built page, incomplete run (runOk false) and file older than 24 h: block omitted, no counts, no markers', () => {
+test('built page, incomplete run (runOk false) and file older than 24 h: block omitted, no counts, no markers', async () => {
   for (const f of [healthFile({ runOk: false }), healthFile({ ageH: 30 })]) {
-    const { out, pages } = build(f);
+    const { pages } = await build(f, [route]);
     const html = pages.get(route);
     const sec = healthSection(html);
     assert.match(sec, /data-asof="not-checked"/);
     assert.match(sec, /Not checked (yet|recently)/);
     assert.ok(!/\d+ reachable,/.test(sec) && !/Status: /.test(html) && !/data-status=/.test(html));
-    assert.deepEqual(gate(out, readFileSync('PAGES.md', 'utf8')).filter((e) => /older than/.test(e)), []);
+    assert.deepEqual(gate(siteWith(pages), readFileSync('PAGES.md', 'utf8')).filter((e) => /older than/.test(e)), []);
   }
 });
 
 
-test('built Quebec region page with a health file: every camera shows status unknown (never unavailable) and the page says why; the page gate passes', () => {
+test('built Quebec region page with a health file: every camera shows status unknown (never unavailable) and the page says why; the page gate passes', async () => {
   const cams = {};
   cameras.forEach((c, i) => { cams[c.id] = c.sourceId === 'quebec-mtmd' ? { status: 'unknown', httpStatus: null, lastChecked: null, reason: 'host-blocks-automated-checks' } : { status: STATUSES[i % 3], httpStatus: 200, lastChecked: ago(1), feedKind: 'still' }; });
   const f = join(mkdtempSync(join(tmpdir(), 'hf-')), 'health.json');
   writeFileSync(f, JSON.stringify({ generatedAt: ago(1), runOk: true, perSource: {}, cameras: cams }));
-  const { out, pages } = build(f);
+  const { pages } = await build(f, ['/cameras/canada/montreal/']);
   const html = pages.get('/cameras/canada/montreal/');
   const mine = cameras.filter((c) => c.regionSlug === 'montreal');
   const marks = [...html.matchAll(/data-status="([a-z]+)"/g)].map((m) => m[1]);
@@ -127,7 +124,7 @@ test('built Quebec region page with a health file: every camera shows status unk
   assert.ok(marks.every((s) => s === 'unknown'), 'no Quebec camera is shown as reachable or unavailable');
   assert.match(html, /Unknown means we have not checked it/);
   assert.match(html, /unknown by design, not broken/);
-  assert.deepEqual(gate(out, readFileSync('PAGES.md', 'utf8')), []);
+  assert.deepEqual(gate(siteWith(pages), readFileSync('PAGES.md', 'utf8')), []);
 });
 
 // ---- Fair budget: a camera the checker carried forward shows its OWN check age; older than 48 h it is unknown (one function for counts and markers) ----
@@ -158,14 +155,14 @@ test('whole-file rule is unchanged: the file older than 24 h gives no block at a
   assert.equal(cityHealth([{ id: 'a', road: 'R' }], health).reason, 'stale');
 });
 
-test('built Toronto page: carried-forward cameras say how long ago they were checked; a camera over 48 h is unknown; the page gate passes', () => {
+test('built Toronto page: carried-forward cameras say how long ago they were checked; a camera over 48 h is unknown; the page gate passes', async () => {
   const tor = cameras.filter((c) => c.sourceId === 'toronto-traffic');
   const cams = {};
   cameras.forEach((c, i) => { cams[c.id] = { status: 'reachable', httpStatus: 200, lastChecked: ago(1), feedKind: 'still' }; });
   tor.forEach((c, i) => { cams[c.id] = { status: 'reachable', httpStatus: 200, lastChecked: ago(i % 3 === 0 ? 60 : i % 3 === 1 ? 5.5 : 1), feedKind: 'still' }; });
   const f = join(mkdtempSync(join(tmpdir(), 'hf-')), 'health.json');
   writeFileSync(f, JSON.stringify({ generatedAt: ago(1), runOk: true, perSource: {}, cameras: cams }));
-  const { out, pages } = build(f);
+  const { pages } = await build(f, ['/cameras/canada/toronto/']);
   const html = pages.get('/cameras/canada/toronto/');
   const marks = [...html.matchAll(/data-status="([a-z]+)"/g)].map((m) => m[1]);
   const want = (k) => tor.filter((_, i) => i % 3 === k).length;
@@ -174,16 +171,16 @@ test('built Toronto page: carried-forward cameras say how long ago they were che
   assert.equal((html.match(/last checked 5 h ago/g) || []).length, want(1));
   assert.equal((html.match(/last checked 2 days ago/g) || []).length, want(0));
   assert.ok(/Link check by us: last run /.test(html));
-  assert.deepEqual(gate(out, readFileSync('PAGES.md', 'utf8')), []);
+  assert.deepEqual(gate(siteWith(pages), readFileSync('PAGES.md', 'utf8')), []);
 });
 
-test('item 41: /status/ shows the answered share from the per-source history, and a dash when a source has none', () => {
+test('item 41: /status/ shows the answered share from the per-source history, and a dash when a source has none', async () => {
   const f = healthFile();
   const h = load(f);
   const id = cameras[0].sourceId;
   h.perSource = { [id]: { cycleHours: 3, history: [{ t: ago(6), ok: 3, n: 4 }, { t: ago(3), ok: 1, n: 4 }] } };
   writeFileSync(f, JSON.stringify(h));
-  const { pages } = build(f);
+  const { pages } = await build(f, ['/status/']);
   const html = pages.get('/status/');
   assert.match(html, /Answered, recent runs/);
   assert.match(html, /50% over 2 runs/, '4 of 8 answered');
