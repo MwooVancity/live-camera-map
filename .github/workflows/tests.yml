@@ -41,6 +41,7 @@ jobs:
           tests/registry/layer-looks.test.mjs
           tests/registry/mapping-contract.test.mjs
           tests/registry/layers-spec.test.mjs
+          tests/registry/browser-proof.test.mjs
           tests/registry/engine-layers.test.mjs
           tests/registry/engine-charts.test.mjs
           ops/harness/hard-rules.test.mjs

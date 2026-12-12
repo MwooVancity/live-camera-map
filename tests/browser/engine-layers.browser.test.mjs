@@ -47,13 +47,44 @@ async function check(job, view) {
     await page.waitForTimeout(25000); // planes and many feeds update on a 30 s cycle; 25 s covers the first paint
     // a slow WebGL frame must not crash the whole run (run 48918226412 died on one 30 s screenshot timeout)
     await page.screenshot({ path: `${OUT}/${job.id}-${view.name}.png`, timeout: 60000 }).catch((e) => errors.push('screenshot: ' + e.message.slice(0, 80)));
+    const cardSeen = await clickForCard(page, view).catch((e) => ({ card: false, why: 'click: ' + String(e.message).slice(0, 80) }));
+    if (cardSeen.card) await page.screenshot({ path: `${OUT}/${job.id}-${view.name}-card.png`, timeout: 60000 }).catch(() => {});
     await page.close().catch(() => {});
     const status = errors.some((e) => e.startsWith('load:')) ? 'broken'
       : job.kind === 'library' && (!data || data.status !== 200) ? 'broken'
         : job.kind === 'library' && data.features === 0 ? 'empty' : 'ok';
-    results.push({ id: job.id, kind: job.kind, view: view.name, status, data, errors });
+    results.push({ id: job.id, kind: job.kind, view: view.name, status, data, errors, card: cardSeen.card, cardWhy: cardSeen.why || null, cardLayer: cardSeen.layer || null });
     console.log(`${status.padEnd(6)} ${job.kind.padEnd(7)} ${view.name.padEnd(7)} ${job.id} ${data ? `data ${data.status} features ${data.features}` : ''}`);
   }
+}
+// A8: a REAL mouse click on a drawn feature must open its card. Card = the engine's own selection
+// (gev:entity-selected event, context-store selection, or viewer.selectedEntity) after the click.
+// ponytail: candidates are entities with a position (viewer, data sources, context store); primitive-only layers
+// report card:false why "no-clickable-point" rather than a fake pass. Add a primitive projector if many land there.
+async function clickForCard(page, view) {
+  const pts = await page.evaluate(([w, h]) => {
+    const G = window.__godsEyeView, C = window.__CESIUM__, V = G?.viewer;
+    if (!V || !C) return null;
+    const now = V.clock.currentTime, out = [];
+    const add = (e) => { const p = e?.position?.getValue?.(now); if (!p) return;
+      const s = (C.SceneTransforms.worldToWindowCoordinates || C.SceneTransforms.wgs84ToWindowCoordinates)(V.scene, p);
+      if (s && s.x > 5 && s.y > 60 && s.x < w - 5 && s.y < h - 60) out.push([Math.round(s.x), Math.round(s.y)]); };
+    V.entities.values.forEach(add);
+    for (let i = 0; i < V.dataSources.length; i++) V.dataSources.get(i).entities.values.forEach(add);
+    for (const r of window.__gevContextStore?.entities?.values?.() || []) add(r.entity);
+    window.__gaCard = null;
+    window.addEventListener('gev:entity-selected', (e) => { window.__gaCard = e.detail?.layerId || 'selected'; });
+    return out.slice(0, 5);
+  }, [view.width, view.height]);
+  if (!pts) return { card: false, why: 'no-engine-handle' };
+  if (!pts.length) return { card: false, why: 'no-clickable-point' };
+  for (const [x, y] of pts) {
+    await page.mouse.click(x, y);
+    await page.waitForTimeout(1500);
+    const layer = await page.evaluate(() => window.__gaCard || window.__gevContextStore?.selectedEntityId || window.__godsEyeView?.viewer?.selectedEntity?.id || null);
+    if (layer) return { card: true, layer: String(layer).slice(0, 80) };
+  }
+  return { card: false, why: `clicked ${pts.length} points, no card` };
 }
 await browser.close();
 writeFileSync(`${OUT}/report.json`, JSON.stringify({ map: MAP, checkedAt: new Date().toISOString(), results }, null, 1));

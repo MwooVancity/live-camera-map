@@ -533,7 +533,7 @@
                 "item": "Acceptance for a layer = its own browser draw + card, never the open-globe 4/4 test",
                 "decision": "do",
                 "status": "done",
-                "ref": "T09 round 3: acceptance() in ops/deploy/layers-spec.mjs, guard tests/registry/layers-spec.test.mjs"
+                "ref": "T09 round 3: acceptance() in ops/deploy/layers-spec.mjs, guard tests/registry/layers-spec.test.mjs; T6: browser-layers card click + data/browser-proof.json, guard tests/registry/browser-proof.test.mjs"
             },
             {
                 "id": "A9",
