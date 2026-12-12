@@ -53,8 +53,10 @@
       "contactType": "email",
       "contactSource": "https://www.traffic.gov.scot/traffic-scotland-developer-hub",
       "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-      "status": "sent",
-      "sentAt": "2026-12-06"
+      "status": "owner",
+      "sentAt": "2026-12-06",
+      "answeredAt": "2026-12-11",
+      "reply": "TS Enquiries 2026-12-11: apply via the Data Hub; register an account at traffic.gov.scot/traffic-scotland-developer-hub (owner: account sign-up)"
     },
     {
       "id": "colorado-cotrip",
@@ -139,8 +141,10 @@
       "contactType": "email",
       "contactSource": "https://edmonton.ca/OpenData",
       "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-      "status": "sent",
-      "sentAt": "2026-12-07"
+      "status": "owner",
+      "sentAt": "2026-12-07",
+      "answeredAt": "2026-12-10",
+      "reply": "Edmonton Open Data 2026-12-10: not open data; call the Office of Traffic Safety 780-496-5656 (owner: phone call)"
     },
     {
       "id": "cam-alertwildfire",
@@ -356,12 +360,14 @@
       "id": "freesound",
       "name": "Freesound sounds",
       "agency": "Freesound (MTG, UPF)",
-      "contact": "mtg@upf.edu",
-      "contactType": "email",
+      "contact": "https://freesound.org/contact/",
+      "contactType": "form",
       "contactSource": "https://freesound.org/docs/api/terms_of_use.html (written as 'mtg at upf.edu')",
       "whatWeNeed": "play your sounds on map places with attribution on a free commercial site",
-      "status": "sent",
-      "sentAt": "2026-12-06"
+      "status": "to-send",
+      "sentAt": "2026-12-06",
+      "answeredAt": "2026-12-11",
+      "reply": "Frederic Font (Freesound) 2026-12-11: please send the request through the contact form at freesound.org/contact/"
     },
     {
       "id": "s2-underground-ghostmaps-github-com-s2underground-ghostmaps",
@@ -632,8 +638,10 @@
       "contactType": "email",
       "contactSource": "https://www.fintraffic.fi/fi/node/2233",
       "whatWeNeed": "display your ship positions (AIS) as a map layer with attribution on a free commercial site",
-      "status": "sent",
-      "sentAt": "2026-12-07"
+      "status": "answered",
+      "sentAt": "2026-12-07",
+      "answeredAt": "2026-12-11",
+      "reply": "Mika Ahvenainen (Fintraffic) 2026-12-11: data is CC BY 4.0, use as you wish with attribution; rate limits at digitraffic.fi/en/support/instructions/"
     },
     {
       "id": "bnetza-chargers",
