@@ -10,7 +10,7 @@ Source of truth for HOW to build: ops/harness/hard-rules.json (12 rules, test op
 7. OWNER: GitHub drops our schedules (24 h: health 2/48, freshness 1/24, deploy 1/8). Server cron now triggers them (ops/deploy/gh-trigger.sh) once the owner puts a fine-grained token (Actions read+write, this repo) in /root/.gh-dispatch-token.
 8. OWNER 2026-12-11: approve SPEC.md (8 PROPOSED decisions at its end). Building paused, except S10 below. Then work docs/chatgpt-prompts/actions.json rows in SPEC order.
 12. NOW (S11) ChatGPT 15 master prompts (docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md lines 286-700): one per batch, mark its actions.json row done: P1 P2 P3 P4 P6 P9 P11 P12 P13 P14 P15 (P5 OWNER). Test: chatgpt-actions.
-10. WAITING 2026-12-12 on: GitHub browser-layers full run (R2, 66 layers x desktop+phone). Then fix each broken/empty layer (S11, S15); engine-layer ok only means it loaded, check its screenshot.
+10. WAITING 2026-12-12 on: deploy with 1631965. Run 48918226412: 27 layers empty, layers importer timed out; now 6 feeds at once. Then rerun browser-layers; fix what is still empty (S11, S15).
 9. WAITING 2026-12-11 on: calcscrape and this session closing (folders busy). Then: move calcscrape(+wt1/wt2, worktree repair), live-camera-map(+worktrees, backup), tank-royale-* to Desktop/Claude projects; rename matching ~/.claude/projects dirs. Keystores stay.
 3. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
 
