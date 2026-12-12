@@ -20,6 +20,6 @@ services:
     command:
       - sh
       - -c
-      - (node /ga/ops/deploy/ga-cameras.mjs /tmp/ga-cameras.json || echo "ga-cameras failed: engine packs only"); ./node_modules/.bin/vite build --configLoader native --config /ga/ops/deploy/gev-static.vite.config.mjs && node /ga/ops/deploy/rebrand-dist.mjs /app/dist && exec ./node_modules/.bin/vite preview --configLoader native --config /ga/ops/deploy/gev-static.vite.config.mjs --host 0.0.0.0 --port 4173 --strictPort
+      - '(node /ga/ops/deploy/ga-cameras.mjs /tmp/ga-cameras.json || echo "ga-cameras failed: engine packs only"); ./node_modules/.bin/vite build --configLoader native --config /ga/ops/deploy/gev-static.vite.config.mjs && node /ga/ops/deploy/rebrand-dist.mjs /app/dist && exec ./node_modules/.bin/vite preview --configLoader native --config /ga/ops/deploy/gev-static.vite.config.mjs --host 0.0.0.0 --port 4173 --strictPort'
     healthcheck:
       start_period: 600s

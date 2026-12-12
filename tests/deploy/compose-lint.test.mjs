@@ -129,6 +129,14 @@ test('failing fixture: every violation is caught', () => {
   assert.ok(lint(parse(GOOD), ['GEMINI_API_KEY=AIzaSyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA']).some((p) => /env file/.test(p)), 'secret in env file');
 });
 
+// T12 edge (server-deploy 48969321924 died: "services.gev.command.2 must be a string"): an unquoted "- item" holding ": "
+// is a YAML map, not a string. Every compose file must quote such items.
+export const unquotedColonItems = (text) => text.split(/\r?\n/).filter((l) => /^\s*- [^'"[{>|]/.test(l) && /: /.test(l.replace(/\s#.*$/, '')));
+test('no unquoted list item with ": " in any compose file', () => {
+  for (const f of ['ops/deploy/docker-compose.yml', 'ops/deploy/docker-compose.preview.yml']) assert.deepEqual(unquotedColonItems(read(f)), [], `${f}: quote these list items`);
+  assert.equal(unquotedColonItems('    - echo "failed: x"').length, 1, 'guard: the 12-12 breaking line is caught');
+});
+
 // Owner 2026-12-06 "We're not God's eye view, we're God's atlas": the server map (live.godsatlas.com) is rebranded by the proxy.
 test('proxy rewrites the God\'s Eye View brand on the served map, keeps plain upstream text, and keeps the noindex header', () => {
   const conf = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../../ops/proxy/nginx.allowlist.conf'), 'utf8');
