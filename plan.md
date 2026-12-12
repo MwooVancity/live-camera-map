@@ -3,10 +3,10 @@
 Goal: every GEV layer on our own pages, globe-first, licensed. Old: docs/archive/.
 
 ## Next (top to bottom; the Stop hook reads this heading)
-0. (S40) Owner said yes 12-12, doing: convert 5-step + edge-case rules to result checks, delete unused rules.
+0. (S40) Engineering reset 12-12: data/coverage.json = live count vs source total per layer (7 thin, 66 unknown, 5 narrow); next: scoreboard script measures every layer after each deploy; fix worst red first (20000 cap x5, aqhi bug, inat). Reopened A1 A2 P1 A8 P8.
 HOW: ops/harness/hard-rules.json (16 rules, test hard-rules.test.mjs) + docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md (prompts, definition of done). No layer is done until R2 browser proof.
 1. (S40) Round-3 left 12-12 (wf_d78bd0bd): T07 A1 sourceCount/keptCount; T13 heat engine route. T11 P6 `video` field (main session). T06 T07 T08 T10 UI edits not done.
-1b. (S40) Proof gaps: read browser-layers run 48969899659 (Q3 158/158, 27 ex-empty ok); evocm = 20000 = maxFeatures cap?; A8 needs browser test card:true + data/browser-proof.json; T05 390 px reason shot; deploy continue-on-error hides fails; Verifier refuted T01 T03-T06 T08 (named tests not in commit; T04 rebase ran hooks off).
+1b. (S40) Proof gaps: A8 browser card proof (data/browser-proof.json); T05 390 px reason shot; deploy continue-on-error hides fails.
 2. OWNER: finish BODS, Network Rail, opentransportdata.swiss, ECMWF (GloFAS) with a password; Estonia DATEX; sign in to TDX and 511NY (saved logins) to copy keys; go-live word; Iceland pictures; replies to IAEA (page link) and GBIF; UCDP token; Fuel UK; Roundshot; Sweden login; FAA WeatherCams email
 4. OWNER before go-live: send a test mail to the contact address; Search Console; then say "go live". IAEA wants the nuclear page link.
 6. (S21) trails + power lines: run 12-12 11:21 UTC wrote data/reference/osm-lines.json (LU: 482 hiking routes, 429 power-line ways). Next: globe layers reading it + phone/desktop screenshots.

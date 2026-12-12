@@ -1,0 +1,416 @@
+{
+ "_note": "Coverage target per layer (owner 12-12: air quality shipped 5 of thousands and was called done). live = godsatlas.com/engine-data/<id>.geojson features (12-12). total = the source's own count, not our query. Test: tests/registry/coverage.test.mjs. Kinds: known (ratio checked), by-design (owner must approve the narrow scope), unknown (no total yet).",
+ "checked": "2026-12-12",
+ "min": 0.9,
+ "layers": {
+  "airports": {
+   "live": 5282,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "airquality": {
+   "live": 5,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "airspace": {
+   "live": null,
+   "kind": "unknown",
+   "why": "drawn by the engine itself (no engine-data file); not checked"
+  },
+  "alerts": {
+   "live": 514,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "aqhi": {
+   "live": 0,
+   "kind": "known",
+   "total": 121,
+   "from": "api.weather.gc.ca aqhi-observations-realtime latest=true numberMatched (12-12)",
+   "why": "read() drops every row: field-name bug"
+  },
+  "argo": {
+   "live": 3120,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "aurora": {
+   "live": 2,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "bikes": {
+   "live": 1645,
+   "kind": "by-design",
+   "why": "5 fixed cities",
+   "ownerApproved": false
+  },
+  "bolides": {
+   "live": 89,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "borderwait": {
+   "live": 76,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "buoycams": {
+   "live": 62,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "caalerts": {
+   "live": 0,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "cityplanes": {
+   "live": null,
+   "kind": "by-design",
+   "why": "fixed city panels",
+   "ownerApproved": false
+  },
+  "coral": {
+   "live": 214,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "cyclones": {
+   "live": null,
+   "kind": "unknown",
+   "why": "drawn by the engine itself (no engine-data file); not checked"
+  },
+  "dams": {
+   "live": null,
+   "kind": "unknown",
+   "why": "drawn by the engine itself (no engine-data file); not checked"
+  },
+  "datacenters": {
+   "live": null,
+   "kind": "unknown",
+   "why": "drawn by the engine itself (no engine-data file); not checked"
+  },
+  "drought": {
+   "live": 1,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "dwdwarn": {
+   "live": 156,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "emscfelt": {
+   "live": 29,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "eonet": {
+   "live": 38,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "epic": {
+   "live": 12,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "evde": {
+   "live": 401,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "evfr": {
+   "live": 99,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "evocm": {
+   "live": 20000,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "faastatus": {
+   "live": 1,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "fires": {
+   "live": 24,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "flights": {
+   "live": null,
+   "kind": "unknown",
+   "why": "drawn by the engine itself (no engine-data file); not checked"
+  },
+  "floodeng": {
+   "live": 4,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "fuelfr": {
+   "live": 1500,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "gbif": {
+   "live": null,
+   "kind": "unknown",
+   "why": "drawn by the engine itself (no engine-data file); not checked"
+  },
+  "gvp": {
+   "live": 1209,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "heat": {
+   "live": null,
+   "kind": "unknown",
+   "why": "drawn by the engine itself (no engine-data file); not checked"
+  },
+  "heritage": {
+   "live": 1884,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "imocams": {
+   "live": 6,
+   "kind": "by-design",
+   "why": "6 hard-coded cameras",
+   "ownerApproved": false
+  },
+  "inat": {
+   "live": 200,
+   "kind": "known",
+   "total": 5417,
+   "from": "api.inaturalist.org/v1/observations same filters per_page=0 total_results (12-12)",
+   "why": "per_page=200, first page only"
+  },
+  "jmacams": {
+   "live": 95,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "jmawarn": {
+   "live": 30,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "launches": {
+   "live": null,
+   "kind": "unknown",
+   "why": "drawn by the engine itself (no engine-data file); not checked"
+  },
+  "meteors": {
+   "live": 1614,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "milair": {
+   "live": 45,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "mines": {
+   "live": 20000,
+   "kind": "known",
+   "total": 44929,
+   "from": "data/reference/mining-areas.json rows",
+   "why": "engine maxFeatures 20000"
+  },
+  "news": {
+   "live": 159,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "no2": {
+   "live": null,
+   "kind": "unknown",
+   "why": "drawn by the engine itself (no engine-data file); not checked"
+  },
+  "npscams": {
+   "live": 234,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "nuclear": {
+   "live": 373,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "nukeout": {
+   "live": 55,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "parks": {
+   "live": 20000,
+   "kind": "known",
+   "total": 87535,
+   "from": "data/reference/wikidata-parks.json rows",
+   "why": "engine maxFeatures 20000"
+  },
+  "peaks": {
+   "live": 20000,
+   "kind": "known",
+   "total": 87573,
+   "from": "data/reference/wikidata-peaks.json rows",
+   "why": "engine maxFeatures 20000"
+  },
+  "pegel": {
+   "live": 689,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "phenocam": {
+   "live": 441,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "ports": {
+   "live": 3809,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "powerplants": {
+   "live": 20000,
+   "kind": "known",
+   "total": 44309,
+   "from": "data/reference/osm-power-plants.json rows",
+   "why": "engine maxFeatures 20000"
+  },
+  "quakes": {
+   "live": null,
+   "kind": "unknown",
+   "why": "drawn by the engine itself (no engine-data file); not checked"
+  },
+  "radio": {
+   "live": null,
+   "kind": "unknown",
+   "why": "drawn by the engine itself (no engine-data file); not checked"
+  },
+  "rivercams": {
+   "live": 963,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "rivflood": {
+   "live": 38,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "safecast": {
+   "live": 159,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "seaice": {
+   "live": null,
+   "kind": "unknown",
+   "why": "drawn by the engine itself (no engine-data file); not checked"
+  },
+  "ships": {
+   "live": 231,
+   "kind": "by-design",
+   "why": "Finland AIS only",
+   "ownerApproved": false
+  },
+  "snowdepth": {
+   "live": 2024,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "sondes": {
+   "live": 152,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "spacewx": {
+   "live": 1,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "stations": {
+   "live": null,
+   "kind": "unknown",
+   "why": "drawn by the engine itself (no engine-data file); not checked"
+  },
+  "sun": {
+   "live": 0,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "tides": {
+   "live": 239,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "trains": {
+   "live": null,
+   "kind": "unknown",
+   "why": "drawn by the engine itself (no engine-data file); not checked"
+  },
+  "trainsus": {
+   "live": null,
+   "kind": "unknown",
+   "why": "drawn by the engine itself (no engine-data file); not checked"
+  },
+  "transitus": {
+   "live": 277,
+   "kind": "by-design",
+   "why": "Boston buses + Philadelphia trolleys only",
+   "ownerApproved": false
+  },
+  "travel": {
+   "live": 193,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "tsunami": {
+   "live": 2,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "viewpoints": {
+   "live": 20000,
+   "kind": "known",
+   "total": 90281,
+   "from": "data/reference/osm-viewpoints.json rows",
+   "why": "engine maxFeatures 20000 (ops/deploy/engine-entries.json)"
+  },
+  "volcanoes": {
+   "live": 3,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "whales": {
+   "live": 99,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "wind": {
+   "live": null,
+   "kind": "unknown",
+   "why": "drawn by the engine itself (no engine-data file); not checked"
+  },
+  "wind_us": {
+   "live": 1825,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "wmowarn": {
+   "live": 57,
+   "kind": "unknown",
+   "why": "no source total checked yet"
+  },
+  "wrecks": {
+   "live": null,
+   "kind": "unknown",
+   "why": "drawn by the engine itself (no engine-data file); not checked"
+  }
+ }
+}

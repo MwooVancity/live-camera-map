@@ -83,7 +83,7 @@
                 "id": "P1",
                 "item": "Prompt 1: per-layer visual parity matrix vs the real renderer",
                 "decision": "do",
-                "status": "done",
+                "status": "todo",
                 "ref": "R2 browser test produces it; data/visual-parity.json + tests/registry/visual-parity.test.mjs (runs 48928016910, 48934432910, 48940846115; 12-12 T04 rebuilt dist, open-globe 4/4 pass)"
             },
             {
@@ -132,7 +132,7 @@
                 "id": "P8",
                 "item": "Prompt 8: freshness and failure handling",
                 "decision": "do",
-                "status": "done",
+                "status": "todo",
                 "ref": "R6 (visible stale label still open)"
             },
             {
@@ -483,14 +483,14 @@
                 "id": "A1",
                 "item": "Data-integrity gate per layer: source count vs kept count, pagination done, cap hit flagged on the card, zero-row and last-known-good checks",
                 "decision": "do",
-                "status": "done",
+                "status": "todo",
                 "ref": "T5 12-12: engine-data/[id].geojson.js sourceCount/keptCount/capped + card note; guard tests/registry/data-integrity.test.mjs. ops/deploy/engine-layers.mjs maxFeatures 20000 (6 layers at cap, gap-report T01)"
             },
             {
                 "id": "A2",
                 "item": "Fix airquality 0 rows live, or show the real reason on the layer",
                 "decision": "do",
-                "status": "done",
+                "status": "todo",
                 "ref": "gap-report T02; site/tests/empty-layers.test.mjs (R13)"
             },
             {
@@ -532,7 +532,7 @@
                 "id": "A8",
                 "item": "Acceptance for a layer = its own browser draw + card, never the open-globe 4/4 test",
                 "decision": "do",
-                "status": "done",
+                "status": "todo",
                 "ref": "T09 round 3: acceptance() in ops/deploy/layers-spec.mjs, guard tests/registry/layers-spec.test.mjs; T6: browser-layers card click + data/browser-proof.json, guard tests/registry/browser-proof.test.mjs"
             },
             {
