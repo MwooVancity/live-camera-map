@@ -5,7 +5,7 @@ Start: `plan.md` `## Next`. Precedence: SPEC > ARCHITECTURE > layers.spec.json >
 - What: `SPEC.md`. How: `ARCHITECTURE.md` (engine-way data rule). Layers: `layers.spec.json`, `data/layer-index.json`. Ops: `docs/deploy/runbook.md`. Pages: `site/PAGES.md`. Repo: `README.md`, `data/camera-registry/README.md`.
 - Done-ness: `data/scoreboard.json`, `data/coverage.json`, `data/browser-proof.json`, `data/world-coverage.json`, `data/gap-candidates.json`, `data/gap-report.json`.
 - Licences: `data/source-permissions.json`, `data/source-permissions.manual.json`, `data/permission-requests.json`, `data/owner-approvals.json`, `data/source-cards.json`, `docs/source-audits/` (evidence).
-- Engine: `data/engine-docs-read.json`, `data/engine-runtime-inventory.json`, `data/route-inventory.json`, `data/gev-parity.json`, `data/gev-parity-overrides.json`, `data/gev-design-tokens.json`, `data/visual-parity.json`, `data/traffic-parity.json`, `data/argos-maps-matrix.json`.
+- Engine: `data/engine-deviations.json`, `data/engine-docs-read.json`, `data/engine-runtime-inventory.json`, `data/route-inventory.json`, `data/gev-parity.json`, `data/gev-parity-overrides.json`, `data/gev-design-tokens.json`, `data/visual-parity.json`, `data/traffic-parity.json`, `data/argos-maps-matrix.json`.
 - Server: `data/host-limits.json`, `data/proxy-allowlist.json`, `data/exclusion-map.json`, `data/places.json`.
 - Rules and mistakes: `ops/harness/hard-rules.json`, `ops/harness/failures.jsonl`. AI debates: `docs/chatgpt-prompts/` (`docs/chatgpt-prompts/actions.json`). Old text: `docs/archive/`.
 
@@ -20,12 +20,12 @@ Trusted, beautiful, free live-world atlas: every layer on a glowing 3D globe, pl
 - Product and design choices: pick what is best for the user, build the smallest test of it, prove it with screenshots or numbers, report. Ask only for passwords, payment, go-live or an irreversible step.
 
 ## Engine first
-- Before any feature, read the engine's docs and code for it to the last line (data/engine-docs-read.json). A feature the engine has is used, never rebuilt.
-- Fetch, cache and throttle the engine's way (ARCHITECTURE.md data rule; our Overpass job got the IP banned).
+- HARD (owner 12-12 "do what the engine does... unless we can do it better"): the engine's layer, entry, fetch, cache and throttle are the default; copy them, do not redesign. Ours only where the engine has none, or with a `data/engine-deviations.json` row measured on both sides (ours > engine, same day, same unit). engine-deviations.test.mjs; its todo list only shrinks.
+- Before any feature, read the engine's docs and code for it to the last line (data/engine-docs-read.json).
 
 ## Truth (owner 12-08 "I never want you to lie again")
 - Every fact names its proof read THIS session. "Done/live/pushed" only after reading the real result. Unchecked = "I haven't checked". Wrong = say so first, unasked.
-- "Can't / no data": first open the agency's own feed or page.
+- "Can't / no data": open the agency's own feed first.
 
 ## Media (owner 12-08)
 - Source has a picture, video, GIF or stream = card shows it as the source serves it: hotlink where allowed; engine pass-through (no storing or converting) only if the source row quotes caching/redistribution allowed (12-12 rewrite).

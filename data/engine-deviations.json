@@ -1,0 +1,5 @@
+{
+ "_rule": "CLAUDE.md Engine first: do what the engine does. A layer may fetch a source the engine also fetches only with a row here measured from both sides (ours vs engine, same day, same unit). tests/registry/engine-deviations.test.mjs.",
+ "rows": [],
+ "todo": ["quakes", "alerts", "trains", "eonet", "gvp", "heritage", "nuclear", "rivflood", "jmacams", "no2", "seaice", "gbif"]
+}
