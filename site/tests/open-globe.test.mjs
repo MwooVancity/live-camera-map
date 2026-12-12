@@ -16,7 +16,11 @@ const pages = readPages();
 const layerRoutes = [...pages.keys()].filter((r) => /^\/layers\/[^/]+\/[^/]+\/$/.test(r));
 const slugOf = (r) => r.split('/')[3];
 const live = new Map(entries.entries.map((e) => [e.id, e]));
-const byToken = new Map(entries.ledger.filter(([id]) => live.has(id)).map(([id, t]) => [t, live.get(id)]));
+// HARD rule 12-12: some layers open the ENGINE's own library entry (layer-looks.mjs ENGINE_LIB), coded in gev/src/library/ledger.json
+import gevLedger from '../../gev/src/library/ledger.json' with { type: 'json' };
+import { ENGINE_LIB } from '../src/lib/layer-looks.mjs';
+for (const gid of Object.values(ENGINE_LIB)) live.set(gid, JSON.parse(readFileSync(new URL(`../../gev/src/library/entries/${gid}.json`, import.meta.url), 'utf8')));
+const byToken = new Map([...gevLedger, ...entries.ledger].filter(([id]) => live.has(id)).map(([id, t]) => [t, live.get(id)]));
 // pages whose layer the engine does not draw yet (layers.spec.json engine.mode none): no link, rather than a link to an empty globe
 const specRows = spec.layers || spec;
 const noEngine = new Set(LAYER_PAGES.filter((p) => specRows.find((x) => x.id === p.id)?.engine?.mode === 'none').map((p) => p.slug));

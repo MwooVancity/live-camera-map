@@ -1,5 +1,5 @@
 // layers.spec.json must cover every data job, name only real engine targets, claim browser proof only with a file, and match its generator.
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { build, matrixProblems, acceptance, geometryOf } from '../../ops/deploy/layers-spec.mjs';
 
@@ -11,7 +11,7 @@ const ids = new Set(spec.map((r) => r.id));
 for (const id of Object.keys(index)) assert.ok(ids.has(id), `layers.spec.json has no record for data job "${id}"`);
 const { REGISTERED_LAYER_IDS } = await import(new URL('gev/src/data/layerState.js', root).href);
 const native = new Set(REGISTERED_LAYER_IDS);
-const lib = new Set(JSON.parse(readFileSync(new URL('ops/deploy/engine-entries.json', root), 'utf8')).entries.map((e) => e.id));
+const lib = new Set([...JSON.parse(readFileSync(new URL('ops/deploy/engine-entries.json', root), 'utf8')).entries.map((e) => e.id), ...readdirSync(new URL('gev/src/library/entries/', root)).map((f) => f.replace(/\.json$/, ''))]);
 for (const r of spec) {
   const { mode, target } = r.engine;
   if (mode === 'native') assert.ok(native.has(target), `${r.id}: unknown engine target "${target}"`);

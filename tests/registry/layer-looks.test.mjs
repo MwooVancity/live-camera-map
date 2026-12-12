@@ -18,7 +18,8 @@ for (const [part, engineId] of Object.entries(ENGINE)) {
   assert.ok(routes.has(engineId), `"${part}" maps to engine layer "${engineId}", which has no one-click route in site/src/lib/layers.mjs LAYERS`);
 }
 const lib = new Set(JSON.parse(readFileSync(new URL('ops/deploy/engine-entries.json', root), 'utf8')).entries.map((e) => e.id.replace(/^ga-/, '').replace(/-/g, '_')));
-const missing = Object.keys(index).filter((p) => !(p in ENGINE) && !lib.has(p));
+const { ENGINE_LIB } = await import('../../site/src/lib/layer-looks.mjs');
+const missing = Object.keys(index).filter((p) => !(p in ENGINE) && !(p in ENGINE_LIB) && !lib.has(p));
 assert.ok(missing.length <= NOT_IN_ENGINE_MAX,
   `${missing.length} layers not drawn by the 3D engine (max ${NOT_IN_ENGINE_MAX}). New layers must be engine-drawn: ${missing.join(' ')}`);
 assert.equal(missing.length, NOT_IN_ENGINE_MAX, `ratchet: set NOT_IN_ENGINE_MAX to ${missing.length} in site/src/lib/layer-looks.mjs`);

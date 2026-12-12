@@ -17,7 +17,10 @@ export async function build() {
   const ee = json('ops/deploy/engine-entries.json');
   const lib = new Map(ee.entries.map((e) => [e.id.replace(/^ga-/, '').replace(/-/g, '_'), e.id]));
   const entry = new Map(ee.entries.map((e) => [e.id, e]));
-  const token = new Map(ee.ledger);
+  const { ENGINE_LIB } = await import(new URL('site/src/lib/layer-looks.mjs', root).href);
+  const gevLedger = json('gev/src/library/ledger.json');
+  for (const [part, gid] of Object.entries(ENGINE_LIB)) { lib.set(part, gid); entry.set(gid, json(`gev/src/library/entries/${gid}.json`)); }
+  const token = new Map([...(Array.isArray(gevLedger) ? gevLedger : gevLedger.ledger || []), ...ee.ledger]);
   const { LAYERS, layerUrl } = await import(new URL('site/src/lib/layers.mjs', root).href);
   const routes = new Map(LAYERS.map((l) => [l.id, l]));
   const perms = new Map(json('data/source-permissions.json').sources.map((s) => [s.id, s.commercialStatus]));
