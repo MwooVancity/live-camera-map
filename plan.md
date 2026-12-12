@@ -5,7 +5,7 @@ Goal: every GEV layer on our own pages, globe-first, licensed. Old: docs/archive
 ## Next (top to bottom; the Stop hook reads this heading)
 HOW: ops/harness/hard-rules.json (16 rules, test hard-rules.test.mjs) + docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md (prompts, definition of done). No layer is done until R2 browser proof.
 1. WAITING 2026-12-12 on: wf_d78bd0bd. (S40) Round-2 left 12-12: T02 airquality 0 rows (read deploy log); T06 T07 T08 T10 edits blocked by GEV-first hook in subagents; T08 parity rows+commit; T16 waits T20; T17 390 px; Q3 12 broken views; heat route.
-1b. (S40) Edge tests proven to fail with guard reverted: T04 T05 T09 T13 (T11: no test, record only). Left: undefinedT02 no commit.
+1b. (S40) Edge tests proven to fail with guard reverted: T04 T05 T09 T13 (T11: no test, record only). Left: T02 no commit.
 2. OWNER: finish BODS, Network Rail, opentransportdata.swiss, ECMWF (GloFAS) with a password; Estonia DATEX; sign in to TDX and 511NY (saved logins) to copy keys; go-live word; Iceland pictures; replies to IAEA (page link) and GBIF; UCDP token; Fuel UK; Roundshot; Sweden login; FAA WeatherCams email
 4. OWNER before go-live: send a test mail to the contact address; Search Console; then say "go live". IAEA wants the nuclear page link.
 6. WAITING 2026-12-12 on: overpass-api.de queue (502 08:5x). (S21) trails + power lines: Overpass run 12-12 08:47 UTC wrote data/reference/osm-lines.json (LU: 429 power-line ways, 0 hiking routes: query fixed to out body geom). Rerun when Overpass has room, then add layers + screenshots.
