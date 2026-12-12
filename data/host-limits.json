@@ -1,0 +1,15 @@
+{
+  "note": "Published request limits, each read on the operator's own page 2026-12-12 (packet docs/chatgpt-prompts/2026-12-12-host-rate-limits.md). ops/importers/layers.mjs spaces requests to a listed host by 60000/perMinute ms. Hosts not listed: no published limit verified; default = one request at a time, one try, stop on 429/403.",
+  "hosts": {
+    "api.openaq.org": { "perMinute": 60, "quote": "60 / minute; 2,000 / hour (free tier)", "url": "https://docs.openaq.org/using-the-api/rate-limits" },
+    "meri.digitraffic.fi": { "perMinute": 60, "quote": "tie/meri.digitraffic.fi V1 interfaces: 60 per minute per IP without Digitraffic-User header; compression mandatory", "url": "https://www.digitraffic.fi/en/support/instructions/" },
+    "rata.digitraffic.fi": { "perMinute": 60, "quote": "General restriction: 60 per minute per IP without Digitraffic-User header", "url": "https://www.digitraffic.fi/en/support/instructions/" },
+    "tie.digitraffic.fi": { "perMinute": 60, "quote": "tie/meri.digitraffic.fi V1 interfaces: 60 per minute per IP", "url": "https://www.digitraffic.fi/en/support/instructions/" },
+    "weathercam.digitraffic.fi": { "perMinute": 60, "quote": "Weather camera images: 60 per minute per IP", "url": "https://www.digitraffic.fi/en/support/instructions/" },
+    "api.tfl.gov.uk": { "perMinute": 500, "quote": "500 Requests per min (registered product)", "url": "https://api-portal.tfl.gov.uk/faq" },
+    "511ga.org": { "perMinute": 10, "quote": "Throttling is enabled. Ten calls every 60 seconds.", "url": "https://511ga.org/developers/doc" },
+    "511.alaska.gov": { "perMinute": 10, "quote": "Throttling is enabled. Ten calls every 60 seconds.", "url": "https://511.alaska.gov/developers/doc" },
+    "query.wikidata.org": { "perMinute": 60, "quote": "60 seconds of processing time each 60 seconds; 30 error queries per minute; 5 parallel queries per IP; send a good User-Agent", "url": "https://www.mediawiki.org/wiki/Wikidata_Query_Service/User_Manual" },
+    "api.weather.gov": { "perMinute": null, "quote": "The rate limit is not public information ... A User Agent is required to identify your application.", "url": "https://www.weather.gov/documentation/services-web-api" }
+  }
+}

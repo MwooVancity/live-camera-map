@@ -1,0 +1,34 @@
+// Run: node --test tests/conditions/host-limits.test.mjs
+// T15 / P9: each host's published limit (data/host-limits.json, read on the operator's page) spaces our requests.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { fetch, gapMs } from '../../ops/importers/layers.mjs';
+
+const { hosts } = JSON.parse(readFileSync(new URL('../../data/host-limits.json', import.meta.url), 'utf8'));
+
+test('every row names its proof: https URL, quote, perMinute number or null', () => {
+  for (const [h, r] of Object.entries(hosts)) {
+    assert.match(r.url, /^https:\/\//, h);
+    assert.ok(r.quote?.length > 10, h);
+    assert.ok(r.perMinute === null || (Number.isFinite(r.perMinute) && r.perMinute > 0), h);
+  }
+});
+
+test('every listed host is still used by an importer (no stale rows)', () => {
+  const dir = new URL('../../ops/importers/', import.meta.url), lib = new URL('lib/', dir);
+  const src = [...readdirSync(dir).filter((f) => f.endsWith('.mjs')).map((f) => readFileSync(new URL(f, dir), 'utf8')), ...readdirSync(lib).filter((f) => f.endsWith('.mjs')).map((f) => readFileSync(new URL(f, lib), 'utf8'))].join('\n');
+  for (const h of Object.keys(hosts)) assert.ok(src.includes('//' + h), `${h} is in host-limits.json but no importer calls it`);
+});
+
+test('two requests to a limited host are spaced by its published limit; unlisted hosts are not slowed', async () => {
+  const at = [], real = globalThis.fetch;
+  globalThis.fetch = async () => { at.push(Date.now()); return new Response('{}'); };
+  try {
+    assert.equal(gapMs('api.openaq.org'), 1000);
+    await Promise.all([fetch('https://api.openaq.org/v3/a'), fetch('https://api.openaq.org/v3/b')]);
+    assert.ok(at[1] - at[0] >= 990, `openaq asked twice ${at[1] - at[0]} ms apart (limit 60/min)`);
+    assert.equal(gapMs('example.org'), 0);
+    const t = Date.now(); await fetch('https://example.org/x'); assert.ok(Date.now() - t < 500);
+  } finally { globalThis.fetch = real; }
+});

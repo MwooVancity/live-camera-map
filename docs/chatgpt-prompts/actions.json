@@ -139,8 +139,8 @@
                 "id": "P9",
                 "item": "Prompt 9: per-host politeness budget for every importer",
                 "decision": "do",
-                "status": "todo",
-                "ref": "layers importer: 429/403 stops the host for the run, 1 request at a time per host, 1 fetch per URL (tests/conditions/layers-polite.test.mjs); left: each source published limit (ChatGPT research packet)"
+                "status": "done",
+                "ref": "layers importer: 429/403 stops the host for the run, 1 request at a time per host, 1 fetch per URL (tests/conditions/layers-polite.test.mjs); published limits per host in data/host-limits.json space requests (tests/conditions/host-limits.test.mjs); packet docs/chatgpt-prompts/2026-12-12-host-rate-limits.md"
             },
             {
                 "id": "P10",
@@ -453,6 +453,29 @@
                 "decision": "do",
                 "status": "todo",
                 "ref": "docs/chatgpt-prompts/2026-12-07-godsviewai-audit.md (to refresh)"
+            }
+        ],
+        "2026-12-12-host-rate-limits.md": [
+            {
+                "id": "H1",
+                "item": "One request at a time is not a rate: space requests by each host published limit",
+                "decision": "do",
+                "status": "done",
+                "ref": "data/host-limits.json + ops/importers/layers.mjs gapMs, tests/conditions/host-limits.test.mjs"
+            },
+            {
+                "id": "H2",
+                "item": "5 s default spacing for unlisted hosts and a persisted cross-run scheduler",
+                "decision": "reject",
+                "status": "done",
+                "reason": "each URL is fetched once per run, runs are a few per day, and no unlisted host has answered 429; revisit on the first 429 from an unlisted host"
+            },
+            {
+                "id": "H3",
+                "item": "Verify the limits ChatGPT named that I could not open: iNaturalist (403), adsb.lol 500/day, EIA, NWS alerts 30 s, other 511 hosts, which hosts sit behind api.data.gov",
+                "decision": "do",
+                "status": "todo",
+                "ref": "data/host-limits.json rows; packet ANSWER section lists each as UNKNOWN"
             }
         ]
     }

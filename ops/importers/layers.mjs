@@ -9,9 +9,12 @@ import { UA } from './lib/conditions.mjs';
 import { isEnabled } from '../../tests/licensing/gate.mjs';
 import { enrich } from '../../site/src/lib/places-assign.mjs';
 // every fetch in this file: a host that answered 429/403 is not asked again this run (P9; never retry 429/403)
-// and one request at a time per host (6 parts run at once, some share a host)
-const LANE = new Map();
-const fetch = (u, o) => { const host = new URL(String(u)).host; const go = (LANE.get(host) || Promise.resolve()).catch(() => {}).then(async () => { if (REFUSED.has(host)) throw new Error('host refused earlier this run, not asked again'); const r = await globalThis.fetch(u, o); if (r.status === 429 || r.status === 403) REFUSED.add(host); return r; }); LANE.set(host, go); return go; };
+// and one request at a time per host (6 parts run at once, some share a host), spaced by the host's published
+// limit in data/host-limits.json (60000/perMinute ms; T15, test tests/conditions/host-limits.test.mjs)
+const LANE = new Map(), LAST = new Map();
+const LIMITS = JSON.parse(readFileSync(new URL('../../data/host-limits.json', import.meta.url), 'utf8')).hosts;
+export const gapMs = (host) => (LIMITS[host]?.perMinute > 0 ? Math.ceil(60000 / LIMITS[host].perMinute) : 0);
+export const fetch = (u, o) => { const host = new URL(String(u)).host; const go = (LANE.get(host) || Promise.resolve()).catch(() => {}).then(async () => { if (REFUSED.has(host)) throw new Error('host refused earlier this run, not asked again'); const wait = (LAST.get(host) || 0) + gapMs(host) - Date.now(); if (wait > 0) await new Promise((r) => setTimeout(r, wait)); LAST.set(host, Date.now()); const r = await globalThis.fetch(u, o); if (r.status === 429 || r.status === 403) REFUSED.add(host); return r; }); LANE.set(host, go); return go; };
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const MAP = 'https://worldtrafficcameras-map.pages.dev/api/'; // our own copies, made by ops/deploy/gev-snapshots.mjs from the agencies' feeds
