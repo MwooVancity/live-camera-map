@@ -26,9 +26,9 @@
    "scheduled"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -57,9 +57,9 @@
   "feeds": "our-job",
   "fields": [],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -126,9 +126,9 @@
    "severity"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -163,9 +163,9 @@
    "time"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -200,9 +200,9 @@
    "ocean"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -237,9 +237,9 @@
    "southmost"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -278,9 +278,9 @@
    "name"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -314,9 +314,9 @@
    "lon"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -357,9 +357,9 @@
    "walk"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -395,9 +395,9 @@
    "name"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -436,9 +436,9 @@
    "type"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -508,9 +508,9 @@
    "sst"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -643,9 +643,9 @@
    "week"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -682,9 +682,9 @@
    "severity"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -721,9 +721,9 @@
    "time"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -760,9 +760,9 @@
    "url"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -796,9 +796,9 @@
    "lon"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -835,9 +835,9 @@
    "state"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -876,9 +876,9 @@
    "town"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -907,9 +907,9 @@
   "feeds": "our-job",
   "fields": [],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -945,9 +945,9 @@
    "name"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -986,9 +986,9 @@
    "updated"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -1062,9 +1062,9 @@
    "severity"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -1104,9 +1104,9 @@
    "town"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -1172,9 +1172,9 @@
    "vn"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -1238,9 +1238,9 @@
    "name"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -1276,9 +1276,9 @@
    "page"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -1318,9 +1318,9 @@
    "sci"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -1354,9 +1354,9 @@
    "name"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -1392,9 +1392,9 @@
    "top"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -1467,9 +1467,9 @@
    "stations"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -1509,9 +1509,9 @@
    "type"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -1547,9 +1547,9 @@
    "lon"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -1587,9 +1587,9 @@
    "url"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -1654,9 +1654,9 @@
    "url"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -1693,9 +1693,9 @@
    "status"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -1733,9 +1733,9 @@
    "pct"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -1771,9 +1771,9 @@
    "wiki"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -1809,9 +1809,9 @@
    "wiki"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -1849,9 +1849,9 @@
    "state"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -1890,9 +1890,9 @@
    "what"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -1932,9 +1932,9 @@
    "type"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -1972,9 +1972,9 @@
    "start"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -2075,9 +2075,9 @@
    "site"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -2120,9 +2120,9 @@
    "units"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -2157,9 +2157,9 @@
    "place"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -2224,9 +2224,9 @@
    "to"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -2263,9 +2263,9 @@
    "name"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -2303,9 +2303,9 @@
    "up"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -2338,9 +2338,9 @@
    "what"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -2408,9 +2408,9 @@
    "pics"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -2449,9 +2449,9 @@
    "state"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -2556,9 +2556,9 @@
    "route"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -2596,9 +2596,9 @@
    "url"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -2637,9 +2637,9 @@
    "url"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -2675,9 +2675,9 @@
    "osm"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -2719,9 +2719,9 @@
    "url"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -2757,9 +2757,9 @@
    "time"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -2826,9 +2826,9 @@
    "year"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {
@@ -2865,9 +2865,9 @@
    "top"
   ],
   "card": [
+   "time",
    "info1",
    "info2",
-   "info3",
    "link"
   ],
   "done": {

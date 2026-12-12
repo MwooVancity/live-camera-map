@@ -23,9 +23,9 @@
     "color": "#bde0fe",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -79,9 +79,9 @@
     "color": "#a0e7a0",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -135,9 +135,9 @@
     "color": "#ff5d8f",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -191,9 +191,9 @@
     "color": "#7cffb2",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -247,9 +247,9 @@
     "color": "#4cc9f0",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -303,9 +303,9 @@
     "color": "#7cff9e",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -359,9 +359,9 @@
     "color": "#ff7eb6",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -415,9 +415,9 @@
     "color": "#ffd166",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -471,9 +471,9 @@
     "color": "#f15bb5",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -527,9 +527,9 @@
     "color": "#a0c4ff",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -583,9 +583,9 @@
     "color": "#ff9ecb",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -639,9 +639,9 @@
     "color": "#ff7f50",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -695,9 +695,9 @@
     "color": "#d4a373",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -751,9 +751,9 @@
     "color": "#f4a261",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -807,9 +807,9 @@
     "color": "#ffd166",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -863,9 +863,9 @@
     "color": "#ffb703",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -919,9 +919,9 @@
     "color": "#9bf6ff",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -975,9 +975,9 @@
     "color": "#80ffdb",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -1031,9 +1031,9 @@
     "color": "#64dfdf",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -1087,9 +1087,9 @@
     "color": "#06d6a0",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -1143,9 +1143,9 @@
     "color": "#fee440",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -1199,9 +1199,9 @@
     "color": "#ff6b35",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -1255,9 +1255,9 @@
     "color": "#4895ef",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -1311,9 +1311,9 @@
     "color": "#80ed99",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -1400,9 +1400,9 @@
     "color": "#e85d04",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -1456,9 +1456,9 @@
     "color": "#e9c46a",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -1512,9 +1512,9 @@
     "color": "#90e0ef",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -1568,9 +1568,9 @@
     "color": "#ffafcc",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -1624,9 +1624,9 @@
     "color": "#ff6b35",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -1680,9 +1680,9 @@
     "color": "#ff006e",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -1736,9 +1736,9 @@
     "color": "#fff3b0",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -1792,9 +1792,9 @@
     "color": "#ff8fa3",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -1848,9 +1848,9 @@
     "color": "#d4a373",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -1904,9 +1904,9 @@
     "color": "#ffb703",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -1993,9 +1993,9 @@
     "color": "#95d5b2",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -2049,9 +2049,9 @@
     "color": "#c6ff00",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -2105,9 +2105,9 @@
     "color": "#c77dff",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -2161,9 +2161,9 @@
     "color": "#52b788",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -2217,9 +2217,9 @@
     "color": "#e9ecef",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -2273,9 +2273,9 @@
     "color": "#90e0ef",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -2329,9 +2329,9 @@
     "color": "#b5e48c",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -2385,9 +2385,9 @@
     "color": "#ffd6a5",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -2441,9 +2441,9 @@
     "color": "#ffd60a",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -2497,9 +2497,9 @@
     "color": "#48cae4",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -2553,9 +2553,9 @@
     "color": "#3a86ff",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -2609,9 +2609,9 @@
     "color": "#c7f464",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -2698,9 +2698,9 @@
     "color": "#4cc9f0",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -2754,9 +2754,9 @@
     "color": "#e0f7ff",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -2810,9 +2810,9 @@
     "color": "#ffd6ff",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -2866,9 +2866,9 @@
     "color": "#ffd166",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -2922,9 +2922,9 @@
     "color": "#ffbe0b",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -2978,9 +2978,9 @@
     "color": "#48cae4",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -3034,9 +3034,9 @@
     "color": "#ffe66d",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -3090,9 +3090,9 @@
     "color": "#ff9e00",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -3146,9 +3146,9 @@
     "color": "#00b4d8",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -3202,9 +3202,9 @@
     "color": "#90e0ef",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -3258,9 +3258,9 @@
     "color": "#ff3d00",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -3314,9 +3314,9 @@
     "color": "#7cf3ff",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -3370,9 +3370,9 @@
     "color": "#e0fbfc",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {
@@ -3426,9 +3426,9 @@
     "color": "#ffbe0b",
     "label": "name",
     "fields": [
+     "time",
      "info1",
      "info2",
-     "info3",
      "link"
     ],
     "colorBy": {

@@ -402,15 +402,15 @@
                 "id": "Q9",
                 "item": "Prototype four representations (point, line, polygon, raster tile); exporter emits tile entries and uses engine library colorBy legends",
                 "decision": "do",
-                "status": "todo",
-                "ref": "ops/deploy/engine-layers.mjs"
+                "status": "done",
+                "ref": "tests/registry/source-time.test.mjs (point, LineString, Polygon via geometry.test.mjs, tiles; colorBy legends)"
             },
             {
                 "id": "Q10",
                 "item": "Pass source timestamps through to globe rows and cards for every library dataset",
                 "decision": "do",
-                "status": "todo",
-                "ref": "ops/deploy/engine-layers.mjs"
+                "status": "done",
+                "ref": "tests/registry/source-time.test.mjs (every feature has time; card field 1)"
             },
             {
                 "id": "Q11",

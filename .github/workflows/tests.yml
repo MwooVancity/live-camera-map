@@ -46,6 +46,7 @@ jobs:
           tests/registry/data-quality.test.mjs
           tests/registry/freshness.test.mjs
           tests/registry/geometry.test.mjs
+          tests/registry/source-time.test.mjs
           tests/registry/engine-controls.test.mjs
           tests/registry/geometry-areas.test.mjs
           tests/registry/geometry-areas-rest.test.mjs

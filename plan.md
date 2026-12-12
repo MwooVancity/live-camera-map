@@ -20,7 +20,7 @@ Source of truth for HOW to build: ops/harness/hard-rules.json (16 rules, test ha
 - 12-12 T09: engine draws aurora spacewx drought (one-card datasets) + gbif tiles (CSP: api.gbif.org only); ratchet 1. Left: heat (every GIBS fire layer is .mvt, read 12-12); browser proof of the 4.
 - 12-12 T3 (S15): /map/?lib= shows "not available yet" + reason for 0-feature layers (R13); T04 bare ?lib= uses title. T08: R14 guard site-ci.test.mjs. Rebuilt dist open-globe 4/4; visual-parity +run 48940846115. T05: R3 guard mapping-contract.test.mjs. T07: one-background hook.
 - 12-12 T15 (P9): data/host-limits.json spaces requests; H3: verify iNat, adsb.lol, EIA, NWS, 511.
-- 12-12 T12 (T05: 38 switch ids, ga-cameras test pass): P3 data/engine-runtime-inventory.json; G15 cameras->engine; G8 line unproven, time blocked.
+- 12-12 T12: P3 engine-runtime-inventory.json; G15 cameras->engine; Q9 Q10 source-time.test.mjs: every feature has time (card line 1), LineString. Left: browser shot.
 - 12-12 T09: packet 2 answer saved in 2026-12-11-parity-and-refactor.md; rows Q1-Q16 (9 todo). Verdict: not near parity; browser-prove every layer first.
 - 12-10 OSM: viewpoints from our planet pass (cron 2nd monthly, ops/deploy/osm-monthly.sh); parks from Wikidata (OSM outlines need >1.7 GB RAM); trails/power lines cut. ODbL layers offered at /data/odbl/.
 - 12-12 T06 (R4c): alerts floodeng jmawarn keep outlines; engine `photo` guarded (T10, M9); P6 left: `video` field (hook blocked), live shot. T05 12-12: godsatlas.com/engine-data/{alerts,floodeng,jmawarn}.geojson = Points only; data/conditions/layers.json (12-10) has no rings. Left: rerun + live screenshot; wmowarn no polygons.
