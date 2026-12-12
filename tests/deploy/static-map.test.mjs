@@ -200,3 +200,11 @@ test('NASA live players: youtube-nocookie frames and the player script are allow
   assert.match(CSP, /script-src [^;]*https:\/\/www\.youtube\.com/);
   assert.ok(['www.youtube-nocookie.com', 'www.youtube.com'].every((h) => MAP_LAYER_HOSTS.some((x) => x.host === h)));
 });
+
+// 12-12 whole-engine read: the engine's place search calls Photon from the browser; the host must be open and named on /privacy/
+test('place search: photon.komoot.io is allowed in the map policy and named on the privacy page', async () => {
+  const { CSP } = await import('../../ops/deploy/build-static-map.mjs');
+  const { MAP_LAYER_HOSTS } = await import('../../site/src/lib/privacy-facts.mjs');
+  assert.match(CSP, /connect-src [^;]*https:\/\/photon\.komoot\.io/);
+  assert.ok(MAP_LAYER_HOSTS.some((x) => x.host === 'photon.komoot.io' && x.permId === 'photon-komoot'));
+});
