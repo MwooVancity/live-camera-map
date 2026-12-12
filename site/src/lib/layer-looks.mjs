@@ -12,6 +12,10 @@ export const ENGINE = {
   trains: 'rail', trainsus: 'rail',
 };
 
+// HARD rule 12-12 (CLAUDE.md): data job -> the ENGINE's own library entry for the same source (gev/src/library/entries); the globe draws
+// the engine's entry, not our ga- copy. gvp counted 12-12: engine 1209 = ours 1209.
+export const ENGINE_LIB = { alerts: 'nws-active-alerts', eonet: 'nasa-eonet-events', gvp: 'gvp-holocene-volcanoes', gbif: 'gbif-occurrence-density' };
+
 // Layers not drawn by the engine. May only go DOWN (the test fails if the count differs): new layers arrive engine-drawn.
 // 12-10: was 6, a miscount (it counted wrong mappings and licence-less entries as done). True count after the fix: 18.
 export const NOT_IN_ENGINE_MAX = 1;

@@ -1,5 +1,5 @@
 // layers.spec.json must cover every data job, name only real engine targets, claim browser proof only with a file, and match its generator.
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { build, matrixProblems, acceptance, geometryOf } from '../../ops/deploy/layers-spec.mjs';
 
@@ -11,7 +11,7 @@ const ids = new Set(spec.map((r) => r.id));
 for (const id of Object.keys(index)) assert.ok(ids.has(id), `layers.spec.json has no record for data job "${id}"`);
 const { REGISTERED_LAYER_IDS } = await import(new URL('gev/src/data/layerState.js', root).href);
 const native = new Set(REGISTERED_LAYER_IDS);
-const lib = new Set(JSON.parse(readFileSync(new URL('ops/deploy/engine-entries.json', root), 'utf8')).entries.map((e) => e.id));
+const lib = new Set([...JSON.parse(readFileSync(new URL('ops/deploy/engine-entries.json', root), 'utf8')).entries.map((e) => e.id), ...readdirSync(new URL('gev/src/library/entries/', root)).map((f) => f.replace(/\.json$/, ''))]);
 for (const r of spec) {
   const { mode, target } = r.engine;
   if (mode === 'native') assert.ok(native.has(target), `${r.id}: unknown engine target "${target}"`);
@@ -48,3 +48,15 @@ assert.equal(geometryOf('x', { engine: { target: 'nope' } }), 'unknown', 'guard:
 for (const r of spec) assert.notEqual(r.geometry, 'unknown', `${r.id}: shape unknown (set geometry from the source data)`);
 assert.equal(committed, await build(), 'layers.spec.json differs from generator: run node ops/deploy/layers-spec.mjs');
 console.log(`layers-spec: ${spec.length} records OK`);
+
+// Owner 12-12 option 2: layers switched to the engine's own library entry open exactly that entry, by the engine's own share code
+{
+  const { ENGINE_LIB } = await import(new URL('site/src/lib/layer-looks.mjs', root).href);
+  const gevLedger = new Map(JSON.parse(readFileSync(new URL('gev/src/library/ledger.json', root), 'utf8')));
+  assert.ok(ENGINE_LIB && Object.keys(ENGINE_LIB).length >= 3, 'engine-entry switch missing');
+  for (const [part, gid] of Object.entries(ENGINE_LIB)) {
+    const r = spec.find((x) => x.id === part);
+    assert.equal(r.engine.target, gid, `${part} must open the engine's ${gid}`);
+    assert.ok(JSON.stringify(r).includes(`lib=${gevLedger.get(gid)}`), `${part}: link must use the engine code ${gevLedger.get(gid)}`);
+  }
+}

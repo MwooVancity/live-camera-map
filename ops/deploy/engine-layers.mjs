@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { PARTS } from '../importers/layers.mjs';
 import { SILOS, GLOBE } from '../../site/src/lib/layer-pages.mjs';
-import { ENGINE } from '../../site/src/lib/layer-looks.mjs';
+import { ENGINE, ENGINE_LIB } from '../../site/src/lib/layer-looks.mjs';
 import { CHARTS } from '../../site/src/lib/engine-charts.mjs';
 
 const SITE = process.env.ENGINE_DATA_BASE || 'https://godsatlas.com';
@@ -94,7 +94,7 @@ export function engineEntries() {
   // termsUrl: the source's own terms page, opened and read before it is added (T2 2026-12-12); only https counts
   const termsUrl = (r) => r && (/^https:\/\/\S+$/.test(r.termsUrl || '') ? r.termsUrl : httpsUrl(r.statusReason || '', r.provenance || '', r.licence || ''));
   const ok = (id) => rows(id).length > 0 && rows(id).every((r) => r && r.enabled !== false && !r.mustNotShip && termsUrl(r));
-  const ids = [...new Set([...Object.keys(GLOBE), ...Object.keys(CHARTS)])].filter((id) => !(id in ENGINE) && (GLOBE[id]?.item || TILES[id] || CHARTS[id]) && PARTS[id] && ok(id)).sort();
+  const ids = [...new Set([...Object.keys(GLOBE), ...Object.keys(CHARTS)])].filter((id) => !(id in ENGINE) && !(id in ENGINE_LIB) && (GLOBE[id]?.item || TILES[id] || CHARTS[id]) && PARTS[id] && ok(id)).sort();
   const entries = ids.map((id) => {
     const g = CHARTS[id] || GLOBE[id], silo = SILOS.find((s) => s.parts.includes(id));
     const lic = rows(id)[0];

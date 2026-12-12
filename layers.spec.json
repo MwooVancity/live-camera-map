@@ -105,7 +105,7 @@
   "tracker": "nws-alerts",
   "engine": {
    "mode": "library",
-   "target": "ga-alerts"
+   "target": "nws-active-alerts"
   },
   "geometry": "area",
   "time": "observed",
@@ -113,8 +113,8 @@
    "nws-alerts"
   ],
   "page": "/layers/weather/us-weather-alerts-map/",
-  "url": "/map/?lib=w2",
-  "feeds": "our-job",
+  "url": "/map/?lib=05",
+  "feeds": "other",
   "fields": [
    "areas",
    "event",
@@ -122,8 +122,8 @@
    "severity"
   ],
   "card": [
-   "time",
-   "note"
+   "severity",
+   "areaDesc"
   ],
   "done": {
    "data": true,
@@ -710,7 +710,7 @@
   "tracker": "nasa-eonet",
   "engine": {
    "mode": "library",
-   "target": "ga-eonet"
+   "target": "nasa-eonet-events"
   },
   "geometry": "point",
   "time": "observed",
@@ -718,8 +718,8 @@
    "nasa-eonet-open-natural-events-nasa-eonet-events-eonet-gsfc-nasa-gov"
   ],
   "page": "/layers/hazards/open-natural-events-map/",
-  "url": "/map/?lib=wc",
-  "feeds": "our-job",
+  "url": "/map/?lib=00",
+  "feeds": "other",
   "fields": [
    "at",
    "kind",
@@ -730,8 +730,8 @@
    "url"
   ],
   "card": [
-   "time",
-   "note"
+   "date",
+   "magnitudeValue"
   ],
   "done": {
    "data": true,
@@ -1075,7 +1075,7 @@
   "tracker": "gbif-occurrences",
   "engine": {
    "mode": "library",
-   "target": "ga-gbif"
+   "target": "gbif-occurrence-density"
   },
   "geometry": "area",
   "time": "observed",
@@ -1083,7 +1083,7 @@
    "gbif-maps-api"
   ],
   "page": "/layers/sea-and-outdoors/wildlife-records-map/",
-  "url": "/map/?lib=xl",
+  "url": "/map/?lib=0c",
   "feeds": "other",
   "fields": [
    "count"
@@ -1103,7 +1103,7 @@
   "tracker": "gvp-volcanoes",
   "engine": {
    "mode": "library",
-   "target": "ga-gvp"
+   "target": "gvp-holocene-volcanoes"
   },
   "geometry": "point",
   "time": "static",
@@ -1111,8 +1111,8 @@
    "holocene-volcanoes-smithsonian-gvp-gvp-holocene-volcanoes-webservices-volcano-si"
   ],
   "page": "/layers/hazards/volcano-map/",
-  "url": "/map/?lib=wk",
-  "feeds": "our-job",
+  "url": "/map/?lib=01",
+  "feeds": "other",
   "fields": [
    "country",
    "last",
@@ -1124,8 +1124,8 @@
    "vn"
   ],
   "card": [
-   "time",
-   "note"
+   "Primary_Volcano_Type",
+   "Last_Eruption_Year"
   ],
   "done": {
    "data": true,
