@@ -1,0 +1,27 @@
+// G15 edge cases for ops/deploy/ga-cameras.mjs + docker-compose.preview.yml. Each assert fails without its guard.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { engineCameras, ENGINE_SERVES, ENGINE_FILE_CAP } from '../../ops/deploy/ga-cameras.mjs';
+import { registryRows } from '../../ops/deploy/build-static-map.mjs';
+
+const cams = engineCameras(registryRows());
+// 1. empty file would silently add nothing
+assert.ok(cams.length > 0, 'no licensed cameras for the engine');
+// 2. engine catalog ceiling is 8000 shared with ~5,500 of its own
+assert.ok(cams.length <= ENGINE_FILE_CAP, `over cap: ${cams.length}`);
+// 3. sources the engine already serves would show twice
+const dup = cams.filter((c) => ENGINE_SERVES.includes(c.pack));
+assert.equal(dup.length, 0, `duplicate engine packs: ${[...new Set(dup.map((c) => c.pack))]}`);
+// 4. link-only: quebec- kind (engine asks for no frame), https link, never a media url
+for (const c of cams) {
+  assert.ok(c.sourceKind.startsWith('quebec-') && c.sourceUrl.startsWith('https://'), `${c.id} not link-only`);
+  assert.ok(!c.url && !c.snapshotUrl, `${c.id} carries a media url`);
+}
+// 5. a file source switches the engine's own packs OFF unless CCTV_FORCE_AUSTIN=1 (gev cctv/catalog.js needsLiveSources)
+const y = readFileSync(new URL('../../ops/deploy/docker-compose.preview.yml', import.meta.url), 'utf8');
+assert.match(y, /CCTV_SOURCES_FILE: \/tmp\/ga-cameras\.json/);
+assert.match(y, /CCTV_FORCE_AUSTIN: "1"/, 'engine packs would vanish');
+assert.match(y, /CCTV_MAX_SOURCES: "8000"/, 'default cap 7350 would trim packs');
+// 6. a generator crash must not stop the map booting
+assert.match(y, /\(node \/ga\/ops\/deploy\/ga-cameras\.mjs \/tmp\/ga-cameras\.json \|\| echo [^)]*\);/, 'generator failure is fatal');
+console.log(`ga-cameras: ${cams.length} link-only cameras from ${new Set(cams.map((c) => c.pack)).size} sources`);

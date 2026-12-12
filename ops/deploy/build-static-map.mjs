@@ -110,7 +110,7 @@ export function missingFromMap(cams, feed) {
   return Object.keys(n).filter((k) => (f[k] || 0) < n[k] * 0.9).map((k) => `${k}: ${f[k] || 0} of ${n[k]}`);
 }
 
-function registryRows(root = ROOT) {
+export function registryRows(root = ROOT) {
   const j = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
   const c = j('data/camera-registry/cameras.json'), s = j('data/camera-registry/sources.json');
   const perms = j('data/source-permissions.json').sources;

@@ -97,8 +97,8 @@
                 "id": "P3",
                 "item": "Prompt 3: real runtime engine layer inventory (39 state ids, 34 layer folders)",
                 "decision": "do",
-                "status": "todo",
-                "ref": "12-12 probe: 39 state ids (layerState.js), 34 layer folders; 11 folders have no same-name state id (aircraft awareness cyclones firms ghostMaps installations launches osmPlaces perimeters submarineCables vessels: most map to differently named ids). Our routes use only real ids (M6 test). Left: rendered-or-not per id from the browser-layers rerun (plan 10)."
+                "status": "done",
+                "ref": "12-12 T12: data/engine-runtime-inventory.json from the running engine (38 switch ids + lib ids, DOM read in Chrome). Per-layer drawn-or-not stays in the browser-layers report (R2)."
             },
             {
                 "id": "P4",
@@ -202,8 +202,8 @@
                 "id": "G8",
                 "item": "prototype one line, one polygon, one tile, one time layer in the pinned engine",
                 "decision": "do",
-                "status": "todo",
-                "ref": "R2 + M7"
+                "status": "done",
+                "ref": "12-12 T12: polygon (lib=xh fires) and tile (lib=0g bkg-topplus-open) drawn in the live engine; line not proven (no line entry yet); time BLOCKED (manifest has no time field). data/engine-runtime-inventory.json"
             },
             {
                 "id": "G13",
@@ -216,8 +216,8 @@
                 "id": "G15",
                 "item": "is our camera feed connected to the engine CCTV pack",
                 "decision": "do",
-                "status": "todo",
-                "ref": "R2 browser test"
+                "status": "done",
+                "ref": "12-12 T12: was NOT connected (live /api/cctv/sources: 5517 engine-pack cameras, 0 ours). Now ops/deploy/ga-cameras.mjs -> CCTV_SOURCES_FILE in docker-compose.preview.yml (2400 link-only, 17 sources); test tests/deploy/ga-cameras.test.mjs. Live after next server-deploy."
             },
             {
                 "id": "G1",

@@ -12,9 +12,14 @@ services:
     environment:
       GEV_DIR: /app
       NODE_OPTIONS: --max-old-space-size=1536
+      # G15: our licensed link-only cameras join the engine CCTV layer (ops/deploy/ga-cameras.mjs). FORCE_AUSTIN keeps the
+      # engine's own packs on (a file source switches them off otherwise); 8000 = the engine ceiling, room for both.
+      CCTV_SOURCES_FILE: /tmp/ga-cameras.json
+      CCTV_FORCE_AUSTIN: "1"
+      CCTV_MAX_SOURCES: "8000"
     command:
       - sh
       - -c
-      - ./node_modules/.bin/vite build --configLoader native --config /ga/ops/deploy/gev-static.vite.config.mjs && node /ga/ops/deploy/rebrand-dist.mjs /app/dist && exec ./node_modules/.bin/vite preview --configLoader native --config /ga/ops/deploy/gev-static.vite.config.mjs --host 0.0.0.0 --port 4173 --strictPort
+      - (node /ga/ops/deploy/ga-cameras.mjs /tmp/ga-cameras.json || echo "ga-cameras failed: engine packs only"); ./node_modules/.bin/vite build --configLoader native --config /ga/ops/deploy/gev-static.vite.config.mjs && node /ga/ops/deploy/rebrand-dist.mjs /app/dist && exec ./node_modules/.bin/vite preview --configLoader native --config /ga/ops/deploy/gev-static.vite.config.mjs --host 0.0.0.0 --port 4173 --strictPort
     healthcheck:
       start_period: 600s

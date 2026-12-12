@@ -1,0 +1,13 @@
+{
+  "_note": "P3: layer switch ids read from the RUNNING engine (live.godsatlas.com, pinned adced13), DOM [data-layer|data-layer-id|data-id] after 20 s, Chrome, 2026-12-12. lib-* = our Data Library entries already added in that browser. G8: type prototypes opened in the same engine.",
+  "checkedAt": "2026-12-12",
+  "engineSwitchIds": ["satellites", "flights", "military", "local-adsb", "ais-live-vessels", "traffic", "transit", "rail", "bikeshare", "cctv", "recent-imagery", "street-level", "alpr-cameras", "military-installations", "drone-airspace", "local-datacenters", "telegeography-submarine-cables", "local-dams", "sea-marks", "ski-pistes", "rocket-launches", "earthquakes", "local-firms", "fire-perimeters", "gnss-integrity", "s2-ghostmaps", "shipwrecks", "news", "wildlife-sightings", "air-quality", "wind", "weather-radar", "weather-satellite", "weather-lightning", "weather-cyclones", "radio", "directions", "osm-places"],
+  "libraryIdsSeen": ["lib-ga-gvp", "lib-ga-airquality"],
+  "cctvCatalog": { "url": "https://live.godsatlas.com/api/cctv/sources", "sources": 5517, "ourRegistryCameras": 0, "note": "before the G15 deploy: engine packs only (tripcheck-odot 1176, mlit-river 1054, quebec-511-browser 680, ...)" },
+  "typePrototypes": {
+    "polygon": { "status": "drawn", "how": "lib=xh (ga-fires: 22 Polygon + 2 MultiPolygon in godsatlas.com/engine-data/fires.geojson) at 44.618,-91.13: outline + card 'Opening Day of Gun Deer fire'" },
+    "tile": { "status": "drawn", "how": "lib=0g (engine entry bkg-topplus-open, xyz) at Frankfurt: TopPlus tiles drawn" },
+    "line": { "status": "not proven", "how": "no engine entry of ours has LineString; line importers (fi-roads, mn-wzdx, drivebc) are not engine entries yet; engine library formats.js accepts LineString" },
+    "time": { "status": "blocked", "how": "engine library manifest.js has no time/date-range field (only updateCycle, reviewed): a time slider needs upstream support" }
+  }
+}

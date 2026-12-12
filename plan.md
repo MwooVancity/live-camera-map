@@ -1,6 +1,6 @@
 # Plan: God's Atlas (godsatlas.com)
 
-Goal: every GEV layer on our own pages, globe-first, licensed. Old plans: docs/archive/plan-2026-12-06-before-streamline.md.
+Goal: every GEV layer on our own pages, globe-first, licensed. Old plans: docs/archive/.
 
 ## Next (top to bottom; the Stop hook reads this heading)
 Source of truth for HOW to build: ops/harness/hard-rules.json (16 rules, test ops/harness/hard-rules.test.mjs) + docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md (prompts, definition of done). No layer is done until R2 browser proof.
@@ -9,7 +9,7 @@ Source of truth for HOW to build: ops/harness/hard-rules.json (16 rules, test op
 6. WAITING 2026-12-11 on: Dresel (kontakt@dresel.systems) and Private.coffee replies (sent 12-10) for trails + power lines; Dresel test worked (Luxembourg 1,004 power-line ways, 731 hiking routes). If both say no, owner runs public Overpass from his home internet himself (his decision); Claude does not (hook blocks).
 7. OWNER: GitHub drops our schedules (24 h: health 2/48, freshness 1/24, deploy 1/8). Server cron now triggers them (ops/deploy/gh-trigger.sh) once the owner puts a fine-grained token (Actions read+write, this repo) in /root/.gh-dispatch-token.
 8. OWNER 2026-12-11: approve SPEC.md (8 PROPOSED decisions at its end). Building paused, except S10 below. Then work docs/chatgpt-prompts/actions.json rows in SPEC order.
-12. WAITING 2026-12-12 on: workflow run wf_ced2f86e-41a (sole writer). (S11) ChatGPT master prompts (docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md L286-700), one per batch: P1 P3 P4 P6 P9 P11 P12 P14 (P5 OWNER).
+12. WAITING 2026-12-12 on: workflow run wf_ced2f86e-41a (sole writer). (S11) master prompts (2026-12-10-be-like-gev-master-answer.md), one per batch: P1 P4 P6 P9 P11 P12 P14 (P5 OWNER).
 13. WAITING 2026-12-12 on: workflow run wf_ced2f86e-41a. (S40) run .claude/workflows/atlas-finish.js until its critic finds nothing.
 9. WAITING 2026-12-11 on: calcscrape and this session closing. Then: move calcscrape(+wt1/wt2, worktree repair), live-camera-map(+worktrees, backup), tank-royale-* to Desktop/Claude projects; rename matching ~/.claude/projects dirs. Keystores stay.
 3. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
@@ -19,6 +19,7 @@ Source of truth for HOW to build: ops/harness/hard-rules.json (16 rules, test op
 - 12-12 T2: browser run 48928016910: 132/132 ok. +6 engine layers drawn live (run 48934432910 after server-deploy 48934116839): aqhi caalerts news powerplants tides viewpoints. airquality in engine but 0 rows.
 - 12-12 T03: +eonet transitus whales in engine (terms pages read, ratchet 8). Left: bikes (Bicing+BiciMAD terms pages not found); aurora drought heat spacewx gbif no2 seaice need a chart/tile route; no browser proof yet.
 - 12-12 T3 (S15): /map/?lib= shows "not available yet" + reason for 0-feature layers (R13). T08: R14 guard ops/harness/site-ci.test.mjs (map clone, gate reads job).
+- 12-12 T12: P3 data/engine-runtime-inventory.json; G15 cameras->engine (ga-cameras.mjs, live after deploy); G8 line unproven, time blocked.
 - 12-12 T09: packet 2 answer saved in 2026-12-11-parity-and-refactor.md; rows Q1-Q16 (9 todo). Verdict: not near parity; browser-prove every layer first.
 - 12-10 OSM: viewpoints from our planet pass (cron 2nd monthly, ops/deploy/osm-monthly.sh); parks from Wikidata (OSM outlines need >1.7 GB RAM); trails/power lines cut. ODbL layers offered at /data/odbl/.
 - OSM verdict 12-10 (packet 2026-12-10-own-overpass.md): no Overpass, no new IP; own server passes only. Owner: no new spend.
