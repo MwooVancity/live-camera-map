@@ -23,7 +23,7 @@ Status: DRAFT 2026-12-11, owner approval pending. Changes only when the owner ap
 - **S12** Every engine layer has a legend that says what colour or size means, and a card on tap with: name, key numbers with units, data time, source with link, and the picture or video when the source offers one (CLAUDE.md Media rule). Guard: todo (photos: the engine's Data Library manifest has no image field).
 - **S13** Time: each layer shows the time of its data. PROPOSED default: last-updated time for all; history or playback only where the source keeps history (owner confirms per layer in layers.spec.json "time"). Never fake history. Guard: R6 built (freshness); per-layer time todo.
 - **S14** Every layer is drawn by the engine (PROPOSED, owner confirms); exceptions are listed in layers.spec.json with the reason (today 18, ratchet in the layer-looks test).
-- **S15** Launch may show some layers as "not available yet" with the reason; never empty or broken-looking. PROPOSED. Guard: todo.
+- **S15** Launch may show some layers as "not available yet" with the reason; never empty or broken-looking. PROPOSED. Guard: site/tests/empty-layers.test.mjs (R13).
 
 ## 5. Phone
 - **S16** Works at 390 px: no sideways scroll, 44 px targets, panels usable by touch. Guard: existing phone checks; engine on phone todo.

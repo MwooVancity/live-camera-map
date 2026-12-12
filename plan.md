@@ -16,6 +16,7 @@ Source of truth for HOW to build: ops/harness/hard-rules.json (12 rules, test op
 
 ## Facts to keep
 - 12-12 T2: browser run 48928016910: 132/132 ok. +6 engine layers drawn live (run 48934432910 after server-deploy 48934116839): aqhi caalerts news powerplants tides viewpoints. airquality in engine but 0 rows (no OpenAQ part in layers.json). Not in engine: bikes transitus eonet whales (no terms page read); aurora drought heat spacewx gbif no2 seaice (no point item).
+- 12-12 T3 (S15): /map/?lib= shows "not available yet" + reason for 0-feature layers (R13).
 - 12-10 OSM: viewpoints from our planet pass (cron 2nd monthly, ops/deploy/osm-monthly.sh); parks from Wikidata (OSM outlines need >1.7 GB RAM); trails/power lines cut. ODbL layers offered at /data/odbl/.
 - 12-10 live check (curl godsatlas.com): noindex on; NO2, sea ice, GBIF, ports, snow depth, nuclear layers live; cameras AZ 678, WI 461, AK 658, MB 47, NB 66.
 - OSM verdict 12-10 (packet 2026-12-10-own-overpass.md): no Overpass, no new IP; own server passes only. Owner: no new spend.

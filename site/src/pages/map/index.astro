@@ -7,6 +7,13 @@ const rivers = riverTail(cameras);
 import { countryOf } from '../../../../ops/importers/lib/registry.mjs';
 import { defaultGevHash } from '../../lib/map-params.mjs';
 import { buildEntries } from '../../lib/search-index.mjs';
+import { loadLayers } from '../../lib/layer-pages.mjs';
+import { emptyReason } from '../engine-data/[id].geojson.js';
+import engineEntries from '../../../../ops/deploy/engine-entries.json';
+// S15: /map/?lib=<token> for a layer whose file has 0 features says so, with the reason (the engine itself shows nothing)
+const tokenOf = new Map(engineEntries.ledger);
+const parts = loadLayers();
+const empty = Object.fromEntries(engineEntries.entries.map((e) => [tokenOf.get(e.id), emptyReason(e.source.url.match(/engine-data\/([^/]+)\.geojson$/)[1], parts)]).filter(([t, r]) => t && r));
 import { curatedPlaces, regionsWithPages, countriesWithPages, countryName, countryRoute, regionRoute, cityRoute } from '../../lib/pages.mjs';
 
 // Iframe src always ends in ?embed=1; empty env means the engine is not deployed yet.
@@ -25,6 +32,8 @@ const near = buildEntries(cameras).filter((e) => e.kind === 'city' || e.kind ===
 <Base title={`Traffic camera map | ${SITE_NAME}`} description={`3D globe of ${traffic} official traffic camera links${rivers}. Pick a camera to open it at its official source; every camera is also listed by region and city.`} route="/map/" crumbs={[{ name: 'Map', route: '/map/' }]}>
   <h1>Traffic camera map</h1>
   <p class="notice">Do not use this map while driving.</p>
+  <p class="notice" id="layer-empty" role="status" hidden></p>
+  <script type="application/json" id="map-empty" set:html={JSON.stringify(empty).replace(/</g, '\\u003c')}></script>
   {embed && <p class="map-bar"><a class="cta" href={raw.split(/[?#]/)[0] + defaultGevHash} rel="noopener">Full screen with layers</a> <a href="/cameras/">Camera lists</a> <a href="/globe/">What works here</a></p>}
   {embed && <p class="meta">Recent satellite pictures: in full screen, turn on Recent imagery, zoom to a city, then press USE VIEW or draw a box.</p>}
   {embed
@@ -51,6 +60,8 @@ const near = buildEntries(cameras).filter((e) => e.kind === 'city' || e.kind ===
     import { parseMapParams, gevHash, nearest } from '../../lib/map-params.mjs';
     import { layerOf, layerHash } from '../../lib/layers.mjs';
     const layer = layerOf(location.search);
+    const why = layer?.lib && JSON.parse(document.getElementById('map-empty').textContent)[layer.lib];
+    if (why) { const n = document.getElementById('layer-empty'); n.textContent = `${layer.name}: not available yet. Reason: ${why}`; n.hidden = false; }
     const p = parseMapParams(location.search);
     const frame = document.querySelector('iframe.map');
     // ponytail: frame 'load' fires before GEV draws (a grey box showed after 1.5 s on the live site 2026-11-28), so wait 5 s. No signal from inside the cross-origin frame.

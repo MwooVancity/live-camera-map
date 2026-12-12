@@ -112,6 +112,14 @@
       "status": "built",
       "catches": "owner having to ask what is missing",
       "spec": "S40"
+    },
+    {
+      "id": "R13",
+      "rule": "A map layer whose file has 0 features shows 'not available yet' with the reason on /map/, never a silent empty globe.",
+      "guard": "site/tests/empty-layers.test.mjs",
+      "status": "built",
+      "catches": "airquality opened as an empty globe with no word why (T2 2026-12-12)",
+      "spec": "S15"
     }
   ]
 }
