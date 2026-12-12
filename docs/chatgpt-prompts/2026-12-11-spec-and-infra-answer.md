@@ -80,3 +80,13 @@ Questions for the owner before SPEC.md: the five visitor experiences that must b
 - CORRECTION 2026-12-11 (Claude was wrong twice): ChatGPT's release blocker is REAL. godsatlas.com/map/ frames live.godsatlas.com, which answers /@vite/client: the engine Vite dev server on Hetzner behind a Cloudflare tunnel (deployed by hand via server-deploy.yml, green 2026-12-06/07). The static Pages build worldtrafficcameras-map (with our added layers) is not linked; the live catalog has 0 of our ga- entries. VERIFIED by curl this session.
 - VERIFIED: 78 layer-index entries (data/layer-index.json); R2, R3, R4c, R10, R12 todo (ops/harness/hard-rules.json).
 - Rest: design advice, see docs/chatgpt-prompts/actions.json rows.
+
+## S10 test 2026-12-11 (Claude, Chrome desktop 1536x695, one tab in front, 13-20 s per load)
+Engine layer | live.godsatlas.com (dev server) | worldtrafficcameras-map.pages.dev (static build)
+earthquakes e | draws | draws
+wildfires w | draws | draws (needed 20 s on first load)
+wind k, radar v, lightning l, satellites s, storms y, trains 02, airspace 8, bases i, data centers d, dams q, ski 7 | draws | draws
+radio r, launches x, shipwrecks 01 | stuck on "Restoring shared view" at 13-16 s (3 of 15 loads) | draws
+flights f | nothing drawn at 13 s | nothing drawn at 20 s (both fail)
+Our Data Library layers | not present (0 entries) | volcanoes (wk) draw; airports (w0) draw only in one band though the file has 5,281 points worldwide (investigate); German warnings (wa) draw nothing: the live file has 0 features (stale data, no "unavailable" message: breaks SPEC S15)
+Both headers read GOD'S EYE VIEW (breaks SPEC S28). Not tested: phone, street-level 0, sea marks 6, weather satellite o, 44 other Data Library layers.
