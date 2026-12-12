@@ -131,6 +131,10 @@ export const BRAND = [
   [/\bAsk GEV\b/g, 'Ask the map'],
   [/\bMessage GEV\b/g, 'Message the map'], [/\bOpen(ed)? in GEV\b/g, 'Open$1 in the map'], [/\bOpen this moment in GEV\b/g, 'Open this moment in the map'],
   [/\bBack to GEV\b/g, 'Back to the map'], [/\bGEV CHAT\b/g, 'MAP CHAT'], [/\bGEV Story\b/g, 'Map Story'],
+  // the header wordmark is split in two pieces ("GOD'S EYE " + accent "VIEW"), which the rule above misses (seen live 2026-12-11, SPEC S28)
+  [/GOD('|\\')S EYE (?=["<])/g, (_, q) => `GOD${q}S `],
+  [/("title-accent"\},")VIEW"/g, '$1ATLAS"'], [/(<span class="title-accent">)VIEW(<\/span>)/g, '$1ATLAS$2'],
+  [/(\("b",null,")VIEW"/g, '$1ATLAS"'], [/<b>VIEW<\/b>/g, '<b>ATLAS</b>'],
 ];
 export function rebrand(text) { return BRAND.reduce((s, [re, to]) => s.replace(re, to), text); }
 

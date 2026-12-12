@@ -165,9 +165,10 @@ jobs:
         run: |
           if [ "$LAUNCH" = "live" ]; then export PUBLIC_NOINDEX=0; else export PUBLIC_NOINDEX=1; fi
           echo "LAUNCH=$LAUNCH -> PUBLIC_NOINDEX=$PUBLIC_NOINDEX"
-          # Prefer the live map server (planes etc.) when its own health check passes; else the static copy; else /map/ keeps its "not deployed" text.
-          if node ../ops/monitoring/healthcheck.mjs "$LIVE_MAP_URL"; then export PUBLIC_GEV_EMBED_URL="$LIVE_MAP_URL/";
-          elif [ "$MAP_DEPLOY" = "success" ] || curl -sf --max-time 20 -o /dev/null "$MAP_URL"; then export PUBLIC_GEV_EMBED_URL="$MAP_URL"; fi
+          # Prefer the static map build (owner 2026-12-11, SPEC S10: it has our added layers, no stuck loads in the side-by-side test,
+          # no server dependency; results in docs/chatgpt-prompts/2026-12-11-spec-and-infra-answer.md). The live dev server is only a fallback.
+          if [ "$MAP_DEPLOY" = "success" ] || curl -sf --max-time 20 -o /dev/null "$MAP_URL"; then export PUBLIC_GEV_EMBED_URL="$MAP_URL";
+          elif node ../ops/monitoring/healthcheck.mjs "$LIVE_MAP_URL"; then export PUBLIC_GEV_EMBED_URL="$LIVE_MAP_URL/"; fi
           echo "PUBLIC_GEV_EMBED_URL=$PUBLIC_GEV_EMBED_URL"
           npm run build -- --outDir dist-deploy
         working-directory: site

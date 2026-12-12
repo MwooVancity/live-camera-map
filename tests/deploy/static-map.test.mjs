@@ -125,6 +125,9 @@ test('the built map carries our name; GEV licence ships beside it', async () => 
   // owner 2026-12-06: "We're not God's eye view, we're God's atlas. Change it all."
   assert.equal(rebrand(`<title>God's Eye View</title>`), `<title>God's Atlas</title>`);
   assert.equal(rebrand(`<meta content="God's Eye">`), `<meta content="God's Atlas">`);
+  // 2026-12-11: the header wordmark is split ("GOD'S EYE " + accent "VIEW") and stayed God's Eye View on the live map (SPEC S28)
+  assert.equal(rebrand(`[te("GOD'S EYE "),X("span",{class:"title-accent"},"VIEW")]`), `[te("GOD'S "),X("span",{class:"title-accent"},"ATLAS")]`);
+  assert.equal(rebrand(`<span class="h-word">GOD'S EYE <b>VIEW</b></span>`), `<span class="h-word">GOD'S <b>ATLAS</b></span>`);
   assert.equal(rebrand(`a='God\\'s Eye View'`), `a='God\\'s Atlas'`, 'escaped JS apostrophe kept');
   assert.equal(rebrand('God&#39;s Eye View'), 'God&#39;s Atlas', 'HTML entity kept');
   assert.equal(rebrand('gods-eye-view'), 'gods-eye-view', 'URLs and ids untouched');
