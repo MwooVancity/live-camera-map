@@ -39,3 +39,22 @@ test('road cameras: DelDOT video cameras carry their live stream address', { ski
   assert.ok(del.length > 0, 'no DelDOT video cameras in the registry');
   assert.ok(bad.length <= del.length * 0.05, bad.length + ' of ' + del.length + ' DelDOT video cameras have no stream (CLAUDE.md Media)');
 });
+
+// T10 (P6, M9): the engine globe card gets the same media. Every engine-data layer whose card has an https picture
+// (or live stream) must hand one to its engine features as `photo` (or `video`); else the engine card is bare.
+test('engine features carry the picture/stream their card has', { skip: !existsSync('data/conditions/layers.json') || !existsSync('data/camera-registry/cameras.json') }, async () => {
+  const parts = JSON.parse(readFileSync('data/conditions/layers.json', 'utf8')).parts || {};
+  const back = process.cwd(); process.chdir('site'); // site/src/lib/data.mjs reads ../data from cwd
+  try {
+    const { GET, getStaticPaths } = await import('../../site/src/pages/engine-data/[id].geojson.js');
+    const bad = [];
+    for (const { params } of getStaticPaths()) {
+      const fs = (await GET({ params }).json()).features;
+      if (!fs.length) continue; // stale or empty layer: nothing drawn, nothing to lose
+      const its = (parts[params.id]?.rows || parts[params.id]?.pts || []).filter((r) => Number.isFinite(r.lat) && Number.isFinite(r.lon)).map((r) => GLOBE[params.id].item(r, [], new Date()));
+      if (its.some((it) => /^https:\/\//.test(it[7]?.[0]?.[0] || '')) && !fs.some((f) => /^https:\/\//.test(f.properties.photo || ''))) bad.push(params.id + ':photo');
+      if (its.some((it) => /^https:\/\//.test(it[8] || '')) && !fs.some((f) => /^https:\/\//.test(f.properties.video || ''))) bad.push(params.id + ':video');
+    }
+    assert.deepEqual(bad, [], 'engine cards drop media the page card shows (CLAUDE.md Media)');
+  } finally { process.chdir(back); }
+});
