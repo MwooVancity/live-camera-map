@@ -109,7 +109,7 @@
       "id": "R12",
       "rule": "Weekly automatic 'what are we still missing' report (jobs, engine layers, licences, freshness, browser results, candidates), triggered from the server, alert if missing.",
       "guard": "ops/reports/atlas-gap.mjs",
-      "status": "todo",
+      "status": "built",
       "catches": "owner having to ask what is missing",
       "spec": "S40"
     }

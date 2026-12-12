@@ -28,6 +28,9 @@ jobs:
         env:
           MAP_URL: https://live.godsatlas.com
         run: node tests/browser/engine-layers.browser.test.mjs ${{ inputs.only && format('--only={0}', inputs.only) || '' }}
+      - name: What are we still missing (hard rule R12, ops/reports/atlas-gap.mjs)
+        if: always()
+        run: node ops/reports/atlas-gap.mjs browser-report/report.json && cp data/gap-report.json browser-report/
       - uses: actions/upload-artifact@v4
         if: always()
         with:

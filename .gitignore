@@ -21,3 +21,4 @@ site/public/data/
 
 # cache folder GEV handlers create when we run them for map snapshots
 .gev-cache/
+data/gap-report.json
