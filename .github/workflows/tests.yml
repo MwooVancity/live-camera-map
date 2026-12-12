@@ -36,6 +36,7 @@ jobs:
           tests/registry/rich-cards.test.mjs
           tests/registry/layer-completeness.test.mjs
           tests/registry/layer-looks.test.mjs
+          tests/registry/mapping-contract.test.mjs
           tests/registry/layers-spec.test.mjs
           tests/registry/engine-layers.test.mjs
           ops/harness/hard-rules.test.mjs

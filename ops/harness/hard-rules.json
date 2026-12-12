@@ -77,7 +77,7 @@
       "id": "R3",
       "rule": "An engine mapping must draw the SAME data as our job (declared data contract, sample rows checked).",
       "guard": "tests/registry/mapping-contract.test.mjs",
-      "status": "todo",
+      "status": "built",
       "catches": "heat -> local-firms",
       "spec": "S11"
     },

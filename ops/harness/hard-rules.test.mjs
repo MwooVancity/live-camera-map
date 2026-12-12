@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 
 const root = new URL('../../', import.meta.url);
 const { rules } = JSON.parse(readFileSync(new URL('ops/harness/hard-rules.json', root), 'utf8'));
-const TODO_MAX = 1; // ratchet: lower it when a rule is built; never raise it
+const TODO_MAX = 0; // ratchet: lower it when a rule is built; never raise it
 
 const ids = new Set();
 for (const r of rules) {
