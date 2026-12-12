@@ -18,7 +18,8 @@ export const altFromZoom = (lat, z) => Math.max(200, Math.round(((1000 * 156543 
 // The engine only honours map=osm when the share hash is complete (checked in a browser 2026-11-24); a partial hash falls back to its default Esri imagery, whose use terms are unknown.
 // sc=0: GEV's round scope mask off, it hid the corners of the map (human-testing finding 6; looked at 2026-11-28)
 const BASEMAP = 'heading=360&pitch=-90&roll=0&style=normal&map=osm&l=c&sc=0';
-export const gevHash = ({ lat, lon, z }) => `#v=2&lat=${lat}&lon=${lon}&alt=${altFromZoom(lat, z)}&${BASEMAP}`;
+// an=: the engine's own pin at the asked place (gev/src/view/index.js ANNOTATION_PARAM, type 'pin'), so the visitor sees exactly where they asked for.
+export const gevHash = ({ lat, lon, z }) => `#v=2&lat=${lat}&lon=${lon}&alt=${altFromZoom(lat, z)}&${BASEMAP}&an=${encodeURIComponent(JSON.stringify([{ type: 'pin', latitude: lat, longitude: lon }]))}`;
 export const defaultGevHash = `#v=2&lat=35&lon=-82.5&alt=23000000&${BASEMAP}`;
 
 // items = [[name, url, lat, lon, kindLabel]]; the n closest to p, nearest first (ties by name).

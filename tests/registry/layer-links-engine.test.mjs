@@ -13,3 +13,12 @@ test('engine reads every layer link as its layer and camera', () => {
   }
   assert.deepEqual(bad, []);
 });
+
+import { gevHash } from '../../site/src/lib/map-params.mjs';
+import { annotationsFromParams } from '../../gev/src/view/index.js';
+test('engine reads the place link as camera there plus one pin there', () => {
+  const q = new URLSearchParams(gevHash({ lat: 49.2827, lon: -123.1207, z: 11 }).slice(1));
+  const v = viewFromParams(q);
+  assert.equal(+v.camera.lat.toFixed(4), 49.2827);
+  assert.deepEqual(annotationsFromParams(q), [{ type: 'pin', latitude: 49.2827, longitude: -123.1207 }]);
+});
