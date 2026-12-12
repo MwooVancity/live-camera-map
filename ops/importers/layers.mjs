@@ -32,31 +32,26 @@ const tally = (rows, key) => { const m = new Map(); for (const r of rows) { cons
 
 // busy airports near our cameras: civil flights and air quality are fetched around these
 const HUBS = [{ name: 'Seattle', lat: 47.45, lon: -122.31 }, { name: 'Los Angeles', lat: 33.94, lon: -118.41 }, { name: 'Atlanta', lat: 33.64, lon: -84.43 }, { name: 'Helsinki', lat: 60.32, lon: 24.96 }, { name: 'London', lat: 51.47, lon: -0.45 }];
-// OpenAQ v3 (endpoints as GEV's openAq provider uses them): key only from the OPENAQ_API_KEY secret; no key = this part is skipped with a log line
-// T02 2026-12-12: 0 rows in production (deploy 48936831435 "layers airquality: kept the old rows: empty"). Stations whose
-// datetimeLast is missing were all dropped before; now only a known-stale one is skipped and freshness is judged by the reading itself.
+// OpenAQ v3, worldwide (owner 12-12: "5 stations live" was useless). Docs read 12-12: /v3/parameters/2/latest = latest PM2.5
+// per sensor everywhere; /v3/locations?parameters_id=2 = names, provider, licence; limit up to 1000 a page; 60/min, 2000/h per key.
+// Key only from the OPENAQ_API_KEY secret. Pages are fetched one after another through the polite host lane.
+export const OPENAQ_MAX_PAGES = 40; // ponytail: 40 x 1000 per list (~80 calls a run); raise if meta.found grows past it
 export async function loadOpenAq(key = process.env.OPENAQ_API_KEY, now = Date.now()) {
   if (!key) throw new Error('no OPENAQ_API_KEY, skipped');
-  const get = async (q) => { const r = await fetch('https://api.openaq.org/v3/' + q, { headers: { 'X-API-Key': key, Accept: 'application/json', 'User-Agent': UA }, signal: AbortSignal.timeout(60000) }); if (!r.ok) throw new Error('HTTP ' + r.status); return list((await r.json()).results, 'airquality'); };
-  const rows = [], seen = { stations: 0, active: 0, asked: 0, readings: 0 };
-  const age = (t) => now - Date.parse(t);
-  for (const h of HUBS) {
-    const all = await get(`locations?coordinates=${h.lat},${h.lon}&radius=25000&parameters_id=2&mobile=false&limit=50`);
-    seen.stations += all.length;
-    const locs = all.filter((l) => !(age(l.datetimeLast?.utc) >= 864e5)).sort((a, b) => (Date.parse(b.datetimeLast?.utc) || 0) - (Date.parse(a.datetimeLast?.utc) || 0)).slice(0, 6);
-    seen.active += locs.length;
-    for (const l of locs) {
-      const sensor = l.sensors?.find((x) => x.parameter?.name === 'pm25' || x.parameter?.id === 2);
-      if (!sensor) continue;
-      seen.asked++;
-      const v = (await get(`locations/${l.id}/latest`)).find((x) => x.sensorsId === sensor.id);
-      if (v) seen.readings++;
-      if (v && Number.isFinite(v.value) && v.value >= 0 && age(v.datetime?.utc) < 864e5) rows.push({ station: s(l.name, 80), city: s(l.locality, 60) || h.name, pm25: v.value, time: iso(v.datetime?.utc), lat: num(l.coordinates?.latitude), lon: num(l.coordinates?.longitude), provider: s(l.provider?.name, 80), licence: s((l.licenses || []).map((x) => x.name).filter(Boolean).join(", "), 120) }); // OpenAQ 12-07: show each station's provider and licence
-    }
+  const page = async (q, n) => { const r = await fetch(`https://api.openaq.org/v3/${q}&limit=1000&page=${n}`, { headers: { 'X-API-Key': key, Accept: 'application/json', 'User-Agent': UA }, signal: AbortSignal.timeout(60000) }); if (!r.ok) throw new Error('HTTP ' + r.status); const j = await r.json(); return { rows: list(j.results, 'airquality'), found: Number(j.meta?.found) }; };
+  const all = async (q) => { const out = []; for (let n = 1; n <= OPENAQ_MAX_PAGES; n++) { const { rows, found } = await page(q, n); out.push(...rows); if (rows.length < 1000 || out.length >= found) return out; } console.log(`airquality: stopped at ${OPENAQ_MAX_PAGES} pages for ${q}`); return out; };
+  const since = new Date(now - 864e5).toISOString();
+  const latest = await all(`parameters/2/latest?datetime_min=${since}`);
+  const locs = new Map((await all('locations?parameters_id=2&mobile=false')).map((l) => [l.id, l]));
+  const best = new Map(); // one reading per station: the newest
+  for (const v of latest) {
+    const t = Date.parse(v.datetime?.utc), lat = num(v.coordinates?.latitude), lon = num(v.coordinates?.longitude);
+    if (!(now - t < 864e5) || !Number.isFinite(v.value) || v.value < 0 || v.value > 1000 || lat === null || lon === null) continue;
+    const old = best.get(v.locationsId);
+    if (!old || t > Date.parse(old.datetime.utc)) best.set(v.locationsId, v);
   }
-  const out = rows.filter((r) => r.time && r.lat !== null && r.lon !== null);
-  // say which step came up empty, so the deploy log names the cause
-  if (!out.length) throw new Error(`empty: ${seen.stations} stations near hubs, ${seen.active} not known stale; 0 rows: ${seen.stations} stations listed, ${seen.asked} asked, ${seen.readings} pm25 readings, none under 24 h`);
+  const out = [...best.values()].map((v) => { const l = locs.get(v.locationsId) || {}; return { station: s(l.name, 80) || 'OpenAQ station ' + v.locationsId, city: s(l.locality, 60) || s(l.country?.name, 60), pm25: v.value, time: iso(v.datetime.utc), lat: num(v.coordinates.latitude), lon: num(v.coordinates.longitude), provider: s(l.provider?.name, 80), licence: s((l.licenses || []).map((x) => x.name).filter(Boolean).join(', '), 120) }; });
+  if (!out.length) throw new Error(`empty: ${latest.length} pm25 readings since ${since}, ${locs.size} stations listed, 0 with a fresh value and a position`);
   return out;
 }
 
@@ -190,7 +185,6 @@ export const PARTS = {
       return { asof: iso(Math.min(...all.map((d) => d.now))), rows: rows.filter((r) => r.lat !== null && r.lon !== null).sort((a, b) => a.feet - b.feet) };
     },
   },
-  // ponytail: one locations call per hub, then one latest call per station (5 x 7 = 35 calls, under OpenAQ's 60 a minute)
   airquality: { perm: ['openaq-api-openaq-org-v3'], load: () => loadOpenAq(), read: (rows) => ({ asof: rows.map((r) => r.time).sort().at(-1) ?? null, rows: rows.sort((a, b) => b.pm25 - a.pm25) }) },
   // live planes over each indexed city (centre = mean of its cameras); the list is read from pages.mjs so it never drifts
   cityplanes: {

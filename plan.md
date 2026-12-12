@@ -3,7 +3,7 @@
 Goal: every GEV layer on our own pages, globe-first, licensed. Old: docs/archive/.
 
 ## Next (top to bottom; the Stop hook reads this heading)
-0. (S40) FIRST (owner 12-12): audit done; convert 5-step + edge-case rules to result checks, delete unused rules.
+0. (S40) Owner said yes 12-12, doing: convert 5-step + edge-case rules to result checks, delete unused rules.
 HOW: ops/harness/hard-rules.json (16 rules, test hard-rules.test.mjs) + docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md (prompts, definition of done). No layer is done until R2 browser proof.
 1. (S40) Round-3 left 12-12 (wf_d78bd0bd): T07 A1 sourceCount/keptCount; T13 heat engine route. T11 P6 `video` field (main session). T06 T07 T08 T10 UI edits not done.
 1b. (S40) Proof gaps: read browser-layers run 48969899659 (Q3 158/158, 27 ex-empty ok); evocm = 20000 = maxFeatures cap?; A8 needs browser test card:true + data/browser-proof.json; T05 390 px reason shot; deploy continue-on-error hides fails; Verifier refuted T01 T03-T06 T08 (named tests not in commit; T04 rebase ran hooks off).
