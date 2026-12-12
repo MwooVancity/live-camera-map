@@ -3,6 +3,8 @@
 # Quiet on success (owner 2026-11-24: 130 lines per commit filled the agent's context); full output only on failure.
 # Plan item 40 step 4: every stage is timed (milliseconds) and one line is appended to ops/logs/precommit-times.log (gitignored). Nothing here changes what runs.
 set -e
+# Tests that forget to delete their temp folders filled the disk (12-12: 306 x 54 MB lpol-* in one day). One temp root per run, always removed.
+GA_TMP=$(mktemp -d); export TMPDIR="$GA_TMP" TEMP="$GA_TMP" TMP="$GA_TMP"; trap 'rm -rf "$GA_TMP"' EXIT
 LOGF=ops/logs/precommit-times.log
 T0=$(date +%s%N); TIMES=""
 # stage <label> <command...>: run quietly, record elapsed ms, show full output only on failure.
