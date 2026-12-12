@@ -95,9 +95,9 @@ jobs:
           curl --fail --silent --location --max-time 30 -o previous-health.json "$PUBLIC_SITE_URL/health.json" || curl --fail --silent --location --max-time 30 -o previous-health.json "https://worldtrafficcameras.pages.dev/health.json" || curl --fail --silent --location --max-time 30 -o previous-health.json "https://mwoovancity.github.io/live-camera-map/health.json" || { echo "no previous health.json: starting fresh"; rm -f previous-health.json; }
           if [ -s previous-health.json ]; then PREV="--previous previous-health.json"; else PREV=""; fi
           # 5-step "delete" (2026-12-06): a hand-started deploy (code change) reuses a live result under 3 h old instead of
-          # re-checking every agency for 15 min; the 3-hourly scheduled deploy always checks.
+          # re-checking every agency for 15 min; the scheduled deploy always checks. 12-12: window 3 h -> 12 h (health step was 14.7 of 32 min in run 48916067647; site hides statuses over 24 h, cards show the check time).
           age=$(node -e "try{const h=require('./previous-health.json');console.log(Math.round((Date.now()-Date.parse(h.generatedAt))/60000))}catch{console.log(99999)}")
-          if [ "$GITHUB_EVENT_NAME" != "schedule" ] && [ "$age" -lt 180 ] && node -e "process.exit(require('./previous-health.json').runOk?0:1)"; then
+          if [ "$GITHUB_EVENT_NAME" != "schedule" ] && [ "$age" -lt 720 ] && node -e "process.exit(require('./previous-health.json').runOk?0:1)"; then
             echo "reusing live health.json ($age min old)"; mkdir -p data/health; cp previous-health.json data/health/health.json
           else
             node ops/health/check.mjs $PREV --out data/health/health.json || echo "health checker crashed (exit $?): the deploy continues without a new health.json"

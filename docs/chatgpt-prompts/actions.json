@@ -1,345 +1,345 @@
 {
-  "_note": "Every ChatGPT answer becomes actions, not reading. One row per recommendation: decision do | reject (reason required) | owner (needs Mike). status done | todo. Checked by tests/registry/chatgpt-actions.test.mjs: every answer file from 2026-12-10 on must have rows here, no row may be undecided, todo count may only go down. Hard rules live in ops/harness/hard-rules.json (rows with rule ids point there).",
-  "answers": {
-    "2026-12-10-be-like-gev-master-answer.md": [
-      {
-        "id": "M1",
-        "item": "4 engine mappings had no one-click route (fire-perimeters, news, bikeshare, transit)",
-        "decision": "do",
-        "status": "done",
-        "ref": "R1"
-      },
-      {
-        "id": "M2",
-        "item": "heat mapped to local-firms draws different data",
-        "decision": "do",
-        "status": "done",
-        "ref": "R1"
-      },
-      {
-        "id": "M3",
-        "item": "8 entries used our privacy page as licence; only first licence row checked; 3 owner-only metadata rows",
-        "decision": "do",
-        "status": "done",
-        "ref": "R7"
-      },
-      {
-        "id": "M4",
-        "item": "generated 'reviewed' date not a real review",
-        "decision": "do",
-        "status": "done",
-        "ref": "ops/deploy/engine-layers.mjs"
-      },
-      {
-        "id": "M5",
-        "item": "share tokens must be permanent",
-        "decision": "do",
-        "status": "done",
-        "ref": "ops/deploy/engine-layers.mjs ledgerFor"
-      },
-      {
-        "id": "M6",
-        "item": "layer-looks test uses a string search of layerState.js; import the real registry",
-        "decision": "do",
-        "status": "done",
-        "ref": "tests/registry/layer-looks.test.mjs"
-      },
-      {
-        "id": "M7",
-        "item": "aurora, spacewx, drought need charts; gbif, no2, seaice need tile entries (not points)",
-        "decision": "do",
-        "status": "todo",
-        "ref": "layer-looks NOT_IN_ENGINE_MAX"
-      },
-      {
-        "id": "M8",
-        "item": "ships is a point dataset, not native vessel tracking with trails",
-        "decision": "reject",
-        "status": "done",
-        "reason": "native AIS layer is 'not available' on our hosted engine (site/src/pages/globe/index.astro); Finland AIS points are the licensed data we have. Labelled a limitation, not parity."
-      },
-      {
-        "id": "M9",
-        "item": "photos/media from GLOBE.item never reach engine cards",
-        "decision": "do",
-        "status": "todo",
-        "ref": "R4c"
-      },
-      {
-        "id": "M10",
-        "item": "warning areas reduced to centre points",
-        "decision": "do",
-        "status": "todo",
-        "ref": "R4b done (dwdwarn), R4c rest"
-      },
-      {
-        "id": "M11",
-        "item": "dot globe must be removed or labelled a limited preview, never counted as parity",
-        "decision": "do",
-        "status": "todo",
-        "ref": "Prompt 12"
-      },
-      {
-        "id": "P1",
-        "item": "Prompt 1: per-layer visual parity matrix vs the real renderer",
-        "decision": "do",
-        "status": "todo",
-        "ref": "R2 browser test produces it"
-      },
-      {
-        "id": "P2",
-        "item": "Prompt 2: authoritative 78-job integration matrix",
-        "decision": "do",
-        "status": "todo",
-        "ref": "R12 gap report section A"
-      },
-      {
-        "id": "P3",
-        "item": "Prompt 3: real runtime engine layer inventory (39 state ids, 34 layer folders)",
-        "decision": "do",
-        "status": "todo",
-        "ref": "R12 section B"
-      },
-      {
-        "id": "P4",
-        "item": "Prompt 4: sub-layers, switches, sliders vs what the Data Library manifest can express",
-        "decision": "do",
-        "status": "todo",
-        "ref": "engine library manifest colorBy/legend; native controls BLOCKED by immutable engine"
-      },
-      {
-        "id": "P5",
-        "item": "Prompt 5: time and history per job; no fake playback",
-        "decision": "owner",
-        "status": "todo",
-        "reason": "Mike decides per layer: last-updated label, history chart or playback (ChatGPT gap 7)"
-      },
-      {
-        "id": "P6",
-        "item": "Prompt 6: context cards and media through the pipeline",
-        "decision": "do",
-        "status": "todo",
-        "ref": "R4c"
-      },
-      {
-        "id": "P7",
-        "item": "Prompt 7: data correctness on full snapshots",
-        "decision": "do",
-        "status": "done",
-        "ref": "R5 (value ranges + near-duplicates still open, written in R5)"
-      },
-      {
-        "id": "P8",
-        "item": "Prompt 8: freshness and failure handling",
-        "decision": "do",
-        "status": "done",
-        "ref": "R6 (visible stale label still open)"
-      },
-      {
-        "id": "P9",
-        "item": "Prompt 9: per-host politeness budget for every importer",
-        "decision": "do",
-        "status": "todo",
-        "ref": "R8 covers Overpass + 429/403; per-host published limit per importer not yet"
-      },
-      {
-        "id": "P10",
-        "item": "Prompt 10: every licence row checked, fail closed",
-        "decision": "do",
-        "status": "done",
-        "ref": "R7"
-      },
-      {
-        "id": "P11",
-        "item": "Prompt 11: phone performance and WebGL fallback on a real phone",
-        "decision": "do",
-        "status": "todo",
-        "ref": "R2 phone screenshots"
-      },
-      {
-        "id": "P12",
-        "item": "Prompt 12: SEO pages as front door, one verified Open on the 3D globe link",
-        "decision": "do",
-        "status": "todo",
-        "ref": "button built in [layer].astro; verify live under R2"
-      },
-      {
-        "id": "P13",
-        "item": "Prompt 13: upstream pin and injection anchors tested",
-        "decision": "do",
-        "status": "todo",
-        "ref": "R10"
-      },
-      {
-        "id": "P14",
-        "item": "Prompt 14: measure deploy stages, 55 min site run, schedules",
-        "decision": "do",
-        "status": "todo",
-        "ref": "plan 7 (owner token) + deploy speed"
-      },
-      {
-        "id": "P15",
-        "item": "Prompt 15: weekly gap report",
-        "decision": "do",
-        "status": "todo",
-        "ref": "R12"
-      },
-      {
-        "id": "D1",
-        "item": "Definition of done per layer as machine checklist in each job's metadata",
-        "decision": "do",
-        "status": "todo",
-        "ref": "R12 report reads it"
-      },
-      {
-        "id": "G7",
-        "item": "what 'time card' means per layer",
-        "decision": "owner",
-        "status": "todo",
-        "reason": "Mike decides per layer what the time card shows (same decision as P5)"
-      },
-      {
-        "id": "G8",
-        "item": "prototype one line, one polygon, one tile, one time layer in the pinned engine",
-        "decision": "do",
-        "status": "todo",
-        "ref": "R2 + M7"
-      },
-      {
-        "id": "G13",
-        "item": "agree the next 10-20 candidates with the owner",
-        "decision": "owner",
-        "status": "todo",
-        "reason": "Mike picks from data/gap-candidates.json (89 candidates)"
-      },
-      {
-        "id": "G15",
-        "item": "is our camera feed connected to the engine CCTV pack",
-        "decision": "do",
-        "status": "todo",
-        "ref": "R2 browser test"
-      },
-      {
-        "id": "G1",
-        "item": "map-params.mjs missing from the zip",
-        "decision": "reject",
-        "status": "done",
-        "reason": "file exists in the repo (site/src/lib/map-params.mjs); only left out of the zip"
-      }
-    ],
-    "2026-12-11-spec-and-infra-answer.md": [
-      {
-        "id": "S1",
-        "item": "Six planning artifacts: SPEC.md, ARCHITECTURE.md, layers.spec.json, plan.md, CLAUDE.md, docs/deploy/runbook.md (+ keep docs/decisions as ADRs)",
-        "decision": "owner",
-        "status": "todo",
-        "reason": "Owner approves the document structure before anything is written (ChatGPT order step 1)"
-      },
-      {
-        "id": "S2",
-        "item": "SPEC requirement ids with acceptance + verification; plan tasks cite SPEC ids; test rejects tasks without a valid id and mandatory requirements without a test",
-        "decision": "do",
-        "status": "todo",
-        "ref": "new test tests/registry/spec-links.test.mjs"
-      },
-      {
-        "id": "S3",
-        "item": "layers.spec.json replaces layer-index.json + layer-looks.mjs mappings; source-permissions and gap-candidates stay separate and are referenced",
-        "decision": "do",
-        "status": "todo",
-        "ref": "layers.spec.json + schema test"
-      },
-      {
-        "id": "S4",
-        "item": "Migrate actions.json tasks into plan.md and archive the ledger",
-        "decision": "reject",
-        "status": "done",
-        "reason": "plan.md is capped at 4 KB and holds order only; the ledger stays as the record of every AI recommendation and its decision (test chatgpt-actions). Plan lines cite ledger or SPEC ids instead."
-      },
-      {
-        "id": "S5",
-        "item": "Mark the 25 docs/decisions files Accepted / Superseded / Historical; new ADRs with problem, alternatives, decision, reversal conditions, SPEC ids",
-        "decision": "do",
-        "status": "todo",
-        "ref": "docs/archive/decisions/"
-      },
-      {
-        "id": "S6",
-        "item": "CLAUDE.md: allow authoritative documents in approved locations and state document precedence",
-        "decision": "do",
-        "status": "todo",
-        "ref": "CLAUDE.md + ops/harness/harness.test.mjs LIMITS"
-      },
-      {
-        "id": "S7",
-        "item": "SPEC.md with the 19-section table of contents and the visitor journey; engine is the authoritative globe, dot globe preview/fallback only",
-        "decision": "do",
-        "status": "todo",
-        "ref": "SPEC.md"
-      },
-      {
-        "id": "S8",
-        "item": "17-item owner sign-off checklist, ticked by looking at staging on phone and desktop",
-        "decision": "do",
-        "status": "todo",
-        "ref": "SPEC.md section 19"
-      },
-      {
-        "id": "S9",
-        "item": "Three mandatory stops: no approved requirement = no building; no passing automated + browser evidence = no deploy; no owner approval + fresh review = no indexing",
-        "decision": "do",
-        "status": "todo",
-        "ref": "hook + deploy gate"
-      },
-      {
-        "id": "S10",
-        "item": "CORRECT (Claude was wrong): the live map live.godsatlas.com is the engine Vite DEV server on Hetzner via tunnel (/@vite/client answers); our 46 added layers are not on it. Decide what /map/ frames: the static Pages build (has our layers) or a fixed server.",
-        "decision": "do",
-        "status": "done",
-        "ref": "ARCHITECTURE.md Parts; SPEC S10/S11"
-      },
-      {
-        "id": "S11",
-        "item": "Retire whichever map copy loses the S10 decision (dev server path: docker-compose + server-deploy.yml; or the unused static Pages project)",
-        "decision": "do",
-        "status": "todo",
-        "ref": "ARCHITECTURE.md decides; runbook line 3"
-      },
-      {
-        "id": "S12",
-        "item": "Owner questions: five visitor experiences that must be excellent at launch; engine mandatory for every layer; minimum phone experience; acceptable recovery time; launch with some layers marked unavailable; first-release vs later",
-        "decision": "owner",
-        "status": "todo",
-        "reason": "Product priorities only the owner can set; SPEC.md cannot be drafted honestly without them"
-      },
-      {
-        "id": "S13",
-        "item": "Brand/trademark: God's Eye View is a trademark in the engine README; check our naming and the rival comparison page",
-        "decision": "owner",
-        "status": "todo",
-        "reason": "Legal judgement; owner decides whether to get advice"
-      },
-      {
-        "id": "S14",
-        "item": "ARCHITECTURE.md gaps: server specs, backups and recovery, deploy stage timings, security threat model, rollback drill, alert delivery, analytics events and consent",
-        "decision": "do",
-        "status": "todo",
-        "ref": "ARCHITECTURE.md + runbook"
-      },
-      {
-        "id": "S15",
-        "item": "Phone and desktop wireframes for home and globe, page-template inventory, empty/loading/stale/error state designs, search and sharing rules",
-        "decision": "do",
-        "status": "todo",
-        "ref": "SPEC.md sections 2-6"
-      },
-      {
-        "id": "S16",
-        "item": "Owner 2026-12-11: keep the Hetzner server (\"We'll probably need it for everything else\"). Plan: the server runs the PRODUCTION engine build (our 46 layers + GOD'S ATLAS header + live /api routes such as flights) instead of the Vite dev server; then /map/ frames it again.",
-        "decision": "do",
-        "status": "done",
-        "ref": "ARCHITECTURE.md; plan item 10"
-      }
-    ]
-  }
+    "_note": "Every ChatGPT answer becomes actions, not reading. One row per recommendation: decision do | reject (reason required) | owner (needs Mike). status done | todo. Checked by tests/registry/chatgpt-actions.test.mjs: every answer file from 2026-12-10 on must have rows here, no row may be undecided, todo count may only go down. Hard rules live in ops/harness/hard-rules.json (rows with rule ids point there).",
+    "answers": {
+        "2026-12-10-be-like-gev-master-answer.md": [
+            {
+                "id": "M1",
+                "item": "4 engine mappings had no one-click route (fire-perimeters, news, bikeshare, transit)",
+                "decision": "do",
+                "status": "done",
+                "ref": "R1"
+            },
+            {
+                "id": "M2",
+                "item": "heat mapped to local-firms draws different data",
+                "decision": "do",
+                "status": "done",
+                "ref": "R1"
+            },
+            {
+                "id": "M3",
+                "item": "8 entries used our privacy page as licence; only first licence row checked; 3 owner-only metadata rows",
+                "decision": "do",
+                "status": "done",
+                "ref": "R7"
+            },
+            {
+                "id": "M4",
+                "item": "generated 'reviewed' date not a real review",
+                "decision": "do",
+                "status": "done",
+                "ref": "ops/deploy/engine-layers.mjs"
+            },
+            {
+                "id": "M5",
+                "item": "share tokens must be permanent",
+                "decision": "do",
+                "status": "done",
+                "ref": "ops/deploy/engine-layers.mjs ledgerFor"
+            },
+            {
+                "id": "M6",
+                "item": "layer-looks test uses a string search of layerState.js; import the real registry",
+                "decision": "do",
+                "status": "done",
+                "ref": "tests/registry/layer-looks.test.mjs"
+            },
+            {
+                "id": "M7",
+                "item": "aurora, spacewx, drought need charts; gbif, no2, seaice need tile entries (not points)",
+                "decision": "do",
+                "status": "todo",
+                "ref": "layer-looks NOT_IN_ENGINE_MAX"
+            },
+            {
+                "id": "M8",
+                "item": "ships is a point dataset, not native vessel tracking with trails",
+                "decision": "reject",
+                "status": "done",
+                "reason": "native AIS layer is 'not available' on our hosted engine (site/src/pages/globe/index.astro); Finland AIS points are the licensed data we have. Labelled a limitation, not parity."
+            },
+            {
+                "id": "M9",
+                "item": "photos/media from GLOBE.item never reach engine cards",
+                "decision": "do",
+                "status": "todo",
+                "ref": "R4c"
+            },
+            {
+                "id": "M10",
+                "item": "warning areas reduced to centre points",
+                "decision": "do",
+                "status": "todo",
+                "ref": "R4b done (dwdwarn), R4c rest"
+            },
+            {
+                "id": "M11",
+                "item": "dot globe must be removed or labelled a limited preview, never counted as parity",
+                "decision": "do",
+                "status": "todo",
+                "ref": "Prompt 12"
+            },
+            {
+                "id": "P1",
+                "item": "Prompt 1: per-layer visual parity matrix vs the real renderer",
+                "decision": "do",
+                "status": "todo",
+                "ref": "R2 browser test produces it"
+            },
+            {
+                "id": "P2",
+                "item": "Prompt 2: authoritative 78-job integration matrix",
+                "decision": "do",
+                "status": "todo",
+                "ref": "R12 gap report section A"
+            },
+            {
+                "id": "P3",
+                "item": "Prompt 3: real runtime engine layer inventory (39 state ids, 34 layer folders)",
+                "decision": "do",
+                "status": "todo",
+                "ref": "R12 section B"
+            },
+            {
+                "id": "P4",
+                "item": "Prompt 4: sub-layers, switches, sliders vs what the Data Library manifest can express",
+                "decision": "do",
+                "status": "todo",
+                "ref": "engine library manifest colorBy/legend; native controls BLOCKED by immutable engine"
+            },
+            {
+                "id": "P5",
+                "item": "Prompt 5: time and history per job; no fake playback",
+                "decision": "owner",
+                "status": "todo",
+                "reason": "Mike decides per layer: last-updated label, history chart or playback (ChatGPT gap 7)"
+            },
+            {
+                "id": "P6",
+                "item": "Prompt 6: context cards and media through the pipeline",
+                "decision": "do",
+                "status": "todo",
+                "ref": "R4c"
+            },
+            {
+                "id": "P7",
+                "item": "Prompt 7: data correctness on full snapshots",
+                "decision": "do",
+                "status": "done",
+                "ref": "R5 (value ranges + near-duplicates still open, written in R5)"
+            },
+            {
+                "id": "P8",
+                "item": "Prompt 8: freshness and failure handling",
+                "decision": "do",
+                "status": "done",
+                "ref": "R6 (visible stale label still open)"
+            },
+            {
+                "id": "P9",
+                "item": "Prompt 9: per-host politeness budget for every importer",
+                "decision": "do",
+                "status": "todo",
+                "ref": "R8 covers Overpass + 429/403; per-host published limit per importer not yet"
+            },
+            {
+                "id": "P10",
+                "item": "Prompt 10: every licence row checked, fail closed",
+                "decision": "do",
+                "status": "done",
+                "ref": "R7"
+            },
+            {
+                "id": "P11",
+                "item": "Prompt 11: phone performance and WebGL fallback on a real phone",
+                "decision": "do",
+                "status": "todo",
+                "ref": "R2 phone screenshots"
+            },
+            {
+                "id": "P12",
+                "item": "Prompt 12: SEO pages as front door, one verified Open on the 3D globe link",
+                "decision": "do",
+                "status": "todo",
+                "ref": "button built in [layer].astro; verify live under R2"
+            },
+            {
+                "id": "P13",
+                "item": "Prompt 13: upstream pin and injection anchors tested",
+                "decision": "do",
+                "status": "todo",
+                "ref": "R10"
+            },
+            {
+                "id": "P14",
+                "item": "Prompt 14: measure deploy stages, 55 min site run, schedules",
+                "decision": "do",
+                "status": "todo",
+                "ref": "measured run 48916067647: health 14.7 m, importers 9 m, builds 3.1+3.1 m of 32; health reuse 3 h -> 12 h on hand deploys; heartbeat for missed schedules = plan 7 (owner token); importers 6-at-once 1631965"
+            },
+            {
+                "id": "P15",
+                "item": "Prompt 15: weekly gap report",
+                "decision": "do",
+                "status": "todo",
+                "ref": "R12"
+            },
+            {
+                "id": "D1",
+                "item": "Definition of done per layer as machine checklist in each job's metadata",
+                "decision": "do",
+                "status": "todo",
+                "ref": "R12 report reads it"
+            },
+            {
+                "id": "G7",
+                "item": "what 'time card' means per layer",
+                "decision": "owner",
+                "status": "todo",
+                "reason": "Mike decides per layer what the time card shows (same decision as P5)"
+            },
+            {
+                "id": "G8",
+                "item": "prototype one line, one polygon, one tile, one time layer in the pinned engine",
+                "decision": "do",
+                "status": "todo",
+                "ref": "R2 + M7"
+            },
+            {
+                "id": "G13",
+                "item": "agree the next 10-20 candidates with the owner",
+                "decision": "owner",
+                "status": "todo",
+                "reason": "Mike picks from data/gap-candidates.json (89 candidates)"
+            },
+            {
+                "id": "G15",
+                "item": "is our camera feed connected to the engine CCTV pack",
+                "decision": "do",
+                "status": "todo",
+                "ref": "R2 browser test"
+            },
+            {
+                "id": "G1",
+                "item": "map-params.mjs missing from the zip",
+                "decision": "reject",
+                "status": "done",
+                "reason": "file exists in the repo (site/src/lib/map-params.mjs); only left out of the zip"
+            }
+        ],
+        "2026-12-11-spec-and-infra-answer.md": [
+            {
+                "id": "S1",
+                "item": "Six planning artifacts: SPEC.md, ARCHITECTURE.md, layers.spec.json, plan.md, CLAUDE.md, docs/deploy/runbook.md (+ keep docs/decisions as ADRs)",
+                "decision": "owner",
+                "status": "todo",
+                "reason": "Owner approves the document structure before anything is written (ChatGPT order step 1)"
+            },
+            {
+                "id": "S2",
+                "item": "SPEC requirement ids with acceptance + verification; plan tasks cite SPEC ids; test rejects tasks without a valid id and mandatory requirements without a test",
+                "decision": "do",
+                "status": "todo",
+                "ref": "new test tests/registry/spec-links.test.mjs"
+            },
+            {
+                "id": "S3",
+                "item": "layers.spec.json replaces layer-index.json + layer-looks.mjs mappings; source-permissions and gap-candidates stay separate and are referenced",
+                "decision": "do",
+                "status": "todo",
+                "ref": "layers.spec.json + schema test"
+            },
+            {
+                "id": "S4",
+                "item": "Migrate actions.json tasks into plan.md and archive the ledger",
+                "decision": "reject",
+                "status": "done",
+                "reason": "plan.md is capped at 4 KB and holds order only; the ledger stays as the record of every AI recommendation and its decision (test chatgpt-actions). Plan lines cite ledger or SPEC ids instead."
+            },
+            {
+                "id": "S5",
+                "item": "Mark the 25 docs/decisions files Accepted / Superseded / Historical; new ADRs with problem, alternatives, decision, reversal conditions, SPEC ids",
+                "decision": "do",
+                "status": "todo",
+                "ref": "docs/archive/decisions/"
+            },
+            {
+                "id": "S6",
+                "item": "CLAUDE.md: allow authoritative documents in approved locations and state document precedence",
+                "decision": "do",
+                "status": "todo",
+                "ref": "CLAUDE.md + ops/harness/harness.test.mjs LIMITS"
+            },
+            {
+                "id": "S7",
+                "item": "SPEC.md with the 19-section table of contents and the visitor journey; engine is the authoritative globe, dot globe preview/fallback only",
+                "decision": "do",
+                "status": "todo",
+                "ref": "SPEC.md"
+            },
+            {
+                "id": "S8",
+                "item": "17-item owner sign-off checklist, ticked by looking at staging on phone and desktop",
+                "decision": "do",
+                "status": "todo",
+                "ref": "SPEC.md section 19"
+            },
+            {
+                "id": "S9",
+                "item": "Three mandatory stops: no approved requirement = no building; no passing automated + browser evidence = no deploy; no owner approval + fresh review = no indexing",
+                "decision": "do",
+                "status": "todo",
+                "ref": "hook + deploy gate"
+            },
+            {
+                "id": "S10",
+                "item": "CORRECT (Claude was wrong): the live map live.godsatlas.com is the engine Vite DEV server on Hetzner via tunnel (/@vite/client answers); our 46 added layers are not on it. Decide what /map/ frames: the static Pages build (has our layers) or a fixed server.",
+                "decision": "do",
+                "status": "done",
+                "ref": "ARCHITECTURE.md Parts; SPEC S10/S11"
+            },
+            {
+                "id": "S11",
+                "item": "Retire whichever map copy loses the S10 decision (dev server path: docker-compose + server-deploy.yml; or the unused static Pages project)",
+                "decision": "do",
+                "status": "todo",
+                "ref": "ARCHITECTURE.md decides; runbook line 3"
+            },
+            {
+                "id": "S12",
+                "item": "Owner questions: five visitor experiences that must be excellent at launch; engine mandatory for every layer; minimum phone experience; acceptable recovery time; launch with some layers marked unavailable; first-release vs later",
+                "decision": "owner",
+                "status": "todo",
+                "reason": "Product priorities only the owner can set; SPEC.md cannot be drafted honestly without them"
+            },
+            {
+                "id": "S13",
+                "item": "Brand/trademark: God's Eye View is a trademark in the engine README; check our naming and the rival comparison page",
+                "decision": "owner",
+                "status": "todo",
+                "reason": "Legal judgement; owner decides whether to get advice"
+            },
+            {
+                "id": "S14",
+                "item": "ARCHITECTURE.md gaps: server specs, backups and recovery, deploy stage timings, security threat model, rollback drill, alert delivery, analytics events and consent",
+                "decision": "do",
+                "status": "todo",
+                "ref": "ARCHITECTURE.md + runbook"
+            },
+            {
+                "id": "S15",
+                "item": "Phone and desktop wireframes for home and globe, page-template inventory, empty/loading/stale/error state designs, search and sharing rules",
+                "decision": "do",
+                "status": "todo",
+                "ref": "SPEC.md sections 2-6"
+            },
+            {
+                "id": "S16",
+                "item": "Owner 2026-12-11: keep the Hetzner server (\"We'll probably need it for everything else\"). Plan: the server runs the PRODUCTION engine build (our 46 layers + GOD'S ATLAS header + live /api routes such as flights) instead of the Vite dev server; then /map/ frames it again.",
+                "decision": "do",
+                "status": "done",
+                "ref": "ARCHITECTURE.md; plan item 10"
+            }
+        ]
+    }
 }
