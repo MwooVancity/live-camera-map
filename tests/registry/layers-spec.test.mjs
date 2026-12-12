@@ -1,7 +1,7 @@
 // layers.spec.json must cover every data job, name only real engine targets, claim browser proof only with a file, and match its generator.
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { build, matrixProblems, acceptance } from '../../ops/deploy/layers-spec.mjs';
+import { build, matrixProblems, acceptance, geometryOf } from '../../ops/deploy/layers-spec.mjs';
 
 const root = new URL('../../', import.meta.url);
 const committed = readFileSync(new URL('layers.spec.json', root), 'utf8').replace(/\r\n/g, '\n'); // Windows checkouts are CRLF
@@ -38,5 +38,13 @@ assert.equal(acceptance([ok('x', 'desktop', { status: 'empty' })], 'x').browserP
 assert.equal(acceptance([ok('x', 'desktop', { status: 'broken' })], 'x').browserProof, false, 'guard: broken entry is not done');
 assert.equal(acceptance([ok(null, 'desktop')], null).browserProof, false, 'guard: layer with no engine target is never done');
 for (const r of spec) if (r.done.browserProof || r.done.phoneProof) assert.ok(r.engine.target, `${r.id}: proof claimed with no engine target`);
+// T12 geometry edges: each fails without its branch in geometryOf()
+assert.equal(geometryOf('x', { tiles: true }), 'area', 'guard: picture (tile) layer with no rows is an area');
+assert.equal(geometryOf('x', { chart: true }), 'point', 'guard: chart layer draws Point features');
+assert.equal(geometryOf('x', { item: true, rows: [] }), 'point', 'guard: GLOBE item layer with 0 rows today is still points');
+assert.equal(geometryOf('x', { engine: { target: 'drone-airspace' } }), 'area', 'guard: native polygon layer is an area');
+assert.equal(geometryOf('x', { rows: [{ line: [0, 0, 1, 1] }] }), 'line', 'guard: rows with a line are a line');
+assert.equal(geometryOf('x', { engine: { target: 'nope' } }), 'unknown', 'guard: an unread layer stays unknown, never guessed');
+for (const r of spec) assert.notEqual(r.geometry, 'unknown', `${r.id}: shape unknown (set geometry from the source data)`);
 assert.equal(committed, await build(), 'layers.spec.json differs from generator: run node ops/deploy/layers-spec.mjs');
 console.log(`layers-spec: ${spec.length} records OK`);

@@ -22,7 +22,7 @@ HOW: ops/harness/hard-rules.json (16 rules, test hard-rules.test.mjs) + docs/cha
 - 12-12 T3 (S15): /map/?lib= shows "not available yet" + reason for 0-feature layers (R13); T04 bare ?lib= uses title. T08: R14 guard site-ci.test.mjs. Dist rebuilt; visual-parity +run 48940846115. T05: R3 guard mapping-contract.test.mjs. T07: bg hook.
 - 12-12 T01: 27 once-empty ids live (deploy 48962457321); live /map/ map-empty={} so no reason banner to show. T19: no unpushed hook commit in repo.
 - 12-12 T12: Q9 Q10 source-time.test.mjs (time = card line 1, LineString).
-- 12-12 T13: Q14 done (gev-parity pin adced13, complete, +54 file rows, 19 gone upstream: excl.). Q1 waits S14 (preview labelled). Q3: run 48955903239 146/158, broke eonet whales transitus bikes no2 seaice.
+- 12-12 T13: Q14 done (gev-parity pin adced13, complete, +54 file rows, 19 gone upstream: excl.). Q1 waits S14 (preview labelled). Q3: 146/158; T12: 6 broken = live engine bundle older than entries, redeploy; geometry gaps 0.
 - 12-12 T14: Q5 Q7 S11 done. T17 Q16 redone.
 - 12-12 T15: H3 done (data/host-limits.json). Left: quebec511 403.
 - 12-12 T06 (R4c): alerts floodeng jmawarn keep outlines; engine `photo` guarded (T10, M9); P6 left: `video` field (hook blocked), live shot. Live engine-data alerts/floodeng/jmawarn = Points (layers.json 12-10 has no rings): rerun + shot.

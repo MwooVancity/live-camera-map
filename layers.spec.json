@@ -47,7 +47,7 @@
    "mode": "library",
    "target": "ga-airquality"
   },
-  "geometry": "unknown",
+  "geometry": "point",
   "time": "observed",
   "perm": [
    "openaq-api-openaq-org-v3"
@@ -78,7 +78,7 @@
    "mode": "native",
    "target": "drone-airspace"
   },
-  "geometry": "unknown",
+  "geometry": "area",
   "time": "observed",
   "perm": [
    "faa-special-use-airspace-services6-arcgis-com-featureserver-special-use-airspace"
@@ -221,7 +221,7 @@
    "mode": "library",
    "target": "ga-aurora"
   },
-  "geometry": "unknown",
+  "geometry": "point",
   "time": "observed",
   "perm": [
    "noaa-swpc-ovation-aurora-services-swpc-noaa-gov"
@@ -457,7 +457,7 @@
    "mode": "native",
    "target": "flights"
   },
-  "geometry": "unknown",
+  "geometry": "point",
   "time": "observed",
   "perm": [
    "adsb-lol",
@@ -567,7 +567,7 @@
    "mode": "native",
    "target": "local-dams"
   },
-  "geometry": "unknown",
+  "geometry": "point",
   "time": "static",
   "perm": [
    "dams-706"
@@ -596,7 +596,7 @@
    "mode": "native",
    "target": "local-datacenters"
   },
-  "geometry": "unknown",
+  "geometry": "point",
   "time": "static",
   "perm": [
    "datacenters-4-352"
@@ -625,7 +625,7 @@
    "mode": "library",
    "target": "ga-drought"
   },
-  "geometry": "unknown",
+  "geometry": "point",
   "time": "observed",
   "perm": [
    "us-drought-monitor-unl-edu"
@@ -897,7 +897,7 @@
    "mode": "library",
    "target": "ga-evocm"
   },
-  "geometry": "unknown",
+  "geometry": "point",
   "time": "observed",
   "perm": [
    "open-charge-map"
@@ -1125,7 +1125,7 @@
    "mode": "library",
    "target": "ga-gbif"
   },
-  "geometry": "unknown",
+  "geometry": "area",
   "time": "observed",
   "perm": [
    "gbif-maps-api"
@@ -1193,7 +1193,7 @@
    "mode": "none",
    "target": null
   },
-  "geometry": "unknown",
+  "geometry": "point",
   "time": "observed",
   "perm": [
    "nasa-firms-active-fires"
@@ -1608,7 +1608,7 @@
    "mode": "library",
    "target": "ga-no2"
   },
-  "geometry": "unknown",
+  "geometry": "area",
   "time": "observed",
   "perm": [
    "nasa-gibs-wmts-tiles-worldview-snapshots-and-nasa-cmr-granule-catalog"
@@ -2028,7 +2028,7 @@
    "mode": "native",
    "target": "radio"
   },
-  "geometry": "unknown",
+  "geometry": "point",
   "time": "observed",
   "perm": [
    "radio-browser"
@@ -2178,7 +2178,7 @@
    "mode": "library",
    "target": "ga-seaice"
   },
-  "geometry": "unknown",
+  "geometry": "area",
   "time": "observed",
   "perm": [
    "nasa-gibs-wmts-tiles-worldview-snapshots-and-nasa-cmr-granule-catalog"
@@ -2324,7 +2324,7 @@
    "mode": "library",
    "target": "ga-spacewx"
   },
-  "geometry": "unknown",
+  "geometry": "point",
   "time": "observed",
   "perm": [
    "noaa-swpc-ovation-aurora-services-swpc-noaa-gov"
@@ -2359,7 +2359,7 @@
    "mode": "native",
    "target": "satellites"
   },
-  "geometry": "unknown",
+  "geometry": "point",
   "time": "observed",
   "perm": [
    "celestrak"
@@ -2778,7 +2778,7 @@
    "mode": "native",
    "target": "wind"
   },
-  "geometry": "unknown",
+  "geometry": "area",
   "time": "observed",
   "perm": [
    "noaa-gfs-wind-noaa-gfs-bdp-pds-s3-amazonaws-com"

@@ -11,7 +11,9 @@ export async function build() {
   const { ENGINE } = await import(new URL('site/src/lib/layer-looks.mjs', root).href);
   const { PARTS } = await import(new URL('ops/importers/layers.mjs', root).href);
   const { LAYER_PAGES, layerPageRoute } = await import(new URL('site/src/lib/layer-single.mjs', root).href);
-  const { MAX_AGE_H } = await import(new URL('site/src/lib/layer-pages.mjs', root).href);
+  const { MAX_AGE_H, GLOBE } = await import(new URL('site/src/lib/layer-pages.mjs', root).href);
+  const { TILES } = await import(new URL('ops/deploy/engine-layers.mjs', root).href);
+  const { CHARTS } = await import(new URL('site/src/lib/engine-charts.mjs', root).href);
   const ee = json('ops/deploy/engine-entries.json');
   const lib = new Map(ee.entries.map((e) => [e.id.replace(/^ga-/, '').replace(/-/g, '_'), e.id]));
   const entry = new Map(ee.entries.map((e) => [e.id, e]));
@@ -27,8 +29,7 @@ export async function build() {
     const p = PARTS[id] || {};
     const engine = id in ENGINE ? { mode: 'native', target: ENGINE[id] } : lib.has(id) ? { mode: 'library', target: lib.get(id) } : { mode: 'none', target: null };
     const rows = parts[id]?.rows || [];
-    // ponytail: geometry from the importer's code (keeps rings = area) and its committed rows (lat/lon = point); the rest "unknown"
-    const geometry = /rings/.test(String(p.read)) ? 'area' : rows.some((r) => Number.isFinite(r?.lat) && Number.isFinite(r?.lon)) ? 'point' : 'unknown';
+    const geometry = geometryOf(id, { read: p.read, rows, engine, tiles: id in TILES, chart: id in CHARTS, item: !!GLOBE[id]?.item });
     // MAX_AGE_H null = never goes stale (static); a number = observed data with a max age; no entry = owner decides
     const time = !(id in MAX_AGE_H) ? 'owner-to-decide' : MAX_AGE_H[id] === null ? 'static' : 'observed';
     const perm = p.perm || [];
@@ -58,6 +59,23 @@ export async function build() {
 export function acceptance(results, target) {
   const seen = (view) => !!target && results.some((r) => r.id === target && r.view === view && r.status === 'ok' && r.card === true);
   return { browserProof: seen('desktop'), phoneProof: seen('phone') };
+}
+
+// T12: shape = what the drawn data is. Native engine layers: read in the engine's own source 12-12, keyed by target.
+export const NATIVE_GEOMETRY = {
+  'drone-airspace': 'area', // engine server/providers/droneAirspace.js: FAA Special Use Airspace polygons (f=geojson)
+  wind: 'area', // engine server/providers/wind/grid.js: GFS model grid over the globe
+  flights: 'point', satellites: 'point', radio: 'point', // one aircraft / orbit position / station each
+  'local-dams': 'point', 'local-datacenters': 'point', // engine src/data/entityContext.js: one icon per mapped site
+};
+const LOOSE = { heat: 'point' }; // no engine target: FIRMS hotspots are single detections (engine server/providers/firms.js)
+export function geometryOf(id, { read, rows = [], engine = {}, tiles, chart, item }) {
+  if (/rings/.test(String(read))) return 'area'; // importer keeps polygon rings
+  if (rows.some((r) => Array.isArray(r?.line))) return 'line';
+  if (rows.some((r) => Number.isFinite(r?.lat) && Number.isFinite(r?.lon))) return 'point';
+  if (tiles) return 'area'; // the source's own map picture covers the area (engine-layers TILES)
+  if (chart || item) return 'point'; // engine-data/[id].geojson.js and engine-charts pt() emit Point features
+  return NATIVE_GEOMETRY[engine.target] || LOOSE[id] || 'unknown';
 }
 
 // D1: every job carries this checklist; P2: every engine job has a working link, and no two jobs share a target unless listed here.

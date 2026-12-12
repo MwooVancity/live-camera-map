@@ -1,950 +1,740 @@
 {
- "generatedAt": "2026-12-12T11:21:22.895Z",
+ "generatedAt": "2026-12-12T11:28:02.506Z",
  "items": [
   {
    "severity": "high",
    "what": "heat: not drawn by the 3D engine",
    "evidence": "layers.spec.json",
    "action": "add an engine entry or a route (S11)",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "high",
-   "what": "ga-eonet (phone): broken on the live map",
-   "evidence": "browser-report/report.json",
-   "action": "open the screenshot, fix the feed or the entry (S15)",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "high",
-   "what": "ga-eonet (desktop): broken on the live map",
-   "evidence": "browser-report/report.json",
-   "action": "open the screenshot, fix the feed or the entry (S15)",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "high",
-   "what": "ga-whales (phone): broken on the live map",
-   "evidence": "browser-report/report.json",
-   "action": "open the screenshot, fix the feed or the entry (S15)",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "high",
-   "what": "ga-whales (desktop): broken on the live map",
-   "evidence": "browser-report/report.json",
-   "action": "open the screenshot, fix the feed or the entry (S15)",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "high",
-   "what": "ga-transitus (desktop): broken on the live map",
-   "evidence": "browser-report/report.json",
-   "action": "open the screenshot, fix the feed or the entry (S15)",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "high",
-   "what": "ga-transitus (phone): broken on the live map",
-   "evidence": "browser-report/report.json",
-   "action": "open the screenshot, fix the feed or the entry (S15)",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "high",
-   "what": "ga-bikes (desktop): broken on the live map",
-   "evidence": "browser-report/report.json",
-   "action": "open the screenshot, fix the feed or the entry (S15)",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "high",
-   "what": "ga-bikes (phone): broken on the live map",
-   "evidence": "browser-report/report.json",
-   "action": "open the screenshot, fix the feed or the entry (S15)",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "high",
-   "what": "ga-no2 (desktop): broken on the live map",
-   "evidence": "browser-report/report.json",
-   "action": "open the screenshot, fix the feed or the entry (S15)",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "high",
-   "what": "ga-no2 (phone): broken on the live map",
-   "evidence": "browser-report/report.json",
-   "action": "open the screenshot, fix the feed or the entry (S15)",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "high",
-   "what": "ga-seaice (phone): broken on the live map",
-   "evidence": "browser-report/report.json",
-   "action": "open the screenshot, fix the feed or the entry (S15)",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "high",
-   "what": "ga-seaice (desktop): broken on the live map",
-   "evidence": "browser-report/report.json",
-   "action": "open the screenshot, fix the feed or the entry (S15)",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "owner",
    "what": "P5: Prompt 5: time and history per job; no fake playback",
    "evidence": "docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md",
    "action": "Mike decides",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "owner",
    "what": "G7: what 'time card' means per layer",
    "evidence": "docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md",
    "action": "Mike decides",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "owner",
    "what": "G13: agree the next 10-20 candidates with the owner",
    "evidence": "docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md",
    "action": "Mike decides",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "owner",
    "what": "S1: Six planning artifacts: SPEC.md, ARCHITECTURE.md, layers.spec.json, plan.md, CLA",
    "evidence": "docs/chatgpt-prompts/2026-12-11-spec-and-infra-answer.md",
    "action": "Mike decides",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "owner",
    "what": "S12: Owner questions: five visitor experiences that must be excellent at launch; engi",
    "evidence": "docs/chatgpt-prompts/2026-12-11-spec-and-infra-answer.md",
    "action": "Mike decides",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "owner",
    "what": "S13: Brand/trademark: God's Eye View is a trademark in the engine README; check our n",
    "evidence": "docs/chatgpt-prompts/2026-12-11-spec-and-infra-answer.md",
    "action": "Mike decides",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "owner",
    "what": "Q11: Owner approves what done means for static, live, forecast, historical and no-med",
    "evidence": "docs/chatgpt-prompts/2026-12-11-parity-and-refactor.md",
    "action": "Mike decides",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "owner",
    "what": "A9: Owner decides the 8 PROPOSED SPEC decisions, in parallel with bug fixes",
    "evidence": "docs/chatgpt-prompts/2026-12-12-round2-attack.md",
    "action": "Mike decides",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "airports: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "mid",
-   "what": "airquality: shape unknown (point/area/line)",
-   "evidence": "layers.spec.json",
-   "action": "set geometry from the source data",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "airquality: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "mid",
-   "what": "airspace: shape unknown (point/area/line)",
-   "evidence": "layers.spec.json",
-   "action": "set geometry from the source data",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "airspace: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "alerts: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "aqhi: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "argo: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "mid",
-   "what": "aurora: shape unknown (point/area/line)",
-   "evidence": "layers.spec.json",
-   "action": "set geometry from the source data",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "aurora: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "bikes: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "bolides: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "borderwait: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "buoycams: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "caalerts: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "mid",
-   "what": "cityplanes: shape unknown (point/area/line)",
-   "evidence": "layers.spec.json",
-   "action": "set geometry from the source data",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "cityplanes: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "coral: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "cyclones: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "mid",
-   "what": "dams: shape unknown (point/area/line)",
-   "evidence": "layers.spec.json",
-   "action": "set geometry from the source data",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "dams: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "mid",
-   "what": "datacenters: shape unknown (point/area/line)",
-   "evidence": "layers.spec.json",
-   "action": "set geometry from the source data",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "datacenters: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "mid",
-   "what": "drought: shape unknown (point/area/line)",
-   "evidence": "layers.spec.json",
-   "action": "set geometry from the source data",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "drought: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "dwdwarn: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "emscfelt: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "eonet: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "epic: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "evde: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "evfr: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "mid",
-   "what": "evocm: shape unknown (point/area/line)",
-   "evidence": "layers.spec.json",
-   "action": "set geometry from the source data",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "evocm: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "faastatus: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "fires: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "flights: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "floodeng: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "fuelfr: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "mid",
-   "what": "gbif: shape unknown (point/area/line)",
-   "evidence": "layers.spec.json",
-   "action": "set geometry from the source data",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "gbif: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "gvp: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "mid",
-   "what": "heat: shape unknown (point/area/line)",
-   "evidence": "layers.spec.json",
-   "action": "set geometry from the source data",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "heat: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "heritage: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "imocams: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "inat: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "jmacams: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "jmawarn: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "launches: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "meteors: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "milair: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "mines: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "news: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "mid",
-   "what": "no2: shape unknown (point/area/line)",
-   "evidence": "layers.spec.json",
-   "action": "set geometry from the source data",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "no2: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "npscams: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "nuclear: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "nukeout: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "parks: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "peaks: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "pegel: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "phenocam: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "ports: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "powerplants: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "quakes: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "mid",
-   "what": "radio: shape unknown (point/area/line)",
-   "evidence": "layers.spec.json",
-   "action": "set geometry from the source data",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "radio: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "rivercams: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "rivflood: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "safecast: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "mid",
-   "what": "seaice: shape unknown (point/area/line)",
-   "evidence": "layers.spec.json",
-   "action": "set geometry from the source data",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "seaice: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "ships: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "snowdepth: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "sondes: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "mid",
-   "what": "spacewx: shape unknown (point/area/line)",
-   "evidence": "layers.spec.json",
-   "action": "set geometry from the source data",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "spacewx: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "mid",
-   "what": "stations: shape unknown (point/area/line)",
-   "evidence": "layers.spec.json",
-   "action": "set geometry from the source data",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "stations: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "sun: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "tides: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "trains: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "trainsus: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "transitus: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "travel: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "tsunami: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "viewpoints: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "volcanoes: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "whales: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "mid",
-   "what": "wind: shape unknown (point/area/line)",
-   "evidence": "layers.spec.json",
-   "action": "set geometry from the source data",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "wind: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "wind_us: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "wmowarn: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "mid",
    "what": "wrecks: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "mid",
-   "what": "ga-airquality (phone): empty on the live map",
-   "evidence": "browser-report/report.json",
-   "action": "open the screenshot, fix the feed or the entry (S15)",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
-  },
-  {
-   "severity": "mid",
-   "what": "ga-airquality (desktop): empty on the live map",
-   "evidence": "browser-report/report.json",
-   "action": "open the screenshot, fix the feed or the entry (S15)",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "low",
    "what": "M11: dot globe must be removed or labelled a limited preview, never counted as parity",
    "evidence": "docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md",
    "action": "do it",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "low",
    "what": "P6: Prompt 6: context cards and media through the pipeline",
    "evidence": "docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md",
    "action": "do it",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "low",
    "what": "P11: Prompt 11: phone performance and WebGL fallback on a real phone",
    "evidence": "docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md",
    "action": "do it",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "low",
    "what": "S2: SPEC requirement ids with acceptance + verification; plan tasks cite SPEC ids; t",
    "evidence": "docs/chatgpt-prompts/2026-12-11-spec-and-infra-answer.md",
    "action": "do it",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "low",
    "what": "S3: layers.spec.json replaces layer-index.json + layer-looks.mjs mappings; source-pe",
    "evidence": "docs/chatgpt-prompts/2026-12-11-spec-and-infra-answer.md",
    "action": "do it",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "low",
    "what": "S5: Mark the 25 docs/decisions files Accepted / Superseded / Historical; new ADRs wi",
    "evidence": "docs/chatgpt-prompts/2026-12-11-spec-and-infra-answer.md",
    "action": "do it",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "low",
    "what": "S6: CLAUDE.md: allow authoritative documents in approved locations and state documen",
    "evidence": "docs/chatgpt-prompts/2026-12-11-spec-and-infra-answer.md",
    "action": "do it",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "low",
    "what": "S7: SPEC.md with the 19-section table of contents and the visitor journey; engine is",
    "evidence": "docs/chatgpt-prompts/2026-12-11-spec-and-infra-answer.md",
    "action": "do it",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "low",
    "what": "S8: 17-item owner sign-off checklist, ticked by looking at staging on phone and desk",
    "evidence": "docs/chatgpt-prompts/2026-12-11-spec-and-infra-answer.md",
    "action": "do it",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "low",
    "what": "S9: Three mandatory stops: no approved requirement = no building; no passing automat",
    "evidence": "docs/chatgpt-prompts/2026-12-11-spec-and-infra-answer.md",
    "action": "do it",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "low",
    "what": "S14: ARCHITECTURE.md gaps: server specs, backups and recovery, deploy stage timings, ",
    "evidence": "docs/chatgpt-prompts/2026-12-11-spec-and-infra-answer.md",
    "action": "do it",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "low",
    "what": "S15: Phone and desktop wireframes for home and globe, page-template inventory, empty/",
    "evidence": "docs/chatgpt-prompts/2026-12-11-spec-and-infra-answer.md",
    "action": "do it",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "low",
    "what": "Q1: Remove LayerGlobe.astro (second renderer) from layers/[silo].astro and layers/[s",
    "evidence": "docs/chatgpt-prompts/2026-12-11-parity-and-refactor.md",
    "action": "do it",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "low",
    "what": "Q3: Browser parity test of every connected destination on desktop AND 390 px phone: ",
    "evidence": "docs/chatgpt-prompts/2026-12-11-parity-and-refactor.md",
    "action": "do it",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "low",
    "what": "Q16: Fresh rival audits incl. 390 px phone and real layer clicks (real clicks only, s",
    "evidence": "docs/chatgpt-prompts/2026-12-11-parity-and-refactor.md",
    "action": "do it",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "low",
    "what": "A1: Data-integrity gate per layer: source count vs kept count, pagination done, cap ",
    "evidence": "docs/chatgpt-prompts/2026-12-12-round2-attack.md",
    "action": "do it",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "low",
    "what": "A2: Fix airquality 0 rows live, or show the real reason on the layer",
    "evidence": "docs/chatgpt-prompts/2026-12-12-round2-attack.md",
    "action": "do it",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   },
   {
    "severity": "low",
    "what": "132 candidate sources not built yet",
    "evidence": "data/gap-candidates.json",
    "action": "pick the next ones (G13)",
-   "checkedAt": "2026-12-12T11:21:22.881Z"
+   "checkedAt": "2026-12-12T11:28:02.493Z"
   }
  ]
 }
