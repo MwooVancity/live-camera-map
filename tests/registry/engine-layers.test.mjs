@@ -25,3 +25,13 @@ for (const id of Object.keys(TILES)) {
   assert.ok(e, `${id}: tile layer missing from engine entries`);
   assert.ok(e.kind === 'tiles' && e.source.format === 'xyz' && !e.source.url.includes('/engine-data/'), `${id}: tile layer points at our geojson`);
 }
+
+// R5: coverage comes from the layer's own points, not a blanket "global"
+import { coverageOf } from '../../ops/deploy/engine-layers.mjs';
+import { test as t5 } from 'node:test';
+import assert5 from 'node:assert/strict';
+t5('coverageOf: a local layer gets its box, a world-wide one global, no points global', () => {
+  assert5.deepEqual(coverageOf('x', { x: { rows: [{ lat: 47.2, lon: 6.1 }, { lat: 54.9, lon: 14.8 }] } }), { bbox: [6, 47, 15, 55] });
+  assert5.deepEqual(coverageOf('x', { x: { rows: [{ lat: -40, lon: -170 }, { lat: 60, lon: 170 }] } }), { global: true });
+  assert5.deepEqual(coverageOf('x', {}), { global: true });
+});

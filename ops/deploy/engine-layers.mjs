@@ -24,6 +24,16 @@ export const TILES = {
   seaice: { url: GIBS('GHRSST_L4_MUR25_Sea_Ice_Concentration'), maxZoom: 6 },
   gbif: { url: 'https://api.gbif.org/v2/map/occurrence/density/{z}/{x}/{y}@1x.png?style=purpleYellow.point', maxZoom: 14 },
 };
+// R5: real coverage from the layer's own points (gev DATA-LIBRARY.md: global, countries and/or bbox [w, s, e, n]).
+// ponytail: wide spread = global; else the points' box widened to whole degrees. No points (tiles) = global.
+const LAYER_DATA = JSON.parse(readFileSync(fileURLToPath(new URL('../../data/conditions/layers.json', import.meta.url)), 'utf8')).parts || {};
+export function coverageOf(id, parts = LAYER_DATA) {
+  const pts = [...(parts[id]?.rows || []), ...(parts[id]?.pts || [])].filter((r) => Number.isFinite(r?.lat) && Number.isFinite(r?.lon));
+  if (!pts.length) return { global: true };
+  const lats = pts.map((r) => r.lat), lons = pts.map((r) => r.lon);
+  const [w, s, e, n] = [Math.floor(Math.min(...lons)), Math.floor(Math.min(...lats)), Math.ceil(Math.max(...lons)), Math.ceil(Math.max(...lats))];
+  return e - w >= 180 || n - s >= 100 ? { global: true } : { bbox: [w, s, e, n] };
+}
 const cut = (s, n) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
 const httpsUrl = (...t) => (t.join(' ').match(/https:\/\/[^\s"')<>]+/) || [])[0]?.replace(/[.,;:]+$/, '');
 
@@ -52,7 +62,7 @@ export function engineEntries() {
       id: 'ga-' + id.replace(/_/g, '-'), kind: 'dataset', family: FAMILY[silo?.id || silo?.slug] || 'events',
       title: cut(g.name, 60), provider: cut(String(lic.name || 'Source').split(/[(:]/)[0].trim(), 32),
       description: cut(`${g.name}, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.`, 240),
-      icon: '●', maintainer: "God's Atlas", coverage: { global: true },
+      icon: '●', maintainer: "God's Atlas", coverage: TILES[id] ? { global: true } : coverageOf(id),
       source: { format: 'geojson', url: `${SITE}/engine-data/${id}.geojson`, fetch: 'browser-direct', cacheSeconds: 3600, maxFeatures: 20000 },
       display: { color: /^#[0-9a-f]{6}$/i.test(g.color || '') ? g.color : '#39d0ff', label: 'name', fields: ['time', 'note'], colorBy: { field: 'level', ...LEVELS }, rank: { field: 'rank', order: 'desc' } },
       licence: { name: cut(String(lic.licence || 'See source').split(/[.:]/)[0], 80), url: termsUrl(lic) },

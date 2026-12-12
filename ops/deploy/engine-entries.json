@@ -172,7 +172,12 @@
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
-    "global": true
+    "bbox": [
+     -129,
+     42,
+     -52,
+     66
+    ]
    },
    "source": {
     "format": "geojson",
@@ -334,7 +339,12 @@
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
-    "global": true
+    "bbox": [
+     -4,
+     40,
+     11,
+     64
+    ]
    },
    "source": {
     "format": "geojson",
@@ -442,7 +452,12 @@
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
-    "global": true
+    "bbox": [
+     -123,
+     25,
+     -67,
+     50
+    ]
    },
    "source": {
     "format": "geojson",
@@ -496,7 +511,12 @@
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
-    "global": true
+    "bbox": [
+     -178,
+     14,
+     -46,
+     61
+    ]
    },
    "source": {
     "format": "geojson",
@@ -550,7 +570,12 @@
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
-    "global": true
+    "bbox": [
+     -129,
+     44,
+     -53,
+     69
+    ]
    },
    "source": {
     "format": "geojson",
@@ -712,7 +737,12 @@
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
-    "global": true
+    "bbox": [
+     6,
+     47,
+     15,
+     55
+    ]
    },
    "source": {
     "format": "geojson",
@@ -928,7 +958,12 @@
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
-    "global": true
+    "bbox": [
+     6,
+     47,
+     15,
+     55
+    ]
    },
    "source": {
     "format": "geojson",
@@ -982,7 +1017,12 @@
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
-    "global": true
+    "bbox": [
+     -62,
+     14,
+     10,
+     51
+    ]
    },
    "source": {
     "format": "geojson",
@@ -1090,7 +1130,12 @@
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
-    "global": true
+    "bbox": [
+     -118,
+     33,
+     -74,
+     42
+    ]
    },
    "source": {
     "format": "geojson",
@@ -1144,7 +1189,12 @@
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
-    "global": true
+    "bbox": [
+     -124,
+     33,
+     -71,
+     49
+    ]
    },
    "source": {
     "format": "geojson",
@@ -1198,7 +1248,12 @@
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
-    "global": true
+    "bbox": [
+     -2,
+     51,
+     -1,
+     52
+    ]
    },
    "source": {
     "format": "geojson",
@@ -1252,7 +1307,12 @@
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
-    "global": true
+    "bbox": [
+     -5,
+     42,
+     8,
+     52
+    ]
    },
    "source": {
     "format": "geojson",
@@ -1447,7 +1507,12 @@
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
-    "global": true
+    "bbox": [
+     -22,
+     63,
+     -15,
+     67
+    ]
    },
    "source": {
     "format": "geojson",
@@ -1555,7 +1620,12 @@
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
-    "global": true
+    "bbox": [
+     129,
+     29,
+     145,
+     44
+    ]
    },
    "source": {
     "format": "geojson",
@@ -1609,7 +1679,12 @@
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
-    "global": true
+    "bbox": [
+     123,
+     24,
+     142,
+     46
+    ]
    },
    "source": {
     "format": "geojson",
@@ -1912,7 +1987,12 @@
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
-    "global": true
+    "bbox": [
+     -157,
+     19,
+     -68,
+     64
+    ]
    },
    "source": {
     "format": "geojson",
@@ -2020,7 +2100,12 @@
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
-    "global": true
+    "bbox": [
+     -121,
+     25,
+     -70,
+     47
+    ]
    },
    "source": {
     "format": "geojson",
@@ -2182,7 +2267,12 @@
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
-    "global": true
+    "bbox": [
+     5,
+     47,
+     15,
+     56
+    ]
    },
    "source": {
     "format": "geojson",
@@ -2398,7 +2488,12 @@
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
-    "global": true
+    "bbox": [
+     -167,
+     18,
+     -66,
+     66
+    ]
    },
    "source": {
     "format": "geojson",
@@ -2452,7 +2547,12 @@
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
-    "global": true
+    "bbox": [
+     -151,
+     28,
+     -71,
+     63
+    ]
    },
    "source": {
     "format": "geojson",
@@ -2593,7 +2693,12 @@
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
-    "global": true
+    "bbox": [
+     17,
+     57,
+     33,
+     66
+    ]
    },
    "source": {
     "format": "geojson",
@@ -2647,7 +2752,12 @@
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
-    "global": true
+    "bbox": [
+     -165,
+     33,
+     -54,
+     71
+    ]
    },
    "source": {
     "format": "geojson",
@@ -2809,7 +2919,12 @@
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
-    "global": true
+    "bbox": [
+     151,
+     -24,
+     152,
+     -23
+    ]
    },
    "source": {
     "format": "geojson",
@@ -2917,7 +3032,12 @@
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
-    "global": true
+    "bbox": [
+     -76,
+     39,
+     -70,
+     43
+    ]
    },
    "source": {
     "format": "geojson",
@@ -3187,7 +3307,12 @@
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
-    "global": true
+    "bbox": [
+     -124,
+     47,
+     -122,
+     49
+    ]
    },
    "source": {
     "format": "geojson",
