@@ -188,7 +188,7 @@
    "kind": "known",
    "total": 5417,
    "from": "api.inaturalist.org/v1/observations same filters per_page=0 total_results (12-12)",
-   "why": "per_page=200, first page only"
+   "why": "fixed 12-12: was 1 page of 200; real paged run gave 5,430 of 5,430 (29 pages), live after next deploy"
   },
   "jmacams": {
    "live": 95,
