@@ -182,7 +182,7 @@
                 "item": "Prompt 15: weekly gap report",
                 "decision": "do",
                 "status": "done",
-                "ref": "R12 ops/reports/atlas-gap.mjs, weekly in browser-layers.yml, test tests/registry/atlas-gap.test.mjs"
+                "ref": "R12 ops/reports/atlas-gap.mjs, weekly in browser-layers.yml, test tests/registry/atlas-gap.test.mjs, freshness tests/health/gap-report.test.mjs"
             },
             {
                 "id": "D1",
