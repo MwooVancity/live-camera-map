@@ -47,8 +47,8 @@ async function check(job, view) {
     });
     await page.goto(`${MAP}/?browser-test=${encodeURIComponent(job.id)}${job.hash}`, { waitUntil: 'load', timeout: 90000 }).catch((e) => errors.push('load: ' + e.message.slice(0, 120)));
     // 12-12 run 48980453048: data arriving is NOT ready: screenshots showed the 'Restoring shared view' loading screen and
-    // clicks hit it. First wait (up to 90 s) until the loading screen is gone, then the data answer, then 8 s to draw.
-    await page.waitForFunction(() => !/Restoring shared view/i.test(document.body?.innerText || ''), null, { timeout: 90000 }).catch(() => errors.push('still loading after 90 s'));
+    // clicks hit it (rerun 48982039806: text gone but logo still up). First wait (up to 90 s) until the text is gone AND the engine says its globe tiles are loaded, then the data answer, then 8 s to draw.
+    await page.waitForFunction(() => !/Restoring shared view/i.test(document.body?.innerText || '') && window.__godsEyeView?.viewer?.scene?.globe?.tilesLoaded === true, null, { timeout: 90000, polling: 1000 }).catch(() => errors.push('still loading after 90 s'));
     for (let t = 0; t < 25000 && !(job.kind === 'library' && data); t += 500) await page.waitForTimeout(500);
     if (job.kind === 'library' && data) await page.waitForTimeout(8000);
     // a slow WebGL frame must not crash the whole run (run 48918226412 died on one 30 s screenshot timeout)
