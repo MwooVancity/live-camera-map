@@ -1075,7 +1075,7 @@
   "tracker": "gbif-occurrences",
   "engine": {
    "mode": "library",
-   "target": "gbif-occurrence-density"
+   "target": "ga-gbif"
   },
   "geometry": "area",
   "time": "observed",
@@ -1083,7 +1083,7 @@
    "gbif-maps-api"
   ],
   "page": "/layers/sea-and-outdoors/wildlife-records-map/",
-  "url": "/map/?lib=0c",
+  "url": "/map/?lib=xl",
   "feeds": "other",
   "fields": [
    "count"

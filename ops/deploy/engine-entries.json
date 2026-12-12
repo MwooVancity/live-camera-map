@@ -1249,6 +1249,39 @@
    "reviewed": "2026-12-08"
   },
   {
+   "id": "ga-gbif",
+   "kind": "tiles",
+   "family": "environment",
+   "title": "Wildlife records (GBIF)",
+   "provider": "GBIF Maps API, all-occurrence d…",
+   "description": "Wildlife records (GBIF): the source's own newest map picture, drawn by the engine.",
+   "icon": "▦",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "xyz",
+    "url": "https://api.gbif.org/v2/map/occurrence/density/{z}/{x}/{y}@1x.png?style=purpleYellow.point",
+    "fetch": "browser-direct",
+    "cacheSeconds": 86400,
+    "minZoom": 0,
+    "maxZoom": 14
+   },
+   "display": {
+    "opacity": 0.8
+   },
+   "licence": {
+    "name": "Written answer from GBIF (helpdesk, Esteban Marentes Herrera, email 2026-12-08,…",
+    "url": "https://www.openstreetmap.org/copyright"
+   },
+   "attribution": {
+    "text": "\"Occurrence data: GBIF.org (2026), GBIF Occurrence Download, doi: 10.15468/dl.kbnnz3. Map reproduced from GBIF.org\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-08"
+  },
+  {
    "id": "ga-heritage",
    "kind": "dataset",
    "family": "environment",

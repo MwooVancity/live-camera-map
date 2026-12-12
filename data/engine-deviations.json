@@ -22,8 +22,8 @@
   {
    "id": "gbif",
    "engine": "gbif-occurrence-density",
-   "engineHasNone": true,
-   "why": "Globe uses the engine entry (12-12, GBIF yes 2026-12-08). Our fetch only feeds the page list; the engine has no page lists."
+   "engineBlocked": "GBIF email 2026-12-08 (row gbif-maps-api): \"With that citation, then you can use the Maps API\" (Occurrence data: GBIF.org (2026), GBIF Occurrence Download, doi: 10.15468/dl.kbnnz3). The engine entry credits only 'GBIF.org — Global Biodiversity Information Facility' and gev/ is not edited; our ga-gbif entry carries the citation.",
+   "why": "Licence condition, checked 12-12."
   }
  ],
  "todo": [
