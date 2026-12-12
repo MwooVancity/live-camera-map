@@ -335,3 +335,8 @@ When: before any plan-changing decision, for big research (source hunts, licence
 - 12-08 phone check (390 px frame in Chrome): Delaware live video plays (217 px wide beside Save), 44 px buttons, no sideways scroll on camera and radio pages.
 - 12-10 deploy 48488359762: site tests 35 min, deploy 36 min (was 40); mountains, viewpoints, parks pages live; layer-data served brotli. Scheduled deploys skipped runs on 12-09: watch.
 - Production deploy 12-08 hit the 75-min limit: CI site tests 47+ min (build-spawning tests 4-8 min each) vs 8.5 min locally. Limit now 120. near() made 16x faster 12-08 (not the main cause: local build 31 s). Guess to check: --test-concurrency=4 on a 2-core CI runner.
+
+## moved 2026-12-12
+- 12-12 T13: Q14 done (gev-parity pin adced13, complete, +54 file rows, 19 gone upstream: excl.). Q1 waits S14; M11 done (built-page label test). Q3: 146/158; T12: 6 broken = live bundle stale: server-deploy dies on compose YAML (fixed); geometry gaps 0.
+- 12-12 T14: Q5 Q7 S11 done. T17 Q16 redone.
+- 12-12 T15: H3 done (data/host-limits.json). Left: quebec511 403.

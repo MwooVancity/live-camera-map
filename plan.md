@@ -15,6 +15,8 @@ HOW: ops/harness/hard-rules.json (16 rules, test hard-rules.test.mjs) + docs/cha
 9. WAITING 2026-12-11 on: this session closing. Then move projects to Desktop/Claude projects; keystores stay.
 3. WAITING 2026-12-09 on: agency replies (permission-requests.json). OWNER 12-11: Freesound wants its form freesound.org/contact/; Traffic Scotland: Data Hub sign-up; Edmonton: call 780-496-5656.
 
+14. (S11) Unused engine features (docs audit 12-12, partial read): view-bounded via agency ArcGIS (lifts 20k cap); legend on NO2/sea ice/GBIF; real colorBy; Map Stories packs; embed gev:view + follow links; camera video. Read the rest of the docs first.
+
 ## Facts to keep
 - 12-12 SPEC approved by owner. Speed plan (2026-12-12-speed-plan.md) a-f done 12-12 (deploy 21 min, browser 11 min); g health schedule skipped: hand deploys already reuse health (production.yml:98). Then docs/chatgpt-prompts/actions.json rows in SPEC order.
 - 12-12 T11: layers.spec.json 78 rows: 73 engine-linked (59 library + 14 native), 5 none; 70 have a page. Test layers-spec 78 OK.
@@ -23,8 +25,5 @@ HOW: ops/harness/hard-rules.json (16 rules, test hard-rules.test.mjs) + docs/cha
 - 12-12 T3 (S15): /map/?lib= shows "not available yet" + reason for 0-feature layers (R13); T04 bare ?lib= uses title. T08: R14 guard site-ci.test.mjs. T05: R3 guard mapping-contract.test.mjs. T07: bg hook.
 - 12-12 T01: 27 once-empty ids live (deploy 48962457321); live /map/ map-empty={} so no reason banner to show. T19: no unpushed hook commit in repo.
 - 12-12 T12: Q9 Q10 source-time.test.mjs (time = card line 1, LineString).
-- 12-12 T13: Q14 done (gev-parity pin adced13, complete, +54 file rows, 19 gone upstream: excl.). Q1 waits S14; M11 done (built-page label test). Q3: 146/158; T12: 6 broken = live bundle stale: server-deploy dies on compose YAML (fixed); geometry gaps 0.
-- 12-12 T14: Q5 Q7 S11 done. T17 Q16 redone.
-- 12-12 T15: H3 done (data/host-limits.json). Left: quebec511 403.
 
 - 12-12 R4c: live alerts/floodeng/jmawarn have Polygon/MultiPolygon (T11 read). P6 left: `video` field, live shot.
