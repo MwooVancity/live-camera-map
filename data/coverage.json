@@ -24,7 +24,7 @@
    "why": "no source total checked yet"
   },
   "aqhi": {
-   "live": 121,
+   "live": 118,
    "kind": "known",
    "total": 121,
    "from": "api.weather.gc.ca aqhi-observations-realtime latest=true numberMatched (12-12)",
@@ -192,11 +192,11 @@
    "ownerApproved": false
   },
   "inat": {
-   "live": 200,
+   "live": 5470,
    "kind": "known",
-   "total": 5417,
-   "from": "api.inaturalist.org/v1/observations same filters per_page=0 total_results (12-12)",
-   "why": "fixed 12-12: was 1 page of 200; real paged run gave 5,430 of 5,430 (29 pages), live after next deploy"
+   "total": 5470,
+   "from": "api.inaturalist.org total_results for the same filters, paged to the end (deploy 48980888853, 12-12)",
+   "why": "fixed 12-12: was 200 (one page); live 5,470"
   },
   "jmacams": {
    "live": 95,
