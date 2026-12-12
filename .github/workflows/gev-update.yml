@@ -54,7 +54,7 @@ jobs:
         continue-on-error: true
         run: |
           node tests/immutability/check.mjs
-          node --test tests/licensing/licensing.test.mjs tests/exclusion/exclusion.test.mjs tests/deploy/static-map.test.mjs tests/deploy/map-sw.test.mjs
+          GEV_DIR=gev node --test tests/immutability/pin-update.test.mjs tests/licensing/licensing.test.mjs tests/exclusion/exclusion.test.mjs tests/deploy/static-map.test.mjs tests/deploy/map-sw.test.mjs
       - id: look
         name: Open it in a browser
         if: steps.pick.outputs.new

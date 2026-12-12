@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 const root = new URL('../../', import.meta.url);
 const dir = new URL('docs/chatgpt-prompts/', root);
 const { answers } = JSON.parse(readFileSync(new URL('actions.json', dir), 'utf8'));
-const TODO_MAX = 34; // 12-11: +1 because S10 was wrongly rejected and is reopened // ratchet: lower it as rows are done; raise it only by the rows of a NEW answer file
+const TODO_MAX = 33; // 12-11: +1 because S10 was wrongly rejected and is reopened // ratchet: lower it as rows are done; raise it only by the rows of a NEW answer file
 
 // 1. every answer since the rule started has an action list
 const files = readdirSync(dir).filter((f) => /-answer\.md$/.test(f) && f.slice(0, 10) >= '2026-12-10');

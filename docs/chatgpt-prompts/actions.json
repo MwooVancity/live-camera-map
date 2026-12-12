@@ -167,8 +167,8 @@
                 "id": "P13",
                 "item": "Prompt 13: upstream pin and injection anchors tested",
                 "decision": "do",
-                "status": "todo",
-                "ref": "R10"
+                "status": "done",
+                "ref": "R10 tests/immutability/pin-update.test.mjs (run in tests.yml and on the candidate in gev-update.yml)"
             },
             {
                 "id": "P14",

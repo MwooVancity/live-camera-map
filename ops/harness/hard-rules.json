@@ -93,7 +93,7 @@
       "id": "R10",
       "rule": "Engine upstream pin: build-time additions, tokens and stubs tested on the current and the candidate pin before moving it.",
       "guard": "tests/immutability/pin-update.test.mjs",
-      "status": "todo",
+      "status": "built",
       "catches": "future engine update silently breaking our layers",
       "spec": "S10"
     },
