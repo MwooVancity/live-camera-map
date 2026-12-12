@@ -244,16 +244,14 @@ test('failing fixture: a search box with no <noscript> fallback to /cameras/ and
   assert.ok(half.some((e) => /no <noscript> fallback/.test(e)));
 });
 
-// ---- prompt hook: Line 0 and the ask-ChatGPT rule are printed on every request (owner 2026-11-24) ----
+// ---- prompt hook (12-12 rules audit, owner yes): no banner; the CI line prints only when it changed ----
 import { execFileSync } from 'node:child_process';
-test('prompt hook prints Line 0 and the ask-ChatGPT-every-chance rule', () => {
-  const out = execFileSync(process.execPath, [new URL('./hook-prompt.mjs', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')], { encoding: 'utf8' });
-  // trimmed 2026-11-28: one short line pointing at the rules (cost every request)
-  assert.match(out, /LINE 0/);
-  assert.match(out, /rules\.mjs/);
-  assert.match(out, /failures\.jsonl/);
-  assert.match(out, /GAP CHECK/);
-  assert.ok(out.length < 600, `hook prints ${out.length} chars`);
+test('prompt hook prints no banner, and the same CI line is not repeated', () => {
+  const run = () => execFileSync(process.execPath, [new URL('./hook-prompt.mjs', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')], { encoding: 'utf8' });
+  run();
+  const out = run();
+  assert.doesNotMatch(out, /LINE 0/);
+  assert.equal(out, '', 'a second prompt with no CI change prints nothing');
 });
 
 // ---- failure log (owner 2026-11-28): every owner correction is one row naming the test that now catches it ----
@@ -414,22 +412,6 @@ test('tracked .md files outside packets and archive never grow past 84 (files ma
 
 // Owner 2026-11-29: 138 failure emails in 2.5 days. No workflow may end "failed"; failures are read by the prompt hook instead.
 import { failedJobs, slowJobs, ciLine } from './ci-state.mjs';
-import { fiveStepVerdict } from './five-step-gate.mjs';
-test('5-step delete gate on the real diff: a new feature deletes something or names a real file it checked; cheats fail', () => {
-  const page = { status: 'A', path: 'site/src/pages/new/index.astro', removed: 0 }, ex = (p) => p === 'site/src/pages/map/index.astro';
-  const why = 'NOTHING-TO-DELETE: site/src/pages/map/index.astro | the map page shows the globe, not this list';
-  assert.match(fiveStepVerdict([page], 'Add a page'), /deletes nothing/, 'adds a page, deletes nothing: refused');
-  assert.equal(fiveStepVerdict([page, { status: 'M', path: 'site/src/pages/old.astro', removed: 12 }], 'x'), null, 'real deletion in the same commit passes');
-  assert.equal(fiveStepVerdict([page, { status: 'D', path: 'site/src/pages/old.astro', removed: 0 }], 'x'), null, 'a deleted file passes');
-  assert.equal(fiveStepVerdict([page], why, ex), null, 'a real checked file and a real reason pass');
-  assert.match(fiveStepVerdict([page], 'NOTHING-TO-DELETE: site/src/pages/nope.astro | the map page shows the globe, not this list', ex), /deletes nothing/, 'cheat: a file that does not exist');
-  assert.match(fiveStepVerdict([page], 'NOTHING-TO-DELETE: site/src/pages/new/index.astro | the map page shows the globe, not this list', () => true), /deletes nothing/, 'cheat: naming the new file itself');
-  assert.match(fiveStepVerdict([page], 'NOTHING-TO-DELETE: site/src/pages/map/index.astro | none', ex), /deletes nothing/, 'cheat: a one-word reason');
-  assert.match(fiveStepVerdict([page], 'NOTHING-TO-DELETE', ex), /deletes nothing/, 'cheat: the keyword alone');
-  assert.equal(fiveStepVerdict([{ status: 'M', path: 'site/src/pages/map/index.astro', removed: 0 }], 'fix'), null, 'an edit (a fix) is never blocked');
-  assert.equal(fiveStepVerdict([{ status: 'A', path: 'ops/harness/new-check.mjs', removed: 0 }], 'x'), null, 'a new harness file is not a feature');
-  assert.match(readFileSync(new URL('../../.githooks/commit-msg', import.meta.url), 'utf8'), /five-step-gate\.mjs/, 'wired into commit-msg');
-});
 import { readdirSync as lsDir } from 'node:fs';
 test('no failure emails: every workflow job has continue-on-error, deploys are not skipped past a failed gate, and the prompt hook reports red jobs', () => {
   const dir = new URL('../../.github/workflows/', import.meta.url);

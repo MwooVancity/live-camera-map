@@ -1,50 +1,38 @@
 # CLAUDE.md: God's Atlas (godsatlas.com)
 
-Read `plan.md` `## Next` first. Trackers (no re-research of a built/blocked row without new evidence): `data/gap-candidates.json` (add a row before building), `data/world-coverage.json`, `docs/chatgpt-prompts/`. Rule tests: `ops/harness/rules.mjs`; mistakes: `ops/harness/failures.jsonl`. Old text: `docs/archive/`.
+Read `plan.md` `## Next` first. Trackers: `data/gap-candidates.json`, `data/world-coverage.json`, `docs/chatgpt-prompts/`. Mistakes: `ops/harness/failures.jsonl`. Old text: `docs/archive/` (full pre-trim copy: CLAUDE-archive-2026-12-12.md).
 
 ## Goal
-Trusted, beautiful, free live-world atlas: every layer on a glowing 3D globe, plus road cameras. Win on user value and information gain. Argos is compared only on /argos-atlas-alternative/ (owner 12-08).
+Trusted, beautiful, free live-world atlas: every layer on a glowing 3D globe, plus road cameras. Win on user value and information gain. Argos compared only on /argos-atlas-alternative/.
 
-## Truth (HARDEST, owner 12-08 "Why did you lie? I never want you to lie again.")
-- Every fact names its proof (URL, file or command read THIS session). No proof = not said as fact.
-- "Can't", "impossible", "no data": first open the real source (the agency's own feed or page), never our copy, memory, a summary or another AI.
-- "Done", "fixed", "working", "live", "pushed": only after reading the real result (git log, page, file).
-- Unchecked = "I haven't checked"/"my guess".
-- Found I was wrong = first line of my next reply says so, unasked.
-- Enforced: Stop hook ops/harness/hook-truth.mjs blocks a claim with no tool run or named proof.
+## Layer done (owner 12-12: air quality was called "closed" at 5 of thousands of stations)
+- Done = our live count next to the source's own total (its meta/total field or docs), ratio named, plus browser card. "More than 0 rows" is never done.
+- A hub list, bounding box, first page or cap that drops most of the source is a bug, not a scope choice, unless the owner chose it.
 
-## Media (HARD, owner 12-08 "cameras, photos, videos, GIFs, webms, streams, etc. straight from the source")
-- Source has it = card shows it: camera picture, photo, video, webm, GIF, live stream (HLS, YouTube embed). Straight from the source URL; never proxied, stored or re-encoded.
-- No asking, skipping or link-only card when media exists. Licensed media is pre-approved (check licence same turn). Leave it out only with the restricting quote + URL.
-- Card also gives: meaning, trend or forecast, time, place, nearby cameras, official link, credit. Never thinner than the source.
-- Enforced: tests/registry/rich-cards.test.mjs. Privacy page names every media host.
+## Truth (owner 12-08 "I never want you to lie again")
+- Every fact names its proof read THIS session. "Done/live/pushed" only after reading the real result. Unchecked = "I haven't checked". Wrong = say so first, unasked.
+- "Can't / no data": first open the agency's own feed or page.
 
-## Hard rules
-- Globe way (owner 12-07): every layer = a globe switch with a time card. Copy only what docs/chatgpt-prompts/2026-12-07-godsviewai-audit.md saw.
-- Rivals (Argos, GodsView): ideas, page types, fields, UX only; never code, text, images, icons, colours, brand. Real clicks, never bulk; stop on 403/bot checks.
-- `gev/` immutable: never edit, rename or reformat; never weaken its security or strip proxy headers.
-- Brand: God's Atlas. Never present as God's Eye View; credit only "built on the open-source God's Eye View".
-- Licences: every source has a `data/source-permissions.json` row quoting its terms; paid, non-commercial, no-reuse or unknown = OFF. Public is not licensed. A written yes (data/permission-requests.json) ships once quoted. OpenSky OFF until yes; TeleGeography never.
-- OFF needs proof: quote the restricting sentence + URL after reading the page and publisher policy (US federal = public domain). Test: tests/licensing/off-needs-proof.test.mjs.
-- No database or site backend; layer history = JSON snapshots, 7 days. Index curated pages only.
-- Noindex until a fresh ChatGPT GO and Mike says "go live" in chat.
-- Never commit secrets; keys via `gh secret set NAME --repo MwooVancity/live-camera-map`.
-- Never replace good data with empty/partial; a 200 proves nothing.
-- Other servers: Overpass (public OK again, owner 12-12) one query at a time; loops and hand-run importers need RATE-OK (published limit) in the command; never retry 429/403. Guard: hook-pretool.mjs politeness().
-- Scale (12-09): upstream calls never grow with visitors: scheduled jobs write static JSON, one shared cache; browser APIs allowlisted, hotlinked pictures lazy. Guard: ops/harness/scale.test.mjs.
-- Layers (12-11): data/layer-index.json is the layer list; tests/registry/layer-completeness.test.mjs must pass.
-- One background job max; no task to wait on or poll it (owner 12-07).
+## Media (owner 12-08)
+- Source has a picture, video, GIF or stream = card shows it, straight from the source URL (never proxied or stored). Leave out only with the restricting quote + URL. Card also gives meaning, time, place, nearby cameras, official link, credit. Test: tests/registry/rich-cards.test.mjs.
 
-## Pages and SEO
-- Phone first (390 px + desktop): no overflow, 44 px targets, focus, reduced motion. First screen = product + main action + one line.
-- Motion only from real data, with a pause. Sans-serif; monospace only for labels and numbers. Missing = "Unknown".
-- One search intent per page type; unique title (~60), one H1, factual meta (~155), canonical, real alt text. JSON-LD: WebSite, BreadcrumbList only.
-- External links rel="nofollow noopener" (tests/nofollow.test.mjs).
-- Say "answered our check at [time]", never "live" from HTTP alone. Never promise "free forever".
+## Hard rules (each has a test or hook)
+- `gev/` immutable; never weaken its security or proxy headers. Brand God's Atlas; credit "built on the open-source God's Eye View".
+- Licences: every source has a data/source-permissions.json row quoting its terms; paid, non-commercial, no-reuse or unknown = OFF; OFF needs the quote + URL. OpenSky OFF until yes; TeleGeography never.
+- Rivals: ideas and UX only, never code, text, images or brand; real clicks, stop on 403.
+- No database or backend; layer history = JSON snapshots, 7 days. Upstream calls never grow with visitors (scale.test.mjs).
+- Other servers: one query at a time, published limit named (data/host-limits.json); never retry 429/403.
+- Never replace good data with empty or partial. Never commit secrets (`gh secret set NAME --repo MwooVancity/live-camera-map`).
+- Noindex until a fresh ChatGPT GO and Mike says "go live".
+- Layer list = data/layer-index.json (layer-completeness.test.mjs).
 
-## Review
-- Screenshots phone + desktop per template change; fresh critic must PASS.
-- Plan-changing decisions: ChatGPT packet (docs/chatgpt-prompts/TEMPLATE.md); read all; verify; answer = rows in actions.json (test).
-- Only docs: SPEC.md 8 KB, ARCHITECTURE.md 4 KB, layers.spec.json, plan.md 4 KB, this file 5 KB, docs/deploy/runbook.md; plus docs/chatgpt-prompts/, docs/archive/. Lines <= 400.
-- Precedence: SPEC.md (what) > ARCHITECTURE.md (how) > layers.spec.json (per layer) > plan.md (order) > CLAUDE.md (agent behaviour). New product idea = SPEC change proposal for Mike, never a silent task.
-- Stack: Astro static `site/`, Cloudflare Pages, GEV at /map/, JSON in `data/`, Node 22+. ISO UTC dates; site name only in site/src/config.mjs.
+## Pages
+- Phone first (390 px + desktop), 44 px targets, reduced motion; motion only from real data. Missing = "Unknown".
+- One intent per page type; unique title, one H1, factual meta, canonical; JSON-LD WebSite + BreadcrumbList only; external links nofollow noopener.
+- Say "answered our check at [time]", never "live" from HTTP alone.
+
+## Docs and review
+- Only docs: SPEC.md, ARCHITECTURE.md, layers.spec.json, plan.md (4 KB), this file, docs/deploy/runbook.md, docs/chatgpt-prompts/, docs/archive/.
+- Precedence: SPEC (what) > ARCHITECTURE (how) > layers.spec.json > plan.md > this file. New product idea = SPEC proposal for Mike.
+- Template change = phone + desktop screenshots and a fresh critic PASS. Plan-changing decision = ChatGPT packet (TEMPLATE.md), answer into actions.json.
+- Stack: Astro static `site/`, Cloudflare Pages, engine at /map/, JSON in `data/`, Node 22+, ISO UTC dates.

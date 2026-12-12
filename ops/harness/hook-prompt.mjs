@@ -1,5 +1,15 @@
-// Claude Code UserPromptSubmit hook. Trimmed 2026-11-28 (owner: "Ok trim it"): one line pointing at the rules, not the rules themselves.
-// Old full text: docs/archive/hook-prompt-2026-11-28-before-trim.mjs.txt
+// Claude Code UserPromptSubmit hook. 12-12 rules audit (owner yes): the "LINE 0" banner printed 1,345 times and repeated
+// CLAUDE.md, so it is gone. The CI line (red runs, slow jobs) prints only when it changed since the last prompt:
+// the same warning on every prompt was ignored (SLOW DEPLOY 731 times while the deploy built the site twice).
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
 import { ciLine } from './ci-state.mjs';
-try { const l = ciLine(); if (l) console.log(l); } catch { /* never block a prompt */ }
-console.log('LINE 0: most helpful page and information gain over what ranks; hard rules in CLAUDE.md, checks in ops/harness/rules.mjs, past mistakes in ops/harness/failures.jsonl. ChatGPT packets: docs/chatgpt-prompts/TEMPLATE.md with GAP CHECK. Screenshot before claiming it works.');
+const seen = join(tmpdir(), 'godsatlas-ci-line.txt');
+try {
+  const l = ciLine() || '';
+  let last = '';
+  try { last = readFileSync(seen, 'utf8'); } catch { /* first prompt */ }
+  if (l && l !== last) console.log(l);
+  writeFileSync(seen, l);
+} catch { /* never block a prompt */ }
