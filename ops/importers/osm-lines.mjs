@@ -12,7 +12,8 @@ import { UA } from './lib/conditions.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const OUT = join(ROOT, 'data', 'reference', 'osm-lines.json');
-export const ENDPOINT = 'https://overpass.private.coffee/api/interpreter';
+// owner 2026-12-12: use overpass-api.de (worked from the new IP: Luxembourg 621 power-line ways, 483 hiking routes). One query at a time, stop on any refusal.
+export const ENDPOINT = 'https://overpass-api.de/api/interpreter';
 // ponytail: Luxembourg only so the first live run is tiny; more countries = more ISO codes here (owner decision)
 export const REGIONS = ['LU'];
 export const PAUSE_MS = 30000;
