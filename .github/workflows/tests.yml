@@ -48,7 +48,7 @@ jobs:
           tests/registry/chatgpt-actions.test.mjs
           tests/registry/spec-links.test.mjs
           ops/harness/hook-skills.test.mjs
-          tests/conditions/aurora.test.mjs tests/conditions/layers-pool.test.mjs tests/conditions/layers-polite.test.mjs tests/conditions/openaq.test.mjs tests/registry/atlas-gap.test.mjs tests/deploy/pieces.test.mjs tests/immutability/pin-update.test.mjs
+          tests/conditions/aurora.test.mjs tests/conditions/layers-pool.test.mjs tests/conditions/layers-polite.test.mjs tests/conditions/openaq.test.mjs tests/conditions/openaq-empty.test.mjs tests/registry/atlas-gap.test.mjs tests/deploy/pieces.test.mjs tests/immutability/pin-update.test.mjs
           tests/conditions/conditions.test.mjs
           tests/conditions/drivebc-events.test.mjs
           tests/conditions/mn-wzdx.test.mjs

@@ -35,12 +35,13 @@ const HUBS = [{ name: 'Seattle', lat: 47.45, lon: -122.31 }, { name: 'Los Angele
 export async function loadOpenAq(key = process.env.OPENAQ_API_KEY, now = Date.now()) {
   if (!key) throw new Error('no OPENAQ_API_KEY, skipped');
   const get = async (q) => { const r = await fetch('https://api.openaq.org/v3/' + q, { headers: { 'X-API-Key': key, Accept: 'application/json', 'User-Agent': UA }, signal: AbortSignal.timeout(60000) }); if (!r.ok) throw new Error('HTTP ' + r.status); return list((await r.json()).results, 'airquality'); };
-  const rows = [], seen = { stations: 0, asked: 0, readings: 0 };
+  const rows = [], seen = { stations: 0, active: 0, asked: 0, readings: 0 };
   const age = (t) => now - Date.parse(t);
   for (const h of HUBS) {
     const all = await get(`locations?coordinates=${h.lat},${h.lon}&radius=25000&parameters_id=2&mobile=false&limit=50`);
     seen.stations += all.length;
     const locs = all.filter((l) => !(age(l.datetimeLast?.utc) >= 864e5)).sort((a, b) => (Date.parse(b.datetimeLast?.utc) || 0) - (Date.parse(a.datetimeLast?.utc) || 0)).slice(0, 6);
+    seen.active += locs.length;
     for (const l of locs) {
       const sensor = l.sensors?.find((x) => x.parameter?.name === 'pm25' || x.parameter?.id === 2);
       if (!sensor) continue;
@@ -52,7 +53,7 @@ export async function loadOpenAq(key = process.env.OPENAQ_API_KEY, now = Date.no
   }
   const out = rows.filter((r) => r.time && r.lat !== null && r.lon !== null);
   // say which step came up empty, so the deploy log names the cause
-  if (!out.length) throw new Error(`0 rows: ${seen.stations} stations listed, ${seen.asked} asked, ${seen.readings} pm25 readings, none under 24 h`);
+  if (!out.length) throw new Error(`empty: ${seen.stations} stations near hubs, ${seen.active} not known stale; 0 rows: ${seen.stations} stations listed, ${seen.asked} asked, ${seen.readings} pm25 readings, none under 24 h`);
   return out;
 }
 
