@@ -490,7 +490,7 @@
                 "id": "A2",
                 "item": "Fix airquality 0 rows live, or show the real reason on the layer",
                 "decision": "do",
-                "status": "todo",
+                "status": "done",
                 "ref": "gap-report T02; site/tests/empty-layers.test.mjs (R13)"
             },
             {

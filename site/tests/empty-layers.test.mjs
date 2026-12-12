@@ -28,3 +28,10 @@ test('bare /map/?lib= (no &name=) names the layer by its engine title, not "Map"
   assert.match(s, /\[e\.title, emptyReason\(/);
   assert.match(s, /has\('name'\)\) layer\.name = title/);
 });
+// A2 (T02, 12-12): airquality was 0 rows live until 942d2c2; now 5 stations (godsatlas.com/engine-data/airquality.geojson read 12-12)
+test('airquality empty: reason says the source listed nothing', () =>
+  assert.match(emptyReason('airquality', { airquality: { asof: '2026-12-11T11:00:00Z', rows: [] } }, now), /listed nothing/));
+test('airquality older than its age limit: reason says too old', () =>
+  assert.match(emptyReason('airquality', { airquality: { asof: '2026-12-09T00:00:00Z', rows: [row] } }, now), /too old/));
+test('airquality fresh rows: no message', () =>
+  assert.equal(emptyReason('airquality', { airquality: { asof: '2026-12-11T11:00:00Z', rows: [row] } }, now), null));
