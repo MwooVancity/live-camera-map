@@ -52,6 +52,7 @@ jobs:
           tests/conditions/drivebc-events.test.mjs
           tests/conditions/mn-wzdx.test.mjs
           tests/conditions/wildfire.test.mjs
+          tests/conditions/osm-lines.test.mjs
           tests/conditions/fi-roads.test.mjs
           tests/conditions/tfl-roads.test.mjs
           tests/licensing/evidence.test.mjs

@@ -17,6 +17,7 @@ const EXEMPT = {
   'digitraffic.mjs': 'imported by hand, 1 request a minute pace on its pictures',
   'drivebc.mjs': 'camera list imported by hand; only its events part runs every deploy (drivebc-events)',
   'quebec.mjs': 'imported by hand (list changes rarely)',
+  'osm-lines.mjs': 'monthly only, by .github/workflows/osm-lines.yml (Overpass, one query per region), never every deploy',
 };
 
 test('every importer script is run by run-all.json or exempt with a reason', () => {
