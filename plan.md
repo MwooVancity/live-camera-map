@@ -22,5 +22,5 @@ Source of truth for HOW to build: ops/harness/hard-rules.json (16 rules, test ha
 - 12-12 T12: P3 engine-runtime-inventory.json; G15 cameras->engine; Q9 Q10 source-time.test.mjs: every feature has time (card line 1), LineString. Left: browser shot.
 - 12-12 T13: Q14 done (gev-parity pin adced13, complete, +54 file rows, 19 gone upstream: excl.). Q1 waits S14 (preview labelled). Q3: run 48955903239 146/158, broke eonet whales transitus bikes no2 seaice.
 - 12-12 T14: Q5 Q7 S11 done; guard tests/ci/workflow-audit.test.mjs. T17: Q16 desktop redone (godsviewai-audit.md s7); 390 px left.
-- 12-10 OSM: viewpoints from our planet pass (cron 2nd monthly, ops/deploy/osm-monthly.sh); parks from Wikidata (OSM outlines need >1.7 GB RAM); trails/power lines cut. ODbL layers offered at /data/odbl/.
+- 12-12 T15: H3 done: data/host-limits.json quotes iNat, adsb (500/day guard), EIA, NWS, 511. Left: quebec511 403.
 - 12-12 T06 (R4c): alerts floodeng jmawarn keep outlines; engine `photo` guarded (T10, M9); P6 left: `video` field (hook blocked), live shot. T05 12-12: godsatlas.com/engine-data/{alerts,floodeng,jmawarn}.geojson = Points only; data/conditions/layers.json (12-10) has no rings. Left: rerun + live screenshot; wmowarn no polygons.

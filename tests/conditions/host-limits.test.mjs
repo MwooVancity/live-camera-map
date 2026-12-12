@@ -21,6 +21,17 @@ test('every listed host is still used by an importer (no stale rows)', () => {
   for (const h of Object.keys(hosts)) assert.ok(src.includes('//' + h), `${h} is in host-limits.json but no importer calls it`);
 });
 
+test('scheduled calls per day stay under each published daily quota (H3: adsb.lol 500/day per IP)', async () => {
+  const { PARTS } = await import('../../ops/importers/layers.mjs');
+  const cron = readFileSync(new URL('../../.github/workflows/production.yml', import.meta.url), 'utf8').match(/cron: '\S+ \*\/(\d+) \* \* \*'/);
+  assert.ok(cron, 'production.yml cron is no longer "every N hours"; update this test');
+  const runs = 24 / +cron[1];
+  for (const [h, r] of Object.entries(hosts).filter(([, r]) => r.perDay)) {
+    const perRun = Object.values(PARTS).flatMap((p) => p.urls ?? (p.url ? [p.url] : [])).filter((u) => new URL(u).host === h).length;
+    assert.ok(perRun * runs <= r.perDay, `${h}: ${perRun} calls x ${runs} runs = ${perRun * runs}/day > published ${r.perDay}/day`);
+  }
+});
+
 test('two requests to a limited host are spaced by its published limit; unlisted hosts are not slowed', async () => {
   const at = [], real = globalThis.fetch;
   globalThis.fetch = async () => { at.push(Date.now()); return new Response('{}'); };

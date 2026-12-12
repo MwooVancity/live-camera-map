@@ -474,8 +474,8 @@
                 "id": "H3",
                 "item": "Verify the limits ChatGPT named that I could not open: iNaturalist (403), adsb.lol 500/day, EIA, NWS alerts 30 s, other 511 hosts, which hosts sit behind api.data.gov",
                 "decision": "do",
-                "status": "todo",
-                "ref": "data/host-limits.json rows; packet ANSWER section lists each as UNKNOWN"
+                "status": "done",
+                "ref": "data/host-limits.json rows (T15 12-12): iNat 60/min 10k/day, adsb.lol /v2 500/day, EIA + NWS no number, 5 IBI 511 hosts 10/min; quebec511 + www.inaturalist.org 403 not retried"
             }
         ]
     }

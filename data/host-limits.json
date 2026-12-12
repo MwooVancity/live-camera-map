@@ -1,15 +1,97 @@
 {
-  "note": "Published request limits, each read on the operator's own page 2026-12-12 (packet docs/chatgpt-prompts/2026-12-12-host-rate-limits.md). ops/importers/layers.mjs spaces requests to a listed host by 60000/perMinute ms. Hosts not listed: no published limit verified; default = one request at a time, one try, stop on 429/403.",
+  "note": "Published request limits, each read on the operator's own page 2026-12-12 (packet docs/chatgpt-prompts/2026-12-12-host-rate-limits.md). ops/importers/layers.mjs spaces requests to a listed host by 60000/perMinute ms. Hosts not listed: no published limit verified; default = one request at a time, one try, stop on 429/403. perDay = published daily quota; tests/conditions/host-limits.test.mjs checks scheduled calls/day stay under it. 2026-12-12 H3: quebec511.info and www.inaturalist.org answered 403 (not retried); api.open511.gov.bc.ca publishes only a 500-events page size, no rate.",
   "hosts": {
-    "api.openaq.org": { "perMinute": 60, "quote": "60 / minute; 2,000 / hour (free tier)", "url": "https://docs.openaq.org/using-the-api/rate-limits" },
-    "meri.digitraffic.fi": { "perMinute": 60, "quote": "tie/meri.digitraffic.fi V1 interfaces: 60 per minute per IP without Digitraffic-User header; compression mandatory", "url": "https://www.digitraffic.fi/en/support/instructions/" },
-    "rata.digitraffic.fi": { "perMinute": 60, "quote": "General restriction: 60 per minute per IP without Digitraffic-User header", "url": "https://www.digitraffic.fi/en/support/instructions/" },
-    "tie.digitraffic.fi": { "perMinute": 60, "quote": "tie/meri.digitraffic.fi V1 interfaces: 60 per minute per IP", "url": "https://www.digitraffic.fi/en/support/instructions/" },
-    "weathercam.digitraffic.fi": { "perMinute": 60, "quote": "Weather camera images: 60 per minute per IP", "url": "https://www.digitraffic.fi/en/support/instructions/" },
-    "api.tfl.gov.uk": { "perMinute": 500, "quote": "500 Requests per min (registered product)", "url": "https://api-portal.tfl.gov.uk/faq" },
-    "511ga.org": { "perMinute": 10, "quote": "Throttling is enabled. Ten calls every 60 seconds.", "url": "https://511ga.org/developers/doc" },
-    "511.alaska.gov": { "perMinute": 10, "quote": "Throttling is enabled. Ten calls every 60 seconds.", "url": "https://511.alaska.gov/developers/doc" },
-    "query.wikidata.org": { "perMinute": 60, "quote": "60 seconds of processing time each 60 seconds; 30 error queries per minute; 5 parallel queries per IP; send a good User-Agent", "url": "https://www.mediawiki.org/wiki/Wikidata_Query_Service/User_Manual" },
-    "api.weather.gov": { "perMinute": null, "quote": "The rate limit is not public information ... A User Agent is required to identify your application.", "url": "https://www.weather.gov/documentation/services-web-api" }
+    "api.openaq.org": {
+      "perMinute": 60,
+      "quote": "60 / minute; 2,000 / hour (free tier)",
+      "url": "https://docs.openaq.org/using-the-api/rate-limits"
+    },
+    "meri.digitraffic.fi": {
+      "perMinute": 60,
+      "quote": "tie/meri.digitraffic.fi V1 interfaces: 60 per minute per IP without Digitraffic-User header; compression mandatory",
+      "url": "https://www.digitraffic.fi/en/support/instructions/"
+    },
+    "rata.digitraffic.fi": {
+      "perMinute": 60,
+      "quote": "General restriction: 60 per minute per IP without Digitraffic-User header",
+      "url": "https://www.digitraffic.fi/en/support/instructions/"
+    },
+    "tie.digitraffic.fi": {
+      "perMinute": 60,
+      "quote": "tie/meri.digitraffic.fi V1 interfaces: 60 per minute per IP",
+      "url": "https://www.digitraffic.fi/en/support/instructions/"
+    },
+    "weathercam.digitraffic.fi": {
+      "perMinute": 60,
+      "quote": "Weather camera images: 60 per minute per IP",
+      "url": "https://www.digitraffic.fi/en/support/instructions/"
+    },
+    "api.tfl.gov.uk": {
+      "perMinute": 500,
+      "quote": "500 Requests per min (registered product)",
+      "url": "https://api-portal.tfl.gov.uk/faq"
+    },
+    "511ga.org": {
+      "perMinute": 10,
+      "quote": "Throttling is enabled. Ten calls every 60 seconds.",
+      "url": "https://511ga.org/developers/doc"
+    },
+    "511.alaska.gov": {
+      "perMinute": 10,
+      "quote": "Throttling is enabled. Ten calls every 60 seconds.",
+      "url": "https://511.alaska.gov/developers/doc"
+    },
+    "query.wikidata.org": {
+      "perMinute": 60,
+      "quote": "60 seconds of processing time each 60 seconds; 30 error queries per minute; 5 parallel queries per IP; send a good User-Agent",
+      "url": "https://www.mediawiki.org/wiki/Wikidata_Query_Service/User_Manual"
+    },
+    "api.weather.gov": {
+      "perMinute": null,
+      "quote": "there are reasonable rate limits in place ... The rate limit is not public information, but allows a generous amount for typical use",
+      "url": "https://www.weather.gov/documentation/services-web-api"
+    },
+    "api.inaturalist.org": {
+      "perMinute": 60,
+      "perDay": 50000,
+      "quote": "we throttle API usage to a max of 100 requests per minute, though we ask that you try to keep it to 60 requests per minute or lower, and to keep under 10,000 requests per day",
+      "url": "https://api.inaturalist.org/v1/swagger.json"
+    },
+    "api.adsb.lol": {
+      "perMinute": null,
+      "perDay": 500,
+      "quote": "No key: 500 requests/day per IP ... Metered: /v2/ ... Over quota returns 429 with a Retry-After header",
+      "url": "https://api.adsb.lol/api/openapi.json"
+    },
+    "api.eia.gov": {
+      "perMinute": null,
+      "quote": "these programs must throttle the number of the requests they make per second and per hour (no number published on the page)",
+      "url": "https://www.eia.gov/opendata/documentation.php"
+    },
+    "511.idaho.gov": {
+      "perMinute": 10,
+      "quote": "Throttling is enabled. Ten calls every 60 seconds.",
+      "url": "https://511.idaho.gov/developers/doc"
+    },
+    "511wi.gov": {
+      "perMinute": 10,
+      "quote": "Throttling is enabled. Ten calls every 60 seconds.",
+      "url": "https://511wi.gov/developers/doc"
+    },
+    "az511.com": {
+      "perMinute": 10,
+      "quote": "Throttling is enabled. Ten calls every 60 seconds.",
+      "url": "https://az511.com/developers/doc"
+    },
+    "511.gnb.ca": {
+      "perMinute": 10,
+      "quote": "Throttling is enabled. Ten calls every 60 seconds.",
+      "url": "https://511.gnb.ca/developers/doc"
+    },
+    "www.manitoba511.ca": {
+      "perMinute": 10,
+      "quote": "Throttling is enabled. Ten calls every 60 seconds.",
+      "url": "https://www.manitoba511.ca/developers/doc"
+    }
   }
 }
