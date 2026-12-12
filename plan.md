@@ -9,7 +9,7 @@ Source of truth for HOW to build: ops/harness/hard-rules.json (12 rules, test op
 6. WAITING 2026-12-11 on: Dresel (kontakt@dresel.systems) and Private.coffee replies (sent 12-10) for trails + power lines; Dresel test worked (Luxembourg 1,004 power-line ways, 731 hiking routes). If both say no, owner runs public Overpass from his home internet himself (his decision); Claude does not (hook blocks).
 7. OWNER: GitHub drops our schedules (24 h: health 2/48, freshness 1/24, deploy 1/8). Server cron now triggers them (ops/deploy/gh-trigger.sh) once the owner puts a fine-grained token (Actions read+write, this repo) in /root/.gh-dispatch-token.
 8. OWNER 2026-12-11: approve SPEC.md (8 PROPOSED decisions at its end). Building paused, except S10 below. Then work docs/chatgpt-prompts/actions.json rows in SPEC order.
-10. NOW S8/S11: seen live 12-12 (server run 48916533955): live.godsatlas.com = finished build, GOD'S ATLAS header, our volcano layer draws, 465 planes over NYC. Next: R2 browser test of all layers; empty-layer message (S15); layer pages link /map/ with lib= tokens.
+10. WAITING 2026-12-12 on: GitHub browser-layers full run (R2, 66 layers x desktop+phone). Then fix each broken/empty layer (S11, S15); engine-layer ok only means it loaded, check its screenshot.
 9. WAITING 2026-12-11 on: calcscrape and this session closing (folders busy). Then: move calcscrape(+wt1/wt2, worktree repair), live-camera-map(+worktrees, backup), tank-royale-* to Desktop/Claude projects; rename matching ~/.claude/projects dirs. Keystores stay.
 3. WAITING 2026-12-09 on: agency replies (log each in data/permission-requests.json). HPWREN = no until their January policy.
 
