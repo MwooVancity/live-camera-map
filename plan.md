@@ -16,7 +16,7 @@ HOW: ops/harness/hard-rules.json (16 rules, test hard-rules.test.mjs) + docs/cha
 3. WAITING 2026-12-09 on: agency replies (permission-requests.json). OWNER 12-11: Freesound wants its form freesound.org/contact/; Traffic Scotland: Data Hub sign-up; Edmonton: call 780-496-5656.
 
 14. WAITING 2026-12-12 on: deploy 49024041457. (S11) Engine-way refactor (ARCHITECTURE.md data rule). a) then check whales milair wildfire read engine copies.
-14b. (S11) HARD rule 12-12 (CLAUDE.md): engine default, ours only with a measured data/engine-deviations.json row. Work its todo (12 layers): switch to the engine or measure. Redo by numbers: cameras (toronto 334 vs engine 336 = switch), airquality, inat, powerplants, bikes, transitus. Then sl= (template change), an= live check.
+14b. (S11) Owner 12-12 option 2: each layer the engine has goes to the engine (globe = engine, pages read engine data) ONLY when engine count >= ours; ours stays where bigger (caltrans 3443 vs 600, tfl, austin, airquality). Branch wip/engine-lib-switch has alerts eonet gvp gbif started.
 
 ## Facts to keep
 - 12-12 SPEC approved by owner. Speed plan (2026-12-12-speed-plan.md) a-f done 12-12 (deploy 21 min, browser 11 min); g health schedule skipped: hand deploys already reuse health (production.yml:98). Then docs/chatgpt-prompts/actions.json rows in SPEC order.

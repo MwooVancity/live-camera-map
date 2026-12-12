@@ -1,21 +1,10 @@
-// CLAUDE.md "Brain map": every doc and tracker is listed there, and every listed path exists (owner 12-12: "nothing connecting to CLAUDE.md").
+// CLAUDE.md is short (owner 12-12 "delete as much brain as we can"): every path it names must exist.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync, readdirSync } from 'node:fs';
-import { execSync } from 'node:child_process';
+import { readFileSync, existsSync } from 'node:fs';
 
-const md = readFileSync('CLAUDE.md', 'utf8');
-const map = md.slice(md.indexOf('## Brain map'), md.indexOf('\n## ', md.indexOf('## Brain map') + 5));
-const paths = [...map.matchAll(/`([^`\s]+\.(?:md|json|jsonl)|[^`\s]+\/)`/g)].map((m) => m[1]);
-
-test('every path named in the brain map exists', () => {
-  assert.ok(paths.length > 20, 'brain map section missing');
+test('every path named in CLAUDE.md exists', () => {
+  const paths = [...readFileSync('CLAUDE.md', 'utf8').matchAll(/`([^`\s]+\.(?:md|json)|[^`\s]+\/)`/g)].map((m) => m[1]);
+  assert.ok(paths.length >= 4);
   assert.deepEqual(paths.filter((p) => !existsSync(p)), []);
-});
-
-test('every doc and tracker is in the brain map', () => {
-  const covered = (f) => paths.some((p) => (p.endsWith('/') ? f.startsWith(p) : f === p));
-  const docs = execSync('git ls-files "*.md"', { encoding: 'utf8' }).split('\n').filter((f) => f && !f.startsWith('gev/') && !f.includes('node_modules/') && f !== 'CLAUDE.md');
-  const trackers = [...readdirSync('data').filter((f) => f.endsWith('.json')).map((f) => 'data/' + f), ...readdirSync('ops/harness').filter((f) => /\.jsonl?$/.test(f)).map((f) => 'ops/harness/' + f)];
-  assert.deepEqual([...docs, ...trackers].filter((f) => !covered(f)), []);
 });
