@@ -30,19 +30,30 @@ const tally = (rows, key) => { const m = new Map(); for (const r of rows) { cons
 // busy airports near our cameras: civil flights and air quality are fetched around these
 const HUBS = [{ name: 'Seattle', lat: 47.45, lon: -122.31 }, { name: 'Los Angeles', lat: 33.94, lon: -118.41 }, { name: 'Atlanta', lat: 33.64, lon: -84.43 }, { name: 'Helsinki', lat: 60.32, lon: 24.96 }, { name: 'London', lat: 51.47, lon: -0.45 }];
 // OpenAQ v3 (endpoints as GEV's openAq provider uses them): key only from the OPENAQ_API_KEY secret; no key = this part is skipped with a log line
-async function loadOpenAq(key = process.env.OPENAQ_API_KEY) {
+// T02 2026-12-12: 0 rows in production (deploy 48936831435 "layers airquality: kept the old rows: empty"). Stations whose
+// datetimeLast is missing were all dropped before; now only a known-stale one is skipped and freshness is judged by the reading itself.
+export async function loadOpenAq(key = process.env.OPENAQ_API_KEY, now = Date.now()) {
   if (!key) throw new Error('no OPENAQ_API_KEY, skipped');
   const get = async (q) => { const r = await fetch('https://api.openaq.org/v3/' + q, { headers: { 'X-API-Key': key, Accept: 'application/json', 'User-Agent': UA }, signal: AbortSignal.timeout(60000) }); if (!r.ok) throw new Error('HTTP ' + r.status); return list((await r.json()).results, 'airquality'); };
-  const rows = [];
+  const rows = [], seen = { stations: 0, asked: 0, readings: 0 };
+  const age = (t) => now - Date.parse(t);
   for (const h of HUBS) {
-    const locs = (await get(`locations?coordinates=${h.lat},${h.lon}&radius=25000&parameters_id=2&mobile=false&limit=50`)).filter((l) => Date.now() - Date.parse(l.datetimeLast?.utc) < 864e5).slice(0, 6);
+    const all = await get(`locations?coordinates=${h.lat},${h.lon}&radius=25000&parameters_id=2&mobile=false&limit=50`);
+    seen.stations += all.length;
+    const locs = all.filter((l) => !(age(l.datetimeLast?.utc) >= 864e5)).sort((a, b) => (Date.parse(b.datetimeLast?.utc) || 0) - (Date.parse(a.datetimeLast?.utc) || 0)).slice(0, 6);
     for (const l of locs) {
-      const sensor = l.sensors?.find((x) => x.parameter?.name === 'pm25');
-      const v = sensor && (await get(`locations/${l.id}/latest`)).find((x) => x.sensorsId === sensor.id);
-      if (v && Number.isFinite(v.value) && v.value >= 0) rows.push({ station: s(l.name, 80), city: s(l.locality, 60) || h.name, pm25: v.value, time: iso(v.datetime?.utc), lat: num(l.coordinates?.latitude), lon: num(l.coordinates?.longitude), provider: s(l.provider?.name, 80), licence: s((l.licenses || []).map((x) => x.name).filter(Boolean).join(", "), 120) }); // OpenAQ 12-07: show each station's provider and licence
+      const sensor = l.sensors?.find((x) => x.parameter?.name === 'pm25' || x.parameter?.id === 2);
+      if (!sensor) continue;
+      seen.asked++;
+      const v = (await get(`locations/${l.id}/latest`)).find((x) => x.sensorsId === sensor.id);
+      if (v) seen.readings++;
+      if (v && Number.isFinite(v.value) && v.value >= 0 && age(v.datetime?.utc) < 864e5) rows.push({ station: s(l.name, 80), city: s(l.locality, 60) || h.name, pm25: v.value, time: iso(v.datetime?.utc), lat: num(l.coordinates?.latitude), lon: num(l.coordinates?.longitude), provider: s(l.provider?.name, 80), licence: s((l.licenses || []).map((x) => x.name).filter(Boolean).join(", "), 120) }); // OpenAQ 12-07: show each station's provider and licence
     }
   }
-  return rows.filter((r) => r.time && r.lat !== null && r.lon !== null);
+  const out = rows.filter((r) => r.time && r.lat !== null && r.lon !== null);
+  // say which step came up empty, so the deploy log names the cause
+  if (!out.length) throw new Error(`0 rows: ${seen.stations} stations listed, ${seen.asked} asked, ${seen.readings} pm25 readings, none under 24 h`);
+  return out;
 }
 
 // part -> { source row ids, what to fetch, how to read it }. read(raw) returns { asof, rows } and throws on a wrong shape.
