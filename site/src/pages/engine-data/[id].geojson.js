@@ -17,7 +17,23 @@ const iso = (t) => { const ms = typeof t === 'string' ? Date.parse(t) : NaN; ret
 export const timeOf = (r, p) => { const t = [r.time, r.updated, r.at, r.obs, p?.asof, p?.fetchedAt].map(iso).find(Boolean); return t ? at(t) : 'Unknown'; };
 // A1 data-integrity: how many map rows the source gave vs how many we kept; a cut is said on every card, never silent
 export const integrity = (sourceCount, keptCount) => ({ sourceCount, keptCount, capped: keptCount < sourceCount,
-  ...(keptCount < sourceCount ? { note: `Showing the ${keptCount.toLocaleString('en-US')} biggest of ${sourceCount.toLocaleString('en-US')} source rows (map limit)` } : {}) });
+  ...(keptCount < sourceCount ? { note: `Showing ${keptCount.toLocaleString('en-US')} of ${sourceCount.toLocaleString('en-US')}, spread across the globe (map limit)` } : {}) });
+// 12-12 (owner: decide what is best for the user): over the engine's 20,000 limit, keep points spread over the whole globe:
+// rows go into 2-degree cells, each cell ranked by size, and cells take turns (round robin) until the limit. The old
+// "biggest first" cut could leave whole regions empty (parks: 62,960 in the Americas). Test: tests/registry/data-integrity.test.mjs.
+export function spread(items, max, cellOf) {
+  if (items.length <= max) return items;
+  const cells = new Map();
+  for (const it of items) { const k = cellOf(it); (cells.get(k) || cells.set(k, []).get(k)).push(it); }
+  const queues = [...cells.values()].map((q) => q.sort((a, b) => b[0][2] - a[0][2]));
+  const out = [];
+  for (let round = 0; out.length < max; round++) {
+    let took = false;
+    for (const q of queues) { if (round < q.length) { out.push(q[round]); took = true; if (out.length >= max) break; } }
+    if (!took) break;
+  }
+  return out;
+}
 export const level =(s) => (s >= 0.5 ? 'high' : s >= 0.25 ? 'mid' : 'low');
 
 export function getStaticPaths() {
@@ -47,8 +63,10 @@ export function GET({ params }) {
   const now = BUILD_NOW;
   const rows = rowsOf(params.id, p, now);
   const kept = Math.min(rows.length, MAX), gate = integrity(rows.length, kept);
-  const features = rows.map((r) => [g.item(r, cams, now), r])
-    .sort((a, b) => b[0][2] - a[0][2]).slice(0, MAX) // biggest first, so a cut keeps the most important
+  const features0 = rows.map((r) => [g.item(r, cams, now), r])
+    .sort((a, b) => b[0][2] - a[0][2])
+  const picked = spread(features0, MAX, ([[lat, lon]]) => Math.floor(lat / 2) + ':' + Math.floor(lon / 2));
+  const features = picked
     .map(([[lat, lon, size, title, lines = [], href, , media], r]) => ({
       // keep the real shape (fire outlines: flat [lon,lat,...] rings) instead of a dot (ChatGPT review 12-10)
       type: 'Feature', geometry: r.line?.length >= 4 ? { type: 'LineString', coordinates: line(r.line) } : r.rings?.length === 1 ? { type: 'Polygon', coordinates: [ring(r.rings[0])] } : r.rings?.length > 1 ? { type: 'MultiPolygon', coordinates: r.rings.map((x) => [ring(x)]) } : { type: 'Point', coordinates: [+lon.toFixed(5), +lat.toFixed(5)] },

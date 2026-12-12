@@ -25,7 +25,15 @@ try {
   // edge 1: cut without flag fails
   const cut = integrity(MAX + 5, MAX);
   assert.equal(cut.capped, true, 'kept < source must be flagged');
-  assert.match(cut.note, /Showing the 20,000 biggest of 20,005 source rows/, 'cap note must name both counts');
+  assert.match(cut.note, /Showing 20,000 of 20,005, spread across the globe/, 'cap note must name both counts');
+  // 12-12: over the limit, points are spread over the globe, not the biggest first (which left regions empty)
+  const { spread } = route;
+  const pts = [...Array.from({ length: 300 }, (_, i) => [[40, -100 + i * 0.001, 1], i]), ...Array.from({ length: 10 }, (_, i) => [[-30, 140, 0.1], i])];
+  const cell = ([[la, lo]]) => Math.floor(la / 2) + ':' + Math.floor(lo / 2);
+  assert.equal(new Set(spread(pts, 100, cell).map(cell)).size, 2, 'small region still gets points');
+  assert.equal(new Set([...pts].sort((a, b) => b[0][2] - a[0][2]).slice(0, 100).map(cell)).size, 1, 'the old biggest-first cut left it empty');
+  assert.equal(spread(pts, 100, cell).length, 100);
+  assert.equal(spread(pts, 1000, cell).length, 310, 'under the limit nothing is dropped');
   // edge 2: no cut, no note
   assert.deepEqual(integrity(2, 2), { sourceCount: 2, keptCount: 2, capped: false });
 
