@@ -85,11 +85,6 @@
       "why": "tfl.gov.uk answers its terms page with 403 to GitHub runners (CI run 45488938553, 2026-11-24); not worked around: the committed London rows stay, refresh by hand from a home machine"
     },
     {
-      "id": "nsw",
-      "script": "nsw.mjs",
-      "timeoutSec": 90
-    },
-    {
       "id": "taiwan",
       "script": "taiwan.mjs",
       "timeoutSec": 90,

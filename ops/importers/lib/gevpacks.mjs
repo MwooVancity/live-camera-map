@@ -47,6 +47,10 @@ export const GEV_PACKS = [
   { sourceId: 'montreal-osm-cameras', loader: 'loadQuebecSources', sourceKind: 'quebec-montreal-osm', min: 280, permId: 'qu-bec-cctv-source-catalog-1-120-locations',
     region: { slug: 'montreal-city', name: 'Montréal city intersections' }, country: { countryCode: 'CA', countrySlug: 'canada', countryName: 'Canada' }, agency: 'Ville de Montréal camera locations (OpenStreetMap)', host: 'ville.montreal.qc.ca', what: 'intersection cameras',
     attribution: '© OpenStreetMap contributors (ODbL)', licenseUrl: 'https://www.openstreetmap.org/copyright', hosts: ['ville.montreal.qc.ca'] },
+  // Owner 12-12 option 2: NSW from the engine's own loader (engine 252 vs our importer 250 on 2026-12-12; 249 of 250 ids the same).
+  { sourceId: 'nsw-live-traffic', loader: 'loadNswSourcesFromOpenData', min: 170, permId: 'nsw-live-traffic-cameras',
+    region: { slug: 'new-south-wales', name: 'New South Wales' }, country: { countryCode: 'AU', countrySlug: 'australia', countryName: 'Australia' }, agency: 'Transport for NSW (Live Traffic NSW)', host: 'webcams.transport.nsw.gov.au', what: 'traffic cameras',
+    attribution: 'Source: Transport for NSW, Live Traffic Cameras, CC BY 4.0.', licenseUrl: 'https://opendata.transport.nsw.gov.au/datalicence', hosts: ['webcams.transport.nsw.gov.au'] },
 ].map((p) => ({ licenseUrl: GEV_NOTES, ...p }));
 
 // Site wiring (spread into REGION_COUNTRY and REGIONS by the shared-file patch).
@@ -82,7 +86,7 @@ export function normalizeGev(pack, r, lastSeen, drop = {}, seen = new Set()) {
   if (!name || /[<>]/.test(name)) return bump('badName');
   const { lat, lon } = r;
   if (typeof lat !== 'number' || typeof lon !== 'number' || !Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180 || (lat === 0 && lon === 0)) return bump('badCoords');
-  const id = `${pack.sourceId}-${raw.replace(/^(world-jp-river|tln|txdot|deldot|kingcounty|wsdot|no-vegvesen|cat|ee-tarktee)-/, '')}`;
+  const id = `${pack.sourceId}-${raw.replace(/^(world-jp-river|tln|txdot|deldot|kingcounty|wsdot|no-vegvesen|cat|ee-tarktee|nsw)-/, '')}`;
   if (seen.has(id)) return bump('dupId');
   if (seen.has(urlKey(picture))) return bump('dupUrl');
   seen.add(id); seen.add(urlKey(picture)); // the picture address tells two cameras apart even when they share one fixed page link

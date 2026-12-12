@@ -20,7 +20,7 @@ export const loadPerms = () => JSON.parse(readFileSync(join(ROOT, 'data', 'sourc
 // Packs GEV ships as a file: their rows are as old as the pinned copy, not as new as this run (date in ops/upstream-base.txt).
 const BUNDLED = new Set(['mlit-river', 'montreal-osm-cameras']);
 const SNAPSHOT = `${readFileSync(join(ROOT, 'ops', 'upstream-base.txt'), 'utf8').match(/\d{4}-\d{2}-\d{2}/)[0]}T00:00:00.000Z`;
-const CAPPED = ['TALLINN', 'TARKTEE', 'DELDOT', 'KINGCOUNTY', 'TXDOT', 'WSDOT', 'VEGVESEN', 'CATALONIA', 'QUEBEC'];
+const CAPPED = ['TALLINN', 'TARKTEE', 'DELDOT', 'KINGCOUNTY', 'TXDOT', 'WSDOT', 'VEGVESEN', 'CATALONIA', 'QUEBEC', 'NSW'];
 
 // The real loader: GEV's own module for that pack. Returns raw catalog rows (GEV loaders answer [] when their download fails).
 export async function gevLoad(loader, gevDir = process.env.GEV_DIR || join(ROOT, 'gev')) {
