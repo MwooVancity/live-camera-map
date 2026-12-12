@@ -146,25 +146,17 @@ jobs:
           c=$(gh run view "$id" --repo "$GITHUB_REPOSITORY" --json jobs -q '.jobs[0].conclusion')
           echo "latest completed site.yml job on main (run $id): $c"
           test "$c" = success
-      - name: Build the normal site for the page gate (indexable build)
-        run: npm run build
-        working-directory: site
-      - run: node --test ops/harness/guide-gate.test.mjs
-      - run: node --test ops/harness/politeness.test.mjs ops/harness/one-background.test.mjs
-      - run: node --test ops/harness/scale.test.mjs
-      - run: node ops/harness/page-gate.mjs site/dist site/PAGES.md
-      - name: Refresh the 15-minute feeds right before the build that is uploaded (closures, chain controls, signs, BC events; fetched at the start they were always too old and never shown)
+      - name: Refresh the 15-minute feeds right before the build (closures, chain controls, signs, BC events; fetched at the start they were always too old and never shown)
         continue-on-error: true
         run: node ops/importers/run-all.mjs --only=caltrans-conditions,drivebc-events
-      - name: Build the site to deploy (hidden from search unless the repository variable LAUNCH is exactly live; GitHub's == ignores case, so the shell compares it)
+      # Speed plan (a) 12-12 (docs/chatgpt-prompts/2026-12-12-speed-plan.md): ONE build (was two, 23 of ~34 min). Every gate
+      # below runs on this exact build; the uploaded copy is made from it by ops/deploy/noindex-copy.mjs and checked again.
+      - name: Build the site once (indexable; the gates run on it)
         env:
-          LAUNCH: ${{ vars.LAUNCH }}
           MAP_URL: https://worldtrafficcameras-map.pages.dev/
           LIVE_MAP_URL: https://${{ vars.MAP_HOST || 'live.godsatlas.com' }}
           MAP_DEPLOY: ${{ steps.mapdeploy.outcome }}
         run: |
-          if [ "$LAUNCH" = "live" ]; then export PUBLIC_NOINDEX=0; else export PUBLIC_NOINDEX=1; fi
-          echo "LAUNCH=$LAUNCH -> PUBLIC_NOINDEX=$PUBLIC_NOINDEX"
           # Map choice (owner 2026-12-11, SPEC S10/S16): the server copy only when it is healthy AND is the finished build
           # (a Vite dev server answers /@vite/client with JavaScript; the finished build answers its HTML page fallback). It has
           # our layers plus live /api feeds such as flights. Else the static Pages copy (our layers, no live feeds).
@@ -172,8 +164,16 @@ jobs:
           if ! echo "$devtype" | grep -qi javascript && node ../ops/monitoring/healthcheck.mjs "$LIVE_MAP_URL"; then export PUBLIC_GEV_EMBED_URL="$LIVE_MAP_URL/";
           elif [ "$MAP_DEPLOY" = "success" ] || curl -sf --max-time 20 -o /dev/null "$MAP_URL"; then export PUBLIC_GEV_EMBED_URL="$MAP_URL"; fi
           echo "PUBLIC_GEV_EMBED_URL=$PUBLIC_GEV_EMBED_URL"
-          npm run build -- --outDir dist-deploy
+          npm run build
         working-directory: site
+      - run: node --test ops/harness/guide-gate.test.mjs
+      - run: node --test ops/harness/politeness.test.mjs ops/harness/one-background.test.mjs
+      - run: node --test ops/harness/scale.test.mjs
+      - run: node ops/harness/page-gate.mjs site/dist site/PAGES.md
+      - name: Make the uploaded copy (hidden from search unless the repository variable LAUNCH is exactly live)
+        env:
+          LAUNCH: ${{ vars.LAUNCH }}
+        run: node --test tests/deploy/noindex-copy.test.mjs && node ops/deploy/noindex-copy.mjs site/dist site/dist-deploy "$LAUNCH"
       - name: Check the build that is uploaded (B10; the tests above ran on the indexable build)
         env:
           LAUNCH: ${{ vars.LAUNCH }}
