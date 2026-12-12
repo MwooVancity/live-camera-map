@@ -71,7 +71,12 @@ const near = buildEntries(cameras).filter((e) => e.kind === 'city' || e.kind ===
     let gl = null; try { const cv = document.createElement('canvas'); gl = cv.getContext('webgl2') || cv.getContext('webgl'); } catch { /* none */ }
     if (frame && !gl) { frame.removeAttribute('src'); if (cover?.firstElementChild) cover.firstElementChild.textContent = 'No 3D globe in this browser'; const t = document.getElementById('map-loading-text'); document.querySelector('.map-wrap')?.classList.add('no-globe'); if (t) t.innerHTML = 'This browser cannot draw the 3D globe (WebGL is off or missing). The <a href="/cameras/">camera lists</a> and <a href="/roads/">road lists</a> work without it.'; }
     if (frame && cover && gl) {
-      frame.addEventListener('load', () => setTimeout(() => cover.remove(), 5000), { once: true });
+      // 12-12 engine-first: the engine posts 'gev:ready' to its framing page when it has drawn (embed.js EMBED_READY_MESSAGE);
+      // only that message from our own frame's origin removes the cover. 30 s fallback if it never comes.
+      const origin = new URL(frame.getAttribute('src'), location.href).origin;
+      const done = () => cover.isConnected && cover.remove();
+      addEventListener('message', (e) => { if (e.source === frame.contentWindow && e.origin === origin && e.data?.type === 'gev:ready') done(); });
+      setTimeout(done, 30000);
       setTimeout(() => { const t = document.getElementById('map-loading-text'); if (t) t.innerHTML = 'Still loading. A slow connection can take 30 seconds or more. The <a href="/cameras/">camera lists</a> have every camera without the globe.'; }, 20000);
     }
     if (p && frame && gl) {
