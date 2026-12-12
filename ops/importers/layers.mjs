@@ -630,16 +630,20 @@ export async function run({ get, outFile = join(ROOT, 'data', 'conditions', 'lay
   get ??= async (p) => (p.load ? p.load() : p.file ? getFile(p) : getUrl(p));
   const prev = readJsonOrNull(outFile)?.parts || {}, parts = {};
   let fresh = 0;
-  for (const [id, p] of Object.entries(PARTS)) {
+  // 6 parts at once (each part is its own server; one request each, so no host sees more load). One after another,
+  // ~80 parts x up to 90 s each hit run-all's 300 s cap and nothing was written (deploy 48916067647, 2026-12-12).
+  const queue = Object.entries(PARTS), got = {};
+  await Promise.all(Array.from({ length: 6 }, async () => { while (queue.length) { const [id, p] = queue.shift(); got[id] = await one(id, p); } }));
+  for (const id of Object.keys(PARTS)) if (got[id]) { parts[id] = got[id].part; fresh += got[id].fresh; }
+  async function one(id, p) {
     const rows = p.perm.map((x) => perms.find((q) => q.id === x));
-    if (!rows.every((r) => isEnabled(r, now))) { log(`layers ${id}: licence closed, not fetched, not kept`); continue; }
+    if (!rows.every((r) => isEnabled(r, now))) { log(`layers ${id}: licence closed, not fetched, not kept`); return null; }
     try {
       const x = clean(id, p.read(await get(p, id)), log);
       if (!x.rows.length && !p.mayBeEmpty) throw new Error('empty');
       if (x.asof && Date.parse(x.asof) > now.getTime() + 36e5) throw new Error('time in the future');
-      parts[id] = { ...x, fetchedAt: now.toISOString(), credit: rows.map((r) => r.attribution.replace(/["“”]/g, '')).join('; ') };
-      fresh++;
-    } catch (e) { log(`layers ${id}: kept the old rows: ${e.message}`); if (prev[id]) parts[id] = prev[id]; }
+      return { fresh: 1, part: { ...x, fetchedAt: now.toISOString(), credit: rows.map((r) => r.attribution.replace(/["“”]/g, '')).join('; ') } };
+    } catch (e) { log(`layers ${id}: kept the old rows: ${e.message}`); return prev[id] ? { fresh: 0, part: prev[id] } : null; }
   }
   if (!fresh) return { written: false };
   writeJsonAtomic(outFile, { feed: 'layers', generatedAt: now.toISOString(), parts });

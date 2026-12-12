@@ -43,8 +43,9 @@ async function check(job, view) {
     });
     await page.goto(`${MAP}/?browser-test=${encodeURIComponent(job.id)}${job.hash}`, { waitUntil: 'load', timeout: 90000 }).catch((e) => errors.push('load: ' + e.message.slice(0, 120)));
     await page.waitForTimeout(25000); // planes and many feeds update on a 30 s cycle; 25 s covers the first paint
-    await page.screenshot({ path: `${OUT}/${job.id}-${view.name}.png` });
-    await page.close();
+    // a slow WebGL frame must not crash the whole run (run 48918226412 died on one 30 s screenshot timeout)
+    await page.screenshot({ path: `${OUT}/${job.id}-${view.name}.png`, timeout: 60000 }).catch((e) => errors.push('screenshot: ' + e.message.slice(0, 80)));
+    await page.close().catch(() => {});
     const status = errors.some((e) => e.startsWith('load:')) ? 'broken'
       : job.kind === 'library' && (!data || data.status !== 200) ? 'broken'
         : job.kind === 'library' && data.features === 0 ? 'empty' : 'ok';
