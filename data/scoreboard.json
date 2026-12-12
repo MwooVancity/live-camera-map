@@ -2,9 +2,9 @@
  "checked": "2026-12-12",
  "browserRun": 48976584906,
  "counts": {
-  "FAIL": 3,
-  "PARTIAL": 6,
-  "UNKNOWN": 69
+  "FAIL": 4,
+  "PARTIAL": 7,
+  "UNKNOWN": 67
  },
  "rows": [
   {
@@ -45,6 +45,32 @@
    "live": 1,
    "total": null,
    "why": "no source total checked yet"
+  },
+  {
+   "id": "wrecks",
+   "status": "FAIL",
+   "checks": {
+    "coverage": "FAIL",
+    "browser": "PASS",
+    "card": "UNKNOWN",
+    "licence": "PASS"
+   },
+   "live": null,
+   "total": 7979,
+   "why": "fixed 12-12: was 40 (Wikidata with article + year only); real run keeps 7,979 of 7,979, live after next deploy"
+  },
+  {
+   "id": "fuelfr",
+   "status": "PARTIAL",
+   "checks": {
+    "coverage": "PARTIAL",
+    "browser": "PASS",
+    "card": "UNKNOWN",
+    "licence": "PASS"
+   },
+   "live": 1500,
+   "total": 8289,
+   "why": "fixed 12-12: was capped at 1,500; real run 8,289"
   },
   {
    "id": "inat",
@@ -472,19 +498,6 @@
     "licence": "PASS"
    },
    "live": 4,
-   "total": null,
-   "why": "no source total checked yet"
-  },
-  {
-   "id": "fuelfr",
-   "status": "UNKNOWN",
-   "checks": {
-    "coverage": "UNKNOWN",
-    "browser": "PASS",
-    "card": "UNKNOWN",
-    "licence": "PASS"
-   },
-   "live": 1500,
    "total": null,
    "why": "no source total checked yet"
   },
@@ -1007,19 +1020,6 @@
    "live": 57,
    "total": null,
    "why": "no source total checked yet"
-  },
-  {
-   "id": "wrecks",
-   "status": "UNKNOWN",
-   "checks": {
-    "coverage": "UNKNOWN",
-    "browser": "PASS",
-    "card": "UNKNOWN",
-    "licence": "PASS"
-   },
-   "live": null,
-   "total": null,
-   "why": "drawn by the engine itself (no engine-data file); not checked"
   }
  ]
 }

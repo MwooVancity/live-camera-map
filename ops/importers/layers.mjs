@@ -143,7 +143,7 @@ export const PARTS = {
     perm: ['emodnet-human-activities-ship-wrecks-ows-emodnet-humanactivities-eu-wfs-layer-em', 'wikidata-shipwrecks-query-wikidata-org-sparql'], url: MAP + 'shipwrecks',
     read: (d) => {
       const all = list(d.records, 'wrecks');
-      return { asof: iso(d.fetchedAt), total: all.length, rows: all.filter((r) => r.source === 'wikidata' && /^https:\/\/en\.wikipedia\.org\//.test(r.url || '') && Number.isInteger(r.year) && r.name).map((r) => ({ name: s(r.name), type: s(r.vesselType, 60), year: r.year, lat: num(r.lat), lon: num(r.lon), url: s(r.url, 200) })).sort((a, b) => b.year - a.year) };
+      return { asof: iso(d.fetchedAt), total: all.length, rows: all.map((r) => ({ name: s(r.name) || 'Shipwreck, name unknown', type: s(r.vesselType, 60), year: Number.isInteger(r.year) ? r.year : null, lat: num(r.lat), lon: num(r.lon), url: /^https:\/\/en\.wikipedia\.org\//.test(r.url || '') ? s(r.url, 200) : '' })).filter((r) => r.lat !== null && r.lon !== null).sort((a, b) => (b.year ?? -1e9) - (a.year ?? -1e9)) }; // 12-12: every wreck with a position (EMODnet + Wikidata, 7,979 listed; no name = "name unknown"), not only the 311 with an English article and a year
     },
   },
   cyclones: {

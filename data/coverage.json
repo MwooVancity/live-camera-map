@@ -154,8 +154,10 @@
   },
   "fuelfr": {
    "live": 1500,
-   "kind": "unknown",
-   "why": "no source total checked yet"
+   "kind": "known",
+   "why": "fixed 12-12: was capped at 1,500; real run 8,289",
+   "total": 8289,
+   "from": "data.economie.gouv.fr prix-carburants feed rows after 7-day freshness filter, 12-12"
   },
   "gbif": {
    "live": null,
@@ -409,8 +411,10 @@
   },
   "wrecks": {
    "live": null,
-   "kind": "unknown",
-   "why": "drawn by the engine itself (no engine-data file); not checked"
+   "kind": "known",
+   "why": "fixed 12-12: was 40 (Wikidata with article + year only); real run keeps 7,979 of 7,979, live after next deploy",
+   "total": 7979,
+   "from": "our engine shipwrecks feed (EMODnet + Wikidata) records count, 12-12"
   }
  }
 }
