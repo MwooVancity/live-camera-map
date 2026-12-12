@@ -27,3 +27,7 @@ for (const [f, rows] of Object.entries(answers)) {
 assert.equal(todo, TODO_MAX, `ratchet: ${todo} todo action rows, TODO_MAX ${TODO_MAX}. Finish rows to lower it.`);
 assert.ok(readFileSync(new URL('plan.md', root), 'utf8').includes('docs/chatgpt-prompts/actions.json'), 'plan.md must point to docs/chatgpt-prompts/actions.json');
 console.log(`chatgpt-actions: ${files.length} answer(s), ${todo} todo rows`);
+// Owner 12-11 "add that to the workflow": every open master prompt (P rows) must sit in plan.md, so none waits unseen.
+const plan = readFileSync(new URL('plan.md', root), 'utf8');
+for (const r of answers['2026-12-10-be-like-gev-master-answer.md'].filter((r) => /^P\d+$/.test(r.id) && r.status === 'todo'))
+  assert.match(plan, new RegExp(`\\b${r.id}\\b`), `master prompt ${r.id} is open but not in plan.md`);
