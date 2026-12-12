@@ -12,6 +12,9 @@ Trusted, beautiful, free live-world atlas: every layer on a glowing 3D globe, pl
 ## Decide, don't ask (owner 12-12 "Stop asking me for shit... What's best for the user?")
 - Product and design choices: pick what is best for the user, build the smallest test of it, prove it with screenshots or numbers, report. Ask only for passwords, payment, go-live or an irreversible step.
 
+## Engine first (owner 12-12 "read every doc... port this GitHub repo into a website")
+- Before building any feature, read the engine's own docs and code for it to the last line; data/engine-docs-read.json lists every engine docs file, its line count and the date read (test checks it is complete). A feature the engine already has is used, never rebuilt.
+
 ## Truth (owner 12-08 "I never want you to lie again")
 - Every fact names its proof read THIS session. "Done/live/pushed" only after reading the real result. Unchecked = "I haven't checked". Wrong = say so first, unasked.
 - "Can't / no data": first open the agency's own feed or page.
