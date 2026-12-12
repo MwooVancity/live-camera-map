@@ -34,6 +34,33 @@ export function coverageOf(id, parts = LAYER_DATA) {
   const [w, s, e, n] = [Math.floor(Math.min(...lons)), Math.floor(Math.min(...lats)), Math.ceil(Math.max(...lons)), Math.ceil(Math.max(...lats))];
   return e - w >= 180 || n - s >= 100 ? { global: true } : { bbox: [w, s, e, n] };
 }
+// R6: what High / Medium / Low means per layer, worked out from its size formula in site/src/lib/layer-pages.mjs GLOBE
+// (level: high = size 0.5+, mid = 0.25+, see engine-data/[id].geojson.js). The engine draws the legend from colorBy.labels.
+export const LEGEND = {
+  quakes: ['Magnitude 4.8+', 'Magnitude 3.7 to 4.7', 'Below 3.7'],
+  emscfelt: ['32+ people felt it', '6 to 31 people', 'Under 6 people'],
+  fires: ['317+ acres', '18 to 316 acres', 'Under 18 acres'],
+  aqhi: ['Index 5+', 'Index 2.5 to 5', 'Below 2.5'],
+  caalerts: ['Red alert', 'Orange alert', 'Yellow or other'],
+  airquality: ['PM2.5 37.5+ µg/m³', '18.8 to 37.5 µg/m³', 'Below 18.8 µg/m³'],
+  alerts: ['Extreme or severe', 'Moderate', 'Minor or unknown'],
+  dwdwarn: ['Extreme or severe', 'Moderate', 'Minor or unknown'],
+  tsunami: ['Warning, watch or advisory', 'Other message', 'Other message'],
+  floodeng: ['Flood warning', 'Flood alert', 'Flood alert'],
+  safecast: ['50+ counts per minute', '25 to 49 cpm', 'Under 25 cpm'],
+  pegel: ['High water', 'Low water', 'Normal'],
+  milair: ['Emergency code 7500/7600/7700', 'No emergency', 'No emergency'],
+  nuclear: ['4,000+ MW', '667 to 3,999 MW or unknown', 'Under 667 MW'],
+  meteors: ['Magnitude -3 or brighter', 'Magnitude -1.5 to -3', 'Fainter'],
+  powerplants: ['244+ MW', '6 to 243 MW', 'Under 6 MW'],
+  peaks: ['6,195 m+', '2,508 to 6,194 m', 'Below 2,508 m'],
+  snowdepth: ['17+ inches', '1.3 to 16 inches', 'Under 1.3 inches'],
+  nukeout: ['70%+ offline', '20% to 69% offline', 'Under 20% offline'],
+  parks: ['National park', 'National park', 'Park'],
+  gvp: ['Erupted since year 0', 'Erupted since year 0', 'Older or unknown'],
+  airports: ['Large airport', 'Large airport', 'Medium airport'],
+  evocm: ['150 kW+', '150 kW+', 'Under 150 kW'],
+};
 const cut = (s, n) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
 const httpsUrl = (...t) => (t.join(' ').match(/https:\/\/[^\s"')<>]+/) || [])[0]?.replace(/[.,;:]+$/, '');
 
@@ -61,10 +88,10 @@ export function engineEntries() {
     return {
       id: 'ga-' + id.replace(/_/g, '-'), kind: 'dataset', family: FAMILY[silo?.id || silo?.slug] || 'events',
       title: cut(g.name, 60), provider: cut(String(lic.name || 'Source').split(/[(:]/)[0].trim(), 32),
-      description: cut(`${g.name}, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.`, 240),
+      description: cut(`${g.name}, refreshed by God's Atlas from the source.${LEGEND[id] ? '' : " Colour: red high, amber medium, blue low for this layer's main value."}`, 240),
       icon: '●', maintainer: "God's Atlas", coverage: TILES[id] ? { global: true } : coverageOf(id),
       source: { format: 'geojson', url: `${SITE}/engine-data/${id}.geojson`, fetch: 'browser-direct', cacheSeconds: 3600, maxFeatures: 20000 },
-      display: { color: /^#[0-9a-f]{6}$/i.test(g.color || '') ? g.color : '#39d0ff', label: 'name', fields: ['time', 'note'], colorBy: { field: 'level', ...LEVELS }, rank: { field: 'rank', order: 'desc' } },
+      display: { color: /^#[0-9a-f]{6}$/i.test(g.color || '') ? g.color : '#39d0ff', label: 'name', fields: ['time', 'note'], colorBy: { field: 'level', colors: LEVELS.colors, labels: LEGEND[id] ? { high: LEGEND[id][0], mid: LEGEND[id][1], low: LEGEND[id][2] } : LEVELS.labels }, rank: { field: 'rank', order: 'desc' } },
       licence: { name: cut(String(lic.licence || 'See source').split(/[.:]/)[0], 80), url: termsUrl(lic) },
       attribution: { text: cut(String(lic.attribution || lic.name || 'Source'), 200) },
       // the date our licence row was really reviewed, not a made-up one

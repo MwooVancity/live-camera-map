@@ -35,3 +35,14 @@ t5('coverageOf: a local layer gets its box, a world-wide one global, no points g
   assert5.deepEqual(coverageOf('x', { x: { rows: [{ lat: -40, lon: -170 }, { lat: 60, lon: 170 }] } }), { global: true });
   assert5.deepEqual(coverageOf('x', {}), { global: true });
 });
+
+// R6: legend words match the real GLOBE size formulas at their edges (engine-data level: high 0.5+, mid 0.25+)
+import { GLOBE as G6 } from '../../site/src/lib/layer-pages.mjs';
+import { LEGEND } from '../../ops/deploy/engine-layers.mjs';
+t5('legend thresholds match the size formulas', () => {
+  const lv = (s) => (s >= 0.5 ? 'high' : s >= 0.25 ? 'mid' : 'low');
+  const at = (id, r) => lv(G6[id].item({ lat: 0, lon: 0, ...r }, [], Date.now())[2]);
+  assert5.deepEqual([at('quakes', { mag: 4.8, place: 'x', time: '2026-01-01T00:00:00Z' }), at('quakes', { mag: 4.7, place: 'x', time: '2026-01-01T00:00:00Z' }), at('quakes', { mag: 3.7, place: 'x', time: '2026-01-01T00:00:00Z' }), at('quakes', { mag: 3.6, place: 'x', time: '2026-01-01T00:00:00Z' })], ['high', 'mid', 'mid', 'low']);
+  assert5.deepEqual([at('fires', { acres: 317, name: 'x' }), at('fires', { acres: 316, name: 'x' }), at('fires', { acres: 18, name: 'x' }), at('fires', { acres: 17, name: 'x' })], ['high', 'mid', 'mid', 'low']);
+  assert5.ok(Object.keys(LEGEND).every((id) => G6[id] && LEGEND[id].length === 3 && LEGEND[id].every((t) => t.length <= 40)));
+});
