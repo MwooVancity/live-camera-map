@@ -160,8 +160,8 @@
                 "id": "P12",
                 "item": "Prompt 12: SEO pages as front door, one verified Open on the 3D globe link",
                 "decision": "do",
-                "status": "todo",
-                "ref": "button built in [layer].astro; verify live under R2"
+                "status": "done",
+                "ref": "site/tests/open-globe.test.mjs (one link per engine page, resolves to a map layer or non-empty lib file; in npm test); live click 12-12 earthquake-map -> /map/?layer=earthquakes drew quakes"
             },
             {
                 "id": "P13",
