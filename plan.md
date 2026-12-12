@@ -16,7 +16,7 @@ HOW: ops/harness/hard-rules.json (16 rules, test hard-rules.test.mjs) + docs/cha
 3. WAITING 2026-12-09 on: agency replies (permission-requests.json). OWNER 12-11: Freesound wants its form freesound.org/contact/; Traffic Scotland: Data Hub sign-up; Edmonton: call 780-496-5656.
 
 14. WAITING 2026-12-12 on: deploy 49024041457. (S11) Engine-way refactor (ARCHITECTURE.md data rule). a) then check whales milair wildfire read engine copies.
-14b. (S11) Next: c) 13 MERGE layers (audit file); d) R6 legends: ports, jmawarn, travel, faastatus left (32 of 63 worded); an= pins, sl= photos; e) terms, 20 UNKNOWN cameras. Dropped 12-12: R8 (live health is real), gev:view (src set once), camera merge.
+14b. (S11) Next: c) 13 MERGE layers (audit file); d) an= pins, sl= photos; e) terms, 20 UNKNOWN cameras. Dropped 12-12: R8 (live health is real), gev:view (src set once), camera merge.
 
 ## Facts to keep
 - 12-12 SPEC approved by owner. Speed plan (2026-12-12-speed-plan.md) a-f done 12-12 (deploy 21 min, browser 11 min); g health schedule skipped: hand deploys already reuse health (production.yml:98). Then docs/chatgpt-prompts/actions.json rows in SPEC order.

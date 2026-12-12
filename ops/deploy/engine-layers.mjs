@@ -68,6 +68,10 @@ export const LEGEND = {
   mines: ['22+ km²', '0.17 to 22 km²', 'Under 0.17 km²'],
   wind_us: ['32+ turbines', '2 to 31 turbines', '1 turbine'],
   sondes: ['22,500+ m up', '3,750 to 22,499 m', 'Under 3,750 m'],
+  travel: ['Level 3 or 4', 'Level 2', 'Level 1'],
+  ports: ['Large or medium harbour', 'Small or unknown harbour', 'Small or unknown harbour'],
+  jmawarn: ['Warning or stronger', 'Advisory', 'Advisory'],
+  faastatus: ['Delay or closure listed', 'Listed, no detail', 'Listed, no detail'],
   wmowarn: ['17+ warnings', '1 to 16 warnings', '1 to 16 warnings'],
 };
 const cut = (s, n) => (s.length > n ? s.slice(0, n - 1) + '…' : s);

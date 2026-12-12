@@ -62,3 +62,13 @@ t5('legend edges for count layers match their formulas', () => {
   }
   assert5.deepEqual(bad, []);
 });
+
+t5('legend words for category layers match their formulas', () => {
+  const lv = (s) => (s >= 0.5 ? 'high' : s >= 0.25 ? 'mid' : 'low');
+  const base = { lat: 0, lon: 0, name: 'x', code: 'X', at: '2026-01-01T00:00:00Z', items: [] };
+  const at = (id, r) => lv(G6[id].item({ ...base, ...r }, [], Date.now())[2]);
+  assert5.deepEqual([4, 3, 2, 1].map((level) => at('travel', { level })), ['high', 'high', 'mid', 'low']);
+  assert5.deepEqual(['Large', 'Medium', 'Small', ''].map((size) => at('ports', { size })), ['high', 'high', 'mid', 'mid']);
+  assert5.deepEqual([50, 30, 20].map((top) => at('jmawarn', { top })), ['high', 'high', 'mid']);
+  assert5.deepEqual([['a'], []].map((items) => at('faastatus', { items })), ['high', 'mid']);
+});

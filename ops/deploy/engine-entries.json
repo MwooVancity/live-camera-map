@@ -1126,7 +1126,7 @@
    "family": "movement",
    "title": "US airport delays and closures",
    "provider": "FAA NAS Status airport status i…",
-   "description": "US airport delays and closures, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "US airport delays and closures, refreshed by God's Atlas from the source.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1159,9 +1159,9 @@
       "low": "#39d0ff"
      },
      "labels": {
-      "high": "High",
-      "mid": "Medium",
-      "low": "Low"
+      "high": "Delay or closure listed",
+      "mid": "Listed, no detail",
+      "low": "Listed, no detail"
      }
     },
     "rank": {
@@ -1675,7 +1675,7 @@
    "family": "weather",
    "title": "Japan weather warnings",
    "provider": "Japan Meteorological Agency war…",
-   "description": "Japan weather warnings, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "Japan weather warnings, refreshed by God's Atlas from the source.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1708,9 +1708,9 @@
       "low": "#39d0ff"
      },
      "labels": {
-      "high": "High",
-      "mid": "Medium",
-      "low": "Low"
+      "high": "Warning or stronger",
+      "mid": "Advisory",
+      "low": "Advisory"
      }
     },
     "rank": {
@@ -2376,7 +2376,7 @@
    "family": "environment",
    "title": "World ports",
    "provider": "NGA World Port Index",
-   "description": "World ports, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "World ports, refreshed by God's Atlas from the source.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2404,9 +2404,9 @@
       "low": "#39d0ff"
      },
      "labels": {
-      "high": "High",
-      "mid": "Medium",
-      "low": "Low"
+      "high": "Large or medium harbour",
+      "mid": "Small or unknown harbour",
+      "low": "Small or unknown harbour"
      }
     },
     "rank": {
@@ -3087,7 +3087,7 @@
    "family": "events",
    "title": "US travel advisories",
    "provider": "US State Department travel advi…",
-   "description": "US travel advisories, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "US travel advisories, refreshed by God's Atlas from the source.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -3115,9 +3115,9 @@
       "low": "#39d0ff"
      },
      "labels": {
-      "high": "High",
-      "mid": "Medium",
-      "low": "Low"
+      "high": "Level 3 or 4",
+      "mid": "Level 2",
+      "low": "Level 1"
      }
     },
     "rank": {
