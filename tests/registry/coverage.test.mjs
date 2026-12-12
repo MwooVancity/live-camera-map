@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const THIN_MAX = 7; // 12-12: 20000 cap x5; fuelfr, wrecks fixed in code, live after the next deploy; inat live 5,470
+const THIN_MAX = 6; // 12-12: 20000 cap x5 (spread over globe, bc212c2); wrecks fixed in code (engine draws its own feed); inat + fuelfr live
 const UNKNOWN_MAX = 59; // 12-12: no source total checked yet (fuelfr, wrecks, evde, wind_us, radio, datacenters, dams measured)
 const NARROW_MAX = 5; // 12-12: cityplanes bikes transitus ships imocams, scope not approved by the owner
 const read = (p) => JSON.parse(readFileSync(new URL('../../' + p, import.meta.url), 'utf8'));

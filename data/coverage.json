@@ -159,9 +159,9 @@
    "why": "no source total checked yet"
   },
   "fuelfr": {
-   "live": 1500,
+   "live": 8287,
    "kind": "known",
-   "why": "fixed 12-12: was capped at 1,500; real run 8,289",
+   "why": "fixed 12-12: was capped at 1,500; live 8,287 of 8,289 (deploy 48984080545)",
    "total": 8289,
    "from": "data.economie.gouv.fr prix-carburants feed rows after 7-day freshness filter, 12-12"
   },
