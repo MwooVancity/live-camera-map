@@ -1,0 +1,1254 @@
+{
+ "runId": 48976584906,
+ "map": "https://live.godsatlas.com",
+ "checkedAt": "2026-12-12T13:04:22.731Z",
+ "cardTrue": 0,
+ "layerCount": 83,
+ "layers": {
+  "ga-argo": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-alerts": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-airports": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-borderwait": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-caalerts": {
+   "views": {
+    "desktop": {
+     "status": "empty",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "empty",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-eonet": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-dwdwarn": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-evde": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-floodeng": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-evocm": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-gvp": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-jmacams": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-imocams": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-meteors": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-mines": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-nuclear": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-parks": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-pegel": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-ports": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-rivercams": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-snowdepth": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-safecast": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-travel": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-sun": {
+   "views": {
+    "desktop": {
+     "status": "empty",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "empty",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-viewpoints": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-whales": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-wmowarn": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-news": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-bikes": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-no2": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-aurora": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-spacewx": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "rocket-launches": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "local-firms": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "weather-lightning": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "weather-radar": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "radio": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "military-installations": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "local-dams": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "flights": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "sea-marks": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "street-level": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-bolides": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-airquality": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-buoycams": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-aqhi": {
+   "views": {
+    "desktop": {
+     "status": "empty",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "empty",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-epic": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-emscfelt": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-coral": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-evfr": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-faastatus": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-fuelfr": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-heritage": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-inat": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-milair": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-jmawarn": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-npscams": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-nukeout": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-phenocam": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-peaks": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-powerplants": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-rivflood": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-sondes": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-ships": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-tides": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-tsunami": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-volcanoes": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-wind-us": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-fires": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-transitus": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-gbif": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-seaice": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-drought": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "earthquakes": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "satellites": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "weather-satellite": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "wind": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "weather-cyclones": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "rail": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "drone-airspace": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "shipwrecks": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "local-datacenters": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ski-pistes": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  }
+ }
+}

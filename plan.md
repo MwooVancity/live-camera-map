@@ -3,7 +3,7 @@
 Goal: every GEV layer on our own pages, globe-first, licensed. Old: docs/archive/.
 
 ## Next (top to bottom; the Stop hook reads this heading)
-0. (S40) Engineering reset 12-12: data/coverage.json = live count vs source total per layer (7 thin, 66 unknown, 5 narrow); next: scoreboard script measures every layer after each deploy; fix worst red first (20000 cap x5, aqhi bug, inat). Reopened A1 A2 P1 A8 P8.
+0. (S40) THE PLAN = data/scoreboard.json (ops/reports/scoreboard.mjs; PASS only if coverage, browser, card, licence all pass; unknown never green). 12-12: PASS 0, FAIL 3 (aqhi fixed-not-deployed, caalerts, sun), PARTIAL 6 (20k cap x5: split by region, ChatGPT A; inat fixed-not-deployed), UNKNOWN 69. No new layers until UNKNOWN is gone. Reopened A1 A2 P1 A8 P8.
 HOW: ops/harness/hard-rules.json (16 rules, test hard-rules.test.mjs) + docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md (prompts, definition of done). No layer is done until R2 browser proof.
 1. (S40) Round-3 left 12-12 (wf_d78bd0bd): T07 A1 sourceCount/keptCount; T13 heat engine route. T11 P6 `video` field (main session). T06 T07 T08 T10 UI edits not done.
 1b. (S40) Proof gaps: A8 browser card proof (data/browser-proof.json); T05 390 px reason shot; deploy continue-on-error hides fails.

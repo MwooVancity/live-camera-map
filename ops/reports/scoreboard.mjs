@@ -1,0 +1,36 @@
+// Acceptance scoreboard (engineering reset 12-12, ChatGPT answer docs/chatgpt-prompts/2026-12-12-thin-layers.md):
+// one row per layer, each check PASS / PARTIAL / FAIL / UNKNOWN; UNKNOWN is never green; a layer is PASS only when
+// every check passes. Inputs are files other steps measured (coverage.json from live counts vs source totals,
+// browser-proof.json from a named browser run, layers.spec.json for licence) so this script never calls a source.
+// Usage: node ops/reports/scoreboard.mjs  -> writes data/scoreboard.json, prints the counts and the worst rows.
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+const RANK = { FAIL: 0, PARTIAL: 1, UNKNOWN: 2, PASS: 3 };
+export function score(cov, proof, spec) {
+  const specById = new Map(spec.map((l) => [l.id, l]));
+  const rows = Object.entries(cov.layers).map(([id, c]) => {
+    const s = specById.get(id), checks = {};
+    checks.coverage = c.kind === 'known' ? (c.live > 0 && c.live >= cov.min * c.total ? 'PASS' : c.live > 0 ? 'PARTIAL' : 'FAIL')
+      : c.kind === 'by-design' ? (c.ownerApproved ? 'PASS' : 'UNKNOWN') : 'UNKNOWN';
+    const p = proof?.layers?.[s?.engine?.target] || proof?.layers?.[id];
+    const views = p ? Object.values(p.views) : [];
+    checks.browser = !views.length ? 'UNKNOWN' : views.every((v) => v.status === 'ok') && views.length >= 2 ? 'PASS' : views.some((v) => v.status === 'broken' || v.status === 'empty') ? 'FAIL' : 'UNKNOWN';
+    checks.card = !views.length ? 'UNKNOWN' : p.card ? 'PASS' : views.some((v) => /no card/.test(v.why || '')) ? 'FAIL' : 'UNKNOWN';
+    checks.licence = s?.done?.licence === true ? 'PASS' : s ? 'FAIL' : 'UNKNOWN';
+    const worst = Object.values(checks).sort((a, b) => RANK[a] - RANK[b])[0];
+    return { id, status: worst, checks, live: c.live, total: c.total ?? null, why: c.why || null };
+  }).sort((a, b) => RANK[a.status] - RANK[b.status] || a.id.localeCompare(b.id));
+  const counts = {};
+  for (const r of rows) counts[r.status] = (counts[r.status] || 0) + 1;
+  return { checked: cov.checked, browserRun: proof?.runId ?? null, counts, rows };
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const read = (p) => JSON.parse(readFileSync(new URL('../../' + p, import.meta.url), 'utf8'));
+  const proof = existsSync(new URL('../../data/browser-proof.json', import.meta.url)) ? read('data/browser-proof.json') : null;
+  const out = score(read('data/coverage.json'), proof, read('layers.spec.json'));
+  writeFileSync(new URL('../../data/scoreboard.json', import.meta.url), JSON.stringify(out, null, 1) + '\n');
+  console.log('scoreboard', JSON.stringify(out.counts), 'browser run', out.browserRun);
+  for (const r of out.rows.filter((x) => x.status === 'FAIL' || x.status === 'PARTIAL')) console.log(r.status.padEnd(8), r.id.padEnd(12), JSON.stringify(r.checks));
+}
