@@ -1,0 +1,23 @@
+// T7 12-12: the verifier refuted T04 T05 T06 because their commits named a test file the reader could not find.
+// Guard: every *.test.mjs path a recent commit message names must exist in the tree.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+
+export const namedTests = (msg) => [...new Set(msg.match(/[\w./-]+\.test\.mjs/g) || [])];
+export const missing = (msg, exists) => namedTests(msg).filter((p) => p.includes('/') && !exists(p));
+
+test('finds paths in a message, ignores bare names', () => {
+  assert.deepEqual(namedTests('T05: edge test tests/registry/a.test.mjs (R3); b.test.mjs'), ['tests/registry/a.test.mjs', 'b.test.mjs']);
+  assert.deepEqual(missing('x tests/a.test.mjs b.test.mjs', () => false), ['tests/a.test.mjs']);
+  assert.deepEqual(missing('no tests named', () => false), []);
+});
+
+test('every test path named in the last 60 commits exists', (t) => {
+  let log;
+  // ponytail: a shallow CI clone may lack history; then there is nothing to check
+  try { log = execFileSync('git', ['log', '-60', '--format=%B'], { encoding: 'utf8' }); } catch { return t.skip('no git'); }
+  const root = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
+  assert.deepEqual(missing(log, (p) => existsSync(`${root}/${p}`)), []);
+});
