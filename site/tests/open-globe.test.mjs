@@ -40,6 +40,7 @@ test('every engine-drawn layer page has exactly one Open on the 3D globe link, a
     const e = byToken.get(lib);
     assert.ok(e, `${r}: lib=${lib} is not a live engine entry`);
     if (e.kind === 'tiles') { assert.match(e.source.url, /^https:\/\/.*\{z\}/, `${r}: tile entry without a tile URL`); continue; } // imagery tiles come from the source, not our build
+    if (Object.values(ENGINE_LIB).includes(e.id)) { assert.match(e.source.url, /^https:\/\//, `${r}: engine entry without a source URL`); continue; } // the engine's own entry: its source, not our build
     const file = join(DIST, new URL(e.source.url).pathname);
     assert.ok(existsSync(file), `${r}: ${e.source.url} not built`);
     assert.ok(JSON.parse(readFileSync(file, 'utf8')).features?.length > 0, `${r}: ${e.source.url} has no features`);
