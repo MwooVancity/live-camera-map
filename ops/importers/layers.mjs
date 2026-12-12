@@ -75,11 +75,11 @@ export const PARTS = {
   alerts: {
     perm: ['nws-alerts'], url: 'https://api.weather.gov/alerts/active?status=actual',
     read: (d) => {
-      const rows = list(d.features, 'alerts').map((f) => f.properties).filter((p) => p?.event && p.messageType !== 'Cancel'), by = new Map();
+      const feats = list(d.features, 'alerts').filter((f) => f?.properties?.event && f.properties.messageType !== 'Cancel'), rows = feats.map((f) => f.properties), by = new Map();
       // one globe point per alert: mean of its counties' centres (Census gazetteer); marine alerts use their marine zones' centres (ops/importers/nws-marine-centres.mjs)
       const C = JSON.parse(readFileSync(join(ROOT, 'data', 'reference', 'us-county-centres.json'), 'utf8')).centres;
       const mf = join(ROOT, 'data', 'reference', 'nws-marine-centres.json'), M = existsSync(mf) ? JSON.parse(readFileSync(mf, 'utf8')).centres : {};
-      const pts = rows.map((p) => { let cs = (p.geocode?.SAME || []).map((x) => C[String(x).slice(1)]).filter(Boolean); if (!cs.length) cs = (p.geocode?.UGC || []).map((u) => M[u]).filter(Boolean); if (!cs.length) return null; return { event: s(p.event, 60), severity: s(p.severity, 20), area: s(p.areaDesc, 160), ends: iso(p.ends || p.expires), lat: +(cs.reduce((t, c) => t + c[0], 0) / cs.length).toFixed(3), lon: +(cs.reduce((t, c) => t + c[1], 0) / cs.length).toFixed(3) }; }).filter(Boolean);
+      const pts = feats.map((f) => { const p = f.properties, rings = areaRings(f.geometry); let cs = (p.geocode?.SAME || []).map((x) => C[String(x).slice(1)]).filter(Boolean); if (!cs.length) cs = (p.geocode?.UGC || []).map((u) => M[u]).filter(Boolean); if (!cs.length) return null; return { event: s(p.event, 60), severity: s(p.severity, 20), area: s(p.areaDesc, 160), ends: iso(p.ends || p.expires), lat: +(cs.reduce((t, c) => t + c[0], 0) / cs.length).toFixed(3), lon: +(cs.reduce((t, c) => t + c[1], 0) / cs.length).toFixed(3), ...(rings.length ? { rings } : {}) }; }).filter(Boolean);
       for (const p of rows) {
         const k = s(p.event, 60);
         if (!by.has(k)) by.set(k, { event: k, n: 0, severity: s(p.severity, 20), areas: new Set() });
@@ -279,8 +279,8 @@ export const PARTS = {
   // England flood alerts and warnings in force (Environment Agency), placed at each flood area's centre
   floodeng: {
     perm: ['ea-flood-monitoring-england'],
-    load: async () => { const get = async (u) => { const r = await fetch(u, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(60000) }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }; const fl = list((await get('https://environment.data.gov.uk/flood-monitoring/id/floods')).items, 'floodeng'); const out = []; for (const f of fl) { try { const a = (await get('https://environment.data.gov.uk/flood-monitoring/id/floodAreas/' + encodeURIComponent(f.floodAreaID))).items; out.push({ ...f, lat: a?.lat, long: a?.long }); } catch {} } return out; },
-    read: (all) => { const rows = all.filter((f) => f.severityLevel && f.severityLevel <= 3).map((f) => ({ area: s(f.description, 120), county: s(f.floodArea?.county, 120), severity: s(f.severity, 40), level: num(f.severityLevel), message: s(f.message, 300), at: iso(f.timeMessageChanged || f.timeRaised), id: s(f.floodAreaID, 40), lat: num(f.lat), lon: num(f.long) })).filter((r) => r.area && r.lat !== null && r.lon !== null); return { asof: new Date().toISOString(), rows }; },
+    load: async () => { const get = async (u) => { const r = await fetch(u, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(60000) }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }; const fl = list((await get('https://environment.data.gov.uk/flood-monitoring/id/floods')).items, 'floodeng'); const out = []; for (const f of fl) { try { const a = (await get('https://environment.data.gov.uk/flood-monitoring/id/floodAreas/' + encodeURIComponent(f.floodAreaID))).items; let g = null; try { g = (await get(String(f.floodArea?.polygon || '').replace(/^http:/, 'https:'))).features?.[0]?.geometry; } catch {} out.push({ ...f, lat: a?.lat, long: a?.long, geometry: g }); } catch {} } return out; },
+    read: (all) => { const rows = all.filter((f) => f.severityLevel && f.severityLevel <= 3).map((f) => ({ area: s(f.description, 120), county: s(f.floodArea?.county, 120), severity: s(f.severity, 40), level: num(f.severityLevel), message: s(f.message, 300), at: iso(f.timeMessageChanged || f.timeRaised), id: s(f.floodAreaID, 40), lat: num(f.lat), lon: num(f.long), rings: areaRings(f.geometry) })).filter((r) => r.area && r.lat !== null && r.lon !== null); return { asof: new Date().toISOString(), rows }; },
   },
   // large and medium airports worldwide (OurAirports, public domain)
   airports: {
@@ -501,10 +501,10 @@ export const PARTS = {
     perm: ['jma-bosai-warnings'], urls: ['https://www.jma.go.jp/bosai/warning/data/r8/map.json', 'https://www.jma.go.jp/bosai/common/const/geojson/class10s.json'],
     read: ([m, g]) => {
       const C = {"10":["Heavy rain",20],"12":["Heavy snow",20],"13":["Snowstorm",20],"14":["Thunderstorm",20],"15":["Strong wind",20],"16":["High waves",20],"17":["Snowmelt",20],"19":["Storm surge",20],"20":["Dense fog",20],"21":["Dry air",20],"22":["Avalanche",20],"23":["Low temperature",20],"24":["Frost",20],"25":["Icing",20],"26":["Snow accretion",20],"29":["Landslide",20],"32":["Snowstorm",50],"33":["Heavy rain",50],"35":["Storm wind",50],"36":["Heavy snow",50],"37":["High waves",50],"38":["Storm surge",50],"39":["Landslide",50],"43":["Heavy rain",40],"48":["Storm surge",40],"49":["Landslide",40],"02":["Snowstorm",30],"03":["Heavy rain",30],"05":["Storm wind",30],"06":["Heavy snow",30],"07":["High waves",30],"08":["Storm surge",30],"09":["Landslide",30]};
-      const ctr = new Map(); for (const f of list(g?.features, 'jmawarn')) { let la = 0, lo = 0, k = 0; for (const poly of f.geometry?.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry?.coordinates || []) for (const [x, y] of poly[0] || []) { lo += x; la += y; k++; } if (k) ctr.set(f.properties.code, { name: s(f.properties.enName || f.properties.name, 60), lat: Math.round(la / k * 100) / 100, lon: Math.round(lo / k * 100) / 100 }); }
+      const ctr = new Map(); for (const f of list(g?.features, 'jmawarn')) { let la = 0, lo = 0, k = 0; for (const poly of f.geometry?.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry?.coordinates || []) for (const [x, y] of poly[0] || []) { lo += x; la += y; k++; } if (k) ctr.set(f.properties.code, { name: s(f.properties.enName || f.properties.name, 60), lat: Math.round(la / k * 100) / 100, lon: Math.round(lo / k * 100) / 100, rings: areaRings(f.geometry) }); }
       const by = new Map(); let last = '';
       for (const rep of list(m, 'jmawarn')) { const t = iso(rep.reportDatetime); if (t && t > last) last = t; for (const it of rep.warning?.class10Items || []) { const c = ctr.get(it.areaCode); if (!c) continue; for (const k of it.kinds || []) { const def = C[k.code]; if (!def || k.status === '解除') continue; const e = by.get(it.areaCode) || { ...c, top: 0, kinds: new Set(), at: t }; e.kinds.add(def[0] + (def[1] >= 50 ? ' special warning' : def[1] >= 40 ? ' danger warning' : def[1] >= 30 ? ' warning' : ' advisory')); e.top = Math.max(e.top, def[1]); by.set(it.areaCode, e); } } }
-      const rows = [...by.values()].map((e) => ({ name: e.name, top: e.top, kinds: [...e.kinds].sort().join(', '), at: e.at, lat: e.lat, lon: e.lon }));
+      const rows = [...by.values()].map((e) => ({ name: e.name, top: e.top, kinds: [...e.kinds].sort().join(', '), at: e.at, lat: e.lat, lon: e.lon, rings: e.rings }));
       return { asof: last || null, rows };
     },
   },
@@ -613,6 +613,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export const outerRings = (g) => (g?.type === 'Polygon' ? [g.coordinates[0]] : g?.type === 'MultiPolygon' ? g.coordinates.map((p) => p[0]) : [])
   .filter((r) => Array.isArray(r) && r.length >= 4)
   .map((r) => { const step = Math.max(1, Math.ceil(r.length / 80)); const pts = r.filter((_, i) => i % step === 0); if ((r.length - 1) % step) pts.push(r.at(-1)); return pts.flatMap((q) => [+q[0].toFixed(3), +q[1].toFixed(3)]); });
+// R4c: at most 8 outer rings per warning area (ponytail: most points first, small islands past 8 dropped; raise k if a feed needs more)
+export const areaRings = (g, k = 8) => outerRings(g).sort((a, b) => b.length - a.length).slice(0, k);
 // Hard rule R5: one gate for every job. Drops rows off the globe or at 0,0 (no real place) and exact duplicate rows;
 // logs what it dropped. Guard: tests/registry/data-quality.test.mjs.
 const okPos = (r) => !('lat' in r || 'lon' in r) || r.lat == null || r.lon == null || (Math.abs(r.lat) <= 90 && Math.abs(r.lon) <= 180 && !(r.lat === 0 && r.lon === 0));

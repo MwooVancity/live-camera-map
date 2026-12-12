@@ -69,8 +69,8 @@
                 "id": "M10",
                 "item": "warning areas reduced to centre points",
                 "decision": "do",
-                "status": "todo",
-                "ref": "R4b done (dwdwarn), R4c rest"
+                "status": "done",
+                "ref": "R4b dwdwarn; R4c alerts floodeng jmawarn keep outlines (tests/registry/geometry-areas-rest.test.mjs). wmowarn: wmo_all.json items have no geometry, stays a point (plan.md)"
             },
             {
                 "id": "M11",

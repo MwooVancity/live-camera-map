@@ -40,9 +40,27 @@ export const addOurLayers = (file = new URL('./engine-entries.json', import.meta
   },
 });
 
+// R4c: our layers' pictures in the engine card. The Data Library manifest has no image field (DISPLAY_KEYS, gev/src/library/manifest.js),
+// so our features carry `photo` (https, straight from the source) and the card's existing photo hero shows it. In memory at build time; gev/ unchanged.
+export const PHOTO_PATCHES = {
+  '/src/data/entityContext.js': [['    photo: cardPhoto(dataManager, layerId, record),', '    photo: cardPhoto(dataManager, layerId, record) || gaPhoto(layerId, record, stored),'],
+    ['export function describeEntity(', "function gaPhoto(layerId, ...recs) {\n  if (!/(^|[:/])ga-/.test(String(layerId))) return null;\n  for (const r of recs) { const p = r?.properties || r; const src = typeof p?.photo === 'string' ? p.photo : '';\n    if (/^https:\\/\\/\\S+$/.test(src)) return { src, link: /^https:\\/\\//.test(p.link || '') ? p.link : '', photographer: '', licence: '', ga: true }; }\n  return null;\n}\n\nexport function describeEntity("]],
+  '/src/ui/views/panels/EntityCard.vue': [["if (card.value?.kind === 'vessel' && photoAvailable.value) return 'photo';", "if ((card.value?.kind === 'vessel' || card.value?.photo?.ga) && photoAvailable.value) return 'photo';"]],
+};
+export const addPhotoHero = () => ({
+  name: 'ga-photo-hero',
+  enforce: 'pre',
+  transform(code, id) {
+    const path = id.split('?')[0].replace(/\\/g, '/'), hit = Object.keys(PHOTO_PATCHES).find((k) => path.endsWith(k));
+    if (!hit) return null;
+    for (const [a, b] of PHOTO_PATCHES[hit]) { if (!code.includes(a)) throw new Error(`ga-photo-hero: engine ${hit} changed shape; update PHOTO_PATCHES`); code = code.replace(a, b); }
+    return code;
+  },
+});
+
 export default async (env) => {
   const gev = process.env.GEV_DIR || process.cwd();
   const base = (await import(pathToFileURL(join(gev, 'server/standalone/vite.config.js')).href)).default;
   const config = await (typeof base === 'function' ? base(env) : base);
-  return { ...config, plugins: [stubRestricted(), addOurLayers(), ...(config.plugins || [])] };
+  return { ...config, plugins: [stubRestricted(), addOurLayers(), addPhotoHero(), ...(config.plugins || [])] };
 };

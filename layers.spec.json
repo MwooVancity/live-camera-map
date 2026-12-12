@@ -111,7 +111,7 @@
    "mode": "library",
    "target": "ga-alerts"
   },
-  "geometry": "unknown",
+  "geometry": "area",
   "time": "observed",
   "perm": [
    "nws-alerts"
@@ -1027,7 +1027,7 @@
    "mode": "library",
    "target": "ga-floodeng"
   },
-  "geometry": "point",
+  "geometry": "area",
   "time": "observed",
   "perm": [
    "ea-flood-monitoring-england"
@@ -1360,7 +1360,7 @@
    "mode": "library",
    "target": "ga-jmawarn"
   },
-  "geometry": "point",
+  "geometry": "area",
   "time": "observed",
   "perm": [
    "jma-bosai-warnings"

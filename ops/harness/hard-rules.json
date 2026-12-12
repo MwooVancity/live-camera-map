@@ -51,9 +51,9 @@
     },
     {
       "id": "R4c",
-      "rule": "Warning areas (alerts, floodeng, jmawarn, wmowarn) keep their polygons from the importer, and camera/photo layers show their picture in the engine card. Photos: the engine Data Library manifest has no image display field (DISPLAY_KEYS in the engine library manifest.js), so photos need a link field or stay BLOCKED until upstream adds one.",
+      "rule": "Warning areas (alerts, floodeng, jmawarn, wmowarn) keep their polygons from the importer, and camera/photo layers show their picture in the engine card. Photos: the engine Data Library manifest has no image display field (DISPLAY_KEYS in the engine library manifest.js), so our features carry a `photo` field (engine-data geojson route, first https picture) and a build-time patch (ops/deploy/gev-static.vite.config.mjs addPhotoHero) shows it in the card's photo hero. wmowarn has no polygon in its source feed (wmo_all.json) and stays a point.",
       "guard": "tests/registry/geometry-areas-rest.test.mjs",
-      "status": "todo",
+      "status": "built",
       "catches": "importer reduces warning polygons to centre points; camera layers lose their pictures",
       "spec": "S12"
     },

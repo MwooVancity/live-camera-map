@@ -21,4 +21,5 @@ Source of truth for HOW to build: ops/harness/hard-rules.json (16 rules, test op
 - 12-12 T12: P3 data/engine-runtime-inventory.json; G15 cameras->engine (ga-cameras.mjs, live after deploy); G8 line unproven, time blocked.
 - 12-12 T09: packet 2 answer saved in 2026-12-11-parity-and-refactor.md; rows Q1-Q16 (9 todo). Verdict: not near parity; browser-prove every layer first.
 - 12-10 OSM: viewpoints from our planet pass (cron 2nd monthly, ops/deploy/osm-monthly.sh); parks from Wikidata (OSM outlines need >1.7 GB RAM); trails/power lines cut. ODbL layers offered at /data/odbl/.
+- 12-12 T06 (R4c): alerts floodeng jmawarn keep outlines; engine features carry `photo`, card photo patch in gev-static.vite.config.mjs. Left: deploy + live screenshot; wmowarn feed has no polygons.
 - ChatGPT 12-08 licence audit: 22 allowed, 2 not, 13 need permission, 69 unverified. Rechecked 12-08: NIFC keep ON (arcgis licenseInfo is only a disclaimer); OpenAQ keep ON with written yes, but its terms bar "substantially duplicate or directly compete" use of the hosted API: owner aware.
