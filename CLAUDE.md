@@ -20,13 +20,15 @@ Trusted, beautiful, free live-world atlas: every layer on a glowing 3D globe, pl
 - "Can't / no data": first open the agency's own feed or page.
 
 ## Media (owner 12-08)
-- Source has a picture, video, GIF or stream = card shows it, straight from the source URL (never proxied or stored). Leave out only with the restricting quote + URL. Card also gives meaning, time, place, nearby cameras, official link, credit. Test: tests/registry/rich-cards.test.mjs.
+- Source has a picture, video, GIF or stream = card shows it as the source serves it: hotlink where allowed; engine pass-through (no storing or converting) only if the source row quotes caching/redistribution allowed (12-12 rewrite).
+- Leave out only with the restricting quote + URL. Card also gives meaning, time, place, nearby cameras, official link, credit (tests/registry/rich-cards.test.mjs).
 
 ## Hard rules (each has a test or hook)
 - `gev/` immutable; never weaken its security or proxy headers. Brand God's Atlas; credit "built on the open-source God's Eye View".
 - Licences: every source has a data/source-permissions.json row quoting its terms; paid, non-commercial, no-reuse or unknown = OFF; OFF needs the quote + URL. OpenSky OFF until yes; TeleGeography never.
 - Rivals: ideas and UX only, never code, text, images or brand; real clicks, stop on 403.
-- No database or backend; layer history = JSON snapshots, 7 days. Upstream calls never grow with visitors (scale.test.mjs).
+- No database, no accounts, no stored visitor data; the only server is the unmodified engine behind the nginx allowlist. Layer history = JSON snapshots, 7 days.
+- Lists and layer data: one shared cached copy (scheduled job or the engine's shared cache), never a call per visitor (scale.test.mjs). Pictures/streams per visitor only if the host publishes no lower limit and the source allows pass-through; else hotlink.
 - Other servers: one query at a time, published limit named (data/host-limits.json); never retry 429/403.
 - Never replace good data with empty or partial. Never commit secrets (`gh secret set NAME --repo MwooVancity/live-camera-map`).
 - Noindex until a fresh ChatGPT GO and Mike says "go live".
