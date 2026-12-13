@@ -344,7 +344,7 @@ export const PARTS = {
   },
   // nuclear power plants from Wikidata (CC0): name, country, status, capacity; duplicates from several statuses are merged
   nuclear: {
-    perm: ['wikidata-sparql'], url: 'https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fp%20%3FpLabel%20%3Fc%20%3FcountryLabel%20%3Fcap%20%3FstatusLabel%20WHERE%20%7B%20%3Fp%20wdt%3AP31%2Fwdt%3AP279*%20wd%3AQ134447%3B%20wdt%3AP625%20%3Fc.%20OPTIONAL%7B%3Fp%20wdt%3AP17%20%3Fcountry%7D%20OPTIONAL%7B%3Fp%20wdt%3AP2109%20%3Fcap%7D%20OPTIONAL%7B%3Fp%20wdt%3AP5817%20%3Fstatus%7D%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%22.%20%7D%20%7D',
+    perm: ['wikidata-sparql'], url: 'https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fp%20%3FpLabel%20%3Fc%20%3FcountryLabel%20%3Fcap%20%3FstatusLabel%20WHERE%20%7B%20%3Fp%20wdt%3AP31%2Fwdt%3AP279*%20wd%3AQ134447%3B%20wdt%3AP625%20%3Fc.%20OPTIONAL%7B%3Fp%20wdt%3AP17%20%3Fcountry%7D%20OPTIONAL%7B%3Fp%20wdt%3AP2109%20%3Fcap%7D%20OPTIONAL%7B%3Fp%20wdt%3AP5817%20%3Fstatus%7D%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%2Cmul%2Cfr%2Ces%2Cde%2Cit%2Cpt%2Cru%2Czh%2Cja%2Car%22.%20%7D%20%7D',
     read: (d) => { const by = new Map(); for (const b of list(d?.results?.bindings, 'nuclear')) { const id = String(b.p?.value || '').split('/').pop(), m = String(b.c?.value || '').match(/Point\(([-\d.]+) ([-\d.]+)\)/); if (!/^Q\d+$/.test(id) || !m) continue; const e = by.get(id) || { id, name: s(b.pLabel?.value, 100), country: s(b.countryLabel?.value, 60), mw: null, status: [], lat: Math.round(+m[2] * 1000) / 1000, lon: Math.round(+m[1] * 1000) / 1000 }; const cap = num(+b.cap?.value); if (cap && (!e.mw || cap > e.mw)) e.mw = Math.round(cap); const st = s(b.statusLabel?.value, 50); if (st && !e.status.includes(st)) e.status.push(st); by.set(id, e); } const rows = [...by.values()].filter((r) => r.name && !/^Q\d+$/.test(r.name)).map((r) => ({ ...r, status: r.status.join(', ') })); return { asof: null, rows }; },
   },
   // France: the 1,500 cheapest stations for diesel now, with petrol prices (prix-carburants, Licence Ouverte 2.0); the full list is ~9,800 stations
@@ -631,7 +631,7 @@ const len = (a) => (Array.isArray(a) ? a.length : undefined);
 for (const [id, total] of Object.entries({
   jmacams: (d) => len(d?.features), dwdwarn: (d) => d?.numberMatched ?? d?.totalFeatures, caalerts: (d) => d?.numberMatched,
   pegel: len, trains: len, launches: (d) => d?.count ?? len(d?.results), travel: ([t]) => len(t),
-  heritage: (d) => new Set((d?.results?.bindings || []).map((b) => b.s?.value)).size, sondes: (d) => (d && typeof d === 'object' ? Object.keys(d).length : undefined),
+  heritage: (d) => new Set((d?.results?.bindings || []).map((b) => b.s?.value)).size, nuclear: (d) => new Set((d?.results?.bindings || []).map((b) => b.p?.value)).size, sondes: (d) => (d && typeof d === 'object' ? Object.keys(d).length : undefined),
   coral: (d) => len(d?.features?.filter((f) => f.geometry?.type === 'Point')),
   gvp: (d) => d?.numberMatched ?? d?.totalFeatures ?? len(d?.features), epic: len, fires: (d) => len(d?.rows), whales: (d) => len(d?.rows),
 })) PARTS[id].total = total;

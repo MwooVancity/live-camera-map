@@ -258,9 +258,9 @@
    "why": "no source total checked yet"
   },
   "nuclear": {
-   "live": 373,
+   "live": 383,
    "kind": "known",
-   "why": "373 of 383 (12-12)",
+   "why": "383 of 383 (12-12 test query: Wikidata label fallback)",
    "total": 383,
    "from": "Wikidata SPARQL in layers.mjs nuclear, distinct plants 383, 12-12"
   },
