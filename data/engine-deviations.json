@@ -45,9 +45,9 @@
   },
   {
    "id": "nuclear",
-   "engine": "none",
+   "engine": "none as a reactor layer (wri-global-power-plants / eia-power-plants colour plants by fuel incl. Nuclear, no reactor status)",
    "engineHasNone": true,
-   "why": "Engine uses query.wikidata.org only for shipwrecks; it has no nuclear plant layer. Checked 12-12."
+   "why": "CORRECTED 12-13: the engine power-plant entries do include nuclear plants (wri-global-power-plants.json:37, eia-power-plants.json:40) but only as a fuel colour. Ours: 373 reactors with status (operating, shut down, under construction) from Wikidata (data/conditions/layers.json counted 12-13)."
   },
   {
    "id": "rivflood",
