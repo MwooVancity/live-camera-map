@@ -39,7 +39,7 @@ Status: DRAFT 2026-12-11, owner approval pending. Changes only when the owner ap
 ## 7. Reliability, speed, operations
 - **S23** If the engine or a data job fails, the site stays up, says what is unavailable, and keeps the last good data. Guard: site/tests/quiet-pages.test.mjs (pages stay up with the reason), tests/conditions/layers-retry.test.mjs (last good rows kept), site/tests/empty-layers.test.mjs (/map/ says why).
 - **S24** A bad deploy or bad data can be rolled back by a written procedure (docs/deploy/runbook.md) that has been tried once. Guard: todo (rollback drill).
-- **S25** Deploy under 30 min; layer data refreshed on schedule even when GitHub drops scheduled runs (server trigger). Guard: CI time budget hook; schedule heartbeat todo.
+- **S25** Deploy under 30 min; layer data refreshed on schedule even when GitHub drops scheduled runs (server trigger). Guard: CI time budget hook; heartbeat map-freshness.yml starts production if map data is over 9 h old and no run in 6 h.
 - **S26** CI tells the truth: only job results count. Guard: R9 built.
 - **S27** Recovery if the one server fails (PROPOSED): site and map unaffected (both on Cloudflare); OSM jobs may pause up to 7 days. Owner confirms. Guard: todo.
 
