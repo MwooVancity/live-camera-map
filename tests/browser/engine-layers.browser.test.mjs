@@ -39,6 +39,10 @@ async function check(job, view) {
     const errors = [], notes = []; // notes: slow, not broken (full run 48982664901: desktop never reported tiles loaded)
     let data = null;
     page.on('pageerror', (e) => errors.push(String(e.message).slice(0, 200)));
+    // 12-13 what a visitor would hit without a crash: failed requests and console errors, plus how long until the globe is ready
+    const failed = [], consoleErrors = [], t0 = Date.now(); let readyMs = null;
+    page.on('response', (r) => { if (r.status() >= 400 && failed.length < 20) failed.push(`${r.status()} ${r.url().slice(0, 140)}`); });
+    page.on('console', (m) => { if (m.type() === 'error' && consoleErrors.length < 20) consoleErrors.push(m.text().slice(0, 200)); });
     page.on('response', async (r) => {
       if (job.kind === 'library' && r.url().includes('/engine-data/')) {
         let features = null;
@@ -50,6 +54,7 @@ async function check(job, view) {
     // 12-12 run 48980453048: data arriving is NOT ready: screenshots showed the 'Restoring shared view' loading screen and
     // clicks hit it (rerun 48982039806: text gone but logo still up). First wait (up to 90 s) until the text is gone AND the engine says its globe tiles are loaded, then the data answer, then 8 s to draw.
     await page.waitForFunction(() => !/Restoring shared view/i.test(document.body?.innerText || '') && window.__godsEyeView?.viewer?.scene?.globe?.tilesLoaded === true, null, { timeout: 60000, polling: 1000 }).catch(() => notes.push('globe tiles not reported loaded after 60 s'));
+    readyMs = Date.now() - t0;
     for (let t = 0; t < 25000 && !(job.kind === 'library' && data); t += 500) await page.waitForTimeout(500);
     if (job.kind === 'library' && data) await page.waitForTimeout(8000);
     // 12-13: GeoParquet entries (-all) are fetched inside the engine's worker, which page 'response' never sees (seen by hand:
@@ -74,7 +79,7 @@ async function check(job, view) {
     const status = errors.some((e) => e.startsWith('load:')) ? 'broken'
       : job.kind === 'library' && (!data || data.status !== 200) ? 'broken'
         : job.kind === 'library' && data.features === 0 ? 'empty' : 'ok';
-    results.push({ id: job.id, kind: job.kind, view: view.name, status, data, errors, notes, card: cardSeen.card, cardWhy: cardSeen.why || null, cardLayer: cardSeen.layer || null });
+    results.push({ id: job.id, kind: job.kind, view: view.name, status, data, errors, notes, failed, consoleErrors, readyMs, card: cardSeen.card, cardWhy: cardSeen.why || null, cardLayer: cardSeen.layer || null });
     console.log(`${status.padEnd(6)} ${job.kind.padEnd(7)} ${view.name.padEnd(7)} ${job.id} ${data ? `data ${data.status} features ${data.features}` : ''}`);
   }
 }
@@ -120,7 +125,8 @@ async function clickForCard(page, view) {
   return { card: false, why: `clicked ${pts.length} points, no card` };
 }
 // A visitor's next moves after the first look: open the Data Layers panel (layer, count, legend), scroll-zoom into the
-// data, click a point up close. Shots: <id>-<view>-panel.png, -zoom.png, -zoomcard.png. Returns notes, never throws.
+// data, hover and click a point up close, drag the globe, search for the layer by name. Shots: -panel, -zoom, -hover,
+// -zoomcard, -drag, -search. Returns notes, never throws.
 async function journey(page, job, view) {
   const shot = (s) => page.screenshot({ path: `${OUT}/${job.id}-${view.name}-${s}.png`, timeout: 60000 }).catch(() => {});
   const notes = [];
@@ -134,7 +140,18 @@ async function journey(page, job, view) {
   await page.mouse.move(x, y);
   for (let i = 0; i < 8; i++) { await page.mouse.wheel(0, -400); await page.waitForTimeout(250); }
   await page.waitForTimeout(5000); await shot('zoom');
+  // hover first: the label a visitor sees before clicking
+  await page.mouse.move(x + 1, y + 1); await page.waitForTimeout(1500); await shot('hover');
   await page.mouse.click(x, y); await page.waitForTimeout(2000); await shot('zoomcard');
+  // drag to turn the globe, as a visitor looks around
+  await page.mouse.move(Math.round(view.width / 2), Math.round(view.height / 2)); await page.mouse.down();
+  await page.mouse.move(Math.round(view.width / 2) - 200, Math.round(view.height / 2) + 60, { steps: 12 }); await page.mouse.up();
+  await page.waitForTimeout(3000); await shot('drag');
+  // the engine's own search: type the layer's name, as a visitor looking for it would
+  const title = (entries.entries.find((e) => e.id === job.id)?.title || LAYERS.find((l) => l.id === job.id)?.name || job.id).split(':')[0];
+  const box = page.getByPlaceholder(/search/i).first();
+  if (await box.click({ timeout: 3000 }).then(() => true).catch(() => false)) { await box.fill(title).catch(() => {}); await page.waitForTimeout(2500); await shot('search'); await page.keyboard.press('Escape').catch(() => {}); }
+  else notes.push('no search box');
   return notes;
 }
 await browser.close();

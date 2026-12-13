@@ -28,7 +28,18 @@ await Promise.all(Array.from({ length: 4 }, async () => {
     await page.getByRole('button', { name: /^decline$/i }).click({ timeout: 2000 }).catch(() => {});
     const slug = route.split('/').filter(Boolean).pop();
     await page.screenshot({ path: `${OUT}/${slug}-${view.name}.png`, fullPage: true, timeout: 60000 /* owner 12-13: top to bottom, for ChatGPT to scrutinize as a visitor */ }).catch((e) => errors.push('screenshot: ' + e.message.slice(0, 80)));
-    out.push({ route, view: view.name, status: r?.status() ?? null, title: await page.title().catch(() => ''), errors });
+    const title = await page.title().catch(() => '');
+    // a visitor's next click: "Open on the 3D globe" must land on the map with this layer, and the map page must show it
+    let globe = null;
+    const cta = page.getByRole('link', { name: /open on the 3d globe/i }).first();
+    if (await cta.count().catch(() => 0)) {
+      await Promise.all([page.waitForURL(/\/map\//, { timeout: 30000 }).catch(() => {}), cta.click({ timeout: 5000 }).catch(() => {})]);
+      await page.waitForTimeout(12000);
+      globe = page.url().replace(SITE, '');
+      if (!/\/map\/\?(lib|layer)=/.test(globe)) errors.push('globe link landed on ' + globe);
+      await page.screenshot({ path: `${OUT}/${slug}-${view.name}-globe.png`, timeout: 60000 }).catch(() => {});
+    }
+    out.push({ route, view: view.name, status: r?.status() ?? null, title, globe, errors });
     await page.close();
   }
 }));

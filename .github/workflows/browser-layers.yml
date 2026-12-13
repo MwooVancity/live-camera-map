@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4] # one job hit the 40 min limit with every view (run 48969899659); 4 jobs ~10 min each
+        shard: [1, 2, 3, 4, 5, 6, 7, 8] # 12-13: each view now walks a visitor journey (~1 min more); 8 jobs keep each under ~20 min
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,12 +31,12 @@ jobs:
       - name: Open this shard's layers in the live map
         env:
           MAP_URL: https://live.godsatlas.com
-        run: node tests/browser/engine-layers.browser.test.mjs --shard=${{ matrix.shard }}/4 ${{ inputs.only && format('--only={0}', inputs.only) || '' }}
+        run: node tests/browser/engine-layers.browser.test.mjs --shard=${{ matrix.shard }}/8 ${{ inputs.only && format('--only={0}', inputs.only) || '' }}
       - name: Screenshot this shard's layer pages on the live site (owner 12-13 one-pass check)
         if: ${{ !cancelled() && !inputs.only }}
         env:
           SITE_URL: https://godsatlas.com
-        run: node tests/browser/layer-pages.browser.mjs --shard=${{ matrix.shard }}/4
+        run: node tests/browser/layer-pages.browser.mjs --shard=${{ matrix.shard }}/8
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -58,7 +58,7 @@ jobs:
         with:
           pattern: browser-layers-shard-*
       - name: Merge the shards (refuses a missing or empty shard)
-        run: for i in 1 2 3 4; do mv browser-layers-shard-$i browser-report-$i; done && node tests/browser/merge-shards.mjs 4
+        run: for i in 1 2 3 4 5 6 7 8; do mv browser-layers-shard-$i browser-report-$i; done && node tests/browser/merge-shards.mjs 8
       - name: What are we still missing (hard rule R12, ops/reports/atlas-gap.mjs)
         run: node ops/reports/atlas-gap.mjs browser-report/report.json && cp data/gap-report.json browser-report/
       - uses: actions/upload-artifact@v4
