@@ -1,6 +1,6 @@
 # Plan: God's Atlas (godsatlas.com)
 
-Goal: every GEV layer on our own pages, globe-first, licensed. LIVE TARGET 2026-12-19 (owner 12-12). Open edge cases: EDGE-CASES.md. Old: docs/archive/.
+Goal: every GEV layer on our own pages, globe-first, licensed. LIVE TARGET 2026-12-19 (owner 12-12). Launch bar = good enough (owner 12-13): each layer works as the engine draws it (phone + desktop), every source licensed, owner look-and-tick. No new items before launch; ships with Finland only do not block. Open edge cases: EDGE-CASES.md. Old: docs/archive/.
 
 ## Next (top to bottom; the Stop hook reads this heading)
 HOW: ops/harness/hard-rules.json (R1-R16), docs/chatgpt-prompts/actions.json (review rows), EDGE-CASES.md. Engine draws first; ours last resort (R16).
