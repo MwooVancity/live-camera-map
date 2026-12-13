@@ -104,7 +104,7 @@ export function engineEntries() {
       description: cut(`${g.name}, refreshed by God's Atlas from the source.${LEGEND[id] ? '' : " Colour: red high, amber medium, blue low for this layer's main value."}`, 240),
       icon: '●', maintainer: "God's Atlas", coverage: TILES[id] ? { global: true } : coverageOf(id),
       source: { format: 'geojson', url: `${SITE}/engine-data/${id}.geojson`, fetch: 'browser-direct', cacheSeconds: 3600, maxFeatures: 20000 },
-      display: { color: /^#[0-9a-f]{6}$/i.test(g.color || '') ? g.color : '#39d0ff', label: 'name', fields: ['time', 'note'], colorBy: { field: 'level', colors: LEVELS.colors, labels: LEGEND[id] ? { high: LEGEND[id][0], mid: LEGEND[id][1], low: LEGEND[id][2] } : LEVELS.labels }, rank: { field: 'rank', order: 'desc' } },
+      display: { color: /^#[0-9a-f]{6}$/i.test(g.color || '') ? g.color : '#39d0ff', label: 'name', fields: ['time', 'note', 'facts'] /* engine card = first two non-empty (gev/src/library/formats.js:104) */, colorBy: { field: 'level', colors: LEVELS.colors, labels: LEGEND[id] ? { high: LEGEND[id][0], mid: LEGEND[id][1], low: LEGEND[id][2] } : LEVELS.labels }, rank: { field: 'rank', order: 'desc' } },
       licence: { name: cut(String(lic.licence || 'See source').split(/[.:]/)[0], 80), url: termsUrl(lic) },
       // every licence row's credit (engine cap 200, gev/src/library/manifest.js:731); engineAttribution is a row's short form
       attribution: { text: cut(rows(id).map((r) => String(r.engineAttribution || r.attribution || r.name || 'Source').replace(/^"|"$/g, '').replace('{year}', new Date().getUTCFullYear())).join('; '), 200) },

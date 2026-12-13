@@ -16,6 +16,7 @@ HOW: ops/harness/hard-rules.json (16 rules, test hard-rules.test.mjs) + docs/cha
 10. WAITING 2026-12-13 on: a share picture with open-licence imagery (live globe shot shows Esri/Maxar imagery, reuse not cleared). Tested 12-13: P7 near-dupes 2,015 same-name pairs within ~1 km, mostly real OSM points, merge rejected; PortWatch off; guides match SPEC.
 11. WAITING 2026-12-13 on: launch 12-19 (feature freeze). After: engine extras: UCS satellite info (build-static-map.mjs:20), plane/ship photos, camera health on map cards (:247), map in visitor language, no reload on layer change. Esri imagery: owner-approved 11-24, 'Powered by Esri' credit seen on map 12-13; re-read Esri terms before ads.
 12. OWNER 2026-12-13 licence check of 82 unknown sources: 13 allowed, 11 no, 58 unknown (quotes in gap-candidates.json notes). Live ones resting on your 11-24 yes with no named licence: Amsterdam camera positions ('openbaar, tenzij anders aangegeven'), Barcelona bikes (feed states no licence; City CC BY copy needs a token). Say keep or off.
+13. WAITING 2026-12-13 on: next daily deploy, then re-walk. Agency walkthrough: hold the 5 drafts until deployed + re-walked. Engine card = 2 non-empty display.fields (formats.js:104): 'facts' added (status, capacity). Probe 'card' counts this label, so card proof shows a label, not facts. Legends: GBIF publishes no colour scale (none drawn). Stems are the engine design.
 
 ## Facts to keep
 - 12-12 SPEC approved by owner. Speed plan (2026-12-12-speed-plan.md) a-f done 12-12 (deploy 21 min, browser 11 min); g health schedule skipped: hand deploys already reuse health (production.yml:98). Then docs/chatgpt-prompts/actions.json rows in SPEC order.
@@ -23,6 +24,4 @@ HOW: ops/harness/hard-rules.json (16 rules, test hard-rules.test.mjs) + docs/cha
 - 12-12 T11 (P11) phone: emulator Android 15 (API 35) Chrome 124, SwiftShader. Cold: /layers/hazards/ load 1.3 s, preview globe 2.4 s; /map/ load 0.4-8.9 s; engine page load 3.7-4.8 s; Cesium globe BLACK at 70 s. Real phone needed.
 - 12-12 T09: engine draws aurora spacewx drought (one-card datasets) + gbif tiles (CSP: api.gbif.org only); ratchet 1. Left: heat (every GIBS fire layer is .mvt, read 12-12); browser proof of the 4.
 - 12-12 T3 (S15): /map/?lib= shows "not available yet" + reason for 0-feature layers (R13); T04 bare ?lib= uses title. T08: R14 guard site-ci.test.mjs. T05: R3 guard mapping-contract.test.mjs. T07: bg hook.
-- 12-12 T12: Q9 Q10 source-time.test.mjs (time = card line 1, LineString).
 
-- 12-12 R4c: live alerts/floodeng/jmawarn have Polygon/MultiPolygon (T11 read). P6 left: `video` field, live shot.

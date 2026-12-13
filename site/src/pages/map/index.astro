@@ -84,7 +84,7 @@ const near = buildEntries(cameras).filter((e) => e.kind === 'city' || e.kind ===
       frame.src = frame.getAttribute('src').split('#')[0] + gevHash(p);
     } else if (layer && frame && gl) {
       frame.src = frame.getAttribute('src').split('#')[0] + layerHash(layer);
-      document.querySelector('h1').textContent = layer.name;
+      document.querySelector('h1').textContent = layer.name; document.title = `${layer.name} | God's Atlas`; if (layer.lib) document.querySelector('p.notice')?.remove(); // a layer view is not the camera map (walkthrough 12-13)
       const full = document.querySelector('.map-bar .cta'); if (full) full.href = full.href.split('#')[0] + layerHash(layer);
     } else if (p) {
       const here = document.getElementById('map-here');

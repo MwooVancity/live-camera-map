@@ -48,7 +48,8 @@ export function layerPage(p, parts, cams, now = BUILD_NOW) {
   const silo = siloOf(p.id);
   if (!silo || !GLOBE[p.id]) return null;
   const globe = globeOf({ ...silo, parts: [p.id] }, parts, cams, now);
-  const items = globe[0]?.items || [];
+  // reference lists (no age limit) biggest first, so a page does not open on a cancelled or tiny item; live lists keep source order
+  const items = MAX_AGE_H[p.id] === null ? [...(globe[0]?.items || [])].sort((x, y) => (y[2] || 0) - (x[2] || 0)) : globe[0]?.items || [];
   // owner 12-12 "keep them up": a quiet day (under MIN items, or nothing fresh) still gets its page, with the reason in
   // words; quiet pages are noindex and left out of the sitemap. Picture layers (overlay) have no dots and are never quiet.
   const quiet = !globe[0] || (!globe[0].overlay && !FIXED_SIZE.has(p.id) && items.length < MIN);

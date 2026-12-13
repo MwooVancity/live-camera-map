@@ -39,7 +39,7 @@ export function spread(items, max, cellOf) {
 // (gev data/entityContext.js recordDescription, recordLinks). So info lines go into description, the link into website.
 export const forCard = (f) => {
   const pr = f.properties || {}, info = ['info1', 'info2', 'info3'].map((k) => pr[k]).filter(Boolean);
-  return { ...f, properties: { ...pr, ...(info.length ? { description: info.join('. ').replace(/\.\./g, '.') } : {}), ...(/^https?:\/\//.test(pr.link || '') ? { website: pr.link } : {}) } };
+  return { ...f, properties: { ...pr, ...(info.length ? { description: info.join('. ').replace(/\.\./g, '.'), facts: info.slice(0, 2).join(' · ') } : {}), ...(/^https?:\/\//.test(pr.link || '') ? { website: pr.link } : {}) } };
 };
 export const level =(s) => (s >= 0.5 ? 'high' : s >= 0.25 ? 'mid' : 'low');
 

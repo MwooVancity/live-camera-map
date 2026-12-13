@@ -27,7 +27,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -56,7 +57,8 @@
   "fields": [],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": false,
@@ -158,7 +160,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -193,7 +196,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -228,7 +232,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -267,7 +272,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -301,7 +307,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -342,7 +349,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -378,7 +386,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -417,7 +426,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -487,7 +497,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -620,7 +631,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -657,7 +669,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -694,7 +707,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -765,7 +779,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -802,7 +817,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -841,7 +857,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -870,7 +887,8 @@
   "fields": [],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": false,
@@ -906,7 +924,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -945,7 +964,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -1019,7 +1039,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -1059,7 +1080,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -1189,7 +1211,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -1225,7 +1248,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -1265,7 +1289,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -1299,7 +1324,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -1335,7 +1361,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -1408,7 +1435,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -1448,7 +1476,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -1484,7 +1513,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -1522,7 +1552,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -1588,7 +1619,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -1625,7 +1657,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -1663,7 +1696,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -1699,7 +1733,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -1735,7 +1770,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -1773,7 +1809,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -1812,7 +1849,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -1852,7 +1890,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -1890,7 +1929,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -1991,7 +2031,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -2034,7 +2075,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -2069,7 +2111,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -2134,7 +2177,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -2171,7 +2215,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -2209,7 +2254,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -2242,7 +2288,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -2310,7 +2357,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -2349,7 +2397,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -2454,7 +2503,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -2492,7 +2542,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -2531,7 +2582,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -2567,7 +2619,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -2609,7 +2662,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -2645,7 +2699,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -2712,7 +2767,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
@@ -2749,7 +2805,8 @@
   ],
   "card": [
    "time",
-   "note"
+   "note",
+   "facts"
   ],
   "done": {
    "data": true,
