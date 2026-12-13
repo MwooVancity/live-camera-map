@@ -46,7 +46,7 @@ Status: DRAFT 2026-12-11, owner approval pending. Changes only when the owner ap
 ## 8. Trust, legal, privacy
 - **S28** Brand is God's Atlas; never presented as God's Eye View; credit "built on the open-source God's Eye View". Trademark check of our naming and the rival comparison page: owner decides whether to get advice. Guard: brand test todo.
 - **S29** Analytics only after consent; measure: search used, layer page opened, globe opened, layer switched on, card opened, source link followed, globe failed. Guard: consent test exists; events site_search, official_link_click, map_open, globe_failed (Base.astro, map/index.astro). Layer switch and card open happen inside the engine frame: not countable without editing it (S10).
-- **S30** Accessibility: keyboard and screen reader reach every layer page and list without the 3D globe; focus visible; reduced motion respected. Guard: partial; iframe fallback todo.
+- **S30** Accessibility: keyboard and screen reader reach every layer page and list without the 3D globe; focus visible; reduced motion respected. Guard: focus styles (site/tests/design.test.mjs), reduced motion in each animated component, globe frame named + list-page links before it (site/tests/privacy.test.mjs S30).
 
 ## 9. Non-goals
 - **S31** No accounts, no paid tiers, no database or visitor backend, no new spending, no copying rival code, text, images, icons, colours or brand.

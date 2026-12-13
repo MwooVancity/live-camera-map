@@ -123,3 +123,9 @@ test('the home page sends the three named analytics events, and the privacy page
   assert.ok(privacy.includes('cannot draw the 3D globe'), 'globe_failed named');
   assert.ok(readFileSync(new URL('../src/pages/map/index.astro', import.meta.url), 'utf8').includes("'event', 'globe_failed'"), 'S29 globe_failed sent by the map page');
 });
+
+test('S30: the globe frame is named for screen readers and every layer is reachable as a page before it', () => {
+  const m = readFileSync(new URL('../src/pages/map/index.astro', import.meta.url), 'utf8');
+  assert.match(m, /<iframe class="map" title="3D globe: live layers/);
+  assert.match(m, /<a href="\/layers\/">Every layer as a page<\/a>/);
+});
