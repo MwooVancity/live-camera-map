@@ -442,11 +442,9 @@
    "why": "no source total checked yet"
   },
   "wrecks": {
-   "live": null,
-   "kind": "known",
-   "why": "fixed 12-12: was 40 (Wikidata with article + year only); real run keeps 7,979 of 7,979, live after next deploy",
-   "total": 7979,
-   "from": "our engine shipwrecks feed (EMODnet + Wikidata) records count, 12-12"
+   "live": 7979,
+   "kind": "engine",
+   "why": "the engine's own shipwrecks layer (layer-looks ENGINE wrecks); our importer keeps 7,979 of 7,979 for the page"
   }
  }
 }
