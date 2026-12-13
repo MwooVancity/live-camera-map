@@ -15,7 +15,7 @@ HOW: ops/harness/hard-rules.json (16 rules, test hard-rules.test.mjs) + docs/cha
 9. WAITING 2026-12-11 on: this session closing. Then move projects to Desktop/Claude projects; keystores stay.
 3. WAITING 2026-12-09 on: agency replies (permission-requests.json). OWNER 12-11: Freesound wants its form freesound.org/contact/; Traffic Scotland: Data Hub sign-up; Edmonton: call 780-496-5656.
 
-14b. WAITING 2026-12-12 on: deploy 49030411986. (S11) Then check live: alerts eonet gvp open the engine entries (lib=05/00/01), whales milair wildfire read engine copies, NSW 252 cameras, an= pin, legends. Option 2 done 12-12 (5bfd2bc, 58fae29, cbbb475); cameras stay ours where bigger or named.
+14b. TODO 2026-12-12 (S11) Live 12-12 after deploy 49041481386 (fix 5b905f9): eonet lib=00 and volcano lib=01 pages live, NSW 252. Not yet seen live: alerts (globe only, no page), whales milair wildfire engine copies, an= pin, legends.
 
 ## Facts to keep
 - 12-12 SPEC approved by owner. Speed plan (2026-12-12-speed-plan.md) a-f done 12-12 (deploy 21 min, browser 11 min); g health schedule skipped: hand deploys already reuse health (production.yml:98). Then docs/chatgpt-prompts/actions.json rows in SPEC order.
