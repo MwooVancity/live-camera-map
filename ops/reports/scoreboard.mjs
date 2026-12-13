@@ -7,11 +7,14 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const RANK = { FAIL: 0, PARTIAL: 1, UNKNOWN: 2, PASS: 3 };
-export function score(cov, proof, spec) {
+export function score(cov, proof, spec, parts = {}) {
   const specById = new Map(spec.map((l) => [l.id, l]));
-  const rows = Object.entries(cov.layers).map(([id, c]) => {
+  const rows = Object.entries(cov.layers).map(([id, c0]) => {
+    // a total read from the same fetch as the rows (layers.json sourceTotal) beats a hand row measured at another time
+    const t = parts[id]?.sourceTotal, n = parts[id]?.rows?.length ?? 0;
+    const c = Number.isFinite(t) ? { kind: 'known', live: n, total: t, why: `${n} of ${t} in the same fetch` } : c0;
     const s = specById.get(id), checks = {};
-    checks.coverage = c.kind === 'known' ? (c.live > 0 && c.live >= cov.min * c.total ? 'PASS' : c.live > 0 ? 'PARTIAL' : 'FAIL')
+    checks.coverage = c.kind === 'known' ? (c.total === 0 && c.live === 0 ? 'PASS' : c.live > 0 && c.live >= cov.min * c.total ? 'PASS' : c.live > 0 ? 'PARTIAL' : 'FAIL')
       : c.kind === 'grouped' ? (c.total > 0 && c.live > 0 ? 'PASS' : 'FAIL') : c.kind === 'by-design' ? (c.ownerApproved ? 'PASS' : 'UNKNOWN') : 'UNKNOWN';
     const p = proof?.layers?.[s?.engine?.target] || proof?.layers?.[id];
     const views = p ? Object.values(p.views) : [];
@@ -29,7 +32,7 @@ export function score(cov, proof, spec) {
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const read = (p) => JSON.parse(readFileSync(new URL('../../' + p, import.meta.url), 'utf8'));
   const proof = existsSync(new URL('../../data/browser-proof.json', import.meta.url)) ? read('data/browser-proof.json') : null;
-  const out = score(read('data/coverage.json'), proof, read('layers.spec.json'));
+  const out = score(read('data/coverage.json'), proof, read('layers.spec.json'), read('data/conditions/layers.json').parts);
   writeFileSync(new URL('../../data/scoreboard.json', import.meta.url), JSON.stringify(out, null, 1) + '\n');
   console.log('scoreboard', JSON.stringify(out.counts), 'browser run', out.browserRun);
   for (const r of out.rows.filter((x) => x.status === 'FAIL' || x.status === 'PARTIAL')) console.log(r.status.padEnd(8), r.id.padEnd(12), JSON.stringify(r.checks));

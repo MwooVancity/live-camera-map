@@ -619,6 +619,14 @@ export const PARTS = {
   dams: { perm: ['dams-706'], file: join(LOCAL, 'dams', 'dams.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
   datacenters: { perm: ['datacenters-4-352'], file: join(LOCAL, 'datacenters', 'datacenters.geojsonl'), read: (all) => ({ asof: null, total: all.length, rows: top(tally(all, (f) => s(f.properties?.tags?.operator, 80)), 25), pts: all.map((f) => ({ lat: num(firstPt(f.geometry)?.[1]), lon: num(firstPt(f.geometry)?.[0]), name: s(f.properties?.tags?.name || f.properties?.name, 80), operator: s(f.properties?.tags?.operator, 80) })).filter((p) => p.lat !== null && p.lon !== null) }) },
 };
+// Source totals read from the SAME response the rows came from (scoreboard coverage). Only whole, unpaged feeds;
+// a feed with no published total stays unknown. Guard: tests/conditions/layers-total.test.mjs.
+const len = (a) => (Array.isArray(a) ? a.length : undefined);
+for (const [id, total] of Object.entries({
+  jmacams: (d) => len(d?.features), dwdwarn: (d) => d?.numberMatched ?? d?.totalFeatures, caalerts: (d) => d?.numberMatched,
+  pegel: len, trains: len, launches: (d) => d?.count ?? len(d?.results), travel: ([t]) => len(t),
+})) PARTS[id].total = total;
+export const sourceTotal = (p, d) => { try { const n = p.total?.(d); return Number.isFinite(n) ? n : null; } catch { return null; } };
 // one fetch per URL per run: trainsus and transitus share MBTA's file, and a refusal (429/403) is never asked again (P9)
 const SEEN = new Map(), REFUSED = new Set(); // REFUSED: hosts that answered 429/403 this run; not asked again
 const getOne = (url, p) => { const k = url + (p.text ? '|t' : ''); if (!SEEN.has(k)) SEEN.set(k, fetchOne(url, p)); return SEEN.get(k); };
@@ -680,7 +688,7 @@ export async function run({ get, outFile = join(ROOT, 'data', 'conditions', 'lay
       const x = clean(id, p.read(d), log);
       if (!x.rows.length && !p.mayBeEmpty) throw new Error('empty');
       if (x.asof && Date.parse(x.asof) > now.getTime() + 36e5) throw new Error('time in the future');
-      return { fresh: 1, part: { ...x, fetchedAt: now.toISOString(), credit: rows.map((r) => r.attribution.replace(/["“”]/g, '')).join('; ') } };
+      return { fresh: 1, part: { ...x, sourceTotal: sourceTotal(p, d), fetchedAt: now.toISOString(), credit: rows.map((r) => r.attribution.replace(/["“”]/g, '')).join('; ') } };
     } catch (e) { log(`layers ${id}: kept the old rows: ${e.message}`); return prev[id] ? { fresh: 0, part: prev[id] } : null; }
   }
   if (!fresh) return { written: false };

@@ -28,3 +28,17 @@ test('grouped (every source row counted into a group) passes coverage; an empty 
   assert.equal(s.rows.find((r) => r.id === 'g').checks.coverage, 'PASS');
   assert.equal(s.rows.find((r) => r.id === 'z').checks.coverage, 'FAIL');
 });
+// 12-12: a hand-written total measured hours after the deploy compared two different moments (dwdwarn 156 live vs 921
+// an hour later). A part that reads the source's own total from the SAME response (layers.json sourceTotal) wins.
+test('sourceTotal from the same fetch makes coverage known; live = rows kept', () => {
+  const parts = { a: { sourceTotal: 100, rows: new Array(95).fill({}) }, b: { sourceTotal: 100, rows: new Array(10).fill({}) }, z: { sourceTotal: 0, rows: [] } };
+  const s = score({ min: 0.9, layers: { a: { kind: 'unknown', live: 1 }, b: { kind: 'unknown', live: 1 }, z: { kind: 'unknown', live: 0 } } }, null, [], parts);
+  const c = (id) => s.rows.find((r) => r.id === id);
+  assert.equal(c('a').checks.coverage, 'PASS'); assert.equal(c('a').live, 95); assert.equal(c('a').total, 100);
+  assert.equal(c('b').checks.coverage, 'PARTIAL');
+  assert.equal(c('z').checks.coverage, 'PASS', 'source has 0 now and we show 0: nothing missing');
+});
+test('no sourceTotal: the hand row stays as it was', () => {
+  const s = score({ min: 0.9, layers: { u: { kind: 'unknown', live: 3 } } }, null, [], { u: { rows: [{}] } });
+  assert.equal(s.rows[0].checks.coverage, 'UNKNOWN');
+});

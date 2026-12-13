@@ -161,6 +161,11 @@ jobs:
       - name: Refresh the 15-minute feeds right before the build (closures, chain controls, signs, BC events; fetched at the start they were always too old and never shown)
         continue-on-error: true
         run: node ops/importers/run-all.mjs --only=caltrans-conditions,drivebc-events
+      # 12-12: the scoreboard was only run by hand on a 2-day-old layers.json. Now each deploy scores THIS fetch
+      # (layers.json sourceTotal) and publishes /scoreboard.json, so the live score is read, not remembered.
+      - name: Scoreboard from this deploy's fetch
+        continue-on-error: true
+        run: node ops/reports/scoreboard.mjs && cp data/scoreboard.json site/public/scoreboard.json
       # Speed plan (a) 12-12 (docs/chatgpt-prompts/2026-12-12-speed-plan.md): ONE build (was two, 23 of ~34 min). Every gate
       # below runs on this exact build; the uploaded copy is made from it by ops/deploy/noindex-copy.mjs and checked again.
       - name: Build the site once (indexable; the gates run on it)
