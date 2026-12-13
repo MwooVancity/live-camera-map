@@ -1555,6 +1555,28 @@
       "whatWeNeed": "free or non-commercial access, and whether public display of current ship positions is allowed on any plan",
       "status": "sent",
       "sentAt": "2026-12-13"
+    },
+    {
+      "id": "aishub",
+      "name": "AISHub",
+      "agency": "AISHub",
+      "contact": "https://www.aishub.net/contact",
+      "contactType": "form",
+      "contactSource": "https://www.aishub.net/contact",
+      "whatWeNeed": "any way a free public site without its own receiver can use AISHub data (AISStream shuts 2026-12-31)",
+      "status": "sent",
+      "sentAt": "2026-12-13"
+    },
+    {
+      "id": "vesselfinder",
+      "name": "VesselFinder",
+      "agency": "VesselFinder",
+      "contact": "https://www.vesselfinder.com/contact",
+      "contactType": "form",
+      "contactSource": "https://www.vesselfinder.com/contact",
+      "whatWeNeed": "written authorization to show current ship positions on a free public map, or cheapest plan that allows it",
+      "status": "sent",
+      "sentAt": "2026-12-13"
     }
   ]
 }
