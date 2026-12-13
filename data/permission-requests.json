@@ -67,8 +67,9 @@
       "contactType": "email",
       "contactSource": "COtrip Planner app store listing (CDOT) found via search; codot.gov had no data-feed contact",
       "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-      "status": "sent",
-      "sentAt": "2026-12-07"
+      "status": "bounced",
+      "sentAt": "2026-12-07",
+      "why": "cdot_cotrip@state.co.us is a non-working mailbox (auto reply 2026-12-07); use the Contact CDOT page form"
     },
     {
       "id": "511-sc",
@@ -296,7 +297,7 @@
       "answeredAt": "2026-12-12",
       "answer": "no-unless-review",
       "answerQuote": "GFW APIs Team: \"our current license is primarily intended for non-commercial use. However, there might be specific use cases...\" asks mission, end users, how data used, which APIs; licensing (Leah Buckley) reviews.",
-      "followUp": "layer stays off; owner may answer their 4 questions"
+      "followUp": "12-13 answers to their 4 questions drafted in Gmail; owner sends"
     },
     {
       "id": "gem-power-plants",
@@ -369,10 +370,13 @@
       "contactType": "form",
       "contactSource": "https://freesound.org/docs/api/terms_of_use.html (written as 'mtg at upf.edu')",
       "whatWeNeed": "play your sounds on map places with attribution on a free commercial site",
-      "status": "to-send",
+      "status": "answered",
       "sentAt": "2026-12-06",
       "answeredAt": "2026-12-11",
-      "reply": "Frederic Font (Freesound) 2026-12-11: please send the request through the contact form at freesound.org/contact/"
+      "reply": "Frederic Font (Freesound) 2026-12-11: please send the request through the contact form at freesound.org/contact/",
+      "answer": "use-form",
+      "answerQuote": "Frederic Font (Freesound): \"The official channel for API and Data Packs inquiries is the contact form at https://freesound.org/contact/. Could you please post the message there?\"",
+      "followUp": "OWNER: post the request on freesound.org/contact/ (form)"
     },
     {
       "id": "s2-underground-ghostmaps-github-com-s2underground-ghostmaps",
@@ -912,7 +916,7 @@
       "answer": "more-info",
       "answerQuote": "Ville de Gatineau: \"Could you please provide more specific details about the resources you wish to use from Ville de Gatineau?\"",
       "answeredAt": "2026-12-07",
-      "followUp": "reply with camera list details (owner/next email batch)"
+      "followUp": "12-13 reply drafted in Gmail (dataset link, names+locations first, images only if allowed); owner sends"
     },
     {
       "id": "houston-transtar",
@@ -1512,8 +1516,12 @@
       "contactType": "email",
       "contactSource": "https://ovp.dresel.systems/faq.html",
       "whatWeNeed": "monthly worldwide power=line and route=hiking, one query per regional server, one at a time; FAQ asks notice before whole countries/continents",
-      "status": "sent",
-      "sentAt": "2026-12-10"
+      "status": "answered",
+      "sentAt": "2026-12-10",
+      "answeredAt": "2026-12-10",
+      "answer": "yes-conditions",
+      "answerQuote": "Christian Dresel: \"that is fine with me\" ... \"Send one request at a time and set [timeout:…]. Split large regions ... into smaller tiles such as countries ... Back off and retry after a pause on 429/504. Don't fetch between 02:30 and 05:00 UTC\"",
+      "followUp": "monthly OSM job must follow these rules"
     },
     {
       "id": "private-coffee-overpass",
