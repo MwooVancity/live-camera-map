@@ -247,8 +247,10 @@
   },
   "nuclear": {
    "live": 373,
-   "kind": "unknown",
-   "why": "no source total checked yet"
+   "kind": "known",
+   "why": "373 of 383 (12-12)",
+   "total": 383,
+   "from": "Wikidata SPARQL in layers.mjs nuclear, distinct plants 383, 12-12"
   },
   "nukeout": {
    "live": 55,
@@ -281,8 +283,10 @@
   },
   "ports": {
    "live": 3809,
-   "kind": "unknown",
-   "why": "no source total checked yet"
+   "kind": "known",
+   "why": "3809 of 3809 (12-12)",
+   "total": 3809,
+   "from": "data/reference/wpi-ports.json rows.length (NGA WPI snapshot 2026-11-05), read 12-12"
   },
   "powerplants": {
    "live": 20000,
@@ -356,8 +360,10 @@
   },
   "tides": {
    "live": 239,
-   "kind": "unknown",
-   "why": "no source total checked yet"
+   "kind": "known",
+   "why": "239 of 239 (12-12)",
+   "total": 239,
+   "from": "api.tidesandcurrents.noaa.gov mdapi stations.json?type=waterlevels tidal=239, 12-12"
   },
   "trains": {
    "live": null,

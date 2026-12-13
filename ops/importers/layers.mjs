@@ -335,7 +335,7 @@ export const PARTS = {
   },
   // UNESCO World Heritage sites (Wikidata heritage designation Q9259), one dot per site (Wikidata, CC0)
   heritage: {
-    perm: ['wikidata-sparql'], url: "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fs%20%3FsLabel%20%3Fcoord%20%3FcLabel%20WHERE%20%7B%20%3Fs%20wdt%3AP1435%20wd%3AQ9259%3B%20wdt%3AP625%20%3Fcoord.%20OPTIONAL%20%7B%20%3Fs%20wdt%3AP17%20%3Fc%20%7D%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%22.%20%7D%20%7D", headers: { Accept: 'application/sparql-results+json' },
+    perm: ['wikidata-sparql'], url: "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fs%20%3FsLabel%20%3Fcoord%20%3FcLabel%20WHERE%20%7B%20%3Fs%20wdt%3AP1435%20wd%3AQ9259%3B%20wdt%3AP625%20%3Fcoord.%20OPTIONAL%20%7B%20%3Fs%20wdt%3AP17%20%3Fc%20%7D%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%2Cmul%2Cfr%2Ces%2Cde%2Cit%2Cpt%2Cru%2Czh%2Cja%2Car%22.%20%7D%20%7D", headers: { Accept: 'application/sparql-results+json' },
     read: (d) => { const by = new Map(); for (const b of list(d?.results?.bindings, 'heritage')) { const id = String(b.s?.value || '').split('/').pop(), m = String(b.coord?.value || '').match(/Point\(([-\d.]+) ([-\d.]+)\)/); if (!id || !m || by.has(id)) continue; by.set(id, { id: s(id, 16), name: s(b.sLabel?.value, 100), country: s(b.cLabel?.value, 60), lon: num(+(+m[1]).toFixed(3)), lat: num(+(+m[2]).toFixed(3)) }); } const rows = [...by.values()].filter((r) => r.name && !/^Q\d+$/.test(r.name) && r.lat !== null && r.lon !== null); return { asof: null, rows }; },
   },
   // nuclear power plants from Wikidata (CC0): name, country, status, capacity; duplicates from several statuses are merged
@@ -625,6 +625,9 @@ const len = (a) => (Array.isArray(a) ? a.length : undefined);
 for (const [id, total] of Object.entries({
   jmacams: (d) => len(d?.features), dwdwarn: (d) => d?.numberMatched ?? d?.totalFeatures, caalerts: (d) => d?.numberMatched,
   pegel: len, trains: len, launches: (d) => d?.count ?? len(d?.results), travel: ([t]) => len(t),
+  heritage: (d) => new Set((d?.results?.bindings || []).map((b) => b.s?.value)).size, sondes: (d) => (d && typeof d === 'object' ? Object.keys(d).length : undefined),
+  coral: (d) => len(d?.features?.filter((f) => f.geometry?.type === 'Point')),
+  gvp: (d) => d?.numberMatched ?? d?.totalFeatures ?? len(d?.features), epic: len, fires: (d) => len(d?.rows), whales: (d) => len(d?.rows),
 })) PARTS[id].total = total;
 export const sourceTotal = (p, d) => { try { const n = p.total?.(d); return Number.isFinite(n) ? n : null; } catch { return null; } };
 // one fetch per URL per run: trainsus and transitus share MBTA's file, and a refusal (429/403) is never asked again (P9)
