@@ -81,7 +81,6 @@ jobs:
           FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
           MAPILLARY_CLIENT_TOKEN: ${{ secrets.MAPILLARY_CLIENT_TOKEN }}
           OPENAQ_API_KEY: ${{ secrets.OPENAQ_API_KEY }}
-          GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }} # site rebuild timer (server-setup.sh); empty = no timer
         run: |
           set -euo pipefail
           install -m 700 -d ~/.ssh
@@ -89,8 +88,8 @@ jobs:
           ssh-keyscan -T 20 "$HOST_IP" >> ~/.ssh/known_hosts 2>/dev/null
           # Values travel on stdin (not the command line), so they never show in the server's process list.
           {
-            printf 'export AISSTREAM_API_KEY=%q FIRMS_MAP_KEY=%q MAPILLARY_CLIENT_TOKEN=%q OPENAQ_API_KEY=%q TUNNEL_TOKEN=%q GH_DISPATCH_TOKEN=%q\n' \
-              "$AISSTREAM_API_KEY" "$FIRMS_MAP_KEY" "$MAPILLARY_CLIENT_TOKEN" "$OPENAQ_API_KEY" "$TUNNEL_TOKEN" "$GH_DISPATCH_TOKEN"
+            printf 'export AISSTREAM_API_KEY=%q FIRMS_MAP_KEY=%q MAPILLARY_CLIENT_TOKEN=%q OPENAQ_API_KEY=%q TUNNEL_TOKEN=%q\n' \
+              "$AISSTREAM_API_KEY" "$FIRMS_MAP_KEY" "$MAPILLARY_CLIENT_TOKEN" "$OPENAQ_API_KEY" "$TUNNEL_TOKEN"
             cat <<EOF
           set -euo pipefail
           free_kb=\$(df -Pk / | awk 'NR==2 {print \$4}')
