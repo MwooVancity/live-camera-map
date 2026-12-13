@@ -16,5 +16,6 @@ Every edge case named in a reply goes here the same turn (owner 12-13). Open fir
 - Truth hook: a claim worded in a way the CLAIM regex misses still passes. | Add the word when one slips | accepted
 
 ## Closed 12-13
+- Audit 12-13 of failures.jsonl: meteor -55 already blanked by RANGES (live min -7.9); news duplicate headline now dropped (news-dedupe.test.mjs); CLAUDE.md lines for world-coverage.json and no bulk-clicking.
 - 44 remaining ga- layers vs engine: 0 to switch (helper, spot-checked).
 - milair, fires, whales moved to engine layers (0aba47e), seen drawing on live.godsatlas.com.

@@ -8,6 +8,7 @@ Start with `plan.md`. How it is built: `ARCHITECTURE.md`. What it must be: `SPEC
 2. Test before doing it (owner 12-12): try a change on real data and look at the result before shipping; a question you can answer by testing is not a question. Check before saying it: name the file or page read this session. Unchecked = "I haven't checked". Wrong = say so first.
    Every line that claims or gives a cause carries its own proof tested THIS turn, else it says "guess"; ops/harness/hook-truth.mjs blocks it and logs passed claims to ops/logs/claims.jsonl (owner 12-13).
 3. Licences: every source has a `data/source-permissions.json` row quoting its terms; read the newest row before calling anything closed. Check `data/permission-requests.json` (agency emails, trash included) before calling a licence unknown. Before any agency email, walk the page they will open, phone + desktop.
+   Before coverage or source research, read data/world-coverage.json (blocked sources stay blocked). On another site, never bulk-click its elements (12-07 a script opened a rival's checkout).
 4. Never commit secrets. Never retry a 429/403. Never replace good data with empty or partial.
 5. Noindex until a fresh ChatGPT GO and Mike says "go live".
 6. Decide product questions by what helps the visitor; ask Mike only for passwords, payment, go-live or irreversible steps.

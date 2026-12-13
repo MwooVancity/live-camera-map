@@ -159,7 +159,9 @@ export const PARTS = {
     perm: ['gdelt-2-0-events-and-gkg-data-gdeltproject-org-gdeltv2-no-key-used-only-without-'], url: MAP + 'news/feed',
     read: (d) => {
       const rows = list(d.reports, 'news').filter((r) => r.geo?.mappable && r.geo.precision === 'city' && /^https:\/\//.test(r.url || '') && r.titled === 'page').map((r) => ({ headline: s(r.title, 300), place: s(r.geo.place, 80), publisher: s(r.publisher, 60), url: s(r.url, 300), time: iso(r.publishedAt), mentions: num(r.mentions), lat: num(r.geo.lat), lon: num(r.geo.lon) })).filter((r) => r.headline.length > 15 && r.place && r.time && r.lat !== null && r.lon !== null).sort((a, b) => (b.mentions ?? 0) - (a.mentions ?? 0));
-      return { asof: rows.map((r) => r.time).sort().at(-1) ?? null, rows: rows };
+      // 12-13 audit: the same story came twice (two outlets, same headline); keep the first of each normalised headline
+      const seen = new Set(), uniq = rows.filter((r) => { const k = r.headline.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); return !seen.has(k) && seen.add(k); });
+      return { asof: uniq.map((r) => r.time).sort().at(-1) ?? null, rows: uniq };
     },
   },
   // Acartia whale and dolphin sightings, Salish Sea (CC BY 4.0, provider credited). Engine way (ARCHITECTURE.md rule 1): read our copy of the engine's
