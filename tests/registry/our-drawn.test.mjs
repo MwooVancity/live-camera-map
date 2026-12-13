@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { createHash } from 'node:crypto';
+import { fingerprint } from './our-drawn-fingerprint.mjs';
 
 const BACKLOG_MAX = 64; // 12-13: every entry made before the rule; lower this as rows are written, never raise it
 const D = JSON.parse(readFileSync('data/our-drawn.json', 'utf8'));
@@ -13,7 +13,6 @@ const entries = (Array.isArray(raw) ? raw : raw.entries).filter((e) => /^ga-/.te
 const ids = entries.map((e) => e.id);
 // owner 12-13 "I don't want to keep auditing over and over": a row is checked once and stays valid until its layer changes;
 // entryHash = fingerprint of the engine entry when it was checked (copy it from fingerprint(entry) at check time)
-export const fingerprint = (e) => createHash('sha256').update(JSON.stringify(e)).digest('hex').slice(0, 16);
 
 export const incomplete = (r) => ['engineSearched', 'whyOurs', 'design', 'screenshot', 'checked'].filter((k) => !String(r?.[k] || '').trim())
   .concat(r?.screenshot && !existsSync(r.screenshot) ? ['screenshot file missing'] : [])
