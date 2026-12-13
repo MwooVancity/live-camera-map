@@ -36,6 +36,7 @@ const dataTime = d.asof && d.asof !== d.checked ? d.asof.slice(0, 16).replace('T
   <p>{p.lead}</p>
   {open3d && <p><a class="cta" href={open3d}>Open on the 3D globe</a></p>}
   {d.quiet && <p class="notice">{d.rows.length ? `Quiet right now: only ${d.rows.length} listed by the source. The list grows when it posts more.` : `Nothing to show right now: ${d.why || 'the source listed nothing'}`}</p>}
+  {!d.rows.length && d.credit && <p class="meta">{dataTime ? `Data time ${dataTime}, checked ${checked}. ` : checked ? `Data checked ${checked}. ` : ''}{d.credit}</p>}
   {d.rows.length > 0 && <section class="panel">
     <h2>All {d.rows.length.toLocaleString('en-US')} on the map</h2>
     <p class="meta">{dataTime ? `Data time ${dataTime}, checked ${checked}. ` : checked ? `Data checked ${checked}. ` : ''}{d.credit}</p>
