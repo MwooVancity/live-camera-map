@@ -3,15 +3,14 @@
 Goal: every GEV layer on our own pages, globe-first, licensed. Old: docs/archive/.
 
 ## Next (top to bottom; the Stop hook reads this heading)
-0. WAITING 2026-12-12 on: browser run 48985466628. (S40) PLAN = data/scoreboard.json (unknown never green). 20k cap: spread over globe (bc212c2); next: 1-layer GeoParquet partition prototype (engine DATA-LIBRARY.md). No new layers until UNKNOWN is 0. Reopened A1 A2 P1 A8 P8.
+0. WAITING 2026-12-12 on: deploy started after b93a48f (first /scoreboard.json). (S40) PLAN = data/scoreboard.json, now scored each deploy from the same fetch (04373fe). 59 unknown rows measured 12-12 (archive facts). Next: gaps alerts 514/761, nuclear 373/383; 1-layer GeoParquet prototype. No new layers until UNKNOWN is 0.  Reopened A1 A2 P1 A8 P8.
 HOW: ops/harness/hard-rules.json (16 rules, test hard-rules.test.mjs) + docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md (prompts, definition of done). No layer is done until R2 browser proof.
-1. WAITING 2026-12-12 on: deploy 48984080545. (S40) Left 12-12: A1 importer caps deleted (1014b64, 75c3397), live after next deploy; T13 heat engine route; P6 video: engine card has no media key (library manifest DISPLAY_KEYS line 200), so video goes on our layer pages; T06 T07 T08 T10 UI edits not done.
-1b. WAITING 2026-12-12 on: browser run 48982664901. (S40) Proof gaps: A8 browser card proof (data/browser-proof.json); T05 390 px reason shot.
+1. TODO 2026-12-12 (S40) A1 caps live (deploy 49041481386). Left: T13 heat engine route; P6 video on our layer pages (engine card has no media key); T06 T07 T08 T10 UI edits.
+1b. TODO 2026-12-12 (S40) A8 card proof: 34 of 83 layers no card in run 48985466628; probe guesses screen points (tests/browser/engine-layers.browser.test.mjs:72). Use the engine's own pick (gev/src/render/cesium/nativeClick.js). T05 390 px shot.
 2. OWNER: finish BODS, Network Rail, opentransportdata.swiss, ECMWF (GloFAS) with a password; Estonia DATEX; sign in to TDX and 511NY (saved logins) to copy keys; go-live word; Iceland pictures; replies to IAEA (page link) and GBIF; UCDP token; Fuel UK; Roundshot; Sweden login; FAA WeatherCams email
 4. OWNER before go-live: send a test mail to the contact address; Search Console; then say "go live". IAEA wants the nuclear page link.
 6. WAITING 2026-12-12 on: no new layers until scoreboard UNKNOWN is 0. (S21) trails + power lines: data/reference/osm-lines.json has LU 482 routes, 429 power lines.
 12. WAITING 2026-12-12 on: a CI run with the NPS key (does isStreaming give a stream URL?). (S11) P6: only radio + npscams carry stream data. P11 P5 OWNER.
-13. WAITING 2026-12-12 on: browser run 48982664901. (S40) Trust audit rows A1 A8 (items 1, 1b).
 9. WAITING 2026-12-11 on: this session closing. Then move projects to Desktop/Claude projects; keystores stay.
 3. WAITING 2026-12-09 on: agency replies (permission-requests.json). OWNER 12-11: Freesound wants its form freesound.org/contact/; Traffic Scotland: Data Hub sign-up; Edmonton: call 780-496-5656.
 

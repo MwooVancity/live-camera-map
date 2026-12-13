@@ -10,3 +10,4 @@
 - 12-12 T2: browser run 48928016910: 132/132 ok. +6 engine layers drawn live (run 48934432910): aqhi caalerts news powerplants tides viewpoints. airquality 0 rows; T02 fix: live check pending.
 - 12-12 T01: 27 once-empty ids live (deploy 48962457321); live /map/ map-empty={} so no reason banner to show. T19: no unpushed hook commit in repo.
 - 2026-12-12 14b done live (deploy 49041481386): eonet lib=00, volcano lib=01, NSW 252, whales 59, milair 51 from engine copies (200 OK), wildfire 2 near CA pages by design, legends in map bundle index-DmCIierR.js, an= pin in map-params JS.
+- 2026-12-12 source totals (4 agents, one request each): known airports? by-design 5282; gvp 1209=live; jmacams 95=live; tides 239=live; coral 214=live; heritage 3345 (fixed to 3336 b93a48f); alerts 761 vs 514 grouped; dwdwarn moves hourly; airquality/evocm/npscams/nukeout need keys; by-design filters: borderwait eonet(30 days) faastatus safecast meteors phenocam wmowarn bolides airspace.
