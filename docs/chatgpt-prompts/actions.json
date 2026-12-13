@@ -118,8 +118,8 @@
         "id": "P6",
         "item": "Prompt 6: context cards and media through the pipeline",
         "decision": "do",
-        "status": "todo",
-        "ref": "R4c"
+        "status": "done",
+        "ref": "12-13 live /engine-data/npscams.geojson: 28 of 234 NPS cams flagged live video; the API gives only the nps.gov page link, no stream URL, so cards say \"Live video stream\" and link the official page; photos ship where the source has them"
       },
       {
         "id": "P7",

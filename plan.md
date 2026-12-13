@@ -5,11 +5,9 @@ Goal: every GEV layer on our own pages, globe-first, licensed. LIVE TARGET 2026-
 ## Next (top to bottom; the Stop hook reads this heading)
 HOW: ops/harness/hard-rules.json (16 rules, test hard-rules.test.mjs) + docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md (prompts, definition of done). No layer is done until R2 browser proof.
 1. OWNER 2026-12-13 look-and-tick checklist on staging (phone + desktop), then ChatGPT GO. Launch 12-19; no mid-work deploys. Done: S5 S6 S16 S19 S20 S23 S24 S25 S29 S30, review rows 27 -> 2 (P6 NPS video, P11 real phone). Server map now auto-redeploys when it lacks an entry (433a5c3).
-1b. WAITING 2026-12-12 on: browser run 49048924740 (5 layers, new overlay-paint detector 7d77081). (S40) A8 card proof: 34 of 83 layers no card in run 48985466628; probe guesses screen points (tests/browser/engine-layers.browser.test.mjs:72). Use the engine's own pick (gev/src/render/cesium/nativeClick.js). T05 390 px shot.
 2. OWNER: keys/logins: BODS, Network Rail, opentransportdata.swiss, ECMWF, Estonia DATEX, TDX, 511NY, UCDP, Fuel UK, Roundshot, Sweden, Ontario 511 (engine loader ready). Emails: IAEA (page link), GBIF, FAA WeatherCams, TrafficWatchNI (camera reuse: OGL page vs 'personal use'). Iceland pictures. Go-live word.
 4. OWNER before go-live: send a test mail to the contact address; Search Console; then say "go live". IAEA wants the nuclear page link.
 6. WAITING 2026-12-12 on: no new layers until scoreboard UNKNOWN is 0. (S21) trails + power lines: data/reference/osm-lines.json has LU 482 routes, 429 power lines.
-12. WAITING 2026-12-12 on: a CI run with the NPS key (does isStreaming give a stream URL?). (S11) P6: only radio + npscams carry stream data. P11 P5 OWNER.
 9. WAITING 2026-12-11 on: this session closing. Then move projects to Desktop/Claude projects; keystores stay.
 3. WAITING 2026-12-09 on: agency replies (permission-requests.json). OWNER 12-11: Freesound wants its form freesound.org/contact/; Traffic Scotland: Data Hub sign-up; Edmonton: call 780-496-5656.
 
