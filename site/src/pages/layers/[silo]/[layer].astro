@@ -29,7 +29,7 @@ const libTokens = ids.map((id) => (ENGINE_LIB[id] ? GEV.get(ENGINE_LIB[id]) : LE
 const open3d = core ? layerUrl(core) : libTokens.length ? `/map/?lib=${libTokens[0]}&name=${encodeURIComponent(p.h1)}` : null;
 const checked = d.checked ?d.checked.slice(0, 16).replace('T', ' ') + ' UTC' : null;
 ---
-<Base title={`${p.title} | ${SITE_NAME}`} description={p.lead} route={route} crumbs={[{ name: 'Layers', route: '/layers/' }, { name: d.silo.name, route: `/layers/${d.silo.slug}/` }, { name: p.h1, route }]} noindex={d.quiet}>
+<Base title={`${p.title} | ${SITE_NAME}`} description={p.lead} route={route} crumbs={[{ name: 'Layers', route: '/layers/' }, { name: d.silo.name, route: `/layers/${d.silo.slug}/` }, { name: p.h1, route }]}>
   <h1>{p.h1}</h1>
   <p>{p.lead}</p>
   {open3d && <p><a class="cta" href={open3d}>Open on the 3D globe</a></p>}

@@ -1,6 +1,6 @@
 // Owner 12-12 "keep them up. It's not like we're gonna have a blank page": a layer page never disappears because
 // today is quiet (8 pages were 404 live: volcanoes 3, tsunami 2, floodeng 4, faastatus 1, imocams 6, sun 1, cyclones, no2).
-// Under MIN items it is still built, says why in words, and stays out of Google (noindex, not in the sitemap).
+// Under MIN items it is still built, says why in words, and stays indexed (owner 12-12 doubted noindex: the quiet answer is the content).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { LAYER_PAGES, layerPage, MIN } from '../src/lib/layer-single.mjs';
@@ -27,4 +27,9 @@ test(`${MIN}+ items: a normal page, not quiet`, () => assert.equal(layerPage(pag
 test('fixed-size layers (Sun, Iceland webcams) are normal pages, not quiet', () => {
   const sun = { sun: { asof: '2026-12-12T11:00:00Z', fetchedAt: '2026-12-12T11:00:00Z', credit: 'NASA', rows: [{ lat: 0, lon: 0, at: '2026-12-12T11:00:00Z', pics: [] }] } };
   assert.equal(layerPage(page('sun'), sun, [], now).quiet, false);
+});
+import { readFileSync } from 'node:fs';
+test('quiet pages are not noindex and stay in the sitemap', () => {
+  assert.doesNotMatch(readFileSync(new URL('../src/pages/layers/[silo]/[layer].astro', import.meta.url), 'utf8'), /noindex=\{d\.quiet\}/);
+  assert.doesNotMatch(readFileSync(new URL('../src/pages/sitemap.xml.js', import.meta.url), 'utf8'), /!x\.d\.quiet/);
 });
