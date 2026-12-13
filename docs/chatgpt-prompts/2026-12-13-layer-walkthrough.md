@@ -63,3 +63,20 @@ Grades everywhere: PASS, FAIL, or NOT TESTED (one scale only). Order: launch blo
 A table: layer | grade | source (live page / screenshot) | the 1-3 worst problems, each tied to the step tile it shows in | the fix you suggest. Then a short list of problems that repeat across many layers (fix once, everywhere). Do not praise.
 
 GAP CHECK before you answer: list what is MISSING from my situation or this prompt that would change your answer (facts, numbers, files, constraints, risks, alternatives, and the questions an expert reviewer would ask me first), ranked by how much each would change your verdict. For each item say how I can check it. Name the assumption in my prompt most likely to be wrong. If nothing is missing, say 'nothing missing' and list what you checked. Do not fill gaps with guesses.
+
+# ANSWER (2026-12-13)
+ChatGPT GAP CHECK (its top 3): the 5 other sheets never arrived; no live-site access; no per-layer source freshness export. Its likeliest wrong assumption: a scripted journey proves a real visitor can use it.
+
+Sent: packet .md + 6 contact sheets (earthquakes, ga-nuclear, ga-ships, ga-sun, ga-milair, radio). ChatGPT received only the packet + earthquakes.jpg (Free plan limit), then "out of attachments until tomorrow 8:56 AM".
+
+## Its claims, checked
+- "Cannot open godsatlas.com (browser inaccessible; sandbox could not resolve domain)": VERIFIED that it did not open it. Site itself is fine: robots.txt "Allow: /", ChatGPT-User user agent gets 200 from our side. Cause on their side UNKNOWN (sandbox has no internet; browser tool blocked, possibly Cloudflare bot rules). After go-live: check Cloudflare AI-crawler settings so AI search can read us.
+- "Earthquakes should use the engine's native layer, not a Data Library one": WRONG for us. Our earthquakes is the engine's own layer (id `earthquakes`, no ga- prefix). NOT MATERIAL.
+- "Map Stories card covers the globe on first open": VERIFIED in screenshots, but it is the engine's own first-run welcome (gev/src/firstRunExperience.js:197). Our layer pages embed with embed=1 and our full-screen link adds welcome=0, so visitors from our pages do not see it; the browser run opened live.godsatlas.com bare. NOT a site bug; the test should add welcome=0.
+- "Zoomcard/hover shots show no selected card": VERIFIED. Our script zooms at screen centre when no point is on screen (27 of 106 runs) and hover is not over a point. Test-script gap, not proof the card fails.
+- "No data timestamp/legend/USGS credit visible in the sheet": UNKNOWN from sheet (too small); engine draws these. Needs full-size shots.
+- Method gaps (full-size shots, real selected-card state, feed-down state, real GPU, slow 3G, accessibility): VERIFIED as gaps of the screenshot method.
+- Competitors named: QuakeWhere, earthquake-today map, OpenCam (258,668 cameras claimed), OpenCCTV (90,631 claimed), godsview.ai: UNVERIFIED (their own claims).
+
+## Verdict
+ChatGPT Free cannot do this review: no site access, 1 image per day. Live-site checks must come from our own browser run; ChatGPT only for second opinions on a few full-size shots.
