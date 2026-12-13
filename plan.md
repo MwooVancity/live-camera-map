@@ -7,7 +7,7 @@ HOW: ops/harness/hard-rules.json (R1-R16), docs/chatgpt-prompts/actions.json (re
 
 ### Claude
 1. WAITING 2026-12-13 on: replies from Open Waters, Datalastic, AISHub, VesselFinder (sent 12-13, data/permission-requests.json) for free worldwide ships; AISStream shuts 12-31. Kystverket 153.44.253.27:5631 does not connect (laptop + server). Owner: create free BarentsWatch account (Norway). Digitraffic stays.
-2. TODO 2026-12-13 (SPEC S15) browser run 49160834289 (12 shards, after rebuild 49158824374 = 18 min, chain proven): read results, contact sheets, fix failures.
+2. WAITING 2026-12-13 on: GitHub browser run 49160834289 (12 shards, after rebuild 49158824374 = 18 min, chain proven): read results, contact sheets, fix failures.
 3. WAITING 2026-12-13 on: next daily deploy. PAGE TESTING once per layer: walk each layer page + globe as visitor and agency (phone + desktop), screenshot, fix; rows in data/our-drawn.json (61 left). Then rerun the browser probe; then the held drafts go.
 
 ### Owner
