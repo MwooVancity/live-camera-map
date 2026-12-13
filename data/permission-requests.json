@@ -1542,8 +1542,11 @@
       "contactType": "email",
       "contactSource": "https://openwaters.io/ais/",
       "whatWeNeed": "free use of the aisstream-compatible stream for a free public non-commercial globe (AISStream shuts 2026-12-31)",
-      "status": "sent",
-      "sentAt": "2026-12-13"
+      "status": "granted",
+      "sentAt": "2026-12-13",
+      "repliedAt": "2026-12-13",
+      "reply": "Personal access is fine for God's Atlas while it stays free, ad-free and within the published limits. Show \"Vessel positions: Open Waters AIS (https://openwaters.io/ais/)\" and preserve the source credits returned with the data. If you add ads or otherwise monetize it, please check back before launch.",
+      "conditions": "free, no ads, published limits, attribution line + per-row source credits; ask again before any ads"
     },
     {
       "id": "datalastic-ais",
