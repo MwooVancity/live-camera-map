@@ -74,12 +74,14 @@ async function check(job, view) {
     const cardSeen = await clickForCard(page, view).catch((e) => ({ card: false, why: 'click: ' + String(e.message).slice(0, 80) }));
     if (cardSeen.card) await page.screenshot({ path: `${OUT}/${job.id}-${view.name}-card.png`, timeout: 60000 }).catch(() => {});
     // owner 12-13 "interact with it like a real user for every layer": panel, zoom in, click up close; a shot at each step
-    notes.push(...(await journey(page, job, view).catch((e) => ['journey: ' + String(e.message).slice(0, 80)])));
+    // 12-13 run 49160834289: weather layers animate, every shot waited its full timeout and 3 shards hit 40 min; the journey gets 2 minutes
+    notes.push(...(await Promise.race([journey(page, job, view), new Promise((res) => setTimeout(() => res(['journey: stopped at the 2-minute cap']), 120000))]).catch((e) => ['journey: ' + String(e.message).slice(0, 80)])));
     await page.close().catch(() => {});
     const status = errors.some((e) => e.startsWith('load:')) ? 'broken'
       : job.kind === 'library' && (!data || data.status !== 200) ? 'broken'
         : job.kind === 'library' && data.features === 0 ? 'empty' : 'ok';
     results.push({ id: job.id, kind: job.kind, view: view.name, status, data, errors, notes, failed, consoleErrors, readyMs, card: cardSeen.card, cardWhy: cardSeen.why || null, cardLayer: cardSeen.layer || null });
+    writeFileSync(`${OUT}/report.json`, JSON.stringify({ map: MAP, checkedAt: new Date().toISOString(), results }, null, 1)); // after every layer: a cancelled shard keeps its results
     console.log(`${status.padEnd(6)} ${job.kind.padEnd(7)} ${view.name.padEnd(7)} ${job.id} ${data ? `data ${data.status} features ${data.features}` : ''}`);
   }
 }
@@ -128,7 +130,7 @@ async function clickForCard(page, view) {
 // data, hover and click a point up close, drag the globe, search for the layer by name. Shots: -panel, -zoom, -hover,
 // -zoomcard, -drag, -search. Returns notes, never throws.
 async function journey(page, job, view) {
-  const shot = (s) => page.screenshot({ path: `${OUT}/${job.id}-${view.name}-${s}.png`, timeout: 60000 }).catch(() => {});
+  const shot = (s) => page.screenshot({ path: `${OUT}/${job.id}-${view.name}-${s}.png`, timeout: 20000 }).catch(() => {});
   const notes = [];
   const panel = page.getByText('DATA LAYERS', { exact: true }).first();
   if (await panel.click({ timeout: 4000 }).then(() => true).catch(() => false)) { await page.waitForTimeout(2000); await shot('panel'); await panel.click({ timeout: 3000 }).catch(() => {}); } else notes.push('no Data Layers panel button');
