@@ -25,6 +25,9 @@ jobs:
           node-version: '24'
       - run: npm ci
         working-directory: site
+      # site/tests/zoom-all.test.mjs reads our GeoParquet files with the ENGINE's own reader, which imports hyparquet:
+      # install that one package, at the engine's pinned version, into this fresh CI clone only (--no-save: no file changes)
+      - run: npm install --no-save --ignore-scripts --prefix gev "hyparquet@$(node -p "require('./gev/package.json').dependencies.hyparquet")"
       - run: npm run build
         working-directory: site
       - run: npm test

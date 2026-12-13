@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { readGeoParquetFeatures, featureInBox } from '../../gev/src/library/parquet.js';
 
 // the site's data module reads the camera list relative to the site folder (site/src/lib/data.mjs)
-process.chdir(fileURLToPath(new URL('../../site/', import.meta.url)));
-const { parquetOf } = await import('../../site/src/pages/engine-data/[id].parquet.js');
+process.chdir(fileURLToPath(new URL('../', import.meta.url)));
+const { parquetOf } = await import('../src/pages/engine-data/[id].parquet.js');
 const pt = (lon, lat, name) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [lon, lat] }, properties: { name, time: '2026-12-12 10:00 UTC', level: 'high', rank: 500, description: 'Info', website: 'https://example.org/' } });
 const entry = { source: { url: 'https://godsatlas.com/engine-data/x.parquet', maxBytes: 16 * 1024 * 1024 }, display: { label: 'name', fields: ['time', 'description'], colorBy: { field: 'level' }, rank: { field: 'rank' } } };
 const read = async (features) => {

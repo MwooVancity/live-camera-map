@@ -52,6 +52,16 @@ async function check(job, view) {
     await page.waitForFunction(() => !/Restoring shared view/i.test(document.body?.innerText || '') && window.__godsEyeView?.viewer?.scene?.globe?.tilesLoaded === true, null, { timeout: 60000, polling: 1000 }).catch(() => notes.push('globe tiles not reported loaded after 60 s'));
     for (let t = 0; t < 25000 && !(job.kind === 'library' && data); t += 500) await page.waitForTimeout(500);
     if (job.kind === 'library' && data) await page.waitForTimeout(8000);
+    // 12-13: GeoParquet entries (-all) are fetched inside the engine's worker, which page 'response' never sees (seen by hand:
+    // panel 'ON, 83' with no page request). Read the engine's own Data Layers panel instead: '<title>\n<count>\nON'.
+    if (job.kind === 'library' && !data && job.id.endsWith('-all')) {
+      const title = entries.entries.find((e) => e.id === job.id)?.title || '';
+      await page.getByText('DATA LAYERS', { exact: true }).first().click({ timeout: 5000 }).catch(() => {});
+      for (let t = 0; t < 20000 && !data; t += 1000) {
+        const m = await page.evaluate((tt) => { const s = document.body.innerText, i = s.indexOf(tt); return i < 0 ? null : s.slice(i + tt.length, i + tt.length + 40).match(/^\s*([\d,]+)\s*ON\b/); }, title).catch(() => null);
+        if (m) data = { status: 200, features: +m[1].replace(/,/g, ''), via: 'engine panel' }; else await page.waitForTimeout(1000);
+      }
+    }
     // a slow WebGL frame must not crash the whole run (run 48918226412 died on one 30 s screenshot timeout)
     await page.screenshot({ path: `${OUT}/${job.id}-${view.name}.png`, timeout: 60000 }).catch((e) => errors.push('screenshot: ' + e.message.slice(0, 80)));
     // 12-12 rerun 48982335611: the 'Map Stories' pop-up covered the phone globe; a visitor closes it, so the test does too
