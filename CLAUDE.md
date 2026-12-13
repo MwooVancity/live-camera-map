@@ -3,8 +3,8 @@
 The site exists to put the open-source God's Eye View engine (`gev/`, never edited) on the web, free, with a page per layer.
 Start with `plan.md`. How it is built: `ARCHITECTURE.md`. What it must be: `SPEC.md`. Old rules: `docs/archive/`.
 
-1. Do what the engine does: its layers, entries, fetching, caching, throttling. Ours only where it has none, or measured better (`data/engine-deviations.json`).
-2. Check before saying it: name the file or page read this session. Unchecked = "I haven't checked". Wrong = say so first.
+1. Do what the engine does: its layers, entries, fetching, caching, throttling. Ours only where it has none, or measured better (`data/engine-deviations.json`). An engine way past a limit goes first, the day it is found.
+2. Test before doing it (owner 12-12): try a change on real data and look at the result before shipping; a question you can answer by testing is not a question. Check before saying it: name the file or page read this session. Unchecked = "I haven't checked". Wrong = say so first.
 3. Licences: every source has a `data/source-permissions.json` row quoting its terms; read the newest row before calling anything closed.
 4. Never commit secrets. Never retry a 429/403. Never replace good data with empty or partial.
 5. Noindex until a fresh ChatGPT GO and Mike says "go live".
