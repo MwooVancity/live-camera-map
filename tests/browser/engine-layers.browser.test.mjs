@@ -68,6 +68,8 @@ async function check(job, view) {
     await page.getByRole('button', { name: /^not now$/i }).click({ timeout: 2000 }).catch(() => {});
     const cardSeen = await clickForCard(page, view).catch((e) => ({ card: false, why: 'click: ' + String(e.message).slice(0, 80) }));
     if (cardSeen.card) await page.screenshot({ path: `${OUT}/${job.id}-${view.name}-card.png`, timeout: 60000 }).catch(() => {});
+    // owner 12-13 "interact with it like a real user for every layer": panel, zoom in, click up close; a shot at each step
+    notes.push(...(await journey(page, job, view).catch((e) => ['journey: ' + String(e.message).slice(0, 80)])));
     await page.close().catch(() => {});
     const status = errors.some((e) => e.startsWith('load:')) ? 'broken'
       : job.kind === 'library' && (!data || data.status !== 200) ? 'broken'
@@ -116,6 +118,24 @@ async function clickForCard(page, view) {
     if (cardSeen(before, idle, after)) return { card: true, layer: `overlay paint ${before}->${after}` }; // card painted on the engine's 2D overlay (card-seen.mjs)
   }
   return { card: false, why: `clicked ${pts.length} points, no card` };
+}
+// A visitor's next moves after the first look: open the Data Layers panel (layer, count, legend), scroll-zoom into the
+// data, click a point up close. Shots: <id>-<view>-panel.png, -zoom.png, -zoomcard.png. Returns notes, never throws.
+async function journey(page, job, view) {
+  const shot = (s) => page.screenshot({ path: `${OUT}/${job.id}-${view.name}-${s}.png`, timeout: 60000 }).catch(() => {});
+  const notes = [];
+  const panel = page.getByText('DATA LAYERS', { exact: true }).first();
+  if (await panel.click({ timeout: 4000 }).then(() => true).catch(() => false)) { await page.waitForTimeout(2000); await shot('panel'); await panel.click({ timeout: 3000 }).catch(() => {}); } else notes.push('no Data Layers panel button');
+  const pt = await page.evaluate(([w, h]) => { const G = window.__godsEyeView, C = window.__CESIUM__, V = G?.viewer; if (!V || !C) return null;
+    let hit = null; const look = (c, d) => { if (hit || !c || d > 6 || c.show === false) return; if (typeof c.length === 'number' && typeof c.get === 'function') { for (let i = 0; i < Math.min(c.length, 400) && !hit; i++) { const x = c.get(i); if (x?.position && !x.get) { const s = (C.SceneTransforms.worldToWindowCoordinates || C.SceneTransforms.wgs84ToWindowCoordinates)(V.scene, x.position); if (s && s.x > 40 && s.y > 100 && s.x < w - 40 && s.y < h - 100) hit = [Math.round(s.x), Math.round(s.y)]; } else look(x, d + 1); } } };
+    look(V.scene.primitives, 0); return hit; }, [view.width, view.height]).catch(() => null);
+  const [x, y] = pt || [Math.round(view.width / 2), Math.round(view.height / 2)];
+  if (!pt) notes.push('zoom: no point on screen, zoomed at the centre');
+  await page.mouse.move(x, y);
+  for (let i = 0; i < 8; i++) { await page.mouse.wheel(0, -400); await page.waitForTimeout(250); }
+  await page.waitForTimeout(5000); await shot('zoom');
+  await page.mouse.click(x, y); await page.waitForTimeout(2000); await shot('zoomcard');
+  return notes;
 }
 await browser.close();
 writeFileSync(`${OUT}/report.json`, JSON.stringify({ map: MAP, checkedAt: new Date().toISOString(), results }, null, 1));
