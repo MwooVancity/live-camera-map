@@ -4,12 +4,14 @@
 // data job -> engine layer that draws THE SAME data, and that the site can open in one click (an id in LAYERS, layers.mjs).
 // Removed 12-10 after the ChatGPT review (docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md):
 //   heat -> local-firms: heat holds counts per satellite, not the fire detections the engine draws.
-//   fires, news, bikes: their engine layers have no one-click route in LAYERS yet (not seen drawing on our copy).
+//   news, bikes: engine routes closed on a public host (news 403 "Proxied requests are not accepted" 12-13; bikes unlicensed operators).
 export const ENGINE = {
   quakes: 'earthquakes', wind: 'wind', cyclones: 'weather-cyclones',
   stations: 'satellites', launches: 'rocket-launches', radio: 'radio', flights: 'flights', cityplanes: 'flights',
   airspace: 'drone-airspace', dams: 'local-dams', datacenters: 'local-datacenters', wrecks: 'shipwrecks',
   trains: 'rail', trainsus: 'rail', transitus: 'transit', // 12-13: engine MBTA 381 vehicles vs our 305; engine token j (gev/src/data/layerState.js:778)
+  // 12-13 audit: same feeds, answered on live.godsatlas.com (military 200, fire-perimeters 200, acartia 200); engine adds InciWeb, FIRMS, whale filter
+  milair: 'military', fires: 'fire-perimeters', whales: 'wildlife-sightings',
 };
 
 // HARD rule 12-12 (CLAUDE.md): data job -> the ENGINE's own library entry for the same source (gev/src/library/entries); the globe draws

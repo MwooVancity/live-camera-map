@@ -940,8 +940,8 @@
   "id": "fires",
   "tracker": "fire-perimeters",
   "engine": {
-   "mode": "library",
-   "target": "ga-fires"
+   "mode": "native",
+   "target": "fire-perimeters"
   },
   "geometry": "area",
   "time": "observed",
@@ -949,8 +949,8 @@
    "nifc-wfigs-wildland-fire-interagency-geospatial-services-arcgis-feature-service"
   ],
   "page": "/layers/hazards/wildfire-map/",
-  "url": "/map/?lib=xh",
-  "feeds": "our-job",
+  "url": "/map/?layer=fire-perimeters",
+  "feeds": "engine-own-fetch",
   "fields": [
    "acres",
    "contained",
@@ -962,11 +962,7 @@
    "state",
    "updated"
   ],
-  "card": [
-   "time",
-   "note",
-   "facts"
-  ],
+  "card": null,
   "done": {
    "data": true,
    "licence": true,
@@ -1451,8 +1447,8 @@
   "id": "milair",
   "tracker": "military-flights",
   "engine": {
-   "mode": "library",
-   "target": "ga-milair"
+   "mode": "native",
+   "target": "military"
   },
   "geometry": "point",
   "time": "observed",
@@ -1461,8 +1457,8 @@
    "plane-alert-db"
   ],
   "page": "/layers/flights/military-aircraft-map/",
-  "url": "/map/?lib=wr",
-  "feeds": "our-job",
+  "url": "/map/?layer=military",
+  "feeds": "engine-own-fetch",
   "fields": [
    "feet",
    "flight",
@@ -1474,11 +1470,7 @@
    "squawk",
    "type"
   ],
-  "card": [
-   "time",
-   "note",
-   "facts"
-  ],
+  "card": null,
   "done": {
    "data": true,
    "licence": true,
@@ -2674,8 +2666,8 @@
   "id": "whales",
   "tracker": "acartia-whales",
   "engine": {
-   "mode": "library",
-   "target": "ga-whales"
+   "mode": "native",
+   "target": "wildlife-sightings"
   },
   "geometry": "point",
   "time": "observed",
@@ -2683,8 +2675,8 @@
    "acartia-acartia-io-api-v1-sightings-current"
   ],
   "page": "/layers/sea-and-outdoors/whale-sightings-map/",
-  "url": "/map/?lib=xe",
-  "feeds": "our-job",
+  "url": "/map/?layer=wildlife-sightings",
+  "feeds": "engine-own-fetch",
   "fields": [
    "by",
    "kind",
@@ -2693,11 +2685,7 @@
    "n",
    "time"
   ],
-  "card": [
-   "time",
-   "note",
-   "facts"
-  ],
+  "card": null,
   "done": {
    "data": true,
    "licence": true,

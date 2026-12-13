@@ -1091,66 +1091,6 @@
    "reviewed": "2026-12-08"
   },
   {
-   "id": "ga-fires",
-   "kind": "dataset",
-   "family": "events",
-   "title": "Active US wildfires",
-   "provider": "NIFC WFIGS",
-   "description": "Active US wildfires on a 3D globe with their mapped outline, acres burned, containment and the road cameras closest to each fire.",
-   "icon": "●",
-   "maintainer": "God's Atlas",
-   "coverage": {
-    "bbox": [
-     -124,
-     33,
-     -71,
-     49
-    ]
-   },
-   "source": {
-    "format": "geojson",
-    "url": "https://godsatlas.com/engine-data/fires.geojson",
-    "fetch": "browser-direct",
-    "cacheSeconds": 3600,
-    "maxFeatures": 20000
-   },
-   "display": {
-    "color": "#ff6b35",
-    "label": "name",
-    "fields": [
-     "time",
-     "note",
-     "facts"
-    ],
-    "colorBy": {
-     "field": "__gevLevel",
-     "colors": {
-      "high": "#ff5a5f",
-      "mid": "#ffb547",
-      "low": "#39d0ff"
-     },
-     "labels": {
-      "high": "317+ acres",
-      "mid": "18 to 316 acres",
-      "low": "Under 18 acres"
-     }
-    },
-    "rank": {
-     "field": "__gevRank",
-     "order": "desc"
-    }
-   },
-   "licence": {
-    "name": "U",
-    "url": "https://www.arcgis.com/home/item.html?id=d1c32af3212341869b3c810f1a215824"
-   },
-   "attribution": {
-    "text": "Wildfire perimeters: National Interagency Fire Center (WFIGS)"
-   },
-   "status": "community",
-   "reviewed": "2026-11-22"
-  },
-  {
    "id": "ga-floodeng",
    "kind": "dataset",
    "family": "weather",
@@ -1647,61 +1587,6 @@
    },
    "status": "community",
    "reviewed": "2026-12-08"
-  },
-  {
-   "id": "ga-milair",
-   "kind": "dataset",
-   "family": "movement",
-   "title": "Military aircraft",
-   "provider": "adsb.lol",
-   "description": "Military aircraft on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
-   "icon": "●",
-   "maintainer": "God's Atlas",
-   "coverage": {
-    "global": true
-   },
-   "source": {
-    "format": "geojson",
-    "url": "https://godsatlas.com/engine-data/milair.geojson",
-    "fetch": "browser-direct",
-    "cacheSeconds": 3600,
-    "maxFeatures": 20000
-   },
-   "display": {
-    "color": "#ff8fa3",
-    "label": "name",
-    "fields": [
-     "time",
-     "note",
-     "facts"
-    ],
-    "colorBy": {
-     "field": "__gevLevel",
-     "colors": {
-      "high": "#ff5a5f",
-      "mid": "#ffb547",
-      "low": "#ffb547"
-     },
-     "labels": {
-      "high": "Emergency code 7500/7600/7700",
-      "mid": "No emergency",
-      "low": "No emergency"
-     }
-    },
-    "rank": {
-     "field": "__gevRank",
-     "order": "desc"
-    }
-   },
-   "licence": {
-    "name": "ODbL 1",
-    "url": "https://www.adsb.lol/docs/privacy-license"
-   },
-   "attribution": {
-    "text": "adsb.lol\" (ODbL); Aircraft names: plane-alert-db contributors (ODbL)"
-   },
-   "status": "community",
-   "reviewed": "2026-11-22"
   },
   {
    "id": "ga-mines",
@@ -3172,66 +3057,6 @@
    },
    "status": "community",
    "reviewed": "2026-12-08"
-  },
-  {
-   "id": "ga-whales",
-   "kind": "dataset",
-   "family": "environment",
-   "title": "Whale sightings",
-   "provider": "Acartia",
-   "description": "Whale sightings on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
-   "icon": "●",
-   "maintainer": "God's Atlas",
-   "coverage": {
-    "bbox": [
-     -124,
-     47,
-     -122,
-     49
-    ]
-   },
-   "source": {
-    "format": "geojson",
-    "url": "https://godsatlas.com/engine-data/whales.geojson",
-    "fetch": "browser-direct",
-    "cacheSeconds": 3600,
-    "maxFeatures": 20000
-   },
-   "display": {
-    "color": "#7cf3ff",
-    "label": "name",
-    "fields": [
-     "time",
-     "note",
-     "facts"
-    ],
-    "colorBy": {
-     "field": "__gevLevel",
-     "colors": {
-      "high": "#ff5a5f",
-      "mid": "#ff5a5f",
-      "low": "#39d0ff"
-     },
-     "labels": {
-      "high": "11+ animals",
-      "mid": "11+ animals",
-      "low": "Under 11 animals"
-     }
-    },
-    "rank": {
-     "field": "__gevRank",
-     "order": "desc"
-    }
-   },
-   "licence": {
-    "name": "CC BY 4",
-    "url": "https://github.com/salish-sea/acartia"
-   },
-   "attribution": {
-    "text": "Wildlife sightings: Acartia (CC BY 4.0; each provider credited per sighting) · Be Whale Wise"
-   },
-   "status": "community",
-   "reviewed": "2026-11-22"
   },
   {
    "id": "ga-wind-us",

@@ -21,6 +21,9 @@ const CONTRACT = {
   'local-datacenters': { fields: ['lat', 'lon'], from: 'pts' },
   shipwrecks: { fields: ['name', 'lat', 'lon'] },
   rail: { fields: ['train', 'lat', 'lon'] },
+  military: { fields: ['lat', 'lon'] }, // one aircraft (engine /api/military: adsb.lol ac[].lat/lon)
+  'fire-perimeters': { fields: ['name', 'lat', 'lon'] }, // one fire (engine /api/fire-perimeters rows)
+  'wildlife-sightings': { fields: ['lat', 'lon', 'time'] }, // one sighting (engine /api/acartia/sightings rows)
   transit: { fields: ['route', 'lat', 'lon'] }, // one bus/tram (engine /api/transit/vehicles: routeId, lat, lon)
 };
 // where a job keeps the engine's items when it is not the contract default (cityplanes: aircraft per city, in `top`)

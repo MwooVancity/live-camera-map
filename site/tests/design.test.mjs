@@ -112,7 +112,7 @@ test('homepage layers: only real GEV layers, none that cannot run here, every li
   const rows = JSON.parse(readFileSync(resolve(root, 'data/gev-parity.json'), 'utf8')).rows.map((x) => x.feature);
   for (const l of LAYERS) {
     assert.ok(rows.includes('layer ' + l.id + ' (share token ' + l.token + ')'), l.id);
-    assert.ok(!['ais-live-vessels', 'traffic', 'wildlife-sightings', 'alpr-cameras', 'telegeography-submarine-cables', 'military', 'gnss-integrity', 'cctv'].includes(l.id), l.id + ' does not run here');
+    assert.ok(!['ais-live-vessels', 'traffic', 'alpr-cameras', 'telegeography-submarine-cables', 'gnss-integrity', 'cctv'].includes(l.id), l.id + ' does not run here'); // 12-13: military + wildlife-sightings seen drawing on live.godsatlas.com (aircraft cards, 34 whale sightings)
     assert.ok(layerHash(l).includes('map=osm&l=' + l.token + '&sc=0'), 'a partial hash falls back to imagery with unknown terms');
     assert.doesNotMatch(l.name + l.note, /live|real.?time/i);
   }

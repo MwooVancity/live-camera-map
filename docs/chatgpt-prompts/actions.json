@@ -578,9 +578,9 @@
    {
     "id": "W3",
     "item": "Map Stories card covers the globe on first open",
-    "decision": "do",
+    "decision": "reject",
     "status": "done",
-    "ref": "engine first-run welcome; our pages pass embed=1/welcome=0; browser test must add welcome=0 so shots match what our visitors see | fixed 12-13: welcome=0 in test URL; finder skips hidden points (340/405 were hidden), re-finds after zoom; checked in Chrome on live globe"
+    "reason": "CORRECTED 12-13: welcome=0 did NOT hide it (re-run 49131458480 shots still show it). It is the engine Stories teaser (gev/src/ui/views/StoriesView.vue POP_KEY gevStoriesPopSeen), shown once per visitor, closed by Not now; engine design, kept (rule 1)."
    },
    {
     "id": "W4",
