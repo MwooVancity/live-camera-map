@@ -1,3 +1,3 @@
 #!/bin/sh
-# GEV first: a commit that changes pages, layouts, components or styles names the GEV file it follows (ops/harness/gev-first.mjs).
-exec node ops/harness/gev-first.mjs commit "$1"
+# gev-first commit check removed 2026-12-13 (owner: delete rules made after old mistakes). Kept as a no-op hook.
+exit 0

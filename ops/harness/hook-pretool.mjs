@@ -3,7 +3,6 @@
 import { fileURLToPath } from 'node:url';
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { editVerdict } from './gev-first.mjs';
 import { dirname, isAbsolute, relative, resolve } from 'node:path';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === resolve(process.argv[1]).toLowerCase()) {
@@ -12,7 +11,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === resolve(
   process.stdin.on('end', () => {
     let j = {};
     try { j = JSON.parse(raw); } catch { process.exit(0); }
-    const msg = decide(j.tool_name, j.tool_input || {}) || editVerdict(j) || overBudget(j.tool_name, j.tool_input || {}, slowNow())
+    const msg = decide(j.tool_name, j.tool_input || {}) || overBudget(j.tool_name, j.tool_input || {}, slowNow())
       || (j.tool_input?.run_in_background ? oneBackground(j.tool_input, lastBg(), procs()) : null);
     if (!msg && j.tool_input?.run_in_background) { mkdirSync(dirname(BG), { recursive: true }); writeFileSync(BG, JSON.stringify({ command: j.tool_input.command, started: new Date().toISOString() })); }
     if (msg) { console.error(`BLOCKED by ops/harness/hook-pretool.mjs: ${msg}`); process.exit(2); }
