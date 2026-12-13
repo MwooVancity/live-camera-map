@@ -6,7 +6,7 @@ Goal: every GEV layer on our own pages, globe-first, licensed. LIVE TARGET 2026-
 HOW: ops/harness/hard-rules.json (R1-R16), docs/chatgpt-prompts/actions.json (review rows), EDGE-CASES.md. Engine draws first; ours last resort (R16).
 
 ### Claude
-1. OWNER 2026-12-13 AISStream shuts 2026-12-31; no paid feeds. Pick: AISHub (free, worldwide 72,321 ships/24h; needs our own AIS receiver near water, online 90% uptime, 10+ ships in range; API once/min, fields MMSI/lat/lon/SOG/COG/NAME/TYPE; show only, no raw resale). Also free: BarentsWatch Norway, Digitraffic (have). Packet 2026-12-13-ais-alternative.md.
+1. OWNER 2026-12-13 AISStream shuts 12-31; no paid, no receiver. Free+licensed, checked 12-13: Kystverket Norway (NLOD, no sign-up, 153.44.253.27:5631), Digitraffic (have), BarentsWatch. No free worldwide: OpenSeaFeed refused our server twice, no licence stated; Open Waters free = personal, 100-400 sq deg. Option: email Open Waters/OpenSeaFeed for free non-commercial access.
 2. WAITING 2026-12-13 on: rebuild-chain run 49143183123 to start production ~20:40 UTC. Then check: started by github-actions, ~18 min (health check reused), sun/milair/faastatus/aurora non-empty.
 3. WAITING 2026-12-13 on: next daily deploy. PAGE TESTING once per layer: walk each layer page + globe as visitor and agency (phone + desktop), screenshot, fix; rows in data/our-drawn.json (61 left). Then rerun the browser probe; then the held drafts go.
 
