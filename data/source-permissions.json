@@ -5354,21 +5354,21 @@
       "name": "Disaster alerts (GDACS) (gdacs-disaster-alerts, www.gdacs.org)",
       "section": "Data Library entries (fetched at runtime — not stored in this repo)",
       "folder": "",
-      "licence": "GDACS terms of use (free, attribution required)",
-      "commercialStatus": "allowed_per_owner",
-      "statusReason": "owner approval 2026-11-24 (data/owner-approvals.json); licence was unclear in the doc",
+      "licence": "GDACS terms of use (free, attribution required) EC legal notice: \"Unless otherwise indicated (e.g. in individual copyright notices), content owned by the EU on this website is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence.\"",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Read 2026-12-13 in Chrome: GDACS footer \"Copyright\" links to https://commission.europa.eu/legal-notice_en#copyright-notice: \"Unless otherwise indicated (e.g. in individual copyright notices), content owned by the EU on this website is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence.\"",
       "attribution": "\"GDACS — Global Disaster Alert and Coordination System (UN, European Commission)\"",
-      "provenance": "gev/DATA_SOURCES.md:331",
-      "reviewedAt": "2026-11-24",
+      "provenance": "gev/DATA_SOURCES.md:331 ; terms: https://commission.europa.eu/legal-notice_en#copyright-notice",
+      "reviewedAt": "2026-12-13",
       "reviewedBy": "claude-doc-parse",
-      "needsHumanReview": true,
+      "needsHumanReview": false,
       "ownerApprovedAt": "2026-11-24",
       "mustNotShip": false,
       "enabled": true,
       "metadataPermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": "gev/DATA_SOURCES.md:331"
+        "status": "allowed",
+        "quote": "Unless otherwise indicated (e.g. in individual copyright notices), content owned by the EU on this website is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
+        "url": "https://commission.europa.eu/legal-notice_en#copyright-notice"
       },
       "imagePermission": {
         "status": "unverified",
@@ -5377,7 +5377,8 @@
       },
       "metadataGrandfather": {
         "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear, so no sentence permits publishing names and coordinates"
-      }
+      },
+      "termsUrl": "https://commission.europa.eu/legal-notice_en#copyright-notice"
     },
     {
       "id": "grand-forks-north-dakota-aerial-photography-grand-forks-nd-ndgishub-nd-gov",

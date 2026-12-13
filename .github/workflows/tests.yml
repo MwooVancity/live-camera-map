@@ -36,6 +36,7 @@ jobs:
           tests/registry/review-a-audit.test.mjs
           tests/registry/review-a-importers.test.mjs
           tests/registry/review-a-robots.test.mjs
+          tests/registry/licence-email-sync.test.mjs
           tests/registry/rich-cards.test.mjs
           tests/registry/layer-completeness.test.mjs
           tests/registry/layer-looks.test.mjs
