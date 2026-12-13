@@ -3,7 +3,7 @@
 Goal: every GEV layer on our own pages, globe-first, licensed. LIVE TARGET 2026-12-19 (owner 12-12). Deploy once per batch, at the end. Old: docs/archive/.
 
 ## Next (top to bottom; the Stop hook reads this heading)
-0. WAITING 2026-12-12 on: site.yml + deploy after e4bba79 (one batch: quiet pages, S14 one globe, scoreboard, heritage, T13). (S40) Then check live: 8 ex-404 pages, /scoreboard.json. Next gaps: alerts 514/761, nuclear 373/383. Reopened A1 A2 P1 A8 P8.
+0. WAITING 2026-12-13 on: deploy 49065345839. (S40) Then check live: /scoreboard.json, zoom-in layers at 30 km (phone+desktop), quiet pages, home 77, search 'tsunami'. Overnight 12-13: unknown 59->30, travel 209/218, border 84/85, nuclear 383/383. Reopened A1 A2 P1 A8 P8.
 HOW: ops/harness/hard-rules.json (16 rules, test hard-rules.test.mjs) + docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md (prompts, definition of done). No layer is done until R2 browser proof.
 1. WAITING 2026-12-12 on: next scheduled production deploy (every 3 h) to publish d609a90+. Launch 12-19; no mid-work deploys. Done: S20 S23 S6 S5 S16 S19 S29 S30 S25 S24. Check after next auto deploy: parks-all at 30 km (d609a90). Next: S12 cards 44/80 (5167697), owner checklist + ChatGPT GO.
 1b. WAITING 2026-12-12 on: browser run 49048924740 (5 layers, new overlay-paint detector 7d77081). (S40) A8 card proof: 34 of 83 layers no card in run 48985466628; probe guesses screen points (tests/browser/engine-layers.browser.test.mjs:72). Use the engine's own pick (gev/src/render/cesium/nativeClick.js). T05 390 px shot.
