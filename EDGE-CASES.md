@@ -3,6 +3,7 @@
 Every edge case named in a reply goes here the same turn (owner 12-13). Open first. Each line: what breaks | guard or fix | status.
 
 ## Open
+- A source that fails falls back to the repo layers.json from 12-10, so it goes empty once past its age limit (drought 12-13). | production.yml now restores the last deploy's layers.json from the GitHub cache | fixed, proven at the next rebuild
 - AISStream (engine worldwide ships) SHUTS DOWN 2026-12-31 (aisstream.io/documentation: "will be deprecated and shut down on December 31, 2026 (UTC)"). Our key also gets closed 1006 today. | Find a licensed replacement: plan item 1 | emailed Open Waters + Datalastic 12-13; Kystverket open stream does not connect | open
 - Acartia (engine whale layer) states no data licence on acartia.io/about. | Ask Acartia; until then it rests on gev/DATA_SOURCES.md:57 | open (owner)
 - iNaturalist: the engine asks /api/inaturalist/*; our server answers 403 because that route also serves CC BY-NC (non-commercial) records, and ads are planned (plan item 9). iNat email 12-08: "Please abide by the licenses of the data and photos". | Checked 12-13: an exact filter is impossible: the engine asks iNat for each PHOTO's licence but not the record's (engine server/providers/inaturalist/client.js:21-28). Owner 12-13 chose A: keep our filtered ga-inat, engine route stays blocked | closed

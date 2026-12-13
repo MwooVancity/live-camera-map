@@ -64,6 +64,14 @@ jobs:
           node tests/immutability/check.mjs
           node --test tests/licensing/licensing.test.mjs
           node ops/lint/preflight.mjs
+      # 12-13: a failed source kept the OLD rows, but the only old copy was the repo file from 12-10 (drought went empty).
+      # Carry each deploy's fresh layers.json to the next deploy; the job end saves this run's copy.
+      - name: Last deploy's feed data (fallback when a source fails)
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: data/conditions/layers.json
+          key: layers-${{ github.run_id }}
+          restore-keys: layers-
       - name: Refresh feeds and camera lists (ops/importers/run-all.json; each importer runs alone with its own time limit; a failed one keeps its last committed rows and never stops the deploy; `required` in run-all.json only picks an error or a warning annotation, because this step has continue-on-error)
         continue-on-error: true
         env:
