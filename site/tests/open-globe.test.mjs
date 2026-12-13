@@ -43,6 +43,8 @@ test('every engine-drawn layer page has exactly one Open on the 3D globe link, a
     if (Object.values(ENGINE_LIB).includes(e.id)) { assert.match(e.source.url, /^https:\/\//, `${r}: engine entry without a source URL`); continue; } // the engine's own entry: its source, not our build
     const file = join(DIST, new URL(e.source.url).pathname);
     assert.ok(existsSync(file), `${r}: ${e.source.url} not built`);
+    // a quiet page (owner 12-12 'keep them up') may link an empty layer: /map/ then shows the reason (R13); it must say so too
+    if (/Nothing to show right now/.test(html)) continue;
     assert.ok(JSON.parse(readFileSync(file, 'utf8')).features?.length > 0, `${r}: ${e.source.url} has no features`);
   }
 });
