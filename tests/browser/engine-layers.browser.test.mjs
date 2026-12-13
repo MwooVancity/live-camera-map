@@ -36,6 +36,8 @@ await Promise.all(pool);
 async function check(job, view) {
   {
     const page = await browser.newPage({ viewport: { width: view.width, height: view.height } });
+    // 12-13: on phone the journey tap landed on the engine Stories teaser (opened the stories list, no card); mark it seen like a returning visitor
+    await page.addInitScript(() => { try { localStorage.setItem('gevStoriesPopSeen', '1'); } catch {} });
     const errors = [], notes = []; // notes: slow, not broken (full run 48982664901: desktop never reported tiles loaded)
     let data = null;
     page.on('pageerror', (e) => errors.push(String(e.message).slice(0, 200)));
