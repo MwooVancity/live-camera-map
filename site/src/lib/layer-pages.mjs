@@ -192,10 +192,10 @@ export function globeOf(silo, parts, cams, now = BUILD_NOW) {
     const g = GLOBE[id], p = g && freshPart(parts, id, now);
     if (!p) continue;
     // picture layers (e.g. NO2 from NASA GIBS): one world image laid on the globe, no dots
-    if (g.overlay) { const o = g.overlay(p, now); if (o) out.push({ id, name: g.name, color: g.color, checked: p.fetchedAt, credit: 'Source: ' + p.credit.split(' with a link')[0].replace(/\.$/, '') + '.', items: [], overlay: o }); continue; }
+    if (g.overlay) { const o = g.overlay(p, now); if (o) out.push({ id, name: g.name, color: g.color, checked: p.fetchedAt, asof: p.asof || null, credit: 'Source: ' + p.credit.split(' with a link')[0].replace(/\.$/, '') + '.', items: [], overlay: o }); continue; }
     const rows = (p.pts || p.rows).filter((r) => Number.isFinite(r.lat) && Number.isFinite(r.lon)).filter((r) => id !== 'fires' || (r.contained !== 100 && now - Date.parse(r.updated) < 30 * 864e5)), items = rows.map((r) => g.item(r, cams, now));
     const lines = rows.flatMap((r) => r.rings || []); // fire outlines (NIFC), drawn as glowing lines
-    if (items.length) out.push({ id, name: g.name, color: g.color, checked: p.fetchedAt, credit: 'Source: ' + p.credit.split(' with a link')[0].replace(/\.$/, '') + '.', items, ...(lines.length ? { lines } : {}) });
+    if (items.length) out.push({ id, name: g.name, color: g.color, checked: p.fetchedAt, asof: p.asof || null, credit: 'Source: ' + p.credit.split(' with a link')[0].replace(/\.$/, '') + '.', items, ...(lines.length ? { lines } : {}) });
   }
   return out;
 }

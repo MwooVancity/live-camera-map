@@ -1,11 +1,11 @@
 # Plan: God's Atlas (godsatlas.com)
 
-Goal: every GEV layer on our own pages, globe-first, licensed. Old: docs/archive/.
+Goal: every GEV layer on our own pages, globe-first, licensed. LIVE TARGET 2026-12-19 (owner 12-12). Deploy once per batch, at the end. Old: docs/archive/.
 
 ## Next (top to bottom; the Stop hook reads this heading)
-0. WAITING 2026-12-12 on: deploy started after b93a48f (first /scoreboard.json). (S40) PLAN = data/scoreboard.json, now scored each deploy from the same fetch (04373fe). 59 unknown rows measured 12-12 (archive facts). Next: gaps alerts 514/761, nuclear 373/383; 1-layer GeoParquet prototype. No new layers until UNKNOWN is 0.  Reopened A1 A2 P1 A8 P8.
+0. WAITING 2026-12-12 on: site.yml + deploy after e4bba79 (one batch: quiet pages, S14 one globe, scoreboard, heritage, T13). (S40) Then check live: 8 ex-404 pages, /scoreboard.json. Next gaps: alerts 514/761, nuclear 373/383. Reopened A1 A2 P1 A8 P8.
 HOW: ops/harness/hard-rules.json (16 rules, test hard-rules.test.mjs) + docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md (prompts, definition of done). No layer is done until R2 browser proof.
-1. WAITING 2026-12-12 on: deploy 49048526992. (S40) Then read live /scoreboard.json, heritage ~3,336, heat table link to local-firms (T13 77f090a). P6 video waits on NPS key run (item 12); preview-globe removal (Q1) waits on owner S14.
+1. TODO 2026-12-12 No mid-work deploys (owner 12-12): daily auto deploy only, final deploy before go-live. (S40) Launch 12-19. Owner defaults: S2 S4 S13 S17 S27 S28. Mine: S20 age label, S23 failure states, S12 legend/card, S16 S17 phone, S5 S6 first screen, S19 ranges, S29 events, S30 a11y, S24 rollback, S25 heartbeat. Then owner checklist + ChatGPT GO.
 1b. WAITING 2026-12-12 on: browser run 49048924740 (5 layers, new overlay-paint detector 7d77081). (S40) A8 card proof: 34 of 83 layers no card in run 48985466628; probe guesses screen points (tests/browser/engine-layers.browser.test.mjs:72). Use the engine's own pick (gev/src/render/cesium/nativeClick.js). T05 390 px shot.
 2. OWNER: finish BODS, Network Rail, opentransportdata.swiss, ECMWF (GloFAS) with a password; Estonia DATEX; sign in to TDX and 511NY (saved logins) to copy keys; go-live word; Iceland pictures; replies to IAEA (page link) and GBIF; UCDP token; Fuel UK; Roundshot; Sweden login; FAA WeatherCams email
 4. OWNER before go-live: send a test mail to the contact address; Search Console; then say "go live". IAEA wants the nuclear page link.

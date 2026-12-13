@@ -71,6 +71,8 @@ async function check(job, view) {
 // ponytail: candidates are entities with a position (viewer, data sources, context store); primitive-only layers
 // report card:false why "no-clickable-point" rather than a fake pass. Add a primitive projector if many land there.
 async function clickForCard(page, view) {
+  // a visitor closes the engine's "Map Stories" welcome box first (run 49048924740: it covered the globe on every view)
+  await page.getByRole('button', { name: /^not now$/i }).first().click({ timeout: 2000 }).catch(() => {});
   const pts = await page.evaluate(([w, h]) => {
     const G = window.__godsEyeView, C = window.__CESIUM__, V = G?.viewer;
     if (!V || !C) return null;

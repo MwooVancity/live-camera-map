@@ -33,3 +33,7 @@ test('quiet pages are not noindex and stay in the sitemap', () => {
   assert.doesNotMatch(readFileSync(new URL('../src/pages/layers/[silo]/[layer].astro', import.meta.url), 'utf8'), /noindex=\{d\.quiet\}/);
   assert.doesNotMatch(readFileSync(new URL('../src/pages/sitemap.xml.js', import.meta.url), 'utf8'), /!x\.d\.quiet/);
 });
+test('S20: a page carries the data\'s own time, not only our fetch time', () => {
+  const d = layerPage(page('tsunami'), tsunami(MIN), [], now);
+  assert.equal(d.asof, '2026-12-12T11:00:00Z');
+});
