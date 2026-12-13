@@ -6,7 +6,7 @@ import { layerFeatures } from './[id].geojson.js';
 import { ZOOM_ALL } from '../../lib/layer-looks.mjs';
 
 export const getStaticPaths = () => ZOOM_ALL.map((id) => ({ params: { id } }));
-const COLS = ['name', 'time', 'level', 'rank', 'description', 'website'];
+const COLS = ['name', 'time', 'note', 'level', 'rank', 'description', 'website']; // every field the entry's display asks for (12-13: 'note' missing made the engine say 'column not found')
 
 export function parquetOf(features) {
   const pts = features.filter((f) => f.geometry?.type === 'Point');

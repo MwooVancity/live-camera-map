@@ -31,6 +31,13 @@ test('non-point shapes are left out, never written broken', async () => {
   const poly = { type: 'Feature', geometry: { type: 'Polygon', coordinates: [[[0, 0], [1, 0], [1, 1], [0, 0]]] }, properties: { name: 'x' } };
   assert.equal((await read([poly, pt(1, 1, 'ok')])).length, 1);
 });
+test('the engine reads every column the REAL entry display asks for (12-13 live: "parquet column not found: note")', async () => {
+  const { readFileSync } = await import('node:fs');
+  const e = JSON.parse(readFileSync(new URL('../../ops/deploy/engine-entries.json', import.meta.url), 'utf8')).entries.find((x) => x.id === 'ga-parks-all');
+  const buf = parquetOf([pt(1, 2, 'x')]);
+  const back = await readGeoParquetFeatures(e, e.source.url, { fetchImpl: async () => new Response(buf) });
+  assert.equal(back.length, 1);
+});
 test('every "all, zoom in" entry passes the engine\'s own manifest check', async () => {
   const { validateLibraryManifest } = await import('../../gev/src/library/manifest.js');
   const { readFileSync } = await import('node:fs');
