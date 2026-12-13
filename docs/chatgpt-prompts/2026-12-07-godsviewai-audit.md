@@ -105,3 +105,7 @@ Not done: 390 px phone again (resize_window 390x844 said success; two later scre
 - Red circles off Guinea and Somalia: hover label "Piracy" (default overlay).
 - godseyeview.space ("Sentinel Eye"): fake terminal boot; "click to skip" opened a payhip.com ebook pop-under tab (closed). Globe with Aircraft 0 + "FEED FAULT: FLIGHTS", Seismic (USGS 24h) 226, Natural events 300, ISS; modes Space/Orbit/Street, optics Optical/NVG/Thermal/Noir; ebook ad rail.
 - For us: quake card with full place, positive depth, linked source, felt reports, cameras; plain "not available yet" for dead feeds; no pop-unders or time limit.
+
+## Argos Atlas homepage, 2026-12-13 04:15 UTC (390 px phone seen, Chrome DevTools mobile emulation)
+Read from https://argosatlas.com/ on a 390 px phone view (no sideways scroll): title "200,000+ live cameras"; counters CAMERAS 234,052, FLIGHTS NOW 9,882, SHIPS NOW 19,789, VERIFIED EVENTS 1,561, AIRPORTS 47,927, PORTS 1,078, POWER PLANTS 34,936, COMPANIES 4,123, PEOPLE 1,594. "Free account in one click"; a paid sale banner. Their sources for 234,052 cameras: not checked (attributions page not read this run).
+Ours 12-13: 29,411 traffic cameras (+ river, nature, buoy, park, volcano, Iceland cameras), airports 5,282 (large + medium only, ops/importers/layers.mjs airports), power plants 44,309, ports 3,809, ships Finland only. Gaps by size: cameras, airports (OurAirports small airports), ships.

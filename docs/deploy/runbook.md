@@ -32,3 +32,10 @@ GitHub drops most scheduled runs, so the server starts them (`ops/deploy/gh-trig
 - `47 */3 * * *` production.yml; `17,47 * * * *` health.yml; `17 * * * *` map-freshness.yml.
 - `0 3 2 * *` `ops/deploy/osm-monthly.sh` (monthly OpenStreetMap points, disk and memory guards).
 - `/etc/cron.weekly/wtc-docker-prune`: prunes Docker images and build cache older than 7 days (from `server-setup.sh`).
+
+## Operations facts (S14, measured 12-12)
+- Deploy stages (run 49041481386, 31 min): refresh feeds 5.5 min, camera health check 15 min (skipped on hand-started deploys when the live result is under 12 h old), build 8 min, upload 0.5 min.
+- Schedule: production every 3 h, but GitHub ran it only 3 times in 2 days; map-freshness (hourly) restarts it when map data is over 9 h old and no run started in 6 h (S25).
+- Backups: the code and the data lists are in git; every feed is re-fetched by the importers, so a lost deploy is rebuilt by running production. Last good deploys stay in Cloudflare Pages (rollback above, drill run 49064786417).
+- Server (live.godsatlas.com, Hetzner): runs the unmodified engine and the OSM line jobs only. If it fails, the site and the static map stay up on Cloudflare; OSM lines pause until it is back (S27, up to 7 days).
+- Threats: secrets only in GitHub secrets (never in files); the site is static (no backend, no accounts); outside data is checked before use (positions, value ranges, licences).

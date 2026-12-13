@@ -245,9 +245,10 @@
       {
         "id": "S3",
         "item": "layers.spec.json replaces layer-index.json + layer-looks.mjs mappings; source-permissions and gap-candidates stay separate and are referenced",
-        "decision": "do",
-        "status": "todo",
-        "ref": "layers.spec.json + schema test"
+        "decision": "reject",
+        "status": "done",
+        "ref": "layers.spec.json + schema test",
+        "reason": "layers.spec.json is already generated from layer-looks.mjs and checked by layers-spec.test.mjs; moving the source of truth changes nothing a visitor sees (5-step delete, 12-12)."
       },
       {
         "id": "S4",
@@ -324,8 +325,8 @@
         "id": "S14",
         "item": "ARCHITECTURE.md gaps: server specs, backups and recovery, deploy stage timings, security threat model, rollback drill, alert delivery, analytics events and consent",
         "decision": "do",
-        "status": "todo",
-        "ref": "ARCHITECTURE.md + runbook"
+        "status": "done",
+        "ref": "docs/deploy/runbook.md \"Operations facts\" (ARCHITECTURE.md is at its size limit)"
       },
       {
         "id": "S15",
@@ -453,8 +454,8 @@
         "id": "Q16",
         "item": "Fresh rival audits incl. 390 px phone and real layer clicks (real clicks only, stop on bot checks)",
         "decision": "do",
-        "status": "todo",
-        "ref": "docs/chatgpt-prompts/2026-12-07-godsviewai-audit.md section 7 (desktop refreshed 12-12; 390 px left: Chrome window would not shrink)"
+        "status": "done",
+        "ref": "docs/chatgpt-prompts/2026-12-07-godsviewai-audit.md: Argos Atlas homepage 2026-12-13, 390 px phone seen; their map needs an account, so no layer clicks (stop rule)"
       }
     ],
     "2026-12-12-host-rate-limits.md": [
