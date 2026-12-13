@@ -7,7 +7,7 @@ HOW: ops/harness/hard-rules.json (R1-R16) + docs/chatgpt-prompts/2026-12-10-be-l
 13. WAITING 2026-12-13 on: next daily deploy. ONLY CLAUDE WORK LEFT = PAGE TESTING, once per layer (owner 12-13: no re-audits): walk each layer page + globe as visitor and agency (phone + desktop), screenshot, fix; results in data/our-drawn.json (61 left, lower BACKLOG_MAX; row entryHash goes stale when the layer changes). Then rerun the browser probe; then the held drafts go.
 15. WAITING 2026-12-13 on: rebuild-chain run 49143183123 (fired by itself 17:52 UTC, sleeping) to start production ~20:40 UTC. Then check: production started by github-actions, and sun/milair/faastatus/aurora non-empty.
 16. WAITING 2026-12-13 on: next chain-started production run (~20:40 UTC). Run 49139673656 = 33 min: health check 886 s, build 538 s, feeds 375 s. production.yml reuses a <12 h health result on non-schedule runs, so chain runs should be ~18 min: measure it.
-17. OWNER 2026-12-13 ask Acartia (acartia.io/about, CONTACT US) for its data licence: the engine whale layer uses it and the site states none (row needsHumanReview). Ships wait on AISStream key+terms (item 14).
+17. TODO 2026-12-13 (SPEC S15) EDGE-CASES.md holds every open edge case (owner 12-13). Next there: iNaturalist through a licence-filtered proxy so the engine whale/nature layer gets the source. Owner there: AISStream key, Acartia licence.
 1. OWNER 2026-12-13 look-and-tick checklist on staging (phone + desktop; P11 real phone), then ChatGPT GO. Launch 12-19; no mid-work deploys.
 2. OWNER: keys/logins: BODS, Network Rail, opentransportdata.swiss, ECMWF, Estonia DATEX, TDX, 511NY, UCDP, Fuel UK, Roundshot, Sweden, Ontario 511.
 2b. OWNER 12-13: 5 Gmail drafts held (IAEA, GBIF, TrafficWatchNI, Global Fishing Watch, Gatineau). Freesound: their form. Traffic Scotland: Data Hub sign-up. Edmonton: call 780-496-5656. Analytics popup: keep Google Analytics (popup is the law) or switch to cookieless Cloudflare Web Analytics.
@@ -18,7 +18,6 @@ HOW: ops/harness/hard-rules.json (R1-R16) + docs/chatgpt-prompts/2026-12-10-be-l
 
 ## Facts to keep
 - 12-13 item 17 closed: 44 remaining ga- layers vs engine (helper, spot-checked worldCameras.js:66, DATA_SOURCES.md:851): 0 to switch, 8 overlap but add (airports, peaks, viewpoints, parks, ev*, emscfelt, tsunami, drought, aqhi), rest none. Licences re-read at source: OSM, Wikidata, USGS, EMODnet.
-- 12-13 accepted risks: whale panel iNat 403 text; chain stops on a cancelled wait (daily cron restarts); truth hook passes the 2nd attempt.
 - 12-13 claim re-audit: 11 overlap pairs read in engine code (0aba47e: milair, fires, whales now engine layers; rows news, ships, volcanoes, wind_us, ports, powerplants+EIA; nuclear row corrected). Licence: 14 used allowed rows rest on gev/DATA_SOURCES.md only (owner rule 11-26); bicing no licence (owner kept).
 - 12-13 browser re-run 49131458480 (finder c1723c8): nuclear zoom+card OK; earthquakes are one primitive, no per-point target; Stories teaser = engine gevStoriesPopSeen, hidden in embed=1.
 - 12-12 T3 (S15): /map/?lib= shows "not available yet" + reason for 0-feature layers (R13); T04 bare ?lib= uses title. T08: R14 guard site-ci.test.mjs. T05: R3 guard mapping-contract.test.mjs. T07: bg hook.

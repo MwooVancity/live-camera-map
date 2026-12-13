@@ -77,7 +77,7 @@ export function decide(tool, input) {
   if (tool === 'Write' && typeof input.file_path === 'string' && /\.md$/i.test(input.file_path)) {
     const full = resolve(ROOT, input.file_path), rel = relative(ROOT, full).replaceAll('\\', '/');
     // 2026-12-11 owner approved six planning documents ("ok. do it all"): SPEC.md and ARCHITECTURE.md join plan.md and CLAUDE.md.
-    if (!rel.startsWith('..') && !isAbsolute(rel) && !/^docs\/(archive|chatgpt-prompts)\//.test(rel) && !/^(SPEC|ARCHITECTURE)\.md$/.test(rel) && !existsSync(full)) {
+    if (!rel.startsWith('..') && !isAbsolute(rel) && !/^docs\/(archive|chatgpt-prompts)\//.test(rel) && !/^(SPEC|ARCHITECTURE|EDGE-CASES)\.md$/.test(rel) /* 12-13 owner: edge-case log, linked from plan.md */ && !existsSync(full)) {
       return 'no new .md files. Tasks and decisions go in plan.md (one line each); long evidence goes at the end of its packet in docs/chatgpt-prompts/.';
     }
   }

@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execSync } from 'node:child_process';
 
-const OK = /^(SPEC\.md|ARCHITECTURE\.md|plan\.md|CLAUDE\.md|README\.md|site\/PAGES\.md|data\/camera-registry\/README\.md|docs\/deploy\/runbook\.md|docs\/(chatgpt-prompts|archive|source-audits)\/.*|gev\/.*)$/;
+const OK = /^(EDGE-CASES\.md|SPEC\.md|ARCHITECTURE\.md|plan\.md|CLAUDE\.md|README\.md|site\/PAGES\.md|data\/camera-registry\/README\.md|docs\/deploy\/runbook\.md|docs\/(chatgpt-prompts|archive|source-audits)\/.*|gev\/.*)$/;
 test('no Markdown file outside the allowed docs', () => {
   const stray = execSync('git ls-files "*.md"', { encoding: 'utf8' }).split('\n').filter(Boolean).filter((f) => !OK.test(f) && !f.includes('node_modules/'));
   assert.deepEqual(stray, []);
