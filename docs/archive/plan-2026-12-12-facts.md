@@ -18,3 +18,8 @@
 
 - 12-13 Tested 12-13: P7 near-dupes 2,015 same-name pairs within ~1 km, mostly real OSM points, merge rejected; PortWatch off; guides match SPEC.
 - 12-13 Done: S5 S6 S16 S19 S20 S23 S24 S25 S29 S30, review rows 27 -> 2 (P6 NPS video, P11 real phone). Server map now auto-redeploys when it lacks an entry (433a5c3).
+
+- 12-12 SPEC approved by owner. Speed plan (2026-12-12-speed-plan.md) a-f done 12-12 (deploy 21 min, browser 11 min); g health schedule skipped: hand deploys already reuse health (production.yml:98). Then docs/chatgpt-prompts/actions.json rows in SPEC order.
+- 12-12 T11: layers.spec.json 78 rows: 73 engine-linked (59 library + 14 native), 5 none; 70 have a page. Test layers-spec 78 OK.
+- 12-12 T11 (P11) phone: emulator Android 15 (API 35) Chrome 124, SwiftShader. Cold: /layers/hazards/ load 1.3 s, preview globe 2.4 s; /map/ load 0.4-8.9 s; engine page load 3.7-4.8 s; Cesium globe BLACK at 70 s. Real phone needed.
+- 12-12 T09: engine draws aurora spacewx drought (one-card datasets) + gbif tiles (CSP: api.gbif.org only); ratchet 1. Left: heat (every GIBS fire layer is .mvt, read 12-12); browser proof of the 4.

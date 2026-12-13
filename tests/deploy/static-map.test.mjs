@@ -127,6 +127,8 @@ test('the built map carries our name; GEV licence ships beside it', async () => 
   const { rebrand } = await import('../../ops/deploy/build-static-map.mjs');
   // owner 2026-12-06: "We're not God's eye view, we're God's atlas. Change it all."
   assert.equal(rebrand(`<title>God's Eye View</title>`), `<title>God's Atlas</title>`);
+  // 12-13 audit: a translated tagline keyed by the old English text is replaced too, not left in German
+  assert.equal(rebrand('{"NO PLACE LEFT BEHIND":"KEIN ORT BLEIBT ZURÜCK"}'), '{"PUBLIC CAMERA LINKS, ONE MAP":"PUBLIC CAMERA LINKS, ONE MAP"}');
   assert.equal(rebrand(`<meta content="God's Eye">`), `<meta content="God's Atlas">`);
   // 2026-12-11: the header wordmark is split ("GOD'S EYE " + accent "VIEW") and stayed God's Eye View on the live map (SPEC S28)
   assert.equal(rebrand(`[te("GOD'S EYE "),X("span",{class:"title-accent"},"VIEW")]`), `[te("GOD'S "),X("span",{class:"title-accent"},"ATLAS")]`);

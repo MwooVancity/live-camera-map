@@ -136,6 +136,8 @@ export function registryRows(root = ROOT) {
 export const BRAND = [
   [/God('|&#39;|&#x27;|’|\\')s Eye(?: View)?(?![\w-])/g, (_, q) => `God${q}s Atlas`], // keeps the original apostrophe form, so quoting in HTML/JS stays valid
   [/NO PLACE LEFT BEHIND/g, 'PUBLIC CAMERA LINKS, ONE MAP'],
+  // translations are keyed by the English text: after the key above is renamed, its translated value ("KEIN ORT BLEIBT ZURÜCK"...) still showed (audit 12-13)
+  [/("PUBLIC CAMERA LINKS, ONE MAP"\s*:\s*)"[^"]*"/g, '$1"PUBLIC CAMERA LINKS, ONE MAP"'],
   [/ENTER GOD MODE/g, 'EXPLORE THE MAP'],
   [/Live spatial intelligence in the browser\./g, 'Official traffic cameras and live world data on one map.'],
   [/GEV Stories/g, 'Map Stories'],

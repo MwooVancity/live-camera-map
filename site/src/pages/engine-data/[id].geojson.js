@@ -14,7 +14,8 @@ export const ring = (flat) => { const pts = line(flat); if (pts.length && pts[0]
 // Q10: every feature carries a source time for its card: the row's own time, else the time the source stamped on the whole file.
 // Unparseable times fall through, never "Invalid Date"; nothing at all = "Unknown" (CLAUDE.md: missing = "Unknown").
 const iso = (t) => { const ms = typeof t === 'string' ? Date.parse(t) : NaN; return Number.isFinite(ms) ? new Date(ms).toISOString() : ''; };
-export const timeOf = (r, p) => { const t = [r.time, r.updated, r.at, r.obs, p?.asof, p?.fetchedAt].map(iso).find(Boolean); return t ? at(t) : 'Unknown'; };
+// an item's own time first; else say it is when we checked the list, not a time of the item (walkthrough 12-13)
+export const timeOf = (r, p) => { const own = [r.time, r.updated, r.at, r.obs].map(iso).find(Boolean); if (own) return at(own); const t = [p?.asof, p?.fetchedAt].map(iso).find(Boolean); return t ? 'list checked ' + at(t) : 'Unknown'; };
 // A1 data-integrity: how many map rows the source gave vs how many we kept; a cut is said on every card, never silent
 export const integrity = (sourceCount, keptCount) => ({ sourceCount, keptCount, capped: keptCount < sourceCount,
   ...(keptCount < sourceCount ? { note: `Showing ${keptCount.toLocaleString('en-US')} of ${sourceCount.toLocaleString('en-US')}, spread across the globe (map limit)` } : {}) });
@@ -39,7 +40,10 @@ export function spread(items, max, cellOf) {
 // (gev data/entityContext.js recordDescription, recordLinks). So info lines go into description, the link into website.
 export const forCard = (f) => {
   const pr = f.properties || {}, info = ['info1', 'info2', 'info3'].map((k) => pr[k]).filter(Boolean);
-  return { ...f, properties: { ...pr, ...(info.length ? { description: info.join('. ').replace(/\.\./g, '.'), facts: info.slice(0, 2).join(' · ') } : {}), ...(/^https?:\/\//.test(pr.link || '') ? { website: pr.link } : {}) } };
+  // the engine's full card lists every property as a fact except __gev* names (gev/src/data/entityContext.js:367):
+  // internal fields move under __gev so a visitor never sees "Level: High", "Rank: 612" or the info lines three times
+  const { level, rank, link, info1, info2, info3, ...shown } = pr;
+  return { ...f, properties: { ...shown, ...(level !== undefined ? { __gevLevel: level } : {}), ...(rank !== undefined ? { __gevRank: rank } : {}), ...(info.length ? { description: info.join('. ').replace(/\.\./g, '.'), facts: info.slice(0, 2).join(' · ') } : {}), ...(/^https?:\/\//.test(link || '') ? { website: link } : {}) } };
 };
 export const level =(s) => (s >= 0.5 ? 'high' : s >= 0.25 ? 'mid' : 'low');
 

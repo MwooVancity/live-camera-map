@@ -6,7 +6,7 @@ import { layerFeatures } from './[id].geojson.js';
 import { ZOOM_ALL } from '../../lib/layer-looks.mjs';
 
 export const getStaticPaths = () => ZOOM_ALL.map((id) => ({ params: { id } }));
-const COLS = ['name', 'time', 'note', 'facts', 'level', 'rank', 'description', 'website']; // every field the entry's display asks for (12-13: 'note' missing made the engine say 'column not found')
+const COLS = ['name', 'time', 'note', 'facts', '__gevLevel', '__gevRank', 'description', 'website']; // every field the entry's display asks for (12-13: 'note' missing made the engine say 'column not found')
 
 export function parquetOf(features) {
   const pts = features.filter((f) => f.geometry?.type === 'Point');
@@ -16,7 +16,7 @@ export function parquetOf(features) {
   return parquetWriteBuffer({
     columnData: [
       { name: 'geometry', data: pts.map((f) => f.geometry), type: 'GEOMETRY' },
-      ...COLS.map((c) => (c === 'rank' ? { name: c, data: pts.map((f) => f.properties.rank ?? 0), type: 'INT32' } : { name: c, data: pts.map((f) => String(f.properties[c] ?? '')), type: 'STRING' })),
+      ...COLS.map((c) => (c === '__gevRank' ? { name: c, data: pts.map((f) => f.properties.__gevRank ?? 0), type: 'INT32' } : { name: c, data: pts.map((f) => String(f.properties[c] ?? '')), type: 'STRING' })),
     ],
     kvMetadata: [{ key: 'geo', value: JSON.stringify(geo) }],
   });

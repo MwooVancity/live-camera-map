@@ -42,8 +42,9 @@ try {
   const get = async (id) => (await (await route.GET({ params: { id } })).json()).features;
   const q = await get('quakes'), byPlace = (p) => q.find((f) => f.properties.name.endsWith(p)).properties.time;
   assert.equal(byPlace('A'), '2020-01-02 03:04 UTC', 'row time must reach the feature');
-  assert.equal(byPlace('B'), card, 'row without time must fall back to the source file time');
-  assert.equal(byPlace('C'), card, 'unparseable row time must fall back to the source file time');
+  // 12-13: a fallback says it is when the list was checked, not a time of the item
+  assert.equal(byPlace('B'), 'list checked ' + card, 'row without time must fall back to the source file time, labelled as our check');
+  assert.equal(byPlace('C'), 'list checked ' + card, 'unparseable row time must fall back to the source file time, labelled as our check');
   const fx = loadLayers(file), probs = ageProblems(fx, now);
   assert.ok(probs.some((x) => x.startsWith('fires: asof')), 'stale layer must be flagged');
   assert.ok(probs.includes('nosuchlayer: timed layer has no MAX_AGE_H entry'), 'timed layer without MAX_AGE_H must be flagged');
@@ -71,7 +72,7 @@ try {
   for (const { params } of route.getStaticPaths()) for (const f of await get(params.id)) {
     // A7: every served layer is within its max age (stale ones are hidden by freshPart; this proves it)
     assert.deepEqual(ageProblems({ [params.id]: real[params.id] }, Date.now()), [], `${params.id}: served while stale`);
-    n++; assert.match(f.properties.time, /^\d{4}-\d\d-\d\d \d\d:\d\d UTC$/, `${params.id}: feature without a source time`);
+    n++; assert.match(f.properties.time, /^(list checked )?\d{4}-\d\d-\d\d \d\d:\d\d UTC$/, `${params.id}: feature without a source time`);
   }
   console.log(`source-time: ${n} real features all carry a source time; line, fallback and card checks pass`);
 } finally { rmSync(dir, { recursive: true, force: true }); }

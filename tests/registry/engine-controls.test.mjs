@@ -23,8 +23,8 @@ for (const e of entries) {
   const d = e.display;
   for (const k of ['colorBy', 'rank', 'label', 'fields']) assert.ok(d[k], `${e.id}: missing ${k}`);
   for (const s of [NaN, -1, 0, 0.24, 0.25, 0.49, 0.5, 1, 7]) assert.ok(Object.hasOwn(d.colorBy.colors, level(s)), `${e.id}: level(${s}) not coloured`);
-  const c = Object.values(d.colorBy.colors);
-  assert.equal(new Set(c).size, c.length, `${e.id}: two levels share a colour`);
-  assert.equal(d.colorBy.field, 'level');
+  // 12-13: same legend label = same colour (the engine merges same-label groups); different label = different colour
+  for (const x of ['high', 'mid', 'low']) for (const y of ['high', 'mid', 'low']) if (x < y) assert.equal(d.colorBy.colors[x] === d.colorBy.colors[y], d.colorBy.labels[x] === d.colorBy.labels[y], `${e.id}: ${x}/${y} colour must match exactly when the label matches`);
+  assert.equal(d.colorBy.field, '__gevLevel'); // hidden from the engine's full card (gev/src/data/entityContext.js:367)
 }
 console.log(`engine-controls: ${entries.length} entries; manifest keys ${keys.join(',')}; switches/filters/sliders BLOCKED (not in manifest)`);

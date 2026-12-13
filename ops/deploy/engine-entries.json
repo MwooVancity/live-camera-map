@@ -6,7 +6,7 @@
    "family": "infrastructure",
    "title": "Airports",
    "provider": "OurAirports open data",
-   "description": "Airports, refreshed by God's Atlas from the source.",
+   "description": "Airports on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -28,10 +28,10 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
-      "mid": "#ffb547",
+      "mid": "#ff5a5f",
       "low": "#39d0ff"
      },
      "labels": {
@@ -41,7 +41,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -61,7 +61,7 @@
    "family": "environment",
    "title": "PM2.5 stations",
    "provider": "OpenAQ",
-   "description": "PM2.5 stations, refreshed by God's Atlas from the source.",
+   "description": "PM2.5 stations on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -83,7 +83,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -96,7 +96,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -116,7 +116,7 @@
    "family": "weather",
    "title": "Canada air quality",
    "provider": "Environment and Climate Change …",
-   "description": "Canada air quality, refreshed by God's Atlas from the source.",
+   "description": "Canada air quality on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -143,7 +143,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -156,7 +156,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -176,7 +176,7 @@
    "family": "environment",
    "title": "Ocean robot floats (Argo)",
    "provider": "Argo GDAC weekly profile index",
-   "description": "Ocean robot floats (Argo), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "Ocean robot floats (Argo) on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -198,7 +198,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -211,7 +211,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -253,7 +253,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -266,7 +266,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -286,7 +286,7 @@
    "family": "events",
    "title": "City bike stations",
    "provider": "Oslo / Bergen / Trondheim Bysyk…",
-   "description": "City bike stations, refreshed by God's Atlas from the source.",
+   "description": "City bike stations on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -313,10 +313,10 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
-      "mid": "#ffb547",
+      "mid": "#ff5a5f",
       "low": "#39d0ff"
      },
      "labels": {
@@ -326,7 +326,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -346,7 +346,7 @@
    "family": "events",
    "title": "Fireballs seen from orbit",
    "provider": "NASA GLM bolide detections",
-   "description": "Fireballs seen from orbit, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "Bright meteors (bolides) caught by the GOES lightning mappers in the past 90 days, on a 3D globe with time and satellite. From NASA.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -368,7 +368,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -381,7 +381,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -401,7 +401,7 @@
    "family": "infrastructure",
    "title": "US border wait times",
    "provider": "US CBP Border Wait Times",
-   "description": "US border wait times, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "US border wait times on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -428,7 +428,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -441,7 +441,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -461,7 +461,7 @@
    "family": "environment",
    "title": "Buoy cameras at sea",
    "provider": "NOAA NDBC buoy camera list",
-   "description": "Buoy cameras at sea, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "Cameras on NOAA weather buoys far out at sea, each with its latest panorama, time and position.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -488,7 +488,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -501,7 +501,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -521,7 +521,7 @@
    "family": "weather",
    "title": "Canada weather alerts",
    "provider": "Environment and Climate Change …",
-   "description": "Canada weather alerts, refreshed by God's Atlas from the source.",
+   "description": "Canada weather alerts on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -548,7 +548,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -561,7 +561,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -581,7 +581,7 @@
    "family": "environment",
    "title": "Coral bleaching heat stress",
    "provider": "NOAA Coral Reef Watch 5km virtu…",
-   "description": "Coral bleaching heat stress, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "Coral bleaching heat stress on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -603,7 +603,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -616,7 +616,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -658,7 +658,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -671,7 +671,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -691,7 +691,7 @@
    "family": "weather",
    "title": "Germany weather warnings",
    "provider": "Deutscher Wetterdienst warnings…",
-   "description": "Germany weather warnings, refreshed by God's Atlas from the source.",
+   "description": "Germany weather warnings on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -718,7 +718,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -731,7 +731,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -751,7 +751,7 @@
    "family": "events",
    "title": "Felt reports",
    "provider": "EMSC felt reports",
-   "description": "Felt reports, refreshed by God's Atlas from the source.",
+   "description": "Felt reports on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -773,7 +773,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -786,7 +786,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -806,7 +806,7 @@
    "family": "events",
    "title": "Whole Earth photos (DSCOVR)",
    "provider": "NASA EPIC",
-   "description": "Whole Earth photos (DSCOVR), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "Whole Earth photos (DSCOVR) on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -828,7 +828,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -841,7 +841,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -861,7 +861,7 @@
    "family": "infrastructure",
    "title": "EV charging in Germany",
    "provider": "Bundesnetzagentur Ladesaeulenre…",
-   "description": "EV charging in Germany, refreshed by God's Atlas from the source.",
+   "description": "Public EV charging in Germany from the federal charging register: stations, charge points and fast chargers for each district.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -888,7 +888,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -901,7 +901,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -921,7 +921,7 @@
    "family": "infrastructure",
    "title": "EV charging in France",
    "provider": "Base nationale des IRVE",
-   "description": "EV charging in France, refreshed by God's Atlas from the source.",
+   "description": "Public EV charging in France from the national IRVE file: stations, charge points, fast chargers and operators for each departement.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -948,7 +948,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -961,7 +961,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -981,7 +981,7 @@
    "family": "infrastructure",
    "title": "EV chargers (world)",
    "provider": "Open Charge Map API v3",
-   "description": "EV chargers (world), refreshed by God's Atlas from the source.",
+   "description": "EV chargers (world) on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1003,10 +1003,10 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
-      "mid": "#ffb547",
+      "mid": "#ff5a5f",
       "low": "#39d0ff"
      },
      "labels": {
@@ -1016,7 +1016,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -1036,7 +1036,7 @@
    "family": "movement",
    "title": "US airport delays and closures",
    "provider": "FAA NAS Status airport status i…",
-   "description": "US airport delays and closures, refreshed by God's Atlas from the source.",
+   "description": "US airport delays and closures on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1063,11 +1063,11 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
-      "low": "#39d0ff"
+      "low": "#ffb547"
      },
      "labels": {
       "high": "Delay or closure listed",
@@ -1076,7 +1076,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -1096,7 +1096,7 @@
    "family": "events",
    "title": "Active US wildfires",
    "provider": "NIFC WFIGS",
-   "description": "Active US wildfires, refreshed by God's Atlas from the source.",
+   "description": "Active US wildfires on a 3D globe with their mapped outline, acres burned, containment and the road cameras closest to each fire.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1123,7 +1123,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -1136,7 +1136,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -1156,7 +1156,7 @@
    "family": "weather",
    "title": "England flood warnings",
    "provider": "Environment Agency flood-monito…",
-   "description": "England flood warnings, refreshed by God's Atlas from the source.",
+   "description": "England flood warnings on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1183,11 +1183,11 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
-      "low": "#39d0ff"
+      "low": "#ffb547"
      },
      "labels": {
       "high": "Flood warning",
@@ -1196,7 +1196,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -1216,7 +1216,7 @@
    "family": "infrastructure",
    "title": "Cheapest diesel (France)",
    "provider": "Prix des carburants en France, …",
-   "description": "Cheapest diesel (France), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "Cheapest diesel (France) on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1243,7 +1243,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -1256,7 +1256,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -1309,7 +1309,7 @@
    "family": "environment",
    "title": "World Heritage sites",
    "provider": "Wikidata Query Service",
-   "description": "World Heritage sites, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "World Heritage sites on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1331,7 +1331,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -1344,7 +1344,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -1364,7 +1364,7 @@
    "family": "weather",
    "title": "Iceland weather webcams (IMO)",
    "provider": "Icelandic Met Office web cameras",
-   "description": "Iceland weather webcams (IMO), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "Iceland weather webcams (IMO) on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1391,7 +1391,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -1404,7 +1404,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -1424,7 +1424,7 @@
    "family": "environment",
    "title": "Wildlife sightings (iNaturalist)",
    "provider": "iNaturalist research-grade obse…",
-   "description": "Wildlife sightings (iNaturalist), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "The newest research-grade iNaturalist sightings with open licences: species, place, time, observer and photo, on a 3D globe.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1446,7 +1446,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -1459,7 +1459,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -1479,7 +1479,7 @@
    "family": "events",
    "title": "Volcano cameras (Japan)",
    "provider": "Japan Meteorological Agency vol…",
-   "description": "Volcano cameras (Japan), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "Volcano cameras (Japan) on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1506,7 +1506,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -1519,7 +1519,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -1539,7 +1539,7 @@
    "family": "weather",
    "title": "Japan weather warnings",
    "provider": "Japan Meteorological Agency war…",
-   "description": "Japan weather warnings, refreshed by God's Atlas from the source.",
+   "description": "Japan weather warnings on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1566,11 +1566,11 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
-      "low": "#39d0ff"
+      "low": "#ffb547"
      },
      "labels": {
       "high": "Warning or stronger",
@@ -1579,7 +1579,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -1599,7 +1599,7 @@
    "family": "events",
    "title": "Bright meteors (yesterday)",
    "provider": "Global Meteor Network daily tra…",
-   "description": "Bright meteors (yesterday), refreshed by God's Atlas from the source.",
+   "description": "Bright meteors (yesterday) on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1621,7 +1621,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -1634,7 +1634,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -1654,7 +1654,7 @@
    "family": "movement",
    "title": "Military aircraft",
    "provider": "adsb.lol",
-   "description": "Military aircraft, refreshed by God's Atlas from the source.",
+   "description": "Military aircraft on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1676,11 +1676,11 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
-      "low": "#39d0ff"
+      "low": "#ffb547"
      },
      "labels": {
       "high": "Emergency code 7500/7600/7700",
@@ -1689,7 +1689,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -1709,7 +1709,7 @@
    "family": "infrastructure",
    "title": "Mining areas",
    "provider": "Global-scale mining polygons v2",
-   "description": "Mining areas, refreshed by God's Atlas from the source.",
+   "description": "Every mine footprint mapped from satellite images worldwide, on a 3D globe, with the country and the land it uses. Maus et al. 2022.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1731,7 +1731,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -1744,7 +1744,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -1764,7 +1764,7 @@
    "family": "events",
    "title": "News",
    "provider": "GDELT 2.0 events and GKG",
-   "description": "News, refreshed by God's Atlas from the source.",
+   "description": "News on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1786,7 +1786,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -1799,7 +1799,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -1834,7 +1834,29 @@
     "maxZoom": 6
    },
    "display": {
-    "opacity": 0.8
+    "opacity": 0.8,
+    "legend": [
+     {
+      "label": "0 (clean air)",
+      "color": "#fffcab"
+     },
+     {
+      "label": "5 × 10^15 molecules/cm²",
+      "color": "#ffd65d"
+     },
+     {
+      "label": "1 × 10^16",
+      "color": "#ff9a29"
+     },
+     {
+      "label": "1.5 × 10^16",
+      "color": "#ff5217"
+     },
+     {
+      "label": "2 × 10^16 or more (heavy)",
+      "color": "#7f000e"
+     }
+    ]
    },
    "licence": {
     "name": "U",
@@ -1852,7 +1874,7 @@
    "family": "environment",
    "title": "National park webcams (US)",
    "provider": "National Park Service webcams l…",
-   "description": "National park webcams (US), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "Webcams in US national parks on a 3D globe, with the park, state, whether it streams video, and a picture where the park service gives one.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1879,7 +1901,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -1892,7 +1914,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -1912,7 +1934,7 @@
    "family": "infrastructure",
    "title": "Nuclear power plants",
    "provider": "Wikidata Query Service",
-   "description": "Nuclear power plants, refreshed by God's Atlas from the source.",
+   "description": "Nuclear power plants on a 3D globe with country, status (operating, shut down, under construction) and capacity in megawatts.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1934,7 +1956,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -1947,7 +1969,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -1967,7 +1989,7 @@
    "family": "infrastructure",
    "title": "US nuclear plants out today",
    "provider": "US Energy Information Administr…",
-   "description": "US nuclear plants out today, refreshed by God's Atlas from the source.",
+   "description": "US nuclear plants out today on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1994,7 +2016,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -2007,7 +2029,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -2027,7 +2049,7 @@
    "family": "environment",
    "title": "Parks and national parks",
    "provider": "Wikidata Query Service",
-   "description": "Parks and national parks, refreshed by God's Atlas from the source.",
+   "description": "Every national park and named park with a location in Wikidata, on a 3D globe, with its Wikipedia article and the road cameras nearby.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2049,10 +2071,10 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
-      "mid": "#ffb547",
+      "mid": "#ff5a5f",
       "low": "#39d0ff"
      },
      "labels": {
@@ -2062,7 +2084,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -2082,7 +2104,7 @@
    "family": "environment",
    "title": "Mountains and peaks",
    "provider": "Wikidata Query Service",
-   "description": "Mountains and peaks, refreshed by God's Atlas from the source.",
+   "description": "Every mountain with a recorded height in Wikidata, on a 3D globe, in metres and feet, with its Wikipedia article and the road cameras nearby.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2104,7 +2126,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -2117,7 +2139,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -2137,7 +2159,7 @@
    "family": "weather",
    "title": "Germany river levels",
    "provider": "PEGELONLINE",
-   "description": "Germany river levels, refreshed by God's Atlas from the source.",
+   "description": "Germany river levels on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2164,7 +2186,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -2177,7 +2199,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -2197,7 +2219,7 @@
    "family": "environment",
    "title": "Nature cameras (PhenoCam)",
    "provider": "PhenoCam Network cameras",
-   "description": "Nature cameras (PhenoCam), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "Research cameras photographing forests, grassland, farmland and tundra through the day, each with its latest picture. PhenoCam Network, CC BY 4.0.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2219,7 +2241,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -2232,7 +2254,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -2252,7 +2274,7 @@
    "family": "environment",
    "title": "World ports",
    "provider": "NGA World Port Index",
-   "description": "World ports, refreshed by God's Atlas from the source.",
+   "description": "World ports on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2274,11 +2296,11 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
-      "low": "#39d0ff"
+      "low": "#ffb547"
      },
      "labels": {
       "high": "Large or medium harbour",
@@ -2287,7 +2309,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -2307,7 +2329,7 @@
    "family": "infrastructure",
    "title": "Power plants",
    "provider": "OpenStreetMap",
-   "description": "Power plants, refreshed by God's Atlas from the source.",
+   "description": "Every power plant in OpenStreetMap with a known output, on a 3D globe: capacity, energy source, operator and start year, from OpenStreetMap.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2329,7 +2351,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -2342,7 +2364,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -2362,7 +2384,7 @@
    "family": "weather",
    "title": "River cameras (USGS)",
    "provider": "USGS river and stream cameras",
-   "description": "River cameras (USGS), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "About 950 US Geological Survey cameras at rivers and streams, each with its newest picture and a link to the water level and flow.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2389,7 +2411,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -2402,7 +2424,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -2422,7 +2444,7 @@
    "family": "weather",
    "title": "US rivers in flood",
    "provider": "NWS river gauges",
-   "description": "US rivers in flood, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "US rivers in flood on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2449,7 +2471,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -2462,7 +2484,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -2482,7 +2504,7 @@
    "family": "events",
    "title": "Radiation readings (Safecast)",
    "provider": "Safecast radiation measurements…",
-   "description": "Radiation readings (Safecast), refreshed by God's Atlas from the source.",
+   "description": "Radiation readings (Safecast) on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2504,7 +2526,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -2517,7 +2539,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -2552,7 +2574,29 @@
     "maxZoom": 6
    },
    "display": {
-    "opacity": 0.8
+    "opacity": 0.8,
+    "legend": [
+     {
+      "label": "0% ice",
+      "color": "#111111"
+     },
+     {
+      "label": "25%",
+      "color": "#5c00ff"
+     },
+     {
+      "label": "50%",
+      "color": "#00d98e"
+     },
+     {
+      "label": "75%",
+      "color": "#ffd400"
+     },
+     {
+      "label": "100% ice",
+      "color": "#ffffff"
+     }
+    ]
    },
    "licence": {
     "name": "U",
@@ -2570,7 +2614,7 @@
    "family": "movement",
    "title": "Ships",
    "provider": "Fintraffic / Digitraffic marine…",
-   "description": "Ships, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "Ships on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2597,7 +2641,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -2610,7 +2654,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -2630,7 +2674,7 @@
    "family": "weather",
    "title": "Snow depth (US stations)",
    "provider": "NOAA NOHRSC snow depth station …",
-   "description": "Snow depth (US stations), refreshed by God's Atlas from the source.",
+   "description": "Snow depth (US stations) on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2657,7 +2701,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -2670,7 +2714,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -2690,7 +2734,7 @@
    "family": "movement",
    "title": "Weather balloons",
    "provider": "SondeHub radiosonde telemetry A…",
-   "description": "Weather balloons, refreshed by God's Atlas from the source.",
+   "description": "Weather balloons on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2712,7 +2756,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -2725,7 +2769,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -2767,7 +2811,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -2780,7 +2824,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -2800,7 +2844,7 @@
    "family": "events",
    "title": "The Sun now (NASA SDO)",
    "provider": "NASA Solar Dynamics Observatory…",
-   "description": "The Sun now (NASA SDO), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "The Sun now (NASA SDO) on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2827,7 +2871,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -2840,7 +2884,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -2860,7 +2904,7 @@
    "family": "environment",
    "title": "Tide stations (US)",
    "provider": "US tide stations",
-   "description": "Tide stations (US), refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "Tide stations (US) on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2882,7 +2926,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -2895,7 +2939,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -2915,7 +2959,7 @@
    "family": "events",
    "title": "Buses and trolleys",
    "provider": "MBTA / MassDOT",
-   "description": "Buses and trolleys, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "Buses and trolleys on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2942,7 +2986,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -2955,7 +2999,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -2975,7 +3019,7 @@
    "family": "events",
    "title": "US travel advisories",
    "provider": "US State Department travel advi…",
-   "description": "US travel advisories, refreshed by God's Atlas from the source.",
+   "description": "US travel advisories on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2997,7 +3041,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -3010,7 +3054,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -3030,7 +3074,7 @@
    "family": "events",
    "title": "Tsunami messages",
    "provider": "NWS Tsunami Warning Centers",
-   "description": "Tsunami messages, refreshed by God's Atlas from the source.",
+   "description": "Tsunami messages on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -3052,11 +3096,11 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
-      "low": "#39d0ff"
+      "low": "#ffb547"
      },
      "labels": {
       "high": "Warning, watch or advisory",
@@ -3065,7 +3109,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -3085,7 +3129,7 @@
    "family": "environment",
    "title": "Viewpoints",
    "provider": "OpenStreetMap",
-   "description": "Viewpoints, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "Every named scenic viewpoint in OpenStreetMap, on a 3D globe, with its height, the way it looks and the road cameras nearby.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -3107,7 +3151,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -3120,7 +3164,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -3140,7 +3184,7 @@
    "family": "events",
    "title": "US volcanoes on alert",
    "provider": "USGS Volcano Hazards Program al…",
-   "description": "US volcanoes on alert, refreshed by God's Atlas from the source. Colour: red high, amber medium, blue low for this layer's main value.",
+   "description": "US volcanoes on alert on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -3162,7 +3206,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -3175,7 +3219,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -3195,7 +3239,7 @@
    "family": "environment",
    "title": "Whale sightings",
    "provider": "Acartia",
-   "description": "Whale sightings, refreshed by God's Atlas from the source.",
+   "description": "Whale sightings on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -3222,10 +3266,10 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
-      "mid": "#ffb547",
+      "mid": "#ff5a5f",
       "low": "#39d0ff"
      },
      "labels": {
@@ -3235,7 +3279,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -3255,7 +3299,7 @@
    "family": "infrastructure",
    "title": "US wind farms",
    "provider": "US Wind Turbine Database",
-   "description": "US wind farms, refreshed by God's Atlas from the source.",
+   "description": "US wind farms on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -3277,7 +3321,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -3290,7 +3334,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -3310,7 +3354,7 @@
    "family": "weather",
    "title": "World weather warnings",
    "provider": "WMO Severe Weather Information …",
-   "description": "World weather warnings, refreshed by God's Atlas from the source.",
+   "description": "World weather warnings on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -3332,11 +3376,11 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
-      "low": "#39d0ff"
+      "low": "#ffb547"
      },
      "labels": {
       "high": "17+ warnings",
@@ -3345,7 +3389,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -3390,7 +3434,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -3403,7 +3447,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -3448,10 +3492,10 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
-      "mid": "#ffb547",
+      "mid": "#ff5a5f",
       "low": "#39d0ff"
      },
      "labels": {
@@ -3461,7 +3505,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -3506,7 +3550,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -3519,7 +3563,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -3564,7 +3608,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -3577,7 +3621,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },
@@ -3622,7 +3666,7 @@
      "facts"
     ],
     "colorBy": {
-     "field": "level",
+     "field": "__gevLevel",
      "colors": {
       "high": "#ff5a5f",
       "mid": "#ffb547",
@@ -3635,7 +3679,7 @@
      }
     },
     "rank": {
-     "field": "rank",
+     "field": "__gevRank",
      "order": "desc"
     }
    },

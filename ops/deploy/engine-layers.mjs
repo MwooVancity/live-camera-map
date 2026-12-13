@@ -8,6 +8,7 @@ import { PARTS } from '../importers/layers.mjs';
 import { SILOS, GLOBE } from '../../site/src/lib/layer-pages.mjs';
 import { ENGINE, ENGINE_LIB, ZOOM_ALL, ZOOM_ALL_ALT_M } from '../../site/src/lib/layer-looks.mjs';
 import { CHARTS } from '../../site/src/lib/engine-charts.mjs';
+import { LAYER_PAGES } from '../../site/src/lib/layer-single.mjs';
 
 const SITE = process.env.ENGINE_DATA_BASE || 'https://godsatlas.com';
 const perms = JSON.parse(readFileSync(fileURLToPath(new URL('../../data/source-permissions.json', import.meta.url)), 'utf8'));
@@ -88,6 +89,15 @@ function ledgerFor(ids) {
   return rows;
 }
 
+// two levels with one legend label share one colour: the engine merges same-label groups under the first colour
+// (gev/src/library/layers.js colorByLegend), so a third colour would be drawn with no legend swatch (audit 12-13)
+export const legendColors = (lg) => { const c = { ...LEVELS.colors }; if (!lg) return c; if (lg[1] === lg[0]) c.mid = c.high; if (lg[2] === lg[1]) c.low = c.mid; return c; };
+// colours from NASA GIBS's own colour maps (ops/deploy/gibs-legend.mjs on colormaps/v1.3/OMI_Nitrogen_Dioxide_Tropo_Column.xml and
+// GHRSST_Sea_Ice_Concentration.xml, read 12-13); GBIF publishes no colour scale for its density style, so it has none
+export const TILE_LEGENDS = {
+  no2: [{ label: '0 (clean air)', color: '#fffcab' }, { label: '5 × 10^15 molecules/cm²', color: '#ffd65d' }, { label: '1 × 10^16', color: '#ff9a29' }, { label: '1.5 × 10^16', color: '#ff5217' }, { label: '2 × 10^16 or more (heavy)', color: '#7f000e' }],
+  seaice: [{ label: '0% ice', color: '#111111' }, { label: '25%', color: '#5c00ff' }, { label: '50%', color: '#00d98e' }, { label: '75%', color: '#ffd400' }, { label: '100% ice', color: '#ffffff' }],
+};
 export function engineEntries() {
   // Fail closed (ChatGPT review 12-10): EVERY licence row of the job must exist, be on, shippable, and name a real terms URL.
   const rows = (id) => (PARTS[id].perm || []).map((p) => permRows.find((r) => r.id === p));
@@ -101,10 +111,11 @@ export function engineEntries() {
     return {
       id: 'ga-' + id.replace(/_/g, '-'), kind: 'dataset', family: FAMILY[silo?.id || silo?.slug] || 'events',
       title: cut(g.name, 60), provider: cut(String(lic.name || 'Source').split(/[(:]/)[0].trim(), 32),
-      description: cut(`${g.name}, refreshed by God's Atlas from the source.${LEGEND[id] ? '' : " Colour: red high, amber medium, blue low for this layer's main value."}`, 240),
+      // the layer page's own intro (what it shows), not a generic line; engine cap 240 (gev/src/library/manifest.js:694)
+      description: cut(LAYER_PAGES.find((p) => p.id === id)?.lead || `${g.name}, refreshed by God's Atlas from the source.${LEGEND[id] ? '' : " Colour: red high, amber medium, blue low for this layer's main value."}`, 240),
       icon: '●', maintainer: "God's Atlas", coverage: TILES[id] ? { global: true } : coverageOf(id),
       source: { format: 'geojson', url: `${SITE}/engine-data/${id}.geojson`, fetch: 'browser-direct', cacheSeconds: 3600, maxFeatures: 20000 },
-      display: { color: /^#[0-9a-f]{6}$/i.test(g.color || '') ? g.color : '#39d0ff', label: 'name', fields: ['time', 'note', 'facts'] /* engine card = first two non-empty (gev/src/library/formats.js:104) */, colorBy: { field: 'level', colors: LEVELS.colors, labels: LEGEND[id] ? { high: LEGEND[id][0], mid: LEGEND[id][1], low: LEGEND[id][2] } : LEVELS.labels }, rank: { field: 'rank', order: 'desc' } },
+      display: { color: /^#[0-9a-f]{6}$/i.test(g.color || '') ? g.color : '#39d0ff', label: 'name', fields: ['time', 'note', 'facts'] /* engine card = first two non-empty (gev/src/library/formats.js:104) */, colorBy: { field: '__gevLevel', colors: legendColors(LEGEND[id]), labels: LEGEND[id] ? { high: LEGEND[id][0], mid: LEGEND[id][1], low: LEGEND[id][2] } : LEVELS.labels }, rank: { field: '__gevRank', order: 'desc' } },
       licence: { name: cut(String(lic.licence || 'See source').split(/[.:]/)[0], 80), url: termsUrl(lic) },
       // every licence row's credit (engine cap 200, gev/src/library/manifest.js:731); engineAttribution is a row's short form
       attribution: { text: cut(rows(id).map((r) => String(r.engineAttribution || r.attribution || r.name || 'Source').replace(/^"|"$/g, '').replace('{year}', new Date().getUTCFullYear())).join('; '), 200) },
@@ -114,7 +125,7 @@ export function engineEntries() {
         kind: 'tiles', icon: '▦',
         description: cut(`${g.name}: the source's own newest map picture, drawn by the engine.`, 240),
         source: { format: 'xyz', url: TILES[id].url, fetch: 'browser-direct', cacheSeconds: 86400, minZoom: 0, maxZoom: TILES[id].maxZoom },
-        display: { opacity: 0.8 },
+        display: { opacity: 0.8, ...(TILE_LEGENDS[id] ? { legend: TILE_LEGENDS[id] } : {}) },
       } : {}),
     };
   });

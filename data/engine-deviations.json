@@ -1,78 +1,124 @@
 {
- "_rule": "CLAUDE.md Engine first: do what the engine does. A layer may fetch a source the engine also fetches only with a row here measured from both sides (ours vs engine, same day, same unit). tests/registry/engine-deviations.test.mjs.",
- "rows": [
-  {
-   "id": "alerts",
-   "engine": "nws-active-alerts",
-   "engineHasNone": true,
-   "why": "Globe uses the engine entry (12-12). Our fetch only feeds the page list; the engine has no page lists."
-  },
-  {
-   "id": "eonet",
-   "engine": "nasa-eonet-events",
-   "engineHasNone": true,
-   "why": "Globe uses the engine entry (12-12). Our fetch only feeds the page list; the engine has no page lists."
-  },
-  {
-   "id": "gvp",
-   "engine": "gvp-holocene-volcanoes",
-   "engineHasNone": true,
-   "why": "Globe uses the engine entry (12-12; 1209 = 1209). Our fetch only feeds the page list; the engine has no page lists."
-  },
-  {
-   "id": "gbif",
-   "engine": "gbif-occurrence-density",
-   "engineBlocked": "GBIF email 2026-12-08 (row gbif-maps-api): \"With that citation, then you can use the Maps API\" (Occurrence data: GBIF.org (2026), GBIF Occurrence Download, doi: 10.15468/dl.kbnnz3). The engine entry credits only 'GBIF.org — Global Biodiversity Information Facility' and gev/ is not edited; our ga-gbif entry carries the citation.",
-   "why": "Licence condition, checked 12-12."
-  },
-  {
-   "id": "quakes",
-   "engine": "earthquakes (native)",
-   "engineHasNone": true,
-   "why": "Globe already draws the engine's earthquakes layer (layer-looks ENGINE). Our USGS fetch only feeds the page list; the engine has no pages. Checked 12-12."
-  },
-  {
-   "id": "trains",
-   "engine": "rail (native)",
-   "engineHasNone": true,
-   "why": "Globe already draws the engine's rail layer. Our Digitraffic fetch only feeds the page list. Checked 12-12."
-  },
-  {
-   "id": "heritage",
-   "engine": "none",
-   "engineHasNone": true,
-   "why": "Engine uses query.wikidata.org only in server/providers/shipwrecks.js; it has no World Heritage layer. Checked 12-12."
-  },
-  {
-   "id": "nuclear",
-   "engine": "none",
-   "engineHasNone": true,
-   "why": "Engine uses query.wikidata.org only for shipwrecks; it has no nuclear plant layer. Checked 12-12."
-  },
-  {
-   "id": "rivflood",
-   "engine": "none",
-   "engineHasNone": true,
-   "why": "Engine uses mapservices.weather.noaa.gov only in server/providers/cyclones.js; it has no river flood layer. Checked 12-12."
-  },
-  {
-   "id": "jmacams",
-   "engine": "none",
-   "engineHasNone": true,
-   "why": "Engine's only data.jma.go.jp use is a Himawari satellite sensor in imaging_sensors.json; it has no volcano cameras (ours 95). Checked 12-12."
-  },
-  {
-   "id": "no2",
-   "engine": "none",
-   "engineHasNone": true,
-   "why": "Engine uses gibs.earthdata.nasa.gov only for nasa-black-marble; it has no NO2 layer. Checked 12-12."
-  },
-  {
-   "id": "seaice",
-   "engine": "none",
-   "engineHasNone": true,
-   "why": "Engine uses gibs.earthdata.nasa.gov only for nasa-black-marble; it has no sea ice layer. Checked 12-12."
-  }
- ],
- "todo": []
+  "_rule": "CLAUDE.md Engine first: do what the engine does. A layer may fetch a source the engine also fetches only with a row here measured from both sides (ours vs engine, same day, same unit). tests/registry/engine-deviations.test.mjs.",
+  "rows": [
+    {
+      "id": "alerts",
+      "engine": "nws-active-alerts",
+      "engineHasNone": true,
+      "why": "Globe uses the engine entry (12-12). Our fetch only feeds the page list; the engine has no page lists."
+    },
+    {
+      "id": "eonet",
+      "engine": "nasa-eonet-events",
+      "engineHasNone": true,
+      "why": "Globe uses the engine entry (12-12). Our fetch only feeds the page list; the engine has no page lists."
+    },
+    {
+      "id": "gvp",
+      "engine": "gvp-holocene-volcanoes",
+      "engineHasNone": true,
+      "why": "Globe uses the engine entry (12-12; 1209 = 1209). Our fetch only feeds the page list; the engine has no page lists."
+    },
+    {
+      "id": "gbif",
+      "engine": "gbif-occurrence-density",
+      "engineBlocked": "GBIF email 2026-12-08 (row gbif-maps-api): \"With that citation, then you can use the Maps API\" (Occurrence data: GBIF.org (2026), GBIF Occurrence Download, doi: 10.15468/dl.kbnnz3). The engine entry credits only 'GBIF.org — Global Biodiversity Information Facility' and gev/ is not edited; our ga-gbif entry carries the citation.",
+      "why": "Licence condition, checked 12-12."
+    },
+    {
+      "id": "quakes",
+      "engine": "earthquakes (native)",
+      "engineHasNone": true,
+      "why": "Globe already draws the engine's earthquakes layer (layer-looks ENGINE). Our USGS fetch only feeds the page list; the engine has no pages. Checked 12-12."
+    },
+    {
+      "id": "trains",
+      "engine": "rail (native)",
+      "engineHasNone": true,
+      "why": "Globe already draws the engine's rail layer. Our Digitraffic fetch only feeds the page list. Checked 12-12."
+    },
+    {
+      "id": "heritage",
+      "engine": "none",
+      "engineHasNone": true,
+      "why": "Engine uses query.wikidata.org only in server/providers/shipwrecks.js; it has no World Heritage layer. Checked 12-12."
+    },
+    {
+      "id": "nuclear",
+      "engine": "none",
+      "engineHasNone": true,
+      "why": "Engine uses query.wikidata.org only for shipwrecks; it has no nuclear plant layer. Checked 12-12."
+    },
+    {
+      "id": "rivflood",
+      "engine": "none",
+      "engineHasNone": true,
+      "why": "Engine uses mapservices.weather.noaa.gov only in server/providers/cyclones.js; it has no river flood layer. Checked 12-12."
+    },
+    {
+      "id": "jmacams",
+      "engine": "none",
+      "engineHasNone": true,
+      "why": "Engine's only data.jma.go.jp use is a Himawari satellite sensor in imaging_sensors.json; it has no volcano cameras (ours 95). Checked 12-12."
+    },
+    {
+      "id": "no2",
+      "engine": "none",
+      "engineHasNone": true,
+      "why": "Engine uses gibs.earthdata.nasa.gov only for nasa-black-marble; it has no NO2 layer. Checked 12-12."
+    },
+    {
+      "id": "seaice",
+      "engine": "none",
+      "engineHasNone": true,
+      "why": "Engine uses gibs.earthdata.nasa.gov only for nasa-black-marble; it has no sea ice layer. Checked 12-12."
+    },
+    {
+      "id": "tides",
+      "engine": "noaa-tide-stations (gev/src/library/entries/noaa-tide-stations.json)",
+      "ours": 239,
+      "engineCount": 0,
+      "unit": "stations with the next high and low tide times",
+      "measured": "2026-12-13",
+      "why": "The engine entry draws 303 station positions (stations.json, counted 12-13) but no tide times; ours adds the next high/low per station, which the engine has none of."
+    },
+    {
+      "id": "powerplants",
+      "engine": "wri-global-power-plants (gev/src/library/entries/wri-global-power-plants.json)",
+      "ours": 44309,
+      "engineCount": 10000,
+      "unit": "power plants on the map",
+      "measured": "2026-12-13",
+      "why": "Engine entry caps the WRI file at maxFeatures 10000; ours is the OSM list (ODbL) with 44,309 plants (data/conditions/layers.json)."
+    },
+    {
+      "id": "flights",
+      "engine": "flights (engine layer; /api/flights?lat=&lon= answered 69 aircraft near Seattle on live.godsatlas.com 12-13)",
+      "engineHasNone": true,
+      "why": "Globe uses the engine flights layer (site/src/lib/layer-looks.mjs ENGINE). Our fetch only feeds the static page list; the engine has no page lists. Corrects a wrong 12-13 note: a bare /api/flights without lat/lon gives 502, the app always sends them."
+    },
+    {
+      "id": "cityplanes",
+      "engine": "flights (engine layer; /api/flights?lat=&lon= answered 69 aircraft near Seattle on live.godsatlas.com 12-13)",
+      "engineHasNone": true,
+      "why": "Globe uses the engine flights layer (site/src/lib/layer-looks.mjs ENGINE). Our fetch only feeds the static page list; the engine has no page lists. Corrects a wrong 12-13 note: a bare /api/flights without lat/lon gives 502, the app always sends them."
+    },
+    {
+      "id": "airquality",
+      "engine": "/api/air-quality/openaq (gev/server/providers/openAq.js)",
+      "engineBlocked": "The engine refuses any request carrying proxy/CDN headers on its quota-bearing routes (gev/src/localRequestGate.mjs:105, \"Proxied requests are not accepted\"); behind Cloudflare it can never answer visitors, live.godsatlas.com returned that 403 on 12-13. Our build-time snapshot is the only public path.",
+      "why": "engine route blocked by its own design on a public host"
+    },
+    {
+      "id": "trainsus",
+      "engine": "rail (engine layer; /api/rail/feeds answers on live.godsatlas.com 12-13)",
+      "engineHasNone": true,
+      "why": "Globe uses the engine rail layer (site/src/lib/layer-looks.mjs ENGINE trainsus: rail). Our fetch only feeds the static page list; the engine has no page lists."
+    }
+  ],
+  "todo": [
+    "transitus",
+    "bikes",
+    "inat"
+  ]
 }

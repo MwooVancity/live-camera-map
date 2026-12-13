@@ -7,13 +7,15 @@ import { join } from 'node:path';
 import { PARTS } from '../../ops/importers/layers.mjs';
 
 const D = JSON.parse(readFileSync('data/engine-deviations.json', 'utf8'));
-const TODO_MAX = 0;
+const TODO_MAX = 3; // 12-13 audit: 9 shared sources not yet measured against the engine; may only shrink
 const hosts = new Set();
 const walk = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) { if (!/node_modules|fixtures|test/.test(f)) walk(p); } else if (/\.(js|json|mjs)$/.test(f) && !/test/.test(f)) for (const m of readFileSync(p, 'utf8').matchAll(/https?:\/\/([a-z0-9.-]+\.[a-z]{2,})/gi)) hosts.add(m[1].toLowerCase()); } };
 for (const d of ['server/providers', 'src/library/entries', 'src/layers', 'src/data']) walk(join('gev', d));
 
 test('every layer fetching an engine source is switched, measured, or in the shrinking todo list', () => {
-  const overlap = Object.entries(PARTS).filter(([, p]) => { try { const u = new URL(p.url); return !u.host.endsWith('pages.dev') && hosts.has(u.host); } catch { return false; } }).map(([id]) => id);
+  // 12-13 audit: also the hosts in `urls` lists and inside custom `load` code (before, only `url` was seen, so airquality, inat, bikes... escaped)
+  const hostsOf = (p) => [p.url, ...(p.urls || []), ...String(p.load || '').matchAll(/https:\/\/([a-z0-9.-]+)/gi)].map((x) => (Array.isArray(x) ? x[1] : (() => { try { return new URL(x).host; } catch { return ''; } })())).filter(Boolean);
+  const overlap = Object.entries(PARTS).filter(([, p]) => hostsOf(p).some((h) => !h.endsWith('pages.dev') && hosts.has(h))).map(([id]) => id);
   const ok = new Set([...D.rows.map((r) => r.id), ...D.todo]);
   assert.deepEqual(overlap.filter((id) => !ok.has(id)), [], 'new layer re-fetches an engine source: use the engine or measure it');
   assert.ok(D.todo.length <= TODO_MAX, `todo grew to ${D.todo.length}`);

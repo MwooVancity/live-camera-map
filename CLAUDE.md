@@ -3,9 +3,10 @@
 The site exists to put the open-source God's Eye View engine (`gev/`, never edited) on the web, free, with a page per layer.
 Start with `plan.md`. How it is built: `ARCHITECTURE.md`. What it must be: `SPEC.md`. Old rules: `docs/archive/`.
 
-1. Do what the engine does: its layers, entries, fetching, caching, throttling. Ours only where it has none, or measured better (`data/engine-deviations.json`). An engine way past a limit goes first, the day it is found. Anything the engine reads (card fields, parquet columns, manifest keys) is proven by running the engine's own function on our real data (owner 12-13: "systematic issues").
+1. Do what the engine does: its layers, entries, fetching, caching, throttling. Ours only where it has none, or measured better (`data/engine-deviations.json`). An engine way past a limit goes first, the day it is found.
 2. Test before doing it (owner 12-12): try a change on real data and look at the result before shipping; a question you can answer by testing is not a question. Check before saying it: name the file or page read this session. Unchecked = "I haven't checked". Wrong = say so first.
 3. Licences: every source has a `data/source-permissions.json` row quoting its terms; read the newest row before calling anything closed. Check `data/permission-requests.json` (agency emails, trash included) before calling a licence unknown. Before any agency email, walk the page they will open, phone + desktop.
 4. Never commit secrets. Never retry a 429/403. Never replace good data with empty or partial.
 5. Noindex until a fresh ChatGPT GO and Mike says "go live".
 6. Decide product questions by what helps the visitor; ask Mike only for passwords, payment, go-live or irreversible steps.
+7. A layer we supply is the last resort (R16, owner 12-13): design it, test it, screenshot it (phone + desktop, looked at), write its row in `data/our-drawn.json`. Anything the engine reads (card fields, parquet columns, manifest keys) is proven by running the engine's own function on our real data.

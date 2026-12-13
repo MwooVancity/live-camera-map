@@ -136,6 +136,14 @@
       "status": "built",
       "catches": "12-12 round2-attack A1: evocm silently cut to 20000 of 121517+ rows (MAX in engine-data/[id].geojson.js).",
       "spec": "S40"
+    },
+    {
+      "id": "R16",
+      "rule": "The engine draws first. A layer we supply (ga- entry) is the last resort and ships only with a design row in data/our-drawn.json: engine searched, why ours, design, a real screenshot looked at, date.",
+      "guard": "tests/registry/our-drawn.test.mjs",
+      "status": "built",
+      "catches": "12-13 agency walkthrough: map card showed only our fetch time, internal fields listed as facts, legends with missing colours, no legends on picture layers; owner: 'We have so many fuck ups.'",
+      "spec": "S14"
     }
   ]
 }
