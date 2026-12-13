@@ -31,3 +31,20 @@ jobs:
               exit 1
             fi
           done
+      # 12-13: live.godsatlas.com (the /map/ globe) only changes when server-deploy runs by hand, so new library entries
+      # (zoom-in layers, 12-12) never reached visitors. If its bundle lacks an entry id we ship, start server-deploy once (6 h guard).
+      - if: ${{ !cancelled() }}
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { sparse-checkout: ops/deploy/engine-entries.json, sparse-checkout-cone-mode: false }
+      - if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          js=$(curl -sf --max-time 30 https://live.godsatlas.com/ | grep -oE '/assets/index-[A-Za-z0-9_-]+\.js' | head -1) || { echo "server page not read"; exit 0; }
+          curl -sf --max-time 60 "https://live.godsatlas.com$js" -o bundle.js || { echo "server bundle not read"; exit 0; }
+          missing=$(node -e "const b=require('fs').readFileSync('bundle.js','utf8');const e=require('./ops/deploy/engine-entries.json').entries.map(x=>x.id).filter(id=>!b.includes(JSON.stringify(id)));console.log(e.join(' '))")
+          if [ -z "$missing" ]; then echo "server map has every entry"; exit 0; fi
+          echo "::error::live.godsatlas.com lacks: $missing"
+          now=$(date +%s); recent=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow server-deploy --limit 1 --json createdAt -q '.[0].createdAt // "1970-01-01T00:00:00Z"')
+          if [ $(( now - $(date -d "$recent" +%s) )) -gt 21600 ]; then gh workflow run server-deploy --repo "$GITHUB_REPOSITORY" --ref main && echo "started server-deploy"; fi
+          exit 1

@@ -19,5 +19,8 @@ test('every test path named in the last 60 commits exists', (t) => {
   // ponytail: a shallow CI clone may lack history; then there is nothing to check
   try { log = execFileSync('git', ['log', '-60', '--format=%B'], { encoding: 'utf8' }); } catch { return t.skip('no git'); }
   const root = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
-  assert.deepEqual(missing(log, (p) => existsSync(`${root}/${p}`)), []);
+  // 12-13: a test moved later (git mv) still counts when its new path exists
+  const renames = new Map(execFileSync('git', ['log', '-60', '-M', '--diff-filter=R', '--name-status', '--format='], { encoding: 'utf8' })
+    .split('\n').map((l) => l.split('\t')).filter((x) => /^R\d*$/.test(x[0]) && x.length === 3).map((x) => [x[1], x[2]]));
+  assert.deepEqual(missing(log, (p) => existsSync(`${root}/${p}`) || (renames.has(p) && existsSync(`${root}/${renames.get(p)}`))), []);
 });
