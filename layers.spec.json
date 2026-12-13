@@ -1543,7 +1543,8 @@
   "geometry": "area",
   "time": "observed",
   "perm": [
-   "nasa-gibs-wmts-tiles-worldview-snapshots-and-nasa-cmr-granule-catalog"
+   "nasa-gibs-wmts-tiles-worldview-snapshots-and-nasa-cmr-granule-catalog",
+   "copernicus-sentinel-5p-tropomi"
   ],
   "page": "/layers/air-quality/no2-pollution-map/",
   "url": "/map/?lib=xm",

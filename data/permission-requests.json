@@ -10,8 +10,9 @@
       "contactType": "email",
       "contactSource": "https://dot.alaska.gov/iways/realtime-sys-info.shtml",
       "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
-      "status": "sent",
-      "sentAt": "2026-12-06"
+      "status": "bounced",
+      "sentAt": "2026-12-06",
+      "why": "dot.iways@alaska.gov only accepts allowed senders (bounce 2026-12-07)"
     },
     {
       "id": "nps-webcams",
@@ -290,8 +291,12 @@
       "contactType": "email",
       "contactSource": "https://globalfishingwatch.org/faqs/can-i-use-global-fishing-watch-apis-for-commercial-purposes/ (email on page was obfuscated) 2026-12-07: address found on the contact page; emailed instead of the form.",
       "whatWeNeed": "display your fishing activity data as a map layer with attribution on a free commercial site",
-      "status": "sent",
-      "sentAt": "2026-12-07"
+      "status": "answered",
+      "sentAt": "2026-12-07",
+      "answeredAt": "2026-12-12",
+      "answer": "no-unless-review",
+      "answerQuote": "GFW APIs Team: \"our current license is primarily intended for non-commercial use. However, there might be specific use cases...\" asks mission, end users, how data used, which APIs; licensing (Leah Buckley) reviews.",
+      "followUp": "layer stays off; owner may answer their 4 questions"
     },
     {
       "id": "gem-power-plants",

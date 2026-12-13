@@ -585,7 +585,7 @@ export const PARTS = {
   },
   // NO2 pollution picture: latest day NASA GIBS has for the TROPOMI tropospheric NO2 layer (read from its capabilities file); the globe loads the picture from GIBS
   no2: {
-    perm: ['nasa-gibs-wmts-tiles-worldview-snapshots-and-nasa-cmr-granule-catalog'], text: true, url: 'https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/wmts.cgi?SERVICE=WMTS&REQUEST=GetCapabilities',
+    perm: ['nasa-gibs-wmts-tiles-worldview-snapshots-and-nasa-cmr-granule-catalog', 'copernicus-sentinel-5p-tropomi'], text: true, url: 'https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/wmts.cgi?SERVICE=WMTS&REQUEST=GetCapabilities',
     read: (xml) => { const s = String(xml), i = s.indexOf('<ows:Identifier>TROPOMI_L2_Nitrogen_Dioxide_Tropospheric_Column<'); if (i < 0) throw new Error('NO2 layer not in GIBS capabilities'); const blk = s.slice(i, s.indexOf('</Layer>', i)); const ends = [...blk.matchAll(/<Value>[^<]*?\/(\d{4}-\d{2}-\d{2})\/P1D<\/Value>/g)].map((m) => m[1]).sort(); const day = ends.at(-1); if (!day) throw new Error('no NO2 dates'); return { asof: day + 'T12:00:00Z', rows: [{ day }] }; },
   },
   // sea ice picture: latest day NASA GIBS has for GHRSST MUR25 sea ice concentration (capabilities file); the globe shows where ice is, not how much

@@ -106,7 +106,8 @@ export function engineEntries() {
       source: { format: 'geojson', url: `${SITE}/engine-data/${id}.geojson`, fetch: 'browser-direct', cacheSeconds: 3600, maxFeatures: 20000 },
       display: { color: /^#[0-9a-f]{6}$/i.test(g.color || '') ? g.color : '#39d0ff', label: 'name', fields: ['time', 'note'], colorBy: { field: 'level', colors: LEVELS.colors, labels: LEGEND[id] ? { high: LEGEND[id][0], mid: LEGEND[id][1], low: LEGEND[id][2] } : LEVELS.labels }, rank: { field: 'rank', order: 'desc' } },
       licence: { name: cut(String(lic.licence || 'See source').split(/[.:]/)[0], 80), url: termsUrl(lic) },
-      attribution: { text: cut(String(lic.attribution || lic.name || 'Source'), 200) },
+      // every licence row's credit (engine cap 200, gev/src/library/manifest.js:731); engineAttribution is a row's short form
+      attribution: { text: cut(rows(id).map((r) => String(r.engineAttribution || r.attribution || r.name || 'Source').replace(/^"|"$/g, '').replace('{year}', new Date().getUTCFullYear())).join('; '), 200) },
       // the date our licence row was really reviewed, not a made-up one
       status: 'community', reviewed: String(lic.reviewedAt || '').slice(0, 10),
       ...(TILES[id] ? {

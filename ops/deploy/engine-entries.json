@@ -49,7 +49,7 @@
     "url": "https://ourairports.com/data/"
    },
    "attribution": {
-    "text": "\"Airports: OurAirports\""
+    "text": "Airports: OurAirports"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -162,7 +162,7 @@
     "url": "https://eccc-msc.github.io/open-data/licence/readme_en/"
    },
    "attribution": {
-    "text": "\"Contains information licensed under the Environment and Climate Change Canada Data Servers End-use Licence\""
+    "text": "Contains information licensed under the Environment and Climate Change Canada Data Servers End-use Licence"
    },
    "status": "community",
    "reviewed": "2026-11-24"
@@ -216,7 +216,7 @@
     "url": "https://www.seanoe.org/data/00311/42182/"
    },
    "attribution": {
-    "text": "\"Argo float data: Argo (2000), Argo GDAC, SEANOE, doi:10.17882/42182\""
+    "text": "Argo float data: Argo (2000), Argo GDAC, SEANOE, doi:10.17882/42182"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -270,7 +270,7 @@
     "url": "https://www.weather.gov/disclaimer"
    },
    "attribution": {
-    "text": "\"NOAA Space Weather Prediction Center\" (courtesy; not an endorsement)"
+    "text": "NOAA Space Weather Prediction Center\" (courtesy; not an endorsement)"
    },
    "status": "community",
    "reviewed": "2026-12-07"
@@ -329,7 +329,7 @@
     "url": "https://oslobysykkel.no/en/open-data"
    },
    "attribution": {
-    "text": "\"Contains data under the Norwegian licence for Open Government data (NLOD) made available by Oslo Bysykkel, Bergen Bysykkel and Trondheim Bysykkel\""
+    "text": "Contains data under the Norwegian licence for Open Government data (NLOD) made available by Oslo Bysykkel, Bergen Bysykkel and Trondheim Bysykkel; Bicing, Barcelona City Council (B:SM); Powered by EM…"
    },
    "status": "community",
    "reviewed": "2026-11-24"
@@ -383,7 +383,7 @@
     "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
    },
    "attribution": {
-    "text": "\"Bolide detections: NASA GLM bolide team\""
+    "text": "Bolide detections: NASA GLM bolide team"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -442,7 +442,7 @@
     "url": "https://www.cbp.gov/site-policy-notices/copyright-notice"
    },
    "attribution": {
-    "text": "\"Border wait times: U.S. Customs and Border Protection\""
+    "text": "Border wait times: U.S. Customs and Border Protection; Port locations: Bureau of Transportation Statistics"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -501,7 +501,7 @@
     "url": "https://www.weather.gov/disclaimer"
    },
    "attribution": {
-    "text": "\"Buoy cameras: NOAA National Data Buoy Center\""
+    "text": "Buoy cameras: NOAA National Data Buoy Center"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -560,7 +560,7 @@
     "url": "https://eccc-msc.github.io/open-data/licence/readme_en/"
    },
    "attribution": {
-    "text": "\"Contains information licensed under the Environment and Climate Change Canada Data Servers End-use Licence\""
+    "text": "Contains information licensed under the Environment and Climate Change Canada Data Servers End-use Licence"
    },
    "status": "community",
    "reviewed": "2026-11-24"
@@ -614,7 +614,7 @@
     "url": "https://coastwatch.pfeg.noaa.gov/erddap/info/NOAA_DHW/index.html"
    },
    "attribution": {
-    "text": "\"Coral bleaching heat stress: NOAA Coral Reef Watch\""
+    "text": "Coral bleaching heat stress: NOAA Coral Reef Watch"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -668,7 +668,7 @@
     "url": "https://droughtmonitor.unl.edu/About/Permission.aspx"
    },
    "attribution": {
-    "text": "The U.S. Drought Monitor is jointly produced by the National Drought Mitigation Center at the University of Nebraska-Lincoln, the U.S. Department of Agriculture, the National Oceanic and Atmospheric …"
+    "text": "U.S. Drought Monitor: National Drought Mitigation Center (University of Nebraska-Lincoln), USDA, NOAA and NASA"
    },
    "status": "community",
    "reviewed": "2026-12-07"
@@ -727,7 +727,7 @@
     "url": "https://www.dwd.de/EN/service/legal_notice/legal_notice_node.html"
    },
    "attribution": {
-    "text": "\"Weather warnings: Deutscher Wetterdienst (CC BY 4.0); county shapes: BKG\""
+    "text": "Weather warnings: Deutscher Wetterdienst (CC BY 4.0); county shapes: BKG"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -781,7 +781,7 @@
     "url": "https://www.seismicportal.eu/terms.html"
    },
    "attribution": {
-    "text": "\"EMSC\" with a link to the event page on emsc-csem.org"
+    "text": "EMSC\" with a link to the event page on emsc-csem.org"
    },
    "status": "community",
    "reviewed": "2026-12-07"
@@ -835,7 +835,7 @@
     "url": "https://epic.gsfc.nasa.gov/about"
    },
    "attribution": {
-    "text": "\"Image: NASA EPIC Team (DSCOVR)\""
+    "text": "Image: NASA EPIC Team (DSCOVR)"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -894,7 +894,7 @@
     "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Ladesaeulenkarte/start.html"
    },
    "attribution": {
-    "text": "\"Ladesäulenregister: Bundesnetzagentur, CC BY 4.0\""
+    "text": "Ladesäulenregister: Bundesnetzagentur, CC BY 4.0"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -953,7 +953,7 @@
     "url": "https://www.etalab.gouv.fr/wp-content/uploads/2018/11/open-licence.pdf"
    },
    "attribution": {
-    "text": "\"Charging points: Base nationale des IRVE, data.gouv.fr (Licence Ouverte 2.0)\""
+    "text": "Charging points: Base nationale des IRVE, data.gouv.fr (Licence Ouverte 2.0)"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -1007,7 +1007,7 @@
     "url": "https://openchargemap.org/site/about/terms"
    },
    "attribution": {
-    "text": "\"Charging locations: Open Charge Map contributors (CC BY 4.0 / CC BY-SA 4.0)\""
+    "text": "Charging locations: Open Charge Map contributors (CC BY 4.0 / CC BY-SA 4.0)"
    },
    "status": "community",
    "reviewed": "2026-12-11"
@@ -1066,7 +1066,7 @@
     "url": "https://www.copyright.gov/title17/92chap1.html"
    },
    "attribution": {
-    "text": "\"Airport status: Federal Aviation Administration\""
+    "text": "Airport status: Federal Aviation Administration; Airports: OurAirports"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -1125,7 +1125,7 @@
     "url": "https://www.arcgis.com/home/item.html?id=d1c32af3212341869b3c810f1a215824"
    },
    "attribution": {
-    "text": "\"Wildfire perimeters: National Interagency Fire Center (WFIGS)\""
+    "text": "Wildfire perimeters: National Interagency Fire Center (WFIGS)"
    },
    "status": "community",
    "reviewed": "2026-11-22"
@@ -1184,7 +1184,7 @@
     "url": "https://environment.data.gov.uk/flood-monitoring/doc/reference"
    },
    "attribution": {
-    "text": "\"this uses Environment Agency flood and river level data from the real-time data API (Beta)\""
+    "text": "this uses Environment Agency flood and river level data from the real-time data API (Beta)"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -1243,7 +1243,7 @@
     "url": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0"
    },
    "attribution": {
-    "text": "\"Fuel prices: Ministère de l’Économie, prix-carburants (Licence Ouverte 2.0)\""
+    "text": "Fuel prices: Ministère de l’Économie, prix-carburants (Licence Ouverte 2.0)"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -1276,7 +1276,7 @@
     "url": "https://www.openstreetmap.org/copyright"
    },
    "attribution": {
-    "text": "\"Occurrence data: GBIF.org (2026), GBIF Occurrence Download, doi: 10.15468/dl.kbnnz3. Map reproduced from GBIF.org\""
+    "text": "Occurrence data: GBIF.org (2026), GBIF Occurrence Download, doi: 10.15468/dl.kbnnz3. Map reproduced from GBIF.org; © OpenStreetMap contributors; © OpenMapTiles"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -1330,7 +1330,7 @@
     "url": "https://www.wikidata.org/wiki/Wikidata:Licensing"
    },
    "attribution": {
-    "text": "\"Places: Wikidata\""
+    "text": "Places: Wikidata"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -1389,7 +1389,7 @@
     "url": "https://en.vedur.is/about-imo/the-web/conditions"
    },
    "attribution": {
-    "text": "\"Webcams: Icelandic Meteorological Office (vedur.is)\""
+    "text": "Webcams: Icelandic Meteorological Office (vedur.is)"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -1443,7 +1443,7 @@
     "url": "https://www.inaturalist.org/pages/terms"
    },
    "attribution": {
-    "text": "\"Observations: iNaturalist (observer named on each card)\""
+    "text": "Observations: iNaturalist (observer named on each card)"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -1502,7 +1502,7 @@
     "url": "https://www.jma.go.jp/jma/kishou/info/coment.html"
    },
    "attribution": {
-    "text": "\"出典：気象庁ホームページ (Japan Meteorological Agency)\""
+    "text": "出典：気象庁ホームページ (Japan Meteorological Agency)"
    },
    "status": "community",
    "reviewed": "2026-12-10"
@@ -1561,7 +1561,7 @@
     "url": "https://www.jma.go.jp/jma/kishou/info/coment.html"
    },
    "attribution": {
-    "text": "\"出典：気象庁ホームページ (Japan Meteorological Agency)\""
+    "text": "出典：気象庁ホームページ (Japan Meteorological Agency)"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -1615,7 +1615,7 @@
     "url": "https://globalmeteornetwork.org/data/"
    },
    "attribution": {
-    "text": "\"Meteors: Global Meteor Network (CC BY 4.0)\""
+    "text": "Meteors: Global Meteor Network (CC BY 4.0)"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -1669,7 +1669,7 @@
     "url": "https://www.adsb.lol/docs/privacy-license"
    },
    "attribution": {
-    "text": "\"adsb.lol\" (ODbL)"
+    "text": "adsb.lol\" (ODbL); Aircraft names: plane-alert-db contributors (ODbL)"
    },
    "status": "community",
    "reviewed": "2026-11-22"
@@ -1723,7 +1723,7 @@
     "url": "https://doi.pangaea.de/10.1594/PANGAEA.942325"
    },
    "attribution": {
-    "text": "\"Mining areas: Maus et al. (2022), PANGAEA, CC BY-SA 4.0\""
+    "text": "Mining areas: Maus et al. (2022), PANGAEA, CC BY-SA 4.0"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -1777,7 +1777,7 @@
     "url": "https://www.gdeltproject.org/about.html"
    },
    "attribution": {
-    "text": "\"GDELT Project\" with a link to gdeltproject.org in the Data attribution popover; \"via GDELT Project\", the publisher's domain and the article link on every card"
+    "text": "GDELT Project\" with a link to gdeltproject.org in the Data attribution popover; \"via GDELT Project\", the publisher's domain and the article link on every card"
    },
    "status": "community",
    "reviewed": "2026-11-24"
@@ -1810,7 +1810,7 @@
     "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
    },
    "attribution": {
-    "text": "\"We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).\" — gibs.earthdata.nasa.gov…"
+    "text": "Imagery: NASA Global Imagery Browse Services (GIBS), part of NASA ESDIS; Contains modified Copernicus Sentinel data 2026"
    },
    "status": "community",
    "reviewed": "2026-11-22"
@@ -1869,7 +1869,7 @@
     "url": "https://www.nps.gov/aboutus/disclaimer.htm"
    },
    "attribution": {
-    "text": "\"Webcams: U.S. National Park Service\""
+    "text": "Webcams: U.S. National Park Service"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -1923,7 +1923,7 @@
     "url": "https://www.wikidata.org/wiki/Wikidata:Licensing"
    },
    "attribution": {
-    "text": "\"Places: Wikidata\""
+    "text": "Places: Wikidata"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -1982,7 +1982,7 @@
     "url": "https://www.eia.gov/about/copyrights_reuse.php"
    },
    "attribution": {
-    "text": "\"Source: U.S. Energy Information Administration\""
+    "text": "Source: U.S. Energy Information Administration"
    },
    "status": "community",
    "reviewed": "2026-12-11"
@@ -2036,7 +2036,7 @@
     "url": "https://www.wikidata.org/wiki/Wikidata:Licensing"
    },
    "attribution": {
-    "text": "\"Places: Wikidata\""
+    "text": "Places: Wikidata"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -2090,7 +2090,7 @@
     "url": "https://www.wikidata.org/wiki/Wikidata:Licensing"
    },
    "attribution": {
-    "text": "\"Places: Wikidata\""
+    "text": "Places: Wikidata"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -2149,7 +2149,7 @@
     "url": "https://www.pegelonline.wsv.de/webservice/ueberblick"
    },
    "attribution": {
-    "text": "\"River levels: PEGELONLINE (WSV)\""
+    "text": "River levels: PEGELONLINE (WSV)"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -2203,7 +2203,7 @@
     "url": "https://phenocam.nau.edu/webcam/fairuse_statement/"
    },
    "attribution": {
-    "text": "\"Pictures: PhenoCam Network (CC BY 4.0)\""
+    "text": "Pictures: PhenoCam Network (CC BY 4.0)"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -2257,7 +2257,7 @@
     "url": "https://msi.nga.mil/apology_objects/WPI.zip"
    },
    "attribution": {
-    "text": "\"World Port Index: US National Geospatial-Intelligence Agency (not approved or endorsed by NGA)\""
+    "text": "World Port Index: NGA. Not approved, authorized or endorsed by the Secretary of Defense, the DNI, the Director, NGA or any other element of the US Government."
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -2370,7 +2370,7 @@
     "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
    },
    "attribution": {
-    "text": "\"River cameras: U.S. Geological Survey (HIVIS)\""
+    "text": "River cameras: U.S. Geological Survey (HIVIS)"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -2429,7 +2429,7 @@
     "url": "https://www.weather.gov/disclaimer"
    },
    "attribution": {
-    "text": "\"River data: NOAA National Weather Service\""
+    "text": "River data: NOAA National Weather Service"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -2483,7 +2483,7 @@
     "url": "https://safecast.org/data/"
    },
    "attribution": {
-    "text": "\"Radiation readings: Safecast\""
+    "text": "Radiation readings: Safecast"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -2516,7 +2516,7 @@
     "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
    },
    "attribution": {
-    "text": "\"We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).\" — gibs.earthdata.nasa.gov…"
+    "text": "Imagery: NASA Global Imagery Browse Services (GIBS), part of NASA ESDIS"
    },
    "status": "community",
    "reviewed": "2026-11-22"
@@ -2575,7 +2575,7 @@
     "url": "https://www.digitraffic.fi/en/terms-of-service/"
    },
    "attribution": {
-    "text": "\"Source: Fintraffic / digitraffic.fi, license CC 4.0 BY\""
+    "text": "Source: Fintraffic / digitraffic.fi, license CC 4.0 BY"
    },
    "status": "community",
    "reviewed": "2026-12-06"
@@ -2634,7 +2634,7 @@
     "url": "https://www.nohrsc.noaa.gov/nsa/"
    },
    "attribution": {
-    "text": "\"Snow depth: NOAA National Operational Hydrologic Remote Sensing Center (unofficial, provisional)\""
+    "text": "Snow depth: NOAA National Operational Hydrologic Remote Sensing Center (unofficial, provisional)"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -2688,7 +2688,7 @@
     "url": "https://github.com/projecthorus/sondehub-infra/wiki/API-Beta"
    },
    "attribution": {
-    "text": "\"Weather balloons: SondeHub (CC BY-SA 2.0)\""
+    "text": "Weather balloons: SondeHub (CC BY-SA 2.0)"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -2742,7 +2742,7 @@
     "url": "https://www.weather.gov/disclaimer"
    },
    "attribution": {
-    "text": "\"NOAA Space Weather Prediction Center\" (courtesy; not an endorsement)"
+    "text": "NOAA Space Weather Prediction Center\" (courtesy; not an endorsement)"
    },
    "status": "community",
    "reviewed": "2026-12-07"
@@ -2801,7 +2801,7 @@
     "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
    },
    "attribution": {
-    "text": "\"Sun pictures: NASA/SDO and the AIA, EVE, and HMI science teams\""
+    "text": "Sun pictures: NASA/SDO and the AIA, EVE, and HMI science teams"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -2855,7 +2855,7 @@
     "url": "https://tidesandcurrents.noaa.gov/disclaimers.html"
    },
    "attribution": {
-    "text": "\"NOAA Center for Operational Oceanographic Products and Services (CO-OPS)\""
+    "text": "NOAA Center for Operational Oceanographic Products and Services (CO-OPS)"
    },
    "status": "community",
    "reviewed": "2026-11-22"
@@ -2914,7 +2914,7 @@
     "url": "https://www.mbta.com/developers/v3-api"
    },
    "attribution": {
-    "text": "Attribution to MBTA / MassDOT (courtesy text)"
+    "text": "Attribution to MBTA / MassDOT (courtesy text); Trains (SEPTA): SEPTA Trip Planning Data Agreement"
    },
    "status": "community",
    "reviewed": "2026-11-24"
@@ -2968,7 +2968,7 @@
     "url": "https://www.state.gov/copyright-information/"
    },
    "attribution": {
-    "text": "\"Travel advisories: U.S. Department of State\""
+    "text": "Travel advisories: U.S. Department of State; Warnings issued by each national weather service, via WMO Severe Weather Information Centre"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -3022,7 +3022,7 @@
     "url": "https://www.weather.gov/disclaimer"
    },
    "attribution": {
-    "text": "\"Tsunami messages: NOAA/NWS Tsunami Warning Centers (tsunami.gov)\""
+    "text": "Tsunami messages: NOAA/NWS Tsunami Warning Centers (tsunami.gov)"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -3130,7 +3130,7 @@
     "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
    },
    "attribution": {
-    "text": "\"Credit: U.S. Geological Survey\""
+    "text": "Credit: U.S. Geological Survey"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -3189,7 +3189,7 @@
     "url": "https://github.com/salish-sea/acartia"
    },
    "attribution": {
-    "text": "\"Wildlife sightings: Acartia (CC BY 4.0; each provider credited per sighting) · Be Whale Wise\""
+    "text": "Wildlife sightings: Acartia (CC BY 4.0; each provider credited per sighting) · Be Whale Wise"
    },
    "status": "community",
    "reviewed": "2026-11-22"
@@ -3243,7 +3243,7 @@
     "url": "https://energy.usgs.gov/uswtdb/"
    },
    "attribution": {
-    "text": "\"U.S. Wind Turbine Database (USGS, LBNL, ACP)\""
+    "text": "U.S. Wind Turbine Database (USGS, LBNL, ACP)"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -3297,7 +3297,7 @@
     "url": "https://severeweather.wmo.int/note.html"
    },
    "attribution": {
-    "text": "\"Warnings issued by each national weather service, via WMO Severe Weather Information Centre\""
+    "text": "Warnings issued by each national weather service, via WMO Severe Weather Information Centre"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -3354,7 +3354,7 @@
     "url": "https://doi.pangaea.de/10.1594/PANGAEA.942325"
    },
    "attribution": {
-    "text": "\"Mining areas: Maus et al. (2022), PANGAEA, CC BY-SA 4.0\""
+    "text": "Mining areas: Maus et al. (2022), PANGAEA, CC BY-SA 4.0"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -3411,7 +3411,7 @@
     "url": "https://www.wikidata.org/wiki/Wikidata:Licensing"
    },
    "attribution": {
-    "text": "\"Places: Wikidata\""
+    "text": "Places: Wikidata"
    },
    "status": "community",
    "reviewed": "2026-12-08"
@@ -3468,7 +3468,7 @@
     "url": "https://www.wikidata.org/wiki/Wikidata:Licensing"
    },
    "attribution": {
-    "text": "\"Places: Wikidata\""
+    "text": "Places: Wikidata"
    },
    "status": "community",
    "reviewed": "2026-12-08"

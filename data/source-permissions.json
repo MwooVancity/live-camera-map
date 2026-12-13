@@ -758,7 +758,35 @@
         "status": "allowed",
         "quote": "NASA content used in a factual manner that does not imply endorsement may be used without needing explicit permission.",
         "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
-      }
+      },
+      "engineAttribution": "Imagery: NASA Global Imagery Browse Services (GIBS), part of NASA ESDIS"
+    },
+    {
+      "id": "copernicus-sentinel-5p-tropomi",
+      "name": "Copernicus Sentinel-5P TROPOMI NO2 (shown via NASA GIBS tiles)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "EU law (Regulation (EU) No 377/2014, Delegated Regulation (EU) No 1159/2013): free, full and open access; reproduction, distribution, communication to the public and adaptation allowed; notice required. \"users shall have a free, full and open access to Copernicus Sentinel Data\"",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Read 2026-12-13, Legal notice on the use of Copernicus Sentinel Data (https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice): \"EU law grants free access to Copernicus Sentinel Data and Service Information for the purpose of the following use in so far as it is lawful: (a) reproduction; (b) distribution; (c) communication to the public; (d) adaptation, modification and combination with other data and information\"",
+      "attribution": "Contains modified Copernicus Sentinel data {year}",
+      "provenance": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice ; tiles: GIBS layer TROPOMI_L2_Nitrogen_Dioxide_Tropospheric_Column",
+      "reviewedAt": "2026-12-13",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "users shall have a free, full and open access to Copernicus Sentinel Data",
+        "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      },
+      "termsUrl": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
     },
     {
       "id": "nifc-wfigs-wildland-fire-interagency-geospatial-services-arcgis-feature-service",
@@ -2169,7 +2197,8 @@
         "quote": "",
         "url": ""
       },
-      "termsUrl": "https://mobilitylabs.emtmadrid.es/sip/terms-of-use"
+      "termsUrl": "https://mobilitylabs.emtmadrid.es/sip/terms-of-use",
+      "engineAttribution": "Powered by EMT de Madrid"
     },
     {
       "id": "spanish-city-bikes-on-pbsc-publicbikesystem-net-zaragoza-valladolid-a-coru-a-don",
@@ -9429,7 +9458,8 @@
         "status": "unverified",
         "quote": "",
         "url": ""
-      }
+      },
+      "engineAttribution": "U.S. Drought Monitor: National Drought Mitigation Center (University of Nebraska-Lincoln), USDA, NOAA and NASA"
     },
     {
       "id": "us-census-gazetteer-counties",
@@ -10141,7 +10171,7 @@
       "licence": "Written answer from NGA (Dick Johnson, WPI Ops Lead, email 2026-12-07, recorded in data/permission-requests.json nga-ports): NGA claims no copyright or other intellectual property right in the nautical products posted on this website for public use. Required disclaimer shown with the layer: \"This reproduction, partial or complete, of any National Geospatial-Intelligence Agency (NGA), National Imagery and Mapping Agency (NIMA) or Defense Mapping Agency (DMA) product, information or data is not approved, authorized or endorsed by the Secretary of Defense, the Director of National Intelligence, the Director, NGA or any other element of the US Government. The US Government and NGA accept no liability for the accuracy or quality of this reproduction or the use of any NGA, NIMA or DMA products, information or data.\" No NGA name, seal or initials used to suggest endorsement.",
       "commercialStatus": "allowed_per_doc",
       "statusReason": "NGA email 2026-12-07 quotes its MSI conditions: \"NGA claims no copyright or other intellectual property right in the nautical products posted on this website for public use.\"",
-      "attribution": "\"World Port Index: US National Geospatial-Intelligence Agency (not approved or endorsed by NGA)\"",
+      "attribution": "\"World Port Index: US National Geospatial-Intelligence Agency. This reproduction, partial or complete, of any National Geospatial-Intelligence Agency (NGA), National Imagery and Mapping Agency (NIMA) or Defense Mapping Agency (DMA) product, information or data is not approved, authorized or endorsed by the Secretary of Defense, the Director of National Intelligence, the Director, NGA or any other element of the US Government. The US Government and NGA accept no liability for the accuracy or quality of this reproduction or the use of any NGA, NIMA or DMA products, information or data.\"",
       "provenance": "email 2026-12-07 (Gmail thread \"Permission to show World ports (NGA WPI) on godsatlas.com\"); data: https://msi.nga.mil/apology_objects/WPI.zip",
       "reviewedAt": "2026-12-08",
       "reviewedBy": "claude",
@@ -10157,7 +10187,8 @@
         "status": "unverified",
         "quote": "",
         "url": ""
-      }
+      },
+      "engineAttribution": "World Port Index: NGA. Not approved, authorized or endorsed by the Secretary of Defense, the DNI, the Director, NGA or any other element of the US Government."
     },
     {
       "id": "az-511-cameras",
@@ -10338,7 +10369,8 @@
         "status": "allowed",
         "quote": "If you intend to use the general map with all occurrences, you can use the DOI of the latest occurrence snapshots and the citation will be something like this: Occurrence data: GBIF.org (2026), GBIF Occurrence Download, doi: 10.15468/dl.kbnnz3. Map reproduced from GBIF.org; basemap © OpenStreetMap contributors (https://www.openstreetmap.org/copyright); map tiles © OpenMapTiles(https://openmaptiles.org/). With that citation, then you can use the Maps API",
         "url": "https://www.gbif.org/developer/maps"
-      }
+      },
+      "engineAttribution": "Occurrence data: GBIF.org (2026), GBIF Occurrence Download, doi: 10.15468/dl.kbnnz3. Map reproduced from GBIF.org; © OpenStreetMap contributors; © OpenMapTiles"
     },
     {
       "id": "nohrsc-snow-depth",
