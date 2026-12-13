@@ -100,7 +100,7 @@ export function nowRows(parts, now = BUILD_NOW) {
   return out;
 }
 
-// The topic page's globe (components/LayerGlobe.astro, CLAUDE.md "GodsView Plus way"): one switch per part that has places.
+// Per-layer places (used by layer-single.mjs for the page list and the engine link): one entry per part that has places.
 // Item: [lat, lon, size 0..1, title, [card lines], source link, link text]. Every card says when and how many road cameras are near.
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
 const ago = (t, now) => { const h = Math.round((now - Date.parse(t)) / 36e5); return !t ? 'Time unknown' : h < 1 ? 'Under an hour ago' : h < 48 ? h + ' hours ago' : Math.round(h / 24) + ' days ago'; };

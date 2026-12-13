@@ -80,7 +80,7 @@ test('near-me and saved cameras: no network call; only the search loader fetches
   assert.ok(!/fetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket/.test(saved) && /const KEY = 'wtc-saved-cameras-v1'/.test(saved), 'saved cameras are local only, one key');
   const users = [];
   for (const f of walk(resolve('src')).filter((x) => /\.(astro|mjs|ts|js)$/.test(x))) if (/\bfetch\s*\(|XMLHttpRequest|sendBeacon/.test(readFileSync(f, 'utf8').replace(/\/\/.*$/gm, ''))) users.push(f.split(/[\\/]src[\\/]/)[1].replace(/\\/g, '/'));
-  assert.deepEqual(users.sort(), ['components/LayerGlobe.astro', 'lib/search-ui.mjs'], 'a new file makes network requests: say so on /privacy/');
+  assert.deepEqual(users.sort(), ['lib/search-ui.mjs'], 'a new file makes network requests: say so on /privacy/');
 });
 
 test('the page is built, linked from the footer of every page, in the sitemap, and does not name the competitor', () => {

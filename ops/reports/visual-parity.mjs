@@ -24,7 +24,7 @@ const shape = (id) => (!GLOBE[id] ? 'table only (no positions on our pages)' : G
 const LIB_PRIM = 'Data Library GeoJSON: draw.points 6 px dots coloured by level, polygons draw.shapes 45% fill, lines draped (gev src/library/layers.js L770-822); click card = name + info1-3 + link';
 
 const rows = ids.map((id) => {
-  const site = GLOBE[id] ? (GLOBE[id].overlay ? 'LayerGlobe.astro image overlay (limited preview)' : 'LayerGlobe.astro dots (limited preview)') : 'table only';
+  const site = 'page text + link to the engine globe'; // S14 12-12: no second globe on our pages
   let gev, prim, browser = null, status, missing, path, proof;
   if (ENGINE[id]) {
     gev = `built-in engine layer "${ENGINE[id]}"`; prim = `engine's own renderer for ${ENGINE[id]} (gev src/data/layerState.js REGISTERED_LAYER_IDS)`;

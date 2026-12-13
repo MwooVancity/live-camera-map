@@ -22,8 +22,8 @@ Status: DRAFT 2026-12-11, owner approval pending. Changes only when the owner ap
 - **S11** Every layer opens in the engine from its page with one click and is drawn there with the right shape: points, lines, areas, pictures or charts, as the data allows (layers.spec.json geometry). Guard: R1 built; R2 browser proof todo.
 - **S12** Every engine layer has a legend that says what colour or size means, and a card on tap with: name, key numbers with units, data time, source with link, and the picture or video when the source offers one (CLAUDE.md Media rule). Guard: todo (photos: the engine's Data Library manifest has no image field).
 - **S13** Time: each layer shows the time of its data. PROPOSED default: last-updated time for all; history or playback only where the source keeps history (owner confirms per layer in layers.spec.json "time"). Never fake history. Guard: R6 built (freshness); per-layer time todo.
-- **S14** Every layer is drawn by the engine (PROPOSED, owner confirms); exceptions are listed in layers.spec.json with the reason (today 18, ratchet in the layer-looks test).
-- **S15** Launch may show some layers as "not available yet" with the reason; never empty or broken-looking. PROPOSED. Guard: site/tests/empty-layers.test.mjs (R13).
+- **S14** Every layer is drawn by the engine (owner 12-12: "Isn't that what the engine does?"); exceptions are listed in layers.spec.json with the reason (today 1: heat, a count table linking to the engine fire layer; ratchet NOT_IN_ENGINE_MAX). Layer pages carry no second globe.
+- **S15** A layer page never disappears on a quiet day: under 10 items it says so in words (or why there is nothing), is noindex and stays out of the sitemap (owner 12-12: "keep them up"). Guard: site/tests/quiet-pages.test.mjs. Guard: site/tests/empty-layers.test.mjs (R13).
 
 ## 5. Phone
 - **S16** Works at 390 px: no sideways scroll, 44 px targets, panels usable by touch. Guard: existing phone checks; engine on phone todo.
@@ -55,4 +55,4 @@ Status: DRAFT 2026-12-11, owner approval pending. Changes only when the owner ap
 - **S40** Launch only when: every S id is built or waived by the owner, the owner ticks the 17-item look-and-tick checklist on staging (phone + desktop; docs/chatgpt-prompts/2026-12-11-spec-and-infra-answer.md section 6), a fresh ChatGPT review says GO, and the owner says "go live". Guard: deploy-noindex gate exists.
 
 ## Owner decisions still open
-S2 visitors, S4 the five launch experiences, S13 time per layer, S14 engine for every layer, S15 launch with unavailable layers, S17 phone minimum, S27 recovery time, S28 trademark advice.
+S2 visitors, S4 the five launch experiences, S13 time per layer, S17 phone minimum, S27 recovery time, S28 trademark advice.

@@ -29,6 +29,9 @@ export const LAYER_PAGES = [
 ];
 
 // every other globe layer gets a page too (owner 2026-12-08 "Don't leave any layers out" / "site-wide"): text from the layer's own name
+import { emptyReason } from './empty-reason.mjs';
+// layers that are always this small (the Sun: 1 set of pictures; Iceland: 6 named webcams): never 'quiet'
+const FIXED_SIZE = new Set(['sun', 'imocams']);
 const slugify = (t) => t.toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const hand = new Set(LAYER_PAGES.map((p) => p.id));
 for (const [id, g] of Object.entries(GLOBE)) {
@@ -46,7 +49,9 @@ export function layerPage(p, parts, cams, now = BUILD_NOW) {
   if (!silo || !GLOBE[p.id]) return null;
   const globe = globeOf({ ...silo, parts: [p.id] }, parts, cams, now);
   const items = globe[0]?.items || [];
-  if (!globe[0]?.overlay && items.length < MIN) return null; // picture layers (overlay) have no dots but still get a page
-  if (!globe[0]) return null;
-  return { silo, globe, credit: globe[0].credit, checked: globe[0].checked, rows: items.map((it) => ({ title: it[3], facts: it[4] || [], href: it[5] || null, hrefText: it[6] || 'Source' })) };
+  // owner 12-12 "keep them up": a quiet day (under MIN items, or nothing fresh) still gets its page, with the reason in
+  // words; quiet pages are noindex and left out of the sitemap. Picture layers (overlay) have no dots and are never quiet.
+  const quiet = !globe[0] || (!globe[0].overlay && !FIXED_SIZE.has(p.id) && items.length < MIN);
+  return { silo, globe: globe[0] ? globe : [{ id: p.id }], quiet, why: items.length || globe[0]?.overlay ? null : emptyReason(p.id, parts, now),
+    credit: globe[0]?.credit || '', checked: globe[0]?.checked || null, rows: items.map((it) => ({ title: it[3], facts: it[4] || [], href: it[5] || null, hrefText: it[6] || 'Source' })) };
 }

@@ -47,20 +47,8 @@ export function getStaticPaths() {
   return [...Object.keys(GLOBE).filter((id) => !(id in ENGINE) && GLOBE[id].item), ...Object.keys(CHARTS)].map((id) => ({ params: { id } }));
 }
 
-// same rows as the page globe (globeOf): fires only while burning and updated in the last 30 days
-const rowsOf = (id, p, now) => (p ? (p.pts || p.rows).filter((r) => Number.isFinite(r.lat) && Number.isFinite(r.lon))
-  .filter((r) => id !== 'fires' || (r.contained !== 100 && now - Date.parse(r.updated) < 30 * 864e5)) : []);
-const at = (t) => String(t).slice(0, 16).replace('T', ' ') + ' UTC';
-// S15: why a layer's file has 0 features, in plain words for the map page; null when it has features
-export function emptyReason(id, parts = loadLayers(), now = BUILD_NOW) {
-  const raw = parts[id], p = freshPart(parts, id, now);
-  if (CHARTS[id] ? p?.rows && CHARTS[id].features(p).length : rowsOf(id, p, now).length) return null;
-  if (!raw || !Array.isArray(raw.rows)) return 'our scheduled job has not fetched this source yet.';
-  const t = raw.asof || raw.fetchedAt;
-  if (!p) return `our last copy from the source${t ? ` (${at(t)})` : ''} is too old to show, so we hide it until the next good fetch.`;
-  if (!raw.rows.length) return `the source listed nothing at our last check${t ? ` (${at(t)})` : ''}.`;
-  return id === 'fires' ? 'no listed fire is still burning and updated in the last 30 days.' : 'the source gave no map positions at our last check.';
-}
+import { emptyReason, rowsOf, at } from '../../lib/empty-reason.mjs';
+export { emptyReason };
 
 export function GET({ params }) {
   const g = GLOBE[params.id], p = freshPart(loadLayers(), params.id);

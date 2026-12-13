@@ -1,7 +1,6 @@
 ---
 // One layer, one search: its own title, H1, description, globe and full list (owner 2026-12-08, SEO from the start).
 import Base from '../../../layouts/Base.astro';
-import LayerGlobe from '../../../components/LayerGlobe.astro';
 import { SITE_NAME } from '../../../config.mjs';
 import { cameras } from '../../../lib/data.mjs';
 import { loadLayers } from '../../../lib/layer-pages.mjs';
@@ -30,15 +29,15 @@ const libTokens = ids.map((id) => (ENGINE_LIB[id] ? GEV.get(ENGINE_LIB[id]) : LE
 const open3d = core ? layerUrl(core) : libTokens.length ? `/map/?lib=${libTokens[0]}&name=${encodeURIComponent(p.h1)}` : null;
 const checked = d.checked ?d.checked.slice(0, 16).replace('T', ' ') + ' UTC' : null;
 ---
-<Base title={`${p.title} | ${SITE_NAME}`} description={p.lead} route={route} crumbs={[{ name: 'Layers', route: '/layers/' }, { name: d.silo.name, route: `/layers/${d.silo.slug}/` }, { name: p.h1, route }]}>
+<Base title={`${p.title} | ${SITE_NAME}`} description={p.lead} route={route} crumbs={[{ name: 'Layers', route: '/layers/' }, { name: d.silo.name, route: `/layers/${d.silo.slug}/` }, { name: p.h1, route }]} noindex={d.quiet}>
   <h1>{p.h1}</h1>
   <p>{p.lead}</p>
   {open3d && <p><a class="cta" href={open3d}>Open on the 3D globe</a></p>}
-  <LayerGlobe layers={d.globe} label={p.h1} />
+  {d.quiet && <p class="notice">{d.rows.length ? `Quiet right now: only ${d.rows.length} listed by the source. The list grows when it posts more.` : `Nothing to show right now: ${d.why || 'the source listed nothing'}`}</p>}
   {d.rows.length > 0 && <section class="panel">
     <h2>All {d.rows.length.toLocaleString('en-US')} on the map</h2>
     <p class="meta">{checked ? `Data checked ${checked}. ` : ''}{d.credit}</p>
-    {d.rows.length > LIST_MAX && <p class="meta">The first {LIST_MAX.toLocaleString('en-US')} are listed here; all {d.rows.length.toLocaleString('en-US')} are on the globe above.</p>}
+    {d.rows.length > LIST_MAX && <p class="meta">The first {LIST_MAX.toLocaleString('en-US')} are listed here; all {d.rows.length.toLocaleString('en-US')} are on the 3D globe.</p>}
     <ol class="items">{d.rows.slice(0, LIST_MAX).map((r) => <li><b>{r.title}</b><span>{r.facts.slice(0, 3).join(' · ')}</span>{r.href && <a href={r.href} rel="nofollow noopener">{r.hrefText} ›</a>}</li>)}</ol>
   </section>}
   <h2>More on this globe</h2>
