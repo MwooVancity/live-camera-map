@@ -18,3 +18,11 @@ test('percent over 100 and negative speed are blanked', () => {
 test('every range is a real [min, max] pair', () => {
   for (const [f, [lo, hi]] of Object.entries(RANGES)) assert.ok(Number.isFinite(lo) && Number.isFinite(hi) && lo < hi, f);
 });
+// 12-12: travel advisories for countries missing from the WMO member list sit at the engine's Natural Earth label point
+test('countryLabel: engine label point for a country, null for an unknown name', async () => {
+  const { countryLabel } = await import('../../ops/importers/layers.mjs');
+  const fr = countryLabel('France'), ks = countryLabel('Kosovo');
+  assert.ok(fr && Math.abs(fr.lat - 46.6) < 1 && Math.abs(fr.lng - 2.5) < 1);
+  assert.ok(ks && ks.lat > 41 && ks.lat < 44);
+  assert.equal(countryLabel('Atlantis'), null);
+});

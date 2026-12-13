@@ -5,8 +5,10 @@
  "layers": {
   "airports": {
    "live": 5282,
-   "kind": "unknown",
-   "why": "no source total checked yet"
+   "kind": "known",
+   "why": "5282 of 5282 (12-12)",
+   "total": 5282,
+   "from": "OurAirports airports.csv, type large_airport or medium_airport (our filter: layers.mjs airports), 2026-12-12"
   },
   "airquality": {
    "live": 9850,
@@ -32,8 +34,10 @@
   },
   "argo": {
    "live": 3120,
-   "kind": "unknown",
-   "why": "no source total checked yet"
+   "kind": "known",
+   "why": "3120 of 3174 (12-12)",
+   "total": 3174,
+   "from": "ifremer ar_index_this_week_prof.txt distinct float ids (one dot per float), 2026-12-12"
   },
   "aurora": {
    "live": 2,
@@ -52,9 +56,11 @@
    "why": "no source total checked yet"
   },
   "borderwait": {
-   "live": 76,
-   "kind": "unknown",
-   "why": "no source total checked yet"
+   "live": 84,
+   "kind": "known",
+   "why": "84 of 85 (12-12 test run: port-name fallback for Detroit, Brownsville, Madawaska, El Paso)",
+   "total": 85,
+   "from": "bwt.cbp.gov api/bwtnew array length, 2026-12-12 (76 have a BTS position)"
   },
   "buoycams": {
    "live": 62,
@@ -74,8 +80,10 @@
   },
   "coral": {
    "live": 214,
-   "kind": "unknown",
-   "why": "no source total checked yet"
+   "kind": "known",
+   "why": "214 of 214 (12-12)",
+   "total": 214,
+   "from": "coralreefwatch vs_polygons.json Point features, 2026-12-12"
   },
   "cyclones": {
    "live": null,
@@ -172,8 +180,10 @@
   },
   "gvp": {
    "live": 1209,
-   "kind": "unknown",
-   "why": "no source total checked yet"
+   "kind": "known",
+   "why": "1209 of 1209 (12-12)",
+   "total": 1209,
+   "from": "Smithsonian GVP WFS Holocene volcanoes numberMatched, 2026-12-12"
   },
   "heat": {
    "live": null,
@@ -200,8 +210,10 @@
   },
   "jmacams": {
    "live": 95,
-   "kind": "unknown",
-   "why": "no source total checked yet"
+   "kind": "known",
+   "why": "95 of 95 (12-12)",
+   "total": 95,
+   "from": "JMA camicon.geojson features.length, 2026-12-12"
   },
   "jmawarn": {
    "live": 30,
@@ -279,7 +291,7 @@
   "phenocam": {
    "live": 441,
    "kind": "unknown",
-   "why": "no source total checked yet"
+   "why": "source lists 759 active of 1,095 (12-12); cameras with a picture in the last 3 days not counted at the source"
   },
   "ports": {
    "live": 3809,
@@ -382,9 +394,11 @@
    "ownerApproved": false
   },
   "travel": {
-   "live": 193,
-   "kind": "unknown",
-   "why": "no source total checked yet"
+   "live": 209,
+   "kind": "known",
+   "why": "209 of 218 (12-12 test run; the rest are territories: Gaza, West Bank, French overseas)",
+   "total": 218,
+   "from": "cadataapi.state.gov TravelAdvisories array length, 2026-12-12 (193 have a WMO position)"
   },
   "tsunami": {
    "live": 2,

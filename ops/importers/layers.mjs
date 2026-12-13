@@ -8,6 +8,10 @@ import { writeJsonAtomic, readJsonOrNull } from './lib/registry.mjs';
 import { UA } from './lib/conditions.mjs';
 import { isEnabled } from '../../tests/licensing/gate.mjs';
 import { enrich } from '../../site/src/lib/places-assign.mjs';
+import { geometryOf } from '../../gev/src/data/adminBoundaries.js';
+// 12-12: a country the WMO member list lacks is placed at the engine's own Natural Earth label point (25 of 218 travel advisories were dropped)
+let NE_LABELS = null;
+export const countryLabel = (name) => { if (!NE_LABELS) { NE_LABELS = new Map(); const ne = JSON.parse(readFileSync(join(ROOT, 'gev', 'src', 'data', 'local_data', 'natural_earth', 'countries.json'), 'utf8')); for (const f of ne.features) { const l = geometryOf({ feature: f, decimals: ne.meta.decimals }).label; for (const n of [f.name, f.country, ...(f.alt || [])]) if (n) NE_LABELS.set(String(n).toLowerCase(), { lat: +l.lat.toFixed(3), lng: +l.lon.toFixed(3) }); } } return NE_LABELS.get(String(name).toLowerCase()) || null; };
 // every fetch in this file: a host that answered 429/403 is not asked again this run (P9; never retry 429/403)
 // and one request at a time per host (6 parts run at once, some share a host), spaced by the host's published
 // limit in data/host-limits.json (60000/perMinute ms; T15, test tests/conditions/host-limits.test.mjs)
@@ -524,11 +528,13 @@ export const PARTS = {
   },
   // US land border wait times now (CBP), at BTS port coordinates; crossings whose port code is not in the BTS list are left out
   borderwait: {
-    perm: ['cbp-border-wait-times', 'bts-border-crossing-ports'], urls: ['https://bwt.cbp.gov/api/bwtnew', 'https://data.bts.gov/resource/keg4-3bc2.json?$select=port_code,latitude,longitude&$group=port_code,latitude,longitude&$limit=1000'],
+    perm: ['cbp-border-wait-times', 'bts-border-crossing-ports'], urls: ['https://bwt.cbp.gov/api/bwtnew', 'https://data.bts.gov/resource/keg4-3bc2.json?$select=port_code,port_name,latitude,longitude&$group=port_code,port_name,latitude,longitude&$limit=1000'],
     read: ([w, b]) => {
       const pos = new Map(list(b, 'borderwait').map((x) => [String(x.port_code), { lat: num(+x.latitude), lon: num(+x.longitude) }]));
+      // 12-12: CBP and BTS number some ports differently (Detroit, Brownsville: 9 of 85 lost); the port name finds them
+      const byName = new Map(list(b, 'borderwait').map((x) => [String(x.port_name || '').toLowerCase().replace(/[^a-z]/g, ''), { lat: num(+x.latitude), lon: num(+x.longitude) }]));
       const lane = (l) => (l && l.operational_status !== 'Update Pending' && l.operational_status !== 'N/A' && l.delay_minutes !== '' ? { min: num(+l.delay_minutes), open: num(+l.lanes_open), status: s(l.operational_status, 30) } : null);
-      const rows = list(w, 'borderwait').map((x) => { const p = pos.get(String(x.port_number).slice(0, 4)); const t = (() => { const [m, d, y] = String(x.date).split('/'); const v = Date.parse(y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0') + 'T' + String(x.time).padStart(8, '0')); return Number.isFinite(v) ? new Date(v).toISOString() : null; })(); return p && { port: s(x.port_name, 60), crossing: s(x.crossing_name, 80), border: s(x.border, 30), status: s(x.port_status, 20), car: lane(x.passenger_vehicle_lanes?.standard_lanes), truck: lane(x.commercial_vehicle_lanes?.standard_lanes), walk: lane(x.pedestrian_lanes?.standard_lanes), postedLocal: s(x.date + ' ' + x.time, 30), lat: p.lat, lon: p.lon }; }).filter((r) => r && r.lat !== null && r.lon !== null);
+      const rows = list(w, 'borderwait').map((x) => { const p = pos.get(String(x.port_number).slice(0, 4)) || byName.get(String(x.port_name || '').toLowerCase().replace(/[^a-z]/g, '')) || (/paso del norte/i.test(x.port_name) && byName.get('elpaso')) || null; const t = (() => { const [m, d, y] = String(x.date).split('/'); const v = Date.parse(y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0') + 'T' + String(x.time).padStart(8, '0')); return Number.isFinite(v) ? new Date(v).toISOString() : null; })(); return p && { port: s(x.port_name, 60), crossing: s(x.crossing_name, 80), border: s(x.border, 30), status: s(x.port_status, 20), car: lane(x.passenger_vehicle_lanes?.standard_lanes), truck: lane(x.commercial_vehicle_lanes?.standard_lanes), walk: lane(x.pedestrian_lanes?.standard_lanes), postedLocal: s(x.date + ' ' + x.time, 30), lat: p.lat, lon: p.lon }; }).filter((r) => r && r.lat !== null && r.lon !== null);
       return { asof: new Date().toISOString(), rows };
     },
   },
@@ -548,7 +554,7 @@ export const PARTS = {
     read: ([t, m]) => {
       const A = {"iran":"iran (islamic republic of)","syria":"syrian arab republic","tanzania":"united republic of tanzania","united kingdom":"united kingdom of great britain and northern ireland","hong kong":"hong kong, china","macau":"macao, china","libya":"libya (state of)","bolivia":"bolivia (plurinational state of)","netherlands":"netherlands (kingdom of the)","the bahamas":"bahamas","laos":"lao people's democratic republic","federated states of micronesia":"micronesia (federated states of)","moldova":"republic of moldova","venezuela":"venezuela, bolivarian republic of","vietnam":"viet nam","turkey":"türkiye","burma":"myanmar","côte d’ivoire":"côte d'ivoire","the kyrgyz republic":"kyrgyzstan","the gambia":"gambia (the)","russia":"russian federation","south korea":"republic of korea","north korea":"democratic people's republic of korea","republic of congo":"congo","brunei":"brunei darussalam","são tomé and príncipe":"sao tome and principe","naoero":"nauru"};
       const pos = new Map(); for (const ra of list(m, 'travel')) for (const x of ra.members || []) pos.set(String(x.name).toLowerCase(), x);
-      const rows = list(t, 'travel').map((a) => { const name = String(a.Title || '').split(' - ')[0].trim(); const lv = +(String(a.Title).match(/Level (\d)/)?.[1]); const p = pos.get(A[name.toLowerCase()] || name.toLowerCase()); return p && lv >= 1 && lv <= 4 && { name: s(name, 60), level: lv, text: s(String(a.Title).split(': ').slice(1).join(': '), 60), at: iso(a.Updated), url: /^https:\/\/travel\.state\.gov\//.test(a.Link) ? a.Link : 'https://travel.state.gov/', lat: num(p.lat), lon: num(p.lng) }; }).filter((r) => r && r.lat !== null && r.lon !== null);
+      const rows = list(t, 'travel').map((a) => { const name = String(a.Title || '').split(' - ')[0].replace(/\s+Travel Advisory$/i, '').trim(); const lv = +(String(a.Title).match(/Level (\d)/)?.[1]); const p = pos.get(A[name.toLowerCase()] || name.toLowerCase()) || countryLabel(name); return p && lv >= 1 && lv <= 4 && { name: s(name, 60), level: lv, text: s(String(a.Title).split(': ').slice(1).join(': '), 60), at: iso(a.Updated), url: /^https:\/\/travel\.state\.gov\//.test(a.Link) ? a.Link : 'https://travel.state.gov/', lat: num(p.lat), lon: num(p.lng) }; }).filter((r) => r && r.lat !== null && r.lon !== null);
       return { asof: rows.map((r) => r.at).filter(Boolean).sort().at(-1) ?? null, rows };
     },
   },
