@@ -8,6 +8,7 @@
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { shard } from './shard.mjs';
+import { cardSeen, paintedNear } from './card-seen.mjs';
 
 const MAP = (process.env.MAP_URL || 'https://live.godsatlas.com').replace(/\/$/, '');
 const OUT = 'browser-report';
@@ -93,10 +94,14 @@ async function clickForCard(page, view) {
   if (!pts) return { card: false, why: 'no-engine-handle' };
   if (!pts.length) return { card: false, why: 'no-clickable-point' };
   for (const [x, y] of pts) {
+    const near = () => page.evaluate(paintedNear, [x, y, 160]).catch(() => 0);
+    const before = await near(); await page.waitForTimeout(1500); const idle = await near();
     await page.mouse.click(x, y);
     await page.waitForTimeout(1500);
     const layer = await page.evaluate(() => window.__gaCard || window.__gevContextStore?.selectedEntityId || window.__godsEyeView?.viewer?.selectedEntity?.id || null);
     if (layer) return { card: true, layer: String(layer).slice(0, 80) };
+    const after = await near();
+    if (cardSeen(before, idle, after)) return { card: true, layer: `overlay paint ${before}->${after}` }; // card painted on the engine's 2D overlay (card-seen.mjs)
   }
   return { card: false, why: `clicked ${pts.length} points, no card` };
 }
