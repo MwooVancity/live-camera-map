@@ -41,7 +41,6 @@ test('no external script, stylesheet, font, image, frame or media request outsid
     const t = readFileSync(f, 'utf8');
     for (const m of t.matchAll(/<(script|link|img|source|video|audio|embed|object|iframe)\b[^>]*?\b(?:src|href|data)="(https?:)?\/\/([^"/]+)[^"]*"/gi)) {
       if (m[1].toLowerCase() === 'link' && /rel="(canonical|alternate)"/i.test(m[0])) continue;
-      if (m[1].toLowerCase() === 'script' && m[3] === 'www.googletagmanager.com') continue; // Google Analytics (owner 2026-12-03), named on /privacy/
       if (m[1].toLowerCase() === 'img' && PIC_HOSTS.has(m[3])) continue; // agency pictures of image_display-allowed sources (owner 2026-12-05), hosts named on /privacy/
       if (m[1].toLowerCase() === 'iframe') continue; // the map frame: its host is set by PUBLIC_GEV_EMBED_URL and is covered by the map-engine section (see the next test)
       assert.fail(`${f}: ${m[1]} loads from ${m[3]}`);
@@ -50,11 +49,11 @@ test('no external script, stylesheet, font, image, frame or media request outsid
   }
 });
 
-test('every external host found anywhere in the built site is named on the privacy page (today: Google Analytics only)', () => {
+test('every external host found anywhere in the built site is named on the privacy page (today: none but Cloudflare, named there)', () => {
   const hosts = externalHosts(DIST);
   const missing = [...hosts].filter(([h]) => !privacy.includes(h));
   assert.deepEqual(missing.map(([h, f]) => `${h} in ${f}`), []);
-  assert.ok(privacy.includes('Our own code writes no cookie') && privacy.includes('_ga'), 'cookies: ours none, Google Analytics named'); // owner 2026-12-03 added Google Analytics
+  assert.ok(privacy.includes('We set no cookies'), 'cookies: none'); // owner 12-13 removed Google Analytics
 });
 
 test('the iframe on /map/, if built, is the only frame and takes its host from PUBLIC_GEV_EMBED_URL', () => {
@@ -107,21 +106,16 @@ test('no ad network code in the built site; the check catches a planted tag', ()
   assert.ok(AD_CODE.test('<ins class="adsbygoogle" data-ad-slot="1">'));
 });
 
-// Owner 2026-12-03 chose Google Analytics on every page without a consent pop-up; the privacy page must then say so plainly.
-test('Google Analytics only after consent: the privacy page says so, names both cookies, the stored choice and how to change it; the layout loads the Google script only after Allow', () => {
-  assert.ok(privacy.includes('Google Analytics runs only if you tap "Allow"') && privacy.includes('ga-consent') && privacy.includes('ga-reset'));
-  const base = readFileSync(resolve('src/layouts/Base.astro'), 'utf8');
-  assert.ok(!/<script[^>]+src=[^>]*gtag\/js/.test(base), 'no Google script tag before consent');
-  assert.ok(base.includes("localStorage.getItem(KEY)") && base.includes('data-v="no"'), 'banner with Decline, choice read before loading');
-  assert.ok(privacy.includes('_ga_BWG2QY8MM1') && privacy.includes('tools.google.com/dlpage/gaoptout'));
+// Owner 12-13: no analytics popup; Google Analytics removed, Cloudflare Web Analytics (cookie-free) only.
+test("no Google Analytics, no cookie banner: layout loads no Google script, privacy page says no cookies", () => {
+  const base = readFileSync(resolve("src/layouts/Base.astro"), "utf8");
+  assert.ok(!/googletagmanager|gtag|ga-consent|ga-ask/.test(base), "Google Analytics or its banner is back in the layout");
+  assert.ok(privacy.includes("We set no cookies and show no cookie banner") && !/Google Analytics/.test(privacy));
 });
 
-test('the home page sends the three named analytics events, and the privacy page names them', () => {
+test('no analytics events are sent (owner 12-13: Google Analytics removed)', () => {
   const home = readFileSync(join(DIST, 'index.html'), 'utf8');
-  for (const n of ['site_search', 'official_link_click', 'map_open']) assert.ok(home.includes(`'${n}'`), n);
-  assert.ok(privacy.includes('We also count four events: the words typed into our search box'));
-  assert.ok(privacy.includes('cannot draw the 3D globe'), 'globe_failed named');
-  assert.ok(readFileSync(new URL('../src/pages/map/index.astro', import.meta.url), 'utf8').includes("'event', 'globe_failed'"), 'S29 globe_failed sent by the map page');
+  assert.ok(!/gtag|site_search'|globe_failed/.test(home + readFileSync(new URL('../src/pages/map/index.astro', import.meta.url), 'utf8')));
 });
 
 test('S30: the globe frame is named for screen readers and every layer is reachable as a page before it', () => {

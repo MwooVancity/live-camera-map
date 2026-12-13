@@ -45,7 +45,7 @@ Status: approved by the owner 12-12; open choices taken as the written defaults.
 
 ## 8. Trust, legal, privacy
 - **S28** Brand is God's Atlas; never presented as God's Eye View; credit "built on the open-source God's Eye View". Trademark check of our naming and the rival comparison page: owner decides whether to get advice. Guard: brand test todo.
-- **S29** Analytics only after consent; measure: search used, layer page opened, globe opened, layer switched on, card opened, source link followed, globe failed. Guard: consent test exists; events site_search, official_link_click, map_open, globe_failed (Base.astro, map/index.astro). Layer switch and card open happen inside the engine frame: not countable without editing it (S10).
+- **S29** Analytics without cookies or a banner (owner 12-13): Cloudflare Web Analytics only (page views, referrer, country, device). Google Analytics removed. Guard: site/tests/privacy.test.mjs (no gtag, no banner, privacy says no cookies). Search Console covers search terms.
 - **S30** Accessibility: keyboard and screen reader reach every layer page and list without the 3D globe; focus visible; reduced motion respected. Guard: focus styles (site/tests/design.test.mjs), reduced motion in each animated component, globe frame named + list-page links before it (site/tests/privacy.test.mjs S30).
 
 ## 9. Non-goals
