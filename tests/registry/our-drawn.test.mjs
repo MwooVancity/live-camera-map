@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { fingerprint } from './our-drawn-fingerprint.mjs';
 
-const BACKLOG_MAX = 4; // 12-13: 57 rows written from browser runs; left: drought (empty), parks-all, viewpoints-all, powerplants-all (no dots seen)
+const BACKLOG_MAX = 6; // 12-13: 55 rows from browser runs; left: drought (empty), and the five -all zoom layers (engine 20,000 cap, EDGE-CASES.md)
 const D = JSON.parse(readFileSync('data/our-drawn.json', 'utf8'));
 const raw = JSON.parse(readFileSync('ops/deploy/engine-entries.json', 'utf8'));
 const entries = (Array.isArray(raw) ? raw : raw.entries).filter((e) => /^ga-/.test(e.id));

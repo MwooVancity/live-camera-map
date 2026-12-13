@@ -550,32 +550,14 @@
    "checked": "2026-12-13",
    "entryHash": "f46ca5b7c129e941",
    "result": "browser runs 49160834289/49165564106/49166895665: drawn on desktop + phone; contact sheet looked at by Claude 12-13"
-  },
-  {
-   "id": "ga-mines-all",
-   "engineSearched": "12-13 audit: gev/src/data/layerState.js native layers, gev/src/library/entries/*.json and gev/DATA_SOURCES.md searched for this topic: no engine layer",
-   "whyOurs": "engine has no layer for this data (12-13 topic search, 0 matches)",
-   "design": "engine Data Library entry: label \"Mining areas: all (zoom in)\", card fields [\"time\",\"note\",\"facts\"], colour by __gevLevel, legend from layer-looks; drawn and styled by the engine",
-   "screenshot": "docs/layer-checks/ga-mines-all.jpg",
-   "checked": "2026-12-13",
-   "entryHash": "590cc1d1625e940a",
-   "result": "browser runs 49160834289/49165564106/49166895665: drawn on desktop + phone; contact sheet looked at by Claude 12-13"
-  },
-  {
-   "id": "ga-peaks-all",
-   "engineSearched": "12-13 audit: gev/src/data/layerState.js native layers, gev/src/library/entries/*.json and gev/DATA_SOURCES.md searched for this topic: overlap found, see whyOurs",
-   "whyOurs": "engine place search is voice-only, small box; ours worldwide peaks with elevation",
-   "design": "engine Data Library entry: label \"Mountains and peaks: all (zoom in)\", card fields [\"time\",\"note\",\"facts\"], colour by __gevLevel, legend from layer-looks; drawn and styled by the engine",
-   "screenshot": "docs/layer-checks/ga-peaks-all.jpg",
-   "checked": "2026-12-13",
-   "entryHash": "cc20a43ac252e76c",
-   "result": "browser runs 49160834289/49165564106/49166895665: drawn on desktop + phone; contact sheet looked at by Claude 12-13"
   }
  ],
  "backlog": [
   "ga-drought",
   "ga-parks-all",
   "ga-powerplants-all",
-  "ga-viewpoints-all"
+  "ga-viewpoints-all",
+  "ga-mines-all",
+  "ga-peaks-all"
  ]
 }
