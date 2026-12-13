@@ -5,6 +5,7 @@ Start with `plan.md`. How it is built: `ARCHITECTURE.md`. What it must be: `SPEC
 
 1. Do what the engine does: its layers, entries, fetching, caching, throttling. Ours only where it has none, or measured better (`data/engine-deviations.json`). An engine way past a limit goes first, the day it is found.
 2. Test before doing it (owner 12-12): try a change on real data and look at the result before shipping; a question you can answer by testing is not a question. Check before saying it: name the file or page read this session. Unchecked = "I haven't checked". Wrong = say so first.
+   Every claim or cause ("fixed", "works", "because", "not a bug") names proof read THIS turn, else the sentence says "guess"; enforced by ops/harness/hook-truth.mjs (owner 12-13).
 3. Licences: every source has a `data/source-permissions.json` row quoting its terms; read the newest row before calling anything closed. Check `data/permission-requests.json` (agency emails, trash included) before calling a licence unknown. Before any agency email, walk the page they will open, phone + desktop.
 4. Never commit secrets. Never retry a 429/403. Never replace good data with empty or partial.
 5. Noindex until a fresh ChatGPT GO and Mike says "go live".

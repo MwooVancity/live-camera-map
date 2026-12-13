@@ -4,7 +4,11 @@
 // ponytail: word match, not meaning; a claim worded another way slips through. Add words to CLAIM when one does.
 import { readFileSync } from 'node:fs';
 
-export const CLAIM = /\b(can'?t|cannot|impossible|does ?n[o']t exist|doesn'?t exist|no data|not available|(is|are|now) (done|fixed|working|live)|it works|pushed|verified)\b/i;
+// 12-13 (owner: "make it impossible for you to claim anything"): cause claims slipped through ("aged past its limit", "honest-empty",
+// "not a site bug") and a proof never opened this turn counted. Now cause words are claims, and the proof must appear in this turn's tool calls/results.
+export const CLAIM = /\b(can'?t|cannot|impossible|does ?n[o']t exist|doesn'?t exist|no data|not available|(is|are|now) (done|fixed|working|live|fine|broken)|it works|works now|pushed|verified|confirmed|proven|because|caused by|the cause|root cause|not a (site )?bug|honest(ly)?[- ]empty|aged (past|out))\b/i;
+// a reply may still guess, if it says so: the claim's sentence carries one of these
+export const HEDGE = /\b(guess|haven'?t checked|not checked|unverified|unknown|unconfirmed)\b/i;
 export const PROOF = /(https?:\/\/\S+|[\w./-]+\.(mjs|js|json|astro|md|ts|css|txt|yml|html)\b|`[^`]+`|\b[0-9a-f]{7,40}\b)/i;
 
 // Edge cases and the 5-step Delete line are checked by the global Stop hook ~/.claude/hooks/five-step-reply.mjs (verified refs),
@@ -22,10 +26,16 @@ export function check(entries) {
   const parts = turn.flatMap((e) => (Array.isArray(e.message?.content) ? e.message.content : []));
   const tools = parts.filter((c) => c.type === 'tool_use').length;
   const last = [...turn].reverse().map((e) => (e.message?.content || []).filter((c) => c.type === 'text').map((c) => c.text).join('\n')).find((t) => t.trim()) || '';
-  const m = last.match(CLAIM);
+  // claims in sentences that do not say they are a guess
+  const claimed = last.split(/(?<=[.!?\n])\s+/).filter((x) => CLAIM.test(x) && !HEDGE.test(x));
+  const m = claimed.length ? claimed[0].match(CLAIM) : null;
   if (!m) return null;
   if (!tools) return `TRUTH RULE (CLAUDE.md): reply says "${m[0]}" but no tool ran this turn. Check the real source now, or say "I haven't checked".`;
-  if (!PROOF.test(last)) return `TRUTH RULE (CLAUDE.md): reply says "${m[0]}" without naming its proof. Add the URL, file or command you read, or say "I haven't checked".`;
+  const proofs = [...last.matchAll(new RegExp(PROOF.source, 'gi'))].map((x) => x[0].replace(/`/g, '').toLowerCase());
+  if (!proofs.length) return `TRUTH RULE (CLAUDE.md): reply says "${m[0]}" without naming its proof. Add the URL, file or command you read, or say "I haven't checked" / "guess".`;
+  // the proof must be something this turn actually touched: in a tool call or a tool result after the owner's message
+  const seen = JSON.stringify(entries.slice(start + 1).flatMap((e) => (Array.isArray(e.message?.content) ? e.message.content.filter((c) => c.type === 'tool_use' || c.type === 'tool_result') : []))).toLowerCase();
+  if (!proofs.some((p) => seen.includes(p))) return `TRUTH RULE (CLAUDE.md): reply says "${m[0]}" but none of its proofs (${proofs.slice(0, 3).join(', ')}) was read or run this turn. Check it now, or mark the sentence "guess" / "I haven't checked".`;
   return null;
 }
 
