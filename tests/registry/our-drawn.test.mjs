@@ -6,8 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { fingerprint } from './our-drawn-fingerprint.mjs';
 
-const BACKLOG_MAX = 61; // 12-13 audit: milair, fires, whales moved to engine layers
-const _was = 64; // 12-13: every entry made before the rule; lower this as rows are written, never raise it
+const BACKLOG_MAX = 4; // 12-13: 57 rows written from browser runs; left: drought (empty), parks-all, viewpoints-all, powerplants-all (no dots seen)
 const D = JSON.parse(readFileSync('data/our-drawn.json', 'utf8'));
 const raw = JSON.parse(readFileSync('ops/deploy/engine-entries.json', 'utf8'));
 const entries = (Array.isArray(raw) ? raw : raw.entries).filter((e) => /^ga-/.test(e.id));

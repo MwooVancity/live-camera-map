@@ -7,7 +7,7 @@ HOW: ops/harness/hard-rules.json (R1-R16), docs/chatgpt-prompts/actions.json (re
 
 ### Claude
 1. WAITING 2026-12-13 on: replies from Open Waters, Datalastic, AISHub, VesselFinder (sent 12-13, data/permission-requests.json) for free worldwide ships; AISStream shuts 12-31. Kystverket 153.44.253.27:5631 does not connect (laptop + server). Owner: create free BarentsWatch account (Norway). Digitraffic stays.
-3. WAITING 2026-12-13 on: next daily deploy. PAGE TESTING once per layer: walk each layer page + globe as visitor and agency (phone + desktop), screenshot, fix; rows in data/our-drawn.json (61 left). Then rerun the browser probe; then the held drafts go.
+3. TODO 2026-12-13 (SPEC S15) 57 of 61 layer rows written (data/our-drawn.json, sheets in docs/layer-checks/). Left: drought (fallback fix at next rebuild), parks-all, viewpoints-all, powerplants-all (no markers, EDGE-CASES.md).
 
 ### Owner
 4. OWNER look-and-tick checklist on staging (phone + desktop; P11 real phone), then ChatGPT GO. Launch 12-19.

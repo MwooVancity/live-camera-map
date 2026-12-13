@@ -3,7 +3,7 @@
 Every edge case named in a reply goes here the same turn (owner 12-13). Open first. Each line: what breaks | guard or fix | status.
 
 ## Open
-- Zoom-in layers ga-parks-all and ga-viewpoints-all: data file loads (200) but 5 clicked points opened no card (run 49166895665); dots not seen in the shot. Main parks/viewpoints layers work. | check by hand: zoom to a city on the parks layer | open, not a launch blocker
+- Zoom-in layers ga-parks-all, ga-viewpoints-all, ga-powerplants-all: data file loads (200) but no markers seen over Seattle and clicks open no card (runs 49165564106/49166895665); mines-all and peaks-all do draw there. Main parks/viewpoints/powerplants layers work. | compare their parquet + entry with mines-all | open, not a launch blocker
 - A source that fails falls back to the repo layers.json from 12-10, so it goes empty once past its age limit (drought 12-13). | production.yml now restores the last deploy's layers.json from the GitHub cache | fixed, proven at the next rebuild
 - AISStream (engine worldwide ships) SHUTS DOWN 2026-12-31 (aisstream.io/documentation: "will be deprecated and shut down on December 31, 2026 (UTC)"). Our key also gets closed 1006 today. | Find a licensed replacement: plan item 1 | emailed Open Waters + Datalastic 12-13; Kystverket open stream does not connect | open
 - Acartia (engine whale layer) states no data licence on acartia.io/about. | Ask Acartia; until then it rests on gev/DATA_SOURCES.md:57 | open (owner)
