@@ -5,6 +5,8 @@ Goal: every GEV layer on our own pages, globe-first, licensed. LIVE TARGET 2026-
 ## Next (top to bottom; the Stop hook reads this heading)
 HOW: ops/harness/hard-rules.json (R1-R16) + docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md. Review rows: docs/chatgpt-prompts/actions.json. Engine draws first; ours last resort (R16).
 13. WAITING 2026-12-13 on: next daily deploy. ONLY CLAUDE WORK LEFT = PAGE TESTING, once per layer (owner 12-13: no re-audits): walk each layer page + globe as visitor and agency (phone + desktop), screenshot, fix; results in data/our-drawn.json (64 left, lower BACKLOG_MAX; row entryHash goes stale when the layer changes). Then rerun the browser probe; then the held drafts go.
+15. TODO 2026-12-13 (SPEC S15) BLANK-LAYER ROOT CAUSE: 28 layers have a 3-12 h freshness limit (MAX_AGE_H) but the site rebuilt only ~1-2x a day (scheduled production runs 12-12 11:31, 12-13 04:55; cron '47 */3' mostly skipped by GitHub).
+15b. TODO 2026-12-13 (SPEC S15) milair reads our snapshot made by the PREVIOUS deploy (05:00 copy at the 15:02 build = 10 h old): make the snapshot before the importers. Fix before launch: reliable rebuild every <=3 h.
 1. OWNER 2026-12-13 look-and-tick checklist on staging (phone + desktop; P11 real phone), then ChatGPT GO. Launch 12-19; no mid-work deploys.
 2. OWNER: keys/logins: BODS, Network Rail, opentransportdata.swiss, ECMWF, Estonia DATEX, TDX, 511NY, UCDP, Fuel UK, Roundshot, Sweden, Ontario 511.
 2b. OWNER 12-13: 5 Gmail drafts held (IAEA, GBIF, TrafficWatchNI, Global Fishing Watch, Gatineau). Freesound: their form. Traffic Scotland: Data Hub sign-up. Edmonton: call 780-496-5656. Analytics popup: keep Google Analytics (popup is the law) or switch to cookieless Cloudflare Web Analytics.
