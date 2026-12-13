@@ -6,7 +6,7 @@ Goal: every GEV layer on our own pages, globe-first, licensed. LIVE TARGET 2026-
 HOW: ops/harness/hard-rules.json (R1-R16), docs/chatgpt-prompts/actions.json (review rows), EDGE-CASES.md. Engine draws first; ours last resort (R16).
 
 ### Claude
-1. TODO 2026-12-13 (SPEC S15) AISStream shuts 2026-12-31 (aisstream.io/documentation): find a licensed live-ship replacement. Packet docs/chatgpt-prompts/2026-12-13-ais-alternative.md (Gemini at capacity 12-13; ChatGPT asked); verify each claim at source; then wire it.
+1. OWNER 2026-12-13 AISStream shuts 2026-12-31; no paid feeds. Pick: AISHub (free, worldwide 72,321 ships/24h; needs our own AIS receiver near water, online 90% uptime, 10+ ships in range; API once/min, fields MMSI/lat/lon/SOG/COG/NAME/TYPE; show only, no raw resale). Also free: BarentsWatch Norway, Digitraffic (have). Packet 2026-12-13-ais-alternative.md.
 2. WAITING 2026-12-13 on: rebuild-chain run 49143183123 to start production ~20:40 UTC. Then check: started by github-actions, ~18 min (health check reused), sun/milair/faastatus/aurora non-empty.
 3. WAITING 2026-12-13 on: next daily deploy. PAGE TESTING once per layer: walk each layer page + globe as visitor and agency (phone + desktop), screenshot, fix; rows in data/our-drawn.json (61 left). Then rerun the browser probe; then the held drafts go.
 
