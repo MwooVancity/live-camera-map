@@ -8,6 +8,7 @@ on:
   workflow_run:
     workflows: [production]
     types: [completed]
+  workflow_dispatch: # test the link now: no wait, starts production (proves the built-in token may start it)
 permissions:
   actions: write
 concurrency:
@@ -26,8 +27,9 @@ jobs:
           STARTED: ${{ github.event.workflow_run.run_started_at }}
         run: |
           set -euo pipefail
-          wait=$(( $(date -d "$STARTED" +%s) + 10800 - $(date +%s) ))
-          [ "$wait" -gt 0 ] && sleep "$wait"
+          if [ -n "$STARTED" ]; then wait=$(( $(date -d "$STARTED" +%s) + 10800 - $(date +%s) )); else wait=0; fi
+          echo "last production start: ${STARTED:-none (manual test)}; waiting $wait s"
+          if [ "$wait" -gt 0 ]; then sleep "$wait"; fi
           busy=$(gh run list --workflow production.yml --json status -q '[.[] | select(.status != "completed")] | length')
           if [ "$busy" -gt 0 ]; then echo "a production run is already queued or running: no new one"; exit 0; fi
-          gh workflow run production.yml --ref main
+          gh workflow run production.yml --ref main && echo "started the next production run"
