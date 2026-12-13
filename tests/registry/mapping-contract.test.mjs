@@ -50,3 +50,10 @@ assert.match(check('quakes', 'earthquakes', { rows: ['x'] }), /lacks/, 'non-obje
 const bad = Object.entries(ENGINE).map(([p, e]) => check(p, e, parts[p])).filter(Boolean);
 assert.deepEqual(bad, [], 'engine mappings that do not draw our data:\n' + bad.join('\n'));
 console.log(`mapping-contract: ${Object.keys(ENGINE).length} mappings match their engine contract`);
+// T13 12-12: the heat counts table routes to the engine's own fire layer, which draws each detection.
+import { tablesOf, SILOS as SILOS_T13 } from '../../site/src/lib/layer-pages.mjs';
+{
+  const silo = SILOS_T13.find((s) => s.slug === 'hazards');
+  const t = tablesOf(silo, { heat: { rows: [{ source: 'VIIRS_SNPP_NRT', n: 5 }], fetchedAt: new Date().toISOString() } }, [], () => '#').find((x) => x.id === 'heat');
+  assert.equal(t?.link?.href, '/map/?layer=local-firms', 'heat table must link to the engine fire layer');
+}
