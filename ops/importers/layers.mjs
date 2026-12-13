@@ -648,11 +648,24 @@ const okPos = (r) => !('lat' in r || 'lon' in r) || r.lat == null || r.lon == nu
 // longitudes past the date line (bolides: -187) are real places: wrap into -180..180
 const wrapLon = (r) => (r && typeof r === 'object' && Number.isFinite(r.lon) && Math.abs(r.lon) > 180 && Math.abs(r.lon) < 540 ? { ...r, lon: ((r.lon + 540) % 360) - 180 } : r);
 const dedupe = (list) => { const seen = new Set(); return list.filter((r) => { if (!r || typeof r !== 'object' || Array.isArray(r)) return true; const k = JSON.stringify(r); return seen.has(k) ? false : (seen.add(k), true); }); };
+// S19 12-12: physical limits per number field (generous). Outside = blanked to null and logged; the row stays.
+export const RANGES = { mag: [-25, 10], // quakes -3..10; meteor brightness to about -20 (12-12 data had -55: bad row)
+  knots: [0, 2000], feet: [-2000, 80000], kmh: [0, 600], acres: [0, 2e7], contained: [0, 100],
+  pressure: [850, 1100], wind: [0, 250], tempC: [-100, 60], pct: [0, 100], aqhi: [0, 30], cpm: [0, 1e6], elev: [-500, 9000],
+  ele: [-500, 9000], mw: [0, 25000], d0: [0, 100], d1: [0, 100], d2: [0, 100], d3: [0, 100], d4: [0, 100], dhw: [0, 50] };
+const inRange = (id, rows, log) => {
+  let n = 0; const fields = new Set();
+  const out = rows.map((r) => { if (!r || typeof r !== 'object' || Array.isArray(r)) return r; let o = r;
+    for (const [f, [lo, hi]] of Object.entries(RANGES)) if (typeof r[f] === 'number' && (r[f] < lo || r[f] > hi)) { o = o === r ? { ...r } : o; o[f] = null; n++; fields.add(f); }
+    return o; });
+  if (n) log(`layers ${id}: blanked ${n} value${n > 1 ? 's' : ''} out of range (${[...fields].join(', ')})`);
+  return out;
+};
 export function clean(id, x, log = console.log) {
   const out = { ...x };
   for (const key of ['rows', 'pts']) {
     if (!Array.isArray(x[key])) continue;
-    const kept = dedupe(x[key].map(wrapLon).filter((r) => !r || typeof r !== 'object' || Array.isArray(r) || okPos(r)));
+    const kept = dedupe(inRange(id, x[key], log).map(wrapLon).filter((r) => !r || typeof r !== 'object' || Array.isArray(r) || okPos(r)));
     if (kept.length < x[key].length) log(`layers ${id}: dropped ${x[key].length - kept.length} ${key} (off the globe, 0,0 or duplicate)`);
     out[key] = kept;
   }
