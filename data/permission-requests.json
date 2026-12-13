@@ -1533,6 +1533,28 @@
       "whatWeNeed": "confirm the military-applications clause does not exclude a general atlas; monthly power lines and hiking routes",
       "status": "sent",
       "sentAt": "2026-12-10"
+    },
+    {
+      "id": "openwaters-ais",
+      "name": "Open Waters AIS",
+      "agency": "Open Water Software, LLC",
+      "contact": "hello@openwaters.io",
+      "contactType": "email",
+      "contactSource": "https://openwaters.io/ais/",
+      "whatWeNeed": "free use of the aisstream-compatible stream for a free public non-commercial globe (AISStream shuts 2026-12-31)",
+      "status": "sent",
+      "sentAt": "2026-12-13"
+    },
+    {
+      "id": "datalastic-ais",
+      "name": "Datalastic",
+      "agency": "Datalastic",
+      "contact": "support@datalastic.com",
+      "contactType": "email",
+      "contactSource": "https://datalastic.com/contact/",
+      "whatWeNeed": "free or non-commercial access, and whether public display of current ship positions is allowed on any plan",
+      "status": "sent",
+      "sentAt": "2026-12-13"
     }
   ]
 }
