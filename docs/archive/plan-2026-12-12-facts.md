@@ -9,3 +9,4 @@
 - 12-10 OSM: viewpoints from our planet pass (cron 2nd monthly, ops/deploy/osm-monthly.sh); parks from Wikidata (OSM outlines need >1.7 GB RAM); trails/power lines cut. ODbL layers offered at /data/odbl/.
 - 12-12 T2: browser run 48928016910: 132/132 ok. +6 engine layers drawn live (run 48934432910): aqhi caalerts news powerplants tides viewpoints. airquality 0 rows; T02 fix: live check pending.
 - 12-12 T01: 27 once-empty ids live (deploy 48962457321); live /map/ map-empty={} so no reason banner to show. T19: no unpushed hook commit in repo.
+- 2026-12-12 14b done live (deploy 49041481386): eonet lib=00, volcano lib=01, NSW 252, whales 59, milair 51 from engine copies (200 OK), wildfire 2 near CA pages by design, legends in map bundle index-DmCIierR.js, an= pin in map-params JS.
