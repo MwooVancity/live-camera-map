@@ -50,7 +50,7 @@ async function check(job, view) {
         data = { status: r.status(), features };
       } else if (tileHost.has(job.id) && r.url().startsWith(tileHost.get(job.id)) && !(data?.status === 200)) data = { status: r.status(), features: null };
     });
-    await page.goto(`${MAP}/?browser-test=${encodeURIComponent(job.id)}${job.hash}`, { waitUntil: 'load', timeout: 90000 }).catch((e) => errors.push('load: ' + e.message.slice(0, 120)));
+    await page.goto(`${MAP}/?welcome=0&browser-test=${encodeURIComponent(job.id)}${job.hash}`, { waitUntil: 'load', timeout: 90000 }).catch((e) => errors.push('load: ' + e.message.slice(0, 120)));
     // 12-12 run 48980453048: data arriving is NOT ready: screenshots showed the 'Restoring shared view' loading screen and
     // clicks hit it (rerun 48982039806: text gone but logo still up). First wait (up to 90 s) until the text is gone AND the engine says its globe tiles are loaded, then the data answer, then 8 s to draw.
     await page.waitForFunction(() => !/Restoring shared view/i.test(document.body?.innerText || '') && window.__godsEyeView?.viewer?.scene?.globe?.tilesLoaded === true, null, { timeout: 60000, polling: 1000 }).catch(() => notes.push('globe tiles not reported loaded after 60 s'));
@@ -132,17 +132,23 @@ async function journey(page, job, view) {
   const notes = [];
   const panel = page.getByText('DATA LAYERS', { exact: true }).first();
   if (await panel.click({ timeout: 4000 }).then(() => true).catch(() => false)) { await page.waitForTimeout(2000); await shot('panel'); await panel.click({ timeout: 3000 }).catch(() => {}); } else notes.push('no Data Layers panel button');
-  const pt = await page.evaluate(([w, h]) => { const G = window.__godsEyeView, C = window.__CESIUM__, V = G?.viewer; if (!V || !C) return null;
-    let hit = null; const look = (c, d) => { if (hit || !c || d > 6 || c.show === false) return; if (typeof c.length === 'number' && typeof c.get === 'function') { for (let i = 0; i < Math.min(c.length, 400) && !hit; i++) { const x = c.get(i); if (x?.position && !x.get) { const s = (C.SceneTransforms.worldToWindowCoordinates || C.SceneTransforms.wgs84ToWindowCoordinates)(V.scene, x.position); if (s && s.x > 40 && s.y > 100 && s.x < w - 40 && s.y < h - 100) hit = [Math.round(s.x), Math.round(s.y)]; } else look(x, d + 1); } } };
+  // a SHOWN point on screen. 12-13 run zoomed on empty ground: 340 of 405 scene points are hidden (show=false), the old finder took them
+  const find = () => page.evaluate(([w, h]) => { const G = window.__godsEyeView, C = window.__CESIUM__, V = G?.viewer; if (!V || !C) return null;
+    const toWin = C.SceneTransforms.worldToWindowCoordinates || C.SceneTransforms.wgs84ToWindowCoordinates;
+    let hit = null; const look = (c, d) => { if (hit || !c || d > 6 || c.show === false) return; if (typeof c.length === 'number' && typeof c.get === 'function') { for (let i = 0; i < Math.min(c.length, 2000) && !hit; i++) { const x = c.get(i); if (x?.position && !x.get) { if (x.show === false) continue; const s = toWin(V.scene, x.position); if (s && s.x > 40 && s.y > 100 && s.x < w - 40 && s.y < h - 100) hit = [Math.round(s.x), Math.round(s.y)]; } else look(x, d + 1); } } };
     look(V.scene.primitives, 0); return hit; }, [view.width, view.height]).catch(() => null);
+  const pt = await find();
   const [x, y] = pt || [Math.round(view.width / 2), Math.round(view.height / 2)];
   if (!pt) notes.push('zoom: no point on screen, zoomed at the centre');
   await page.mouse.move(x, y);
   for (let i = 0; i < 8; i++) { await page.mouse.wheel(0, -400); await page.waitForTimeout(250); }
   await page.waitForTimeout(5000); await shot('zoom');
+  // zooming moves points: find one again so hover and click land on data, not empty ground
+  const [hx, hy] = (await find()) || [x, y];
+  if (pt && !(await find())) notes.push('point left the screen after zoom');
   // hover first: the label a visitor sees before clicking
-  await page.mouse.move(x + 1, y + 1); await page.waitForTimeout(1500); await shot('hover');
-  await page.mouse.click(x, y); await page.waitForTimeout(2000); await shot('zoomcard');
+  await page.mouse.move(hx + 1, hy + 1); await page.waitForTimeout(1500); await shot('hover');
+  await page.mouse.click(hx, hy); await page.waitForTimeout(2000); await shot('zoomcard');
   // drag to turn the globe, as a visitor looks around
   await page.mouse.move(Math.round(view.width / 2), Math.round(view.height / 2)); await page.mouse.down();
   await page.mouse.move(Math.round(view.width / 2) - 200, Math.round(view.height / 2) + 60, { steps: 12 }); await page.mouse.up();

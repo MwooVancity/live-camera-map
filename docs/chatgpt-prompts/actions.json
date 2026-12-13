@@ -579,15 +579,15 @@
     "id": "W3",
     "item": "Map Stories card covers the globe on first open",
     "decision": "do",
-    "status": "todo",
-    "ref": "engine first-run welcome; our pages pass embed=1/welcome=0; browser test must add welcome=0 so shots match what our visitors see"
+    "status": "done",
+    "ref": "engine first-run welcome; our pages pass embed=1/welcome=0; browser test must add welcome=0 so shots match what our visitors see | fixed 12-13: welcome=0 in test URL; finder skips hidden points (340/405 were hidden), re-finds after zoom; checked in Chrome on live globe"
    },
    {
     "id": "W4",
     "item": "Prove the selected-card state: click/hover/zoom on a real point, not screen centre",
     "decision": "do",
-    "status": "todo",
-    "ref": "engine-layers.browser.test.mjs journey: 27/106 runs zoomed at centre"
+    "status": "done",
+    "ref": "engine-layers.browser.test.mjs journey: 27/106 runs zoomed at centre | fixed 12-13: welcome=0 in test URL; finder skips hidden points (340/405 were hidden), re-finds after zoom; checked in Chrome on live globe"
    },
    {
     "id": "W5",
