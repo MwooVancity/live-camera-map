@@ -119,5 +119,7 @@ test('Google Analytics only after consent: the privacy page says so, names both 
 test('the home page sends the three named analytics events, and the privacy page names them', () => {
   const home = readFileSync(join(DIST, 'index.html'), 'utf8');
   for (const n of ['site_search', 'official_link_click', 'map_open']) assert.ok(home.includes(`'${n}'`), n);
-  assert.ok(privacy.includes('We also count three events: the words typed into our search box'));
+  assert.ok(privacy.includes('We also count four events: the words typed into our search box'));
+  assert.ok(privacy.includes('cannot draw the 3D globe'), 'globe_failed named');
+  assert.ok(readFileSync(new URL('../src/pages/map/index.astro', import.meta.url), 'utf8').includes("'event', 'globe_failed'"), 'S29 globe_failed sent by the map page');
 });

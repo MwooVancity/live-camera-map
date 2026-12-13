@@ -109,7 +109,7 @@ const ld = JSON.stringify({
     #ga-ask p { margin:0; flex:1 1 220px; } #ga-ask a { color:inherit; }
     #ga-ask button { min-height:44px; min-width:96px; padding:0 14px; border-radius:8px; border:1px solid #3a4150; background:#1b2028; color:#e8eaed; font:inherit; cursor:pointer; }
     #ga-ask button:focus-visible { outline:2px solid #4cc9f0; outline-offset:2px; }</style>
-  <!-- Three events, no personal data, no query strings: site_search, official_link_click, map_open (named on /privacy/). -->
+  <!-- Four events, no personal data, no query strings: site_search, official_link_click, map_open, globe_failed (map page) (named on /privacy/). -->
   <script is:inline data-ga>(() => {
     const ev = (n, p) => gtag('event', n, { ...p, transport_type: 'beacon' }), path = location.pathname, sent = new Set();
     let t;
