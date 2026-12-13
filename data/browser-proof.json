@@ -1,25 +1,10 @@
 {
- "runId": 49055764476,
+ "runId": 49073528207,
  "map": "https://live.godsatlas.com",
- "checkedAt": "2026-12-13T02:39:56.303Z",
- "cardTrue": 44,
- "layerCount": 80,
+ "checkedAt": "2026-12-13T06:10:27.440Z",
+ "cardTrue": 46,
+ "layerCount": 85,
  "layers": {
-  "ga-buoycams": {
-   "views": {
-    "desktop": {
-     "status": "ok",
-     "card": true,
-     "why": null
-    },
-    "phone": {
-     "status": "ok",
-     "card": false,
-     "why": "clicked 5 points, no card"
-    }
-   },
-   "card": false
-  },
   "ga-bolides": {
    "views": {
     "desktop": {
@@ -59,13 +44,13 @@
     },
     "phone": {
      "status": "ok",
-     "card": true,
-     "why": null
+     "card": false,
+     "why": "clicked 5 points, no card"
     }
    },
-   "card": true
+   "card": false
   },
-  "ga-emscfelt": {
+  "ga-buoycams": {
    "views": {
     "desktop": {
      "status": "ok",
@@ -74,11 +59,11 @@
     },
     "phone": {
      "status": "ok",
-     "card": true,
-     "why": null
+     "card": false,
+     "why": "clicked 5 points, no card"
     }
    },
-   "card": true
+   "card": false
   },
   "ga-coral": {
    "views": {
@@ -96,6 +81,21 @@
    "card": true
   },
   "ga-evde": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": true,
+     "why": null
+    },
+    "phone": {
+     "status": "ok",
+     "card": true,
+     "why": null
+    }
+   },
+   "card": true
+  },
+  "ga-emscfelt": {
    "views": {
     "desktop": {
      "status": "ok",
@@ -134,36 +134,6 @@
     },
     "phone": {
      "status": "ok",
-     "card": false,
-     "why": "clicked 3 points, no card"
-    }
-   },
-   "card": false
-  },
-  "ga-inat": {
-   "views": {
-    "desktop": {
-     "status": "ok",
-     "card": true,
-     "why": null
-    },
-    "phone": {
-     "status": "ok",
-     "card": true,
-     "why": null
-    }
-   },
-   "card": true
-  },
-  "ga-heritage": {
-   "views": {
-    "desktop": {
-     "status": "ok",
-     "card": true,
-     "why": null
-    },
-    "phone": {
-     "status": "ok",
      "card": true,
      "why": null
     }
@@ -185,7 +155,22 @@
    },
    "card": false
   },
-  "ga-npscams": {
+  "ga-heritage": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": true,
+     "why": null
+    },
+    "phone": {
+     "status": "ok",
+     "card": true,
+     "why": null
+    }
+   },
+   "card": true
+  },
+  "ga-inat": {
    "views": {
     "desktop": {
      "status": "ok",
@@ -201,6 +186,21 @@
    "card": true
   },
   "ga-milair": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": true,
+     "why": null
+    },
+    "phone": {
+     "status": "ok",
+     "card": true,
+     "why": null
+    }
+   },
+   "card": true
+  },
+  "ga-npscams": {
    "views": {
     "desktop": {
      "status": "ok",
@@ -239,11 +239,11 @@
     },
     "phone": {
      "status": "ok",
-     "card": true,
-     "why": null
+     "card": false,
+     "why": "clicked 5 points, no card"
     }
    },
-   "card": true
+   "card": false
   },
   "ga-phenocam": {
    "views": {
@@ -254,11 +254,11 @@
     },
     "phone": {
      "status": "ok",
-     "card": true,
-     "why": null
+     "card": false,
+     "why": "clicked 5 points, no card"
     }
    },
-   "card": true
+   "card": false
   },
   "ga-powerplants": {
    "views": {
@@ -284,43 +284,13 @@
     },
     "phone": {
      "status": "ok",
-     "card": false,
-     "why": "clicked 5 points, no card"
-    }
-   },
-   "card": false
-  },
-  "ga-ships": {
-   "views": {
-    "desktop": {
-     "status": "ok",
-     "card": true,
-     "why": null
-    },
-    "phone": {
-     "status": "ok",
      "card": true,
      "why": null
     }
    },
    "card": true
   },
-  "ga-tsunami": {
-   "views": {
-    "desktop": {
-     "status": "ok",
-     "card": false,
-     "why": "no-clickable-point"
-    },
-    "phone": {
-     "status": "ok",
-     "card": false,
-     "why": "no-clickable-point"
-    }
-   },
-   "card": false
-  },
-  "ga-sondes": {
+  "ga-ships": {
    "views": {
     "desktop": {
      "status": "ok",
@@ -349,6 +319,36 @@
     }
    },
    "card": true
+  },
+  "ga-sondes": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": true,
+     "why": null
+    },
+    "phone": {
+     "status": "ok",
+     "card": true,
+     "why": null
+    }
+   },
+   "card": true
+  },
+  "ga-tsunami": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
   },
   "ga-volcanoes": {
    "views": {
@@ -381,6 +381,21 @@
    "card": true
   },
   "ga-fires": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": true,
+     "why": null
+    },
+    "phone": {
+     "status": "ok",
+     "card": true,
+     "why": null
+    }
+   },
+   "card": true
+  },
+  "ga-transitus": {
    "views": {
     "desktop": {
      "status": "ok",
@@ -440,7 +455,7 @@
    },
    "card": false
   },
-  "earthquakes": {
+  "ga-mines-all": {
    "views": {
     "desktop": {
      "status": "ok",
@@ -455,7 +470,7 @@
    },
    "card": false
   },
-  "wind": {
+  "ga-peaks-all": {
    "views": {
     "desktop": {
      "status": "ok",
@@ -470,7 +485,7 @@
    },
    "card": false
   },
-  "weather-satellite": {
+  "local-firms": {
    "views": {
     "desktop": {
      "status": "ok",
@@ -485,67 +500,7 @@
    },
    "card": false
   },
-  "satellites": {
-   "views": {
-    "desktop": {
-     "status": "ok",
-     "card": true,
-     "why": null
-    },
-    "phone": {
-     "status": "ok",
-     "card": false,
-     "why": "clicked 5 points, no card"
-    }
-   },
-   "card": false
-  },
-  "weather-cyclones": {
-   "views": {
-    "desktop": {
-     "status": "ok",
-     "card": false,
-     "why": "no-clickable-point"
-    },
-    "phone": {
-     "status": "ok",
-     "card": false,
-     "why": "no-clickable-point"
-    }
-   },
-   "card": false
-  },
-  "ga-transitus": {
-   "views": {
-    "desktop": {
-     "status": "ok",
-     "card": true,
-     "why": null
-    },
-    "phone": {
-     "status": "ok",
-     "card": false,
-     "why": "clicked 5 points, no card"
-    }
-   },
-   "card": false
-  },
-  "drone-airspace": {
-   "views": {
-    "desktop": {
-     "status": "ok",
-     "card": false,
-     "why": "no-clickable-point"
-    },
-    "phone": {
-     "status": "ok",
-     "card": false,
-     "why": "no-clickable-point"
-    }
-   },
-   "card": false
-  },
-  "rail": {
+  "ga-viewpoints-all": {
    "views": {
     "desktop": {
      "status": "ok",
@@ -560,7 +515,82 @@
    },
    "card": false
   },
-  "local-datacenters": {
+  "weather-radar": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "weather-lightning": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "radio": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "clicked 5 points, no card"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "clicked 5 points, no card"
+    }
+   },
+   "card": false
+  },
+  "flights": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "rocket-launches": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "clicked 5 points, no card"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "clicked 5 points, no card"
+    }
+   },
+   "card": false
+  },
+  "military-installations": {
    "views": {
     "desktop": {
      "status": "ok",
@@ -575,22 +605,37 @@
    },
    "card": true
   },
-  "shipwrecks": {
+  "sea-marks": {
    "views": {
     "desktop": {
      "status": "ok",
      "card": false,
-     "why": "clicked 5 points, no card"
+     "why": "no-clickable-point"
     },
     "phone": {
      "status": "ok",
      "card": false,
-     "why": "clicked 5 points, no card"
+     "why": "no-clickable-point"
     }
    },
    "card": false
   },
-  "ski-pistes": {
+  "local-dams": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": true,
+     "why": null
+    },
+    "phone": {
+     "status": "ok",
+     "card": true,
+     "why": null
+    }
+   },
+   "card": true
+  },
+  "street-level": {
    "views": {
     "desktop": {
      "status": "ok",
@@ -601,26 +646,26 @@
      "status": "ok",
      "card": false,
      "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "ga-caalerts": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": true,
+     "why": null
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "clicked 5 points, no card"
     }
    },
    "card": false
   },
   "ga-borderwait": {
-   "views": {
-    "desktop": {
-     "status": "ok",
-     "card": true,
-     "why": null
-    },
-    "phone": {
-     "status": "ok",
-     "card": true,
-     "why": null
-    }
-   },
-   "card": true
-  },
-  "ga-argo": {
    "views": {
     "desktop": {
      "status": "ok",
@@ -650,37 +695,7 @@
    },
    "card": true
   },
-  "ga-caalerts": {
-   "views": {
-    "desktop": {
-     "status": "ok",
-     "card": true,
-     "why": null
-    },
-    "phone": {
-     "status": "ok",
-     "card": false,
-     "why": "clicked 5 points, no card"
-    }
-   },
-   "card": false
-  },
-  "ga-evfr": {
-   "views": {
-    "desktop": {
-     "status": "ok",
-     "card": true,
-     "why": null
-    },
-    "phone": {
-     "status": "ok",
-     "card": true,
-     "why": null
-    }
-   },
-   "card": true
-  },
-  "ga-faastatus": {
+  "ga-argo": {
    "views": {
     "desktop": {
      "status": "ok",
@@ -710,6 +725,21 @@
    },
    "card": false
   },
+  "ga-faastatus": {
+   "views": {
+    "desktop": {
+     "status": "empty",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "empty",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
   "ga-epic": {
    "views": {
     "desktop": {
@@ -725,7 +755,7 @@
    },
    "card": true
   },
-  "ga-imocams": {
+  "ga-evfr": {
    "views": {
     "desktop": {
      "status": "ok",
@@ -734,11 +764,11 @@
     },
     "phone": {
      "status": "ok",
-     "card": false,
-     "why": "clicked 5 points, no card"
+     "card": true,
+     "why": null
     }
    },
-   "card": false
+   "card": true
   },
   "ga-jmacams": {
    "views": {
@@ -754,6 +784,21 @@
     }
    },
    "card": false
+  },
+  "ga-imocams": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": true,
+     "why": null
+    },
+    "phone": {
+     "status": "ok",
+     "card": true,
+     "why": null
+    }
+   },
+   "card": true
   },
   "ga-fuelfr": {
    "views": {
@@ -815,7 +860,7 @@
    },
    "card": true
   },
-  "ga-pegel": {
+  "ga-parks": {
    "views": {
     "desktop": {
      "status": "ok",
@@ -830,7 +875,7 @@
    },
    "card": true
   },
-  "ga-parks": {
+  "ga-pegel": {
    "views": {
     "desktop": {
      "status": "ok",
@@ -860,21 +905,6 @@
    },
    "card": true
   },
-  "ga-rivercams": {
-   "views": {
-    "desktop": {
-     "status": "ok",
-     "card": true,
-     "why": null
-    },
-    "phone": {
-     "status": "ok",
-     "card": true,
-     "why": null
-    }
-   },
-   "card": true
-  },
   "ga-safecast": {
    "views": {
     "desktop": {
@@ -890,7 +920,7 @@
    },
    "card": true
   },
-  "ga-snowdepth": {
+  "ga-rivercams": {
    "views": {
     "desktop": {
      "status": "ok",
@@ -920,7 +950,37 @@
    },
    "card": false
   },
+  "ga-snowdepth": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": true,
+     "why": null
+    },
+    "phone": {
+     "status": "ok",
+     "card": true,
+     "why": null
+    }
+   },
+   "card": true
+  },
   "ga-travel": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": true,
+     "why": null
+    },
+    "phone": {
+     "status": "ok",
+     "card": true,
+     "why": null
+    }
+   },
+   "card": true
+  },
+  "ga-viewpoints": {
    "views": {
     "desktop": {
      "status": "ok",
@@ -950,21 +1010,6 @@
    },
    "card": false
   },
-  "ga-viewpoints": {
-   "views": {
-    "desktop": {
-     "status": "ok",
-     "card": true,
-     "why": null
-    },
-    "phone": {
-     "status": "ok",
-     "card": true,
-     "why": null
-    }
-   },
-   "card": true
-  },
   "ga-wmowarn": {
    "views": {
     "desktop": {
@@ -989,28 +1034,13 @@
     },
     "phone": {
      "status": "ok",
-     "card": false,
-     "why": "clicked 5 points, no card"
+     "card": true,
+     "why": null
     }
    },
-   "card": false
+   "card": true
   },
   "ga-no2": {
-   "views": {
-    "desktop": {
-     "status": "ok",
-     "card": false,
-     "why": "no-clickable-point"
-    },
-    "phone": {
-     "status": "ok",
-     "card": false,
-     "why": "no-clickable-point"
-    }
-   },
-   "card": false
-  },
-  "ga-spacewx": {
    "views": {
     "desktop": {
      "status": "ok",
@@ -1040,6 +1070,21 @@
    },
    "card": true
   },
+  "ga-spacewx": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
   "ga-aurora": {
    "views": {
     "desktop": {
@@ -1055,7 +1100,7 @@
    },
    "card": true
   },
-  "local-firms": {
+  "ga-powerplants-all": {
    "views": {
     "desktop": {
      "status": "ok",
@@ -1070,37 +1115,7 @@
    },
    "card": false
   },
-  "weather-lightning": {
-   "views": {
-    "desktop": {
-     "status": "ok",
-     "card": false,
-     "why": "no-clickable-point"
-    },
-    "phone": {
-     "status": "ok",
-     "card": false,
-     "why": "no-clickable-point"
-    }
-   },
-   "card": false
-  },
-  "weather-radar": {
-   "views": {
-    "desktop": {
-     "status": "ok",
-     "card": false,
-     "why": "no-clickable-point"
-    },
-    "phone": {
-     "status": "ok",
-     "card": false,
-     "why": "no-clickable-point"
-    }
-   },
-   "card": false
-  },
-  "rocket-launches": {
+  "ga-parks-all": {
    "views": {
     "desktop": {
      "status": "ok",
@@ -1115,7 +1130,7 @@
    },
    "card": false
   },
-  "flights": {
+  "earthquakes": {
    "views": {
     "desktop": {
      "status": "ok",
@@ -1130,22 +1145,37 @@
    },
    "card": false
   },
-  "radio": {
+  "wind": {
    "views": {
     "desktop": {
      "status": "ok",
      "card": false,
-     "why": "clicked 5 points, no card"
+     "why": "no-clickable-point"
     },
     "phone": {
      "status": "ok",
      "card": false,
-     "why": "clicked 5 points, no card"
+     "why": "no-clickable-point"
     }
    },
    "card": false
   },
-  "military-installations": {
+  "weather-cyclones": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "satellites": {
    "views": {
     "desktop": {
      "status": "ok",
@@ -1160,22 +1190,7 @@
    },
    "card": true
   },
-  "local-dams": {
-   "views": {
-    "desktop": {
-     "status": "ok",
-     "card": true,
-     "why": null
-    },
-    "phone": {
-     "status": "ok",
-     "card": true,
-     "why": null
-    }
-   },
-   "card": true
-  },
-  "sea-marks": {
+  "weather-satellite": {
    "views": {
     "desktop": {
      "status": "ok",
@@ -1190,7 +1205,7 @@
    },
    "card": false
   },
-  "street-level": {
+  "drone-airspace": {
    "views": {
     "desktop": {
      "status": "ok",
@@ -1201,6 +1216,66 @@
      "status": "ok",
      "card": false,
      "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "rail": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "clicked 5 points, no card"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "clicked 5 points, no card"
+    }
+   },
+   "card": false
+  },
+  "local-datacenters": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": true,
+     "why": null
+    },
+    "phone": {
+     "status": "ok",
+     "card": true,
+     "why": null
+    }
+   },
+   "card": true
+  },
+  "ski-pistes": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "no-clickable-point"
+    }
+   },
+   "card": false
+  },
+  "shipwrecks": {
+   "views": {
+    "desktop": {
+     "status": "ok",
+     "card": false,
+     "why": "clicked 5 points, no card"
+    },
+    "phone": {
+     "status": "ok",
+     "card": false,
+     "why": "clicked 5 points, no card"
     }
    },
    "card": false
