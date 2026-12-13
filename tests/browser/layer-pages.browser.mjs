@@ -27,7 +27,7 @@ await Promise.all(Array.from({ length: 4 }, async () => {
     // a visitor dismisses the analytics question; the shot should show the page, not the banner
     await page.getByRole('button', { name: /^decline$/i }).click({ timeout: 2000 }).catch(() => {});
     const slug = route.split('/').filter(Boolean).pop();
-    await page.screenshot({ path: `${OUT}/${slug}-${view.name}.png`, fullPage: false, timeout: 30000 }).catch((e) => errors.push('screenshot: ' + e.message.slice(0, 80)));
+    await page.screenshot({ path: `${OUT}/${slug}-${view.name}.png`, fullPage: true, timeout: 60000 /* owner 12-13: top to bottom, for ChatGPT to scrutinize as a visitor */ }).catch((e) => errors.push('screenshot: ' + e.message.slice(0, 80)));
     out.push({ route, view: view.name, status: r?.status() ?? null, title: await page.title().catch(() => ''), errors });
     await page.close();
   }
