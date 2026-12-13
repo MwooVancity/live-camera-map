@@ -15,7 +15,7 @@ What runs today (2026-12-11). Old hand-run Docker steps: docs/archive/runbook-be
 - Jobs use continue-on-error, so a run can say "success" while a step failed: read the steps, not the badge.
 
 ## Rollback
-- Site or static map: Cloudflare dashboard > Workers & Pages > the project > Deployments > an earlier one > Rollback. (Cloudflare Pages feature; not yet tried on this project.)
+- Site or static map: Cloudflare dashboard > Workers & Pages > the project > Deployments > an earlier one > Rollback. Or run the GitHub workflow rollback-drill (S24), which rolls back one release, checks it, and rolls forward; to stay on the older one, stop after its rollback step.
 - Code, config or committed data: `git revert <commit>`, push, re-run production.yml. Files in `data/` are in git, so the older snapshot comes back with the revert.
 - Map server: `ops/deploy/server-setup.sh` keeps the last good image as `gev-pinned:previous`. On the server: `GEV_IMAGE_TAG=previous docker compose -f ops/deploy/docker-compose.yml up -d --no-build --force-recreate --wait`, then `node ops/monitoring/healthcheck.mjs https://live.godsatlas.com`.
 
