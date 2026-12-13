@@ -7,7 +7,7 @@ Every edge case named in a reply goes here the same turn (owner 12-13). Open fir
 - Acartia (engine whale layer) states no data licence on acartia.io/about. | Ask Acartia; until then it rests on gev/DATA_SOURCES.md:57 | open (owner)
 - iNaturalist: the engine asks /api/inaturalist/*; our server answers 403 because that route also serves CC BY-NC (non-commercial) records, and ads are planned (plan item 9). iNat email 12-08: "Please abide by the licenses of the data and photos". | Checked 12-13: an exact filter is impossible: the engine asks iNat for each PHOTO's licence but not the record's (engine server/providers/inaturalist/client.js:21-28). Owner 12-13 chose A: keep our filtered ga-inat, engine route stays blocked | closed
 - Whale panel shows "iNaturalist HTTP 403" to visitors. | Kept: honest status of a source we block on purpose (owner chose A) | accepted
-- Browser run: 3 of 8 shards hit the 40-min limit (run 49125793107). | Re-run only failed layers with --only, or 12 shards | open
+- Browser run: 3 of 8 shards hit the 40-min limit (run 49125793107). | 12 shards from 12-13 (browser-layers.yml); proven at the next full run | fixed, unproven
 - Licence rows resting on gev/DATA_SOURCES.md only: OSM, Wikidata, USGS, EMODnet re-read at source 12-13; NASA terms page answered 403. | Rest are US federal (public domain) | partly open
 - Rebuild chain stops if a waiting run is cancelled. | GitHub's daily cron restarts it | accepted
 - Truth hook lets the second attempt through (stop_hook_active). | Prevents hook loops | accepted
