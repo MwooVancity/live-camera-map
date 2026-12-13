@@ -3,9 +3,9 @@
 Goal: every GEV layer on our own pages, globe-first, licensed. LIVE TARGET 2026-12-19 (owner 12-12). Deploy once per batch, at the end. Old: docs/archive/.
 
 ## Next (top to bottom; the Stop hook reads this heading)
-0. TODO 2026-12-13 (S40) Live 12-13: zoom-in layers on /map/ (browser run 49073262626, 10/10 views ok), scoreboard PASS 23 (was 10), home 77, quiet pages. Unknown 30, thin 0. Next: full card re-run, then owner checklist + ChatGPT GO. Reopened A1 A2 P1 A8 P8.
+0. WAITING 2026-12-13 on: full browser run 49073528207. (S40) Live 12-13: zoom-in layers on /map/ (browser run 49073262626, 10/10 views ok), scoreboard PASS 23 (was 10), home 77, quiet pages. Unknown 30, thin 0. Next: full card re-run, then owner checklist + ChatGPT GO. Reopened A1 A2 P1 A8 P8.
 HOW: ops/harness/hard-rules.json (16 rules, test hard-rules.test.mjs) + docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md (prompts, definition of done). No layer is done until R2 browser proof.
-1. TODO 2026-12-13 Launch 12-19; no mid-work deploys. Done: S5 S6 S16 S19 S20 S23 S24 S25 S29 S30, review rows 27 -> 2 (P6 NPS video, P11 real phone). Server map now auto-redeploys when it lacks an entry (433a5c3).
+1. OWNER 2026-12-13 look-and-tick checklist on staging (phone + desktop), then ChatGPT GO. Launch 12-19; no mid-work deploys. Done: S5 S6 S16 S19 S20 S23 S24 S25 S29 S30, review rows 27 -> 2 (P6 NPS video, P11 real phone). Server map now auto-redeploys when it lacks an entry (433a5c3).
 1b. WAITING 2026-12-12 on: browser run 49048924740 (5 layers, new overlay-paint detector 7d77081). (S40) A8 card proof: 34 of 83 layers no card in run 48985466628; probe guesses screen points (tests/browser/engine-layers.browser.test.mjs:72). Use the engine's own pick (gev/src/render/cesium/nativeClick.js). T05 390 px shot.
 2. OWNER: keys/logins: BODS, Network Rail, opentransportdata.swiss, ECMWF, Estonia DATEX, TDX, 511NY, UCDP, Fuel UK, Roundshot, Sweden, Ontario 511 (engine loader ready). Emails: IAEA (page link), GBIF, FAA WeatherCams, TrafficWatchNI (camera reuse: OGL page vs 'personal use'). Iceland pictures. Go-live word.
 4. OWNER before go-live: send a test mail to the contact address; Search Console; then say "go live". IAEA wants the nuclear page link.
