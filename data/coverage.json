@@ -238,11 +238,11 @@
    "why": "the engine's own /api/military feed, copied unchanged (gev-snapshots.mjs)"
   },
   "mines": {
-   "live": 20000,
+   "live": 44929,
    "kind": "known",
    "total": 44929,
    "from": "data/reference/mining-areas.json rows",
-   "why": "engine maxFeatures 20000"
+   "why": "all 44,929 via the zoom-in GeoParquet entry (feaafd7); spread 20,000 at world view. Parks seen drawn 12-13 (83 in view, Seattle 30 km)"
   },
   "news": {
    "live": 159,
@@ -272,18 +272,18 @@
    "why": "no source total checked yet"
   },
   "parks": {
-   "live": 20000,
+   "live": 87535,
    "kind": "known",
    "total": 87535,
    "from": "data/reference/wikidata-parks.json rows",
-   "why": "engine maxFeatures 20000"
+   "why": "all 87,535 via the zoom-in GeoParquet entry (feaafd7); spread 20,000 at world view. Parks seen drawn 12-13 (83 in view, Seattle 30 km)"
   },
   "peaks": {
-   "live": 20000,
+   "live": 87573,
    "kind": "known",
    "total": 87573,
    "from": "data/reference/wikidata-peaks.json rows",
-   "why": "engine maxFeatures 20000"
+   "why": "all 87,573 via the zoom-in GeoParquet entry (feaafd7); spread 20,000 at world view. Parks seen drawn 12-13 (83 in view, Seattle 30 km)"
   },
   "pegel": {
    "live": 689,
@@ -303,11 +303,11 @@
    "from": "data/reference/wpi-ports.json rows.length (NGA WPI snapshot 2026-11-05), read 12-12"
   },
   "powerplants": {
-   "live": 20000,
+   "live": 44309,
    "kind": "known",
    "total": 44309,
    "from": "data/reference/osm-power-plants.json rows",
-   "why": "engine maxFeatures 20000"
+   "why": "all 44,309 via the zoom-in GeoParquet entry (feaafd7); spread 20,000 at world view. Parks seen drawn 12-13 (83 in view, Seattle 30 km)"
   },
   "quakes": {
    "live": null,
@@ -408,11 +408,11 @@
    "why": "no source total checked yet"
   },
   "viewpoints": {
-   "live": 20000,
+   "live": 90281,
    "kind": "known",
    "total": 90281,
    "from": "data/reference/osm-viewpoints.json rows",
-   "why": "engine maxFeatures 20000 (ops/deploy/engine-entries.json)"
+   "why": "all 90,281 via the zoom-in GeoParquet entry (feaafd7); spread 20,000 at world view. Parks seen drawn 12-13 (83 in view, Seattle 30 km)"
   },
   "volcanoes": {
    "live": 3,
