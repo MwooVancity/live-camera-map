@@ -22,8 +22,8 @@
   },
   "alerts": {
    "live": 514,
-   "kind": "unknown",
-   "why": "no source total checked yet"
+   "kind": "engine",
+   "why": "the globe opens the engine's own nws-active-alerts library entry (layer-looks ENGINE_LIB); our page table groups the same feed by alert type"
   },
   "aqhi": {
    "live": 118,
@@ -123,8 +123,8 @@
   },
   "eonet": {
    "live": 38,
-   "kind": "unknown",
-   "why": "no source total checked yet"
+   "kind": "engine",
+   "why": "the globe opens the engine's own nasa-eonet-events library entry (layer-looks ENGINE_LIB)"
   },
   "epic": {
    "live": 12,
