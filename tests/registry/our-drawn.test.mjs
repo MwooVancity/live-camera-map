@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 
-const BACKLOG_MAX = 65; // 12-13: every entry made before the rule; lower this as rows are written, never raise it
+const BACKLOG_MAX = 64; // 12-13: every entry made before the rule; lower this as rows are written, never raise it
 const D = JSON.parse(readFileSync('data/our-drawn.json', 'utf8'));
 const raw = JSON.parse(readFileSync('ops/deploy/engine-entries.json', 'utf8'));
 const ids = (Array.isArray(raw) ? raw : raw.entries).filter((e) => /^ga-/.test(e.id)).map((e) => e.id);

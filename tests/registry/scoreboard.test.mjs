@@ -47,3 +47,10 @@ test('whole-product and engine-drawn layers pass coverage only with a written re
   assert.equal(s.rows.find((r) => r.id === 'w').checks.coverage, 'PASS');
   assert.equal(s.rows.find((r) => r.id === 'e').checks.coverage, 'UNKNOWN');
 });
+test('12-13: a card the browser saw paint but whose engine card shows no facts is PARTIAL, not PASS', () => {
+  const cov = { min: 0.9, layers: { a: { kind: 'known', live: 5, total: 5 } } };
+  const proof = { layers: { a: { card: true, views: { d: { status: 'ok' }, p: { status: 'ok' } } } } };
+  const spec = [{ id: 'a', done: { licence: true } }];
+  assert.equal(score(cov, proof, spec, {}, { a: false }).rows[0].checks.card, 'PARTIAL');
+  assert.equal(score(cov, proof, spec, {}, { a: true }).rows[0].checks.card, 'PASS');
+});

@@ -2480,8 +2480,8 @@
   "id": "transitus",
   "tracker": "us-transit-mbta-septa",
   "engine": {
-   "mode": "library",
-   "target": "ga-transitus"
+   "mode": "native",
+   "target": "transit"
   },
   "geometry": "point",
   "time": "observed",
@@ -2490,8 +2490,8 @@
    "septa-trolleys-www3-septa-org-github-com"
   ],
   "page": "/layers/trains/buses-and-trolleys-map/",
-  "url": "/map/?lib=xj",
-  "feeds": "our-job",
+  "url": "/map/?layer=transit",
+  "feeds": "engine-own-fetch",
   "fields": [
    "at",
    "city",
@@ -2501,11 +2501,7 @@
    "lon",
    "route"
   ],
-  "card": [
-   "time",
-   "note",
-   "facts"
-  ],
+  "card": null,
   "done": {
    "data": true,
    "licence": true,

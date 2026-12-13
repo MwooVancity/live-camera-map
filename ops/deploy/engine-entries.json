@@ -2954,66 +2954,6 @@
    "reviewed": "2026-11-22"
   },
   {
-   "id": "ga-transitus",
-   "kind": "dataset",
-   "family": "events",
-   "title": "Buses and trolleys",
-   "provider": "MBTA / MassDOT",
-   "description": "Buses and trolleys on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
-   "icon": "●",
-   "maintainer": "God's Atlas",
-   "coverage": {
-    "bbox": [
-     -76,
-     39,
-     -70,
-     43
-    ]
-   },
-   "source": {
-    "format": "geojson",
-    "url": "https://godsatlas.com/engine-data/transitus.geojson",
-    "fetch": "browser-direct",
-    "cacheSeconds": 3600,
-    "maxFeatures": 20000
-   },
-   "display": {
-    "color": "#ffe66d",
-    "label": "name",
-    "fields": [
-     "time",
-     "note",
-     "facts"
-    ],
-    "colorBy": {
-     "field": "__gevLevel",
-     "colors": {
-      "high": "#ff5a5f",
-      "mid": "#ffb547",
-      "low": "#39d0ff"
-     },
-     "labels": {
-      "high": "High",
-      "mid": "Medium",
-      "low": "Low"
-     }
-    },
-    "rank": {
-     "field": "__gevRank",
-     "order": "desc"
-    }
-   },
-   "licence": {
-    "name": "MBTA / MassDOT open realtime vehicle data, used for the live view and up to fif…",
-    "url": "https://www.mbta.com/developers/v3-api"
-   },
-   "attribution": {
-    "text": "Attribution to MBTA / MassDOT (courtesy text); Trains (SEPTA): SEPTA Trip Planning Data Agreement"
-   },
-   "status": "community",
-   "reviewed": "2026-11-24"
-  },
-  {
    "id": "ga-travel",
    "kind": "dataset",
    "family": "events",

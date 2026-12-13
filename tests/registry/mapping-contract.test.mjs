@@ -21,6 +21,7 @@ const CONTRACT = {
   'local-datacenters': { fields: ['lat', 'lon'], from: 'pts' },
   shipwrecks: { fields: ['name', 'lat', 'lon'] },
   rail: { fields: ['train', 'lat', 'lon'] },
+  transit: { fields: ['route', 'lat', 'lon'] }, // one bus/tram (engine /api/transit/vehicles: routeId, lat, lon)
 };
 // where a job keeps the engine's items when it is not the contract default (cityplanes: aircraft per city, in `top`)
 const PATH = { cityplanes: (p) => p.rows.flatMap((r) => r.top || []) };

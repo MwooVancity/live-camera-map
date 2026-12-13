@@ -1,67 +1,14 @@
 {
  "checked": "2026-12-12",
- "browserRun": 48985466628,
+ "browserRun": 49073528207,
  "counts": {
-  "FAIL": 13,
-  "PARTIAL": 4,
-  "UNKNOWN": 55,
-  "PASS": 6
+  "FAIL": 12,
+  "UNKNOWN": 44,
+  "PASS": 22
  },
  "rows": [
   {
-   "id": "aurora",
-   "status": "FAIL",
-   "checks": {
-    "coverage": "UNKNOWN",
-    "browser": "PASS",
-    "card": "FAIL",
-    "licence": "PASS"
-   },
-   "live": 2,
-   "total": null,
-   "why": "no source total checked yet"
-  },
-  {
-   "id": "dwdwarn",
-   "status": "FAIL",
-   "checks": {
-    "coverage": "UNKNOWN",
-    "browser": "FAIL",
-    "card": "UNKNOWN",
-    "licence": "PASS"
-   },
-   "live": 156,
-   "total": null,
-   "why": "no source total checked yet"
-  },
-  {
-   "id": "floodeng",
-   "status": "FAIL",
-   "checks": {
-    "coverage": "UNKNOWN",
-    "browser": "PASS",
-    "card": "FAIL",
-    "licence": "PASS"
-   },
-   "live": 4,
-   "total": null,
-   "why": "no source total checked yet"
-  },
-  {
-   "id": "imocams",
-   "status": "FAIL",
-   "checks": {
-    "coverage": "UNKNOWN",
-    "browser": "PASS",
-    "card": "FAIL",
-    "licence": "PASS"
-   },
-   "live": 6,
-   "total": null,
-   "why": "6 hard-coded cameras"
-  },
-  {
-   "id": "inat",
+   "id": "aqhi",
    "status": "FAIL",
    "checks": {
     "coverage": "PASS",
@@ -69,9 +16,61 @@
     "card": "FAIL",
     "licence": "PASS"
    },
-   "live": 5470,
-   "total": 5470,
-   "why": "fixed 12-12: was 200 (one page); live 5,470"
+   "live": 118,
+   "total": 121,
+   "why": "12-12 13:37 deploy 48978667939: 121 of 121 live"
+  },
+  {
+   "id": "buoycams",
+   "status": "FAIL",
+   "checks": {
+    "coverage": "UNKNOWN",
+    "browser": "PASS",
+    "card": "FAIL",
+    "licence": "PASS"
+   },
+   "live": 62,
+   "total": null,
+   "why": "no source total checked yet"
+  },
+  {
+   "id": "caalerts",
+   "status": "FAIL",
+   "checks": {
+    "coverage": "UNKNOWN",
+    "browser": "PASS",
+    "card": "FAIL",
+    "licence": "PASS"
+   },
+   "live": 52,
+   "total": null,
+   "why": "12-12 deploy: 52 live; feed numberMatched 52 at 13:3x but kind stays unknown until measured each deploy"
+  },
+  {
+   "id": "dwdwarn",
+   "status": "FAIL",
+   "checks": {
+    "coverage": "UNKNOWN",
+    "browser": "PASS",
+    "card": "FAIL",
+    "licence": "PASS"
+   },
+   "live": 156,
+   "total": null,
+   "why": "no source total checked yet"
+  },
+  {
+   "id": "faastatus",
+   "status": "FAIL",
+   "checks": {
+    "coverage": "UNKNOWN",
+    "browser": "FAIL",
+    "card": "UNKNOWN",
+    "licence": "PASS"
+   },
+   "live": 1,
+   "total": null,
+   "why": "no source total checked yet"
   },
   {
    "id": "launches",
@@ -90,14 +89,27 @@
    "id": "peaks",
    "status": "FAIL",
    "checks": {
-    "coverage": "PARTIAL",
+    "coverage": "PASS",
     "browser": "PASS",
     "card": "FAIL",
     "licence": "PASS"
    },
-   "live": 20000,
+   "live": 87573,
    "total": 87573,
-   "why": "engine maxFeatures 20000"
+   "why": "all 87,573 via the zoom-in GeoParquet entry (feaafd7); spread 20,000 at world view. Parks seen drawn 12-13 (83 in view, Seattle 30 km)"
+  },
+  {
+   "id": "phenocam",
+   "status": "FAIL",
+   "checks": {
+    "coverage": "UNKNOWN",
+    "browser": "PASS",
+    "card": "FAIL",
+    "licence": "PASS"
+   },
+   "live": 441,
+   "total": null,
+   "why": "source lists 759 active of 1,095 (12-12); cameras with a picture in the last 3 days not counted at the source"
   },
   {
    "id": "radio",
@@ -111,32 +123,6 @@
    "live": 750,
    "total": 750,
    "why": "engine-drawn layer: live = rows in our snapshot"
-  },
-  {
-   "id": "rivercams",
-   "status": "FAIL",
-   "checks": {
-    "coverage": "UNKNOWN",
-    "browser": "PASS",
-    "card": "FAIL",
-    "licence": "PASS"
-   },
-   "live": 963,
-   "total": null,
-   "why": "no source total checked yet"
-  },
-  {
-   "id": "rivflood",
-   "status": "FAIL",
-   "checks": {
-    "coverage": "UNKNOWN",
-    "browser": "PASS",
-    "card": "FAIL",
-    "licence": "PASS"
-   },
-   "live": 38,
-   "total": null,
-   "why": "no source total checked yet"
   },
   {
    "id": "trains",
@@ -155,92 +141,27 @@
    "id": "trainsus",
    "status": "FAIL",
    "checks": {
-    "coverage": "UNKNOWN",
+    "coverage": "PASS",
     "browser": "PASS",
     "card": "FAIL",
     "licence": "PASS"
    },
    "live": null,
    "total": null,
-   "why": "drawn by the engine itself (no engine-data file); not checked"
+   "why": "the engine's own rail layer"
   },
   {
    "id": "wrecks",
    "status": "FAIL",
    "checks": {
-    "coverage": "FAIL",
+    "coverage": "PASS",
     "browser": "PASS",
     "card": "FAIL",
     "licence": "PASS"
    },
-   "live": null,
-   "total": 7979,
-   "why": "fixed 12-12: was 40 (Wikidata with article + year only); real run keeps 7,979 of 7,979, live after next deploy"
-  },
-  {
-   "id": "mines",
-   "status": "PARTIAL",
-   "checks": {
-    "coverage": "PARTIAL",
-    "browser": "PASS",
-    "card": "PASS",
-    "licence": "PASS"
-   },
-   "live": 20000,
-   "total": 44929,
-   "why": "engine maxFeatures 20000"
-  },
-  {
-   "id": "parks",
-   "status": "PARTIAL",
-   "checks": {
-    "coverage": "PARTIAL",
-    "browser": "PASS",
-    "card": "PASS",
-    "licence": "PASS"
-   },
-   "live": 20000,
-   "total": 87535,
-   "why": "engine maxFeatures 20000"
-  },
-  {
-   "id": "powerplants",
-   "status": "PARTIAL",
-   "checks": {
-    "coverage": "PARTIAL",
-    "browser": "PASS",
-    "card": "PASS",
-    "licence": "PASS"
-   },
-   "live": 20000,
-   "total": 44309,
-   "why": "engine maxFeatures 20000"
-  },
-  {
-   "id": "viewpoints",
-   "status": "PARTIAL",
-   "checks": {
-    "coverage": "PARTIAL",
-    "browser": "PASS",
-    "card": "PASS",
-    "licence": "PASS"
-   },
-   "live": 20000,
-   "total": 90281,
-   "why": "engine maxFeatures 20000 (ops/deploy/engine-entries.json)"
-  },
-  {
-   "id": "airports",
-   "status": "UNKNOWN",
-   "checks": {
-    "coverage": "UNKNOWN",
-    "browser": "PASS",
-    "card": "PASS",
-    "licence": "PASS"
-   },
-   "live": 5282,
+   "live": 7979,
    "total": null,
-   "why": "no source total checked yet"
+   "why": "the engine's own shipwrecks layer (layer-looks ENGINE wrecks); our importer keeps 7,979 of 7,979 for the page"
   },
   {
    "id": "airquality",
@@ -259,40 +180,27 @@
    "id": "airspace",
    "status": "UNKNOWN",
    "checks": {
-    "coverage": "UNKNOWN",
+    "coverage": "PASS",
     "browser": "PASS",
     "card": "UNKNOWN",
     "licence": "PASS"
    },
    "live": null,
    "total": null,
-   "why": "drawn by the engine itself (no engine-data file); not checked"
+   "why": "the engine's own drone airspace layer"
   },
   {
    "id": "alerts",
    "status": "UNKNOWN",
    "checks": {
-    "coverage": "UNKNOWN",
-    "browser": "PASS",
-    "card": "PASS",
+    "coverage": "PASS",
+    "browser": "UNKNOWN",
+    "card": "UNKNOWN",
     "licence": "PASS"
    },
    "live": 514,
    "total": null,
-   "why": "no source total checked yet"
-  },
-  {
-   "id": "argo",
-   "status": "UNKNOWN",
-   "checks": {
-    "coverage": "UNKNOWN",
-    "browser": "PASS",
-    "card": "PASS",
-    "licence": "PASS"
-   },
-   "live": 3120,
-   "total": null,
-   "why": "no source total checked yet"
+   "why": "the globe opens the engine's own nws-active-alerts library entry (layer-looks ENGINE_LIB); our page table groups the same feed by alert type"
   },
   {
    "id": "bikes",
@@ -321,45 +229,6 @@
    "why": "no source total checked yet"
   },
   {
-   "id": "borderwait",
-   "status": "UNKNOWN",
-   "checks": {
-    "coverage": "UNKNOWN",
-    "browser": "PASS",
-    "card": "PASS",
-    "licence": "PASS"
-   },
-   "live": 76,
-   "total": null,
-   "why": "no source total checked yet"
-  },
-  {
-   "id": "buoycams",
-   "status": "UNKNOWN",
-   "checks": {
-    "coverage": "UNKNOWN",
-    "browser": "PASS",
-    "card": "PASS",
-    "licence": "PASS"
-   },
-   "live": 62,
-   "total": null,
-   "why": "no source total checked yet"
-  },
-  {
-   "id": "caalerts",
-   "status": "UNKNOWN",
-   "checks": {
-    "coverage": "UNKNOWN",
-    "browser": "PASS",
-    "card": "PASS",
-    "licence": "PASS"
-   },
-   "live": 52,
-   "total": null,
-   "why": "12-12 deploy: 52 live; feed numberMatched 52 at 13:3x but kind stays unknown until measured each deploy"
-  },
-  {
    "id": "cityplanes",
    "status": "UNKNOWN",
    "checks": {
@@ -373,69 +242,43 @@
    "why": "fixed city panels"
   },
   {
-   "id": "coral",
-   "status": "UNKNOWN",
-   "checks": {
-    "coverage": "UNKNOWN",
-    "browser": "PASS",
-    "card": "PASS",
-    "licence": "PASS"
-   },
-   "live": 214,
-   "total": null,
-   "why": "no source total checked yet"
-  },
-  {
    "id": "cyclones",
    "status": "UNKNOWN",
    "checks": {
-    "coverage": "UNKNOWN",
+    "coverage": "PASS",
     "browser": "PASS",
     "card": "UNKNOWN",
     "licence": "PASS"
    },
    "live": null,
    "total": null,
-   "why": "drawn by the engine itself (no engine-data file); not checked"
+   "why": "the engine's own hurricane layer (weather-cyclones) and its /api/cyclones feed"
   },
   {
    "id": "drought",
    "status": "UNKNOWN",
    "checks": {
-    "coverage": "UNKNOWN",
+    "coverage": "PASS",
     "browser": "PASS",
     "card": "UNKNOWN",
     "licence": "PASS"
    },
    "live": 1,
    "total": null,
-   "why": "no source total checked yet"
-  },
-  {
-   "id": "emscfelt",
-   "status": "UNKNOWN",
-   "checks": {
-    "coverage": "UNKNOWN",
-    "browser": "PASS",
-    "card": "PASS",
-    "licence": "PASS"
-   },
-   "live": 29,
-   "total": null,
-   "why": "no source total checked yet"
+   "why": "one US Drought Monitor statistics table for the whole country"
   },
   {
    "id": "eonet",
    "status": "UNKNOWN",
    "checks": {
-    "coverage": "UNKNOWN",
-    "browser": "PASS",
-    "card": "PASS",
+    "coverage": "PASS",
+    "browser": "UNKNOWN",
+    "card": "UNKNOWN",
     "licence": "PASS"
    },
    "live": 38,
    "total": null,
-   "why": "no source total checked yet"
+   "why": "the globe opens the engine's own nasa-eonet-events library entry (layer-looks ENGINE_LIB)"
   },
   {
    "id": "epic",
@@ -477,19 +320,6 @@
    "why": "no source total checked yet"
   },
   {
-   "id": "faastatus",
-   "status": "UNKNOWN",
-   "checks": {
-    "coverage": "UNKNOWN",
-    "browser": "PASS",
-    "card": "UNKNOWN",
-    "licence": "PASS"
-   },
-   "live": 1,
-   "total": null,
-   "why": "no source total checked yet"
-  },
-  {
    "id": "fires",
    "status": "UNKNOWN",
    "checks": {
@@ -506,30 +336,17 @@
    "id": "flights",
    "status": "UNKNOWN",
    "checks": {
-    "coverage": "UNKNOWN",
+    "coverage": "PASS",
     "browser": "PASS",
     "card": "UNKNOWN",
     "licence": "PASS"
    },
    "live": null,
    "total": null,
-   "why": "drawn by the engine itself (no engine-data file); not checked"
+   "why": "the engine's own live flight layer"
   },
   {
-   "id": "gbif",
-   "status": "UNKNOWN",
-   "checks": {
-    "coverage": "UNKNOWN",
-    "browser": "PASS",
-    "card": "UNKNOWN",
-    "licence": "PASS"
-   },
-   "live": null,
-   "total": null,
-   "why": "drawn by the engine itself (no engine-data file); not checked"
-  },
-  {
-   "id": "gvp",
+   "id": "floodeng",
    "status": "UNKNOWN",
    "checks": {
     "coverage": "UNKNOWN",
@@ -537,22 +354,48 @@
     "card": "PASS",
     "licence": "PASS"
    },
-   "live": 1209,
+   "live": 4,
    "total": null,
    "why": "no source total checked yet"
+  },
+  {
+   "id": "gbif",
+   "status": "UNKNOWN",
+   "checks": {
+    "coverage": "PASS",
+    "browser": "PASS",
+    "card": "UNKNOWN",
+    "licence": "PASS"
+   },
+   "live": null,
+   "total": null,
+   "why": "one GBIF occurrence density picture of every record (count shown on the card)"
+  },
+  {
+   "id": "gvp",
+   "status": "UNKNOWN",
+   "checks": {
+    "coverage": "PASS",
+    "browser": "UNKNOWN",
+    "card": "UNKNOWN",
+    "licence": "PASS"
+   },
+   "live": 1209,
+   "total": 1209,
+   "why": "1209 of 1209 (12-12)"
   },
   {
    "id": "heat",
    "status": "UNKNOWN",
    "checks": {
-    "coverage": "UNKNOWN",
+    "coverage": "PASS",
     "browser": "UNKNOWN",
     "card": "UNKNOWN",
     "licence": "PASS"
    },
    "live": null,
    "total": null,
-   "why": "drawn by the engine itself (no engine-data file); not checked"
+   "why": "one row per NASA FIRMS satellite with its count; the engine draws each detection (local-firms)"
   },
   {
    "id": "heritage",
@@ -568,17 +411,30 @@
    "why": "no source total checked yet"
   },
   {
-   "id": "jmacams",
+   "id": "imocams",
    "status": "UNKNOWN",
    "checks": {
     "coverage": "UNKNOWN",
+    "browser": "PASS",
+    "card": "PASS",
+    "licence": "PASS"
+   },
+   "live": 6,
+   "total": null,
+   "why": "6 hard-coded cameras"
+  },
+  {
+   "id": "jmacams",
+   "status": "UNKNOWN",
+   "checks": {
+    "coverage": "PASS",
     "browser": "PASS",
     "card": "UNKNOWN",
     "licence": "PASS"
    },
    "live": 95,
-   "total": null,
-   "why": "no source total checked yet"
+   "total": 95,
+   "why": "95 of 95 (12-12)"
   },
   {
    "id": "jmawarn",
@@ -607,19 +463,6 @@
    "why": "no source total checked yet"
   },
   {
-   "id": "milair",
-   "status": "UNKNOWN",
-   "checks": {
-    "coverage": "UNKNOWN",
-    "browser": "PASS",
-    "card": "PASS",
-    "licence": "PASS"
-   },
-   "live": 45,
-   "total": null,
-   "why": "no source total checked yet"
-  },
-  {
    "id": "news",
    "status": "UNKNOWN",
    "checks": {
@@ -636,14 +479,14 @@
    "id": "no2",
    "status": "UNKNOWN",
    "checks": {
-    "coverage": "UNKNOWN",
+    "coverage": "PASS",
     "browser": "PASS",
     "card": "UNKNOWN",
     "licence": "PASS"
    },
    "live": null,
    "total": null,
-   "why": "drawn by the engine itself (no engine-data file); not checked"
+   "why": "one NASA GIBS NO2 picture of the whole globe, latest day"
   },
   {
    "id": "npscams",
@@ -655,19 +498,6 @@
     "licence": "PASS"
    },
    "live": 234,
-   "total": null,
-   "why": "no source total checked yet"
-  },
-  {
-   "id": "nuclear",
-   "status": "UNKNOWN",
-   "checks": {
-    "coverage": "UNKNOWN",
-    "browser": "PASS",
-    "card": "PASS",
-    "licence": "PASS"
-   },
-   "live": 373,
    "total": null,
    "why": "no source total checked yet"
   },
@@ -698,43 +528,43 @@
    "why": "no source total checked yet"
   },
   {
-   "id": "phenocam",
-   "status": "UNKNOWN",
-   "checks": {
-    "coverage": "UNKNOWN",
-    "browser": "PASS",
-    "card": "PASS",
-    "licence": "PASS"
-   },
-   "live": 441,
-   "total": null,
-   "why": "no source total checked yet"
-  },
-  {
-   "id": "ports",
-   "status": "UNKNOWN",
-   "checks": {
-    "coverage": "UNKNOWN",
-    "browser": "PASS",
-    "card": "PASS",
-    "licence": "PASS"
-   },
-   "live": 3809,
-   "total": null,
-   "why": "no source total checked yet"
-  },
-  {
    "id": "quakes",
    "status": "UNKNOWN",
    "checks": {
-    "coverage": "UNKNOWN",
+    "coverage": "PASS",
     "browser": "PASS",
     "card": "UNKNOWN",
     "licence": "PASS"
    },
    "live": null,
    "total": null,
-   "why": "drawn by the engine itself (no engine-data file); not checked"
+   "why": "the engine's own earthquake layer (USGS feed)"
+  },
+  {
+   "id": "rivercams",
+   "status": "UNKNOWN",
+   "checks": {
+    "coverage": "UNKNOWN",
+    "browser": "PASS",
+    "card": "PASS",
+    "licence": "PASS"
+   },
+   "live": 963,
+   "total": null,
+   "why": "no source total checked yet"
+  },
+  {
+   "id": "rivflood",
+   "status": "UNKNOWN",
+   "checks": {
+    "coverage": "UNKNOWN",
+    "browser": "PASS",
+    "card": "PASS",
+    "licence": "PASS"
+   },
+   "live": 38,
+   "total": null,
+   "why": "no source total checked yet"
   },
   {
    "id": "safecast",
@@ -753,14 +583,14 @@
    "id": "seaice",
    "status": "UNKNOWN",
    "checks": {
-    "coverage": "UNKNOWN",
+    "coverage": "PASS",
     "browser": "PASS",
     "card": "UNKNOWN",
     "licence": "PASS"
    },
    "live": null,
    "total": null,
-   "why": "drawn by the engine itself (no engine-data file); not checked"
+   "why": "one NASA GIBS sea ice picture of the whole globe, latest day"
   },
   {
    "id": "ships",
@@ -805,53 +635,27 @@
    "id": "spacewx",
    "status": "UNKNOWN",
    "checks": {
-    "coverage": "UNKNOWN",
+    "coverage": "PASS",
     "browser": "PASS",
-    "card": "PASS",
+    "card": "UNKNOWN",
     "licence": "PASS"
    },
    "live": 1,
    "total": null,
-   "why": "no source total checked yet"
-  },
-  {
-   "id": "stations",
-   "status": "UNKNOWN",
-   "checks": {
-    "coverage": "UNKNOWN",
-    "browser": "PASS",
-    "card": "PASS",
-    "licence": "PASS"
-   },
-   "live": null,
-   "total": null,
-   "why": "drawn by the engine itself (no engine-data file); not checked"
+   "why": "one NOAA SWPC space weather summary from 4 feeds"
   },
   {
    "id": "sun",
    "status": "UNKNOWN",
    "checks": {
-    "coverage": "UNKNOWN",
+    "coverage": "PASS",
     "browser": "PASS",
-    "card": "PASS",
+    "card": "UNKNOWN",
     "licence": "PASS"
    },
    "live": 1,
    "total": null,
-   "why": "no source total checked yet"
-  },
-  {
-   "id": "tides",
-   "status": "UNKNOWN",
-   "checks": {
-    "coverage": "UNKNOWN",
-    "browser": "PASS",
-    "card": "PASS",
-    "licence": "PASS"
-   },
-   "live": 239,
-   "total": null,
-   "why": "no source total checked yet"
+   "why": "the three latest NASA SDO pictures of the Sun"
   },
   {
    "id": "transitus",
@@ -865,19 +669,6 @@
    "live": 277,
    "total": null,
    "why": "Boston buses + Philadelphia trolleys only"
-  },
-  {
-   "id": "travel",
-   "status": "UNKNOWN",
-   "checks": {
-    "coverage": "UNKNOWN",
-    "browser": "PASS",
-    "card": "PASS",
-    "licence": "PASS"
-   },
-   "live": 193,
-   "total": null,
-   "why": "no source total checked yet"
   },
   {
    "id": "tsunami",
@@ -922,14 +713,14 @@
    "id": "wind",
    "status": "UNKNOWN",
    "checks": {
-    "coverage": "UNKNOWN",
+    "coverage": "PASS",
     "browser": "PASS",
     "card": "UNKNOWN",
     "licence": "PASS"
    },
    "live": null,
    "total": null,
-   "why": "drawn by the engine itself (no engine-data file); not checked"
+   "why": "the engine's own wind layer (GFS run picture)"
   },
   {
    "id": "wmowarn",
@@ -945,7 +736,7 @@
    "why": "no source total checked yet"
   },
   {
-   "id": "aqhi",
+   "id": "airports",
    "status": "PASS",
    "checks": {
     "coverage": "PASS",
@@ -953,9 +744,61 @@
     "card": "PASS",
     "licence": "PASS"
    },
-   "live": 118,
-   "total": 121,
-   "why": "12-12 13:37 deploy 48978667939: 121 of 121 live"
+   "live": 5282,
+   "total": 5282,
+   "why": "5282 of 5282 (12-12)"
+  },
+  {
+   "id": "argo",
+   "status": "PASS",
+   "checks": {
+    "coverage": "PASS",
+    "browser": "PASS",
+    "card": "PASS",
+    "licence": "PASS"
+   },
+   "live": 3120,
+   "total": 3174,
+   "why": "3120 of 3174 (12-12)"
+  },
+  {
+   "id": "aurora",
+   "status": "PASS",
+   "checks": {
+    "coverage": "PASS",
+    "browser": "PASS",
+    "card": "PASS",
+    "licence": "PASS"
+   },
+   "live": 2,
+   "total": null,
+   "why": "one NOAA aurora forecast grid, shown as a summary (layers.mjs auroraRows)"
+  },
+  {
+   "id": "borderwait",
+   "status": "PASS",
+   "checks": {
+    "coverage": "PASS",
+    "browser": "PASS",
+    "card": "PASS",
+    "licence": "PASS"
+   },
+   "live": 84,
+   "total": 85,
+   "why": "84 of 85 (12-12 test run: port-name fallback for Detroit, Brownsville, Madawaska, El Paso)"
+  },
+  {
+   "id": "coral",
+   "status": "PASS",
+   "checks": {
+    "coverage": "PASS",
+    "browser": "PASS",
+    "card": "PASS",
+    "licence": "PASS"
+   },
+   "live": 214,
+   "total": 214,
+   "why": "214 of 214 (12-12)"
   },
   {
    "id": "dams",
@@ -984,6 +827,19 @@
    "why": "engine-drawn layer: live = rows in our snapshot"
   },
   {
+   "id": "emscfelt",
+   "status": "PASS",
+   "checks": {
+    "coverage": "PASS",
+    "browser": "PASS",
+    "card": "PASS",
+    "licence": "PASS"
+   },
+   "live": 28,
+   "total": 28,
+   "why": "28 of 28 in window (12-13)"
+  },
+  {
    "id": "evde",
    "status": "PASS",
    "checks": {
@@ -1008,6 +864,149 @@
    "live": 8287,
    "total": 8289,
    "why": "fixed 12-12: was capped at 1,500; live 8,287 of 8,289 (deploy 48984080545)"
+  },
+  {
+   "id": "inat",
+   "status": "PASS",
+   "checks": {
+    "coverage": "PASS",
+    "browser": "PASS",
+    "card": "PASS",
+    "licence": "PASS"
+   },
+   "live": 5470,
+   "total": 5470,
+   "why": "fixed 12-12: was 200 (one page); live 5,470"
+  },
+  {
+   "id": "milair",
+   "status": "PASS",
+   "checks": {
+    "coverage": "PASS",
+    "browser": "PASS",
+    "card": "PASS",
+    "licence": "PASS"
+   },
+   "live": 45,
+   "total": null,
+   "why": "the engine's own /api/military feed, copied unchanged (gev-snapshots.mjs)"
+  },
+  {
+   "id": "mines",
+   "status": "PASS",
+   "checks": {
+    "coverage": "PASS",
+    "browser": "PASS",
+    "card": "PASS",
+    "licence": "PASS"
+   },
+   "live": 44929,
+   "total": 44929,
+   "why": "all 44,929 via the zoom-in GeoParquet entry (feaafd7); spread 20,000 at world view. Parks seen drawn 12-13 (83 in view, Seattle 30 km)"
+  },
+  {
+   "id": "nuclear",
+   "status": "PASS",
+   "checks": {
+    "coverage": "PASS",
+    "browser": "PASS",
+    "card": "PASS",
+    "licence": "PASS"
+   },
+   "live": 383,
+   "total": 383,
+   "why": "383 of 383 (12-12 test query: Wikidata label fallback)"
+  },
+  {
+   "id": "parks",
+   "status": "PASS",
+   "checks": {
+    "coverage": "PASS",
+    "browser": "PASS",
+    "card": "PASS",
+    "licence": "PASS"
+   },
+   "live": 87535,
+   "total": 87535,
+   "why": "all 87,535 via the zoom-in GeoParquet entry (feaafd7); spread 20,000 at world view. Parks seen drawn 12-13 (83 in view, Seattle 30 km)"
+  },
+  {
+   "id": "ports",
+   "status": "PASS",
+   "checks": {
+    "coverage": "PASS",
+    "browser": "PASS",
+    "card": "PASS",
+    "licence": "PASS"
+   },
+   "live": 3809,
+   "total": 3809,
+   "why": "3809 of 3809 (12-12)"
+  },
+  {
+   "id": "powerplants",
+   "status": "PASS",
+   "checks": {
+    "coverage": "PASS",
+    "browser": "PASS",
+    "card": "PASS",
+    "licence": "PASS"
+   },
+   "live": 44309,
+   "total": 44309,
+   "why": "all 44,309 via the zoom-in GeoParquet entry (feaafd7); spread 20,000 at world view. Parks seen drawn 12-13 (83 in view, Seattle 30 km)"
+  },
+  {
+   "id": "stations",
+   "status": "PASS",
+   "checks": {
+    "coverage": "PASS",
+    "browser": "PASS",
+    "card": "PASS",
+    "licence": "PASS"
+   },
+   "live": null,
+   "total": null,
+   "why": "the engine's own satellite layer (CelesTrak)"
+  },
+  {
+   "id": "tides",
+   "status": "PASS",
+   "checks": {
+    "coverage": "PASS",
+    "browser": "PASS",
+    "card": "PASS",
+    "licence": "PASS"
+   },
+   "live": 239,
+   "total": 239,
+   "why": "239 of 239 (12-12)"
+  },
+  {
+   "id": "travel",
+   "status": "PASS",
+   "checks": {
+    "coverage": "PASS",
+    "browser": "PASS",
+    "card": "PASS",
+    "licence": "PASS"
+   },
+   "live": 209,
+   "total": 218,
+   "why": "209 of 218 (12-12 test run; the rest are territories: Gaza, West Bank, French overseas)"
+  },
+  {
+   "id": "viewpoints",
+   "status": "PASS",
+   "checks": {
+    "coverage": "PASS",
+    "browser": "PASS",
+    "card": "PASS",
+    "licence": "PASS"
+   },
+   "live": 90281,
+   "total": 90281,
+   "why": "all 90,281 via the zoom-in GeoParquet entry (feaafd7); spread 20,000 at world view. Parks seen drawn 12-13 (83 in view, Seattle 30 km)"
   },
   {
    "id": "wind_us",

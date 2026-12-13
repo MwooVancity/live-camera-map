@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { PARTS } from '../../ops/importers/layers.mjs';
 
 const D = JSON.parse(readFileSync('data/engine-deviations.json', 'utf8'));
-const TODO_MAX = 3; // 12-13 audit: 9 shared sources not yet measured against the engine; may only shrink
+const TODO_MAX = 0; // 12-13: all 9 hidden overlaps measured or switched
 const hosts = new Set();
 const walk = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) { if (!/node_modules|fixtures|test/.test(f)) walk(p); } else if (/\.(js|json|mjs)$/.test(f) && !/test/.test(f)) for (const m of readFileSync(p, 'utf8').matchAll(/https?:\/\/([a-z0-9.-]+\.[a-z]{2,})/gi)) hosts.add(m[1].toLowerCase()); } };
 for (const d of ['server/providers', 'src/library/entries', 'src/layers', 'src/data']) walk(join('gev', d));

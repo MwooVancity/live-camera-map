@@ -1794,7 +1794,7 @@
       "argosHas": "unknown",
       "value": 1,
       "effort": 1,
-      "note": "positions only 12-06: GEV library entry amsterdam-traffic-cameras already enabled; needs home card/page. | licence check 2026-12-13: unknown — \"openbaar, tenzij anders aangegeven / behoudens uitzonderingen\" (https://schemas.data.amsterdam.nl/datasets/verkeersinformatiesystemen/dataset); 'Public unless stated otherwise' is access status, not a reuse licence; engine also says 'no named licence'. Status built - flag.",
+      "note": "positions only 12-06: GEV library entry amsterdam-traffic-cameras already enabled; needs home card/page. | licence check 2026-12-13: unknown — \"openbaar, tenzij anders aangegeven / behoudens uitzonderingen\" (https://schemas.data.amsterdam.nl/datasets/verkeersinformatiesystemen/dataset); 'Public unless stated otherwise' is access status, not a reuse licence; engine also says 'no named licence'. Status built - flag. | 12-13 owner: keep on (no named licence found; \"turn it on\")",
       "onSite": "globe data library only",
       "homeCard": false
     },
@@ -3752,7 +3752,7 @@
       "argosHas": "unknown",
       "value": 3,
       "effort": 1,
-      "note": "quick win; p4 wrongly said layers.mjs ships bikes | licence check 2026-12-13: unknown — \"Per-feed (attribution-only)\" (https://github.com/MobilityData/gbfs/blob/master/systems.csv); Mixed: AMBici CC0, Oslo NLOD, JCDecaux Etalab allowed; Bike Share Toronto, Bicing, PBSC feeds publish no licence. Per-feed check needed.",
+      "note": "quick win; p4 wrongly said layers.mjs ships bikes | licence check 2026-12-13: unknown — \"Per-feed (attribution-only)\" (https://github.com/MobilityData/gbfs/blob/master/systems.csv); Mixed: AMBici CC0, Oslo NLOD, JCDecaux Etalab allowed; Bike Share Toronto, Bicing, PBSC feeds publish no licence. Per-feed check needed. | 12-13 owner: keep on (no named licence found; \"turn it on\")",
       "chatgpt12_08": "COULD NOT VERIFY (ChatGPT claim, UNVERIFIED; packet docs/chatgpt-prompts/2026-12-08-gap-licence-check.md)",
       "helper12_08": {
         "verdict": "NOT FOUND",

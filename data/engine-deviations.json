@@ -114,11 +114,25 @@
       "engine": "rail (engine layer; /api/rail/feeds answers on live.godsatlas.com 12-13)",
       "engineHasNone": true,
       "why": "Globe uses the engine rail layer (site/src/lib/layer-looks.mjs ENGINE trainsus: rail). Our fetch only feeds the static page list; the engine has no page lists."
+    },
+    {
+      "id": "inat",
+      "engine": "/api/inaturalist (gev/server/providers/inaturalist/observations.js:337)",
+      "engineBlocked": "Denied on purpose on our server: the engine route serves every observation including non-commercial licences, so it is a restricted exclusion group (tests/exclusion/exclusion.test.mjs:172). Ours keeps only CC0 / CC BY / CC BY-SA research-grade records.",
+      "why": "engine route licence-closed for a commercial site"
+    },
+    {
+      "id": "bikes",
+      "engine": "/api/gbfs (gev/server/providers/gbfs.js:145)",
+      "engineBlocked": "The engine route proxies any GBFS feed address (tests/deploy/map-sw.test.mjs:34 refuses foreign ones) and its registry includes operators that publish no licence. Ours reads only the operators with a licence row (Oslo, Bergen, Trondheim NLOD; Madrid EMT; Barcelona kept by the owner 12-13).",
+      "why": "engine route serves unlicensed operators"
+    },
+    {
+      "id": "transitus",
+      "engine": "transit (engine layer, token j; /api/transit/vehicles/mbta answered 381 vehicles on live.godsatlas.com 12-13)",
+      "engineHasNone": true,
+      "why": "Globe now uses the engine transit layer (more Boston vehicles: 381 vs our 305, plus 52 other cities). Our fetch only feeds the page list, which also lists SEPTA trolleys the engine has no feed for."
     }
   ],
-  "todo": [
-    "transitus",
-    "bikes",
-    "inat"
-  ]
+  "todo": []
 }
