@@ -63,3 +63,27 @@ if [ -n "$old" ] && [ "$old" != "$new" ]; then docker tag gev-pinned:pending-rol
 echo "UP: http://127.0.0.1:8080 serves $host"
 docker stats --no-stream --format '{{.Name}} {{.MemUsage}} {{.CPUPerc}}' || true
 df -h / | tail -1
+
+# Site rebuild timer (plan 15, 12-13): GitHub's own schedule fired ~1x/day (health.yml: 2 of 48 runs), so 28 layers with a
+# 3-12 h freshness limit sat empty. This server asks GitHub to run production.yml every 3 h. Needs GH_DISPATCH_TOKEN
+# (fine-grained token: this repo only, Actions read+write); without it nothing is installed. Token file is root-only.
+if [ -n "${GH_DISPATCH_TOKEN:-}" ]; then
+  install -m 700 -d /etc/godsatlas && (umask 077 && printf '%s' "$GH_DISPATCH_TOKEN" > /etc/godsatlas/gh-dispatch-token)
+  cat > /etc/systemd/system/godsatlas-rebuild.service <<'UNIT'
+[Unit]
+Description=Ask GitHub to rebuild godsatlas.com (production.yml)
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'curl -fsS -X POST -H "Authorization: Bearer $(cat /etc/godsatlas/gh-dispatch-token)" -H "Accept: application/vnd.github+json" https://api.github.com/repos/MwooVancity/live-camera-map/actions/workflows/production.yml/dispatches -d "{\"ref\":\"main\"}"'
+UNIT
+  cat > /etc/systemd/system/godsatlas-rebuild.timer <<'UNIT'
+[Unit]
+Description=Rebuild godsatlas.com every 3 hours
+[Timer]
+OnCalendar=*-*-* 00/3:47:00
+Persistent=true
+[Install]
+WantedBy=timers.target
+UNIT
+  systemctl daemon-reload && systemctl enable --now godsatlas-rebuild.timer && echo "rebuild timer on: $(systemctl show -p NextElapseUSecRealtime --value godsatlas-rebuild.timer)"
+fi
