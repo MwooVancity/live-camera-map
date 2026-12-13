@@ -1,5 +1,5 @@
 // One point per half-degree square that holds a camera: [name, url, lat, lon]. Used by "cameras near me" (home) and /near/.
-import { mapUrl } from './search-index.mjs';
+import { mapUrl } from './map-params.mjs';
 import { centreOf } from './area.mjs';
 import { curatedPlaces, cityRoute } from './pages.mjs';
 export function nearCells(cameras) {

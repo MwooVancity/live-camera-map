@@ -1,5 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import layerSpec from '../../../layers.spec.json';
+// layers the engine draws (layers.spec.json), not the 20 one-click shortcuts in LAYERS: the home page said 20 when there were 77
+const ENGINE_LAYERS = (layerSpec.layers || layerSpec).filter((l) => l.engine?.mode && l.engine.mode !== 'none').length;
 import Earth from '../components/Earth.astro';
 import LiveWall from '../components/LiveWall.astro';
 import HomeLayers from '../components/HomeLayers.astro';
@@ -47,12 +50,12 @@ const REG = layerRegistry().filter((c) => c.status === 'built' && c.category !==
 const GROUPS = CATEGORIES.map((k) => ({ name: k.name, slug: k.hub.split('/').filter(Boolean).pop(), cards: REG.filter((c) => c.category === k.id) })).filter((g) => g.cards.length);
 const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
 ---
-<Base title={`Free Traffic Cameras, Radar and Live Flights | ${SITE_NAME}`} description={`${num(traffic)} official traffic cameras in ${nCountries} countries plus ${LAYERS.length} live map layers: weather radar, lightning, hurricanes, earthquakes, fires, flights, satellites. Free, no account.`} route="/" noSearch ld2={{ '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/', isAccessibleForFree: true }}>
+<Base title={`Free Traffic Cameras, Radar and Live Flights | ${SITE_NAME}`} description={`${num(traffic)} official traffic cameras in ${nCountries} countries plus ${ENGINE_LAYERS} live map layers: weather radar, lightning, hurricanes, earthquakes, fires, flights, satellites. Free, no account.`} route="/" noSearch ld2={{ '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/', isAccessibleForFree: true }}>
   <Earth label={`The Earth at night with the positions of our ${num(total)} cameras`} />
   <section class="hero">
     <p class="kicker">Free. {nCountries} countries. {sourcesN} public sources.</p>
     <h1>Traffic cameras, weather and the live world on one&nbsp;globe.</h1>
-    <p class="lead">{num(traffic)} official road cameras plus {LAYERS.length} live layers: radar, lightning, hurricanes, quakes, fires, flights, satellites and more. Free, no account.</p>
+    <p class="lead">{num(traffic)} official road cameras plus {ENGINE_LAYERS} live layers: radar, lightning, hurricanes, quakes, fires, flights, satellites and more. Free, no account.</p>
     <div id="hero-search" class="search hero-search" role="search">
       <form hidden>
         <label class="sr" for="hero-search-box">Search cities, roads and places</label>
@@ -142,6 +145,8 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
   .hero .tiles.big { width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 34px 0 0; max-width: 44rem; }
   .tiles.big > div { background: none; border: 0; border-left: 1px solid rgba(0, 212, 255, .4); border-radius: 0; padding: 2px 16px; }
   .tiles.big dd { font-size: clamp(1.3rem, 2.4vw, 2.1rem); }
+  /* 12-12 phone shot: "Public sources" sat on the bright ice of the globe and was hard to read */
+  .tiles.big dt, .tiles.big dd { text-shadow: 0 1px 3px #000, 0 0 10px #000; }
   .hero .quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
   .hero .quick a { display: inline-flex; gap: 8px; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--glass-line); border-radius: 999px; background: rgba(8, 14, 22, .7); color: #d7e3e9; text-decoration: none; font: 500 .82rem var(--font-mono); }
   .hero .quick a:hover { border-color: var(--cta); color: var(--cta); } .hero .quick span { color: var(--cta); }

@@ -1,3 +1,5 @@
+export const MAP_ZOOM = 11;
+export const mapUrl = (lat, lon, z = MAP_ZOOM) => `/map/?lat=${lat.toFixed(4)}&lon=${lon.toFixed(4)}&z=${z}`;
 // /map/?lat=&lon=&z= helpers. Pure, browser-safe. Beats Argos by: a search result for a town with no page opens the map at that position, and with no map
 // engine deployed the page still names the position and the nearest city and road pages (Argos has no such fallback list).
 import { distKm } from './geo.mjs';

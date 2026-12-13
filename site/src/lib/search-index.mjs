@@ -8,15 +8,17 @@ import { pageList, curatedPlaces, curatedRoads, roadCams, ROAD_REGIONS, countryR
 import { normalize, roadNorm } from './search-core.mjs';
 import { distKm } from './geo.mjs';
 import { LAYERS } from './layers.mjs';
+import { LAYER_PAGES, layerPageRoute } from './layer-single.mjs';
 
-export const MAP_ZOOM = 11;
-export const mapUrl = (lat, lon, z = MAP_ZOOM) => `/map/?lat=${lat.toFixed(4)}&lon=${lon.toFixed(4)}&z=${z}`;
+import { MAP_ZOOM, mapUrl } from './map-params.mjs';
+export { MAP_ZOOM, mapUrl }; // moved 12-12: layer-pages imported it from here, a loop once search learned the layer pages
 const r5 = (x) => Math.round(x * 1e5) / 1e5;
 const centre = (list) => ({ lat: r5(list.reduce((s, c) => s + c.lat, 0) / list.length), lon: r5(list.reduce((s, c) => s + c.lon, 0) / list.length) });
 
 // Which routes exist: the same list the sitemap and the pages are built from.
 export function pageRoutes(cams) {
-  return new Set(pageList(cams, curatedPlaces(cams), null, curatedRoads(cams)).map((p) => p.route));
+  // + one page per layer (always built, quiet or not: layers/[silo]/[layer].astro)
+  return new Set([...pageList(cams, curatedPlaces(cams), null, curatedRoads(cams)).map((p) => p.route), ...LAYER_PAGES.map((p) => { try { return layerPageRoute(p); } catch { return null; } }).filter(Boolean)]);
 }
 
 // Returns entries { id, kind, name, norm, countrySlug, country, region, road, lat, lon, url }. Cameras with no country row (region not in REGION_COUNTRY) are skipped: no page, no address.
@@ -83,6 +85,8 @@ export function buildEntries(cams, gazetteer = []) {
     const on = passCams(p, usable), url = `/passes/${p.slug}/`;
     if (on.length && routes.has(url)) add({ id: `pass:${p.slug}`, kind: 'road', name: p.name, ...where(p.region), region: on[0].regionName, road: p.road, ...centre(on), url });
   }
+  // S6 12-12: one page per layer (always built since quiet pages stay up); "tsunami" found nothing before
+  for (const p of LAYER_PAGES) { let url; try { url = layerPageRoute(p); } catch { continue; } if (!routes.has(url)) continue; add({ id: `layerpage:${p.id}`, kind: 'layer', name: p.h1, norm: normalize(p.h1 + ' ' + (p.words || '')), countrySlug: 'world', country: 'World', region: 'Map layers', lat: 0, lon: 0, url }); }
   for (const l of LAYERS) if (routes.has(l.page)) add({ id: `layer:${l.id}`, kind: 'layer', name: l.name, norm: normalize(l.words), countrySlug: 'world', country: 'World', region: 'Map layers', lat: 0, lon: 0, url: l.page });
   // camera names: the link goes to the camera's city page, else its road page, else the official source. Neither city nor road pages have per-camera anchors, so no anchor is added.
   for (const c of usable) {

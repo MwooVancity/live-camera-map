@@ -37,3 +37,7 @@ test('S20: a page carries the data\'s own time, not only our fetch time', () => 
   const d = layerPage(page('tsunami'), tsunami(MIN), [], now);
   assert.equal(d.asof, '2026-12-12T11:00:00Z');
 });
+test('home page counts every engine layer, not the 20 shortcuts (it said 20 when there were 77, 12-12)', () => {
+  const s = readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
+  assert.match(s, /plus \{ENGINE_LAYERS\} live layers/);
+});

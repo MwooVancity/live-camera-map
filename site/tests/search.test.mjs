@@ -190,3 +190,9 @@ test('the loader fetches under the declared base, nothing before focus', async (
   await l.focus().catch(() => {});
   assert.ok(seen.length && seen.every((u) => String(u).startsWith('/live-camera-map/search/')), JSON.stringify(seen));
 });
+// S6 12-12: one-layer pages are in search ("tsunami" found nothing before)
+test('search finds the tsunami layer page', async () => {
+  const { buildEntries } = await import('../src/lib/search-index.mjs');
+  const { cameras } = await import('../src/lib/data.mjs');
+  assert.ok(buildEntries(cameras).some((e) => e.url === '/layers/hazards/tsunami-messages-map/'));
+});

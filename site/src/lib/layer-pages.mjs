@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { distKm } from './geo.mjs';
-import { mapUrl } from './search-index.mjs';
+import { mapUrl } from './map-params.mjs';
 import { LAYERS, layerUrl } from './layers.mjs';
 
 export const SILOS = [
