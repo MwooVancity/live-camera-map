@@ -210,3 +210,9 @@ test('flights part: military, ground, unnamed and repeat aircraft left out; air 
   await assert.rejects(PARTS.airquality.load(), /no OPENAQ_API_KEY/);
   if (k) process.env.OPENAQ_API_KEY = k;
 });
+// S16 12-12 (measured 390 px): /privacy/ was 396 px wide (unbreakable host name); fold list links were 20 px tall
+test('S16: long words wrap and fold list links are 44 px', () => {
+  const css = readFileSync(new URL('../src/styles/terminal.css', import.meta.url), 'utf8');
+  assert.match(css, /main p, main li, main dd \{ overflow-wrap: break-word; \}/);
+  assert.match(css, /details\.fold li > a:only-child, \.panel h2 > a \{[^}]*min-height: 44px/);
+});

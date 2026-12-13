@@ -75,6 +75,10 @@ main td { padding: 8px 12px 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 
 details.fold { border-bottom: 1px solid var(--line); }
 details.fold > summary { display: flex; justify-content: space-between; align-items: center; min-height: 52px; font-size: 1.05rem; }
 details.fold > summary b { margin-right: auto; }
+/* S16 12-12 (measured 390 px live): list links in folds and panel headings were 20-28 px tall; tap targets are 44 px */
+/* S16 12-12: a long host name in /privacy/ text made the page 396 px wide on a 390 px phone */
+main p, main li, main dd { overflow-wrap: break-word; }
+details.fold li > a:only-child, .panel h2 > a { display: inline-flex; align-items: center; min-height: 44px; }
 details.fold > summary span { flex: none; white-space: nowrap; margin-left: 12px; color: var(--cta); font-family: var(--font-mono); }
 [data-status="reachable"], [data-status="reachable"] + .meta { display: none; }
 [data-out] { display: none !important; }
