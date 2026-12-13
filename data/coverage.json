@@ -17,8 +17,8 @@
   },
   "airspace": {
    "live": null,
-   "kind": "unknown",
-   "why": "drawn by the engine itself (no engine-data file); not checked"
+   "kind": "engine",
+   "why": "the engine's own drone airspace layer"
   },
   "alerts": {
    "live": 514,
@@ -41,8 +41,8 @@
   },
   "aurora": {
    "live": 2,
-   "kind": "unknown",
-   "why": "no source total checked yet"
+   "kind": "whole",
+   "why": "one NOAA aurora forecast grid, shown as a summary (layers.mjs auroraRows)"
   },
   "bikes": {
    "live": 1645,
@@ -87,8 +87,8 @@
   },
   "cyclones": {
    "live": null,
-   "kind": "unknown",
-   "why": "drawn by the engine itself (no engine-data file); not checked"
+   "kind": "engine",
+   "why": "the engine's own hurricane layer (weather-cyclones) and its /api/cyclones feed"
   },
   "dams": {
    "live": 705,
@@ -106,8 +106,8 @@
   },
   "drought": {
    "live": 1,
-   "kind": "unknown",
-   "why": "no source total checked yet"
+   "kind": "whole",
+   "why": "one US Drought Monitor statistics table for the whole country"
   },
   "dwdwarn": {
    "live": 156,
@@ -115,9 +115,11 @@
    "why": "no source total checked yet"
   },
   "emscfelt": {
-   "live": 29,
-   "kind": "unknown",
-   "why": "no source total checked yet"
+   "live": 28,
+   "kind": "known",
+   "why": "28 of 28 in window (12-13)",
+   "total": 28,
+   "from": "seismicportal.eu testimonies limit=1000 gives the same 28 in our window as limit=100, 2026-12-13"
   },
   "eonet": {
    "live": 38,
@@ -158,8 +160,8 @@
   },
   "flights": {
    "live": null,
-   "kind": "unknown",
-   "why": "drawn by the engine itself (no engine-data file); not checked"
+   "kind": "engine",
+   "why": "the engine's own live flight layer"
   },
   "floodeng": {
    "live": 4,
@@ -175,8 +177,8 @@
   },
   "gbif": {
    "live": null,
-   "kind": "unknown",
-   "why": "drawn by the engine itself (no engine-data file); not checked"
+   "kind": "whole",
+   "why": "one GBIF occurrence density picture of every record (count shown on the card)"
   },
   "gvp": {
    "live": 1209,
@@ -187,8 +189,8 @@
   },
   "heat": {
    "live": null,
-   "kind": "unknown",
-   "why": "drawn by the engine itself (no engine-data file); not checked"
+   "kind": "whole",
+   "why": "one row per NASA FIRMS satellite with its count; the engine draws each detection (local-firms)"
   },
   "heritage": {
    "live": 1884,
@@ -232,8 +234,8 @@
   },
   "milair": {
    "live": 45,
-   "kind": "unknown",
-   "why": "no source total checked yet"
+   "kind": "engine",
+   "why": "the engine's own /api/military feed, copied unchanged (gev-snapshots.mjs)"
   },
   "mines": {
    "live": 20000,
@@ -249,8 +251,8 @@
   },
   "no2": {
    "live": null,
-   "kind": "unknown",
-   "why": "drawn by the engine itself (no engine-data file); not checked"
+   "kind": "whole",
+   "why": "one NASA GIBS NO2 picture of the whole globe, latest day"
   },
   "npscams": {
    "live": 234,
@@ -309,8 +311,8 @@
   },
   "quakes": {
    "live": null,
-   "kind": "unknown",
-   "why": "drawn by the engine itself (no engine-data file); not checked"
+   "kind": "engine",
+   "why": "the engine's own earthquake layer (USGS feed)"
   },
   "radio": {
    "live": 750,
@@ -336,8 +338,8 @@
   },
   "seaice": {
    "live": null,
-   "kind": "unknown",
-   "why": "drawn by the engine itself (no engine-data file); not checked"
+   "kind": "whole",
+   "why": "one NASA GIBS sea ice picture of the whole globe, latest day"
   },
   "ships": {
    "live": 231,
@@ -357,18 +359,18 @@
   },
   "spacewx": {
    "live": 1,
-   "kind": "unknown",
-   "why": "no source total checked yet"
+   "kind": "whole",
+   "why": "one NOAA SWPC space weather summary from 4 feeds"
   },
   "stations": {
    "live": null,
-   "kind": "unknown",
-   "why": "drawn by the engine itself (no engine-data file); not checked"
+   "kind": "engine",
+   "why": "the engine's own satellite layer (CelesTrak)"
   },
   "sun": {
    "live": 1,
-   "kind": "unknown",
-   "why": "no source total checked yet"
+   "kind": "whole",
+   "why": "the three latest NASA SDO pictures of the Sun"
   },
   "tides": {
    "live": 239,
@@ -384,8 +386,8 @@
   },
   "trainsus": {
    "live": null,
-   "kind": "unknown",
-   "why": "drawn by the engine itself (no engine-data file); not checked"
+   "kind": "engine",
+   "why": "the engine's own rail layer"
   },
   "transitus": {
    "live": 277,
@@ -424,8 +426,8 @@
   },
   "wind": {
    "live": null,
-   "kind": "unknown",
-   "why": "drawn by the engine itself (no engine-data file); not checked"
+   "kind": "engine",
+   "why": "the engine's own wind layer (GFS run picture)"
   },
   "wind_us": {
    "live": 1825,

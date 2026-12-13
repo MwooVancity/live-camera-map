@@ -42,3 +42,8 @@ test('no sourceTotal: the hand row stays as it was', () => {
   const s = score({ min: 0.9, layers: { u: { kind: 'unknown', live: 3 } } }, null, [], { u: { rows: [{}] } });
   assert.equal(s.rows[0].checks.coverage, 'UNKNOWN');
 });
+test('whole-product and engine-drawn layers pass coverage only with a written reason', () => {
+  const s = score({ min: 0.9, layers: { w: { kind: 'whole', why: 'one daily NASA picture of the whole globe' }, e: { kind: 'engine', why: 'x' } } }, null, []);
+  assert.equal(s.rows.find((r) => r.id === 'w').checks.coverage, 'PASS');
+  assert.equal(s.rows.find((r) => r.id === 'e').checks.coverage, 'UNKNOWN');
+});

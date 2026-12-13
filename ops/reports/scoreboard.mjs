@@ -15,7 +15,10 @@ export function score(cov, proof, spec, parts = {}) {
     const c = Number.isFinite(t) ? { kind: 'known', live: n, total: t, why: `${n} of ${t} in the same fetch` } : c0;
     const s = specById.get(id), checks = {};
     checks.coverage = c.kind === 'known' ? (c.total === 0 && c.live === 0 ? 'PASS' : c.live > 0 && c.live >= cov.min * c.total ? 'PASS' : c.live > 0 ? 'PARTIAL' : 'FAIL')
-      : c.kind === 'grouped' ? (c.total > 0 && c.live > 0 ? 'PASS' : 'FAIL') : c.kind === 'by-design' ? (c.ownerApproved ? 'PASS' : 'UNKNOWN') : 'UNKNOWN';
+      : c.kind === 'grouped' ? (c.total > 0 && c.live > 0 ? 'PASS' : 'FAIL')
+      // 12-12: 'whole' = the layer is the source's one picture or one summary (nothing to count); 'engine' = drawn by the engine's
+      // own layer, so its coverage is the engine's (CLAUDE.md rule 1). Both need a written reason; no reason stays UNKNOWN.
+      : c.kind === 'whole' || c.kind === 'engine' ? (String(c.why || '').length >= 20 ? 'PASS' : 'UNKNOWN') : c.kind === 'by-design' ? (c.ownerApproved ? 'PASS' : 'UNKNOWN') : 'UNKNOWN';
     const p = proof?.layers?.[s?.engine?.target] || proof?.layers?.[id];
     const views = p ? Object.values(p.views) : [];
     checks.browser = !views.length ? 'UNKNOWN' : views.every((v) => v.status === 'ok') && views.length >= 2 ? 'PASS' : views.some((v) => v.status === 'broken' || v.status === 'empty') ? 'FAIL' : 'UNKNOWN';
