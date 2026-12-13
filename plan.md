@@ -7,7 +7,7 @@ HOW: ops/harness/hard-rules.json (R1-R16), docs/chatgpt-prompts/actions.json (re
 
 ### Claude
 1. WAITING 2026-12-13 on: replies from Open Waters, Datalastic, AISHub, VesselFinder (sent 12-13, data/permission-requests.json) for free worldwide ships; AISStream shuts 12-31. Kystverket 153.44.253.27:5631 does not connect (laptop + server). Owner: create free BarentsWatch account (Norway). Digitraffic stays.
-2. WAITING 2026-12-13 on: GitHub browser run 49160834289 (12 shards, after rebuild 49158824374 = 18 min, chain proven): read results, contact sheets, fix failures.
+2. WAITING 2026-12-13 on: re-run 49166895665 of 14 layers whose phone taps hit the Stories teaser (fixed). Then page testing (item 3) on failures only.
 3. WAITING 2026-12-13 on: next daily deploy. PAGE TESTING once per layer: walk each layer page + globe as visitor and agency (phone + desktop), screenshot, fix; rows in data/our-drawn.json (61 left). Then rerun the browser probe; then the held drafts go.
 
 ### Owner
@@ -22,6 +22,7 @@ HOW: ops/harness/hard-rules.json (R1-R16), docs/chatgpt-prompts/actions.json (re
 10. WAITING 2026-12-11 on: this session closing. Then move projects to Desktop/Claude projects; keystores stay.
 
 ## Facts to keep
+- 12-13 FULL CHECK (do not repeat unless changed): browser runs 49160834289 + 49165564106 = all 170 layer-views finished, 168 ok, drought empty (fallback fix cd79f3a). Cards: 80/122 library views; 26 no clickable point (tile layers, -all zoom layers, 1-3 point layers off view), 16 phone taps hit the Stories teaser.
 - 12-13 claim re-audit: 11 overlap pairs read in engine code (0aba47e: milair, fires, whales now engine layers; rows news, ships, volcanoes, wind_us, ports, powerplants+EIA; nuclear corrected). Other 44 ga- layers: 0 to switch. Licences re-read at source: OSM, Wikidata, USGS, EMODnet; Acartia states none.
 - 12-13 browser re-run 49131458480 (finder c1723c8): nuclear zoom+card OK; earthquakes are one primitive; Stories teaser = engine gevStoriesPopSeen, hidden in embed=1.
 - 12-13 rebuild: GitHub's schedule fires ~1x/day; rebuild-chain.yml restarts production 3 h after each start. Run 49139673656 = 33 min (health 886 s, build 538 s, feeds 375 s).
