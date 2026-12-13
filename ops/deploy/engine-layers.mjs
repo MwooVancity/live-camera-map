@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { PARTS } from '../importers/layers.mjs';
 import { SILOS, GLOBE } from '../../site/src/lib/layer-pages.mjs';
-import { ENGINE, ENGINE_LIB } from '../../site/src/lib/layer-looks.mjs';
+import { ENGINE, ENGINE_LIB, ZOOM_ALL, ZOOM_ALL_ALT_M } from '../../site/src/lib/layer-looks.mjs';
 import { CHARTS } from '../../site/src/lib/engine-charts.mjs';
 
 const SITE = process.env.ENGINE_DATA_BASE || 'https://godsatlas.com';
@@ -117,6 +117,14 @@ export function engineEntries() {
       } : {}),
     };
   });
+  // owner 12-12 option A: over the 20,000 limit, a second entry with every item, drawn in view once zoomed in
+  for (const id of ZOOM_ALL) {
+    const base = entries.find((e) => e.id === 'ga-' + id.replace(/_/g, '-'));
+    if (!base) continue;
+    entries.push({ ...base, id: base.id + '-all', title: cut(`${GLOBE[id].name}: all (zoom in)`, 60),
+      description: cut(`Every ${GLOBE[id].name.toLowerCase()} item, not only the 20,000 spread over the world: zoom in below ${ZOOM_ALL_ALT_M / 1000} km to see all of them in view.`, 240),
+      source: { format: 'geoparquet', url: `${SITE}/engine-data/${id}.parquet`, fetch: 'browser-direct', cacheSeconds: 3600, maxFeatures: 20000, view: { maxAltitudeM: ZOOM_ALL_ALT_M } } });
+  }
   return { entries, ledger: ledgerFor(entries.map((e) => e.id)) };
 }
 

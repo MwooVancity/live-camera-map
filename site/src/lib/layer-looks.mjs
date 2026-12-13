@@ -19,3 +19,9 @@ export const ENGINE_LIB = { alerts: 'nws-active-alerts', eonet: 'nasa-eonet-even
 // Layers not drawn by the engine. May only go DOWN (the test fails if the count differs): new layers arrive engine-drawn.
 // 12-10: was 6, a miscount (it counted wrong mappings and licence-less entries as done). True count after the fix: 18.
 export const NOT_IN_ENGINE_MAX = 1;
+
+// Layers over the engine's 20,000-per-file limit (gev/docs/DATA-LIBRARY.md line 108). Each keeps its spread entry for
+// the world view and gets a second "all, zoom in" entry: one GeoParquet file the engine reads view-bounded (source.view,
+// DATA-LIBRARY.md line 110), so below ZOOM_ALL_ALT_M every item in view draws (owner 12-12, option A).
+export const ZOOM_ALL = ['mines', 'parks', 'peaks', 'powerplants', 'viewpoints'];
+export const ZOOM_ALL_ALT_M = 50000; // the engine's highest allowed view altitude (manifest.js MAX_VIEW_ALTITUDE_M)

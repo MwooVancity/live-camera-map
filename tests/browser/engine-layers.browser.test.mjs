@@ -20,7 +20,7 @@ const tileHost = new Map(entries.entries.filter((e) => e.kind === 'tiles').map((
 const { LAYERS, layerHash } = await import('../../site/src/lib/layers.mjs');
 
 const jobs = [
-  ...entries.ledger.filter(([id]) => live.has(id)).map(([id, token]) => ({ id, kind: 'library', hash: layerHash({ token: '', lib: token, at: [20, 0, 20000000] }), data: id.replace(/^ga-/, '').replace(/-/g, '_') })),
+  ...entries.ledger.filter(([id]) => live.has(id)).map(([id, token]) => ({ id, kind: 'library', hash: layerHash({ token: '', lib: token, at: id.endsWith('-all') ? [47.6, -122.3, 30000] : [20, 0, 20000000] }) /* -all entries draw only below 50 km (layer-looks ZOOM_ALL_ALT_M): open them over Seattle at 30 km */, data: id.replace(/^ga-/, '').replace(/-/g, '_') })),
   ...LAYERS.map((l) => ({ id: l.id, kind: 'engine', hash: layerHash(l) })),
 ].filter((j) => !only.length || only.includes(j.id));
 

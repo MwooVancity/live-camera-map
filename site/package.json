@@ -13,6 +13,7 @@
   "dependencies": {
     "astro": "5.18.1",
     "hls.js": "^1.7.4",
+    "hyparquet-writer": "^0.18.9",
     "satellite.js": "^6.0.2"
   }
 }

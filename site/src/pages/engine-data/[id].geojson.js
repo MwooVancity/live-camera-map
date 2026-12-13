@@ -54,18 +54,24 @@ export function GET({ params }) {
   const g = GLOBE[params.id], p = freshPart(loadLayers(), params.id);
   // one-reading layers (engine-charts.mjs): stale or missing = 0 features, same as the rest
   if (CHARTS[params.id]) return new Response(JSON.stringify({ type: 'FeatureCollection', features: p?.rows ? CHARTS[params.id].features(p).map(forCard) : [] }), { headers: { 'Content-Type': 'application/geo+json' } });
+  const { gate, features } = layerFeatures(params.id, MAX, p, g);
+  return new Response(JSON.stringify({ type: 'FeatureCollection', sourceCount: gate.sourceCount, keptCount: features.length, capped: gate.capped, features }), { headers: { 'Content-Type': 'application/geo+json' } });
+}
+
+// one layer's features, at most max (the engine limit for the spread file; Infinity for the zoom-in GeoParquet file)
+export function layerFeatures(id, max = MAX, p = freshPart(loadLayers(), id), g = GLOBE[id]) {
   const cams = cameras.filter((c) => !c.regionSlug.endsWith('-rivers'));
   const now = BUILD_NOW;
-  const rows = rowsOf(params.id, p, now);
-  const kept = Math.min(rows.length, MAX), gate = integrity(rows.length, kept);
+  const rows = rowsOf(id, p, now);
+  const kept = Math.min(rows.length, max), gate = integrity(rows.length, kept);
   const features0 = rows.map((r) => [g.item(r, cams, now), r])
     .sort((a, b) => b[0][2] - a[0][2])
-  const picked = spread(features0, MAX, ([[lat, lon]]) => Math.floor(lat / 2) + ':' + Math.floor(lon / 2));
+  const picked = spread(features0, max, ([[lat, lon]]) => Math.floor(lat / 2) + ':' + Math.floor(lon / 2));
   const features = picked
     .map(([[lat, lon, size, title, lines = [], href, , media], r]) => ({
       // keep the real shape (fire outlines: flat [lon,lat,...] rings) instead of a dot (ChatGPT review 12-10)
       type: 'Feature', geometry: r.line?.length >= 4 ? { type: 'LineString', coordinates: line(r.line) } : r.rings?.length === 1 ? { type: 'Polygon', coordinates: [ring(r.rings[0])] } : r.rings?.length > 1 ? { type: 'MultiPolygon', coordinates: r.rings.map((x) => [ring(x)]) } : { type: 'Point', coordinates: [+lon.toFixed(5), +lat.toFixed(5)] },
       properties: { name: text(title), time: timeOf(r, p), level: level(size), rank: Math.round(size * 1000), ...Object.fromEntries(lines.filter(Boolean).map(text).filter((t) => t && !t.startsWith('No road cameras')).slice(0, 3).map((t, i) => ['info' + (i + 1), t])), ...(gate.note ? { note: gate.note } : {}), ...(href ? { link: href } : {}), ...(/^https:\/\//.test(media?.[0]?.[0] || '') ? { photo: media[0][0] } : {}) },
     }));
-  return new Response(JSON.stringify({ type: 'FeatureCollection', sourceCount: gate.sourceCount, keptCount: features.length, capped: gate.capped, features: features.map(forCard) }), { headers: { 'Content-Type': 'application/geo+json' } });
+  return { gate, features: features.map(forCard) };
 }

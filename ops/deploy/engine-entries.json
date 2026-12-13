@@ -3301,6 +3301,291 @@
    },
    "status": "community",
    "reviewed": "2026-12-08"
+  },
+  {
+   "id": "ga-mines-all",
+   "kind": "dataset",
+   "family": "infrastructure",
+   "title": "Mining areas: all (zoom in)",
+   "provider": "Global-scale mining polygons v2",
+   "description": "Every mining areas item, not only the 20,000 spread over the world: zoom in below 50 km to see all of them in view.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geoparquet",
+    "url": "https://godsatlas.com/engine-data/mines.parquet",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000,
+    "view": {
+     "maxAltitudeM": 50000
+    }
+   },
+   "display": {
+    "color": "#d4a373",
+    "label": "name",
+    "fields": [
+     "time",
+     "note"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "22+ km²",
+      "mid": "0.17 to 22 km²",
+      "low": "Under 0.17 km²"
+     }
+    },
+    "rank": {
+     "field": "rank",
+     "order": "desc"
+    }
+   },
+   "licence": {
+    "name": "PANGAEA record read 2026-12-08, License",
+    "url": "https://doi.pangaea.de/10.1594/PANGAEA.942325"
+   },
+   "attribution": {
+    "text": "\"Mining areas: Maus et al. (2022), PANGAEA, CC BY-SA 4.0\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-08"
+  },
+  {
+   "id": "ga-parks-all",
+   "kind": "dataset",
+   "family": "environment",
+   "title": "Parks and national parks: all (zoom in)",
+   "provider": "Wikidata Query Service",
+   "description": "Every parks and national parks item, not only the 20,000 spread over the world: zoom in below 50 km to see all of them in view.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geoparquet",
+    "url": "https://godsatlas.com/engine-data/parks.parquet",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000,
+    "view": {
+     "maxAltitudeM": 50000
+    }
+   },
+   "display": {
+    "color": "#52b788",
+    "label": "name",
+    "fields": [
+     "time",
+     "note"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "National park",
+      "mid": "National park",
+      "low": "Park"
+     }
+    },
+    "rank": {
+     "field": "rank",
+     "order": "desc"
+    }
+   },
+   "licence": {
+    "name": "CC0",
+    "url": "https://www.wikidata.org/wiki/Wikidata:Licensing"
+   },
+   "attribution": {
+    "text": "\"Places: Wikidata\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-08"
+  },
+  {
+   "id": "ga-peaks-all",
+   "kind": "dataset",
+   "family": "environment",
+   "title": "Mountains and peaks: all (zoom in)",
+   "provider": "Wikidata Query Service",
+   "description": "Every mountains and peaks item, not only the 20,000 spread over the world: zoom in below 50 km to see all of them in view.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geoparquet",
+    "url": "https://godsatlas.com/engine-data/peaks.parquet",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000,
+    "view": {
+     "maxAltitudeM": 50000
+    }
+   },
+   "display": {
+    "color": "#e9ecef",
+    "label": "name",
+    "fields": [
+     "time",
+     "note"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "6,195 m+",
+      "mid": "2,508 to 6,194 m",
+      "low": "Below 2,508 m"
+     }
+    },
+    "rank": {
+     "field": "rank",
+     "order": "desc"
+    }
+   },
+   "licence": {
+    "name": "CC0",
+    "url": "https://www.wikidata.org/wiki/Wikidata:Licensing"
+   },
+   "attribution": {
+    "text": "\"Places: Wikidata\""
+   },
+   "status": "community",
+   "reviewed": "2026-12-08"
+  },
+  {
+   "id": "ga-powerplants-all",
+   "kind": "dataset",
+   "family": "infrastructure",
+   "title": "Power plants: all (zoom in)",
+   "provider": "OpenStreetMap",
+   "description": "Every power plants item, not only the 20,000 spread over the world: zoom in below 50 km to see all of them in view.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geoparquet",
+    "url": "https://godsatlas.com/engine-data/powerplants.parquet",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000,
+    "view": {
+     "maxAltitudeM": 50000
+    }
+   },
+   "display": {
+    "color": "#ffd60a",
+    "label": "name",
+    "fields": [
+     "time",
+     "note"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "244+ MW",
+      "mid": "6 to 243 MW",
+      "low": "Under 6 MW"
+     }
+    },
+    "rank": {
+     "field": "rank",
+     "order": "desc"
+    }
+   },
+   "licence": {
+    "name": "ODbL 1",
+    "url": "https://www.openstreetmap.org/copyright"
+   },
+   "attribution": {
+    "text": "© OpenStreetMap contributors"
+   },
+   "status": "community",
+   "reviewed": "2026-11-22"
+  },
+  {
+   "id": "ga-viewpoints-all",
+   "kind": "dataset",
+   "family": "environment",
+   "title": "Viewpoints: all (zoom in)",
+   "provider": "OpenStreetMap",
+   "description": "Every viewpoints item, not only the 20,000 spread over the world: zoom in below 50 km to see all of them in view.",
+   "icon": "●",
+   "maintainer": "God's Atlas",
+   "coverage": {
+    "global": true
+   },
+   "source": {
+    "format": "geoparquet",
+    "url": "https://godsatlas.com/engine-data/viewpoints.parquet",
+    "fetch": "browser-direct",
+    "cacheSeconds": 3600,
+    "maxFeatures": 20000,
+    "view": {
+     "maxAltitudeM": 50000
+    }
+   },
+   "display": {
+    "color": "#90e0ef",
+    "label": "name",
+    "fields": [
+     "time",
+     "note"
+    ],
+    "colorBy": {
+     "field": "level",
+     "colors": {
+      "high": "#ff5a5f",
+      "mid": "#ffb547",
+      "low": "#39d0ff"
+     },
+     "labels": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+     }
+    },
+    "rank": {
+     "field": "rank",
+     "order": "desc"
+    }
+   },
+   "licence": {
+    "name": "ODbL 1",
+    "url": "https://www.openstreetmap.org/copyright"
+   },
+   "attribution": {
+    "text": "© OpenStreetMap contributors"
+   },
+   "status": "community",
+   "reviewed": "2026-11-22"
   }
  ],
  "ledger": [
@@ -3555,6 +3840,26 @@
   [
    "ga-spacewx",
    "xq"
+  ],
+  [
+   "ga-mines-all",
+   "xr"
+  ],
+  [
+   "ga-parks-all",
+   "xs"
+  ],
+  [
+   "ga-peaks-all",
+   "xt"
+  ],
+  [
+   "ga-powerplants-all",
+   "xu"
+  ],
+  [
+   "ga-viewpoints-all",
+   "xv"
   ]
  ]
 }
