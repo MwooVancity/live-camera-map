@@ -9,6 +9,8 @@ import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { shard } from './shard.mjs';
 import { cardSeen, paintedNear } from './card-seen.mjs';
+// 12-13 engine reader on live files (source.js view filter): Seattle has 0 mines and 1 peak; Denver 4 mines, Alps 590 peaks, Denver 620 parks
+const ZOOM_AT = { 'ga-mines-all': [39.75, -105.0, 30000], 'ga-peaks-all': [46.05, 7.85, 30000], 'ga-powerplants-all': [46.05, 7.85, 30000], 'ga-parks-all': [39.75, -105.0, 30000] };
 
 const MAP = (process.env.MAP_URL || 'https://live.godsatlas.com').replace(/\/$/, '');
 const OUT = 'browser-report';
@@ -20,7 +22,7 @@ const tileHost = new Map(entries.entries.filter((e) => e.kind === 'tiles').map((
 const { LAYERS, layerHash } = await import('../../site/src/lib/layers.mjs');
 
 const jobs = [
-  ...entries.ledger.filter(([id]) => live.has(id)).map(([id, token]) => ({ id, kind: 'library', hash: layerHash({ token: '', lib: token, at: id.endsWith('-all') ? [47.6, -122.3, 30000] : [20, 0, 20000000] }) /* -all entries draw only below 50 km (layer-looks ZOOM_ALL_ALT_M): open them over Seattle at 30 km */, data: id.replace(/^ga-/, '').replace(/-/g, '_') })),
+  ...entries.ledger.filter(([id]) => live.has(id)).map(([id, token]) => ({ id, kind: 'library', hash: layerHash({ token: '', lib: token, at: id.endsWith('-all') ? (ZOOM_AT[id] || [47.6, -122.3, 30000]) : [20, 0, 20000000] }) /* -all entries draw only below 50 km (layer-looks ZOOM_ALL_ALT_M): open each where it has points */, data: id.replace(/^ga-/, '').replace(/-/g, '_') })),
   ...LAYERS.map((l) => ({ id: l.id, kind: 'engine', hash: layerHash(l) })),
 ].filter((j) => !only.length || only.includes(j.id));
 
