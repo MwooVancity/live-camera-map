@@ -1,24 +1,28 @@
 # Plan: God's Atlas (godsatlas.com)
 
-Goal: every GEV layer on our own pages, globe-first, licensed. LIVE TARGET 2026-12-19 (owner 12-12). Deploy once per batch, at the end. Old: docs/archive/.
+Goal: every GEV layer on our own pages, globe-first, licensed. LIVE TARGET 2026-12-19 (owner 12-12). Open edge cases: EDGE-CASES.md. Old: docs/archive/.
 
 ## Next (top to bottom; the Stop hook reads this heading)
-HOW: ops/harness/hard-rules.json (R1-R16) + docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md. Review rows: docs/chatgpt-prompts/actions.json. Engine draws first; ours last resort (R16).
-13. WAITING 2026-12-13 on: next daily deploy. ONLY CLAUDE WORK LEFT = PAGE TESTING, once per layer (owner 12-13: no re-audits): walk each layer page + globe as visitor and agency (phone + desktop), screenshot, fix; results in data/our-drawn.json (61 left, lower BACKLOG_MAX; row entryHash goes stale when the layer changes). Then rerun the browser probe; then the held drafts go.
-15. WAITING 2026-12-13 on: rebuild-chain run 49143183123 (fired by itself 17:52 UTC, sleeping) to start production ~20:40 UTC. Then check: production started by github-actions, and sun/milair/faastatus/aurora non-empty.
-16. WAITING 2026-12-13 on: next chain-started production run (~20:40 UTC). Run 49139673656 = 33 min: health check 886 s, build 538 s, feeds 375 s. production.yml reuses a <12 h health result on non-schedule runs, so chain runs should be ~18 min: measure it.
-17. OWNER 2026-12-13 in EDGE-CASES.md: AISStream key check (server websocket closes 1006), Acartia licence question.
-1. OWNER 2026-12-13 look-and-tick checklist on staging (phone + desktop; P11 real phone), then ChatGPT GO. Launch 12-19; no mid-work deploys.
-2. OWNER: keys/logins: BODS, Network Rail, opentransportdata.swiss, ECMWF, Estonia DATEX, TDX, 511NY, UCDP, Fuel UK, Roundshot, Sweden, Ontario 511.
-2b. OWNER 12-13: 5 Gmail drafts held (IAEA, GBIF, TrafficWatchNI, Global Fishing Watch, Gatineau). Freesound: their form. Traffic Scotland: Data Hub sign-up. Edmonton: call 780-496-5656. Analytics popup: keep Google Analytics (popup is the law) or switch to cookieless Cloudflare Web Analytics.
-14. OWNER 2026-12-13 licences: need signed agreements: 511NY, Michigan, Panomax; no terms (ask): MN 511, COtrip, AISStream; eBird likely no; 36 low-value parked (notes in gap-candidates.json).
-4. OWNER before go-live: test mail to the contact address; Search Console; then say "go live". IAEA wants the nuclear page link.
-6. WAITING 2026-12-12 on: launch 12-19 (no new layers before it). After: trails + power lines (data/reference/osm-lines.json), share picture with open-licence imagery, engine extras (UCS satellite info, plane/ship photos, camera health on cards, visitor language), re-read Esri terms before ads.
-9. WAITING 2026-12-11 on: this session closing. Then move projects to Desktop/Claude projects; keystores stay.
+HOW: ops/harness/hard-rules.json (R1-R16), docs/chatgpt-prompts/actions.json (review rows), EDGE-CASES.md. Engine draws first; ours last resort (R16).
+
+### Claude
+1. TODO 2026-12-13 (SPEC S15) AISStream shuts 2026-12-31 (aisstream.io/documentation): find a licensed live-ship replacement. Packet docs/chatgpt-prompts/2026-12-13-ais-alternative.md (Gemini at capacity 12-13; ChatGPT asked); verify each claim at source; then wire it.
+2. WAITING 2026-12-13 on: rebuild-chain run 49143183123 to start production ~20:40 UTC. Then check: started by github-actions, ~18 min (health check reused), sun/milair/faastatus/aurora non-empty.
+3. WAITING 2026-12-13 on: next daily deploy. PAGE TESTING once per layer: walk each layer page + globe as visitor and agency (phone + desktop), screenshot, fix; rows in data/our-drawn.json (61 left). Then rerun the browser probe; then the held drafts go.
+
+### Owner
+4. OWNER look-and-tick checklist on staging (phone + desktop; P11 real phone), then ChatGPT GO. Launch 12-19.
+5. OWNER keys/logins: BODS, Network Rail, opentransportdata.swiss, ECMWF, Estonia DATEX, TDX, 511NY, UCDP, Fuel UK, Roundshot, Sweden, Ontario 511.
+6. OWNER 5 Gmail drafts held (IAEA, GBIF, TrafficWatchNI, Global Fishing Watch, Gatineau). Freesound form. Traffic Scotland sign-up. Edmonton call 780-496-5656. Analytics: Google Analytics + popup, or cookieless Cloudflare.
+7. OWNER licences: signed agreements 511NY, Michigan, Panomax; ask terms MN 511, COtrip; ask Acartia (whale layer, no licence on its site); eBird likely no; 36 parked (gap-candidates.json).
+8. OWNER before go-live: test mail to the contact address; Search Console; say "go live". IAEA wants the nuclear page link.
+
+### After launch
+9. WAITING 2026-12-12 on: launch 12-19. Then trails + power lines (data/reference/osm-lines.json), open-licence share picture, engine extras (UCS satellite info, plane/ship photos, camera health, visitor language), re-read Esri terms before ads.
+10. WAITING 2026-12-11 on: this session closing. Then move projects to Desktop/Claude projects; keystores stay.
 
 ## Facts to keep
-- 12-13 item 17 closed: 44 remaining ga- layers vs engine (helper, spot-checked worldCameras.js:66, DATA_SOURCES.md:851): 0 to switch, 8 overlap but add (airports, peaks, viewpoints, parks, ev*, emscfelt, tsunami, drought, aqhi), rest none. Licences re-read at source: OSM, Wikidata, USGS, EMODnet.
-- 12-13 claim re-audit: 11 overlap pairs read in engine code (0aba47e: milair, fires, whales now engine layers; rows news, ships, volcanoes, wind_us, ports, powerplants+EIA; nuclear row corrected). Licence: 14 used allowed rows rest on gev/DATA_SOURCES.md only (owner rule 11-26); bicing no licence (owner kept).
-- 12-13 browser re-run 49131458480 (finder c1723c8): nuclear zoom+card OK; earthquakes are one primitive, no per-point target; Stories teaser = engine gevStoriesPopSeen, hidden in embed=1.
-- 12-12 T3 (S15): /map/?lib= shows "not available yet" + reason for 0-feature layers (R13); T04 bare ?lib= uses title. T08: R14 guard site-ci.test.mjs. T05: R3 guard mapping-contract.test.mjs. T07: bg hook.
-
+- 12-13 claim re-audit: 11 overlap pairs read in engine code (0aba47e: milair, fires, whales now engine layers; rows news, ships, volcanoes, wind_us, ports, powerplants+EIA; nuclear corrected). Other 44 ga- layers: 0 to switch. Licences re-read at source: OSM, Wikidata, USGS, EMODnet; Acartia states none.
+- 12-13 browser re-run 49131458480 (finder c1723c8): nuclear zoom+card OK; earthquakes are one primitive; Stories teaser = engine gevStoriesPopSeen, hidden in embed=1.
+- 12-13 rebuild: GitHub's schedule fires ~1x/day; rebuild-chain.yml restarts production 3 h after each start. Run 49139673656 = 33 min (health 886 s, build 538 s, feeds 375 s).
+- 12-12 T3 (S15): /map/?lib= shows "not available yet" + reason for 0-feature layers (R13). R14 guard site-ci.test.mjs. R3 guard mapping-contract.test.mjs.
