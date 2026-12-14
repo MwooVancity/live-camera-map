@@ -3,7 +3,6 @@
 Every edge case named in a reply goes here the same turn (owner 12-13). Open first. Each line: what breaks | guard or fix | status.
 
 ## Open
-- ENGINE LIMIT 12-14: flights look empty at whole-globe view. OpenSky (worldwide feed) is blocked on purpose (non-commercial licence); the engine then asks adsb.lol only around the view centre (57.9,-102, northern Canada: 196 bytes). Zoomed on New York: live flights (DAL784). Global /api/flights = 502 "OpenSky proxy error". | Owner: accept (zoom in to see planes) or find a licensed worldwide feed | open (owner)
 - 12-14 reviewer, engine screens (not our data): Overpass "temporarily unavailable" banner (military, phone), "LOAD FAILED" (wildlife), shipwreck panel title is raw id "shipwreck:wikidata:Q369640", news ghost cards, bikes/inat cards stack on each other, dwdwarn phone fills orange, cyclones open facing the wrong side. | Engine behaviour; owner decides if any blocks | open (owner)
 - 12-14 reviewer, our wording to polish (after launch): "note: Showing 20,000 of N" reads like debug text and takes a card line; coral "No stress" next to 4.969 heating weeks (NOAA's own category, unrounded number); ports "48350"; rivflood "Flood stage Unknown". Snow depth 60.7 in on the Maryland coast is NOAA's own provisional value (file checked). | polish | open
 - ENGINE LOOK 12-14 (owner saw it): at whole-globe view, point layers draw long stems that shoot into space (nuclear; same on the engine own local-datacenters, browser-report/2026-12-13/all/local-datacenters-desktop.png). Engine stems: engine data/localGeojsonLod.js. Zoomed in they look right. My 12-13 sheet review passed it: missed. | Owner: accept as engine look, or ask for a fix (would touch engine drawing) | open (owner)
@@ -18,6 +17,7 @@ Every edge case named in a reply goes here the same turn (owner 12-13). Open fir
 - Truth hook: a claim worded in a way the CLAIM regex misses still passes. | Add the word when one slips | accepted
 
 ## Closed 12-13
+- Flights empty at whole-globe view: OpenSky switched on (owner 12-14, no ads); /api/flights returns 943 KB of worldwide planes after deploy 49201570612 | closed 12-14
 - Zoom-in -all layers: no 20,000 cap problem (engine filters to view first); they draw (run 49182007180). Dots open no card: after launch | closed 12-14
 - A source that fails falls back to the repo layers.json from 12-10, so it goes empty once past its age limit (drought 12-13). | production.yml now restores the last deploy's layers.json from the GitHub cache | drought refilled 12-14 (rebuild 49171692496); cache saved, restore unproven until a source fails | closed 12-14
 - AISStream shut-down: ships now on Open Waters (AISSTREAM_URL, 14 busy-water boxes; personal token refuses the world box). 2,318 ships, Open Waters credit live (deploy 49188312799) | closed 12-14
