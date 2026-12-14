@@ -30,20 +30,20 @@ Every edge case named in a reply goes here the same turn (owner 12-13). Open fir
 - milair, fires, whales moved to engine layers (0aba47e), seen drawing on live.godsatlas.com.
 
 Load test 12-14 (200 requests each, 20 at a time, own sites): godsatlas.com home p50 86 ms p95 244, all 200; layer page p50 53 ms; /api/flights (NY) p50 360 ms p95 2.4 s; /api/vessels p50 1.2 s p95 2.2 s (slowest: 15 a second); /api/earthquakes 403 (route not on the allowlist: engine quakes come another way, unchecked). Server after: load 0.65, 1.4 GB RAM free, disk 22%.
+Checked 12-14 phone (390 px, local Chromium): home, layers, infrastructure, nuclear pages fit, no sideways scroll, readable.
 Checked 12-14 locally: Japan volcano cameras + Japan warnings draw over Japan with cards; GBIF covers the whole globe (desktop + phone); privacy page live says no cookies (Cloudflare Web Analytics); godseyeview.ca serves the site noindex with canonical to godsatlas.com; satellites on phone and sea marks on desktop draw live.
 
 ## Not checked yet (12-14 audit, owner: "list literally everything")
 Map layers
 - Today's data fixes (EV Germany letters, travel 209 rows, "1 hour", nukeout 7 days, flights credit) not seen live: they ship with the next automatic rebuild.
 - nukeout cause (EIA report older than 72 h) is a guess until the rebuild log line "nukeout: EIA newest day" shows it.
-- 26 layer views never had a point clicked (tile layers, -all zoom layers, 1-3 point layers off view): their cards are unseen.
+- Cards 12-14: volcanoes, tsunami, sun, space weather, drought open cards (local run, opened over their points). Engine point layers (earthquakes, flights, fire-perimeters, FIRMS, military): test finder cannot click engine-drawn points; seen drawing live. -all zoom dots: no card (engine).
 - 174 test views hit the 2-minute cap (drag/search skipped): cap now 4 min, proven at the next full run.
 - Card links 12-14: 43 of 46 layers open (one link each, script). Refused the script: iNaturalist 403, NGA ports 503, NASA SDO timeout; guess: bot blocks, a browser may open them (unchecked).
 - OpenSky from our Hetzner server: works today (943 KB); their anonymous daily limit and possible blocking of hosting providers unread (terms page 403).
 - Engine banners a visitor can see (Overpass "temporarily unavailable", "LOAD FAILED"), shipwreck raw-id title, stacked cards: not decided.
 Site pages
 - No real phone yet (P11, owner checklist).
-- Home and layer pages on phone size: only seen in automated runs.
 - Index check before noindex comes off (sitemap, robots, canonicals on godsatlas.com): not run.
 - Page speed (Lighthouse) not run since the move to godsatlas.com.
 - Accessibility only by tests (S30), never with a real screen reader.
