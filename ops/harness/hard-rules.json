@@ -70,7 +70,7 @@
       "rule": "Never show stale data as current; one clock per build; true age visible.",
       "guard": "tests/registry/freshness.test.mjs",
       "status": "built",
-      "catches": "old source time + new fetch counted as fresh; future times; per-page clocks (12-10 orphan page). Prints the stale list each run. NOT yet: a visible age/stale label for visitors on hidden layers.",
+      "catches": "old source time + new fetch counted as fresh; future times; per-page clocks (12-10 orphan page). Prints the stale list each run. 12-14: slow data stays shown with its date and a stale line (topic pages name each missing list and why); only LIVE_ONLY parts are hidden when out of date. Guard also site/tests/ago.test.mjs.",
       "spec": "S20"
     },
     {

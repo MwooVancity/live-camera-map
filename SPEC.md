@@ -32,7 +32,7 @@ Status: approved by the owner 12-12; open choices taken as the written defaults.
 ## 6. Data
 - **S18** Every layer comes from a named source with a licence row that allows commercial use; unknown, paid, non-commercial or no-reuse = off. Guard: licensing tests, R7.
 - **S19** Data is checked before publishing: no 0,0, no off-globe points, no duplicates, values in range. Guard: R5 built; value ranges tests/conditions/value-ranges.test.mjs (out of range = blanked, row kept).
-- **S20** Old data is never shown as current; a failed fetch keeps the last good data and shows its age. Guard: R6 built; layer pages show the data's own time and the check time (site/tests/quiet-pages.test.mjs S20).
+- **S20** Old data is never shown as current. Slow data keeps its last copy up to 30 days, dated; live parts (LIVE_ONLY, layer-pages.mjs) hide when out of date, with a reason. Guard: R6; site/tests/ago.test.mjs.
 - **S21** Upstream servers are treated politely: published limits, Overpass one query at a time with RATE-OK (owner 12-12), no retry on 429/403, calls never grow with visitors. Guard: R8 built, scale tests.
 - **S22** Licences and credits are shown on the page and the card; the privacy page names every media host. Guard: rich-cards and privacy tests.
 
