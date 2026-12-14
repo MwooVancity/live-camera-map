@@ -3,6 +3,7 @@
 Every edge case named in a reply goes here the same turn (owner 12-13). Open first. Each line: what breaks | guard or fix | status.
 
 ## Open
+- ENGINE LOOK 12-14 (owner saw it): at whole-globe view, point layers draw long stems that shoot into space (nuclear; same on the engine own local-datacenters, browser-report/2026-12-13/all/local-datacenters-desktop.png). Engine stems: engine data/localGeojsonLod.js. Zoomed in they look right. My 12-13 sheet review passed it: missed. | Owner: accept as engine look, or ask for a fix (would touch engine drawing) | open (owner)
 - Acartia (engine whale layer) states no data licence on acartia.io/about. | Ask Acartia; until then it rests on gev/DATA_SOURCES.md:57 | open (owner)
 - iNaturalist: the engine asks /api/inaturalist/*; our server answers 403 because that route also serves CC BY-NC (non-commercial) records, and ads are planned (plan item 9). iNat email 12-08: "Please abide by the licenses of the data and photos". | Checked 12-13: an exact filter is impossible: the engine asks iNat for each PHOTO's licence but not the record's (engine server/providers/inaturalist/client.js:21-28). Owner 12-13 chose A: keep our filtered ga-inat, engine route stays blocked | closed
 - Whale panel shows "iNaturalist HTTP 403" to visitors. | Kept: honest status of a source we block on purpose (owner chose A) | accepted
