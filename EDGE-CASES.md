@@ -27,7 +27,7 @@ Every edge case named in a reply goes here the same turn (owner 12-13). Open fir
 - 44 remaining ga- layers vs engine: 0 to switch (helper, spot-checked).
 - milair, fires, whales moved to engine layers (0aba47e), seen drawing on live.godsatlas.com.
 
-Checked 12-14 locally: Japan volcano cameras + Japan warnings draw over Japan with cards; GBIF covers the whole globe (desktop + phone); satellites on phone and sea marks on desktop draw live.
+Checked 12-14 locally: Japan volcano cameras + Japan warnings draw over Japan with cards; GBIF covers the whole globe (desktop + phone); privacy page live says no cookies (Cloudflare Web Analytics); godseyeview.ca serves the site noindex with canonical to godsatlas.com; satellites on phone and sea marks on desktop draw live.
 
 ## Not checked yet (12-14 audit, owner: "list literally everything")
 Map layers
@@ -44,8 +44,6 @@ Site pages
 - Index check before noindex comes off (sitemap, robots, canonicals on godsatlas.com): not run.
 - Page speed (Lighthouse) not run since the move to godsatlas.com.
 - Accessibility only by tests (S30), never with a real screen reader.
-- Privacy page after Google Analytics removal: changed with a test, not re-read live.
-- Old domain godseyeview.ca redirects: not rechecked.
 - 5,365 cameras show "not checked" on the status page.
 Licences and data
 - Acartia (whales) licence unknown; 511NY, Michigan, Panomax need signed agreements; CelesTrak's emailed yes never saved; NASA terms page answered 403.
