@@ -15,7 +15,8 @@ const roadCams = cameras.filter((c) => !c.regionSlug.endsWith('-rivers'));
 const parts = loadLayers();
 const tables = tablesOf(silo, parts, roadCams, regionRoute);
 // 12-14: say which list is missing and why, instead of one vague line
-const missing = silo.parts.filter((id) => !tables.some((t) => t.id === id)).map((id) => ({ name: GLOBE[id]?.name || id, why: emptyReason(id, parts) || 'the source listed nothing at our last check.' }));
+// only lists with no data at all (emptyReason set); a part shown as a layer link, not a table, is not missing (12-14: airports was wrongly named)
+const missing = silo.parts.filter((id) => !tables.some((t) => t.id === id)).map((id) => ({ name: GLOBE[id]?.name || id, why: emptyReason(id, parts) })).filter((m) => m.why);
 const layers = silo.layers.map((id) => LAYERS.find((l) => l.id === id));
 const singles = layerPagesFor(silo.slug).filter((p) => layerPage(p, parts, roadCams)); // only pages that were built
 const route = `/layers/${silo.slug}/`;
