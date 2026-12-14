@@ -5,10 +5,10 @@ How, not what (that is SPEC.md). Every line checked against files or the live si
 - Site: Astro static site in `site/`. Cloudflare Pages project `worldtrafficcameras` (godsatlas.com). No backend, no database.
 - 3D map, two copies (owner 2026-12-11: keep the server; SPEC S10/S16):
   - MAIN: `godsatlas.com/map/` frames `live.godsatlas.com` = the Hetzner server behind a Cloudflare tunnel, running the FINISHED engine build (`ops/deploy/docker-compose.preview.yml`: vite build with our config + `ops/deploy/rebrand-dist.mjs`, then vite preview).
-  - It has our layers, the God's Atlas header and the engine's live `/api` feeds (flights from adsb.lol). Deployed by hand: `server-deploy.yml` -> `ops/deploy/server-setup.sh`. Seen working 2026-12-12 (run 48916533955).
+  - It has our layers, the God's Atlas header and the engine's live `/api` feeds (flights: OpenSky, owner 12-14). Deployed by `server-deploy.yml` (by hand, or map-freshness when entries are missing)..
   - FALLBACK: `production.yml` builds the same engine as files into Pages project `worldtrafficcameras-map` (our layers, no live `/api` feeds, so no flights). The site frames it only if the server copy is unhealthy or a dev server.
 - Data: JSON in `data/` written by `ops/importers/` (list: `run-all.json`). Layer snapshots: `data/conditions/layers.json`.
-- Hetzner server: the main map (docker compose + cloudflared tunnel), cron `ops/deploy/gh-trigger.sh`, monthly OSM job.
+- Hetzner server: the main map (docker compose + cloudflared tunnel). No cron. OSM lines: `osm-lines.yml` (needs var OVERPASS_UPSTREAMS).
 
 ## Static map build (production.yml)
 1. `ops/deploy/build-map-sandboxed.sh` in Docker (node:24): `vite build` with `ops/deploy/gev-static.vite.config.mjs`; engine code gets only the public Mapillary token.
@@ -34,7 +34,7 @@ Status 12-12: 15 parts on the engine (whales, milair, wildfire switched); airqua
 
 ## Schedules
 - `production.yml` `47 */3`; `health.yml` :17/:47; `map-freshness.yml` hourly; `gev-update.yml` daily.
-- GitHub drops most scheduled runs; server cron `gh-trigger.sh` dispatches them once `/root/.gh-dispatch-token` exists (owner).
+- GitHub drops most crons. Production's last job dispatches `rebuild-chain.yml`, which waits to 3 h after that start and dispatches production (12-14).
 
 ## Guards
 - Claude hooks in `ops/harness/` (pretool, prompt, skills, truth); git hooks `.githooks/`. Tests: `tests/`, `ops/harness/*.test.mjs`, `site/tests/`. Licences: `data/source-permissions.json`.
