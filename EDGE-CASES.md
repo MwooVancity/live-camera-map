@@ -27,14 +27,14 @@ Every edge case named in a reply goes here the same turn (owner 12-13). Open fir
 - 44 remaining ga- layers vs engine: 0 to switch (helper, spot-checked).
 - milair, fires, whales moved to engine layers (0aba47e), seen drawing on live.godsatlas.com.
 
+Checked 12-14 locally: Japan volcano cameras + Japan warnings draw over Japan with cards; GBIF covers the whole globe (desktop + phone); satellites on phone and sea marks on desktop draw live.
+
 ## Not checked yet (12-14 audit, owner: "list literally everything")
 Map layers
 - Today's data fixes (EV Germany letters, travel 209 rows, "1 hour", nukeout 7 days, flights credit) not seen live: they ship with the next automatic rebuild.
 - nukeout cause (EIA report older than 72 h) is a guess until the rebuild log line "nukeout: EIA newest day" shows it.
 - 26 layer views never had a point clicked (tile layers, -all zoom layers, 1-3 point layers off view): their cards are unseen.
-- Japan layers (jmacams 95, jmawarn 84 rows) never seen drawn: the test opens over the Americas.
-- GBIF density overlay with a straight edge on half the globe: not rechecked live.
-- 174 test views hit the 2-minute cap: drag and search steps skipped on them.
+- 174 test views hit the 2-minute cap (drag/search skipped): cap now 4 min, proven at the next full run.
 - Links inside cards (camera pictures, source pages) never clicked by the test.
 - OpenSky from our Hetzner server: works today (943 KB); their anonymous daily limit and possible blocking of hosting providers unread (terms page 403).
 - Engine banners a visitor can see (Overpass "temporarily unavailable", "LOAD FAILED"), shipwreck raw-id title, stacked cards: not decided.
