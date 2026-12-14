@@ -26,3 +26,33 @@ Every edge case named in a reply goes here the same turn (owner 12-13). Open fir
 - Audit 12-13 of failures.jsonl: meteor -55 already blanked by RANGES (live min -7.9); news duplicate headline now dropped (news-dedupe.test.mjs); CLAUDE.md lines for world-coverage.json and no bulk-clicking.
 - 44 remaining ga- layers vs engine: 0 to switch (helper, spot-checked).
 - milair, fires, whales moved to engine layers (0aba47e), seen drawing on live.godsatlas.com.
+
+## Not checked yet (12-14 audit, owner: "list literally everything")
+Map layers
+- Today's data fixes (EV Germany letters, travel 209 rows, "1 hour", nukeout 7 days, flights credit) not seen live: they ship with the next automatic rebuild.
+- nukeout cause (EIA report older than 72 h) is a guess until the rebuild log line "nukeout: EIA newest day" shows it.
+- 26 layer views never had a point clicked (tile layers, -all zoom layers, 1-3 point layers off view): their cards are unseen.
+- Japan layers (jmacams 95, jmawarn 84 rows) never seen drawn: the test opens over the Americas.
+- GBIF density overlay with a straight edge on half the globe: not rechecked live.
+- 174 test views hit the 2-minute cap: drag and search steps skipped on them.
+- Links inside cards (camera pictures, source pages) never clicked by the test.
+- OpenSky from our Hetzner server: works today (943 KB); their anonymous daily limit and possible blocking of hosting providers unread (terms page 403).
+- Engine banners a visitor can see (Overpass "temporarily unavailable", "LOAD FAILED"), shipwreck raw-id title, stacked cards: not decided.
+Site pages
+- No real phone yet (P11, owner checklist).
+- Home and layer pages on phone size: only seen in automated runs.
+- Index check before noindex comes off (sitemap, robots, canonicals on godsatlas.com): not run.
+- Page speed (Lighthouse) not run since the move to godsatlas.com.
+- Accessibility only by tests (S30), never with a real screen reader.
+- Privacy page after Google Analytics removal: changed with a test, not re-read live.
+- Old domain godseyeview.ca redirects: not rechecked.
+- 5,365 cameras show "not checked" on the status page.
+Licences and data
+- Acartia (whales) licence unknown; 511NY, Michigan, Panomax need signed agreements; CelesTrak's emailed yes never saved; NASA terms page answered 403.
+- OpenSky terms page itself unread (403): decision rests on their API docs and our 12-07 row.
+- Snow depth: NOAA's provisional values shown as-is (60.7 in on the Maryland coast).
+Operations
+- The layers.json backup restore: saved, never used yet.
+- Rebuild takes ~35 min (budget 25).
+- Server disk, memory and backups: not checked this week.
+- Nothing alerts us if OpenSky or Open Waters stop answering, beyond the next browser run.
