@@ -37,7 +37,7 @@ Checked 12-14 locally: Japan volcano cameras + Japan warnings draw over Japan wi
 Map layers
 - Cards 12-14: volcanoes, tsunami, sun, space weather, drought open cards (local run, opened over their points). Engine point layers (earthquakes, flights, fire-perimeters, FIRMS, military): test finder cannot click engine-drawn points; seen drawing live. -all zoom dots: no card (engine).
 - 174 test views hit the 2-minute cap (drag/search skipped): cap now 4 min, proven at the next full run.
-- Card links 12-14: 43 of 46 layers open (one link each, script). Refused the script: iNaturalist 403, NGA ports 503, NASA SDO timeout; guess: bot blocks, a browser may open them (unchecked).
+- Card links 12-14: 43 of 46 layers open (one link each, script). Refused the script: iNaturalist 403, NGA ports 503, NASA SDO timeout; 12-14 real browser: NGA ports and NASA SDO open; iNaturalist shows a Cloudflare check (automated browsers stop there; real visitor unverified).
 - OpenSky from our Hetzner server: works today (943 KB); their anonymous daily limit and possible blocking of hosting providers unread (terms page 403).
 - Engine banners a visitor can see (Overpass "temporarily unavailable", "LOAD FAILED"), shipwreck raw-id title, stacked cards: not decided.
 Site pages
