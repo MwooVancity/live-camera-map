@@ -1580,6 +1580,17 @@
       "whatWeNeed": "written authorization to show current ship positions on a free public map, or cheapest plan that allows it",
       "status": "sent",
       "sentAt": "2026-12-13"
+    },
+    {
+      "id": "opensky-network",
+      "name": "OpenSky Network",
+      "agency": "OpenSky Network",
+      "contact": "contact@opensky-network.org",
+      "contactType": "email",
+      "contactSource": "https://openskynetwork.github.io/opensky-api/",
+      "whatWeNeed": "confirm non-commercial use of the live REST API on a free, ad-free public globe (owner approved use 2026-12-14)",
+      "status": "sent",
+      "sentAt": "2026-12-14"
     }
   ]
 }
