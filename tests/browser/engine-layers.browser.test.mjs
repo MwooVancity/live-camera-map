@@ -136,8 +136,10 @@ async function clickForCard(page, view) {
 async function journey(page, job, view) {
   const shot = (s) => page.screenshot({ path: `${OUT}/${job.id}-${view.name}-${s}.png`, timeout: 20000 }).catch(() => {});
   const notes = [];
+  // 12-14 Gemini review: zoomed shots were taken before tiles loaded (blank/blurry maps a visitor never sees) and with the drawer still open
+  const tiles = () => page.waitForFunction(() => window.__godsEyeView?.viewer?.scene?.globe?.tilesLoaded === true, null, { timeout: 20000, polling: 500 }).catch(() => notes.push('tiles not loaded after 20 s'));
   const panel = page.getByText('DATA LAYERS', { exact: true }).first();
-  if (await panel.click({ timeout: 4000 }).then(() => true).catch(() => false)) { await page.waitForTimeout(2000); await shot('panel'); await panel.click({ timeout: 3000 }).catch(() => {}); } else notes.push('no Data Layers panel button');
+  if (await panel.click({ timeout: 4000 }).then(() => true).catch(() => false)) { await page.waitForTimeout(2000); await shot('panel'); await panel.click({ timeout: 3000 }).catch(() => {}); await page.keyboard.press('Escape').catch(() => {}); await page.waitForTimeout(800); if (await page.getByText('BROWSE DATA LIBRARY').first().isVisible().catch(() => false)) { await page.getByText('DATA LAYERS').first().click({ timeout: 3000 }).catch(() => {}); await page.waitForTimeout(800); } if (await page.getByText('BROWSE DATA LIBRARY').first().isVisible().catch(() => false)) notes.push('Data Layers drawer did not close'); } else notes.push('no Data Layers panel button');
   // a SHOWN point on screen. 12-13 run zoomed on empty ground: 340 of 405 scene points are hidden (show=false), the old finder took them
   const find = () => page.evaluate(([w, h]) => { const G = window.__godsEyeView, C = window.__CESIUM__, V = G?.viewer; if (!V || !C) return null;
     const toWin = C.SceneTransforms.worldToWindowCoordinates || C.SceneTransforms.wgs84ToWindowCoordinates;
@@ -148,13 +150,13 @@ async function journey(page, job, view) {
   if (!pt) notes.push('zoom: no point on screen, zoomed at the centre');
   await page.mouse.move(x, y);
   for (let i = 0; i < 8; i++) { await page.mouse.wheel(0, -400); await page.waitForTimeout(250); }
-  await page.waitForTimeout(5000); await shot('zoom');
+  await page.waitForTimeout(1500); await tiles(); await shot('zoom');
   // zooming moves points: find one again so hover and click land on data, not empty ground
   const [hx, hy] = (await find()) || [x, y];
   if (pt && !(await find())) notes.push('point left the screen after zoom');
   // hover first: the label a visitor sees before clicking
   await page.mouse.move(hx + 1, hy + 1); await page.waitForTimeout(1500); await shot('hover');
-  await page.mouse.click(hx, hy); await page.waitForTimeout(2000); await shot('zoomcard');
+  await page.mouse.click(hx, hy); await page.waitForTimeout(1500); await tiles(); await shot('zoomcard');
   // drag to turn the globe, as a visitor looks around
   await page.mouse.move(Math.round(view.width / 2), Math.round(view.height / 2)); await page.mouse.down();
   await page.mouse.move(Math.round(view.width / 2) - 200, Math.round(view.height / 2) + 60, { steps: 12 }); await page.mouse.up();
