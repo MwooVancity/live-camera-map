@@ -46,7 +46,8 @@ jobs:
   report:
     continue-on-error: true
     needs: layers
-    if: always()
+    # an --only spot check leaves most shards empty by design (run 49182007180: 5 layers over 12 shards); its shard reports are the result
+    if: ${{ always() && !inputs.only }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
