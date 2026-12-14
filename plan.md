@@ -22,7 +22,7 @@ HOW: ops/harness/hard-rules.json (R1-R16), docs/chatgpt-prompts/actions.json (re
 10. WAITING 2026-12-11 on: this session closing. Then move projects to Desktop/Claude projects; keystores stay.
 
 ## Facts to keep
-- 12-14 rebuild chain fixed (3b719db): production now dispatches rebuild-chain (workflow_run never fired after chain-started runs). Chain 49206068417 waits to 04:19, starts production with today's fixes; proof = a new chain run ~04:45. Stale policy: slow data dated up to 30 d, LIVE_ONLY hidden (SPEC S20). OpenSky on (owner, no ads); emailed. 19 unused files deleted.
+- 12-14 rebuild chain fixed (3b719db): production now dispatches rebuild-chain (workflow_run never fired after chain-started runs). Chain proven 04:44 (49214349591). Stale policy: slow data dated up to 30 d, LIVE_ONLY hidden (SPEC S20). OpenSky on (owner, no ads); emailed. 19 unused files deleted.
 - 12-14 audit of every review file: master prompts 14/15 done (P11 real phone = item 4); W6 owner, W7 after launch; EDGE-CASES stale rows closed. Phone checklist sent to Mike.
 - 12-14 drought refilled (rebuild 49171692496, week 12-08); layers cache saved (layers-49171692496), restore unproven until a source fails. -all zoom dots open no card: after launch (EDGE-CASES.md).
 - 12-14 ships LIVE on Open Waters: 2,318 ships, credit "Open Waters AIS" on live bundle (deploy 49188312799). 14 busy-water boxes; world box refused by personal token. Other AIS emails still unanswered.

@@ -4,7 +4,6 @@ Every edge case named in a reply goes here the same turn (owner 12-13). Open fir
 
 ## Open
 - SOURCE FAULT 12-14 (wiring audit, runs 49139673656, 49171692496, 49190972326): camera importers fail every run and keep old rows: taiwanwra ("robots.txt unreadable: fetch failed" from GitHub runners), tfl (licence page HTTP 403: never retried, rule 4), gevpacks tarktee-cameras (DATEX download timeout, 0 cameras). Caltrans cc/rwis districts 04,05,07,10,11,12 answer HTTP 500 (partial). | Owner: keep with old rows (camera links still work) or drop | open (owner)
-- Schedules: GitHub ran health.yml 2x and map-freshness.yml 0x in the 10 h before 03:30 12-14 (their crons are dropped). Production is now kept by the rebuild chain. | proof of chain ~04:45 12-14 | open
 - 12-14 reviewer, engine screens (not our data): Overpass "temporarily unavailable" banner (military, phone), "LOAD FAILED" (wildlife), shipwreck panel title is raw id "shipwreck:wikidata:Q369640", news ghost cards, bikes/inat cards stack on each other, dwdwarn phone fills orange, cyclones open facing the wrong side. | Engine behaviour; owner decides if any blocks | open (owner)
 - 12-14 reviewer, our wording to polish (after launch): "note: Showing 20,000 of N" reads like debug text and takes a card line; coral "No stress" next to 4.969 heating weeks (NOAA's own category, unrounded number); ports "48350"; rivflood "Flood stage Unknown". Snow depth 60.7 in on the Maryland coast is NOAA's own provisional value (file checked). | polish | open
 - ENGINE LOOK 12-14 (owner saw it): at whole-globe view, point layers draw long stems that shoot into space (nuclear; same on the engine own local-datacenters, browser-report/2026-12-13/all/local-datacenters-desktop.png). Engine stems: engine data/localGeojsonLod.js. Zoomed in they look right. My 12-13 sheet review passed it: missed. | Owner: accept as engine look, or ask for a fix (would touch engine drawing) | open (owner)
@@ -30,13 +29,12 @@ Every edge case named in a reply goes here the same turn (owner 12-13). Open fir
 - milair, fires, whales moved to engine layers (0aba47e), seen drawing on live.godsatlas.com.
 
 Load test 12-14 (200 requests each, 20 at a time, own sites): godsatlas.com home p50 86 ms p95 244, all 200; layer page p50 53 ms; /api/flights (NY) p50 360 ms p95 2.4 s; /api/vessels p50 1.2 s p95 2.2 s (slowest: 15 a second); /api/earthquakes 403 (route not on the allowlist: engine quakes come another way, unchecked). Server after: load 0.65, 1.4 GB RAM free, disk 22%.
+Proven 12-14: rebuild chain (production 49211515036 dispatched chain 49214349591 at 04:44); layers.json backup restored in run 49190972326; rebuild 23.5 min; live after 04:19: nukeout 55 plants (EIA newest day 12-11, the 3-day lag), travel 209, no broken umlauts, no "1 hours", no page says too old to show.
 Checked 12-14 phone (390 px, local Chromium): home, layers, infrastructure, nuclear pages fit, no sideways scroll, readable.
 Checked 12-14 locally: Japan volcano cameras + Japan warnings draw over Japan with cards; GBIF covers the whole globe (desktop + phone); privacy page live says no cookies (Cloudflare Web Analytics); godseyeview.ca serves the site noindex with canonical to godsatlas.com; satellites on phone and sea marks on desktop draw live.
 
 ## Not checked yet (12-14 audit, owner: "list literally everything")
 Map layers
-- Today's data fixes (EV Germany letters, travel 209 rows, "1 hour", nukeout 7 days, flights credit) not seen live: they ship with the next automatic rebuild.
-- nukeout cause (EIA report older than 72 h) is a guess until the rebuild log line "nukeout: EIA newest day" shows it.
 - Cards 12-14: volcanoes, tsunami, sun, space weather, drought open cards (local run, opened over their points). Engine point layers (earthquakes, flights, fire-perimeters, FIRMS, military): test finder cannot click engine-drawn points; seen drawing live. -all zoom dots: no card (engine).
 - 174 test views hit the 2-minute cap (drag/search skipped): cap now 4 min, proven at the next full run.
 - Card links 12-14: 43 of 46 layers open (one link each, script). Refused the script: iNaturalist 403, NGA ports 503, NASA SDO timeout; guess: bot blocks, a browser may open them (unchecked).
@@ -53,7 +51,5 @@ Licences and data
 - OpenSky terms page itself unread (403): decision rests on their API docs and our 12-07 row.
 - Snow depth: NOAA's provisional values shown as-is (60.7 in on the Maryland coast).
 Operations
-- The layers.json backup restore: saved, never used yet.
-- Rebuild takes ~35 min (budget 25).
 - Server disk, memory and backups: not checked this week.
 - Nothing alerts us if OpenSky or Open Waters stop answering, beyond the next browser run.
