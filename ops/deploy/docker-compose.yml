@@ -20,6 +20,8 @@ services:
       # Empty = that layer stays off. They are never written into git.
       # AISStream closes 2026-12-31: Open Waters (permission 2026-12-13, data/permission-requests.json) serves the same protocol; the engine reads this override.
       AISSTREAM_URL: wss://ais.openwaters.io/v0/stream
+      # Personal token: world box refused ('Bounding Box Not Allowed For This Key', test 12-13); 14 busy waters = 365 sq deg, under the 400 limit (1,001 messages in 20 s)
+      AISSTREAM_BOUNDING_BOXES: '[[[48,-6],[58,10]],[[-2,98],[6,108]],[[38,-77],[42,-70]],[[32,-121],[35,-117]],[[35,-6],[38,0]],[[33,138],[36,141]],[[21,112],[24,116]],[[7,-81],[10,-78]],[[27,32],[31,34]],[[40,28],[42,30]],[[-35,150],[-33,152]],[[48,-125],[50,-122]],[[29,121],[32,124]],[[25,54],[27,57]]]'
       AISSTREAM_API_KEY: ${AISSTREAM_API_KEY:-}
       FIRMS_MAP_KEY: ${FIRMS_MAP_KEY:-}
       MAPILLARY_CLIENT_TOKEN: ${MAPILLARY_CLIENT_TOKEN:-}

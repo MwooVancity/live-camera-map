@@ -484,6 +484,32 @@
       }
     },
     {
+      "id": "openwaters-ais",
+      "name": "Open Waters AIS",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Open Waters email 2026-12-13: \"Personal access is fine for God's Atlas while it stays free, ad-free and within the published limits.\" Aggregate published under ODbL (openwaters.io/ais/token/).",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Open Waters email 2026-12-13 (data/permission-requests.json openwaters-ais): free while the site stays free and ad-free, within published limits; ask again before ads",
+      "attribution": "Vessel positions: Open Waters AIS (https://openwaters.io/ais/)",
+      "provenance": "https://openwaters.io/ais/token/ ; data/permission-requests.json openwaters-ais",
+      "reviewedAt": "2026-12-13",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Personal access is fine for God's Atlas while it stays free, ad-free and within the published limits.",
+        "url": "https://openwaters.io/ais/token/"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
       "id": "celestrak",
       "name": "CelesTrak",
       "section": "Live sources (fetched at runtime — not stored in this repo)",
