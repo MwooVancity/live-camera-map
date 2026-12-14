@@ -4,11 +4,15 @@ name: rebuild-chain
 # production run ends, this waits until 3 h after that run STARTED, then starts the next one with the built-in token
 # (workflow_dispatch is allowed from GITHUB_TOKEN). Long by design: mostly an idle sleep on a free public-repo runner.
 # Broken chain (cancelled/failed wait)? The production cron still fires ~1x/day and restarts it.
+# 12-14: the workflow_run trigger never fired after a production run that this chain had started (GitHub: events caused by
+# GITHUB_TOKEN start no workflow_run), so every second link broke (01:19 run ended 01:43, no chain after). production.yml's
+# last job now dispatches this workflow with its own start time; dispatch from GITHUB_TOKEN is allowed.
 on:
-  workflow_run:
-    workflows: [production]
-    types: [completed]
-  workflow_dispatch: # test the link now: no wait, starts production (proves the built-in token may start it)
+  workflow_dispatch:
+    inputs:
+      started:
+        description: start time of the production run that just ended (empty = start the next one now)
+        required: false
 permissions:
   actions: write
 concurrency:
@@ -24,7 +28,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          STARTED: ${{ github.event.workflow_run.run_started_at }}
+          STARTED: ${{ inputs.started }}
         run: |
           set -euo pipefail
           if [ -n "$STARTED" ]; then wait=$(( $(date -d "$STARTED" +%s) + 10800 - $(date +%s) )); else wait=0; fi
