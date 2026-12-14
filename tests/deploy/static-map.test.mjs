@@ -210,3 +210,11 @@ test('place search: photon.komoot.io is allowed in the map policy and named on t
   assert.match(CSP, /connect-src [^;]*https:\/\/photon\.komoot\.io/);
   assert.ok(MAP_LAYER_HOSTS.some((x) => x.host === 'photon.komoot.io' && x.permId === 'photon-komoot'));
 });
+
+test('ships credit: the engine AISStream credit becomes the Open Waters line their permission asks for (live bundle form, 12-13)', async () => {
+  const { rebrand } = await import('../../ops/deploy/build-static-map.mjs');
+  const live = `{key:"aisstream",html:'Live vessels (AIS): <a href="https://aisstream.io" target="_blank" rel="noopener">AISStream.io</a>'}`;
+  const out = rebrand(live);
+  assert.ok(out.includes('Vessel positions: <a href="https://openwaters.io/ais/" target="_blank" rel="noopener">Open Waters AIS</a>'), out);
+  assert.ok(!out.includes('AISStream.io<'));
+});

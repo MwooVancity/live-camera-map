@@ -140,6 +140,9 @@ export const BRAND = [
   [/("PUBLIC CAMERA LINKS, ONE MAP"\s*:\s*)"[^"]*"/g, '$1"PUBLIC CAMERA LINKS, ONE MAP"'],
   [/ENTER GOD MODE/g, 'EXPLORE THE MAP'],
   [/Live spatial intelligence in the browser\./g, 'Official traffic cameras and live world data on one map.'],
+  // ships come from Open Waters since 12-13 (AISSTREAM_URL in compose); their permission asks for this exact credit (data/source-permissions.json openwaters-ais)
+  [/Live vessels \(AIS\): ' \+\s*'<a href="https:\/\/aisstream\.io" target="_blank" rel="noopener">AISStream\.io<\/a>'/g, "Vessel positions: ' + '<a href=\"https://openwaters.io/ais/\" target=\"_blank\" rel=\"noopener\">Open Waters AIS</a>'"],
+  [/Live vessels \(AIS\): <a href="https:\/\/aisstream\.io" target="_blank" rel="noopener">AISStream\.io<\/a>/g, 'Vessel positions: <a href="https://openwaters.io/ais/" target="_blank" rel="noopener">Open Waters AIS</a>'],
   [/GEV Stories/g, 'Map Stories'],
   [/Talk to GEV/g, 'Talk to the map'],
   [/\bask GEV\b/g, 'ask the map'],
