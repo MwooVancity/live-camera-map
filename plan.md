@@ -6,7 +6,7 @@ Goal: every GEV layer on our own pages, globe-first, licensed. LIVE TARGET 2026-
 HOW: ops/harness/hard-rules.json (R1-R16), docs/chatgpt-prompts/actions.json (review rows), EDGE-CASES.md. Engine draws first; ours last resort (R16).
 
 ### Claude
-1. WAITING 2026-12-13 on: owner gh secret (Open Waters token). Ships: Open Waters GRANTED (free, no ads, credit line); AISSTREAM_URL in compose. Owner sets gh secret AISSTREAM_API_KEY = Open Waters token; then deploy + check ships. Personal limit 400 sq deg per stream: world box may be refused.
+1. OWNER 2026-12-13 ships LIVE on Open Waters (1,912 ships, /api/vessels status live; 14 busy-water boxes, world box refused by personal token). Credit on server says Open Waters, but Cloudflare serves the old cached file: Mike adds "Zone > Cache Purge" to the CLOUDFLARE_API_TOKEN (the deploy purge step then works; run 49184968980 got "Authentication error").
 - Still waiting: Datalastic, AISHub, VesselFinder. Kystverket does not connect. Owner: free BarentsWatch account (Norway). Digitraffic stays.
 3. WAITING 2026-12-13 on: next automatic rebuild (drought refill). 55 of 61 layer rows written (data/our-drawn.json, docs/layer-checks/). Left: drought (fallback fix at next rebuild); the five -all zoom layers draw (run 49182007180, peaks seen near Zermatt) but their dots open no card (EDGE-CASES.md).
 
