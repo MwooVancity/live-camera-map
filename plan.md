@@ -14,8 +14,10 @@ HOW: ops/harness/hard-rules.json (R1-R16), docs/chatgpt-prompts/actions.json (re
 6. OWNER 5 Gmail drafts ready to send (agency re-walk passed 12-14 desktop: nuclear list+globe card, GBIF credit+globe, home; phone in item 4) (IAEA, GBIF, TrafficWatchNI, Global Fishing Watch, Gatineau). Freesound form. Traffic Scotland sign-up. Edmonton call 780-496-5656.
 7. OWNER licences: signed agreements 511NY, Michigan, Panomax; ask terms MN 511, COtrip; ask Acartia (whale layer, no licence on its site); eBird likely no; 36 parked (gap-candidates.json).
 8. OWNER before go-live: test mail to the contact address; Search Console; say "go live". IAEA wants the nuclear page link.
+- Claude at go-live (12-10 NO-GO item, docs/archive/2026-12-10-go-live-review.md:45): before noindex comes off, check index allowlist + sitemap + robots + canonicals on the godsatlas.com launch build.
 
 ### After launch
+- 12-14 sweep of old logs: 16 non-blocking open items (5,365 cameras unchecked on status page, TfL buses + Iowa webcams approved not built, CelesTrak yes not saved, 940 links to agency home pages, parked guides/film/growth pages, NDW terms). List: docs/chatgpt-prompts/2026-12-14-every-layer-screenshots.md (answer) and this session.
 9. WAITING 2026-12-12 on: launch 12-19. Then trails + power lines (data/reference/osm-lines.json), open-licence share picture, engine extras (UCS satellite info, plane/ship photos, camera health, visitor language), re-read Esri terms before ads.
 10. WAITING 2026-12-11 on: this session closing. Then move projects to Desktop/Claude projects; keystores stay.
 
@@ -23,9 +25,4 @@ HOW: ops/harness/hard-rules.json (R1-R16), docs/chatgpt-prompts/actions.json (re
 - 12-14 audit of every review file: master prompts 14/15 done (P11 real phone = item 4); W6 owner, W7 after launch; EDGE-CASES stale rows closed. Phone checklist sent to Mike.
 - 12-14 drought refilled (rebuild 49171692496, week 12-08); layers cache saved (layers-49171692496), restore unproven until a source fails. -all zoom dots open no card: after launch (EDGE-CASES.md).
 - 12-14 ships LIVE on Open Waters: 2,318 ships, credit "Open Waters AIS" on live bundle (deploy 49188312799). 14 busy-water boxes; world box refused by personal token. Other AIS emails still unanswered.
-- 12-13 teaser fix re-run 49166895665: 12 of 14 layers now open cards on phone + desktop; parks-all/viewpoints-all logged in EDGE-CASES.md.
 - 12-13 FULL CHECK (do not repeat unless changed): browser runs 49160834289 + 49165564106 = all 170 layer-views finished, 168 ok, drought empty (fallback fix cd79f3a). Cards: 80/122 library views; 26 no clickable point (tile layers, -all zoom layers, 1-3 point layers off view), 16 phone taps hit the Stories teaser.
-- 12-13 claim re-audit: 11 overlap pairs read in engine code (0aba47e: milair, fires, whales now engine layers; rows news, ships, volcanoes, wind_us, ports, powerplants+EIA; nuclear corrected). Other 44 ga- layers: 0 to switch. Licences re-read at source: OSM, Wikidata, USGS, EMODnet; Acartia states none.
-- 12-13 browser re-run 49131458480 (finder c1723c8): nuclear zoom+card OK; earthquakes are one primitive; Stories teaser = engine gevStoriesPopSeen, hidden in embed=1.
-- 12-13 rebuild: GitHub's schedule fires ~1x/day; rebuild-chain.yml restarts production 3 h after each start. Run 49139673656 = 33 min (health 886 s, build 538 s, feeds 375 s).
-- 12-12 T3 (S15): /map/?lib= shows "not available yet" + reason for 0-feature layers (R13). R14 guard site-ci.test.mjs. R3 guard mapping-contract.test.mjs.

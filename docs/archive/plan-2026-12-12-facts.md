@@ -43,3 +43,11 @@ HOW: ops/harness/hard-rules.json (16 rules, test hard-rules.test.mjs) + docs/cha
 15. TODO S14 2026-12-13 transit: engine MBTA has 381 vehicles vs our 305 Boston buses (live.godsatlas.com 12-13); give the engine transit layer a one-click route (site/src/lib/layer-looks.mjs ENGINE) and keep ours only for SEPTA trolleys (engine has no SEPTA feed). Last engine-deviations todo.
 16. WAITING 2026-12-13 on: next deploy (screenshots must show the deployed layer). R16 backlog: 65 layers we supply need a design row in data/our-drawn.json (engine searched, why ours, design, screenshot phone + desktop, date); lower BACKLOG_MAX in tests/registry/our-drawn.test.mjs as each is done.
 
+
+
+## Moved from plan.md 2026-12-14
+- 12-13 teaser fix re-run 49166895665: 12 of 14 layers now open cards on phone + desktop; parks-all/viewpoints-all logged in EDGE-CASES.md.
+- 12-13 claim re-audit: 11 overlap pairs read in engine code (0aba47e: milair, fires, whales now engine layers; rows news, ships, volcanoes, wind_us, ports, powerplants+EIA; nuclear corrected). Other 44 ga- layers: 0 to switch. Licences re-read at source: OSM, Wikidata, USGS, EMODnet; Acartia states none.
+- 12-13 browser re-run 49131458480 (finder c1723c8): nuclear zoom+card OK; earthquakes are one primitive; Stories teaser = engine gevStoriesPopSeen, hidden in embed=1.
+- 12-13 rebuild: GitHub's schedule fires ~1x/day; rebuild-chain.yml restarts production 3 h after each start. Run 49139673656 = 33 min (health 886 s, build 538 s, feeds 375 s).
+- 12-12 T3 (S15): /map/?lib= shows "not available yet" + reason for 0-feature layers (R13). R14 guard site-ci.test.mjs. R3 guard mapping-contract.test.mjs.
