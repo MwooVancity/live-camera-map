@@ -18,6 +18,8 @@ services:
       GEV_EMBED_FRAME_ANCESTORS: ${GEV_EMBED_FRAME_ANCESTORS:?set GEV_EMBED_FRAME_ANCESTORS in ops/deploy/.env}
       # Free keys, passed through from the server's environment by .github/workflows/server-deploy.yml (GitHub secrets).
       # Empty = that layer stays off. They are never written into git.
+      # AISStream closes 2026-12-31: Open Waters (permission 2026-12-13, data/permission-requests.json) serves the same protocol; the engine reads this override.
+      AISSTREAM_URL: wss://ais.openwaters.io/v0/stream
       AISSTREAM_API_KEY: ${AISSTREAM_API_KEY:-}
       FIRMS_MAP_KEY: ${FIRMS_MAP_KEY:-}
       MAPILLARY_CLIENT_TOKEN: ${MAPILLARY_CLIENT_TOKEN:-}
