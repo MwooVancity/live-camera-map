@@ -45,3 +45,8 @@ Claude check of each claim (screenshots browser-report/final + 2026-12-13/all, l
 - SYS-02 stems: VERIFIED real, engine look (also on engine own local-datacenters). Owner decision (EDGE-CASES).
 - SYS-01 Map Stories box: VERIFIED real for first-time visitors, engine feature. Owner decision.
 Most layer ids were unreadable to Gemini at grid size; next review should send one layer per image.
+
+# ROUND 2 (one layer per image) 2026-12-14
+Owner: "What are all the issues with all the layers? Are you sure everything is good and confirmed good?" Owner accepted the stems as engine look ("If that's how the engine does it, I guess it's fine").
+Sent: browser-report/review1/NN-<layer>.jpg, 84 images, 10 per message. Each image: top-left desktop whole globe, bottom-left desktop zoomed with a point clicked, right column phone open and phone zoomed. Dark red = no shot.
+Per batch prompt: "Batch K. For EACH image, by its LAYER name: verdict OK / PROBLEM, and each problem a visitor would notice (be brutal). Ignore: long stems at whole-globe view (accepted engine look), the 'Map Stories' first-visit box (engine feature), slightly soft map tiles (test browser). Say UNREADABLE if you cannot read something. One line per layer: LAYER | OK or PROBLEM | problems."
