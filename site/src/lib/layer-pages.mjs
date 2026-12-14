@@ -1,6 +1,6 @@
 // The /layers/ silo: one hub, six topic pages. Every row comes from data/conditions/layers.json (ops/importers/layers.mjs); a part older than its limit shows no rows.
 // Beats Argos by: the events themselves in plain HTML with the number of road cameras near each, plus the globe with that layer on, no account.
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { distKm } from './geo.mjs';
 import { mapUrl } from './map-params.mjs';
@@ -31,7 +31,11 @@ export const PIECE = 15e6;
 export function pieces(arr, max = PIECE) { const out = [[]]; let n = 2; for (const x of arr) { const b = JSON.stringify(x).length + 1; if (n + b > max && out.at(-1).length) { out.push([]); n = 2; } out.at(-1).push(x); n += b; } return out; }
 export const ODBL = ['flights', 'cityplanes', 'milair', 'powerplants', 'viewpoints', 'dams', 'datacenters', 'inat', 'mines', 'sondes', 'evocm']; // share-alike: ODbL and CC BY-SA
 export const MAX_AGE_H = { evocm: 2160, nukeout: 168, /* 12-14: EIA daily outage report lags; card shows its date */ jmacams: null, parks: null, viewpoints: null, peaks: null, imocams: 12, mines: null, powerplants: null, rivercams: 12, phenocam: 72, sun: 6, evfr: 1440, inat: 24, npscams: 48, nuclear: null, snowdepth: 36, gbif: 240, ports: null, seaice: 120, no2: 120, epic: 168, buoycams: 6, argo: 72, wind_us: null, bolides: 2160, travel: 72, faastatus: 3, borderwait: 3, jmawarn: 6, evde: 1440, spacewx: 6, coral: 96, rivflood: 6, wmowarn: 6, meteors: 72, fuelfr: 24, heritage: null, dwdwarn: 6, milair: 6, sondes: 6, pegel: 6, safecast: 48, airports: null, floodeng: 6, tsunami: null, gvp: null, tides: 24, volcanoes: null, eonet: 240, bikes: 3, transitus: 3, trainsus: 3, whales: 96, news: 36, emscfelt: 24, drought: 240, aurora: 3, cityplanes: 6, caalerts: 6, trains: 3, flights: 6, airquality: 12, ships: 6, cyclones: 12, radio: 720, alerts: 6, aqhi: 12, wind: 24, quakes: 24, fires: 24, heat: 24, stations: 96, launches: 72, airspace: 168, wrecks: 720, dams: null, datacenters: null };
-export const loadLayers = (file = process.env.LAYERS_FILE || resolve('..', 'data', 'conditions', 'layers.json')) => { try { return JSON.parse(readFileSync(file, 'utf8')).parts || {}; } catch { return {}; } };
+// 12-14: parsed once per file version (41 MB; each of 270 city pages parsed it twice = 2 s a page, 10.5 min a build). Callers must not mutate it.
+const layersMemo = new Map();
+export const loadLayers = (file = process.env.LAYERS_FILE || resolve('..', 'data', 'conditions', 'layers.json')) => {
+  try { const key = `${file}|${statSync(file).mtimeMs}`; if (!layersMemo.has(key)) layersMemo.set(key, JSON.parse(readFileSync(file, 'utf8')).parts || {}); return layersMemo.get(key); } catch { return {}; }
+};
 // One clock for the whole build: a layer near its age limit must not be fresh on one page and stale on the next (12-10: an orphan page failed the site tests).
 export const BUILD_NOW = new Date();
 // the older of the data's own time and the fetch, so a re-fetch of an old file does not look new

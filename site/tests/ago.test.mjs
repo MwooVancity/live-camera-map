@@ -23,3 +23,17 @@ test('slow data past its age limit stays shown (marked stale); live warnings do 
   assert.equal(freshPart(parts, 'dwdwarn', now), null, 'a day-old weather warning is not shown as current');
   assert.equal(freshPart(parts, 'travel', now), null, 'over 30 days: hidden');
 });
+
+// 12-14 build speed: the 41 MB layer file and 9 MB health file are parsed once per file version, not once per page.
+import { loadLayers as loadLayersOnce } from '../src/lib/layer-pages.mjs';
+import { writeFileSync as wfs, mkdtempSync, utimesSync } from 'node:fs';
+import { join as pjoin } from 'node:path';
+import { tmpdir } from 'node:os';
+test('loadLayers parses a file once, and again after it changes', () => {
+  const f = pjoin(mkdtempSync(pjoin(tmpdir(), 'll-')), 'layers.json');
+  wfs(f, JSON.stringify({ parts: { a: { rows: [] } } }));
+  const first = loadLayersOnce(f);
+  assert.equal(loadLayersOnce(f), first, 'second call reuses the parsed object');
+  wfs(f, JSON.stringify({ parts: { b: { rows: [] } } })); utimesSync(f, new Date(), new Date(Date.now() + 5000));
+  assert.ok(loadLayersOnce(f).b, 'a changed file is read again');
+});

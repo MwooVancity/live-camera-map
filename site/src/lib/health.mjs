@@ -2,7 +2,7 @@
 // Beats Argos by: every camera shows its own checked status from our checker (a 200 HTML page counts as failed), and the
 // block is hidden, never shown as current, when the last run is older than 24 h at build.
 // ONE function (`cityHealth`, through `tally`) computes every count the block shows.
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { countsBy } from '../../../ops/importers/lib/registry.mjs';
 import { CONFIG } from '../../../ops/health/check.mjs';
@@ -41,11 +41,14 @@ export const linkCheckText = ({ block, reason }) => (block ? `Link check by us: 
 const healthFile = () => process.env.HEALTH_FILE || resolve(process.cwd(), '../data/health/health.json');
 
 // Returns the parsed file or null (missing, unreadable, wrong shape, not a complete run).
+const healthMemo = new Map();
 export function loadHealth() {
   try {
     const f = healthFile();
     if (!existsSync(f)) return null;
-    const h = JSON.parse(readFileSync(f, 'utf8'));
+    const key = `${f}|${statSync(f).mtimeMs}`; // 12-14: parsed once per file version (9 MB, read by every city page)
+    if (!healthMemo.has(key)) healthMemo.set(key, JSON.parse(readFileSync(f, 'utf8')));
+    const h = healthMemo.get(key);
     return h && h.runOk === true && Number.isFinite(Date.parse(h.generatedAt)) && h.cameras && typeof h.cameras === 'object' ? h : null;
   } catch { return null; }
 }
