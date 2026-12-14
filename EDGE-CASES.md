@@ -43,7 +43,7 @@ Map layers
 Site pages
 - No real phone yet (P11, owner checklist).
 - Index check before noindex comes off (sitemap, robots, canonicals on godsatlas.com): not run.
-- Page speed (Lighthouse) not run since the move to godsatlas.com.
+- Lighthouse 12-14 (phone): home 97/100 a11y/best, Atlanta 100/100, layout shift 0.05; SEO 69 = noindex only. "Show all" button spacing fixed (index.astro). Speed score not run (tool excludes it).
 - Accessibility only by tests (S30), never with a real screen reader.
 - 5,365 cameras show "not checked" on the status page.
 Licences and data
@@ -51,5 +51,5 @@ Licences and data
 - OpenSky terms page itself unread (403): decision rests on their API docs and our 12-07 row.
 - Snow depth: NOAA's provisional values shown as-is (60.7 in on the Maryland coast).
 Operations
-- Server disk, memory and backups: not checked this week.
+- Server 12-14: disk 22%, memory 1.3 of 1.9 GB free, up 8 days, 3 containers healthy. No backup of the server (it rebuilds from git). gh-trigger cron idle (no token); its production line removed (chain does it).
 - Nothing alerts us if OpenSky or Open Waters stop answering, beyond the next browser run.
