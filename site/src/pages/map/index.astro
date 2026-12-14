@@ -64,6 +64,7 @@ const near = buildEntries(cameras).filter((e) => e.kind === 'city' || e.kind ===
     // bare ?lib= links have no &name=: use the engine title, not 'Map'
     if (why && !new URLSearchParams(location.search).has('name')) layer.name = title;
     if (why) { const n = document.getElementById('layer-empty'); n.textContent = `${layer.name}: not available yet. Reason: ${why}`; n.hidden = false; }
+    else if (layer?.limit) { const n = document.getElementById('layer-empty'); n.textContent = layer.limit; n.hidden = false; }
     const p = parseMapParams(location.search);
     const frame = document.querySelector('iframe.map');
     // ponytail: frame 'load' fires before GEV draws (a grey box showed after 1.5 s on the live site 2026-11-28), so wait 5 s. No signal from inside the cross-origin frame.
