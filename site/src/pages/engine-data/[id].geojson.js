@@ -57,7 +57,7 @@ export { emptyReason };
 export function GET({ params }) {
   const g = GLOBE[params.id], p = freshPart(loadLayers(), params.id);
   // one-reading layers (engine-charts.mjs): stale or missing = 0 features, same as the rest
-  if (CHARTS[params.id]) return new Response(JSON.stringify({ type: 'FeatureCollection', features: p?.rows ? CHARTS[params.id].features(p).map(forCard) : [] }), { headers: { 'Content-Type': 'application/geo+json' } });
+  if (CHARTS[params.id]) return new Response(JSON.stringify({ type: 'FeatureCollection', features: p?.rows ? CHARTS[params.id].features(p).map((f) => ({ ...f, properties: { time: timeOf({}, p), ...f.properties } })).map(forCard) : [] /* 12-14: dated data stays shown, so chart points carry the data time too */ }), { headers: { 'Content-Type': 'application/geo+json' } });
   const { gate, features } = layerFeatures(params.id, MAX, p, g);
   return new Response(JSON.stringify({ type: 'FeatureCollection', sourceCount: gate.sourceCount, keptCount: features.length, capped: gate.capped, features }), { headers: { 'Content-Type': 'application/geo+json' } });
 }

@@ -14,3 +14,12 @@ test('flights no longer claims the world view is empty once OpenSky is on (owner
   const { layerOf } = await import('../src/lib/layers.mjs');
   assert.equal(layerOf('?layer=flights').limit, null);
 });
+
+test('slow data past its age limit stays shown (marked stale); live warnings do not (owner 12-14)', async () => {
+  const { freshPart } = await import('../src/lib/layer-pages.mjs');
+  const now = Date.parse('2026-12-14T12:00:00Z');
+  const parts = { nukeout: { asof: '2026-12-05T00:00:00Z', rows: [{}] }, dwdwarn: { asof: '2026-12-13T00:00:00Z', rows: [{}] }, travel: { asof: '2026-10-01T00:00:00Z', rows: [{}] } };
+  assert.equal(freshPart(parts, 'nukeout', now)?.stale, true, '9-day-old EIA report is shown, dated');
+  assert.equal(freshPart(parts, 'dwdwarn', now), null, 'a day-old weather warning is not shown as current');
+  assert.equal(freshPart(parts, 'travel', now), null, 'over 30 days: hidden');
+});

@@ -8,7 +8,7 @@ const now = new Date('2026-12-11T12:00:00Z');
 const row = { lat: 1, lon: 2 };
 test('no data file: reason says not fetched yet', () => assert.match(emptyReason('quakes', {}, now), /not fetched/));
 test('stale copy: reason names its time and that it is hidden', () =>
-  assert.match(emptyReason('quakes', { quakes: { asof: '2026-12-01T00:00:00Z', rows: [row] } }, now), /2026-12-01 00:00 UTC.*too old/));
+  assert.match(emptyReason('quakes', { quakes: { asof: '2026-12-01T00:00:00Z', rows: [row] } }, now), /2026-12-01 00:00 UTC.*out of date/));
 test('fresh but source listed nothing: reason says so with the check time', () =>
   assert.match(emptyReason('quakes', { quakes: { asof: '2026-12-11T11:00:00Z', rows: [] } }, now), /listed nothing.*2026-12-11 11:00 UTC/));
 test('rows without positions: reason says no map positions', () =>
@@ -32,6 +32,6 @@ test('bare /map/?lib= (no &name=) names the layer by its engine title, not "Map"
 test('airquality empty: reason says the source listed nothing', () =>
   assert.match(emptyReason('airquality', { airquality: { asof: '2026-12-11T11:00:00Z', rows: [] } }, now), /listed nothing/));
 test('airquality older than its age limit: reason says too old', () =>
-  assert.match(emptyReason('airquality', { airquality: { asof: '2026-12-09T00:00:00Z', rows: [row] } }, now), /too old/));
+  assert.match(emptyReason('airquality', { airquality: { asof: '2026-12-09T00:00:00Z', rows: [row] } }, now), /out of date/));
 test('airquality fresh rows: no message', () =>
   assert.equal(emptyReason('airquality', { airquality: { asof: '2026-12-11T11:00:00Z', rows: [row] } }, now), null));

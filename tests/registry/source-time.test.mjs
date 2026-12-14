@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { engineEntries, TILES } from '../../ops/deploy/engine-layers.mjs';
-import { MAX_AGE_H, loadLayers } from '../../site/src/lib/layer-pages.mjs';
+import { MAX_AGE_H, loadLayers, freshPart } from '../../site/src/lib/layer-pages.mjs';
 import { presentLibraryProperties } from '../../gev/src/library/formats.js';
 
 const siteDir = fileURLToPath(new URL('../../site/', import.meta.url));
@@ -71,7 +71,8 @@ try {
   let n = 0;
   for (const { params } of route.getStaticPaths()) for (const f of await get(params.id)) {
     // A7: every served layer is within its max age (stale ones are hidden by freshPart; this proves it)
-    assert.deepEqual(ageProblems({ [params.id]: real[params.id] }, Date.now()), [], `${params.id}: served while stale`);
+    // 12-14: slow data past its limit is served on purpose, marked stale (freshPart); live parts must still be in date
+    if (!freshPart(real, params.id, new Date())?.stale) assert.deepEqual(ageProblems({ [params.id]: real[params.id] }, Date.now()), [], `${params.id}: served while stale`);
     n++; assert.match(f.properties.time, /^(list checked )?\d{4}-\d\d-\d\d \d\d:\d\d UTC$/, `${params.id}: feature without a source time`);
   }
   console.log(`source-time: ${n} real features all carry a source time; line, fallback and card checks pass`);

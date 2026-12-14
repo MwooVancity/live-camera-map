@@ -13,7 +13,7 @@ export function emptyReason(id, parts = loadLayers(), now = BUILD_NOW) {
   if (CHARTS[id] ? p?.rows && CHARTS[id].features(p).length : rowsOf(id, p, now).length) return null;
   if (!raw || !Array.isArray(raw.rows)) return 'our scheduled job has not fetched this source yet.';
   const t = raw.asof || raw.fetchedAt;
-  if (!p) return `our last copy from the source${t ? ` (${at(t)})` : ''} is too old to show, so we hide it until the next good fetch.`;
+  if (!p) return `no current data: this is a live layer and the source's last update${t ? ` (${at(t)})` : ''} is out of date, so we do not show it as current. It comes back with the source's next update.`;
   if (!raw.rows.length) return `the source listed nothing at our last check${t ? ` (${at(t)})` : ''}.`;
   return id === 'fires' ? 'no listed fire is still burning and updated in the last 30 days.' : 'the source gave no map positions at our last check.';
 }

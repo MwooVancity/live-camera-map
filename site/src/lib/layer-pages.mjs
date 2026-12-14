@@ -40,8 +40,13 @@ export function freshPart(parts, id, now = BUILD_NOW) {
   if (!p || !Array.isArray(p.rows)) return null;
   if (max === null) return p;
   const t = Date.parse(p.asof || p.fetchedAt);
-  return max !== undefined && Number.isFinite(t) && now - t <= max * 36e5 && t - now <= 36e5 ? p : null;
+  if (max !== undefined && Number.isFinite(t) && now - t <= max * 36e5 && t - now <= 36e5) return p;
+  // 12-14 owner ("too old to show? what the fuck"): never swap good data for nothing. Slow-changing data stays, dated, up to 30 days;
+  // only live warnings and moving things are hidden once out of date (an expired warning shown as current misleads).
+  return max !== undefined && !LIVE_ONLY.has(id) && Number.isFinite(t) && now - t <= 30 * 864e5 && t - now <= 36e5 ? { ...p, stale: true } : null;
 }
+// parts whose old copy would mislead a visitor: warnings, alerts and live positions
+export const LIVE_ONLY = new Set(['alerts', 'dwdwarn', 'jmawarn', 'caalerts', 'wmowarn', 'floodeng', 'rivflood', 'tsunami', 'faastatus', 'borderwait', 'aurora', 'spacewx', 'flights', 'cityplanes', 'milair', 'trains', 'trainsus', 'transitus', 'bikes', 'sondes', 'pegel', 'buoycams', 'sun', 'fires', 'cyclones', 'news', 'imocams', 'rivercams', 'emscfelt', 'quakes', 'airquality', 'aqhi', 'snowdepth', 'safecast', 'ships']);
 const when = (t) => (t ? t.slice(0, 16).replace('T', ' ') + ' UTC' : '');
 const n = (x) => x.toLocaleString('en-US');
 const STATES = { CA: ['california', 'California'], WA: ['washington-state', 'Washington'], OR: ['oregon', 'Oregon'], GA: ['georgia', 'Georgia'], IA: ['iowa', 'Iowa'], MD: ['maryland', 'Maryland'], DE: ['delaware', 'Delaware'], LA: ['louisiana', 'Louisiana'], TX: ['texas-highways', 'Texas'] };
@@ -61,7 +66,7 @@ const camCell = (cams, p, km) => { const k = near(cams, p, km); return k ? { tex
 // tables for one topic page: { id, title, note, head, rows: [cell], more, asof, credit }; a cell is text or { text, href } or a list of them
 export function tablesOf(silo, parts, cams, regionHref, now = BUILD_NOW) {
   const out = [];
-  const add = (id, t) => { const p = freshPart(parts, id, now); if (p && (p.rows.length || id === 'fires' || id === 'cyclones' || id === 'airquality')) out.push({ id, asof: p.asof || (MAX_AGE_H[id] === null ? null : p.fetchedAt), credit: p.credit, ...t(p) }); };
+  const add = (id, t) => { const p = freshPart(parts, id, now); if (p && (p.rows.length || id === 'fires' || id === 'cyclones' || id === 'airquality')) out.push({ id, stale: !!p.stale, asof: p.asof || (MAX_AGE_H[id] === null ? null : p.fetchedAt), credit: p.credit, ...t(p) }); };
   for (const id of silo.parts) {
     if (id === 'alerts') add(id, (p) => ({ title: 'US weather alerts in force', note: `${n(p.total)} alerts at the time below. The National Weather Service decides; open its page for the text.`, head: ['Alert', 'How many', 'States'], rows: [...p.rows].sort((a, b) => b.areas.some((x) => US.includes(x)) - a.areas.some((x) => US.includes(x)) || b.n - a.n).map((r) => { const st = r.areas.filter((a) => US.includes(a)); return [r.event, n(r.n), st.length ? st.map((a) => (STATES[a] ? { text: STATES[a][1], href: regionHref(STATES[a][0]) } : a)) : 'sea areas only']; }), link: { text: 'National Weather Service alerts', href: 'https://www.weather.gov/alerts' } }));
     if (id === 'news') add(id, (p) => ({ title: `Most reported stories, latest two days (${p.rows.length})`, note: 'Most mentioned first. Headlines are the publishers\u2019 own; places are worked out by computer (GDELT Project).', head: ['Headline', 'Where', 'Reports', 'When'], rows: p.rows.slice(0, 30).map((r) => [{ text: r.headline, href: r.url }, r.place, r.mentions ? n(r.mentions) : '', when(r.time)]), more: Math.max(0, p.rows.length - 30) }));

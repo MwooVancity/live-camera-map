@@ -5,7 +5,8 @@ import { SITE_NAME } from '../../config.mjs';
 import { cameras } from '../../lib/data.mjs';
 import { regionRoute } from '../../lib/pages.mjs';
 import { LAYERS, SEEN, layerUrl } from '../../lib/layers.mjs';
-import { SILOS, loadLayers, tablesOf, freshPart } from '../../lib/layer-pages.mjs';
+import { SILOS, loadLayers, tablesOf, freshPart, GLOBE } from '../../lib/layer-pages.mjs';
+import { emptyReason } from '../../lib/empty-reason.mjs';
 import { layerPagesFor, layerPage, layerPageRoute } from '../../lib/layer-single.mjs';
 
 export function getStaticPaths() { return SILOS.map((silo) => ({ params: { silo: silo.slug }, props: { silo } })); }
@@ -13,6 +14,8 @@ const { silo } = Astro.props;
 const roadCams = cameras.filter((c) => !c.regionSlug.endsWith('-rivers'));
 const parts = loadLayers();
 const tables = tablesOf(silo, parts, roadCams, regionRoute);
+// 12-14: say which list is missing and why, instead of one vague line
+const missing = silo.parts.filter((id) => !tables.some((t) => t.id === id)).map((id) => ({ name: GLOBE[id]?.name || id, why: emptyReason(id, parts) || 'the source listed nothing at our last check.' }));
 const layers = silo.layers.map((id) => LAYERS.find((l) => l.id === id));
 const singles = layerPagesFor(silo.slug).filter((p) => layerPage(p, parts, roadCams)); // only pages that were built
 const route = `/layers/${silo.slug}/`;
@@ -36,11 +39,11 @@ const hrs = (t) => { const h = Math.round((Date.now() - Date.parse(t)) / 36e5); 
       {t.rows.length > 0 && <div class="scroll" tabindex="0" role="region" aria-label={t.title}><table class="stack"><thead><tr>{t.head.map((h) => <th>{h}</th>)}</tr></thead>
       <tbody>{t.rows.map((r) => <tr>{r.map((c, k) => <td data-h={t.head[k]}>{(Array.isArray(c) ? c : [c]).map((x, i) => <>{i > 0 && ', '}{typeof x === 'string' ? x : <a href={x.href} rel="noopener">{x.text}</a>}</>)}</td>)}</tr>)}</tbody></table></div>}
       {t.more > 0 && <p class="meta">and {t.more} more, on the globe.</p>}
-      <p class="meta">{t.asof ? `Data time ${t.asof.slice(0, 16).replace('T', ' ')} UTC. Rebuilt about every three hours. ` : 'A fixed snapshot that ships with the globe. '}Source: {t.credit}.</p>
+      <p class="meta">{t.asof ? `Data time ${t.asof.slice(0, 16).replace('T', ' ')} UTC. ${t.stale ? 'The source has not sent anything newer since then. ' : 'Rebuilt about every three hours. '}` : 'A fixed snapshot that ships with the globe. '}Source: {t.credit}.</p>
     </section>
   ))}
   {!tables.length && <p class="notice">No data to show yet: the source has not answered recently. The traffic cameras below still work.</p>}
-  {tables.length < silo.parts.length && <p class="meta">A list whose data is too old to show is left out here.</p>}
+  {missing.length > 0 && <p class="meta">Not shown here right now: {missing.map((m) => `${m.name}: ${m.why}`).join(' ')}</p>}
   <h2>Other layers</h2>
   <ul class="road-chips">{SILOS.filter((x) => x !== silo).map((x) => <li><a href={`/layers/${x.slug}/`}>{x.name}</a></li>)}<li><a href="/cameras/">Traffic cameras</a></li></ul>
   <p class="meta">The globe is built on the open-source God's Eye View. Each globe layer was opened and seen working on {SEEN}. <a href="/globe/">What the globe shows and what it does not</a></p>

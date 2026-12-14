@@ -7,7 +7,7 @@ const root = new URL('../../', import.meta.url);
 const now = new Date('2026-12-10T12:00:00Z');
 const id = Object.keys(MAX_AGE_H).find((k) => MAX_AGE_H[k] === 24);
 // 1. a fresh fetch of an old record is still old: the source's own time wins over the fetch time
-assert.equal(freshPart({ [id]: { rows: [{}], asof: '2026-12-02T00:00:00Z', fetchedAt: now.toISOString() } }, id, now), null, 'old asof + new fetch must be stale');
+{ const r = freshPart({ [id]: { rows: [{}], asof: '2026-12-02T00:00:00Z', fetchedAt: now.toISOString() } }, id, now); assert.ok(r === null || r.stale === true, 'old asof + new fetch must be hidden or marked stale (12-14: slow data stays, dated)'); }
 assert.ok(freshPart({ [id]: { rows: [{}], asof: '2026-12-10T06:00:00Z' } }, id, now), 'a 6 h old record must be fresh');
 // 2. a time in the future is not "fresh"
 assert.equal(freshPart({ [id]: { rows: [{}], asof: '2026-12-11T12:00:00Z' } }, id, now), null, 'future time must not count as fresh');
