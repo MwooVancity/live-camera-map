@@ -10,7 +10,7 @@ import { chromium } from 'playwright';
 import { shard } from './shard.mjs';
 import { cardSeen, paintedNear } from './card-seen.mjs';
 // 12-13 engine reader on live files (source.js view filter): Seattle has 0 mines and 1 peak; Denver 4 mines, Alps 590 peaks, Denver 620 parks
-const ZOOM_AT = { 'ga-jmacams': [36.2, 138.3, 900000], 'ga-jmawarn': [36.2, 138.3, 1500000], /* 12-14: Japan faced away, never seen drawn */ 'ga-mines-all': [39.75, -105.0, 30000], 'ga-peaks-all': [46.05, 7.85, 30000], 'ga-powerplants-all': [46.05, 7.85, 30000], 'ga-parks-all': [39.75, -105.0, 30000] };
+const ZOOM_AT = { 'ga-volcanoes': [52.08, -176.11, 2500000], 'ga-tsunami': [51.1, 176.6, 2500000], 'ga-sun': [-23.27, 161.75, 4000000], 'ga-spacewx': [-23.27, 160.25, 4000000], 'ga-drought': [39.5, -98.35, 4000000], /* 12-14: 1-3 point layers, open over their points */ 'ga-jmacams': [36.2, 138.3, 900000], 'ga-jmawarn': [36.2, 138.3, 1500000], /* 12-14: Japan faced away, never seen drawn */ 'ga-mines-all': [39.75, -105.0, 30000], 'ga-peaks-all': [46.05, 7.85, 30000], 'ga-powerplants-all': [46.05, 7.85, 30000], 'ga-parks-all': [39.75, -105.0, 30000] };
 
 const MAP = (process.env.MAP_URL || 'https://live.godsatlas.com').replace(/\/$/, '');
 const OUT = 'browser-report';

@@ -38,7 +38,7 @@ Map layers
 - nukeout cause (EIA report older than 72 h) is a guess until the rebuild log line "nukeout: EIA newest day" shows it.
 - 26 layer views never had a point clicked (tile layers, -all zoom layers, 1-3 point layers off view): their cards are unseen.
 - 174 test views hit the 2-minute cap (drag/search skipped): cap now 4 min, proven at the next full run.
-- Links inside cards (camera pictures, source pages) never clicked by the test.
+- Card links 12-14: 43 of 46 layers open (one link each, script). Refused the script: iNaturalist 403, NGA ports 503, NASA SDO timeout; guess: bot blocks, a browser may open them (unchecked).
 - OpenSky from our Hetzner server: works today (943 KB); their anonymous daily limit and possible blocking of hosting providers unread (terms page 403).
 - Engine banners a visitor can see (Overpass "temporarily unavailable", "LOAD FAILED"), shipwreck raw-id title, stacked cards: not decided.
 Site pages

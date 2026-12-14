@@ -7,12 +7,17 @@ import { readFileSync } from 'node:fs';
 const GATES = ['Gates that must pass before anything deploys', 'Check the build that is uploaded', 'node ops/harness/page-gate.mjs', 'The live domain must load', 'Map result'];
 
 export function hiddenGates(yml) {
-  const steps = yml.split(/\n\s{6}- /).slice(1); // ponytail: text split on step starts; a YAML parser if steps nest deeper
+  const steps = yml.split(/\n\s{6}- /).slice(1).map((s) => s.split(/\n {0,4}(?=[\w#])/)[0]); // ponytail: text split on step starts, cut at the next job (12-14: the chain job's continue-on-error was read as Map result's)
   return GATES.filter((g) => { const s = steps.find((x) => x.includes(g)); return !s || /\n\s+continue-on-error:\s*true/.test(s.split('\n      - ')[0]) || /^continue-on-error/.test(s); });
 }
 
 test('deploy gates have no step-level continue-on-error', () => {
   assert.deepEqual(hiddenGates(readFileSync(new URL('../../.github/workflows/production.yml', import.meta.url), 'utf8')), []);
+});
+
+test('a job after the last gate does not leak its continue-on-error into the gate', () => {
+  const yml = 'jobs:\n  d:\n    steps:\n      - name: Map result\n        run: x\n  chain:\n    continue-on-error: true\n';
+  assert.ok(!hiddenGates(yml).includes('Map result'));
 });
 
 test('guard catches a hidden gate (fails without the regex)', () => {
