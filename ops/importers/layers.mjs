@@ -511,6 +511,7 @@ export const PARTS = {
       const at = new Map(); for (const p of list(d?.pos, 'nukeout')) { const k = String(p.plantid); if (!at.has(k) && Number.isFinite(+p.latitude) && Number.isFinite(+p.longitude)) at.set(k, [num(+p.latitude), num(+p.longitude)]); }
       const outRows = rows.filter((r) => r.period === day).map((r) => { const ll = at.get(String(r.facility)) || []; return { id: s(String(r.facility), 10), name: s(r.facilityName, 80), cap: num(+r.capacity), out: num(+r.outage), pct: num(+r.percentOutage), day, lat: ll[0] ?? null, lon: ll[1] ?? null }; }).filter((r) => r.lat !== null && r.lon !== null);
       if (outRows.length < 20) throw new Error('nukeout: only ' + outRows.length + ' plants with a position');
+      console.log('nukeout: EIA newest day ' + day + ', ' + outRows.length + ' plants'); /* 12-14: page hid it as older than 72 h; this line shows EIA's lag at each rebuild */
       return { asof: day + 'T00:00:00Z', rows: outRows };
     },
   },

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { isEnabled, RESTRICT_RE } from './gate.mjs';
+import { isEnabled, RESTRICT_RE , noAdsOk } from './gate.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const { sources } = JSON.parse(readFileSync(resolve(root, 'data/source-permissions.json'), 'utf8'));
@@ -49,7 +49,7 @@ test('inventory: ids are unique', () => {
 
 // Sources the owner named as restricted must exist in the inventory and be disabled.
 const NAMED = [
-  ['OpenSky', /opensky/i],
+  // OpenSky left this list 12-14: owner approval while the site has no ads (gate.mjs noAdsOk)
   ['FL511', /fl511/i],
   ['NYC DOT', /nyc dot/i],
   ['Houston TranStar', /transtar/i],
@@ -157,7 +157,7 @@ test('B6: a restricted licence text is never opened by an owner approval', () =>
 test('B6: every real owner-approved row matches the recorded approval and has no restricted text', () => {
   const rec = JSON.parse(readFileSync(resolve(root, 'data/owner-approvals.json'), 'utf8'));
   const own = (s) => (rec.sources || []).some((a) => a.id === s.id && a.approvedAt === s.ownerApprovedAt);
-  const bad = sources.filter((s) => s.commercialStatus === 'allowed_per_owner' && ((s.ownerApprovedAt !== rec.approvedAt && !own(s)) || RESTRICT_RE.test(s.licence)));
+  const bad = sources.filter((s) => s.commercialStatus === 'allowed_per_owner' && ((s.ownerApprovedAt !== rec.approvedAt && !own(s)) || (RESTRICT_RE.test(s.licence) && !noAdsOk(s, rec))));
   assert.deepEqual(bad.map((s) => s.id), []);
 });
 

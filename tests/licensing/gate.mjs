@@ -8,12 +8,15 @@ const APPROVALS = fileURLToPath(new URL('../../data/owner-approvals.json', impor
 // Recorded owner approval; null when the file is gone (then every allowed_per_owner row closes).
 export const loadApprovals = () => (existsSync(APPROVALS) ? JSON.parse(readFileSync(APPROVALS, 'utf8')) : null);
 
+// owner 12-14 (OpenSky): a non-commercial licence may open only by a per-source approval whose scope ends the day ads come
+export const noAdsOk = (s, approvals) => Array.isArray(approvals?.sources) && approvals.sources.some((a) => a && a.id === s.id && a.approvedAt === s.ownerApprovedAt && /while the site has no ads/.test(a.scope || ''));
 export function isEnabled(s, today = new Date(), approvals = loadApprovals()) {
   if (!s || s.mustNotShip) return false;
   if (!metadataOk(s)) return false; // P0-4: names, coordinates and links need a quoted permission (rows that carry the field)
   if (s.commercialStatus === 'allowed_per_owner') { // B6: the date must be the recorded approval, and a restricted licence text is out of its scope
-    if (!approvals || !s.ownerApprovedAt || RESTRICT_RE.test(String(s.licence || ''))) return false;
+    if (!approvals || !s.ownerApprovedAt) return false;
     const own = Array.isArray(approvals.sources) && approvals.sources.some((a) => a && a.id === s.id && a.approvedAt === s.ownerApprovedAt); // per-source approval: this id and this date only
+    if (RESTRICT_RE.test(String(s.licence || '')) && !noAdsOk(s, approvals)) return false; // 12-14: a non-commercial source only under a per-source approval limited to 'while the site has no ads'
     if (s.ownerApprovedAt !== approvals.approvedAt && !own) return false;
   }
   else if (s.commercialStatus !== 'allowed_per_doc') return false; // unknown, restricted, anything else: closed

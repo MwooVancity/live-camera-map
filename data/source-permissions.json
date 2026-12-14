@@ -295,24 +295,28 @@
       "section": "Live sources (fetched at runtime — not stored in this repo)",
       "folder": "",
       "licence": "Non-commercial research/education license",
-      "commercialStatus": "restricted",
-      "statusReason": "OpenSky terms: \"Commercial or for-profit entities: Any use by a for-profit or commercial entity\" needs a written agreement (https://opensky-network.org/about/terms-of-use, read 2026-12-07)",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "owner approval 2026-12-14 (data/owner-approvals.json) while the site is free, with no ads and no paid features: OpenSky terms allow non-commercial use; \"Any use by a for-profit or commercial entity\" needs a written agreement (https://opensky-network.org/about/terms-of-use, read 2026-12-07). Block again before any ads.",
       "attribution": "Schäfer et al., _\"Bringing Up OpenSky\"_, IPSN 2014 + opensky-network.org",
       "provenance": "gev/DATA_SOURCES.md:29",
       "reviewedAt": "2026-11-22",
       "reviewedBy": "claude-doc-parse",
       "needsHumanReview": true,
       "mustNotShip": false,
-      "enabled": false,
+      "enabled": true,
       "metadataPermission": {
-        "status": "restricted",
+        "status": "unverified",
         "quote": "",
         "url": "gev/DATA_SOURCES.md:29"
       },
       "imagePermission": {
-        "status": "restricted",
+        "status": "unverified",
         "quote": "",
         "url": ""
+      },
+      "ownerApprovedAt": "2026-12-14",
+      "metadataGrandfather": {
+        "reason": "owner approval 2026-12-14 (data/owner-approvals.json): non-commercial use while free with no ads"
       }
     },
     {

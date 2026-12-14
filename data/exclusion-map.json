@@ -26,25 +26,6 @@
   },
   "groups": [
     {
-      "id": "opensky",
-      "title": "OpenSky Network (restricted, non-commercial)",
-      "mechanism": "server-proxied",
-      "routes": [
-        {
-          "route": "/api/flights/track",
-          "evidence": "gev/server/providers/aircraft/tracks.js:67 (upstream :85)"
-        }
-      ],
-      "probePaths": [
-        "/api/flights/track?icao24=abc123"
-      ],
-      "proxyEnforced": true,
-      "permissionIds": [
-        "opensky-network"
-      ],
-      "note": "2026-12-06: /api/flights is open but OpenSky is unreachable from the container (egress blackhole in docker-compose.yml); only /api/flights/track still reaches OpenSky code, so it stays denied."
-    },
-    {
       "id": "ghostmaps",
       "title": "S2 Underground GhostMaps (CC BY-NC-SA)",
       "mechanism": "server-proxied",

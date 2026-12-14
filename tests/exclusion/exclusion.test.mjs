@@ -164,12 +164,12 @@ test('every restricted/unknown/mustNotShip permission row is classified into an 
   assert.ok(bad.length >= 15, 'expected the 15+ restricted rows that owner approval never covers (2026-11-24: unknown rows were approved, restricted stay closed)');
   const grouped = new Set(real.map.groups.flatMap((g) => g.permissionIds));
   assert.deepEqual(bad.filter((s) => !grouped.has(s.id)).map((s) => s.id), []);
-  for (const need of ['opensky-network', 'google-news-rss']) assert.ok(grouped.has(need), need);
+  for (const need of ['google-news-rss']) /* OpenSky left 12-14: owner approval while no ads */ assert.ok(grouped.has(need), need);
 });
 
 test('named restricted sources are each denied on every route we know serves them', () => {
   const must = {
-    opensky: ['/api/flights/track?icao24=abc123'], ghostmaps: ['/api/ghostmaps/catalog'], inaturalist: ['/api/inaturalist/grid'], 'google-news': ['/api/regional-brief'],
+    ghostmaps: ['/api/ghostmaps/catalog'], inaturalist: ['/api/inaturalist/grid'], 'google-news': ['/api/regional-brief'],
     'imf-portwatch': ['/api/library/data/imf-portwatch-chokepoints'], telegeography: ['/src/data/local_data/telegeography_submarine_cables/cable-geo.json'],
     'bhote-koshi': ['/events/bhote-koshi-2026/event.json'], 'nyc-dot': ['/api/cctv/frame/nyc-1', '/api/cctv/media/nyc-1', '/api/cctv/stream/nyc-1'],
   };
@@ -186,10 +186,11 @@ test('named restricted sources are each denied on every route we know serves the
 
 // /api/flights is open only because OpenSky cannot be reached from the gev container; without these lines it would serve OpenSky data
 export const openskyBlocked = (compose) => ['opensky-network.org', 'auth.opensky-network.org'].every((h) => new RegExp(`^\\s+- "${h.replace(/\./g, '\\.')}:127\\.0\\.0\\.1"$`, 'm').test(compose));
-test('OpenSky hosts are blackholed in the gev container while /api/flights is open; removing a line FAILS', () => {
+test('OpenSky reachable only with the owner approval (12-14: no ads); otherwise blackholed', () => {
   const compose = read('ops/deploy/docker-compose.yml');
   const m = nginxModel(real.nginxText);
-  if (nginxAllows(m, 'GET', '/api/flights')) assert.ok(openskyBlocked(compose), '/api/flights is open but OpenSky is not blackholed');
+  const ok = JSON.parse(read('data/owner-approvals.json')).sources.some((s) => s.id === 'opensky-network' && /no ads/.test(s.scope));
+  if (nginxAllows(m, 'GET', '/api/flights')) assert.ok(openskyBlocked(compose) || ok, '/api/flights is open, OpenSky is not blackholed and has no owner approval');
   assert.equal(openskyBlocked(compose.replace('"auth.opensky-network.org:127.0.0.1"', '"x:127.0.0.1"')), false);
   assert.equal(nginxAllows(m, 'GET', '/api/flights/track?icao24=abc123'), false);
 });
@@ -244,9 +245,9 @@ test('FIXTURE: a new restricted permission row with no exclusion group makes the
 
 test('FIXTURE: justifying a route with a restricted source makes the check FAIL', () => {
   const map = clone(real.map);
-  map.routeJustification.weather.sourceIds.push('opensky-network');
+  map.routeJustification.weather.sourceIds.push('google-news-rss');
   const v = checkExclusion({ ...real, map });
-  assert.ok(v.some((x) => x.includes('route weather') && x.includes('opensky-network')), v.join('\n'));
+  assert.ok(v.some((x) => x.includes('route weather') && x.includes('google-news-rss')), v.join('\n'));
 });
 
 test('FIXTURE: an allow rule line the model cannot parse makes the check THROW (never a silent pass)', () => {
