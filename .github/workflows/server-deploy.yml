@@ -101,6 +101,15 @@ jobs:
           EOF
           } | ssh -i ~/.ssh/id -o BatchMode=yes -o StrictHostKeyChecking=yes "root@$HOST_IP" bash -s
 
+      # The engine's built files are renamed after the build (rebrand-dist.mjs) under the same hashed names, which Cloudflare caches for a year:
+      # without this purge a rebrand change never reaches visitors (12-13: ships credit stayed "AISStream.io" at the edge, right on the server).
+      - name: Purge the map host from the Cloudflare cache
+        if: steps.gate.outputs.go == '1'
+        continue-on-error: true
+        run: |
+          zone=$(curl -s -H "Authorization: Bearer $CF_TOKEN" "https://api.cloudflare.com/client/v4/zones?name=$(echo "$MAP_HOST" | awk -F. '{print $(NF-1)"."$NF}')" | jq -r '.result[0].id')
+          curl -s -X POST -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" "https://api.cloudflare.com/client/v4/zones/$zone/purge_cache" --data "{\"hosts\":[\"$MAP_HOST\"]}" | jq -c '{success, errors}'
+
       # The deploy is green only when the public hostname passes the same health check the runbook uses.
       - name: Public health check
         if: steps.gate.outputs.go == '1'
