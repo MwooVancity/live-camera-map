@@ -103,7 +103,7 @@ export function nowRows(parts, now = BUILD_NOW) {
 // Per-layer places (used by layer-single.mjs for the page list and the engine link): one entry per part that has places.
 // Item: [lat, lon, size 0..1, title, [card lines], source link, link text]. Every card says when and how many road cameras are near.
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
-const ago = (t, now) => { const h = Math.round((now - Date.parse(t)) / 36e5); return !t ? 'Time unknown' : h < 1 ? 'Under an hour ago' : h < 48 ? h + ' hours ago' : Math.round(h / 24) + ' days ago'; };
+export const ago = (t, now) => { const h = Math.round((now - Date.parse(t)) / 36e5); return !t ? 'Time unknown' : h < 1 ? 'Under an hour ago' : h === 1 ? '1 hour ago' : h < 48 ? h + ' hours ago' : Math.round(h / 24) + ' days ago'; };
 const title = (t) => String(t || '').toLowerCase().replace(/(^|[\s,(/-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
 const cams100 = (cams, r) => { const k = near(cams, r, 100); return k ? n(k) + ' road cameras within 100 km' : 'No road cameras listed within 100 km'; };
 const day = (t, back = 0) => new Date(Date.parse(t) - back * 864e5).toISOString().slice(0, 10);
