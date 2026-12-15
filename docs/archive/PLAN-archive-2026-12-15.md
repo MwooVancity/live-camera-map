@@ -7,3 +7,10 @@
 - P2f link crawl DONE 12-14: 266 built pages, 10,249 internal links, 0 broken (map frame links skipped).
   P2h done 12-14: About "Using this site" (information only, emergencies to official warnings, sources' terms apply; test). npm audit: 8 warnings all via Astro (build tool, not served; fix = Astro 7 major): upgrade after launch with a full test run. Snow 60.7 in: NOAA's own provisional value, shown as published (decided).
   topic pages DONE 12-14: one "Open on the 3D globe" button, duplicate globe chips removed, name matches breadcrumb (test). Was: breadcrumb "Earthquakes and fires" vs h1 "Earthquakes and wildfires"; 11 pill buttons, duplicates ("X map" and "Open on the globe: X"); needs a live count + one globe button first.
+
+## Moved from plan.md 12-15 (P2a rounds 3-6 history)
+  rounds 3-4 (12-14): REJECT both, fewer issues each. Left: hero globe cut off under empty band; small story globes look like stock; raw camera ids; style stops after screen 1.
+  4 rounds of CSS tweaks = wrong target (rule): next, a design spec taken from the engine own UI styles (tokens, panels, type), applied to shared components, then one critic round.
+- P2a round 5 (12-14): engine spec tokens applied (neutral glass, 8% borders, blur 24px, #00d4ff); whole globe on phone. Critic r5 REJECT, small items: fixed country padding, glass main button, repeated label, globe under tab bar.
+  Round 6 (12-14): captions road+town, story globes framed; critic REJECT narrowly (screen 1 ~80%). Critics now contradict each other (r4 picture-first, r6 heading-first): homepage loop stopped by the 3-round rule; next homepage pass only from your phone look-and-tick (P11) or a new reference.
+  Was open for round 6: raw camera ids in captions (Sly_Park_ED50_EB_1); hero globe-first with search in a glass tray; small story globes framed; then same bar on /layers/, a topic page, a city page, /status/.
