@@ -518,30 +518,28 @@
       "name": "CelesTrak",
       "section": "Live sources (fetched at runtime — not stored in this repo)",
       "folder": "",
-      "licence": "US-government-origin data, no license; citation requested",
-      "commercialStatus": "allowed_per_owner",
-      "statusReason": "owner approval 2026-11-24 (data/owner-approvals.json); licence was unclear in the doc",
-      "attribution": "\"CelesTrak (celestrak.org), Dr. T.S. Kelso\"",
-      "provenance": "gev/DATA_SOURCES.md:36",
-      "reviewedAt": "2026-11-24",
-      "reviewedBy": "claude-doc-parse",
+      "licence": "Written permission (email 2026-11-27, Dr. T.S. Kelso): \"Commercial use of any data on CelesTrak is allowed, just like it is for general users—as long as it is done in compliance with usage policy\"",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "written yes from Dr. T.S. Kelso, 2026-11-27 (Gmail thread 1a20d91ee4c1b847): commercial use allowed under the usage policy; saved 2026-12-14",
+      "attribution": "\"Orbital data from CelesTrak\" with a link to celestrak.org (requested in the 2026-11-27 email)",
+      "provenance": "gev/DATA_SOURCES.md:36; https://celestrak.org/usage-policy.php (email 2026-11-27)",
+      "reviewedAt": "2026-12-14",
+      "reviewedBy": "claude-email-read",
       "needsHumanReview": true,
       "ownerApprovedAt": "2026-11-24",
       "mustNotShip": false,
       "enabled": true,
       "metadataPermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": "gev/DATA_SOURCES.md:36"
+        "status": "allowed",
+        "quote": "Commercial use of any data on CelesTrak is allowed, just like it is for general users—as long as it is done in compliance with usage policy",
+        "url": "https://celestrak.org/usage-policy.php (email 2026-11-27)"
       },
       "imagePermission": {
         "status": "unverified",
         "quote": "",
         "url": ""
       },
-      "metadataGrandfather": {
-        "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear, so no sentence permits publishing names and coordinates"
-      }
+      "donationRequest": "If/when profiting: a voluntary monthly donation of $100 or more is asked (not a condition). Owner money decision."
     },
     {
       "id": "nasa-3d-resources-public-models-iss-glb",
