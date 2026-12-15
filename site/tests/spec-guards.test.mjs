@@ -1,7 +1,7 @@
 // SPEC S5, S6, S8 guards (12-14: they were "Guard: todo"). Read the built site (npm run build first).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DIST, readPages } from './helpers.mjs';
 const built = existsSync(join(DIST, 'index.html'));
@@ -44,4 +44,10 @@ test('quiet layer pages are noindex and left out of the sitemap (12-15)', async 
   const { readFileSync } = await import('node:fs');
   assert.match(readFileSync(new URL('../src/pages/sitemap.xml.js', import.meta.url), 'utf8'), /filter\(\(x\) => layerIndexable\(x\.d\)\)/);
   assert.match(readFileSync(new URL('../src/pages/layers/[silo]/[layer].astro', import.meta.url), 'utf8'), /noindex=\{!layerIndexable\(d\)\}/);
+});
+
+test('_headers never noindexes godsatlas.com itself; only old domains (12-15 go-live guard)', () => {
+  const h = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
+  const blocks = h.split(/\n(?=\S)/).filter((b) => /X-Robots-Tag/i.test(b));
+  for (const b of blocks) assert.match(b.split('\n')[0], /^https:\/\/(www\.)?worldtrafficcameras\.|^https:\/\/worldtrafficcameras\.pages\.dev/, `noindex header on: ${b.split('\n')[0]}`);
 });
