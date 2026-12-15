@@ -69,15 +69,16 @@ const unnamedShown = ga.unnamed.slice(0, 6);
 const down = (c) => (hb && hb.statusOf(c.id) === 'unavailable' ? 1 : 0); // a camera whose link does not answer comes after those that do
 const folds = foldsOf([...sorted].sort((x, y) => down(x) - down(y)), cleanLabel).map((f, i, all) => ({ ...f, open: f.open || i === all.findIndex((x) => x.list.length <= 60), list: [...f.list].sort((x, y) => down(x) - down(y)) }));
 const FIRST_ROADS = 8; // the other roads are folded: on a phone 157 buttons stood before the first camera (2026-11-29)
+const fmt = (k) => k.toLocaleString('en-US');
 const plural = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
 ---
 <Base title={`${city} traffic cameras: ${n} official links | ${SITE_NAME}`} description={`${n} ${info.agency} traffic cameras near ${city}, ${regionName}${onRoads && `,${onRoads}`}${top ? `, mostly ${top}` : ''}. Official links, last updated ${regionDate}.`} route={cityRoute(region, city)} crumbs={[{ name: 'All cameras', route: '/cameras/' }, { name: country.countryName, route: countryRoute(country.countrySlug) }, { name: regionName, route: regionRoute(region) }, { name: city, route: cityRoute(region, city) }]} noindex={!isIndexable(n) || !cityIndexed(region, city) || !cityQuality(here).indexable}>
-  <h1>{city} traffic cameras: {n}</h1>
+  <h1>{city} traffic cameras: {fmt(n)}</h1>
   <FreeLine />
   <LiveWall cams={here} health={loadHealth()} title={`Live in ${city} now`} pool={24} />
-  <p class="jump"><a href="#camera-list">All {n} cameras</a>{live.length > 0 && <a href={`#b-${live[0].id}`}>Alerts</a>}</p>
+  <p class="jump"><a href="#camera-list">All {fmt(n)} cameras</a>{live.length > 0 && <a href={`#b-${live[0].id}`}>Alerts</a>}</p>
   <p class="notice">Do not use this page while driving.</p>
-  {ga.within > ga.exact && <p>{ga.exact} cameras listed under {city}, <a href="#greater">{ga.within} within {ga.km} km</a>.</p>}
+  {ga.within > ga.exact && <p>{fmt(ga.exact)} cameras listed under {city}, <a href="#greater">{fmt(ga.within)} within {ga.km} km</a>.</p>}
   {hb && (hb.counts.unknown === n
     ? <p data-answered>Not checked by us: these {n} links are not tested automatically, so we cannot say which work today.</p>
     : <p data-answered><b>{hb.counts.reachable} of {n - hb.counts.unknown} checked links answered</b> at our last check ({when(hb.asof)}){hb.counts.unavailable > 0 && `; ${hb.counts.unavailable} did not or sent a "no picture" image`}{hb.counts.unknown > 0 && `; ${hb.counts.unknown} not checked`}.</p>)}
@@ -85,7 +86,7 @@ const plural = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
   {live.map((b) => <details class="live-fold" id={`b-${b.id}`}><summary><b>{b.title}</b> ({b.id === 'road-conditions' ? b.lcs.length + b.cc.length : b.items.length})</summary><LiveBlock b={b} city={city} /></details>)}
 
   <section data-block="cameras" data-basis="registry" data-count={n} data-source={source.name} data-asof={regionDate}>
-    <h2 id="camera-list">All {n} cameras</h2>
+    <h2 id="camera-list">All {fmt(n)} cameras</h2>
     {hb && <><details><summary>What each status word means</summary><p class="meta">Reachable means the official link answered; it does not say the picture is recent. Status words. {statusWords()}</p></details></>}
     <CameraListTools n={n} roads={roads} hb={hb} />
     {sharedTime && <p class="meta" data-shared-time>Every link on this page: {sharedTime}.</p>}
@@ -133,7 +134,7 @@ const plural = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
 
   {ga.within > ga.exact && (
     <section data-block="greater-area" data-basis="registry" data-within={ga.within} data-source={source.name} data-asof={regionDate}>
-      <h2 id="greater">Greater {city}: {ga.within} cameras within {ga.km} km</h2>
+      <h2 id="greater">Greater {city}: {fmt(ga.within)} cameras within {ga.km} km</h2>
       <details><summary>Towns and cameras around {city}</summary>
       <p>{ga.exact} are listed under {city} by name and {ga.within - ga.exact} more {ga.within - ga.exact === 1 ? 'is' : 'are'} close by: {[ga.towns.length > 0 && `${ga.within - ga.exact - ga.noTown} in ${plural(ga.towns.length, 'nearby town')}`, ga.noTown > 0 && `${ga.noTown} with no named place`].filter(Boolean).join(', ')}. A camera is filed under the place its own record names, so cameras just outside {city} are not in its exact count. "Near {city}" means within {ga.km} km of the centre of the {ga.exact} {city} cameras, the average of their positions.</p>
       {ga.towns.length > 0 && <ul class="cols">{ga.towns.map((t) => <li>{pageOf.has(t.town) ? <a href={cityRoute(region, t.town)}>{t.town}</a> : t.town}: {plural(t.n, 'camera')} ({t.roads.slice(0, 4).join(', ') || 'no road recorded'}).</li>)}</ul>}

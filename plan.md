@@ -30,7 +30,7 @@ STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stoppi
 - P2a page types (critic 12-14, all 4 REJECT; shared fix first: no underlined links, quiet breadcrumbs, glass buttons, a visual above the fold on every page):
   /layers/: topic cards need a picture; chips as glass buttons; drop "76 data layers with data at this build" filler.
   topic pages DONE 12-14: one "Open on the 3D globe" button, duplicate globe chips removed, name matches breadcrumb (test). Was: breadcrumb "Earthquakes and fires" vs h1 "Earthquakes and wildfires"; 11 pill buttons, duplicates ("X map" and "Open on the globe: X"); needs a live count + one globe button first.
-  city (Atlanta): live tiles load real agency pictures (511ga.org 176 KB, 12-14); blank only in headless lazy-load shots. Source note to one line: open.
+  city (Atlanta): live tiles load real agency pictures (511ga.org 176 KB, 12-14); blank only in headless lazy-load shots. DONE 12-15: counts print with commas (h1, jump link, greater-area; tests/area.test.mjs). Source note already one paragraph.
   /status/ DONE 12-14: commas, leads with "91% of checked camera links work" + green/amber/red bar, one-sentence intro.
   P2b worktrees DONE 12-14: 40 removed; 14 with edits saved as patches in .claude/worktree-backups-2026-12-14 (243 MB); branches kept.
 - P2b fix-its DONE 12-14: worktrees, dead guards (prompt-packets test, engine-docs test), card wording, CelesTrak yes saved.

@@ -119,7 +119,7 @@ test('every city page prints the radius count from greaterArea, the exact count 
     if (g.within === g.exact) { assert.equal(sec, '', `${route}: no block when nothing else is near`); continue; }
     withBlock++;
     assert.ok(sec.includes(`data-within="${g.within}"`), `${route}: within count`);
-    assert.ok(sec.includes(`${g.within} cameras within ${g.km} km`), `${route}: heading`);
+    assert.ok(sec.includes(`${g.within.toLocaleString("en-US")} cameras within ${g.km} km`), `${route}: heading`);
     assert.ok(sec.includes(`${g.exact} are listed under`), `${route}: exact count`);
     assert.ok(sec.includes(`means within ${g.km} km of the centre of the ${g.exact}`), `${route}: definition printed`);
     assert.ok(html.includes(`All ${g.exact} cameras`), `${route}: exact count also in the camera list heading`);
