@@ -31,7 +31,7 @@ STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stoppi
   /layers/: topic cards need a picture; chips as glass buttons; drop "76 data layers with data at this build" filler.
   topic (/layers/hazards/): breadcrumb "Earthquakes and fires" vs h1 "Earthquakes and wildfires"; 11 pill buttons, duplicates ("X map" and "Open on the globe: X"); needs a live count + one globe button first.
   city (Atlanta): camera tiles empty in local build (check live); source note to one line under the main button.
-  /status/: numbers lack commas (25837); paragraph repeats the boxes; lead with one % working + coloured bar.
+  /status/ DONE 12-14: commas, leads with "91% of checked camera links work" + green/amber/red bar, one-sentence intro.
   P2b worktrees DONE 12-14: 40 removed; 14 with edits saved as patches in .claude/worktree-backups-2026-12-14 (243 MB); branches kept.
 - P2b fix-its DONE 12-14: worktrees, dead guards (prompt-packets test, engine-docs test), card wording, CelesTrak yes saved.
   CelesTrak asks a voluntary $100/month once profiting: OWNER money call.
@@ -40,7 +40,9 @@ STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stoppi
 - P2c sources checked 12-14 (rule 16, engine first): LL2 landings already in the engine launches layer; OpenAQ stations come from the engine per view (engine-deviations row). AFDC US chargers: OWNER free NREL key. After launch (our-drawn, low value now): TfL buses (arrivals only, no positions), IMO showers, eclipse paths, SatNOGS, CDC/ECDC.
 - P2e graph check 12-14 (ops/graphify-out, 131 ops files): 1 orphan deleted; 4 camera lists were by hand only and stale (Finland 11-23, DriveBC 11-24, Caltrans 11-29, Quebec 12-08): now in run-all (one request each, 2-13 s). Re-run the graph after P2 (it predates 12-14 deletions).
 - P2d DONE 12-14: settled rows closed (actions G1 G2 -> TODO_MAX 5; EDGE stems + engine screens closed). Left open in EDGE: Acartia licence (OWNER).
-- P2f+ owner 12-14 roads: site Roads pages are camera lists by highway; the map draws roads but has no Roads tab (engine, not edited). Check each road page has "see this road on the globe" (map zoomed, cameras on); add it if missing.
+- P2f+ owner 12-14 roads: site Roads pages are camera lists by highway; the map draws roads but has no Roads tab (engine, not edited). DONE (checked 12-14): each road page has "Open on the globe" at the road with l=c (cameras on); live map proof: l=c loads CCTV.
+- P2f link crawl DONE 12-14: 266 built pages, 10,249 internal links, 0 broken (map frame links skipped).
+- P2f walkthroughs 12-14: search (Atlanta, earthquake, fires, flights, snow, ships) all land right; near-me by typed position works (browser geolocation needs a real phone, P11); road pages open the globe with cameras on. Near-me said "Our copy is too old" when a source lags: reworded.
 - P2f visitor-eye checks: 10 task walkthroughs on a phone browser (find a camera on a road, near me, a layer, the globe, search, a country, status, saved, a topic page, back home); fresh-eyes critic on screenshots; crawl every link on all pages for 404s. Owner prompt that always works: "Continue plan.md".
 - P2g EVERY LAYER (owner 12-14: too many layers to trust spot checks): one grid data/layer-matrix.json, a row per layer: page loads with data+date, fresh or marked old, draws on globe (phone+desktop), card opens with credit+link, screenshot looked at. Filled from browser-layers run + site tests + critic batches of 10. Plan.md shows N of M fully pass + the failing list.
 - P2h GAPS not covered elsewhere (owner 12-14 "list literally everything"):

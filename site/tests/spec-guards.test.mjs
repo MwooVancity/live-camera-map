@@ -28,3 +28,6 @@ test('about page says how to use the site: information only, emergencies go to o
   const h = pages.get('/about/');
   assert.match(h, /Using this site/); assert.match(h, /In an emergency, follow official warnings/); assert.match(h, /their terms apply/);
 });
+test('no page tells visitors data is "too old to" show or answer (owner 12-14); a lagging source says it plainly', { skip: !built && 'no build' }, () => {
+  assert.deepEqual([...pages].filter(([, h]) => /too old to (show|answer)/i.test(h)).map(([r]) => r), []);
+});
