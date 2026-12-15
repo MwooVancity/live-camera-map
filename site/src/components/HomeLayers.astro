@@ -31,7 +31,7 @@ const sections = ORDER.map((slug) => SILOS.find((s) => s.slug === slug)).filter(
     <section class={`hl-sec ${k % 2 ? 'flip' : ''}`} aria-labelledby={`hl-${s.slug}`}>
       <figure class="hl-vis">
         <video muted loop playsinline preload="none" poster={`/home-clips/${s.slug}.webp`} width="840" height="339" aria-label={`${s.name} on our globe`}><source src={`/home-clips/${s.slug}.webm`} type="video/webm" /></video>
-        {cam && <a class="hl-cam" href={cam.c.officialUrl} rel="nofollow noopener"><img src={cam.c.officialUrl} alt={`Live road camera: ${cleanLabel(cam.c)}`} width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span><b>Live road camera</b> {cleanLabel(cam.c).replace(/\s*\[[^\]]*\]/, '')}</span></a>}
+        {cam && <a class="hl-cam" href={cam.c.officialUrl} rel="nofollow noopener"><img src={cam.c.officialUrl} alt={`Live road camera: ${cleanLabel(cam.c)}`} width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span><b>Live road camera</b> {[cam.c.road, cam.c.city || cam.c.regionName].filter(Boolean).join(' · ') || cleanLabel(cam.c)}</span></a>}
       </figure>
       <div class="hl-txt">
         <p class="hl-num">{String(k + 1).padStart(2, '0')} · {s.name}</p>

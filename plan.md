@@ -3,6 +3,7 @@
 Goal: every GEV layer on our own pages, globe-first, licensed. LIVE TARGET 2026-12-19 (owner 12-12). Launch bar = good enough (owner 12-13): each layer works as the engine draws it (phone + desktop), every source licensed, owner look-and-tick. No new items before launch; ships with Finland only do not block. Open edge cases: EDGE-CASES.md. Old: docs/archive/.
 
 ## Before search engines (noindex off): phases (owner 12-14, update after every step)
+STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stopping. Each item: do, test on real data, look (phone+desktop), commit+push, update plan.md (rule 8). Visual: critic vs engine shots; 3 rounds = change approach. Owner-only items: mark OWNER with one action, skip on. Stop only when all DONE/OWNER/BLOCKED, then one short report. Free CI only.
 - P0 DONE b7c1f00: laptop edits committed (feed alert, status reasons, 4 more 511 hosts).
 - P1 DONE 12-14: 49 open items + ~250 sources listed to owner (213 live, 52 blocked, 35 waiting, 25 parked, 33 never started).
 - P2a NOW homepage: 19,500 px on a phone, number lists repeat "on the globe", stale headings (ships Finland, flights 5 airports). Pass = phone visitor gets it in 5 s, map in 1 tap; fresh critic PASS.
@@ -24,7 +25,8 @@ Goal: every GEV layer on our own pages, globe-first, licensed. LIVE TARGET 2026-
   rounds 3-4 (12-14): REJECT both, fewer issues each. Left: hero globe cut off under empty band; small story globes look like stock; raw camera ids; style stops after screen 1.
   4 rounds of CSS tweaks = wrong target (rule): next, a design spec taken from the engine own UI styles (tokens, panels, type), applied to shared components, then one critic round.
 - P2a round 5 (12-14): engine spec tokens applied (neutral glass, 8% borders, blur 24px, #00d4ff); whole globe on phone. Critic r5 REJECT, small items: fixed country padding, glass main button, repeated label, globe under tab bar.
-  Still open for round 6: raw camera ids in captions (Sly_Park_ED50_EB_1); hero globe-first with search in a glass tray; small story globes framed; then same bar on /layers/, a topic page, a city page, /status/.
+  Round 6 (12-14): captions road+town, story globes framed; critic REJECT narrowly (screen 1 ~80%). Critics now contradict each other (r4 picture-first, r6 heading-first): homepage loop stopped by the 3-round rule; next homepage pass only from your phone look-and-tick (P11) or a new reference.
+  Was open for round 6: raw camera ids in captions (Sly_Park_ED50_EB_1); hero globe-first with search in a glass tray; small story globes framed; then same bar on /layers/, a topic page, a city page, /status/.
 - P2b fix-its: 42 old worktrees, dead guards (failures.jsonl 1-2, 13), 3 prompt files with no actions rows, card wording (20,000 of N, 4.969, Flood stage Unknown), SPEC 9 Guard:todo, 4-min test cap proof, CelesTrak yes saved, NDW terms, scoreboard re-run.
 - P2c add sources: TfL buses, CDC/ECDC, LL2 landings, IMO showers, AFDC chargers, SatNOGS, eclipse paths, OpenAQ stations.
 - P2e graph check 12-14 (ops/graphify-out, 131 ops files): 1 orphan deleted; 4 camera lists were by hand only and stale (Finland 11-23, DriveBC 11-24, Caltrans 11-29, Quebec 12-08): now in run-all (one request each, 2-13 s). Re-run the graph after P2 (it predates 12-14 deletions).
