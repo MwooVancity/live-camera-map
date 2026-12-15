@@ -6,13 +6,26 @@ Goal: every GEV layer on our own pages, globe-first, licensed. LIVE TARGET 2026-
 - P0 DONE b7c1f00: laptop edits committed (feed alert, status reasons, 4 more 511 hosts).
 - P1 DONE 12-14: 49 open items + ~250 sources listed to owner (213 live, 52 blocked, 35 waiting, 25 parked, 33 never started).
 - P2a NOW homepage: 19,500 px on a phone, number lists repeat "on the globe", stale headings (ships Finland, flights 5 airports). Pass = phone visitor gets it in 5 s, map in 1 tap; fresh critic PASS.
+- P2a round 1 (12-14): HomeLayers lists cut, page 19,472 -> 9,554 px on phone; stale flights/ships wording fixed (local, not committed).
+  Critic vs engine shot (browser-report/engine-ref-phone.png): REJECT. Fix next in shared CSS:
+  1 engine logo + pill search + icon tab bar + whole globe, no text on it; 2 one filled button;
+  3 cards in engine panel style (navy, cyan glow border, starfield all page); 4 line icons not emoji;
+  5 mono only for labels, one-line sections, short camera captions, compact country list.
 - P2a also: home says "77 live layers" (lead) and "95 map layers" (list): one number, explained once. Counts: 77 globe layers, 95 listed layers, ~211 sources, 170 browser views. Full browser run 49442078459 started 12-14 for P2g.
+- DESIGN BAR (owner 12-14): every page and layer must be beautiful and look like the engine (dark HUD, cyan, mono labels). Shoot engine reference (phone+desktop); critic judges each page type and each layer batch side by side with it; REJECT = fix + re-shoot. Shared fixes go in the one site stylesheet.
 - P2b fix-its: 42 old worktrees, dead guards (failures.jsonl 1-2, 13), 3 prompt files with no actions rows, card wording (20,000 of N, 4.969, Flood stage Unknown), SPEC 9 Guard:todo, 4-min test cap proof, CelesTrak yes saved, NDW terms, scoreboard re-run.
 - P2c add sources: TfL buses, CDC/ECDC, LL2 landings, IMO showers, AFDC chargers, SatNOGS, eclipse paths, OpenAQ stations.
 - P2e graph check 12-14 (ops/graphify-out, 131 ops files): 1 orphan deleted; 4 camera lists were by hand only and stale (Finland 11-23, DriveBC 11-24, Caltrans 11-29, Quebec 12-08): now in run-all (one request each, 2-13 s). Re-run the graph after P2 (it predates 12-14 deletions).
 - P2d close settled rows (stems, Stories box, engine banners, failing camera sources, index check, earthquakes).
 - P2f visitor-eye checks: 10 task walkthroughs on a phone browser (find a camera on a road, near me, a layer, the globe, search, a country, status, saved, a topic page, back home); fresh-eyes critic on screenshots; crawl every link on all pages for 404s. Owner prompt that always works: "Continue plan.md".
 - P2g EVERY LAYER (owner 12-14: too many layers to trust spot checks): one grid data/layer-matrix.json, a row per layer: page loads with data+date, fresh or marked old, draws on globe (phone+desktop), card opens with credit+link, screenshot looked at. Filled from browser-layers run + site tests + critic batches of 10. Plan.md shows N of M fully pass + the failing list.
+- P2h GAPS not covered elsewhere (owner 12-14 "list literally everything"):
+  visitors: site logo (cyan target) differs from engine logo (eye+globe); visitor counts exist (Cloudflare, no cookies; 12-14 correction) but nobody reads them; visitor JS errors unseen; map on slow phone/3G untested; server-down message untested; no share pictures; English only.
+  google: thin-page risk on 174 indexable pages (sample with content-quality-auditor); demand unproven (own rule: 1 page, then 25, Search Console day 1); no competitor benchmark (W7).
+  money: no plan; OpenSky non-commercial, Esri terms, OpenAQ no-compete all clash with ads.
+  legal: terms-of-use page unchecked; attributions page completeness (ODbL); 54 licence emails unanswered.
+  ops: no outage alert reaches owner (phone push, not email); no owner restart page; Hetzner/Cloudflare costs and limits unchecked; Open Waters personal token can stop; no npm audit; snow 60.7 in shown as-is.
+  process: engine reference shots (only 1 so far); find tests that test nothing (3 found 12-14); 42 old worktrees.
 - SKILLS per phase (owner 12-14): P2a content-quality-auditor on home. P2b qa-bug-hunter:hunt (site, ops), ponytail-audit site/, graphify site/. End P2 code-review medium. P3 seo-technical, web-perf, seo-schema, seo-geo, security-review, parallax-threejs:sweep (globe).
 - NEW SKILLS to consider (12-14): SEO Audit plugin (Anthropic Directory, no account; offered to owner), heydamir/unslop (30k stars, UI polish; read licence+code first), Search Console skills after GSC set up. Catalogues: ComposioHQ/awesome-claude-skills, travisvn/awesome-claude-skills.
 - GUARDS added 12-14: no camera list imported by hand (importers-listed test). Next: auto-count open items into plan.md; orphan-file test for ops/.

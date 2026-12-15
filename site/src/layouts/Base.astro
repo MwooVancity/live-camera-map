@@ -120,10 +120,10 @@ const ld = JSON.stringify({
     <slot />
   </main>
   <nav id="tabs" aria-label="Main">
-    <a href="/map/" aria-current={route === '/map/' ? 'page' : undefined}>Globe</a>
-    <a href="/cameras/" aria-current={route.startsWith('/cameras/') ? 'page' : undefined}>Cameras</a>
-    <a href="/roads/" aria-current={route.startsWith('/roads/') ? 'page' : undefined}>Roads</a>
-    {GUIDES.length > 0 ? <a href="/guides/" aria-current={route.startsWith('/guides/') ? 'page' : undefined}>Guides</a> : <a href="/layers/" aria-current={route.startsWith('/layers/') ? 'page' : undefined}>Layers</a>}
+    <a href="/map/" aria-current={route === '/map/' ? 'page' : undefined}><Fragment set:html={'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>'} />Globe</a>
+    <a href="/cameras/" aria-current={route.startsWith('/cameras/') ? 'page' : undefined}><Fragment set:html={'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>'} />Cameras</a>
+    <a href="/roads/" aria-current={route.startsWith('/roads/') ? 'page' : undefined}><Fragment set:html={'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3L4 21M16 3l4 18M12 5v3M12 11v3M12 17v3"/></svg>'} />Roads</a>
+    {GUIDES.length > 0 ? <a href="/guides/" aria-current={route.startsWith('/guides/') ? 'page' : undefined}><Fragment set:html={'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5"/></svg>'} />Guides</a> : <a href="/layers/" aria-current={route.startsWith('/layers/') ? 'page' : undefined}><Fragment set:html={'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>'} />Layers</a>}
   </nav>
   <footer>
     <p>Camera data: official agency lists, each credited with its licence on <a href="/sources/">Sources and licences</a>. Each camera links to the official source; where an agency's terms allow it, its picture loads straight from the agency; {SITE_NAME} stores no camera images or video. Built on the open-source <a href="https://github.com/bilawalsidhu/gods-eye-view">God's Eye View</a> project (MIT licence); this is not the official God's Eye View and is not affiliated with its makers.</p>

@@ -204,3 +204,26 @@ main ul.road-chips a, main .chips li { background: transparent; border-color: #3
 #tabs a { color: #fff; font-size: 0.9rem; }
 .scope .hud { color: var(--mut); }
 .scope svg { box-shadow: 0 0 0 1px #222; background: #050505; }
+/* ENGINE 2026-12-14 (owner: "each page and layer needs to be beautiful, just like the engine"; critic REJECT of the CLEAN look
+   vs browser-report/engine-ref-phone.png). Keeps CLEAN's white sans text; brings back the engine's navy glass panels, thin cyan
+   lines, starfield, eye-and-globe logo (copied from the engine's public/logo.svg, MIT) and icon tab bar. */
+:root { --glass: rgba(10, 22, 36, 0.82); --glass-line: rgba(0, 212, 255, 0.24); --panel: rgba(10, 22, 36, 0.82); }
+body { background:
+  radial-gradient(1px 1px at 12% 18%, #fff8, transparent), radial-gradient(1px 1px at 68% 9%, #fff6, transparent),
+  radial-gradient(1px 1px at 37% 52%, #fff5, transparent), radial-gradient(1.5px 1.5px at 84% 41%, #fff7, transparent),
+  radial-gradient(1px 1px at 22% 77%, #fff5, transparent), radial-gradient(1px 1px at 91% 83%, #fff6, transparent),
+  radial-gradient(1px 1px at 55% 93%, #fff4, transparent) 0 0 / 420px 420px repeat,
+  radial-gradient(1100px 620px at 50% -80px, rgba(0, 212, 255, 0.08), transparent 70%) no-repeat, #03060b; }
+body > header:not(#x) a.brand { font-family: var(--font-mono); letter-spacing: 0.32em; font-weight: 500; text-transform: uppercase; font-size: 1.05rem; }
+body > header:not(#x) a.brand::before { width: 46px; height: 32px; border: 0; border-radius: 0; background: url(/logo.svg) center / contain no-repeat; filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.5)); }
+main section[data-block], main .panel, body > footer:not(#x), .tiles > div, main ul.cards a, main ul.lgrid li, .hl-cam {
+  background: var(--glass) !important; border: 1px solid var(--glass-line) !important; box-shadow: 0 0 18px rgba(0, 212, 255, 0.07); }
+main ul.cards a:hover, main ul.lgrid li:hover { border-color: var(--cta) !important; box-shadow: 0 0 22px rgba(0, 212, 255, 0.18); }
+main ul.cards b, .tiles dd { font-family: var(--font-body); }
+.search input { background: rgba(10, 22, 36, 0.9) !important; border: 1px solid var(--glass-line) !important; border-radius: 999px !important; padding-left: 22px !important; }
+main .cta, main .cta2 { border-radius: 999px; }
+main .cta2 { border-color: var(--glass-line); }
+#tabs { background: rgba(3, 6, 11, 0.94); border-top: 1px solid var(--glass-line); backdrop-filter: blur(8px); }
+#tabs a { flex-direction: column; gap: 4px; font-size: 0.78rem; color: #b4c2ca; }
+#tabs a svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+#tabs a[aria-current] { color: var(--cta); }
