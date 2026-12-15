@@ -73,7 +73,8 @@ export function emscRows(d, now = new Date()) {
   const cut = now.getTime() - 7 * 864e5;
   const rows = list(d, 'emscfelt').map((e) => ({ id: num(e.ev_id), mag: num(e.ev_mag_value), place: s(e.ev_region), time: iso(String(e.ev_event_time || '').replace(' UTC', 'Z')), felt: num(e.ev_nbtestimonies), lat: num(e.ev_latitude), lon: num(e.ev_longitude) }))
     .filter((r) => r.id !== null && r.time && Date.parse(r.time) >= cut && r.lat !== null && r.lon !== null).sort((a, b) => b.felt - a.felt);
-  return { asof: rows.map((r) => r.time).sort().at(-1) ?? null, rows };
+  // 12-14: a rolling 7-day list whose counts keep growing; dated by our fetch (asof null), not its newest quake (a quiet day hid all 28 rows)
+  return { asof: null, rows };
 }
 // US Drought Monitor (written yes 2026-12-07): weekly share of area in each class; columns are cumulative (D1 = D1 or worse).
 export function droughtRows(t) {
