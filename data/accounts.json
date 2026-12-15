@@ -70,7 +70,7 @@
       "email": null,
       "since": null,
       "proof": "No account email. UCDP replied 12-07: CC BY 4.0, commercial allowed",
-      "key": "check if API needs a token",
+      "key": "API needs token: ucdpapi.pcr.uu.se returned 401 without one (12-15). No token email in Gmail. Ask UCDP by email (owner go needed).",
       "status": "no account"
     },
     {
@@ -80,7 +80,7 @@
       "proof": "AIS-API client mwoo778@gmail.com:godsatlas created 12-15 22:48 (Min side page read)",
       "key": "client id saved; client secret = owner password",
       "secret": "BARENTSWATCH_CLIENT_ID + BARENTSWATCH_CLIENT_SECRET",
-      "secretSet": false
+      "secretSet": true
     }
   ]
 }
