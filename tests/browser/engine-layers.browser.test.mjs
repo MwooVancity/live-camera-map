@@ -164,6 +164,8 @@ async function journey(page, job, view) {
   await page.waitForTimeout(3000); await shot('drag');
   // the engine's own search: type the layer's name, as a visitor looking for it would
   const title = (entries.entries.find((e) => e.id === job.id)?.title || LAYERS.find((l) => l.id === job.id)?.name || job.id).split(':')[0];
+  // 12-15: 40 of 49 'no search box' views had a card open; the box is there (live check 12-15), the open card took the click
+  await page.keyboard.press('Escape').catch(() => {}); await page.waitForTimeout(500);
   const box = page.getByPlaceholder(/search/i).first();
   if (await box.click({ timeout: 3000 }).then(() => true).catch(() => false)) { await box.fill(title).catch(() => {}); await page.waitForTimeout(2500); await shot('search'); await page.keyboard.press('Escape').catch(() => {}); }
   else notes.push('no search box');
