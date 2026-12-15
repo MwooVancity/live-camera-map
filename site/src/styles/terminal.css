@@ -241,3 +241,25 @@ main ul.clist li { display: grid !important; grid-template-columns: minmax(0, 1f
 main ul.clist span { text-align: right; }
 @media (max-width: 720px) { main ul.clist { columns: 1 !important; } }
 main ul.cards.roads b { font: 700 1.35rem/1.2 var(--font-body) !important; }
+/* ENGINE SPEC 2026-12-14: exact tokens from the engine's own UI styles (foundation.css, panel-surfaces.css; MIT), replacing
+   the guessed values above (critic rounds 1-4: cyan borders read heavy; style stopped after screen 1).
+   Panels: neutral glass rgba(12,12,20,.72), 8% white border (15% on hover), blur(24px) saturate(1.4), 16 px corners.
+   Accent #00d4ff. Labels: small monospace capitals, 0.13rem spacing, rgba(206,232,239,.72). */
+:root { --glass: rgba(12, 12, 20, 0.72); --glass-line: rgba(255, 255, 255, 0.08); --glass-line-hover: rgba(255, 255, 255, 0.15);
+  --cta: #00d4ff; --link: #00d4ff; --accent-dim: rgba(0, 212, 255, 0.15); --label-eng: rgba(206, 232, 239, 0.72); --radius: 16px; }
+main section[data-block], main .panel, body > footer:not(#x), .tiles > div, main ul.cards a, main ul.lgrid li, .hl-cam, main ul.clist {
+  background: var(--glass) !important; border: 1px solid var(--glass-line) !important; border-radius: 16px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45) !important; -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4); }
+main ul.cards a:hover, main ul.lgrid li:hover { border-color: var(--glass-line-hover) !important; box-shadow: 0 0 0 1px var(--accent-dim), 0 8px 32px rgba(0, 0, 0, 0.45) !important; }
+main ul.clist { padding: 4px 16px; } main ul.clist li { border-bottom-color: var(--glass-line) !important; } main ul.clist li:last-child { border-bottom: 0 !important; }
+main .cta, main .cta2, main .hl-go { border-radius: 10px !important; }
+main .cta2, main .hl-go { background: var(--glass) !important; border: 1px solid var(--glass-line) !important; }
+.search input { border-color: var(--glass-line) !important; background-color: var(--glass) !important; }
+.hl-num, main .hero .kicker { font: 500 0.72rem/1.4 var(--font-mono) !important; letter-spacing: 0.13rem !important; text-transform: uppercase; color: var(--label-eng) !important; }
+/* phone: the whole globe, centred under the buttons, like the engine loading screen (critic r2-r4: cut-off arc under an empty band) */
+@media (max-width: 720px) { .earth { --y: .76 !important; --r: .44 !important; } }
+/* critic r5 (12-14) */
+main ul.clist li { padding: 12px 16px !important; } main ul.clist { padding: 0 !important; }
+main .cta { background: rgba(0, 212, 255, 0.14) !important; color: var(--cta) !important; border: 1px solid rgba(0, 212, 255, 0.55) !important; box-shadow: 0 0 18px rgba(0, 212, 255, 0.25) !important; }
+.hl-num { display: none !important; }
+@media (max-width: 720px) { .earth { --y: .70 !important; --r: .42 !important; } }

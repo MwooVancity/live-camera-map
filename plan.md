@@ -23,6 +23,8 @@ Goal: every GEV layer on our own pages, globe-first, licensed. LIVE TARGET 2026-
   home earthquake section picks a travel advisory as its nearest item (hazards silo mixes advisories in): caption now camera name only; check silo grouping.
   rounds 3-4 (12-14): REJECT both, fewer issues each. Left: hero globe cut off under empty band; small story globes look like stock; raw camera ids; style stops after screen 1.
   4 rounds of CSS tweaks = wrong target (rule): next, a design spec taken from the engine own UI styles (tokens, panels, type), applied to shared components, then one critic round.
+- P2a round 5 (12-14): engine spec tokens applied (neutral glass, 8% borders, blur 24px, #00d4ff); whole globe on phone. Critic r5 REJECT, small items: fixed country padding, glass main button, repeated label, globe under tab bar.
+  Still open for round 6: raw camera ids in captions (Sly_Park_ED50_EB_1); hero globe-first with search in a glass tray; small story globes framed; then same bar on /layers/, a topic page, a city page, /status/.
 - P2b fix-its: 42 old worktrees, dead guards (failures.jsonl 1-2, 13), 3 prompt files with no actions rows, card wording (20,000 of N, 4.969, Flood stage Unknown), SPEC 9 Guard:todo, 4-min test cap proof, CelesTrak yes saved, NDW terms, scoreboard re-run.
 - P2c add sources: TfL buses, CDC/ECDC, LL2 landings, IMO showers, AFDC chargers, SatNOGS, eclipse paths, OpenAQ stations.
 - P2e graph check 12-14 (ops/graphify-out, 131 ops files): 1 orphan deleted; 4 camera lists were by hand only and stale (Finland 11-23, DriveBC 11-24, Caltrans 11-29, Quebec 12-08): now in run-all (one request each, 2-13 s). Re-run the graph after P2 (it predates 12-14 deletions).
@@ -37,6 +39,8 @@ Goal: every GEV layer on our own pages, globe-first, licensed. LIVE TARGET 2026-
   legal: terms-of-use page unchecked; attributions page completeness (ODbL); 54 licence emails unanswered.
   ops: no outage alert reaches owner (phone push, not email); no owner restart page; Hetzner/Cloudflare costs and limits unchecked; Open Waters personal token can stop; no npm audit; snow 60.7 in shown as-is.
   process: engine reference shots (only 1 so far); find tests that test nothing (3 found 12-14); 42 old worktrees.
+- P2g baseline run 49442078459 (12-14, 12 shards green): 168/170 views draw data (ga-emscfelt empty both views); cards 112/170 open, 42 no clickable point, 16 tapped but no card (check each).
+  Test notes to triage (test or map?): 110 no Data Layers button, 66 tiles not loaded in 60 s, 49 no search box, 35 zoomed at centre, 23 drawer did not close, 13 hit 4-min cap.
 - SKILLS per phase (owner 12-14): P2a content-quality-auditor on home. P2b qa-bug-hunter:hunt (site, ops), ponytail-audit site/, graphify site/. End P2 code-review medium. P3 seo-technical, web-perf, seo-schema, seo-geo, security-review, parallax-threejs:sweep (globe).
 - NEW SKILLS to consider (12-14): SEO Audit plugin (Anthropic Directory, no account; offered to owner), heydamir/unslop (30k stars, UI polish; read licence+code first), Search Console skills after GSC set up. Catalogues: ComposioHQ/awesome-claude-skills, travisvn/awesome-claude-skills.
 - GUARDS added 12-14: no camera list imported by hand (importers-listed test). Next: auto-count open items into plan.md; orphan-file test for ops/.
