@@ -139,7 +139,8 @@ async function journey(page, job, view) {
   // 12-14 Gemini review: zoomed shots were taken before tiles loaded (blank/blurry maps a visitor never sees) and with the drawer still open
   const tiles = () => page.waitForFunction(() => window.__godsEyeView?.viewer?.scene?.globe?.tilesLoaded === true, null, { timeout: 20000, polling: 500 }).catch(() => notes.push('tiles not loaded after 20 s'));
   // 12-14: on phones the engine shows a bottom 'Layers' tab, not the 'DATA LAYERS' header (110 of 170 views reported 'no Data Layers panel button')
-  const panel = page.getByText('DATA LAYERS', { exact: true }).or(page.getByRole('button', { name: 'Layers', exact: true })).first();
+  // 12-15 live probe at 390x844: the tab's accessible name is 'layers Layers' (Material icon ligature text + label), so exact 'Layers' never matched
+  const panel = page.getByText('DATA LAYERS', { exact: true }).or(page.getByRole('button', { name: /^(layers )?Layers$/ })).locator('visible=true').first(); // phone has a hidden DATA LAYERS copy that .first() picked
   if (await panel.click({ timeout: 4000 }).then(() => true).catch(() => false)) { await page.waitForTimeout(2000); await shot('panel'); await page.getByRole('button', { name: 'Collapse DATA LAYERS' }).first().click({ timeout: 3000 }).catch(() => {}); await page.waitForTimeout(800); /* 12-14: clicking the title again or Escape does not close it (checked locally) */ if (await page.getByText('BROWSE DATA LIBRARY').first().isVisible().catch(() => false)) notes.push('Data Layers drawer did not close'); } else notes.push('no Data Layers panel button');
   // a SHOWN point on screen. 12-13 run zoomed on empty ground: 340 of 405 scene points are hidden (show=false), the old finder took them
   const find = () => page.evaluate(([w, h]) => { const G = window.__godsEyeView, C = window.__CESIUM__, V = G?.viewer; if (!V || !C) return null;
