@@ -12,7 +12,6 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PARTS, areaRings } from '../../ops/importers/layers.mjs';
-import { PHOTO_PATCHES } from '../../ops/deploy/gev-static.vite.config.mjs';
 
 const sq = (x, y, d = 1) => [[x, y], [x + d, y], [x + d, y + d], [x, y + d], [x, y]];
 const props = (o) => ({ event: 'Flood Warning', severity: 'Severe', areaDesc: 'A', ends: '2026-12-13T00:00:00Z', geocode: { SAME: [], UGC: ['ANZ530'] }, ...o });
@@ -43,15 +42,6 @@ const j = PARTS.jmawarn.read([
 ]);
 assert.ok(j.rows[0].rings.length >= 1 && j.rows[0].rings.length <= 8, 'JMA warning area keeps its outline');
 
-// 5
-const gev = process.env.GEV_DIR || fileURLToPath(new URL('../../gev', import.meta.url));
-if (existsSync(join(gev, 'src/data/entityContext.js'))) {
-  for (const [file, pairs] of Object.entries(PHOTO_PATCHES)) {
-    const src = readFileSync(join(gev, file), 'utf8');
-    for (const [anchor] of pairs) assert.equal(src.split(anchor).length - 1, 1, `${file}: anchor must appear once: ${anchor.slice(0, 60)}`);
-  }
-  console.log('geometry-areas-rest: photo patch anchors found in the pinned engine');
-} else console.log('geometry-areas-rest: no engine checkout here, photo anchors not checked (deploy build throws if they move)');
 console.log('geometry-areas-rest: alerts floodeng jmawarn keep outlines. wmowarn: no polygon in the source feed.');
 
 // 6 picture reaches the engine feature as `photo` (https only); epic always carries one in layer-pages.mjs

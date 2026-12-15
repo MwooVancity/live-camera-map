@@ -18,11 +18,13 @@ const hold = (over) => holdReasons(tree(), tree(over), ['known/']).join();
 test('an update with the same terms passes, with a new source row or an inventoried folder', () => {
   assert.equal(hold({}), '');
   assert.equal(hold({ LICENSE: 'MIT\n---\nother notes', 'DATA_SOURCES.md': '| **A** | use | CC BY | x |\n| **B** | use | CC0 | x |\n', 'src/data/local_data/known/a.json': '1' }), '');
+  assert.equal(hold({ 'DATA_SOURCES.md': '| **A** | use | CC BY 4.0, credit the agency | x |\n' }), '', 'wording change passes (owner 12-15)');
 });
 test('each change of terms or of what runs at install holds the update', () => {
   assert.match(hold({ LICENSE: 'Commercial\n---\n' }), /code licence/);
   assert.match(hold({ LICENSE: null }), /code licence/);
-  assert.match(hold({ 'DATA_SOURCES.md': '| **A** | use | CC BY-NC | x |\n' }), /licence text changed: \*\*A/);
+  assert.match(hold({ 'DATA_SOURCES.md': '| **A** | use | CC BY-NC | x |\n' }), /licence turned restrictive: \*\*A/);
+  assert.match(hold({ 'DATA_SOURCES.md': '| **A** | use | CC BY. Closed to new keys; ends 31 Dec 2026 | x |\n' }), /turned restrictive/);
   assert.match(hold({ 'DATA_SOURCES.md': null }), /unreadable/);
   assert.match(hold({ 'src/data/local_data/new/a.json': '1' }), /no licence row: new/);
   assert.match(hold({ [Object.keys(STUBS)[0]]: null }), /restricted file moved/);
