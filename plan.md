@@ -22,7 +22,6 @@ STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stoppi
   home earthquake section picks a travel advisory as its nearest item (hazards silo mixes advisories in): caption now camera name only; check silo grouping.
 - P2a page types (critic 12-14, all 4 REJECT; shared fix first: no underlined links, quiet breadcrumbs, glass buttons, a visual above the fold on every page):
   /layers/: topic cards need a picture; chips as glass buttons; drop "76 data layers with data at this build" filler.
-  city (Atlanta): live tiles load real agency pictures (511ga.org 176 KB, 12-14); blank only in headless lazy-load shots. DONE 12-15: counts print with commas (h1, jump link, greater-area; tests/area.test.mjs). Source note already one paragraph.
   CelesTrak asks a voluntary $100/month once profiting: OWNER money call.
   SPEC Guard:todo 9 -> 0 (12-14: S5/S6/S8 site/tests/spec-guards.test.mjs; S3/S4/S17 owner look-and-tick; S2 goal; S12 engine limit; S27 owner).
   P2b left: 4-min cap checked 12-14: 13 views still hit it (map ready 22-86 s on the no-GPU runner; data+cards were checked, drag/search skipped; real-device speed in P3 web-perf). NDW: parked after launch (12-13, no published terms). scoreboard re-run.
@@ -30,8 +29,6 @@ STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stoppi
   AFDC US chargers: NREL (now developer.nlr.gov) key requested 12-15 for owner Gmail; terms "any purpose whatsoever" + indemnity clause; next: key into gh secret, then build layer.
   After launch (our-drawn, low value now): TfL buses (arrivals only, no positions), IMO showers, eclipse paths, SatNOGS, CDC/ECDC.
 - P2e graph check 12-14 (ops/graphify-out, 131 ops files): 1 orphan deleted; 4 camera lists were by hand only and stale (Finland 11-23, DriveBC 11-24, Caltrans 11-29, Quebec 12-08): now in run-all (one request each, 2-13 s). Re-run the graph after P2 (it predates 12-14 deletions).
-- P2d DONE 12-14: settled rows closed (actions G1 G2 -> TODO_MAX 5; EDGE stems + engine screens closed). Left open in EDGE: Acartia licence (OWNER).
-- P2f+ owner 12-14 roads: site Roads pages are camera lists by highway; the map draws roads but has no Roads tab (engine, not edited). DONE (checked 12-14): each road page has "Open on the globe" at the road with l=c (cameras on); live map proof: l=c loads CCTV.
 - P2f walkthroughs 12-14: search (Atlanta, earthquake, fires, flights, snow, ships) all land right; near-me by typed position works (browser geolocation needs a real phone, P11); road pages open the globe with cameras on. Near-me said "Our copy is too old" when a source lags: reworded.
 - P2f visitor-eye checks: 10 task walkthroughs on a phone browser (find a camera on a road, near me, a layer, the globe, search, a country, status, saved, a topic page, back home); fresh-eyes critic on screenshots; crawl every link on all pages for 404s. Owner prompt that always works: "Continue plan.md".
 - P2g EVERY LAYER (owner 12-14: too many layers to trust spot checks): one grid data/layer-matrix.json, a row per layer: page loads with data+date, fresh or marked old, draws on globe (phone+desktop), card opens with credit+link, screenshot looked at. Filled from browser-layers run + site tests + critic batches of 10. Plan.md shows N of M fully pass + the failing list.
@@ -54,7 +51,9 @@ STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stoppi
   Still to triage: 66 tiles not loaded in 60 s, 49 no search box, 35 zoomed at centre, 23 drawer did not close, 13 hit 4-min cap.
 - P3 audits 12-15 (local site/dist, read-only; live not fetched):
   home after clip drop: 4 'hl-sec' + 4 camera links in build vs 8 ORDER layers; unchecked if 4 sections; not yet seen phone/desktop.
-  thin: 32 layer pages say "Nothing to show right now" (<140 words, pm2-5 69w); noindex/drop from sitemap while empty (check live vs stale 12-10 local data). ~30 layer intros are one template sentence: write per-layer facts or noindex. /near/ 74w client-only. no2-pollution 94w, wildlife-records 136w thin.
+  thin FIXED 12-15: quiet layer pages now noindex + out of sitemap (layerIndexable; spec-guards test); live earthquake + pm2.5 pages had data (32 empty = stale local build).
+  Was: 32 layer pages say "Nothing to show right now" (<140 words, pm2-5 69w); noindex/drop from sitemap while empty (check live vs stale 12-10 local data).
+  ~30 layer intros are one template sentence: write per-layer facts or noindex. /near/ 74w client-only. no2-pollution 94w, wildlife-records 136w thin.
   quality: /roads/i-210/ stretch "Xxx (1)"; norway/norway duplicate slug; georgia cameras 60k words, mountain-height-map 71k: paginate.
   SEO: 0/266 pages og:image or twitter:card; 188 titles >60 chars; 83 descriptions >160 (/cameras/canada/ 906); 404.html canonical to /404/ (drop); go-live must remove X-Robots-Tag noindex in _headers: add a test. hreflang n/a (English only).
   sec (low): CSP has no script-src/frame-src; add frame-src live.godsatlas.com + script allowlist, run tests/deploy/headers.test.mjs, curl live headers.

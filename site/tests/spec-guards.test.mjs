@@ -36,3 +36,12 @@ test('topic pages: one main "Open on the 3D globe" button, no duplicate globe ch
   assert.ok(tp.length > 5);
   assert.deepEqual(tp.filter(([, h]) => /Open on the globe: /.test(h)).map(([r]) => r), []);
 });
+
+test('quiet layer pages are noindex and left out of the sitemap (12-15)', async () => {
+  const { layerIndexable } = await import('../src/lib/layer-single.mjs');
+  assert.equal(layerIndexable({ quiet: true, rows: [] }), false);
+  assert.equal(layerIndexable({ quiet: false, rows: [1] }), true);
+  const { readFileSync } = await import('node:fs');
+  assert.match(readFileSync(new URL('../src/pages/sitemap.xml.js', import.meta.url), 'utf8'), /filter\(\(x\) => layerIndexable\(x\.d\)\)/);
+  assert.match(readFileSync(new URL('../src/pages/layers/[silo]/[layer].astro', import.meta.url), 'utf8'), /noindex=\{!layerIndexable\(d\)\}/);
+});

@@ -14,3 +14,8 @@
 - P2a round 5 (12-14): engine spec tokens applied (neutral glass, 8% borders, blur 24px, #00d4ff); whole globe on phone. Critic r5 REJECT, small items: fixed country padding, glass main button, repeated label, globe under tab bar.
   Round 6 (12-14): captions road+town, story globes framed; critic REJECT narrowly (screen 1 ~80%). Critics now contradict each other (r4 picture-first, r6 heading-first): homepage loop stopped by the 3-round rule; next homepage pass only from your phone look-and-tick (P11) or a new reference.
   Was open for round 6: raw camera ids in captions (Sly_Park_ED50_EB_1); hero globe-first with search in a glass tray; small story globes framed; then same bar on /layers/, a topic page, a city page, /status/.
+
+
+  city (Atlanta): live tiles load real agency pictures (511ga.org 176 KB, 12-14); blank only in headless lazy-load shots. DONE 12-15: counts print with commas (h1, jump link, greater-area; tests/area.test.mjs). Source note already one paragraph.
+- P2d DONE 12-14: settled rows closed (actions G1 G2 -> TODO_MAX 5; EDGE stems + engine screens closed). Left open in EDGE: Acartia licence (OWNER).
+- P2f+ owner 12-14 roads: site Roads pages are camera lists by highway; the map draws roads but has no Roads tab (engine, not edited). DONE (checked 12-14): each road page has "Open on the globe" at the road with l=c (cameras on); live map proof: l=c loads CCTV.

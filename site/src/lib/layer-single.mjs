@@ -43,6 +43,9 @@ const siloOf = (id) => SILOS.find((s) => s.parts.includes(id));
 export const layerPageRoute = (p) => `/layers/${siloOf(p.id).slug}/${p.slug}/`;
 export const layerPagesFor = (siloSlug) => LAYER_PAGES.filter((p) => GLOBE[p.id] && siloOf(p.id)?.slug === siloSlug);
 
+// a quiet page (nothing or too little today) stays up for visitors but is noindex and out of the sitemap (12-15: the comment below promised it, nothing did it)
+export const layerIndexable = (d) => Boolean(d && !d.quiet);
+
 // what each page shows: its globe layer and a plain list of every item (title, first fact, source link)
 export function layerPage(p, parts, cams, now = BUILD_NOW) {
   const silo = siloOf(p.id);

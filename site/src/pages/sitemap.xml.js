@@ -3,10 +3,10 @@ import { pageList, curatedPlaces, curatedRoads, buildSitemap } from '../lib/page
 import { loadCorridors } from '../lib/corridors.mjs';
 import { SITE_URL, NOINDEX_ALL } from '../config.mjs';
 import { loadLayers } from '../lib/layer-pages.mjs';
-import { LAYER_PAGES, layerPage, layerPageRoute } from '../lib/layer-single.mjs';
+import { LAYER_PAGES, layerPage, layerPageRoute, layerIndexable } from '../lib/layer-single.mjs';
 
 // one-layer pages that were built (enough rows today), same rule as their page file
-const singlePages = () => { const parts = loadLayers(), cams = cameras.filter((c) => !c.regionSlug.endsWith('-rivers')); return LAYER_PAGES.map((p) => ({ p, d: layerPage(p, parts, cams) })).filter((x) => x.d).map(({ p, d }) => ({ route: layerPageRoute(p), kind: 'layers', count: d.rows.length, indexable: true, lastmod: (d.checked || '').slice(0, 10) || registryDate })); };
+const singlePages = () => { const parts = loadLayers(), cams = cameras.filter((c) => !c.regionSlug.endsWith('-rivers')); return LAYER_PAGES.map((p) => ({ p, d: layerPage(p, parts, cams) })).filter((x) => layerIndexable(x.d)).map(({ p, d }) => ({ route: layerPageRoute(p), kind: 'layers', count: d.rows.length, indexable: true, lastmod: (d.checked || '').slice(0, 10) || registryDate })); };
 
 export function GET() {
   // Launch switch off: an empty sitemap, so no URL is offered to search engines.
