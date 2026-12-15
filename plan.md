@@ -4,8 +4,6 @@ Goal: every GEV layer on our own pages, globe-first, licensed. LIVE TARGET 2026-
 
 ## Before search engines (noindex off): phases (owner 12-14, update after every step)
 STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stopping. Each item: do, test on real data, look (phone+desktop), commit+push, update plan.md (rule 8). Visual: critic vs engine shots; 3 rounds = change approach. Owner-only items: mark OWNER with one action, skip on. Stop only when all DONE/OWNER/BLOCKED, then one short report. Free CI only.
-- P0 DONE b7c1f00: laptop edits committed (feed alert, status reasons, 4 more 511 hosts).
-- P1 DONE 12-14: 49 open items + ~250 sources listed to owner (213 live, 52 blocked, 35 waiting, 25 parked, 33 never started).
 - P2a NOW homepage: 19,500 px on a phone, number lists repeat "on the globe", stale headings (ships Finland, flights 5 airports). Pass = phone visitor gets it in 5 s, map in 1 tap; fresh critic PASS.
 - P2a round 1 (12-14): HomeLayers lists cut, page 19,472 -> 9,554 px on phone; stale flights/ships wording fixed (local, not committed).
   Critic vs engine shot (browser-report/engine-ref-phone.png): REJECT. Fix next in shared CSS:
@@ -29,11 +27,7 @@ STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stoppi
   Was open for round 6: raw camera ids in captions (Sly_Park_ED50_EB_1); hero globe-first with search in a glass tray; small story globes framed; then same bar on /layers/, a topic page, a city page, /status/.
 - P2a page types (critic 12-14, all 4 REJECT; shared fix first: no underlined links, quiet breadcrumbs, glass buttons, a visual above the fold on every page):
   /layers/: topic cards need a picture; chips as glass buttons; drop "76 data layers with data at this build" filler.
-  topic pages DONE 12-14: one "Open on the 3D globe" button, duplicate globe chips removed, name matches breadcrumb (test). Was: breadcrumb "Earthquakes and fires" vs h1 "Earthquakes and wildfires"; 11 pill buttons, duplicates ("X map" and "Open on the globe: X"); needs a live count + one globe button first.
   city (Atlanta): live tiles load real agency pictures (511ga.org 176 KB, 12-14); blank only in headless lazy-load shots. DONE 12-15: counts print with commas (h1, jump link, greater-area; tests/area.test.mjs). Source note already one paragraph.
-  /status/ DONE 12-14: commas, leads with "91% of checked camera links work" + green/amber/red bar, one-sentence intro.
-  P2b worktrees DONE 12-14: 40 removed; 14 with edits saved as patches in .claude/worktree-backups-2026-12-14 (243 MB); branches kept.
-- P2b fix-its DONE 12-14: worktrees, dead guards (prompt-packets test, engine-docs test), card wording, CelesTrak yes saved.
   CelesTrak asks a voluntary $100/month once profiting: OWNER money call.
   SPEC Guard:todo 9 -> 0 (12-14: S5/S6/S8 site/tests/spec-guards.test.mjs; S3/S4/S17 owner look-and-tick; S2 goal; S12 engine limit; S27 owner).
   P2b left: 4-min cap checked 12-14: 13 views still hit it (map ready 22-86 s on the no-GPU runner; data+cards were checked, drag/search skipped; real-device speed in P3 web-perf). NDW: parked after launch (12-13, no published terms). scoreboard re-run.
@@ -43,7 +37,6 @@ STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stoppi
 - P2e graph check 12-14 (ops/graphify-out, 131 ops files): 1 orphan deleted; 4 camera lists were by hand only and stale (Finland 11-23, DriveBC 11-24, Caltrans 11-29, Quebec 12-08): now in run-all (one request each, 2-13 s). Re-run the graph after P2 (it predates 12-14 deletions).
 - P2d DONE 12-14: settled rows closed (actions G1 G2 -> TODO_MAX 5; EDGE stems + engine screens closed). Left open in EDGE: Acartia licence (OWNER).
 - P2f+ owner 12-14 roads: site Roads pages are camera lists by highway; the map draws roads but has no Roads tab (engine, not edited). DONE (checked 12-14): each road page has "Open on the globe" at the road with l=c (cameras on); live map proof: l=c loads CCTV.
-- P2f link crawl DONE 12-14: 266 built pages, 10,249 internal links, 0 broken (map frame links skipped).
 - P2f walkthroughs 12-14: search (Atlanta, earthquake, fires, flights, snow, ships) all land right; near-me by typed position works (browser geolocation needs a real phone, P11); road pages open the globe with cameras on. Near-me said "Our copy is too old" when a source lags: reworded.
 - P2f visitor-eye checks: 10 task walkthroughs on a phone browser (find a camera on a road, near me, a layer, the globe, search, a country, status, saved, a topic page, back home); fresh-eyes critic on screenshots; crawl every link on all pages for 404s. Owner prompt that always works: "Continue plan.md".
 - P2g EVERY LAYER (owner 12-14: too many layers to trust spot checks): one grid data/layer-matrix.json, a row per layer: page loads with data+date, fresh or marked old, draws on globe (phone+desktop), card opens with credit+link, screenshot looked at. Filled from browser-layers run + site tests + critic batches of 10. Plan.md shows N of M fully pass + the failing list.
@@ -53,11 +46,13 @@ STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stoppi
   money: no plan; OpenSky non-commercial, Esri terms, OpenAQ no-compete all clash with ads.
   legal: terms-of-use page unchecked; attributions page completeness (ODbL); 54 licence emails unanswered.
   ops: no outage alert reaches owner (phone push, not email); no owner restart page; Hetzner/Cloudflare costs and limits unchecked; Open Waters personal token can stop; no npm audit; snow 60.7 in shown as-is.
-  P2h done 12-14: About "Using this site" (information only, emergencies to official warnings, sources' terms apply; test). npm audit: 8 warnings all via Astro (build tool, not served; fix = Astro 7 major): upgrade after launch with a full test run. Snow 60.7 in: NOAA's own provisional value, shown as published (decided).
   P2h OWNER: phone push alert when the site is down (free uptime service, your account); lawyer-level terms page if you want one; Hetzner bill and Cloudflare plan limits (your accounts).
   process: engine reference shots (only 1 so far); find tests that test nothing (3 found 12-14); 42 old worktrees.
 - P2g baseline run 49442078459 (12-14, 12 shards green): 168/170 views draw data (ga-emscfelt empty both views: FIXED 12-14, list was dated by its newest quake, now by fetch; test tests/conditions/emsc-felt.test.mjs; proof = next rebuild); cards 112/170 open, 42 no clickable point, 16 tapped but no card (check each).
 - P2g phone panel FIXED 12-15: phone Layers tab is named 'layers Layers' and a hidden DATA LAYERS copy won .first(); finder now regex + visible=true; live --only=ga-heritage,earthquakes 12:31Z: phone notes no longer say 'no Data Layers panel button'. Open: line 68 (-all panel count read) still clicks only DATA LAYERS, fails on phone (guess, not run).
+- P2g notes triage 12-15 (live --only, 1 runner, 16 views): "drawer did not close" (23, all desktop, 14 also had 60 s tile timeouts) did not reproduce on ga-imocams/ga-phenocam/street-level/weather-cyclones; default-view probe: Collapse DATA LAYERS closes it. Guess: 12-shard load. "tiles not loaded" 0 of 16 views today. Re-check both on next full run.
+- P2g OPEN test fault 12-15: zoom finder misses points that are on screen (flights phone shot shows thousands, note says none); weather-cyclones true miss (storms are SH, view opens on N America). Tried adding Entity/dataSource scan: still missed flights and hit the 4-min cap on fire-perimeters+cyclones desktop; reverted. Next: probe what primitive flights use.
+- P2g OPEN 12-15: street-level desktop zoom shot shows a "LOAD FAILED" chip under the toolbar (browser-report/street-level-desktop-zoom.png). Not yet traced; if engine route, rule 1 STOP + EDGE-CASES.md.
   16 no-card: 6 are -all dot layers (known, after launch); 10 engine layers (radio, rocket-launches, transit, rail, shipwrecks; phone+desktop): real-tap check in P2f walkthroughs.
   Test notes: "no Data Layers button" (110) was the test (phone tab is "Layers"): fixed 12-14, local run earthquakes phone+desktop clean. No search box 49: FIXED 12-15 in the test (live map has the box; 40 of 49 had a card open that took the click; test now presses Escape first; heritage+evde 4/4 found it).
   The other 9 were slow-runner views (60 s+ load). NEW 12-15: phone still notes "no Data Layers panel button" (heritage, evde): find the real phone tab name.
