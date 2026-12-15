@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { SITE_NAME } from '../../config.mjs';
 import { cameras, sources, registryDate } from '../../lib/data.mjs';
-import { loadHealth, tally, cityHealth, STATUSES, statusWords, answered, signCount } from '../../lib/health.mjs';
+import { loadHealth, tally, cityHealth, STATUSES, statusWords, answered, signCount, unknownWhy } from '../../lib/health.mjs';
 
 const hf = loadHealth();
 const { block, reason } = cityHealth(cameras, hf);
@@ -21,7 +21,8 @@ const rows = sources
   {block ? (
     <section data-block="network-health" data-source="God's Atlas health checker" data-asof={block.asof} data-count={block.total}>
       <h2>{block.total - block.counts.unknown === 0 ? 'No camera checked in the last run' : `${block.counts.reachable} of ${block.total - block.counts.unknown} checked cameras reachable`}</h2>
-      <p>Last run {when(block.asof)}: {block.counts.reachable} reachable, {block.counts.stale} stale, {block.counts.unavailable} unavailable, {block.counts.unknown} unknown (not checked in time), out of {block.total} cameras. The headline counts only cameras we actually checked.</p>
+      <p>Last run {when(block.asof)}: {block.counts.reachable} reachable, {block.counts.stale} stale, {block.counts.unavailable} unavailable, {block.counts.unknown} with no result, out of {block.total} cameras. The headline counts only cameras we actually checked.</p>
+      {block.counts.unknown > 0 && <p>No result, and why: {unknownWhy(cameras, hf).map(([w, n]) => `${n}: ${w}`).join('; ')}.</p>}
       <table>
         <thead><tr><th>Source</th><th>Cameras</th><th>Reachable</th><th>Stale</th><th>Unavailable</th><th>Unknown</th><th>Unavailable: shows a sign</th><th>Whole source checked every</th><th>Answered, recent runs</th></tr></thead>
         <tbody>

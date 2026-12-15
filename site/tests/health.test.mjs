@@ -243,3 +243,10 @@ test('cityHealth road rows: same as one filter per road, and fast on the whole r
   for (const r of rows.slice(0, 50)) { const here = cams.filter((c) => String(c.road) === r.road); assert.equal(r.n, here.length); assert.deepEqual(r.counts, ta(here, h, now)); }
   assert.ok(ms < 5000, 'cityHealth took ' + ms + ' ms on ' + cams.length + ' cameras');
 });
+
+test('unknownWhy: skipped cameras get their reason, unfinished ones the default', async () => {
+  const { unknownWhy } = await import('../src/lib/health.mjs');
+  const now = new Date('2026-12-14T12:00:00Z');
+  const h = { generatedAt: now.toISOString(), cameras: { a: { status: 'unknown', reason: 'link-is-a-web-page' }, b: { status: 'unknown', reason: 'circuit-breaker' }, c: { status: 'unknown', reason: 'link-is-a-web-page' } } };
+  assert.deepEqual(unknownWhy([{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'd' }], h, now), [['the link opens a web page, not a picture', 2], ['the check did not finish or is more than 48 hours old', 2]]);
+});

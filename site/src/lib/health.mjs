@@ -97,4 +97,11 @@ export const sharedCheckText = (texts) => (texts.length && texts[0] && texts.eve
 export const signText = (record) => (record?.reason === 'placeholder-signature' ? ' The link answers with the agency\'s "unavailable" sign (matched by its size, or by the same picture bytes as other cameras).' : '');
 
 // How many cameras are unavailable now because the link answers with a fixed sign (a subset of tally().unavailable).
+// 12-14: why cameras have no result, in visitor words (the status page said "not checked in time" for all 13,873; most are skipped on purpose).
+export const SKIP_WORDS = { 'host-blocks-automated-checks': 'the agency blocks automated checks', 'host-blocked': 'the agency blocks automated checks', 'link-is-a-web-page': 'the link opens a web page, not a picture', 'head-proves-nothing': 'the server answers the same way whether the picture works or not', 'host-ignores-range-and-head': 'the server answers the same way whether the picture works or not', 'unverifiable-kind': 'the server answers the same way whether the picture works or not', 'picture-host-not-reviewed': 'we have not yet checked that the picture server allows automated checks' };
+export function unknownWhy(cams, health, now = new Date()) {
+  const out = {};
+  for (const c of cams) if (statusOf(c.id, health, now) === 'unknown') { const w = SKIP_WORDS[health.cameras[c.id]?.reason] || 'the check did not finish or is more than 48 hours old'; out[w] = (out[w] || 0) + 1; }
+  return Object.entries(out).sort((a, b) => b[1] - a[1]);
+}
 export const signCount = (cams, health, now = new Date()) => cams.filter((c) => health.cameras[c.id]?.reason === 'placeholder-signature' && statusOf(c.id, health, now) === 'unavailable').length;

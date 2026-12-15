@@ -609,3 +609,12 @@ test('a sign seen on a camera checked in an earlier run still counts (its first-
   const r2 = await go([cam(1, '/sign1.jpg', 'ct'), cam(3, '/sign3.jpg', 'ct')], { config: conf, previous: { cameras: { [cam(1, '/sign1.jpg', 'ct').id]: keep } } });
   assert.equal(r2.rec(1).status, 'unavailable');
 });
+
+test('12-14 reviewed 511 hosts are checked like Georgia, not skipped', async () => {
+  const { CONFIG } = await import('../../ops/health/check.mjs');
+  for (const id of ['az-511', 'wi-511', 'nb-511', 'mb-511']) {
+    const c = CONFIG.perSource[id];
+    assert.ok(c && !c.skip && c.needValidators && c.concurrency === 1 && c.hostDelayMs >= 500, id);
+  }
+  assert.equal(CONFIG.perSource['idaho-511'].skip, 'picture-host-not-reviewed', 'untested hosts stay skipped');
+});

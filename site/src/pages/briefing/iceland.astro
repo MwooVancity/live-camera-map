@@ -19,7 +19,7 @@ const when = (iso) => (iso ? iso.slice(0, 16).replace('T', ' ') + ' UTC' : 'not 
         <h2>{b.total} camera views at {b.stations} stations</h2>
         <p>Camera list imported {b.asof ? b.asof.slice(0, 10) : 'on a date not given'}. This page links to the official pictures; it does not copy them, and it does not say a road is open, clear or safe.</p>
         {b.state === 'checked' ? (
-          <p>Our link check ran {when(b.healthAsof)}. Of {b.checked} views checked: {b.counts.reachable} returned an image file, {b.counts.stale} returned an old file, {b.counts.unavailable} did not answer. {b.counts.unknown} were not checked in time.</p>
+          <p>Our link check ran {when(b.healthAsof)}. Of {b.checked} views checked: {b.counts.reachable} returned an image file, {b.counts.stale} returned an old file, {b.counts.unavailable} did not answer. {b.counts.unknown} had no result (skipped or unfinished; see the status page).</p>
         ) : (
           <p>We have no link check newer than 24 hours, so we show no answer counts rather than old ones.</p>
         )}

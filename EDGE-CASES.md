@@ -3,7 +3,7 @@
 Every edge case named in a reply goes here the same turn (owner 12-13). Open first. Each line: what breaks | guard or fix | status.
 
 ## Open
-- SOURCE FAULT 12-14 (wiring audit, runs 49139673656, 49171692496, 49190972326): camera importers fail every run and keep old rows: taiwanwra ("robots.txt unreadable: fetch failed" from GitHub runners), tfl (licence page HTTP 403: never retried, rule 4), gevpacks tarktee-cameras (DATEX download timeout, 0 cameras). Caltrans cc/rwis districts 04,05,07,10,11,12 answer HTTP 500 (partial). | Owner: keep with old rows (camera links still work) or drop | open (owner)
+- SOURCE FAULT 12-14 (wiring audit, runs 49139673656, 49171692496, 49190972326): camera importers fail every run and keep old rows: taiwanwra ("robots.txt unreadable: fetch failed" from GitHub runners), tfl (licence page HTTP 403: never retried, rule 4), gevpacks tarktee-cameras (DATEX download timeout, 0 cameras). Caltrans cc/rwis districts 04,05,07,10,11,12 answer HTTP 500 (partial). | 12-14 decided (owner: do what is best): keep. Health 12-14 10:26: TfL 792 of 792 reachable; Taiwan WRA 130 unverifiable (server answers the same either way); tarktee 0 cameras shown | closed
 - 12-14 reviewer, engine screens (not our data): Overpass "temporarily unavailable" banner (military, phone), "LOAD FAILED" (wildlife), shipwreck panel title is raw id "shipwreck:wikidata:Q369640", news ghost cards, bikes/inat cards stack on each other, dwdwarn phone fills orange, cyclones open facing the wrong side. | Engine behaviour; owner decides if any blocks | open (owner)
 - 12-14 reviewer, our wording to polish (after launch): "note: Showing 20,000 of N" reads like debug text and takes a card line; coral "No stress" next to 4.969 heating weeks (NOAA's own category, unrounded number); ports "48350"; rivflood "Flood stage Unknown". Snow depth 60.7 in on the Maryland coast is NOAA's own provisional value (file checked). | polish | open
 - ENGINE LOOK 12-14 (owner saw it): at whole-globe view, point layers draw long stems that shoot into space (nuclear; same on the engine own local-datacenters, browser-report/2026-12-13/all/local-datacenters-desktop.png). Engine stems: engine data/localGeojsonLod.js. Zoomed in they look right. My 12-13 sheet review passed it: missed. | Owner: accept as engine look, or ask for a fix (would touch engine drawing) | open (owner)
@@ -39,17 +39,17 @@ Map layers
 - 174 test views hit the 2-minute cap (drag/search skipped): cap now 4 min, proven at the next full run.
 - Card links 12-14: 43 of 46 layers open (one link each, script). Refused the script: iNaturalist 403, NGA ports 503, NASA SDO timeout; 12-14 real browser: NGA ports and NASA SDO open; iNaturalist shows a Cloudflare check (automated browsers stop there; real visitor unverified).
 - OpenSky from our Hetzner server: works today (943 KB); their anonymous daily limit and possible blocking of hosting providers unread (terms page 403).
-- Engine banners a visitor can see (Overpass "temporarily unavailable", "LOAD FAILED"), shipwreck raw-id title, stacked cards: not decided.
+- Engine banners (Overpass, LOAD FAILED), shipwreck raw-id title, stacked cards, Stories box: 12-14 decided, kept as the engine draws them (rule 1, engine never edited; owner accepted the same for stems).
 Site pages
 - No real phone yet (P11, owner checklist).
-- Index check before noindex comes off (sitemap, robots, canonicals on godsatlas.com): not run.
+- Index check 12-14 on the launch build: 174 indexable = 174 in sitemap, canonicals all godsatlas.com, no duplicate titles; site/tests/dist.test.mjs repeats it every deploy.
 - Lighthouse 12-14 (phone): home 97/100 a11y/best, Atlanta 100/100, layout shift 0.05; SEO 69 = noindex only. "Show all" button spacing fixed (index.astro). Speed score not run (tool excludes it).
 - Accessibility only by tests (S30), never with a real screen reader.
-- 5,365 cameras show "not checked" on the status page.
+- No-result cameras 12-14: 13,873 of 30,419; status page now gives each reason (skipped on purpose vs unfinished) instead of "not checked in time". 5,854 wait on picture-host review (az-511, wi-511, nb-511, mb-511 and others).
 Licences and data
 - Acartia (whales) licence unknown; 511NY, Michigan, Panomax need signed agreements; CelesTrak's emailed yes never saved; NASA terms page answered 403.
 - OpenSky terms page itself unread (403): decision rests on their API docs and our 12-07 row.
 - Snow depth: NOAA's provisional values shown as-is (60.7 in on the Maryland coast).
 Operations
 - Server 12-14: disk 22%, memory 1.3 of 1.9 GB free, up 8 days, 3 containers healthy. No backup of the server (it rebuilds from git). gh-trigger cron idle (no token); its production line removed (chain does it).
-- Nothing alerts us if OpenSky or Open Waters stop answering, beyond the next browser run.
+- Flights/ships outage: production job feeds (ops/monitoring/live-feeds.mjs) turns the run red when either has under 100 rows (12-14).

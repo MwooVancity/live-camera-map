@@ -527,8 +527,8 @@ test('status page: reachable + stale + unavailable + unknown = cameras in the re
   const f = join(DIST, 'status', 'index.html');
   if (!existsSync(f)) return;
   const t = readFileSync(f, 'utf8').replace(/<[^>]+>/g, ' ');
-  const m = t.match(/([d,]+) reachable, ([d,]+) stale, ([d,]+) unavailable, ([d,]+) unknown (not checked in time), out of ([d,]+) cameras/);
-  if (!m) return; // no complete health run in this build: the page says so instead
+  const m = t.match(/([\d,]+) reachable, ([\d,]+) stale, ([\d,]+) unavailable, ([\d,]+) with no result, out of ([\d,]+) cameras/);
+  if (!m) { assert.match(t, /Not checked recently/, 'status line missing and no explanation'); return; } // 12-14: the old pattern never matched, so this test never ran
   const [a, b, c, d, total] = m.slice(1).map((x) => Number(x.replaceAll(',', '')));
   assert.equal(a + b + c + d, total, 'status counts add up');
   assert.equal(total, REGISTRY_CAMERAS.length, 'status total is the registry count');

@@ -247,6 +247,19 @@ jobs:
         run: |
           echo "::error::The map was not deployed: build=${{ steps.mapbuild.outcome }} deploy=${{ steps.mapdeploy.outcome }}. See the Map steps."
           exit 1
+  # 12-14: flights (OpenSky) and ships (Open Waters) on the server must not go empty unnoticed. Own job: a red result blocks
+  # nothing (the chain does not need it) and ops/harness/ci-state.mjs names it at the next prompt.
+  feeds:
+    continue-on-error: true # no failure email (owner 2026-11-29); ci-state.mjs reports a red job at the next prompt
+    needs: deploy
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: { sparse-checkout: ops/monitoring }
+      - name: Live flights and ships answer with rows
+        run: node ops/monitoring/live-feeds.mjs "https://${{ vars.MAP_HOST || 'live.godsatlas.com' }}"
   # 12-14: keep the 3-hourly rebuild going (rebuild-chain.yml waits until 3 h after this run started)
   chain:
     continue-on-error: true # no failure email (owner 2026-11-29); ops/harness/ci-state.mjs reports it at the next prompt
