@@ -51,3 +51,7 @@ HOW: ops/harness/hard-rules.json (16 rules, test hard-rules.test.mjs) + docs/cha
 - 12-13 browser re-run 49131458480 (finder c1723c8): nuclear zoom+card OK; earthquakes are one primitive; Stories teaser = engine gevStoriesPopSeen, hidden in embed=1.
 - 12-13 rebuild: GitHub's schedule fires ~1x/day; rebuild-chain.yml restarts production 3 h after each start. Run 49139673656 = 33 min (health 886 s, build 538 s, feeds 375 s).
 - 12-12 T3 (S15): /map/?lib= shows "not available yet" + reason for 0-feature layers (R13). R14 guard site-ci.test.mjs. R3 guard mapping-contract.test.mjs.
+
+## Moved from plan.md 2026-12-14
+- 12-14 audit of every review file: master prompts 14/15 done (P11 real phone = item 4); W6 owner, W7 after launch; EDGE-CASES stale rows closed. Phone checklist sent to Mike.
+- 12-14 drought refilled (rebuild 49171692496, week 12-08); layers cache saved (layers-49171692496), restore unproven until a source fails. -all zoom dots open no card: after launch (EDGE-CASES.md).
