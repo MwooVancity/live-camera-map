@@ -1,90 +1,5 @@
 [
  {
-  "id": "caltrans",
-  "name": "Caltrans CCTV (California DOT)",
-  "status": "active",
-  "api": {
-   "auth": "none",
-   "rateLimit": "unknown; importer is sequential with retries",
-   "docsUrl": "https://cwwp2.dot.ca.gov/documentation/cctv/cctv.htm"
-  },
-  "permissions": {
-   "metadata_commercial": "unverified",
-   "image_display": "allowed",
-   "image_caching": "unverified",
-   "image_redistribution": "unverified"
-  },
-  "attribution": "Caltrans",
-  "license": "unverified",
-  "licenseUrl": null,
-  "reviewedAt": "2026-11-22"
- },
- {
-  "id": "ontario-511",
-  "name": "Ontario 511",
-  "status": "pending-key",
-  "api": {
-   "auth": "key",
-   "rateLimit": "unverified",
-   "docsUrl": null
-  },
-  "permissions": {
-   "metadata_commercial": "unverified",
-   "image_display": "allowed",
-   "image_caching": "unverified",
-   "image_redistribution": "unverified"
-  },
-  "attribution": "unverified",
-  "license": "unverified",
-  "licenseUrl": null,
-  "reviewedAt": "2026-11-22"
- },
- {
-  "id": "alberta-511",
-  "name": "Alberta 511",
-  "status": "pending-key",
-  "api": {
-   "auth": "key",
-   "rateLimit": "unverified",
-   "docsUrl": null
-  },
-  "permissions": {
-   "metadata_commercial": "unverified",
-   "image_display": "allowed",
-   "image_caching": "unverified",
-   "image_redistribution": "unverified"
-  },
-  "attribution": "unverified",
-  "license": "unverified",
-  "licenseUrl": null,
-  "reviewedAt": "2026-11-22"
- },
- {
-  "id": "digitraffic",
-  "name": "Fintraffic Digitraffic weather cameras (Finland)",
-  "status": "active",
-  "api": {
-   "auth": "none",
-   "rateLimit": "one request for the list per run; picture links are checked by the health checker at under 60 requests a minute (Digitraffic image limit without the Digitraffic-User header)",
-   "docsUrl": "https://www.digitraffic.fi/en/road-traffic/"
-  },
-  "permissions": {
-   "metadata_commercial": "unverified",
-   "image_display": "allowed",
-   "image_caching": "unverified",
-   "image_redistribution": "allowed",
-   "image_redistribution_evidence": {
-    "url": "https://www.digitraffic.fi/en/terms-of-service/",
-    "quote": "right to distribute, remix, tweak, and build upon our data (CC BY 4.0)",
-    "readOn": "2026-12-12"
-   }
-  },
-  "attribution": "Source: Fintraffic / digitraffic.fi, license CC 4.0 BY",
-  "license": "Creative Commons 4.0 BY",
-  "licenseUrl": "https://www.digitraffic.fi/en/terms-of-service/",
-  "reviewedAt": "2026-11-23"
- },
- {
   "id": "toronto-traffic",
   "name": "Traffic Cameras (City of Toronto Open Data)",
   "status": "active",
@@ -198,31 +113,6 @@
   "license": "Public Domain (dataset licence); City of Austin Open Data Terms of Use",
   "licenseUrl": "https://data.austintexas.gov/stories/s/ranj-cccq",
   "reviewedAt": "2026-11-24"
- },
- {
-  "id": "drivebc",
-  "name": "DriveBC HighwayCams (Government of British Columbia)",
-  "status": "active",
-  "api": {
-   "auth": "none",
-   "rateLimit": "one request per run for the list; the health checker throttles per host",
-   "docsUrl": "https://catalogue.data.gov.bc.ca/dataset/drivebc-highway-cams"
-  },
-  "permissions": {
-   "metadata_commercial": "unverified",
-   "image_display": "allowed",
-   "image_caching": "unverified",
-   "image_redistribution": "allowed",
-   "image_redistribution_evidence": {
-    "url": "https://www2.gov.bc.ca/gov/content/data/policy-standards/open-data/open-government-licence-bc",
-    "quote": "Copy, modify, publish, translate, adapt, distribute",
-    "readOn": "2026-12-12"
-   }
-  },
-  "attribution": "Contains information licensed under the Open Government Licence - British Columbia",
-  "license": "Open Government Licence - British Columbia",
-  "licenseUrl": "https://www2.gov.bc.ca/gov/content?id=A519A56BC2BF44E4A008B33FCF527F61",
-  "reviewedAt": "2026-11-22"
  },
  {
   "id": "tfl-jamcams",
@@ -815,6 +705,26 @@
   "reviewedAt": "2026-11-22"
  },
  {
+  "id": "digitraffic",
+  "name": "Fintraffic Digitraffic weather cameras (Finland)",
+  "status": "active",
+  "api": {
+   "auth": "none",
+   "rateLimit": "one request for the list per run; picture links are checked by the health checker at under 60 requests a minute (Digitraffic image limit without the Digitraffic-User header)",
+   "docsUrl": "https://www.digitraffic.fi/en/road-traffic/"
+  },
+  "permissions": {
+   "metadata_commercial": "unverified",
+   "image_display": "allowed",
+   "image_caching": "unverified",
+   "image_redistribution": "unverified"
+  },
+  "attribution": "Source: Fintraffic / digitraffic.fi, license CC 4.0 BY",
+  "license": "Creative Commons 4.0 BY",
+  "licenseUrl": "https://www.digitraffic.fi/en/terms-of-service/",
+  "reviewedAt": "2026-11-23"
+ },
+ {
   "id": "quebec-mtmd",
   "name": "Camera de circulation (Ministere des Transports et de la Mobilite durable du Quebec, via Donnees Quebec)",
   "status": "active",
@@ -833,5 +743,85 @@
   "license": "Attribution (CC-BY 4.0)",
   "licenseUrl": "https://www.donneesquebec.ca/licence/#cc-by",
   "reviewedAt": "2026-11-23"
+ },
+ {
+  "id": "drivebc",
+  "name": "DriveBC HighwayCams (Government of British Columbia)",
+  "status": "active",
+  "api": {
+   "auth": "none",
+   "rateLimit": "one request per run for the list; the health checker throttles per host",
+   "docsUrl": "https://catalogue.data.gov.bc.ca/dataset/drivebc-highway-cams"
+  },
+  "permissions": {
+   "metadata_commercial": "unverified",
+   "image_display": "allowed",
+   "image_caching": "unverified",
+   "image_redistribution": "unverified"
+  },
+  "attribution": "Contains information licensed under the Open Government Licence - British Columbia",
+  "license": "Open Government Licence - British Columbia",
+  "licenseUrl": "https://www2.gov.bc.ca/gov/content?id=A519A56BC2BF44E4A008B33FCF527F61",
+  "reviewedAt": "2026-11-22"
+ },
+ {
+  "id": "caltrans",
+  "name": "Caltrans CCTV (California DOT)",
+  "status": "active",
+  "api": {
+   "auth": "none",
+   "rateLimit": "unknown; importer is sequential with retries",
+   "docsUrl": "https://cwwp2.dot.ca.gov/documentation/cctv/cctv.htm"
+  },
+  "permissions": {
+   "metadata_commercial": "unverified",
+   "image_display": "allowed",
+   "image_caching": "unverified",
+   "image_redistribution": "unverified"
+  },
+  "attribution": "Caltrans",
+  "license": "unverified",
+  "licenseUrl": null,
+  "reviewedAt": "2026-11-22"
+ },
+ {
+  "id": "ontario-511",
+  "name": "Ontario 511",
+  "status": "pending-key",
+  "api": {
+   "auth": "key",
+   "rateLimit": "unverified",
+   "docsUrl": null
+  },
+  "permissions": {
+   "metadata_commercial": "unverified",
+   "image_display": "allowed",
+   "image_caching": "unverified",
+   "image_redistribution": "unverified"
+  },
+  "attribution": "unverified",
+  "license": "unverified",
+  "licenseUrl": null,
+  "reviewedAt": "2026-11-22"
+ },
+ {
+  "id": "alberta-511",
+  "name": "Alberta 511",
+  "status": "pending-key",
+  "api": {
+   "auth": "key",
+   "rateLimit": "unverified",
+   "docsUrl": null
+  },
+  "permissions": {
+   "metadata_commercial": "unverified",
+   "image_display": "allowed",
+   "image_caching": "unverified",
+   "image_redistribution": "unverified"
+  },
+  "attribution": "unverified",
+  "license": "unverified",
+  "licenseUrl": null,
+  "reviewedAt": "2026-11-22"
  }
 ]

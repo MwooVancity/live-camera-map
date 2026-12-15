@@ -40,9 +40,6 @@
     {
       "id": "drivebc-events",
       "script": "drivebc.mjs",
-      "args": [
-        "--only=events"
-      ],
       "timeoutSec": 120,
       "required": false
     },
@@ -166,6 +163,24 @@
       "timeoutSec": 60,
       "required": false,
       "why": "30 TV-station webcams in Iowa, link-only; a failed run keeps the committed rows"
+    },
+    {
+      "id": "digitraffic",
+      "script": "digitraffic.mjs",
+      "timeoutSec": 120,
+      "required": false
+    },
+    {
+      "id": "quebec",
+      "script": "quebec.mjs",
+      "timeoutSec": 120,
+      "required": false
+    },
+    {
+      "id": "caltrans",
+      "script": "caltrans.mjs",
+      "timeoutSec": 300,
+      "required": false
     }
   ]
 }

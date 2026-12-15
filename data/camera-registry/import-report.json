@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-29T19:57:36.452Z",
+ "generatedAt": "2026-12-15T01:46:06.908Z",
  "perDistrict": {
   "10": {
    "ok": true,
@@ -14,7 +14,7 @@
   "12": {
    "ok": true,
    "raw": 420,
-   "kept": 373
+   "kept": 376
   },
   "01": {
    "ok": true,
@@ -24,17 +24,17 @@
   "02": {
    "ok": true,
    "raw": 91,
-   "kept": 87
+   "kept": 88
   },
   "03": {
    "ok": true,
    "raw": 274,
-   "kept": 272
+   "kept": 270
   },
   "04": {
    "ok": true,
-   "raw": 775,
-   "kept": 772
+   "raw": 779,
+   "kept": 776
   },
   "05": {
    "ok": true,
@@ -48,13 +48,13 @@
   },
   "07": {
    "ok": true,
-   "raw": 591,
-   "kept": 489
+   "raw": 597,
+   "kept": 490
   },
   "08": {
    "ok": true,
-   "raw": 505,
-   "kept": 503
+   "raw": 504,
+   "kept": 502
   },
   "09": {
    "ok": true,
@@ -63,10 +63,10 @@
   }
  },
  "dropped": {
-  "notInService": 172,
+  "notInService": 175,
   "farCity": 6
  },
- "total": 3443,
+ "total": 3449,
  "failedDistricts": [],
  "byCity": {
   "Fort Bragg": 10,
@@ -104,7 +104,7 @@
   "Ferndale": 1,
   "Mount Shasta": 5,
   "Yreka": 5,
-  "Lakehead": 9,
+  "Lakehead": 10,
   "Redding": 17,
   "Susanville": 7,
   "Lewiston": 1,
@@ -134,7 +134,7 @@
   "Mineral": 1,
   "Montague": 1,
   "Mt Shasta": 1,
-  "Sacramento": 87,
+  "Sacramento": 86,
   "West Sacramento": 17,
   "Placerville": 9,
   "Meyers": 1,
@@ -173,7 +173,7 @@
   "Greenstone Rd": 2,
   "Cameron Park Dr": 2,
   "Folsom": 8,
-  "Rancho Cordova": 20,
+  "Rancho Cordova": 19,
   "Grass Valley": 2,
   "Oroville": 2,
   "Penn Valley": 1,
@@ -190,7 +190,7 @@
   "Rohnert Park": 3,
   "Walnut Creek": 11,
   "San Lorenzo": 4,
-  "San Francisco": 37,
+  "San Francisco": 41,
   "Emeryville": 16,
   "San Jose": 57,
   "Dublin": 4,
@@ -356,7 +356,7 @@
   "Stevenson Park": 1,
   "Csudh": 1,
   "Compton": 3,
-  "Long Beach": 26,
+  "Long Beach": 27,
   "Bellflower": 3,
   "Xxx": 2,
   "Lynwood": 3,
@@ -481,7 +481,6 @@
   "Montclair": 4,
   "Ontario": 26,
   "Fontana": 22,
-  "Bloomington": 1,
   "Colton": 9,
   "San Bernardino": 48,
   "Corona": 44,
@@ -632,13 +631,13 @@
   "Costa Mesa": 14,
   "Santa Ana": 14,
   "Tustin": 3,
-  "Irvine": 37,
+  "Irvine": 39,
+  "Lake Forest": 3,
   "Newport Beach": 4,
   "Fullerton": 10,
   "Brea": 16,
   "San Juan Capistrano": 12,
   "Mission Viejo": 10,
-  "Lake Forest": 2,
   "Seal Beach": 5,
   "Los Alamitos": 1,
   "San Clemente": 11,

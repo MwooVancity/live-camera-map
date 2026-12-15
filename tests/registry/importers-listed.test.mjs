@@ -14,10 +14,6 @@ const EXEMPT = {
   'nsw.mjs': 'replaced 12-12 by the engine loader in lib/gevpacks.mjs (engine 252 vs ours 250); kept for its tests and as a fallback',
   'nws-marine-centres.mjs': 'one-time reference build of NWS marine zone centres (data/reference); re-run by hand only when an alert names an unknown zone',
   'new-source.mjs': 'the scaffold for new sources, not an importer',
-  'caltrans.mjs': 'large static list, imported by hand (3,263 cameras; its conditions feed is in run-all)',
-  'digitraffic.mjs': 'imported by hand, 1 request a minute pace on its pictures',
-  'drivebc.mjs': 'camera list imported by hand; only its events part runs every deploy (drivebc-events)',
-  'quebec.mjs': 'imported by hand (list changes rarely)',
   'osm-lines.mjs': 'monthly only, by .github/workflows/osm-lines.yml (Overpass, one query per region), never every deploy',
 };
 
@@ -42,4 +38,11 @@ test('the deploy workflows start importers only through run-all (a hand-written 
     assert.deepEqual(direct, [], `${f} calls an importer directly`);
     assert.ok(t.includes('node ops/importers/run-all.mjs'), `${f} runs the runner`);
   }
+});
+
+// 12-14 graph check: Finland, DriveBC, Caltrans and Quebec camera lists were exempt as "imported by hand"; nobody ran them for
+// up to 3 weeks. A camera list must run every deploy; only non-camera reference builds may stay manual.
+test('no camera list is left to be imported by hand', () => {
+  const manual = Object.entries(EXEMPT).filter(([, why]) => /by hand/i.test(why)).map(([f]) => f);
+  assert.deepEqual(manual.filter((f) => !['places.mjs', 'nws-marine-centres.mjs'].includes(f)), [], 'run it from run-all.json instead');
 });
