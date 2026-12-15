@@ -31,3 +31,8 @@ test('about page says how to use the site: information only, emergencies go to o
 test('no page tells visitors data is "too old to" show or answer (owner 12-14); a lagging source says it plainly', { skip: !built && 'no build' }, () => {
   assert.deepEqual([...pages].filter(([, h]) => /too old to (show|answer)/i.test(h)).map(([r]) => r), []);
 });
+test('topic pages: one main "Open on the 3D globe" button, no duplicate globe chip list (critic 12-14)', { skip: !built && 'no build' }, () => {
+  const tp = [...pages].filter(([r]) => /^\/layers\/[^/]+\/$/.test(r));
+  assert.ok(tp.length > 5);
+  assert.deepEqual(tp.filter(([, h]) => /Open on the globe: /.test(h)).map(([r]) => r), []);
+});

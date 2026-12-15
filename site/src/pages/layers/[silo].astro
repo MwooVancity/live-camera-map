@@ -28,10 +28,10 @@ const hrs = (t) => { const h = Math.round((Date.now() - Date.parse(t)) / 36e5); 
 <Base title={`${silo.title} | ${SITE_NAME}`} description={`${silo.lead} Free, no account, each row linked or credited to its source.`} route={route} crumbs={[{ name: 'Layers', route: '/layers/' }, { name: silo.name, route }]} noindex={Boolean(silo.noindex)}>
   <h1>{silo.h1}</h1>
   <p>{silo.lead}</p>
+  {layers.length > 0 && <p class="actions"><a class="cta" href={layerUrl(layers[0])}>Open on the 3D globe</a></p>}
   {news.length > 0 && <ol class="news">{news.map((r, i) => <li class={i === 0 ? 'top' : ''}><a href={r.url} rel="noopener">{r.headline}</a><span>{r.publisher} · {r.place} · {r.mentions} reports · {hrs(r.time)}</span></li>)}</ol>}
   {iss && <IssPass l1={iss.l1} l2={iss.l2} epoch={iss.epoch} />}
   {singles.length > 0 && <ul class="road-chips" aria-label="One map per layer">{singles.map((p) => <li><a href={layerPageRoute(p)}>{p.h1}</a></li>)}</ul>}
-  <ul class="road-chips" aria-label="Open on the globe">{layers.map((l) => <li><a href={layerUrl(l)}>Open on the globe: {l.name}</a></li>)}</ul>
   <p class="notice">{silo.not}</p>
   {tables.filter((t) => t.id !== 'news').map((t) => (
     <section class="panel" data-layer={t.id}>
