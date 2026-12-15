@@ -266,3 +266,11 @@ main .cta { background: rgba(0, 212, 255, 0.14) !important; color: var(--cta) !i
 /* critic r5 -> round 6 (12-14): search in a glass tray like the engine's omnibar; story globes framed in glass panels */
 .hl-vis { padding: 10px; border: 1px solid var(--glass-line); border-radius: 16px; background: var(--glass); }
 .hl-vis video { border-radius: 10px; }
+/* page-type critic 12-14: one link style. No underlined bright links in lists, chips or nav; breadcrumbs quiet grey;
+   links inside sentences keep a faint line so they still read as links (accessibility). */
+main a { text-decoration: none; }
+main p a, main li > p a, main td a { text-decoration: underline; text-decoration-color: rgba(0, 212, 255, 0.35); text-underline-offset: 3px; }
+nav.crumbs:not(#x), nav.crumbs:not(#x) a { color: var(--mut) !important; text-decoration: none !important; font-size: 0.8rem; }
+nav.crumbs:not(#x) a:hover { color: var(--cta) !important; }
+main ul.road-chips a, main .chips a { background: var(--glass) !important; border: 1px solid var(--glass-line) !important; color: var(--fg) !important; }
+main ul.road-chips a:hover, main .chips a:hover { border-color: var(--glass-line-hover) !important; color: var(--cta) !important; }

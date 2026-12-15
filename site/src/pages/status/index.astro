@@ -6,6 +6,7 @@ import { loadHealth, tally, cityHealth, STATUSES, statusWords, answered, signCou
 
 const hf = loadHealth();
 const { block, reason } = cityHealth(cameras, hf);
+const num = (n) => Number(n).toLocaleString('en-US');
 const when = (iso) => iso.slice(0, 16).replace('T', ' ') + ' UTC';
 const rows = sources
   .map((s) => ({ s, cams: cameras.filter((c) => c.sourceId === s.id) }))
@@ -17,12 +18,12 @@ const rows = sources
   <h1>Camera network status</h1>
   <p>Every camera here is a link to an official source. We check each link ourselves and show the result per source. A camera link that answers is not proof the road is clear; it only means the official page or picture is there.</p>
   <details><summary>What each status word means</summary><p>{statusWords()}</p></details>
-  {block && <dl class="tiles wide"><div><dt>Links answered</dt><dd>{block.counts.reachable}</dd></div><div><dt>Old picture</dt><dd>{block.counts.stale}</dd></div><div><dt>Not working</dt><dd>{block.counts.unavailable}</dd></div><div><dt>No result</dt><dd>{block.counts.unknown}</dd></div><div><dt>All cameras</dt><dd>{block.total}</dd></div><div><dt>Last run UTC</dt><dd>{block.asof.slice(5, 16).replace('T', ' ')}</dd></div></dl>}
+  {block && <dl class="tiles wide"><div><dt>Links answered</dt><dd>{num(block.counts.reachable)}</dd></div><div><dt>Old picture</dt><dd>{num(block.counts.stale)}</dd></div><div><dt>Not working</dt><dd>{num(block.counts.unavailable)}</dd></div><div><dt>No result</dt><dd>{num(block.counts.unknown)}</dd></div><div><dt>All cameras</dt><dd>{num(block.total)}</dd></div><div><dt>Last run UTC</dt><dd>{block.asof.slice(5, 16).replace('T', ' ')}</dd></div></dl>}
   {block ? (
-    <section data-block="network-health" data-source="God's Atlas health checker" data-asof={block.asof} data-count={block.total}>
-      <h2>{block.total - block.counts.unknown === 0 ? 'No camera checked in the last run' : `${block.counts.reachable} of ${block.total - block.counts.unknown} checked cameras reachable`}</h2>
-      <p>Last run {when(block.asof)}: {block.counts.reachable} reachable, {block.counts.stale} stale, {block.counts.unavailable} unavailable, {block.counts.unknown} with no result, out of {block.total} cameras. The headline counts only cameras we actually checked.</p>
-      {block.counts.unknown > 0 && <p>No result, and why: {unknownWhy(cameras, hf).map(([w, n]) => `${n}: ${w}`).join('; ')}.</p>}
+    <section data-block="network-health" data-source="God's Atlas health checker" data-asof={block.asof} data-count={num(block.total)}>
+      <h2>{block.total - block.counts.unknown === 0 ? 'No camera checked in the last run' : `${num(block.counts.reachable)} of ${block.total - block.counts.unknown} checked cameras reachable`}</h2>
+      <p>Last run {when(block.asof)}: {num(block.counts.reachable)} reachable, {num(block.counts.stale)} stale, {num(block.counts.unavailable)} unavailable, {num(block.counts.unknown)} with no result, out of {num(block.total)} cameras. The headline counts only cameras we actually checked.</p>
+      {block.counts.unknown > 0 && <p>No result, and why: {unknownWhy(cameras, hf).map(([w, n]) => `${num(n)}: ${w}`).join('; ')}.</p>}
       <table>
         <thead><tr><th>Source</th><th>Cameras</th><th>Reachable</th><th>Stale</th><th>Unavailable</th><th>Unknown</th><th>Unavailable: shows a sign</th><th>Whole source checked every</th><th>Answered, recent runs</th></tr></thead>
         <tbody>

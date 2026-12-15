@@ -26,3 +26,5 @@ data/gap-report.json
 # graphify output (generated: /graphify rebuilds it)
 graphify-out/
 ops/graphify-out/
+
+.claude/worktree-backups-*/

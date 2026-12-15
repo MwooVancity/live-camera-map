@@ -41,7 +41,7 @@ test('C2: the home page does not say every camera is checked while some sources 
   const home = pages.get('/');
   assert.ok(!/each one checked by us/.test(home));
   // with a health file (the deploy) the number is the one on /status/; without one (here) it is the never-requested count
-  const shown = pages.get('/status/').match(/([\d,]+) with no result/)?.[1] ?? String(n);
+  const shown = pages.get('/status/').match(/([\d,]+) with no result/)?.[1]?.replaceAll(',', '') ?? String(n);
   if (pages.get('/status/').includes(' with no result, out of ')) assert.equal(home.match(/(\d+) have no check result/)?.[1], shown);
   else assert.ok(!/Link checked|link check covers|Health checked/.test(home), 'no current check: nothing is claimed');
 });
