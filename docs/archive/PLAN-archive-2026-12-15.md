@@ -25,3 +25,6 @@
   1 engine logo + pill search + icon tab bar + whole globe, no text on it; 2 one filled button;
   3 cards in engine panel style (navy, cyan glow border, starfield all page); 4 line icons not emoji;
   5 mono only for labels, one-line sections, short camera captions, compact country list.
+
+- 12-14 rebuild chain fixed (3b719db): production now dispatches rebuild-chain (workflow_run never fired after chain-started runs). Chain proven 04:44 (49214349591). Stale policy: slow data dated up to 30 d, LIVE_ONLY hidden (SPEC S20). OpenSky on (owner, no ads); emailed. 19 unused files deleted.
+- 12-14 ships LIVE on Open Waters: 2,318 ships, credit "Open Waters AIS" on live bundle (deploy 49188312799). 14 busy-water boxes; world box refused by personal token. Other AIS emails still unanswered.
