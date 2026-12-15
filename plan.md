@@ -55,7 +55,7 @@ STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stoppi
   Was: 32 layer pages say "Nothing to show right now" (<140 words, pm2-5 69w); noindex/drop from sitemap while empty (check live vs stale 12-10 local data).
   ~30 layer intros are one template sentence: write per-layer facts or noindex. /near/ 74w client-only. no2-pollution 94w, wildlife-records 136w thin.
   quality: /roads/i-210/ stretch "Xxx (1)"; norway/norway duplicate slug; georgia cameras 60k words, mountain-height-map 71k: paginate.
-  SEO: 0/266 pages og:image or twitter:card; 188 titles >60 chars; 83 descriptions >160 (/cameras/canada/ 906); 404.html canonical to /404/ (drop); go-live must remove X-Robots-Tag noindex in _headers: add a test. hreflang n/a (English only).
+  SEO: 0/266 pages og:image or twitter:card; 188 titles >60 chars; 83 descriptions >160 (/cameras/canada/ 906); 404 canonical DROPPED 12-15 (noindex pages carry none; dist test); go-live must remove X-Robots-Tag noindex in _headers: add a test. hreflang n/a (English only).
   sec (low): CSP has no script-src/frame-src; add frame-src live.godsatlas.com + script allowlist, run tests/deploy/headers.test.mjs, curl live headers.
   perf (Lighthouse mobile local): NSW page CLS 0.115 from Inter swap (preload + size-adjust); home TBT 250 ms from Earth globe script 476 ms (start on idle/visible); render-blocking CSS 70-200 ms (inlineStylesheets); short-cache assets (guess, check live Cache-Control); home images -77 KiB, jetbrains-mono-700 needed?
 - SKILLS per phase (owner 12-14): P2a content-quality-auditor on home. P2b qa-bug-hunter:hunt (site, ops), ponytail-audit site/, graphify site/. End P2 code-review medium. P3 seo-technical, web-perf, seo-schema, seo-geo, security-review, parallax-threejs:sweep (globe).
@@ -80,11 +80,11 @@ STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stoppi
 HOW: phases above; ops/harness/hard-rules.json (R1-R16), EDGE-CASES.md. Engine draws first; ours last resort (R16).
 
 ### Claude
-1. WAITING 2026-12-13 on: Datalastic, AISHub, VesselFinder replies (whole-world ships). Kystverket does not connect. Owner: free BarentsWatch account (Norway).
+1. WAITING 2026-12-13 on: Datalastic, AISHub, VesselFinder replies (whole-world ships). Kystverket does not connect. BarentsWatch AIS client + secrets saved 12-15 (BARENTSWATCH_CLIENT_ID/SECRET): build Norway ships layer next (engine first, R16).
 
 ### Owner
 4. OWNER look-and-tick checklist on staging (phone + desktop; P11 real phone), then ChatGPT GO. Launch 12-19.
-5. OWNER keys/logins (accounts list: data/accounts.json; read it + search Gmail before any sign-up) (owner 12-15: does the 8 password sign-ups ~8 h later; Claude fills forms, owner types passwords): BODS, Network Rail, opentransportdata.swiss, ECMWF, Estonia DATEX, TDX, 511NY, UCDP, Fuel UK, Roundshot, Sweden, Ontario 511.
+5. OWNER keys/logins (data/accounts.json; read it + gh secret list + Gmail before any sign-up). Saved 12-15: NREL, Trafikverket, BODS, BarentsWatch (Swiss 12-11). UCDP token asked by email 12-15 (mertcan.yilmaz@pcr.uu.se), WAITING; then gh secret set UCDP_TOKEN. Network Rail BLOCKED (full). Left: ECMWF, Estonia DATEX, 511NY, Fuel UK, Roundshot; TDX + Ontario keys not checked.
 6. OWNER 5 Gmail drafts ready to send (agency re-walk passed 12-14 desktop: nuclear list+globe card, GBIF credit+globe, home; phone in item 4) (IAEA, GBIF, TrafficWatchNI, Global Fishing Watch, Gatineau). Freesound form. Traffic Scotland sign-up. Edmonton call 780-496-5656.
 7. OWNER licences: signed agreements 511NY, Michigan, Panomax; ask terms MN 511, COtrip; ask Acartia (whale layer, no licence on its site); eBird likely no; 36 parked (gap-candidates.json).
 8. OWNER before go-live: test mail to the contact address; Search Console; say "go live". IAEA wants the nuclear page link.

@@ -27,7 +27,9 @@ test('every page: one h1, unique title, canonical, breadcrumb JSON-LD', () => {
     assert.ok(t && t.length > 5, `${route}: title`);
     assert.ok(!titles.has(t), `${route}: duplicate title with ${titles.get(t)}`);
     titles.set(t, route);
-    assert.ok(html.includes(`<link rel="canonical" href="${SITE_URL}${route}">`), `${route}: canonical`);
+    const canon = html.includes(`<link rel="canonical" href="${SITE_URL}${route}">`);
+    if (route === '/404/') assert.ok(!html.includes('rel="canonical"'), '/404/: no canonical (12-15)');
+    else assert.ok(canon || /name="robots" content="noindex/.test(html), `${route}: canonical`); // noindex pages carry none
     assert.ok(html.includes('"@type":"BreadcrumbList"'), `${route}: breadcrumb`);
   }
 });

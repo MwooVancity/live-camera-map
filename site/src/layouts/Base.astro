@@ -27,7 +27,7 @@ const ld = JSON.stringify({
   <meta name="site-base" content={import.meta.env.PUBLIC_BASE_PATH ?? ''} />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <link rel="canonical" href={canonical} />
+  {!noindex && <link rel="canonical" href={canonical} />}
   {NOINDEX_ALL ? <meta name="robots" content="noindex,nofollow" /> : noindex && <meta name="robots" content="noindex,follow" />}
   <script type="application/ld+json" set:html={ld}></script>
   {ld2 && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...ld2 }).replace(/</g, '\\u003c')}></script>}
