@@ -1,0 +1,11 @@
+{
+  "_rule": "Engine licence-cell changes accepted by us (owner 12-15: \"we are the engine\"). Name as in DATA_SOURCES.md; why = proof it does not hurt the site.",
+  "accepted": [
+    {
+      "name": "**AISStream.io**",
+      "change": "Closed to new keys; ends 31 Dec 2026 UTC",
+      "why": "Ships come from Open Waters since 12-13 (ops/deploy/docker-compose.yml AISSTREAM_URL wss://ais.openwaters.io), not AISStream.",
+      "date": "2026-12-15"
+    }
+  ]
+}

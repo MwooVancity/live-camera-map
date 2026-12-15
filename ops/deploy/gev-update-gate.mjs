@@ -16,8 +16,9 @@ export function holdReasons(oldDir, newDir, inventoried) {
   const a = licences(read(oldDir, 'DATA_SOURCES.md')), b = licences(read(newDir, 'DATA_SOURCES.md'));
   if (!b.size) out.push('DATA_SOURCES.md is missing or unreadable');
   // owner 12-15 "we are the engine": wording changes pass; hold only when a source turns non-commercial, closes or forbids.
+  const ACCEPTED = existsSync('ops/deploy/gev-licence-accepted.json') ? JSON.parse(readFileSync('ops/deploy/gev-licence-accepted.json', 'utf8')).accepted.map((x) => x.name) : [];
   const RED = /non-?commercial|\bNC\b|BY-NC|closed|ends \d|discontinu|prohibit|not permitted|no longer/i;
-  for (const [n, l] of b) if (a.has(n) && a.get(n) !== l && RED.test(l) && !RED.test(a.get(n))) out.push(`licence turned restrictive: ${n}`);
+  for (const [n, l] of b) if (a.has(n) && a.get(n) !== l && RED.test(l) && !RED.test(a.get(n)) && !ACCEPTED.includes(n)) out.push(`licence turned restrictive: ${n}`);
   for (const f of ['src/data/local_data', 'public/events']) for (const d of dirs(newDir, f)) if (!dirs(oldDir, f).includes(d) && !inventoried.some((x) => x.includes(d))) out.push(`new bundled data with no licence row: ${d}`);
   for (const f of Object.keys(STUBS)) if (!existsSync(join(newDir, f))) out.push(`restricted file moved: ${f}`);
   const scripts = JSON.parse(read(newDir, 'package.json') || '{}').scripts || {};
