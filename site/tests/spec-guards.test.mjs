@@ -24,3 +24,7 @@ test('S8 every layer page: data time, source, and one "Open on the 3D globe" but
   const bad = lp.filter(([, h]) => (h.match(/Open on the 3D globe/g) || []).length < 1 || !/[Ss]ource/.test(h) || !/<time|UTC|updated|ago|Nothing to show right now/.test(h)).map(([r]) => r);
   assert.deepEqual(bad, []);
 });
+test('about page says how to use the site: information only, emergencies go to official warnings, sources own their data', { skip: !built && 'no build' }, () => {
+  const h = pages.get('/about/');
+  assert.match(h, /Using this site/); assert.match(h, /In an emergency, follow official warnings/); assert.match(h, /their terms apply/);
+});

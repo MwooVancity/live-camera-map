@@ -49,6 +49,8 @@ STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stoppi
   money: no plan; OpenSky non-commercial, Esri terms, OpenAQ no-compete all clash with ads.
   legal: terms-of-use page unchecked; attributions page completeness (ODbL); 54 licence emails unanswered.
   ops: no outage alert reaches owner (phone push, not email); no owner restart page; Hetzner/Cloudflare costs and limits unchecked; Open Waters personal token can stop; no npm audit; snow 60.7 in shown as-is.
+  P2h done 12-14: About "Using this site" (information only, emergencies to official warnings, sources' terms apply; test). npm audit: 8 warnings all via Astro (build tool, not served; fix = Astro 7 major): upgrade after launch with a full test run. Snow 60.7 in: NOAA's own provisional value, shown as published (decided).
+  P2h OWNER: phone push alert when the site is down (free uptime service, your account); lawyer-level terms page if you want one; Hetzner bill and Cloudflare plan limits (your accounts).
   process: engine reference shots (only 1 so far); find tests that test nothing (3 found 12-14); 42 old worktrees.
 - P2g baseline run 49442078459 (12-14, 12 shards green): 168/170 views draw data (ga-emscfelt empty both views: FIXED 12-14, list was dated by its newest quake, now by fetch; test tests/conditions/emsc-felt.test.mjs; proof = next rebuild); cards 112/170 open, 42 no clickable point, 16 tapped but no card (check each).
   16 no-card: 6 are -all dot layers (known, after launch); 10 engine layers (radio, rocket-launches, transit, rail, shipwrecks; phone+desktop): real-tap check in P2f walkthroughs.
