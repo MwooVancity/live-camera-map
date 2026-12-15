@@ -19,3 +19,9 @@
   city (Atlanta): live tiles load real agency pictures (511ga.org 176 KB, 12-14); blank only in headless lazy-load shots. DONE 12-15: counts print with commas (h1, jump link, greater-area; tests/area.test.mjs). Source note already one paragraph.
 - P2d DONE 12-14: settled rows closed (actions G1 G2 -> TODO_MAX 5; EDGE stems + engine screens closed). Left open in EDGE: Acartia licence (OWNER).
 - P2f+ owner 12-14 roads: site Roads pages are camera lists by highway; the map draws roads but has no Roads tab (engine, not edited). DONE (checked 12-14): each road page has "Open on the globe" at the road with l=c (cameras on); live map proof: l=c loads CCTV.
+
+- P2a round 1 (12-14): HomeLayers lists cut, page 19,472 -> 9,554 px on phone; stale flights/ships wording fixed (local, not committed).
+  Critic vs engine shot (browser-report/engine-ref-phone.png): REJECT. Fix next in shared CSS:
+  1 engine logo + pill search + icon tab bar + whole globe, no text on it; 2 one filled button;
+  3 cards in engine panel style (navy, cyan glow border, starfield all page); 4 line icons not emoji;
+  5 mono only for labels, one-line sections, short camera captions, compact country list.

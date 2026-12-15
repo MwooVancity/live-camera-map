@@ -4,12 +4,10 @@ Goal: every GEV layer on our own pages, globe-first, licensed. LIVE TARGET 2026-
 
 ## Before search engines (noindex off): phases (owner 12-14, update after every step)
 STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stopping. Each item: do, test on real data, look (phone+desktop), commit+push, update plan.md (rule 8). Visual: critic vs engine shots; 3 rounds = change approach. Owner-only items: mark OWNER with one action, skip on. Stop only when all DONE/OWNER/BLOCKED, then one short report. Free CI only.
+- ENGINE FIRST 12-15 (rule 1, top): upstream engine has GEV_TRUSTED_PROXY_IPS (changelog 1013): news, OpenAQ, Mapillary routes work behind our proxy the engine way; would retire our news+air snapshot copies. Ours: adced13be 11-28, upstream 2,646 commits ahead.
+  OWNER: update engine before or after 12-19? Then nginx: list proxy IP, drop cf-* headers, keep one X-Forwarded-For. Street level now: keyless KartaView/Panoramax already in our copy (check). Packet: docs/chatgpt-prompts/2026-12-15-engine-proxy-gate.md.
+- GUARD MISSING 12-15: nothing checks upstream engine for fixes to our engine-deviations rows (news/air 'can never answer' 12-13 was never re-checked). Add a weekly upstream-changelog check vs engine-deviations.json.
 - P2a NOW homepage: 19,500 px on a phone, number lists repeat "on the globe", stale headings (ships Finland, flights 5 airports). Pass = phone visitor gets it in 5 s, map in 1 tap; fresh critic PASS.
-- P2a round 1 (12-14): HomeLayers lists cut, page 19,472 -> 9,554 px on phone; stale flights/ships wording fixed (local, not committed).
-  Critic vs engine shot (browser-report/engine-ref-phone.png): REJECT. Fix next in shared CSS:
-  1 engine logo + pill search + icon tab bar + whole globe, no text on it; 2 one filled button;
-  3 cards in engine panel style (navy, cyan glow border, starfield all page); 4 line icons not emoji;
-  5 mono only for labels, one-line sections, short camera captions, compact country list.
 - P2a also: home says "77 live layers" (lead) and "95 map layers" (list): one number, explained once. Counts: 77 globe layers, 95 listed layers, ~211 sources, 170 browser views. Full browser run 49442078459 started 12-14 for P2g.
 - DESIGN BAR (owner 12-14): every page and layer must be beautiful and look like the engine (dark HUD, cyan, mono labels). Shoot engine reference (phone+desktop); critic judges each page type and each layer batch side by side with it; REJECT = fix + re-shoot. Shared fixes go in the one site stylesheet.
 - P2a found while doing (12-14, rule 8):

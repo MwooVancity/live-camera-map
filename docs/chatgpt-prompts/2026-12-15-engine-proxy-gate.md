@@ -34,3 +34,12 @@ GAP CHECK before you answer: list what is MISSING from my situation or this prom
 ## Fresh-agent answer 12-15 (Claude subagent, read-only)
 Verdict A (strip 9 headers on 3 routes only + nginx limit_req keyed on cf-connecting-ip). Evidence VERIFIED by main session: gev/README.md:246 "Provider Settings and the News layer refuse proxied requests on purpose"; gev/README.md:275 "Use a local setup for these features"; gev/SECURITY.md:37 Mapillary client token used in the browser. UNVERIFIED (agent only): app.godseyeview.ai bundle calls /api/mapillary/*, /api/news/*, /api/air-quality/openaq (official hosted app runs them publicly; how it passes the gate is not in the repo); godsview.ai did not connect.
 ChatGPT: not asked; Chrome extension not reachable 12-15 (list_connected_browsers empty).
+
+## ChatGPT answer 12-15 (temporary chat, read to the end)
+Verdict D: do NOT strip headers (A). Keep news/air snapshots for launch; Street level: try keyless KartaView/Panoramax first; Mapillary off until proven. Key finding: upstream engine now has GEV_TRUSTED_PROXY_IPS.
+Claims checked by main session:
+- VERIFIED: upstream README.md:247 + changelog.d/1013-trusted-proxy-allowlist.md: news, key-spending routes work behind a proxy listed in GEV_TRUSTED_PROXY_IPS; proxy may add one X-Forwarded-For + one X-Forwarded-Proto; other forwarding headers (cf-connecting-ip, cf-ray) refused.
+- VERIFIED: our gev copy adced13be (2026-11-28) has no GEV_TRUSTED_PROXY_IPS; upstream main 9862c50ef (2026-12-15) is 2,646 commits ahead.
+- VERIFIED: our copy already has KartaView + Panoramax in src/app/layers/streetLevel.js.
+- UNVERIFIED: Mapillary 50k/day app limit; October GitHub issue; third-party fork with auth proxy.
+- NOT MATERIAL: "rate limit is not authentication" (true; public map has no logins by design).
