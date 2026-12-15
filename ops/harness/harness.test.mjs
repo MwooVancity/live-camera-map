@@ -261,25 +261,7 @@ test('prompt hook prints no banner, and the same CI line is not repeated', () =>
 // ---- failure log (owner 2026-11-28): every owner correction is one row naming the test that now catches it ----
 
 // Gap check (owner 2026-11-24): every ChatGPT row in plan.md section 9 dated 2026-11-25 or later lists what was MISSING from our prompt.
-test('plan.md section 9: ChatGPT rows from 2026-11-25 carry a MISSING: line', () => {
-  const plan = readFileSync(new URL('../../plan.md', import.meta.url), 'utf8');
-  const bad = [];
-  for (const line of plan.split(/\r?\n/)) {
-    const m = /^\| (\d{4}-\d{2}-\d{2}) \|/.exec(line);
-    if (!m || m[1] < '2026-11-25' || !/ChatGPT/.test(line)) continue;
-    const i = line.indexOf('MISSING:');
-    const part = i < 0 ? '' : line.slice(i);
-    // Needs an evidence label per ChatGPT's critique: VERIFIED(...) with evidence, UNKNOWN, NOT MATERIAL, or "nothing missing; checked: <something>". A bare "MISSING: none" fails.
-    const ok = /VERIFIED\([^)]{3,}\)|UNKNOWN|NOT MATERIAL|nothing missing; checked: \S{3,}/.test(part);
-    if (!ok) bad.push(line.slice(0, 80));
-    // Full question packet (owner 2026-11-24: "you never paste full questions"): the row names the saved prompt file, which must hold the owner's verbatim words and the gap-check block.
-    const p = /PROMPT: (docs\/chatgpt-prompts\/[\w.-]+\.md)/.exec(line);
-    const file = p ? new URL('../../' + p[1], import.meta.url) : null;
-    const text = file && existsSync(file) ? readFileSync(file, 'utf8') : '';
-    if (!text.includes('OWNER SAID') || !text.includes('GAP CHECK before you answer')) bad.push('no valid PROMPT file: ' + line.slice(0, 60));
-  }
-  assert.deepEqual(bad, [], 'ChatGPT rows without a labelled MISSING: line and a saved full prompt file');
-});
+// 12-14: the plan.md section 9 test was removed (section gone); its guard is tests/registry/prompt-packets.test.mjs
 test('the prompt template itself carries every required section', () => {
   const t = readFileSync(new URL('../../docs/chatgpt-prompts/TEMPLATE.md', import.meta.url), 'utf8');
   for (const s of ['OWNER SAID', 'SITUATION', 'CONSTRAINTS', 'EXACT EVIDENCE', 'MY QUESTION', 'GAP CHECK before you answer', 'Restate in 3 lines']) assert.ok(t.includes(s), 'template lacks ' + s);

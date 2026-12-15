@@ -33,7 +33,7 @@ STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stoppi
   city (Atlanta): camera tiles empty in local build (check live); source note to one line under the main button.
   /status/: numbers lack commas (25837); paragraph repeats the boxes; lead with one % working + coloured bar.
   P2b worktrees DONE 12-14: 40 removed; 14 with edits saved as patches in .claude/worktree-backups-2026-12-14 (243 MB); branches kept.
-- P2b fix-its: 42 old worktrees, dead guards (failures.jsonl 1-2, 13), 3 prompt files with no actions rows, card wording (20,000 of N, 4.969, Flood stage Unknown), SPEC 9 Guard:todo, 4-min test cap proof, CelesTrak yes saved, NDW terms, scoreboard re-run.
+- P2b fix-its (worktrees DONE, dead guards DONE 12-14: rows 1-2 -> tests/registry/prompt-packets.test.mjs, row 13 -> engine-docs-read test): 3 prompt files with no actions rows, card wording (20,000 of N, 4.969, Flood stage Unknown), SPEC 9 Guard:todo, 4-min test cap proof, CelesTrak yes saved, NDW terms, scoreboard re-run.
 - P2c add sources: TfL buses, CDC/ECDC, LL2 landings, IMO showers, AFDC chargers, SatNOGS, eclipse paths, OpenAQ stations.
 - P2e graph check 12-14 (ops/graphify-out, 131 ops files): 1 orphan deleted; 4 camera lists were by hand only and stale (Finland 11-23, DriveBC 11-24, Caltrans 11-29, Quebec 12-08): now in run-all (one request each, 2-13 s). Re-run the graph after P2 (it predates 12-14 deletions).
 - P2d close settled rows (stems, Stories box, engine banners, failing camera sources, index check, earthquakes).
