@@ -26,7 +26,7 @@
       "proof": "Gmail 'Confirm your email address' 12-15; owner logged in",
       "key": "Account settings page",
       "secret": "BODS_API_KEY",
-      "secretSet": false
+      "secretSet": true
     },
     {
       "service": "opentransportdata.swiss API Manager",
@@ -75,11 +75,12 @@
     },
     {
       "service": "BarentsWatch (Norway ships)",
-      "email": null,
-      "since": null,
-      "proof": "No Gmail match 12-15",
-      "key": null,
-      "status": "no account"
+      "email": "mwoo778@gmail.com",
+      "since": "2026-12-15",
+      "proof": "AIS-API client mwoo778@gmail.com:godsatlas created 12-15 22:48 (Min side page read)",
+      "key": "client id saved; client secret = owner password",
+      "secret": "BARENTSWATCH_CLIENT_ID + BARENTSWATCH_CLIENT_SECRET",
+      "secretSet": false
     }
   ]
 }
