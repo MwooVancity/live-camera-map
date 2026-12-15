@@ -49,7 +49,7 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
 <Base title={`Free Traffic Cameras, Radar and Live Flights | ${SITE_NAME}`} description={`${num(traffic)} official traffic cameras in ${nCountries} countries plus ${REG.length} map layers: weather radar, lightning, hurricanes, earthquakes, fires, flights, satellites. Free, no account.`} route="/" noSearch ld2={{ '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/', isAccessibleForFree: true }}>
   <Earth label={`The Earth at night with the positions of our ${num(total)} cameras`} />
   <section class="hero">
-    <h1>Traffic cameras, weather and the live world on one&nbsp;globe.</h1>
+    <h1>Traffic cameras and the live world on one&nbsp;globe.</h1>
     <p class="lead">{num(traffic)} official road cameras plus {REG.length} map layers: radar, lightning, hurricanes, quakes, fires, flights, satellites and more. Free, no account.</p>
     <div id="hero-search" class="search hero-search" role="search">
       <form hidden>
@@ -126,7 +126,7 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
   main ul.lgrid .lg-ico { font-size: 1.6rem; line-height: 1; }
   main ul.lgrid b { font: 700 0.98rem/1.25 var(--font-body); }
   main ul.lgrid .lg-note { font-size: 0.75rem; color: var(--mut); line-height: 1.3; }
-  main ul.lgrid .lg-globe { position: absolute; right: 0; bottom: 0; min-height: 44px; min-width: 64px; display: inline-flex; align-items: center; justify-content: center; font: 600 0.72rem var(--font-mono); letter-spacing: 0.08em; color: var(--cta); text-decoration: none; padding: 0 12px; }
+  main ul.lgrid .lg-globe { position: absolute; right: 0; bottom: 0; min-height: 44px; min-width: 64px; display: inline-flex; align-items: center; justify-content: center; font: 600 0.85rem var(--font-body); letter-spacing: 0; color: var(--cta); text-decoration: none; padding: 0 12px; }
   @media (prefers-reduced-motion: reduce) { main ul.lgrid li { transition: none; } main ul.lgrid li:hover { transform: none; } }
   body > header:not(#x) { position: relative; z-index: 4; }
   .hero { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; min-height: calc(max(640px, min(100svh, 1000px)) - 104px); pointer-events: none; }
@@ -135,7 +135,7 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
   .hero .kicker { margin: 0; font: 600 1rem/1.4 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--cta); }
   .hero .lead { margin: 0 0 22px; font-size: clamp(1.06rem, 1.5vw, 1.3rem); line-height: 1.45; color: #d7e3e9; max-width: 32rem; }
   .hero .hero-search { width: 100%; flex: none; max-width: 34rem; margin: 0 !important; z-index: 5; }
-  .hero .hero-search input { font-size: 1.15rem; min-height: 60px; background: rgba(8, 18, 28, .92) !important; }
+  .hero .hero-search input { font-size: 1.15rem; min-height: 60px; background-color: rgba(8, 18, 28, .92) !important; }
   .hero .tiles.big { width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 34px 0 0; max-width: 44rem; }
   .tiles.big > div { background: none; border: 0; border-left: 1px solid rgba(0, 212, 255, .4); border-radius: 0; padding: 2px 16px; }
   .tiles.big dd { font-size: clamp(1.3rem, 2.4vw, 2.1rem); }
@@ -167,7 +167,7 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
     .tiles.big dt { font-size: .62rem; white-space: nowrap; }
     .hero .tiles.big { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 16px; }
     .hero .tiles.big, .hero .quick { display: none; }
-    .hero .actions a.cta2 { background: none !important; border: 0 !important; text-decoration: underline; }
+    .hero .actions { flex-direction: row !important; } .hero .actions a { flex: 1; }
     main .hero h1 { margin: 8px 0 12px; } .hero .lead { margin-bottom: 14px; }
     main ul.cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } main ul.cards.roads, main ul.cards.tools, main ul.cards.layers, main ul.cards.now { grid-template-columns: repeat(2, minmax(0, 1fr)); } main ul.cards.guides { grid-template-columns: minmax(0, 1fr); }
   }

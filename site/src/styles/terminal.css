@@ -227,3 +227,17 @@ main .cta2 { border-color: var(--glass-line); }
 #tabs a { flex-direction: column; gap: 4px; font-size: 0.78rem; color: #b4c2ca; }
 #tabs a svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 #tabs a[aria-current] { color: var(--cta); }
+/* ENGINE round 3 (critic 12-14): no web-underlined links in cards and lists; "Open ..." links as engine-style buttons;
+   magnifier in the search pill; sans text on card actions. */
+main ul.cards a, main ul.lgrid a, main ul.clist a, main .hl-go, main .hl-cam { text-decoration: none !important; }
+main ul.clist a { color: var(--fg); }
+main ul.clist li::after { content: '›'; color: var(--cta); margin-left: 10px; }
+main ul.lgrid .lg-globe { font: 600 0.85rem var(--font-body); letter-spacing: 0; }
+main .hl-go { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--glass-line); border-radius: 999px; background: var(--glass); color: var(--cta); font-weight: 600; }
+main .hl-go:hover { border-color: var(--cta); box-shadow: 0 0 18px rgba(0, 212, 255, 0.18); }
+.search input { padding-left: 48px !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237fdcef' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") !important; background-repeat: no-repeat !important; background-position: 18px center !important; background-size: 20px !important; }
+main ul.road-chips a { font-size: 0.9rem; min-height: 40px; }
+main ul.clist li { display: grid !important; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; }
+main ul.clist span { text-align: right; }
+@media (max-width: 720px) { main ul.clist { columns: 1 !important; } }
+main ul.cards.roads b { font: 700 1.35rem/1.2 var(--font-body) !important; }

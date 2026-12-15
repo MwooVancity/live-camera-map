@@ -14,3 +14,5 @@ Start with `plan.md`. How it is built: `ARCHITECTURE.md`. What it must be: `SPEC
 5. Noindex until a fresh ChatGPT GO and Mike says "go live".
 6. Decide product questions by what helps the visitor; ask Mike only for passwords, payment, go-live or irreversible steps.
 7. A layer we supply is the last resort (R16, owner 12-13): design it, test it, screenshot it (phone + desktop, looked at), write its row in `data/our-drawn.json`. Anything the engine reads (card fields, parquet columns, manifest keys) is proven by running the engine's own function on our real data.
+8. Expand the plan myself (owner 12-14: "why don't you automatically check if you should check that?"): after every step ask what it revealed that plan.md does not cover, and add each answer there at once with the check that would prove it.
+   Never breeze past an issue ("I hope you don't breeze by them"): any surprise mid-step (failed build, test that tests nothing, odd number, critic REJECT) goes in plan.md before moving on, open until proven fixed.
