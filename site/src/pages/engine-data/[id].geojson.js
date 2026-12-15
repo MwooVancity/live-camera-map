@@ -18,7 +18,7 @@ const iso = (t) => { const ms = typeof t === 'string' ? Date.parse(t) : NaN; ret
 export const timeOf = (r, p) => { const own = [r.time, r.updated, r.at, r.obs].map(iso).find(Boolean); if (own) return at(own); const t = [p?.asof, p?.fetchedAt].map(iso).find(Boolean); return t ? 'list checked ' + at(t) : 'Unknown'; };
 // A1 data-integrity: how many map rows the source gave vs how many we kept; a cut is said on every card, never silent
 export const integrity = (sourceCount, keptCount) => ({ sourceCount, keptCount, capped: keptCount < sourceCount,
-  ...(keptCount < sourceCount ? { note: `Showing ${keptCount.toLocaleString('en-US')} of ${sourceCount.toLocaleString('en-US')}, spread across the globe (map limit)` } : {}) });
+  ...(keptCount < sourceCount ? { note: `${keptCount.toLocaleString('en-US')} of ${sourceCount.toLocaleString('en-US')} shown, spread evenly (map limit)` } : {}) });
 // 12-12 (owner: decide what is best for the user): over the engine's 20,000 limit, keep points spread over the whole globe:
 // rows go into 2-degree cells, each cell ranked by size, and cells take turns (round robin) until the limit. The old
 // "biggest first" cut could leave whole regions empty (parks: 62,960 in the Americas). Test: tests/registry/data-integrity.test.mjs.

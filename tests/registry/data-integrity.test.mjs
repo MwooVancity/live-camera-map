@@ -25,7 +25,7 @@ try {
   // edge 1: cut without flag fails
   const cut = integrity(MAX + 5, MAX);
   assert.equal(cut.capped, true, 'kept < source must be flagged');
-  assert.match(cut.note, /Showing 20,000 of 20,005, spread across the globe/, 'cap note must name both counts');
+  assert.match(cut.note, /20,000 of 20,005 shown, spread evenly/, 'cap note must name both counts');
   // 12-12: over the limit, points are spread over the globe, not the biggest first (which left regions empty)
   const { spread } = route;
   const pts = [...Array.from({ length: 300 }, (_, i) => [[40, -100 + i * 0.001, 1], i]), ...Array.from({ length: 10 }, (_, i) => [[-30, 140, 0.1], i])];
