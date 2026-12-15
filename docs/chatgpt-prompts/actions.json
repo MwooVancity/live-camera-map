@@ -617,16 +617,16 @@
         "id": "G1",
         "item": "Stems shoot into space at whole-globe view (SYS-02)",
         "decision": "owner",
-        "status": "todo",
-        "ref": "EDGE-CASES.md engine look: accept or ask engine fix",
+        "status": "done",
+        "ref": "12-14 decided: kept as the engine draws it (owner: \"If that's how the engine does it, I guess it's fine\"); EDGE-CASES.md",
         "reason": "changing it means editing engine drawing (engine is immutable); only Mike can accept the look or ask upstream"
       },
       {
         "id": "G2",
         "item": "Map Stories first-visit box covers globe (SYS-01)",
         "decision": "owner",
-        "status": "todo",
-        "ref": "engine feature, once per visitor",
+        "status": "done",
+        "ref": "12-14 decided: kept, engine first-visit feature, once per visitor (CLAUDE.md rule 1, engine not edited); EDGE-CASES.md",
         "reason": "engine first-visit feature; hiding it changes engine behaviour for every visitor, Mike decides"
       },
       {

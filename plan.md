@@ -36,10 +36,10 @@ STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stoppi
 - P2b fix-its DONE 12-14: worktrees, dead guards (prompt-packets test, engine-docs test), card wording, CelesTrak yes saved.
   CelesTrak asks a voluntary $100/month once profiting: OWNER money call.
   SPEC Guard:todo 9 -> 0 (12-14: S5/S6/S8 site/tests/spec-guards.test.mjs; S3/S4/S17 owner look-and-tick; S2 goal; S12 engine limit; S27 owner).
-  P2b left: 4-min test cap proof (run 49442078459: 13 views hit it); NDW terms; scoreboard re-run.
-- P2c add sources: TfL buses, CDC/ECDC, LL2 landings, IMO showers, AFDC chargers, SatNOGS, eclipse paths, OpenAQ stations.
+  P2b left: 4-min cap checked 12-14: 13 views still hit it (map ready 22-86 s on the no-GPU runner; data+cards were checked, drag/search skipped; real-device speed in P3 web-perf). NDW: parked after launch (12-13, no published terms). scoreboard re-run.
+- P2c sources checked 12-14 (rule 16, engine first): LL2 landings already in the engine launches layer; OpenAQ stations come from the engine per view (engine-deviations row). AFDC US chargers: OWNER free NREL key. After launch (our-drawn, low value now): TfL buses (arrivals only, no positions), IMO showers, eclipse paths, SatNOGS, CDC/ECDC.
 - P2e graph check 12-14 (ops/graphify-out, 131 ops files): 1 orphan deleted; 4 camera lists were by hand only and stale (Finland 11-23, DriveBC 11-24, Caltrans 11-29, Quebec 12-08): now in run-all (one request each, 2-13 s). Re-run the graph after P2 (it predates 12-14 deletions).
-- P2d close settled rows (stems, Stories box, engine banners, failing camera sources, index check, earthquakes).
+- P2d DONE 12-14: settled rows closed (actions G1 G2 -> TODO_MAX 5; EDGE stems + engine screens closed). Left open in EDGE: Acartia licence (OWNER).
 - P2f+ owner 12-14 roads: site Roads pages are camera lists by highway; the map draws roads but has no Roads tab (engine, not edited). Check each road page has "see this road on the globe" (map zoomed, cameras on); add it if missing.
 - P2f visitor-eye checks: 10 task walkthroughs on a phone browser (find a camera on a road, near me, a layer, the globe, search, a country, status, saved, a topic page, back home); fresh-eyes critic on screenshots; crawl every link on all pages for 404s. Owner prompt that always works: "Continue plan.md".
 - P2g EVERY LAYER (owner 12-14: too many layers to trust spot checks): one grid data/layer-matrix.json, a row per layer: page loads with data+date, fresh or marked old, draws on globe (phone+desktop), card opens with credit+link, screenshot looked at. Filled from browser-layers run + site tests + critic batches of 10. Plan.md shows N of M fully pass + the failing list.
