@@ -15,7 +15,7 @@ STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stoppi
 - P2a found while doing (12-14, rule 8):
   never build the site while a commit runs (its hook builds too; two builds deleted each other's files twice).
   owner 12-07 "clean, no glow" vs 12-14 "like the engine": 12-14 wins; CLEAN block in terminal.css now overridden by ENGINE block.
-  home clips (public/home-clips) recorded before 12-10 and look like a third globe style (critic r2): re-record from the live engine or drop.
+  home clips DROPPED 12-15 (3 MB, 16 files, clip-saver deleted); home sections now text + nearest live road camera. Open: home has no layer visual now; new visuals = creative, owner/critic, not recorded by agents.
   photographic globe on home: no (Esri imagery terms); NASA night globe kept.
   country list misaligned, road names in huge mono: fixed in round 3 (local).
   sed replacement with & garbled the h1 (& = matched text): edit text with node scripts, never sed with & (12-14).

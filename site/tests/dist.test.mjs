@@ -45,8 +45,7 @@ test('descriptions are unique', () => {
 test('no camera image or media on any page, except agency pictures of image_display-allowed sources (owner 2026-12-05)', () => {
   assert.equal(stripPics('<figure class="campic"><img src="https://informo.madrid.es/cameras/C.jpg"></figure>').includes('<img'), true, 'a non-allowed source picture is kept, so it fails below');
   for (const [route, full] of pages) {
-    // our own clips of our own globe on the home page (components/HomeLayers.astro, owner 2026-12-07) are not camera footage
-    const html = route !== '/' ? stripPics(full) : stripPics(full).replace(/<video\b[^>]*\bposter="\/home-clips\/[a-z0-9-]+\.webp"[^>]*>\s*<source\b[^>]*\bsrc="\/home-clips\/[a-z0-9-]+\.webm"[^>]*>\s*<\/video>/gi, '');
+    const html = stripPics(full);
     // our own recorded guide media is the one exception, and only from our own folder
     const rest = /^\/guides\/[a-z0-9-]+\/$/.test(route) ? html.replace(/<(?:img|source)\b[^>]*\bsrc="\/guide-media\/[a-z0-9-]+\/[\w.-]+"[^>]*>/gi, '').replace(/<video\b[^>]*\bposter="\/guide-media\/[a-z0-9-]+\/[\w.-]+"[^>]*>/gi, '') : html;
     assert.ok(!/<img\b/i.test(rest), `${route}: has an <img>`);
