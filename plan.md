@@ -84,7 +84,7 @@ HOW: phases above; ops/harness/hard-rules.json (R1-R16), EDGE-CASES.md. Engine d
 
 ### Owner
 4. OWNER look-and-tick checklist on staging (phone + desktop; P11 real phone), then ChatGPT GO. Launch 12-19.
-5. OWNER keys/logins (owner 12-15: does the 8 password sign-ups ~8 h later; Claude fills forms, owner types passwords): BODS, Network Rail, opentransportdata.swiss, ECMWF, Estonia DATEX, TDX, 511NY, UCDP, Fuel UK, Roundshot, Sweden, Ontario 511.
+5. OWNER keys/logins (accounts list: data/accounts.json; read it + search Gmail before any sign-up) (owner 12-15: does the 8 password sign-ups ~8 h later; Claude fills forms, owner types passwords): BODS, Network Rail, opentransportdata.swiss, ECMWF, Estonia DATEX, TDX, 511NY, UCDP, Fuel UK, Roundshot, Sweden, Ontario 511.
 6. OWNER 5 Gmail drafts ready to send (agency re-walk passed 12-14 desktop: nuclear list+globe card, GBIF credit+globe, home; phone in item 4) (IAEA, GBIF, TrafficWatchNI, Global Fishing Watch, Gatineau). Freesound form. Traffic Scotland sign-up. Edmonton call 780-496-5656.
 7. OWNER licences: signed agreements 511NY, Michigan, Panomax; ask terms MN 511, COtrip; ask Acartia (whale layer, no licence on its site); eBird likely no; 36 parked (gap-candidates.json).
 8. OWNER before go-live: test mail to the contact address; Search Console; say "go live". IAEA wants the nuclear page link.

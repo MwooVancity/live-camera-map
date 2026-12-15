@@ -1,0 +1,14 @@
+{
+  "_rule": "Before any sign-up: read this file AND search the owner Gmail for the site's domain. Owner 12-15: 'how do we make sure we're actually sure'. 12-15 I opened a Swiss sign-up that already existed (12-11). Passwords never stored here; keys only as GitHub secrets.",
+  "accounts": [
+    { "service": "NREL / NLR developer (US EV chargers, AFDC)", "email": "mwoo778@gmail.com", "since": "2026-12-15", "proof": "Gmail 'Your developer.nlr.gov API key' 12-15", "key": "emailed", "secret": "NREL_API_KEY", "secretSet": false },
+    { "service": "Trafikverket Open API (Sweden)", "email": "mwoo778@gmail.com", "since": "2026-12-06", "proof": "Gmail 'Activate account' 12-06; key 'godsatlas' created 12-15", "key": "on Mina system page", "secret": "TRAFIKVERKET_API_KEY", "secretSet": false },
+    { "service": "Bus Open Data Service (UK buses)", "email": "mwoo778@gmail.com", "since": "2026-12-15", "proof": "Gmail 'Confirm your email address' 12-15; owner logged in", "key": "Account settings page", "secret": "BODS_API_KEY", "secretSet": false },
+    { "service": "opentransportdata.swiss API Manager", "email": "mwoo778@gmail.com", "since": "2026-12-11", "proof": "Gmail 'Welcome to our self service API Manager' 12-11", "key": "not requested yet", "secret": null, "secretSet": false },
+    { "service": "TDX Taiwan", "email": "mwoo778@gmail.com", "username": "godsatlas", "since": "2026-12-08", "proof": "Gmail membership approved 12-08", "key": "not checked", "secret": null, "secretSet": false },
+    { "service": "Ontario 511", "email": "contact@worldtrafficcameras.com", "username": "worldtrafficcameras", "since": "2026-11-28", "proof": "Gmail 'Account Confirmation' 11-28", "key": "not checked", "secret": null, "secretSet": false },
+    { "service": "Network Rail data feeds", "email": null, "since": null, "proof": "12-15 sign-up page: 'reached the maximum allowed number of registered users'; permission email sent 12-07", "key": null, "status": "BLOCKED (full)" },
+    { "service": "UCDP", "email": null, "since": null, "proof": "No account email. UCDP replied 12-07: CC BY 4.0, commercial allowed", "key": "check if API needs a token", "status": "no account" },
+    { "service": "BarentsWatch (Norway ships)", "email": null, "since": null, "proof": "No Gmail match 12-15", "key": null, "status": "no account" }
+  ]
+}
