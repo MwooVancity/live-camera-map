@@ -64,7 +64,7 @@ test('directions: one request to FOSSGIS with the site name only; a bad or too-l
   for (const c of ['x', '0,50;90,50']) assert.equal((await (await ask('/api/route?profile=car&coords=' + encodeURIComponent(c))).json()).ok, false, c);
   assert.equal(calls.length, 0);
   const r = await (await ask('/api/route?profile=car&steps=1&coords=' + encodeURIComponent('0,50;0.1,50'))).json();
-  assert.equal(r.ok, true);
+  assert.equal(r.ok, true, JSON.stringify(r).slice(0, 400));
   assert.deepEqual([calls.length, new URL(calls[0][0]).host, calls[0][1].referrerPolicy, calls[0][1].credentials], [1, 'routing.openstreetmap.de', 'strict-origin', 'omit']);
 });
 
