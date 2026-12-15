@@ -38,6 +38,19 @@ jobs:
           DAY=$(git -C gev show -s --format=%cs "$NEW")
           echo "$NEW  # bilawalsidhu/gods-eye-view, main, $DAY. Pinned upstream base. Never edit files from it." > ops/upstream-base.txt
           echo "new=$NEW" >> "$GITHUB_OUTPUT"; echo "day=$DAY" >> "$GITHUB_OUTPUT"
+      - name: What the new engine needs from us (ops/engine-needs.md, linked from plan.md)
+        if: steps.pick.outputs.new
+        env:
+          TO: ${{ steps.pick.outputs.new }}
+        run: |
+          FROM=$(git -C "$RUNNER_TEMP/gev-old" rev-parse --short HEAD) TO=${TO:0:9} node ops/deploy/gev-needs.mjs "$RUNNER_TEMP/gev-old" gev "$RUNNER_TEMP/needs/engine-needs.md" || true
+          cat "$RUNNER_TEMP/needs/engine-needs.md" >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: steps.pick.outputs.new
+        with:
+          name: engine-needs
+          path: ${{ runner.temp }}/needs/engine-needs.md
+          if-no-files-found: ignore
       - id: terms
         name: Terms and licences unchanged
         if: steps.pick.outputs.new
@@ -81,7 +94,12 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - name: Commit the new pin (one line of one file)
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: engine-needs
+          path: ops
+      - name: Commit the new pin (and ops/engine-needs.md)
         env:
           PIN: ${{ needs.check.outputs.pin }}
           DAY: ${{ needs.check.outputs.day }}
@@ -89,4 +107,4 @@ jobs:
           echo "$PIN" | grep -qE '^[0-9a-f]{40}$'; echo "$DAY" | grep -qE '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'
           echo "$PIN  # bilawalsidhu/gods-eye-view, main, $DAY. Pinned upstream base. Never edit files from it." > ops/upstream-base.txt
           git config user.name gev-update; git config user.email gev-update@users.noreply.github.com
-          git commit -qam "GEV pin moved to main $DAY (checked by gev-update)" && git push
+          git add ops/engine-needs.md 2>/dev/null || true; git commit -qam "GEV pin moved to main $DAY (checked by gev-update)" && git push

@@ -1,0 +1,204 @@
+# Engine changes waiting on us (auto, ops/deploy/gev-needs.mjs)
+From adced13be to main. Rewritten by gev-update on every pin move; plan.md links here.
+
+## Owner (0)
+- nothing
+
+## Claude (15)
+- Claude: new engine setting GEV_RATELIMIT_ADSBDB_PER_MIN: decide value in ops/deploy/docker-compose.yml
+- Claude: new engine setting GEV_TRUSTED_PROXY_IPS: decide value in ops/deploy/docker-compose.yml
+- Claude: new engine source Wikimedia Commons, found through Wikidata (`www.wikidata.org/w/api.php`, `commons.wikimedia.org/w/api.php`): licence row in data/source-permissions.json, then show it
+- Claude: new engine source Amateur Optical Tracking (SeeSat-L) (`www.mmccants.org/tles/classfd.zip`, `www.mmccants.org/tles/inttles.zip`): licence row in data/source-permissions.json, then show it
+- Claude: new engine source Esri World Boundaries and Places (ArcGIS Online reference tile service, `services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places`): licence row in data/source-permissions.json, then show it
+- Claude: new engine source Open-Meteo Air Quality API, CAMS global model (`air-quality-api.open-meteo.com/v1/air-quality?domains=cams_global` via `/api/air-quality/model`): licence row in data/source-permissions.json, then show it
+- Claude: new engine source Element 84 Earth Search (STAC API `earth-search.aws.element84.com/v1`, collection `sentinel-2-l2a`) and the Sentinel-2 L2A COGs (`sentinel-cogs` bucket, AWS Open Data): licence row in data/source-permissions.json, then show it
+- Claude: new engine source SEPTA trolleys and Norristown line (www3.septa.org): licence row in data/source-permissions.json, then show it
+- Claude: new engine source Seattle Streetcar (s3.amazonaws.com): licence row in data/source-permissions.json, then show it
+- Claude: new engine source Cincinnati Connector (tmgtfsprd.sorttrpcloud.com): licence row in data/source-permissions.json, then show it
+- Claude: new engine source LYNX Blue Line and Gold Line (gtfsrealtime.ridetransit.org): licence row in data/source-permissions.json, then show it
+- Claude: new engine source ION (webapps.regionofwaterloo.ca): licence row in data/source-permissions.json, then show it
+- Claude: new engine source Manyōsen (gtfs-rt-files.buscatch.jp): licence row in data/source-permissions.json, then show it
+- Claude: new engine source Valhalla on the FOSSGIS routing server (`valhalla1.openstreetmap.de`): licence row in data/source-permissions.json, then show it
+- Claude: new engine source Imaging sensor pack (47 Earth-observation platforms: swath, resolution): licence row in data/source-permissions.json, then show it
+
+## Engine change notes (180)
+- 1013-trusted-proxy-allowlist: API-key voice, typed chat, places, news and the other key-spending routes
+- 1550-observation-query-tools: Add two read-only MCP tools over existing layers: `get_air_quality` lists
+- 1639-flights-unknown-altitude: An aircraft first seen in the air that never reported a barometric altitude
+- 1811-vessel-water-surface: Draw vessels on lakes, rivers and locked docks at their water's own level
+- 1881-space-station-follow-ups: Judge again, once a second and after each catalog update, whether a tracked
+- 1987-rocket-models: The fleet model set has three rockets: Starship V3's full stack
+- 2022-bridge-view-fixes: Bridge view fixes and a nautical chart under the bridge radar. Exiting a
+- 2023-air-quality-fixes: Air quality fixes. The Weather card's index and pollutant tiles have their
+- 2067-follow-second-click: Follow the selected aircraft, satellite or vessel with a second click at any
+- 2068-transit-rail-categories: Transit gets category chips (Bus, Tram, Metro, Rail, Ferry, Cable, Other)
+- 2072-recent-imagery-days-and-area: Recent Imagery: turning the layer on no longer lists the days of a place
+- 2095-recent-imagery-loading-layers-off-tiles: The globe no longer stops drawing when an imagery layer loads over Google 3D
+- 2098-recent-imagery-omnibar-names: Recent Imagery: the omnibar finds the layer by "satellite images",
+- 2099-installations-names-in-ui-language: Mapped Installations show each site's OpenStreetMap name in the interface
+- 2117-unified-map-annotations: Unify 3D map annotation visuals, selection, and lifecycle across manual Draw,
+- 2128-sentinel-2-10m-imagery: Recent Imagery lists Sentinel-2 L2A days at 10 m for boxes up to 200 km a
+- 2129-recent-imagery-context-row: Context shows a Recent Imagery row when the view has a clear satellite day,
+- 2132-context-worldwide-tiles: Context opens by default. With nothing picked, Inspect shows worldwide
+- 2137-earthquake-unknown-depth: Show earthquakes with unknown depths in grey across the disc, magnitude
+- 2145-seek-look-compare-once: Moving the time on the timeline back draws its first frame a little
+- 2148-external-media-consent: A host application can now hold YouTube, Facebook, X and Google Street View
+- 2149-prune-photoreal-tile-tree: Google 3D no longer grows the page's memory with every place visited.
+- 2152-esri-fetchtile-scheduler: After a far globe jump, keyless Esri imagery at the landing loads sooner:
+- 2153-osm-no-orbital-lookahead: The orbital look-ahead no longer pre-loads tiles from the public
+- 2155-close-up-map-theme-centred: The sun on a card close-up map's light/dark button sits in the middle of
+- 2157-vessel-pass-lookups: The vessel layer's visibility pass is cheaper. It looks up each vessel's class once per pass instead of about six times, and projects its points to the screen i
+- 2158-scrub-hold-contacts: Scrubbing the timeline a long way no longer makes vessels, flights and military flights vanish until the new time loads: each is held at its nearest known posit
+- 2159-transit-catalog-timetable-positions: Transit reads the server's feed catalog, as Rail does, and polls a feed the catalog lists that the app does not register, credited from the catalog; registered 
+- 2165-s2-bright-ground: Recent Imagery keeps the detail of bright ground at 10 m. Sentinel-2's
+- 2169-phone-panel-loop: On phones, the side panels no longer lay themselves out again on every frame,
+- 2170-recent-imagery-max-cloud: Recent Imagery has a Max cloud slider under DETAIL (Any · 50 · 20 · 10%).
+- 2172-ri-drape-min-level: Recent Imagery shows a 10 m Sentinel-2 day only once its box is large
+- 2173-recent-imagery-here-button: The card of a Mapped Installation with a footprint, a fire perimeter, a
+- 2180-visual-satellite-hud-polish: Visual style, satellite, Orbital View, and HUD polish: CRT adds an RGB
+- 2182-chat-spotlight-polish: Voice, AI chat, and satellite spotlight polish: voice and typed-chat map
+- 2185-draw-measure-hud-cursor: Drawn shapes keep their measurement: a drawn area's map label carries its
+- 2186-recent-imagery-clear-lookback: When the last 30 days hold no clear day over a Recent Imagery box, the
+- 2191-satellite-spotlight-cockpit-polish: Exiting Cockpit / Orbital View after stepping to another satellite now
+- 2192-placed-aircraft-ground-floor: An aircraft landing or flying low is no longer drawn under the ground where a
+- 2194-workflows-and-runs: UTILITIES is now TOOLS, with a Workflows section: Live cameras here lists
+- 2195-ri-site-cloud: Recent Imagery judges a Sentinel-2 day by the cloud over the box itself,
+- 2196-placed-aircraft-whole-trail: A selected aircraft that loses signal while flying circuits keeps its whole
+- 2198-selected-aircraft-ground-at-once: A low aircraft selected from far away no longer starts under the ground for
+- 2200-alpr-perf-and-lod: Eliminate ALPR camera frame-rate lag and add zoom-tiered rendering: frustum-cull and distance-gate close-in Cesium depth sampling to stationary views within 2.5
+- 2201-right-click-pick-hook: Added `inspectScreenPoint` to `@gods-eye-view/core/input`, exposing
+- 2202-geopolitical-borders-labels: Add cartographic base-plane draw-order slots (`CARTOGRAPHIC_BORDER_DRAW_ORDER`,
+- 2203-spotlight-multi-match-and-mag-fix: Support multi-value OR/NOR string filters (up to 16 values) in Spotlight,
+- 2204-spatial-hierarchy-harmonization: Harmonize data-layer spatial hierarchy, markers, and HUD callouts across
+- 2205-default-north-lock: Add a 3-state single-click north-lock compass (`#north-up-view`) backed by
+- 2206-satellites-constellations-hardening: Suppress docked ISS and Tiangong companion dots at all camera altitudes so
+- 2210-omnibar-context-queries: Answer Context questions from the Omnibar. Count nearby records for one or
+- 2211-ri-context-10m: Context's Recent Imagery row now also offers Sentinel-2 10 m days for a
+- 2212-tools-redesign: TOOLS is in three sections, as Data Layers is: Vectors (Import, Draw and
+- 2214-fix-copy-share-link-hud-icon: Render the top-center Copy share link button (`#share-btn`) with the Material
+- 2216-contact-own-models: A Flights contact can bring its own model, animation and view sprites,
+- 2219-amateur-classified-satellites: Satellites draws classified satellites CelesTrak leaves out (KH-11/USA,
+- 2223-simulated-trail-speed: A simulated contact's fixes are taken as reported, never held back as a
+- 2225-contact-card-own-model: A Flights contact drawn with its own model shows that model, its
+- 2227-timeline-fix-geoid: An airborne aircraft placed on its own fixes away from live stands each fix
+- 2228-pnoa-true-ortho: Data Library: the PNOA Máxima Actualidad entry now notes that 2025 city
+- 2229-submarine-cables-landing-polish: Ground submarine cable landing stations and their selected `LANDING POINT`
+- 2230-classified-satellite-class: Satellites files the classified satellites amateur observers track under a
+- 2233-installations-transient-tile-fallback: Mapped Installations now falls back to OpenStreetMap vector tiles when
+- 2234-ais-sar-aircraft-classification: AIS search-and-rescue aircraft and helicopters with non-standard MMSIs (such
+- 2235-subpixel-static-labels: Keep static and ambient world-overlay labels (Data Centers, Dams,
+- 2236-aircraft-radius-ring-sync: Keep the Context tracking radius ring and the 250 km awareness range ring
+- 2237-atlas-marker-presentation: Atlas marker presentation for hosts (`layerPresentation`) on shared eye-height
+- 2239-auto-quality-pixel-budget: The Auto graphics quality picks Balanced instead of High where High would
+- 2240-cctv-recorded-hls: CCTV plays recorded HLS sources: a media URL may carry a start time
+- 2241-stable-installation-markers: Mapped Installations markers no longer move as you zoom or pan. A base wider
+- 2242-selected-installation-footprint-persist: A selected Mapped Installation keeps its whole highlighted footprint and
+- 2243-smart-layers-rain-radar: Rain radar under Smart Layers is now drawn wherever Smart Layers has it on:
+- 2244-orbital-view-no-blank-globe: Entering Orbital View from Google 3D no longer shows an empty or flat-blue
+- 2245-data-layers-colour-swatches: Data Layers rows show the colours their layers draw on the map: dots at the
+- 2246-installation-callout-altitude-gate: Mapped Installations no longer covers a country-wide, continental or globe
+- 2254-layer-icon-box: Layer names in the layer list start at one position in English too. A colour
+- 2255-recent-imagery-workflow: Recent Imagery is a workflow: TOOLS ▸ Imagery opens its Setup, where you
+- 2256-runs-redesign: Context ▸ Runs is easier to read and use. Each run has a name, its place
+- 2257-areas-tab: Context has an Areas tab: every shape you drew and every feature of the
+- 2258-passes-list: Next satellite pass shows every pass over the place in its window, not
+- 2260-satellite-passes-list: Satellite passes is renamed Imaging passes, and Next satellite pass is
+- 2265-perf-webgl-mobile-admission-hal-1696: Cut WebGL and mobile memory overhead across startup, 3D Tiles, and layer
+- 2266-perf-idle-render-loop-hal-1720: Silence idle GPU/CPU render loops across core moving layers: remove the
+- 2268-cctv-live-start: A live CCTV stream starts about three of its typical segment lengths before
+- 2270-cohesive-data-layers-orbital-stem-collapse: Cohesive Data Layers colour legend, orbital/continental marker tuning,
+- 2271-cctv-video-redraw: A playing CCTV video on its plane redraws the scene once per frame it
+- 2272-perf-view-sheets-icon-atlas-hal-1701: Demand-load fleet view sheets and release stale `iconAtlas` /
+- 2274-luminous-glow-orbs-nadir-fix: Luminous borderless glow orbs across all static layers, translucent unverified
+- 2275-cctv-dock-replay: A docked camera playing recorded footage now says `Docked · replay`, with a
+- 2278-local-geojson-sample-budget: Eliminate Metro-zoom frame freezes on local infrastructure layers by enforcing
+- 2282-pass-hooks: Let an app that adds its own workflows judge satellite passes and draw what
+- 2287-bulk-city-lookups: The Radio panel names its stations' cities in one `nearestCities` lookup,
+- 2291-smart-layers-mobile-reclaim: On constrained and touch-only devices, Smart Layers now reclaims cached memory
+- 2292-selection-anchored-zoom: Zooming in with the cursor on the selected plane, satellite or vessel now
+- 2293-datacenter-footprints-near: Datacenters build a hall's building footprint only while it is in view and
+- 2294-geometry-workers-cap: Touch-only phones and tablets, and devices reporting 4 GB of memory or
+- 2295-perimeters-free-gpu-on-off: Turning Fire Perimeters off now frees its GPU buffers and scene primitives
+- 2296-view-sheets-half-on-phones: Decode the aircraft, transit, vessel and satellite view sheets at half
+- 2297-icon-moves-node26: Moving icons no longer allocate on every update under Node 26.14: the
+- 2300-ri-show-clouds: Recent Imagery runs get a cloud button at the end of the opacity row. It
+- 2301-callouts-after-opening: Detection, Context and the photoreal tiles sit out the opening: callouts are
+- 2302-run-action-icons: A run's actions (Run again, Edit, Hide or Show on map, Remove, and Cancel
+- 2304-pass-outline-radar: Imaging passes judges a drawn line, a drawn area or the view by its outline,
+- 2305-rail-transit-coverage-markers: Rail and Transit show where they have vehicles from orbit: above the height they load at, each marks every feed it can load with a white-ringed dot (Rail blue, 
+- 2306-ri-source-hardening: Recent Imagery copes better with busy imagery hosts. When NASA's catalogue
+- 2309-find-imagery-before-after: Voice and typed chat can show a before and after in one find_imagery call: `beforeDate` pins the best earlier day beside the pick in Recent Imagery's A/B swipe,
+- 2310-recent-imagery-setup-days-box: Recent imagery's Context row and a card's Recent imagery here open the workflow's Setup on that place instead of turning imagery on; a line under the Days headi
+- 2314-floor-near-camera: Flights and Military ask for the ground under their low and parked aircraft only where it can be seen: a flying aircraft's within 150 km of the camera, its heig
+- 2315-live-worldwide-count: Context's Flights count follows each poll: a layer that is on and whose snapshot covers the whole world shows its own count and time instead of the worldwide su
+- 2318-stations-ground-when-drawn: Vessels: coast and base stations ask for the ground they stand on only once the camera is low enough to draw them, so a whole-globe view no longer downloads ter
+- 2319-anchored-zoom-follow-ups: Zooming in on the selected plane, satellite or vessel no longer dives
+- 2320-sar-aircraft-floor-near-camera: Vessels: search-and-rescue aircraft ask for the ground under them only when selected or within 150 km of the camera, as Flights' aircraft do, so a whole-globe v
+- 2321-export-anchored-zoom: Export `render/camera/anchoredZoom`, the shared rule for a wheel zoom on the
+- 2326-txp-ground-transmitters: Flights draws a fixed transmitter with an eight-character `TXP` callsign
+- 2328-reuse-memory-fire-list-floor-reads: Fires, the detection pass and ground-floor reads keep their per-frame work
+- 2329-workflow-buffer: Workflows take a buffer around a drawn, imported or found area, line or
+- 2330-i18n-override-lookup: Translating a message no longer builds a Set, an iterator and a result
+- 2332-hypot-without-allocation: Per-frame distances no longer allocate: `Math.hypot`, which V8 does not
+- 2333-satellite-pass-setup: Setup's satellite Category is now a dropdown of ticks: any number of
+- 2335-satellite-marks-without-allocation: The satellites' per-frame work allocates far less:
+- 2336-areas-groups-area-page: Areas gets groups of your own (New group, a row's ⋮ moves an area in or out, a group's ⋮ renames or removes it) and Group: kind in the sort menu; Remove ticks a
+- 2338-detection-pass-camera-once: The detection pass reads the camera once per pass for aircraft, not once per aircraft:
+- 2339-pass-list-group-by: Imaging passes can group its satellites by constellation, operator or
+- 2341-draw-point: Draw's marker shape is called a Point everywhere, and clearing a drawn
+- 2342-no-key-iterators: Two per-frame loops no longer allocate an object for every item they visit:
+- 2343-tools-directions: TOOLS ▸ Directions is a switch, pressed like Draw, and its settings moved
+- 2344-area-page-section: Areas: an application can add its own section to each area's page
+- 2346-card-sections: An application can add its own section under the actions of an item's
+- 2347-pace-in-view: The aircraft pace works out where an icon is now only for icons whose move ends in view. `screenSpeed.sees(to)` gives the view check that `add` makes, so a read
+- 2356-ais-shutdown-docs: AISStream takes no new keys and shuts down on 31 Dec 2026 UTC. The docs and
+- 2368-resolved-area-runs: A workflow run by voice or typed chat on a place `resolve_area` drew
+- 2374-run-card-head: A run's card in Runs shows when it ran on its back line, LIVE only for its
+- 2382-pace-clock: The aircraft pace reads each icon's two positions at kept clocks (`MotionClock`, `motionPositionAt`, `positionAt`). It no longer passes each time as a number, w
+- 2383-detection-one-shape: The detection objects of flights, military, vessels and satellites are now each made with every field a pass writes on them, in order, followed by the fields de
+- 2384-motion-no-calls: `motionPositionAt` works out the maths of its helpers (`lerpFraction`,
+- 2385-run-card-limits: In Runs, a row's "Area modified, Run again" runs again on the area as it
+- 2386-ri-extensions: Apps can add Recent Imagery kinds and display presets
+- 2387-icon-sizer: Flights, military and vessels size each detection bracket through a kept
+- 2388-numbers-stay-numbers: A clock's time (`MotionClock`, and the one `motionPosition` hands its time
+- 2389-setup-show-count: Imaging passes: Show is one Show all tick, off at first (a run saved with
+- 2391-one-shape-reads: Per-frame reads of icon positions see one object shape each:
+- 2392-overlay-solve-split: `_drawOverlay`'s solve is moved whole into its own function,
+- 2393-vite-8: Development tools move to Vite 8 and `@vitejs/plugin-vue` 6: builds take
+- 2395-screen-speed-unboxed: The render pace's screen speed keeps its numbers in a typed array, and
+- 2396-label-pass-unboxed: The detection label pass hands its per-contact numbers to helpers through
+- 2397-ri-registered-kinds-fixes: Recent Imagery: a day whose product has no cloud figure (an app's radar
+- 2398-directions-workflow: Directions is a workflow: TOOLS ▸ Workflows ▸ Directions opens a Setup in
+- 2399-valhalla-routes: Every route comes from the FOSSGIS Valhalla server instead of OSRM:
+- 2401-show-follows-day: Recent Imagery's SHOW follows the day on the map: a day that cannot make the
+- 2402-fire-floor-points: ### Performance
+- 2403-daily-extension-products: Apps extending Recent Imagery can register a daily global mosaic: its days
+- 2405-wms-imagery-products: Apps extending Recent Imagery can register a product served by a keyless
+- 2406-news-host-far-view: The News layer can leave its zoomed-out view to the app that hosts it:
+- 2407-label-pass-positions: ### Performance
+- 2408-data-age-not-stale: Old data shows how old it is (`3M AGO`, `Updated 3 min ago`, or `Cached`
+- 2409-frames-imagery-products: Apps extending Recent Imagery can register a product with a picture every
+- 2410-position-xyz: ### Performance
+- 2411-cable-anchors: ### Performance
+- 2412-static-annotations-idle: ### Performance
+- 2413-densify-numbers: ### Performance
+- 2416-occluded-at-numbers: ### Performance
+- 2423-fires-one-shape: ### Performance
+- 2424-footprint-numbers: ### Performance
+- 2425-nearest-part: ### Performance
+- 2426-divisions-not-kept: ### Performance
+- 2428-keep-work: An application can keep what a person made across visits through
+- 2429-satellite-dropdown: Recent Imagery's satellite chips are one dropdown of ticks grouped by
+- 2431-setup-panel: A workflow can add a panel of its own under Setup's controls with
+- 2432-news-report-place: The news layer's selected report now also gives an application its id,
+- 2433-pass-visible: Next pass of a satellite says when a pass can be seen, on one line: Yes
+- 2437-pass-visible-labels: The pass card's Visible label is one short word in Spanish, French,
+- 2438-news-far-reports: With `hostFarView`, the news layer now hands the host every report the
+- 2441-icon-pick-classes: ### Performance
+- 2442-intern-line-looks: ### Performance
+- 2443-cctv-lazy-viewshed-colors: ### Performance
+- 2444-street-level-flat-positions: ### Performance
+- 2449-cctv-shared-default-calibration: ### Performance
+- 2450-gnss-context-geometry: ### Performance
+- 2455-off-layers-free-memory: ### Performance
+- 834-invalid-share-layer-notice: Opening a v2 share link whose layer selection is malformed now says
