@@ -18,7 +18,7 @@ const noteOf = (c) => LAYERS.find((l) => l.id === c.id)?.note || NOTES[c.id] || 
 <Base title={`Map layers: weather, quakes, fires, satellites, airspace | ${SITE_NAME}`} description="Every map layer that works here, by topic: weather alerts, earthquakes, wildfires, satellites, launches, airspace, data centers, dams and shipwrecks. Free, no account." route="/layers/" crumbs={[{ name: 'Layers', route: '/layers/' }]}>
   <h1>Map layers</h1>
   <p>Read the list, then open the same layer on the 3D globe. No account.</p>
-  <p class="meta" data-layer-count={LIVE}>{LIVE} data layers with data at this build, on {SILOS.length} topic globes, plus traffic cameras.</p>
+  <p class="meta" data-layer-count={LIVE}>{LIVE} live layers on {SILOS.length} topic pages, plus traffic cameras.</p>
   {SILOS.map((x) => (
     <section class="panel">
       <h2><a href={`/layers/${x.slug}/`}>{x.name}</a></h2>
