@@ -1,0 +1,26 @@
+// SPEC S5, S6, S8 guards (12-14: they were "Guard: todo"). Read the built site (npm run build first).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { DIST, readPages } from './helpers.mjs';
+const built = existsSync(join(DIST, 'index.html'));
+const pages = built ? readPages() : new Map();
+test('S5 first screen: the globe, one line saying what it is, exactly one main button, no pop-up', { skip: !built && 'no build' }, () => {
+  const h = pages.get('/');
+  assert.match(h, /class="earth/, 'globe on the first screen');
+  assert.equal((h.match(/<h1[\s>]/g) || []).length, 1, 'one line saying what it is');
+  assert.equal((h.match(/class="cta"/g) || []).length, 1, 'one main button');
+  assert.doesNotMatch(h, /<dialog[^>]*open|role="dialog"/, 'no pop-up before content');
+});
+test('S6 a stranger finds things without technical names: search box and the topic list on home', { skip: !built && 'no build' }, () => {
+  const h = pages.get('/');
+  assert.match(h, /type="search"/);
+  assert.match(h, /href="\/layers\//);
+});
+test('S8 every layer page: data time, source, and one "Open on the 3D globe" button', { skip: !built && 'no build' }, () => {
+  const lp = [...pages].filter(([r]) => /^\/layers\/[^/]+\/[^/]+\/$/.test(r));
+  assert.ok(lp.length > 20, 'layer pages exist');
+  const bad = lp.filter(([, h]) => (h.match(/Open on the 3D globe/g) || []).length < 1 || !/[Ss]ource/.test(h) || !/<time|UTC|updated|ago|Nothing to show right now/.test(h)).map(([r]) => r);
+  assert.deepEqual(bad, []);
+});
