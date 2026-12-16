@@ -3,6 +3,7 @@
 One source of truth for how every page looks and works (owner 12-16: "I need a master prompt design for literally every page"). Every page change follows this file; a design change edits this file first. Rules: SPEC S5, S8, S41, S42. v2 12-16 = ChatGPT rewrite + fresh-attacker debate, converged: docs/chatgpt-prompts/2026-12-16-site-design-hater.md.
 
 ## 0. Stop the loop (read first)
+LOOK LIKE THE ENGINE (owner 12-16, site-wide): "anything that doesn't look like the engine is most likely wrong." Every page and component is judged side by side with engine screenshots (phone + desktop); a part with no engine match is wrong until a fresh critic passes it. Engine features before ours (CLAUDE.md rule 1).
 The site was redesigned ~7 times in ~10 days, each round adding sections. This design is FROZEN for first release. A change needs a documented defect, evidence, or an owner request, and edits this file first. One build, not three prototypes (no visitors yet, so a "task test" is only another opinion). Spare height stays unused.
 
 ## 1. The idea
@@ -20,7 +21,7 @@ Header 56: logo left; search + menu right (menu: Globe, Cameras, Layers, Sources
 
 ## 4. Home (final, 5 blocks, max 3,376 px at 390 wide; plan 2,920)
 1. Hero, 620 incl. header: H1 "Explore the live world." One line: "See what's happening across Earth and find places, roads and events on one interactive globe." Search (places, roads, events, layers). Button "Open the 3D globe". A real still captured from our globe (not an iframe, no engine on home).
-2. Happening now, 900: 4 cards: Earthquakes, Wildfires, Weather alerts, Flights (not Ships: ship coverage is 14 boxes until the Open Waters key). Each: its own real picture, one fact from the feed, source time, "Open map". Feed down = card stays, shows UNAVAILABLE.
+2. Happening now, 900: 4 cards: Earthquakes, Wildfires, Weather alerts, Flights (not Ships: ship coverage is 14 boxes until the Open Waters key). Each: its own real picture, one fact from the feed, source time, "Open map". Feed down = card stays, shows the last good value with its age ("LAST GOOD · 9 h ago"); UNAVAILABLE only if never had a value (12-16).
 3. Pick a topic, 760: 6 cards: Earth & hazards, Weather, Transport, Space, Water, Infrastructure. Each: name, one line of what's inside, link to the hub. Road cameras are block 4, not a card.
 4. Road cameras, 420: "Find cameras along your route." Search road or city; "Cameras near me" (asks location only on tap); links: by country, by road.
 5. Footer, 220: Sources & licences, About, Privacy, Status; "Free. No account."

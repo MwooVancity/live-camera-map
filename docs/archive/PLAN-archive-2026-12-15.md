@@ -59,3 +59,8 @@ ATTACK 12-16 (fresh agent, not yet in plan): map cover hides after 30 s with no 
   also: production.yml runs no tests + brand tests skip when unbuilt; add one post-deploy live check (brand text, cache headers, sitemap, 404 sample); production cron every 3 h wastes minutes; map search coords only; no-WebGL dead frame on layer pages. ChatGPT browse-and-hate review pending: docs/chatgpt-prompts/2026-12-16-browse-and-hate.md.
 CHATGPT BROWSED 12-16 (same packet): one layer count shown everywhere (home 95 vs /layers/ 78 live) + coverage tag per layer (world/regional/city); ships say 3 different things (/layers/ships/, /map/, /globe/); MLIT row has ODOT text (source-permissions.json:7655); broken engine layers off or labelled.
   OWNER 12-16: keep all layers (not 12); front-end UI first. Also: commercial gate before ads; wildfire page needs coverage note; status '90%' must show share of whole catalogue.
+
+## Archived 2026-12-16 (done: 5-block home, one count, brand fixed live)
+BROWSER RUN 49693488314 (12-16, engine 3e632c19): 170/170 machine ok but brand showed GOD'S EYE VIEW. 12-16 attacker: live /map/ STILL said it (frame title + credit; last deploy predated fix e7734a2). Redeploy 49706232630: verify by curl. Test misses search box (68), Layers button (54): update finders; add brand text check.
+- P2a NOW homepage: 19,500 px on a phone, number lists repeat "on the globe", stale headings (ships Finland, flights 5 airports). Pass = phone visitor gets it in 5 s, map in 1 tap; fresh critic PASS.
+- P2a also: home says "77 live layers" (lead) and "95 map layers" (list): one number, explained once. Counts: 77 globe layers, 95 listed layers, ~211 sources, 170 browser views. Full browser run 49442078459 started 12-14 for P2g.

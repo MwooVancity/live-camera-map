@@ -18,3 +18,4 @@ Start with `plan.md`. How it is built: `ARCHITECTURE.md`. How every page looks: 
    Never breeze past an issue ("I hope you don't breeze by them"): any surprise mid-step (failed build, test that tests nothing, odd number, critic REJECT) goes in plan.md before moving on, open until proven fixed.
 9. HARD RULE (owner 12-16): we are God's Atlas. No page or map ever shows "God's Eye" (SPEC S28; guards: site spec-guards test, map-smoke on every deploy and engine update).
 10. HARD RULE (owner 12-16): never block an engine update. Only "won't build or start" holds it. Name, logo, licence, test and browser problems ship, turn the run red, and Claude fixes them (or switches that one source off) the same day.
+11. HARD RULE (owner 12-16): anything that doesn't look like the engine is most likely wrong. Every page, MD rule and design choice is checked against engine screenshots; no engine match = fix or fresh-critic PASS first (DESIGN.md section 0).
