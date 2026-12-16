@@ -103,6 +103,7 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: write
+      actions: write # starts server-deploy so the new engine reaches visitors (owner 12-16: keep current, no owner input)
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/download-artifact@v4
@@ -112,6 +113,7 @@ jobs:
           path: ops
       - name: Commit the new pin (and ops/engine-needs.md)
         env:
+          GH_TOKEN: ${{ github.token }}
           PIN: ${{ needs.check.outputs.pin }}
           DAY: ${{ needs.check.outputs.day }}
         run: |
@@ -119,3 +121,4 @@ jobs:
           echo "$PIN  # bilawalsidhu/gods-eye-view, main, $DAY. Pinned upstream base. Never edit files from it." > ops/upstream-base.txt
           git config user.name gev-update; git config user.email gev-update@users.noreply.github.com
           git add ops/engine-needs.md 2>/dev/null || true; git commit -qam "GEV pin moved to main $DAY (checked by gev-update)" && git push
+          gh workflow run server-deploy.yml --ref main && echo "server-deploy started for the new pin"

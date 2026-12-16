@@ -5,12 +5,7 @@ Goal: every GEV layer on our own pages, globe-first, licensed. LIVE TARGET 2026-
 ## Before search engines (noindex off): phases (owner 12-14, update after every step)
 KEEP CURRENT (owner 12-15, improved prompt): get every engine and upstream update live as fast as checks allow, with the least owner input. gev-update moves the pin daily by itself; ops/engine-needs.md (rewritten automatically on each pin move) lists what the update needs. Claude items: done by Claude the same session, no asking.
   OWNER items: only sign-ups, passwords, payment, go-live; batched into Owner item 5, asked once. Session start: read ops/engine-needs.md + last gev-update run; red run or pin over 7 days = fix before plan work.
-HOW WE CHECK (owner 12-16 "design our checks to be screenshots"; every layer, every engine update):
-  1 Server: each route answers real data (count > 0), not just 200 (curl, one at a time).
-  2 Browser run on the LIVE site, phone 390 px + desktop 1536 px: data loads, no page error, no error chip (LOAD FAILED, KEY REQUIRED, unavailable) in the page text, card opens, screenshot saved.
-  3 Screenshots LOOKED AT: every flagged shot (error chip, blank or one-colour globe, missing points) + 10% random sample, by Claude reading the image; a fresh critic for looks. A machine PASS never overrides a picture FAIL.
-  4 Engine update gate: real server stack boots, map leaves the splash, then the same as 2-3 on the 10 most-used layers before the pin moves.
-  Each run: run id + pass/fail counts in plan.md facts. Not looked at = "not checked".
+HOW WE CHECK: SPEC S41 + ARCHITECTURE.md "How a change is proven" (owner 12-16: screenshots are part of the design). Todo: review step for flagged shots; 10-layer screenshot gate in gev-update.
 STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stopping. Each item: do, test on real data, look (phone+desktop), commit+push, update plan.md (rule 8). Visual: critic vs engine shots; 3 rounds = change approach. Owner-only items: mark OWNER with one action, skip on. Stop only when all DONE/OWNER/BLOCKED, then one short report. Free CI only.
 - ENGINE FIRST 12-15 (rule 1, top): upstream engine has GEV_TRUSTED_PROXY_IPS (changelog 1013): news, OpenAQ, Mapillary routes work behind our proxy the engine way; would retire our news+air snapshot copies. Ours: adced13be 11-28, upstream 2,646 commits ahead.
   OWNER: update engine before or after 12-19? Then nginx: list proxy IP, drop cf-* headers, keep one X-Forwarded-For. Street level now: keyless KartaView/Panoramax already in our copy (check). Packet: docs/chatgpt-prompts/2026-12-15-engine-proxy-gate.md.

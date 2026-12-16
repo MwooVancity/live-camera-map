@@ -1,58 +1,56 @@
 # SPEC: God's Atlas (what the finished site is)
 
-Status: approved by the owner 12-12; open choices taken as the written defaults. Changes only when the owner approves. Order of work lives in plan.md; how it is built in ARCHITECTURE.md; per-layer detail in layers.spec.json. Every requirement has an id, a check, and a guard (test or "todo"). PROPOSED = Claude's default for an owner question; the owner confirms or changes it.
+Approved by the owner 12-12; changes only with owner approval. Order of work: plan.md. How it is built: ARCHITECTURE.md. Per layer: layers.spec.json. Every rule has an id and a guard (test or "todo").
 
 ## 1. Product
-- **S1** God's Atlas is a free live-world atlas: what is happening on Earth now (hazards, weather, sky, sea, transport, infrastructure, road cameras) on a real 3D globe, with a plain page for each layer and place. Check: owner can say it in one sentence. Guard: owner sign-off (S40).
-- **S2** Visitors: people searching Google for a live map of one thing ("earthquake map", "wildfire map", "road cameras near X") and map lovers who explore. Guard: none (goal; Search Console after go-live).
-- **S3** Bar: for a visitor, at least as good as godsviewai.com and Argos Atlas on what they share (layers on a 3D globe, cards, time), and better on free access, sources shown, and nearby road cameras. Check: parity table (packet 2026-12-11-parity-and-refactor). Guard: owner look-and-tick (P11).
-- **S4** The five launch experiences that must be excellent: earthquakes, wildfires, severe weather warnings, flights, road cameras near a place. Guard: owner look-and-tick (P11).
+- **S1** A free live-world atlas: what is happening on Earth now (hazards, weather, sky, sea, transport, infrastructure, road cameras) on a real 3D globe, with a plain page per layer and place. Guard: owner sign-off (S40).
+- **S2** Visitors: people searching "earthquake map", "wildfire map", "road cameras near X", and map lovers. Guard: none (Search Console after go-live).
+- **S3** At least as good as godsviewai.com and Argos Atlas on what they share (layers on a 3D globe, cards, time); better on free access, sources shown, nearby road cameras. Guard: owner look-and-tick.
+- **S4** Excellent at launch: earthquakes, wildfires, severe weather warnings, flights, road cameras near a place. Guard: owner look-and-tick.
 
 ## 2. First minute
-- **S5** The first screen shows the product (globe or live map) plus one main action and one line saying what it is. No sign-up, no pop-up before content. Guard: site/tests/spec-guards.test.mjs S5.
-- **S6** A stranger finds a subject or place without knowing technical names (search + topic list). Guard: spec-guards.test.mjs S6.
+- **S5** First screen: the product (globe or live map), one main action, one line saying what it is. No sign-up, no pop-up. Guard: site/tests/spec-guards.test.mjs S5.
+- **S6** A stranger finds a subject or place without technical names (search + topic list). Guard: spec-guards S6.
 
 ## 3. Pages
-- **S7** Page types, each with one search intent, unique title and one H1: home, topic hubs (/layers/<topic>/), one page per layer (/layers/<topic>/<layer>/), the globe (/map/), camera lists by country/region/road, place pages, guides, sources, privacy, status. Guard: existing site tests (titles, canonicals, nofollow).
-- **S8** A layer page is useful without the globe: what it shows, how current (time of the data), a list or summary, source and licence, nearby cameras where they exist, and one "Open on the 3D globe" button that opens that exact layer. Guard: spec-guards.test.mjs S8 (built pages).
-- **S9** Only pages with real content are indexed; no thin or empty pages; noindex until the owner says "go live". Guard: existing noindex and sitemap tests.
+- **S7** Page types, one intent each, unique title and H1: home, topic hubs, one page per layer, /map/, camera lists by country/region/road, places, guides, sources, privacy, status. Guard: site tests (titles, canonicals).
+- **S8** A layer page is useful without the globe: what it shows, data time, a list or summary, source and licence, nearby cameras, one "Open on the 3D globe" button for that layer. Guard: spec-guards S8.
+- **S9** Only pages with real content are indexed; noindex until the owner says "go live". Guard: noindex and sitemap tests.
 
 ## 4. The globe (the real engine)
-- **S10** The globe is the open-source God's Eye View engine, never edited (gev/ immutable); our layers are added at build time. A homemade globe never counts as the globe; if kept on pages it is labelled a preview. Guard: tests/immutability, tests/registry/layer-looks.test.mjs.
-- **S11** Every layer opens in the engine from its page with one click and is drawn there with the right shape: points, lines, areas, pictures or charts, as the data allows (layers.spec.json geometry). Guard: R1 built; R2 browser proof todo.
-- **S12** Every engine layer has a legend that says what colour or size means, and a card on tap with: name, key numbers with units, data time, source with link, and the picture or video when the source offers one (CLAUDE.md Media rule). Guard: none, engine limit (its manifest has no image field).
-- **S13** Time: each layer shows the time of its data. Default (owner 12-12): last-updated time for all; history or playback only where the source keeps history (owner confirms per layer in layers.spec.json "time"). Never fake history. Guard: R6 built (freshness); per-layer time todo.
-- **S14** Every layer is drawn by the engine (owner 12-12: "Isn't that what the engine does?"); exceptions are listed in layers.spec.json with the reason (today 1: heat, a count table linking to the engine fire layer; ratchet NOT_IN_ENGINE_MAX). Layer pages carry no second globe.
-- **S15** A layer page never disappears on a quiet day: under 10 items it says so in words (or why there is nothing) and stays indexed: "nothing in force right now" is the answer the visitor searched for (owner 12-12: "keep them up"; noindex dropped the same day). Guard: site/tests/quiet-pages.test.mjs. Guard: site/tests/empty-layers.test.mjs (R13).
+- **S10** The globe is the open-source God's Eye View engine, never edited (gev/ immutable), updated daily from upstream by gev-update.yml; our layers are added at build time. Guard: tests/immutability, layer-looks test.
+- **S11** Every layer opens in the engine from its page in one click, drawn with the right shape (layers.spec.json geometry). Guard: browser run (S41).
+- **S12** Every engine layer has a legend and a card on tap: name, numbers with units, data time, source link, picture when offered. Guard: none, engine limit (no image field).
+- **S13** Each layer shows its data time; history only where the source keeps it. Never fake history. Guard: R6 freshness; per-layer time todo.
+- **S14** Every layer is drawn by the engine; exceptions in layers.spec.json with the reason. No second globe on pages. Guard: NOT_IN_ENGINE_MAX ratchet.
+- **S15** A quiet layer page stays up and says why there is little or nothing now. Guard: site/tests/quiet-pages.test.mjs, empty-layers.test.mjs.
 
 ## 5. Phone
-- **S16** Works at 390 px: no sideways scroll, 44 px targets, panels usable by touch. Guard: existing phone checks; engine on phone todo.
-- **S17** Minimum phone experience: layer pages load fast and fully on any phone; the globe opens on a mid-range Android phone; with no WebGL the page says so and the list still works. Guard: owner real phone (P11).
+- **S16** Works at 390 px: no sideways scroll, 44 px targets, touch panels. Guard: phone checks; engine on phone via S41.
+- **S17** Layer pages load fast on any phone; the globe opens on a mid-range Android; no WebGL = the page says so, the list still works. Guard: owner real phone.
 
 ## 6. Data
-- **S18** Every layer comes from a named source with a licence row that allows commercial use; unknown, paid, non-commercial or no-reuse = off. Guard: licensing tests, R7.
-- **S19** Data is checked before publishing: no 0,0, no off-globe points, no duplicates, values in range. Guard: R5 built; value ranges tests/conditions/value-ranges.test.mjs (out of range = blanked, row kept).
-- **S20** Old data is never shown as current. Slow data keeps its last copy up to 30 days, dated; live parts (LIVE_ONLY, layer-pages.mjs) hide when out of date, with a reason. Guard: R6; site/tests/ago.test.mjs.
-- **S21** Upstream servers are treated politely: published limits, Overpass one query at a time with RATE-OK (owner 12-12), no retry on 429/403, calls never grow with visitors. Guard: R8 built, scale tests.
-- **S22** Licences and credits are shown on the page and the card; the privacy page names every media host. Guard: rich-cards and privacy tests.
+- **S18** Every layer has a named source and a licence row allowing our use. Non-commercial sources only with an owner approval that ends when ads start (today: OpenSky flights, Open-Meteo air model; data/owner-approvals.json). Guard: licensing + exclusion tests.
+- **S19** No 0,0 or off-globe points, no duplicates, values in range (out of range = blanked). Guard: R5, value-ranges test.
+- **S20** Old data never shown as current: slow data kept up to 30 days, dated; live parts hide when stale, with a reason. Guard: R6, site/tests/ago.test.mjs.
+- **S21** Polite to upstream: published limits, one Overpass query at a time, no retry on 429/403, calls never grow with visitors (per-visitor nginx limit on quota routes). Guard: R8, scale tests.
+- **S22** Credits on page and card; privacy page names every media host. Guard: rich-cards and privacy tests.
 
 ## 7. Reliability, speed, operations
-- **S23** If the engine or a data job fails, the site stays up, says what is unavailable, and keeps the last good data. Guard: site/tests/quiet-pages.test.mjs (pages stay up with the reason), tests/conditions/layers-retry.test.mjs (last good rows kept), site/tests/empty-layers.test.mjs (/map/ says why).
-- **S24** A bad deploy or bad data can be rolled back by a written procedure (docs/deploy/runbook.md) that has been tried once. Guard: rollback-drill.yml (run 49064786417 OK).
-- **S25** Deploy under 30 min; layer data refreshed on schedule even when GitHub drops scheduled runs (server trigger). Guard: CI time budget hook; heartbeat map-freshness.yml starts production if map data is over 9 h old and no run in 6 h.
-- **S26** CI tells the truth: only job results count. Guard: R9 built.
-- **S27** Recovery if the one server fails: site and map unaffected (both on Cloudflare); OSM jobs may pause up to 7 days. Guard: owner confirms (plan.md).
+- **S23** If a data job fails, the site stays up, says what is unavailable, keeps the last good data. Guard: quiet-pages, layers-retry, empty-layers tests.
+- **S24** Rollback by docs/deploy/runbook.md, tried once. Guard: rollback-drill.yml.
+- **S25** Deploy under 30 min; rebuild every 3 h (rebuild-chain.yml; GitHub's own timer fires about once a day). Guard: CI time budget hook, map-freshness.yml.
+- **S26** CI tells the truth: only job results count. Guard: R9.
+- **S27** One server (Hetzner) runs the map behind Cloudflare and restarts itself; no backup map (owner 12-16). Pages on Cloudflare stay up if it fails. Owner gets an uptime alert (owner item). Guard: Docker health checks.
+- **S41** Proof is a picture (owner 12-16): a layer, page or engine update works only when its phone and desktop screenshots of the live site were looked at and show the data with no error label. A picture fail beats a machine pass. How: ARCHITECTURE.md. Guard: browser run saves shots; review step todo.
 
 ## 8. Trust, legal, privacy
-- **S28** Brand is God's Atlas; never presented as God's Eye View; credit "built on the open-source God's Eye View". Trademark check of our naming and the rival comparison page: owner decides whether to get advice. Guard: brand test todo.
-- **S29** Analytics without cookies or a banner (owner 12-13): Cloudflare Web Analytics only (page views, referrer, country, device). Google Analytics removed. Guard: site/tests/privacy.test.mjs (no gtag, no banner, privacy says no cookies). Search Console covers search terms.
-- **S30** Accessibility: keyboard and screen reader reach every layer page and list without the 3D globe; focus visible; reduced motion respected. Guard: focus styles (site/tests/design.test.mjs), reduced motion in each animated component, globe frame named + list-page links before it (site/tests/privacy.test.mjs S30).
+- **S28** Brand God's Atlas; credit "built on the open-source God's Eye View". Guard: brand test todo.
+- **S29** Analytics without cookies or a banner: Cloudflare Web Analytics only. Guard: site/tests/privacy.test.mjs.
+- **S30** Keyboard and screen reader reach every layer page without the globe; focus visible; reduced motion respected. Guard: design and privacy tests.
 
 ## 9. Non-goals
-- **S31** No accounts, no paid tiers, no database or visitor backend, no new spending, no copying rival code, text, images, icons, colours or brand.
+- **S31** No accounts, paid tiers, visitor database, new spending, or copying rival code, text, images or brand.
 
 ## 10. Release
-- **S40** Launch only when: every S id is built or waived by the owner, the owner ticks the 17-item look-and-tick checklist on staging (phone + desktop; docs/chatgpt-prompts/2026-12-11-spec-and-infra-answer.md section 6), a fresh ChatGPT review says GO, and the owner says "go live". Guard: deploy-noindex gate exists.
-
-## Owner decisions
-Taken as the defaults written above (owner 12-12: "Don't ask me for anything").
+- **S40** Launch when every S id is built or waived, the owner ticks the look-and-tick list on the live site (phone + desktop), a fresh ChatGPT review says GO, and the owner says "go live". Guard: deploy noindex gate.
