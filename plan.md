@@ -11,7 +11,10 @@ STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stoppi
 - ENGINE 3e632c19 LIVE 12-16 (server-deploy 49688545017): news, air quality (42 Vancouver stations), Street level answer 200 through the engine (curl 12-16); spoofed X-Forwarded-Host ignored. NEXT: delete our own news + air snapshot copies (engine serves them now); show Street level in browser test.
   Doc diff read 12-16: new keyless sources (GNSS adsb.lol ODbL, Open-Meteo CAMS air, SeeSat-L, Sentinel-2) need licence rows; FIRMS route 503 without FIRMS_MAP_KEY (we have the secret: check it reaches the server); MARC/Tri-Rail/Irish Rail no licence: keep off.
 - NEXT GUARD: updater lists new .env.example keys as OWNER lines automatically; summary of engine changes for owner.
-- 5-STEP SWEEP 12-16 done: static backup map, 5 dead workflows, 4 unread data files deleted (b536a24). Kept rebuild-chain (GitHub cron ~1/day). OWNER: turn on GitHub secret scanning (free) so session3b-scan can go. Left: rebrand twice (nginx + rebrand-dist), immutability.yml into tests.yml, ponytail on site/ + tests.
+- WORLD COVERAGE 12-16 (audit): ~14 layers world, ~4 fill-as-you-look (OpenAQ: whole-world view gave 5 stations, engine spends 1/4 of the free hourly quota per pass), ~15 regional by source.
+  Ours-limited: ships 14 boxes (Open Waters key caps 400 sq deg: OWNER better key or more boxes); global CAMS air /api/air-quality/model blocked (Open-Meteo free API non-commercial: OWNER call like OpenSky, allowed while no ads?);
+  GDACS + /api/air-quality field/national/regional not allowlisted (licence first); library tiles JRC/Black Marble/Macrostrat: check render.
+- 5-STEP SWEEP 12-16 done: static backup map, 5 dead workflows, 4 unread data files deleted (b536a24). Kept rebuild-chain (GitHub cron ~1/day). GitHub secret scanning ON 12-16, session3b-scan deleted. Left: rebrand twice (nginx + rebrand-dist), immutability.yml into tests.yml, ponytail on site/ + tests.
 - GUARD MISSING 12-15: nothing checks upstream engine for fixes to our engine-deviations rows (news/air 'can never answer' 12-13 was never re-checked). Add a weekly upstream-changelog check vs engine-deviations.json.
 - P2a NOW homepage: 19,500 px on a phone, number lists repeat "on the globe", stale headings (ships Finland, flights 5 airports). Pass = phone visitor gets it in 5 s, map in 1 tap; fresh critic PASS.
 - P2a also: home says "77 live layers" (lead) and "95 map layers" (list): one number, explained once. Counts: 77 globe layers, 95 listed layers, ~211 sources, 170 browser views. Full browser run 49442078459 started 12-14 for P2g.
@@ -24,15 +27,13 @@ STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stoppi
   country list misaligned, road names in huge mono: fixed in round 3 (local).
   sed replacement with & garbled the h1 (& = matched text): edit text with node scripts, never sed with & (12-14).
   home earthquake section picks a travel advisory as its nearest item (hazards silo mixes advisories in): caption now camera name only; check silo grouping.
-- P2a page types (critic 12-14, all 4 REJECT; shared fix first: no underlined links, quiet breadcrumbs, glass buttons, a visual above the fold on every page):
-  /layers/: topic cards need a picture; chips as glass buttons; drop "76 data layers with data at this build" filler.
   CelesTrak asks a voluntary $100/month once profiting: OWNER money call.
   SPEC Guard:todo 9 -> 0 (12-14: S5/S6/S8 site/tests/spec-guards.test.mjs; S3/S4/S17 owner look-and-tick; S2 goal; S12 engine limit; S27 owner).
   P2b left: 4-min cap checked 12-14: 13 views still hit it (map ready 22-86 s on the no-GPU runner; data+cards were checked, drag/search skipped; real-device speed in P3 web-perf). NDW: parked after launch (12-13, no published terms). scoreboard re-run.
   AFDC US chargers: NREL (now developer.nlr.gov) key requested 12-15 for owner Gmail; terms "any purpose whatsoever" + indemnity clause; next: key into gh secret, then build layer.
-- P2e graph check 12-14 (ops/graphify-out, 131 ops files): 1 orphan deleted; 4 camera lists were by hand only and stale (Finland 11-23, DriveBC 11-24, Caltrans 11-29, Quebec 12-08): now in run-all (one request each, 2-13 s). Re-run the graph after P2 (it predates 12-14 deletions).
 - P2f visitor-eye checks: 10 task walkthroughs on a phone browser (find a camera on a road, near me, a layer, the globe, search, a country, status, saved, a topic page, back home); fresh-eyes critic on screenshots; crawl every link on all pages for 404s. Owner prompt that always works: "Continue plan.md".
 - P2g EVERY LAYER (owner 12-14: too many layers to trust spot checks): one grid data/layer-matrix.json, a row per layer: page loads with data+date, fresh or marked old, draws on globe (phone+desktop), card opens with credit+link, screenshot looked at. Filled from browser-layers run + site tests + critic batches of 10. Plan.md shows N of M fully pass + the failing list.
+- P2a OPEN (critic 12-14): /layers/: topic cards need a picture; chips as glass buttons; drop "76 data layers with data at this build" filler.
 - P2h GAPS not covered elsewhere (owner 12-14 "list literally everything"):
   visitors: site logo (cyan target) differs from engine logo (eye+globe); visitor counts exist (Cloudflare, no cookies; 12-14 correction) but nobody reads them; visitor JS errors unseen; map on slow phone/3G untested; server-down message untested; no share pictures; English only.
   google: thin-page risk on 174 indexable pages (sample with content-quality-auditor); demand unproven (own rule: 1 page, then 25, Search Console day 1); no competitor benchmark (W7).
