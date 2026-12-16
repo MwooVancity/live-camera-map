@@ -50,7 +50,9 @@ test('no camera image or media on any page, except agency pictures of image_disp
     const html = stripPics(full);
     // our own recorded guide media is the one exception, and only from our own folder
     const rest = /^\/guides\/[a-z0-9-]+\/$/.test(route) ? html.replace(/<(?:img|source)\b[^>]*\bsrc="\/guide-media\/[a-z0-9-]+\/[\w.-]+"[^>]*>/gi, '').replace(/<video\b[^>]*\bposter="\/guide-media\/[a-z0-9-]+\/[\w.-]+"[^>]*>/gi, '') : html;
-    assert.ok(!/<img\b/i.test(rest), `${route}: has an <img>`);
+    // 12-16: stills captured from our own globe (DESIGN.md 6), only from /globe-shots/
+    const ours = rest.replace(/<img\b[^>]*\bsrc="\/globe-shots\/[\w.-]+\.webp"[^>]*>/gi, '');
+    assert.ok(!/<img\b/i.test(ours), `${route}: has an <img>`);
     assert.ok(!/<(video|source|embed|object)\b/i.test(rest), `${route}: has a media tag`);
     for (const m of html.matchAll(/<(?:img|iframe|script|link)\b[^>]*?(?:src|href)="([^"]+)"/gi)) {
       if (/<a\b/i.test(m[0])) continue;

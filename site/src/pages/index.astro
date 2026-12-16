@@ -38,6 +38,7 @@ const TOPICS = [
       <noscript>Search needs JavaScript. <a href="/cameras/">Cameras by place</a> <a href="/roads/">Cameras by road</a></noscript>
     </div>
     <a class="h-btn" href="/map/">Open the 3D globe</a>
+    <figure class="h-globe"><a href="/map/"><img src="/globe-shots/quakes-2026-12-13.webp" width="480" height="477" alt="Our 3D globe showing earthquakes over the Americas, each marked with its magnitude" /></a><figcaption>Earthquake layer on our globe, captured 13 Dec 2026</figcaption></figure>
   </section>
   <section class="h-sec">
     <h2 id="now">Happening now</h2>
@@ -66,6 +67,10 @@ const TOPICS = [
   /* DESIGN.md section 2 tokens */
   .h-hero, .h-sec, .h-foot { --h-card: #11151B; --h-text: #F5F7FA; --h-text2: #A5AFBD; --h-muted: #737F8E; --h-border: #29313C; --h-cyan: #42D9F5; --h-cyan2: #7BE8FA; --h-warn: #F2B84B; font-size: 16px; line-height: 24px; color: var(--h-text); }
   .h-hero { padding: 32px 0 40px; }
+  .h-globe { margin: 24px auto 0; max-width: 280px; }
+  .h-globe img { display: block; width: 100%; height: auto; }
+  .h-globe figcaption { margin-top: 8px; font-size: 12px; line-height: 16px; color: var(--h-muted); }
+  @media (min-width: 900px) { .h-hero { display: grid; grid-template-columns: minmax(0, 1fr) 460px; column-gap: 48px; align-items: center; } .h-hero > * { grid-column: 1; } .h-hero > .h-btn { justify-self: start; } .h-hero > .h-globe { grid-column: 2; grid-row: 1 / span 5; margin: 0; max-width: 460px; } }
   main .h-hero h1 { font: 700 36px/40px system-ui, sans-serif; margin: 0 0 12px; letter-spacing: 0; }
   .h-lead { color: var(--h-text2); margin: 0 0 24px; max-width: 36rem; }
   .h-hero .hero-search { max-width: 36rem; margin: 0 0 16px !important; }
@@ -76,7 +81,7 @@ const TOPICS = [
   main .h-sec h2 { font: 700 23px/29px system-ui, sans-serif; margin: 0 0 16px; letter-spacing: 0; text-transform: none; }
   .h-cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   @media (min-width: 900px) { .h-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } .h-topics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (max-width: 520px) { .h-cards:not(.h-topics) { grid-template-columns: minmax(0, 1fr); } }
+
   .h-card { background: var(--h-card); border: 1px solid var(--h-border); border-radius: 12px; padding: 16px; }
   .h-card > a, .h-card a:only-child { display: block; color: inherit; text-decoration: none; }
   .h-card h3 { font: 600 17px/23px system-ui, sans-serif; margin: 0 0 8px; padding: 0; border: 0; color: var(--h-text); letter-spacing: 0; text-transform: none; }
