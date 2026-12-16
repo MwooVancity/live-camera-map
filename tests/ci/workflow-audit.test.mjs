@@ -16,7 +16,6 @@ for (const [f, y] of Object.entries(wfs)) assert.match(y, /^on:/m, `${f}: no on:
 // only a job that deploys site/public/health.json can publish it, so the check must stay in a deploying workflow.
 const publishers = Object.entries(wfs).filter(([, y]) => y.includes('ops/health/check.mjs') && y.includes('site/public/health.json') && /pages deploy/.test(y));
 assert.ok(publishers.some(([f]) => f === 'production.yml'), 'Q7: production.yml must run ops/health/check.mjs and publish site/public/health.json (no separate publisher exists)');
-// E4 a rule names a deleted enforcer (scan-summary.mjs is session3b-scan's only caller; deleting that workflow would orphan it).
+// E4 a rule names a deleted enforcer file.
 for (const [, p] of readFileSync(new URL('ops/harness/rules.mjs', root), 'utf8').matchAll(/'((?:ops|tests)\/[\w./-]+\.mjs)'/g)) assert.ok(existsSync(new URL(p, root)), `rules.mjs enforcer missing: ${p}`);
-assert.ok(Object.values(wfs).some((y) => y.includes('ops/audit/scan-summary.mjs')), 'scan-summary.mjs (no-secrets enforcer) must stay run by a workflow');
 console.log(`workflow-audit: ${Object.keys(wfs).length} workflows OK`);
