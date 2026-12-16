@@ -82,6 +82,7 @@ jobs:
         timeout-minutes: 25
         env:
           GEV_ALLOWED_HOSTS: localhost
+          GEV_EMBED_FRAME_ANCESTORS: http://localhost:8080
         run: |
           docker compose -f ops/deploy/docker-compose.yml up -d --build --wait --wait-timeout 900 gev proxy
           cd "$RUNNER_TEMP/pw" && node "$GITHUB_WORKSPACE/ops/deploy/map-smoke.mjs" http://localhost:8080/
