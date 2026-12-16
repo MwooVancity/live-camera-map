@@ -7649,23 +7649,49 @@
     },
     {
       "id": "world-camera-image-subset-2-230-locations",
-      "name": "World camera image subset (2,230 locations)",
+      "name": "ODOT TripCheck cameras (1,176 of the 2,230-row world camera image subset)",
       "section": "Bundled snapshots",
       "folder": "config/cctv_sources.world-image-cameras.json",
-      "licence": "Mixed: ODOT TripCheck public images (ODOT permits use with credit) and MLIT site content under terms compatible with CC BY 4.0. Frames are not bundled or persisted; the server holds a bounded in-memory cache.",
+      "licence": "ODOT allows businesses, private citizens and organizations to use TripCheck images and asks for credit (\"Camera courtesy of ODOT\"). Frames are fetched on view, not bundled or persisted.",
       "commercialStatus": "allowed_per_doc",
       "statusReason": "doc names a permissive licence",
-      "attribution": "Oregon Department of Transportation (Camera courtesy of ODOT) and Japan Ministry of Land, Infrastructure, Transport and Tourism (出典：国土交通省 川の防災情報)",
-      "provenance": "gev/DATA_SOURCES.md:422",
-      "reviewedAt": "2026-11-22",
+      "attribution": "Oregon Department of Transportation (Camera courtesy of ODOT)",
+      "provenance": "gev/DATA_SOURCES.md:269 (split 2026-12-15 from the mixed row at gev/DATA_SOURCES.md:434; the same file also holds 1,054 MLIT rows, see mlit-river-cameras-1-054-locations)",
+      "reviewedAt": "2026-12-15",
       "reviewedBy": "claude-doc-parse",
       "needsHumanReview": true,
       "mustNotShip": false,
       "enabled": true,
       "metadataPermission": {
         "status": "allowed",
-        "quote": "Mixed: ODOT TripCheck public images (ODOT permits use with credit) and MLIT site content under terms compatible with CC BY 4.0. Frames are not bundled or persisted; the server holds a bounded in-memory cache.",
-        "url": "gev/DATA_SOURCES.md:422"
+        "quote": "ODOT allows businesses, private citizens and organizations to use TripCheck images and asks for credit",
+        "url": "gev/DATA_SOURCES.md:269"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "mlit-river-cameras-1-054-locations",
+      "name": "MLIT river cameras, Japan (1,054 of the 2,230-row world camera image subset)",
+      "section": "Bundled snapshots",
+      "folder": "config/cctv_sources.world-image-cameras.json",
+      "licence": "MLIT's site terms follow the Government of Japan Standard Terms of Use 2.0 (CC BY 4.0 compatible, commercial use allowed, source credit required) and ask tools not to collect data periodically. Frames are fetched only on view and refresh at most every ten minutes per camera.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "engine doc names a permissive licence; the MLIT terms page itself is not quoted in this repo (unknown until read)",
+      "attribution": "Japan Ministry of Land, Infrastructure, Transport and Tourism (出典：国土交通省 川の防災情報)",
+      "provenance": "gev/DATA_SOURCES.md:269 (split 2026-12-15 from the mixed row at gev/DATA_SOURCES.md:434)",
+      "reviewedAt": "2026-12-15",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "MLIT's site terms follow the Government of Japan Standard Terms of Use 2.0 (CC BY 4.0 compatible, commercial use allowed, source credit required)",
+        "url": "gev/DATA_SOURCES.md:269"
       },
       "imagePermission": {
         "status": "unverified",

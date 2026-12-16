@@ -78,3 +78,11 @@ test('regression: every source enabled before P0-4 (295) is still enabled (new s
   assert.equal(base.ids.length, base.count);
   assert.deepEqual(base.ids.filter((id) => !now.has(id)), []);
 });
+test('regression 12-16: MLIT river cameras have their own row, no ODOT text mixed in', () => {
+  const m = sources.find((s) => s.id === 'mlit-river-cameras-1-054-locations');
+  const o = sources.find((s) => s.id === 'world-camera-image-subset-2-230-locations');
+  assert.ok(m && o);
+  const said = (s) => JSON.stringify([s.licence, s.attribution, s.metadataPermission.quote]);
+  assert.doesNotMatch(said(m), /ODOT|Oregon|TripCheck/);
+  assert.doesNotMatch(said(o), /MLIT|国土交通省/);
+});

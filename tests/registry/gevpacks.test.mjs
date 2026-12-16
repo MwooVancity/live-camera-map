@@ -31,10 +31,11 @@ test('every pack opens only through an existing enabled row of data/source-permi
   for (const p of GEV_PACKS) {
     const row = real.find((s) => s.id === p.permId);
     assert.ok(row, p.permId);
-    assert.ok(isEnabled(row, new Date(NOW)), p.permId);
+    assert.ok(isEnabled(row), p.permId); // real rows are judged on today, not the fixture date (a row re-reviewed after NOW is not "future")
     assert.ok(!/nyc|florida|fl511|houston|lithuania/i.test(p.sourceId + p.permId));
     assert.ok(p.attribution && p.licenseUrl.startsWith('https://'));
   }
+  assert.equal(GEV_PACKS.find((p) => p.sourceId === 'mlit-river').permId, 'mlit-river-cameras-1-054-locations', 'MLIT opens through its own licence row, not the ODOT one (12-15 split)');
   assert.equal(new Set(GEV_PACKS.map((p) => p.region.slug)).size, GEV_PACKS.length);
   const src = readFileSync(join(here, '..', '..', 'ops', 'importers', 'lib', 'quebec.mjs'), 'utf8');
   for (const p of GEV_PACKS) assert.ok(!src.includes(`'${p.region.slug}'`), `${p.region.slug} is already a Quebec region`);

@@ -16,7 +16,7 @@ export const GEV_PACKS = [
   { sourceId: 'odot-tripcheck', loader: 'odot', min: 600, permId: 'world-camera-image-subset-2-230-locations',
     region: { slug: 'oregon', name: 'Oregon' }, country: US, agency: 'Oregon Department of Transportation (TripCheck)', host: 'tripcheck.com', what: 'traffic and road cameras',
     attribution: 'Camera courtesy of ODOT', licenseUrl: 'https://tripcheck.com/Pages/Frequently-Asked-Questions' },
-  { sourceId: 'mlit-river', loader: 'loadWorldCameraSources', sourceKind: 'mlit-river', min: 700, permId: 'world-camera-image-subset-2-230-locations',
+  { sourceId: 'mlit-river', loader: 'loadWorldCameraSources', sourceKind: 'mlit-river', min: 700, permId: 'mlit-river-cameras-1-054-locations',
     region: { slug: 'japan-rivers', name: 'Japan rivers' }, country: { countryCode: 'JP', countrySlug: 'japan', countryName: 'Japan' }, agency: 'MLIT river cameras (Japan)', host: 'cam.river.go.jp', what: 'river cameras (they watch rivers, not roads)',
     attribution: '出典：国土交通省 川の防災情報 (Ministry of Land, Infrastructure, Transport and Tourism, Japan)', hosts: ['cam.river.go.jp'] },
   { sourceId: 'tallinn-ristmikud', loader: 'loadTallinnSourcesFromCatalog', min: 170, permId: 'city-of-tallinn-ristmikud-tallinn-ee',

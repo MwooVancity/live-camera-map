@@ -1,4 +1,6 @@
 #!/bin/sh
 # gev-update moves the pin on GitHub: after a pull, the local gev/ follows it.
+# Inside a hook git exports GIT_DIR and GIT_INDEX_FILE (always in a worktree); they would aim the commands below at this repo (12-15: "unable to read tree").
+unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE
 P=$(cut -d" " -f1 ops/upstream-base.txt)
 [ ! -d gev/.git ] || [ "$(git -C gev rev-parse HEAD)" = "$P" ] || { git -C gev cat-file -e "$P" 2>/dev/null || git -C gev fetch -q origin; git -C gev checkout -q --detach "$P"; }
