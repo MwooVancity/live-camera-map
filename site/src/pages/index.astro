@@ -1,14 +1,16 @@
 ---
-// DESIGN.md section 4: the frozen 5-block home. Hero has no picture: no real globe capture exists in site/public yet (never a grey box).
+// DESIGN.md section 4: the frozen 5-block home. Hero picture = newest real globe still in public/globe-shots; none = no picture (never a grey box).
 import Base from '../layouts/Base.astro';
 import { SITE_URL, SITE_NAME } from '../config.mjs';
-import { loadLayers, freshPart } from '../lib/layer-pages.mjs';
+import { loadLayers, freshPart, BUILD_NOW } from '../lib/layer-pages.mjs';
+import { nowCard, newestShot } from '../lib/home-now.mjs';
+import { readdirSync, existsSync } from 'node:fs';
+const SHOT = newestShot(existsSync('public/globe-shots') ? readdirSync('public/globe-shots') : []);
 const parts = loadLayers();
 const num = (n) => n.toLocaleString('en-US');
-const at = (p) => p && (p.asof || p.fetchedAt);
 const hhmm = (t) => t ? new Date(t).toISOString().slice(11, 16) + ' UTC' : '';
-// One fact per feed; null = feed missing or too old, the card says UNAVAILABLE (never zero).
-const card = (id, name, href, fact) => { const p = freshPart(parts, id); const f = p?.rows?.length ? fact(p) : null; return { name, href, fact: f, time: f && at(p), stale: !!p?.stale }; };
+// One fact per feed; a missing or old feed shows its last good value with its age; UNAVAILABLE only when there was never a value (never zero).
+const card = (id, name, href, fact) => ({ name, href, ...nowCard(parts, freshPart(parts, id), id, fact, BUILD_NOW.getTime()) });
 const NOW = [
   card('quakes', 'Earthquakes', '/layers/hazards/#quakes', (p) => `Strongest in the past day: M ${p.rows[0].mag.toFixed(1)}, ${p.rows[0].place}`),
   card('fires', 'Wildfires', '/layers/hazards/#fires', (p) => `${num(p.rows.filter((r) => r.contained !== 100).length)} mapped US wildfires not fully contained`),
@@ -38,13 +40,13 @@ const TOPICS = [
       <noscript>Search needs JavaScript. <a href="/cameras/">Cameras by place</a> <a href="/roads/">Cameras by road</a></noscript>
     </div>
     <a class="h-btn" href="/map/">Open the 3D globe</a>
-    <figure class="h-globe"><a href="/map/"><img src="/globe-shots/quakes-2026-12-13.webp" width="480" height="477" alt="Our 3D globe showing earthquakes over the Americas, each marked with its magnitude" /></a><figcaption>Earthquake layer on our globe, captured 13 Dec 2026</figcaption></figure>
+    {SHOT && <figure class="h-globe"><a href="/map/"><img src={SHOT.src} width="480" height="477" alt="Our 3D globe showing recent earthquakes, each marked with its magnitude" /></a><figcaption>Earthquake layer on our globe, captured {SHOT.date}</figcaption></figure>}
   </section>
   <section class="h-sec">
     <h2 id="now">Happening now</h2>
     <ul class="h-cards">{NOW.map((c) => <li class="h-card" data-state={c.fact ? 'ok' : 'unavailable'}>
       <h3>{c.name}</h3>
-      {c.fact ? <><p>{c.fact}</p><p class="h-time">{c.stale ? 'STALE' : 'UPDATED'} {hhmm(c.time)}</p></> : <p class="h-live">UNAVAILABLE</p>}
+      {c.fact ? <><p>{c.fact}</p><p class="h-time">{c.stale ? <>LAST GOOD · <span data-t={c.time}>{c.age}</span></> : `UPDATED ${hhmm(c.time)}`}</p></> : <p class="h-live">UNAVAILABLE</p>}
       <a href={c.href}>Open map</a>
     </li>)}</ul>
   </section>
@@ -61,6 +63,9 @@ const TOPICS = [
   <script>
     import { initSearchUi } from '../lib/search-ui.mjs';
     initSearchUi(document.getElementById('hero-search'));
+    import { ago } from '../lib/home-now.mjs';
+    // the page is built once a day: recount each old value's age when it is opened
+    for (const e of document.querySelectorAll('[data-t]')) { const t = Date.parse(e.dataset.t); if (Number.isFinite(t)) e.textContent = ago(Date.now() - t); }
   </script>
 </Base>
 <style is:global>

@@ -1,8 +1,9 @@
 # Cloudflare Pages headers for the static site (read by Pages only; GitHub Pages staging ignores this file).
 # Checked by tests/deploy/headers.test.mjs. Pages JOINS the same header from every matching rule with commas, so each
 # more specific Cache-Control rule first detaches the one from /* with "! Cache-Control".
-# The Content-Security-Policy limits only plugins, the base address, form targets and who may frame us; scripts and frames stay
-# open because /map/ frames another host. Strict-Transport-Security: one year, this host only (no includeSubDomains, no preload), added 2026-12-05 before launch.
+# CSP (12-16): frames only from the map engine host (live.godsatlas.com, /map/); scripts only our own files, Astro's inline
+# scripts and Cloudflare Web Analytics (injected by Pages, named on /privacy/). Engine hashed assets are cached immutable by
+# ops/proxy/nginx*.conf on the engine host; this host serves none of them. Strict-Transport-Security: one year, this host only (no includeSubDomains, no preload), added 2026-12-05 before launch.
 # ops/proxy/nginx*.conf front the map engine only (its /assets/ rule), not these paths, so nothing here contradicts them.
 /*
   Strict-Transport-Security: max-age=31536000
@@ -10,7 +11,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(self), camera=(), microphone=()
   X-Frame-Options: SAMEORIGIN
-  Content-Security-Policy: object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+  Content-Security-Policy: object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; frame-src https://live.godsatlas.com; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com
   Cache-Control: public, max-age=0, must-revalidate
 
 /_astro/*

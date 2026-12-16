@@ -30,7 +30,7 @@ test('layer pages were built', () => assert.ok(layerRoutes.length >= 20, `only $
 test('every engine-drawn layer page has exactly one Open on the 3D globe link, and it resolves', () => {
   for (const r of layerRoutes) {
     const html = pages.get(r);
-    const links = [...html.matchAll(/<a[^>]*href="([^"]*)"[^>]*>\s*Open on the 3D globe\s*<\/a>/g)].map((m) => m[1].replaceAll('&amp;', '&').replaceAll('&#38;', '&'));
+    const links = [...html.matchAll(/<a[^>]*href="([^"]*)"[^>]*>\s*Open on the 3D globe\s*(?:›\s*)?<\/a>/g)].map((m) => m[1].replaceAll('&amp;', '&').replaceAll('&#38;', '&'));
     if (noEngine.has(slugOf(r))) { assert.equal(links.length, 0, `${r}: engine mode none in layers.spec.json but links to the globe`); continue; }
     assert.equal(links.length, 1, `${r}: ${links.length} Open on the 3D globe links`);
     const u = new URL(links[0], 'https://x');

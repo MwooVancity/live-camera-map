@@ -9,7 +9,7 @@ const { block, reason } = cityHealth(cameras, hf);
 const num = (n) => Number(n).toLocaleString('en-US');
 const checkedN = block ? block.total - block.counts.unknown : 0;
 const pc = (k) => (100 * block.counts[k] / checkedN).toFixed(1);
-const lead = checkedN > 0 ? { pct: Math.round(100 * block.counts.reachable / checkedN), ok: pc('reachable'), old: pc('stale'), bad: pc('unavailable'), label: `${pc('reachable')}% working, ${pc('stale')}% old picture, ${pc('unavailable')}% not working` } : null;
+const lead = checkedN > 0 ? { all: (100 * block.counts.reachable / cameras.length).toFixed(1), pct: Math.round(100 * block.counts.reachable / checkedN), ok: pc('reachable'), old: pc('stale'), bad: pc('unavailable'), label: `${pc('reachable')}% working, ${pc('stale')}% old picture, ${pc('unavailable')}% not working` } : null;
 const when = (iso) => iso.slice(0, 16).replace('T', ' ') + ' UTC';
 const rows = sources
   .map((s) => ({ s, cams: cameras.filter((c) => c.sourceId === s.id) }))
@@ -19,7 +19,7 @@ const rows = sources
 ---
 <Base title={`Camera network status: which official links work | ${SITE_NAME}`} description={`Per-source results of our own link check across ${cameras.length} official traffic camera links${block ? `, last run ${when(block.asof)}` : ''}.`} route="/status/" crumbs={[{ name: 'Network status', route: '/status/' }]}>
   <h1>Camera network status</h1>
-  {lead && <div class="health-lead"><p class="health-pct"><b>{lead.pct}%</b> of checked camera links work</p><div class="health-bar" role="img" aria-label={lead.label}><span class="ok" style={`width:${lead.ok}%`}></span><span class="old" style={`width:${lead.old}%`}></span><span class="bad" style={`width:${lead.bad}%`}></span></div></div>}
+  {lead && <div class="health-lead"><p class="health-pct"><b>{lead.pct}%</b> of checked camera links work <span class="meta" data-catalogue-share>({lead.all}% of all {num(cameras.length)} cameras in the catalogue)</span></p><div class="health-bar" role="img" aria-label={lead.label}><span class="ok" style={`width:${lead.ok}%`}></span><span class="old" style={`width:${lead.old}%`}></span><span class="bad" style={`width:${lead.bad}%`}></span></div></div>}
   <p>We check every official camera link ourselves. A working link means the agency's page or picture is there, not that the road is clear.</p>
   <details><summary>What each status word means</summary><p>{statusWords()}</p></details>
   {block && <dl class="tiles wide"><div><dt>Links answered</dt><dd>{num(block.counts.reachable)}</dd></div><div><dt>Old picture</dt><dd>{num(block.counts.stale)}</dd></div><div><dt>Not working</dt><dd>{num(block.counts.unavailable)}</dd></div><div><dt>No result</dt><dd>{num(block.counts.unknown)}</dd></div><div><dt>All cameras</dt><dd>{num(block.total)}</dd></div><div><dt>Last run UTC</dt><dd>{block.asof.slice(5, 16).replace('T', ' ')}</dd></div></dl>}

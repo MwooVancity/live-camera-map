@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import IssPass from '../../components/IssPass.astro';
 import { SITE_NAME } from '../../config.mjs';
 import { cameras } from '../../lib/data.mjs';
-import { regionRoute } from '../../lib/pages.mjs';
+import { regionRoute, hazardCards } from '../../lib/pages.mjs';
 import { LAYERS, SEEN, layerUrl } from '../../lib/layers.mjs';
 import { SILOS, loadLayers, tablesOf, freshPart, GLOBE } from '../../lib/layer-pages.mjs';
 import { emptyReason } from '../../lib/empty-reason.mjs';
@@ -23,11 +23,14 @@ const route = `/layers/${silo.slug}/`;
 // News reads like a news front page: headlines first, white on black (owner 12-07); the globe follows.
 const news = silo.slug === 'news' ? (freshPart(parts, 'news')?.rows || []).slice(0, 40) : [];
 const iss = silo.slug === 'space' ? (freshPart(parts, 'stations')?.rows || []).find((r) => r.l1 && r.l2) : null;
+const hz = silo.slug === 'hazards' ? hazardCards(parts) : [];
+const hhmm = (t) => t ? new Date(t).toISOString().slice(0, 16).replace('T', ' ') + ' UTC' : '';
 const hrs = (t) => { const h = Math.round((Date.now() - Date.parse(t)) / 36e5); return h < 1 ? 'under an hour ago' : h + ' h ago'; };
 ---
 <Base title={`${silo.title} | ${SITE_NAME}`} description={`${silo.lead} Free, no account, each row linked or credited to its source.`} route={route} crumbs={[{ name: 'Layers', route: '/layers/' }, { name: silo.name, route }]} noindex={Boolean(silo.noindex)}>
   <h1>{silo.h1}</h1>
   <p>{silo.lead}</p>
+  {hz.length > 0 && <ul class="hz" aria-label="Hazards now">{hz.map((c) => <li data-state={c.state}><a href={c.href}><h2>{c.name}</h2><p>{c.what}</p>{c.fact ? <><p class="hz-fact">{c.fact}</p>{c.asof && <p class="hz-time">UPDATED {hhmm(c.asof)}</p>}</> : <p class="hz-un">UNAVAILABLE</p>}<span class="hz-go">Open map</span></a></li>)}</ul>}
   {layers.length > 0 && <p class="actions"><a class="cta" href={layerUrl(layers[0])}>Open on the 3D globe</a></p>}
   {news.length > 0 && <ol class="news">{news.map((r, i) => <li class={i === 0 ? 'top' : ''}><a href={r.url} rel="noopener">{r.headline}</a><span>{r.publisher} · {r.place} · {r.mentions} reports · {hrs(r.time)}</span></li>)}</ol>}
   {iss && <IssPass l1={iss.l1} l2={iss.l2} epoch={iss.epoch} />}
@@ -50,6 +53,17 @@ const hrs = (t) => { const h = Math.round((Date.now() - Date.parse(t)) / 36e5); 
   <p class="meta">The globe is built on an open-source 3D engine. Each globe layer was opened and seen working on {SEEN}. <a href="/globe/">What the globe shows and what it does not</a></p>
 </Base>
 <style>
+  .hz { list-style: none; padding: 0; margin: 24px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (min-width: 900px) { .hz { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .hz li { background: #11151B; border: 1px solid #29313C; border-radius: 12px; }
+  .hz a { display: block; padding: 16px; color: #F5F7FA; text-decoration: none; min-height: 44px; }
+  .hz a:focus-visible, .hz a:hover { outline: 2px solid #42D9F5; outline-offset: -2px; }
+  .hz h2 { font: 600 17px/23px system-ui, sans-serif; margin: 0 0 8px; border: 0; padding: 0; text-transform: none; letter-spacing: 0; }
+  .hz p { margin: 0 0 8px; font-size: 14px; line-height: 20px; color: #A5AFBD; }
+  .hz .hz-fact { color: #F5F7FA; font-size: 16px; line-height: 24px; }
+  .hz .hz-time { font: 12px/16px ui-monospace, monospace; color: #737F8E; }
+  .hz .hz-un { color: #F2B84B; font-weight: 600; }
+  .hz-go { color: #42D9F5; }
   .scroll { overflow-x: auto; max-height: 34rem; overflow-y: auto; }
   table { width: 100%; border-collapse: collapse; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
   thead th { position: sticky; top: 0; background: var(--panel); }

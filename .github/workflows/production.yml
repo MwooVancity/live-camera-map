@@ -19,7 +19,7 @@ env:
   PUBLIC_SITE_URL: https://godsatlas.com
 jobs:
   configured:
-    continue-on-error: true # no failure email (owner 2026-11-29); ops/harness/ci-state.mjs reports it at the next prompt
+    # 12-16: no continue-on-error here or on deploy: missing secrets or a failed gate turns the run red, never skip-and-succeed (tests/deploy/red-runs.test.mjs)
     runs-on: ubuntu-latest
     timeout-minutes: 2
     outputs:
@@ -30,9 +30,8 @@ jobs:
           T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          if [ -n "$T" ] && [ -n "$A" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "ok=false" >> "$GITHUB_OUTPUT"; echo "Cloudflare secrets not set: production deploy skipped (see plan.md owner to-do)."; fi
+          if [ -n "$T" ] && [ -n "$A" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "ok=false" >> "$GITHUB_OUTPUT"; echo "::error::Cloudflare secrets not set: production cannot deploy (see plan.md owner to-do)."; exit 1; fi
   deploy:
-    continue-on-error: true # no failure email (owner 2026-11-29); ops/harness/ci-state.mjs reports it at the next prompt
     needs: configured
     if: needs.configured.outputs.ok == 'true'
     runs-on: ubuntu-latest

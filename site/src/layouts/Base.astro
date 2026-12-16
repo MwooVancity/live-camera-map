@@ -2,11 +2,14 @@
 import '../styles/terminal.css';
 import { SITE_NAME, SITE_URL, NOINDEX_ALL } from '../config.mjs';
 import { GUIDES } from '../lib/guides.mjs';
+import { fitTitle, fitDesc } from '../lib/meta.mjs';
 import { sourceOf } from '../lib/data.mjs';
 import { GEV_PACKS } from '../../../ops/importers/lib/gevpacks.mjs';
 const gev = GEV_PACKS.map((p) => sourceOf(p.sourceId));
 const fi = sourceOf('digitraffic'), qc = sourceOf('quebec-mtmd'), tor = sourceOf('toronto-traffic'), cgy = sourceOf('calgary-traffic'), hk = sourceOf('hongkong-traffic'), is = sourceOf('iceland-vegagerdin'), atx = sourceOf('austin-traffic'), ldn = sourceOf('tfl-jamcams'), nsw = sourceOf('nsw-live-traffic'), tw = sourceOf('taiwan-thb'), ia = sourceOf('iowa-dot'), ga = sourceOf('georgia-511'), a22 = sourceOf('a22-brennero'), sg = sourceOf('singapore-lta'), bra = sourceOf('brla-dotd'), mad = sourceOf('madrid-camaras'), src_citalu = sourceOf('cita-lu-cameras'), src_medellin = sourceOf('medellin-simm-cameras'), src_mdchart = sourceOf('maryland-chart-cameras'), src_taiwanwra = sourceOf('taiwan-wra-cameras'); // attribution lines come from sources.json (one place), shown only when that source is in the registry
-const { title, description, route, crumbs = [], noindex = false, noSearch = false, ld2 = null } = Astro.props;
+const { route, crumbs = [], noindex = false, noSearch = false, ld2 = null, image = '/globe-shots/quakes-2026-12-13.webp' } = Astro.props;
+const title = fitTitle(Astro.props.title, SITE_NAME), description = fitDesc(Astro.props.description);
+const ogImage = SITE_URL + image; // default: a real still of our globe
 const canonical = SITE_URL + route;
 const trail = [{ name: 'Home', route: '/' }, ...crumbs];
 // Self-hosted Inter + JetBrains Mono (OFL, same families as GEV; no third-party font request). Tokens are checked against data/gev-design-tokens.json by site/tests/design.test.mjs.
@@ -31,7 +34,7 @@ const ld = JSON.stringify({
   {NOINDEX_ALL ? <meta name="robots" content="noindex,nofollow" /> : noindex && <meta name="robots" content="noindex,follow" />}
   <script type="application/ld+json" set:html={ld}></script>
   {ld2 && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...ld2 }).replace(/</g, '\\u003c')}></script>}
-  <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:type" content="website" />
+  <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:type" content="website" /><meta property="og:image" content={ogImage} /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={ogImage} />
   <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
   <link rel="preload" as="font" type="font/woff2" crossorigin href={`${base}/fonts/inter-latin-400-normal.woff2`} />
   <style is:inline set:html={fontFaces}></style>
@@ -126,9 +129,9 @@ const ld = JSON.stringify({
     {GUIDES.length > 0 ? <a href="/guides/" aria-current={route.startsWith('/guides/') ? 'page' : undefined}><Fragment set:html={'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5"/></svg>'} />Guides</a> : <a href="/layers/" aria-current={route.startsWith('/layers/') ? 'page' : undefined}><Fragment set:html={'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>'} />Layers</a>}
   </nav>
   <footer>
-    <p>Camera data: official agency lists, each credited with its licence on <a href="/sources/">Sources and licences</a>. Each camera links to the official source; where an agency's terms allow it, its picture loads straight from the agency; {SITE_NAME} stores no camera images or video. The globe is an <a href="https://github.com/bilawalsidhu/gods-eye-view">open-source 3D engine</a> (MIT licence); {SITE_NAME} is not affiliated with its makers.</p>
+    <p>Official camera lists and public live data on an open-source 3D globe, each linked to its source; no ads, no cookies, no stored camera images, {route === '/map/' ? 'but the globe frame loads fonts and map pictures from other hosts (see Privacy)' : 'no other third-party scripts or fonts on our own pages'}.</p>
     <details class="credits"><summary>Data credits and licences</summary><p>Camera data: official agency lists, among them Caltrans (California Department of Transportation) for California and DriveBC (Government of British Columbia) for British Columbia; every source is credited below. Each camera links to the official source. {SITE_NAME} shows no camera images, thumbnails or video: link-out only. California licence terms are not yet confirmed; the British Columbia camera list and road events are under the Open Government Licence - British Columbia, which does not say whether the pictures are covered.{(gev.some(Boolean) || fi || qc || tor || cgy || hk || is || atx || ldn || nsw || tw || ia || ga || a22 || sg || bra || mad || src_citalu || src_medellin || src_mdchart || src_taiwanwra) && <> Credits for the other countries: {[...gev, fi, qc, tor, cgy, hk, is, atx, ldn, nsw, tw, ia, ga, a22, sg, bra, mad, src_citalu, src_medellin, src_mdchart, src_taiwanwra].filter(Boolean).map((s, i) => <>{i ? '; ' : ''}{s.attribution} (<a href={s.licenseUrl}>licence</a>)</>)}. Changes by us: road, direction and place are read from the agency text and repeated positions are left out.</>}</p></details>
-    <p>{route === '/map/' ? 'No ads, no cookies; Cloudflare counts visits without cookies. The map frame is the map engine screen: it loads fonts, Esri satellite pictures and OpenStreetMap tiles from other hosts (listed on the privacy page).' : 'No ads, no cookies; Cloudflare counts visits without cookies; no other third-party scripts or fonts on our own pages.'} <a href="/data/">Download the camera lists (CSV)</a>. <a href="/sources/">Sources and licences</a>. <a href="/privacy/">Privacy</a>. <a href="/about/">About, contact and removals</a>. <a href="/status/">Status</a>. <a href="/saved/">Saved cameras</a>. <a href="/passes/donner-pass/">Donner Pass</a>.</p>
+    <p><a href="/data/">Download the camera lists (CSV)</a>. <a href="/sources/">Sources and licences</a>. <a href="/privacy/">Privacy</a>. <a href="/about/">About, contact and removals</a>. <a href="/status/">Status</a>. <a href="/saved/">Saved cameras</a>. <a href="/passes/donner-pass/">Donner Pass</a>.</p>
   </footer>
   <script>
     import { initSearchUi } from '../lib/search-ui.mjs';

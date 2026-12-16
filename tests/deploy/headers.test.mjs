@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 
 const FILE = new URL('../../site/public/_headers', import.meta.url);
 const NAME = /^[A-Za-z][A-Za-z0-9-]*$/;
+const MAP_HOST = 'https://live.godsatlas.com', ANALYTICS = 'https://static.cloudflareinsights.com';
 
 // Returns { rules: [{ path, set: [[name, value]], detach: [name] }], problems: [] }.
 export function parseHeaders(text) {
@@ -38,9 +39,11 @@ export function cspBreaks(csp) {
   const d = new Map(csp.split(';').map((s) => s.trim()).filter(Boolean).map((s) => { const [k, ...v] = s.split(/\s+/); return [k.toLowerCase(), v]; }));
   const out = [];
   const frame = d.get('frame-src') ?? d.get('child-src') ?? d.get('default-src');
-  if (frame && !frame.includes('https:') && !frame.includes('*')) out.push('frame-src/child-src/default-src does not allow https: frames (the map engine is a frame on another host)');
+  if (frame && !frame.some((v) => ['https:', '*', MAP_HOST].includes(v))) out.push(`frame-src/child-src/default-src does not allow ${MAP_HOST} (the /map/ frame)`);
   const script = d.get('script-src') ?? d.get('default-src');
   if (script && !script.includes("'unsafe-inline'")) out.push("script-src/default-src lacks 'unsafe-inline' (Astro emits inline scripts)");
+  if (script && !script.includes("'self'")) out.push("script-src lacks 'self' (Astro bundles in /_astro/)");
+  if (script && !script.some((v) => v === '*' || v === 'https:' || v === ANALYTICS)) out.push(`script-src lacks ${ANALYTICS} (Cloudflare Web Analytics, injected by Pages)`);
   return out;
 }
 
@@ -65,6 +68,9 @@ export function headerProblems(text) {
   const cc = (p) => val(rules.find((r) => r.path === p), 'cache-control') || '';
   for (const p of ['/_astro/*', '/fonts/*']) if (!(/immutable/.test(cc(p)) && Number((/max-age=(\d+)/.exec(cc(p)) || [])[1]) >= 31536000)) out.push(`${p}: needs a one-year immutable cache`);
   for (const p of ['/data/*', '/health.json']) if (!(/must-revalidate/.test(cc(p)) && Number((/max-age=(\d+)/.exec(cc(p)) || [])[1]) <= 3600)) out.push(`${p}: needs a short cache with must-revalidate`);
+  const csp = val(all, 'content-security-policy') || '';
+  if (!/(^|;)\s*frame-src [^;]*https:\/\/live\.godsatlas\.com/.test(csp)) out.push('/* CSP needs frame-src https://live.godsatlas.com (allowlist, 12-16)');
+  if (!/(^|;)\s*script-src /.test(csp)) out.push('/* CSP needs a script-src allowlist (12-16)');
   if (!(/max-age=0/.test(cc('/*')) && /must-revalidate/.test(cc('/*')))) out.push('/* (HTML) needs max-age=0, must-revalidate');
   return out;
 }
@@ -84,8 +90,12 @@ test('failing fixtures: each defect is caught', () => {
   assert.ok(bad(/\/_astro\/\*\n  ! Cache-Control\n  Cache-Control: [^\n]*/, '/_astro/*\n  ! Cache-Control\n  Cache-Control: public, max-age=60') > 0, 'hashed assets not immutable');
   assert.ok(bad(/^\/\*\n/m, '/*\n  Content-Security-Policy: default-src \'self\'\n') > 0, "default-src 'self' blocks the map frame");
   assert.ok(cspBreaks("script-src 'self'").length > 0, 'script-src without unsafe-inline');
+  assert.ok(bad(/; frame-src [^;\n]*/, '') > 0, 'no frame-src allowlist');
+  assert.ok(bad(/; script-src [^\n]*/, '') > 0, 'no script-src allowlist');
+  assert.ok(bad(/ https:\/\/static\.cloudflareinsights\.com/, '') > 0, 'analytics script blocked');
+  assert.ok(bad(/frame-src https:\/\/live\.godsatlas\.com/, 'frame-src https://example.com') > 0, 'map frame host blocked');
   assert.deepEqual(cspBreaks("frame-ancestors 'self'"), [], 'frame-ancestors alone breaks nothing');
-  assert.deepEqual(cspBreaks("frame-src https:; script-src 'self' 'unsafe-inline'"), []);
+  assert.deepEqual(cspBreaks(`frame-src https:; script-src 'self' 'unsafe-inline' ${ANALYTICS}`), []);
   assert.ok(parseHeaders('  X: y\n').problems.length > 0, 'header before a path');
 });
 

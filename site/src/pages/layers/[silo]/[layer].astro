@@ -8,6 +8,7 @@ import { LAYER_PAGES, layerPage, layerPageRoute, layerPagesFor, layerIndexable }
 import { ENGINE, ENGINE_LIB } from '../../../lib/layer-looks.mjs';
 import gevLedger from '../../../../../gev/src/library/ledger.json';
 import { LAYERS, layerUrl } from '../../../lib/layers.mjs';
+import LayerGlobe from '../../../components/LayerGlobe.astro';
 import engineEntries from '../../../../../ops/deploy/engine-entries.json';
 const live = new Set(engineEntries.entries.map((e) => e.id)); // retired rows keep their token but are not layers any more
 const GEV = new Map(gevLedger); // layers that open the engine's own library entry (ENGINE_LIB)
@@ -30,16 +31,24 @@ const open3d = core ? layerUrl(core) : libTokens.length ? `/map/?lib=${libTokens
 const checked = d.checked ?d.checked.slice(0, 16).replace('T', ' ') + ' UTC' : null;
 // S20: the data's own time first (a re-fetch of an old file must not look new), then when we checked
 const dataTime = d.asof && d.asof !== d.checked ? d.asof.slice(0, 16).replace('T', ' ') + ' UTC' : null;
+// real stills of THIS layer on our globe (DESIGN 6); a layer without one gets no picture, never a grey box
+const STILLS = { quakes: { src: '/globe-shots/quakes-2026-12-13.webp', w: 480, h: 477, alt: 'Our 3D globe showing earthquakes over the Americas, each marked with its magnitude', caption: 'Earthquake layer on our globe, captured 13 Dec 2026' } };
+// auto pages (template intro, 12-16): the one sentence comes from the layer's own data: a count of real rows, nothing invented
+const lead = p.auto && d.rows.length ? `${d.rows.length.toLocaleString('en-US')} on the 3D globe at this build, each with its details and source.` : p.lead;
+// wildfire coverage (plan 12-16): the feed is NIFC, United States only; the states come from the rows themselves
+const fireStates = p.id === 'fires' ? [...new Set(d.rows.map((r) => String(r.facts[0] || '').split(', ').pop()).filter((x) => x && x !== 'Place unknown'))].sort() : [];
+const meta = `${dataTime ? `Data time ${dataTime}, checked ${checked}. ` : checked ? `Data checked ${checked}. ` : ''}${d.credit}`;
 ---
-<Base title={`${p.title} | ${SITE_NAME}`} description={p.lead} route={route} crumbs={[{ name: 'Layers', route: '/layers/' }, { name: d.silo.name, route: `/layers/${d.silo.slug}/` }, { name: p.h1, route }]} noindex={!layerIndexable(d)}>
+<Base title={`${p.title} | ${SITE_NAME}`} description={lead} route={route} crumbs={[{ name: 'Layers', route: '/layers/' }, { name: d.silo.name, route: `/layers/${d.silo.slug}/` }, { name: p.h1, route }]} noindex={!layerIndexable(d)}>
   <h1>{p.h1}</h1>
-  <p>{p.lead}</p>
-  {open3d && <p><a class="cta" href={open3d}>Open on the 3D globe</a></p>}
+  <p>{lead}</p>
+  {open3d ? <LayerGlobe href={open3d} still={STILLS[p.id]} /> : null}
+  {p.id === 'fires' && <p class="notice">Coverage: United States only. These are fires mapped by US agencies (NIFC); fires in other countries are not in this list.{fireStates.length > 0 && ` States in this build: ${fireStates.join(', ')}.`}</p>}
   {d.quiet && <p class="notice">{d.rows.length ? `Quiet right now: only ${d.rows.length} listed by the source. The list grows when it posts more.` : `Nothing to show right now: ${d.why || 'the source listed nothing'}`}</p>}
-  {!d.rows.length && d.credit && <p class="meta">{dataTime ? `Data time ${dataTime}, checked ${checked}. ` : checked ? `Data checked ${checked}. ` : ''}{d.credit}</p>}
+  {!d.rows.length && d.credit && <p class="meta">{meta} <a href="/sources/">Licences and terms</a></p>}
   {d.rows.length > 0 && <section class="panel">
     <h2>All {d.rows.length.toLocaleString('en-US')} on the map</h2>
-    <p class="meta">{dataTime ? `Data time ${dataTime}, checked ${checked}. ` : checked ? `Data checked ${checked}. ` : ''}{d.credit}</p>
+    <p class="meta">{meta} <a href="/sources/">Licences and terms</a></p>
     {d.rows.length > LIST_MAX && <p class="meta">The first {LIST_MAX.toLocaleString('en-US')} are listed here; all {d.rows.length.toLocaleString('en-US')} are on the 3D globe.</p>}
     <ol class="items">{d.rows.slice(0, LIST_MAX).map((r) => <li><b>{r.title}</b><span>{r.facts.slice(0, 3).join(' · ')}</span>{r.href && <a href={r.href} rel="nofollow noopener">{r.hrefText} ›</a>}</li>)}</ol>
   </section>}

@@ -9,6 +9,7 @@ import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { shard } from './shard.mjs';
 import { cardSeen, paintedNear } from './card-seen.mjs';
+import { SEARCH_BOX, LAYERS_PHONE, LAYERS_DESKTOP } from './finders.mjs';
 // 12-13 engine reader on live files (source.js view filter): Seattle has 0 mines and 1 peak; Denver 4 mines, Alps 590 peaks, Denver 620 parks
 const ZOOM_AT = { 'ga-volcanoes': [52.08, -176.11, 2500000], 'ga-tsunami': [51.1, 176.6, 2500000], 'ga-sun': [-23.27, 161.75, 4000000], 'ga-spacewx': [-23.27, 160.25, 4000000], 'ga-drought': [39.5, -98.35, 4000000], /* 12-14: 1-3 point layers, open over their points */ 'ga-jmacams': [36.2, 138.3, 900000], 'ga-jmawarn': [36.2, 138.3, 1500000], /* 12-14: Japan faced away, never seen drawn */ 'ga-mines-all': [39.75, -105.0, 30000], 'ga-peaks-all': [46.05, 7.85, 30000], 'ga-powerplants-all': [46.05, 7.85, 30000], 'ga-parks-all': [39.75, -105.0, 30000] };
 
@@ -140,7 +141,8 @@ async function journey(page, job, view) {
   const tiles = () => page.waitForFunction(() => window.__godsEyeView?.viewer?.scene?.globe?.tilesLoaded === true, null, { timeout: 20000, polling: 500 }).catch(() => notes.push('tiles not loaded after 20 s'));
   // 12-14: on phones the engine shows a bottom 'Layers' tab, not the 'DATA LAYERS' header (110 of 170 views reported 'no Data Layers panel button')
   // 12-15 live probe at 390x844: the tab's accessible name is 'layers Layers' (Material icon ligature text + label), so exact 'Layers' never matched
-  const panel = page.getByText('DATA LAYERS', { exact: true }).or(page.getByRole('button', { name: /^(layers )?Layers$/ })).locator('visible=true').first(); // phone has a hidden DATA LAYERS copy that .first() picked
+  // 12-16: ids from gev/src (finders.mjs), not text: run 49693488314 still missed the button on 54 views
+  const panel = page.locator(LAYERS_PHONE).or(page.locator(LAYERS_DESKTOP)).locator('visible=true').first();
   if (await panel.click({ timeout: 4000 }).then(() => true).catch(() => false)) { await page.waitForTimeout(2000); await shot('panel'); await page.getByRole('button', { name: 'Collapse DATA LAYERS' }).first().click({ timeout: 3000 }).catch(() => {}); await page.waitForTimeout(800); /* 12-14: clicking the title again or Escape does not close it (checked locally) */ if (await page.getByText('BROWSE DATA LIBRARY').first().isVisible().catch(() => false)) notes.push('Data Layers drawer did not close'); } else notes.push('no Data Layers panel button');
   // a SHOWN point on screen. 12-13 run zoomed on empty ground: 340 of 405 scene points are hidden (show=false), the old finder took them
   const find = () => page.evaluate(([w, h]) => { const G = window.__godsEyeView, C = window.__CESIUM__, V = G?.viewer; if (!V || !C) return null;
@@ -167,7 +169,7 @@ async function journey(page, job, view) {
   const title = (entries.entries.find((e) => e.id === job.id)?.title || LAYERS.find((l) => l.id === job.id)?.name || job.id).split(':')[0];
   // 12-15: 40 of 49 'no search box' views had a card open; the box is there (live check 12-15), the open card took the click
   await page.keyboard.press('Escape').catch(() => {}); await page.waitForTimeout(500);
-  const box = page.getByPlaceholder(/search/i).first();
+  const box = page.locator(SEARCH_BOX).first(); // 12-16: engine Omnibar input id; placeholder text missed 68 views
   if (await box.click({ timeout: 3000 }).then(() => true).catch(() => false)) { await box.fill(title).catch(() => {}); await page.waitForTimeout(2500); await shot('search'); await page.keyboard.press('Escape').catch(() => {}); }
   else notes.push('no search box');
   return notes;

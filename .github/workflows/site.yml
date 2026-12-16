@@ -12,7 +12,7 @@ permissions:
   contents: read
 jobs:
   site:
-    continue-on-error: true # no failure email (owner 2026-11-29); ops/harness/ci-state.mjs reports it at the next prompt
+    # 12-16: no continue-on-error: a failed build or test turns the run red (it hid a broken site for days; tests/deploy/red-runs.test.mjs)
     runs-on: ubuntu-latest
     timeout-minutes: 70 # 2026-12-10 the 40-min limit cancelled a run: 8+ tests each do a full build (4-9 min on CI); plan: make them share one build
     steps:

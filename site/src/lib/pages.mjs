@@ -374,3 +374,23 @@ export function buildSitemap(pages, siteUrl) {
   const rows = pages.filter((p) => p.indexable).map((p) => `<url><loc>${siteUrl}${p.route}</loc>${p.lastmod ? `<lastmod>${p.lastmod}</lastmod>` : ''}</url>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.join('\n')}\n</urlset>\n`;
 }
+
+// Hazards hub (DESIGN.md 4/5, order item 4): four live cards, each one fact from its own feed with the feed's own time, linking to its layer page.
+// A feed that is missing or too old keeps its card and says UNAVAILABLE: never a zero, never an invented time.
+import { freshPart } from './layer-pages.mjs';
+import { LAYER_PAGES, layerPageRoute } from './layer-single.mjs';
+const lp = (id) => layerPageRoute(LAYER_PAGES.find((p) => p.id === id));
+export function hazardCards(parts, now) {
+  const card = (id, name, href, what, fact) => {
+    const p = freshPart(parts, id, now);
+    const f = p?.rows?.length ? fact(p) : p && id === 'cyclones' ? 'No active storms with an advisory' : null;
+    return { id, name, href, what, fact: f, asof: f ? (p.asof || p.fetchedAt || null) : null, state: f ? 'live' : 'unavailable' };
+  };
+  const k = (x) => x.toLocaleString('en-US');
+  return [
+    card('quakes', 'Earthquakes', lp('quakes'), 'Every earthquake of the past day, USGS and EMSC.', (p) => { const q = [...p.rows].sort((a, b) => b.mag - a.mag)[0]; return `M ${q.mag.toFixed(1)} strongest: ${q.place}`; }),
+    card('fires', 'Wildfires', lp('fires'), 'Mapped US wildfires with size and containment.', (p) => `${k(p.rows.filter((r) => r.contained !== 100).length)} US wildfires not fully contained`),
+    card('alerts', 'Weather alerts', '/layers/weather/#alerts', 'US weather alerts in force, from the National Weather Service.', (p) => `${k(p.total ?? p.rows.length)} US weather alerts in force`),
+    card('cyclones', 'Hurricanes and cyclones', lp('cyclones'), 'Tropical storms with an official advisory.', (p) => `${k(p.rows.length)} active storm${p.rows.length === 1 ? '' : 's'}`),
+  ];
+}
