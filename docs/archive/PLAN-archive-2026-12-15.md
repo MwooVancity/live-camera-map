@@ -49,3 +49,7 @@
 
 - ENGINE FIRST 12-15 (rule 1, top): upstream engine has GEV_TRUSTED_PROXY_IPS (changelog 1013): news, OpenAQ, Mapillary routes work behind our proxy the engine way; would retire our news+air snapshot copies. Ours: adced13be 11-28, upstream 2,646 commits ahead.
   OWNER: update engine before or after 12-19? Then nginx: list proxy IP, drop cf-* headers, keep one X-Forwarded-For. Street level now: keyless KartaView/Panoramax already in our copy (check). Packet: docs/chatgpt-prompts/2026-12-15-engine-proxy-gate.md.
+
+- ENGINE 3e632c19 LIVE 12-16 (server-deploy 49688545017): news, air quality (42 Vancouver stations), Street level answer 200 through the engine (curl 12-16); spoofed X-Forwarded-Host ignored. NEXT: delete our own news + air snapshot copies (engine serves them now); show Street level in browser test.
+- P2g street-level LOAD FAILED: engine-way fix live 12-16 (GEV_TRUSTED_PROXY_IPS); /api/mapillary/status 200. Re-check the chip in the next browser run.
+LOGO 12-16 (owner: design a new one): site + map used the engine eye logo (copied 12-14, title God's Eye View inside). Interim: cyan ring. NEXT: design a God's Atlas mark, phone + desktop shots, fresh critic PASS, then replace site/public/logo.svg.
