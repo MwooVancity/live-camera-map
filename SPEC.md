@@ -8,9 +8,11 @@ Approved by the owner 12-12; changes only with owner approval. Order of work: pl
 - **S3** At least as good as godsviewai.com and Argos Atlas on what they share (layers on a 3D globe, cards, time); better on free access, sources shown, nearby road cameras. Guard: owner look-and-tick.
 - **S4** Excellent at launch: earthquakes, wildfires, severe weather warnings, flights, road cameras near a place. Guard: owner look-and-tick.
 
-## 2. First minute
+## 2. First minute and staying
 - **S5** First screen: the product (globe or live map), one main action, one line saying what it is. No sign-up, no pop-up. Guard: site/tests/spec-guards.test.mjs S5.
 - **S6** A stranger finds a subject or place without technical names (search + topic list). Guard: spec-guards S6.
+- **S42** Visitors stay (owner 12-16): each page answers the search in the first screen, looks good on a phone, and offers an obvious next step (live globe, nearby camera, related layer). 
+  Check: phone + desktop screenshots judged by a fresh critic ("brutal visitor: would you stay?"); after go-live, one-page exits and time on page (Cloudflare analytics). A failing page is fixed before new pages are added. Guard: critic todo.
 
 ## 3. Pages
 - **S7** Page types, one intent each, unique title and H1: home, topic hubs, one page per layer, /map/, camera lists by country/region/road, places, guides, sources, privacy, status. Guard: site tests (titles, canonicals).
