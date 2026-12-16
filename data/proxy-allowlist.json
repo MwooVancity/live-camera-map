@@ -276,6 +276,23 @@
       "note": "2026-12-06 fresh GEV audit: gev/server/providers/openAq.js fetches only api.openaq.org (allowed_per_owner); key OPENAQ_API_KEY from GitHub secrets. The Open-Meteo route (/api/weather-effects) stays on neverAllowed."
     },
     {
+      "id": "air-quality-model",
+      "pattern": "^/api/air-quality/model(\\?.*)?$",
+      "probe": "/api/air-quality/model",
+      "expect": [
+        200,
+        400,
+        429,
+        502,
+        503,
+        403
+      ],
+      "methods": [
+        "GET"
+      ],
+      "note": "2026-12-16 owner approval while no ads (data/owner-approvals.json open-meteo): gev/server/providers/regional/air-quality-model.js, Open-Meteo CAMS global model. /api/weather-effects stays on neverAllowed."
+    },
+    {
       "id": "mapillary-live",
       "pattern": "^/api/mapillary/(status|tiles/coverage/[0-9]{1,2}/[0-9]{1,7}/[0-9]{1,7})(\\?.*)?$",
       "probe": "/api/mapillary/tiles/coverage/14/8411/5385",

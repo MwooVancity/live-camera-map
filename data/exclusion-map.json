@@ -88,7 +88,7 @@
     },
     {
       "id": "open-meteo",
-      "title": "Open-Meteo free API (non-commercial only; ad-supported sites are commercial)",
+      "title": "Open-Meteo weather effects (/api/weather-effects) stay closed; only the air-quality model is owner-approved 12-16 while no ads",
       "mechanism": "server-proxied",
       "routes": [
         {
@@ -100,9 +100,7 @@
         "/api/weather-effects"
       ],
       "proxyEnforced": true,
-      "permissionIds": [
-        "open-meteo"
-      ]
+      "permissionIds": []
     },
     {
       "id": "fl511",
@@ -872,6 +870,13 @@
         "brla-dotd-cameras"
       ],
       "reason": "camera pictures via the engine pass-through (no storing, no converting) for the 4 sources whose agency terms quote redistribution allowed: data/camera-registry/sources.json image_redistribution_evidence, read 12-12; plus our own rows of Hong Kong TD, Taiwan WRA and Baton Rouge DOTD (ops/deploy/ga-cameras.mjs PICTURE_SOURCES)"
+    },
+    "air-quality-model": {
+      "basis": "enabled-source",
+      "sourceIds": [
+        "open-meteo"
+      ],
+      "reason": "gev/server/providers/regional/air-quality-model.js fetches air-quality-api.open-meteo.com (CAMS global). Owner approval 2026-12-16 while the site has no ads (data/owner-approvals.json). /api/weather-effects stays on neverAllowed."
     }
   },
   "libraryDisabledIds": [
