@@ -51,3 +51,8 @@ test('_headers never noindexes godsatlas.com itself; only old domains (12-15 go-
   const blocks = h.split(/\n(?=\S)/).filter((b) => /X-Robots-Tag/i.test(b));
   for (const b of blocks) assert.match(b.split('\n')[0], /^https:\/\/(www\.)?worldtrafficcameras\.|^https:\/\/worldtrafficcameras\.pages\.dev/, `noindex header on: ${b.split('\n')[0]}`);
 });
+
+test('HARD RULE (owner 12-16): no built page shows "God\'s Eye"; we are God\'s Atlas (links to the engine repo are fine)', { skip: !built && 'site not built' }, () => {
+  const bad = [...pages].filter(([, html]) => /god.?s\s*eye|god&#39;s eye|god&#x27;s eye/i.test(html.replace(/href="[^"]*"/g, ''))).map(([r]) => r);
+  assert.deepEqual(bad, []);
+});

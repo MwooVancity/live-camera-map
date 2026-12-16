@@ -45,7 +45,7 @@ Approved by the owner 12-12; changes only with owner approval. Order of work: pl
 - **S41** Proof is a picture (owner 12-16): a layer, page or engine update works only when its phone and desktop screenshots of the live site were looked at and show the data with no error label. A picture fail beats a machine pass. How: ARCHITECTURE.md. Guard: browser run saves shots; review step todo.
 
 ## 8. Trust, legal, privacy
-- **S28** Brand God's Atlas; credit "built on the open-source God's Eye View". Guard: brand test todo.
+- **S28** HARD RULE (owner 12-16): we are God's Atlas; no page or map ever shows "God's Eye". Credit: "an open-source 3D engine (MIT)" linking the repo. Guard: site/tests/spec-guards.test.mjs, ops/deploy/map-smoke.mjs (every server deploy and engine update), rename rules in ops/deploy/build-static-map.mjs.
 - **S29** Analytics without cookies or a banner: Cloudflare Web Analytics only. Guard: site/tests/privacy.test.mjs.
 - **S30** Keyboard and screen reader reach every layer page without the globe; focus visible; reduced motion respected. Guard: design and privacy tests.
 

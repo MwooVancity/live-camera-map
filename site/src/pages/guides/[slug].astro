@@ -15,7 +15,7 @@ const heads = g.blocks.filter((b) => b.h).map((b) => b.h);
   <article class="guide">
   <h1>{g.title}</h1>
   <p class="answer">{g.answer}{(g.answerClaims || []).map((c) => <sup><a href={`#s${n.get(c)}`}>{n.get(c)}</a></sup>)}</p>
-  <p class="meta indep">Independent guide. Not made by, or affiliated with, the makers of God's Eye View or any agency named here. <a href="/about/">Report a mistake</a>.</p>
+  <p class="meta indep">Independent guide. Not made by, or affiliated with, the makers of the globe engine or any agency named here. <a href="/about/">Report a mistake</a>.</p>
   <p class="stamp"><span>Tested {g.job.date}</span><span>{g.job.machine}</span><span>{g.job.version}</span><span>Checked again by {g.expires}</span></p>
   {heads.length > 3 && <nav class="toc" aria-label="On this page">{heads.map((h) => <a href={`#${id(h)}`}>{h}</a>)}</nav>}
   {g.blocks.map((b) => <section class={b.warn ? 'warn' : undefined}>

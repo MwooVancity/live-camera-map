@@ -16,9 +16,11 @@ if (/^https?:\/\//.test(process.argv[2] || '')) {
   const fresh = await up();
   await p.reload();
   const returning = await up();
-  console.log(JSON.stringify({ fresh, returning, errs }));
+  // HARD RULE (owner 12-16): we are God's Atlas; the page never shows God's Eye (any apostrophe, any case)
+  const brand = await p.evaluate(() => (document.body.innerText + ' ' + document.title).match(/god.?s\s*eye/i)?.[0] || '');
+  console.log(JSON.stringify({ fresh, returning, errs, brand }));
   await b.close();
-  process.exit(fresh && returning && !errs.length ? 0 : 1);
+  process.exit(fresh && returning && !errs.length && !brand ? 0 : 1);
 }
 const OUT = resolve(process.argv[2]), T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.wasm': 'application/wasm' };
 const srv = http.createServer((q, r) => {

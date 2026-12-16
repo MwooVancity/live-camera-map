@@ -10,7 +10,7 @@ const list = countriesWithPages(cameras).sort((a, b) => by[b] - by[a]);
 ---
 <Base title={`The God's Atlas globe: what it shows and what it does not | ${SITE_NAME}`} description={`A free 3D globe in your browser with ${traffic} official traffic camera links and live world layers. Which layers work here and which need a server.`} route="/globe/" crumbs={[{ name: 'The globe', route: '/globe/' }]}>
   <h1>The God's Atlas globe: what works and what does not</h1>
-  <p>{SITE_NAME} runs a 3D globe in your browser, built on the open-source God's Eye View project, and adds a directory of {traffic} official traffic camera links{riverTail(cameras)}. No install, no key, no account. We are not affiliated with the God's Eye View project or its makers.</p>
+  <p>{SITE_NAME} runs a 3D globe in your browser, built on an open-source 3D globe engine, and adds a directory of {traffic} official traffic camera links{riverTail(cameras)}. No install, no key, no account. We are not affiliated with the engine's makers.</p>
   <p><a class="cta" href="/map/">Open the globe</a></p>
   <h2>What works here and what does not</h2>
   <table>
@@ -39,8 +39,7 @@ const list = countriesWithPages(cameras).sort((a, b) => by[b] - by[a]);
   <p>Use this one to look at cameras and the open layers without setting anything up. Run your own copy if you want the parts marked not available: the code is free, and the project's own notes say which keys and data terms apply. Its README calls it a foundation for exploration and learning, not a hardened production service.</p>
   <h2>Where the project lives</h2>
   <ul>
-    <li><a href="https://godseyeview.ai/" rel="noopener">godseyeview.ai</a>: the official site.</li>
-    <li><a href="https://github.com/bilawalsidhu/gods-eye-view" rel="noopener">bilawalsidhu/gods-eye-view on GitHub</a>: the code. Its README states the MIT licence and names the maintainers, Bilawal Sidhu and Sameh Khamis at Halfpixel.</li>
+    <li><a href="https://github.com/bilawalsidhu/gods-eye-view" rel="noopener">the engine's code on GitHub</a>. Its README states the MIT licence and names the maintainers, Bilawal Sidhu and Sameh Khamis at Halfpixel.</li>
   </ul>
   <p>The map can lag on a slow connection or an old phone. The camera lists below need no globe. <a href="/guides/">Guides</a> · <a href="/argos-atlas-alternative/">Compared with Argos Atlas</a></p>
   <h2>Cameras by country</h2>
