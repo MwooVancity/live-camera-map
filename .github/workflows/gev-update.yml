@@ -85,10 +85,21 @@ jobs:
           GEV_EMBED_FRAME_ANCESTORS: http://localhost:8080
         run: |
           docker compose -f ops/deploy/docker-compose.yml up -d --build --wait --wait-timeout 900 gev proxy
-          cd "$RUNNER_TEMP/pw" && node "$GITHUB_WORKSPACE/ops/deploy/map-smoke.mjs" http://localhost:8080/
+          cd "$RUNNER_TEMP/pw" && BRAND_WARN="$RUNNER_TEMP/brand-leak.txt" node "$GITHUB_WORKSPACE/ops/deploy/map-smoke.mjs" http://localhost:8080/
       - id: ok
-        if: steps.pick.outputs.new && steps.terms.outcome == 'success' && steps.build.outcome == 'success' && steps.tests.outcome == 'success' && steps.look.outcome == 'success' && steps.server.outcome == 'success'
+        # Owner 12-16 HARD RULE: never block an engine update. Only a build or start failure holds it (the live map would go down);
+        # terms, tests, browser and brand problems ship and turn the run red so Claude fixes them the same day.
+        if: steps.pick.outputs.new && steps.build.outcome == 'success' && steps.server.outcome == 'success'
         run: echo "pin=${{ steps.pick.outputs.new }}" >> "$GITHUB_OUTPUT"
+      - name: Alerts (never hold the update; red = Claude fixes it the same day)
+        if: steps.pick.outputs.new && steps.ok.outcome == 'success'
+        run: |
+          bad=""
+          [ "${{ steps.terms.outcome }}" = success ] || bad="$bad terms(licence change: switch that source off)"
+          [ "${{ steps.tests.outcome }}" = success ] || bad="$bad tests"
+          [ "${{ steps.look.outcome }}" = success ] || bad="$bad browser"
+          [ -s "$RUNNER_TEMP/brand-leak.txt" ] && bad="$bad brand($(head -c 120 "$RUNNER_TEMP/brand-leak.txt"))"
+          if [ -n "$bad" ]; then echo "::error::engine update shipped with:$bad"; exit 1; fi
       - name: A refused version is normal; red when the pin is over 7 days old (12-15; was 21; candidates are 3+ days old by design)
         if: steps.pick.outputs.new && steps.ok.outcome != 'success'
         run: |

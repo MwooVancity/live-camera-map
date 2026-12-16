@@ -18,7 +18,7 @@ Approved by the owner 12-12; changes only with owner approval. Order of work: pl
 - **S9** Only pages with real content are indexed; noindex until the owner says "go live". Guard: noindex and sitemap tests.
 
 ## 4. The globe (the real engine)
-- **S10** The globe is the open-source God's Eye View engine, never edited (gev/ immutable), updated daily from upstream by gev-update.yml; our layers are added at build time. Guard: tests/immutability, layer-looks test.
+- **S10** The globe is the open-source God's Eye View engine, never edited (gev/ immutable), updated daily from upstream by gev-update.yml and never blocked (owner 12-16 hard rule: only a build or start failure holds an update; everything else ships, turns red, is fixed the same day); our layers are added at build time. Guard: tests/immutability, layer-looks test.
 - **S11** Every layer opens in the engine from its page in one click, drawn with the right shape (layers.spec.json geometry). Guard: browser run (S41).
 - **S12** Every engine layer has a legend and a card on tap: name, numbers with units, data time, source link, picture when offered. Guard: none, engine limit (no image field).
 - **S13** Each layer shows its data time; history only where the source keeps it. Never fake history. Guard: R6 freshness; per-layer time todo.

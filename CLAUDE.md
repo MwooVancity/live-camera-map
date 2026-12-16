@@ -17,3 +17,4 @@ Start with `plan.md`. How it is built: `ARCHITECTURE.md`. What it must be: `SPEC
 8. Expand the plan myself (owner 12-14: "why don't you automatically check if you should check that?"): after every step ask what it revealed that plan.md does not cover, and add each answer there at once with the check that would prove it.
    Never breeze past an issue ("I hope you don't breeze by them"): any surprise mid-step (failed build, test that tests nothing, odd number, critic REJECT) goes in plan.md before moving on, open until proven fixed.
 9. HARD RULE (owner 12-16): we are God's Atlas. No page or map ever shows "God's Eye" (SPEC S28; guards: site spec-guards test, map-smoke on every deploy and engine update).
+10. HARD RULE (owner 12-16): never block an engine update. Only "won't build or start" holds it. Name, logo, licence, test and browser problems ship, turn the run red, and Claude fixes them (or switches that one source off) the same day.

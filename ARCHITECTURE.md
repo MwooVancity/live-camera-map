@@ -9,7 +9,8 @@ How, not what (that is SPEC.md). Checked against files and the live site 2026-12
 - Server cron: osm-monthly.sh. OSM lines: `osm-lines.yml`.
 
 ## Keeping current (owner 12-16: as live as possible, least owner input)
-1. `gev-update.yml` daily: newest upstream commit at least 3 days old must pass terms (only a source turning non-commercial or closing holds it), build, tests, browser smoke, and the real server stack booting. Then it moves the pin (`ops/upstream-base.txt`), writes `ops/engine-needs.md` (new keys = owner, new settings and sources = Claude) and starts `server-deploy.yml`.
+1. `gev-update.yml` daily: newest upstream commit at least 3 days old. Never blocked (owner 12-16): only build and the real server stack booting hold it; terms, tests, browser and brand leaks ship and turn the run red (Alerts step) for a same-day fix. 
+   Our name and logo are applied on every build (`rebrand-dist.mjs`). Then it moves the pin (`ops/upstream-base.txt`), writes `ops/engine-needs.md` (new keys = owner, new settings and sources = Claude) and starts `server-deploy.yml`.
 2. Red after 7 days stuck. Undo: put the old hash back in `ops/upstream-base.txt`.
 3. Owner-approved non-commercial sources: `data/owner-approvals.json` (ends when ads start).
 
@@ -17,7 +18,7 @@ How, not what (that is SPEC.md). Checked against files and the live site 2026-12
 1. Server: each data route answers real data (count > 0), not just 200; one request at a time.
 2. Browser run on the live site (`tests/browser/engine-layers.browser.test.mjs`, browser-layers.yml), phone 390 px + desktop 1536 px, every layer: data loads, no page error, no error label (LOAD FAILED, KEY REQUIRED, unavailable), card opens; a screenshot per view.
 3. Screenshots looked at: every flagged shot (error label, blank or one-colour globe, no points) plus 10% at random, read as images by Claude; a fresh critic judges looks. A picture fail beats a machine pass.
-4. Engine update: step 1 of "Keeping current", then 2-3 on the 10 most-used layers (todo) before the pin moves.
+4. Engine update: step 1 of "Keeping current", then 2-3 on the 10 most-used layers (todo): problems raise alerts, never hold the update.
 5. Each run's id and pass/fail counts go in plan.md; not looked at = not checked.
 
 ## Data: the engine way (owner 12-12)

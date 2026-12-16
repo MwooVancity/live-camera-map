@@ -20,7 +20,8 @@ if (/^https?:\/\//.test(process.argv[2] || '')) {
   const brand = await p.evaluate(() => (document.body.innerText + ' ' + document.title).match(/god.?s\s*eye/i)?.[0] || '');
   console.log(JSON.stringify({ fresh, returning, errs, brand }));
   await b.close();
-  process.exit(fresh && returning && !errs.length && !brand ? 0 : 1);
+  if (brand && process.env.BRAND_WARN) { (await import('node:fs')).writeFileSync(process.env.BRAND_WARN, brand); console.log('::error::brand leak (update still ships): ' + brand); }
+  process.exit(fresh && returning && !errs.length && (!brand || process.env.BRAND_WARN) ? 0 : 1);
 }
 const OUT = resolve(process.argv[2]), T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.wasm': 'application/wasm' };
 const srv = http.createServer((q, r) => {

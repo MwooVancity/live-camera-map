@@ -35,3 +35,12 @@ test('engine 12-16 header (backtick strings) and new tagline are renamed', async
   assert.ok(!/EYE|VIEW|WINDOW/.test(out), out);
   assert.equal(rebrand('"Your window to the world": "Dein Fenster zur Welt"'), '"Public camera links, one map": "Public camera links, one map"');
 });
+
+test('our logo replaces the engine logo and favicon (owner 12-16)', () => {
+  const d = mkdtempSync(join(tmpdir(), 'logo-'));
+  writeFileSync(join(d, 'logo.svg'), '<svg>engine eye</svg>'); writeFileSync(join(d, 'favicon.svg'), '<svg>engine eye</svg>'); writeFileSync(join(d, 'index.html'), '<h1>x</h1>');
+  rebrandDist(d);
+  const ours = readFileSync(new URL('../../site/public/logo.svg', import.meta.url), 'utf8');
+  for (const f of ['logo.svg', 'favicon.svg']) assert.equal(readFileSync(join(d, f), 'utf8'), ours, f);
+  rmSync(d, { recursive: true, force: true });
+});

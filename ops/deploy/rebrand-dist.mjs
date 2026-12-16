@@ -4,7 +4,7 @@
 // the old name never reached visitors (ships credit stayed "AISStream.io" at the edge). Files that point at a renamed file change
 // too, so they are renamed in turn until nothing changes. index.html is served no-cache, so it picks up the new names at once.
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, renameSync, statSync, writeFileSync, existsSync, copyFileSync } from 'node:fs';
 import { basename, dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rebrand } from './build-static-map.mjs';
@@ -38,6 +38,9 @@ export function rebrandDist(dir) {
     todo = next;
   }
   for (const f of changed) writeFileSync(f, content.get(f));
+  // owner 12-16: our logo, never the engine's eye (SPEC S28)
+  const OUR_LOGO = new URL('../../site/public/logo.svg', import.meta.url);
+  for (const f of ['logo.svg', 'favicon.svg']) if (existsSync(join(dir, f))) copyFileSync(OUR_LOGO, join(dir, f));
   for (const f of text) if (renamed.has(basename(f))) renameSync(f, join(dirname(f), renamed.get(basename(f))));
   return { changed: changed.size, renamed: renamed.size };
 }
