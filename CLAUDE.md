@@ -1,7 +1,7 @@
 # CLAUDE.md: God's Atlas (godsatlas.com)
 
 The site exists to put the open-source God's Eye View engine (`gev/`, never edited) on the web, free, with a page per layer.
-Start with `plan.md`. How it is built: `ARCHITECTURE.md`. What it must be: `SPEC.md`. Old rules: `docs/archive/`.
+Start with `plan.md`. How it is built: `ARCHITECTURE.md`. How every page looks: `DESIGN.md`. What it must be: `SPEC.md`. Old rules: `docs/archive/`.
 
 1. Do what the engine does: its layers, entries, fetching, caching, throttling. Ours only where it has none, or measured better (`data/engine-deviations.json`). An engine way past a limit goes first, the day it is found.
    Engine fault (route down, key refused, layer blank, licence gap): STOP that work, write it in EDGE-CASES.md, tell Mike; no workaround first (owner 12-13).

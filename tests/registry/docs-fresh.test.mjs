@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 
 // plan.md is left out: a to-do list names files that do not exist yet
-const DOCS = ['CLAUDE.md', 'SPEC.md', 'ARCHITECTURE.md', 'EDGE-CASES.md', 'README.md'];
+const DOCS = ['CLAUDE.md', 'SPEC.md', 'ARCHITECTURE.md', 'DESIGN.md', 'EDGE-CASES.md', 'README.md'];
 // paths we own (gev/ and URLs are skipped: the engine and the web change on their own)
 const PATH = /(?<![\w./-])((?:ops|tests|site|data|docs|\.github|\.githooks)\/[\w./-]*\w)/g;
 const WF = /(?<![\w./-])([\w-]+\.yml)\b/g;
