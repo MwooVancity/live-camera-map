@@ -56,3 +56,10 @@ test('HARD RULE (owner 12-16): no built page shows "God\'s Eye"; we are God\'s A
   const bad = [...pages].filter(([, html]) => /god.?s\s*eye|god&#39;s eye|god&#x27;s eye/i.test(html.replace(/href="[^"]*"/g, ''))).map(([r]) => r);
   assert.deepEqual(bad, []);
 });
+
+test('HARD RULE (owner 12-16): no logo or image file of ours names God\'s Eye (the engine logo was copied in 12-14)', async () => {
+  const { readdirSync, readFileSync: rf } = await import('node:fs');
+  const dir = new URL('../public/', import.meta.url);
+  const bad = readdirSync(dir).filter((f) => /\.(svg|webmanifest|json)$/.test(f) && /god.?s\s*eye/i.test(rf(new URL(f, dir), 'utf8')));
+  assert.deepEqual(bad, []);
+});
