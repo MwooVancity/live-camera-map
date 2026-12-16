@@ -26,3 +26,12 @@ test('changed assets and every file pointing at them get new names; untouched fi
     assert.equal(rebrandDist(d).renamed, 0, 'a second run changes nothing');
   } finally { rmSync(d, { recursive: true, force: true }); }
 });
+
+test('engine 12-16 header (backtick strings) and new tagline are renamed', async () => {
+  const { rebrand } = await import('../../ops/deploy/build-static-map.mjs');
+  const live = "Y(`span`,{id:`title-wordmark`,translate:`no`},[Z(`GOD'S EYE `),Y(`span`,{class:`title-accent`},`VIEW`)],-1))]),Y(`p`,WYn,G(K(U)(`YOUR WINDOW TO THE WORLD`)),1)";
+  const out = rebrand(live);
+  assert.ok(out.includes("Z(`GOD'S `)") && out.includes('`title-accent`},`ATLAS`') && out.includes('PUBLIC CAMERA LINKS, ONE MAP'), out);
+  assert.ok(!/EYE|VIEW|WINDOW/.test(out), out);
+  assert.equal(rebrand('"Your window to the world": "Dein Fenster zur Welt"'), '"Public camera links, one map": "Public camera links, one map"');
+});

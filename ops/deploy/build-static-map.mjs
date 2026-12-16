@@ -150,7 +150,11 @@ export const BRAND = [
   [/\bMessage GEV\b/g, 'Message the map'], [/\bOpen(ed)? in GEV\b/g, 'Open$1 in the map'], [/\bOpen this moment in GEV\b/g, 'Open this moment in the map'],
   [/\bBack to GEV\b/g, 'Back to the map'], [/\bGEV CHAT\b/g, 'MAP CHAT'], [/\bGEV Story\b/g, 'Map Story'],
   // the header wordmark is split in two pieces ("GOD'S EYE " + accent "VIEW"), which the rule above misses (seen live 2026-12-11, SPEC S28)
-  [/GOD('|\\')S EYE (?=["<])/g, (_, q) => `GOD${q}S `],
+  [/GOD('|\\')S EYE (?=["<`])/g, (_, q) => `GOD${q}S `], // engine 12-16 (Vite 8) writes text in backticks
+  [/(class:`title-accent`\},)`VIEW`/g, '$1`ATLAS`'],
+  // new engine tagline (seen in the 12-16 browser-run screenshot, SPEC S28)
+  [/YOUR WINDOW TO THE WORLD/g, 'PUBLIC CAMERA LINKS, ONE MAP'], [/Your window to the world/g, 'Public camera links, one map'],
+  [/("Public camera links, one map"\s*:\s*)"[^"]*"/g, '$1"Public camera links, one map"'],
   [/("title-accent"\},")VIEW"/g, '$1ATLAS"'], [/(<span class="title-accent">)VIEW(<\/span>)/g, '$1ATLAS$2'],
   [/(\("b",null,")VIEW"/g, '$1ATLAS"'], [/<b>VIEW<\/b>/g, '<b>ATLAS</b>'],
 ];
