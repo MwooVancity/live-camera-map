@@ -15,6 +15,8 @@ services:
       # Session 3 finding 1: credential setup is open to a published port unless this is none. Never remove.
       GEV_KEY_SETUP_TRUSTED_PEERS: none
       GEV_ALLOWED_HOSTS: ${GEV_ALLOWED_HOSTS:?set GEV_ALLOWED_HOSTS in ops/deploy/.env}
+      # Engine way (upstream changelog 1013, 12-15): news, OpenAQ, Mapillary answer requests from this one proxy address only.
+      GEV_TRUSTED_PROXY_IPS: 172.31.250.3
       GEV_EMBED_FRAME_ANCESTORS: ${GEV_EMBED_FRAME_ANCESTORS:?set GEV_EMBED_FRAME_ANCESTORS in ops/deploy/.env}
       # Free keys, passed through from the server's environment by .github/workflows/server-deploy.yml (GitHub secrets).
       # Empty = that layer stays off. They are never written into git.
@@ -46,7 +48,9 @@ services:
       retries: 3
       start_period: 60s
     networks:
-      - private
+      private: {}
+      edge:
+        ipv4_address: 172.31.250.2
 
   proxy:
     image: nginx:1.27-alpine
@@ -70,7 +74,9 @@ services:
       timeout: 10s
       retries: 3
     networks:
-      - private
+      private: {}
+      edge:
+        ipv4_address: 172.31.250.3
 
   # Cloudflare Tunnel (outbound only, no open port on the server). Started only with `--profile tunnel`;
   # its public hostname points at http://proxy:8080. The token comes from the deploy workflow, never from git.
@@ -90,3 +96,8 @@ services:
 # Ordinary bridge, not `internal`: GEV must reach the public weather/data APIs. It still has no published port.
 networks:
   private: {}
+  # Fixed addresses so GEV_TRUSTED_PROXY_IPS names nginx exactly (gev .2, proxy .3). Nothing else joins it.
+  edge:
+    ipam:
+      config:
+        - { subnet: "172.31.250.0/24" }

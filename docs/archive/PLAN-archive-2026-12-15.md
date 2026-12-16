@@ -32,3 +32,6 @@
 - P2c sources checked 12-14 (rule 16, engine first): LL2 landings already in the engine launches layer; OpenAQ stations come from the engine per view (engine-deviations row).
   After launch (our-drawn, low value now): TfL buses (arrivals only, no positions), IMO showers, eclipse paths, SatNOGS, CDC/ECDC.
 - P2f walkthroughs 12-14: search (Atlanta, earthquake, fires, flights, snow, ships) all land right; near-me by typed position works (browser geolocation needs a real phone, P11); road pages open the globe with cameras on. Near-me said "Our copy is too old" when a source lags: reworded.
+
+- 12-14 owner: NOT going live until every open item is closed or owner-only. Phase 1 lists (49 items, ~250 sources) given to owner; waiting for scope approval before Phase 2 (fixes, homepage redesign, sources). Local build 3 min (was 10.5).
+- 12-13 FULL CHECK (do not repeat unless changed): browser runs 49160834289 + 49165564106 = all 170 layer-views finished, 168 ok, drought empty (fallback fix cd79f3a). Cards: 80/122 library views; 26 no clickable point (tile layers, -all zoom layers, 1-3 point layers off view), 16 phone taps hit the Stories teaser.

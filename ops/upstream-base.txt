@@ -1,1 +1,1 @@
-adced13be8f73f8e1aa0793a73991aab458eb8a9  # bilawalsidhu/gods-eye-view, main, 2026-11-28. Pinned upstream base. Never edit files from it.
+3e632c19a16735fcf9ecb764455a6aee3c1b2c09  # bilawalsidhu/gods-eye-view, main, 2026-12-16. Pinned upstream base. Never edit files from it.
