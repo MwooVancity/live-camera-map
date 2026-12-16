@@ -4,9 +4,9 @@
 export const MAP_BROWSER_HOSTS = [
   { host: 'fonts.googleapis.com', what: 'fonts and icons for the map engine\'s own screen (loaded on every map load)', file: 'index.html' },
   { host: 'fonts.gstatic.com', what: 'the font files themselves', file: 'index.html' },
-  { host: 'tile.openstreetmap.org', what: 'the OpenStreetMap map pictures the map first draws', file: 'src/maps/globeEngine.js' },
+  { host: 'tile.openstreetmap.org', what: 'the OpenStreetMap map pictures the map first draws', file: 'src/render/cesium/mapImagery.js' },
   { host: 'terrain.reearth.land', what: 'terrain height data', file: 'src/maps/keylessTerrain.js' },
-  { host: 'services.arcgisonline.com', what: 'Esri satellite pictures (measured on a normal map load and offered as a map style the visitor can pick)', file: 'src/maps/globeEngine.js' },
+  { host: 'services.arcgisonline.com', what: 'Esri satellite pictures (measured on a normal map load and offered as a map style the visitor can pick)', file: 'src/render/cesium/mapImagery.js' },
 ];
 // Hosts the engine contacts only when a visitor turns the layer on. This same list opens them in the static map's content policy
 // (ops/deploy/build-static-map.mjs), so a layer cannot be opened without being named on /privacy/. permId = the enabled row in data/source-permissions.json.
