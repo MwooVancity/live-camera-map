@@ -1,51 +1,49 @@
 # DESIGN: the master design for every God's Atlas page
 
-One source of truth for how every page looks and works (owner 12-16: "I need a master prompt design for literally every page"). Every page change follows this file; a design change edits this file first. Rules: SPEC S5, S8, S41, S42. History: docs/chatgpt-prompts/2026-12-06-home-silo-structure-answer.md, 2026-12-07-clean-design.md, 2026-12-16-site-design-hater.md.
+One source of truth for how every page looks and works (owner 12-16: "I need a master prompt design for literally every page"). Every page change follows this file; a design change edits this file first. Rules: SPEC S5, S8, S41, S42. v2 12-16 = ChatGPT rewrite + fresh-attacker debate, converged: docs/chatgpt-prompts/2026-12-16-site-design-hater.md.
+
+## 0. Stop the loop (read first)
+The site was redesigned ~7 times in ~10 days, each round adding sections. This design is FROZEN for first release. A change needs a documented defect, evidence, or an owner request, and edits this file first. One build, not three prototypes (no visitors yet, so a "task test" is only another opinion). Spare height stays unused.
 
 ## 1. The idea
-A visitor arrives from Google with one job ("earthquake map", "wildfire near me", "cameras on I-5"). Each page does that job in the first screen, then offers one next step. Show what people can DO, not our inventory (95 layers and 29,301 cameras are supporting facts, never headlines).
+A visitor arrives with one job ("earthquake map", "wildfire near me", "cameras on I-5"). Each page does that job in the first screen, then offers one next step. Show what people can DO, not our inventory (layer and camera counts are supporting facts, never headlines).
 
-## 2. Look (every page)
-- Dark background, high contrast: near-white text on near-black; cyan only for actions and live accents.
-- Sans-serif for headings and text; monospace only for numbers, times, coordinates.
-- Few boxes: no glowing borders on text panels; one card style site-wide.
+## 2. Look (tokens)
+- Colours: page #090B0F, card #11151B, raised #171D25, text #F5F7FA, text-2 #A5AFBD, muted #737F8E, border #29313C, action cyan #42D9F5 (hover #7BE8FA), ok #45C58A, warn #F2B84B, error #F07171. Cyan only for actions, links, focus, live dots.
+- Type: system sans; mono only for numbers, times, coordinates. Hero H1 36/40 700, page H1 30/36, H2 23/29, card title 17/23, body 16/24, small 14/20, timestamp 12/16 (timestamps only). No other text under 14 px.
+- Spacing 4 px scale (4 8 12 16 24 32 40 48 64); phone side padding 20; section gap 40; card padding 16, gap 12; radius 8 input, 10 button, 12 card; inputs and buttons 48 tall; tap targets 44.
+- Banned: gradients, glows, glass, neon text, decorative cyan, shadows on cards, stock photos, random camera pictures, empty image boxes, fake live dots.
 - Our logo only; never the words "God's Eye" (CLAUDE.md rule 9).
-- Phone first: 390 px, 16 px body text, 44 px tap targets, no sideways scroll.
 
-## 3. Every page has the same skeleton
-1. Header: logo, Search, Globe, Layers, Cameras (5 items max).
-2. First screen: H1 that matches the search, a one-sentence answer, the key live number with its data time, ONE main button (usually "Open on the globe").
-3. A picture of the real data for THIS subject (never an unrelated camera, never an empty box).
-4. Highlights (3-5 items), then the full list collapsed or searchable.
-5. Next steps: 3 related pages.
-6. Source, licence, limits, data time: short here, full detail on /sources/.
+## 3. Shared components (each with its states)
+Header 56: logo left; search + menu right (menu: Globe, Cameras, Layers, Sources). Search 52: empty, typing, results, no results, unavailable. Primary button: cyan, dark text, one per section; default, focus, pressed, loading, disabled. Card: one style site-wide; default, focus, unavailable. Live label: LIVE / UPDATED hh:mm / STALE / UNAVAILABLE / UNKNOWN; missing data never shows as zero. Media: fixed aspect ratio; when no licensed picture exists the card has NO picture (never a grey box).
 
-## 4. Page templates
-- Home: hero (one line, search, Open the globe, real globe picture) -> 6 interest cards (Earth & hazards, Weather, Transport, Space, Road cameras, Infrastructure)
-  -> What's happening now (4-5 live highlights with time and an "unavailable" state) -> Find road cameras (search) -> More to explore (6 unusual layers) -> all layers, collapsed -> coverage and trust.
-  Never on home: alternating promo sections, random camera pictures, camera walls, long country/road/city lists.
-- Topic hub: chooser cards for its layers (name, one line, live number, picture). No data tables.
-- Layer page: the skeleton exactly; one layer per page when it has its own search (earthquakes and wildfires separate).
-- Camera country/region page: search, map of camera spots, roads and cities as cards, then the list.
-- City page: map, search/filter by road, list grouped by road, nearby layers (weather, quakes).
-- Road page: cameras in driving order with a strip map, conditions on the road.
-- Guides, sources, privacy, status: plain readable text, same header and footer.
-- Globe (/map/): loading screen with a stage progress bar (page, engine, globe drawn, layer data) and 2-3 links while waiting. Never a blank screen.
+## 4. Home (final, 5 blocks, max 3,376 px at 390 wide; plan 2,920)
+1. Hero, 620 incl. header: H1 "Explore the live world." One line: "See what's happening across Earth and find places, roads and events on one interactive globe." Search (places, roads, events, layers). Button "Open the 3D globe". A real still captured from our globe (not an iframe, no engine on home).
+2. Happening now, 900: 4 cards: Earthquakes, Wildfires, Weather alerts, Flights (not Ships: ship coverage is 14 boxes until the Open Waters key). Each: its own real picture, one fact from the feed, source time, "Open map". Feed down = card stays, shows UNAVAILABLE.
+3. Pick a topic, 760: 6 cards: Earth & hazards, Weather, Transport, Space, Water, Infrastructure. Each: name, one line of what's inside, link to the hub. Road cameras are block 4, not a card.
+4. Road cameras, 420: "Find cameras along your route." Search road or city; "Cameras near me" (asks location only on tap); links: by country, by road.
+5. Footer, 220: Sources & licences, About, Privacy, Status; "Free. No account."
+Deleted from home: inventory hero, 8 promo sections, camera wall, all-layers list, country/road/city lists, featured discoveries, use cases. Those pages stay; only the home links change.
 
-## 5. Pictures and recordings
-- Each layer gets one real picture: a still or a 2-4 s silent loop recorded from our own globe showing that layer (poster + WebM, plays only when visible, max 3 at once, reduced motion = still). Only layers whose licence allows display.
-- Recorded by a script, looked at by Claude at phone size, passed by a fresh critic before use (CLAUDE.md taste rule). Kept until the layer's look changes.
-- Camera pages show an agency picture only where its terms allow; else a link.
+## 5. Other templates (build after home, one at a time)
+- Layer page (first: earthquakes): H1 matching the search, one-sentence answer, key number with source time, real picture of THIS layer, "Open on the globe", highlights 3-5, full list searchable, limits and source, 3 related.
+- Topic hub: chooser cards (name, what it shows, coverage, freshness), rest as a searchable list. No tables.
+- Camera country/region: search, map of camera spots, cities and roads as cards, list. City: map, filter by road, list grouped by road. Road: cameras in driving order, strip map.
+- Guides, sources, privacy, status: plain text, same header and footer.
+- Globe (/map/): never a blank screen. Loading screen at once with a stage bar driven by real events (page, engine, globe drawn, layer data), 2-3 links while waiting, retry on real failure. Never a fake percentage.
 
-## 6. Speed
-Useful content under 1.5 s on mid-range 4G; the globe shows progress at once; pages under 200 KB before pictures; pictures lazy-loaded.
+## 6. Pictures
+Real stills or 2-4 s silent loops recorded from our own globe for that layer (poster + WebM, plays when visible, max 3, reduced motion = still), only where the licence allows. Agency camera pictures only where terms allow. Script records, Claude looks at phone size, fresh critic passes.
 
-## 7. How a design is accepted
-Phone (390) and desktop (1536) screenshots of the real built page, read by Claude, then a fresh critic told "brutal visitor: would you stay?" must PASS (SPEC S41, S42). One template at a time: build it on one page, pass, then roll it out to every page of that type.
+## 7. Speed
+Useful content under 1.5 s on mid-range 4G; pages under 200 KB before pictures; pictures lazy with fixed size; home never loads the globe engine.
 
-## 8. Order of work
-1 home: three prototypes (atlas-first, search-first, live-events-first), owner picks. 2 layer template on the earthquake page. 3 topic hub on hazards. 4 city page on Vancouver. 5 globe loading screen. 6 layer recordings. 7 roll out each template.
+## 8. Acceptance: hard fails (any one = REJECT, machine-checked where possible)
+Empty or broken image box; image unrelated to its heading; home over 3,376 px at 390; text under 14 px (timestamps 12); invented status, time or count; fake progress; dead link, search or button; sideways scroll at 390; any extra promo or inventory section; globe engine loaded on home; info only on hover; camera picture without permission. Then phone 390 + desktop 1536 screenshots of the real build, read by Claude; a fresh critic that must open every image and click every link (looks alone never pass); owner approves.
 
-## 9. Open owner choices
-- Look: engine-style dark HUD (owner 12-14) or plain high-contrast dark (owner 12-07). Default until answered: plain high-contrast dark with cyan accents.
-- New logo: being designed (plan.md).
+## 9. Order
+1 home (one build). 2 globe loading screen. 3 earthquake layer page. 4 hazards hub. 5 Vancouver city page. 6 layer recordings. 7 roll out per template.
+
+## 10. Open owner choices
+Look default = these tokens (plain high-contrast dark) until the owner picks otherwise. New logo: being designed (plan.md).

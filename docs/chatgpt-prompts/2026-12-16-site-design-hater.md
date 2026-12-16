@@ -40,3 +40,17 @@ Claims checked by main session:
 - KNOWN: flights OpenSky non-commercial = owner approval while no ads (data/owner-approvals.json).
 - VERIFIED by my screenshots: random/empty camera thumbnails, 9 alternating sections, 7,112 px desktop / 10,880 px phone home.
 - UNKNOWN: globe 5-10 s on owner phone (my desktop 2.5 s).
+
+## Fresh-agent attack 12-16 (read-only; home screenshots, DESIGN.md, commit history)
+- Home phone 390x10,880 px (~13 screens); pictures do not match text (Earthquakes shows SR-91 camera; Ships/Trains/Shipwrecks empty grey boxes; camera wall has a noise cell and a black cell); desktop zigzag with dead space; first screen sells inventory (4 stat boxes incl. "Link checked 15,097"); 9-11 px captions; HUD hero + spreadsheet body.
+- Never converged: ~7 rebuilds in ~10 days (ac5cda2, c5e50a9, 000a8e2, 41b4ec2, e08d9ef, 9603847, 9bdcca2), each reversing the last; look undecided (12-07 plain vs 12-14 HUD); content only ever added; critics passed screenshots with empty boxes; rule "a live camera on every card" (cf4212a, 9bdcca2) beat the visual.
+- DESIGN.md fixes: type scale 32/20/16/14 (nothing under 14); spacing scale; one card style; HOME <= 4 phone screens; fallback = no picture, never a camera or empty box; decide look first, ONE prototype not three; hard auto-fails (empty image box, image unrelated to heading, over length cap).
+- Home: 1 hero (H1 "See what's happening on Earth, live", search, Open the globe, real globe still) 2 Happening now (4 live items, own picture, time, unavailable state) 3 Pick a topic (6 big cards, picture, one line, live number) 4 Road cameras (search + near me) 5 footer links. Delete everything else (to /cameras/ and /layers/). ~3.5 screens.
+
+## Round 2 (12-16): ChatGPT vs fresh attacker, converged
+Sent: attacker facts (home 10,880 px, empty Ships/Trains/Shipwrecks boxes, 9-11 px captions, ~7 redesigns in 10 days, critic passed empty boxes, no analytics) and its 4 positions.
+ChatGPT conceded all 4: one build not three; home <= 3,376 px; 5 blocks only (featured discoveries/use cases = inventory creep); hard fails incl. text < 14 px (12 px timestamps only).
+ChatGPT qualifications kept: cap is a ceiling not a target (plan 2,920 px); a live slot shows UNAVAILABLE rather than a fake event; keep a real globe still in the hero; acceptance process itself was defective (critic must check real assets and clicks).
+Final blocks: Hero 620 (H1 "Explore the live world.", search, "Open the 3D globe", real globe still) / Happening now 900 (4 cards) / Pick a topic 760 (6 cards) / Road cameras 420 / Footer 220.
+Claude change, VERIFIED reason: ChatGPT's 4th live card was Ships; ship coverage is 14 boxes until the Open Waters key (world-coverage audit 12-16), so Flights instead (OpenSky approved 12-14).
+Result written into DESIGN.md v2.
