@@ -176,3 +176,9 @@ test('the "never run yet" sentence is gone from the page code, and no page with 
   for (const f of ['src/pages/cameras/[country]/[region]/[city].astro', 'src/pages/roads/[road].astro']) assert.ok(!/never run yet/.test(readFileSync(f, 'utf8')), `${f}: hand-written sentence`);
   for (const [route, html] of pages) if (/data-status=/.test(html)) assert.ok(!/never run|not run yet|not checked yet/i.test(html.replace(/<[^>]+>/g, ' ')), route);
 });
+
+test('big cities get a page by camera count, not a hand-picked top-N (12-15: Vancouver was 404 while 4-camera towns had pages)', () => {
+  const pl = curatedPlaces(REGISTRY_CAMERAS);
+  for (const [region, city] of [['british-columbia', 'Vancouver'], ['washington-state', 'Seattle']]) assert.ok(pl.some((p) => p.region === region && p.city === city), `${region}/${city} has a page`);
+  assert.ok(pl.length < 120, `page count stays sane (${pl.length})`);
+});

@@ -107,9 +107,9 @@ test('built page: HTML in feed text is escaped, never rendered', async () => {
 });
 
 // ---- British Columbia: DriveBC Open511 events (bc-events) ----
-const mission = cameras.filter((c) => c.regionSlug === 'british-columbia' && c.city === 'Mission');
-const M = { lat: mission.reduce((s, c) => s + c.lat, 0) / mission.length, lon: mission.reduce((s, c) => s + c.lon, 0) / mission.length, slug: 'mission', region: 'british-columbia' };
-const missionRoute = '/cameras/canada/british-columbia/mission/';
+const mission = cameras.filter((c) => c.regionSlug === 'british-columbia' && c.city === 'Vancouver');
+const M = { lat: mission.reduce((s, c) => s + c.lat, 0) / mission.length, lon: mission.reduce((s, c) => s + c.lon, 0) / mission.length, slug: 'vancouver', region: 'british-columbia' };
+const missionRoute = '/cameras/canada/british-columbia/vancouver/'; // Mission lost its page (under CITY_PAGE_MIN cameras) 12-15
 function bcFixture({ ageMin = 1, closed = false, withCa = false } = {}) {
   const d = mkdtempSync(join(tmpdir(), 'bclive-'));
   const ev = (id, dLat, o = {}) => ({ id, road: 'Highway 7', direction: null, roadState: 'ALL_LANES_OPEN', area: 'Lower Mainland District', eventType: 'CONSTRUCTION', severity: 'MINOR', headline: 'CONSTRUCTION', text: `Work on Highway 7 ${id}`, lat: M.lat + dLat, lon: M.lon, endLat: null, endLon: null, start: ago(60 * 24), end: null, endIndefinite: true, updated: ago(60), active: true, closed: false, ...o });

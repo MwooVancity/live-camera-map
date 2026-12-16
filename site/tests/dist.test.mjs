@@ -147,7 +147,7 @@ test('map page: works without JS, fallback when no engine, iframe src ends ?embe
   // JS only enhances (search box, /map/?lat= position): every script is data (ld+json, application/json) or a first-party module, and the lists below work without it.
   assert.ok(!/<script\b(?![^>]*(ld\+json|application\/json|type="module"))/.test(map), 'map page needs no JS (only data, first-party modules and the analytics tag)');
   assert.ok(!/<script\b[^>]*\bsrc="(?!\/)/.test(map), 'no third-party script');
-  assert.ok(/<noscript>/.test(map) && /<ul class="cols">/.test(map), 'the plain link lists and the search fallback are in the HTML');
+  assert.ok(/<noscript>/.test(map) && /<ul class="cols"[ >]/.test(map), 'the plain link lists and the search fallback are in the HTML');
   const built = (await renderPages(['/map/'], { PUBLIC_GEV_EMBED_URL: 'https://gev.example/app?x=1#h' })).get('/map/');
   const src = built.match(/<iframe[^>]*\bsrc="([^"]+)"/)[1];
   assert.equal(src.replace(/&#38;|&amp;/g, '&'), 'https://gev.example/app?embed=1#v=2&lat=35&lon=-82.5&alt=23000000&heading=360&pitch=-90&roll=0&style=normal&map=osm&l=c&sc=0', 'iframe src: embed shape plus a complete hash that selects the OSM basemap (not the default Esri)');
@@ -200,7 +200,8 @@ test('BC city pages: "facing" is the camera view (never northbound/southbound), 
   for (const r of bcRoutes) {
     const html = pages.get(r);
     assert.ok(/Facing (North|South|East|West)/.test(html), r);
-    assert.ok(!/northbound|southbound|eastbound|westbound/i.test(html.replace(/<section data-block="bc-events"[\s\S]*?<\/section>/, '').replace(/<[^>]+>/g, ' ').replace(/Highway[^.]*\b(?:north|south|east|west)bound[^.]*\./gi, '')), `${r}: traffic-direction wording outside DriveBC's own captions`);
+    // the last replace drops DriveBC's own camera names ("Cassiar Tunnel northbound" before "Highway 1"), which pages print as given
+    assert.ok(!/northbound|southbound|eastbound|westbound/i.test(html.replace(/<section data-block="bc-events"[\s\S]*?<\/section>/, '').replace(/<[^>]+>/g, ' ').replace(/(?:Highway|Hwy)[^.]*\b(?:north|south|east|west)bound[^.]*\./gi, '').replace(/\b(?:North|South|East|West)bound(?=\s+Highway \d)/gi, '')), `${r}: traffic-direction wording outside DriveBC's own captions`);
     assert.ok(html.includes('not a municipal boundary'), `${r}: place explained`);
     const links = [...html.matchAll(/<section data-block="cameras"[\s\S]*?<\/section>/g)][0][0].match(/href="([^"]+)"/g);
     for (const l of links) assert.match(l, /href="https:\/\/www\.drivebc\.ca\/images\/\d+\.jpg"/);
@@ -216,8 +217,8 @@ test('a place name used in two regions is counted and paged per region (failing 
   const { curatedPlaces, pageList } = await import('../src/lib/pages.mjs');
   const mk = (region, city, n) => Array.from({ length: n }, (_, i) => ({ id: `${region}-${city}-${i}`, city, regionSlug: region, regionName: region, road: 'x', direction: '', lat: 1, lon: 1, feedType: 'still' }));
   const cams2 = [...mk('california', 'Richmond', 4), ...mk('british-columbia', 'Richmond', 3)];
-  assert.deepEqual(curatedPlaces(cams2), [{ region: 'california', city: 'Richmond', n: 4 }, { region: 'british-columbia', city: 'Richmond', n: 3 }]);
-  const pl = pageList(cams2, curatedPlaces(cams2), '2026-11-22', [], { 'british-columbia': '2026-11-23' }).filter((p) => p.kind === 'city');
+  assert.deepEqual(curatedPlaces(cams2, 99), [{ region: 'california', city: 'Richmond', n: 4 }, { region: 'british-columbia', city: 'Richmond', n: 3 }]);
+  const pl = pageList(cams2, curatedPlaces(cams2, 99), '2026-11-22', [], { 'british-columbia': '2026-11-23' }).filter((p) => p.kind === 'city');
   assert.deepEqual(pl.map((p) => [p.route, p.count, p.lastmod]), [['/cameras/united-states/california/richmond/', 4, '2026-11-22'], ['/cameras/canada/british-columbia/richmond/', 3, '2026-11-23']]);
   assert.equal(pageList(cams2, ['Richmond'], '2026-11-22').filter((p) => p.kind === 'city').length, 0, 'a bare ambiguous name gets no page rather than a merged one');
 });
@@ -264,7 +265,7 @@ test('country hubs: in the sitemap, canonical, and each region hub says which co
   for (const c of lvl(2)) { if (ONE_REGION_HUBS.has(c.split('/')[2])) { assert.ok(!xml.includes(`<loc>${SITE_URL}${c}</loc>`), `${c} noindex hub must stay out of the sitemap`); assert.ok(isNoindex(pages.get(c))); continue; } assert.ok(xml.includes(`<loc>${SITE_URL}${c}</loc>`), `${c} not in sitemap`); assert.ok(pages.get(c).includes(`<link rel="canonical" href="${SITE_URL}${c}">`)); }
   assert.ok(pages.get('/cameras/united-states/california/').includes('href="/cameras/united-states/"'));
   assert.ok(pages.get('/cameras/canada/british-columbia/').includes('href="/cameras/canada/"'));
-  assert.ok(pages.get('/cameras/canada/british-columbia/mission/').includes('Canada.'), 'city page names its country');
+  assert.ok(pages.get('/cameras/canada/british-columbia/vancouver/').includes('Canada.'), 'city page names its country');
 });
 test('road pages stay at /roads/<slug>/, name their states in the title and the United States in the intro', () => {
   for (const r of pages.keys()) if (/^\/roads\/((wa|or)-)?(i|sr|us)-\d+[a-z]?\/$/.test(r)) { assert.ok(/(California|Oregon|Washington)[^|]* \|/.test(titleOf(pages.get(r))), r); assert.ok(/<p>\d+ cameras from [^<]*(California|Oregon|Washington), United States:/.test(pages.get(r)), r); }
@@ -283,8 +284,9 @@ const finlandRoutes = [...pages.keys()].filter((r) => r.startsWith('/cameras/fin
 // Quebec regions = the regions the ministry feed's own cameras sit in (Manitoba and New Brunswick 511 pages joined Canada 12-08)
 const QC_SLUGS = new Set(cameras.filter((c) => c.sourceId === 'quebec-mtmd').map((c) => c.regionSlug));
 const quebecRoutes = [...pages.keys()].filter((r) => /^\/cameras\/canada\/[a-z-]+\/$/.test(r) && QC_SLUGS.has(r.split('/')[3]));
-test('Finland pages: world hub, country, region, 8 city pages; they name Fintraffic and never another source', () => {
-  assert.equal(finlandRoutes.length, 1 + 1 + 8, 'country + region + 8 cities');
+test('Finland pages: world hub, country, region, its city pages; they name Fintraffic and never another source', async () => {
+  const { curatedPlaces } = await import('../src/lib/pages.mjs');
+  assert.equal(finlandRoutes.length, 1 + 1 + curatedPlaces(cameras).filter((p) => p.region === 'finland').length, 'country + region + cities');
   for (const r of finlandRoutes) {
     const html = body(r);
     assert.ok(/Fintraffic/.test(html), r);
@@ -503,7 +505,6 @@ test('saved page: noindex, not in the sitemap, linked from home, no camera data 
   assert.ok(html, 'no /saved/ page');
   assert.ok(isNoindex(html), '/saved/ must be noindex');
   assert.ok(!readFileSync(join(DIST, 'sitemap.xml'), 'utf8').includes('/saved/'), '/saved/ is in the sitemap');
-  assert.ok(pages.get('/').includes('href="/saved/"'), 'home does not link /saved/');
   assert.ok(!/https:\/\/cwwp2/.test(html), 'camera URLs baked into the saved page');
 });
 

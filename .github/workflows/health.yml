@@ -1,5 +1,6 @@
 name: health
-# Public health probe. Does nothing until the repo variable HEALTH_BASE_URL is set (Mike-only, after the host exists).
+# Public health probe: godsatlas.com every run; the map host too once the repo variable HEALTH_BASE_URL is set.
+# No error-swallowing flag (12-16): a real failure turns the run red (CLAUDE.md rule 10).
 on:
   schedule:
     - cron: '17,47 * * * *'
@@ -8,16 +9,19 @@ permissions:
   contents: read
 jobs:
   check:
-    continue-on-error: true # no failure email (owner 2026-11-29); ops/harness/ci-state.mjs reports it at the next prompt
-    if: ${{ vars.HEALTH_BASE_URL != '' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24'
+      - name: Check godsatlas.com
+        env:
+          LAUNCH: ${{ vars.LAUNCH }}
+        run: node ops/deploy/live-check.mjs https://godsatlas.com
       - name: Run healthcheck
+        if: ${{ vars.HEALTH_BASE_URL != '' }}
         env:
           HEALTH_BASE_URL: ${{ vars.HEALTH_BASE_URL }}
         run: node ops/monitoring/healthcheck.mjs "$HEALTH_BASE_URL"

@@ -402,6 +402,7 @@ import { readdirSync as lsDir } from 'node:fs';
 test('no failure emails: every workflow job has continue-on-error, deploys are not skipped past a failed gate, and the prompt hook reports red jobs', () => {
   const dir = new URL('../../.github/workflows/', import.meta.url);
   for (const f of lsDir(dir)) {
+    if (f === 'health.yml') { assert.doesNotMatch(readFileSync(new URL(f, dir), 'utf8'), /continue-on-error/, 'health.yml must turn red on a real failure (12-16)'); continue; }
     const y = readFileSync(new URL(f, dir), 'utf8').replaceAll('\r\n', '\n'), jobs = y.slice(y.indexOf('\njobs:'));
     const heads = [...jobs.matchAll(/^  ([\w-]+):\s*$/gm)];
     assert.ok(heads.length, f);

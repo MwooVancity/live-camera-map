@@ -7,7 +7,8 @@ import { layerCounts, SHIPS_COVERAGE, SILOS } from '../src/lib/layer-pages.mjs';
 const src = (p) => readFileSync(new URL(`../src/pages/${p}`, import.meta.url), 'utf8');
 
 test('home and /layers/ state the layer count from layerCounts(), never their own', () => {
-  for (const p of ['index.astro', 'layers/index.astro']) {
+  assert.doesNotMatch(src('index.astro'), /map layers/, 'DESIGN.md 4: layer inventory is not on home');
+  for (const p of ['layers/index.astro']) {
     const s = src(p);
     assert.match(s, /layerCounts\(\)/, p);
     assert.match(s, /\{COUNTS\.line\}/, p);

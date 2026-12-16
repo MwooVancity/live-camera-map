@@ -39,5 +39,5 @@ test('S20: a page carries the data\'s own time, not only our fetch time', () => 
 });
 test('home page says one layer count, the full listed one (12-12 it said 20 of 77; 12-14 it said 77 and 95 on one page)', () => {
   const s = readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
-  assert.match(s, /plus \$\{COUNTS.onMap\} map layers/); assert.doesNotMatch(s, /\{ENGINE_LAYERS\} live/);
+  assert.doesNotMatch(s, /\{ENGINE_LAYERS\} live/); assert.doesNotMatch(s, /map layers, all free/, 'DESIGN.md 4: layer inventory left the home');
 });

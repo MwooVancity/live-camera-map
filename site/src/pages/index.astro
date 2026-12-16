@@ -1,190 +1,89 @@
 ---
+// DESIGN.md section 4: the frozen 5-block home. Hero has no picture: no real globe capture exists in site/public yet (never a grey box).
 import Base from '../layouts/Base.astro';
-import Earth from '../components/Earth.astro';
-import LiveWall from '../components/LiveWall.astro';
-import HomeLayers from '../components/HomeLayers.astro';
-import { roadSlug } from '../../../ops/importers/lib/registry.mjs';
 import { SITE_URL, SITE_NAME } from '../config.mjs';
-import { cameras, countsBy, registryDate, loadedDistricts, splitCount, riverTail } from '../lib/data.mjs';
-import { nearCells } from '../lib/near-cells.mjs';
-import { curatedPlaces, regionsWithPages, regionInfo, cityRoute, countriesWithPages, countryName, countryRoute, curatedRoads, roadCams } from '../lib/pages.mjs';
-const total = cameras.length;
-const { traffic } = splitCount(cameras); // river cameras (MLIT, Taiwan WRA) counted apart in every headline
-const rivers = riverTail(cameras);
-// For the optional "cameras near me" button: [name, url, lat, lon].
-// One point per half-degree square that holds a camera, so every covered area answers "near me" (city pages alone left out Seattle and Atlanta).
-const places = curatedPlaces(cameras);
-const near = nearCells(cameras);
-const regions = regionsWithPages(cameras);
-const byRegion = countsBy(cameras, 'region');
-const regionName = (slug) => cameras.find((c) => c.regionSlug === slug).regionName;
-const names = regions.map(regionName);
-// The list is the curated set of city pages, grouped by region; it is NOT a global ranking (Hong Kong or Toronto can hold more cameras than a listed town), so the heading says what it is.
-const groups = [];
-for (const p of places) { let g = groups.find((x) => x.region === p.region); if (!g) { g = { region: p.region, name: regionName(p.region), items: [] }; groups.push(g); } g.items.push(p); }
-const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
-const agencies = regions.map((r) => regionInfo(r).agency).join(' and ');
-const byCountry = countsBy(cameras, 'country');
-const countryList = countriesWithPages(cameras).sort((a, b) => byCountry[b] - byCountry[a]); // most cameras first
-const nCountries = Object.keys(countsBy(cameras, 'country')).length;
-import { loadHealth, neverChecked, cityHealth } from '../lib/health.mjs';
-// same unknown count as /status/ (the two pages once said 19,008 and 19,006)
-const check = cityHealth(cameras, loadHealth()).block; // null = no check, or one too old to show: then nothing is claimed
-const unchecked = check?.counts.unknown ?? neverChecked(cameras);
-const healthOk = Boolean(check);
-const byRoad = countsBy(roadCams(cameras), 'road');
-const roads = curatedRoads(roadCams(cameras)).sort((a, b) => byRoad[b] - byRoad[a]).slice(0, 8);
+import { loadLayers, freshPart } from '../lib/layer-pages.mjs';
+const parts = loadLayers();
 const num = (n) => n.toLocaleString('en-US');
-import { GUIDES } from '../lib/guides.mjs';
-import { LAYERS, SEEN, layerUrl } from '../lib/layers.mjs';
-import { SILOS, loadLayers, nowRows, layerCounts } from '../lib/layer-pages.mjs';
-const COUNTS = layerCounts();
-const nowList = nowRows(loadLayers());
-const roadOnly = cameras.filter((c) => !c.regionSlug.endsWith('-rivers'));
-import { layerRegistry, CATEGORIES, NOTES, PAGE_ONLY } from '../lib/layer-registry.mjs';
-// Beats Argos by: every layer we run is shown, grouped by topic, each one tap to the globe, no account.
-const REG = layerRegistry().filter((c) => c.status === 'built' && c.category !== 'cameras'); // cameras have their own wall and directory above
-const GROUPS = CATEGORIES.map((k) => ({ name: k.name, slug: k.hub.split('/').filter(Boolean).pop(), cards: REG.filter((c) => c.category === k.id) })).filter((g) => g.cards.length);
-const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
+const at = (p) => p && (p.asof || p.fetchedAt);
+const hhmm = (t) => t ? new Date(t).toISOString().slice(11, 16) + ' UTC' : '';
+// One fact per feed; null = feed missing or too old, the card says UNAVAILABLE (never zero).
+const card = (id, name, href, fact) => { const p = freshPart(parts, id); const f = p?.rows?.length ? fact(p) : null; return { name, href, fact: f, time: f && at(p), stale: !!p?.stale }; };
+const NOW = [
+  card('quakes', 'Earthquakes', '/layers/hazards/#quakes', (p) => `Strongest in the past day: M ${p.rows[0].mag.toFixed(1)}, ${p.rows[0].place}`),
+  card('fires', 'Wildfires', '/layers/hazards/#fires', (p) => `${num(p.rows.filter((r) => r.contained !== 100).length)} mapped US wildfires not fully contained`),
+  card('alerts', 'Weather alerts', '/layers/weather/#alerts', (p) => `${num(p.total ?? p.rows.length)} US weather alerts in force`),
+  card('flights', 'Flights', '/layers/flights/', (p) => `${num(p.rows.length)} aircraft in the air near five busy airports`),
+];
+const TOPICS = [
+  ['Earth & hazards', 'Earthquakes, wildfires, volcanoes and disaster alerts.', '/layers/hazards/'],
+  ['Weather', 'Radar, warnings, wind, heat and air quality.', '/layers/weather/'],
+  ['Transport', 'Flights, ships, trains and city bikes.', '/layers/#transport'],
+  ['Space', 'Satellites, launches, aurora and space weather.', '/layers/space/'],
+  ['Water', 'Sea, tides, rivers, buoys and ski and street views.', '/layers/sea-and-outdoors/'],
+  ['Infrastructure', 'Power plants, dams, data centers and bases.', '/layers/infrastructure/'],
+];
 ---
-<Base title={`Free Traffic Cameras, Radar and Live Flights | ${SITE_NAME}`} description={`${num(traffic)} official traffic cameras in ${nCountries} countries plus ${COUNTS.onMap} map layers: weather radar, lightning, hurricanes, earthquakes, fires, flights, satellites. Free, no account.`} route="/" noSearch ld2={{ '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/', isAccessibleForFree: true }}>
-  <Earth label={`The Earth at night with the positions of our ${num(total)} cameras`} />
-  <section class="hero">
-    <h1>Traffic cameras and the live world on one&nbsp;globe.</h1>
-    <p class="lead">{num(traffic)} official road cameras plus map layers: radar, lightning, hurricanes, quakes, fires, flights, satellites and more. <span data-layer-count={COUNTS.live}>{COUNTS.line}</span> Free, no account.</p>
+<Base title={`Explore the live world on one globe | ${SITE_NAME}`} description="See what's happening across Earth and find places, roads and events on one interactive globe. Free, no account." route="/" noSearch ld2={{ '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/', isAccessibleForFree: true }}>
+  <section class="h-hero">
+    <h1>Explore the live world.</h1>
+    <p class="h-lead">See what's happening across Earth and find places, roads and events on one interactive globe.</p>
     <div id="hero-search" class="search hero-search" role="search">
       <form hidden>
-        <label class="sr" for="hero-search-box">Search cities, roads and places</label>
-        <input id="hero-search-box" type="search" placeholder="Search a city, road or layer" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hero-search-list" aria-autocomplete="list" />
+        <label class="sr" for="hero-search-box">Search places, roads, events and layers</label>
+        <input id="hero-search-box" type="search" placeholder="Search places, roads, events, layers" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hero-search-list" aria-autocomplete="list" />
         <ul id="hero-search-list" role="listbox" aria-label="Search results" hidden></ul>
         <div class="sr" role="status" aria-live="polite"></div>
       </form>
       <noscript>Search needs JavaScript. <a href="/cameras/">Cameras by place</a> <a href="/roads/">Cameras by road</a></noscript>
     </div>
-    <p class="actions"><a class="cta" href="/near/">Find cameras near me</a> <a class="cta2" href="/map/">Open the globe</a> <a class="cta2" href="/cameras/">Browse all cameras</a></p>
-    <script type="application/json" id="near-data" set:html={JSON.stringify(near).replace(/</g, '\\u003c')}></script>
-    <p class="quick">{[roads[0] && [`${roads[0]}`, `/roads/${roadSlug(roads[0])}/`, byRoad[roads[0]]], ['Donner Pass', '/passes/donner-pass/', 0], ...places.filter((p) => ['Los Angeles', 'Seattle', 'Atlanta'].includes(p.city)).map((p) => [p.city, cityRoute(p.region, p.city), p.n])].filter(Boolean).slice(0, 5).map(([name, href, k]) => <a href={href}>{name}{k > 0 && <> <span>{num(k)}</span></>}</a>)}</p>
-    <dl class="tiles big"><div><dt>Traffic cameras</dt><dd>{num(traffic)}</dd></div><div><dt>Countries</dt><dd>{nCountries}</dd></div><div><dt>Public sources</dt><dd>{sourcesN}</dd></div>{check && <div><dt>Link checked</dt><dd>{num(total - unchecked)}</dd></div>}</dl>
+    <a class="h-btn" href="/map/">Open the 3D globe</a>
   </section>
-  <HomeLayers cams={roadOnly} health={loadHealth()} />
-  <LiveWall cams={cameras} health={loadHealth()} title="Live road cameras" spread="city" />
-  {nowList.length > 0 && <><h2 id="now">In our latest data</h2>
-  <ul class="cards now">{nowList.map((r) => <li><a href={r.href}><b>{r.big}</b>{r.text}<span class="meta">{r.asof.slice(0, 16).replace('T', ' ')} UTC</span></a></li>)}</ul></>}
-  <h2 id="layers">{COUNTS.onMap} map layers, all free</h2>
-  <p>Grouped by topic. Tap a card for its facts, or Globe to see it on the 3D map.</p>
-  <ul class="road-chips" aria-label="Layer topics">{GROUPS.map((g) => <li><a href={`#cat-${g.slug}`}>{g.name} ({g.cards.length})</a></li>)}</ul>
-  {GROUPS.map((g) => <><h3 id={`cat-${g.slug}`}>{g.name}</h3>
-  <ul class="lgrid">{g.cards.slice(0, 4).map((c) => { const l = LAYERS.find((x) => x.id === c.id); return l
-    ? <li><a class="lg-main" href={l.page}><b>{l.name}</b><span class="lg-note">{l.note}</span></a><a class="lg-globe" href={layerUrl(l)} aria-label={`${l.name} on the globe`}>Globe ›</a></li>
-    : <li><a class="lg-main" href={PAGE_ONLY[c.id] || '/map/'}><b>{c.name}</b><span class="lg-note">{NOTES[c.id] || 'on the globe'}</span></a>{!PAGE_ONLY[c.id] && <a class="lg-globe" href="/map/" aria-label={`${c.name} on the globe`}>Globe ›</a>}</li>; })}</ul>
-  {g.cards.length > 4 && <details class="lmore"><summary aria-label={`Show all ${g.cards.length} ${g.name} layers`}>Show all {g.cards.length} {g.name}</summary><ul class="lgrid">{g.cards.slice(4).map((c) => { const l = LAYERS.find((x) => x.id === c.id); return l
-    ? <li><a class="lg-main" href={l.page}><b>{l.name}</b><span class="lg-note">{l.note}</span></a><a class="lg-globe" href={layerUrl(l)} aria-label={`${l.name} on the globe`}>Globe ›</a></li>
-    : <li><a class="lg-main" href={PAGE_ONLY[c.id] || '/map/'}><b>{c.name}</b><span class="lg-note">{NOTES[c.id] || 'on the globe'}</span></a>{!PAGE_ONLY[c.id] && <a class="lg-globe" href="/map/" aria-label={`${c.name} on the globe`}>Globe ›</a>}</li>; })}</ul></details>}</>)}
-  <p class="meta">Every layer here was opened on {SEEN} and drew its data; a source can fail later. Flights on the globe come from OpenSky, ships from Open Waters AIS. <a href="/globe/">What this globe shows and what it does not</a>.</p>
-  <h2>What else you can do</h2>
-  <ul class="cards tools">
-    <li><a href="/near/"><b>What is near me</b>Cameras, closures, fires, quakes</a></li>
-    <li><a href="/roads/"><b>Follow a road</b>Cameras in driving order</a></li>
-    <li><a href="/passes/donner-pass/"><b>Cross a mountain pass</b>Donner Pass, west to east</a></li>
-    <li><a href="/work-zones/minnesota/"><b>Check work zones</b>Minnesota roadworks</a></li>
-    <li><a href="/work-zones/british-columbia/"><b>Check road events</b>British Columbia</a></li>
-    <li><a href="/briefing/iceland/"><b>Read a road briefing</b>Iceland</a></li>
-    <li><a href="/status/"><b>See what is down</b>Camera link checks</a></li>
-    <li><a href="/saved/"><b>Save cameras</b>Kept in your browser</a></li>
-  </ul>
-  <h2 id="countries">Cameras by country</h2>
-  <ul class="clist">{countryList.map((c) => <li><a href={countryRoute(c)}>{countryName(c)}</a> <span>{num(byCountry[c])}</span></li>)}</ul>
-  <h2>Start with a road</h2>
-  <ul class="cards roads">{roads.map((r) => <li><a href={`/roads/${roadSlug(r)}/`}><b>{r}</b>{num(byRoad[r])} cameras in driving order</a></li>)}</ul>
-  {GUIDES.length > 0 && <><h2>Guides</h2>
-  <ul class="cards guides">{GUIDES.map((g) => <li><a href={`/guides/${g.slug}/`}>{g.title}</a></li>)}</ul></>}
-  <p><strong>{traffic}</strong> official traffic camera links{rivers} in <strong>{nCountries}</strong> countries{!check ? '' : unchecked > 0 ? <>; our link check covers {total - unchecked} of them, and {unchecked} have no check result (<a href="/status/">see status</a>)</> : <>, each one checked by us</>}. No account, no pictures copied: every name goes to the official source. List updated {registryDate}.</p>
-  <details class="where">
-    <summary>Where the counts come from</summary>
-    <p>{SITE_NAME} lists {traffic} traffic cameras{rivers} in {list}, each one a link to the official source ({regions.map((r) => `${regionName(r)}: ${byRegion[r]}${r === 'california' ? ` from Caltrans districts ${loadedDistricts.join(', ')}` : ` from ${regionInfo(r).agency}`}`).join('; ')}). We show where the cameras are, which roads they cover and when our list was last updated{registryDate ? ` (${registryDate})` : ''}. We do not copy camera pictures.</p>
-  </details>
-  <h2>Traffic cameras by city</h2>
-  <div class="city-groups">
-    {groups.map((g) => (
-      <details class="fold"><summary><b>{g.name}</b> <span>{g.items.length}</span></summary>
-        <ul>{g.items.map((p) => <li><a href={cityRoute(p.region, p.city)}>{p.city} traffic cameras</a> <span class="n">({p.n})</span></li>)}</ul>
-      </details>
-    ))}
-  </div>
-  <p><a href="/cameras/">All countries and regions</a> | <a href="/roads/">Cameras by road</a> | <a href="/status/">Camera network status</a> | <a href="/saved/">Your saved cameras</a></p>
-  <p class="meta">Globe picture: NASA Black Marble and Blue Marble (NASA EOSDIS GIBS), recoloured. NASA does not endorse this site.</p>
+  <section class="h-sec">
+    <h2 id="now">Happening now</h2>
+    <ul class="h-cards">{NOW.map((c) => <li class="h-card" data-state={c.fact ? 'ok' : 'unavailable'}>
+      <h3>{c.name}</h3>
+      {c.fact ? <><p>{c.fact}</p><p class="h-time">{c.stale ? 'STALE' : 'UPDATED'} {hhmm(c.time)}</p></> : <p class="h-live">UNAVAILABLE</p>}
+      <a href={c.href}>Open map</a>
+    </li>)}</ul>
+  </section>
+  <section class="h-sec">
+    <h2>Pick a topic</h2>
+    <ul class="h-cards h-topics">{TOPICS.map(([name, line, href]) => <li class="h-card"><a href={href}><h3>{name}</h3><p>{line}</p></a></li>)}</ul>
+  </section>
+  <section class="h-sec">
+    <h2>Find cameras along your route.</h2>
+    <p>Search a road or city, or see the official road cameras near you (your location is asked only when you tap).</p>
+    <a class="h-btn" href="/near/">Cameras near me</a>
+    <p class="h-links"><a href="/cameras/">Cameras by country</a> <a href="/roads/">Cameras by road</a></p>
+  </section>
   <script>
     import { initSearchUi } from '../lib/search-ui.mjs';
     initSearchUi(document.getElementById('hero-search'));
   </script>
 </Base>
 <style is:global>
-  main ul.lgrid { list-style: none; padding: 0; margin: 12px 0 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  @media (min-width: 760px) { main ul.lgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
-  main ul.lgrid li { position: relative; border: 1px solid var(--glass-line, rgba(0, 212, 255, 0.2)); border-radius: 12px; background: linear-gradient(160deg, rgba(0, 212, 255, 0.10), rgba(255, 255, 255, 0.02)); transition: transform 0.15s, border-color 0.15s; }
-  main ul.lgrid li:hover { transform: translateY(-2px); border-color: var(--cta); }
-  main ul.lgrid .lg-main { display: flex; flex-direction: column; gap: 3px; padding: 12px 12px 30px; color: var(--fg); text-decoration: none; min-height: 100%; }
-  main ul.lgrid .lg-ico { font-size: 1.6rem; line-height: 1; }
-  main ul.lgrid b { font: 700 0.98rem/1.25 var(--font-body); }
-  main ul.lgrid .lg-note { font-size: 0.75rem; color: var(--mut); line-height: 1.3; }
-  main ul.lgrid .lg-globe { position: absolute; right: 0; bottom: 0; min-height: 44px; min-width: 64px; display: inline-flex; align-items: center; justify-content: center; font: 600 0.85rem var(--font-body); letter-spacing: 0; color: var(--cta); text-decoration: none; padding: 0 12px; }
-  @media (prefers-reduced-motion: reduce) { main ul.lgrid li { transition: none; } main ul.lgrid li:hover { transform: none; } }
-  body > header:not(#x) { position: relative; z-index: 4; }
-  .hero { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; min-height: calc(max(640px, min(100svh, 1000px)) - 104px); pointer-events: none; }
-  .hero > * { pointer-events: auto; max-width: min(100%, 40rem); }
-  main .hero h1 { font: 700 clamp(2.2rem, 4vw, 3.6rem)/1.02 var(--font-body); letter-spacing: -.04em; max-width: 18ch; margin: 14px 0 18px; text-shadow: 0 2px 30px #05060b; }
-  .hero .kicker { margin: 0; font: 600 1rem/1.4 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--cta); }
-  .hero .lead { margin: 0 0 22px; font-size: clamp(1.06rem, 1.5vw, 1.3rem); line-height: 1.45; color: #d7e3e9; max-width: 32rem; }
-  .hero .hero-search { width: 100%; flex: none; max-width: 34rem; margin: 0 !important; z-index: 5; }
-  .hero .hero-search input { font-size: 1.15rem; min-height: 60px; background-color: rgba(8, 18, 28, .92) !important; }
-  .hero .tiles.big { width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 34px 0 0; max-width: 44rem; }
-  .tiles.big > div { background: none; border: 0; border-left: 1px solid rgba(0, 212, 255, .4); border-radius: 0; padding: 2px 16px; }
-  .tiles.big dd { font-size: clamp(1.3rem, 2.4vw, 2.1rem); }
-  /* 12-12 phone shot: "Public sources" sat on the bright ice of the globe and was hard to read */
-  .tiles.big dt, .tiles.big dd { text-shadow: 0 1px 3px #000, 0 0 10px #000; }
-  .hero .quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
-  .hero .quick a { display: inline-flex; gap: 8px; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--glass-line); border-radius: 999px; background: rgba(8, 14, 22, .7); color: #d7e3e9; text-decoration: none; font: 500 .82rem var(--font-mono); }
-  .hero .quick a:hover { border-color: var(--cta); color: var(--cta); } .hero .quick span { color: var(--cta); }
-  .hero .actions { margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 12px; }
-  @media (max-width: 720px) {
-    main .hero h1 { font-size: 2.1rem; max-width: none; margin: 8px 0 10px; }
-    .hero .lead { margin-bottom: 14px; font-size: 1rem; }
-    .hero { min-height: 0; }
-    .hero .actions { flex-direction: column; gap: 8px; }
-    .hero .actions a { display: block; text-align: center; } .hero .actions a.cta2 { background: #080e16; }
-  }
-  .cta2 { display: inline-block; border: 1px solid var(--cta) !important; color: var(--cta) !important; text-decoration: none; }
-  main ul.cards { list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-  main ul.cards.roads { grid-template-columns: repeat(4, minmax(0, 1fr)); } main ul.cards.guides { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  main ul.cards a { display: flex; flex-direction: column; justify-content: center; min-height: 92px; box-sizing: border-box; height: 100%; padding: 16px 18px; border: 1px solid var(--glass-line); border-radius: var(--radius); background: var(--glass); color: #d7e3e9; text-decoration: none; }
-  main ul.cards.layers { grid-template-columns: repeat(3, minmax(0, 1fr)); } main ul.cards.now { grid-template-columns: repeat(4, minmax(0, 1fr)); } main ul.cards.now span { margin-top: 6px; } main ul.cards.layers b, main ul.cards.tools b { font: 600 1.05rem/1.3 var(--font-body); color: var(--fg); } main ul.cards.tools { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  main ul.cards.guides a { font-weight: 600; font-size: 1.08rem; line-height: 1.35; color: var(--fg); }
-  main ul.cards a:hover { border-color: var(--cta); background: var(--accent-dim); }
-  main ul.cards b { font: 700 1.7rem/1.2 var(--font-mono); color: #fff; }
-  @media (max-width: 720px) {
-    .hero { justify-content: flex-start; padding-top: 8px; min-height: calc(max(660px, 100svh) - 78px); }
-    .hero .kicker { font-size: .95rem; }
-    .hero .actions a.cta2:last-child { display: none; } .hero .quick { margin-top: 12px; } .hero .quick a { min-height: 44px; } .hero .quick a:nth-child(n+4) { display: none; } .hero .actions { flex-wrap: nowrap; gap: 8px; } .hero .actions a { padding-left: 12px; padding-right: 12px; white-space: nowrap; font-size: .8rem; }
-    .tiles.big dt { font-size: .62rem; white-space: nowrap; }
-    .hero .tiles.big { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 16px; }
-    .hero .tiles.big, .hero .quick { display: none; }
-    .hero .actions { flex-direction: row !important; } .hero .actions a { flex: 1; }
-    main .hero h1 { margin: 8px 0 12px; } .hero .lead { margin-bottom: 14px; }
-    main ul.cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } main ul.cards.roads, main ul.cards.tools, main ul.cards.layers, main ul.cards.now { grid-template-columns: repeat(2, minmax(0, 1fr)); } main ul.cards.guides { grid-template-columns: minmax(0, 1fr); }
-  }
-  main ul.clist { list-style: none; padding: 0; margin: 12px 0; columns: 2; column-gap: 24px; } main ul.clist li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--glass-line); break-inside: avoid; } main ul.clist span { color: var(--mut); font-variant-numeric: tabular-nums; }
-  details.lmore { margin: 20px 0 4px; } details.lmore > summary { min-height: 44px; padding: 0 16px; border: 1px solid currentColor; border-radius: 22px; width: fit-content; font-size: 1rem; display: flex; align-items: center; cursor: pointer; color: var(--accent, #22d3ee); }
-</style>
-<style>
-  .city-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 8px 32px; }
-  .city-groups h3 { font-family: var(--font-body); font-size: 1rem; letter-spacing: 0; text-transform: none; color: var(--mut); margin: 20px 0 6px; font-weight: 400; }
-  .city-groups ul { list-style: none; margin: 0; padding: 0; }
-  .city-groups li { padding: 9px 0; border-bottom: 1px solid var(--line); }
-  .city-groups .n { color: var(--mut); }
-  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-  .chips li { border: 1px solid var(--line); border-radius: 999px; background: var(--panel); }
-  .chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px 0 16px; text-decoration: none; }
-  .chips .n { color: var(--mut); padding-right: 16px; font-family: var(--font-mono); font-size: 0.85rem; }
-  .where { margin: 12px 0 20px; }
-  .where summary { cursor: pointer; color: var(--mut); min-height: 44px; display: flex; align-items: center; }
+  /* DESIGN.md section 2 tokens */
+  .h-hero, .h-sec, .h-foot { --h-card: #11151B; --h-text: #F5F7FA; --h-text2: #A5AFBD; --h-muted: #737F8E; --h-border: #29313C; --h-cyan: #42D9F5; --h-cyan2: #7BE8FA; --h-warn: #F2B84B; font-size: 16px; line-height: 24px; color: var(--h-text); }
+  .h-hero { padding: 32px 0 40px; }
+  main .h-hero h1 { font: 700 36px/40px system-ui, sans-serif; margin: 0 0 12px; letter-spacing: 0; }
+  .h-lead { color: var(--h-text2); margin: 0 0 24px; max-width: 36rem; }
+  .h-hero .hero-search { max-width: 36rem; margin: 0 0 16px !important; }
+  .h-hero .hero-search input { min-height: 52px; font-size: 16px; }
+  .h-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 10px; background: var(--h-cyan); color: #090B0F !important; font-weight: 700; text-decoration: none; }
+  .h-btn:hover { background: var(--h-cyan2); }
+  .h-sec { margin: 40px 0; }
+  main .h-sec h2 { font: 700 23px/29px system-ui, sans-serif; margin: 0 0 16px; letter-spacing: 0; text-transform: none; }
+  .h-cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (min-width: 900px) { .h-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } .h-topics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .h-cards:not(.h-topics) { grid-template-columns: minmax(0, 1fr); } }
+  .h-card { background: var(--h-card); border: 1px solid var(--h-border); border-radius: 12px; padding: 16px; }
+  .h-card > a, .h-card a:only-child { display: block; color: inherit; text-decoration: none; }
+  .h-card h3 { font: 600 17px/23px system-ui, sans-serif; margin: 0 0 8px; padding: 0; border: 0; color: var(--h-text); letter-spacing: 0; text-transform: none; }
+  .h-card p { margin: 0 0 8px; font-size: 14px; line-height: 20px; color: var(--h-text2); }
+  .h-card > a:not(:only-child), .h-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--h-cyan); }
+  .h-time { font: 12px/16px ui-monospace, monospace !important; color: var(--h-muted) !important; }
+  .h-live { font-weight: 700; color: var(--h-warn) !important; }
+  .h-links { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 12px 0 0; }
+  .h-foot { margin: 40px 0 0; padding: 24px 0; border-top: 1px solid var(--h-border); color: var(--h-text2); }
 </style>

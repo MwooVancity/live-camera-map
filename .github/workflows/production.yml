@@ -8,7 +8,7 @@ name: production
 on:
   workflow_dispatch:
   schedule:
-    - cron: '47 */3 * * *'
+    - cron: '47 6 * * *' # once a day (12-16; was every 3 h)
 permissions:
   contents: read
   actions: read
@@ -197,6 +197,10 @@ jobs:
             curl -sSf --retry 5 --retry-delay 20 --retry-all-errors --max-time 30 -o /dev/null "$U"
             echo "OK $U"
           done
+      - name: Live pages show no banned brand words, 404 is 404, robots/sitemap match the LAUNCH mode
+        env:
+          LAUNCH: ${{ vars.LAUNCH }}
+        run: node --test tests/deploy/live-check.test.mjs && node ops/deploy/live-check.mjs https://godsatlas.com
   feeds:
     continue-on-error: true # no failure email (owner 2026-11-29); ci-state.mjs reports a red job at the next prompt
     needs: deploy

@@ -6,6 +6,7 @@ const { traffic } = splitCount(cameras);
 const rivers = riverTail(cameras);
 import { countryOf } from '../../../../ops/importers/lib/registry.mjs';
 import { defaultGevHash } from '../../lib/map-params.mjs';
+import { STAGES } from '../../lib/map-loading.mjs';
 import { buildEntries } from '../../lib/search-index.mjs';
 import { loadLayers, SHIPS_COVERAGE } from '../../lib/layer-pages.mjs';
 import { emptyReason } from '../engine-data/[id].geojson.js';
@@ -37,7 +38,7 @@ const near = buildEntries(cameras).filter((e) => e.kind === 'city' || e.kind ===
   {embed && <p class="map-bar"><a class="cta" href={raw.split(/[?#]/)[0] + '?welcome=0' + defaultGevHash /* engine switch, gev/src/firstRunExperience.js:197: no welcome popup */} rel="noopener">Full screen with layers</a> <a href="/cameras/">Camera lists</a> <a href="/layers/">Every layer as a page</a> <a href="/globe/">What works here</a></p>} {/* S30: the globe is a canvas; every layer and camera is also reachable as a list page */}
   {embed && <p class="meta">Recent satellite pictures: in full screen, turn on Recent imagery, zoom to a city, then press USE VIEW or draw a box.</p>}
   {embed
-    ? <div class="map-wrap"><iframe class="map" title="3D globe: live layers, traffic cameras and places (open-source 3D engine)" src={embed + defaultGevHash} sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy"></iframe><div class="map-loading" id="map-loading" role="status"><p><strong>Loading the 3D globe</strong></p><p id="map-loading-text">About 5 to 10 seconds on a fast connection. While you wait, search a city or road at the top, or <a href="/cameras/">browse cameras by country</a>.</p></div></div>
+    ? <div class="map-wrap"><iframe class="map" title="3D globe: live layers, traffic cameras and places (open-source 3D engine)" src={embed + defaultGevHash} sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy"></iframe><div class="map-loading" id="map-loading" role="status"><p><strong>Loading the 3D globe</strong></p><p id="map-loading-text">About 5 to 10 seconds on a fast connection. While you wait, search a city or road at the top, or <a href="/cameras/">browse cameras by country</a>.</p><ol class="map-stages">{STAGES.map(([, label]) => <li data-done="false">{label}</li>)}</ol><div class="map-failed"><p><strong>The globe did not load.</strong> Our map server did not answer within 45 seconds. Try again, or use the <a href="/layers/">layer pages</a> and <a href="/cameras/">camera lists</a>, which work without it.</p><button type="button">Try again</button></div></div></div>
     : <p class="meta">The map engine is not deployed yet. The lists below work now.</p>}
   {embed && <p>The full-screen map adds a camera panel and a layer list. Its own search finds coordinates and a handful of big cities only; for any other place use the search box at the top of this page. {/godsatlas\.com$/.test(new URL(raw).host) ? `Live military aircraft come from our map server. ${SHIPS_COVERAGE} Some layers and data-library entries that need keys or sources we do not have do not load yet.` : 'Some of its layers and data-library entries need a server we do not run yet and do not load.'}</p>}
   <p>We list {traffic} official traffic camera links{rivers} in {list}, and the map shows their locations (a few without a secure link are in the lists only). Selecting a camera sends you to the official source; where the agency allows it, the camera lists show its latest picture, loaded straight from the agency. The same cameras are listed below as plain links, so you can browse without the map: start with <a href="/cameras/">all camera countries</a>, a country, a region, or a city.</p>
@@ -59,6 +60,7 @@ const near = buildEntries(cameras).filter((e) => e.kind === 'city' || e.kind ===
   <script>
     import { parseMapParams, gevHash, nearest } from '../../lib/map-params.mjs';
     import { layerOf, layerHash } from '../../lib/layers.mjs';
+    import { watchLoading } from '../../lib/map-loading.mjs';
     const layer = layerOf(location.search);
     const [title, why] = (layer?.lib && JSON.parse(document.getElementById('map-empty').textContent)[layer.lib]) || [];
     // bare ?lib= links have no &name=: use the engine title, not 'Map'
@@ -67,19 +69,11 @@ const near = buildEntries(cameras).filter((e) => e.kind === 'city' || e.kind ===
     else if (layer?.limit) { const n = document.getElementById('layer-empty'); n.textContent = layer.limit; n.hidden = false; }
     const p = parseMapParams(location.search);
     const frame = document.querySelector('iframe.map');
-    // ponytail: frame 'load' fires before GEV draws (a grey box showed after 1.5 s on the live site 2026-11-28), so wait 5 s. No signal from inside the cross-origin frame.
     const cover = document.getElementById('map-loading');
     let gl = null; try { const cv = document.createElement('canvas'); gl = cv.getContext('webgl2') || cv.getContext('webgl'); } catch { /* none */ }
     if (frame && !gl) { frame.removeAttribute('src'); if (cover?.firstElementChild) cover.firstElementChild.textContent = 'No 3D globe in this browser'; const t = document.getElementById('map-loading-text'); document.querySelector('.map-wrap')?.classList.add('no-globe'); if (t) t.innerHTML = 'This browser cannot draw the 3D globe (WebGL is off or missing). The <a href="/cameras/">camera lists</a> and <a href="/roads/">road lists</a> work without it.'; }
-    if (frame && cover && gl) {
-      // 12-12 engine-first: the engine posts 'gev:ready' to its framing page when it has drawn (embed.js EMBED_READY_MESSAGE);
-      // only that message from our own frame's origin removes the cover. 30 s fallback if it never comes.
-      const origin = new URL(frame.getAttribute('src'), location.href).origin;
-      const done = () => cover.isConnected && cover.remove();
-      addEventListener('message', (e) => { if (e.source === frame.contentWindow && e.origin === origin && e.data?.type === 'gev:ready') done(); });
-      setTimeout(done, 30000);
-      setTimeout(() => { const t = document.getElementById('map-loading-text'); if (t) t.innerHTML = 'Still loading. A slow connection can take 30 seconds or more. The <a href="/cameras/">camera lists</a> have every camera without the globe.'; }, 20000);
-    }
+    // 12-16: stages move only on real events (page, frame load, engine 'gev:ready'); no ready in 45 s = honest error + retry, never a grey box.
+    if (frame && cover && gl) watchLoading({ frame, cover, origin: new URL(frame.getAttribute('src'), location.href).origin });
     if (p && frame && gl) {
       // The engine reads its camera from the share hash (#v=2&lat=&lon=&alt=); the iframe keeps its ?embed=1 address.
       frame.src = frame.getAttribute('src').split('#')[0] + gevHash(p);
@@ -99,4 +93,13 @@ const near = buildEntries(cameras).filter((e) => e.kind === 'city' || e.kind ===
       here.hidden = false;
     }
   </script>
+  <style>
+    .map-stages { list-style:none; padding:0; margin:8px 0 0; text-align:left; }
+    .map-stages li::before { content:'\25CB  '; }
+    .map-stages li[data-done='true']::before { content:'\2713  '; color:var(--ok, #3fb950); }
+    .map-failed { display:none; }
+    .map-loading[data-state='failed'] .map-failed { display:block; }
+    .map-loading[data-state='failed'] > p, .map-loading[data-state='failed'] .map-stages, .no-globe .map-stages { display:none; }
+    .map-failed button { min-height:44px; padding:0 16px; }
+  </style>
 </Base>

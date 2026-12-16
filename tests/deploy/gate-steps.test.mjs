@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const GATES = ['Gates that must pass before anything deploys', 'Check the build that is uploaded', 'node ops/harness/page-gate.mjs', 'The live domain must load', 'Map result'];
+const GATES = ['Gates that must pass before anything deploys', 'Check the build that is uploaded', 'node ops/harness/page-gate.mjs', 'The live domain must load', 'Live pages show no banned brand words']; // 12-16: 'Map result' left with the static map; the live brand check is a gate
 
 export function hiddenGates(yml) {
   const steps = yml.split(/\n\s{6}- /).slice(1).map((s) => s.split(/\n {0,4}(?=[\w#])/)[0]); // ponytail: text split on step starts, cut at the next job (12-14: the chain job's continue-on-error was read as Map result's)

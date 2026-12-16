@@ -23,9 +23,10 @@ test('every listed host is still used by an importer (no stale rows)', () => {
 
 test('scheduled calls per day stay under each published daily quota (H3: adsb.lol 500/day per IP)', async () => {
   const { PARTS } = await import('../../ops/importers/layers.mjs');
-  const cron = readFileSync(new URL('../../.github/workflows/production.yml', import.meta.url), 'utf8').match(/cron: '\S+ \*\/(\d+) \* \* \*'/);
-  assert.ok(cron, 'production.yml cron is no longer "every N hours"; update this test');
-  const runs = 24 / +cron[1];
+  const cron = readFileSync(new URL('../../.github/workflows/production.yml', import.meta.url), 'utf8').match(/cron: '\S+ (\S+) \* \* \*'/);
+  assert.ok(cron, 'production.yml cron is no longer daily or "every N hours"; update this test');
+  const runs = cron[1].startsWith('*/') ? 24 / +cron[1].slice(2) : cron[1].split(',').length; // 12-16: daily cron = 1 run
+  assert.equal(runs, 1, 'production deploys once a day (12-16 attacker: every 3 h only burned minutes)');
   for (const [h, r] of Object.entries(hosts).filter(([, r]) => r.perDay)) {
     const perRun = Object.values(PARTS).flatMap((p) => p.urls ?? (p.url ? [p.url] : [])).filter((u) => new URL(u).host === h).length;
     assert.ok(perRun * runs <= r.perDay, `${h}: ${perRun} calls x ${runs} runs = ${perRun * runs}/day > published ${r.perDay}/day`);

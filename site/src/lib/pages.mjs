@@ -74,8 +74,8 @@ export const REGIONS = {
   california: { sourceId: 'caltrans', agency: 'Caltrans', cityLimit: 10 },
   'british-columbia': {
     sourceId: 'drivebc', agency: 'DriveBC', cityLimit: 5, list: 'HighwayCams list',
-    placeText: (x) => sentence(`DriveBC gives no city field, so only ${x.named} cameras have a named place (${x.places} places, taken from the camera's own name and caption); the other ${x.unnamed} are on the road list only.`),
-    cityText: (city) => sentence(`DriveBC ${BC_NOTE}: ${city} is the place named in these cameras' own names and captions, not a municipal boundary, and "facing" is the way the camera looks.`),
+    placeText: (x) => sentence(`DriveBC gives no city field, so ${x.named} cameras have a named place (${x.places} places): taken from the camera's own name and caption, or, where those name none, the nearest place in British Columbia in the Natural Earth populated places list (public domain) within ${ASSIGN_KM} km; the other ${x.unnamed} are on the road list only.`),
+    cityText: (city) => sentence(`DriveBC ${BC_NOTE}: ${city} is the place named in these cameras' own names and captions, or the nearest Natural Earth place within ${ASSIGN_KM} km for cameras whose names give none; not a municipal boundary, and "facing" is the way the camera looks.`),
     caveats: [],
   },
   finland: {
@@ -257,12 +257,16 @@ export const regionInfo = (slug) => REGIONS[slug] || { sourceId: null, agency: '
 
 // Curated places: [{ region, city, n }]. Counted PER REGION, so the same place name in two regions never merges into one count
 // or one page. Bigger regions first; inside a region by camera count, ties A to Z. Provisional.
+// A place gets a page when it has CITY_PAGE_MIN cameras or more (12-15: the old per-region top-N gave tiny towns pages and Vancouver none).
+// 30 (46 pages on the 12-15 registry, was 69): at 20 the page gate flagged Burbank/Pasadena/Richmond as near-duplicates of LA/San Quentin. limit (tests/callers) = the old top-N per region instead.
+export const CITY_PAGE_MIN = 30;
 export function curatedPlaces(cams, limit) {
   const regions = Object.entries(countsBy(cams, 'region')).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([r]) => r).filter((r) => countryOf(r));
   const out = [];
   for (const region of regions) {
-    Object.entries(countsBy(cams.filter((c) => c.regionSlug === region), 'city')).filter(([, n]) => n >= (regionInfo(region).cityMin ?? MIN_CAMERAS))
-      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, limit ?? regionInfo(region).cityLimit)
+    if (!regionInfo(region).cityLimit) continue; // cityLimit 0 = a region with no city pages
+    Object.entries(countsBy(cams.filter((c) => c.regionSlug === region), 'city')).filter(([, n]) => n >= (limit == null ? CITY_PAGE_MIN : (regionInfo(region).cityMin ?? MIN_CAMERAS)))
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, limit ?? Infinity)
       .forEach(([city, n]) => out.push({ region, city, n }));
   }
   return out;

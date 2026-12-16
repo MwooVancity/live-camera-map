@@ -18,7 +18,7 @@ test('isIndexable: 2 is noindex, 3 is indexable', () => {
 });
 
 test('curated cities only include cities with 3 or more cameras', () => {
-  assert.deepEqual(curatedCities(fixture), ['Big', 'Edge']);
+  assert.deepEqual(curatedCities(fixture, 99), ['Big', 'Edge']); // explicit limit: the per-region 3-camera gate
 });
 
 test('a region with fewer than 3 cameras gets no hub', () => {
@@ -43,18 +43,20 @@ test('failing-fixture proof: with the gate off (min 1) the same page would be li
 
 // ---- per-region curation (British Columbia added) ----
 import { curatedPlaces } from '../src/lib/pages.mjs';
-test('curatedPlaces: per region, each region has its own limit (California 10, British Columbia 5) and the 3-camera minimum', () => {
-  const cams = [...Array.from({ length: 12 }, (_, i) => many(`CA${String(i).padStart(2, '0')}`, 3 + (i % 2), 'california')).flat(), ...Array.from({ length: 7 }, (_, i) => many(`BC${i}`, 3, 'british-columbia')).flat(), ...many('Small', 2, 'british-columbia')];
+test('curatedPlaces: every place with CITY_PAGE_MIN cameras or more gets a page, no per-region cap; regions with cityLimit 0 none', async () => {
+  const { CITY_PAGE_MIN } = await import('../src/lib/pages.mjs');
+  const cams = [...Array.from({ length: 12 }, (_, i) => many(`CA${String(i).padStart(2, '0')}`, CITY_PAGE_MIN + (i % 2), 'california')).flat(), ...Array.from({ length: 7 }, (_, i) => many(`BC${i}`, CITY_PAGE_MIN, 'british-columbia')).flat(), ...many('Small', CITY_PAGE_MIN - 1, 'british-columbia'), ...many('Tor', 40, 'toronto')];
   const p = curatedPlaces(cams);
-  assert.equal(p.filter((x) => x.region === 'california').length, 10);
-  assert.equal(p.filter((x) => x.region === 'british-columbia').length, 5);
-  assert.ok(!p.some((x) => x.city === 'Small'), 'two cameras is below the minimum');
+  assert.equal(p.filter((x) => x.region === 'california').length, 12);
+  assert.equal(p.filter((x) => x.region === 'british-columbia').length, 7);
+  assert.ok(!p.some((x) => x.city === 'Small'), 'one under the threshold gets no page');
+  assert.ok(!p.some((x) => x.region === 'toronto'), 'a cityLimit 0 region gets no city pages');
   assert.deepEqual(p.slice(0, 3).map((x) => x.region), ['california', 'california', 'california'], 'the bigger region comes first');
   assert.deepEqual(curatedPlaces(cams, 2).filter((x) => x.region === 'british-columbia').length, 2, 'an explicit limit overrides the region default');
 });
 test('pageList: a region page and its city pages carry that region\'s own date, the hubs the newest', () => {
   const cams = [...many('A', 3, 'california'), ...many('B', 3, 'british-columbia')];
-  const pl = pageList(cams, curatedPlaces(cams), '2026-11-23', [], { california: '2026-11-22', 'british-columbia': '2026-11-23' });
+  const pl = pageList(cams, curatedPlaces(cams, 99), '2026-11-23', [], { california: '2026-11-22', 'british-columbia': '2026-11-23' });
   const d = (route) => pl.find((p) => p.route === route).lastmod;
   assert.equal(d('/cameras/united-states/california/'), '2026-11-22'); assert.equal(d('/cameras/united-states/california/a/'), '2026-11-22');
   assert.equal(d('/cameras/canada/british-columbia/b/'), '2026-11-23'); assert.equal(d('/cameras/'), '2026-11-23');
@@ -71,7 +73,7 @@ test('countriesWithPages and routes come from the one region->country table; a r
   assert.equal(cityRoute('british-columbia', 'Fort St John'), '/cameras/canada/british-columbia/fort-st-john/');
   assert.equal(countryRoute('canada'), '/cameras/canada/');
   assert.deepEqual(regionsWithPages(cams).sort(), ['british-columbia', 'california'], 'atlantis has 5 cameras but no country row: no hub');
-  const routes = pageList(cams, curatedPlaces(cams), '2026-11-22').map((p) => p.route);
+  const routes = pageList(cams, curatedPlaces(cams, 99), '2026-11-22').map((p) => p.route);
   assert.ok(!routes.some((r) => r.includes('atlantis')));
   assert.ok(routes.includes('/cameras/united-states/') && routes.includes('/cameras/canada/'));
 });

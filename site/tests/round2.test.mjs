@@ -54,13 +54,11 @@ const built = existsSync(DIST);
 test('pages: homepage, /cameras/, /map/, Japan and Taiwan say river cameras apart', { skip: !built && 'no dist' }, () => {
   const p = readPages();
   const { traffic, river } = splitCount(cameras);
-  for (const r of ['/', '/cameras/', '/map/', '/cameras/japan/', '/cameras/taiwan/']) {
+  for (const r of ['/cameras/', '/map/', '/cameras/japan/', '/cameras/taiwan/']) {
     const h = p.get(r);
     assert.ok(h, r);
     assert.match(h, /river cameras/, r);
   }
-  assert.match(p.get('/'), new RegExp(`<strong[^>]*>${traffic}</strong> official traffic camera links`));
-  assert.match(p.get('/'), new RegExp(`${river} river cameras`));
   assert.doesNotMatch(p.get('/cameras/japan/'), /Japan traffic cameras|0 official links/);
 });
 test('pages: road page shows length covered and longest stretch', { skip: !built && 'no dist' }, () => {

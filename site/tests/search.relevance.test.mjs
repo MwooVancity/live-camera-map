@@ -16,7 +16,7 @@ const US = '/cameras/united-states/california/', BC = '/cameras/canada/british-c
 const TOP1 = [
   ['Los Angeles', US + 'los-angeles/'], ['los angeles', US + 'los-angeles/'], ['  LOS   ANGELES ', US + 'los-angeles/'], ['los ang', US + 'los-angeles/'],
   ['san jose', US + 'san-jose/'], ['San José', US + 'san-jose/'], ['sacramento', US + 'sacramento/'], ['Anah', US + 'anaheim/'], ['oakland', US + 'oakland/'],
-  ['Elkford', BC + 'elkford/'], ['fort st john', BC + 'fort-st-john/'], ['Fort St. John', BC + 'fort-st-john/'], ['fort st', BC + 'fort-st-john/'], ['campbell r', BC + 'campbell-river/'], ['dawson', BC + 'dawson-creek/'],
+  ['Vancouver', BC + 'vancouver/'], ['vanc', BC + 'vancouver/'], ['abbotsford', BC + 'abbotsford/'], ['Abbots', BC + 'abbotsford/'],
   ['Donner Pass', '/passes/donner-pass/'], ['donner', '/passes/donner-pass/'], ['donner pass cameras', '/passes/donner-pass/'],
   ['I-405', '/roads/i-405/'], ['I 405', '/roads/i-405/'], ['Interstate 405', '/roads/i-405/'], ['i405', '/roads/i-405/'], ['i-5', '/roads/i-5/'], ['interstate 5', '/roads/i-5/'], ['I 80', '/roads/i-80/'],
   ['US-101', '/roads/us-101/'], ['us 101', '/roads/us-101/'], ['U.S. 101', '/roads/us-101/'], ['SR-99', '/roads/sr-99/'], ['State Route 99', '/roads/sr-99/'], ['Highway 1', '/roads/sr-1/'], ['hwy 1', '/roads/sr-1/'], ['i 10', '/roads/i-10/'],
@@ -51,7 +51,8 @@ test('every result has a kind, region and country (200 mixed queries)', () => {
 
 // ---- fixture registry: ambiguity, accents, road page that exists ----
 const mk = (id, region, city, road, name, lat, lon) => ({ id, sourceId: region === 'california' ? 'caltrans' : 'drivebc', name, road, direction: '', city, regionSlug: region, regionName: region === 'california' ? 'California' : 'British Columbia', lat, lon, feedType: 'still', officialUrl: `https://example.gov/${id}.jpg`, officialUrlLastVerified: null, lastSeen: '2026-11-23T00:00:00Z' });
-const three = (pre, region, city, road, lat, lon) => [1, 2, 3].map((i) => mk(`${pre}-${i}`, region, city, road, `${city} cam ${i}`, lat + i / 1000, lon));
+// a town page needs CITY_PAGE_MIN cameras (lib/pages.mjs), so the 'three' fixture town holds 30
+const three = (pre, region, city, road, lat, lon) => Array.from({ length: 30 }, (_, k) => k + 1).map((i) => mk(`${pre}-${i}`, region, city, road, `${city} cam ${i}`, lat + i / 1000, lon));
 const fx = toSets(buildEntries([
   ...three('ca-spr', 'california', 'Springfield', 'SR-91', 36.1, -120.1), ...three('bc-spr', 'british-columbia', 'Springfield', 'Highway 7', 49.1, -122.1),
   ...three('bc-vic', 'british-columbia', 'Victoria', 'Highway 1', 48.4, -123.3), mk('ca-vic-1', 'california', 'Victoria', 'I-405', 'Victoria Ave - N', 33.9, -117.9),
