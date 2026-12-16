@@ -1,5 +1,5 @@
 {
-  "_comment": "The importers run before every deploy (production.yml and staging.yml call `node ops/importers/run-all.mjs`). Add a source by adding one entry here. required:false = a failure only warns (live-conditions feeds whose page block hides itself when its file is stale); list importers are required so a source that fails every run turns the step red instead of silently shipping old rows.",
+  "_comment": "The importers run before every deploy (production.yml calls `node ops/importers/run-all.mjs`). Add a source by adding one entry here. required:false = a failure only warns (live-conditions feeds whose page block hides itself when its file is stale); list importers are required so a source that fails every run turns the step red instead of silently shipping old rows.",
   "importers": [
     {
       "id": "caltrans-conditions",

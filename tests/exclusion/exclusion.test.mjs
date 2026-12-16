@@ -2,7 +2,7 @@
 // Run: node --test tests/exclusion/exclusion.test.mjs
 // It evaluates the REAL ops/proxy/nginx.allowlist.conf rules (regex lines of its maps, run as JS RegExp) and the JSON
 // mirror data/proxy-allowlist.json against data/exclusion-map.json and data/source-permissions.json.
-// A running-GEV proof of the same paths is .github/workflows/session4-exclusion.yml.
+// The running-GEV proof (session4-exclusion.yml) was deleted 12-16: it never ran on a schedule; nginx -t runs in tests.yml.
 import test from 'node:test';
 import { isEnabled } from '../licensing/gate.mjs';
 import assert from 'node:assert/strict';

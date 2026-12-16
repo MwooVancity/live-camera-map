@@ -6,7 +6,7 @@ How, not what (that is SPEC.md). Every line checked against files or the live si
 - 3D map, two copies (owner 2026-12-11: keep the server; SPEC S10/S16):
   - MAIN: `godsatlas.com/map/` frames `live.godsatlas.com` = the Hetzner server behind a Cloudflare tunnel, running the finished engine build (`ops/deploy/docker-compose.preview.yml`: vite build + `rebrand-dist.mjs`, vite preview).
   - It has our layers, the God's Atlas header and the engine's live `/api` feeds (flights: OpenSky, owner 12-14). Deployed by `server-deploy.yml` (by hand, or map-freshness when entries are missing)..
-  - FALLBACK: `production.yml` builds the same engine as files into Pages project `worldtrafficcameras-map` (our layers, no live `/api` feeds, so no flights). The site frames it only if the server copy is unhealthy or a dev server.
+  - No backup map (owner 12-16): the static Pages copy is deleted; the site always frames the live server, which restarts itself. The static build (ops/deploy/build-static-map.mjs) is kept only as the gev-update build check.
 - Data: JSON in `data/` written by `ops/importers/` (list: `run-all.json`). Layer snapshots: `data/conditions/layers.json`.
 - Hetzner server: the main map (compose + tunnel). Root cron: osm-monthly.sh; gh-trigger.sh (health, map-freshness) idle with no token. OSM lines: `osm-lines.yml` (var OVERPASS_UPSTREAMS).
 

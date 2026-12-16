@@ -262,7 +262,7 @@ test('hunt: "Not Reported" is not a city; a district with no usable camera is a 
   assert.match(readFileSync(resolve(here, '../../ops/importers/caltrans.mjs'), 'utf8'), /ok: all\.length > n0/);
 });
 test('hunt: the 15-minute feeds are fetched again right before every deployed build', () => {
-  for (const [f, build] of [['production', 'name: Build the site once'], ['staging', 'name: Build with the staging URL']]) {
+  for (const [f, build] of [['production', 'name: Build the site once']]) { // staging.yml deleted 12-16
     const y = readFileSync(resolve(here, `../../.github/workflows/${f}.yml`), 'utf8'), b = y.indexOf(build), k = y.lastIndexOf('--only=caltrans-conditions,drivebc-events', b);
     assert.ok(b > 0 && k > 0, f);
     assert.ok(!/ops\/health\/check|npm test/.test(y.slice(k, b)), f + ': nothing slow between the refresh and the build');

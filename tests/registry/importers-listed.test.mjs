@@ -32,7 +32,7 @@ test('an exempt importer does not also sit in run-all.json (one place per import
 
 test('the deploy workflows start importers only through run-all (a hand-written importer line would be swallowed by `|| echo` again)', async () => {
   const { readFileSync } = await import('node:fs');
-  for (const f of ['production.yml', 'staging.yml']) {
+  for (const f of ['production.yml']) {
     const t = readFileSync(join(DIR, '..', '..', '.github', 'workflows', f), 'utf8');
     const direct = t.split('\n').filter((l) => /ops\/importers\/(?!run-all)[a-z-]+\.mjs/.test(l));
     assert.deepEqual(direct, [], `${f} calls an importer directly`);
