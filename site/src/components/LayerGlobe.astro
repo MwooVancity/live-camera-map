@@ -25,11 +25,11 @@ const { href, still } = Astro.props;
   }
 </script>
 <style>
-  .lg { margin: 16px 0 24px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #11151B; }
-  .lg img { display: block; width: 100%; height: auto; max-height: 60vh; object-fit: contain; background: #090B0F; }
+  .lg { margin: 16px 0 24px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--glass); }
+  .lg img { display: block; width: 100%; height: auto; max-height: 60vh; object-fit: contain; background: #0a0a0f; }
   .lg-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 16px; }
   .lg-bar .cta { min-height: 48px; }
   .lg-open { min-height: 44px; line-height: 44px; }
   .lg-nogl { margin: 0; flex-basis: 100%; }
-  .lg figcaption { padding: 0 16px 12px; font-size: 14px; color: #A5AFBD; }
+  .lg figcaption { padding: 0 16px 12px; font-size: 14px; color: rgba(232, 234, 237, 0.7); }
 </style>

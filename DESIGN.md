@@ -3,14 +3,18 @@
 One source of truth for how every page looks and works (owner 12-16: "I need a master prompt design for literally every page"). Every page change follows this file; a design change edits this file first. Rules: SPEC S5, S8, S41, S42. v2 12-16 = ChatGPT rewrite + fresh-attacker debate, converged: docs/chatgpt-prompts/2026-12-16-site-design-hater.md.
 
 ## 0. Stop the loop (read first)
-LOOK LIKE THE ENGINE (owner 12-16, site-wide): "anything that doesn't look like the engine is most likely wrong." Every page and component is judged side by side with engine screenshots (phone + desktop); a part with no engine match is wrong until a fresh critic passes it. Engine features before ours (CLAUDE.md rule 1).
+LOOK LIKE THE ENGINE (owner 12-16, site-wide): "anything that doesn't look like the engine is most likely wrong."
+- Tokens: copy, never invent. Colours, fonts, radii, glass come from gev/src/ui/styles/foundation.css + panel-surfaces.css (bg #0a0a0f, accent #00d4ff, text #e8eaed, JetBrains Mono labels, Inter body, 16 px glass panels). Our only allowed changes: bigger text, 4.5:1 contrast, 44 px targets (terminal.css header). Guard: site/tests/engine-tokens.test.mjs.
+- Parts: a page part copies the nearest engine part (panel, chip, entity card, status badge, tab bar). No engine match = wrong until a fresh critic, shown engine screenshots beside ours (phone + desktop), passes it.
+- Features: engine first (embed, share links, gev:view) before our own code (CLAUDE.md rule 1).
+- An AI design review (ChatGPT, critic) that picks colours or parts not in the engine is overruled by this section.
 The site was redesigned ~7 times in ~10 days, each round adding sections. This design is FROZEN for first release. A change needs a documented defect, evidence, or an owner request, and edits this file first. One build, not three prototypes (no visitors yet, so a "task test" is only another opinion). Spare height stays unused.
 
 ## 1. The idea
 A visitor arrives with one job ("earthquake map", "wildfire near me", "cameras on I-5"). Each page does that job in the first screen, then offers one next step. Show what people can DO, not our inventory (layer and camera counts are supporting facts, never headlines).
 
 ## 2. Look (tokens)
-- Colours: page #090B0F, card #11151B, raised #171D25, text #F5F7FA, text-2 #A5AFBD, muted #737F8E, border #29313C, action cyan #42D9F5 (hover #7BE8FA), ok #45C58A, warn #F2B84B, error #F07171. Cyan only for actions, links, focus, live dots.
+- Colours: page #0a0a0f, card var(--glass), raised #171D25, text #e8eaed, text-2 rgba(232, 234, 237, 0.7), muted rgba(232, 234, 237, 0.5), border var(--glass-line), action cyan #00d4ff (hover #00d4ff), ok #45C58A, warn #F2B84B, error #F07171. Cyan only for actions, links, focus, live dots.
 - Type: system sans; mono only for numbers, times, coordinates. Hero H1 36/40 700, page H1 30/36, H2 23/29, card title 17/23, body 16/24, small 14/20, timestamp 12/16 (timestamps only). No other text under 14 px.
 - Spacing 4 px scale (4 8 12 16 24 32 40 48 64); phone side padding 20; section gap 40; card padding 16, gap 12; radius 8 input, 10 button, 12 card; inputs and buttons 48 tall; tap targets 44.
 - Banned: gradients, glows, glass, neon text, decorative cyan, shadows on cards, stock photos, random camera pictures, empty image boxes, fake live dots.
