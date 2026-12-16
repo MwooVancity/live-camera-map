@@ -46,3 +46,6 @@
 - P2g notes triage 12-15 (live --only, 1 runner, 16 views): "drawer did not close" (23, all desktop, 14 also had 60 s tile timeouts) did not reproduce on ga-imocams/ga-phenocam/street-level/weather-cyclones; default-view probe: Collapse DATA LAYERS closes it. Guess: 12-shard load. "tiles not loaded" 0 of 16 views today. Re-check both on next full run.
 
 - 5-STEP SWEEP 12-16 done: static backup map, 5 dead workflows, 4 unread data files deleted (b536a24). Kept rebuild-chain (GitHub cron ~1/day). GitHub secret scanning ON 12-16, session3b-scan deleted. Left: rebrand twice (nginx + rebrand-dist), immutability.yml into tests.yml, ponytail on site/ + tests.
+
+- ENGINE FIRST 12-15 (rule 1, top): upstream engine has GEV_TRUSTED_PROXY_IPS (changelog 1013): news, OpenAQ, Mapillary routes work behind our proxy the engine way; would retire our news+air snapshot copies. Ours: adced13be 11-28, upstream 2,646 commits ahead.
+  OWNER: update engine before or after 12-19? Then nginx: list proxy IP, drop cf-* headers, keep one X-Forwarded-For. Street level now: keyless KartaView/Panoramax already in our copy (check). Packet: docs/chatgpt-prompts/2026-12-15-engine-proxy-gate.md.
