@@ -75,13 +75,23 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y > /dev/null && npm i --no-audit --no-fund playwright-core@1.56.0
           node "$GITHUB_WORKSPACE/ops/deploy/map-smoke.mjs" "$RUNNER_TEMP/map/map-dist"
+      - id: server
+        name: Start the real server stack (the compose file live.godsatlas.com runs) and open it in a browser
+        if: steps.pick.outputs.new
+        continue-on-error: true
+        timeout-minutes: 25
+        env:
+          GEV_ALLOWED_HOSTS: localhost
+        run: |
+          docker compose -f ops/deploy/docker-compose.yml up -d --build --wait --wait-timeout 900 gev proxy
+          cd "$RUNNER_TEMP/pw" && node "$GITHUB_WORKSPACE/ops/deploy/map-smoke.mjs" http://localhost:8080/
       - id: ok
-        if: steps.pick.outputs.new && steps.terms.outcome == 'success' && steps.build.outcome == 'success' && steps.tests.outcome == 'success' && steps.look.outcome == 'success'
+        if: steps.pick.outputs.new && steps.terms.outcome == 'success' && steps.build.outcome == 'success' && steps.tests.outcome == 'success' && steps.look.outcome == 'success' && steps.server.outcome == 'success'
         run: echo "pin=${{ steps.pick.outputs.new }}" >> "$GITHUB_OUTPUT"
       - name: A refused version is normal; red when the pin is over 7 days old (12-15; was 21; candidates are 3+ days old by design)
         if: steps.pick.outputs.new && steps.ok.outcome != 'success'
         run: |
-          echo "::warning::refused: terms=${{ steps.terms.outcome }} build=${{ steps.build.outcome }} tests=${{ steps.tests.outcome }} browser=${{ steps.look.outcome }}"
+          echo "::warning::refused: terms=${{ steps.terms.outcome }} build=${{ steps.build.outcome }} tests=${{ steps.tests.outcome }} browser=${{ steps.look.outcome }} server=${{ steps.server.outcome }}"
           PINNED=$(git -C "$RUNNER_TEMP/gev-old" show -s --format=%ct HEAD)
           [ $(( $(date +%s) - PINNED )) -lt $((7 * 86400)) ]
   pin:
