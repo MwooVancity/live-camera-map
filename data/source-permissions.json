@@ -4796,6 +4796,32 @@
       }
     },
     {
+      "id": "valhalla-on-the-fossgis-routing-server-valhalla1-openstreetmap-de",
+      "name": "Valhalla on the FOSSGIS routing server (valhalla1.openstreetmap.de)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "FOSSGIS routing usage policy: \"Display the required attribution and display a link to 'fix the map'\", \"Use a valid user agent and, if applicable, a correct referrer\", \"One request per second max\", \"No scraping, no heavy usage\". The full policy is the German FOSSGIS Nutzungsbedingungen; FOSSGIS also states that the server may be embedded in your own pages but \"eine gewerbliche Nutzung ist nur mit Einschränkungen erlaubt\" (commercial use only with restrictions). Route data derives from OpenStreetMap (ODbL 1.0)",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"Routing: Valhalla on the FOSSGIS servers\" + a \"fix the map\" link, shown in the Data attribution popover",
+      "provenance": "https://routing.openstreetmap.de/about.html (FOSSGIS usage policy, same as the OSRM row); engine DATA_SOURCES.md:191 at upstream main 75584d5 (2026-12-15)",
+      "reviewedAt": "2026-12-15",
+      "reviewedBy": "claude",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Display the required attribution and display a link to 'fix the map'",
+        "url": "https://routing.openstreetmap.de/about.html"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
       "id": "alaska-statewide-imagery-2023-ak-statewide-imagery-apps-geo-fpac-usda-gov",
       "name": "Alaska Statewide Imagery (2023) (ak-statewide-imagery, apps.geo.fpac.usda.gov)",
       "section": "Data Library entries (fetched at runtime — not stored in this repo)",

@@ -45,6 +45,7 @@ export const MAP_LAYER_HOSTS = [
   { host: 'api.golemio.cz', what: 'live buses and trains near the view', permId: 'prague-pid-api-golemio-cz', browserServer: true },
   { host: 'api-public.odpt.org', what: 'live buses and trains near the view', permId: 'sendai-city-bus-api-public-odpt-org', browserServer: true },
   { host: 'www.zditm.szczecin.pl', what: 'live buses and trains near the view', permId: 'zditm-szczecin-zditm-szczecin-pl', browserServer: true },
+  { host: 'valhalla1.openstreetmap.de', what: 'directions between two points you click (FOSSGIS Valhalla, Germany; engine moved here 12-15); it receives both points', permId: 'valhalla-on-the-fossgis-routing-server-valhalla1-openstreetmap-de', browserServer: true },
   { host: 'routing.openstreetmap.de', what: 'directions between two points you click (FOSSGIS, Germany); it receives both points', permId: 'osrm-on-the-fossgis-routing-servers-routing-openstreetmap-de', browserServer: true },
 ];
 

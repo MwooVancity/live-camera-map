@@ -4,14 +4,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
-import { directFetch, feedsWithin, newsPage } from '../../ops/deploy/map-sw/rules.mjs';
+import { directFetch, feedsWithin, newsPage, referrer } from '../../ops/deploy/map-sw/rules.mjs';
+import { MAP_LAYER_HOSTS } from '../../site/src/lib/privacy-facts.mjs';
 import { isEnabled } from '../licensing/gate.mjs';
 
-const GEV = existsSync('gev/node_modules') && existsSync('gev/server/providers/weather.js');
+const GEV_PATH = (process.env.GEV_DIR || 'gev'); // the engine under test: our pin, or a candidate (gev-update sets GEV_DIR)
+const GEV = existsSync(GEV_PATH + '/node_modules') && existsSync(GEV_PATH + '/server/providers/weather.js');
 const ORIGIN = 'https://map.example';
 async function scope(fetchImpl) {
   const { buildMapWorker } = await import('../../ops/deploy/map-sw/build.mjs');
-  const { code, feeds } = await buildMapWorker('gev'), on = {}, calls = [];
+  const { code, feeds } = await buildMapWorker(GEV_PATH), on = {}, calls = [];
   const ctx = { URL, URLSearchParams, Headers, Response, Request, AbortController, AbortSignal, DOMException, TextDecoder, TextEncoder, Uint8Array, DataView, ArrayBuffer, setTimeout, clearTimeout, setInterval: (...a) => setInterval(...a).unref(), clearInterval, console, performance, queueMicrotask, crypto,
     fetch: async (u, o) => { calls.push([String(u), o]); return fetchImpl(u, o); } };
   ctx.self = { location: new URL(ORIGIN), addEventListener: (n, f) => { on[n] = f; }, skipWaiting() {}, clients: { claim() {} }, fetch: ctx.fetch };
@@ -60,12 +62,18 @@ test('local news says it needs a key', { skip: !GEV }, async () => {
 });
 
 test('directions: one request to FOSSGIS with the site name only; a bad or too-long route asks nobody', { skip: !GEV }, async () => {
-  const { ask, calls } = await scope(async () => Response.json({ code: 'Ok', routes: [{ distance: 1, duration: 1, geometry: { coordinates: [[0, 50], [0.1, 50]] }, legs: [] }] }));
+  // the engine moved from OSRM to Valhalla (12-15): answer in the format the engine under test asks for
+  const valhalla = GEV && readFileSync(GEV_PATH + '/server/providers/places/routes.js', 'utf8').includes('VALHALLA_ENDPOINT');
+  const enc = (pts) => { let out = '', pl = 0, pn = 0; const e = (v) => { v = v < 0 ? ~(v << 1) : v << 1; let s = ''; while (v >= 0x20) { s += String.fromCharCode((0x20 | (v & 0x1f)) + 63); v >>= 5; } return s + String.fromCharCode(v + 63); };
+    for (const [lon, lat] of pts) { const a1 = Math.round(lat * 1e6), b1 = Math.round(lon * 1e6); out += e(a1 - pl) + e(b1 - pn); pl = a1; pn = b1; } return out; };
+  const { ask, calls } = await scope(async () => Response.json(valhalla
+    ? { trip: { status: 0, summary: { length: 7, time: 300 }, legs: [{ shape: enc([[0, 50], [0.1, 50]]), summary: { length: 7, time: 300 }, maneuvers: [] }] } }
+    : { code: 'Ok', routes: [{ distance: 1, duration: 1, geometry: { coordinates: [[0, 50], [0.1, 50]] }, legs: [] }] }));
   for (const c of ['x', '0,50;90,50']) assert.equal((await (await ask('/api/route?profile=car&coords=' + encodeURIComponent(c))).json()).ok, false, c);
   assert.equal(calls.length, 0);
   const r = await (await ask('/api/route?profile=car&steps=1&coords=' + encodeURIComponent('0,50;0.1,50'))).json();
   assert.equal(r.ok, true, JSON.stringify(r).slice(0, 400));
-  assert.deepEqual([calls.length, new URL(calls[0][0]).host, calls[0][1].referrerPolicy, calls[0][1].credentials], [1, 'routing.openstreetmap.de', 'strict-origin', 'omit']);
+  assert.deepEqual([calls.length, new URL(calls[0][0]).host, calls[0][1].referrerPolicy, calls[0][1].credentials], [1, valhalla ? 'valhalla1.openstreetmap.de' : 'routing.openstreetmap.de', 'strict-origin', 'omit']);
 });
 
 test('the bundle holds no restricted source', { skip: !GEV }, async () => {
@@ -89,4 +97,11 @@ test('rules: hosts, feeds and news rows', async () => {
   const page = newsPage({ reports: [r('2026-03'), r('2026-02', ['h']), r('2026-01')] }, new URLSearchParams('hotspot=h'));
   assert.deepEqual(page.reports.map((x) => [x.publishedAt, x.event]), [['2026-02', undefined]]);
   assert.equal(newsPage({ reports: [r('2026-03'), r('2026-02')] }, new URLSearchParams('limit=1')).nextBefore, '2026-03');
+});
+
+test('both FOSSGIS routing hosts (OSRM, and Valhalla the engine moved to 12-15) are listed and get the referrer FOSSGIS asks for', () => {
+  for (const h of ['routing.openstreetmap.de', 'valhalla1.openstreetmap.de']) {
+    assert.equal(referrer(h), 'strict-origin', h);
+    assert.ok(MAP_LAYER_HOSTS.some((x) => x.host === h && x.browserServer), h);
+  }
 });

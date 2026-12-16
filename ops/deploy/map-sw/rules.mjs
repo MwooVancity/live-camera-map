@@ -6,7 +6,7 @@ export const hostAllowed = (host, hosts) => hosts.some((h) => (h.startsWith('*.'
 const NAME_HEADER = { 'api.entur.io': 'ET-Client-Name', 'gbfs.urbansharing.com': 'Client-Identifier', 'rata.digitraffic.fi': 'Digitraffic-User' };
 export const named = (host) => (NAME_HEADER[host] ? { [NAME_HEADER[host]]: 'godsatlas-com' } : {});
 // FOSSGIS asks for the page's address where possible; the other sources get none. Only the site name is sent, never the view.
-export const referrer = (host) => (host === 'routing.openstreetmap.de' ? 'strict-origin' : 'no-referrer');
+export const referrer = (host) => (host === 'routing.openstreetmap.de' || host === 'valhalla1.openstreetmap.de' ? 'strict-origin' : 'no-referrer');
 // Only listed hosts, https only, no cookies.
 export function directFetch(real, hosts) {
   return async (url, opts = {}) => {
