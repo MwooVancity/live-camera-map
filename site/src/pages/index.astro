@@ -37,7 +37,8 @@ const roads = curatedRoads(roadCams(cameras)).sort((a, b) => byRoad[b] - byRoad[
 const num = (n) => n.toLocaleString('en-US');
 import { GUIDES } from '../lib/guides.mjs';
 import { LAYERS, SEEN, layerUrl } from '../lib/layers.mjs';
-import { SILOS, loadLayers, nowRows } from '../lib/layer-pages.mjs';
+import { SILOS, loadLayers, nowRows, layerCounts } from '../lib/layer-pages.mjs';
+const COUNTS = layerCounts();
 const nowList = nowRows(loadLayers());
 const roadOnly = cameras.filter((c) => !c.regionSlug.endsWith('-rivers'));
 import { layerRegistry, CATEGORIES, NOTES, PAGE_ONLY } from '../lib/layer-registry.mjs';
@@ -46,11 +47,11 @@ const REG = layerRegistry().filter((c) => c.status === 'built' && c.category !==
 const GROUPS = CATEGORIES.map((k) => ({ name: k.name, slug: k.hub.split('/').filter(Boolean).pop(), cards: REG.filter((c) => c.category === k.id) })).filter((g) => g.cards.length);
 const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
 ---
-<Base title={`Free Traffic Cameras, Radar and Live Flights | ${SITE_NAME}`} description={`${num(traffic)} official traffic cameras in ${nCountries} countries plus ${REG.length} map layers: weather radar, lightning, hurricanes, earthquakes, fires, flights, satellites. Free, no account.`} route="/" noSearch ld2={{ '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/', isAccessibleForFree: true }}>
+<Base title={`Free Traffic Cameras, Radar and Live Flights | ${SITE_NAME}`} description={`${num(traffic)} official traffic cameras in ${nCountries} countries plus ${COUNTS.onMap} map layers: weather radar, lightning, hurricanes, earthquakes, fires, flights, satellites. Free, no account.`} route="/" noSearch ld2={{ '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/', isAccessibleForFree: true }}>
   <Earth label={`The Earth at night with the positions of our ${num(total)} cameras`} />
   <section class="hero">
     <h1>Traffic cameras and the live world on one&nbsp;globe.</h1>
-    <p class="lead">{num(traffic)} official road cameras plus {REG.length} map layers: radar, lightning, hurricanes, quakes, fires, flights, satellites and more. Free, no account.</p>
+    <p class="lead">{num(traffic)} official road cameras plus map layers: radar, lightning, hurricanes, quakes, fires, flights, satellites and more. <span data-layer-count={COUNTS.live}>{COUNTS.line}</span> Free, no account.</p>
     <div id="hero-search" class="search hero-search" role="search">
       <form hidden>
         <label class="sr" for="hero-search-box">Search cities, roads and places</label>
@@ -69,7 +70,7 @@ const sourcesN = new Set(cameras.map((c) => c.sourceId)).size;
   <LiveWall cams={cameras} health={loadHealth()} title="Live road cameras" spread="city" />
   {nowList.length > 0 && <><h2 id="now">In our latest data</h2>
   <ul class="cards now">{nowList.map((r) => <li><a href={r.href}><b>{r.big}</b>{r.text}<span class="meta">{r.asof.slice(0, 16).replace('T', ' ')} UTC</span></a></li>)}</ul></>}
-  <h2 id="layers">{REG.length} map layers, all free</h2>
+  <h2 id="layers">{COUNTS.onMap} map layers, all free</h2>
   <p>Grouped by topic. Tap a card for its facts, or Globe to see it on the 3D map.</p>
   <ul class="road-chips" aria-label="Layer topics">{GROUPS.map((g) => <li><a href={`#cat-${g.slug}`}>{g.name} ({g.cards.length})</a></li>)}</ul>
   {GROUPS.map((g) => <><h3 id={`cat-${g.slug}`}>{g.name}</h3>

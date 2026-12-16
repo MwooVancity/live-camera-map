@@ -2,7 +2,7 @@
  "note": "Maps each camera registry source id (data/camera-registry/sources.json) to the id of its row in data/source-permissions.json. Read by site/src/pages/sources/index.astro and tested by site/tests/sources.test.mjs. Caltrans has no camera-specific row, so it maps to the publisher-level row (status unverified).",
  "map": {
   "odot-tripcheck": "world-camera-image-subset-2-230-locations",
-  "mlit-river": "world-camera-image-subset-2-230-locations",
+  "mlit-river": "mlit-river-cameras-1-054-locations",
   "tallinn-ristmikud": "city-of-tallinn-ristmikud-tallinn-ee",
   "tarktee-cameras": "transpordiamet-tarktee",
   "catalonia-transit": "servei-catal-de-tr-nsit-ajuntament-de-barcelona-ajuntament-de-terrassa",

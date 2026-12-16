@@ -520,7 +520,8 @@
         "live-traffic-nsw-transport-for-nsw",
         "autostrada-del-brennero-a22-catalog-tourism-api-opendatahub-com-frames-www-autob",
         "qu-bec-cctv-source-catalog-1-120-locations",
-        "world-camera-image-subset-2-230-locations"
+        "world-camera-image-subset-2-230-locations",
+        "mlit-river-cameras-1-054-locations"
       ],
       "reason": "camera metadata of the allowed_per_doc packs; unknown packs without a kill switch also appear (gap CCTV-NOSWITCH)",
       "knownGap": "CCTV-NOSWITCH"
