@@ -44,3 +44,5 @@
 
 - P2g baseline run 49442078459 (12-14, 12 shards green): 168/170 views draw data (ga-emscfelt empty both views: FIXED 12-14, list was dated by its newest quake, now by fetch; test tests/conditions/emsc-felt.test.mjs; proof = next rebuild); cards 112/170 open, 42 no clickable point, 16 tapped but no card (check each).
 - P2g notes triage 12-15 (live --only, 1 runner, 16 views): "drawer did not close" (23, all desktop, 14 also had 60 s tile timeouts) did not reproduce on ga-imocams/ga-phenocam/street-level/weather-cyclones; default-view probe: Collapse DATA LAYERS closes it. Guess: 12-shard load. "tiles not loaded" 0 of 16 views today. Re-check both on next full run.
+
+- 5-STEP SWEEP 12-16 done: static backup map, 5 dead workflows, 4 unread data files deleted (b536a24). Kept rebuild-chain (GitHub cron ~1/day). GitHub secret scanning ON 12-16, session3b-scan deleted. Left: rebrand twice (nginx + rebrand-dist), immutability.yml into tests.yml, ponytail on site/ + tests.
