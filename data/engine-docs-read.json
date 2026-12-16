@@ -50,7 +50,8 @@
     "gev/CHANGELOG.md": 6051,
     "gev/CONTRIBUTING.md": 298,
     "gev/SECURITY.md": 152,
-    "gev/TESTING.md": 257
+    "gev/TESTING.md": 257,
+    "gev/.env.example": 414
   },
-  "lastRead": "2026-12-16: diff adced13be..3e632c19 of 14 changed docs read by a subagent; findings in plan.md (ENGINE 3e632c19 line)"
+  "lastRead": "2026-12-16: diff adced13be..3e632c19 of 14 changed docs read by a subagent; findings in plan.md (ENGINE 3e632c19 line); 12-16 README/SECURITY/DATA_SOURCES/.env.example: diffs read filtered (proxy, keys, licence cells), not line by line"
 }
