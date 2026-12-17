@@ -20,6 +20,13 @@ Owner 12-16, site-wide: "anything that doesn't look like the engine is most like
 | Pinned tab (ui/stores/pinned.js) | inside the globe | /saved/ keeps roads and page saves (wf_1300c5fa-74f) |
 | Loading screen (index.html:45) | hidden by embed mode | our loading bar on /map/ (owner asked) |
 | Perimeters layer (gev/src/app/layers/perimeters.js) | globe on hazards pages | WildfireList: per-place text answer |
+| Trusted proxy GEV_TRUSTED_PROXY_IPS (changelog.d/1013) | set in ops/deploy/docker-compose.yml | - |
+| External media consent configureExternalMedia (changelog.d/2148) | not used | host-app API, not reachable through ?embed=1; check before ads/consent work |
+| Keep work across visits tools.keep (changelog.d/2428) | not used | host-app API; Core stores nothing itself; /saved/ is ours (wf_1300c5fa-74f) |
+| Card/area sections addContextCardSection, areaPageSection (changelog.d/2346, 2344) | not used | host-app API; our pages link out instead |
+| Atlas markers layerPresentation, News hostFarView (changelog.d/2237, 2406, 2438) | not used | host-app options; listed in ops/engine-needs.md |
+| Data age instead of STALE (changelog.d/2408) | inside the globe | our page age text not checked against it (guess: differs) |
+| Valhalla routing.endpoint (changelog.d/2399) | engine default (no routing config in our code) | - |
 - Reviewers (ChatGPT, critic, Claude) judge whether a page MATCHES the engine and works; they never choose a colour, font, size or part. A review that proposes a non-engine look is overruled unless it brings measured proof.
 The site was redesigned ~7 times in ~10 days. This design is FROZEN for first release. A change needs a documented defect, evidence, or an owner request, and edits this file first. One build, not three prototypes. Spare height stays unused.
 
