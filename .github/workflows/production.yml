@@ -1,6 +1,6 @@
 name: production
 # Builds the real site (godsatlas.com) with fresh feeds and deploys it to Cloudflare Pages.
-# Daily cron = full refresh (feeds + camera health). Hand-started = code change, reuses last data (owner 12-17). Nothing else starts it.
+# Daily cron = feeds + camera health. Hand-started = feeds refreshed (12-17: reusing the saved copy shipped 7-day-old quakes live), camera health reused. Nothing else starts it.
 # The site stays HIDDEN from search (noindex on every page, robots.txt Disallow, empty sitemap) until the owner sets the repository
 # variable LAUNCH to the value live (Settings > Secrets and variables > Actions > Variables).
 on:
@@ -75,7 +75,6 @@ jobs:
           restore-keys: layers-
       - name: Refresh feeds and camera lists (ops/importers/run-all.json; each importer runs alone with its own time limit; a failed one keeps its last committed rows and never stops the deploy; `required` in run-all.json only picks an error or a warning annotation, because this step has continue-on-error)
         id: importers
-        if: github.event_name == 'schedule' || inputs.refresh
         continue-on-error: true
         env:
           OPENAQ_API_KEY: ${{ secrets.OPENAQ_API_KEY }}
@@ -131,7 +130,6 @@ jobs:
           done
           test -n "$ok" || { echo "no passing site.yml run covers $GITHUB_SHA (paths site.yml tests changed since its last tested commit; wait for site.yml)"; exit 1; }
       - name: Refresh the 15-minute feeds right before the build (closures, chain controls, signs, BC events; fetched at the start they were always too old and never shown)
-        if: github.event_name == 'schedule' || inputs.refresh
         continue-on-error: true
         run: node ops/importers/run-all.mjs --only=caltrans-conditions,drivebc-events
       # 12-12: the scoreboard was only run by hand on a 2-day-old layers.json. Now each deploy scores THIS fetch

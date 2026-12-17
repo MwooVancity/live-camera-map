@@ -7,8 +7,8 @@ import { readFileSync } from 'node:fs';
 const y = readFileSync(new URL('../../.github/workflows/production.yml', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
 const stepIf = (name) => { const i = y.indexOf(`- name: ${name}`); assert.ok(i > 0, name); return y.slice(i, y.indexOf('\n      - ', i + 1)); };
 
-test('feed refresh and 15-minute feeds run only on schedule or refresh=true', () => {
-  for (const n of ['Refresh feeds and camera lists', 'Refresh the 15-minute feeds']) assert.match(stepIf(n), /if: github\.event_name == 'schedule' \|\| inputs\.refresh/, n);
+test('feeds are always refreshed (12-17: a reused saved copy shipped 7-day-old quakes live); only camera health is reused on hand deploys', () => {
+  for (const n of ['Refresh feeds and camera lists', 'Refresh the 15-minute feeds']) assert.doesNotMatch(stepIf(n), /if: github\.event_name == 'schedule'/, n);
   assert.match(y, /refresh: \{[^}]*type: boolean, default: false/);
 });
 
