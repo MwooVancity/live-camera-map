@@ -20,7 +20,7 @@ OVERNIGHT 12-17 (owner asleep: "make sure you're not missing anything"). Per fin
   7 morning report: every item done (with proof id), failed, skipped, owner-only; never "done" without proof.
 DEEP AUDIT 12-17: 84 findings in docs/verifications/audit-2026-12-17.md (backlog; mark each fixed there). Wave 1 running: guards 35-37/44/55-56, dead tests 38-42, map server 1-2/4-6/9. Next: security 46-53 (npm audit critical astro, root SSH, token scope, CSP unsafe-inline) after quake builder; then data/git bloat 23-34, docs 54-66, importers 68-70.
 FACTORY 12-17 (owner: 5-step not enforced): hooks check wording, nothing measures waste. NEXT: ops/budgets.json (code deploy <=10 min, daily <=30, Actions min/week, no duplicate test/build per commit, failure emails/day) + check on real gh run data that turns red. Quick deploy 5ad14a1: measure first hand-started run.
-VERIFIER OPEN 12-17 (docs/verifications/61c19a8.md): no-dispatch test only matches literal 'gh workflow run production' (miss API/workflow_run); test does not prove the daily cron is the only one; hand deploy drops /scoreboard.json and reuses camera health of any age; budget counts clock not billed minutes; gev-update.yml:3 says every 3 h.
+VERIFIER OPEN 12-17: items in docs/verifications/61c19a8.md (full line archived)
 VERIFIER fbdd2d5 notes: docs/archive/PLAN-archive-2026-12-15.md
 LICENCE globe still (Esri to OSM, decided 12-17): docs/archive/PLAN-archive-2026-12-15.md
 OWNER-ONLY 12-17: OSM globe still live, credited. openstreetmap imagePermission stays 'unverified' until Mike adds it to data/owner-approvals.json imageApprovals (rule 2). DriveBC + Esri rows 'restricted'; imageDenied blocks their <img> (site/tests/licence-pictures.test.mjs).
@@ -42,6 +42,7 @@ PICTURES 12-17 (913c818, verifier PASS): ALL 6,292 camera pictures now link-only
 PIC-IDS OPEN: fix page-gate id match (caltrans, digitraffic; wsdot/odot no row) before any restore. See docs/source-audits/2026-12-17-camera-picture-terms.md
 DEPLOY 12-17 09:35 run 50022000310 success, 13.5 min (budget 10, open). Live /cameras/canada/british-columbia/vancouver/ 0 <img>, title "54 official links" (curl 10:00; earlier /cities/ URL was a 404, my error).
 CRITIC r7 12-17: home PASS phone+desktop (desktop empty area left of still; phone header logo only). OPEN: re-judge /layers/hazards/ + /cameras/canada/british-columbia/vancouver/; 404 page footer touches edges on phone. Sitemap is empty (check before go-live).
+CRITIC r7b: Vancouver city PASS; hazards hub REJECT: light search box (fixed, test site/tests/critic-r7), Wildfires/Hurricanes cards show bare UNAVAILABLE (OPEN: DESIGN says last good value + age). Mono-font note wrong: engine uses JetBrains Mono.
 OPEN other: engine hashed assets no-cache (set immutable); map search coords only; no-WebGL frame on layer pages; brand tests skip when unbuilt; commercial gate before ads; wildfire coverage note; status 90% vs catalogue; region slugs calgary/laval, montreal dup.
 LOGO: interim cyan ring live; NEXT design a God's Atlas mark, phone + desktop shots, critic PASS, replace site/public/logo.svg.
 HOW WE CHECK: SPEC S41 + ARCHITECTURE.md "How a change is proven" (owner 12-16: screenshots are part of the design). Todo: review step for flagged shots; 10-layer screenshot gate in gev-update.

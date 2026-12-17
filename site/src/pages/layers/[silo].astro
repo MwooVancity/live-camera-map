@@ -61,7 +61,10 @@ const hrs = (t) => { const h = Math.round((Date.now() - Date.parse(t)) / 36e5); 
 </Base>
 <style>
   .rows { list-style: none; padding: 0; margin: 12px 0; } .rows li { border-bottom: 1px solid var(--glass-line); } .rows a { display: flex; align-items: center; min-height: 44px; }
-  #hub-q { width: 100%; max-width: 36rem; min-height: 44px; }
+  /* same dark field as the earthquake template's .find input ([layer].astro:94) */
+  #hub-q { width: 100%; max-width: 36rem; box-sizing: border-box; min-height: 44px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; background: rgba(255, 255, 255, 0.05); color: #e8eaed; font: 16px var(--font-body); }
+  #hub-q::placeholder { color: #dde2ea; }
+  #hub-q:focus { outline: none; border-color: rgba(170, 232, 255, 0.55); background: rgba(255, 255, 255, 0.09); }
   .hz { list-style: none; padding: 0; margin: 24px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   @media (min-width: 900px) { .hz { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .hz li { background: var(--glass); border: 1px solid var(--glass-line); border-radius: 12px; }
