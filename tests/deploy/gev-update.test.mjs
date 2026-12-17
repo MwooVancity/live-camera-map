@@ -35,17 +35,14 @@ test('the job that runs GEV code has no write token, and the deploy runs GEV onl
   assert.ok(at > 0);
   assert.ok(!/contents: write|secrets\./.test(check));
   assert.ok(!/git clone|npm |docker/.test(pin));
-  // production no longer builds GEV (static map deleted 12-16); gev-update builds it only in the sandbox
-  const p = readFileSync('.github/workflows/production.yml', 'utf8');
-  assert.ok(!/npx vite build|build-static-map\.mjs gev|build-map-sandboxed/.test(p));
-  assert.ok(y.includes('build-map-sandboxed.sh') && (readFileSync('ops/deploy/build-map-sandboxed.sh', 'utf8').match(/-e MAPILLARY_CLIENT_TOKEN/g) || []).length === 2);
+  // the static map build is deleted (12-17): no workflow builds the engine outside the server stack
+  for (const f of ['production.yml', 'gev-update.yml']) assert.ok(!/npx vite build|build-static-map|build-map-sandboxed/.test(readFileSync('.github/workflows/' + f, 'utf8')), f);
 });
 
 // owner 12-16 rule 10: only "won't build or start" holds an engine update; the live map is the server stack, not the old static build (12-17)
-test('only the real server stack holds an engine update; a static-build failure turns the run red instead', () => {
+test('only the real server stack holds an engine update; no static build step is left', () => {
   const y = readFileSync('.github/workflows/gev-update.yml', 'utf8');
   const ok = y.slice(y.indexOf('- id: ok'), y.indexOf('run:', y.indexOf('- id: ok')));
   assert.match(ok, /steps\.server\.outcome == 'success'/);
-  assert.doesNotMatch(ok, /steps\.build\.outcome/);
-  assert.match(y, /steps\.build\.outcome \}\}" = success \] \|\| bad="\$bad static-build"/);
+  assert.doesNotMatch(y, /steps\.(build|look)\.|static-map\.test|map-sw\.test/);
 });

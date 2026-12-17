@@ -56,25 +56,13 @@ jobs:
         if: steps.pick.outputs.new
         continue-on-error: true
         run: node ops/deploy/gev-update-gate.mjs "$RUNNER_TEMP/gev-old" gev
-      - id: build
-        name: Build it as the deploy does
-        if: steps.pick.outputs.new
-        continue-on-error: true
-        run: sh ops/deploy/build-map-sandboxed.sh "$RUNNER_TEMP/map"
       - id: tests
         name: Tests
         if: steps.pick.outputs.new
         continue-on-error: true
         run: |
           node tests/immutability/check.mjs
-          GEV_DIR=gev node --test tests/immutability/pin-update.test.mjs tests/licensing/licensing.test.mjs tests/exclusion/exclusion.test.mjs tests/deploy/static-map.test.mjs tests/deploy/map-sw.test.mjs
-      - id: look
-        name: Open it in a browser
-        if: steps.pick.outputs.new
-        continue-on-error: true
-        run: |
-          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y > /dev/null && npm i --no-audit --no-fund playwright-core@1.56.0
-          node "$GITHUB_WORKSPACE/ops/deploy/map-smoke.mjs" "$RUNNER_TEMP/map/map-dist"
+          GEV_DIR=gev node --test tests/immutability/pin-update.test.mjs tests/licensing/licensing.test.mjs tests/exclusion/exclusion.test.mjs
       - id: server
         name: Start the real server stack (the compose file live.godsatlas.com runs) and open it in a browser
         if: steps.pick.outputs.new
@@ -85,11 +73,12 @@ jobs:
           GEV_EMBED_FRAME_ANCESTORS: http://localhost:8080
         run: |
           docker compose -f ops/deploy/docker-compose.yml up -d --build --wait --wait-timeout 900 gev proxy
-          cd "$RUNNER_TEMP/pw" && BRAND_WARN="$RUNNER_TEMP/brand-leak.txt" node "$GITHUB_WORKSPACE/ops/deploy/map-smoke.mjs" http://localhost:8080/
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y > /dev/null && npm i --no-audit --no-fund playwright-core@1.56.0
+          BRAND_WARN="$RUNNER_TEMP/brand-leak.txt" node "$GITHUB_WORKSPACE/ops/deploy/map-smoke.mjs" http://localhost:8080/
       - id: ok
         # Owner 12-16 HARD RULE: never block an engine update. Only a build or start failure holds it (the live map would go down);
         # terms, tests, browser and brand problems ship and turn the run red so Claude fixes them the same day.
-        # 12-17: only the real server stack (what live.godsatlas.com runs) holds an update; the old static build no longer serves anyone, so its failure only turns the run red.
+        # 12-17: only the real server stack (what live.godsatlas.com runs) holds an update; the old static build is deleted.
         if: steps.pick.outputs.new && steps.server.outcome == 'success'
         run: echo "pin=${{ steps.pick.outputs.new }}" >> "$GITHUB_OUTPUT"
       - name: Alerts (never hold the update; red = Claude fixes it the same day)
@@ -97,15 +86,13 @@ jobs:
         run: |
           bad=""
           [ "${{ steps.terms.outcome }}" = success ] || bad="$bad terms(licence change: switch that source off)"
-          [ "${{ steps.build.outcome }}" = success ] || bad="$bad static-build"
           [ "${{ steps.tests.outcome }}" = success ] || bad="$bad tests"
-          [ "${{ steps.look.outcome }}" = success ] || bad="$bad browser"
           [ -s "$RUNNER_TEMP/brand-leak.txt" ] && bad="$bad brand($(head -c 120 "$RUNNER_TEMP/brand-leak.txt"))"
           if [ -n "$bad" ]; then echo "::error::engine update shipped with:$bad"; exit 1; fi
       - name: A refused version is normal; red when the pin is over 7 days old (12-15; was 21; candidates are 3+ days old by design)
         if: steps.pick.outputs.new && steps.ok.outcome != 'success'
         run: |
-          echo "::warning::refused: terms=${{ steps.terms.outcome }} build=${{ steps.build.outcome }} tests=${{ steps.tests.outcome }} browser=${{ steps.look.outcome }} server=${{ steps.server.outcome }}"
+          echo "::warning::refused: terms=${{ steps.terms.outcome }} tests=${{ steps.tests.outcome }} server=${{ steps.server.outcome }}"
           PINNED=$(git -C "$RUNNER_TEMP/gev-old" show -s --format=%ct HEAD)
           [ $(( $(date +%s) - PINNED )) -lt $((7 * 86400)) ]
   pin:

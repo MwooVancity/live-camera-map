@@ -147,7 +147,7 @@ const OLD_SUB_FILTER = [["God's Eye View", "God's Atlas"], ['content="God\'s Eye
   ['Back to GEV', 'Back to the map'], ['GEV CHAT', 'MAP CHAT'], ['GEV Story', 'Map Story'],
   ['Live spatial intelligence in the browser.', 'Official traffic cameras and live world data on one map.']];
 test('brand: rebrand() covers every old sub_filter string, and the proxy no longer rewrites or blanks headers', async () => {
-  const { rebrand } = await import('../../ops/deploy/build-static-map.mjs');
+  const { rebrand } = await import('../../ops/deploy/rebrand-dist.mjs');
   for (const [from, to] of OLD_SUB_FILTER) assert.equal(rebrand(` x ${from} x `), ` x ${to} x `, from);
   const conf = read('ops/proxy/nginx.allowlist.conf');
   for (const s of ['sub_filter', 'Accept-Encoding ""', 'If-None-Match ""', 'If-Modified-Since ""']) assert.ok(!conf.includes(s), `still in nginx: ${s}`);

@@ -1,15 +1,91 @@
-// Renames God's Eye View to God's Atlas in a built engine folder (server preview build; the static build does the same in
-// build-static-map.mjs). Usage: node ops/deploy/rebrand-dist.mjs <dist folder>. Cesium files and the licence are skipped.
+// Renames God's Eye View to God's Atlas in a built engine folder (server preview build), after removing restricted files and
+// failing if restricted data is still in it (the container build stops: no map rather than a map with restricted data). Usage: node ops/deploy/rebrand-dist.mjs <dist folder>. Cesium files and the licence are skipped.
 // A changed file under assets/ gets a new name (12-13): Cloudflare caches assets/ for a year by name, so a rebrand change under
 // the old name never reached visitors (ships credit stayed "AISStream.io" at the edge). Files that point at a renamed file change
 // too, so they are renamed in turn until nothing changes. index.html is served no-cache, so it picks up the new names at once.
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync, renameSync, statSync, writeFileSync, existsSync, copyFileSync } from 'node:fs';
-import { basename, dirname, join, relative, sep } from 'node:path';
+import { readdirSync, readFileSync, renameSync, statSync, writeFileSync, existsSync, copyFileSync, rmSync } from 'node:fs';
+import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { rebrand } from './build-static-map.mjs';
 
 const walk = (d) => readdirSync(d).flatMap((e) => { const p = join(d, e); return statSync(p).isDirectory() ? walk(p) : [p]; });
+
+// Map wording. Owner 2026-12-06: "We're not God's eye view, we're God's atlas. Change it all." The built copy's visible
+// name becomes God's Atlas; credit stays on the site footer and /globe/. GEV is MIT: upstream files untouched, the built copy
+// is edited, licence ships as /LICENSE-gods-eye-view.txt (that file is never rebranded).
+export const BRAND = [
+  [/God('|&#39;|&#x27;|’|\\')s Eye(?: View)?(?![\w-])/g, (_, q) => `God${q}s Atlas`], // keeps the original apostrophe form, so quoting in HTML/JS stays valid
+  [/NO PLACE LEFT BEHIND/g, 'PUBLIC CAMERA LINKS, ONE MAP'],
+  // translations are keyed by the English text: after the key above is renamed, its translated value ("KEIN ORT BLEIBT ZURÜCK"...) still showed (audit 12-13)
+  [/("PUBLIC CAMERA LINKS, ONE MAP"\s*:\s*)"[^"]*"/g, '$1"PUBLIC CAMERA LINKS, ONE MAP"'],
+  [/ENTER GOD MODE/g, 'EXPLORE THE MAP'],
+  [/Live spatial intelligence in the browser\./g, 'Official traffic cameras and live world data on one map.'],
+  // ships come from Open Waters since 12-13 (AISSTREAM_URL in compose); their permission asks for this exact credit (data/source-permissions.json openwaters-ais)
+  [/Live vessels \(AIS\): ' \+\s*'<a href="https:\/\/aisstream\.io" target="_blank" rel="noopener">AISStream\.io<\/a>'/g, "Vessel positions: ' + '<a href=\"https://openwaters.io/ais/\" target=\"_blank\" rel=\"noopener\">Open Waters AIS</a>'"],
+  [/Live vessels \(AIS\): <a href="https:\/\/aisstream\.io" target="_blank" rel="noopener">AISStream\.io<\/a>/g, 'Vessel positions: <a href="https://openwaters.io/ais/" target="_blank" rel="noopener">Open Waters AIS</a>'],
+  [/GEV Stories/g, 'Map Stories'],
+  [/Talk to GEV/g, 'Talk to the map'],
+  [/\bask GEV\b/g, 'ask the map'],
+  [/\bAsk GEV\b/g, 'Ask the map'],
+  [/\bMessage GEV\b/g, 'Message the map'], [/\bOpen(ed)? in GEV\b/g, 'Open$1 in the map'], [/\bOpen this moment in GEV\b/g, 'Open this moment in the map'],
+  [/\bBack to GEV\b/g, 'Back to the map'], [/\bGEV CHAT\b/g, 'MAP CHAT'], [/\bGEV Story\b/g, 'Map Story'],
+  // the header wordmark is split in two pieces ("GOD'S EYE " + accent "VIEW"), which the rule above misses (seen live 2026-12-11, SPEC S28)
+  [/GOD('|\\')S EYE (?=["<`])/g, (_, q) => `GOD${q}S `], // engine 12-16 (Vite 8) writes text in backticks
+  [/(class:`title-accent`\},)`VIEW`/g, '$1`ATLAS`'],
+  // new engine tagline (seen in the 12-16 browser-run screenshot, SPEC S28)
+  [/YOUR WINDOW TO THE WORLD/g, 'PUBLIC CAMERA LINKS, ONE MAP'], [/Your window to the world/g, 'Public camera links, one map'],
+  [/("Public camera links, one map"\s*:\s*)"[^"]*"/g, '$1"Public camera links, one map"'],
+  [/("title-accent"\},")VIEW"/g, '$1ATLAS"'], [/(<span class="title-accent">)VIEW(<\/span>)/g, '$1ATLAS$2'],
+  [/(\("b",null,")VIEW"/g, '$1ATLAS"'], [/<b>VIEW<\/b>/g, '<b>ATLAS</b>'],
+];
+export function rebrand(text) { return BRAND.reduce((s, [re, to]) => s.replace(re, to), text); }
+
+// Same list as deny-built-restricted-data in data/proxy-allowlist.json (plus the camelCase loader chunks it also names).
+const RESTRICTED_NAME = /(^|\/)(cable-geo|landing-point-geo|ucs_satellites|imaging_sensors|cctv_ground_heights)(-[A-Za-z0-9_-]{8})?\.(json|js|geojson)$|(^|\/)(ucsSatellites|imagingSensors)-[A-Za-z0-9_-]{8}\.(json|js)$|(^|\/)events(\/|$)|telegeography_submarine_cables/;
+// Source files (inside the GEV checkout) whose CONTENT must not be anywhere in the output, under any name.
+export const RESTRICTED_SOURCES = ['src/data/local_data/telegeography_submarine_cables', 'src/data/local_data/ucs_satellites', 'src/data/local_data/imaging_sensors', 'src/data/local_data/cctv_ground_heights', 'public/events'];
+const relOf = (base, f) => relative(base, f).split(sep).join('/');
+const sha = (b) => createHash('sha256').update(b).digest('hex');
+
+// Distinctive values (long decimals, long strings) from a restricted text file; survives renaming and re-minifying.
+function fingerprints(text) {
+  const all = [...new Set(text.match(/-?\d{1,3}\.\d{5,}|"[^"\\\n]{24,120}"/g) || [])].map((t) => t.replace(/^"|"$/g, ''));
+  const step = Math.max(1, Math.floor(all.length / 200));
+  return all.filter((_, i) => i % step === 0).slice(0, 200);
+}
+
+export function restrictedProblems(outDir, gevDir) {
+  const problems = [], marks = [], hashes = new Map();
+  for (const s of RESTRICTED_SOURCES) {
+    if (!existsSync(join(gevDir, s))) { problems.push(`restricted source folder missing in the GEV checkout, cannot check content: ${s}`); continue; }
+    for (const f of walk(join(gevDir, s))) {
+      if (/(README\.md|source\.json)$/i.test(f)) continue;
+      const buf = readFileSync(f), name = relOf(gevDir, f);
+      hashes.set(sha(buf), name);
+      if (/\.(json|geojson|geojsonl)$/.test(f)) marks.push([name, fingerprints(buf.toString('utf8'))]);
+    }
+  }
+  const outFiles = walk(outDir);
+  const texts = [];
+  for (const f of outFiles) {
+    const name = relOf(outDir, f), buf = readFileSync(f);
+    if (RESTRICTED_NAME.test(name)) problems.push(`restricted file in output: ${name}`);
+    if (hashes.has(sha(buf))) problems.push(`restricted content in output: ${name} is a copy of ${hashes.get(sha(buf))}`);
+    if (/\.(json|js|geojson|geojsonl|txt|html|czml)$/.test(f) && !name.startsWith('cesium/')) texts.push([name, buf.toString('utf8')]);
+  }
+  // 20 or more of one file's sampled values (or half, for small files) inside one output file = that data was copied in.
+  for (const [src, list] of marks) {
+    const need = Math.max(3, Math.min(20, Math.ceil(list.length / 2)));
+    for (const [name, text] of texts) {
+      let hit = 0;
+      for (const m of list) if (text.includes(m) && ++hit >= need) { problems.push(`restricted content in output: ${name} contains data from ${src}`); break; }
+    }
+  }
+  return problems;
+}
+
+// Restricted files by name are removed (the proxy also refuses them: data/proxy-allowlist.json deny-built-restricted-data).
+export function stripRestricted(dir) { for (const f of walk(dir)) if (RESTRICTED_NAME.test(relOf(dir, f))) rmSync(f); }
 
 export function rebrandDist(dir) {
   const rel = (f) => relative(dir, f).split(sep).join('/');
@@ -48,6 +124,9 @@ export function rebrandDist(dir) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const dir = process.argv[2];
   if (!dir) { console.error('usage: rebrand-dist.mjs <dist folder>'); process.exit(2); }
+  stripRestricted(dir);
+  const problems = restrictedProblems(dir, dirname(resolve(dir))); // dist sits inside the engine checkout (/app/dist)
+  if (problems.length) { console.error(`restricted data in the map build:\n${problems.join('\n')}`); process.exit(1); }
   const { changed, renamed } = rebrandDist(dir);
   console.log(`rebrand-dist: ${changed} files renamed to God's Atlas in ${dir}; ${renamed} asset files given new names`);
 }

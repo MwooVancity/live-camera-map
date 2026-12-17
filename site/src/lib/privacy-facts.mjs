@@ -8,8 +8,7 @@ export const MAP_BROWSER_HOSTS = [
   { host: 'terrain.reearth.land', what: 'terrain height data', file: 'src/maps/keylessTerrain.js' },
   { host: 'services.arcgisonline.com', what: 'Esri satellite pictures (measured on a normal map load and offered as a map style the visitor can pick)', file: 'src/render/cesium/mapImagery.js' },
 ];
-// Hosts the engine contacts only when a visitor turns the layer on. This same list opens them in the static map's content policy
-// (ops/deploy/build-static-map.mjs), so a layer cannot be opened without being named on /privacy/. permId = the enabled row in data/source-permissions.json.
+// Hosts the engine contacts only when a visitor turns the layer on, each named on /privacy/. permId = the enabled row in data/source-permissions.json.
 export const MAP_LAYER_HOSTS = [
   { host: 'photon.komoot.io', what: 'place search in the map: the words a visitor types into the map search box are sent to Photon (komoot), only while searching', permId: 'photon-komoot' },
   { host: 'www.youtube-nocookie.com', what: 'NASA ISS live video players, loaded only when a visitor presses Play (YouTube privacy-enhanced embed)', permId: 'nasa-iss-live-streams-on-youtube-youtube-nocookie-com-embed-robouhfpuru-m3hklzjv' },
@@ -25,7 +24,7 @@ export const MAP_LAYER_HOSTS = [
   { host: 'www.opensnowmap.org', what: 'the Ski Pistes layer (OpenSnowMap)', permId: 'opensnowmap-www-opensnowmap-org' },
   ...['gibs-a', 'gibs-b', 'gibs-c', 'wvs', 'cmr'].map((h) => ({ host: `${h}.earthdata.nasa.gov`, what: 'the Recent Imagery layer (NASA)', permId: 'nasa-gibs-wmts-tiles-worldview-snapshots-and-nasa-cmr-granule-catalog' })),
   { host: 'nowcoast.noaa.gov', what: 'rain radar, clouds and lightning (NOAA nowCOAST), when that layer is on', permId: 'noaa-nowcoast-observed-weather-nowcoast-noaa-gov-geoserver-observations-weather-', browserServer: true },
-  // browserServer: GEV's own request code runs in the visitor's browser and asks the source directly (ops/deploy/map-sw)
+  // browserServer: GEV's own request code runs in the visitor's browser and asks the source directly
   { host: 'gbfs.lyft.com', what: 'bike share stations near the view', permId: 'gbfs-lyft-bcycle-social-bicycles-pbsc', browserServer: true },
   { host: 'gbfs.bluebikes.com', what: 'bike share stations near the view', permId: 'gbfs-lyft-bcycle-social-bicycles-pbsc', browserServer: true },
   { host: 'gbfs.bcycle.com', what: 'bike share stations near the view', permId: 'gbfs-lyft-bcycle-social-bicycles-pbsc', browserServer: true },

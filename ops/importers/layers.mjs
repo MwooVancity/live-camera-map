@@ -173,7 +173,7 @@ export const PARTS = {
     },
   },
   // Acartia whale and dolphin sightings, Salish Sea (CC BY 4.0, provider credited). Engine way (ARCHITECTURE.md rule 1): read our copy of the engine's
-  // /api/acartia/sightings (gev-snapshots.mjs); the engine fetches, caches, backs off, coarsens positions and drops unknown species and old rows.
+  // /api/acartia/sightings (the live map server's own route); the engine fetches, caches, backs off, coarsens positions and drops unknown species and old rows.
   whales: {
     perm: ['acartia-acartia-io-api-v1-sightings-current'], url: MAP + 'acartia/sightings', mayBeEmpty: true,
     read: (d) => {
@@ -339,7 +339,7 @@ export const PARTS = {
   },
   // military aircraft broadcasting their position now (adsb.lol /v2/mil)
   milair: {
-    perm: ['adsb-lol', 'plane-alert-db'], url: MAP + 'military', // engine way: our copy of GEV's /api/military (gev-snapshots.mjs)
+    perm: ['adsb-lol', 'plane-alert-db'], url: MAP + 'military', // engine way: the live map server's own /api/military
     read: (d) => { const PA = JSON.parse(readFileSync(join(ROOT, 'data', 'reference', 'plane-alert.json'), 'utf8')).rows; const rows = list(d?.ac, 'milair').map((a) => ({ pa: PA[String(a.hex || '').toLowerCase()] || null, flight: s(String(a.flight || '').trim(), 12), reg: s(a.r, 16), type: s(a.t, 12), feet: typeof a.alt_baro === 'number' ? a.alt_baro : null, knots: num(a.gs == null ? null : Math.round(a.gs)), squawk: s(a.squawk, 6), lat: num(a.lat), lon: num(a.lon) })).filter((r) => r.lat !== null && r.lon !== null); return { asof: iso(d?.now), rows }; },
   },
   // Germany weather warnings in force, one per county and warning, at the county's centre (DWD, CC BY 4.0)

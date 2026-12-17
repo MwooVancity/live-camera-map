@@ -3,11 +3,49 @@
 // once that file has rows, STOPS loading its own packs unless CCTV_FORCE_AUSTIN=1 (same file, needsLiveSources).
 // docker-compose.preview.yml runs this inside the gev container before the build and sets both variables.
 // Usage: node ops/deploy/ga-cameras.mjs <out.json>
-import { writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { cctvSources, registryRows } from './build-static-map.mjs';
+import { buildRows, PERMISSION_ROW } from '../exports/camera-exports.mjs';
 import { GEV_PACKS } from '../importers/lib/gevpacks.mjs';
+import { isEnabled } from '../../tests/licensing/gate.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+
+// Default safety ceiling of cctvSources; engineCameras passes ENGINE_FILE_CAP.
+export const CAMERA_CAP = 40000;
+// Registry rows in the shape of GEV's GET /api/cctv/sources. sourceKind 'quebec-*' = GEV asks for no frame and shows the credit plus
+// a link to sourceUrl (cctv/model.js isBrowserOverlayCamera); no url/snapshotUrl is written; http-only rows are left out.
+export function cctvSources(rows, cap = CAMERA_CAP) {
+  const lanes = new Map();
+  for (const r of rows) if (String(r.official_url).startsWith('https://')) (lanes.get(r.source_id) || lanes.set(r.source_id, []).get(r.source_id)).push(r);
+  const picked = [], queues = [...lanes.values()];
+  for (let i = 0; picked.length < cap && queues.some((q) => i < q.length); i++) for (const q of queues) if (i < q.length && picked.length < cap) picked.push(q[i]); // round-robin, like GEV's cap.js: a cap thins every source, drops none
+  return {
+    trimmedPacks: [],
+    sources: picked.map((r) => ({
+      id: r.camera_id, pack: r.source_id, name: r.name, city: r.city || r.region, cityId: '', provider: r.source_name,
+      lat: r.lat, lon: r.lon, feedType: 'image', sourceKind: 'quebec-link-only', sourceUrl: r.official_url, browserMediaUrl: '',
+      headingConfidence: 'low', license: r.licence, credit: r.attribution, groundHeights: null,
+    })),
+  };
+}
+
+// The map shows what the directory already lists as links. The downloadable-list gate (buildRows) is stricter, so two groups
+// are opened for the map only, and the downloads stay as they are: GEV's usable packs that have no permission row (owner rule
+// 2026-11-26 "GEV SAYS USABLE = USE IT") and Georgia 511 while its owner-approval row (2026-11-25, link-only) stays enabled.
+export function mapOnlySources(perms, now = new Date()) {
+  const rowed = new Set(perms.map((p) => p.id));
+  const open = new Set(GEV_PACKS.map((p) => p.sourceId).filter((id) => !rowed.has(PERMISSION_ROW[id] || id)));
+  for (const [row, src] of [['georgia-511-cameras', 'georgia-511'], ['idaho-511-cameras', 'idaho-511'], ['udot-cameras', 'udot-traffic'], ['az-511-cameras', 'az-511'], ['wi-511-cameras', 'wi-511'], ['ak-511-cameras', 'ak-511'], ['mb-511-cameras', 'mb-511'], ['nb-511-cameras', 'nb-511'], ['ohgo-cameras', 'ohgo']]) if (isEnabled(perms.find((p) => p.id === row), now)) open.add(src); // owner-approved link-only rows (2026-11-25, 2026-12-06)
+  return open;
+}
+export function registryRows(root = ROOT) {
+  const j = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
+  const c = j('data/camera-registry/cameras.json'), s = j('data/camera-registry/sources.json');
+  const perms = j('data/source-permissions.json').sources;
+  return buildRows(c.cameras || c, s.sources || s, {}, perms, new Date(), NaN, mapOnlySources(perms)).rows;
+}
 
 // The engine's server catalog shares one cap across packs (CCTV_MAX_SOURCES_CEILING 8000 in gev cctv/constants.js).
 export const ENGINE_FILE_CAP = 2700; // ponytail: engine hard ceiling 8000 (cctv/constants.js); its own packs used 5,268 on 12-17, ours fill the rest. Over 8000 the engine thins round-robin, nothing breaks.

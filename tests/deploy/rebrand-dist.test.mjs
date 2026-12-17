@@ -1,9 +1,11 @@
 // A rebranded asset must get a new name, or Cloudflare keeps serving the old copy for a year (12-13 ships credit).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { rebrandDist } from '../../ops/deploy/rebrand-dist.mjs';
 
 test('changed assets and every file pointing at them get new names; untouched files keep theirs', () => {
@@ -28,7 +30,7 @@ test('changed assets and every file pointing at them get new names; untouched fi
 });
 
 test('engine 12-16 header (backtick strings) and new tagline are renamed', async () => {
-  const { rebrand } = await import('../../ops/deploy/build-static-map.mjs');
+  const { rebrand } = await import('../../ops/deploy/rebrand-dist.mjs');
   const live = "Y(`span`,{id:`title-wordmark`,translate:`no`},[Z(`GOD'S EYE `),Y(`span`,{class:`title-accent`},`VIEW`)],-1))]),Y(`p`,WYn,G(K(U)(`YOUR WINDOW TO THE WORLD`)),1)";
   const out = rebrand(live);
   assert.ok(out.includes("Z(`GOD'S `)") && out.includes('`title-accent`},`ATLAS`') && out.includes('PUBLIC CAMERA LINKS, ONE MAP'), out);
@@ -43,4 +45,59 @@ test('our logo replaces the engine logo and favicon (owner 12-16)', () => {
   const ours = readFileSync(new URL('../../site/public/logo.svg', import.meta.url), 'utf8');
   for (const f of ['logo.svg', 'favicon.svg']) assert.equal(readFileSync(join(d, f), 'utf8'), ours, f);
   rmSync(d, { recursive: true, force: true });
+});
+
+test('the built map carries our name and the Open Waters ships credit their permission asks for', async () => {
+  const { rebrand } = await import('../../ops/deploy/rebrand-dist.mjs');
+  // owner 2026-12-06: "We're not God's eye view, we're God's atlas. Change it all."
+  assert.equal(rebrand(`<title>God's Eye View</title>`), `<title>God's Atlas</title>`);
+  assert.equal(rebrand('{"NO PLACE LEFT BEHIND":"KEIN ORT BLEIBT ZURÜCK"}'), '{"PUBLIC CAMERA LINKS, ONE MAP":"PUBLIC CAMERA LINKS, ONE MAP"}');
+  assert.equal(rebrand(`[te("GOD'S EYE "),X("span",{class:"title-accent"},"VIEW")]`), `[te("GOD'S "),X("span",{class:"title-accent"},"ATLAS")]`);
+  assert.equal(rebrand(`a='God\\'s Eye View'`), `a='God\\'s Atlas'`, 'escaped JS apostrophe kept');
+  assert.equal(rebrand('God&#39;s Eye View'), 'God&#39;s Atlas', 'HTML entity kept');
+  assert.equal(rebrand('gods-eye-view'), 'gods-eye-view', 'URLs and ids untouched');
+  const out = rebrand(`{key:"aisstream",html:'Live vessels (AIS): <a href="https://aisstream.io" target="_blank" rel="noopener">AISStream.io</a>'}`);
+  assert.ok(out.includes('Vessel positions: <a href="https://openwaters.io/ais/" target="_blank" rel="noopener">Open Waters AIS</a>'), out);
+});
+
+// The vite config stubs the Bhote Koshi data (CC BY-NC); the container build (docker-compose.preview.yml -> rebrand-dist.mjs) fails if it,
+// or any other restricted source, is still in dist under any name.
+const SECRET = Array.from({ length: 40 }, (_, i) => [85.123456 + i, 28.654321 + i]);
+const put = (root, p, text) => { mkdirSync(join(root, p, '..'), { recursive: true }); writeFileSync(join(root, p), text); };
+async function fakeEngine(extra = {}) {
+  const { RESTRICTED_SOURCES } = await import('../../ops/deploy/rebrand-dist.mjs');
+  const up = mkdtempSync(join(tmpdir(), 'rbchk-'));
+  for (const [i, dir] of RESTRICTED_SOURCES.entries()) put(up, `${dir}/data${i}.json`, JSON.stringify(SECRET.map(([a, b]) => [a + i * 100, b + i * 100])));
+  for (const [p, t] of Object.entries({ 'index.html': '<title>x</title>', 'assets/index-AAAAAAAA.js': 'ok()', 'assets/cable-geo-AAAAAAAA.json': '{}', 'events/e/event.json': '{}', ...extra })) put(up, `dist/${p}`, t);
+  return up;
+}
+const runCli = (dist) => spawnSync(process.execPath, [fileURLToPath(new URL('../../ops/deploy/rebrand-dist.mjs', import.meta.url)), dist], { encoding: 'utf8' });
+
+test('restricted files are removed; a clean build passes', async () => {
+  const up = await fakeEngine();
+  const r = runCli(join(up, 'dist'));
+  assert.equal(r.status, 0, r.stderr);
+  for (const p of ['assets/cable-geo-AAAAAAAA.json', 'events/e/event.json']) assert.ok(!existsSync(join(up, 'dist', p)), p);
+  rmSync(up, { recursive: true, force: true });
+});
+
+test('restricted content under another name fails the build (copy, or data inlined in a bundle)', async () => {
+  for (const extra of [{ 'assets/innocent.bin': JSON.stringify(SECRET) }, { 'assets/index-BBBBBBBB.js': `const p=${JSON.stringify(SECRET.slice(0, 30))};` }]) {
+    const up = await fakeEngine(extra), r = runCli(join(up, 'dist'));
+    assert.equal(r.status, 1); assert.match(r.stderr, /restricted content in output/);
+    rmSync(up, { recursive: true, force: true });
+  }
+});
+
+test('a missing restricted source folder fails closed (the content check would be blind)', async () => {
+  const { RESTRICTED_SOURCES } = await import('../../ops/deploy/rebrand-dist.mjs');
+  const up = await fakeEngine(); rmSync(join(up, RESTRICTED_SOURCES.at(-1)), { recursive: true });
+  const r = runCli(join(up, 'dist'));
+  assert.equal(r.status, 1); assert.match(r.stderr, /cannot check content/);
+  rmSync(up, { recursive: true, force: true });
+});
+
+test('the container build runs the check: vite build, then rebrand-dist, before the build marker', () => {
+  const y = readFileSync(new URL('../../ops/deploy/docker-compose.preview.yml', import.meta.url), 'utf8');
+  assert.match(y, /vite build [^']*&& node \/ga\/ops\/deploy\/rebrand-dist\.mjs \/app\/dist && touch dist\/\.ga-built/);
 });

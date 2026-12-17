@@ -24,7 +24,7 @@ export async function fetchJson(url) {
   try { return JSON.parse(body); } catch (e) { throw new Error(`invalid JSON (HTML or cut-off body?): ${e.message}`); }
 }
 
-// Engine way (ARCHITECTURE.md rule 1): our copy of the engine's /api/fire-perimeters (gev-snapshots.mjs); the engine pages NIFC, caches and backs off.
+// Engine way (ARCHITECTURE.md rule 1): the live map server's own /api/fire-perimeters; the engine pages NIFC, caches and backs off.
 export const ENGINE_URL = 'https://live.godsatlas.com/api/fire-perimeters';
 // Engine rows -> the NIFC feature shape buildDoc checks; a FeatureCollection passes through (fixtures).
 export function toCollection(d) {

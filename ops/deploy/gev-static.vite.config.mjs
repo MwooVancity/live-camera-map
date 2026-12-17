@@ -1,8 +1,8 @@
-// External vite config for the static map build: GEV's own config, plus one thing. Run with cwd = the GEV checkout:
+// External vite config for the live map build (docker-compose.preview.yml): GEV's own config, plus one thing. Run with cwd = the GEV checkout:
 //   npx vite build --config <this file>      (GEV_DIR = absolute path of that checkout)
 // GEV compiles the Bhote Koshi coordinates (CC BY-NC 4.0, mustNotShip: gev/public/events/bhote-koshi-2026/README.md) into the main
 // bundle, so deleting events/ is not enough. Those two data modules are swapped for empty stand-ins at load time; no file in gev/ changes.
-// build-static-map.mjs fails the deploy if the data is still in the output (also if GEV renames these modules).
+// rebrand-dist.mjs fails the container build if the data is still in the output (also if GEV renames these modules).
 import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';

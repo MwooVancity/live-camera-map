@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { engineCameras, ENGINE_SERVES, ENGINE_FILE_CAP } from '../../ops/deploy/ga-cameras.mjs';
-import { registryRows } from '../../ops/deploy/build-static-map.mjs';
+import { registryRows, cctvSources } from '../../ops/deploy/ga-cameras.mjs';
 
 const cams = engineCameras(registryRows());
 // 1. empty file would silently add nothing
@@ -38,3 +38,12 @@ assert.match(y, /CCTV_MAX_SOURCES: "8000"/, 'default cap 7350 would trim packs')
 // 6. a generator crash must not stop the map booting
 assert.match(y, /\(node \/ga\/ops\/deploy\/ga-cameras\.mjs \/tmp\/ga-cameras\.json \|\| echo [^)]*\);/, 'generator failure is fatal');
 console.log(`ga-cameras: ${cams.length} link-only cameras from ${new Set(cams.map((c) => c.pack)).size} sources`);
+// 7. camera file shape: metadata and an https link only; a cap thins every source round-robin, drops none
+const row = (id, source, url = 'https://agency.example/cam') => ({ camera_id: id, name: id, city: '', region: 'R', source_id: source, source_name: 'N', lat: 1, lon: 2, official_url: url, licence: 'L', attribution: 'A' });
+const { sources: few } = cctvSources([row('a-1', 'a'), row('a-2', 'a'), row('a-3', 'a'), row('b-1', 'b'), row('c-1', 'c', 'http://agency.example/x')], 3);
+assert.deepEqual(few.map((s) => s.id), ['a-1', 'b-1', 'a-2']);
+for (const s of few) assert.ok(s.sourceKind.startsWith('quebec-') && s.browserMediaUrl === '' && !('url' in s) && /^https:/.test(s.sourceUrl));
+// 8. the licence gate still yields the full registry (a broken gate would shrink it silently)
+assert.ok(registryRows().length > 8000, `registry rows: ${registryRows().length}`);
+// 9. no camera credit shows internal approval wording to visitors
+for (const s of sources) assert.doesNotMatch(s.attribution || '', /site owner|owner's approval/i, s.id);
