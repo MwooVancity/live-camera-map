@@ -34,9 +34,10 @@ export function stillOpen(item, ours) {
   const src = item.match(/new engine source (.+?)(?: \(|, |: licence)/)?.[1];
   // 12-17: match by the source's web hosts, not its name (names differ: 'Open-Meteo Air Quality API, CAMS global model' vs row 'Open-Meteo').
   // The exact host (www. dropped) must appear in one licence row; parent domains are too loose (wikidata.org would match a different Wikidata row). No host = stays open.
-  if (src) { const hosts = [...item.matchAll(/([a-z0-9-]+(?:\.[a-z0-9-]+)+\.[a-z]{2,})/gi)].map((m) => m[1].toLowerCase().replace(/^www\./, ''));
+  // hosts from the part before ': licence row' (so data/source-permissions.json is not read as a host); two-part hosts count (verifier 0364456)
+  if (src) { const hosts = [...item.split(/: licence row/)[0].matchAll(/([a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,})/gi)].map((m) => m[1].toLowerCase().replace(/^www\./, ''));
     // the host must start at a boundary (or after www.): 'wikidata.org' must not match inside 'query.wikidata.org'
-    return !hosts.length || !hosts.every((h) => { const re = new RegExp(`(^|[^a-z0-9.-]|www\\.)${h.replace(/[.]/g, '\\.')}(?![a-z0-9-])`); return ours.rows.some((r) => re.test(r)); }); }
+    return !hosts.length || !hosts.every((h) => { const re = new RegExp(`(^|[^a-z0-9.-]|www\\.)${h.replace(/[.]/g, '\\.')}(?![a-z0-9.-])`); return ours.rows.some((r) => re.test(r)); }); }
   return true;
 }
 export function merge(n, prevMd, ours) {

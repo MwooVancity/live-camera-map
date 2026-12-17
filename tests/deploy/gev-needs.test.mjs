@@ -46,3 +46,11 @@ test('a source is done only when its exact host is in a licence row; a parent do
   assert.equal(open(['{"name":"wikidata (cc0)","url":"https://www.wikidata.org/wiki/x"}', '{"name":"wikimedia commons","url":"https://commons.wikimedia.org/w/api.php"}']), 0);
   assert.equal(merge({ owner: [], claude: ['Claude: new engine source Mystery feed: licence row'], changes: [] }, '', { config: '', rows: ['{"name":"mystery feed"}'] }).claude.length, 1);
 });
+
+test('two-part hosts count, and a longer host in a row does not close the job (verifier 0364456)', () => {
+  const item = 'Claude: new engine source X feed (`septa.org/a`, `api.example.com/b`): licence row in data/source-permissions.json, then show it';
+  const open = (rows) => merge({ owner: [], claude: [item], changes: [] }, '', { config: '', rows }).claude.length;
+  assert.equal(open(['{"u":"https://api.example.com/b"}']), 1); // septa.org not covered
+  assert.equal(open(['{"u":"https://api.example.com/b https://septa.org.evil.com"}']), 1);
+  assert.equal(open(['{"u":"https://api.example.com/b and septa.org"}']), 0);
+});

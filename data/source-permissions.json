@@ -10803,7 +10803,7 @@
       "section": "Live sources (fetched at runtime — not stored in this repo)",
       "licence": "Per-file free licences on Commons (CC BY, CC BY-SA, public domain). Wikidata: \"All structured data from the main, Property, Lexeme, and EntitySchema namespaces is available under the Creative Commons CC0 License\"",
       "commercialStatus": "allowed_per_doc",
-      "statusReason": "Commons: \"almost all content hosted on Wikimedia Commons may be freely reused\"; the creator must be credited and some licences must be named",
+      "statusReason": "Commons: \"almost all content hosted on Wikimedia Commons may be freely reused\", \"subject to certain restrictions (in many cases)\"; the creator must be credited and some licences must be named",
       "attribution": "Creator, licence and link beside each photo (engine dataCredits.js:84-88 says it does; not checked on screen)",
       "provenance": "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia and https://www.wikidata.org/wiki/Wikidata:Copyright (read 2026-12-17); engine gev/src/data/commonsVesselPhoto.js:29-33, runs in the visitor's browser",
       "reviewedAt": "2026-12-17",
