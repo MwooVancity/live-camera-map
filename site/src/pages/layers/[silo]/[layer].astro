@@ -3,13 +3,15 @@
 import Base from '../../../layouts/Base.astro';
 import { SITE_NAME } from '../../../config.mjs';
 import { cameras } from '../../../lib/data.mjs';
-import { loadLayers } from '../../../lib/layer-pages.mjs';
+import { loadLayers, MAX_AGE_H } from '../../../lib/layer-pages.mjs';
 import { LAYER_PAGES, layerPage, layerPageRoute, layerPagesFor, layerIndexable } from '../../../lib/layer-single.mjs';
 import { ENGINE, ENGINE_LIB } from '../../../lib/layer-looks.mjs';
 import gevLedger from '../../../../../gev/src/library/ledger.json';
 import { LAYERS, layerUrl } from '../../../lib/layers.mjs';
 import LayerGlobe from '../../../components/LayerGlobe.astro';
 import engineEntries from '../../../../../ops/deploy/engine-entries.json';
+import { readdirSync } from 'node:fs';
+import { newestShot } from '../../../lib/home-now.mjs';
 const live = new Set(engineEntries.entries.map((e) => e.id)); // retired rows keep their token but are not layers any more
 const GEV = new Map(gevLedger); // layers that open the engine's own library entry (ENGINE_LIB)
 const LEDGER = new Map(engineEntries.ledger.filter(([id]) => live.has(id)));
@@ -28,36 +30,62 @@ const ids = d.globe.map((g) => g.id);
 const engineId = ids.map((id) => ENGINE[id]).find(Boolean), core = engineId && LAYERS.find((l) => l.id === engineId);
 const libTokens = ids.map((id) => (ENGINE_LIB[id] ? GEV.get(ENGINE_LIB[id]) : LEDGER.get('ga-' + id.replace(/_/g, '-')))).filter(Boolean);
 const open3d = core ? layerUrl(core) : libTokens.length ? `/map/?lib=${libTokens[0]}&name=${encodeURIComponent(p.h1)}` : null;
-const checked = d.checked ?d.checked.slice(0, 16).replace('T', ' ') + ' UTC' : null;
-// S20: the data's own time first (a re-fetch of an old file must not look new), then when we checked
-const dataTime = d.asof && d.asof !== d.checked ? d.asof.slice(0, 16).replace('T', ' ') + ' UTC' : null;
-// real stills of THIS layer on our globe (DESIGN 6); a layer without one gets no picture, never a grey box
-const STILLS = { quakes: { src: '/globe-shots/quakes-2026-12-13.webp', w: 480, h: 477, alt: 'Our 3D globe showing earthquakes over the Americas, each marked with its magnitude', caption: 'Earthquake layer on our globe, captured 13 Dec 2026' } };
+// S20: the data's own time first (a re-fetch of an old file must not look new), else when we checked; status badge (DESIGN 3)
+const stamp = d.asof || d.checked, hhmm = stamp ? new Date(stamp).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' }).replace(',', '') + ' UTC' : null; // day too: a reference layer's time can be weeks old
+// real stills of THIS layer on our globe (DESIGN 6), newest engine capture (ops/reports/globe-shot.mjs); none = no picture box
+const shot = newestShot(readdirSync('public/globe-shots'));
+const STILLS = { quakes: shot && { src: shot.src, w: 480, h: 477, alt: 'Our 3D globe on a satellite Earth: each earthquake marked with its magnitude', caption: `Picture: this layer on our globe, captured ${shot.date}. The list below is the latest data.` } };
 // auto pages (template intro, 12-16): the one sentence comes from the layer's own data: a count of real rows, nothing invented
 const lead = p.auto && d.rows.length ? `${d.rows.length.toLocaleString('en-US')} on the 3D globe at this build, each with its details and source.` : p.lead;
+// critic 12-16 #10: the key number with its time, in the answer above the picture
+const key = d.rows.length && hhmm ? `${d.rows.length.toLocaleString('en-US')} ${p.unit || 'on the map'}, checked ${hhmm}.` : null;
+// critic 12-16 #5: 3 related at most (the topic hub, then 2 sibling layers)
+const related = [{ name: `${d.silo.name}: all layers`, route: `/layers/${d.silo.slug}/` }, ...siblings.slice(0, 2).map((x) => ({ name: x.h1, route: layerPageRoute(x) }))];
+// critic 12-16 #13: an empty felt count is not news on every row
+const shown = (facts) => facts.slice(0, 3).filter((f) => f !== 'No felt reports yet');
 // wildfire coverage (plan 12-16): the feed is NIFC, United States only; the states come from the rows themselves
 const fireStates = p.id === 'fires' ? [...new Set(d.rows.map((r) => String(r.facts[0] || '').split(', ').pop()).filter((x) => x && x !== 'Place unknown'))].sort() : [];
-const meta = `${dataTime ? `Data time ${dataTime}, checked ${checked}. ` : checked ? `Data checked ${checked}. ` : ''}${d.credit}`;
+const meta = d.credit;
 ---
 <Base title={`${p.title} | ${SITE_NAME}`} description={lead} route={route} crumbs={[{ name: 'Layers', route: '/layers/' }, { name: d.silo.name, route: `/layers/${d.silo.slug}/` }, { name: p.h1, route }]} noindex={!layerIndexable(d)}>
   <h1>{p.h1}</h1>
-  <p>{lead}</p>
+  <p>{lead}{key && <> <b class="key">{key}</b></>}</p>
   {open3d ? <LayerGlobe href={open3d} still={STILLS[p.id]} /> : null}
   {p.id === 'fires' && <p class="notice">Coverage: United States only. These are fires mapped by US agencies (NIFC); fires in other countries are not in this list.{fireStates.length > 0 && ` States in this build: ${fireStates.join(', ')}.`}</p>}
   {d.quiet && <p class="notice">{d.rows.length ? `Quiet right now: only ${d.rows.length} listed by the source. The list grows when it posts more.` : `Nothing to show right now: ${d.why || 'the source listed nothing'}`}</p>}
-  {!d.rows.length && d.credit && <p class="meta">{meta} <a href="/sources/">Licences and terms</a></p>}
+  {!d.rows.length && d.credit && <p class="meta">{hhmm && `Updated ${hhmm}. `}{meta} <a href="/sources/">Licences and terms</a></p>}
   {d.rows.length > 0 && <section class="panel">
     <h2>All {d.rows.length.toLocaleString('en-US')} on the map</h2>
+    {hhmm && <p class="badge"><i></i>{MAX_AGE_H[p.id] ? 'LIVE · ' : ''}UPDATED {hhmm.toUpperCase()}</p>}
     <p class="meta">{meta} <a href="/sources/">Licences and terms</a></p>
+    <label class="find"><span class="sr">Search this list</span><input type="search" placeholder={`Search all ${d.rows.length.toLocaleString('en-US')}`} data-find /></label>
     {d.rows.length > LIST_MAX && <p class="meta">The first {LIST_MAX.toLocaleString('en-US')} are listed here; all {d.rows.length.toLocaleString('en-US')} are on the 3D globe.</p>}
-    <ol class="items">{d.rows.slice(0, LIST_MAX).map((r) => <li><b>{r.title}</b><span>{r.facts.slice(0, 3).join(' · ')}</span>{r.href && <a href={r.href} rel="nofollow noopener">{r.hrefText} ›</a>}</li>)}</ol>
+    <ol class={d.rows.length > 50 ? 'items long' : 'items'}>{d.rows.slice(0, LIST_MAX).map((r) => <li class="card"><b>{r.title}</b><span>{shown(r.facts).join(' · ')}</span>{r.href && <a href={r.href} rel="nofollow noopener">{r.hrefText} ›</a>}</li>)}</ol>
   </section>}
   <h2>More on this globe</h2>
-  <ul class="road-chips"><li><a href={`/layers/${d.silo.slug}/`}>{d.silo.name}: all layers</a></li>{siblings.map((x) => <li><a href={layerPageRoute(x)}>{x.h1}</a></li>)}<li><a href="/cameras/">Traffic cameras</a></li></ul>
+  <ul class="related">{related.map((x) => <li><a class="act" href={x.route}>{x.name}</a></li>)}</ul>
+  <script>
+    // all rows reachable (critic 12-16 #11): type to narrow the list; empty box = every row
+    for (const box of document.querySelectorAll<HTMLInputElement>('input[data-find]')) {
+      const rows = [...box.closest('section')!.querySelectorAll<HTMLElement>('ol.items > li')];
+      box.addEventListener('input', () => { const q = box.value.trim().toLowerCase(); for (const li of rows) li.hidden = !!q && !li.textContent!.toLowerCase().includes(q); });
+    }
+  </script>
 </Base>
 <style>
-  .items { list-style: none; margin: 0; padding: 0; max-height: 40rem; overflow-y: auto; }
-  .items li { padding: 10px 0; border-bottom: 1px solid var(--line); }
-  .items b { display: block; } .items span { display: block; color: var(--mut); font-size: .92rem; margin: 2px 0; }
+  /* rows = entity cards (entity-card.css:4-11); facts (times, depths, counts) in JetBrains Mono (DESIGN 2 Type) */
+  .items { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+  .items.long { max-height: 40rem; overflow-y: auto; }
+  .items .card { padding: 0.7rem 0.75rem 0.6rem; color: rgba(225, 236, 242, 0.92); background: rgba(40, 44, 52, 0.55); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 10px; }
+  .items b { display: block; font-size: 17px; } .items span { display: block; color: rgba(232, 234, 237, 0.5); font: 14px/1.5 var(--font-mono); margin: 4px 0 0; }
   .items a { display: inline-block; min-height: 44px; line-height: 44px; }
+  .key { font-weight: 600; } /* body font in running text (DESIGN 2 Type: mono only for values/badges) */
+  /* list search = omnibar field (omnibar-dock.css:177-200: glass border, radius 10, glass well, focus border + well hover, placeholder #dde2ea); 44 px tall (2b tap targets), 16 px text (2b text size) */
+  .find input { width: 100%; box-sizing: border-box; margin-top: 12px; min-height: 44px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; background: rgba(255, 255, 255, 0.05); color: #e8eaed; font: 16px var(--font-body); box-shadow: none; }
+  .find input::placeholder { color: #dde2ea; }
+  .find input:focus { outline: none; border-color: rgba(170, 232, 255, 0.55); background: rgba(255, 255, 255, 0.09); }
+  /* related = primary action buttons (action-button.css:10-17, primary :61-66, hover :30-37), 3 max */
+  .related { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .related .act { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; color: #00d4ff; border-color: rgba(0, 212, 255, 0.55); background: rgba(0, 212, 255, 0.1); font: 14px var(--font-mono); letter-spacing: 1.2px; text-decoration: none; }
+  .related .act:hover { color: #00d4ff; border-color: #00d4ff; background: rgba(0, 212, 255, 0.14); }
 </style>

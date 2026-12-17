@@ -274,3 +274,21 @@ nav.crumbs:not(#x), nav.crumbs:not(#x) a { color: var(--mut) !important; text-de
 nav.crumbs:not(#x) a:hover { color: var(--cta) !important; }
 main ul.road-chips a, main .chips a { background: var(--glass) !important; border: 1px solid var(--glass-line) !important; color: var(--fg) !important; }
 main ul.road-chips a:hover, main .chips a:hover { border-color: var(--glass-line-hover) !important; color: var(--cta) !important; }
+/* ENGINE 12-17 (critic REJECT 12-16; DESIGN.md 2-3, 2b). Overrides the rounds above; file:line = gev/src/ui/styles/. */
+/* phone tab bar = mobile-shell.css:28-58 (58 px + safe area, rgba(8,14,22,0.94), blur 18, glass border, text-2 labels, accent when current) */
+#tabs { height: calc(58px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; padding: 0 4px env(safe-area-inset-bottom, 0px); background: rgba(8, 14, 22, 0.94); border-top: 1px solid rgba(255, 255, 255, 0.1); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+#tabs a { min-height: 0; flex-direction: column; gap: 2px; padding: 6px 0 4px; color: rgba(232, 234, 237, 0.5); font: 500 14px/1.2 var(--font-body); letter-spacing: 0.04em; box-shadow: none; }
+#tabs a svg { width: 24px; height: 24px; }
+#tabs a[aria-current] { color: #00d4ff; box-shadow: none; }
+#tabs a:focus-visible { outline: 2px solid #00d4ff; outline-offset: -4px; }
+/* the last control on a page (e.g. "Show the live globe here") never sits under the bar: bar height + 24 px */
+@media (max-width: 720px) { body { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); } }
+/* main action = primary action button (action-button.css:61-66, hover :30-37): no glow (action-button.css has no shadow) */
+main .cta { background: rgba(0, 212, 255, 0.1) !important; color: #00d4ff !important; border: 1px solid rgba(0, 212, 255, 0.55) !important; box-shadow: none !important; font-family: var(--font-mono); letter-spacing: 1.2px; }
+main .cta:hover { background: rgba(0, 212, 255, 0.14) !important; border-color: #00d4ff !important; filter: none; }
+main .hl-go:hover { box-shadow: none; }
+/* warning text = engine status text (status.css:230-233 retry/last-known: #ffd488 text, rgba(255,212,136,0.55) border), box badge radius 8 (status-badge.css:25) */
+.notice { color: #ffd488; background: none; border: 1px solid rgba(255, 212, 136, 0.55); border-radius: 8px; padding: 8px 12px; }
+/* live label = status badge (status-badge.css:4-21) + view-context dot (entity-card.css:1150-1156) */
+main .badge { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 8px; padding: 4px 10px; border: 1px solid rgba(0, 212, 255, 0.32); border-radius: 999px; background: rgba(0, 212, 255, 0.09); color: #9defff; font: 12px var(--font-mono); letter-spacing: 1.3px; }
+main .badge i { flex: none; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #4be3a0; }

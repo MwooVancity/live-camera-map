@@ -5,7 +5,7 @@ import { SILOS, GLOBE, globeOf, MAX_AGE_H, BUILD_NOW } from './layer-pages.mjs';
 
 export const MIN = 10;
 export const LAYER_PAGES = [
-  { id: 'quakes', slug: 'earthquake-map', h1: 'Earthquake map: the last day', title: 'Live earthquake map: quakes in the last 24 hours', lead: 'Every earthquake of the past day on a 3D globe, with magnitude, depth, time and the number of road cameras nearby. From the USGS and EMSC.' },
+  { id: 'quakes', slug: 'earthquake-map', h1: 'Earthquake map: the last day', title: 'Live earthquake map: quakes in the last 24 hours', lead: 'Every earthquake of the past day on a 3D globe, with magnitude, depth, time and the number of road cameras nearby. From the USGS.', unit: 'earthquakes of magnitude 2.5 and above in the last day' },
   { id: 'gvp', slug: 'volcano-map', h1: 'Volcano map of the world', title: 'Volcano map: 1,200 volcanoes with photos and last eruption', lead: 'Every Holocene volcano on a 3D globe: type, country, last eruption, nearby road cameras and a photo where the Smithsonian has a public-domain one.' },
   { id: 'fires', slug: 'wildfire-map', h1: 'US wildfire map', title: 'US wildfire map: active fires, size and containment', lead: 'Active US wildfires on a 3D globe with their mapped outline, acres burned, containment and the road cameras closest to each fire.' },
   { id: 'launches', slug: 'rocket-launch-map', h1: 'Rocket launch map', title: 'Rocket launch map: recent launches and launch pads', lead: 'Recent rocket launches on a 3D globe at their launch pads: rocket, company, time, outcome and where the booster landed. From Launch Library 2.' },

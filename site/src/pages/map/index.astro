@@ -30,16 +30,19 @@ const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at
 // Pages near a position (for /map/?lat=&lon=): city and road pages only, [name, url, lat, lon, label].
 const near = buildEntries(cameras).filter((e) => e.kind === 'city' || e.kind === 'road').map((e) => [e.name, e.url, e.lat, e.lon, e.kind]);
 ---
-<Base title={`Traffic camera map | ${SITE_NAME}`} description={`3D globe of ${traffic} official traffic camera links${rivers}. Pick a camera to open it at its official source; every camera is also listed by region and city.`} route="/map/" crumbs={[{ name: 'Map', route: '/map/' }]}>
-  <h1>Traffic camera map</h1>
-  <p class="notice">Do not use this map while driving.</p>
+<Base title={`Live 3D globe: layers, cameras and places | ${SITE_NAME}`} description={`The whole atlas on one 3D globe: live layers such as earthquakes and wildfires, ${traffic} official traffic camera links${rivers}, and places.`} route="/map/" crumbs={[{ name: 'Map', route: '/map/' }]}>
+  <h1>Live 3D globe</h1>
+  <p>Every layer, traffic camera and place in the atlas on one globe. Turn layers on in full screen; pick a camera to open it at its official source.</p>
   <p class="notice" id="layer-empty" role="status" hidden></p>
   <script type="application/json" id="map-empty" set:html={JSON.stringify(empty).replace(/</g, '\\u003c')}></script>
-  {embed && <p class="map-bar"><a class="cta" href={raw.split(/[?#]/)[0] + '?welcome=0' + defaultGevHash /* engine switch, gev/src/firstRunExperience.js:197: no welcome popup */} rel="noopener">Full screen with layers</a> <a href="/cameras/">Camera lists</a> <a href="/layers/">Every layer as a page</a> <a href="/globe/">What works here</a></p>} {/* S30: the globe is a canvas; every layer and camera is also reachable as a list page */}
-  {embed && <p class="meta">Recent satellite pictures: in full screen, turn on Recent imagery, zoom to a city, then press USE VIEW or draw a box.</p>}
+  {/* critic 12-16 #8: globe frame first, then one main action, then the other links */}
   {embed
-    ? <div class="map-wrap"><iframe class="map" title="3D globe: live layers, traffic cameras and places (open-source 3D engine)" src={embed + defaultGevHash} sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy"></iframe><div class="map-loading" id="map-loading" role="status"><p><strong>Loading the 3D globe</strong></p><p id="map-loading-text">About 5 to 10 seconds on a fast connection. While you wait, search a city or road at the top, or <a href="/cameras/">browse cameras by country</a>.</p><ol class="map-stages">{STAGES.map(([, label]) => <li data-done="false">{label}</li>)}</ol><div class="map-failed"><p><strong>The globe did not load.</strong> Our map server did not answer within 45 seconds. Try again, or use the <a href="/layers/">layer pages</a> and <a href="/cameras/">camera lists</a>, which work without it.</p><button type="button">Try again</button></div></div></div>
+    ? <div class="map-wrap"><iframe class="map" title="3D globe: live layers, traffic cameras and places (open-source 3D engine)" src={embed + defaultGevHash} sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe><div class="map-loading" id="map-loading" role="status"><p><strong>Loading the 3D globe</strong></p><ol class="map-stages">{STAGES.map(([, label]) => <li data-done="false">{label}</li>)}</ol><p id="map-loading-text">About 5 to 10 seconds on a fast connection. While you wait, search a city or road at the top, or <a href="/cameras/">browse cameras by country</a>.</p><div class="map-failed"><p><strong>The globe did not load.</strong> Our map server did not answer within 45 seconds. Try again, or use the <a href="/layers/">layer pages</a> and <a href="/cameras/">camera lists</a>, which work without it.</p><button type="button">Try again</button></div></div></div>
     : <p class="meta">The map engine is not deployed yet. The lists below work now.</p>}
+  {embed && <p class="map-bar"><a class="cta" href={raw.split(/[?#]/)[0] + '?welcome=0' + defaultGevHash /* engine switch, gev/src/firstRunExperience.js:197: no welcome popup */} rel="noopener">Full screen with layers</a></p>}
+  <p class="notice" id="drive">Do not use this map while driving.</p>
+  {embed && <p class="map-bar"><a href="/cameras/">Camera lists</a> <a href="/layers/">Every layer as a page</a> <a href="/globe/">What works here</a></p>} {/* S30: the globe is a canvas; every layer and camera is also reachable as a list page */}
+  {embed && <p class="meta">Recent satellite pictures: in full screen, turn on Recent imagery, zoom to a city, then press USE VIEW or draw a box.</p>}
   {embed && <p>The full-screen map adds a camera panel and a layer list. Its own search finds coordinates and a handful of big cities only; for any other place use the search box at the top of this page. {/godsatlas\.com$/.test(new URL(raw).host) ? `Live military aircraft come from our map server. ${SHIPS_COVERAGE} Some layers and data-library entries that need keys or sources we do not have do not load yet.` : 'Some of its layers and data-library entries need a server we do not run yet and do not load.'}</p>}
   <p>We list {traffic} official traffic camera links{rivers} in {list}, and the map shows their locations (a few without a secure link are in the lists only). Selecting a camera sends you to the official source; where the agency allows it, the camera lists show its latest picture, loaded straight from the agency. The same cameras are listed below as plain links, so you can browse without the map: start with <a href="/cameras/">all camera countries</a>, a country, a region, or a city.</p>
   <noscript><style>.map-wrap{display:none}</style><p>The 3D globe needs JavaScript. The <a href="/cameras/">camera lists</a> and <a href="/roads/">road lists</a> work without it, and so do the <a href="/layers/">layer pages</a>.</p></noscript>
@@ -79,7 +82,7 @@ const near = buildEntries(cameras).filter((e) => e.kind === 'city' || e.kind ===
       frame.src = frame.getAttribute('src').split('#')[0] + gevHash(p);
     } else if (layer && frame && gl) {
       frame.src = frame.getAttribute('src').split('#')[0] + layerHash(layer);
-      document.querySelector('h1').textContent = layer.name; document.title = `${layer.name} | God's Atlas`; if (layer.lib) document.querySelector('p.notice')?.remove(); // a layer view is not the camera map (walkthrough 12-13)
+      document.querySelector('h1').textContent = layer.name; document.title = `${layer.name} | God's Atlas`; if (layer.lib) document.getElementById('drive')?.remove(); // a layer view is not the camera map (walkthrough 12-13)
       const full = document.querySelector('.map-bar .cta'); if (full) full.href = full.href.split('#')[0] + layerHash(layer);
     } else if (p) {
       const here = document.getElementById('map-here');
@@ -94,9 +97,11 @@ const near = buildEntries(cameras).filter((e) => e.kind === 'city' || e.kind ===
     }
   </script>
   <style>
-    .map-stages { list-style:none; padding:0; margin:8px 0 0; text-align:left; }
-    .map-stages li::before { content:'\25CB  '; }
-    .map-stages li[data-done='true']::before { content:'\2713  '; color:var(--ok, #4be3a0); }
+    /* stage text in the engine's loading status pill (status.css:155-185 #global-loading-status: radius 7, accent border 0.24, rgba(3,10,18,0.78), blur 14, mono uppercase); only the current stage shows; 14 px (2b text size). Real events only (DESIGN 5). */
+    .map-stages { list-style:none; margin:12px 0; display:inline-flex; align-items:center; gap:10px; padding:6px 10px; border-radius:7px; border:1px solid rgba(0, 212, 255, 0.24); background:rgba(3, 10, 18, 0.78); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); color:rgba(184, 244, 255, 0.92); font:14px/1.3 var(--font-mono); letter-spacing:1.35px; text-transform:uppercase; }
+    .map-stages li { display:none; }
+    .map-stages li[data-done='false']:not(li[data-done='false'] ~ li) { display:block; }
+    .map-stages li[data-done='true'] { color:#00e1ff; }
     .map-failed { display:none; }
     .map-loading[data-state='failed'] .map-failed { display:block; }
     .map-loading[data-state='failed'] > p, .map-loading[data-state='failed'] .map-stages, .no-globe .map-stages { display:none; }

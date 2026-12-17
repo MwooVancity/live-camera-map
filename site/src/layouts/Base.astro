@@ -7,9 +7,11 @@ import { sourceOf } from '../lib/data.mjs';
 import { GEV_PACKS } from '../../../ops/importers/lib/gevpacks.mjs';
 const gev = GEV_PACKS.map((p) => sourceOf(p.sourceId));
 const fi = sourceOf('digitraffic'), qc = sourceOf('quebec-mtmd'), tor = sourceOf('toronto-traffic'), cgy = sourceOf('calgary-traffic'), hk = sourceOf('hongkong-traffic'), is = sourceOf('iceland-vegagerdin'), atx = sourceOf('austin-traffic'), ldn = sourceOf('tfl-jamcams'), nsw = sourceOf('nsw-live-traffic'), tw = sourceOf('taiwan-thb'), ia = sourceOf('iowa-dot'), ga = sourceOf('georgia-511'), a22 = sourceOf('a22-brennero'), sg = sourceOf('singapore-lta'), bra = sourceOf('brla-dotd'), mad = sourceOf('madrid-camaras'), src_citalu = sourceOf('cita-lu-cameras'), src_medellin = sourceOf('medellin-simm-cameras'), src_mdchart = sourceOf('maryland-chart-cameras'), src_taiwanwra = sourceOf('taiwan-wra-cameras'); // attribution lines come from sources.json (one place), shown only when that source is in the registry
-const { route, crumbs = [], noindex = false, noSearch = false, ld2 = null, image = '/globe-shots/quakes-2026-12-13.webp' } = Astro.props;
+import { readdirSync } from 'node:fs';
+import { newestShot } from '../lib/home-now.mjs';
+const { route, crumbs = [], noindex = false, noSearch = false, ld2 = null, image = newestShot(readdirSync('public/globe-shots'))?.src } = Astro.props; // default og:image: the newest real still of our globe
 const title = fitTitle(Astro.props.title, SITE_NAME), description = fitDesc(Astro.props.description);
-const ogImage = SITE_URL + image; // default: a real still of our globe
+const ogImage = image && SITE_URL + image;
 const canonical = SITE_URL + route;
 const trail = [{ name: 'Home', route: '/' }, ...crumbs];
 // Self-hosted Inter + JetBrains Mono (OFL, same families as GEV; no third-party font request). Tokens are checked against data/gev-design-tokens.json by site/tests/design.test.mjs.
@@ -34,7 +36,7 @@ const ld = JSON.stringify({
   {NOINDEX_ALL ? <meta name="robots" content="noindex,nofollow" /> : noindex && <meta name="robots" content="noindex,follow" />}
   <script type="application/ld+json" set:html={ld}></script>
   {ld2 && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...ld2 }).replace(/</g, '\\u003c')}></script>}
-  <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:type" content="website" /><meta property="og:image" content={ogImage} /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={ogImage} />
+  <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:type" content="website" />{ogImage && <><meta property="og:image" content={ogImage} /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={ogImage} /></>}
   <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
   <link rel="preload" as="font" type="font/woff2" crossorigin href={`${base}/fonts/inter-latin-400-normal.woff2`} />
   <style is:inline set:html={fontFaces}></style>

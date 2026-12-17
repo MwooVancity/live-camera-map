@@ -2,7 +2,8 @@
 // indexable pages, each with a self canonical on godsatlas.com; every page has og:image + twitter:card and fits search-result lengths.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
+import { newestShot } from '../src/lib/home-now.mjs';
 import { join } from 'node:path';
 import { fitTitle, fitDesc } from '../src/lib/meta.mjs';
 import { renderPages } from './render.mjs';
@@ -54,7 +55,8 @@ test('every page: og:image (a real globe still), twitter:card, description <= 16
     assert.match(h, /<meta name="twitter:card" content="summary_large_image"/, `${route} twitter:card`);
     assert.ok(dec(desc(h)).length <= 160, `${route} description too long`);
   }
-  assert.ok(existsSync('public/globe-shots/quakes-2026-12-13.webp'), 'default og:image file exists');
+  const shot = newestShot(readdirSync('public/globe-shots')); // the newest engine still, not a hard-coded date (globe-shot.mjs deletes older ones)
+  assert.ok(shot && existsSync('public' + shot.src), 'default og:image file exists');
 });
 
 test('footer is one sentence plus the credits and the link row; status shows the share of the whole catalogue', async () => {
