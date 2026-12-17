@@ -1594,18 +1594,26 @@
     },
     {
       "id": "odot-tripcheck-images",
-      "to": "tripcheck.support@odot.state.or.us",
-      "sent": "2026-12-17",
+      "name": "TripCheck camera images",
+      "agency": "Oregon DOT",
+      "contact": "tripcheck.support@odot.state.or.us",
+      "contactType": "email",
+      "contactSource": "terms audit docs/source-audits/2026-12-17-camera-picture-terms.md",
+      "whatWeNeed": "show camera stills with credit",
+      "sentAt": "2026-12-17",
       "gmailId": "1a283523afc3bf86",
-      "ask": "show camera stills with credit",
       "status": "sent"
     },
     {
       "id": "digitraffic-weathercam-images",
-      "to": "digitraffic@fintraffic.fi",
-      "sent": "2026-12-17",
+      "name": "Digitraffic weathercam images",
+      "agency": "Fintraffic",
+      "contact": "digitraffic@fintraffic.fi",
+      "contactType": "email",
+      "contactSource": "Fintraffic reply 2026-12-11",
+      "whatWeNeed": "confirm CC BY 4.0 covers weathercam stills",
+      "sentAt": "2026-12-17",
       "gmailId": "1a2835243298e68d",
-      "ask": "confirm CC BY 4.0 covers weathercam stills",
       "status": "sent"
     }
   ]
