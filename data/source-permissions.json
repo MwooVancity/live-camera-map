@@ -10796,6 +10796,58 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "wikimedia-commons-wikidata-vessel-photos",
+      "name": "Wikimedia Commons via Wikidata, vessel photos (commons.wikimedia.org, www.wikidata.org)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "licence": "Per-file free licences on Commons (CC BY, CC BY-SA, public domain). Wikidata: \"All structured data from the main, Property, Lexeme, and EntitySchema namespaces is available under the Creative Commons CC0 License\"",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Commons: \"almost all content hosted on Wikimedia Commons may be freely reused\"; the creator must be credited and some licences must be named",
+      "attribution": "Creator, licence and link beside each photo (engine dataCredits.js:84-88 says it does; not checked on screen)",
+      "provenance": "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia and https://www.wikidata.org/wiki/Wikidata:Copyright (read 2026-12-17); engine gev/src/data/commonsVesselPhoto.js:29-33, runs in the visitor's browser",
+      "reviewedAt": "2026-12-17",
+      "reviewedBy": "claude-web-fetch",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "is available under the Creative Commons CC0 License",
+        "url": "https://www.wikidata.org/wiki/Wikidata:Copyright"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "almost all content hosted on Wikimedia Commons may be freely reused",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
+        "note": "allowed by the page; needs owner approval in data/owner-approvals.json before we call it allowed"
+      }
+    },
+    {
+      "id": "element84-earth-search-sentinel-2-l2a-cogs",
+      "name": "Element 84 Earth Search STAC and Sentinel-2 L2A COGs (earth-search.aws.element84.com, sentinel-cogs)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "licence": "Copernicus Sentinel data. Registry: \"Access to Sentinel data is free, full and open\". Legal notice requires \"Contains modified Copernicus Sentinel data [Year]\"",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Copernicus legal notice grants reproduction, distribution and modification; requires \"Contains modified Copernicus Sentinel data [Year]\" (engine credit dataCredits.js:191-195 lacks the year)",
+      "attribution": "Contains modified Copernicus Sentinel data [Year]; Earth Search by Element 84",
+      "provenance": "https://registry.opendata.aws/sentinel-2-l2a-cogs/ \"Access to Sentinel data is free, full and open\"; https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice (read 2026-12-17); engine gev/src/layers/recentImagery/model.js:84-86",
+      "reviewedAt": "2026-12-17",
+      "reviewedBy": "claude-web-fetch",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Access to Sentinel data is free, full and open",
+        "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "Contains modified Copernicus Sentinel data [Year]",
+        "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+        "note": "allowed by the notice; needs owner approval before we call it allowed"
+      }
     }
   ]
 }
