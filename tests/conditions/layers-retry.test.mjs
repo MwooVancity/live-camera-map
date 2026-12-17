@@ -36,3 +36,12 @@ test('a working fetch with old source data is kept but not counted fresh', async
     assert.ok(logs.some((l) => /^layers fires: source time .* older than its 24 h limit/.test(l)), logs.filter((l) => /fires/.test(l)).join(' | '));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('only old data arrived: the new rows are still written (newer than the saved copy)', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'lold2-')), now = new Date('2026-12-17T12:00:00Z');
+  const get = async (p, id) => { if (id === 'fires') return { fetchedAt: Date.parse('2026-12-16T00:23:49Z'), rows: [{ stableId: 'A', name: 'X', acres: 5, containedPct: 50, lat: 34, lon: -118 }] }; throw new Error('HTTP 500'); };
+  try {
+    const r = await run({ get, outFile: join(dir, 'l.json'), now, log: () => {}, retryMs: 0 });
+    assert.notEqual(r.written, false);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});

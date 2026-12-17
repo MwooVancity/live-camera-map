@@ -701,12 +701,12 @@ export async function run({ get, outFile = join(ROOT, 'data', 'conditions', 'lay
   get ??= async (p) => (p.load ? p.load() : p.file ? getFile(p) : getUrl(p));
   SEEN.clear(); REFUSED.clear(); LANE.clear();
   const prev = readJsonOrNull(outFile)?.parts || {}, parts = {};
-  let fresh = 0;
+  let fresh = 0, fetched = 0; // fetched: a new answer arrived (old data included); only then is the file rewritten
   // 6 parts at once (each part is its own server; one request each, so no host sees more load). One after another,
   // ~80 parts x up to 90 s each hit run-all's 300 s cap and nothing was written (deploy 48916067647, 2026-12-12).
   const queue = Object.entries(PARTS), got = {};
   await Promise.all(Array.from({ length: 6 }, async () => { while (queue.length) { const [id, p] = queue.shift(); got[id] = await one(id, p); } }));
-  for (const id of Object.keys(PARTS)) if (got[id]) { parts[id] = got[id].part; fresh += got[id].fresh; }
+  for (const id of Object.keys(PARTS)) if (got[id]) { parts[id] = got[id].part; fresh += got[id].fresh; fetched += got[id].fetched ? 1 : 0; }
   async function one(id, p) {
     const rows = p.perm.map((x) => perms.find((q) => q.id === x));
     if (!rows.every((r) => isEnabled(r, now))) { log(`layers ${id}: licence closed, not fetched, not kept`); return null; }
@@ -725,11 +725,11 @@ export async function run({ get, outFile = join(ROOT, 'data', 'conditions', 'lay
       const part = { ...x, sourceTotal: sourceTotal(p, d), fetchedAt: now.toISOString(), credit: rows.map((r) => r.attribution.replace(/["“”]/g, '')).join('; ') };
       // 12-17: a fetch that works but serves old data (static copy frozen 12-16) was counted fresh. Same age limit the pages use.
       const max = MAX_AGE_H[id];
-      if (max && x.asof && now.getTime() - Date.parse(x.asof) > max * 36e5) { log(`layers ${id}: source time ${x.asof} is older than its ${max} h limit (kept, not fresh)`); return { fresh: 0, part }; }
-      return { fresh: 1, part };
+      if (max && x.asof && now.getTime() - Date.parse(x.asof) > max * 36e5) { log(`layers ${id}: source time ${x.asof} is older than its ${max} h limit (kept, not fresh)`); return { fresh: 0, fetched: 1, part }; }
+      return { fresh: 1, fetched: 1, part };
     } catch (e) { log(`layers ${id}: kept the old rows: ${e.message}`); return prev[id] ? { fresh: 0, part: prev[id] } : null; }
   }
-  if (!fresh) return { written: false };
+  if (!fetched) return { written: false };
   writeJsonAtomic(outFile, { feed: 'layers', generatedAt: now.toISOString(), parts });
   log(`layers: ${fresh} of ${Object.keys(PARTS).length} parts fresh`);
   return { written: true };
