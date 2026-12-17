@@ -47,3 +47,11 @@ for (const s of few) assert.ok(s.sourceKind.startsWith('quebec-') && s.browserMe
 assert.ok(registryRows().length > 8000, `registry rows: ${registryRows().length}`);
 // 9. no camera credit shows internal approval wording to visitors
 for (const s of sources) assert.doesNotMatch(s.attribution || '', /site owner|owner's approval/i, s.id);
+// agency-vanish: every licensed source we supply (not served by the engine itself) keeps at least one camera after cap + https filter.
+{
+  const { GEV_PACKS } = await import('../../ops/importers/lib/gevpacks.mjs');
+  const skip = new Set([...ENGINE_SERVES, ...GEV_PACKS.map((p) => p.sourceId)]);
+  const got = new Set(cams.map((c) => c.pack));
+  const gone = [...new Set(registryRows().map((r) => r.source_id))].filter((s) => !skip.has(s) && !got.has(s));
+  assert.deepEqual(gone, [], `agencies vanished from the engine file: ${gone}`);
+}
