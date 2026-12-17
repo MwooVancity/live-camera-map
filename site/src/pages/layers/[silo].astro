@@ -22,7 +22,7 @@ const singles = layerPagesFor(silo.slug).filter((p) => layerPage(p, parts, roadC
 const route = `/layers/${silo.slug}/`;
 // News reads like a news front page: headlines first, white on black (owner 12-07); the globe follows.
 const news = silo.slug === 'news' ? (freshPart(parts, 'news')?.rows || []).slice(0, 40) : [];
-const iss = silo.slug === 'space' ? (freshPart(parts, 'stations')?.rows || []).find((r) => r.l1 && r.l2) : null;
+const iss = silo.slug === 'space' ? (freshPart(parts, 'stations')?.rows || []).find((r) => r.omm || (r.l1 && r.l2)) : null;
 const hz = silo.slug === 'hazards' ? hazardCards(parts).sort((a, b) => Number(!a.fact) - Number(!b.fact)) : []; // DESIGN 5 hub: cards with data before UNAVAILABLE ones
 const hub = hz.length > 0; // DESIGN 5 hub: the lists live on the layer pages, not here
 const hhmm = (t) => t ? new Date(t).toISOString().slice(0, 16).replace('T', ' ') + ' UTC' : '';
@@ -34,7 +34,7 @@ const hrs = (t) => { const h = Math.round((Date.now() - Date.parse(t)) / 36e5); 
   {layers.length > 0 && <p class="actions"><a class="cta" href={layerUrl(layers[0])}>Open on the 3D globe</a></p>}
   {hz.length > 0 && <ul class="hz" aria-label="Hazards now">{hz.map((c) => <li data-state={c.state}><a href={c.href}><h2>{c.name}</h2><p>{c.what}</p>{c.fact ? <><p class="hz-fact">{c.fact}</p>{c.asof && <p class="hz-time">UPDATED {hhmm(c.asof)}</p>}</> : <p class="hz-un">UNAVAILABLE</p>}<span class="hz-go">Open map</span></a></li>)}</ul>}
   {news.length > 0 && <ol class="news">{news.map((r, i) => <li class={i === 0 ? 'top' : ''}><a href={r.url} rel="noopener">{r.headline}</a><span>{r.publisher} · {r.place} · {r.mentions} reports · {hrs(r.time)}</span></li>)}</ol>}
-  {iss && <IssPass l1={iss.l1} l2={iss.l2} epoch={iss.epoch} />}
+  {iss && <IssPass l1={iss.l1} l2={iss.l2} omm={iss.omm} epoch={iss.epoch} />}
   {singles.length > 0 && (hub
     ? <section class="hub-list"><h2>Every map in {silo.name}</h2><label class="sr" for="hub-q">Search these maps</label><input id="hub-q" type="search" placeholder="Search these maps" autocomplete="off" /><ul class="rows" data-hub-list>{singles.map((p) => <li><a href={layerPageRoute(p)}>{p.h1}</a></li>)}</ul></section>
     : <ul class="road-chips" aria-label="One map per layer">{singles.map((p) => <li><a href={layerPageRoute(p)}>{p.h1}</a></li>)}</ul>)}

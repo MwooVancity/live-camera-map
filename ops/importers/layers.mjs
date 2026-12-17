@@ -129,6 +129,11 @@ export const PARTS = {
     perm: ['celestrak'], url: MAP + 'celestrak/stations', text: true,
     read: (t) => {
       if (/^\s*</.test(t)) throw new Error('stations: a web page');
+      // 12-17: the engine's /api/celestrak/stations answers CelesTrak OMM JSON; the old static copy served three-line text (kept below).
+      if (/^\s*\[/.test(t)) {
+        const rows = list(JSON.parse(t), 'stations').map((o) => ({ name: s(o.OBJECT_NAME), id: String(o.NORAD_CAT_ID ?? ''), tilt: num(+o.INCLINATION), minutes: +o.MEAN_MOTION > 0 ? Math.round(1440 / +o.MEAN_MOTION) : null, epoch: iso(Date.parse(o.EPOCH + 'Z')), ...(o.NORAD_CAT_ID === 25544 ? { omm: JSON.stringify(o) } : {}) }));
+        return { asof: rows.map((r) => r.epoch).filter(Boolean).sort().at(-1) ?? null, rows };
+      }
       const l = t.split(/\r?\n/).filter((x) => x.trim()), rows = [];
       for (let i = 0; i + 2 < l.length; i += 3) {
         if (!l[i + 1].startsWith('1 ') || !l[i + 2].startsWith('2 ')) throw new Error('stations: not orbit lines');

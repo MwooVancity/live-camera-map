@@ -1,10 +1,10 @@
 ---
 // "When will the ISS pass over me?" Orbit lines from CelesTrak (owner-approved 2026-11-24), maths by satellite.js (MIT), all in the visitor's browser.
 // The location never leaves the device.
-const { l1, l2, epoch } = Astro.props;
+const { l1, l2, omm, epoch } = Astro.props; // omm: CelesTrak OMM JSON (engine API 12-17); l1/l2: older three-line text
 ---
-{l1 && l2 && (
-  <section class="iss" data-l1={l1} data-l2={l2}>
+{(omm || (l1 && l2)) && (
+  <section class="iss" data-l1={l1} data-l2={l2} data-omm={omm}>
     <h2>When will the space station pass over you?</h2>
     <p>Times when the International Space Station is at least 10° above your horizon in the next 3 days. Your location stays on your device.</p>
     <button type="button" class="iss-go">Find my next passes</button>
@@ -14,10 +14,10 @@ const { l1, l2, epoch } = Astro.props;
   </section>
 )}
 <script>
-  import { twoline2satrec, propagate, gstime, eciToEcf, ecfToLookAngles, degreesToRadians } from 'satellite.js';
+  import { twoline2satrec, json2satrec, propagate, gstime, eciToEcf, ecfToLookAngles, degreesToRadians } from 'satellite.js';
   for (const root of document.querySelectorAll<HTMLElement>('section.iss')) {
     const msg = root.querySelector('.iss-msg')!, list = root.querySelector('.iss-list')!;
-    const rec = twoline2satrec(root.dataset.l1!, root.dataset.l2!);
+    const rec = root.dataset.omm ? json2satrec(JSON.parse(root.dataset.omm)) : twoline2satrec(root.dataset.l1!, root.dataset.l2!);
     const dirs = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
     const dir = (az: number) => dirs[Math.round(((az * 180) / Math.PI + 360) % 360 / 45) % 8];
     const look = (t: Date, obs: { longitude: number; latitude: number; height: number }) => {
