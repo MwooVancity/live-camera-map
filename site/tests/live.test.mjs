@@ -27,7 +27,7 @@ function fixture({ ageMin = 1, closed = false } = {}) {
   w('ca-cc', base('cc', [{ ...near, id: 'c1', inEffect: true, status: 'R-1', text: 'Chains required.', statusLocal: '2026-11-22 05:00:00' }]));
   w('ca-cms', base('cms', [{ ...near, id: 'm1', text: 'ACCIDENT AHEAD', messageLocal: '2026-11-22 05:00:00' }]));
   w('ca-rwis', base('rwis', [{ ...near, id: 'r1', recordedAt: ago(ageMin), airTemp: 55, surfaceTemp: null, windAvg: 4, windGust: 9, visibility: null, humidity: 60 }]));
-  w('nws-san-diego', { forecast: { fetchedAt: ago(ageMin), periods: [{ name: 'Tonight', startTime: ago(-60), temperature: 50, temperatureUnit: 'F', windSpeed: '5 mph', windDirection: 'N', shortForecast: 'Clear', precipChance: 0 }] }, alerts: { fetchedAt: ago(ageMin), items: [{ id: 'a', event: 'High Surf Advisory', severity: 'Minor', urgency: 'Expected', headline: 'High Surf Advisory until tomorrow' }] } });
+  w('nws-san-diego', { forecast: { fetchedAt: ago(ageMin), updateTime: ago(ageMin + 300), periods: [{ name: 'Tonight', startTime: ago(-60), temperature: 50, temperatureUnit: 'F', windSpeed: '5 mph', windDirection: 'N', shortForecast: 'Clear', precipChance: 0 }] }, alerts: { fetchedAt: ago(ageMin), items: [{ id: 'a', event: 'High Surf Advisory', severity: 'Minor', urgency: 'Expected', headline: 'High Surf Advisory until tomorrow' }] } });
   const perms = { ...realPerms, sources: realPerms.sources.filter((s) => IDS.includes(s.id)).map((s) => ({ ...s, reviewedAt: new Date().toISOString().slice(0, 10), ...(closed ? { mustNotShip: true } : {}) })) };
   const pf = join(d, 'perms.json');
   writeFileSync(pf, JSON.stringify(perms));
@@ -41,6 +41,7 @@ test('fresh data, enabled licences: all five blocks, each with source, link, as-
   const blocks = cityBlocks(C, loadLive());
   assert.deepEqual(blocks.map((b) => b.id), ['road-conditions', 'message-signs', 'road-weather', 'forecast', 'weather-alerts']);
   for (const b of blocks) { assert.ok(b.source && b.attribution && b.asof && b.link, `${b.id}: proof fields`); }
+  assert.match(blocks.find((b) => b.id === 'forecast').issued || '', /^\d{4}-\d\d-\d\dT/, 'forecast carries the NWS issue time (verifier 95a68c4)');
 });
 
 test('stale data: every block is omitted (not shown empty)', () => assert.deepEqual((fixture({ ageMin: 400 }), ids()), []));

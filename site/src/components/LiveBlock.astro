@@ -46,6 +46,7 @@ const more = (n) => (n > MAX_ROWS ? n - MAX_ROWS : 0);
     return <>{list(b.items.slice(0, 3))}{b.items.length > 3 && <details><summary>All other disruptions ({b.items.length - 3})</summary>{list(b.items.slice(3))}</details>}</>;
   })()}
   {b.id === 'wildfires' && <WildfireList b={b} place={city} />}
+  {b.id === 'forecast' && b.issued && <p class="meta">Issued by the National Weather Service {b.issued.slice(0, 16).replace('T', ' ')} UTC.</p>}
   {b.id === 'forecast' && (
     <ul>{b.items.map((p) => <li><strong>{p.name}:</strong> {p.shortForecast}, {p.temperature}&deg;{p.temperatureUnit}, wind {p.windDirection} {p.windSpeed}{p.precipChance !== null && p.precipChance !== undefined ? `, ${p.precipChance}% chance of precipitation` : ''}.</li>)}</ul>
   )}

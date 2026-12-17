@@ -135,7 +135,7 @@ export function cityBlocks(c, live = loadLive(), now = new Date()) {
   const nws = usableNws(nwsDoc, now);
   const horizon = new Date(now).getTime() + 48 * 3600000;
   const periods = src(live, 'nws-forecast', now).ok ? nws.periods.filter((p) => Date.parse(p.startTime) < horizon) : [];
-  if (periods.length) out.push({ id: 'forecast', title: 'Forecast for the next 48 hours', items: periods, ...meta(['nws-forecast'], [nwsDoc.forecast.fetchedAt]), maxAgeMin: 180 });
+  if (periods.length) out.push({ id: 'forecast', title: 'Forecast for the next 48 hours', items: periods, issued: nwsDoc.forecast.updateTime || null, ...meta(['nws-forecast'], [nwsDoc.forecast.fetchedAt]), maxAgeMin: 180 });
   const alerts = src(live, 'nws-alerts', now).ok ? nws.alerts : [];
   if (alerts.length) out.push({ id: 'weather-alerts', title: 'Active weather alerts', items: alerts, ...meta(['nws-alerts'], [nwsDoc.alerts.fetchedAt]), maxAgeMin: 180 });
   out.push(...wildfireBlocks(live, now, [c], `Wildfires near ${c.name || 'here'}`));
