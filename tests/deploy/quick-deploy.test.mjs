@@ -24,3 +24,9 @@ test('production runs once a day: no rebuild-chain, no job that re-dispatches it
   assert.doesNotMatch(y, /\n  chain:|gh workflow run/, 'production must not start another run');
   assert.match(y, /cron: '\d+ \d+ \* \* \*'/, 'one daily cron');
 });
+
+test('no workflow starts production (only its own daily cron or a person); verifier caught map-freshness 12-17', async () => {
+  const { readdirSync } = await import('node:fs');
+  const dir = new URL('../../.github/workflows/', import.meta.url);
+  for (const f of readdirSync(dir)) assert.doesNotMatch(readFileSync(new URL(f, dir), 'utf8'), /gh workflow run production/, f);
+});

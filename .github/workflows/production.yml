@@ -1,8 +1,6 @@
 name: production
 # Builds the real site (godsatlas.com) with fresh feeds and deploys it to Cloudflare Pages.
-# Does NOTHING until the owner adds the two repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (plan.md owner to-do),
-# so it adds no load before it can deploy. AFTER the secrets are set, staging.yml and this workflow BOTH run every importer and an 18-minute
-# health probe every 3 hours (twice the source load): owner decision B13 (code review 2026-11-25), schedules unchanged until it is made.
+# Daily cron = full refresh (feeds + camera health). Hand-started = code change, reuses last data (owner 12-17). Nothing else starts it.
 # The site stays HIDDEN from search (noindex on every page, robots.txt Disallow, empty sitemap) until the owner sets the repository
 # variable LAUNCH to the value live (Settings > Secrets and variables > Actions > Variables).
 on:
@@ -46,7 +44,7 @@ jobs:
         with:
           node-version: '24'
       - id: gevcopy
-        name: Our saved copy of the pinned upstream (used when GitHub no longer has it; kept alive by a run every 3 h)
+        name: Our saved copy of the pinned upstream (used when GitHub no longer has it; kept alive by the daily run)
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         continue-on-error: true
         with:

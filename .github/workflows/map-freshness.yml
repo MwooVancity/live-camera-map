@@ -1,36 +1,19 @@
 name: map-freshness
-# The map's hurricane and fire-outline files are copies made by the production build. GEV shows them as current whatever their age,
-# so if production stops deploying, this run turns red once a copy is more than 9 hours old (audit 2026-11-27, finding 2).
+# 12-17: the old 9-hour check read the deleted static map (always red) and restarted production ~4x a day; removed (verifier on 1b10240).
+# Left: does live.godsatlas.com carry every engine entry we ship? Once a day.
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '17 7 * * *'
 permissions:
   contents: read
-  actions: write # S25: may start the production deploy when the schedule was skipped
+  actions: write # may start server-deploy when the live map lacks an entry
 jobs:
   check:
     continue-on-error: true # no failure email (owner 2026-11-29); ops/harness/ci-state.mjs reports it at the next prompt
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          now=$(date +%s)
-          for p in cyclones fire-perimeters; do
-            at=$(curl -sf --max-time 30 "https://worldtrafficcameras-map.pages.dev/api/$p" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(Math.floor((JSON.parse(s).fetchedAt||0)/1000)))") || at=0
-            age=$(( (now - at) / 3600 ))
-            echo "$p: $age hours old"
-            if [ "$age" -gt 9 ]; then
-              echo "::error::/api/$p is $age hours old: production has stopped refreshing the map"
-              # S25 heartbeat: GitHub sometimes drops scheduled runs. Start production once.
-              # Guard: a production run that keeps failing must not be restarted every hour (CI minutes): skip if any started in the last 6 h.
-              recent=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow production --limit 1 --json createdAt -q '.[0].createdAt // "1970-01-01T00:00:00Z"')
-              if [ $(( now - $(date -d "$recent" +%s) )) -gt 21600 ]; then gh workflow run production --repo "$GITHUB_REPOSITORY" --ref main && echo "started production (heartbeat)"; fi
-              exit 1
-            fi
-          done
       # 12-13: live.godsatlas.com (the /map/ globe) only changes when server-deploy runs by hand, so new library entries
       # (zoom-in layers, 12-12) never reached visitors. If its bundle lacks an entry id we ship, start server-deploy once (6 h guard).
       - if: ${{ !cancelled() }}
