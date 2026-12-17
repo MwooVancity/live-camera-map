@@ -22,9 +22,9 @@ jobs:
       matrix:
         shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] # 12-13: run 49125793107 had 3 of 8 shards hit the 40-min limit; 12 shards
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0 } # globe-shot push rebases onto a moved main
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
       - name: Install a browser (in the runner only)
@@ -46,7 +46,7 @@ jobs:
           git diff --cached --quiet && exit 0
           git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -m "Home hero still from browser-layers run ${{ github.run_id }}"
           git pull --rebase && git push
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: browser-layers-shard-${{ matrix.shard }}
@@ -60,18 +60,18 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: browser-layers-shard-*
       - name: Merge the shards (refuses a missing or empty shard)
         run: for i in $(seq 1 12); do mv browser-layers-shard-$i browser-report-$i; done && node tests/browser/merge-shards.mjs 12
       - name: What are we still missing (hard rule R12, ops/reports/atlas-gap.mjs)
         run: node ops/reports/atlas-gap.mjs browser-report/report.json && cp data/gap-report.json browser-report/
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: browser-layers

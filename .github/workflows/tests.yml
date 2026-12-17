@@ -20,10 +20,6 @@ jobs:
       # The real nginx must accept the proxy config (sub_filter brand rewrite 2026-12-06); the laptop has no Docker, the runner does.
       - name: nginx -t on ops/proxy/nginx.allowlist.conf
         run: docker run --rm --add-host gev:127.0.0.1 -v "$PWD/ops/proxy/nginx.allowlist.conf:/etc/nginx/nginx.conf:ro" nginx:1.27-alpine nginx -t
-      - name: GitHub secret scanning + push protection are on (no-secrets rule)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: node ops/harness/secret-scanning.mjs
       - run: git clone https://github.com/bilawalsidhu/gods-eye-view gev
       - run: git -C gev checkout "$(cut -d' ' -f1 ops/upstream-base.txt)"
       - run: npm ci
@@ -116,7 +112,7 @@ jobs:
           ops/harness/politeness.test.mjs
           ops/harness/one-background.test.mjs
           ops/harness/scale.test.mjs
-          ops/harness/harness.test.mjs
+          ops/harness/harness.test.mjs ops/harness/secret-scanning.test.mjs
           ops/harness/hook-truth.test.mjs
           ops/harness/motion.test.mjs
           ops/harness/video-gate.test.mjs
@@ -128,3 +124,7 @@ jobs:
           tests/registry/new-source-patch.test.mjs
           tests/registry/new-source.test.mjs
           tests/worktree/worktree.test.mjs
+      - name: GitHub secret scanning + push protection are on (no-secrets rule; LAST so it can never skip the tests, 12-17)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node ops/harness/secret-scanning.mjs
