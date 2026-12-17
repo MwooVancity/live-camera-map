@@ -32,8 +32,11 @@ export function stillOpen(item, ours) {
   const key = item.match(/(?:setting|key) ([A-Z][A-Z0-9_]{3,})/)?.[1];
   if (key) return !ours.config.includes(key + ':') && !ours.config.includes(key + '=');
   const src = item.match(/new engine source (.+?)(?: \(|, |: licence)/)?.[1];
-  // whole words inside one licence row's name (12-17 verifier: a substring over the whole file let 'ION' match 'permission')
-  if (src) { const w = new RegExp(`(^|[^\\p{L}\\p{N}])${src.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}\\p{N}])`, 'iu'); return !ours.names.some((n) => w.test(n)); }
+  // 12-17: match by the source's web hosts, not its name (names differ: 'Open-Meteo Air Quality API, CAMS global model' vs row 'Open-Meteo').
+  // The exact host (www. dropped) must appear in one licence row; parent domains are too loose (wikidata.org would match a different Wikidata row). No host = stays open.
+  if (src) { const hosts = [...item.matchAll(/([a-z0-9-]+(?:\.[a-z0-9-]+)+\.[a-z]{2,})/gi)].map((m) => m[1].toLowerCase().replace(/^www\./, ''));
+    // the host must start at a boundary (or after www.): 'wikidata.org' must not match inside 'query.wikidata.org'
+    return !hosts.length || !hosts.every((h) => { const re = new RegExp(`(^|[^a-z0-9.-]|www\\.)${h.replace(/[.]/g, '\\.')}(?![a-z0-9-])`); return ours.rows.some((r) => re.test(r)); }); }
   return true;
 }
 export function merge(n, prevMd, ours) {
@@ -52,7 +55,7 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
   const [, , a, b, out] = process.argv;
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
   const cat = (fs) => fs.map((f) => read(root, f)).join('\n');
-  const ours = { config: cat(['ops/deploy/docker-compose.yml', 'ops/deploy/docker-compose.preview.yml', 'ops/deploy/gev-exclusion.env', 'ops/deploy/server-setup.sh']), names: JSON.parse(read(root, 'data/source-permissions.json') || '{"sources":[]}').sources.map((r) => r.name || '') };
+  const ours = { config: cat(['ops/deploy/docker-compose.yml', 'ops/deploy/docker-compose.preview.yml', 'ops/deploy/gev-exclusion.env', 'ops/deploy/server-setup.sh']), rows: JSON.parse(read(root, 'data/source-permissions.json') || '{"sources":[]}').sources.map((r) => JSON.stringify(r).toLowerCase()) };
   const md = toMarkdown(merge(needs(a, b), read(root, 'ops/engine-needs.md'), ours), process.env.FROM || 'old pin', process.env.TO || 'candidate');
   if (out) { mkdirSync(dirname(resolve(out)), { recursive: true }); writeFileSync(out, md); } else console.log(md);
 }

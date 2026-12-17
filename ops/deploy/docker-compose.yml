@@ -17,6 +17,7 @@ services:
       GEV_ALLOWED_HOSTS: ${GEV_ALLOWED_HOSTS:?set GEV_ALLOWED_HOSTS in ops/deploy/.env}
       # Engine way (upstream changelog 1013, 12-15): news, OpenAQ, Mapillary answer requests from this one proxy address only.
       GEV_TRUSTED_PROXY_IPS: 172.31.250.3
+      # GEV_RATELIMIT_ADSBDB_PER_MIN=720 is the engine default (gev/.env.example:61); kept on purpose 12-17, no override.
       GEV_EMBED_FRAME_ANCESTORS: ${GEV_EMBED_FRAME_ANCESTORS:?set GEV_EMBED_FRAME_ANCESTORS in ops/deploy/.env}
       # Free keys, passed through from the server's environment by .github/workflows/server-deploy.yml (GitHub secrets).
       # Empty = that layer stays off. They are never written into git.
