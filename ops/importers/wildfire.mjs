@@ -25,7 +25,7 @@ export async function fetchJson(url) {
 }
 
 // Engine way (ARCHITECTURE.md rule 1): our copy of the engine's /api/fire-perimeters (gev-snapshots.mjs); the engine pages NIFC, caches and backs off.
-export const ENGINE_URL = 'https://worldtrafficcameras-map.pages.dev/api/fire-perimeters';
+export const ENGINE_URL = 'https://live.godsatlas.com/api/fire-perimeters';
 // Engine rows -> the NIFC feature shape buildDoc checks; a FeatureCollection passes through (fixtures).
 export function toCollection(d) {
   if (!d || !Array.isArray(d.rows)) return d;

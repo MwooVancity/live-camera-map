@@ -218,3 +218,8 @@ test('ships credit: the engine AISStream credit becomes the Open Waters line the
   assert.ok(out.includes('Vessel positions: <a href="https://openwaters.io/ais/" target="_blank" rel="noopener">Open Waters AIS</a>'), out);
   assert.ok(!out.includes('AISStream.io<'));
 });
+
+// 12-17: no job builds the static copy any more; its /api/ files froze 12-16 and 12 layers went UNAVAILABLE. Importers read the live map server.
+test('no importer reads the retired static map copy', () => {
+  for (const f of ['ops/importers/layers.mjs', 'ops/importers/wildfire.mjs']) assert.doesNotMatch(readFileSync(f, 'utf8'), /worldtrafficcameras-map\.pages\.dev\/api/, f);
+});

@@ -18,7 +18,7 @@ OVERNIGHT 12-17 (owner asleep: "make sure you're not missing anything"). Per fin
   5 then plan.md top to bottom (OPEN UI, OPEN other, VERIFIER OPEN); each surprise into plan.md first (rule 8).
   6 go-live packet for ChatGPT (TEMPLATE.md, engine rule pasted); noindex stays until owner says "go live".
   7 morning report: every item done (with proof id), failed, skipped, owner-only; never "done" without proof.
-DEEP AUDIT 12-17: 84 findings in docs/verifications/audit-2026-12-17.md (backlog; mark each fixed there). Wave 1 running: guards 35-37/44/55-56, dead tests 38-42, map server 1-2/4-6/9. Next: security 46-53 (npm audit critical astro, root SSH, token scope, CSP unsafe-inline) after quake builder; then data/git bloat 23-34, docs 54-66, importers 68-70.
+DEEP AUDIT 12-17: 84 findings, backlog in docs/verifications/audit-2026-12-17.md (full line archived)
 FACTORY 12-17 (owner: 5-step not enforced): hooks check wording, nothing measures waste. NEXT: ops/budgets.json (code deploy <=10 min, daily <=30, Actions min/week, no duplicate test/build per commit, failure emails/day) + check on real gh run data that turns red. Quick deploy 5ad14a1: measure first hand-started run.
 VERIFIER OPEN 12-17: items in docs/verifications/61c19a8.md (full line archived)
 VERIFIER fbdd2d5 notes: docs/archive/PLAN-archive-2026-12-15.md
@@ -43,6 +43,7 @@ PIC-IDS OPEN: fix page-gate id match (caltrans, digitraffic; wsdot/odot no row) 
 DEPLOY 12-17 09:35 run 50022000310 success, 13.5 min (budget 10, open). Live /cameras/canada/british-columbia/vancouver/ 0 <img>, title "54 official links" (curl 10:00; earlier /cities/ URL was a 404, my error).
 CRITIC r7 12-17: home PASS phone+desktop (desktop empty area left of still; phone header logo only). OPEN: re-judge /layers/hazards/ + /cameras/canada/british-columbia/vancouver/; 404 page footer touches edges on phone. Sitemap is empty (check before go-live).
 CRITIC r7b: Vancouver city PASS; hazards hub REJECT: light search box (fixed, test site/tests/critic-r7), Wildfires/Hurricanes cards show bare UNAVAILABLE (OPEN: DESIGN says last good value + age). Mono-font note wrong: engine uses JetBrains Mono.
+FROZEN FEEDS 12-17 10:40: 12 layers (fires, cyclones, firms, launches, news...) read worldtrafficcameras-map.pages.dev, frozen since 12-16 00:23 (static map retired, no job builds it). Hazards cards UNAVAILABLE. Importer said "76 of 78 fresh": freshness check blind (OPEN). Fix: read live.godsatlas.com/api/.
 OPEN other: engine hashed assets no-cache (set immutable); map search coords only; no-WebGL frame on layer pages; brand tests skip when unbuilt; commercial gate before ads; wildfire coverage note; status 90% vs catalogue; region slugs calgary/laval, montreal dup.
 LOGO: interim cyan ring live; NEXT design a God's Atlas mark, phone + desktop shots, critic PASS, replace site/public/logo.svg.
 HOW WE CHECK: SPEC S41 + ARCHITECTURE.md "How a change is proven" (owner 12-16: screenshots are part of the design). Todo: review step for flagged shots; 10-layer screenshot gate in gev-update.

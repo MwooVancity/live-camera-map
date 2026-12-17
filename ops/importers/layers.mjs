@@ -22,7 +22,7 @@ export const gapMs = (host) => (LIMITS[host]?.perMinute > 0 ? Math.ceil(60000 / 
 export const fetch = (u, o) => { const host = new URL(String(u)).host; const go = (LANE.get(host) || Promise.resolve()).catch(() => {}).then(async () => { if (REFUSED.has(host)) throw new Error('host refused earlier this run, not asked again'); const wait = (LAST.get(host) || 0) + gapMs(host) - Date.now(); if (wait > 0) await new Promise((r) => setTimeout(r, wait)); LAST.set(host, Date.now()); const r = await globalThis.fetch(u, o); if (r.status === 429 || r.status === 403) REFUSED.add(host); return r; }); LANE.set(host, go); return go; };
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const MAP = 'https://worldtrafficcameras-map.pages.dev/api/'; // our own copies, made by ops/deploy/gev-snapshots.mjs from the agencies' feeds
+const MAP = 'https://live.godsatlas.com/api/'; // the engine's own API on our map server (live.godsatlas.com); the static copy at worldtrafficcameras-map froze 12-16 when no job built it
 const LOCAL = join(ROOT, 'gev', 'src', 'data', 'local_data');
 const s = (v, n = 120) => (typeof v === 'string' || typeof v === 'number' ? String(v).replace(/\s+/g, ' ').trim().slice(0, n) : '');
 const num = (v) => (Number.isFinite(v) ? v : null);
