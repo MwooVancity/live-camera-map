@@ -19,7 +19,7 @@ OVERNIGHT 12-17 (owner asleep: "make sure you're not missing anything"). Per fin
   6 go-live packet for ChatGPT (TEMPLATE.md, engine rule pasted); noindex stays until owner says "go live".
   7 morning report: every item done (with proof id), failed, skipped, owner-only; never "done" without proof.
 DEEP AUDIT 12-17: 84 findings, backlog in docs/verifications/audit-2026-12-17.md (full line archived)
-SIMPLIFY 12-17 (owner: overcomplicated; ChatGPT B, docs/chatgpt-prompts/2026-12-17-simplify-to-engine.md): engine owns data; delete own copies one at a time (inventory pages, switch to engine API, compare, delete importers + data/); keep extra APIs; cut to 10-20 strong pages before launch. NEXT: page inventory.
+SIMPLIFY 12-17 (ChatGPT B, docs/chatgpt-prompts/2026-12-17-simplify-to-engine.md): engine owns data; keep extra APIs; 10-20 pages at launch. Inventory done: engine server routes cover ~20 sources; 8 more parts can switch; ~57 have no engine route (correction in packet). NEXT: switch 8 parts.
 VERIFIER OPEN 12-17: items in docs/verifications/61c19a8.md (full line archived)
 VERIFIER fbdd2d5 notes: docs/archive/PLAN-archive-2026-12-15.md
 LICENCE globe still (Esri to OSM, decided 12-17): docs/archive/PLAN-archive-2026-12-15.md

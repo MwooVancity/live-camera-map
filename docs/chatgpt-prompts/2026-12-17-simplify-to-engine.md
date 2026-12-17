@@ -56,3 +56,8 @@ Gaps it named: engine API inventory; API limits; value of the 248 pages; search 
 - "godsview.ai is not godsviewai.com": UNKNOWN, not checked.
 - Argos Atlas / GodsView page features: UNKNOWN until I open those pages myself.
 - Owner override 12-17: "we can keep the extra APIs" (directions, transit, news, weather the engine lacks); only copies of data the engine already fetches get deleted.
+
+## CORRECTION after inventory (Claude, same day)
+My packet said our importers fetch "mostly the same feeds the engine already fetches". Partly wrong. The engine's SERVER has /api/ routes for about 20 sources (gev/server/providers: flights, military, vessels, rail, transit, gbfs, cyclones, fire-perimeters, firms, launches, celestrak, news, radio, shipwrecks, drone-airspace, acartia, air-quality/openaq, inaturalist, wind, weather). Most other layers (USGS quakes, NWS alerts, aurora, volcanoes...) the engine fetches in the visitor's browser straight from the provider, so there is no engine server copy a static page could read.
+Inventory: 12 site files read ONE file, data/conditions/layers.json (40 MB, committed to git, last hand commit 12-12; each deploy refetches it). It comes from ONE importer (ops/importers/layers.mjs, 77 parts): 12 parts already read the engine API, ~8 more could (flights, cityplanes, ships, bikes, trains, transitus, airquality, inat), ~57 have no engine server route.
+So "delete all importers" would delete most layer pages. Realistic refactor: switch the ~8 parts to the engine API, stop committing the 40 MB file to git, delete the other importers whose pages get cut in the 10-20 page launch set.
