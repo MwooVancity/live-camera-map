@@ -4,7 +4,7 @@ How, not what (that is SPEC.md). Checked against files and the live site 2026-12
 ## Parts
 - Site: Astro static site in `site/`, Cloudflare Pages project `worldtrafficcameras` (godsatlas.com). No backend, no database.
 - Map: `/map/`, layer and camera pages frame `live.godsatlas.com` (engine embed mode): the engine, unmodified, on one Hetzner server (`ops/deploy/docker-compose.yml` + `docker-compose.preview.yml`: engine, nginx `ops/proxy/nginx.allowlist.conf`, Cloudflare tunnel; no open port). Serves our layers, our name (`rebrand-dist.mjs`), the engine's live `/api`. No backup map (12-16).
-- Behind the proxy (engine way, 12-16): `GEV_TRUSTED_PROXY_IPS` names nginx on the fixed `edge` network; nginx sends one X-Forwarded-For, drops Cloudflare headers, limits each visitor on news, air quality, Mapillary.
+- Behind the proxy (engine way, 12-16): `GEV_TRUSTED_PROXY_IPS` names nginx on the fixed `edge` network; nginx sends one X-Forwarded-For, drops Cloudflare headers, limits each visitor on the quota routes (news, air quality, Mapillary).
 - Data: JSON in `data/` written by `ops/importers/` (list `run-all.json`); layer snapshots `data/conditions/layers.json`. These feed the static pages; the globe uses the engine's live feeds.
 - Server cron: osm-monthly.sh. OSM lines: `osm-lines.yml`.
 
@@ -18,7 +18,7 @@ How, not what (that is SPEC.md). Checked against files and the live site 2026-12
 0. Name the engine feature reused, or the DESIGN.md 0 row saying why ours stays.
 1. Server: each data route answers real data (count > 0), not just 200; one request at a time.
 2. Browser run on the live site (`tests/browser/engine-layers.browser.test.mjs`, browser-layers.yml), phone 390 px + desktop 1536 px, every layer: data loads, no page error, no error label (LOAD FAILED, KEY REQUIRED, unavailable), card opens; a screenshot per view.
-3. Screenshots looked at: every flagged shot (error label, blank or one-colour globe, no points) plus 10% at random, looked at by Claude; a fresh critic judges match to the engine (engine shots beside ours) and function, never picks a look (DESIGN.md 2b). A picture fail beats a machine pass.
+3. Screenshots looked at: every flagged shot (error label, blank or one-colour globe, no points) plus 10% at random, read as images by Claude; a fresh critic judges match to the engine (engine shots beside ours) and function, never picks a look (DESIGN.md 2b). A picture fail beats a machine pass.
 4. Engine update: step 1 of "Keeping current", then 2-3 on the 10 most-used layers (todo): problems raise alerts, never hold the update.
 5. Each run's id and pass/fail counts go in plan.md; not looked at = not checked.
 
