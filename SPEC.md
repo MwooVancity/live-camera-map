@@ -41,7 +41,7 @@ Approved by the owner 12-12; changes only with owner approval. Order of work: pl
 ## 7. Reliability, speed, operations
 - **S23** If a data job fails, the site stays up, says what is unavailable, keeps the last good data. Guard: quiet-pages, layers-retry, empty-layers tests.
 - **S24** Rollback by docs/deploy/runbook.md, tried once. Guard: rollback-drill.yml.
-- **S25** Deploy under 30 min; rebuild every 3 h (rebuild-chain.yml; GitHub's own timer fires about once a day). Guard: CI time budget hook, map-freshness.yml.
+- **S25** Daily deploy under 30 min, hand-started (code) deploy under 10 min; one daily rebuild (owner 12-17). Guard: ops/budget/check.mjs on real runs, map-freshness.yml.
 - **S26** CI tells the truth: only job results count. Guard: R9.
 - **S27** One server (Hetzner) runs the map behind Cloudflare and restarts itself; no backup map (owner 12-16). Pages on Cloudflare stay up if it fails. Owner gets an uptime alert (owner item). Guard: Docker health checks.
 - **S41** Proof is a picture (owner 12-16): a layer, page or engine update works only when its phone and desktop screenshots of the live site were looked at and show the data with no error label. A picture fail beats a machine pass. How: ARCHITECTURE.md. Guard: browser run saves shots; review step todo.

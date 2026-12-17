@@ -216,20 +216,3 @@ jobs:
         with: { sparse-checkout: ops/monitoring }
       - name: Live flights and ships answer with rows
         run: node ops/monitoring/live-feeds.mjs "https://${{ vars.MAP_HOST || 'live.godsatlas.com' }}"
-  # 12-14: keep the 3-hourly rebuild going (rebuild-chain.yml waits until 3 h after this run started)
-  chain:
-    continue-on-error: true # no failure email (owner 2026-11-29); ops/harness/ci-state.mjs reports it at the next prompt
-    needs: deploy
-    if: always()
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      actions: write
-    steps:
-      - name: Start the next link of the rebuild chain
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          started=$(gh run view "$GITHUB_RUN_ID" --json startedAt -q .startedAt)
-          gh workflow run rebuild-chain.yml --ref main -f started="$started" && echo "chain started for the run that began $started"

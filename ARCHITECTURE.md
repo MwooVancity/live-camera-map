@@ -25,7 +25,7 @@ How, not what (that is SPEC.md). Checked against files and the live site 2026-12
 Rule for every data part, in order: 1 engine route or library entry exists: use it, delete our fetch. 2 engine loader runs at build (camera packs): `gevpacks.mjs`. 3 engine has nothing: keep our job, copying the engine's rules for that host (limits, cache, backoff). Deviations with reasons: `data/engine-deviations.json`.
 
 ## Schedules
-`production.yml` every 3 h (GitHub's timer fires about once a day, so production's last step starts `rebuild-chain.yml`, which waits until 3 h after the start); `health.yml` :17/:47; `map-freshness.yml` hourly; `gev-update.yml` daily; `browser-layers.yml` scheduled.
+`production.yml` once a day (owner 12-17; hand-started = code only, reuses data); `health.yml` :17/:47; `map-freshness.yml` hourly; `gev-update.yml` daily; `browser-layers.yml` scheduled.
 
 ## Guards
 Claude hooks `ops/harness/`, git hooks `.githooks/`, tests `tests/`, `site/tests/`. Licences `data/source-permissions.json`. Secrets: GitHub secret scanning + push protection (`ops/harness/secret-scanning.mjs` in tests.yml).

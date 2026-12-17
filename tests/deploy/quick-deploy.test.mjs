@@ -17,3 +17,10 @@ test('camera health is reused on a hand-started deploy whatever its age', () => 
   assert.match(h, /inputs\.refresh \}\}" != "true" \] && \[ -s previous-health\.json \]/);
   assert.doesNotMatch(h, /"\$age" -lt 720/);
 });
+
+test('production runs once a day: no rebuild-chain, no job that re-dispatches it (owner 12-17 "we can do once a day")', async () => {
+  const { existsSync } = await import('node:fs');
+  assert.ok(!existsSync(new URL('../../.github/workflows/rebuild-chain.yml', import.meta.url)), 'rebuild-chain.yml must stay deleted');
+  assert.doesNotMatch(y, /\n  chain:|gh workflow run/, 'production must not start another run');
+  assert.match(y, /cron: '\d+ \d+ \* \* \*'/, 'one daily cron');
+});
