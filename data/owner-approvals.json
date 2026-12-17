@@ -97,8 +97,8 @@
     {
       "id": "open-meteo",
       "approvedAt": "2026-12-16",
-      "by": "Mike (owner), in chat 2026-12-16: \"Yeah, let's do it\" to allowing the global air-quality model while the site has no ads, same rule as OpenSky",
-      "scope": "Global modelled air quality through the engine (/api/air-quality/model, Open-Meteo CAMS) only, while the site has no ads and no paid features. Credit Open-Meteo (CC BY 4.0) and Copernicus CAMS. Ends the day ads or paid features are added; /api/weather-effects stays closed."
+      "by": "Mike (owner), in chat 2026-12-16: \"Yeah, let's do it\" to allowing the global air-quality model while the site has no ads, same rule as OpenSky; 2026-12-17: \"Ok\" to the same approval covering weather effects (/api/weather-effects)",
+      "scope": "Global modelled air quality (/api/air-quality/model, Open-Meteo CAMS) and weather effects (/api/weather-effects, api.open-meteo.com) through the engine only, while the site has no ads and no paid features. Credit Open-Meteo (CC BY 4.0) and Copernicus CAMS. Ends the day ads or paid features are added; /api/weather-effects stays closed."
     }
   ],
   "pictureDisplay": {

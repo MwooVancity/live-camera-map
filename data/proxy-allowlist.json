@@ -10,7 +10,6 @@
     "/api/openai/",
     "/api/gemini/",
     "/api/realtime/",
-    "/api/weather-effects",
     "/api/ghostmaps",
     "/api/inaturalist",
     "/api/regional-brief",
@@ -290,7 +289,24 @@
       "methods": [
         "GET"
       ],
-      "note": "2026-12-16 owner approval while no ads (data/owner-approvals.json open-meteo): gev/server/providers/regional/air-quality-model.js, Open-Meteo CAMS global model. /api/weather-effects stays on neverAllowed."
+      "note": "2026-12-16 owner approval while no ads (data/owner-approvals.json open-meteo): gev/server/providers/regional/air-quality-model.js, Open-Meteo CAMS global model. /api/weather-effects opened 12-17 under the same approval."
+    },
+    {
+      "id": "weather-effects",
+      "pattern": "^/api/weather-effects(\\?.*)?$",
+      "probe": "/api/weather-effects",
+      "expect": [
+        200,
+        400,
+        429,
+        502,
+        503,
+        403
+      ],
+      "methods": [
+        "GET"
+      ],
+      "note": "2026-12-17 owner approval while no ads (data/owner-approvals.json open-meteo, widened 12-17): gev/server/providers/regional/weather-effects.js, Open-Meteo forecast (api.open-meteo.com)."
     },
     {
       "id": "mapillary-live",

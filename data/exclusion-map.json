@@ -87,22 +87,6 @@
       "note": "2026-11-28: /api/news is GDELT (plus two keyed sources forced empty in gev-exclusion.env); no Google News call in gev/server/providers/news.js. Google News RSS is only in /api/regional-brief."
     },
     {
-      "id": "open-meteo",
-      "title": "Open-Meteo weather effects (/api/weather-effects) stay closed; only the air-quality model is owner-approved 12-16 while no ads",
-      "mechanism": "server-proxied",
-      "routes": [
-        {
-          "route": "/api/weather-effects",
-          "evidence": "gev/server/providers/regional/weather.js:16 (api.open-meteo.com); open-meteo.com/en/terms read 2026-11-24: \"You may only use the free API services for non-commercial purposes\""
-        }
-      ],
-      "probePaths": [
-        "/api/weather-effects"
-      ],
-      "proxyEnforced": true,
-      "permissionIds": []
-    },
-    {
       "id": "fl511",
       "title": "FL511 cameras (personal use only)",
       "mechanism": "opt-in CCTV pack, default off",
@@ -872,7 +856,14 @@
       "sourceIds": [
         "open-meteo"
       ],
-      "reason": "gev/server/providers/regional/air-quality-model.js fetches air-quality-api.open-meteo.com (CAMS global). Owner approval 2026-12-16 while the site has no ads (data/owner-approvals.json). /api/weather-effects stays on neverAllowed."
+      "reason": "gev/server/providers/regional/air-quality-model.js fetches air-quality-api.open-meteo.com (CAMS global). Owner approval 2026-12-16 while the site has no ads (data/owner-approvals.json). /api/weather-effects opened 12-17 under the same approval."
+    },
+    "weather-effects": {
+      "basis": "enabled-source",
+      "sourceIds": [
+        "open-meteo"
+      ],
+      "reason": "gev/server/providers/regional/weather-effects.js fetches api.open-meteo.com (forecast). Owner approval widened 2026-12-17 (\"Ok\") while the site has no ads (data/owner-approvals.json open-meteo)."
     }
   },
   "libraryDisabledIds": [
