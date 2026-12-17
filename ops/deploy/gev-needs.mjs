@@ -24,8 +24,24 @@ export function needs(oldDir, newDir) {
   };
 }
 
+// 12-17: the list used to hold only the latest update's items, so an undone job vanished at the next pin move (15 sat undone).
+// Now earlier open items carry over, and an item leaves only when our own files show it handled.
+const ITEM = /^- ((?:OWNER|Claude)[^\n]*)$/gm;
+export const carried = (md) => [...(md || '').matchAll(ITEM)].map((m) => m[1]);
+export function stillOpen(item, ours) {
+  const key = item.match(/(?:setting|key) ([A-Z][A-Z0-9_]{3,})/)?.[1];
+  if (key) return !ours.config.includes(key + ':') && !ours.config.includes(key + '=');
+  const src = item.match(/new engine source (.+?)(?: \(|, |: licence)/)?.[1];
+  if (src) return !ours.perms.toLowerCase().includes(src.toLowerCase().trim());
+  return true;
+}
+export function merge(n, prevMd, ours) {
+  const keep = (list, prefix) => [...new Set([...carried(prevMd).filter((x) => x.startsWith(prefix)), ...list])].filter((x) => stillOpen(x, ours));
+  return { ...n, owner: keep(n.owner, 'OWNER'), claude: keep(n.claude, 'Claude') };
+}
+
 export function toMarkdown(n, from, to) {
-  return [`# Engine changes waiting on us (auto, ops/deploy/gev-needs.mjs)`, `From ${from} to ${to}. Rewritten by gev-update on every pin move; plan.md links here.`, '',
+  return [`# Engine changes waiting on us (auto, ops/deploy/gev-needs.mjs)`, `From ${from} to ${to}. Rewritten by gev-update on every pin move; open items carry over until our files show them done; plan.md links here.`, '',
     `## Owner (${n.owner.length})`, ...(n.owner.length ? n.owner.map((x) => `- ${x}`) : ['- nothing']), '',
     `## Claude (${n.claude.length})`, ...(n.claude.length ? n.claude.map((x) => `- ${x}`) : ['- nothing']), '',
     `## Engine change notes (${n.changes.length})`, ...n.changes.slice(0, 300).map((x) => `- ${x}`), ...(n.changes.length > 300 ? [`- ...and ${n.changes.length - 300} more`] : []), ''].join('\n');
@@ -33,6 +49,9 @@ export function toMarkdown(n, from, to) {
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   const [, , a, b, out] = process.argv;
-  const md = toMarkdown(needs(a, b), process.env.FROM || 'old pin', process.env.TO || 'candidate');
+  const root = resolve(dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1')), '..', '..');
+  const cat = (fs) => fs.map((f) => read(root, f)).join('\n');
+  const ours = { config: cat(['ops/deploy/docker-compose.yml', 'ops/deploy/docker-compose.preview.yml', 'ops/deploy/gev-exclusion.env', 'ops/deploy/server-setup.sh']), perms: cat(['data/source-permissions.json']) };
+  const md = toMarkdown(merge(needs(a, b), read(root, 'ops/engine-needs.md'), ours), process.env.FROM || 'old pin', process.env.TO || 'candidate');
   if (out) { mkdirSync(dirname(resolve(out)), { recursive: true }); writeFileSync(out, md); } else console.log(md);
 }
