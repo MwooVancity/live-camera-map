@@ -24,6 +24,7 @@ VERIFIER OPEN 12-17 (docs/verifications/61c19a8.md): no-dispatch test only match
 VERIFIER fbdd2d5 (PASS, docs/verifications/fbdd2d5.md): globe-shot --accept with no path crashes (:41); live capture can save half-loaded globe (:30, person must look); dead check :46; og:image path relative to build cwd (Base.astro:12).
 LICENCE RISK 12-17: hero/layer still quakes-2026-12-17.webp is a screenshot of Esri World Imagery ('Powered by Esri', Vantor, Earthstar). Plan already said no Esri photo globe (terms). Read Esri terms in data/source-permissions.json; if static reuse not allowed, recapture with a free basemap (NASA Blue Marble/Black Marble) or keep old still. Before index.
 VERIFIER c2518fe (PASS): failed feed can ship rows older than live (no age check, production.yml:68-75); scoreboard also reused on hand deploys; production.yml:7,9 notes stale; quick-deploy test should fail on ANY if on feed steps.
+VERIFIER 569cf26 astro 7 (PASS): -webkit-backdrop-filter stripped (old iOS Safari loses blur; terminal.css:252,279, map/index.astro:101): set Safari targets in astro config + build test.
 OPEN other: engine hashed assets no-cache (set immutable); map search coords only; no-WebGL frame on layer pages; brand tests skip when unbuilt; commercial gate before ads; wildfire coverage note; status 90% vs catalogue; region slugs calgary/laval, montreal dup.
 LOGO: interim cyan ring live; NEXT design a God's Atlas mark, phone + desktop shots, critic PASS, replace site/public/logo.svg.
 HOW WE CHECK: SPEC S41 + ARCHITECTURE.md "How a change is proven" (owner 12-16: screenshots are part of the design). Todo: review step for flagged shots; 10-layer screenshot gate in gev-update.
@@ -51,15 +52,6 @@ STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stoppi
   Test notes: "no Data Layers button" (110) was the test (phone tab is "Layers"): fixed 12-14, local run earthquakes phone+desktop clean. No search box 49: FIXED 12-15 in the test (live map has the box; 40 of 49 had a card open that took the click; test now presses Escape first; heritage+evde 4/4 found it).
   The other 9 were slow-runner views (60 s+ load). NEW 12-15: phone still notes "no Data Layers panel button" (heritage, evde): find the real phone tab name.
   Still to triage: 66 tiles not loaded in 60 s, 49 no search box, 35 zoomed at centre, 23 drawer did not close, 13 hit 4-min cap.
-- P3 audits 12-15 (local site/dist, read-only; live not fetched):
-  home after clip drop: 4 'hl-sec' + 4 camera links in build vs 8 ORDER layers; unchecked if 4 sections; not yet seen phone/desktop.
-  thin FIXED 12-15: quiet layer pages now noindex + out of sitemap (layerIndexable; spec-guards test); live earthquake + pm2.5 pages had data (32 empty = stale local build).
-  Was: 32 layer pages say "Nothing to show right now" (<140 words, pm2-5 69w); noindex/drop from sitemap while empty (check live vs stale 12-10 local data).
-  ~30 layer intros are one template sentence: write per-layer facts or noindex. /near/ 74w client-only. no2-pollution 94w, wildlife-records 136w thin.
-  quality: /roads/i-210/ stretch "Xxx (1)"; norway/norway duplicate slug; georgia cameras 60k words, mountain-height-map 71k: paginate.
-  SEO: 0/266 pages og:image or twitter:card; 188 titles >60 chars; 83 descriptions >160 (/cameras/canada/ 906); 404 canonical DROPPED 12-15 (noindex pages carry none; dist test); _headers noindexes only old domains, not godsatlas.com (guard test 12-15; go-live = unset PUBLIC_NOINDEX). hreflang n/a (English only).
-  sec (low): CSP has no script-src/frame-src; add frame-src live.godsatlas.com + script allowlist, run tests/deploy/headers.test.mjs, curl live headers.
-  perf (Lighthouse mobile local): NSW page CLS 0.115 from Inter swap (preload + size-adjust); home TBT 250 ms from Earth globe script 476 ms (start on idle/visible); render-blocking CSS 70-200 ms (inlineStylesheets); short-cache assets (guess, check live Cache-Control); home images -77 KiB, jetbrains-mono-700 needed?
 - P3 final report: only OWNER / BLOCKED left, each with its next action. Then owner says "go live".
 
 ## Where open items live (counts 12-14; re-count when a phase ends)
@@ -82,6 +74,7 @@ HOW: phases above; ops/harness/hard-rules.json (R1-R16), EDGE-CASES.md. Engine d
 1. WAITING 2026-12-13 on: Datalastic, AISHub, VesselFinder replies (whole-world ships). Kystverket does not connect. BarentsWatch AIS client + secrets saved 12-15 (BARENTSWATCH_CLIENT_ID/SECRET): build Norway ships layer next (engine first, R16).
 
 ### Owner
+- OWNER security 12-17 (exact steps in workflow wf_f997dca8 report): split Cloudflare token (Pages-only + DNS/Tunnel-only) as 2 repo secrets; server host key from Hetzner console into var SERVER_HOST_KEY; deploy user instead of root. Claude switches workflows after.
 - OWNER 12-17: sign in to UptimeRobot in Chrome (logged out; Claude never logs in), then Claude adds godsatlas.com + live.godsatlas.com monitors.
 4. OWNER look-and-tick checklist on staging (phone + desktop; P11 real phone), then ChatGPT GO. Launch 12-19.
 5. OWNER keys/logins (data/accounts.json; read it + gh secret list + Gmail before any sign-up). Saved 12-15: NREL, Trafikverket, BODS, BarentsWatch (Swiss 12-11). UCDP token asked by email 12-15 (mertcan.yilmaz@pcr.uu.se), WAITING; then gh secret set UCDP_TOKEN. Network Rail BLOCKED (full). Left: ECMWF, Estonia DATEX, 511NY, Fuel UK, Roundshot; TDX + Ontario keys not checked.
