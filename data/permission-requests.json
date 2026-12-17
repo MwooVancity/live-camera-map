@@ -1598,7 +1598,7 @@
       "agency": "Oregon DOT",
       "contact": "tripcheck.support@odot.state.or.us",
       "contactType": "email",
-      "contactSource": "terms audit docs/source-audits/2026-12-17-camera-picture-terms.md",
+      "contactSource": "terms audit (git show 9391465:docs/source-audits/2026-12-17-camera-picture-terms.md)",
       "whatWeNeed": "show camera stills with credit",
       "sentAt": "2026-12-17",
       "gmailId": "1a283523afc3bf86",
