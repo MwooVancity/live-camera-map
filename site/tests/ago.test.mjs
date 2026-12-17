@@ -3,11 +3,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ago } from '../src/lib/layer-pages.mjs';
 
-test('one hour reads "1 hour ago", more read "hours"', () => {
+test('engine age words (gev/src/ui/contextTime.js:10-17); bad or missing time says so', () => {
   const now = Date.parse('2026-12-14T12:00:00Z');
-  assert.equal(ago('2026-12-14T11:00:00Z', now), '1 hour ago');
-  assert.equal(ago('2026-12-14T09:00:00Z', now), '3 hours ago');
-  assert.equal(ago('2026-12-14T11:50:00Z', now), 'Under an hour ago');
+  assert.equal(ago('2026-12-14T11:00:00Z', now), '1 h ago');
+  assert.equal(ago('2026-12-14T09:00:00Z', now), '3 h ago');
+  assert.equal(ago('2026-12-14T11:50:00Z', now), '10 min ago');
+  assert.equal(ago('2026-12-14T11:59:30Z', now), '30 s ago');
+  assert.equal(ago('2026-12-10T12:00:00Z', now), '4 d ago');
+  assert.equal(ago('bad', now), 'Time unknown');
+  assert.equal(ago(null, now), 'Time unknown');
 });
 
 test('flights no longer claims the world view is empty once OpenSky is on (owner 12-14)', async () => {

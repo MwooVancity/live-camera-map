@@ -144,8 +144,8 @@ test('statusOf / tally / checkedText: a camera whose own last check is over 48 h
   assert.deepEqual(block.counts, tally(cams, health), 'block counts come from the same function');
   assert.deepEqual(block.roads[0].counts, block.counts, 'per-road counts too');
   assert.equal(block.statusOf('c'), 'unknown');
-  assert.equal(block.checkedText('b'), 'last checked 5 h ago');
-  assert.equal(block.checkedText('c'), 'last checked 2 days ago');
+  assert.equal(block.checkedText('b'), 'last checked 6 h ago');
+  assert.equal(block.checkedText('c'), 'last checked 2 d ago');
   assert.equal(checkedText('zzz', health), '', 'a camera with no record has no text');
 });
 
@@ -168,8 +168,8 @@ test('built Toronto page: carried-forward cameras say how long ago they were che
   const want = (k) => tor.filter((_, i) => i % 3 === k).length;
   assert.equal(marks.filter((s) => s === 'unknown').length, want(0), 'over 48 h: unknown');
   assert.equal(marks.filter((s) => s === 'reachable').length, tor.length - want(0));
-  assert.equal((html.match(/last checked 5 h ago/g) || []).length, want(1));
-  assert.equal((html.match(/last checked 2 days ago/g) || []).length, want(0));
+  assert.equal((html.match(/last checked 6 h ago/g) || []).length, want(1));
+  assert.equal((html.match(/last checked 3 d ago/g) || []).length, want(0));
   assert.ok(/Link check by us: last run /.test(html));
   assert.deepEqual(gate(siteWith(pages), readFileSync('PAGES.md', 'utf8')), []);
 });

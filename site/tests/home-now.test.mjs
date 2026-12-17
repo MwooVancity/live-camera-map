@@ -17,7 +17,7 @@ test('never a value: unavailable', () => {
   assert.equal(nowCard({}, null, 'quakes', fact, now).fact, null);
   assert.equal(nowCard({ quakes: { rows: [] } }, null, 'quakes', fact, now).fact, null);
 });
-test('ago', () => { assert.equal(ago(5 * 6e4), '5 min ago'); assert.equal(ago(3 * 864e5), '3 days ago'); });
+test('ago', () => { assert.equal(ago(5 * 6e4), '5 min ago'); assert.equal(ago(3 * 864e5), '3 d ago'); });
 test('newest still wins, caption date from its name', () => {
   assert.deepEqual(newestShot(['quakes-2026-12-13.webp', 'quakes-2026-12-15.webp', 'x.png']), { src: '/globe-shots/quakes-2026-12-15.webp', date: '15 Dec 2026' });
   assert.equal(newestShot([]), null);
