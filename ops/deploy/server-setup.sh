@@ -65,5 +65,8 @@ new="$(docker image inspect gev-pinned:current --format '{{.Id}}')"
 if [ -n "$old" ] && [ "$old" != "$new" ]; then docker tag gev-pinned:pending-rollback gev-pinned:previous; fi
 [ -n "$old" ] && docker rmi gev-pinned:pending-rollback >/dev/null 2>&1 || true
 echo "UP: http://127.0.0.1:8080 serves $host"
+# 12-17 diagnosis: recreate did not rebuild (healthy in 16 s, same bundle). Show what the map container really did.
+docker compose $files logs --tail 40 gev || true
+docker compose $files exec -T gev sh -c 'pwd; ls -la dist | head -5; ls dist/assets | wc -l; cat /proc/1/cmdline | tr "\0" " "; echo' || true
 docker stats --no-stream --format '{{.Name}} {{.MemUsage}} {{.CPUPerc}}' || true
 df -h / | tail -1
