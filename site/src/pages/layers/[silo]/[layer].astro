@@ -47,6 +47,9 @@ const shown = (facts) => facts.slice(0, 3).filter((f) => f !== 'No felt reports 
 // wildfire coverage (plan 12-16): the feed is NIFC, United States only; the states come from the rows themselves
 const fireStates = p.id === 'fires' ? [...new Set(d.rows.map((r) => String(r.facts[0] || '').split(', ').pop()).filter((x) => x && x !== 'Place unknown'))].sort() : [];
 const meta = d.credit;
+// critic r5 #5: quake cards carry the globe label's depth-band bar (gev/src/layers/earthquakes/model.js:16-45 hudCss, same bands)
+const band = (r) => { const m = /^Depth (\d+) km/.exec(r.facts[1] || ''); if (!m) return 'rgb(176,176,176)'; const km = Number(m[1]); return km < 70 ? '#ff4d5e' : km < 300 ? '#ffa033' : '#ffd84a'; };
+const magOf = (r) => /^Magnitude (\d+\.\d)/.exec(r.title)?.[1];
 ---
 <Base title={`${p.title} | ${SITE_NAME}`} description={lead} route={route} crumbs={[{ name: 'Layers', route: '/layers/' }, { name: d.silo.name, route: `/layers/${d.silo.slug}/` }, { name: p.h1, route }]} noindex={!layerIndexable(d)}>
   <h1>{p.h1}</h1>
@@ -62,7 +65,7 @@ const meta = d.credit;
     <p class="meta">{meta} <a href="/sources/">Licences and terms</a></p>
     <label class="find"><span class="sr">Search this list</span><input type="search" placeholder={`Search all ${d.rows.length.toLocaleString('en-US')}`} data-find /></label>
     {d.rows.length > LIST_MAX && <p class="meta">The first {LIST_MAX.toLocaleString('en-US')} are listed here; all {d.rows.length.toLocaleString('en-US')} are on the 3D globe.</p>}
-    <ol class="items">{d.rows.slice(0, LIST_MAX).map((r, i) => <li class="card" hidden={i >= FIRST}><b>{r.title}</b><span>{shown(r.facts).join(' · ')}</span>{r.href && <a href={r.href} rel="nofollow noopener">{r.hrefText} ›</a>}</li>)}</ol>
+    <ol class="items">{d.rows.slice(0, LIST_MAX).map((r, i) => <li class="card" hidden={i >= FIRST}><b>{p.id === 'quakes' && magOf(r) ? <><i class="mag" style={`--band:${band(r)}`}>M{magOf(r)}</i> {r.title.replace(/^Magnitude \d+\.\d: /, '')}</> : r.title}</b><span>{shown(r.facts).join(' · ')}</span>{r.href && <a href={r.href} rel="nofollow noopener">{r.hrefText} ›</a>}</li>)}</ol>
     {d.rows.length > FIRST && <button type="button" class="act" data-all>Show all {Math.min(d.rows.length, LIST_MAX).toLocaleString('en-US')}</button>}
   </section>}
   <h2>More on this globe</h2>
@@ -85,16 +88,17 @@ const meta = d.credit;
   .items .card { padding: 0.7rem 0.75rem 0.6rem; color: rgba(225, 236, 242, 0.92); background: rgba(40, 44, 52, 0.55); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 10px; }
   .items b { display: block; font-size: 17px; } .items span { display: block; color: rgba(232, 234, 237, 0.5); font: 14px/1.5 var(--font-mono); margin: 4px 0 0; }
   .items a { display: inline-block; min-height: 44px; line-height: 44px; }
+  .mag { display: inline-block; margin-right: 6px; padding: 0 6px; border-left: 3px solid var(--band); background: rgba(14, 16, 22, 0.72); font: 600 15px var(--font-mono); font-style: normal; } /* engine magnitude label: dark glass shelf + depth-band bar */
   .key { font-weight: 600; } /* body font in running text (DESIGN 2 Type: mono only for values/badges) */
   /* list search = omnibar field (omnibar-dock.css:177-200: glass border, radius 10, glass well, focus border + well hover, placeholder #dde2ea); 44 px tall (2b tap targets), 16 px text (2b text size) */
   .find input { width: 100%; box-sizing: border-box; margin-top: 12px; min-height: 44px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; background: rgba(255, 255, 255, 0.05); color: #e8eaed; font: 16px var(--font-body); box-shadow: none; }
   .find input::placeholder { color: #dde2ea; }
   .find input:focus { outline: none; border-color: rgba(170, 232, 255, 0.55); background: rgba(255, 255, 255, 0.09); }
   /* related links and "Show all" = plain engine action buttons (action-button.css:6-17, hover :30-37), not primary: one main action per section (critic 12-17 #3 #6); 44 px, 14 px, label colour (2b) */
-  .related { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .related { list-style: none; padding: 0; margin: 0; max-width: 100%; display: flex; flex-wrap: wrap; gap: 8px; }
   .act { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; padding: 0 14px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; color: var(--label); font: 14px var(--font-mono); letter-spacing: 1.2px; text-decoration: none; cursor: pointer; }
   .related .act { margin-top: 0; white-space: nowrap; }
   /* critic r4 #5: full-width action buttons on phone, one line each */
-  @media (max-width: 600px) { .related { flex-direction: column; } .related .act { display: flex; width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; } }
+  @media (max-width: 600px) { .related { flex-direction: column; flex-wrap: nowrap; } .related li { min-width: 0; } .related .act { display: block; width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; line-height: 44px; } } /* critic r5 #1: block (not flex) so the ellipsis works; a 401 px button widened the phone page and pushed the tab labels below the screen */
   .act:hover { color: #00d4ff; border-color: #00d4ff; background: rgba(0, 212, 255, 0.14); filter: none; }
 </style>

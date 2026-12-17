@@ -113,31 +113,31 @@ const ld = JSON.stringify({
       <noscript>Search needs JavaScript. <a href="/cameras/">Cameras by place</a> <a href="/roads/">Cameras by road</a></noscript>
     </div>}
     {/* critic r4 #2: nav links inside the one omnibar dock, after the search (DESIGN 3: "search + menu right") */}
-    <a class="nl" href="/map/" aria-current={route === '/map/' ? 'page' : undefined}>Map</a>
-    <a class="nl" href="/cameras/" aria-current={route === '/cameras/' ? 'page' : undefined}>All cameras</a>
+    {/* critic r5 #2: one set of section names (DESIGN 3 menu), same in the phone tab bar */}
+    <a class="nl" href="/map/" aria-current={route === '/map/' ? 'page' : undefined}>Globe</a>
+    <a class="nl" href="/cameras/" aria-current={route.startsWith('/cameras/') || route.startsWith('/roads/') ? 'page' : undefined}>Cameras</a>
     <a class="nl" href="/layers/" aria-current={route.startsWith('/layers/') ? 'page' : undefined}>Layers</a>
     <a class="nl" href="/sources/" aria-current={route === '/sources/' ? 'page' : undefined}>Sources</a>
-    {GUIDES.length > 0 && <a class="nl" href="/guides/" aria-current={route === '/guides/' ? 'page' : undefined}>Guides</a>}
     </div>
   </header>
   <main id="main" tabindex="-1">
     {crumbs.length > 0 && (
       <nav class="crumbs" aria-label="Breadcrumb">
-        {trail.map((c, i) => (i < trail.length - 1 ? <>{i > 0 && ' / '}<a href={c.route}>{c.name}</a></> : <span class="here"> / {c.name}</span>))}{/* critic 12-17 #7: phones drop the last crumb (it repeats the H1) */}
+        {trail.map((c, i) => (i < trail.length - 1 ? <>{i > 0 && ' / '}<a href={c.route}>{c.name}</a></> : <span class="here"> / {c.name}</span>))}{/* critic r5 #3: same trail on phone and desktop; a long trail ends in an ellipsis */}
       </nav>
     )}
     <slot />
   </main>
   <nav id="tabs" aria-label="Main">
     <a href="/map/" aria-current={route === '/map/' ? 'page' : undefined}><Fragment set:html={'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>'} />Globe</a>
-    <a href="/cameras/" aria-current={route.startsWith('/cameras/') ? 'page' : undefined}><Fragment set:html={'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>'} />Cameras</a>
-    <a href="/roads/" aria-current={route.startsWith('/roads/') ? 'page' : undefined}><Fragment set:html={'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3L4 21M16 3l4 18M12 5v3M12 11v3M12 17v3"/></svg>'} />Roads</a>
-    {GUIDES.length > 0 ? <a href="/guides/" aria-current={route.startsWith('/guides/') ? 'page' : undefined}><Fragment set:html={'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5"/></svg>'} />Guides</a> : <a href="/layers/" aria-current={route.startsWith('/layers/') ? 'page' : undefined}><Fragment set:html={'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>'} />Layers</a>}
+    <a href="/cameras/" aria-current={route.startsWith('/cameras/') || route.startsWith('/roads/') ? 'page' : undefined}><Fragment set:html={'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>'} />Cameras</a>
+    <a href="/layers/" aria-current={route.startsWith('/layers/') ? 'page' : undefined}><Fragment set:html={'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>'} />Layers</a>
+    <a href="/sources/" aria-current={route === '/sources/' ? 'page' : undefined}><Fragment set:html={'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg>'} />Sources</a>
   </nav>
   <footer>
     <p>Official camera lists and public live data on an open-source 3D globe, each linked to its source; no ads, no cookies, no stored camera images, {route === '/map/' ? 'but the globe frame loads fonts and map pictures from other hosts (see Privacy)' : 'no other third-party scripts or fonts on our own pages'}.</p>
     <details class="credits"><summary>Data credits and licences</summary><p>Camera data: official agency lists, among them Caltrans (California Department of Transportation) for California and DriveBC (Government of British Columbia) for British Columbia; every source is credited below. Each camera links to the official source. {SITE_NAME} shows no camera images, thumbnails or video: link-out only. California licence terms are not yet confirmed; the British Columbia camera list and road events are under the Open Government Licence - British Columbia, which does not say whether the pictures are covered.{(gev.some(Boolean) || fi || qc || tor || cgy || hk || is || atx || ldn || nsw || tw || ia || ga || a22 || sg || bra || mad || src_citalu || src_medellin || src_mdchart || src_taiwanwra) && <> Credits for the other countries: {[...gev, fi, qc, tor, cgy, hk, is, atx, ldn, nsw, tw, ia, ga, a22, sg, bra, mad, src_citalu, src_medellin, src_mdchart, src_taiwanwra].filter(Boolean).map((s, i) => <>{i ? '; ' : ''}{s.attribution} (<a href={s.licenseUrl}>licence</a>)</>)}. Changes by us: road, direction and place are read from the agency text and repeated positions are left out.</>}</p></details>
-    <nav class="foot" aria-label="Site"><a href="/sources/">Sources &amp; licences</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/status/">Status</a><a href="/data/">Download (CSV)</a><a href="/saved/">Saved cameras</a></nav>
+    <nav class="foot" aria-label="Site"><a href="/sources/">Sources &amp; licences</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/status/">Status</a><a href="/data/">Download (CSV)</a><a href="/saved/">Saved cameras</a>{GUIDES.length > 0 && <a href="/guides/">Guides</a>}</nav>
   </footer>
   <script>
     import { initSearchUi } from '../lib/search-ui.mjs';

@@ -32,7 +32,7 @@ test('#4 /map/ loading frame is a glass panel, radius 16, centred stage pill, 3 
 test('#5 related = engine action buttons, radius 10, full width one line on phone', () => {
   assert.match(layer, /\.act \{[^}]*border-radius: 10px;/);
   assert.match(layer, /\.related \.act \{ margin-top: 0; white-space: nowrap; \}/);
-  assert.match(layer, /max-width: 600px\) \{ \.related \{ flex-direction: column; \} \.related \.act \{ display: flex; width: 100%;/);
+  assert.match(layer, /max-width: 600px\) \{ \.related \{ flex-direction: column; flex-wrap: nowrap; \} \.related li \{ min-width: 0; \} \.related \.act \{ display: block; width: 100%;/);
 });
 test('#6 footer: Sources, About, Privacy, Status; no one-off pass link; pass still linked from its road', () => {
   const foot = base.slice(base.indexOf('<footer>'), base.indexOf('</footer>'));

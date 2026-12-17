@@ -3,13 +3,13 @@
 // No WebGL: the frame never goes dead; it keeps the still (if this layer has one) and a link to the full globe.
 const { href, still } = Astro.props;
 ---
-<figure class="lg" data-href={href} style={still ? `max-width:${still.w}px` : undefined}>{/* critic 12-17 #4: the frame is as wide as the still, no dead space */}
+<figure class="lg" data-href={href}>{/* critic r5 #6: full content width like /map/; the still is centred (object-fit contain) */}
   {still && <a class="lg-still" href={href}><img data-own src={still.src} width={still.w} height={still.h} alt={still.alt} loading="eager" /></a>}{/* #1: the still opens the same globe as the main action */}
+  {still && <figcaption>{still.caption}</figcaption>}{/* critic r5 #4: caption directly under the picture */}
   <div class="lg-bar">
     <button type="button" class="lg-load">Show the live globe here</button>{/* #3: a text button; the page's one main action sits above */}
     <p class="lg-nogl" hidden>Your browser cannot draw the 3D globe (WebGL is off or missing).{still ? ' The picture above is a still of this layer.' : ''} <a href={href}>Try the full globe</a></p>
   </div>
-  {still && <figcaption>{still.caption}</figcaption>}
 </figure>
 <script>
   const ok = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
@@ -19,15 +19,15 @@ const { href, still } = Astro.props;
     btn.addEventListener('click', () => {
       const fr = document.createElement('iframe');
       fr.className = 'map'; fr.src = f.dataset.href!; fr.title = 'Live 3D globe'; fr.allow = 'fullscreen';
-      f.style.maxWidth = ''; f.querySelector('.lg-still')?.remove(); f.querySelector('figcaption')?.remove(); btn.remove(); f.prepend(fr);
+      f.querySelector('.lg-still')?.remove(); f.querySelector('figcaption')?.remove(); btn.remove(); f.prepend(fr);
     });
   }
 </script>
 <style>
   .lg { margin: 16px 0 24px; border: 1px solid var(--glass-line); border-radius: 16px; overflow: hidden; background: var(--glass); }
-  .lg img { display: block; width: 100%; height: auto; background: #0a0a0f; }
+  .lg img { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; background: #000; } /* #000 = the still's own space background, so the sides read as sky, not bands */
   .lg-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 16px; }
   .lg-bar .lg-load { min-height: 44px; padding: 0; background: none; border: 0; color: var(--link); text-decoration: underline; cursor: pointer; }
   .lg-nogl { margin: 0; flex-basis: 100%; }
-  .lg figcaption { padding: 0 16px 12px; font-size: 14px; color: rgba(232, 234, 237, 0.5); }
+  .lg figcaption { padding: 8px 16px 0; font-size: 14px; color: rgba(232, 234, 237, 0.5); }
 </style>
