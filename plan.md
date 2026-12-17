@@ -19,7 +19,7 @@ OVERNIGHT 12-17 (owner asleep: "make sure you're not missing anything"). Per fin
   6 go-live packet for ChatGPT (TEMPLATE.md, engine rule pasted); noindex stays until owner says "go live".
   7 morning report: every item done (with proof id), failed, skipped, owner-only; never "done" without proof.
 DEEP AUDIT 12-17: 84 findings, backlog in docs/verifications/audit-2026-12-17.md (full line archived)
-SIMPLIFY 12-17 (ChatGPT B, docs/chatgpt-prompts/2026-12-17-simplify-to-engine.md): engine owns data; keep extra APIs; 10-20 pages at launch. Inventory: at most 6 more can switch; ~59 have no engine route (correction in packet). ChatGPT code audit unread. NEXT: test those 6 routes for global data.
+SIMPLIFY 12-17 (ChatGPT B, docs/chatgpt-prompts/2026-12-17-simplify-to-engine.md): engine owns data; keep extra APIs; 10-20 pages at launch. Inventory: at most 6 more can switch; ~59 have no engine route (correction in packet). ChatGPT code audit: 11 yes, 9 partly (sampled/bbox), 58 no; delete only with code+data+deploy proof.
 VERIFIER OPEN 12-17: items in docs/verifications/61c19a8.md (full line archived)
 VERIFIER fbdd2d5 notes: docs/archive/PLAN-archive-2026-12-15.md
 LICENCE globe still (Esri to OSM, decided 12-17): docs/archive/PLAN-archive-2026-12-15.md
@@ -44,7 +44,6 @@ DEPLOY 12-17 09:35 run 50022000310 success, 13.5 min (budget 10, open). Live /ca
 CRITIC r7 12-17: home PASS phone+desktop (desktop empty area left of still; phone header logo only). OPEN: re-judge /layers/hazards/ + /cameras/canada/british-columbia/vancouver/; 404 page footer touches edges on phone. Sitemap is empty (check before go-live).
 CRITIC r7b: Vancouver city PASS; hazards hub REJECT: light search box (fixed, test site/tests/critic-r7), Wildfires/Hurricanes cards show bare UNAVAILABLE (OPEN: DESIGN says last good value + age). Mono-font note wrong: engine uses JetBrains Mono.
 FROZEN FEEDS 12-17 10:40: 12 layers (fires, cyclones, firms, launches, news...) read worldtrafficcameras-map.pages.dev, frozen since 12-16 00:23 (static map retired, no job builds it). Hazards cards UNAVAILABLE. Importer said "76 of 78 fresh": freshness check blind (fixed: source time vs MAX_AGE_H). Fixed aabd624+stations OMM; news: 1st verifier 0 rows, 2nd 18 rows (recheck after deploy).
-STATIC-MAP: build-static-map, gev-snapshots dead but rebrand/registryRows/cctvSources still used by live server; split, then delete (OPEN).
 OPEN other: engine hashed assets no-cache (set immutable); map search coords only; no-WebGL frame on layer pages; brand tests skip when unbuilt; commercial gate before ads; wildfire coverage note; status 90% vs catalogue; region slugs calgary/laval, montreal dup.
 LOGO: interim cyan ring live; NEXT design a God's Atlas mark, phone + desktop shots, critic PASS, replace site/public/logo.svg.
 HOW WE CHECK: SPEC S41 + ARCHITECTURE.md "How a change is proven" (owner 12-16: screenshots are part of the design). Todo: review step for flagged shots; 10-layer screenshot gate in gev-update.
