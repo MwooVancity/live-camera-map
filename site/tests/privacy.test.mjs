@@ -60,8 +60,10 @@ test('every frame is the engine globe from PUBLIC_GEV_EMBED_URL in embed mode (m
   const src = readFileSync(resolve('src/pages/map/index.astro'), 'utf8');
   assert.equal((src.match(/<iframe/g) || []).length, 1);
   assert.ok(/PUBLIC_GEV_EMBED_URL/.test(src));
+  const privacy = readFileSync(resolve(DIST, 'privacy/index.html'), 'utf8');
+  assert.ok(privacy.includes('Layer and camera pages load no map until you tap'), 'privacy page names the tap-to-load globe'); // verifier 07d4bfb
   const host = (process.env.PUBLIC_GEV_EMBED_URL || '').trim().split(/[?#]/)[0];
-  for (const f of walk(DIST).filter((x) => x.endsWith('.html'))) for (const m of readFileSync(f, 'utf8').match(/<iframe[^>]*>/gi) || []) assert.ok(/class="map"/.test(m) ? host && m.includes(`src="${host}?embed=1#`) : /youtube-nocookie/.test(m), `${f}: unexpected frame ${m.slice(0, 120)}`);
+  for (const f of walk(DIST).filter((x) => x.endsWith('.html'))) for (const m of readFileSync(f, 'utf8').match(/<iframe[^>]*>/gi) || []) assert.ok(/class="map"/.test(m) ? host && m.includes(`src="${host}?embed=1#`) : false, `${f}: unexpected frame ${m.slice(0, 120)}`);
 });
 
 test('the privacy page lists every map-engine host, and the engine files still name them (when gev/ is present)', () => {

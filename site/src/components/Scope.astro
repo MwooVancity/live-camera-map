@@ -14,7 +14,7 @@ const z = Math.min(13, Math.max(3, Math.round(Math.log2(360 / (d * 2.2)))));
 const raw = (import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim();
 const embed = raw ? raw.split(/[?#]/)[0] + '?embed=1' : '';
 const full = globe ? '/map/' : mapUrl(lat, lon, z);
-const hash = globe ? defaultGevHash : gevHash({ lat: +lat.toFixed(4), lon: +lon.toFixed(4), z });
+const hash = globe ? defaultGevHash : gevHash({ lat: +lat.toFixed(4), lon: +lon.toFixed(4), z, pin: false });
 ---
 {pts.length >= 3 && (
   <div class="scope">
