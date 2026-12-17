@@ -18,9 +18,9 @@ const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
 
 // Owner 2026-12-07 ("white text with black background", "every page to look clean") replaced the GEV HUD colours:
 // docs/chatgpt-prompts/2026-12-07-clean-design.md. The globe inside /map/ keeps GEV's own look.
-test('site colours are the clean black and white design (owner 2026-12-07)', () => {
-  assert.equal(v('bg'), '#000000', 'page background');
-  assert.equal(v('fg'), '#ffffff', 'body text');
+test('site colours are the engine colours (owner 12-16 rule 11; replaced the 12-07 black and white rule)', () => {
+  assert.equal(v('bg'), '#0a0a0f', 'page background');
+  assert.equal(v('fg'), '#e8eaed', 'body text (engine --text-primary)');
   assert.equal(v('link'), v('cta'), 'one accent for links and the main button');
 });
 

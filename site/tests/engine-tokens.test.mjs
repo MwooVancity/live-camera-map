@@ -16,3 +16,9 @@ test('engine accent, background and text still match gev foundation.css', { skip
   const f = readFileSync('../gev/src/ui/styles/foundation.css', 'utf8'), d = readFileSync('../DESIGN.md', 'utf8').toLowerCase();
   for (const v of ['--accent', '--bg-dark', '--text-primary']) { const hex = f.match(new RegExp(`${v}:\\s*(#[0-9a-f]{6})`, 'i'))[1].toLowerCase(); assert.ok(d.includes(hex), `DESIGN.md lacks engine ${v} ${hex}`); }
 });
+
+test('every hex colour in site source exists in the engine styles (DESIGN.md 2)', { skip: !existsSync('../gev/src/ui/styles') && 'gev/ not here' }, () => {
+  const eng = new Set(walk('../gev/src/ui/styles').flatMap((f) => (readFileSync(f, 'utf8').match(/#[0-9a-f]{6}\b/gi) || []).map((h) => h.toLowerCase())));
+  const bad = walk('src').filter((f) => /\.(astro|css)$/.test(f)).flatMap((f) => (readFileSync(f, 'utf8').match(/#[0-9a-f]{6}\b/gi) || []).filter((h) => !eng.has(h.toLowerCase())).map((h) => `${f} ${h}`));
+  assert.deepEqual(bad, [], 'colour not in the engine: copy an engine token or add a measured row to DESIGN.md 2b');
+});

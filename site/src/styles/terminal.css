@@ -6,7 +6,7 @@
   --glass: rgba(16, 18, 28, 0.86);
   --glass-line: rgba(255, 255, 255, 0.1);
   --accent-dim: rgba(0, 212, 255, 0.15);
-  --label: #a9c3cc;
+  --label: #e8eaed;
   --radius: 16px;
 }
 body { background: radial-gradient(1100px 620px at 50% -80px, rgba(0, 212, 255, 0.07), transparent 70%) no-repeat, var(--bg); padding-bottom: 96px; }
@@ -31,7 +31,7 @@ main h2::after { content: ''; flex: 1; min-width: 24px; height: 1px; background:
 main section[data-block] > h2:first-child, main .panel > h2:first-child { margin-top: 0; }
 main h3 { margin: 18px 0 6px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.1); font: 700 1.05rem/1.35 var(--font-body); color: var(--fg); }
 main h3 a { color: inherit; }
-main .meta { font-family: var(--font-mono); font-size: 0.84rem; color: #9fb0ba; }
+main .meta { font-family: var(--font-mono); font-size: 0.84rem; color: #e8eaed; }
 main summary { list-style: none; display: flex; align-items: center; gap: 10px; font: 500 0.84rem/1.3 var(--font-mono); letter-spacing: 0.06em; color: var(--label); border-radius: 10px; }
 main summary::-webkit-details-marker { display: none; }
 main summary::before { content: '+'; flex: none; width: 24px; height: 24px; display: grid; place-items: center; border: 1px solid var(--glass-line); border-radius: 7px; color: var(--cta); }
@@ -49,15 +49,15 @@ main [data-camera-list] > li, main [data-road-list] > li { border: 0; border-rad
 main [data-camera-list] > li { padding-right: 92px; }
 main [data-camera-list] > li > button { right: 10px; font: 0.8rem var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; border-radius: 10px; border-color: var(--glass-line); color: var(--label); background: transparent; }
 main [data-camera-list] > li > button[aria-pressed='true'] { color: var(--cta); border-color: var(--cta); }
-main ol[data-road-list] > li::marker { font: 0.8rem var(--font-mono); color: #9fb0ba; }
+main ol[data-road-list] > li::marker { font: 0.8rem var(--font-mono); color: #e8eaed; }
 @media (min-width: 900px) { main [data-camera-list] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 14px; } }
 
 /* status pill */
-main [data-status] { display: inline-flex; align-items: center; gap: 6px; padding: 1px 9px; margin: 3px 0; border: 1px solid rgba(94, 230, 160, 0.45); border-radius: 999px; background: rgba(94, 230, 160, 0.1); color: #8df0bd; font: 0.78rem/1.5 var(--font-mono); letter-spacing: 0.04em; }
+main [data-status] { display: inline-flex; align-items: center; gap: 6px; padding: 1px 9px; margin: 3px 0; border: 1px solid rgba(94, 230, 160, 0.45); border-radius: 999px; background: rgba(94, 230, 160, 0.1); color: #4be3a0; font: 0.78rem/1.5 var(--font-mono); letter-spacing: 0.04em; }
 main [data-status]::before { content: ''; flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-main [data-status='stale'] { border-color: rgba(255, 205, 92, 0.45); background: rgba(255, 205, 92, 0.1); color: #ffe59b; }
-main [data-status='unavailable'] { border-color: rgba(255, 102, 102, 0.5); background: rgba(255, 72, 72, 0.11); color: #ffb0b0; }
-main [data-status='unknown'] { border-color: var(--glass-line); background: rgba(255, 255, 255, 0.04); color: #b4c2ca; }
+main [data-status='stale'] { border-color: rgba(255, 205, 92, 0.45); background: rgba(255, 205, 92, 0.1); color: #ffd488; }
+main [data-status='unavailable'] { border-color: rgba(255, 102, 102, 0.5); background: rgba(255, 72, 72, 0.11); color: #ff9b8e; }
+main [data-status='unknown'] { border-color: var(--glass-line); background: rgba(255, 255, 255, 0.04); color: #e8eaed; }
 
 /* chips, buttons, fields */
 main ul.road-chips a, main .chips li { border: 1px solid var(--glass-line); border-radius: 999px; background: rgba(255, 255, 255, 0.05); color: var(--fg); }
@@ -93,38 +93,38 @@ form[data-stretch] select { max-width: 100%; min-height: 44px; }
 @media (min-width: 1000px) { .deck.read { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); } .tiles.wide { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .deck.read > .panel:first-child { padding: 18px 22px 22px; }
 .scope { position: relative; text-align: center; }
-.scope svg { display: block; width: min(100%, 30rem); height: auto; margin: 0 auto; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 212, 255, 0.28), 0 0 60px rgba(0, 212, 255, 0.12), inset 0 0 80px #000; background: radial-gradient(circle, #0d1a22 0 55%, #07090f 100%); }
-.scope .hud { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 18px; margin: 10px 0; font: 0.8rem/1.6 var(--font-mono); letter-spacing: 0.1em; color: #5fd6ea; }
+.scope svg { display: block; width: min(100%, 30rem); height: auto; margin: 0 auto; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 212, 255, 0.28), 0 0 60px rgba(0, 212, 255, 0.12), inset 0 0 80px #000; background: radial-gradient(circle, #12121c 0 55%, #0a0a0f 100%); }
+.scope .hud { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 18px; margin: 10px 0; font: 0.8rem/1.6 var(--font-mono); letter-spacing: 0.1em; color: #00d4ff; }
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 8px 0 14px; }
 .tiles > div { padding: 10px 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; }
-.tiles dt { font: 0.74rem/1.3 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: #a3b3bc; }
-.tiles dd { margin: 3px 0 0; font: 600 1.2rem/1.2 var(--font-mono); color: #ecf4f8; }
-.notice { margin: 0 0 12px; padding: 8px 12px; border: 1px solid rgba(255, 205, 92, 0.45); border-radius: 8px; background: rgba(255, 205, 92, 0.08); color: #ffe59b; font-size: 0.92rem; }
+.tiles dt { font: 0.74rem/1.3 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: #e8eaed; }
+.tiles dd { margin: 3px 0 0; font: 600 1.2rem/1.2 var(--font-mono); color: #e8eaed; }
+.notice { margin: 0 0 12px; padding: 8px 12px; border: 1px solid rgba(255, 205, 92, 0.45); border-radius: 8px; background: rgba(255, 205, 92, 0.08); color: #ffd488; font-size: 0.92rem; }
 main section[data-block='tfl-roads'] li, main section[data-block='road-conditions'] li, main section[data-block='weather-alerts'] li, main section[data-block='bc-events'] li, main section[data-block='message-signs'] li { border: 1px solid rgba(255, 255, 255, 0.08) !important; background: rgba(255, 255, 255, 0.03); margin-bottom: 6px !important; }
 
 .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: start; }
 .row > strong { font-weight: 600; }
 .row > .pill { grid-column: 2; }
-.row > .more { grid-column: 1 / -1; color: #c6d1d8; font-size: 0.94rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.row > .more { grid-column: 1 / -1; color: #e8eaed; font-size: 0.94rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .row > .more:focus { -webkit-line-clamp: none; }
 .hero .scope .cta { display: none; }
 .row > .meta { grid-column: 1 / -1; }
-.pill { display: inline-flex; align-items: center; padding: 1px 10px; border: 1px solid var(--glass-line); border-radius: 999px; background: rgba(255, 255, 255, 0.05); color: #c6d1d8; font: 0.78rem/1.6 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
-.pill.hot { border-color: rgba(255, 102, 102, 0.5); background: rgba(255, 72, 72, 0.11); color: #ffb0b0; }
-.pill.warm { border-color: rgba(255, 205, 92, 0.45); background: rgba(255, 205, 92, 0.1); color: #ffe59b; }
+.pill { display: inline-flex; align-items: center; padding: 1px 10px; border: 1px solid var(--glass-line); border-radius: 999px; background: rgba(255, 255, 255, 0.05); color: #e8eaed; font: 0.78rem/1.6 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+.pill.hot { border-color: rgba(255, 102, 102, 0.5); background: rgba(255, 72, 72, 0.11); color: #ff9b8e; }
+.pill.warm { border-color: rgba(255, 205, 92, 0.45); background: rgba(255, 205, 92, 0.1); color: #ffd488; }
 .jump { display: none; }
 main .deck .side ul.plain { list-style: none; margin: 0; padding: 0; max-height: 25rem; overflow: auto; scrollbar-width: thin; scrollbar-color: rgba(0, 212, 255, 0.46) rgba(255, 255, 255, 0.06); }
 main .deck .side ul.plain a { display: flex; justify-content: space-between; gap: 12px; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: var(--fg); font-weight: 600; text-decoration: none; }
 main .deck .side ul.plain a:hover { background: rgba(255, 255, 255, 0.05); color: var(--cta); }
-main .deck .side ul.plain .n { font: 0.86rem var(--font-mono); color: #9fb0ba; }
+main .deck .side ul.plain .n { font: 0.86rem var(--font-mono); color: #e8eaed; }
 .hero-search { min-height: 54px; margin: 14px auto 0 !important; text-align: left; }
 
 /* command dock: the search bar; phone: search under the title, tab bar at the bottom */
 .search input { border-radius: 12px !important; background: rgba(0, 212, 255, 0.06) !important; border-color: rgba(120, 150, 165, 0.75) !important; }
 .search ul { background: #12121c !important; border-color: var(--glass-line) !important; border-radius: 12px !important; overflow: hidden; }
-#tabs { position: fixed; inset: auto 0 0 0; z-index: 20; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 0 4px env(safe-area-inset-bottom, 0); background: #080e16; border-top: 1px solid var(--glass-line); }
+#tabs { position: fixed; inset: auto 0 0 0; z-index: 20; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 0 4px env(safe-area-inset-bottom, 0); background: #0a0a0f; border-top: 1px solid var(--glass-line); }
 @media (min-width: 721px) { #tabs { display: none; } }
-#tabs a { display: flex; align-items: center; justify-content: center; min-height: 58px; color: #b4c2ca; text-decoration: none; font: 500 0.82rem var(--font-mono); letter-spacing: 0.04em; }
+#tabs a { display: flex; align-items: center; justify-content: center; min-height: 58px; color: #e8eaed; text-decoration: none; font: 500 0.82rem var(--font-mono); letter-spacing: 0.04em; }
 #tabs a[aria-current] { color: var(--cta); box-shadow: inset 0 2px 0 var(--cta); }
 @media (max-width: 720px) {
   #tabs { display: grid; }
@@ -152,7 +152,7 @@ main .scope p.hud { max-width: none; }
 body > header:not(#x) a.brand b { margin-left: -0.9em; }
 main dl:not(.tiles) { display: grid; grid-template-columns: minmax(6.5rem, 12rem) minmax(0, 1fr); gap: 0 14px; margin: 6px 0 18px; padding: 8px 14px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; }
 main dl:not(.tiles) dt, main dl:not(.tiles) dd { padding: 7px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
-main dl:not(.tiles) dt { font: 0.76rem/1.4 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: #a3b3bc; }
+main dl:not(.tiles) dt { font: 0.76rem/1.4 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: #e8eaed; }
 main dl:not(.tiles) dd { margin: 0; overflow-wrap: anywhere; }
 
 /* browser users, not only terminal users: keyboard, print, low windows */
@@ -176,7 +176,7 @@ main a, main button, main summary, main select, main input { scroll-margin-botto
 /* CLEAN 2026-12-07 (owner: "white text with black background", "every page to look clean"; fresh Claude + ChatGPT review,
    docs/chatgpt-prompts/2026-12-07-clean-design.md): pure black, white sans-serif, one accent for links and the main button,
    no glow outside the globe, sentence case, monospace only for numbers and times. */
-:root { --bg: #000; --fg: #fff; --mut: #a3a3a3; --label: #a3a3a3; --line: #222; --panel: #111; --glass: #111; --glass-line: #333; --link: #4cc2ff; --cta: #4cc2ff; --ctatext: #000; --accent-dim: rgba(76, 194, 255, 0.12); }
+:root { --bg: #000; --fg: #fff; --mut: #e8eaed; --label: #e8eaed; --line: #222; --panel: #111; --glass: #111; --glass-line: #333; --link: #00d4ff; --cta: #00d4ff; --ctatext: #000; --accent-dim: rgba(76, 194, 255, 0.12); }
 body { background: #000; }
 body > header:not(#x) a, body > header:not(#x) a.brand, #tabs a, nav.crumbs:not(#x), main h2, main summary, main .cta, main .cta2, main th, main .filters label, main .meta, main [data-camera-list] > li > button, .pill, .tiles dt, main dl:not(.tiles) dt, .scope .hud, main [data-status] { font-family: var(--font-body); text-transform: none; letter-spacing: 0; }
 body > header:not(#x) a.brand { letter-spacing: 0.02em; gap: 10px; } body > header:not(#x) a.brand b { margin-left: -6px; }
@@ -203,7 +203,7 @@ main ul.road-chips a, main .chips li { background: transparent; border-color: #3
 #tabs { background: #000; border-top-color: #222; }
 #tabs a { color: #fff; font-size: 0.9rem; }
 .scope .hud { color: var(--mut); }
-.scope svg { box-shadow: 0 0 0 1px #222; background: #050505; }
+.scope svg { box-shadow: 0 0 0 1px #222; background: #0a0a0f; }
 /* ENGINE 2026-12-14 (owner: "each page and layer needs to be beautiful, just like the engine"; critic REJECT of the CLEAN look
    vs browser-report/engine-ref-phone.png). Keeps CLEAN's white sans text; brings back the engine's navy glass panels, thin cyan
    lines, starfield, eye-and-globe logo (copied from the engine's public/logo.svg, MIT) and icon tab bar. */
@@ -213,7 +213,7 @@ body { background:
   radial-gradient(1px 1px at 37% 52%, #fff5, transparent), radial-gradient(1.5px 1.5px at 84% 41%, #fff7, transparent),
   radial-gradient(1px 1px at 22% 77%, #fff5, transparent), radial-gradient(1px 1px at 91% 83%, #fff6, transparent),
   radial-gradient(1px 1px at 55% 93%, #fff4, transparent) 0 0 / 420px 420px repeat,
-  radial-gradient(1100px 620px at 50% -80px, rgba(0, 212, 255, 0.08), transparent 70%) no-repeat, #03060b; }
+  radial-gradient(1100px 620px at 50% -80px, rgba(0, 212, 255, 0.08), transparent 70%) no-repeat, #0a0a0f; }
 body > header:not(#x) a.brand { font-family: var(--font-mono); letter-spacing: 0.32em; font-weight: 500; text-transform: uppercase; font-size: 1.05rem; }
 body > header:not(#x) a.brand::before { width: 46px; height: 32px; border: 0; border-radius: 0; background: url(/logo.svg) center / contain no-repeat; filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.5)); }
 main section[data-block], main .panel, body > footer:not(#x), .tiles > div, main ul.cards a, main ul.lgrid li, .hl-cam {
@@ -224,7 +224,7 @@ main ul.cards b, .tiles dd { font-family: var(--font-body); }
 main .cta, main .cta2 { border-radius: 999px; }
 main .cta2 { border-color: var(--glass-line); }
 #tabs { background: rgba(3, 6, 11, 0.94); border-top: 1px solid var(--glass-line); backdrop-filter: blur(8px); }
-#tabs a { flex-direction: column; gap: 4px; font-size: 0.78rem; color: #b4c2ca; }
+#tabs a { flex-direction: column; gap: 4px; font-size: 0.78rem; color: #e8eaed; }
 #tabs a svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 #tabs a[aria-current] { color: var(--cta); }
 /* ENGINE round 3 (critic 12-14): no web-underlined links in cards and lists; "Open ..." links as engine-style buttons;
