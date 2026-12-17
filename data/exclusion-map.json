@@ -516,7 +516,7 @@
     },
     "layer-counts": {
       "basis": "static-boot",
-      "reason": "numbers only, from the caches of providers whose own routes are open (cctv, firms, celestrak, vessels) or OpenSky (reachable since 12-14 under owner approval; with no OPENSKY_* login set it fetches nothing); gev/server/providers/local.js withCount. No records, no media."
+      "reason": "numbers only, from the caches of providers whose own routes are open (cctv, firms, celestrak, vessels) or OpenSky (reachable since 12-14 under owner approval; no login set, so the engine fetches it anonymously, rate-limited: gev/server/providers/aircraft/opensky.js:521-552); gev/server/providers/local.js withCount. No records, no media."
     },
     "wildlife-sightings": {
       "basis": "enabled-source",
@@ -553,7 +553,7 @@
       "sourceIds": [
         "adsb-lol-point-api"
       ],
-      "reason": "exact /api/flights only: until 12-14 OpenSky hosts pointed at 127.0.0.1; since 12-14 OpenSky is reachable under owner approval (ops/deploy/docker-compose.yml line 32, data/owner-approvals.json), and with no OPENSKY_* login gev/server/providers/aircraft/opensky.js takes its adsb.lol regional fallback (opensky_proxy_error_regional_fallback). Owner 2026-12-06: use everything except OpenSky."
+      "reason": "exact /api/flights only: until 12-14 OpenSky hosts pointed at 127.0.0.1; since 12-14 OpenSky is reachable under owner approval (ops/deploy/docker-compose.yml line 32, data/owner-approvals.json), and with no OPENSKY_* login gev/server/providers/aircraft/opensky.js fetches it anonymously, rate-limited (lines 521-552); adsb.lol stays the other source (opensky_proxy_error_regional_fallback). Owner 2026-12-06: use everything except OpenSky."
     },
     "military-aircraft": {
       "basis": "enabled-source",

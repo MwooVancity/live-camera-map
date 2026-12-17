@@ -225,7 +225,7 @@
       "methods": [
         "GET"
       ],
-      "note": "12-17: counts only, from providers whose routes are already open (cctv, firms, celestrak, vessels) or OpenSky (owner-approved 12-14; no login set, fetches nothing); gev/server/providers/local.js withCount."
+      "note": "12-17: counts only, from providers whose routes are already open (cctv, firms, celestrak, vessels) or OpenSky (owner-approved 12-14; anonymous, rate-limited); gev/server/providers/local.js withCount."
     },
     {
       "id": "military-aircraft",
