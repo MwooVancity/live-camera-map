@@ -45,3 +45,14 @@ test('only old data arrived: the new rows are still written (newer than the save
     assert.notEqual(r.written, false);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('every part fails: the saved file is left byte for byte', async () => {
+  const { writeFileSync, readFileSync } = await import('node:fs');
+  const dir = mkdtempSync(join(tmpdir(), 'lfail-')), f = join(dir, 'l.json'), saved = '{"feed":"layers","parts":{"fires":{"rows":[1]}}}\n';
+  writeFileSync(f, saved);
+  try {
+    const r = await run({ get: async () => { throw new Error('HTTP 500'); }, outFile: f, log: () => {}, retryMs: 0 });
+    assert.equal(r.written, false);
+    assert.equal(readFileSync(f, 'utf8'), saved);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
