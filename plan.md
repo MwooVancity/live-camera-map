@@ -5,6 +5,9 @@ Goal: every GEV layer on our own pages, globe-first, licensed. LIVE TARGET 2026-
 ## Before search engines (noindex off): phases (owner 12-14, update after every step)
 KEEP CURRENT (owner 12-15, improved prompt): get every engine and upstream update live as fast as checks allow, with the least owner input. gev-update moves the pin daily by itself; ops/engine-needs.md (rewritten automatically on each pin move) lists what the update needs. Claude items: done by Claude the same session, no asking.
   OWNER items: only sign-ups, passwords, payment, go-live; batched into Owner item 5, asked once. Session start: read ops/engine-needs.md + last gev-update run; red run or pin over 7 days = fix before plan work.
+ENGINE AUDIT 12-17 (owner: 'fix everything you missed'; fresh adversarial agent): we ignore or copy the engine in 12 places. Order: globe on layer pages (doing), home Earth.astro + Scope.astro -> framed engine,
+  ISS IssPass + /passes/ -> engine Next pass tool, wildfire importer -> engine perimeters, /map/ search sends gev:view instead of reload, our loading box vs engine loader (test), saved page (check engine),
+  our search vs engine command dock, LiveWall, /globe/ counts from engine catalog, layer snapshots (rule 1), camera importers (owner kept: richer).
 OPEN UI (owner 12-16: front end first, keep all layers): happening-now cards show last good value + age instead of UNAVAILABLE; globe still refreshed automatically (not hand-picked); footer one sentence; then globe loading screen live check, earthquake page, hazards hub, Vancouver city page; roll out.
 OVERNIGHT 12-17 (owner asleep: "make sure you're not missing anything"). Per finished workflow, in order, no skipping:
   1 read EVERY agent result to its last line (journal.jsonl if cut); a FAIL/REJECT = fix + re-run that part, never merge it.
