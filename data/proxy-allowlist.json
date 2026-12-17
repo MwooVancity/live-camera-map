@@ -308,7 +308,7 @@
     },
     {
       "id": "mapillary-live",
-      "pattern": "^/api/mapillary/(status|tiles/coverage/[0-9]{1,2}/[0-9]{1,7}/[0-9]{1,7})(\\?.*)?$",
+      "pattern": "^/api/mapillary/(status|overview|tiles/coverage/[0-9]{1,2}/[0-9]{1,7}/[0-9]{1,7})(\\?.*)?$",
       "probe": "/api/mapillary/tiles/coverage/14/8411/5385",
       "expect": [
         200,
@@ -511,7 +511,7 @@
     },
     {
       "id": "adsbdb",
-      "pattern": "^/api/adsbdb/type/[A-Za-z0-9]{2,8}(\\?.*)?$",
+      "pattern": "^/api/adsbdb/(type|route)/[A-Za-z0-9]{2,8}(\\?.*)?$",
       "probe": "/api/adsbdb/type/A0B1C2",
       "expect": [
         200,
