@@ -19,3 +19,9 @@ test('foreground commands are never blocked', () => {
 test('quoted command words still match', () => {
   assert.ok(oneBackground({ run_in_background: true }, '"C:/x/scripts/deploy-chain.mjs"', ['node C:/x/scripts/deploy-chain.mjs']));
 });
+
+test('a finished job whose only long word is the repo path does not block forever (12-17)', () => {
+  const prev = 'cd C:/Users/mwoo7/Desktop/live-camera-map && gh run watch 49674582155 --exit-status';
+  assert.equal(oneBackground({ run_in_background: true }, prev, ['node C:/Users/mwoo7/Desktop/live-camera-map/x.mjs']), null);
+  assert.ok(oneBackground({ run_in_background: true }, prev, ['gh run watch 49674582155 --exit-status']));
+});

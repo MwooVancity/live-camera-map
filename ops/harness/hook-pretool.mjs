@@ -31,7 +31,8 @@ const procs = () => { try {
 } catch { return []; } };
 export function oneBackground(input, prev, lines) {
   if (!input.run_in_background || !prev) return null;
-  const key = prev.split(/\s+/).map((w) => w.replace(/^["']+|["']+$/g, '')).sort((a, b) => b.length - a.length)[0];
+  const key = prev.replace(/^\s*cd\s+\S+\s*(&&|;)\s*/, '').split(/\s+/).map((w) => w.replace(/^["']+|["']+$/g, '')).sort( // ponytail: skip the cd target; every repo process carries the repo path (12-17 stale block)
+    (a, b) => b.length - a.length)[0];
   if (!key || key.length < 4 || !lines.some((l) => l && l.includes(key))) return null;
   return `one background job max: "${prev.slice(0, 120)}" is still running. Wait for its finish notice (or stop it) before starting another.`;
 }
