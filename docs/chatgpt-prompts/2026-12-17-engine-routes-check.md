@@ -24,3 +24,6 @@ Its warning: an engine route may be viewport-limited, sampled, or rate-limited f
 
 ## Correction (Claude)
 I said "8 more parts could switch". Fresh check: at most 6, and only if each route returns the same global data (unchecked). Ships, trains, US transit cannot.
+
+## Round 2: ChatGPT given the code (engine-routes-pack.txt, 2 MB: engine server, browser layer sources, library entries, our importer)
+Chat "Repository audit" (A/B answer dialog). After 60+ min still "Analyzing", no verdict. Partial text read in full: PARTS has 78 entries, not 77 (Claude's count wrong by one); from our importer, earthquakes/alerts/aurora (lines 91-124), EONET/volcanoes (268-278), tsunami (296-306) fetched from providers directly; fire perimeters, FIRMS, launches, airspace, wrecks, cyclones, news, whales use engine routes. No verdict on the switchable list. UNREAD: the final answer (tab closed 12-17; reopen the chat to read).
