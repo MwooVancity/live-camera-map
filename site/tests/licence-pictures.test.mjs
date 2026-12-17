@@ -13,8 +13,15 @@ test('permission rows: OSM static image quoted (unverified until owner approval)
   assert.match(row('openstreetmap').imagePermission.quote, /static image/);
   assert.equal(row('esri-world-imagery-arcgis-online-tile-service').imagePermission.status, 'restricted');
   assert.equal(row('drivebc-cameras').imagePermission.status, 'restricted');
-  assert.ok(imageDenied('drivebc') && !imageDenied('caltrans'));
-  assert.ok(imageDenied('x', [{ id: 'x-cameras', imagePermission: { status: 'restricted' } }]) && !imageDenied('x', [{ id: 'x', imagePermission: { status: 'unverified' } }]));
+  assert.ok(imageDenied('drivebc') && imageDenied('caltrans'), 'unverified or missing row = no picture');
+  assert.ok(imageDenied('x', [{ id: 'x-cameras', imagePermission: { status: 'restricted' } }]) && imageDenied('x', [{ id: 'x', imagePermission: { status: 'unverified' } }]) && imageDenied('x', []));
+  assert.ok(!imageDenied('x', [{ id: 'x-cameras', imagePermission: { status: 'allowed' } }]), 'allowed row = picture');
+});
+
+test('built site: every camera <img> host belongs only to sources whose imagePermission is "allowed"', () => {
+  const cams = reg('cameras.json'), list = Array.isArray(cams) ? cams : cams.cameras;
+  const bad = new Set(); for (const c of list) if (imageDenied(c.sourceId)) for (const k of ['officialUrl', 'imageUrl', 'snapshotUrl']) try { bad.add(new URL(c[k]).hostname); } catch { /* not a URL */ }
+  for (const [route, html] of readPages()) for (const m of html.matchAll(/<img [^>]*?src="([^"]+)"/g)) { let h = ''; try { h = new URL(m[1].replace(/&amp;/g, '&')).hostname; } catch { /* own picture */ } assert.ok(!bad.has(h), `${route}: ${m[1]} (source not "allowed")`); }
 });
 
 test('built site: no <img> from a denied source host; DriveBC cameras still linked', () => {

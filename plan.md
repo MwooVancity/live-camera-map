@@ -68,6 +68,7 @@ STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stoppi
 
 
 ## Next (top to bottom; the Stop hook reads this heading)
+- [ ] Camera pictures (12-17): rule now = <img> only if source-permissions imagePermission "allowed"; no camera source is allowed, so the built site has 0 camera <img> (was 6,292 across 16 sources). Read each camera source's terms and mark allowed with a quote to bring pictures back (check: site/tests/licence-pictures.test.mjs).
 HOW: phases above; ops/harness/hard-rules.json (R1-R16), EDGE-CASES.md. Engine draws first; ours last resort (R16).
 
 ### Claude

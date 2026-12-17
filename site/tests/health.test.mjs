@@ -200,13 +200,14 @@ test('a shared check time is printed once only when every row has the same one',
 import { pictureOk } from '../src/lib/health.mjs';
 test('pictureOk: allowed source + picture link only; web-page sources, http and non-allowed sources stay links', () => {
   const ok = { permissions: { image_display: 'allowed' } }, no = { permissions: { image_display: 'unverified' } };
-  assert.equal(pictureOk({ sourceId: 'caltrans', officialUrl: 'https://x.gov/a.jpg' }, ok, null), true);
+  // 12-17: caltrans imagePermission is not "allowed" in data/source-permissions.json, so even an allowed sources.json row stays a link
+  assert.equal(pictureOk({ sourceId: 'caltrans', officialUrl: 'https://x.gov/a.jpg' }, ok, null), false);
   assert.equal(pictureOk({ sourceId: 'caltrans', officialUrl: 'https://x.gov/a.jpg' }, no, null), false);
   assert.equal(pictureOk({ sourceId: 'caltrans', officialUrl: 'http://x.gov/a.jpg' }, ok, null), false);
   assert.equal(pictureOk({ sourceId: 'caltrans', officialUrl: 'https://x.gov/a.jpg' }, ok, { status: 'unavailable', contentType: 'image/jpeg' }), false); // a camera showing the "unavailable" sign gets no picture (2026-12-05)
   assert.equal(pictureOk({ sourceId: 'delaware-deldot', officialUrl: 'https://deldot.gov/a.jpg' }, ok, null), false);
   assert.equal(pictureOk({ sourceId: 'taiwan-thb', officialUrl: 'https://x.tw/snapshot' }, ok, null), false);
-  assert.equal(pictureOk({ sourceId: 'taiwan-thb', officialUrl: 'https://x.tw/snapshot' }, ok, { contentType: 'image/jpeg' }), true);
+  assert.equal(pictureOk({ sourceId: 'taiwan-thb', officialUrl: 'https://x.tw/snapshot' }, ok, { contentType: 'image/jpeg' }), false);
 });
 
 import { signText } from '../src/lib/health.mjs';

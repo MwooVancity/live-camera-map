@@ -61,13 +61,14 @@ test('orphan page fails', () => assert.ok(gate(site({ extra: (w) => w('lonely', 
 // Owner 2026-12-05: pictures of image_display-allowed sources (Caltrans) may show in an <img>; a source whose terms forbid it (Madrid) still fails.
 test('camera image of a non-allowed source fails link-out rule (failing fixture); an allowed source picture passes', () => {
   assert.ok(gate(site({ city: (c, b) => page(b + '<img src="https://informo.madrid.es/cameras/Camara08337.jpg">') }), md).some((e) => /link-out/.test(e) && /madrid/.test(e)));
-  assert.deepStrictEqual(gate(site({ city: (c, b) => page(b + '<img src="https://cwwp2.dot.ca.gov/x.jpg" alt="x">') }), md), []);
+  // 12-17: Caltrans imagePermission is not "allowed" in data/source-permissions.json, so its picture now fails too
+  assert.ok(gate(site({ city: (c, b) => page(b + '<img src="https://cwwp2.dot.ca.gov/x.jpg" alt="x">') }), md).some((e) => /link-out/.test(e)));
   assert.ok(gate(site({ city: (c, b) => page(b + '<iframe src="https://cwwp2.dot.ca.gov/x.jpg"></iframe>') }), md).some((e) => /link-out/.test(e)), 'only <img> is allowed, never an iframe');
 });
 test('pictureHosts: a host shared with a non-allowed source is refused', async () => {
   const { pictureHosts } = await import('./page-gate.mjs');
   const src = [{ id: 'a', permissions: { image_display: 'allowed' } }, { id: 'b', permissions: { image_display: 'unverified' } }];
-  assert.deepStrictEqual(pictureHosts([{ sourceId: 'a', officialUrl: 'https://x.org/1.jpg' }, { sourceId: 'a', officialUrl: 'https://y.org/1.jpg' }, { sourceId: 'b', officialUrl: 'https://y.org/2.jpg' }], src), ['x.org']);
+  assert.deepStrictEqual(pictureHosts([{ sourceId: 'a', officialUrl: 'https://x.org/1.jpg' }, { sourceId: 'a', officialUrl: 'https://y.org/1.jpg' }, { sourceId: 'b', officialUrl: 'https://y.org/2.jpg' }], src, [{ id: 'a', imagePermission: { status: 'allowed' } }]), ['x.org']);
 });
 test('block without source or as-of fails', () => assert.ok(gate(site({ city: (c, b) => page(b + '<section data-block="weather"><p>w</p></section>') }), md).filter((e) => /no data-(source|asof)/.test(e)).length >= 2));
 const live = (asof) => `<section data-block="road-conditions" data-source="Caltrans" data-asof="${asof}"><p>Closure on the main road today.</p></section>`;
