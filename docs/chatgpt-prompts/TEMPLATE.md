@@ -18,6 +18,8 @@ Restate in 3 lines what you think I am really asking and what outcome I want. If
 ## 4. CONSTRAINTS (hard rules, pasted verbatim from CLAUDE.md, not paraphrased)
 - (only the rules that touch this question, word for word)
 
+- DESIGN PROMPTS (any look, page, part, colour or font question): paste DESIGN.md section 2 (engine tokens, file:line) and 2b verbatim, plus the owner rule "anything that doesn't look like the engine is most likely wrong" and "Only if we can do better, but that is literally a worst case scenario.", and this line: "propose no colour, font or part that is not in the engine unless you prove it measurably better".
+
 ## 5. WHAT I ALREADY DID, DECIDED AND WHY (including what failed)
 - (steps, results, numbers; wrong turns too)
 

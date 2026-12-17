@@ -1,28 +1,45 @@
 # DESIGN: the master design for every God's Atlas page
 
-One source of truth for how every page looks and works (owner 12-16: "I need a master prompt design for literally every page"). Every page change follows this file; a design change edits this file first. Rules: SPEC S5, S8, S41, S42. v2 12-16 = ChatGPT rewrite + fresh-attacker debate, converged: docs/chatgpt-prompts/2026-12-16-site-design-hater.md.
+One source of truth for how every page looks and works (owner 12-16: "I need a master prompt design for literally every page"). Every page change follows this file; a design change edits this file first. Rules: SPEC S5, S8, S41, S42. v3 12-16: every token and part is the engine's, with file:line (gev/src/ui/styles/); v2's invented values (raised #171D25, ok #45C58A, warn #F2B84B, error #F07171, system sans, 8/12 radii, 48/52 heights, "glass banned") removed.
 
-## 0. Stop the loop (read first)
-LOOK LIKE THE ENGINE (owner 12-16, site-wide): "anything that doesn't look like the engine is most likely wrong."
-- Tokens: copy, never invent. Colours, fonts, radii, glass come from gev/src/ui/styles/foundation.css + panel-surfaces.css (bg #0a0a0f, accent #00d4ff, text #e8eaed, JetBrains Mono labels, Inter body, 16 px glass panels). Our only allowed changes: bigger text, 4.5:1 contrast, 44 px targets (terminal.css header). Guard: site/tests/engine-tokens.test.mjs.
-- Parts: a page part copies the nearest engine part (panel, chip, entity card, status badge, tab bar). No engine match = wrong until a fresh critic, shown engine screenshots beside ours (phone + desktop), passes it.
+## 0. Engine first (read first)
+Owner 12-16, site-wide: "anything that doesn't look like the engine is most likely wrong." and "Only if we can do better, but that is literally a worst case scenario."
+- Tokens: copy section 2, never invent. A value not in section 2 is wrong unless it is in the Deviations table (section 2b) with a measured reason. Guard: site/tests/engine-tokens.test.mjs.
+- Parts: every page part is the nearest engine part (section 3). No engine part fits = deviation: needs measured proof (contrast, size, task time, error rate) recorded in 2b, not an opinion.
 - Features: engine first (embed, share links, gev:view) before our own code (CLAUDE.md rule 1).
-- An AI design review (ChatGPT, critic) that picks colours or parts not in the engine is overruled by this section.
-The site was redesigned ~7 times in ~10 days, each round adding sections. This design is FROZEN for first release. A change needs a documented defect, evidence, or an owner request, and edits this file first. One build, not three prototypes (no visitors yet, so a "task test" is only another opinion). Spare height stays unused.
+- Reviewers (ChatGPT, critic, Claude) judge whether a page MATCHES the engine and works; they never choose a colour, font, size or part. A review that proposes a non-engine look is overruled unless it brings measured proof.
+The site was redesigned ~7 times in ~10 days. This design is FROZEN for first release. A change needs a documented defect, evidence, or an owner request, and edits this file first. One build, not three prototypes. Spare height stays unused.
 
 ## 1. The idea
 A visitor arrives with one job ("earthquake map", "wildfire near me", "cameras on I-5"). Each page does that job in the first screen, then offers one next step. Show what people can DO, not our inventory (layer and camera counts are supporting facts, never headlines).
 
-## 2. Look (tokens)
-- Colours: page #0a0a0f, card var(--glass), raised #171D25, text #e8eaed, text-2 rgba(232, 234, 237, 0.7), muted rgba(232, 234, 237, 0.5), border var(--glass-line), action cyan #00d4ff (hover #00d4ff), ok #45C58A, warn #F2B84B, error #F07171. Cyan only for actions, links, focus, live dots.
-- Type: system sans; mono only for numbers, times, coordinates. Hero H1 36/40 700, page H1 30/36, H2 23/29, card title 17/23, body 16/24, small 14/20, timestamp 12/16 (timestamps only). No other text under 14 px.
-- Spacing 4 px scale (4 8 12 16 24 32 40 48 64); phone side padding 20; section gap 40; card padding 16, gap 12; radius 8 input, 10 button, 12 card; inputs and buttons 48 tall; tap targets 44.
-- Banned: gradients, glows, glass, neon text, decorative cyan, shadows on cards, stock photos, random camera pictures, empty image boxes, fake live dots.
+## 2. Look (engine tokens; file:line in gev/src/ui/styles/)
+- Page bg #0a0a0f (foundation.css:7). Text #e8eaed (:41), text-2 rgba(232,234,237,0.5) (:42), dim rgba(232,234,237,0.3) (:43, never for reading text, see 2b). Accent #00d4ff (:32), accent-dim rgba(0,212,255,0.15) (:36), soft accent text #9defff (:38). Menu surface #12121c (:45).
+- Glass (panels, header, search, cards over the globe): bg rgba(14,16,22,0.72) (:13), strong rgba(14,16,22,0.8) (:16), well rgba(255,255,255,0.05)/hover 0.09 (:19-20), border rgba(255,255,255,0.1)/hover 0.18 (:21-22), focus border rgba(170,232,255,0.55) + ring 0 0 0 3px rgba(150,225,255,0.14) (:24-25), divider 0.08 (:26), blur 22px saturate(1.6) (:27-28), elevation inset 0 1px 0 rgba(255,255,255,0.12) + 0 10px 30px rgba(0,0,0,0.42), 0 1px 3px rgba(0,0,0,0.3) (:29-31). Focus outline 2px solid text colour, offset 2px (:105-106).
+- Status (entity-card.css view-context dots): ok/live #4be3a0 (:1156), loading #36dcff (:1161), attention/stale #ffb547 (:1171), unavailable #ff5c6c (:1181). Status text: error #ff9b8e (panel-surfaces.css:40, status.css:223), warn/last-known #ffd488 (status.css:230, last-known :254). Accent only for actions, links, focus, loading.
+- Type: Inter body (foundation.css:47), JetBrains Mono for labels, buttons, badges, numbers, times, coordinates (:46); labels uppercase, letter-spaced (controls.css:10-13 panel-title; status-badge.css:17-19). Engine sizes are 8-10 px; ours are bigger (2b).
+- Radii: panel 16 (foundation.css:48), button/field 10 (:49), card 10 (entity-card.css:10), omnibar/search 18 (omnibar-dock.css:59), box badge 8 (status-badge.css:25), pill 999 (status-badge.css:14, chip.css:8). Motion 150/300 ms cubic-bezier(0.4,0,0.2,1) (foundation.css:50,56).
+- Heights: header/search 56 (omnibar-dock.css:43), phone tab bar 58 (mobile-shell.css:6), tab bar bg rgba(8,14,22,0.94) + blur 18 (mobile-shell.css:40-42).
+- Banned (not in engine): gradients on page backgrounds, neon text, invented colours, stock photos, random camera pictures, empty image boxes, fake live dots.
 - Our logo only; never the words "God's Eye" (CLAUDE.md rule 9).
 
-## 3. Shared components (each with its states)
-Header 56: logo left; search + menu right (menu: Globe, Cameras, Layers, Sources). Search 52: empty, typing, results, no results, unavailable. Primary button: cyan, dark text, one per section; default, focus, pressed, loading, disabled. Card: one style site-wide; default, focus, unavailable. Live label: LIVE / UPDATED hh:mm / STALE / UNAVAILABLE / UNKNOWN; missing data never shows as zero. Media: fixed aspect ratio; when no licensed picture exists the card has NO picture (never a grey box).
+## 2b. Deviations (the only allowed ones; each needs a measured reason)
+| What | Engine | Ours | Measured reason |
+|---|---|---|---|
+| Text size | 8-10 px (status-badge.css:18, controls.css:11, mobile-shell.css:57) | body 16, min 14, timestamps 12; headings H1 30-36, H2 23, card title 17 | WCAG/readability on phone pages; engine has no page headings (it is an app, not pages) |
+| Reading-text colour | text-dim 0.3 on #0a0a0f = 2.3:1 | text-2 (0.5 = 4.5:1 on #0a0a0f) or text; dim only for decoration | WCAG 4.5:1 |
+| Tap targets | buttons ~1.9rem (action-button.css:115), padding 6px 9px (:17) | min 44x44 | WCAG 2.5.5 / phone thumbs |
+Anything else differing from section 2 is a bug: fix the site, or add a row here with the measurement.
 
+## 3. Shared components (engine part each copies; each with its states)
+- Header 56 = omnibar dock (omnibar-dock.css:43-59: glass, 18 radius, glass border): logo left; search + menu right (menu: Globe, Cameras, Layers, Sources). Phone nav = mobile tab bar (mobile-shell.css:28-57).
+- Search 56 = omnibar field (glass well, focus border + ring): empty, typing, results (glass-bg-strong list), no results, unavailable.
+- Button = action button (action-button.css:10-17: well bg, 0.14 border, radius 7-10, mono label; hover/pressed accent text + accent border + rgba(0,212,255,0.14) bg, :35-37); focus, loading, disabled. One main action per section.
+- Panel/section = panel surface (foundation.css glass + 16 radius; panel title = controls.css panel-title).
+- Card = entity card (entity-card.css:4-11: rgba(40,44,52,0.55), border 0.09, radius 10); default, focus, unavailable.
+- Chip (read-only label) = chip.css:4-22; selected = accent-dim variant. Something pressable is a button, never a chip.
+- Live label = status badge (status-badge.css:4-29) + view-context dot colour: LIVE (ok) / UPDATED hh:mm / LAST GOOD · age (attention) / UNAVAILABLE (unavailable) / UNKNOWN (text-2); missing data never shows as zero.
+- Media: fixed aspect ratio; no licensed picture = the card has NO picture (never a grey box).
 ## 4. Home (final, 5 blocks, max 3,376 px at 390 wide; plan 2,920)
 1. Hero, 620 incl. header: H1 "Explore the live world." One line: "See what's happening across Earth and find places, roads and events on one interactive globe." Search (places, roads, events, layers). Button "Open the 3D globe". A real still captured from our globe (not an iframe, no engine on home).
 2. Happening now, 900: 4 cards: Earthquakes, Wildfires, Weather alerts, Flights (not Ships: ship coverage is 14 boxes until the Open Waters key). Each: its own real picture, one fact from the feed, source time, "Open map". Feed down = card stays, shows the last good value with its age ("LAST GOOD · 9 h ago"); UNAVAILABLE only if never had a value (12-16).
@@ -45,10 +62,10 @@ Real stills or 2-4 s silent loops recorded from our own globe for that layer (po
 Useful content under 1.5 s on mid-range 4G; pages under 200 KB before pictures; pictures lazy with fixed size; home never loads the globe engine.
 
 ## 8. Acceptance: hard fails (any one = REJECT, machine-checked where possible)
-Empty or broken image box; image unrelated to its heading; home over 3,376 px at 390; text under 14 px (timestamps 12); invented status, time or count; fake progress; dead link, search or button; sideways scroll at 390; any extra promo or inventory section; globe engine loaded on home; info only on hover; camera picture without permission. Then phone 390 + desktop 1536 screenshots of the real build, read by Claude; a fresh critic that must open every image and click every link (looks alone never pass); owner approves.
+Empty or broken image box; image unrelated to its heading; home over 3,376 px at 390; text under 14 px (timestamps 12); invented status, time or count; fake progress; dead link, search or button; sideways scroll at 390; any extra promo or inventory section; globe engine loaded on home; info only on hover; camera picture without permission; a colour, font, radius or part not in section 2/3 and not in 2b. Then phone 390 + desktop 1536 screenshots of the real build beside engine screenshots, read by Claude; a fresh critic (judges match to engine + function, never picks a look) that must open every image and click every link (looks alone never pass); owner approves.
 
 ## 9. Order
 1 home (one build). 2 globe loading screen. 3 earthquake layer page. 4 hazards hub. 5 Vancouver city page. 6 layer recordings. 7 roll out per template.
 
 ## 10. Open owner choices
-Look default = these tokens (plain high-contrast dark) until the owner picks otherwise. New logo: being designed (plan.md).
+Look = engine tokens (section 2), not an owner pick. New logo: being designed (plan.md).

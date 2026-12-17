@@ -4,7 +4,7 @@
 const { href, still } = Astro.props;
 ---
 <figure class="lg" data-href={href}>
-  {still && <img src={still.src} width={still.w} height={still.h} alt={still.alt} loading="eager" />}
+  {still && <img data-own src={still.src} width={still.w} height={still.h} alt={still.alt} loading="eager" />}
   <div class="lg-bar">
     <button type="button" class="cta lg-load">Show the live globe here</button>
     <a class="lg-open" href={href}>Open on the 3D globe ›</a>

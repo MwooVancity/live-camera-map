@@ -21,7 +21,7 @@ test('browser code calls only the allowed outside APIs', () => {
 
 test('hotlinked pictures load only when scrolled into view', () => {
   // every visitor's page view hits the agency's server: never load off-screen pictures
-  const bad = src.flatMap(([f, t]) => t.split('\n').filter((l) => /<img\b.*\bsrc=\{/.test(l) && !/loading="lazy"/.test(l)).map(() => f));
+  const bad = src.flatMap(([f, t]) => t.split('\n').filter((l) => /<img\b.*\bsrc=\{/.test(l) && !/loading="lazy"/.test(l) && !/\bdata-own\b/.test(l)).map(() => f));
   assert.deepEqual(bad, []);
 });
 

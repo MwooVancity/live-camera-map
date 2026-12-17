@@ -17,7 +17,7 @@ How, not what (that is SPEC.md). Checked against files and the live site 2026-12
 ## How a change is proven (SPEC S41)
 1. Server: each data route answers real data (count > 0), not just 200; one request at a time.
 2. Browser run on the live site (`tests/browser/engine-layers.browser.test.mjs`, browser-layers.yml), phone 390 px + desktop 1536 px, every layer: data loads, no page error, no error label (LOAD FAILED, KEY REQUIRED, unavailable), card opens; a screenshot per view.
-3. Screenshots looked at: every flagged shot (error label, blank or one-colour globe, no points) plus 10% at random, read as images by Claude; a fresh critic judges looks. A picture fail beats a machine pass.
+3. Screenshots looked at: every flagged shot (error label, blank or one-colour globe, no points) plus 10% at random, read as images by Claude; a fresh critic judges match to the engine (engine shots beside ours) and function, never picks a look (DESIGN.md 2b). A picture fail beats a machine pass.
 4. Engine update: step 1 of "Keeping current", then 2-3 on the 10 most-used layers (todo): problems raise alerts, never hold the update.
 5. Each run's id and pass/fail counts go in plan.md; not looked at = not checked.
 

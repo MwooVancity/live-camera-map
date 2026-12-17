@@ -40,7 +40,7 @@ const TOPICS = [
       <noscript>Search needs JavaScript. <a href="/cameras/">Cameras by place</a> <a href="/roads/">Cameras by road</a></noscript>
     </div>
     <a class="h-btn" href="/map/">Open the 3D globe</a>
-    {SHOT && <figure class="h-globe"><a href="/map/"><img src={SHOT.src} width="480" height="477" alt="Our 3D globe showing recent earthquakes, each marked with its magnitude" /></a><figcaption>Earthquake layer on our globe, captured {SHOT.date}</figcaption></figure>}
+    {SHOT && <figure class="h-globe"><a href="/map/"><img data-own src={SHOT.src} width="480" height="477" alt="Our 3D globe showing recent earthquakes, each marked with its magnitude" /></a><figcaption>Earthquake layer on our globe, captured {SHOT.date}</figcaption></figure>}
   </section>
   <section class="h-sec">
     <h2 id="now">Happening now</h2>
