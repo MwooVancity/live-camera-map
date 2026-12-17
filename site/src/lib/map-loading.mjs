@@ -20,7 +20,8 @@ export function watchLoading({ frame, cover, origin, win = globalThis, now = () 
     if (s.state === 'ready') { stop(timer); cover.remove(); return; } // remove, not hidden: .map-loading is display:flex
     if (s.state === 'failed') { stop(timer); cover.dataset.state = 'failed'; return; }
     cover.dataset.state = 'loading';
-    list.querySelectorAll('li').forEach((li, i) => { li.dataset.done = String(s.done[i]); });
+    const last = s.done.lastIndexOf(true); // critic 12-17 #2: show the last stage the engine really reached, never the next one
+    list.querySelectorAll('li').forEach((li, i) => { li.dataset.done = String(s.done[i]); li.dataset.current = String(i === last); });
   };
   const start = () => { seen = new Set(['page']); t0 = now(); stop(timer); timer = every(render, 1000); render(); };
   frame.addEventListener('load', () => { seen.add('frame'); render(); });

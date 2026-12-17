@@ -101,11 +101,8 @@ const ld = JSON.stringify({
 <body class={route === '/map/' ? 'on-map' : undefined}>
   <a class="skip" href="#main">Skip to content</a>
   <header>
+    <div class="dock">{/* critic 12-17 #5: logo + search in the engine omnibar dock (omnibar-dock.css:38-66) */}
     <a class="brand" href="/" aria-label={SITE_NAME}>{SITE_NAME.replace(/ \S+$/, '')}&nbsp;<b>{SITE_NAME.split(' ').at(-1)}</b></a>
-    <a href="/map/" aria-current={route === '/map/' ? 'page' : undefined}>Map</a>
-    <a href="/cameras/" aria-current={route === '/cameras/' ? 'page' : undefined}>All cameras</a>
-    <a class="wide" href="/layers/" aria-current={route.startsWith('/layers/') ? 'page' : undefined}>Layers</a>
-    {GUIDES.length > 0 && <a href="/guides/" aria-current={route === '/guides/' ? 'page' : undefined}>Guides</a>}
     {!noSearch && <div id="site-search" class="search" role="search">
       <form hidden>
         <label class="sr" for="site-search-box">Search cities, roads and places</label>
@@ -115,11 +112,16 @@ const ld = JSON.stringify({
       </form>
       <noscript>Search needs JavaScript. <a href="/cameras/">Cameras by place</a> <a href="/roads/">Cameras by road</a></noscript>
     </div>}
+    </div>
+    <a href="/map/" aria-current={route === '/map/' ? 'page' : undefined}>Map</a>
+    <a href="/cameras/" aria-current={route === '/cameras/' ? 'page' : undefined}>All cameras</a>
+    <a class="wide" href="/layers/" aria-current={route.startsWith('/layers/') ? 'page' : undefined}>Layers</a>
+    {GUIDES.length > 0 && <a href="/guides/" aria-current={route === '/guides/' ? 'page' : undefined}>Guides</a>}
   </header>
   <main id="main" tabindex="-1">
     {crumbs.length > 0 && (
       <nav class="crumbs" aria-label="Breadcrumb">
-        {trail.map((c, i) => (<>{i > 0 && ' / '}{i < trail.length - 1 ? <a href={c.route}>{c.name}</a> : <span>{c.name}</span>}</>))}
+        {trail.map((c, i) => (i < trail.length - 1 ? <>{i > 0 && ' / '}<a href={c.route}>{c.name}</a></> : <span class="here"> / {c.name}</span>))}{/* critic 12-17 #7: phones drop the last crumb (it repeats the H1) */}
       </nav>
     )}
     <slot />

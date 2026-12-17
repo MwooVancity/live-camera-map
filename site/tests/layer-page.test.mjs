@@ -7,9 +7,9 @@ const globe = readFileSync(new URL('../src/components/LayerGlobe.astro', import.
 
 test('globe frame comes before the list, data time and source line links licences', () => {
   const body = page.split('---').slice(2).join('---');
-  assert.ok(body.indexOf('<LayerGlobe') > 0 && body.indexOf('<LayerGlobe') < body.indexOf("'items long'"), 'frame before list');
+  assert.ok(body.indexOf('<LayerGlobe') > 0 && body.indexOf('<LayerGlobe') < body.indexOf('<ol class="items"'), 'frame before list');
   assert.match(body, /\{meta\} <a href="\/sources\/">Licences and terms<\/a>/);
-  assert.match(globe, />Open on the 3D globe/, 'S8 guard text kept');
+  assert.match(page, />Open on the 3D globe</, 'S8 guard text kept');
 });
 
 test('no WebGL: button hidden, fallback text + link shown, engine never framed', () => {
@@ -22,7 +22,7 @@ test('no WebGL: button hidden, fallback text + link shown, engine never framed',
 test('earthquake page has its real still; no other layer gets a picture box', () => {
   const stills = page.match(/const STILLS = \{(.*)\};/)[1];
   assert.deepEqual([...stills.matchAll(/(\w+): shot && \{ src/g)].map((m) => m[1]), ['quakes']);
-  assert.match(globe, /\{still && <img/);
+  assert.match(globe, /\{still && <a class=\"lg-still\" href=\{href\}><img/);
 });
 
 test('wildfire page says it covers the United States only', () => {
@@ -77,7 +77,7 @@ test('#7 #10 status badge with ok dot and the key number in the answer', () => {
 });
 
 test('#11 every row reachable: a search box filters the whole list', () => {
-  assert.match(page, /data-find/); assert.match(page, /li\.hidden = !!q && !li\.textContent/);
+  assert.match(page, /data-find/); assert.match(page, /li\.hidden = q \? !li\.textContent/);
 });
 
 test('#13 say only what is shown: USGS only, no empty felt line', async () => {

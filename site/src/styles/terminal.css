@@ -292,3 +292,7 @@ main .hl-go:hover { box-shadow: none; }
 /* live label = status badge (status-badge.css:4-21) + view-context dot (entity-card.css:1150-1156) */
 main .badge { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 8px; padding: 4px 10px; border: 1px solid rgba(0, 212, 255, 0.32); border-radius: 999px; background: rgba(0, 212, 255, 0.09); color: #9defff; font: 12px var(--font-mono); letter-spacing: 1.3px; }
 main .badge i { flex: none; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #4be3a0; }
+/* critic 12-17 #5: logo + search in the engine omnibar dock (omnibar-dock.css:38-66: height 56, glass border, radius 18, glass bg + elevation, foundation.css:13-31) */
+body > header:not(#x) .dock { display: flex; align-items: center; gap: 12px; flex: 1 1 32rem; max-width: 44rem; min-width: 0; height: 56px; box-sizing: border-box; padding: 0 8px 0 12px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 18px; background: rgba(14, 16, 22, 0.72); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 30px rgba(0, 0, 0, 0.42), 0 1px 3px rgba(0, 0, 0, 0.3); }
+body > header:not(#x) .dock #site-search { flex: 1 1 auto; min-width: 0; max-width: none; }
+@media (max-width: 720px) { body > header:not(#x) .dock { flex-basis: 100%; } nav.crumbs:not(#x) .here { display: none; } }
