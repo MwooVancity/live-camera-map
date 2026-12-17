@@ -3,7 +3,7 @@
 The site exists to put the open-source God's Eye View engine (`gev/`, never edited) on the web, free, with a page per layer.
 Start with `plan.md`. How it is built: `ARCHITECTURE.md`. How every page looks: `DESIGN.md`. What it must be: `SPEC.md`. Old rules: `docs/archive/`.
 
-1. Do what the engine does: its layers, entries, fetching, caching, throttling. Ours only where it has none, or measured better (`data/engine-deviations.json`). An engine way past a limit goes first, the day it is found.
+1. HARD RULE (owner 12-17: "we fucked with the engine too much"): host the engine as-is. No own copy of data the engine fetches, no own importer, API or service worker for anything it already does; pages read the engine's own API. New code that duplicates the engine needs Mike's yes first. Existing copies are deleted, one at a time, each replaced by the engine's own source (plan.md SIMPLIFY).
    Engine fault (route down, key refused, layer blank, licence gap): STOP that work, write it in EDGE-CASES.md, tell Mike; no workaround first (owner 12-13).
 2. Test before doing it (owner 12-12): try a change on real data and look at the result before shipping; a question you can answer by testing is not a question. Check before saying it: name the file or page read this session. Unchecked = "I haven't checked". Wrong = say so first.
    Check once (owner 12-13): a passed check is never re-run unless what it covered changed since (git log on those files) or it failed; re-run only the failed or changed parts (browser-layers --only, our-drawn entryHash). Record each full check in plan.md facts with its run id.
