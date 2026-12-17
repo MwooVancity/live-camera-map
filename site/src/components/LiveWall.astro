@@ -5,6 +5,8 @@
 import { sourceOf } from '../lib/data.mjs';
 import { pictureOk } from '../lib/health.mjs';
 import { cleanLabel } from '../lib/labels.mjs';
+import { pictureCredit } from '../../../ops/harness/page-gate.mjs';
+import { BUILT_AT } from '../lib/live.mjs';
 const { cams = [], health = null, tiles = 6, pool = 36, title = "Live from the road agencies", spread = "road" } = Astro.props;
 // one camera per city first, then fill: variety beats 30 views of one junction
 // stable mix (hash of the id), so the wall is not all from the first source in the registry; same order every build
@@ -17,6 +19,9 @@ const tileName = (c) => cleanLabel(c).replace(/^[A-Z]{2,6}-?\d+:\s*/, ''); // cr
 const items = picked.map((c) => ({ u: c.officialUrl, n: tileName(c), p: c.city || c.regionName || '', a: sourceOf(c.sourceId)?.name || 'the agency', h: c.officialUrl }));
 const first = items.slice(0, tiles);
 const agencies = [...new Set(items.map((it) => it.a))];
+// 12-17: each licence's own credit line (Iceland CC BY 4.0 needs licensor, dataset, date, licence link)
+const credits = [...new Set(picked.map((c) => pictureCredit(c.sourceId)).filter(Boolean))];
+const CCBY = 'https://creativecommons.org/licenses/by/4.0/';
 const onePlace = new Set(items.map((it) => it.p)).size === 1; // a city page: the place name under every tile only repeats the H1
 const cols = first.length === 4 ? 'lw-grid lw-4' : 'lw-grid';
 ---
@@ -32,6 +37,7 @@ const cols = first.length === 4 ? 'lw-grid lw-4' : 'lw-grid';
       ))}
     </div>
     <p class="lw-credit">Pictures load straight from {agencies.length === 1 ? agencies[0] : `${agencies.length} road agencies`}; tap a picture for the agency's own page.</p>
+    {credits.map((cr) => <p class="lw-credit">{cr.includes('CC BY 4.0') ? <>{cr.split('CC BY 4.0')[0]}<a href={CCBY} rel="license noopener">CC BY 4.0</a>{cr.split('CC BY 4.0')[1]}</> : cr}, retrieved {BUILT_AT.slice(0, 10)}.</p>)}
   </section>
 )}
 <script>

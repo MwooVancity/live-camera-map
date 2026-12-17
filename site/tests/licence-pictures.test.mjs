@@ -79,3 +79,11 @@ test('Ships and Sources pages carry the linked Open Waters credit', () => {
     assert.match(html, /<a href="https:\/\/openwaters\.io\/ais\/"[^>]*>Vessel positions: Open Waters AIS<\/a>/, p);
   }
 });
+
+// 12-17: the Live wall shows Hong Kong and Iceland pictures; each needs its licence credit (Iceland: CC BY 4.0 link + date).
+test('Live wall pages print each picture licence credit', () => {
+  const hk = readFileSync(resolve(DIST, 'cameras/hong-kong/hong-kong/index.html'), 'utf8');
+  assert.match(hk, /Transport Department, The Government of the Hong Kong Special Administrative Region, via DATA\.GOV\.HK, retrieved \d{4}-\d\d-\d\d/);
+  const is = readFileSync(resolve(DIST, 'cameras/iceland/iceland/index.html'), 'utf8');
+  assert.match(is, /Icelandic Road and Coastal Administration[^<]*<a href="https:\/\/creativecommons\.org\/licenses\/by\/4\.0\/"[^>]*>CC BY 4\.0<\/a>[^<]*retrieved \d{4}-\d\d-\d\d/);
+});
