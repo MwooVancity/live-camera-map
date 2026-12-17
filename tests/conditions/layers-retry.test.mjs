@@ -25,3 +25,14 @@ test('network error: one retry and the layer is fresh; 429 and other errors: no 
     assert.ok(logs.includes('layers: 1 of ' + Object.keys(calls).length + ' parts fresh') || logs.some((l) => /^layers: 1 of/.test(l)), logs.filter((l) => /parts fresh/.test(l)).join());
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
+
+// 12-17: 12 layers read a static copy frozen since 12-16 and the log still said "76 of 78 fresh".
+test('a working fetch with old source data is kept but not counted fresh', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'lold-')), now = new Date('2026-12-17T12:00:00Z');
+  const get = async (p, id) => { if (id === 'fires') return { fetchedAt: Date.parse('2026-12-16T00:23:49Z'), rows: [{ stableId: 'A', name: 'X', acres: 5, containedPct: 50, lat: 34, lon: -118 }] }; throw new Error('HTTP 500'); };
+  try {
+    const logs = [];
+    await run({ get, outFile: join(dir, 'l.json'), now, log: (m) => logs.push(m), retryMs: 0 });
+    assert.ok(logs.some((l) => /^layers fires: source time .* older than its 24 h limit/.test(l)), logs.filter((l) => /fires/.test(l)).join(' | '));
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});

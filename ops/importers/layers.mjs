@@ -8,6 +8,7 @@ import { writeJsonAtomic, readJsonOrNull } from './lib/registry.mjs';
 import { UA } from './lib/conditions.mjs';
 import { isEnabled } from '../../tests/licensing/gate.mjs';
 import { enrich } from '../../site/src/lib/places-assign.mjs';
+import { MAX_AGE_H } from '../../site/src/lib/layer-pages.mjs';
 import { geometryOf } from '../../gev/src/data/adminBoundaries.js';
 // 12-12: a country the WMO member list lacks is placed at the engine's own Natural Earth label point (25 of 218 travel advisories were dropped)
 let NE_LABELS = null;
@@ -721,7 +722,11 @@ export async function run({ get, outFile = join(ROOT, 'data', 'conditions', 'lay
       const x = clean(id, p.read(d), log);
       if (!x.rows.length && !p.mayBeEmpty) throw new Error('empty');
       if (x.asof && Date.parse(x.asof) > now.getTime() + 36e5) throw new Error('time in the future');
-      return { fresh: 1, part: { ...x, sourceTotal: sourceTotal(p, d), fetchedAt: now.toISOString(), credit: rows.map((r) => r.attribution.replace(/["“”]/g, '')).join('; ') } };
+      const part = { ...x, sourceTotal: sourceTotal(p, d), fetchedAt: now.toISOString(), credit: rows.map((r) => r.attribution.replace(/["“”]/g, '')).join('; ') };
+      // 12-17: a fetch that works but serves old data (static copy frozen 12-16) was counted fresh. Same age limit the pages use.
+      const max = MAX_AGE_H[id];
+      if (max && x.asof && now.getTime() - Date.parse(x.asof) > max * 36e5) { log(`layers ${id}: source time ${x.asof} is older than its ${max} h limit (kept, not fresh)`); return { fresh: 0, part }; }
+      return { fresh: 1, part };
     } catch (e) { log(`layers ${id}: kept the old rows: ${e.message}`); return prev[id] ? { fresh: 0, part: prev[id] } : null; }
   }
   if (!fresh) return { written: false };
