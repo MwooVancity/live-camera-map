@@ -30,6 +30,7 @@ DEPLOY 12-17: hand deploy 49975505935 = 12.5 min (budget 10; feeds now refresh e
 RULE 9 RISK 12-17: served dist/data/odbl/viewpoints.json has OSM viewpoint named "God's eye" (n6454457185). Rename/drop brand-matching names in the ODbL export + test that no served file contains it.
 IMPORTERS 12-17 (deploy 49979459001, red step fired first time): taiwanwra made optional (verifier bbfede9: also ECONNRESET from laptop = site down/geo-block, not GitHub; fix why text, keep error cause in log, RE-CHECK BY 2026-12-24 else drop its pages);
   nws per-city forecast fails because our 'forecast old' rule rejects normal NWS update gaps (4/15 written locally): loosen to NWS's own cadence + test; tfl licence page 403 (never retry): check terms page by hand once. Hand deploy took 25 min: measure.
+VERIFIER 9fcf186 (PASS): no test on printed 'Issued by NWS' line, missing-time case untested, assumes +00:00; check live city page with forecast after deploy.
 OPEN other: engine hashed assets no-cache (set immutable); map search coords only; no-WebGL frame on layer pages; brand tests skip when unbuilt; commercial gate before ads; wildfire coverage note; status 90% vs catalogue; region slugs calgary/laval, montreal dup.
 LOGO: interim cyan ring live; NEXT design a God's Atlas mark, phone + desktop shots, critic PASS, replace site/public/logo.svg.
 HOW WE CHECK: SPEC S41 + ARCHITECTURE.md "How a change is proven" (owner 12-16: screenshots are part of the design). Todo: review step for flagged shots; 10-layer screenshot gate in gev-update.
