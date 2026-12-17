@@ -68,3 +68,20 @@ BROWSER RUN 49693488314 (12-16, engine 3e632c19): 170/170 machine ok but brand s
 ## Archived 2026-12-17
 - SKILLS per phase (owner 12-14): P2a content-quality-auditor on home. P2b qa-bug-hunter:hunt (site, ops), ponytail-audit site/, graphify site/. End P2 code-review medium. P3 seo-technical, web-perf, seo-schema, seo-geo, security-review, parallax-threejs:sweep (globe).
 - NEW SKILLS to consider (12-14): SEO Audit plugin (Anthropic Directory, no account; offered to owner), heydamir/unslop (30k stars, UI polish; read licence+code first), Search Console skills after GSC set up. Catalogues: ComposioHQ/awesome-claude-skills, travisvn/awesome-claude-skills.
+
+## Archived 2026-12-17 (b)
+- P2a found while doing (12-14, rule 8):
+  never build the site while a commit runs (its hook builds too; two builds deleted each other's files twice).
+  owner 12-07 "clean, no glow" vs 12-14 "like the engine": 12-14 wins; CLEAN block in terminal.css now overridden by ENGINE block.
+  home clips DROPPED 12-15 (3 MB, 16 files, clip-saver deleted); home sections now text + nearest live road camera. Open: home has no layer visual now; new visuals = creative, owner/critic, not recorded by agents.
+  photographic globe on home: no (Esri imagery terms); NASA night globe kept.
+  country list misaligned, road names in huge mono: fixed in round 3 (local).
+  sed replacement with & garbled the h1 (& = matched text): edit text with node scripts, never sed with & (12-14).
+  home earthquake section picks a travel advisory as its nearest item (hazards silo mixes advisories in): caption now camera name only; check silo grouping.
+  CelesTrak asks a voluntary $100/month once profiting: OWNER money call.
+  SPEC Guard:todo 9 -> 0 (12-14: S5/S6/S8 site/tests/spec-guards.test.mjs; S3/S4/S17 owner look-and-tick; S2 goal; S12 engine limit; S27 owner).
+  P2b left: 4-min cap checked 12-14: 13 views still hit it (map ready 22-86 s on the no-GPU runner; data+cards were checked, drag/search skipped; real-device speed in P3 web-perf). NDW: parked after launch (12-13, no published terms). scoreboard re-run.
+  AFDC US chargers: NREL (now developer.nlr.gov) key requested 12-15 for owner Gmail; terms "any purpose whatsoever" + indemnity clause; next: key into gh secret, then build layer.
+- P2a OPEN (critic 12-14): /layers/: topic cards need a picture; chips per engine chip.css (pressable = engine action button); drop "76 data layers with data at this build" filler.
+- P2g phone panel FIXED 12-15: phone Layers tab is named 'layers Layers' and a hidden DATA LAYERS copy won .first(); finder now regex + visible=true; live --only=ga-heritage,earthquakes 12:31Z: phone notes no longer say 'no Data Layers panel button'. Open: line 68 (-all panel count read) still clicks only DATA LAYERS, fails on phone (guess, not run).
+- GUARDS added 12-14: no camera list imported by hand (importers-listed test). Next: auto-count open items into plan.md; orphan-file test for ops/.

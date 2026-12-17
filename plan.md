@@ -10,6 +10,14 @@ ROOT CAUSE 12-16: site.yml failed since the engine update (privacy host moved fi
 OPEN UI (owner 12-16: front end first, keep all layers): happening-now cards show last good value + age instead of UNAVAILABLE; globe still refreshed automatically (not hand-picked); footer one sentence; then globe loading screen live check, earthquake page, hazards hub, Vancouver city page; roll out.
 ENGINE TIPS 12-16: no still/og export in engine; layer pictures = headless shot of ?embed=1#v=2&l=<token> (extend ops/reports/globe-shot.mjs, add workflow step). Unused: gev:view postMessage, per-layer heading/pitch.
   gev/docs/media/site clips not ours. Earthquake = template only if fresh critic says closest to engine (owner 12-16). DESIGN.md line 23: change UNAVAILABLE to last-good + age.
+OVERNIGHT 12-17 (owner asleep: "make sure you're not missing anything"). Per finished workflow, in order, no skipping:
+  1 read EVERY agent result to its last line (journal.jsonl if cut); a FAIL/REJECT = fix + re-run that part, never merge it.
+  2 merge passing worktree diffs (git apply --3way), full site + repo tests, commit, fresh verifier per commit (report in docs/verifications/<sha>.md), push.
+  3 hand-started deploy; read job RESULTS + minutes; node ops/budget/check.mjs; budget broken = cut the slow step.
+  4 live check: curl pages + phone/desktop screenshots looked at; fresh critic vs engine-phone.png until PASS; then roll template to all layer pages.
+  5 then plan.md top to bottom (OPEN UI, OPEN other, VERIFIER OPEN); each surprise into plan.md first (rule 8).
+  6 go-live packet for ChatGPT (TEMPLATE.md, engine rule pasted); noindex stays until owner says "go live".
+  7 morning report: every item done (with proof id), failed, skipped, owner-only; never "done" without proof.
 FACTORY 12-17 (owner: 5-step not enforced): hooks check wording, nothing measures waste. NEXT: ops/budgets.json (code deploy <=10 min, daily <=30, Actions min/week, no duplicate test/build per commit, failure emails/day) + check on real gh run data that turns red. Quick deploy 5ad14a1: measure first hand-started run.
 VERIFIER OPEN 12-17 (docs/verifications/61c19a8.md): no-dispatch test only matches literal 'gh workflow run production' (miss API/workflow_run); test does not prove the daily cron is the only one; hand deploy drops /scoreboard.json and reuses camera health of any age; budget counts clock not billed minutes; gev-update.yml:3 says every 3 h.
 OPEN other: engine hashed assets no-cache (set immutable); map search coords only; no-WebGL frame on layer pages; brand tests skip when unbuilt; commercial gate before ads; wildfire coverage note; status 90% vs catalogue; region slugs calgary/laval, montreal dup.
@@ -24,21 +32,8 @@ STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stoppi
   GDACS + /api/air-quality field/national/regional not allowlisted (licence first); library tiles JRC/Black Marble/Macrostrat: check render.
 - GUARD MISSING 12-15: nothing checks upstream engine for fixes to our engine-deviations rows (news/air 'can never answer' 12-13 was never re-checked). Add a weekly upstream-changelog check vs engine-deviations.json.
 - DESIGN BAR (owner 12-14): every page and layer must be beautiful and look like the engine (dark HUD, cyan, mono labels). Shoot engine reference (phone+desktop); critic judges match to engine side by side (never picks a look); REJECT = fix + re-shoot. Engine first; deviation only with measured proof, recorded in DESIGN.md 2b. Shared fixes go in the one site stylesheet.
-- P2a found while doing (12-14, rule 8):
-  never build the site while a commit runs (its hook builds too; two builds deleted each other's files twice).
-  owner 12-07 "clean, no glow" vs 12-14 "like the engine": 12-14 wins; CLEAN block in terminal.css now overridden by ENGINE block.
-  home clips DROPPED 12-15 (3 MB, 16 files, clip-saver deleted); home sections now text + nearest live road camera. Open: home has no layer visual now; new visuals = creative, owner/critic, not recorded by agents.
-  photographic globe on home: no (Esri imagery terms); NASA night globe kept.
-  country list misaligned, road names in huge mono: fixed in round 3 (local).
-  sed replacement with & garbled the h1 (& = matched text): edit text with node scripts, never sed with & (12-14).
-  home earthquake section picks a travel advisory as its nearest item (hazards silo mixes advisories in): caption now camera name only; check silo grouping.
-  CelesTrak asks a voluntary $100/month once profiting: OWNER money call.
-  SPEC Guard:todo 9 -> 0 (12-14: S5/S6/S8 site/tests/spec-guards.test.mjs; S3/S4/S17 owner look-and-tick; S2 goal; S12 engine limit; S27 owner).
-  P2b left: 4-min cap checked 12-14: 13 views still hit it (map ready 22-86 s on the no-GPU runner; data+cards were checked, drag/search skipped; real-device speed in P3 web-perf). NDW: parked after launch (12-13, no published terms). scoreboard re-run.
-  AFDC US chargers: NREL (now developer.nlr.gov) key requested 12-15 for owner Gmail; terms "any purpose whatsoever" + indemnity clause; next: key into gh secret, then build layer.
 - P2f OPEN: 10 visitor walkthroughs on a phone browser + fresh critic (full text: docs/archive/PLAN-archive-2026-12-15.md).
 - P2g EVERY LAYER (owner 12-14: too many layers to trust spot checks): one grid data/layer-matrix.json, a row per layer: page loads with data+date, fresh or marked old, draws on globe (phone+desktop), card opens with credit+link, screenshot looked at. Filled from browser-layers run + site tests + critic batches of 10. Plan.md shows N of M fully pass + the failing list.
-- P2a OPEN (critic 12-14): /layers/: topic cards need a picture; chips per engine chip.css (pressable = engine action button); drop "76 data layers with data at this build" filler.
 - P2h GAPS not covered elsewhere (owner 12-14 "list literally everything"):
   visitors: site logo (cyan target) differs from engine logo (eye+globe); visitor counts exist (Cloudflare, no cookies; 12-14 correction) but nobody reads them; visitor JS errors unseen; map on slow phone/3G untested; server-down message untested; no share pictures; English only.
   google: thin-page risk on 174 indexable pages (sample with content-quality-auditor); demand unproven (own rule: 1 page, then 25, Search Console day 1); no competitor benchmark (W7).
@@ -47,7 +42,6 @@ STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stoppi
   ops: no outage alert reaches owner (phone push, not email); no owner restart page; Hetzner/Cloudflare costs and limits unchecked; Open Waters personal token can stop; no npm audit; snow 60.7 in shown as-is.
   P2h OWNER: phone push alert when the site is down (free uptime service, your account); lawyer-level terms page if you want one; Hetzner bill and Cloudflare plan limits (your accounts).
   process: engine reference shots (only 1 so far); find tests that test nothing (3 found 12-14); 42 old worktrees.
-- P2g phone panel FIXED 12-15: phone Layers tab is named 'layers Layers' and a hidden DATA LAYERS copy won .first(); finder now regex + visible=true; live --only=ga-heritage,earthquakes 12:31Z: phone notes no longer say 'no Data Layers panel button'. Open: line 68 (-all panel count read) still clicks only DATA LAYERS, fails on phone (guess, not run).
 - P2g OPEN test fault 12-15: zoom finder misses points that are on screen (flights phone shot shows thousands, note says none); weather-cyclones true miss (storms are SH, view opens on N America). Tried adding Entity/dataSource scan: still missed flights and hit the 4-min cap on fire-perimeters+cyclones desktop; reverted. Next: probe what primitive flights use.
   16 no-card: 6 are -all dot layers (known, after launch); 10 engine layers (radio, rocket-launches, transit, rail, shipwrecks; phone+desktop): real-tap check in P2f walkthroughs.
   Test notes: "no Data Layers button" (110) was the test (phone tab is "Layers"): fixed 12-14, local run earthquakes phone+desktop clean. No search box 49: FIXED 12-15 in the test (live map has the box; 40 of 49 had a card open that took the click; test now presses Escape first; heritage+evde 4/4 found it).
@@ -62,7 +56,6 @@ STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stoppi
   SEO: 0/266 pages og:image or twitter:card; 188 titles >60 chars; 83 descriptions >160 (/cameras/canada/ 906); 404 canonical DROPPED 12-15 (noindex pages carry none; dist test); _headers noindexes only old domains, not godsatlas.com (guard test 12-15; go-live = unset PUBLIC_NOINDEX). hreflang n/a (English only).
   sec (low): CSP has no script-src/frame-src; add frame-src live.godsatlas.com + script allowlist, run tests/deploy/headers.test.mjs, curl live headers.
   perf (Lighthouse mobile local): NSW page CLS 0.115 from Inter swap (preload + size-adjust); home TBT 250 ms from Earth globe script 476 ms (start on idle/visible); render-blocking CSS 70-200 ms (inlineStylesheets); short-cache assets (guess, check live Cache-Control); home images -77 KiB, jetbrains-mono-700 needed?
-- GUARDS added 12-14: no camera list imported by hand (importers-listed test). Next: auto-count open items into plan.md; orphan-file test for ops/.
 - P3 final report: only OWNER / BLOCKED left, each with its next action. Then owner says "go live".
 
 ## Where open items live (counts 12-14; re-count when a phase ends)
@@ -85,6 +78,7 @@ HOW: phases above; ops/harness/hard-rules.json (R1-R16), EDGE-CASES.md. Engine d
 1. WAITING 2026-12-13 on: Datalastic, AISHub, VesselFinder replies (whole-world ships). Kystverket does not connect. BarentsWatch AIS client + secrets saved 12-15 (BARENTSWATCH_CLIENT_ID/SECRET): build Norway ships layer next (engine first, R16).
 
 ### Owner
+- OWNER 12-17: sign in to UptimeRobot in Chrome (logged out; Claude never logs in), then Claude adds godsatlas.com + live.godsatlas.com monitors.
 4. OWNER look-and-tick checklist on staging (phone + desktop; P11 real phone), then ChatGPT GO. Launch 12-19.
 5. OWNER keys/logins (data/accounts.json; read it + gh secret list + Gmail before any sign-up). Saved 12-15: NREL, Trafikverket, BODS, BarentsWatch (Swiss 12-11). UCDP token asked by email 12-15 (mertcan.yilmaz@pcr.uu.se), WAITING; then gh secret set UCDP_TOKEN. Network Rail BLOCKED (full). Left: ECMWF, Estonia DATEX, 511NY, Fuel UK, Roundshot; TDX + Ontario keys not checked.
 6. OWNER 5 Gmail drafts ready to send (agency re-walk passed 12-14 desktop: nuclear list+globe card, GBIF credit+globe, home; phone in item 4) (IAEA, GBIF, TrafficWatchNI, Global Fishing Watch, Gatineau). Freesound form. Traffic Scotland sign-up. Edmonton call 780-496-5656.
