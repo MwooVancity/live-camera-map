@@ -62,3 +62,10 @@ test('every key production.yml passes to run-all is listed in some run-all.json 
   const listed = allSecrets(loadPlan());
   for (const k of keys) assert.ok(listed.includes(k), `${k} is not in any run-all.json secrets list, so no importer would receive it`);
 });
+
+test('taiwanwra is optional with a recorded reason (unreachable from GitHub runners, 12-17)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const j = JSON.parse(readFileSync(new URL('../../ops/importers/run-all.json', import.meta.url), 'utf8'));
+  const x = (j.importers || j).find((i) => i.id === 'taiwanwra');
+  assert.equal(x.required, false); assert.match(x.why, /unreachable from GitHub runners/);
+});

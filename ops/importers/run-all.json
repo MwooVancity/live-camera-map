@@ -142,7 +142,9 @@
     {
       "id": "taiwanwra",
       "script": "taiwanwra.mjs",
-      "timeoutSec": 90
+      "timeoutSec": 90,
+      "required": false,
+      "why": "12-17: opendata.wra.gov.tw unreachable from GitHub runners (robots.txt fetch failed 3 runs in a row, deploy 49979459001); last committed rows stay, dated. Re-check from another network before making it required again."
     },
     {
       "id": "gevpacks",
