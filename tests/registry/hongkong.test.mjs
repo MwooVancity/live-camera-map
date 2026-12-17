@@ -178,7 +178,7 @@ test('health config: Hong Kong has its own polite pace (one worker, 250 ms apart
 const REAL = join(here, '..', '..', 'data', 'camera-registry');
 const real = existsSync(join(REAL, 'cameras.json')) ? JSON.parse(readFileSync(join(REAL, 'cameras.json'), 'utf8')).filter((c) => c.sourceId === 'hongkong-traffic') : [];
 test('real cameras.json (when it holds Hong Kong rows): valid, unique ids and names, only tdcctv.data.one.gov.hk links, no image field, no city, a country for the region', () => {
-  if (!real.length) return;
+  assert.ok(real.length > 0, 'this source has 0 rows in cameras.json: an importer dropped it (switched off on purpose = change this test in the same commit)'); // audit 12-17 #38
   assert.ok(real.length >= 900);
   assert.equal(new Set(real.map((c) => c.id)).size, real.length);
   assert.equal(new Set(real.map((c) => c.name)).size, real.length, 'no two links share one label');

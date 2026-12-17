@@ -159,7 +159,7 @@ test('health config: Toronto has its own polite pace (at most 2 a second, HEAD o
 const REAL = join(here, '..', '..', 'data', 'camera-registry');
 const real = existsSync(join(REAL, 'cameras.json')) ? JSON.parse(readFileSync(join(REAL, 'cameras.json'), 'utf8')).filter((c) => c.sourceId === 'toronto-traffic') : [];
 test('real cameras.json (when it holds Toronto rows): valid, unique ids, only opendata.toronto.ca links, no image field, no city, a country for the region', () => {
-  if (!real.length) return;
+  assert.ok(real.length > 0, 'this source has 0 rows in cameras.json: an importer dropped it (switched off on purpose = change this test in the same commit)'); // audit 12-17 #38
   assert.ok(real.length >= 100);
   assert.equal(new Set(real.map((c) => c.id)).size, real.length);
   for (const c of real) {

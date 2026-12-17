@@ -1,7 +1,7 @@
 // Proves each harness gate can FAIL (and that the good fixture passes). Run: node --test ops/harness/harness.test.mjs
 import test from 'node:test';
 import assert from 'node:assert';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -293,13 +293,19 @@ test('B2 PowerShell and fs-write attacks on gev/ are blocked', () => {
 
 // B4: a test file named in no workflow, hook or site/package.json is reported.
 import { unreferencedTests } from './test-coverage.mjs';
-test('B4 an unreferenced test file is reported and the real repo has none', () => {
+test('B4 an unreferenced test file is reported', () => {
   const d = mkdtempSync(join(tmpdir(), 'cov-'));
   mkdirSync(join(d, 'tests'), { recursive: true }); mkdirSync(join(d, '.github/workflows'), { recursive: true }); mkdirSync(join(d, '.githooks'));
   writeFileSync(join(d, 'tests/a.test.mjs'), ''); writeFileSync(join(d, 'tests/b.test.mjs'), '');
   writeFileSync(join(d, '.github/workflows/x.yml'), 'run: node --test tests/a.test.mjs');
   assert.deepStrictEqual(unreferencedTests(d), ['tests/b.test.mjs']);
-  assert.deepStrictEqual(unreferencedTests(process.cwd()), []);
+});
+test('B4b selftest FAILS (exit 1) on an ungated test file; the real-repo check lives only there now (audit #44)', () => {
+  const f = join(process.cwd(), 'tests', `zz-ungated-${process.pid}.test.mjs`);
+  writeFileSync(f, '');
+  try {
+    assert.throws(() => execFileSync(process.execPath, ['ops/harness/selftest.mjs'], { encoding: 'utf8', stdio: 'pipe' }), (e) => e.status === 1 && /UNGATED/.test(e.stdout));
+  } finally { rmSync(f, { force: true }); }
 });
 
 // B10: the uploaded build must be hidden unless LAUNCH is exactly "live".
@@ -384,7 +390,7 @@ test('plan.md: every numbered task is under the one heading the Stop hook reads;
 // ---- one plan: no new .md files (owner 2026-11-28) ----
 test('hook refuses a new .md file, allows plan.md, packets, archive and files outside the project', () => {
   assert.ok(decide('Write', { file_path: 'docs/decisions/new-thing.md' }));
-  assert.ok(decide('Write', { file_path: 'C:\\Users\\mwoo7\\Desktop\\live-camera-map\\docs\\todo.md'.replace('C:\\Users\\mwoo7\\Desktop\\live-camera-map', process.cwd()) }) || process.cwd().endsWith('site'));
+  assert.ok(decide('Write', { file_path: join(process.cwd(), 'docs', 'todo.md') }) || process.cwd().endsWith('site')); // absolute path, any OS
   assert.equal(decide('Write', { file_path: 'plan.md' }), null);
   assert.equal(decide('Write', { file_path: 'docs/chatgpt-prompts/2099-01-01-x.md' }), null);
   assert.equal(decide('Write', { file_path: 'docs/archive/x.md' }), null);
@@ -406,7 +412,7 @@ test('no failure emails: every workflow job has continue-on-error, deploys are n
     const y = readFileSync(new URL(f, dir), 'utf8').replaceAll('\r\n', '\n'), jobs = y.slice(y.indexOf('\njobs:'));
     const heads = [...jobs.matchAll(/^  ([\w-]+):\s*$/gm)];
     assert.ok(heads.length, f);
-    const red = { 'site.yml': ['site'], 'tests.yml': ['tests'], 'immutability.yml': ['gev-immutable'], 'production.yml': ['configured', 'deploy'] }[f] || []; // must turn red (12-16)
+    const red = { 'site.yml': ['site'], 'tests.yml': ['tests'], 'immutability.yml': ['gev-immutable'], 'gev-install-test.yml': ['install'], 'production.yml': ['configured', 'deploy'] }[f] || []; // must turn red (12-16)
     for (const h of heads) if (red.includes(h[1])) assert.doesNotMatch(jobs.slice(h.index).split('\n')[1], /^    continue-on-error:/, f + ' ' + h[1] + ' must turn red'); else assert.match(jobs.slice(h.index).split('\n')[1], /^    continue-on-error: true/, f + ' ' + h[1]);
   }
   const suite = (w, at, conclusion, min = 5, status = 'COMPLETED') => ({ createdAt: at, status, workflowRun: { workflow: { name: w } }, checkRuns: { nodes: [{ name: 'deploy', conclusion, startedAt: '2026-01-01T00:00:00Z', completedAt: new Date(Date.parse('2026-01-01T00:00:00Z') + min * 60000).toISOString() }] } });

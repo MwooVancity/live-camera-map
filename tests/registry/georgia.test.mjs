@@ -266,7 +266,7 @@ test('health config: 511ga.org answers every HEAD 200 image/png with length 0; o
 const REAL = join(here, '..', '..', 'data', 'camera-registry');
 const real = existsSync(join(REAL, 'cameras.json')) ? JSON.parse(readFileSync(join(REAL, 'cameras.json'), 'utf8')).filter((c) => c.sourceId === 'georgia-511') : [];
 test('real cameras.json (when it holds Georgia rows): valid, unique ids, only the 511GA camera page link, no image field, a country for the region', () => {
-  if (!real.length) return;
+  assert.ok(real.length > 0, 'this source has 0 rows in cameras.json: an importer dropped it (switched off on purpose = change this test in the same commit)'); // audit 12-17 #38
   assert.ok(real.length >= 3000);
   assert.equal(new Set(real.map((c) => c.id)).size, real.length);
   for (const c of real) {

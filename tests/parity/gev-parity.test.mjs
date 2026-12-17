@@ -16,8 +16,13 @@ test('gev-parity is complete with no unreviewed rows', () => {
   assert.deepEqual(d.rows.filter((r) => !['in-map', 'in-site', 'gap', 'excluded'].includes(r.status)).map((r) => r.key), []);
 });
 // Q1/S14 (owner 12-12): the engine is the only globe. No second renderer file, and no built layer page draws the dot globe.
+// LayerGlobe.astro came back (8f4e7b3) as a still + a button that iframes the engine: allowed. A renderer of our own is not.
 test('no second globe renderer on layer pages', () => {
-  assert.equal(existsSync(new URL('site/src/components/LayerGlobe.astro', root)), false);
+  const f = new URL('site/src/components/LayerGlobe.astro', root);
+  if (!existsSync(f)) return;
+  const src = readFileSync(f, 'utf8');
+  assert.doesNotMatch(src, /lg-earth|three|globe\.gl|cesium|maplibre|drawArrays|getContext\(['"]2d/i, 'LayerGlobe draws its own globe');
+  assert.match(src, /createElement\('iframe'\)/, 'LayerGlobe must embed the engine, not draw');
 });
 test('no built layer page draws the dot globe (lg-earth)', { skip: !existsSync(new URL('site/dist/layers', root)) && 'site not built' }, () => {
   const bad = readdirSync(new URL('site/dist/layers', root), { recursive: true }).filter((f) => f.endsWith('.html'))

@@ -74,6 +74,7 @@ jobs:
           key: layers-${{ github.run_id }}
           restore-keys: layers-
       - name: Refresh feeds and camera lists (ops/importers/run-all.json; each importer runs alone with its own time limit; a failed one keeps its last committed rows and never stops the deploy; `required` in run-all.json only picks an error or a warning annotation, because this step has continue-on-error)
+        id: importers
         if: github.event_name == 'schedule' || inputs.refresh
         continue-on-error: true
         env:
@@ -208,6 +209,9 @@ jobs:
         env:
           LAUNCH: ${{ vars.LAUNCH }}
         run: node --test tests/deploy/live-check.test.mjs && node ops/deploy/live-check.mjs https://godsatlas.com
+      - name: A required importer failed 3 runs in a row (run-all.mjs exit 1) - the site still deployed above; this only turns the run red (12-17)
+        if: always() && steps.importers.outcome == 'failure'
+        run: echo "::error::run-all.mjs reported a required importer red (see the Refresh feeds step)"; exit 1
   feeds:
     continue-on-error: true # no failure email (owner 2026-11-29); ci-state.mjs reports a red job at the next prompt
     needs: deploy

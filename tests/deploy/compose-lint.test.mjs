@@ -3,7 +3,7 @@
 // Run: node --test tests/deploy/compose-lint.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -94,7 +94,7 @@ export function lint(compose, extraEnvTexts = []) {
   return bad;
 }
 
-const read = (p) => readFileSync(resolve(root, p), 'utf8');
+const read = (p) => readFileSync(resolve(root, p), 'utf8').replaceAll('\r\n', '\n'); // Windows checkouts are CRLF
 const envFiles = ['ops/deploy/.env.example', 'ops/deploy/gev-exclusion.env'].map(read);
 
 test('real compose file is clean', () => {
@@ -137,10 +137,47 @@ test('no unquoted list item with ": " in any compose file', () => {
   assert.equal(unquotedColonItems('    - echo "failed: x"').length, 1, 'guard: the 12-12 breaking line is caught');
 });
 
-// Owner 2026-12-06 "We're not God's eye view, we're God's atlas": the server map (live.godsatlas.com) is rebranded by the proxy.
-test('proxy rewrites the God\'s Eye View brand on the served map, keeps plain upstream text, and keeps the noindex header', () => {
-  const conf = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../../ops/proxy/nginx.allowlist.conf'), 'utf8');
-  for (const s of [`sub_filter "God's Eye View" "God's Atlas";`, 'sub_filter "NO PLACE LEFT BEHIND"', 'sub_filter "GEV Stories" "Map Stories";', 'sub_filter_once off;', 'proxy_set_header Accept-Encoding "";', 'proxy_set_header If-None-Match "";', 'sub_filter "ask GEV" "ask the map";', 'sub_filter "Ask GEV" "Ask the map";'])
-    assert.ok(conf.includes(s), `missing: ${s}`);
+// Audit 12-17 #4: the brand is rewritten once, at build time (rebrand-dist.mjs -> rebrand()). The proxy's old sub_filter copy is
+// gone; these are the 17 string pairs it carried (nginx.allowlist.conf before 12-17), each must still be rewritten by rebrand().
+const OLD_SUB_FILTER = [["God's Eye View", "God's Atlas"], ['content="God\'s Eye"', 'content="God\'s Atlas"'],
+  ['GOD\'S EYE <span class="title-accent">VIEW</span>', 'GOD\'S <span class="title-accent">ATLAS</span>'],
+  ['NO PLACE LEFT BEHIND', 'PUBLIC CAMERA LINKS, ONE MAP'], ['ENTER GOD MODE', 'EXPLORE THE MAP'], ['GEV Stories', 'Map Stories'],
+  ['Talk to GEV', 'Talk to the map'], ['ask GEV', 'ask the map'], ['Ask GEV', 'Ask the map'], ['Message GEV', 'Message the map'],
+  ['Open in GEV', 'Open in the map'], ['Opened in GEV', 'Opened in the map'], ['Open this moment in GEV', 'Open this moment in the map'],
+  ['Back to GEV', 'Back to the map'], ['GEV CHAT', 'MAP CHAT'], ['GEV Story', 'Map Story'],
+  ['Live spatial intelligence in the browser.', 'Official traffic cameras and live world data on one map.']];
+test('brand: rebrand() covers every old sub_filter string, and the proxy no longer rewrites or blanks headers', async () => {
+  const { rebrand } = await import('../../ops/deploy/build-static-map.mjs');
+  for (const [from, to] of OLD_SUB_FILTER) assert.equal(rebrand(` x ${from} x `), ` x ${to} x `, from);
+  const conf = read('ops/proxy/nginx.allowlist.conf');
+  for (const s of ['sub_filter', 'Accept-Encoding ""', 'If-None-Match ""', 'If-Modified-Since ""']) assert.ok(!conf.includes(s), `still in nginx: ${s}`);
   assert.match(conf, /add_header X-Robots-Tag "noindex, nofollow" always;/);
+});
+
+// Audit 12-17 #6: the unused test stand-in nginx.conf is deleted; #5 (part): no dev-server cache rule (preview serves only dist).
+test('proxy: no unused nginx.conf, no /src|@vite|@id cache rule', () => {
+  assert.equal(existsSync(resolve(root, 'ops/proxy/nginx.conf')), false);
+  assert.ok(!/\/\(src\|@vite\|@id\)\//.test(read('ops/proxy/nginx.allowlist.conf').split('$cache_ctl {')[1].split('}')[0]));
+});
+
+// Audit 12-17 #1, #2: a restart only serves (build guarded by a marker), a new commit recreates gev, no mem_limit until measured.
+test('preview: build once per container, small serve heap, no unmeasured mem_limit, GA_BUILD written by server-setup', () => {
+  const pv = read('ops/deploy/docker-compose.preview.yml'), gev = parse(pv).services.gev;
+  const cmd = gev.command.join(' ');
+  assert.match(cmd, /\[ -f dist\/\.ga-built \] \|\| \{ NODE_OPTIONS=--max-old-space-size=1536 \.\/node_modules\/\.bin\/vite build [^}]*rebrand-dist\.mjs \/app\/dist && touch dist\/\.ga-built; \} && exec \.\/node_modules\/\.bin\/vite preview/);
+  const heap = Number(/--max-old-space-size=(\d+)/.exec(gev.environment.NODE_OPTIONS)[1]);
+  assert.ok(heap <= 1024, `serve heap ${heap} MB`);
+  // mem_limit stays absent until a build's peak is measured (a cap could kill the build and loop).
+  assert.equal(gev.mem_limit, undefined, `mem_limit ${gev.mem_limit} set before the build peak was measured`);
+  assert.equal(gev.environment.GA_BUILD, '${GA_BUILD:-unknown}');
+  const setup = read('ops/deploy/server-setup.sh');
+  assert.match(setup, /GA_BUILD=%s\\n' "\$host" "\$origin" "\$\(git rev-parse HEAD\)" > ops\/deploy\/\.env/);
+  assert.ok(!/4 GB RAM/.test(setup) && /1\.87 GiB/.test(setup));
+});
+
+// Audit 12-17 #9: playwright-core is cached by version, installed only on a miss, and map-smoke still runs from that folder.
+test('server-deploy caches playwright-core', () => {
+  const y = read('.github/workflows/server-deploy.yml');
+  assert.match(y, /uses: actions\/cache@[0-9a-f]{40}[^\n]*\n\s+with:\n\s+path: \$\{\{ runner\.temp \}\}\/pw\n\s+key: pw-core-1\.56\.0/);
+  assert.match(y, /cd "\$RUNNER_TEMP\/pw"\n\s+\[ "\$\{\{ steps\.pw-cache\.outputs\.cache-hit \}\}" = true \] \|\| \{ npm init -y > \/dev\/null && npm i --no-audit --no-fund playwright-core@1\.56\.0; \}\n\s+node "\$GITHUB_WORKSPACE\/ops\/deploy\/map-smoke\.mjs"/);
 });

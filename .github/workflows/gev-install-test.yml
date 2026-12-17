@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   install:
-    continue-on-error: true # no failure email (owner 2026-11-29); a failed machine is itself a result
+    # audit 12-17 #40: continue-on-error removed; install-test.mjs always exits 0, so the verdict step below is what can fail.
     strategy:
       fail-fast: false
       matrix:
@@ -26,6 +26,9 @@ jobs:
       - run: node ops/gevtest/install-test.mjs
         env:
           LABEL: ${{ matrix.os }}-node${{ matrix.node }}
+      # GEV-VERDICT (tested by tests/registry/commit-tests-ci.test.mjs): red when a step failed (not npm audit: findings are evidence, kept in result.json), the app never came up, or the browser run broke.
+      - name: verdict
+        run: node -e "const r=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'));const bad=[...(r.steps||[]).filter(s=>!s.ok&&s.name!=='audit').map(s=>'step '+s.name),...(r.url?[]:['app never answered on :4173']),...(r.browser?['browser='+r.browser]:[]),...['desktop','phone'].filter(n=>r.url&&!r.browser&&!(r[n]&&!r[n].errors.length)).map(n=>n+' errors or missing')];if(bad.length){console.error(bad.join('\\n'));process.exit(1)}console.log('install ok')" gevtest-out/result.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

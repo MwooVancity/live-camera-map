@@ -2,7 +2,8 @@
 // Blocks a final reply that makes a claim ("can't", "doesn't exist", "no data", "done", "fixed", "working", "live", "pushed")
 // unless this turn ran at least one tool AND the reply names its proof (URL, file path, `command` or commit hash).
 // ponytail: word match, not meaning; a claim worded another way slips through. Add words to CLAIM when one does.
-import { readFileSync, appendFileSync } from 'node:fs';
+import { readFileSync, appendFileSync, existsSync, mkdirSync } from 'node:fs';
+import { resolve } from 'node:path';
 
 // 12-13 (owner: "make it impossible for you to claim anything"): cause claims slipped through ("aged past its limit", "honest-empty",
 // "not a site bug") and a proof never opened this turn counted. Now cause words are claims, and the proof must appear in this turn's tool calls/results.
@@ -15,7 +16,10 @@ export const PROOF = /(https?:\/\/\S+|[\w./-]+\.(mjs|js|json|astro|md|ts|css|txt
 // so this hook no longer keeps its own weaker copy.
 
 // entries: parsed transcript lines. Returns a reason string to block, or null.
-export function check(entries) {
+// 12-17 audit #37: a proof must be a result, not a word. A named file must exist on disk (cwd); a bare `backticked` word
+// counts only if it is part of a command this turn ran (a tool_use input), not text that merely showed up in some output.
+export const FILE = /^[\w./-]+\.(mjs|js|json|astro|md|ts|css|txt|yml|html)$/i;
+export function check(entries, cwd = process.cwd()) {
   let start = -1;
   for (let i = entries.length - 1; i >= 0; i--) {
     const e = entries[i];
@@ -29,13 +33,17 @@ export function check(entries) {
   // 12-13 owner: "I don't want you to make any claim ever, unless it's been tested and logged". Each LINE that claims
   // something (not marked guess) must carry its own proof, and that proof must appear in this turn's tool calls/results.
   const seen = JSON.stringify(entries.slice(start + 1).flatMap((e) => (Array.isArray(e.message?.content) ? e.message.content.filter((c) => c.type === 'tool_use' || c.type === 'tool_result') : []))).toLowerCase();
+  const ran = JSON.stringify(entries.slice(start + 1).flatMap((e) => (Array.isArray(e.message?.content) ? e.message.content.filter((c) => c.type === 'tool_use').map((c) => c.input) : []))).toLowerCase();
   const claims = last.split(/\n+/).filter((x) => CLAIM.test(x) && !HEDGE.test(x));
   if (!claims.length) return null;
   if (!tools) return `TRUTH RULE (CLAUDE.md): reply says "${claims[0].match(CLAIM)[0]}" but no tool ran this turn. Test it now, or say "I haven't checked".`;
   const logged = [];
   for (const line of claims) {
     const word = line.match(CLAIM)[0];
-    const proofs = [...line.matchAll(new RegExp(PROOF.source, 'gi'))].map((x) => x[0].replace(/`/g, '').toLowerCase());
+    const proofs = [...line.matchAll(new RegExp(PROOF.source, 'gi'))].map((x) => ({ p: x[0].replace(/`/g, '').toLowerCase(), tick: x[0].startsWith('`') }))
+      .filter(({ p }) => !FILE.test(p) || existsSync(resolve(cwd, p)))
+      .filter(({ p, tick }) => !tick || FILE.test(p) || /^[0-9a-f]{7,40}$/.test(p) || /^https?:/.test(p) || ran.includes(p))
+      .map(({ p }) => p);
     if (!proofs.length) return `TRUTH RULE (CLAUDE.md): this line claims "${word}" with no proof on the same line: "${line.trim().slice(0, 120)}". Put the file, URL, command or run id you tested on that line, or mark it "guess".`;
     const hit = proofs.find((p) => seen.includes(p));
     if (!hit) return `TRUTH RULE (CLAUDE.md): this line claims "${word}" but its proof (${proofs.slice(0, 3).join(', ')}) was not read or run this turn: "${line.trim().slice(0, 120)}". Test it now, or mark it "guess".`;
@@ -55,8 +63,11 @@ if (import.meta.url === `file:///${process.argv[1]?.replace(/\\/g, '/').replace(
       if (typeof why === 'string') process.stdout.write(JSON.stringify({ decision: 'block', reason: why }));
       else if (why?.logged?.length) { // every passed claim is logged with its proof (ops/logs/claims.jsonl)
         const at = new Date().toISOString();
+        mkdirSync(new URL('../logs/', import.meta.url), { recursive: true }); // ops/logs is gitignored: a fresh clone or worktree has none, and append threw silently
         appendFileSync(new URL('../logs/claims.jsonl', import.meta.url), why.logged.map((x) => JSON.stringify({ at, ...x })).join('\n') + '\n');
       }
-    } catch { /* never break the session on a hook error */ }
+    } catch (err) { // never break the session, but leave a trace (audit #36: a silent fail-open looked like "no claims")
+      try { mkdirSync(new URL('../logs/', import.meta.url), { recursive: true }); appendFileSync(new URL('../logs/hook-errors.log', import.meta.url), `${new Date().toISOString()} hook-truth ${err?.stack || err}\n`); } catch { /* log dir unwritable */ }
+    }
   });
 }

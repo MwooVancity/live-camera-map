@@ -203,7 +203,7 @@ test('health config: the A22 picture host (Cloudflare challenge) is never reques
 const REAL = join(here, '..', '..', 'data', 'camera-registry');
 const real = existsSync(join(REAL, 'cameras.json')) ? JSON.parse(readFileSync(join(REAL, 'cameras.json'), 'utf8')).filter((c) => c.sourceId === 'a22-brennero') : [];
 test('real cameras.json (when it holds A22 rows): valid, unique ids, only the Autobrennero picture path, no image field, a country for the region', () => {
-  if (!real.length) return;
+  assert.ok(real.length > 0, 'this source has 0 rows in cameras.json: an importer dropped it (switched off on purpose = change this test in the same commit)'); // audit 12-17 #38
   assert.ok(real.length >= 10);
   assert.equal(new Set(real.map((c) => c.id)).size, real.length);
   for (const c of real) {

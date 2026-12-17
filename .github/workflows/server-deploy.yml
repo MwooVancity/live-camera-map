@@ -109,8 +109,17 @@ jobs:
           exit 1
 
       # A passing health check is not a working map (2026-12-06: green check, map stuck on its splash). Real browser, fresh then returning visit.
+      # playwright-core only (the browser is the runner's Chrome); cached by version so a deploy does not reinstall it (audit 12-17 #9)
+      - name: Cache playwright-core
+        if: steps.gate.outputs.go == '1'
+        id: pw-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/pw
+          key: pw-core-1.56.0
       - name: Open the live map in a browser
         if: steps.gate.outputs.go == '1'
         run: |
-          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y > /dev/null && npm i --no-audit --no-fund playwright-core@1.56.0
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
+          [ "${{ steps.pw-cache.outputs.cache-hit }}" = true ] || { npm init -y > /dev/null && npm i --no-audit --no-fund playwright-core@1.56.0; }
           node "$GITHUB_WORKSPACE/ops/deploy/map-smoke.mjs" "https://$MAP_HOST"

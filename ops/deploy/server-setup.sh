@@ -16,7 +16,7 @@ if ! docker compose version >/dev/null 2>&1; then
 fi
 
 # Nothing piles up on a 40 GB disk: container logs capped at 3 x 10 MB each, unused images pruned weekly,
-# and 2 GB of swap so a memory spike slows the box instead of killing it (4 GB RAM, no measured GEV figure yet).
+# and 2 GB of swap so a memory spike slows the box instead of killing it (1.87 GiB RAM per docker stats, run 49918176939; gev 258 MiB idle).
 # Host tuning only on a real server run as root (the CI runner is neither).
 if [ "$(id -u)" = 0 ] && [ -z "${CI:-}" ]; then
 if [ ! -f /etc/docker/daemon.json ] && [ -d /etc/docker ]; then
@@ -42,7 +42,8 @@ git -C gev cat-file -e "$base^{commit}" 2>/dev/null || git -C gev fetch origin
 git -C gev checkout --quiet "$base"
 [ -z "$(git -C gev status --porcelain)" ] || { echo "gev/ has local changes: refusing to build" >&2; exit 1; }
 
-printf 'GEV_ALLOWED_HOSTS=%s\nGEV_EMBED_FRAME_ANCESTORS=%s\nGEV_IMAGE_TAG=current\n' "$host" "$origin" > ops/deploy/.env
+# GA_BUILD: a new commit recreates gev, which then builds once (docker-compose.preview.yml); restarts only serve.
+printf 'GEV_ALLOWED_HOSTS=%s\nGEV_EMBED_FRAME_ANCESTORS=%s\nGEV_IMAGE_TAG=current\nGA_BUILD=%s\n' "$host" "$origin" "$(git rev-parse HEAD)" > ops/deploy/.env
 
 # Keep the running image for rollback (runbook "Rollback").
 old="$(docker image inspect gev-pinned:current --format '{{.Id}}' 2>/dev/null || true)"

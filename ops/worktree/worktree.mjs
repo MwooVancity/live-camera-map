@@ -6,7 +6,7 @@
 // Why: one shared git index and one site/.astro made parallel agents collide. Each worktree has its own index, branch and .astro.
 // The separate upstream clone and site/node_modules are Windows junctions to the main tree (never copied, never deleted by remove).
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, lstatSync, symlinkSync, unlinkSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, lstatSync, symlinkSync, unlinkSync, rmSync, readFileSync, appendFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -44,6 +44,11 @@ export function createWorktree(agent, { repo = ROOT, log = console.log } = {}) {
     const src = join(repo, rel), dst = join(dir, rel);
     if (existsSync(src) && !existsSync(dst)) { mkdirSync(dirname(dst), { recursive: true }); symlinkSync(src, dst, 'junction'); }
   }
+  // On Linux/macOS 'junction' makes a symlink, which a 'dir/' ignore line does not match (git saw '?? gev', CI run 49964347879).
+  const ex = resolve(dir, git(dir, 'rev-parse', '--git-path', 'info/exclude'));
+  const have = existsSync(ex) ? readFileSync(ex, 'utf8') : '';
+  const add = [UP, 'site/node_modules', 'node_modules'].map((r) => '/' + r).filter((l) => !have.split(/\r?\n/).includes(l));
+  if (add.length) { mkdirSync(dirname(ex), { recursive: true }); appendFileSync(ex, (have && !have.endsWith('\n') ? '\n' : '') + add.join('\n') + '\n'); }
   log(`worktree ${dir} on branch ${branchOf(agent)}`);
   log(RULE);
   return dir;

@@ -16,8 +16,13 @@ test('finds paths in a message, ignores bare names', () => {
 
 test('every test path named in the last 60 commits exists', (t) => {
   let log;
-  // ponytail: a shallow CI clone may lack history; then there is nothing to check
-  try { log = execFileSync('git', ['log', '-60', '--format=%B'], { encoding: 'utf8' }); } catch { return t.skip('no git'); }
+  try { execFileSync('git', ['rev-parse', '--git-dir'], { stdio: 'pipe' }); } catch { return t.skip('no git'); }
+  // audit 12-17 #39: CI's checkout is depth 1, so `log -60` saw one commit. Deepen it here; a failed deepen fails the test.
+  if (execFileSync('git', ['rev-parse', '--is-shallow-repository'], { encoding: 'utf8' }).trim() === 'true') execFileSync('git', ['fetch', '--quiet', '--deepen=60'], { stdio: 'pipe' });
+  log = execFileSync('git', ['log', '-60', '--format=%B'], { encoding: 'utf8' });
+  const seen = Number(execFileSync('git', ['rev-list', '--count', '--max-count=60', 'HEAD'], { encoding: 'utf8' }).trim());
+  const shallow = execFileSync('git', ['rev-parse', '--is-shallow-repository'], { encoding: 'utf8' }).trim() === 'true';
+  assert.ok(seen === 60 || !shallow, `only ${seen} commits visible in a shallow clone: the check would cover almost nothing`);
   const root = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
   // 12-13: a test moved later (git mv) still counts when its new path exists
   const renames = new Map(execFileSync('git', ['log', '-60', '-M', '--diff-filter=R', '--name-status', '--format='], { encoding: 'utf8' })

@@ -124,7 +124,9 @@ jobs:
           tests/registry/new-source-patch.test.mjs
           tests/registry/new-source.test.mjs
           tests/worktree/worktree.test.mjs
+          tests/registry/commit-tests-ci.test.mjs
       - name: GitHub secret scanning + push protection are on (no-secrets rule; LAST so it can never skip the tests, 12-17)
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: node ops/harness/secret-scanning.mjs

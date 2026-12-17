@@ -43,3 +43,37 @@ test('a passed claim is returned for the log with its proof', () => {
   const r = check([user('pushed?'), tool('git log -1 # 5df7be6'), say('Pushed: commit 5df7be6 on main.')]);
   assert.equal(r.logged[0].proof, '5df7be6');
 });
+
+// 12-17 audit #37: proof must be a result, not a word
+const result = (text) => ({ type: 'user', message: { content: [{ type: 'tool_result', content: text }] } });
+test('a named file that does not exist on disk is not proof, even if it was mentioned this turn', () => {
+  assert.match(check([user('why?'), tool('cat nope/ghost-file.json'), say('Blank because nope/ghost-file.json is old.')]), /no proof on the same line/);
+});
+test('a backticked word that only showed up in tool output (not a command run) is not proof', () => {
+  assert.match(check([user('why?'), tool('ls'), result('foo-bar-baz'), say('Fixed because `foo-bar-baz` changed.')]), /no proof on the same line/);
+});
+test('a backticked command that was actually run is proof', () => {
+  assert.ok(passes(check([user('why?'), tool('npm run build'), say('Fixed because `npm run build` passes now.')])));
+});
+
+// 12-17 audit #36/#56: the claims log was never written (no ops/logs dir in a fresh checkout; the catch swallowed it)
+import { mkdtempSync, mkdirSync, copyFileSync, writeFileSync as wf, existsSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
+const runHook = (inp) => {
+  const d = mkdtempSync(join(tmpdir(), 'truth-')); mkdirSync(join(d, 'harness'));
+  copyFileSync(new URL('./hook-truth.mjs', import.meta.url), join(d, 'harness', 'hook-truth.mjs'));
+  const t = join(d, 't.jsonl');
+  wf(t, [user('pushed?'), tool('git log -1 # 5df7be6'), say('Pushed: commit 5df7be6 on main.')].map((x) => JSON.stringify(x)).join('\n'));
+  execFileSync(process.execPath, [join(d, 'harness', 'hook-truth.mjs')], { input: JSON.stringify(inp(t)), cwd: d });
+  return d;
+};
+test('a passed claim is written to logs/claims.jsonl even when the logs dir does not exist yet', () => {
+  const d = runHook((t) => ({ transcript_path: t }));
+  assert.match(readFileSync(join(d, 'logs', 'claims.jsonl'), 'utf8'), /"proof":"5df7be6"/);
+});
+test('a hook fault is written to logs/hook-errors.log, not swallowed', () => {
+  const d = runHook(() => ({ transcript_path: join(tmpdir(), 'no-such-transcript-xyz.jsonl') }));
+  assert.ok(existsSync(join(d, 'logs', 'hook-errors.log')));
+});

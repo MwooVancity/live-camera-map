@@ -207,7 +207,7 @@ test('health config: the Taiwan picture host is never requested (HEAD answers 40
 const REAL = join(here, '..', '..', 'data', 'camera-registry');
 const real = existsSync(join(REAL, 'cameras.json')) ? JSON.parse(readFileSync(join(REAL, 'cameras.json'), 'utf8')).filter((c) => c.sourceId === 'taiwan-thb') : [];
 test('real cameras.json (when it holds Taiwan rows): valid, unique ids, only the Bureau picture hosts, no image field, a country for the region', () => {
-  if (!real.length) return;
+  assert.ok(real.length > 0, 'this source has 0 rows in cameras.json: an importer dropped it (switched off on purpose = change this test in the same commit)'); // audit 12-17 #38
   assert.ok(real.length >= 2000);
   assert.equal(new Set(real.map((c) => c.id)).size, real.length);
   for (const c of real) {
