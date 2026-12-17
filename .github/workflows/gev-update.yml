@@ -89,13 +89,15 @@ jobs:
       - id: ok
         # Owner 12-16 HARD RULE: never block an engine update. Only a build or start failure holds it (the live map would go down);
         # terms, tests, browser and brand problems ship and turn the run red so Claude fixes them the same day.
-        if: steps.pick.outputs.new && steps.build.outcome == 'success' && steps.server.outcome == 'success'
+        # 12-17: only the real server stack (what live.godsatlas.com runs) holds an update; the old static build no longer serves anyone, so its failure only turns the run red.
+        if: steps.pick.outputs.new && steps.server.outcome == 'success'
         run: echo "pin=${{ steps.pick.outputs.new }}" >> "$GITHUB_OUTPUT"
       - name: Alerts (never hold the update; red = Claude fixes it the same day)
         if: steps.pick.outputs.new && steps.ok.outcome == 'success'
         run: |
           bad=""
           [ "${{ steps.terms.outcome }}" = success ] || bad="$bad terms(licence change: switch that source off)"
+          [ "${{ steps.build.outcome }}" = success ] || bad="$bad static-build"
           [ "${{ steps.tests.outcome }}" = success ] || bad="$bad tests"
           [ "${{ steps.look.outcome }}" = success ] || bad="$bad browser"
           [ -s "$RUNNER_TEMP/brand-leak.txt" ] && bad="$bad brand($(head -c 120 "$RUNNER_TEMP/brand-leak.txt"))"
