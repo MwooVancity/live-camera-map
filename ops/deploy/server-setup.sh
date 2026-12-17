@@ -55,9 +55,6 @@ profile=""; [ -n "${TUNNEL_TOKEN:-}" ] && profile="--profile tunnel"
 # Finished build with our layers and God's Atlas name, not the Vite dev server (owner 2026-12-11 kept the server; SPEC S16).
 files="-f ops/deploy/docker-compose.yml -f ops/deploy/docker-compose.preview.yml"
 docker compose $files $profile up -d --build --wait --wait-timeout 900
-# 12-17: a deploy must rebuild the map (our layers, engine updates). Without this the unchanged map container is only restarted,
-# keeps dist/.ga-built and serves the old build (map-freshness: 61 of our entries missing since 12-16; every deploy "Healthy" in 16 s).
-docker compose $files $profile up -d --no-deps --force-recreate --wait --wait-timeout 900 gev
 # The proxy rules are a mounted file: a running nginx keeps the old ones (and gev's old address) until it is recreated.
 docker compose $files $profile up -d --no-deps --force-recreate --wait --wait-timeout 120 proxy
 # Only a healthy deploy of a NEW image moves the rollback copy; a re-run of the same image must not overwrite it.
@@ -65,8 +62,5 @@ new="$(docker image inspect gev-pinned:current --format '{{.Id}}')"
 if [ -n "$old" ] && [ "$old" != "$new" ]; then docker tag gev-pinned:pending-rollback gev-pinned:previous; fi
 [ -n "$old" ] && docker rmi gev-pinned:pending-rollback >/dev/null 2>&1 || true
 echo "UP: http://127.0.0.1:8080 serves $host"
-# 12-17 diagnosis: recreate did not rebuild (healthy in 16 s, same bundle). Show what the map container really did.
-docker compose $files logs --tail 40 gev || true
-docker compose $files exec -T gev sh -c 'pwd; ls -la dist | head -5; ls dist/assets | wc -l; cat /proc/1/cmdline | tr "\0" " "; echo' || true
 docker stats --no-stream --format '{{.Name}} {{.MemUsage}} {{.CPUPerc}}' || true
 df -h / | tail -1

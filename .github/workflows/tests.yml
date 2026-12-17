@@ -118,6 +118,7 @@ jobs:
           ops/harness/video-gate.test.mjs
           tests/deploy/gev-update.test.mjs
           tests/deploy/headers.test.mjs
+          tests/deploy/map-entries-check.test.mjs
           tests/deploy/live-check.test.mjs
           tests/health/health.test.mjs
           tests/licensing/licence-evidence.test.mjs
