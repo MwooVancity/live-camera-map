@@ -33,6 +33,7 @@ IMPORTERS 12-17 (deploy 49979459001, red step fired first time): taiwanwra made 
 VERIFIER 9fcf186 (PASS): no test on printed 'Issued by NWS' line, missing-time case untested, assumes +00:00; check live city page with forecast after deploy.
 GRAPHIFY 12-17: ops graph refreshed (graphify update: 1439 nodes, 3005 edges, 78 communities; audit item 22 done). God nodes commitSource 61, robotsAllows 50, fetchText 50 = audit item 15 (importers copy one pattern) confirmed.
 TEMPLATE r6 12-17 (84bae21 + revert of full-width frame): tab labels fixed (page was wider than screen), one name set Globe/Cameras/Layers/Sources. Unseen: quake depth-colour bars (no local data). Phone shots: ops/reports/phone-shot.mjs. Wider globe capture would allow full-width frame.
+VERIFIER 859d887 (PASS): still img max-height 70vh may band on short desktop windows (guess); phone-shot.mjs overflow check false alarms (use scrollWidth) + needs MSYS_NO_PATHCONV=1 in Git Bash.
 OPEN other: engine hashed assets no-cache (set immutable); map search coords only; no-WebGL frame on layer pages; brand tests skip when unbuilt; commercial gate before ads; wildfire coverage note; status 90% vs catalogue; region slugs calgary/laval, montreal dup.
 LOGO: interim cyan ring live; NEXT design a God's Atlas mark, phone + desktop shots, critic PASS, replace site/public/logo.svg.
 HOW WE CHECK: SPEC S41 + ARCHITECTURE.md "How a change is proven" (owner 12-16: screenshots are part of the design). Todo: review step for flagged shots; 10-layer screenshot gate in gev-update.
