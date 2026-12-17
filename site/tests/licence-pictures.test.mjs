@@ -54,3 +54,11 @@ test('home: one search box (header), no hero search', () => {
   assert.ok(!home.includes('hero-search'));
   assert.ok(home.includes('site-search-box'));
 });
+
+// 12-17: Iceland's permission row is named iceland-road-cameras, its camera source iceland-vegagerdin; cameraSourceId links them.
+test('a permission row covers a differently named camera source through cameraSourceId', async () => {
+  const { imageDenied } = await import('../../ops/harness/page-gate.mjs');
+  const perms = [{ id: 'iceland-road-cameras', cameraSourceId: 'iceland-vegagerdin', imagePermission: { status: 'allowed' } }];
+  assert.equal(imageDenied('iceland-vegagerdin', perms), false);
+  assert.equal(imageDenied('drivebc', perms), true);
+});

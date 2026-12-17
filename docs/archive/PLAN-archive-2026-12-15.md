@@ -122,3 +122,5 @@ FROZEN FEEDS 12-17 10:40: 12 layers (fires, cyclones, firms, launches, news...) 
 CRITIC r7 12-17: home PASS phone+desktop (desktop empty area left of still; phone header logo only). OPEN: re-judge /layers/hazards/ + /cameras/canada/british-columbia/vancouver/; 404 page footer touches edges on phone. Sitemap is empty (check before go-live).
 CRITIC r7b: Vancouver city PASS; hazards hub REJECT: light search box (fixed, test site/tests/critic-r7), Wildfires/Hurricanes cards show bare UNAVAILABLE (OPEN: DESIGN says last good value + age). Mono-font note wrong: engine uses JetBrains Mono.
 PIC-IDS OPEN: fix page-gate id match (caltrans, digitraffic; wsdot/odot no row) before any restore. See docs/source-audits/2026-12-17-camera-picture-terms.md
+PIC-IDS OPEN: page-gate id mismatch before any picture restore (detail archived).
+PICTURES 12-17 (913c818, verifier PASS): ALL 6,292 camera pictures now link-only (no camera source has imagePermission allowed). Ships at next deploy. Restore per source after reading its image terms: docs/source-audits/2026-12-17-camera-picture-terms.md (research running).

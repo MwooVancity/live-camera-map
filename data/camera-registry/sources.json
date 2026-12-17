@@ -12,12 +12,13 @@
    "metadata_commercial": "unverified",
    "image_display": "allowed",
    "image_caching": "unverified",
-   "image_redistribution": "allowed",
+   "image_redistribution": "unverified",
    "image_redistribution_evidence": {
     "url": "https://open.toronto.ca/open-data-licence/",
     "quote": "Copy, modify, publish, translate, adapt, distribute or otherwise use the Information",
     "readOn": "2026-12-12"
-   }
+   },
+   "image_redistribution_note": "12-17 audit docs/source-audits/2026-12-17-picture-terms-7.md: agency terms do not clearly allow the images"
   },
   "attribution": "Contains information licensed under the Open Government Licence – Toronto",
   "license": "Open Government Licence - Toronto",
@@ -167,12 +168,13 @@
    "metadata_commercial": "unverified",
    "image_display": "allowed",
    "image_caching": "unverified",
-   "image_redistribution": "allowed",
+   "image_redistribution": "unverified",
    "image_redistribution_evidence": {
     "url": "https://thbapp.thb.gov.tw/opendata/",
     "quote": "redistribute with credit to the bureau as original source; max one fetch per 60 s",
     "readOn": "2026-12-12"
-   }
+   },
+   "image_redistribution_note": "12-17 audit docs/source-audits/2026-12-17-picture-terms-7.md: agency terms do not clearly allow the images"
   },
   "attribution": "Source: Highway Bureau, MOTC, Taiwan (thbapp.thb.gov.tw/opendata), provincial road CCTV list.",
   "license": "Highway Bureau, MOTC open traffic data notice: free public use, original source must be stated as the Bureau",
@@ -232,12 +234,13 @@
    "metadata_commercial": "unverified",
    "image_display": "allowed",
    "image_caching": "unverified",
-   "image_redistribution": "allowed",
+   "image_redistribution": "unverified",
    "image_redistribution_evidence": {
     "url": "https://data.brla.gov/",
     "quote": "licence field: Public Domain",
     "readOn": "2026-12-12"
-   }
+   },
+   "image_redistribution_note": "12-17 audit docs/source-audits/2026-12-17-picture-terms-7.md: agency terms do not clearly allow the images"
   },
   "attribution": "Source: LA Department of Transportation and Development (DOTD), Traffic Camera dataset, via City of Baton Rouge open data (data.brla.gov), tagged Public Domain by the City portal.",
   "license": "Public Domain (a tag set by the City of Baton Rouge open data portal on LADOTD-owned data; not a licence read from LADOTD)",
@@ -337,12 +340,13 @@
    "metadata_commercial": "unverified",
    "image_display": "allowed",
    "image_caching": "unverified",
-   "image_redistribution": "allowed",
+   "image_redistribution": "unverified",
    "image_redistribution_evidence": {
     "url": "https://www.medellin.gov.co/",
     "quote": "Abierta CC BY SA (share alike)",
     "readOn": "2026-12-12"
-   }
+   },
+   "image_redistribution_note": "12-17 audit docs/source-audits/2026-12-17-picture-terms-7.md: agency terms do not clearly allow the images"
   },
   "attribution": "Source: Distrito Especial de Ciencia, Tecnología e Innovación de Medellín, GeoMedellín (Departamento Administrativo de Planeación), Cámaras CCTV (SIMM), CC BY-SA 4.0. Our list of these points is shared under the same licence.",
   "license": "CC BY SA (CC BY-SA 4.0), GeoMedellín catalogue record; joint circular 202660000054 of 2026",
@@ -362,12 +366,13 @@
    "metadata_commercial": "unverified",
    "image_display": "allowed",
    "image_caching": "unverified",
-   "image_redistribution": "allowed",
+   "image_redistribution": "unverified",
    "image_redistribution_evidence": {
     "url": "https://data.gov.tw/license",
     "quote": "copyright license to reproduce, distribute, publicly transmit",
     "readOn": "2026-12-12"
-   }
+   },
+   "image_redistribution_note": "12-17 audit docs/source-audits/2026-12-17-picture-terms-7.md: agency terms do not clearly allow the images"
   },
   "attribution": "Source: Water Resources Agency, Ministry of Economic Affairs (Taiwan), river CCTV list, Government Open Data License 1.0 (https://data.gov.tw/license).",
   "license": "Government Open Data License 1.0 (data.gov.tw dataset 36687): use for any purpose, royalty-free, with attribution",
@@ -507,12 +512,13 @@
    "metadata_commercial": "unverified",
    "image_display": "allowed",
    "image_caching": "unverified",
-   "image_redistribution": "allowed",
+   "image_redistribution": "unverified",
    "image_redistribution_evidence": {
     "url": "https://www.tripcheck.com/",
     "quote": "allows businesses, private citizens and organizations to use data and images (credit: Camera courtesy of ODOT; weak: redistribution not named)",
     "readOn": "2026-12-12"
-   }
+   },
+   "image_redistribution_note": "12-17 audit docs/source-audits/2026-12-17-picture-terms-7.md: agency terms do not clearly allow the images"
   },
   "attribution": "Camera courtesy of ODOT",
   "license": "Mixed: ODOT TripCheck public images (ODOT permits use with credit) and MLIT site content under terms compatible with CC BY 4.0. Frames are not bundled or persisted; the server holds a bounded in-memory cache.",

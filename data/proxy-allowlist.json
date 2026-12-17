@@ -194,8 +194,8 @@
     },
     {
       "id": "cctv-frame-licensed",
-      "pattern": "^/api/cctv/frame/(fi-c|drivebc-|is-vegagerdin-|toronto-|hongkong-traffic-|taiwan-wra-cameras-|brla-dotd-)[A-Za-z0-9_.-]+(\\?.*)?$",
-      "probe": "/api/cctv/frame/fi-c1455101",
+      "pattern": "^/api/cctv/frame/(is-vegagerdin-|hongkong-traffic-)[A-Za-z0-9_.-]+(\\?.*)?$",
+      "probe": "/api/cctv/frame/hongkong-traffic-K101F",
       "expect": [
         200
       ],

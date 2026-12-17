@@ -862,15 +862,10 @@
     "cctv-frame-licensed": {
       "basis": "enabled-source",
       "sourceIds": [
-        "fintraffic-digitraffic-weathercams",
-        "drivebc-government-of-british-columbia",
         "icelandic-road-and-coastal-administration-vegager-in-irca",
-        "city-of-toronto-open-data-opendata-toronto-ca",
-        "hongkong-traffic-cameras",
-        "taiwan-wra-cameras",
-        "brla-dotd-cameras"
+        "hongkong-traffic-cameras"
       ],
-      "reason": "camera pictures via the engine pass-through (no storing, no converting) for the 4 sources whose agency terms quote redistribution allowed: data/camera-registry/sources.json image_redistribution_evidence, read 12-12; plus our own rows of Hong Kong TD, Taiwan WRA and Baton Rouge DOTD (ops/deploy/ga-cameras.mjs PICTURE_SOURCES)"
+      "reason": "camera pictures via the engine pass-through for the 2 sources whose agency terms allow the images (12-17 audit docs/source-audits/2026-12-17-picture-terms-7.md)"
     },
     "air-quality-model": {
       "basis": "enabled-source",

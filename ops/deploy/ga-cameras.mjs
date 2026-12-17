@@ -19,7 +19,8 @@ export const ENGINE_SERVES = ['a22-brennero', 'austin-traffic', 'calgary-traffic
 // image_redistribution 'allowed' with evidence) give the engine their picture URL, so its server shows the picture (it fetches
 // source.url for an image feed: engine server/providers/cctv.js frame handler). Left out on purpose: taiwan-thb (publishes
 // one fetch per 60 s, so a per-visitor relay breaks our scale rule), medellin-simm-cameras (answered 403 to us 12-12).
-export const PICTURE_SOURCES = ['hongkong-traffic', 'taiwan-wra-cameras', 'brla-dotd'];
+// 12-17 audit (docs/source-audits/2026-12-17-picture-terms-7.md): taiwan-wra and brla terms do not clearly cover the images.
+export const PICTURE_SOURCES = ['hongkong-traffic'];
 export function engineCameras(rows, cap = ENGINE_FILE_CAP, pictures = PICTURE_SOURCES) {
   const own = new Set([...GEV_PACKS.map((p) => p.sourceId), ...ENGINE_SERVES]);
   const byId = new Map(rows.map((r) => [r.camera_id, r]));

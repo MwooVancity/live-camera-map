@@ -8574,8 +8574,10 @@
       },
       "imagePermission": {
         "status": "unverified",
-        "quote": "",
-        "url": ""
+        "quote": "You are allowed to browse, download, distribute, reproduce, hyperlink to, and print the Data ... Data include all data, digital maps, text, graphics, drawings, diagrams, photographs",
+        "url": "https://data.gov.hk/en/terms-and-conditions",
+        "credit": "Source: Transport Department, The Government of the Hong Kong Special Administrative Region, via DATA.GOV.HK",
+        "checked": "2026-12-17"
       },
       "enabled": true
     },
@@ -8601,10 +8603,13 @@
       },
       "imagePermission": {
         "status": "unverified",
-        "quote": "",
-        "url": ""
+        "quote": "These terms apply to all data and photographs published by the Icelandic Road and Coastal Administration ... All IRCA data made available for reuse is licensed under the international Creative Commons Attribution 4.0 International licence (CC BY 4.0)",
+        "url": "https://www.vegagerdin.is/vegagerdin/gagnasafn/vefthjonustur/terms-and-conditions",
+        "credit": "Source: Icelandic Road and Coastal Administration (Vegagerðin), road camera images, CC BY 4.0",
+        "checked": "2026-12-17"
       },
-      "enabled": true
+      "enabled": true,
+      "cameraSourceId": "iceland-vegagerdin"
     },
     {
       "id": "tfl-jamcam-cameras",
