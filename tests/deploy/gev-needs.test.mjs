@@ -54,3 +54,10 @@ test('two-part hosts count, and a longer host in a row does not close the job (v
   assert.equal(open(['{"u":"https://api.example.com/b https://septa.org.evil.com"}']), 1);
   assert.equal(open(['{"u":"https://api.example.com/b and septa.org"}']), 0);
 });
+
+test('file names in a URL path are not hosts: a SeeSat-L style item closes when its one host has a row (verifier 03f4c53)', () => {
+  const item = 'Claude: new engine source Amateur Optical Tracking (SeeSat-L) (`www.mmccants.org/tles/classfd.zip`, `www.mmccants.org/tles/inttles.zip`): licence row in data/source-permissions.json, then show it';
+  const open = (rows) => merge({ owner: [], claude: [item], changes: [] }, '', { config: '', rows }).claude.length;
+  assert.equal(open([]), 1);
+  assert.equal(open(['{"u":"https://www.mmccants.org/tles/"}']), 0);
+});
