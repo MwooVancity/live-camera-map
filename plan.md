@@ -5,11 +5,7 @@ Goal: every GEV layer on our own pages, globe-first, licensed. LIVE TARGET 2026-
 ## Before search engines (noindex off): phases (owner 12-14, update after every step)
 KEEP CURRENT (owner 12-15, improved prompt): get every engine and upstream update live as fast as checks allow, with the least owner input. gev-update moves the pin daily by itself; ops/engine-needs.md (rewritten automatically on each pin move) lists what the update needs. Claude items: done by Claude the same session, no asking.
   OWNER items: only sign-ups, passwords, payment, go-live; batched into Owner item 5, asked once. Session start: read ops/engine-needs.md + last gev-update run; red run or pin over 7 days = fix before plan work.
-BUILT 12-16 (48deb61, 56f7f46; deploy 49715433489, verify live): 5-block home (2,444 px phone, globe still dated 13 Dec, critic PASS), /map/ real-event stages + 45 s error, live-check gate after deploy, health.yml red on failure, daily deploy, one layer count, MLIT row split, one ships sentence, city pages by count (Vancouver).
-ROOT CAUSE 12-16: site.yml failed since the engine update (privacy host moved file), production skipped every step yet said success; fixed 660925d. NEXT: site.yml job failure must turn the run red (today continue-on-error hides it); production must fail when its gate skips.
 OPEN UI (owner 12-16: front end first, keep all layers): happening-now cards show last good value + age instead of UNAVAILABLE; globe still refreshed automatically (not hand-picked); footer one sentence; then globe loading screen live check, earthquake page, hazards hub, Vancouver city page; roll out.
-ENGINE TIPS 12-16: no still/og export in engine; layer pictures = headless shot of ?embed=1#v=2&l=<token> (extend ops/reports/globe-shot.mjs, add workflow step). Unused: gev:view postMessage, per-layer heading/pitch.
-  gev/docs/media/site clips not ours. Earthquake = template only if fresh critic says closest to engine (owner 12-16). DESIGN.md line 23: change UNAVAILABLE to last-good + age.
 OVERNIGHT 12-17 (owner asleep: "make sure you're not missing anything"). Per finished workflow, in order, no skipping:
   1 read EVERY agent result to its last line (journal.jsonl if cut); a FAIL/REJECT = fix + re-run that part, never merge it.
   2 merge passing worktree diffs (git apply --3way), full site + repo tests, commit, fresh verifier per commit (report in docs/verifications/<sha>.md), push.
@@ -18,42 +14,23 @@ OVERNIGHT 12-17 (owner asleep: "make sure you're not missing anything"). Per fin
   5 then plan.md top to bottom (OPEN UI, OPEN other, VERIFIER OPEN); each surprise into plan.md first (rule 8).
   6 go-live packet for ChatGPT (TEMPLATE.md, engine rule pasted); noindex stays until owner says "go live".
   7 morning report: every item done (with proof id), failed, skipped, owner-only; never "done" without proof.
-DEEP AUDIT 12-17: 84 findings, backlog in docs/verifications/audit-2026-12-17.md (full line archived)
 SIMPLIFY 12-17 (ChatGPT B, docs/chatgpt-prompts/2026-12-17-simplify-to-engine.md): engine owns data; keep extra APIs; 10-20 pages at launch. Inventory: at most 6 more can switch; ~59 have no engine route (correction in packet). ChatGPT code audit: 11 yes, 9 partly (sampled/bbox), 58 no; delete only with code+data+deploy proof.
-FORKS 12-17 (gh api): engine 69,544 stars, 13,864 forks; top fork 8 stars, all point to the original homepage; no fork business. Rivals (Argos Atlas, GodsView) are not forks.
 CAMERAS 12-17: 25,837; 17,845 (22 agencies) the engine also loads, 7,992 (15) only ours; engine lacks regionSlug/road/lastSeen; /api/cctv not in proxy allowlist (not licence). OPEN: switch shared 22 to engine feed + small field step.
-VERIFIER OPEN 12-17: items in docs/verifications/61c19a8.md (full line archived)
-VERIFIER fbdd2d5 notes: docs/archive/PLAN-archive-2026-12-15.md
-LICENCE globe still (Esri to OSM, decided 12-17): docs/archive/PLAN-archive-2026-12-15.md
 OWNER-ONLY 12-17: OSM globe still live, credited. openstreetmap imagePermission stays 'unverified' until Mike adds it to data/owner-approvals.json imageApprovals (rule 2). DriveBC + Esri rows 'restricted'; imageDenied blocks their <img> (site/tests/licence-pictures.test.mjs).
 OPEN 12-17: maryland-chart, medellin-simm, taiwan-wra, ontario-511 rows are 'unverified' but still show pictures; DriveBC links go to the .jpg, not a camera page (page URL unverified).
 VERIFIER c2518fe (PASS): failed feed can ship rows older than live (no age check, production.yml:68-75); scoreboard also reused on hand deploys; production.yml:7,9 notes stale; quick-deploy test should fail on ANY if on feed steps.
-VERIFIER 569cf26 astro 7 (PASS): -webkit-backdrop-filter stripped (old iOS Safari loses blur; terminal.css:252,279, map/index.astro:101): set Safari targets in astro config + build test.
-DEPLOY 12-17: hand deploy 49975505935 = 12.5 min (budget 10; feeds now refresh every deploy). Decide: raise hand budget to 15 or speed feeds. Watch script found no site.yml run for docs-only 4ab6308: check deploy gate on paths-ignored commits.
-RULE 9 RISK 12-17: served dist/data/odbl/viewpoints.json has OSM viewpoint named "God's eye" (n6454457185). Rename/drop brand-matching names in the ODbL export + test that no served file contains it.
 IMPORTERS 12-17 (deploy 49979459001, red step fired first time): taiwanwra made optional (verifier bbfede9: also ECONNRESET from laptop = site down/geo-block, not GitHub; fix why text, keep error cause in log, RE-CHECK BY 2026-12-24 else drop its pages);
   nws per-city forecast fails because our 'forecast old' rule rejects normal NWS update gaps (4/15 written locally): loosen to NWS's own cadence + test; tfl licence page 403 (never retry): check terms page by hand once. Hand deploy took 25 min: measure.
 VERIFIER 9fcf186 (PASS): no test on printed 'Issued by NWS' line, missing-time case untested, assumes +00:00; check live city page with forecast after deploy.
-GRAPHIFY 12-17: ops graph refreshed (graphify update: 1439 nodes, 3005 edges, 78 communities; audit item 22 done). God nodes commitSource 61, robotsAllows 50, fetchText 50 = audit item 15 (importers copy one pattern) confirmed.
-TEMPLATE PASS 12-17 (critic r6 on live deploy 07:28 UTC, no blockers; all layer pages share [layer].astro). Cosmetic: desktop empty right half; phone breadcrumb cut; leftover 'Show the live globe here' panel;
-  long related-button label. Links checked 12-17 (local build, offline): 8,729 internal links in 245 pages, 0 broken (/map/, /share/ excluded). Search clicks untested. Next page types: home, hazards hub, city.
-VERIFIER 859d887 (PASS): still img max-height 70vh may band on short desktop windows (guess).
-DriveBC pictures: link-only live since deploy 50022000310 (full licence note archived). OWNER go needed to email BC.
 GO-LIVE 12-17: ChatGPT NO-GO (docs/chatgpt-prompts/2026-12-17-go-live-review.md ANSWER). Gate: 4 unverified-image sources link-only; OSM share image; re-review home/hub/cities; exclude failing-importer layers; X-Robots-Tag check; 245-page thin audit; contact mail + Search Console + owner 'go live'.
-DEPLOY 12-17 13:47 run 50067697361 success 14 min: hazards 4 cards live (wildfires 27). Feeds 69 of 78 fresh; 9 kept old rows (news empty, cityplanes 429, 6 fetch failed, imocams 0). OPEN: why 6 fetch failed.
-MAP FALSE ALARM 12-17: our 61 layers were live all along; map-freshness looked for "ga-x" but the build writes `ga-x` (backticks). Fixed with ops/deploy/map-entries-check.mjs; efe99b7 force-recreate and 9f8ef9b log lines removed. OPEN: freshness red must fail the run.
 SLOW DEPLOY 12-17 run 50068363844 (schedule fired 13:51, 7 h late): camera health 893 s of ~29 min, importers 430 s, build 316 s. Health probes pictures (link-only since 913c818). KEEP health (owner wants pictures). NEXT: 7 proxy-picture sources check.
 PICTURES 12-17 (docs/source-audits/2026-12-17-picture-terms-7.md): Iceland + HK allowed (owner yes 12-17), caption = licence credit + date. DriveBC blocked live (403, run 50105185297). Fintraffic, Toronto, Taiwan WRA, BRLA unclear (off). GAP: HK + Iceland have only region pages, which show no pictures; next = pictures there (screenshot + critic first); credit must link CC BY 4.0.
-INFRA DIAGNOSIS 12-17 (fresh agent): root causes = same fact in many files (5 picture lists), checks never shown to fail, silent fallbacks, process > product (21 plan-only commits in 3 days). Fix 1 done as a test (tests/licensing/picture-lists.test.mjs: 4 lists must match source-permissions). NEXT: plan.md NOW-only.
+INFRA DIAGNOSIS 12-17 (fresh agent): root causes = same fact in many files (5 picture lists), checks never shown to fail, silent fallbacks, process > product (21 plan-only commits in 3 days). Fix 1 done as a test (tests/licensing/picture-lists.test.mjs: 4 lists must match source-permissions). plan.md NOW-only done 12-17 (16.3 KB to 10.9 KB).
 REMOVAL AUDIT 12-17 (docs/source-audits/2026-12-17-removal-audit.md): deleted 8 files (13e11c4). Static map kept: gev-update.yml:63 engine-update gate (restricted data, brand, CSP). site.yml kept separate (runs only on site paths; measured 5-6 min, run 50108742170; its 40-70 min notes are stale).
-CRITIC r7b: hazards hub fixed + live (full note archived).
-FROZEN FEEDS 12-17: fixed (aabd624, 0577edc, a6c4ea5, bcd97eb; full note archived). Live after next deploy.
 OPEN other: engine hashed assets no-cache (set immutable); map search coords only; no-WebGL frame on layer pages; brand tests skip when unbuilt; commercial gate before ads; wildfire coverage note; status 90% vs catalogue; region slugs calgary/laval, montreal dup.
 LOGO: interim cyan ring live; NEXT design a God's Atlas mark, phone + desktop shots, critic PASS, replace site/public/logo.svg.
 HOW WE CHECK: SPEC S41 + ARCHITECTURE.md "How a change is proven" (owner 12-16: screenshots are part of the design). Todo: review step for flagged shots; 10-layer screenshot gate in gev-update.
 STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stopping. Each item: do, test on real data, look (phone+desktop), commit+push, update plan.md (rule 8). Visual: critic vs engine shots; 3 rounds = change approach. Owner-only items: mark OWNER with one action, skip on. Stop only when all DONE/OWNER/BLOCKED, then one short report. Free CI only.
-- ENGINE 3e632c19 LIVE 12-16: news, air, Street level via engine (curl). Our news/air snapshots stay (static page text uses them). NEXT: Street level chip in browser test.
-  Doc diff read 12-16: new keyless sources (GNSS adsb.lol ODbL, Open-Meteo CAMS air, SeeSat-L, Sentinel-2) need licence rows; FIRMS route 503 without FIRMS_MAP_KEY (we have the secret: check it reaches the server); MARC/Tri-Rail/Irish Rail no licence: keep off.
 - NEXT GUARD: updater lists new .env.example keys as OWNER lines automatically; summary of engine changes for owner.
 - WORLD COVERAGE 12-16 (audit): ~14 layers world, ~4 fill-as-you-look (OpenAQ: whole-world view gave 5 stations, engine spends 1/4 of the free hourly quota per pass), ~15 regional by source.
   Ours-limited: ships 14 boxes (Open Waters key caps 400 sq deg: OWNER better key or more boxes); global CAMS air /api/air-quality/model blocked (Open-Meteo free API non-commercial: OWNER call like OpenSky, allowed while no ads?);
@@ -62,18 +39,8 @@ STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stoppi
 - P2f OPEN: 10 visitor walkthroughs on a phone browser + fresh critic (full text: docs/archive/PLAN-archive-2026-12-15.md).
 - P3 final report: only OWNER / BLOCKED left, each with its next action. Then owner says "go live".
 
-## Where open items live (counts 12-14; re-count when a phase ends)
-- EDGE-CASES.md: 36 rows, 18 mention "open".
-- data/permission-requests.json: 136 rows: 54 sent, 21 to-send, 20 owner, 26 answered, 4 bounced, 4 paid-later, 6 not-needed, 1 granted.
-- docs/chatgpt-prompts/actions.json: 92 review rows, 85 done, 7 todo (P11, W6, W7, G1, G2, G6, G7).
-- data/gap-candidates.json: 345 sources: 146 on site, 65 built, 89 candidate, 39 off, 4 approved, 2 blocked.
-- data/world-coverage.json: 80 countries: 5 built, 8 partial, 3 small, 64 blocked.
-- data/scoreboard.json (12-12, stale): 22 PASS, 12 FAIL, 44 UNKNOWN cards.
-- SPEC.md: 9 rules "Guard: todo". ops/harness/hard-rules.json: 18 of 18 built.
-- data/our-drawn.json: 55 layers we draw; 6 still need cards (drought + 5 -all layers).
-- ops/harness/failures.jsonl: 35 past mistakes, each with a guard (2 guards dead: P2b).
-- Also: data/source-permissions.json (licence rows), data/owner-approvals.json, data/engine-deviations.json, docs/archive/ (old plans).
 
+History: docs/archive/PLAN-archive-2026-12-15.md (12-17 NOW-only trim); git log is the diary. Open-item lists: EDGE-CASES.md, data/permission-requests.json, docs/chatgpt-prompts/actions.json, data/gap-candidates.json.
 
 ## Next (top to bottom; the Stop hook reads this heading)
 - [ ] Camera pictures (12-17): rule now = <img> only if source-permissions imagePermission "allowed"; no camera source is allowed, so the built site has 0 camera <img> (was 6,292 across 16 sources). Read each camera source's terms and mark allowed with a quote to bring pictures back (check: site/tests/licence-pictures.test.mjs).
