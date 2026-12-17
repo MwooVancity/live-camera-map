@@ -16,11 +16,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 70 # 2026-12-10 the 40-min limit cancelled a run: 8+ tests each do a full build (4-9 min on CI); plan: make them share one build
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # the build reads country outlines from the pinned upstream map (globe-borders.json); without it every build failed (12-08)
       - run: git clone https://github.com/bilawalsidhu/gods-eye-view gev
       - run: git -C gev checkout "$(cut -d' ' -f1 ops/upstream-base.txt)"
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
       - run: npm ci

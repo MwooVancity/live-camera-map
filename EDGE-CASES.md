@@ -54,3 +54,4 @@ Licences and data
 Operations
 - Server 12-14: disk 22%, memory 1.3 of 1.9 GB free, up 8 days, 3 containers healthy. No backup of the server (it rebuilds from git). gh-trigger cron idle (no token); its production line removed (chain does it).
 - Flights/ships outage: production job feeds (ops/monitoring/live-feeds.mjs) turns the run red when either has under 100 rows (12-14).
+- taiwanwra (12-16, production run 49933483474): "NOT WRITTEN: robots.txt unreadable: fetch failed" after 6.5 s. Cause: the GitHub runner could not connect to opendata.wra.gov.tw at all (network error, not a 404, which the importer treats as "no rules"); not an engine fault. Guess: the WRA host drops or is slow to foreign/cloud IPs. Old rows stay; run-all.mjs now warns and turns red only after 3 failed runs in a row (the importer streak file (cached, not committed); needs adding to production.yml's layers cache path to survive runs).

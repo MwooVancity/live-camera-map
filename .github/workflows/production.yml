@@ -37,15 +37,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 75 # runs of 2026-12-09 took 40 min; lower after the speed fix (590f8a0) is measured
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 50 # deploy gate compares the tested commit with this one (speed plan f)
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
       - id: gevcopy
         name: Our saved copy of the pinned upstream (used when GitHub no longer has it; kept alive by the daily run)
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         continue-on-error: true
         with:
           path: gev
@@ -66,9 +66,11 @@ jobs:
       # 12-13: a failed source kept the OLD rows, but the only old copy was the repo file from 12-10 (drought went empty).
       # Carry each deploy's fresh layers.json to the next deploy; the job end saves this run's copy.
       - name: Last deploy's feed data (fallback when a source fails)
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: data/conditions/layers.json
+          path: |
+            data/conditions/layers.json
+            data/conditions/importer-streaks.json
           key: layers-${{ github.run_id }}
           restore-keys: layers-
       - name: Refresh feeds and camera lists (ops/importers/run-all.json; each importer runs alone with its own time limit; a failed one keeps its last committed rows and never stops the deploy; `required` in run-all.json only picks an error or a warning annotation, because this step has continue-on-error)
@@ -133,10 +135,15 @@ jobs:
         run: node ops/importers/run-all.mjs --only=caltrans-conditions,drivebc-events
       # 12-12: the scoreboard was only run by hand on a 2-day-old layers.json. Now each deploy scores THIS fetch
       # (layers.json sourceTotal) and publishes /scoreboard.json, so the live score is read, not remembered.
-      - name: Scoreboard from this deploy's fetch
-        if: github.event_name == 'schedule' || inputs.refresh
+      - name: Scoreboard from this deploy's fetch (hand-started deploys reuse the live one, like health)
         continue-on-error: true
-        run: node ops/reports/scoreboard.mjs && cp data/scoreboard.json site/public/scoreboard.json
+        run: |
+          mkdir -p site/public
+          if [ "$GITHUB_EVENT_NAME" = schedule ] || [ "${{ inputs.refresh }}" = true ]; then
+            node ops/reports/scoreboard.mjs && cp data/scoreboard.json site/public/scoreboard.json
+          else
+            curl --fail --silent --location --max-time 30 -o site/public/scoreboard.json "$PUBLIC_SITE_URL/scoreboard.json" || { echo "::warning::no live scoreboard.json to reuse"; rm -f site/public/scoreboard.json; }
+          fi
       # Speed plan (a) 12-12 (docs/chatgpt-prompts/2026-12-12-speed-plan.md): ONE build (was two, 23 of ~34 min). Every gate
       # below runs on this exact build; the uploaded copy is made from it by ops/deploy/noindex-copy.mjs and checked again.
       - name: Build the site once (indexable; the gates run on it)
@@ -148,9 +155,7 @@ jobs:
           echo "PUBLIC_GEV_EMBED_URL=$PUBLIC_GEV_EMBED_URL"
           npm run build
         working-directory: site
-      - run: node --test ops/harness/guide-gate.test.mjs
-      - run: node --test ops/harness/politeness.test.mjs ops/harness/one-background.test.mjs
-      - run: node --test ops/harness/scale.test.mjs
+      # 12-17 Musk audit: guide-gate, politeness, one-background and scale tests moved to tests.yml (code bugs fail on push, not at minute 28 here)
       - run: node ops/harness/page-gate.mjs site/dist site/PAGES.md
       - name: Make the uploaded copy (hidden from search unless the repository variable LAUNCH is exactly live)
         env:
@@ -210,7 +215,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { sparse-checkout: ops/monitoring }
       - name: Live flights and ships answer with rows
         run: node ops/monitoring/live-feeds.mjs "https://${{ vars.MAP_HOST || 'live.godsatlas.com' }}"

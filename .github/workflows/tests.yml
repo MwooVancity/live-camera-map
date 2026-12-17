@@ -1,17 +1,20 @@
 name: tests
 # B4 (code review 2026-11-25): test files that no other gate ran (registry importers, conditions, observability, parity, evidence).
 # Explicit list on purpose: ops/harness/selftest.mjs fails when a *.test.mjs file is named in no workflow, hook or site/package.json.
-on: [push, pull_request]
+on:
+  push:
+    paths-ignore: ['docs/**'] # docs/ commits run no code tests (root .md files are tested) (owner Musk audit 12-17)
+  pull_request:
 permissions:
   contents: read
 jobs:
   tests:
-    continue-on-error: true # no failure email (owner 2026-11-29); ops/harness/ci-state.mjs reports it at the next prompt
+    # 12-17 owner Musk audit: this job turns red. A code bug fails here on push in minutes, not at minute 28 of production.
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30 # 12-17: +16 test files moved here; measure first real run
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
       # The real nginx must accept the proxy config (sub_filter brand rewrite 2026-12-06); the laptop has no Docker, the runner does.
@@ -109,3 +112,19 @@ jobs:
           tests/registry/tfl.test.mjs
           tests/registry/toronto.test.mjs
           tests/registry/world.test.mjs
+          ops/harness/guide-gate.test.mjs
+          ops/harness/politeness.test.mjs
+          ops/harness/one-background.test.mjs
+          ops/harness/scale.test.mjs
+          ops/harness/harness.test.mjs
+          ops/harness/hook-truth.test.mjs
+          ops/harness/motion.test.mjs
+          ops/harness/video-gate.test.mjs
+          tests/deploy/gev-update.test.mjs
+          tests/deploy/headers.test.mjs
+          tests/deploy/live-check.test.mjs
+          tests/health/health.test.mjs
+          tests/licensing/licence-evidence.test.mjs
+          tests/registry/new-source-patch.test.mjs
+          tests/registry/new-source.test.mjs
+          tests/worktree/worktree.test.mjs

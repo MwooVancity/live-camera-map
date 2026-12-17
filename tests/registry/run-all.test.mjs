@@ -13,10 +13,10 @@ test('a failed required importer is reported, the others still run, and the fail
   const ran = [];
   const exec = (cmd, args) => { const n = basename(args[0]); ran.push(n); return { 'a.mjs': { status: 1 }, 'b.mjs': { status: 2 }, 'c.mjs': { status: 0 }, 'd.mjs': { status: null, signal: 'SIGKILL' } }[n]; };
   const out = [];
-  const { results, failedRequired } = runAll(plan, { exec, log: (m) => out.push(m) });
+  const { results, failedRequired } = runAll(plan, { exec, log: (m) => out.push(m), streaks: { a: 2, d: 2 } });
   assert.deepEqual(ran, ['a.mjs', 'b.mjs', 'c.mjs', 'd.mjs'], 'every importer ran after earlier failures');
   assert.deepEqual(results.map((r) => r.outcome), ['FAILED', 'FAILED', 'ok', 'TIMED OUT']);
-  assert.equal(failedRequired, 2, 'a (required, failed) and d (required, timed out); b is optional');
+  assert.equal(failedRequired, 2, 'a (required, failed 3rd run) and d (required, timed out 3rd run); b is optional');
   assert.ok(out.some((l) => l.startsWith('ERROR: a FAILED')) && out.some((l) => l.startsWith('warning: b FAILED')) && out.some((l) => l.startsWith('ERROR: d TIMED OUT')));
 });
 
@@ -33,4 +33,16 @@ test('the real plan: every script exists, ids are unique, every timeout is set',
   const real = loadPlan();
   assert.equal(new Set(real.map((e) => e.id)).size, real.length);
   for (const e of real) { assert.ok(existsSync(join(ROOT, 'ops', 'importers', e.script)), `${e.id}: ${e.script} exists`); assert.ok(e.timeoutSec >= 30, `${e.id}: timeout`); }
+});
+
+test('a required importer failing once or twice is only a warning; the third run in a row is red; ok resets', () => {
+  const one = [{ id: 'taiwanwra', script: 't.mjs' }];
+  const streaks = {}; const out = [];
+  const run = (status) => runAll(one, { exec: () => ({ status }), log: (m) => out.push(m), streaks }).failedRequired;
+  assert.equal(run(1), 0); assert.equal(run(1), 0);
+  assert.ok(out.some((l) => l.startsWith('warning: taiwanwra FAILED')) && !out.some((l) => l.startsWith('ERROR')));
+  assert.equal(run(1), 1, 'third failure in a row turns red');
+  assert.ok(out.some((l) => l.startsWith('ERROR: taiwanwra FAILED') && l.includes('3 run(s)')));
+  assert.equal(run(0), 0); assert.equal(streaks.taiwanwra, 0, 'a success resets the streak');
+  assert.equal(run(1), 0, 'one new failure after a success is a warning again');
 });

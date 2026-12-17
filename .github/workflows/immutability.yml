@@ -1,14 +1,16 @@
 name: immutability
-on: [push, pull_request]
+on:
+  push:
+    paths-ignore: ['docs/**'] # docs-only commits (owner Musk audit 12-17)
+  pull_request:
 permissions:
   contents: read
 jobs:
   gev-immutable:
-    continue-on-error: true # no failure email (owner 2026-11-29); ops/harness/ci-state.mjs reports it at the next prompt
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
       # gev/ is a separate clone (not in this repo): re-create it at the pinned hash.
@@ -19,4 +21,4 @@ jobs:
       - run: node --test tests/licensing/licensing.test.mjs tests/licensing/odbl-offer.test.mjs
       - run: node ops/lint/preflight.mjs
       - run: node --test ops/lint/preflight.test.mjs
-      - run: node --test tests/exclusion/exclusion.test.mjs tests/deploy/compose-lint.test.mjs tests/deploy/red-runs.test.mjs tests/deploy/quick-deploy.test.mjs ops/budget/check.test.mjs tests/browser/finders.test.mjs tests/deploy/static-map.test.mjs tests/deploy/rebrand-dist.test.mjs tests/deploy/map-sw.test.mjs tests/deploy/deploy-keys.test.mjs tests/deploy/ga-cameras.test.mjs tests/deploy/gate-steps.test.mjs tests/deploy/live-feeds.test.mjs
+      - run: node --test tests/exclusion/exclusion.test.mjs tests/deploy/compose-lint.test.mjs tests/deploy/red-runs.test.mjs tests/deploy/quick-deploy.test.mjs ops/budget/check.test.mjs tests/browser/finders.test.mjs tests/deploy/static-map.test.mjs tests/deploy/rebrand-dist.test.mjs tests/deploy/map-sw.test.mjs tests/deploy/deploy-keys.test.mjs tests/deploy/ga-cameras.test.mjs tests/deploy/gate-steps.test.mjs tests/deploy/live-feeds.test.mjs tests/deploy/tests-yml.test.mjs

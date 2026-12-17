@@ -12,6 +12,7 @@ if (!dir) throw new Error('usage: globe-shot.mjs <browser-layers report dir>');
 const png = join(dir, 'quakes-desktop.png');
 if (!existsSync(png)) { console.log(`no ${png}: hero still kept as is`); process.exit(0); }
 const rep = join(dir, 'report.json');
+if (!existsSync(rep)) { console.log(`no ${rep}: cannot prove quakes passed, hero still kept`); process.exit(0); }
 const j = existsSync(rep) ? JSON.parse(readFileSync(rep, 'utf8')) : {}, r = [j.results || j].flat().find((x) => x?.id === 'quakes' && x.view === 'desktop');
 if (r && r.status !== 'ok') { console.log(`quakes desktop was ${r.status} in that run: hero still kept as is`); process.exit(0); }
 const when = new Date(j.checkedAt || statSync(png).mtime);

@@ -19,3 +19,18 @@ assert.ok(publishers.some(([f]) => f === 'production.yml'), 'Q7: production.yml 
 // E4 a rule names a deleted enforcer file.
 for (const [, p] of readFileSync(new URL('ops/harness/rules.mjs', root), 'utf8').matchAll(/'((?:ops|tests)\/[\w./-]+\.mjs)'/g)) assert.ok(existsSync(new URL(p, root)), `rules.mjs enforcer missing: ${p}`);
 console.log(`workflow-audit: ${Object.keys(wfs).length} workflows OK`);
+
+// Musk audit 12-16: browser-layers refreshes the home hero still in the layers job; health is daily on both hosts; drills start by hand.
+{
+  const y = wfs['browser-layers.yml'], layers = y.slice(y.indexOf('\n  layers:'), y.indexOf('\n  report:'));
+  assert.match(layers, /node ops\/reports\/globe-shot\.mjs browser-report/, 'browser-layers must run globe-shot');
+  assert.match(layers, /npm install[^\n]*\bsharp\b/, 'globe-shot needs sharp in the layers job');
+  assert.match(layers, /git add -A site\/public\/globe-shots/, 'the new still must be committed');
+  assert.match(y, /contents: write/, 'committing needs contents: write');
+  assert.doesNotMatch(wfs['gev-update.yml'], /every 3 h/, 'production deploys once a day');
+  const h = wfs['health.yml'];
+  assert.match(h, /cron: '\d+ \d+ \* \* \*'/, 'health once a day');
+  assert.match(h, /live-check\.mjs https:\/\/godsatlas\.com/);
+  assert.match(h, /healthcheck\.mjs "\$\{HEALTH_BASE_URL:-https:\/\/live\.godsatlas\.com\}"/, 'map host always checked');
+  for (const f of ['rollback-drill.yml', 'gev-install-test.yml']) assert.doesNotMatch(wfs[f], /^\s*(schedule|push|pull_request|workflow_run):/m, f + ' is hand-started only');
+}

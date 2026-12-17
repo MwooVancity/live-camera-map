@@ -1,9 +1,10 @@
 name: health
-# Public health probe: godsatlas.com every run; the map host too once the repo variable HEALTH_BASE_URL is set.
+# Public health probe, once a day: godsatlas.com and live.godsatlas.com (repo variable HEALTH_BASE_URL overrides the map host).
+# 12-16: the half-hourly cron fired 8 times in 4.7 days; GitHub drops busy-hour crons, so one daily run at a quiet minute.
 # No error-swallowing flag (12-16): a real failure turns the run red (CLAUDE.md rule 10).
 on:
   schedule:
-    - cron: '17,47 * * * *'
+    - cron: '17 7 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,8 +21,7 @@ jobs:
         env:
           LAUNCH: ${{ vars.LAUNCH }}
         run: node ops/deploy/live-check.mjs https://godsatlas.com
-      - name: Run healthcheck
-        if: ${{ vars.HEALTH_BASE_URL != '' }}
+      - name: Check live.godsatlas.com
         env:
           HEALTH_BASE_URL: ${{ vars.HEALTH_BASE_URL }}
-        run: node ops/monitoring/healthcheck.mjs "$HEALTH_BASE_URL"
+        run: node ops/monitoring/healthcheck.mjs "${HEALTH_BASE_URL:-https://live.godsatlas.com}"
