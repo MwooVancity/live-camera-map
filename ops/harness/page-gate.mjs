@@ -24,6 +24,8 @@ const REG_HOSTS = registryHosts();
 // Pages (site/src/lib/health.mjs pictureOk) and this gate both use it. Globe/OSM stills are not camera pictures (governed separately).
 // the site build bundles this file (import.meta.url moves), so also try ../data from site/; missing file = throw, never "nothing denied"
 const PERMS = (() => { const p = [fileURLToPath(new URL('../../data/source-permissions.json', import.meta.url)), resolve(process.cwd(), '../data/source-permissions.json'), resolve(process.cwd(), 'data/source-permissions.json')].find(existsSync); if (!p) throw new Error('data/source-permissions.json not found'); return JSON.parse(readFileSync(p, 'utf8')).sources; })();
+// 12-17: the credit the licence asks for under each picture (Iceland CC BY 4.0 needs licensor, dataset, date, licence), from the same row.
+export const pictureCredit = (sourceId, perms = PERMS) => perms.find((r) => (r.id === sourceId || r.id === sourceId + '-cameras' || r.cameraSourceId === sourceId) && r.imagePermission?.status === 'allowed')?.imagePermission?.credit || null;
 export const imageDenied = (sourceId, perms = PERMS) => { const rows = perms.filter((r) => r.id === sourceId || r.id === sourceId + '-cameras' || r.cameraSourceId === sourceId); /* 12-17: rows named differently from the camera source say which one they cover */ return !rows.length || rows.some((r) => r.imagePermission?.status !== 'allowed'); };
 export function pictureHosts(cams, sources, perms = PERMS) {
   const ok = new Set((sources || []).filter((s) => s && s.permissions && s.permissions.image_display === 'allowed' && !imageDenied(s.id, perms)).map((s) => s.id));

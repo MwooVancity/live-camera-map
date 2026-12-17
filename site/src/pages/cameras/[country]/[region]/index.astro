@@ -80,7 +80,7 @@ const london = info.sourceId === 'tfl-jamcams' ? tflRoads(regionCams) : [];
   <p class="meta">Part of <a href={countryRoute(country.countrySlug)}>{country.countryName} traffic cameras</a>.</p>
   {isCA
     ? <p>{total} cameras in {allCities} named places, from Caltrans districts {loadedDistricts.join(', ')}. {failedDistricts.length > 0 ? `Districts ${failedDistricts.join(', ')} did not load in the last import, so this list is partial.` : 'All districts loaded in the last import.'}</p>
-    : <p>{total} cameras{roadCounts.length === 0 ? '; their list names no road' : ` on ${roadCounts.length} road${roadCounts.length === 1 ? '' : 's'}`}. Each name is a link to the official {info.agency} source, not a picture. List imported {regionDate}.{info.short ? ` ${info.short}` : ''}</p>}
+    : <p>{total} cameras{roadCounts.length === 0 ? '; their list names no road' : ` on ${roadCounts.length} road${roadCounts.length === 1 ? '' : 's'}`}. Each name is a link to the official {info.agency} source. List imported {regionDate}.{info.short ? ` ${info.short}` : ''}</p>}
   <details data-about-list><summary>About this list: source, licence and limits</summary>
   {!isCA && <p>From the {info.agency} {info.list} ({source.license}), imported {regionDate}. {info.placeText({ named, places: allCities, unnamed, total })}{bcReport && region === 'british-columbia' && bcReport.dropped ? ` We left out ${bcReport.dropped.dupLocation || 0} entries that repeated another camera's position, road and direction.` : ''}</p>}
   {(info.caveats || []).map((c) => <p class="meta">{c}</p>)}

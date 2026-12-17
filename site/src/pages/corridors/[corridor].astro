@@ -25,7 +25,7 @@ const when = (iso) => iso.slice(0, 16).replace('T', ' ') + ' UTC';
 const axisText = c.northish ? 'south end to the north end' : 'west end to the east end';
 const plural = (k, one, many) => `${k} ${k === 1 ? one : many}`;
 ---
-<Base title={`${title} traffic cameras in order along the road, ${def.place}: ${n} official links | ${SITE_NAME}`} description={`${n} official traffic camera links on ${title} in ${def.place}, in order along the road, each with its source credit and the time our link check last ran. Links only, no pictures.`} route={`/corridors/${def.slug}/`} crumbs={[{ name: regionName, route: region }, { name: title, route: `/corridors/${def.slug}/` }]} noindex={!isIndexable(n)}>
+<Base title={`${title} traffic cameras in order along the road, ${def.place}: ${n} official links | ${SITE_NAME}`} description={`${n} official traffic camera links on ${title} in ${def.place}, in order along the road, each with its source credit and the time our link check last ran.`} route={`/corridors/${def.slug}/`} crumbs={[{ name: regionName, route: region }, { name: title, route: `/corridors/${def.slug}/` }]} noindex={!isIndexable(n)}>
   <h1>{title} traffic cameras in order along the road</h1>
   <FreeLine />
   <p>{plural(n, 'official camera link', 'official camera links')} on {title} in {def.place}, listed from the {axisText}{segments.length > 1 ? `, in ${segments.length} separate segments` : ''}. Each name is a link to the official page; where the agency allows it, its latest picture loads straight from its server. Part of <a href={region}>{regionName} traffic cameras</a>; <a href="/status/">what the status words mean</a>.</p>
@@ -72,7 +72,7 @@ const plural = (k, one, many) => `${k} ${k === 1 ? one : many}`;
 
   <section data-block="tests" data-basis="registry" data-source="God's Atlas" data-asof={asof}>
     <h2>Why this page exists</h2>
-    <p class="meta">Helpful: one road, every licensed official camera link on it, sorted by position along the road, so you can open the right agency page first. Gain: the order, the left-out count and a checked status beside every link, which the agency lists do not give. HCU: every number comes from the agency list and our own link check, one source credit per camera, no pictures and no verdict on the road.</p>
+    <p class="meta">Helpful: one road, every licensed official camera link on it, sorted by position along the road, so you can open the right agency page first. Gain: the order, the left-out count and a checked status beside every link, which the agency lists do not give. HCU: every number comes from the agency list and our own link check, one source credit per camera, pictures only where the agency allows them, and no verdict on the road.</p>
   </section>
 
 </Base>

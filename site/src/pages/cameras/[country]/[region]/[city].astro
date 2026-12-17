@@ -111,7 +111,7 @@ const plural = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
   <div class="side panel">
   <h2>About this list</h2>
   <dl class="tiles"><div><dt>Cameras</dt><dd>{n}</dd></div>{roads.length > 0 && <div><dt>Roads</dt><dd>{roads.length}</dd></div>}{hb && <><div><dt>Links answered</dt><dd>{hb.counts.reachable}</dd></div>{hb.counts.stale > 0 && <div><dt>Old picture</dt><dd>{hb.counts.stale}</dd></div>}<div><dt>Not working</dt><dd>{hb.counts.unavailable}</dd></div><div><dt>No result</dt><dd>{hb.counts.unknown}</dd></div><div><dt>Last check UTC</dt><dd>{hb.asof.slice(5, 16).replace('T', ' ')}</dd></div></>}</dl>
-  <p>{n} {info.agency} cameras are listed near {city}{onRoads}: {feeds.still || 0} still-image and {feeds.video || 0} video feeds. Each name below is a link to the official {info.agency} source, not a picture. Part of <a href={regionRoute(region)}>{regionName} traffic cameras</a>, {country.countryName}.</p>
+  <p>{n} {info.agency} cameras are listed near {city}{onRoads}: {feeds.still || 0} still-image and {feeds.video || 0} video feeds. Each name below is a link to the official {info.agency} source. Part of <a href={regionRoute(region)}>{regionName} traffic cameras</a>, {country.countryName}.</p>
   </div>
   <Scope cams={here} place={city} />
   </div>

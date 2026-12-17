@@ -62,3 +62,12 @@ test('a permission row covers a differently named camera source through cameraSo
   assert.equal(imageDenied('iceland-vegagerdin', perms), false);
   assert.equal(imageDenied('drivebc', perms), true);
 });
+
+// 12-17: a picture needs the credit its licence asks for; a source without an approved credit shows no picture.
+test('pictureCredit returns the approved credit, or null', async () => {
+  const { pictureCredit } = await import('../../ops/harness/page-gate.mjs');
+  const perms = [{ id: 'iceland-road-cameras', cameraSourceId: 'iceland-vegagerdin', imagePermission: { status: 'allowed', credit: 'Source: IRCA, CC BY 4.0' } }, { id: 'drivebc-cameras', imagePermission: { status: 'restricted', credit: 'x' } }];
+  assert.equal(pictureCredit('iceland-vegagerdin', perms), 'Source: IRCA, CC BY 4.0');
+  assert.equal(pictureCredit('drivebc', perms), null);
+  assert.ok(pictureCredit('hongkong-traffic'), 'real Hong Kong row has its credit');
+});
