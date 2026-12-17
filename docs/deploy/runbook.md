@@ -17,6 +17,7 @@ What runs today (2026-12-11). Old hand-run Docker steps: docs/archive/runbook-be
 ## Rollback
 - Site or static map: Cloudflare dashboard > Workers & Pages > the project > Deployments > an earlier one > Rollback. Or run the GitHub workflow rollback-drill (S24), which rolls back one release, checks it, and rolls forward; to stay on the older one, stop after its rollback step.
 - Code, config or committed data: `git revert <commit>`, push, re-run production.yml. Files in `data/` are in git, so the older snapshot comes back with the revert.
+- Map server, normal way: `git revert` the bad commit, push, run server-deploy.yml (the free keys come from GitHub secrets). Emergency only, on the server: the command below starts without AISSTREAM/FIRMS/OPENAQ/MAPILLARY keys (never stored on the server), so ships, fires, air quality and Mapillary stay dark until the next deploy (verifier be2dda5).
 - Map server: `ops/deploy/server-setup.sh` keeps the last good map image as `ga-map:previous` (12-17: the map is built into its image). On the server: `GEV_IMAGE_TAG=previous docker compose -f ops/deploy/docker-compose.yml -f ops/deploy/docker-compose.preview.yml up -d --no-build --force-recreate --wait`, then `node ops/monitoring/healthcheck.mjs https://live.godsatlas.com`.
 
 ## Kill switch
