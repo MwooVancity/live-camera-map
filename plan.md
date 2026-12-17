@@ -44,7 +44,7 @@ PICTURES 12-17 (913c818, verifier PASS): ALL 6,292 camera pictures now link-only
 PIC-IDS OPEN: page-gate id mismatch before any picture restore (detail archived).
 DEPLOY 12-17 13:47 run 50067697361 success 14 min: hazards 4 cards live (wildfires 27). Feeds 69 of 78 fresh; 9 kept old rows (news empty, cityplanes 429, 6 fetch failed, imocams 0). OPEN: why 6 fetch failed.
 MAP FALSE ALARM 12-17: our 61 layers were live all along; map-freshness looked for "ga-x" but the build writes `ga-x` (backticks). Fixed with ops/deploy/map-entries-check.mjs; efe99b7 force-recreate and 9f8ef9b log lines removed. OPEN: freshness red must fail the run.
-SLOW DEPLOY 12-17 run 50068363844 (schedule fired 13:51, 7 h late): camera health 893 s of ~29 min, importers 430 s, build 316 s. Health probes camera PICTURES, but pictures are link-only since 913c818. NEXT: cut health (used by labels, AltCams, filter).
+SLOW DEPLOY 12-17 run 50068363844 (schedule fired 13:51, 7 h late): camera health 893 s of ~29 min, importers 430 s, build 316 s. Health probes pictures (link-only since 913c818). KEEP health (owner wants pictures). NEXT: 7 proxy-picture sources check.
 CRITIC r7b: hazards hub fixed + live (full note archived).
 FROZEN FEEDS 12-17: fixed (aabd624, 0577edc, a6c4ea5, bcd97eb; full note archived). Live after next deploy.
 OPEN other: engine hashed assets no-cache (set immutable); map search coords only; no-WebGL frame on layer pages; brand tests skip when unbuilt; commercial gate before ads; wildfire coverage note; status 90% vs catalogue; region slugs calgary/laval, montreal dup.
