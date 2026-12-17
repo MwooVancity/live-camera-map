@@ -272,7 +272,7 @@
       "methods": [
         "GET"
       ],
-      "note": "2026-12-06 fresh GEV audit: gev/server/providers/openAq.js fetches only api.openaq.org (allowed_per_owner); key OPENAQ_API_KEY from GitHub secrets. The Open-Meteo route (/api/weather-effects) stays on neverAllowed."
+      "note": "2026-12-06 fresh GEV audit: gev/server/providers/openAq.js fetches only api.openaq.org (allowed_per_owner); key OPENAQ_API_KEY from GitHub secrets. The Open-Meteo routes are separate rows (air-quality-model, weather-effects)."
     },
     {
       "id": "air-quality-model",
@@ -557,7 +557,7 @@
         "GET",
         "HEAD"
       ],
-      "note": "RESOLVED session4: /api/weather/tile and /image fetch only NOAA nowCOAST (gev/server/providers/weather.js:4), never ECCC GeoMet. /api/weather-effects fetches Open-Meteo (gev/server/providers/regional/weather.js:16)"
+      "note": "RESOLVED session4: /api/weather/tile and /image fetch only NOAA nowCOAST (gev/server/providers/weather.js:4), never ECCC GeoMet. /api/weather-effects fetches Open-Meteo (gev/server/providers/regional/weather.js:17)"
     },
     {
       "id": "weather-manifest",

@@ -573,7 +573,7 @@
         "noaa-gfs-wind-noaa-gfs-bdp-pds-s3-amazonaws-com",
         "ecmwf-ifs-wind-data-ecmwf-int-forecasts-ecmwf-open-data"
       ],
-      "reason": "tile/image -> nowCOAST only (weather.js:4); weather-effects -> Open-Meteo (regional/weather.js:16) is CLOSED since 2026-11-24 (free API is non-commercial); wind -> NOAA GFS and ECMWF"
+      "reason": "tile/image -> nowCOAST only (weather.js:4); weather-effects -> Open-Meteo (regional/weather.js:17) was closed 2026-11-24 (free API is non-commercial), opened 2026-12-17 under the owner approval while no ads; wind -> NOAA GFS and ECMWF"
     },
     "weather-manifest": {
       "basis": "enabled-source",
@@ -837,7 +837,7 @@
       "sourceIds": [
         "openaq-api-openaq-org-v3"
       ],
-      "reason": "gev/server/providers/openAq.js fetches only api.openaq.org (allowed_per_owner); key OPENAQ_API_KEY from GitHub secrets. The Open-Meteo route (/api/weather-effects) stays on neverAllowed."
+      "reason": "gev/server/providers/openAq.js fetches only api.openaq.org (allowed_per_owner); key OPENAQ_API_KEY from GitHub secrets. The Open-Meteo routes are separate rows (air-quality-model, weather-effects)."
     },
     "view-sprites": {
       "basis": "static-boot",
