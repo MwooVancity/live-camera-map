@@ -35,3 +35,10 @@ test('secret-scanning is the last step of tests.yml, so it can never skip the te
   const steps = t.split('\n      - ').slice(1);
   assert.match(steps.at(-1), /secret-scanning\.mjs/);
 });
+
+test('every workflow has a top-level permissions block (audit item 51)', () => {
+  for (const n of readdirSync(new URL('../../.github/workflows/', import.meta.url)).filter((f) => f.endsWith('.yml'))) {
+    const y = wf(n);
+    assert.match(y, /^permissions:/m, `${n} has no top-level permissions block`);
+  }
+});

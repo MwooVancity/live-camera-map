@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { join, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { runAll, loadPlan } from '../../ops/importers/run-all.mjs';
+import { runAll, loadPlan, childEnv, allSecrets } from '../../ops/importers/run-all.mjs';
+import { readFileSync } from 'node:fs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const plan = [{ id: 'a', script: 'a.mjs' }, { id: 'b', script: 'b.mjs', required: false }, { id: 'c', script: 'c.mjs' }, { id: 'd', script: 'd.mjs' }];
@@ -45,4 +46,19 @@ test('a required importer failing once or twice is only a warning; the third run
   assert.ok(out.some((l) => l.startsWith('ERROR: taiwanwra FAILED') && l.includes('3 run(s)')));
   assert.equal(run(0), 0); assert.equal(streaks.taiwanwra, 0, 'a success resets the streak');
   assert.equal(run(1), 0, 'one new failure after a success is a warning again');
+});
+
+test('each importer gets only its own API keys (audit item 47)', () => {
+  const p = [{ id: 'x', secrets: ['A_KEY'] }, { id: 'y', secrets: ['B_KEY'] }, { id: 'z' }];
+  const env = { A_KEY: 'a', B_KEY: 'b', PATH: 'p' };
+  assert.deepEqual(childEnv(p[0], allSecrets(p), env), { A_KEY: 'a', PATH: 'p' });
+  assert.deepEqual(childEnv(p[2], allSecrets(p), env), { PATH: 'p' });
+});
+
+test('every key production.yml passes to run-all is listed in some run-all.json row', () => {
+  const yml = readFileSync(join(ROOT, '.github', 'workflows', 'production.yml'), 'utf8');
+  const keys = [...yml.matchAll(/^\s+([A-Z0-9_]+): \$\{\{ secrets\.\1 \}\}/gm)].map((m) => m[1]).filter((k) => !k.startsWith('CLOUDFLARE'));
+  assert.ok(keys.length >= 12, `found ${keys.length}`);
+  const listed = allSecrets(loadPlan());
+  for (const k of keys) assert.ok(listed.includes(k), `${k} is not in any run-all.json secrets list, so no importer would receive it`);
 });

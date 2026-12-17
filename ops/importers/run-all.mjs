@@ -18,9 +18,16 @@ const readStreaks = (f) => { try { return JSON.parse(readFileSync(f, 'utf8')); }
 export const loadPlan = (file = join(HERE, 'run-all.json')) => JSON.parse(readFileSync(file, 'utf8')).importers;
 
 // Runs one entry. `exec` is injected by the tests; it returns { status, signal, error }.
-export function runOne(entry, exec = (cmd, args, opts) => spawnSync(cmd, args, opts)) {
+// Each importer sees only the API keys its own run-all.json row lists in `secrets`; every other row's keys are removed from its env (audit item 47).
+export const allSecrets = (plan) => [...new Set(plan.flatMap((e) => e.secrets || []))];
+export function childEnv(entry, scrub, env = process.env) {
+  const out = { ...env };
+  for (const k of scrub) if (!(entry.secrets || []).includes(k)) delete out[k];
+  return out;
+}
+export function runOne(entry, exec = (cmd, args, opts) => spawnSync(cmd, args, opts), scrub = []) {
   const t0 = Date.now();
-  const r = exec(process.execPath, [join(ROOT, 'ops', 'importers', entry.script), ...(entry.args || [])], { cwd: ROOT, stdio: 'inherit', timeout: (entry.timeoutSec || 120) * 1000, killSignal: 'SIGKILL' });
+  const r = exec(process.execPath, [join(ROOT, 'ops', 'importers', entry.script), ...(entry.args || [])], { cwd: ROOT, env: childEnv(entry, scrub), stdio: 'inherit', timeout: (entry.timeoutSec || 120) * 1000, killSignal: 'SIGKILL' });
   const timedOut = r.error?.code === 'ETIMEDOUT' || r.signal === 'SIGKILL';
   const outcome = timedOut ? 'TIMED OUT' : r.status === 0 ? 'ok' : 'FAILED';
   return { id: entry.id, outcome, exit: r.status, seconds: Math.round((Date.now() - t0) / 100) / 10, required: entry.required !== false };
@@ -29,7 +36,7 @@ export function runOne(entry, exec = (cmd, args, opts) => spawnSync(cmd, args, o
 export function runAll(plan, { only = null, exec, log = console.log, streaks = {} } = {}) {
   const todo = only ? plan.filter((e) => only.includes(e.id)) : plan;
   if (only && todo.length !== only.length) throw new Error(`unknown importer id in --only (known: ${plan.map((e) => e.id).join(', ')})`);
-  const results = todo.map((e) => { log(`--- ${e.id}`); return runOne(e, exec); });
+  const results = todo.map((e) => { log(`--- ${e.id}`); return runOne(e, exec, allSecrets(plan)); });
   for (const r of results) { streaks[r.id] = r.outcome === 'ok' ? 0 : (streaks[r.id] || 0) + 1; r.streak = streaks[r.id]; r.red = r.required && r.streak >= STREAK_RED; }
   log('\nimporter           outcome    exit  seconds  required');
   for (const r of results) log(`${r.id.padEnd(18)} ${r.outcome.padEnd(10)} ${String(r.exit ?? '-').padEnd(5)} ${String(r.seconds).padEnd(8)} ${r.required}`);

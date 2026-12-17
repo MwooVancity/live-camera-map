@@ -6,6 +6,8 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '13 10 3 * *' # not 02:30-05:00 UTC: Dresel Overpass updates then (email 2026-12-10)
+permissions:
+  contents: read # job below raises to write; any new job stays read-only (audit item 51)
 concurrency: osm-lines
 jobs:
   import:
