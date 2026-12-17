@@ -6,7 +6,9 @@ name: production
 # The site stays HIDDEN from search (noindex on every page, robots.txt Disallow, empty sitemap) until the owner sets the repository
 # variable LAUNCH to the value live (Settings > Secrets and variables > Actions > Variables).
 on:
-  workflow_dispatch:
+  workflow_dispatch: # hand-started = code change: reuses last deploy's data (12-17 owner: "Shouldn't it only take a few minutes? It's a code change.")
+    inputs:
+      refresh: { description: 'Also refresh feeds and re-check cameras', type: boolean, default: false }
   schedule:
     - cron: '47 6 * * *' # once a day (12-16; was every 3 h)
 permissions:
@@ -72,6 +74,7 @@ jobs:
           key: layers-${{ github.run_id }}
           restore-keys: layers-
       - name: Refresh feeds and camera lists (ops/importers/run-all.json; each importer runs alone with its own time limit; a failed one keeps its last committed rows and never stops the deploy; `required` in run-all.json only picks an error or a warning annotation, because this step has continue-on-error)
+        if: github.event_name == 'schedule' || inputs.refresh
         continue-on-error: true
         env:
           OPENAQ_API_KEY: ${{ secrets.OPENAQ_API_KEY }}
@@ -95,7 +98,7 @@ jobs:
           # 5-step "delete" (2026-12-06): a hand-started deploy (code change) reuses a live result under 3 h old instead of
           # re-checking every agency for 15 min; the scheduled deploy always checks. 12-12: window 3 h -> 12 h (health step was 14.7 of 32 min in run 48916067647; site hides statuses over 24 h, cards show the check time).
           age=$(node -e "try{const h=require('./previous-health.json');console.log(Math.round((Date.now()-Date.parse(h.generatedAt))/60000))}catch{console.log(99999)}")
-          if [ "$GITHUB_EVENT_NAME" != "schedule" ] && [ "$age" -lt 720 ] && node -e "process.exit(require('./previous-health.json').runOk?0:1)"; then
+          if [ "$GITHUB_EVENT_NAME" != "schedule" ] && [ "${{ inputs.refresh }}" != "true" ] && [ -s previous-health.json ] && node -e "process.exit(require('./previous-health.json').runOk?0:1)"; then
             echo "reusing live health.json ($age min old)"; mkdir -p data/health; cp previous-health.json data/health/health.json
           else
             node ops/health/check.mjs $PREV --out data/health/health.json || echo "health checker crashed (exit $?): the deploy continues without a new health.json"
@@ -127,11 +130,13 @@ jobs:
           done
           test -n "$ok" || { echo "no passing site.yml run covers $GITHUB_SHA (paths site.yml tests changed since its last tested commit; wait for site.yml)"; exit 1; }
       - name: Refresh the 15-minute feeds right before the build (closures, chain controls, signs, BC events; fetched at the start they were always too old and never shown)
+        if: github.event_name == 'schedule' || inputs.refresh
         continue-on-error: true
         run: node ops/importers/run-all.mjs --only=caltrans-conditions,drivebc-events
       # 12-12: the scoreboard was only run by hand on a 2-day-old layers.json. Now each deploy scores THIS fetch
       # (layers.json sourceTotal) and publishes /scoreboard.json, so the live score is read, not remembered.
       - name: Scoreboard from this deploy's fetch
+        if: github.event_name == 'schedule' || inputs.refresh
         continue-on-error: true
         run: node ops/reports/scoreboard.mjs && cp data/scoreboard.json site/public/scoreboard.json
       # Speed plan (a) 12-12 (docs/chatgpt-prompts/2026-12-12-speed-plan.md): ONE build (was two, 23 of ~34 min). Every gate
