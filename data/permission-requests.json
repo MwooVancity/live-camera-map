@@ -1591,6 +1591,22 @@
       "whatWeNeed": "confirm non-commercial use of the live REST API on a free, ad-free public globe (owner approved use 2026-12-14)",
       "status": "sent",
       "sentAt": "2026-12-14"
+    },
+    {
+      "id": "odot-tripcheck-images",
+      "to": "tripcheck.support@odot.state.or.us",
+      "sent": "2026-12-17",
+      "gmailId": "1a283523afc3bf86",
+      "ask": "show camera stills with credit",
+      "status": "sent"
+    },
+    {
+      "id": "digitraffic-weathercam-images",
+      "to": "digitraffic@fintraffic.fi",
+      "sent": "2026-12-17",
+      "gmailId": "1a2835243298e68d",
+      "ask": "confirm CC BY 4.0 covers weathercam stills",
+      "status": "sent"
     }
   ]
 }
