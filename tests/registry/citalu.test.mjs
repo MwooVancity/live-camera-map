@@ -9,7 +9,6 @@ import { fileURLToPath } from 'node:url';
 import { runCameras } from '../../ops/importers/citalu.mjs';
 import { parseKml, normalizeCita, datasetProblems, robotsAllows, pageText, FEED_URL, DATASET_API_URL, ROBOTS_URL, TERMS_URL, BOUNDS, ATTRIBUTION, LICENCE_PHRASES } from '../../ops/importers/lib/citalu.mjs';
 import { validateCamera, FORBIDDEN_FIELDS } from '../../ops/importers/lib/registry.mjs';
-import { isEnabled } from '../licensing/gate.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fx = (f) => readFileSync(join(here, 'fixtures', f), 'utf8');

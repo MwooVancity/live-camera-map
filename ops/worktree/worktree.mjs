@@ -18,7 +18,7 @@ export const SHARED_FILES = [
 ];
 // Shared files that are generated or lists naming every source.
 export const RULE = `FILE OWNERSHIP (docs/archive/decisions/worktrees.md):
-- An agent edits only its own files: ops/importers/<id>.mjs, ops/importers/lib/<id>.mjs, tests/registry/<id>.test.mjs, tests/registry/fixtures/<id>-*, docs for its source, ops/importers/patches/<id>.patch.json.
+- An agent edits only its own files: ops/importers/<id>.mjs, ops/importers/lib/<id>.mjs, tests/registry/<id>.test.mjs, tests/registry/fixtures/<id>-*, docs for its source.
 - NEVER edit the shared files (${SHARED_FILES.join(', ')}) or ${UP}/ in a worktree. New own importers need the owner's yes (CLAUDE.md rule 1).
 - The merge helper refuses a branch that touches ${UP}/ or a shared file (--allow-shared overrides the second only).`;
 
