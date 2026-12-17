@@ -20,7 +20,8 @@ OVERNIGHT 12-17 (owner asleep: "make sure you're not missing anything"). Per fin
   7 morning report: every item done (with proof id), failed, skipped, owner-only; never "done" without proof.
 DEEP AUDIT 12-17: 84 findings, backlog in docs/verifications/audit-2026-12-17.md (full line archived)
 SIMPLIFY 12-17 (ChatGPT B, docs/chatgpt-prompts/2026-12-17-simplify-to-engine.md): engine owns data; keep extra APIs; 10-20 pages at launch. Inventory: at most 6 more can switch; ~59 have no engine route (correction in packet). ChatGPT code audit: 11 yes, 9 partly (sampled/bbox), 58 no; delete only with code+data+deploy proof.
-FORKS 12-17 (gh api): engine 69,544 stars, 13,864 forks; top fork 8 stars, all point to the original homepage; no fork business. Rivals Argos Atlas, GodsView are separate sites. DRIFT GUARDS: static-map test (no importer reads the dead copy), importer 'not fresh' log; live after next deploy. Cameras: 25,837 in registry (not ~6,300); engine-overlap check running.
+FORKS 12-17 (gh api): engine 69,544 stars, 13,864 forks; top fork 8 stars, all point to the original homepage; no fork business. Rivals (Argos Atlas, GodsView) are not forks.
+CAMERAS 12-17: 25,837; 17,845 (22 agencies) the engine also loads, 7,992 (15) only ours; engine lacks regionSlug/road/lastSeen; /api/cctv not in proxy allowlist (not licence). OPEN: switch shared 22 to engine feed + small field step.
 VERIFIER OPEN 12-17: items in docs/verifications/61c19a8.md (full line archived)
 VERIFIER fbdd2d5 notes: docs/archive/PLAN-archive-2026-12-15.md
 LICENCE globe still (Esri to OSM, decided 12-17): docs/archive/PLAN-archive-2026-12-15.md
