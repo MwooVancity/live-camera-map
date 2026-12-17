@@ -14,10 +14,10 @@ test('live dot is engine green, never red', () => {
   assert.match(lw, /\.lw-dot \{[^}]*background: #4be3a0/);
   assert.ok(!lw.includes('#ff3b3b'));
 });
-test('home: header search shows, road block has its own road or city search', () => {
+test('home: header search shows, road block points to it (one search box, verifier 35d5a97)', () => {
   const h = dist('/');
   assert.ok(h.includes('id="site-search"'), 'header search');
-  assert.ok(h.includes('placeholder="Search road or city"'), 'road search');
+  assert.ok(!h.includes('placeholder="Search road or city"'), 'no second road search box');
   assert.ok(/class="cta" href="\/near\/"/.test(h));
 });
 test('hazards hub: button, cards with data first, searchable rows, no embedded tables', () => {
@@ -34,4 +34,11 @@ test('city: H1 not led by a count, map link framed at the city, no jump buttons'
   assert.match(h, /<h1[^>]*>Vancouver traffic cameras<\/h1>/);
   assert.match(h, /class="cta" href="\/map\/\?lat=/);
   assert.ok(!h.includes('class="jump"'));
+});
+
+test('home page has exactly one search box (the header one), verifier 35d5a97', async () => {
+  const { readFileSync, existsSync } = await import('node:fs');
+  assert.ok(existsSync('dist/index.html'), 'site not built');
+  const h = readFileSync('dist/index.html', 'utf8');
+  assert.equal((h.match(/type="search"/g) || []).length, 1);
 });
