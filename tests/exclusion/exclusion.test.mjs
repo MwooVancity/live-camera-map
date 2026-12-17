@@ -223,7 +223,7 @@ test('FIXTURE: a restricted route added to a copy of the allowlist JSON makes th
 });
 
 test('FIXTURE: widening the library regex back to any id makes the check FAIL', () => {
-  const bad = real.nginxText.replace(/\/api\/library\(\/data\/\([^)]*\)\)\?/, '/api/library(/data/[A-Za-z0-9_-]+)?');
+  const bad = real.nginxText.replace(/\/api\/library\(\/catalog\|\/data\/\([^)]*\)\)\?/, '/api/library(/catalog|/data/[A-Za-z0-9_-]+)?');
   assert.notEqual(bad, real.nginxText);
   const v = checkExclusion({ ...real, nginxText: bad });
   assert.ok(v.some((x) => x.includes('imf-portwatch: nginx ALLOWS GET /api/library/data/imf-portwatch-chokepoints')), v.join('\n'));
