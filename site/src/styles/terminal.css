@@ -117,7 +117,6 @@ main .deck .side ul.plain { list-style: none; margin: 0; padding: 0; max-height:
 main .deck .side ul.plain a { display: flex; justify-content: space-between; gap: 12px; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: var(--fg); font-weight: 600; text-decoration: none; }
 main .deck .side ul.plain a:hover { background: rgba(255, 255, 255, 0.05); color: var(--cta); }
 main .deck .side ul.plain .n { font: 0.86rem var(--font-mono); color: #e8eaed; }
-.hero-search { min-height: 54px; margin: 14px auto 0 !important; text-align: left; }
 
 /* command dock: the search bar; phone: search under the title, tab bar at the bottom */
 .search input { border-radius: 12px !important; background: rgba(0, 212, 255, 0.06) !important; border-color: rgba(120, 150, 165, 0.75) !important; }
@@ -143,7 +142,6 @@ main .deck .side ul.plain .n { font: 0.86rem var(--font-mono); color: #e8eaed; }
   main .deck .side ul.plain { max-height: 17rem; }
   .scope .cta { display: none; }
   .hero .mid { order: -1; }
-  .hero .hero-search { margin: 0 0 14px !important; }
   .tiles dd { font-size: 1.05rem; }
 }
 body > footer:not(#x) { margin-top: 2.5rem; padding: 14px 18px; font-size: 0.88rem; }

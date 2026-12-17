@@ -19,8 +19,14 @@ function registryHosts() {
 const REG_HOSTS = registryHosts();
 // Owner 2026-12-05: a camera picture may show in an <img> only when its host belongs ONLY to sources whose sources.json
 // permissions.image_display is "allowed" (a host shared with a non-allowed source stays refused). Video, iframe and CSS stay refused.
+// Licence gate (12-17): a source whose data/source-permissions.json row (id = sourceId or sourceId-cameras) says imagePermission
+// "restricted" never gets an <img>: pages (site/src/lib/health.mjs pictureOk) and this gate both use it.
+// ponytail: explicit denial only; "unverified" rows keep the sources.json image_display decision until each is read.
+// the site build bundles this file (import.meta.url moves), so also try ../data from site/; missing file = throw, never "nothing denied"
+const PERMS = (() => { const p = [fileURLToPath(new URL('../../data/source-permissions.json', import.meta.url)), resolve(process.cwd(), '../data/source-permissions.json'), resolve(process.cwd(), 'data/source-permissions.json')].find(existsSync); if (!p) throw new Error('data/source-permissions.json not found'); return JSON.parse(readFileSync(p, 'utf8')).sources; })();
+export const imageDenied = (sourceId, perms = PERMS) => perms.some((r) => (r.id === sourceId || r.id === sourceId + '-cameras') && r.imagePermission?.status === 'restricted');
 export function pictureHosts(cams, sources) {
-  const ok = new Set((sources || []).filter((s) => s && s.permissions && s.permissions.image_display === 'allowed').map((s) => s.id));
+  const ok = new Set((sources || []).filter((s) => s && s.permissions && s.permissions.image_display === 'allowed' && !imageDenied(s.id)).map((s) => s.id));
   const yes = new Set(), no = new Set();
   for (const c of cams || []) { try { (ok.has(c.sourceId) ? yes : no).add(new URL(c.officialUrl).hostname); } catch { /* not a URL */ } }
   return [...yes].filter((h) => !no.has(h));

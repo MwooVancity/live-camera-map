@@ -167,7 +167,7 @@ test('mergeSource / upsertSources keep every other source and are stable', () =>
   assert.deepEqual(upsertSources([{ id: 'a', v: 1 }, { id: 'b', v: 1 }], [{ id: 'a', v: 2 }]), [{ id: 'b', v: 1 }, { id: 'a', v: 2 }]);
 });
 
-test('licence rows: drivebc-cameras and drivebc-events pass the gate, quote the licence and give the URL; images stay unverified', () => {
+test('licence rows: drivebc-cameras and drivebc-events pass the gate, quote the licence and give the URL; images stay restricted', () => {
   for (const id of ['drivebc-cameras', 'drivebc-events']) {
     const row = perms.find((s) => s.id === id);
     assert.ok(row, id);
@@ -177,7 +177,7 @@ test('licence rows: drivebc-cameras and drivebc-events pass the gate, quote the 
     assert.match(row.provenance + row.licence, /https:\/\//);
     assert.equal(row.needsHumanReview, true);
   }
-  assert.match(perms.find((s) => s.id === 'drivebc-cameras').imageStatus, /^unverified/);
+  assert.match(perms.find((s) => s.id === 'drivebc-cameras').imageStatus, /^restricted/); // 12-17: gov.bc.ca copyright, link-out only
 });
 
 test('real cameras.json (when it holds BC rows): every BC row valid, inside BC, ids unique, no image field', () => {

@@ -30,17 +30,8 @@ const TOPICS = [
   <section class="h-hero">
     <h1>Explore the live world.</h1>
     <p class="h-lead">See what's happening across Earth and find places, roads and events on one interactive globe.</p>
-    <div id="hero-search" class="search hero-search" role="search">
-      <form hidden>
-        <label class="sr" for="hero-search-box">Search places, roads, events and layers</label>
-        <input id="hero-search-box" type="search" placeholder="Search places, roads, events, layers" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hero-search-list" aria-autocomplete="list" />
-        <ul id="hero-search-list" role="listbox" aria-label="Search results" hidden></ul>
-        <div class="sr" role="status" aria-live="polite"></div>
-      </form>
-      <noscript>Search needs JavaScript. <a href="/cameras/">Cameras by place</a> <a href="/roads/">Cameras by road</a></noscript>
-    </div>
     <p class="h-act"><a class="cta" href="/map/">Open the 3D globe</a></p>
-    {SHOT && <figure class="h-globe"><a href="/map/"><img data-own src={SHOT.src} width="480" height="477" alt="Our 3D globe showing recent earthquakes, each marked with its magnitude" /></a><figcaption>Earthquake layer on our globe, captured {SHOT.date}</figcaption></figure>}
+    {SHOT && <figure class="h-globe"><a href="/map/"><img data-own src={SHOT.src} width="480" height="477" alt="Our 3D globe showing recent earthquakes, each marked with its magnitude" /></a><figcaption>Earthquake layer on our globe, captured {SHOT.date}. Map © OpenStreetMap contributors</figcaption></figure>}
   </section>
   <section class="h-sec">
     <h2 id="now">Happening now</h2>
@@ -70,7 +61,6 @@ const TOPICS = [
   </section>
   <script>
     import { initSearchUi } from '../lib/search-ui.mjs';
-    initSearchUi(document.getElementById('hero-search'));
     initSearchUi(document.getElementById('road-search'));
     import { ago } from '../lib/home-now.mjs';
     // the page is built once a day: recount each old value's age when it is opened
@@ -87,8 +77,6 @@ const TOPICS = [
   @media (min-width: 900px) { .h-hero { display: grid; grid-template-columns: minmax(0, 1fr) 460px; column-gap: 48px; align-items: center; } .h-hero > * { grid-column: 1; } .h-hero > .h-globe { grid-column: 2; grid-row: 1 / span 5; margin: 0; max-width: 460px; } }
   main .h-hero h1 { font: 700 36px/40px system-ui, sans-serif; margin: 0 0 12px; letter-spacing: 0; }
   .h-lead { color: var(--h-text2); margin: 0 0 24px; max-width: 36rem; }
-  .h-hero .hero-search { max-width: 36rem; margin: 0 0 16px !important; }
-  .h-hero .hero-search input { min-height: 52px; font-size: 16px; }
   .h-act { margin: 0 0 16px; }
   .h-sec { margin: 40px 0; }
   main .h-sec h2 { font: 700 23px/29px system-ui, sans-serif; margin: 0 0 16px; letter-spacing: 0; text-transform: none; }

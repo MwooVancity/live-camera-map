@@ -8,6 +8,7 @@ import { countsBy } from '../../../ops/importers/lib/registry.mjs';
 import { CONFIG } from '../../../ops/health/check.mjs';
 import { effectiveStatus, checkedAgoText, MAX_CHECK_AGE_H } from '../../../ops/health/lib/age.mjs';
 import { distKm } from './geo.mjs';
+import { imageDenied } from '../../../ops/harness/page-gate.mjs';
 
 export const HEALTH_MAX_AGE_H = 24; // the whole file: the last run is older than this at build = no statuses at all
 export { MAX_CHECK_AGE_H }; // one camera: its OWN last check older than this = shown as unknown (the checker may carry a camera forward from an earlier run)
@@ -80,7 +81,7 @@ export function cityHealth(cams, health, now = new Date()) {
 
 // Owner 2026-12-05: show the agency's own picture only when the source's image_display is allowed AND the link is a picture:
 // never a source whose link is a web page (checker skip link-is-a-web-page); the health record says image/*, or the address ends .jpg/.jpeg/.png.
-export const pictureOk = (c, source, record) => source?.permissions?.image_display === 'allowed' && record?.status !== 'unavailable'
+export const pictureOk = (c, source, record) => source?.permissions?.image_display === 'allowed' && !imageDenied(c.sourceId) && record?.status !== 'unavailable'
   && CONFIG.perSource?.[c.sourceId]?.skip !== 'link-is-a-web-page' && /^https:\/\//i.test(c.officialUrl || '') // http would be mixed content
   && (/^image\//i.test(record?.contentType || '') || /\.(jpe?g|png)(\?|$)/i.test(c.officialUrl || ''));
 

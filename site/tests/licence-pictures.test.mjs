@@ -1,0 +1,49 @@
+// Licence 12-17: no <img> for a source whose imagePermission is "restricted" (DriveBC), OSM globe still with credit, one search on home.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { imageDenied, pictureHosts } from '../../ops/harness/page-gate.mjs';
+import { readPages, DIST } from './helpers.mjs';
+const perms = JSON.parse(readFileSync(resolve(process.cwd(), '../data/source-permissions.json'), 'utf8')).sources;
+const row = (id) => perms.find((r) => r.id === id);
+const reg = (n) => JSON.parse(readFileSync(resolve(process.cwd(), '../data/camera-registry', n), 'utf8'));
+
+test('permission rows: OSM static image quoted (unverified until owner approval), Esri still and DriveBC pictures restricted', () => {
+  assert.match(row('openstreetmap').imagePermission.quote, /static image/);
+  assert.equal(row('esri-world-imagery-arcgis-online-tile-service').imagePermission.status, 'restricted');
+  assert.equal(row('drivebc-cameras').imagePermission.status, 'restricted');
+  assert.ok(imageDenied('drivebc') && !imageDenied('caltrans'));
+  assert.ok(imageDenied('x', [{ id: 'x-cameras', imagePermission: { status: 'restricted' } }]) && !imageDenied('x', [{ id: 'x', imagePermission: { status: 'unverified' } }]));
+});
+
+test('built site: no <img> from a denied source host; DriveBC cameras still linked', () => {
+  const cams = reg('cameras.json'), list = Array.isArray(cams) ? cams : cams.cameras;
+  const denied = new Set(); for (const c of list) if (imageDenied(c.sourceId)) try { denied.add(new URL(c.officialUrl).hostname); } catch { /* not a URL */ }
+  assert.ok(denied.has('www.drivebc.ca'));
+  assert.ok(!pictureHosts(list, reg('sources.json')).some((h) => denied.has(h)), 'gate allows no denied host');
+  let links = 0;
+  for (const [route, html] of readPages()) {
+    for (const m of html.matchAll(/<img [^>]*?src="([^"]+)"/g)) { let h = ''; try { h = new URL(m[1].replace(/&amp;/g, '&')).hostname; } catch { /* own picture */ } assert.ok(!denied.has(h), `${route}: ${m[1]}`); }
+    for (const m of html.matchAll(/data-pool="([^"]*)"/g)) assert.ok(![...denied].some((h) => m[1].includes(h)), `${route}: denied picture in a live-wall pool`);
+    links += (html.match(/href="https:\/\/www\.drivebc\.ca\//g) || []).length;
+  }
+  assert.ok(links > 0, 'DriveBC cameras stay as links to the agency');
+});
+
+test('globe still: OSM only (no Esri), credited on home, layer page and og:image', () => {
+  const shots = readdirSync(resolve(process.cwd(), 'public/globe-shots'));
+  assert.deepEqual(shots.filter((f) => /candidate/.test(f)), []);
+  const pages = readPages();
+  const home = pages.get('/');
+  assert.match(home, /h-globe[\s\S]*?© OpenStreetMap contributors<\/figcaption>/);
+  assert.match(home, /og:image:alt" content="[^"]*© OpenStreetMap contributors/);
+  const quake = [...pages].find(([r, h]) => /\/layers\//.test(r) && h.includes('globe-shots/quakes-'));
+  assert.ok(quake && quake[1].includes('Map © OpenStreetMap contributors'), 'quake layer page credits OSM');
+});
+
+test('home: one search box (header), no hero search', () => {
+  const home = readPages().get('/');
+  assert.ok(!home.includes('hero-search'));
+  assert.ok(home.includes('site-search-box'));
+});

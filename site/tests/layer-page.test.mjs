@@ -45,7 +45,7 @@ const design = readFileSync(new URL('../../DESIGN.md', import.meta.url), 'utf8')
 test('#1 #12 the still is the newest engine capture, captioned with its capture date; globe-shot can capture the engine itself', () => {
   assert.doesNotMatch(page, /quakes-2026-12-1\d\.webp/, 'no hard-coded still');
   assert.match(page, /newestShot\(readdirSync\('public\/globe-shots'\)\)/);
-  assert.match(page, /captured \$\{shot\.date\}\. The list below is the latest data\./);
+  assert.match(page, /captured \$\{shot\.date\}\. Map © OpenStreetMap contributors\. The list below is the latest data\./);
   const shot = readFileSync(new URL('../../ops/reports/globe-shot.mjs', import.meta.url), 'utf8');
   assert.match(shot, /mode === '--live'/); assert.match(shot, /https:\/\/live\.godsatlas\.com\/\?embed=1/); assert.match(shot, /deviceScaleFactor: 2/);
 });

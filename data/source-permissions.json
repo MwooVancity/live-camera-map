@@ -258,8 +258,8 @@
       },
       "imagePermission": {
         "status": "unverified",
-        "quote": "",
-        "url": ""
+        "quote": "different rules apply ... a browsable map, a printed map or a static image",
+        "url": "https://www.openstreetmap.org/copyright"
       },
       "termsUrl": "https://www.openstreetmap.org/copyright"
     },
@@ -697,9 +697,9 @@
         "url": "gev/DATA_SOURCES.md:42"
       },
       "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
+        "status": "restricted",
+        "quote": "This layer is not intended to be used to export tiles for offline",
+        "url": "https://www.arcgis.com/sharing/rest/content/items/10df2279f9684e4a9f6a7f08febac2a9"
       },
       "metadataGrandfather": {
         "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear, so no sentence permits publishing names and coordinates"
@@ -8401,7 +8401,7 @@
       "statusReason": "quoted OGL-BC text permits use of the Information including for commercial purposes with attribution; applies to the camera list only, images unverified (link-out only)",
       "attribution": "Contains information licensed under the Open Government Licence - British Columbia (https://www2.gov.bc.ca/gov/content?id=A519A56BC2BF44E4A008B33FCF527F61); camera list from DriveBC HighwayCams, BC Data Catalogue",
       "provenance": "https://catalogue.data.gov.bc.ca/api/3/action/package_show?id=bc-highwaycams and https://www2.gov.bc.ca/gov/content?id=A519A56BC2BF44E4A008B33FCF527F61, read 2026-11-22",
-      "imageStatus": "unverified: image display, caching and redistribution not stated; link-out only",
+      "imageStatus": "restricted: gov.bc.ca copyright \"may not be reproduced or redistributed without the prior written permission\" (read 2026-12-17); link-out only until BC grants permission",
       "reviewedAt": "2026-11-22",
       "reviewedBy": "claude-doc-read",
       "needsHumanReview": true,
@@ -8412,9 +8412,9 @@
         "url": "https://catalogue.data.gov.bc.ca/api/3/action/package_show?id=bc-highwaycams"
       },
       "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
+        "status": "restricted",
+        "quote": "may not be reproduced or redistributed without the prior written permission",
+        "url": "https://www2.gov.bc.ca/gov/content/home/copyright"
       },
       "enabled": true
     },

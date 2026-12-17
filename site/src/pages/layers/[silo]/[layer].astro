@@ -35,7 +35,7 @@ const open3d = core ? layerUrl(core) : libTokens.length ? `/map/?lib=${libTokens
 const stamp = d.asof || d.checked, hhmm = stamp ? new Date(stamp).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' }).replace(',', '') + ' UTC' : null; // day too: a reference layer's time can be weeks old
 // real stills of THIS layer on our globe (DESIGN 6), newest engine capture (ops/reports/globe-shot.mjs); none = no picture box
 const shot = newestShot(readdirSync('public/globe-shots'));
-const STILLS = { quakes: shot && { src: shot.src, w: 480, h: 477, alt: 'Our 3D globe on a satellite Earth: each earthquake marked with its magnitude', caption: `Picture: this layer on our globe, captured ${shot.date}. The list below is the latest data.` } };
+const STILLS = { quakes: shot && { src: shot.src, w: 480, h: 477, alt: 'Our 3D globe on an OpenStreetMap Earth: each earthquake marked with its magnitude', caption: `Picture: this layer on our globe, captured ${shot.date}. Map © OpenStreetMap contributors. The list below is the latest data.` } };
 // auto pages (template intro, 12-16): the one sentence comes from the layer's own data: a count of real rows, nothing invented
 const lead = p.auto && d.rows.length ? `${d.rows.length.toLocaleString('en-US')} on the 3D globe at this build, each with its details and source.` : p.lead;
 // critic 12-16 #10: the key number with its time, in the answer above the picture
