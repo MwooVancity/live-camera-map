@@ -28,18 +28,13 @@ test('#3 #6 one main action per section: the globe frame has a text button, rela
   assert.match(page, /\.act \{[^}]*background: rgba\(255, 255, 255, 0\.05\); border: 1px solid rgba\(255, 255, 255, 0\.14\); border-radius: 10px;/);
   assert.doesNotMatch(page, /\.act \{[^}]*rgba\(0, 212, 255, 0\.1\)/, 'related are not primary');
 });
-test('#4 the still frame is as wide as the still', () => {
-  assert.match(globe, /style=\{still \? `max-width:\$\{still\.w\}px`/); assert.doesNotMatch(globe, /object-fit: contain/);
-});
+// #4 superseded by critic r5 #6 (full-width frame, object-fit contain): tests/critic-r5.test.mjs
 test('#5 logo + search inside the omnibar dock (radius 18, height 56)', () => {
   const dock = base.slice(base.indexOf('<div class="dock">'), base.indexOf('<a href="/map/" aria-current'));
   assert.match(dock, /class="brand"/); assert.match(dock, /id="site-search"/);
   assert.match(css, /header:not\(#x\) \.dock \{[^}]*height: 56px;[^}]*border-radius: 18px;/);
 });
-test('#7 phones drop the last breadcrumb', () => {
-  assert.match(base, /<span class="here"> \/ \{c\.name\}<\/span>/);
-  assert.match(css, /max-width: 720px\)[^\n]*nav\.crumbs:not\(#x\) \.here \{ display: none; \}/);
-});
+// #7 superseded by critic r5 #3 (same trail everywhere, ellipsis): tests/critic-r5.test.mjs
 test('#8 first 10 rows, then Show all reveals the rest; search filters every row', () => {
   assert.match(page, /const FIRST = 10;/); assert.match(page, /<li class="card" hidden=\{i >= FIRST\}>/);
   assert.match(page, /<button type="button" class="act" data-all>Show all/);

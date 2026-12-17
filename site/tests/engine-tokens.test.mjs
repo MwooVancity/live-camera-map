@@ -18,7 +18,7 @@ test('engine accent, background and text still match gev foundation.css', { skip
 });
 
 test('every hex colour in site source exists in the engine styles (DESIGN.md 2)', { skip: !existsSync('../gev/src/ui/styles') && 'gev/ not here' }, () => {
-  const eng = new Set(walk('../gev/src/ui/styles').flatMap((f) => (readFileSync(f, 'utf8').match(/#[0-9a-f]{6}\b/gi) || []).map((h) => h.toLowerCase())));
+  const eng = new Set([...walk('../gev/src/ui/styles'), '../gev/src/layers/earthquakes/model.js'].flatMap(/* r5: quake depth-band label colours live in the layer model */(f) => (readFileSync(f, 'utf8').match(/#[0-9a-f]{6}\b/gi) || []).map((h) => h.toLowerCase())));
   const bad = walk('src').filter((f) => /\.(astro|css)$/.test(f)).flatMap((f) => (readFileSync(f, 'utf8').match(/#[0-9a-f]{6}\b/gi) || []).filter((h) => !eng.has(h.toLowerCase())).map((h) => `${f} ${h}`));
   assert.deepEqual(bad, [], 'colour not in the engine: copy an engine token or add a measured row to DESIGN.md 2b');
 });
