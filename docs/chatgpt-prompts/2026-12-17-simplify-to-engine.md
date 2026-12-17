@@ -27,7 +27,7 @@ A free public website (godsatlas.com) that puts an open-source 3D globe engine o
 - New HARD RULE (today): "host the engine as-is. No own copy of data the engine fetches, no own importer, API or service worker for anything it already does; pages read the engine's own API."
 
 ## My proposal (Claude) and options
-A. Host the engine only, no SEO pages. Simplest. Risk: a JavaScript 3D globe gives Google almost nothing to index, so near-zero search traffic.
+A. Host the engine only, no SEO pages. Simplest. Claude GUESSED (unchecked) that Google indexes little from a JavaScript 3D globe; the owner says "Maybe Google can index. Don't underestimate Google." Treat this as an open question, not a fact.
 B. (my recommendation) Host the engine untouched + a small static site whose pages are built from the engine's own /api/ answers at build time (one fetch per layer, no copies kept in git), keep only pages that pass the 3 tests (layer pages, a few hubs), delete all importers, the data folder, our extra APIs, the static copy and most workflows. One daily build.
 C. Keep the current setup and just fix bugs as they come.
 
@@ -35,7 +35,8 @@ C. Keep the current setup and just fix bugs as they come.
 1. Which option, and why? If B, which of our additions should be deleted first, and in what order, so the site never shows empty pages during the change?
 2. Is building SEO pages from the engine's own live API at build time sound (load on the engine server, failure handling, freshness of static pages)?
 3. Are ~250 layer/city pages with live facts plus a link to the globe likely to pass Google's helpful-content review, or should we cut to fewer, stronger pages?
-4. What do comparable projects (sites built on an open-source app) do that we are missing?
+4. Owner: "we need to figure out what Argos, Atlas, and the other clones do." What do Argos Atlas and other public sites built on this engine (or similar live 3D globes, e.g. godsview.ai) do: just host the app, or add SEO pages, own data, own APIs? How do they get search traffic? Cite pages you actually read.
+5. Can Google index a client-rendered 3D globe app (deep links per layer/place, titles, server-rendered text)? Cite Google documentation.
 
 ## Answer format
 Verdict (A/B/C) first, then a numbered deletion order (max 10 steps), then risks with how to check each, then answers to 2-4. Plain words, no code.
