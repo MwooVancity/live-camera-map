@@ -216,6 +216,18 @@
       ]
     },
     {
+      "id": "layer-counts",
+      "pattern": "^/api/layer-counts(\\?.*)?$",
+      "probe": "/api/layer-counts",
+      "expect": [
+        200
+      ],
+      "methods": [
+        "GET"
+      ],
+      "note": "12-17: counts only, from providers whose routes are already open (cctv, firms, celestrak, vessels) or sinkholed (OpenSky); gev/server/providers/local.js withCount."
+    },
+    {
       "id": "military-aircraft",
       "pattern": "^/api/military(\\?.*)?$",
       "probe": "/api/military",

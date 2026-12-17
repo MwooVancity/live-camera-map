@@ -514,6 +514,10 @@
       "basis": "static-boot",
       "reason": "per-camera health status of loaded cameras, no media"
     },
+    "layer-counts": {
+      "basis": "static-boot",
+      "reason": "numbers only, from the caches of providers whose own routes are open (cctv, firms, celestrak, vessels) or sinkholed (OpenSky, 127.0.0.1 in docker-compose); gev/server/providers/local.js withCount. No records, no media."
+    },
     "wildlife-sightings": {
       "basis": "enabled-source",
       "sourceIds": [
