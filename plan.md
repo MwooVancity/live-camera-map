@@ -37,7 +37,7 @@ VERIFIER 9fcf186 (PASS): no test on printed 'Issued by NWS' line, missing-time c
 GRAPHIFY 12-17: ops graph refreshed (graphify update: 1439 nodes, 3005 edges, 78 communities; audit item 22 done). God nodes commitSource 61, robotsAllows 50, fetchText 50 = audit item 15 (importers copy one pattern) confirmed.
 TEMPLATE PASS 12-17 (critic r6 on live deploy 07:28 UTC, no blockers; all layer pages share [layer].astro). Cosmetic: desktop empty right half; phone breadcrumb cut; leftover 'Show the live globe here' panel;
   long related-button label. Links checked 12-17 (local build, offline): 8,729 internal links in 245 pages, 0 broken (/map/, /share/ excluded). Search clicks untested. Next page types: home, hazards hub, city.
-VERIFIER 859d887 (PASS): still img max-height 70vh may band on short desktop windows (guess); phone-shot.mjs overflow check false alarms (use scrollWidth) + needs MSYS_NO_PATHCONV=1 in Git Bash.
+VERIFIER 859d887 (PASS): still img max-height 70vh may band on short desktop windows (guess).
 DriveBC pictures: link-only live since deploy 50022000310 (full licence note archived). OWNER go needed to email BC.
 GO-LIVE 12-17: ChatGPT NO-GO (docs/chatgpt-prompts/2026-12-17-go-live-review.md ANSWER). Gate: 4 unverified-image sources link-only; OSM share image; re-review home/hub/cities; exclude failing-importer layers; X-Robots-Tag check; 245-page thin audit; contact mail + Search Console + owner 'go live'.
 DEPLOY 12-17 13:47 run 50067697361 success 14 min: hazards 4 cards live (wildfires 27). Feeds 69 of 78 fresh; 9 kept old rows (news empty, cityplanes 429, 6 fetch failed, imocams 0). OPEN: why 6 fetch failed.
