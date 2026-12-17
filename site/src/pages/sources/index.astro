@@ -5,6 +5,9 @@ import Base from '../../layouts/Base.astro';
 import { SITE_NAME } from '../../config.mjs';
 import { cameras, sources, registryDate } from '../../lib/data.mjs';
 import { loadHealth, answered, pictureOk } from '../../lib/health.mjs';
+import { creditOf } from '../../lib/layer-pages.mjs';
+// 12-17: map data whose licence asks for a linked credit on this page (Open Waters email, data/permission-requests.json)
+const mapCredits = ['openwaters-ais'].map((id) => creditOf(id)).filter(Boolean);
 
 const root = resolve(process.cwd(), '..');
 const rowsById = new Map(JSON.parse(readFileSync(resolve(root, 'data/source-permissions.json'), 'utf8')).sources.map((r) => [r.id, r]));
@@ -41,4 +44,5 @@ const isUrl = (u) => /^https?:\/\//.test(u || '');
   })}
   </div>
   <p class="meta">"Answered" is the share of the cameras we checked that answered with a picture or an official page, over up to the last 56 of our runs; a dash means we never check that source or have no run yet. "allowed" and "unverified" are our own records of what the cited sentence permits, not legal advice. See also <a href="/status/">network status</a>.</p>
+  {mapCredits.length > 0 && <section id="map-data"><h2>Map data</h2><ul>{mapCredits.map((c) => <li><a href={c.url} rel="noopener">{c.text}</a></li>)}</ul></section>}
 </Base>

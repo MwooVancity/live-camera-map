@@ -71,3 +71,11 @@ test('pictureCredit returns the approved credit, or null', async () => {
   assert.equal(pictureCredit('drivebc', perms), null);
   assert.ok(pictureCredit('hongkong-traffic'), 'real Hong Kong row has its credit');
 });
+
+// 12-17 Open Waters (email): link "Vessel positions: Open Waters AIS" to https://openwaters.io/ais/ on the Ships and Sources pages.
+test('Ships and Sources pages carry the linked Open Waters credit', () => {
+  for (const p of ['layers/ships/index.html', 'sources/index.html']) {
+    const html = readFileSync(resolve(DIST, p), 'utf8');
+    assert.match(html, /<a href="https:\/\/openwaters\.io\/ais\/"[^>]*>Vessel positions: Open Waters AIS<\/a>/, p);
+  }
+});
