@@ -30,10 +30,16 @@ test('same engine: nothing for anyone', () => {
 
 test('undone items carry over to the next pin move; handled ones drop out (12-17: 15 jobs used to vanish)', () => {
   const prev = toMarkdown({ owner: [], claude: ['Claude: new engine setting GEV_OLD_ONE: decide value in ops/deploy/docker-compose.yml', 'Claude: new engine source Seattle Streetcar (s3.amazonaws.com): licence row in data/source-permissions.json, then show it', 'Claude: new engine setting GEV_DONE: decide value'], changes: [] }, 'a', 'b');
-  const ours = { config: 'environment:\n  GEV_DONE: "1"\n', perms: '{"name":"Something else"}' };
+  const ours = { config: 'environment:\n  GEV_DONE: "1"\n', names: ['Something else', 'Permission requests'] };
   const n = merge({ owner: [], claude: ['Claude: new engine setting GEV_NEW: decide value'], changes: [] }, prev, ours);
   assert.deepEqual(n.claude.map((x) => x.match(/setting (\w+)|source (.+?) \(/).slice(1).find(Boolean)), ['GEV_OLD_ONE', 'Seattle Streetcar', 'GEV_NEW']);
-  const handled = merge(n, toMarkdown(n, 'b', 'c'), { config: 'GEV_OLD_ONE=1\nGEV_NEW: x', perms: '{"name":"Seattle Streetcar"}' });
+  const handled = merge(n, toMarkdown(n, 'b', 'c'), { config: 'GEV_OLD_ONE=1\nGEV_NEW: x', names: ['King County Metro / Seattle Streetcar'] });
   assert.deepEqual(handled.claude, []);
   assert.equal(carried('no items here').length, 0);
+});
+
+test('a short source name matches only a whole word in a licence row name', () => {
+  const item = 'Claude: new engine source ION (webapps.regionofwaterloo.ca): licence row in data/source-permissions.json, then show it';
+  assert.equal(merge({ owner: [], claude: [item], changes: [] }, '', { config: '', names: ['Camera permission row'] }).claude.length, 1);
+  assert.equal(merge({ owner: [], claude: [item], changes: [] }, '', { config: '', names: ['GRT ION light rail'] }).claude.length, 0);
 });

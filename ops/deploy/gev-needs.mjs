@@ -2,7 +2,7 @@
 // Usage: node ops/deploy/gev-needs.mjs <old gev dir> <new gev dir> [out.md]. Reads files only; runs no engine code.
 import { readFileSync, readdirSync, existsSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { pathToFileURL, fileURLToPath } from 'node:url';
 import { licences } from './gev-update-gate.mjs';
 
 const read = (d, f) => (existsSync(join(d, f)) ? readFileSync(join(d, f), 'utf8').replaceAll('\r\n', '\n') : '');
@@ -32,7 +32,8 @@ export function stillOpen(item, ours) {
   const key = item.match(/(?:setting|key) ([A-Z][A-Z0-9_]{3,})/)?.[1];
   if (key) return !ours.config.includes(key + ':') && !ours.config.includes(key + '=');
   const src = item.match(/new engine source (.+?)(?: \(|, |: licence)/)?.[1];
-  if (src) return !ours.perms.toLowerCase().includes(src.toLowerCase().trim());
+  // whole words inside one licence row's name (12-17 verifier: a substring over the whole file let 'ION' match 'permission')
+  if (src) { const w = new RegExp(`(^|[^\\p{L}\\p{N}])${src.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}\\p{N}])`, 'iu'); return !ours.names.some((n) => w.test(n)); }
   return true;
 }
 export function merge(n, prevMd, ours) {
@@ -49,9 +50,9 @@ export function toMarkdown(n, from, to) {
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   const [, , a, b, out] = process.argv;
-  const root = resolve(dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1')), '..', '..');
+  const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
   const cat = (fs) => fs.map((f) => read(root, f)).join('\n');
-  const ours = { config: cat(['ops/deploy/docker-compose.yml', 'ops/deploy/docker-compose.preview.yml', 'ops/deploy/gev-exclusion.env', 'ops/deploy/server-setup.sh']), perms: cat(['data/source-permissions.json']) };
+  const ours = { config: cat(['ops/deploy/docker-compose.yml', 'ops/deploy/docker-compose.preview.yml', 'ops/deploy/gev-exclusion.env', 'ops/deploy/server-setup.sh']), names: JSON.parse(read(root, 'data/source-permissions.json') || '{"sources":[]}').sources.map((r) => r.name || '') };
   const md = toMarkdown(merge(needs(a, b), read(root, 'ops/engine-needs.md'), ours), process.env.FROM || 'old pin', process.env.TO || 'candidate');
   if (out) { mkdirSync(dirname(resolve(out)), { recursive: true }); writeFileSync(out, md); } else console.log(md);
 }
