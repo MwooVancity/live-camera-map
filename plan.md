@@ -43,7 +43,8 @@ GO-LIVE 12-17: ChatGPT NO-GO (docs/chatgpt-prompts/2026-12-17-go-live-review.md 
 DEPLOY 12-17 13:47 run 50067697361 success 14 min: hazards 4 cards live (wildfires 27). Feeds 69 of 78 fresh; 9 kept old rows (news empty, cityplanes 429, 6 fetch failed, imocams 0). OPEN: why 6 fetch failed.
 MAP FALSE ALARM 12-17: our 61 layers were live all along; map-freshness looked for "ga-x" but the build writes `ga-x` (backticks). Fixed with ops/deploy/map-entries-check.mjs; efe99b7 force-recreate and 9f8ef9b log lines removed. OPEN: freshness red must fail the run.
 SLOW DEPLOY 12-17 run 50068363844 (schedule fired 13:51, 7 h late): camera health 893 s of ~29 min, importers 430 s, build 316 s. Health probes pictures (link-only since 913c818). KEEP health (owner wants pictures). NEXT: 7 proxy-picture sources check.
-PICTURES 12-17 audit (docs/source-audits/2026-12-17-picture-terms-7.md): Iceland + Hong Kong terms allow images (quotes read 12-17); DriveBC NOT (map proxy showed it since f45f819; blocked live, 403 after run 50105185297); Fintraffic, Toronto, Taiwan WRA, BRLA unclear (off). OWNER: approve Iceland + HK in data/owner-approvals.json.
+PICTURES 12-17 audit (docs/source-audits/2026-12-17-picture-terms-7.md): Iceland + Hong Kong terms allow images (quotes read 12-17); DriveBC NOT (map proxy showed it since f45f819; blocked live, 403 after run 50105185297); Fintraffic, Toronto, Taiwan WRA, BRLA unclear (off). Owner approved Iceland + HK 12-17 ("Yes."). CHECK after deploy: credit line on pages has CC BY 4.0 + date (Iceland terms).
+INFRA DIAGNOSIS 12-17 (fresh agent): root causes = same fact in many files (5 picture lists), checks never shown to fail, silent fallbacks, process > product (21 plan-only commits in 3 days). NEXT: build the 4 lists from source-permissions.json; plan.md NOW-only.
 CRITIC r7b: hazards hub fixed + live (full note archived).
 FROZEN FEEDS 12-17: fixed (aabd624, 0577edc, a6c4ea5, bcd97eb; full note archived). Live after next deploy.
 OPEN other: engine hashed assets no-cache (set immutable); map search coords only; no-WebGL frame on layer pages; brand tests skip when unbuilt; commercial gate before ads; wildfire coverage note; status 90% vs catalogue; region slugs calgary/laval, montreal dup.
@@ -57,9 +58,7 @@ STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stoppi
   Ours-limited: ships 14 boxes (Open Waters key caps 400 sq deg: OWNER better key or more boxes); global CAMS air /api/air-quality/model blocked (Open-Meteo free API non-commercial: OWNER call like OpenSky, allowed while no ads?);
   GDACS + /api/air-quality field/national/regional not allowlisted (licence first); library tiles JRC/Black Marble/Macrostrat: check render.
 - GUARD MISSING 12-15: nothing checks upstream engine for fixes to our engine-deviations rows (news/air 'can never answer' 12-13 was never re-checked). Add a weekly upstream-changelog check vs engine-deviations.json.
-- DESIGN BAR (owner 12-14): every page and layer must be beautiful and look like the engine (dark HUD, cyan, mono labels). Shoot engine reference (phone+desktop); critic judges match to engine side by side (never picks a look); REJECT = fix + re-shoot. Engine first; deviation only with measured proof, recorded in DESIGN.md 2b. Shared fixes go in the one site stylesheet.
 - P2f OPEN: 10 visitor walkthroughs on a phone browser + fresh critic (full text: docs/archive/PLAN-archive-2026-12-15.md).
-- P2g EVERY LAYER (owner 12-14: too many layers to trust spot checks): one grid data/layer-matrix.json, a row per layer: page loads with data+date, fresh or marked old, draws on globe (phone+desktop), card opens with credit+link, screenshot looked at. Filled from browser-layers run + site tests + critic batches of 10. Plan.md shows N of M fully pass + the failing list.
 - P3 final report: only OWNER / BLOCKED left, each with its next action. Then owner says "go live".
 
 ## Where open items live (counts 12-14; re-count when a phase ends)
@@ -93,7 +92,6 @@ HOW: phases above; ops/harness/hard-rules.json (R1-R16), EDGE-CASES.md. Engine d
 - Claude at go-live (12-10 NO-GO item, docs/archive/2026-12-10-go-live-review.md:45): before noindex comes off, check index allowlist + sitemap + robots + canonicals on the godsatlas.com launch build.
 
 ### After launch
-- 12-14 sweep of old logs: 16 non-blocking open items (5,365 cameras unchecked on status page, TfL buses + Iowa webcams approved not built, CelesTrak yes not saved, 940 links to agency home pages, parked guides/film/growth pages, NDW terms). List: docs/chatgpt-prompts/2026-12-14-every-layer-screenshots.md (answer) and this session.
 9. WAITING 2026-12-12 on: launch 12-19. Then trails + power lines (data/reference/osm-lines.json), open-licence share picture, engine extras (UCS satellite info, plane/ship photos, camera health, visitor language), re-read Esri terms before ads.
 10. WAITING 2026-12-11 on: this session closing. Then move projects to Desktop/Claude projects; keystores stay.
 

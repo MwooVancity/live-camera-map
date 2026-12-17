@@ -158,7 +158,7 @@ test('Iceland: the feed is the gagnaveita.vegagerdin.is JSON list, requested wit
   assert.equal(ATTRIBUTION, 'Source: Icelandic Road and Coastal Administration (Vegagerðin), road camera list, CC BY 4.0.');
 });
 
-test('licence row: iceland-road-cameras passes the gate, quotes the licence text and gives the URL; images stay unverified', () => {
+test('licence row: iceland-road-cameras passes the gate, quotes the licence text and gives the URL; images allowed by owner 12-17', () => {
   const r = perms.find((s) => s.id === 'iceland-road-cameras');
   assert.ok(r, 'row exists');
   assert.equal(r.enabled, true);
@@ -169,7 +169,7 @@ test('licence row: iceland-road-cameras passes the gate, quotes the licence text
   assert.match(r.licence, /must acknowledge the source of the data/);
   assert.match(r.licence, /https:\/\/www\.vegagerdin\.is\/vegagerdin\/gagnasafn\/vefthjonustur\/terms-and-conditions/);
   assert.equal(r.attribution, ATTRIBUTION);
-  assert.match(r.imageStatus, /^unverified/);
+  assert.match(r.imageStatus, /^allowed/); // owner 12-17 "Yes.", terms cover photographs
 });
 
 test('health config: Iceland has its own polite pace (one worker, 250 ms apart, HEAD only) and its whole list fits the time budget', () => {

@@ -156,7 +156,7 @@ test('Hong Kong: the feed is the static.data.gov.hk XML file, requested with no 
   assert.equal(ATTRIBUTION, 'Source: Transport Department, The Government of the Hong Kong Special Administrative Region, via DATA.GOV.HK.');
 });
 
-test('licence row: hongkong-traffic-cameras passes the gate, quotes the licence text and gives the URL; images stay unverified', () => {
+test('licence row: hongkong-traffic-cameras passes the gate, quotes the licence text and gives the URL; images allowed by owner 12-17', () => {
   const row = perms.find((s) => s.id === 'hongkong-traffic-cameras');
   assert.ok(row, 'row exists');
   assert.equal(row.enabled, true);
@@ -166,7 +166,7 @@ test('licence row: hongkong-traffic-cameras passes the gate, quotes the licence 
   assert.match(row.licence, /for both commercial and non-commercial purposes/);
   assert.match(row.licence, /https:\/\/data\.gov\.hk\/en\/terms-and-conditions/);
   assert.equal(row.attribution, ATTRIBUTION);
-  assert.match(row.imageStatus, /^unverified/);
+  assert.match(row.imageStatus, /^allowed/); // owner 12-17 "Yes.", terms cover photographs
 });
 
 test('health config: Hong Kong has its own polite pace (one worker, 250 ms apart, HEAD only) and its whole list fits the time budget', () => {
