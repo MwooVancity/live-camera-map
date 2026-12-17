@@ -1,0 +1,7 @@
+{
+  "_why": "Owner 12-17: the 5-step rule was only checked as wording. These are numbers; ops/budget/check.mjs reads real GitHub runs and fails when one is broken.",
+  "deployMinutes": { "workflow": "production", "hand": 10, "schedule": 30 },
+  "workflowMinutes": 30,
+  "actionsMinutesPerDay": 120,
+  "failedRunsPerDay": 2
+}
