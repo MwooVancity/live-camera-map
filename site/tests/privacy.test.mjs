@@ -62,9 +62,8 @@ test('every frame is the engine globe from PUBLIC_GEV_EMBED_URL in embed mode (m
   assert.ok(/PUBLIC_GEV_EMBED_URL/.test(src));
   const privacy = readFileSync(resolve(DIST, 'privacy/index.html'), 'utf8');
   assert.ok(privacy.includes('Layer and camera pages load no map until you tap'), 'privacy page names the tap-to-load globe'); // verifier 07d4bfb
-  // the host the build used: the setting, else the /map/ frame itself (a test run without the setting on an embed build must not fail)
-  const built = readFileSync(resolve(DIST, 'map/index.html'), 'utf8').match(/<iframe class="map"[^>]*src="([^"?#]+)\?embed=1/)?.[1] || '';
-  const host = (process.env.PUBLIC_GEV_EMBED_URL || '').trim().split(/[?#]/)[0] || built;
+  // the setting, else our one real map host (never read from the build: a build framing a foreign host must fail; verifier 5f143c3)
+  const host = (process.env.PUBLIC_GEV_EMBED_URL || 'https://live.godsatlas.com/').trim().split(/[?#]/)[0];
   for (const f of walk(DIST).filter((x) => x.endsWith('.html'))) for (const m of readFileSync(f, 'utf8').match(/<iframe[^>]*>/gi) || []) assert.ok(/class="map"/.test(m) ? host && m.includes(`src="${host}?embed=1#`) : false, `${f}: unexpected frame ${m.slice(0, 120)}`);
 });
 
