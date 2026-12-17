@@ -64,3 +64,7 @@ CHATGPT BROWSED 12-16 (same packet): one layer count shown everywhere (home 95 v
 BROWSER RUN 49693488314 (12-16, engine 3e632c19): 170/170 machine ok but brand showed GOD'S EYE VIEW. 12-16 attacker: live /map/ STILL said it (frame title + credit; last deploy predated fix e7734a2). Redeploy 49706232630: verify by curl. Test misses search box (68), Layers button (54): update finders; add brand text check.
 - P2a NOW homepage: 19,500 px on a phone, number lists repeat "on the globe", stale headings (ships Finland, flights 5 airports). Pass = phone visitor gets it in 5 s, map in 1 tap; fresh critic PASS.
 - P2a also: home says "77 live layers" (lead) and "95 map layers" (list): one number, explained once. Counts: 77 globe layers, 95 listed layers, ~211 sources, 170 browser views. Full browser run 49442078459 started 12-14 for P2g.
+
+## Archived 2026-12-17
+- SKILLS per phase (owner 12-14): P2a content-quality-auditor on home. P2b qa-bug-hunter:hunt (site, ops), ponytail-audit site/, graphify site/. End P2 code-review medium. P3 seo-technical, web-perf, seo-schema, seo-geo, security-review, parallax-threejs:sweep (globe).
+- NEW SKILLS to consider (12-14): SEO Audit plugin (Anthropic Directory, no account; offered to owner), heydamir/unslop (30k stars, UI polish; read licence+code first), Search Console skills after GSC set up. Catalogues: ComposioHQ/awesome-claude-skills, travisvn/awesome-claude-skills.
