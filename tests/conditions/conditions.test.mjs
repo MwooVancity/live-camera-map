@@ -198,6 +198,12 @@ test('nws buildDoc: 48 h window, alerts mapped, office and grid kept, no icon im
   assert.deepEqual(usableNws(doc, NOW).periods.length, 2);
   assert.deepEqual(usableNws(doc, new Date(NOW.getTime() + 4 * 3600000)), { periods: [], alerts: [] }); // 4 h later: stale, hidden
 });
+test('nws forecast age: 8 h old is normal (NWS issues ~twice a day), 20 h is rejected (12-17: 11/15 cities were wrongly dropped)', () => {
+  const base = fx('nws-forecast.json'), at = (h) => ({ ...base, properties: { ...base.properties, updateTime: new Date(NOW.getTime() - h * 3600000).toISOString() } });
+  const ok = { city: 'A', slug: 'a', c: { lat: 1, lon: 2, cameras: 3 }, points: fx('nws-points.json'), alerts: fx('nws-alerts.json'), now: NOW };
+  assert.doesNotThrow(() => buildDoc({ ...ok, forecast: at(8) }));
+  assert.throws(() => buildDoc({ ...ok, forecast: at(20) }), /forecast itself is old/);
+});
 test('nws buildDoc: wrong shapes throw (so nothing is written)', () => {
   const ok = { city: 'A', slug: 'a', c: { lat: 1, lon: 2, cameras: 3 }, points: fx('nws-points.json'), forecast: fx('nws-forecast.json'), alerts: fx('nws-alerts.json'), now: NOW };
   assert.throws(() => buildDoc({ ...ok, points: { properties: {} } }), /points/);

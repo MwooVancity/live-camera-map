@@ -8,6 +8,7 @@ import { join, dirname } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { writeJsonAtomic, readJsonOrNull } from './lib/registry.mjs';
 import { UA, SOURCE_IDS, MAX_AGE_MIN } from './lib/conditions.mjs';
+export const FORECAST_ISSUE_MAX_MIN = 18 * 60;
 import { curatedCities, slugify } from '../../site/src/lib/pages.mjs';
 import { isEnabled } from '../../tests/licensing/gate.mjs';
 
@@ -44,7 +45,8 @@ export function buildDoc({ city, slug, c, points, forecast, alerts, now }) {
   if (!fp || !Array.isArray(fp.periods) || !fp.periods.length || !fp.updateTime) throw new Error('forecast: no periods or updateTime');
   if (!alerts || !Array.isArray(alerts.features)) throw new Error('alerts: no features array');
   const t = new Date(now).getTime();
-  if (t - Date.parse(fp.updateTime) > MAX_AGE_MIN['nws-forecast'] * 2 * 60000) throw new Error(`forecast itself is old (updateTime ${fp.updateTime})`);
+  // 12-17: NWS issues forecasts about twice a day (guess from 11/15 cities at 8 h old on 12-17); 6 h rejected normal ones. 18 h = one missed cycle.
+  if (t - Date.parse(fp.updateTime) > FORECAST_ISSUE_MAX_MIN * 60000) throw new Error(`forecast itself is old (updateTime ${fp.updateTime})`);
   const periods = fp.periods.filter((x) => Date.parse(x.startTime) < t + 48 * 3600000 && Date.parse(x.endTime) > t).map((x) => ({
     name: x.name, startTime: x.startTime, endTime: x.endTime, isDaytime: x.isDaytime, temperature: x.temperature, temperatureUnit: x.temperatureUnit,
     precipChance: x.probabilityOfPrecipitation ? x.probabilityOfPrecipitation.value : null, windSpeed: x.windSpeed, windDirection: x.windDirection,
