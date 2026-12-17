@@ -181,3 +181,10 @@ test('server-deploy caches playwright-core', () => {
   assert.match(y, /uses: actions\/cache@[0-9a-f]{40}[^\n]*\n\s+with:\n\s+path: \$\{\{ runner\.temp \}\}\/pw\n\s+key: pw-core-1\.56\.0/);
   assert.match(y, /cd "\$RUNNER_TEMP\/pw"\n\s+\[ "\$\{\{ steps\.pw-cache\.outputs\.cache-hit \}\}" = true \] \|\| \{ npm init -y > \/dev\/null && npm i --no-audit --no-fund playwright-core@1\.56\.0; \}\n\s+node "\$GITHUB_WORKSPACE\/ops\/deploy\/map-smoke\.mjs"/);
 });
+
+// 12-17: deploys only restarted the unchanged map container, which kept dist/.ga-built and served an old build (61 of our layers missing).
+test('server deploy recreates the map container so it rebuilds', async () => {
+  const { readFileSync } = await import('node:fs');
+  const sh = readFileSync(new URL('../../ops/deploy/server-setup.sh', import.meta.url), 'utf8');
+  assert.match(sh, /up -d --no-deps --force-recreate[^\n]*\bgev\s*$/m);
+});

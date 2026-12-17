@@ -43,7 +43,8 @@ GO-LIVE 12-17: ChatGPT NO-GO (docs/chatgpt-prompts/2026-12-17-go-live-review.md 
 PICTURES 12-17 (913c818, verifier PASS): ALL 6,292 camera pictures now link-only (no camera source has imagePermission allowed). Ships at next deploy. Restore per source after reading its image terms: docs/source-audits/2026-12-17-camera-picture-terms.md (research running).
 PIC-IDS OPEN: fix page-gate id match (caltrans, digitraffic; wsdot/odot no row) before any restore. See docs/source-audits/2026-12-17-camera-picture-terms.md
 DEPLOY 12-17 13:47 run 50067697361 success 14 min: hazards 4 cards live (wildfires 27). Feeds 69 of 78 fresh; kept old: news (empty), cityplanes (HTTP 429, no retry), aqhi, caalerts, eonet, sun, epic, bolides (fetch failed), imocams (0). OPEN: why 6 fetch failed.
-CRITIC r7b: Vancouver city PASS; hazards hub REJECT: light search box (fixed, test site/tests/critic-r7), Wildfires/Hurricanes cards show bare UNAVAILABLE (OPEN: DESIGN says last good value + age). Mono-font note wrong: engine uses JetBrains Mono.
+MAP STALE 12-17: live map lacked all 61 of our layers since 12-16 (map-freshness red, but runs show success). Cause: server deploy only restarted the map container (kept dist/.ga-built). Fix: force-recreate (see git log). OPEN: freshness red must fail the run.
+CRITIC r7b: hazards hub fixed + live (full note archived).
 FROZEN FEEDS 12-17: fixed (aabd624, 0577edc, a6c4ea5, bcd97eb; full note archived). Live after next deploy.
 OPEN other: engine hashed assets no-cache (set immutable); map search coords only; no-WebGL frame on layer pages; brand tests skip when unbuilt; commercial gate before ads; wildfire coverage note; status 90% vs catalogue; region slugs calgary/laval, montreal dup.
 LOGO: interim cyan ring live; NEXT design a God's Atlas mark, phone + desktop shots, critic PASS, replace site/public/logo.svg.
