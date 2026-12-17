@@ -10,7 +10,7 @@ import { cctvSources, registryRows } from './build-static-map.mjs';
 import { GEV_PACKS } from '../importers/lib/gevpacks.mjs';
 
 // The engine's server catalog shares one cap across packs (CCTV_MAX_SOURCES_CEILING 8000 in gev cctv/constants.js).
-export const ENGINE_FILE_CAP = 2400; // ponytail: leaves its ~5,500 own cameras room; raise with CCTV_MAX_SOURCES if the ceiling moves
+export const ENGINE_FILE_CAP = 2700; // ponytail: engine hard ceiling 8000 (cctv/constants.js); its own packs used 5,268 on 12-17, ours fill the rest. Over 8000 the engine thins round-robin, nothing breaks.
 
 // Our sources the engine already serves from its own packs (sourceKind counts read from live.godsatlas.com/api/cctv/sources
 // 2026-12-12: austin, caltrans, fintraffic, drivebc, nsw, iceland, calgary, toronto-rescu, quebec-511, a22): they would show twice.
