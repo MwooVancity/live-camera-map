@@ -19,6 +19,7 @@ import LiveBlock from '../../../../components/LiveBlock.astro';
 import LiveWall from '../../../../components/LiveWall.astro';
 import FreeLine from '../../../../components/FreeLine.astro';
 import { loadLayers, freshPart } from '../../../../lib/layer-pages.mjs';
+import { mapUrl } from '../../../../lib/map-params.mjs';
 
 export function getStaticPaths() {
   return curatedPlaces(cameras).map((p) => ({ params: { country: countryOf(p.region).countrySlug, region: p.region, city: slugify(p.city) }, props: { city: p.city } }));
@@ -73,10 +74,11 @@ const fmt = (k) => k.toLocaleString('en-US');
 const plural = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
 ---
 <Base title={`${city} traffic cameras: ${n} official links | ${SITE_NAME}`} description={`${n} ${info.agency} traffic cameras near ${city}, ${regionName}${onRoads && `,${onRoads}`}${top ? `, mostly ${top}` : ''}. Official links, last updated ${regionDate}.`} route={cityRoute(region, city)} crumbs={[{ name: 'All cameras', route: '/cameras/' }, { name: country.countryName, route: countryRoute(country.countrySlug) }, { name: regionName, route: regionRoute(region) }, { name: city, route: cityRoute(region, city) }]} noindex={!isIndexable(n) || !cityIndexed(region, city) || !cityQuality(here).indexable}>
-  <h1>{city} traffic cameras: {fmt(n)}</h1>
+  <h1>{city} traffic cameras</h1>
+  <p class="actions"><a class="cta" href={mapUrl(me.lat, me.lon)}>Open the map at {city}</a></p>
+  <p>{fmt(n)} official cameras{onRoads}. Filter by road below; the list is grouped by road.</p>
   <FreeLine />
   <LiveWall cams={here} health={loadHealth()} title={`Live in ${city} now`} pool={24} />
-  <p class="jump"><a href="#camera-list">All {fmt(n)} cameras</a>{live.length > 0 && <a href={`#b-${live[0].id}`}>Alerts</a>}</p>
   <p class="notice">Do not use this page while driving.</p>
   {ga.within > ga.exact && <p>{fmt(ga.exact)} cameras listed under {city}, <a href="#greater">{fmt(ga.within)} within {ga.km} km</a>.</p>}
   {hb && (hb.counts.unknown === n
@@ -104,7 +106,6 @@ const plural = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
 
   </div>
 
-  <p><a class="cta" href="/map/">Open the map</a></p>
 
   <div class="deck two">
   <div class="side panel">

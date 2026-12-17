@@ -74,7 +74,7 @@ const cols = first.length === 4 ? 'lw-grid lw-4' : 'lw-grid';
 <style is:global>
   .livewall { margin: 1.25rem 0; }
   .lw-head { display: flex; align-items: center; gap: 0.5rem; width: 100%; max-width: none; font-size: 1rem; font-weight: 700; letter-spacing: 0; text-transform: none; margin: 0 0 0.5rem; }
-  .lw-dot { width: 8px; height: 8px; border-radius: 50%; background: #ff3b3b; box-shadow: 0 0 8px #ff3b3b; animation: lw-pulse 1.6s infinite; }
+  .lw-dot { width: 8px; height: 8px; border-radius: 50%; background: #4be3a0; /* engine status ok, not red */ animation: lw-pulse 1.6s infinite; }
   @keyframes lw-pulse { 50% { opacity: 0.3; } }
   .lw-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
   @media (min-width: 760px) { .lw-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; } .lw-grid.lw-4 { grid-template-columns: repeat(4, 1fr); } }

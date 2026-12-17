@@ -10,7 +10,7 @@ test('S5 first screen: the globe, one line saying what it is, exactly one main b
   const h = pages.get('/');
   assert.match(h, /href="\/map\/">Open the 3D globe/, 'globe one tap from the first screen (DESIGN.md 4: no engine on home)');
   assert.equal((h.match(/<h1[\s>]/g) || []).length, 1, 'one line saying what it is');
-  assert.equal((h.split('</section>')[0].match(/class="h-btn"/g) || []).length, 1, 'one main button in the hero');
+  assert.equal((h.split('</section>')[0].match(/class="cta"/g) || []).length, 1, 'one main button in the hero');
   assert.doesNotMatch(h, /<dialog[^>]*open|role="dialog"/, 'no pop-up before content');
 });
 test('S6 a stranger finds things without technical names: search box and the topic list on home', { skip: !built && 'no build' }, () => {
