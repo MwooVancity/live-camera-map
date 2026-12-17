@@ -19,6 +19,6 @@ const hash = globe ? defaultGevHash : gevHash({ lat: +lat.toFixed(4), lon: +lon.
 {pts.length >= 3 && (
   <div class="scope">
     <a class="cta" href={full}>Open on the full-screen globe</a>
-    <LayerGlobe href={full} src={embed ? embed + hash : undefined} />
+    <LayerGlobe href={full} src={embed ? embed + hash : undefined} label={`Live 3D globe: cameras in ${place}`} />
   </div>
 )}
