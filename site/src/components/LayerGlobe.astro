@@ -1,9 +1,9 @@
 ---
 // Layer page globe frame (DESIGN.md 5): shown first. The engine loads only on tap (pages stay light, DESIGN 7).
 // No WebGL: the frame never goes dead; it keeps the still (if this layer has one) and a link to the full globe.
-const { href, still } = Astro.props;
+const { href, still, src } = Astro.props; // src: the engine's own ?embed=1 address; without it the frame opens our /map/ page
 ---
-<figure class="lg" data-href={href} style={still ? `max-width:${still.w}px` : undefined}>{/* verifier 84bae21: full width left wide black bands; the frame is as wide as the still, the live globe (on tap) takes full width */}
+<figure class="lg" data-href={src || href} style={still ? `max-width:${still.w}px` : undefined}>{/* verifier 84bae21: full width left wide black bands; the frame is as wide as the still, the live globe (on tap) takes full width */}
   {still && <a class="lg-still" href={href}><img data-own src={still.src} width={still.w} height={still.h} alt={still.alt} loading="eager" /></a>}{/* #1: the still opens the same globe as the main action */}
   {still && <figcaption>{still.caption}</figcaption>}{/* critic r5 #4: caption directly under the picture */}
   <div class="lg-bar">

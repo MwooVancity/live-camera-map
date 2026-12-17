@@ -56,11 +56,12 @@ test('every external host found anywhere in the built site is named on the priva
   assert.ok(privacy.includes('We set no cookies'), 'cookies: none'); // owner 12-13 removed Google Analytics
 });
 
-test('the iframe on /map/, if built, is the only frame and takes its host from PUBLIC_GEV_EMBED_URL', () => {
+test('every frame is the engine globe from PUBLIC_GEV_EMBED_URL in embed mode (map, layer and camera pages, owner 12-17)', () => {
   const src = readFileSync(resolve('src/pages/map/index.astro'), 'utf8');
   assert.equal((src.match(/<iframe/g) || []).length, 1);
   assert.ok(/PUBLIC_GEV_EMBED_URL/.test(src));
-  for (const f of walk(DIST).filter((x) => x.endsWith('.html') && !/[\\/]map[\\/]index\.html$/.test(x))) assert.ok(!/<iframe/i.test(readFileSync(f, 'utf8')), `${f}: a frame outside /map/`);
+  const host = (process.env.PUBLIC_GEV_EMBED_URL || '').trim().split(/[?#]/)[0];
+  for (const f of walk(DIST).filter((x) => x.endsWith('.html'))) for (const m of readFileSync(f, 'utf8').match(/<iframe[^>]*>/gi) || []) assert.ok(/class="map"/.test(m) ? host && m.includes(`src="${host}?embed=1#`) : /youtube-nocookie/.test(m), `${f}: unexpected frame ${m.slice(0, 120)}`);
 });
 
 test('the privacy page lists every map-engine host, and the engine files still name them (when gev/ is present)', () => {

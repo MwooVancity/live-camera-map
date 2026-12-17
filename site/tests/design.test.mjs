@@ -103,7 +103,6 @@ test('review fixes: dated check time, old pictures counted, autofill keys, no-We
   assert.ok(!src('pages/status/index.astro').includes('asof.slice(11, 16)}</dd>'));
   assert.ok(src('layouts/Base.astro').includes('if (!e.key) return;'));
   assert.ok(src('pages/map/index.astro').includes("frame ? 'This browser cannot draw the globe'"));
-  assert.ok(src('components/Scope.astro').includes('inside.length === pts.length'));
   assert.ok(src('styles/terminal.css').includes('.row > .more { display: block; }'));
 });
 

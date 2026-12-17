@@ -93,8 +93,7 @@ form[data-stretch] select { max-width: 100%; min-height: 44px; }
 @media (min-width: 1000px) { .deck.read { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); } .tiles.wide { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .deck.read > .panel:first-child { padding: 18px 22px 22px; }
 .scope { position: relative; text-align: center; }
-.scope svg { display: block; width: min(100%, 30rem); height: auto; margin: 0 auto; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 212, 255, 0.28), 0 0 60px rgba(0, 212, 255, 0.12), inset 0 0 80px #000; background: radial-gradient(circle, #12121c 0 55%, #0a0a0f 100%); }
-.scope .hud { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 18px; margin: 10px 0; font: 0.8rem/1.6 var(--font-mono); letter-spacing: 0.1em; color: #00d4ff; }
+
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 8px 0 14px; }
 .tiles > div { padding: 10px 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; }
 .tiles dt { font: 0.74rem/1.3 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: #e8eaed; }
@@ -107,7 +106,6 @@ main section[data-block='tfl-roads'] li, main section[data-block='road-condition
 .row > .pill { grid-column: 2; }
 .row > .more { grid-column: 1 / -1; color: #e8eaed; font-size: 0.94rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .row > .more:focus { -webkit-line-clamp: none; }
-.hero .scope .cta { display: none; }
 .row > .meta { grid-column: 1 / -1; }
 .pill { display: inline-flex; align-items: center; padding: 1px 10px; border: 1px solid var(--glass-line); border-radius: 999px; background: rgba(255, 255, 255, 0.05); color: #e8eaed; font: 0.78rem/1.6 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
 .pill.hot { border-color: rgba(255, 102, 102, 0.5); background: rgba(255, 72, 72, 0.11); color: #ff9b8e; }
@@ -131,7 +129,6 @@ main .deck .side ul.plain .n { font: 0.86rem var(--font-mono); color: #e8eaed; }
   body > header:not(#x) a:not(.brand) { display: none; }
   body > header:not(#x) a.brand { font-size: 1.02rem; letter-spacing: 0.2em; }
   main section[data-block], main .panel { padding: 12px 12px 14px; }
-  .scope svg { width: min(62vw, 16rem); }
   .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .tiles > div { padding: 7px 8px; }
   .tiles dt { font-size: 0.68rem; }
@@ -140,13 +137,11 @@ main .deck .side ul.plain .n { font: 0.86rem var(--font-mono); color: #e8eaed; }
   main .deck .side ul.road-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
   main .deck .side ul.road-chips a { white-space: nowrap; }
   main .deck .side ul.plain { max-height: 17rem; }
-  .scope .cta { display: none; }
   .hero .mid { order: -1; }
   .tiles dd { font-size: 1.05rem; }
 }
 body > footer:not(#x) { margin-top: 2.5rem; padding: 14px 18px; font-size: 0.88rem; }
 @media (max-width: 84rem) { body > footer:not(#x) { border-radius: 0; border-left: 0; border-right: 0; } }
-main .scope p.hud { max-width: none; }
 body > header:not(#x) a.brand b { margin-left: -0.9em; }
 main dl:not(.tiles) { display: grid; grid-template-columns: minmax(6.5rem, 12rem) minmax(0, 1fr); gap: 0 14px; margin: 6px 0 18px; padding: 8px 14px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; }
 main dl:not(.tiles) dt, main dl:not(.tiles) dd { padding: 7px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
@@ -200,8 +195,6 @@ main ul.road-chips a, main .chips li { background: transparent; border-color: #3
 .search ul { background: #111 !important; }
 #tabs { background: #000; border-top-color: #222; }
 #tabs a { color: #fff; font-size: 0.9rem; }
-.scope .hud { color: var(--mut); }
-.scope svg { box-shadow: 0 0 0 1px #222; background: #0a0a0f; }
 /* ENGINE 2026-12-14 (owner: "each page and layer needs to be beautiful, just like the engine"; critic REJECT of the CLEAN look
    vs browser-report/engine-ref-phone.png). Keeps CLEAN's white sans text; brings back the engine's navy glass panels, thin cyan
    lines, starfield, eye-and-globe logo (copied from the engine's public/logo.svg, MIT) and icon tab bar. */

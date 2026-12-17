@@ -90,7 +90,7 @@ test('city and region pages: at most 8 open road buttons, region source text fol
     if (!/^\/cameras\/[^/]+\/[^/]+\//.test(r)) continue;
     const open = html.replace(/<details[\s\S]*?<\/details>/g, '');
     for (const ul of open.match(/<ul class="road-chips"[\s\S]*?<\/ul>/g) || []) assert.ok((ul.match(/<li/g) || []).length <= 8, r);
-    if (/data-about-list/.test(html)) { regions++; assert.ok(!/license|placeText|no city or place field/i.test(open.slice(open.indexOf('<h1'), open.indexOf('data-block="cameras"') > 0 ? open.indexOf('data-block="cameras"') : undefined).replace(/Credit:[^<]*/g, '')), r); }
+    if (/data-about-list/.test(html)) { regions++; assert.ok(!/license|placeText|no city or place field/i.test(open.slice(open.indexOf('<h1'), open.indexOf('data-block="cameras"') > 0 ? open.indexOf('data-block="cameras"') : undefined).replace(/Credit:[^<]*/g, '').replace(/<p class="lw-credit">[\s\S]*?<\/p>/g, '')), r); }
     else cities++;
   }
   assert.ok(cities > 20 && regions > 20, cities + '/' + regions);

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import IssPass from '../../components/IssPass.astro';
+import LayerGlobe from '../../components/LayerGlobe.astro';
 import { SITE_NAME } from '../../config.mjs';
 import { cameras } from '../../lib/data.mjs';
 import { regionRoute, hazardCards } from '../../lib/pages.mjs';
@@ -25,6 +26,7 @@ const lib = [silo.slug, ...silo.parts].map((id) => ledger.get(`ga-${id}`)).find(
 // Start view for our own data layers (12-17 screenshot: ships opened over America, the data is in the Baltic)
 const AT = { ships: [60, 22, 1500000], 'fuel-france': [46.5, 2.5, 1500000], 'bike-share': [50, 5, 3500000] };
 const globe = layers[0] || (lib ? { token: '', lib, ...(AT[silo.slug] ? { at: AT[silo.slug] } : {}) } : null);
+const full = globe && (globe.lib ? `/map/?lib=${globe.lib}&name=${encodeURIComponent(silo.name)}` : layerUrl(globe));
 const raw = (import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim();
 const embed = raw ? raw.split(/[?#]/)[0] + '?embed=1' : '';
 const singles = layerPagesFor(silo.slug).filter((p) => layerPage(p, parts, roadCams)); // only pages that were built
@@ -41,8 +43,8 @@ const hrs = (t) => { const h = Math.round((Date.now() - Date.parse(t)) / 36e5); 
   <h1>{silo.h1}</h1>
   <p>{silo.lead}</p>
   {(silo.credits || []).map((id) => creditOf(id)).filter(Boolean).map((c) => <p class="meta credit"><a href={c.url} rel="noopener">{c.text}</a></p>)}
-  {globe && embed && <div class="map-wrap layer-globe"><iframe class="map" loading="lazy" title={`3D globe: ${silo.name} (open-source 3D engine)`} src={embed + layerHash(globe)} sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe></div>}
-  {globe && <p class="actions"><a class="cta" href={globe.lib ? `/map/?lib=${globe.lib}&name=${encodeURIComponent(silo.name)}` : layerUrl(globe)}>Open on the full-screen globe</a></p>}
+  {globe && <p class="actions"><a class="cta" href={full}>Open on the full-screen globe</a></p>}
+  {globe && <LayerGlobe href={full} src={embed ? embed + layerHash(globe) : undefined} />}
   {hz.length > 0 && <ul class="hz" aria-label="Hazards now">{hz.map((c) => <li data-state={c.state}><a href={c.href}><h2>{c.name}</h2><p>{c.what}</p>{c.fact ? <><p class="hz-fact">{c.fact}</p>{c.asof && <p class="hz-time">UPDATED {hhmm(c.asof)}</p>}</> : <p class="hz-un">UNAVAILABLE</p>}<span class="hz-go">Open map</span></a></li>)}</ul>}
   {news.length > 0 && <ol class="news">{news.map((r, i) => <li class={i === 0 ? 'top' : ''}><a href={r.url} rel="noopener">{r.headline}</a><span>{r.publisher} · {r.place} · {r.mentions} reports · {hrs(r.time)}</span></li>)}</ol>}
   {iss && <IssPass l1={iss.l1} l2={iss.l2} omm={iss.omm} epoch={iss.epoch} />}
