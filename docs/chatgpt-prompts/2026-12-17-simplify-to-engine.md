@@ -42,3 +42,17 @@ C. Keep the current setup and just fix bugs as they come.
 Verdict (A/B/C) first, then a numbered deletion order (max 10 steps), then risks with how to check each, then answers to 2-4. Plain words, no code.
 
 GAP CHECK before you answer: list what is MISSING from my situation or this prompt that would change your answer (facts, numbers, files, constraints, risks, alternatives, and the questions an expert reviewer would ask me first), ranked by how much each would change your verdict. For each item say how I can check it. Name the assumption in my prompt most likely to be wrong. If nothing is missing, say 'nothing missing' and list what you checked. Do not fill gaps with guesses.
+
+## ChatGPT answer (2026-12-17, chat "Simplify Gods Atlas", read in full; page text ends at "The owner is right to question")
+Verdict B with aggressive cuts. Engine owns globe, data, APIs; God's Atlas owns domain, pages, search. One source per fact.
+Order: freeze importers; inventory every page's data source; test engine API per layer; build new source next to old; switch a few pages, compare; switch all; delete 38 importers + data folder; delete extra APIs/static copy; cut workflows; audit pages, then launch. Keep noindex throughout.
+Pages: launch 10-20 strong pages, not 248; camera link-list city pages are weak (scaled content / doorway risk). Earthquakes, wildfires strong.
+Clones: Argos Atlas (argosatlas.com) and GodsView (godsviewai.com) both add explanatory pages, sources, country/city pages with totals and breakdowns; backend unknown. Original engine site godseyeview.ai is a product site linking to the app.
+Google: indexes JavaScript apps (crawl, render, index); text on a WebGL canvas is not indexed as text; needs real URLs per view, unique titles, HTML text; check with Search Console URL Inspection.
+Gaps it named: engine API inventory; API limits; value of the 248 pages; search demand; hidden dependencies on Worker/service worker/static copy; engine server capacity; feed licences; real Google render; whether build-time HTML counts as a "copy"; rollback.
+
+## Labels (Claude)
+- Google indexes JavaScript apps: VERIFIED earlier knowledge of Google's "JavaScript SEO basics" doc; my "Google can't index a globe" was a wrong guess (owner was right).
+- "godsview.ai is not godsviewai.com": UNKNOWN, not checked.
+- Argos Atlas / GodsView page features: UNKNOWN until I open those pages myself.
+- Owner override 12-17: "we can keep the extra APIs" (directions, transit, news, weather the engine lacks); only copies of data the engine already fetches get deleted.
