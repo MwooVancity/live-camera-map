@@ -12,14 +12,14 @@ Owner 12-16, site-wide: "anything that doesn't look like the engine is most like
 |---|---|---|
 | Embed mode ?embed=1 (gev/src/app/embed.js, gev/SECURITY.md:140) | /map/, layer hubs, camera pages (tap to load, LayerGlobe) | - |
 | Share hash view #v=2 (gev/src/view) | every globe link (map-params.mjs) | - |
-| gev:view message (embed.js:5) | not used | view set once before load; site search opens our pages (wf_1300c5fa-74f) |
+| gev:view message (gev/src/app/embed.js:6,37) | not used | view set once before load; site search opens our pages (wf_1300c5fa-74f) |
 | Layers and Data Library (ga-* entries) | our data as engine entries (ops/deploy/engine-entries.json) | - |
-| Camera layer CCTV_SOURCES_FILE (cctv/catalog.js) | our cameras on the engine layer (ga-cameras.mjs) | own importers: road, district, names the engine lacks (plan.md CAMERAS 12-17) |
+| Camera layer CCTV_SOURCES_FILE (gev/server/providers/cctv/catalog.js loadSourcesFromFile, per ga-cameras.mjs:2) | our cameras on the engine layer (ga-cameras.mjs) | own importers: road, district, names the engine lacks (plan.md CAMERAS 12-17) |
 | Next pass tool (workflows/coreWorkflows.js:255) | not used | menu tool, no link-in; IssPass gives the answer on the page |
 | Place search (gev/src/search) | inside the globe | site search finds our pages, the engine does not (wf_1300c5fa-74f) |
 | Pinned tab (ui/stores/pinned.js) | inside the globe | /saved/ keeps roads and page saves (wf_1300c5fa-74f) |
 | Loading screen (index.html:45) | hidden by embed mode | our loading bar on /map/ (owner asked) |
-| Perimeters layer (layers/perimeters.js) | globe on hazards pages | WildfireList: per-place text answer |
+| Perimeters layer (gev/src/app/layers/perimeters.js) | globe on hazards pages | WildfireList: per-place text answer |
 - Reviewers (ChatGPT, critic, Claude) judge whether a page MATCHES the engine and works; they never choose a colour, font, size or part. A review that proposes a non-engine look is overruled unless it brings measured proof.
 The site was redesigned ~7 times in ~10 days. This design is FROZEN for first release. A change needs a documented defect, evidence, or an owner request, and edits this file first. One build, not three prototypes. Spare height stays unused.
 
