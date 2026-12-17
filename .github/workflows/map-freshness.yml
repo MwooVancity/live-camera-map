@@ -18,14 +18,14 @@ jobs:
       # (zoom-in layers, 12-12) never reached visitors. If its bundle lacks an entry id we ship, start server-deploy once (6 h guard).
       - if: ${{ !cancelled() }}
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with: { sparse-checkout: ops/deploy/engine-entries.json, sparse-checkout-cone-mode: false }
+        with: { sparse-checkout: "ops/deploy/engine-entries.json\nops/deploy/map-entries-check.mjs", sparse-checkout-cone-mode: false }
       - if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           js=$(curl -sf --max-time 30 https://live.godsatlas.com/ | grep -oE '/assets/index-[A-Za-z0-9_-]+\.js' | head -1) || { echo "server page not read"; exit 0; }
           curl -sf --max-time 60 "https://live.godsatlas.com$js" -o bundle.js || { echo "server bundle not read"; exit 0; }
-          missing=$(node ops/deploy/map-entries-check.mjs bundle.js)
+          missing=$(node ops/deploy/map-entries-check.mjs bundle.js) || { echo "::error::map entry check crashed"; exit 1; }
           if [ -z "$missing" ]; then echo "server map has every entry"; exit 0; fi
           echo "::error::live.godsatlas.com lacks: $missing"
           now=$(date +%s); recent=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow server-deploy --limit 1 --json createdAt -q '.[0].createdAt // "1970-01-01T00:00:00Z"')
