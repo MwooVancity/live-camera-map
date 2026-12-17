@@ -111,3 +111,4 @@ BROWSER RUN 49693488314 (12-16, engine 3e632c19): 170/170 machine ok but brand s
   Test notes: "no Data Layers button" (110) was the test (phone tab is "Layers"): fixed 12-14, local run earthquakes phone+desktop clean. No search box 49: FIXED 12-15 in the test (live map has the box; 40 of 49 had a card open that took the click; test now presses Escape first; heritage+evde 4/4 found it).
   The other 9 were slow-runner views (60 s+ load). NEW 12-15: phone still notes "no Data Layers panel button" (heritage, evde): find the real phone tab name.
   Still to triage: 66 tiles not loaded in 60 s, 49 no search box, 35 zoomed at centre, 23 drawer did not close, 13 hit 4-min cap.
+VERIFIER fbdd2d5 (PASS, docs/verifications/fbdd2d5.md): globe-shot --accept with no path crashes (:41); live capture can save half-loaded globe (:30, person must look); dead check :46; og:image path relative to build cwd (Base.astro:12).
