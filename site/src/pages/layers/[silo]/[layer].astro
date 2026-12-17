@@ -92,7 +92,9 @@ const meta = d.credit;
   .find input:focus { outline: none; border-color: rgba(170, 232, 255, 0.55); background: rgba(255, 255, 255, 0.09); }
   /* related links and "Show all" = plain engine action buttons (action-button.css:6-17, hover :30-37), not primary: one main action per section (critic 12-17 #3 #6); 44 px, 14 px, label colour (2b) */
   .related { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .act { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; padding: 0 14px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 7px; color: var(--label); font: 14px var(--font-mono); letter-spacing: 1.2px; text-decoration: none; cursor: pointer; }
-  .related .act { margin-top: 0; }
+  .act { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; padding: 0 14px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; color: var(--label); font: 14px var(--font-mono); letter-spacing: 1.2px; text-decoration: none; cursor: pointer; }
+  .related .act { margin-top: 0; white-space: nowrap; }
+  /* critic r4 #5: full-width action buttons on phone, one line each */
+  @media (max-width: 600px) { .related { flex-direction: column; } .related .act { display: flex; width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; } }
   .act:hover { color: #00d4ff; border-color: #00d4ff; background: rgba(0, 212, 255, 0.14); filter: none; }
 </style>

@@ -112,11 +112,13 @@ const ld = JSON.stringify({
       </form>
       <noscript>Search needs JavaScript. <a href="/cameras/">Cameras by place</a> <a href="/roads/">Cameras by road</a></noscript>
     </div>}
+    {/* critic r4 #2: nav links inside the one omnibar dock, after the search (DESIGN 3: "search + menu right") */}
+    <a class="nl" href="/map/" aria-current={route === '/map/' ? 'page' : undefined}>Map</a>
+    <a class="nl" href="/cameras/" aria-current={route === '/cameras/' ? 'page' : undefined}>All cameras</a>
+    <a class="nl" href="/layers/" aria-current={route.startsWith('/layers/') ? 'page' : undefined}>Layers</a>
+    <a class="nl" href="/sources/" aria-current={route === '/sources/' ? 'page' : undefined}>Sources</a>
+    {GUIDES.length > 0 && <a class="nl" href="/guides/" aria-current={route === '/guides/' ? 'page' : undefined}>Guides</a>}
     </div>
-    <a href="/map/" aria-current={route === '/map/' ? 'page' : undefined}>Map</a>
-    <a href="/cameras/" aria-current={route === '/cameras/' ? 'page' : undefined}>All cameras</a>
-    <a class="wide" href="/layers/" aria-current={route.startsWith('/layers/') ? 'page' : undefined}>Layers</a>
-    {GUIDES.length > 0 && <a href="/guides/" aria-current={route === '/guides/' ? 'page' : undefined}>Guides</a>}
   </header>
   <main id="main" tabindex="-1">
     {crumbs.length > 0 && (
@@ -135,7 +137,7 @@ const ld = JSON.stringify({
   <footer>
     <p>Official camera lists and public live data on an open-source 3D globe, each linked to its source; no ads, no cookies, no stored camera images, {route === '/map/' ? 'but the globe frame loads fonts and map pictures from other hosts (see Privacy)' : 'no other third-party scripts or fonts on our own pages'}.</p>
     <details class="credits"><summary>Data credits and licences</summary><p>Camera data: official agency lists, among them Caltrans (California Department of Transportation) for California and DriveBC (Government of British Columbia) for British Columbia; every source is credited below. Each camera links to the official source. {SITE_NAME} shows no camera images, thumbnails or video: link-out only. California licence terms are not yet confirmed; the British Columbia camera list and road events are under the Open Government Licence - British Columbia, which does not say whether the pictures are covered.{(gev.some(Boolean) || fi || qc || tor || cgy || hk || is || atx || ldn || nsw || tw || ia || ga || a22 || sg || bra || mad || src_citalu || src_medellin || src_mdchart || src_taiwanwra) && <> Credits for the other countries: {[...gev, fi, qc, tor, cgy, hk, is, atx, ldn, nsw, tw, ia, ga, a22, sg, bra, mad, src_citalu, src_medellin, src_mdchart, src_taiwanwra].filter(Boolean).map((s, i) => <>{i ? '; ' : ''}{s.attribution} (<a href={s.licenseUrl}>licence</a>)</>)}. Changes by us: road, direction and place are read from the agency text and repeated positions are left out.</>}</p></details>
-    <p><a href="/data/">Download the camera lists (CSV)</a>. <a href="/sources/">Sources and licences</a>. <a href="/privacy/">Privacy</a>. <a href="/about/">About, contact and removals</a>. <a href="/status/">Status</a>. <a href="/saved/">Saved cameras</a>. <a href="/passes/donner-pass/">Donner Pass</a>.</p>
+    <nav class="foot" aria-label="Site"><a href="/sources/">Sources &amp; licences</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/status/">Status</a><a href="/data/">Download (CSV)</a><a href="/saved/">Saved cameras</a></nav>
   </footer>
   <script>
     import { initSearchUi } from '../lib/search-ui.mjs';

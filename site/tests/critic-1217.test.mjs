@@ -25,7 +25,7 @@ test('#2 /map/ shows only the last stage reached: "Globe drawn" never before gev
 });
 test('#3 #6 one main action per section: the globe frame has a text button, related are plain action buttons', () => {
   assert.doesNotMatch(globe, /class="cta/); assert.doesNotMatch(globe, /lg-open/);
-  assert.match(page, /\.act \{[^}]*background: rgba\(255, 255, 255, 0\.05\); border: 1px solid rgba\(255, 255, 255, 0\.14\); border-radius: 7px;/);
+  assert.match(page, /\.act \{[^}]*background: rgba\(255, 255, 255, 0\.05\); border: 1px solid rgba\(255, 255, 255, 0\.14\); border-radius: 10px;/);
   assert.doesNotMatch(page, /\.act \{[^}]*rgba\(0, 212, 255, 0\.1\)/, 'related are not primary');
 });
 test('#4 the still frame is as wide as the still', () => {

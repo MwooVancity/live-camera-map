@@ -7,6 +7,7 @@ import FreeLine from '../../components/FreeLine.astro';
 import LiveWall from '../../components/LiveWall.astro';
 import RoadBlock from '../../components/RoadBlock.astro';
 import { SITE_NAME } from '../../config.mjs';
+import { PASSES, passCams } from '../../lib/passes.mjs';
 import { cameras as allCameras, countsBy, registryDateOf, sources, loadedDistricts } from '../../lib/data.mjs';
 import { curatedRoads, curatedCities, curatedPlaces, slugify, cityRoute as cityRouteOf, isIndexable, roadCams, ROAD_INDEX_MIN } from '../../lib/pages.mjs';
 import { roadSlug } from '../../../../ops/importers/lib/registry.mjs';
@@ -69,7 +70,7 @@ const towns = stretchTowns(here, ord.along);
   <h1>{road} traffic cameras: {n}</h1>
   <FreeLine />
   <LiveWall cams={here} health={loadHealth()} title={`Live on ${road} now`} pool={24} spread="city" />
-  <p class="jump"><a href="#camera-list">Camera list</a>{live.length > 0 && <a href="#alerts">Alerts</a>}</p>
+  <p class="jump"><a href="#camera-list">Camera list</a>{live.length > 0 && <a href="#alerts">Alerts</a>}{PASSES.filter((p) => p.roadSlug === slug && passCams(p, allCameras).length >= 3).map((p) => <a href={`/passes/${p.slug}/`}>{p.name}</a>)}</p>{/* pass pages linked from their road (footer link removed, critic r4 #6) */}
   <p class="notice">Do not use this page while driving.</p>
   {towns.length >= 4 && <form class="filters panel" data-stretch hidden aria-label="Show one stretch of this road">
     <h2>Which stretch?</h2>
