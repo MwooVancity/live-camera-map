@@ -31,6 +31,8 @@ const checks = [
   ['app-code-revalidates', '/src/main.js', (r) => (r.status === 200 && /no-cache/i.test(r.headers['cache-control'] || '')) || `status ${r.status}, Cache-Control "${r.headers['cache-control'] || ''}" lets browsers keep stale app code`],
   ['vite-virtual-200', '/@id/__x00__plugin-vue:export-helper', (r) => r.status === 200 || `expected 200, got ${r.status} (map hangs on its splash)`],
   ['restricted-route-blocked', '/api/ghostmaps/catalog', (r) => r.status === 403 || `expected 403, got ${r.status} (restricted source may be live)`],
+  // Owner-approved Open-Meteo route (data/owner-approvals.json open-meteo): a 403 means it was blocked again by mistake.
+  ['approved-route-open', '/api/weather-effects?latitude=46.2&longitude=6.87&exactPoint=1', (r) => r.status !== 403 || 'got 403 (owner-approved route blocked)'],
 ];
 
 let failed = 0;

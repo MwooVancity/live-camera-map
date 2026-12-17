@@ -34,3 +34,16 @@ console.log(`workflow-audit: ${Object.keys(wfs).length} workflows OK`);
   assert.match(h, /healthcheck\.mjs "\$\{HEALTH_BASE_URL:-https:\/\/live\.godsatlas\.com\}"/, 'map host always checked');
   for (const f of ['rollback-drill.yml', 'gev-install-test.yml']) assert.doesNotMatch(wfs[f], /^\s*(schedule|push|pull_request|workflow_run):/m, f + ' is hand-started only');
 }
+
+// 12-17 reviewer: an approved route answering 403 must fail the post-deploy health check.
+{
+  const { createServer } = await import('node:http');
+  const { fileURLToPath } = await import('node:url');
+  const { execFile } = await import('node:child_process');
+  const srv = createServer((q, s) => { s.statusCode = 403; s.end(); }).listen(0);
+  await new Promise((r) => srv.once('listening', r));
+  // async: a sync child would block this process's server (healthcheck hangs).
+  const out = await new Promise((r) => execFile(process.execPath, [fileURLToPath(new URL('ops/monitoring/healthcheck.mjs', root)), `http://127.0.0.1:${srv.address().port}`], (e, so) => r(so)));
+  srv.close();
+  assert.match(out, /HEALTH FAIL approved-route-open/, 'healthcheck must fail when /api/weather-effects answers 403');
+}
