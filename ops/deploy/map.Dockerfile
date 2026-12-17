@@ -5,9 +5,13 @@
 # Context = this repo; map.Dockerfile.dockerignore keeps it to ops/deploy and our logo.
 ARG BASE=gev-pinned:current
 FROM ${BASE}
+# Settings the engine writes into the page at BUILD time (gev/build/vite.js:269-280, embed-framing.js:39; verifier c36b50d):
+# without them the built map has no Mapillary layer and no framing rule. All public by design (gev/SECURITY.md); no secrets here.
+ARG MAPILLARY_CLIENT_TOKEN=
+ARG GEV_EMBED_FRAME_ANCESTORS=
 COPY --chown=node:node ops/deploy /ga/ops/deploy
 COPY --chown=node:node site/public/logo.svg /ga/site/public/logo.svg
 # Our vite config adds our Data Library layers and stubs restricted data; rebrand-dist renames to God's Atlas, removes
 # restricted files and exits 1 if restricted data is still in the output, which fails this image build.
-RUN GEV_DIR=/app NODE_OPTIONS=--max-old-space-size=1536 ./node_modules/.bin/vite build --configLoader native --config /ga/ops/deploy/gev-static.vite.config.mjs \
+RUN MAPILLARY_CLIENT_TOKEN="$MAPILLARY_CLIENT_TOKEN" GEV_EMBED_FRAME_ANCESTORS="$GEV_EMBED_FRAME_ANCESTORS" GEV_DIR=/app NODE_OPTIONS=--max-old-space-size=1536 ./node_modules/.bin/vite build --configLoader native --config /ga/ops/deploy/gev-static.vite.config.mjs \
  && node /ga/ops/deploy/rebrand-dist.mjs /app/dist

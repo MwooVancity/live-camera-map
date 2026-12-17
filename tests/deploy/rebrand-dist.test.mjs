@@ -102,4 +102,9 @@ test('the image build runs the check: vite build, then rebrand-dist, in one RUN 
   assert.match(d, /RUN [^\n]*vite build [^\n]*\\\n && node \/ga\/ops\/deploy\/rebrand-dist\.mjs \/app\/dist/);
   const ignore = readFileSync(new URL('../../ops/deploy/map.Dockerfile.dockerignore', import.meta.url), 'utf8');
   assert.match(ignore, /^ops\/deploy\/\.env$/m); // the server's .env never goes into an image
+  // every setting the engine reads at build time reaches the image build (verifier c36b50d: Mapillary was lost)
+  const pv = readFileSync(new URL('../../ops/deploy/docker-compose.preview.yml', import.meta.url), 'utf8');
+  for (const k of ['MAPILLARY_CLIENT_TOKEN', 'GEV_EMBED_FRAME_ANCESTORS']) {
+    assert.ok(d.includes(`ARG ${k}=`), k); assert.ok(d.includes(`${k}="$${k}"`), k); assert.ok(pv.includes(`\n        ${k}: `), k);
+  }
 });
