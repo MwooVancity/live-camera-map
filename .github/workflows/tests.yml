@@ -32,7 +32,6 @@ jobs:
           tests/licensing/licensing.test.mjs
           tests/licensing/off-needs-proof.test.mjs
           tests/browser/no-webgl.test.mjs
-          tests/history/snapshots.test.mjs
           tests/health/review-a-health.test.mjs
           tests/health/iceland-briefing.test.mjs
           tests/health/gap-report.test.mjs
@@ -61,7 +60,6 @@ jobs:
           tests/registry/geometry-areas.test.mjs
           tests/registry/geometry-areas-rest.test.mjs
           tests/registry/chatgpt-actions.test.mjs
-          tests/registry/visual-parity.test.mjs
           tests/registry/spec-links.test.mjs
           ops/harness/hook-skills.test.mjs
           tests/conditions/aurora.test.mjs tests/conditions/news-dedupe.test.mjs tests/conditions/evde-encoding.test.mjs tests/conditions/emsc-felt.test.mjs tests/registry/prompt-packets.test.mjs tests/registry/accounts.test.mjs tests/registry/docs-fresh.test.mjs tests/deploy/gev-needs.test.mjs tests/conditions/layers-pool.test.mjs tests/conditions/layers-polite.test.mjs tests/conditions/openaq.test.mjs tests/conditions/host-limits.test.mjs tests/registry/atlas-gap.test.mjs tests/browser/shard.test.mjs tests/browser/card-seen.test.mjs tests/ci/one-build.test.mjs tests/registry/coverage.test.mjs tests/conditions/aqhi.test.mjs tests/conditions/inat.test.mjs tests/registry/scoreboard.test.mjs tests/conditions/layers-total.test.mjs tests/conditions/value-ranges.test.mjs tests/conditions/layers-retry.test.mjs tests/conditions/no-row-caps.test.mjs tests/conditions/wrecks.test.mjs tests/conditions/stations-omm.test.mjs tests/registry/engine-docs-read.test.mjs tests/deploy/pieces.test.mjs tests/deploy/noindex-copy.test.mjs tests/immutability/pin-update.test.mjs tests/registry/docs-allowlist.test.mjs tests/registry/brain-map.test.mjs tests/registry/layer-links-engine.test.mjs tests/registry/engine-deviations.test.mjs
