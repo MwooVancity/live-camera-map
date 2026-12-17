@@ -14,7 +14,7 @@ jobs:
   site:
     # 12-16: no continue-on-error: a failed build or test turns the run red (it hid a broken site for days; tests/deploy/red-runs.test.mjs)
     runs-on: ubuntu-latest
-    timeout-minutes: 70 # 2026-12-10 the 40-min limit cancelled a run: 8+ tests each do a full build (4-9 min on CI); plan: make them share one build
+    timeout-minutes: 20 # 12-17: whole run measured 5-6 min (run 50108742170); tests share one build now
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # the build reads country outlines from the pinned upstream map (globe-borders.json); without it every build failed (12-08)
