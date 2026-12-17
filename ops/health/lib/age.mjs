@@ -21,7 +21,7 @@ export function effectiveStatus(rec, nowMs, asofMs = NaN, maxH = MAX_CHECK_AGE_H
   return age === null || age > maxH ? 'unknown' : s;
 }
 
-// "last checked 5 h ago" / "last checked 3 days ago" / '' when the camera has never been checked. Whole hours, rounded down.
+// "last checked 5 h ago" / "last checked 3 d ago" / '' when never checked. Engine words and rounding (site/src/lib/home-now.mjs ago).
 export function checkedAgoText(rec, nowMs) {
   const t = Date.parse((rec && rec.lastChecked) || '');
   if (!Number.isFinite(t)) return '';
