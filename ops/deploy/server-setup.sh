@@ -42,25 +42,29 @@ git -C gev cat-file -e "$base^{commit}" 2>/dev/null || git -C gev fetch origin
 git -C gev checkout --quiet "$base"
 [ -z "$(git -C gev status --porcelain)" ] || { echo "gev/ has local changes: refusing to build" >&2; exit 1; }
 
-# GA_BUILD: a new commit recreates gev, which then builds once (docker-compose.preview.yml); restarts only serve.
+# GA_BUILD: a new commit recreates gev from the newly built map image (map.Dockerfile); restarts only serve.
 printf 'GEV_ALLOWED_HOSTS=%s\nGEV_EMBED_FRAME_ANCESTORS=%s\nGEV_IMAGE_TAG=current\nGA_BUILD=%s\n' "$host" "$origin" "$(git rev-parse HEAD)" > ops/deploy/.env
 
 # Keep the running image for rollback (runbook "Rollback").
-old="$(docker image inspect gev-pinned:current --format '{{.Id}}' 2>/dev/null || true)"
+old="$(docker image inspect ga-map:current --format '{{.Id}}' 2>/dev/null || true)"
 # Tag it now: once the rebuild moves :current, an untagged old image can be removed before we tag it (deploy 2026-12-06 failed so).
-[ -n "$old" ] && docker tag "$old" gev-pinned:pending-rollback
+[ -n "$old" ] && docker tag "$old" ga-map:pending-rollback
 # Free keys (AISSTREAM_API_KEY, FIRMS_MAP_KEY, MAPILLARY_CLIENT_TOKEN, OPENAQ_API_KEY) and TUNNEL_TOKEN arrive as environment variables
 # from the deploy workflow (`sudo -E`); compose reads them from the environment, so they are never written to disk here.
 profile=""; [ -n "${TUNNEL_TOKEN:-}" ] && profile="--profile tunnel"
 # Finished build with our layers and God's Atlas name, not the Vite dev server (owner 2026-12-11 kept the server; SPEC S16).
 files="-f ops/deploy/docker-compose.yml -f ops/deploy/docker-compose.preview.yml"
-docker compose $files $profile up -d --build --wait --wait-timeout 900
+# 12-17: build both images FIRST (engine base, then our finished map). A failed build or restricted-data check stops here,
+# before any container is replaced, so the running map keeps serving (set -e above ends the script).
+docker compose -f ops/deploy/docker-compose.yml build gev
+docker compose $files build gev
+docker compose $files $profile up -d --wait --wait-timeout 900
 # The proxy rules are a mounted file: a running nginx keeps the old ones (and gev's old address) until it is recreated.
 docker compose $files $profile up -d --no-deps --force-recreate --wait --wait-timeout 120 proxy
 # Only a healthy deploy of a NEW image moves the rollback copy; a re-run of the same image must not overwrite it.
-new="$(docker image inspect gev-pinned:current --format '{{.Id}}')"
-if [ -n "$old" ] && [ "$old" != "$new" ]; then docker tag gev-pinned:pending-rollback gev-pinned:previous; fi
-[ -n "$old" ] && docker rmi gev-pinned:pending-rollback >/dev/null 2>&1 || true
+new="$(docker image inspect ga-map:current --format '{{.Id}}')"
+if [ -n "$old" ] && [ "$old" != "$new" ]; then docker tag ga-map:pending-rollback ga-map:previous; fi
+[ -n "$old" ] && docker rmi ga-map:pending-rollback >/dev/null 2>&1 || true
 echo "UP: http://127.0.0.1:8080 serves $host"
 docker stats --no-stream --format '{{.Name}} {{.MemUsage}} {{.CPUPerc}}' || true
 df -h / | tail -1

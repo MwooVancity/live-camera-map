@@ -1,0 +1,5 @@
+*
+!ops/deploy
+!site/public/logo.svg
+ops/deploy/.env
+ops/deploy/.env.*

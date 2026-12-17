@@ -161,16 +161,22 @@ test('proxy: no unused nginx.conf, no /src|@vite|@id cache rule', () => {
 });
 
 // Audit 12-17 #1, #2: a restart only serves (build guarded by a marker), a new commit recreates gev, no mem_limit until measured.
-test('preview: build once per container, small serve heap, no unmeasured mem_limit, GA_BUILD written by server-setup', () => {
+test('preview: the map is built into its image, start only serves; small serve heap, no unmeasured mem_limit, GA_BUILD written by server-setup', () => {
   const pv = read('ops/deploy/docker-compose.preview.yml'), gev = parse(pv).services.gev;
   const cmd = gev.command.join(' ');
-  assert.match(cmd, /\[ -f dist\/\.ga-built \] \|\| \{ NODE_OPTIONS=--max-old-space-size=1536 \.\/node_modules\/\.bin\/vite build [^}]*rebrand-dist\.mjs \/app\/dist && touch dist\/\.ga-built; \} && exec \.\/node_modules\/\.bin\/vite preview/);
+  assert.equal(gev.build.dockerfile, 'ops/deploy/map.Dockerfile');
+  assert.doesNotMatch(cmd, /vite build/); // 12-17: no build at start, so a failed build can never leave the map down
+  assert.match(cmd, /exec \.\/node_modules\/\.bin\/vite preview /);
   const heap = Number(/--max-old-space-size=(\d+)/.exec(gev.environment.NODE_OPTIONS)[1]);
   assert.ok(heap <= 1024, `serve heap ${heap} MB`);
   // mem_limit stays absent until a build's peak is measured (a cap could kill the build and loop).
   assert.equal(gev.mem_limit, undefined, `mem_limit ${gev.mem_limit} set before the build peak was measured`);
   assert.equal(gev.environment.GA_BUILD, '${GA_BUILD:-unknown}');
   const setup = read('ops/deploy/server-setup.sh');
+  // 12-17: both images are built before 'up' replaces anything
+  const b1 = setup.indexOf('docker-compose.yml build gev'), b2 = setup.indexOf('$files build gev'), up = setup.indexOf('$files $profile up -d --wait');
+  assert.ok(b1 > 0 && b2 > b1 && up > b2, 'build base, build map, then up');
+  assert.doesNotMatch(setup.slice(up, setup.indexOf('\n', up)), /--build/);
   assert.match(setup, /GA_BUILD=%s\\n' "\$host" "\$origin" "\$\(git rev-parse HEAD\)" > ops\/deploy\/\.env/);
   assert.ok(!/4 GB RAM/.test(setup) && /1\.87 GiB/.test(setup));
 });

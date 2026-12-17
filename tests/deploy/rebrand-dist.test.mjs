@@ -97,7 +97,9 @@ test('a missing restricted source folder fails closed (the content check would b
   rmSync(up, { recursive: true, force: true });
 });
 
-test('the container build runs the check: vite build, then rebrand-dist, before the build marker', () => {
-  const y = readFileSync(new URL('../../ops/deploy/docker-compose.preview.yml', import.meta.url), 'utf8');
-  assert.match(y, /vite build [^']*&& node \/ga\/ops\/deploy\/rebrand-dist\.mjs \/app\/dist && touch dist\/\.ga-built/);
+test('the image build runs the check: vite build, then rebrand-dist, in one RUN that fails the image (12-17)', () => {
+  const d = readFileSync(new URL('../../ops/deploy/map.Dockerfile', import.meta.url), 'utf8');
+  assert.match(d, /RUN [^\n]*vite build [^\n]*\\\n && node \/ga\/ops\/deploy\/rebrand-dist\.mjs \/app\/dist/);
+  const ignore = readFileSync(new URL('../../ops/deploy/map.Dockerfile.dockerignore', import.meta.url), 'utf8');
+  assert.match(ignore, /^ops\/deploy\/\.env$/m); // the server's .env never goes into an image
 });

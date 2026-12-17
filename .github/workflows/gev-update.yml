@@ -72,7 +72,10 @@ jobs:
           GEV_ALLOWED_HOSTS: localhost
           GEV_EMBED_FRAME_ANCESTORS: http://localhost:8080
         run: |
-          docker compose -f ops/deploy/docker-compose.yml up -d --build --wait --wait-timeout 900 gev proxy
+          # 12-17: the same images and order as server-setup.sh (was: the engine dev server only, not what live runs)
+          docker compose -f ops/deploy/docker-compose.yml build gev
+          docker compose -f ops/deploy/docker-compose.yml -f ops/deploy/docker-compose.preview.yml build gev
+          docker compose -f ops/deploy/docker-compose.yml -f ops/deploy/docker-compose.preview.yml up -d --wait --wait-timeout 900 gev proxy
           mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y > /dev/null && npm i --no-audit --no-fund playwright-core@1.56.0
           BRAND_WARN="$RUNNER_TEMP/brand-leak.txt" node "$GITHUB_WORKSPACE/ops/deploy/map-smoke.mjs" http://localhost:8080/
       - id: ok
