@@ -1,5 +1,5 @@
 {
-  "_note": "Engine docs read to the last line (CLAUDE.md Engine first). Whole-engine read 12-12: 2 workflow passes (26 + 67 parts) + DATA_SOURCES.md 151-851; findings docs/archive/engine-read-2026-12-12.md. A file that changes or appears upstream fails tests/registry/engine-docs-read.test.mjs until read again.",
+  "_note": "Engine docs read to the last line (CLAUDE.md Engine first). PARTIAL engine read 12-12 (corrected 12-17: only the files listed here were read in full, 50 of 5,967; the rest were agent skims, which count as not read): 2 workflow passes (26 + 67 parts) + DATA_SOURCES.md 151-851; findings docs/archive/engine-read-2026-12-12.md. A file that changes or appears upstream fails tests/registry/engine-docs-read.test.mjs until read again.",
   "readOn": "2026-12-12",
   "files": {
     "gev/docs/APPLICATION.md": 619,
