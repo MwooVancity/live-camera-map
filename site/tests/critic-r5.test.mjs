@@ -28,7 +28,8 @@ test('#5 quake cards carry the engine depth-band colours', () => {
   for (const c of ['#ff4d5e', '#ffa033', '#ffd84a', 'rgb(176,176,176)']) assert.ok(layer.includes(`'${c}'`), c);
   assert.match(layer, /<i class="mag" style=/);
 });
-test('#6 picture panel uses the full content width, still centred with object-fit contain', () => {
-  assert.doesNotMatch(globe, /max-width:\$\{still\.w\}px/);
+test('#6 picture frame is as wide as the still (verifier 84bae21: full width left wide black bands); the live globe resets it', () => {
+  assert.match(globe, /max-width:\$\{still\.w\}px/);
+  assert.match(globe, /f\.style\.maxWidth = ''/);
   assert.match(globe, /\.lg img \{[^}]*object-fit: contain;/);
 });

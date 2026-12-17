@@ -31,6 +31,8 @@ RULE 9 RISK 12-17: served dist/data/odbl/viewpoints.json has OSM viewpoint named
 IMPORTERS 12-17 (deploy 49979459001, red step fired first time): taiwanwra made optional (verifier bbfede9: also ECONNRESET from laptop = site down/geo-block, not GitHub; fix why text, keep error cause in log, RE-CHECK BY 2026-12-24 else drop its pages);
   nws per-city forecast fails because our 'forecast old' rule rejects normal NWS update gaps (4/15 written locally): loosen to NWS's own cadence + test; tfl licence page 403 (never retry): check terms page by hand once. Hand deploy took 25 min: measure.
 VERIFIER 9fcf186 (PASS): no test on printed 'Issued by NWS' line, missing-time case untested, assumes +00:00; check live city page with forecast after deploy.
+GRAPHIFY 12-17: ops graph refreshed (graphify update: 1439 nodes, 3005 edges, 78 communities; audit item 22 done). God nodes commitSource 61, robotsAllows 50, fetchText 50 = audit item 15 (importers copy one pattern) confirmed.
+TEMPLATE r6 12-17 (84bae21 + revert of full-width frame): tab labels fixed (page was wider than screen), one name set Globe/Cameras/Layers/Sources. Unseen: quake depth-colour bars (no local data). Phone shots: ops/reports/phone-shot.mjs. Wider globe capture would allow full-width frame.
 OPEN other: engine hashed assets no-cache (set immutable); map search coords only; no-WebGL frame on layer pages; brand tests skip when unbuilt; commercial gate before ads; wildfire coverage note; status 90% vs catalogue; region slugs calgary/laval, montreal dup.
 LOGO: interim cyan ring live; NEXT design a God's Atlas mark, phone + desktop shots, critic PASS, replace site/public/logo.svg.
 HOW WE CHECK: SPEC S41 + ARCHITECTURE.md "How a change is proven" (owner 12-16: screenshots are part of the design). Todo: review step for flagged shots; 10-layer screenshot gate in gev-update.
@@ -45,19 +47,6 @@ STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stoppi
 - DESIGN BAR (owner 12-14): every page and layer must be beautiful and look like the engine (dark HUD, cyan, mono labels). Shoot engine reference (phone+desktop); critic judges match to engine side by side (never picks a look); REJECT = fix + re-shoot. Engine first; deviation only with measured proof, recorded in DESIGN.md 2b. Shared fixes go in the one site stylesheet.
 - P2f OPEN: 10 visitor walkthroughs on a phone browser + fresh critic (full text: docs/archive/PLAN-archive-2026-12-15.md).
 - P2g EVERY LAYER (owner 12-14: too many layers to trust spot checks): one grid data/layer-matrix.json, a row per layer: page loads with data+date, fresh or marked old, draws on globe (phone+desktop), card opens with credit+link, screenshot looked at. Filled from browser-layers run + site tests + critic batches of 10. Plan.md shows N of M fully pass + the failing list.
-- P2h GAPS not covered elsewhere (owner 12-14 "list literally everything"):
-  visitors: site logo (cyan target) differs from engine logo (eye+globe); visitor counts exist (Cloudflare, no cookies; 12-14 correction) but nobody reads them; visitor JS errors unseen; map on slow phone/3G untested; server-down message untested; no share pictures; English only.
-  google: thin-page risk on 174 indexable pages (sample with content-quality-auditor); demand unproven (own rule: 1 page, then 25, Search Console day 1); no competitor benchmark (W7).
-  money: no plan; OpenSky non-commercial, Esri terms, OpenAQ no-compete all clash with ads.
-  legal: terms-of-use page unchecked; attributions page completeness (ODbL); 54 licence emails unanswered.
-  ops: no outage alert reaches owner (phone push, not email); no owner restart page; Hetzner/Cloudflare costs and limits unchecked; Open Waters personal token can stop; no npm audit; snow 60.7 in shown as-is.
-  P2h OWNER: phone push alert when the site is down (free uptime service, your account); lawyer-level terms page if you want one; Hetzner bill and Cloudflare plan limits (your accounts).
-  process: engine reference shots (only 1 so far); find tests that test nothing (3 found 12-14); 42 old worktrees.
-- P2g OPEN test fault 12-15: zoom finder misses points that are on screen (flights phone shot shows thousands, note says none); weather-cyclones true miss (storms are SH, view opens on N America). Tried adding Entity/dataSource scan: still missed flights and hit the 4-min cap on fire-perimeters+cyclones desktop; reverted. Next: probe what primitive flights use.
-  16 no-card: 6 are -all dot layers (known, after launch); 10 engine layers (radio, rocket-launches, transit, rail, shipwrecks; phone+desktop): real-tap check in P2f walkthroughs.
-  Test notes: "no Data Layers button" (110) was the test (phone tab is "Layers"): fixed 12-14, local run earthquakes phone+desktop clean. No search box 49: FIXED 12-15 in the test (live map has the box; 40 of 49 had a card open that took the click; test now presses Escape first; heritage+evde 4/4 found it).
-  The other 9 were slow-runner views (60 s+ load). NEW 12-15: phone still notes "no Data Layers panel button" (heritage, evde): find the real phone tab name.
-  Still to triage: 66 tiles not loaded in 60 s, 49 no search box, 35 zoomed at centre, 23 drawer did not close, 13 hit 4-min cap.
 - P3 final report: only OWNER / BLOCKED left, each with its next action. Then owner says "go live".
 
 ## Where open items live (counts 12-14; re-count when a phase ends)

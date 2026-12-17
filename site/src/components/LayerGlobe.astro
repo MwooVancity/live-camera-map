@@ -3,7 +3,7 @@
 // No WebGL: the frame never goes dead; it keeps the still (if this layer has one) and a link to the full globe.
 const { href, still } = Astro.props;
 ---
-<figure class="lg" data-href={href}>{/* critic r5 #6: full content width like /map/; the still is centred (object-fit contain) */}
+<figure class="lg" data-href={href} style={still ? `max-width:${still.w}px` : undefined}>{/* verifier 84bae21: full width left wide black bands; the frame is as wide as the still, the live globe (on tap) takes full width */}
   {still && <a class="lg-still" href={href}><img data-own src={still.src} width={still.w} height={still.h} alt={still.alt} loading="eager" /></a>}{/* #1: the still opens the same globe as the main action */}
   {still && <figcaption>{still.caption}</figcaption>}{/* critic r5 #4: caption directly under the picture */}
   <div class="lg-bar">
@@ -19,7 +19,7 @@ const { href, still } = Astro.props;
     btn.addEventListener('click', () => {
       const fr = document.createElement('iframe');
       fr.className = 'map'; fr.src = f.dataset.href!; fr.title = 'Live 3D globe'; fr.allow = 'fullscreen';
-      f.querySelector('.lg-still')?.remove(); f.querySelector('figcaption')?.remove(); btn.remove(); f.prepend(fr);
+      f.style.maxWidth = ''; f.querySelector('.lg-still')?.remove(); f.querySelector('figcaption')?.remove(); btn.remove(); f.prepend(fr);
     });
   }
 </script>
