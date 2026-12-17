@@ -43,8 +43,12 @@ export const ODBL = ['flights', 'cityplanes', 'milair', 'powerplants', 'viewpoin
 export const MAX_AGE_H = { evocm: 2160, nukeout: 168, /* 12-14: EIA daily outage report lags; card shows its date */ jmacams: null, parks: null, viewpoints: null, peaks: null, imocams: 12, mines: null, powerplants: null, rivercams: 12, phenocam: 72, sun: 6, evfr: 1440, inat: 24, npscams: 48, nuclear: null, snowdepth: 36, gbif: 240, ports: null, seaice: 120, no2: 120, epic: 168, buoycams: 6, argo: 72, wind_us: null, bolides: 2160, travel: 72, faastatus: 3, borderwait: 3, jmawarn: 6, evde: 1440, spacewx: 6, coral: 96, rivflood: 6, wmowarn: 6, meteors: 72, fuelfr: 24, heritage: null, dwdwarn: 6, milair: 6, sondes: 6, pegel: 6, safecast: 48, airports: null, floodeng: 6, tsunami: null, gvp: null, tides: 24, volcanoes: null, eonet: 240, bikes: 3, transitus: 3, trainsus: 3, whales: 96, news: 36, emscfelt: 24, drought: 240, aurora: 3, cityplanes: 6, caalerts: 6, trains: 3, flights: 6, airquality: 12, ships: 6, cyclones: 12, radio: 720, alerts: 6, aqhi: 12, wind: 24, quakes: 24, fires: 24, heat: 24, stations: 96, launches: 72, airspace: 168, wrecks: 720, dams: null, datacenters: null };
 // 12-14: parsed once per file version (41 MB; each of 270 city pages parsed it twice = 2 s a page, 10.5 min a build). Callers must not mutate it.
 const layersMemo = new Map();
+// HARD RULE 9 (owner 12-16): no page or served file ever shows "God's Eye". Source rows can carry it (OSM viewpoint n6454457185
+// is named "God's eye"); every string in every row is rewritten once here, so pages and /data/ exports both get the clean text.
+export const BRAND = /god['’`]?s[\s-]*eye/gi;
+const scrub = (v) => typeof v === 'string' ? v.replace(BRAND, 'Viewpoint') : Array.isArray(v) ? v.map(scrub) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, scrub(x)])) : v;
 export const loadLayers = (file = process.env.LAYERS_FILE || resolve('..', 'data', 'conditions', 'layers.json')) => {
-  try { const key = `${file}|${statSync(file).mtimeMs}`; if (!layersMemo.has(key)) layersMemo.set(key, JSON.parse(readFileSync(file, 'utf8')).parts || {}); return layersMemo.get(key); } catch { return {}; }
+  try { const key = `${file}|${statSync(file).mtimeMs}`; if (!layersMemo.has(key)) layersMemo.set(key, scrub(JSON.parse(readFileSync(file, 'utf8')).parts || {})); return layersMemo.get(key); } catch { return {}; }
 };
 // One clock for the whole build: a layer near its age limit must not be fresh on one page and stale on the next (12-10: an orphan page failed the site tests).
 export const BUILD_NOW = new Date();
