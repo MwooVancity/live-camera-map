@@ -19,6 +19,7 @@ const { href, still, src } = Astro.props; // src: the engine's own ?embed=1 addr
     btn.addEventListener('click', () => {
       const fr = document.createElement('iframe');
       fr.className = 'map'; fr.src = f.dataset.href!; fr.title = 'Live 3D globe'; fr.allow = 'fullscreen';
+      fr.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox'); fr.referrerPolicy = 'no-referrer'; // same as the /map/ frame (verifier 6ac0a4e)
       f.style.maxWidth = ''; f.querySelector('.lg-still')?.remove(); f.querySelector('figcaption')?.remove(); btn.remove(); f.prepend(fr);
     });
   }

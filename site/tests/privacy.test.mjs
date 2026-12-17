@@ -126,3 +126,13 @@ test('S30: the globe frame is named for screen readers and every layer is reacha
   assert.match(m, /<iframe class="map" title="3D globe: live layers/);
   assert.match(m, /<a href="\/layers\/">Every layer as a page<\/a>/);
 });
+
+// frames made by script on tap are not in the built HTML: check the component source (verifier 6ac0a4e)
+test('the tap-to-load globe frame has the same sandbox and referrer policy as the /map/ frame', () => {
+  const src = readFileSync(resolve('src/components/LayerGlobe.astro'), 'utf8');
+  const map = readFileSync(resolve('src/pages/map/index.astro'), 'utf8');
+  const box = map.match(/sandbox="([^"]+)"/)[1];
+  assert.ok(src.includes(`setAttribute('sandbox', '${box}')`), 'sandbox differs from /map/');
+  assert.ok(src.includes("referrerPolicy = 'no-referrer'"));
+  assert.equal((src.match(/createElement\('iframe'\)/g) || []).length, 1);
+});
