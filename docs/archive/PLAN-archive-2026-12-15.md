@@ -164,3 +164,7 @@ FROZEN FEEDS 12-17: fixed (aabd624, 0577edc, a6c4ea5, bcd97eb; full note archive
 - ops/harness/failures.jsonl: 35 past mistakes, each with a guard (2 guards dead: P2b).
 - Also: data/source-permissions.json (licence rows), data/owner-approvals.json, data/engine-deviations.json, docs/archive/ (old plans).
 
+## Moved from plan.md 2026-12-17 (finished or superseded by the DONE 12-17 line)
+ENGINE AUDIT 12-17 (owner: 'fix everything you missed'; fresh adversarial agent, 12 items). DONE 546d15d+07d4bfb: engine globe tap-to-load on layer hubs + camera pages, Earth.astro deleted. Audit wrong: home uses a real globe still; /passes/ = mountain passes.
+  KEPT: ISS box, wildfire list, /map/ hash, our loader; workflow wf_1300c5fa-74f (4 builders, all NO-CHANGE with file:line proof): saved page (engine has no saved list), search (engine finds places, not our pages), /globe/ counts (computed), thin city noindex + meta noindex live.
+OPEN WATERS 12-17: linked credit live on /layers/ships/ + /sources/ (deploy 50122552561); reply sent in thread 1a270d785892148f. Their email was in Gmail Trash (check filter).
