@@ -41,9 +41,10 @@ VERIFIER 859d887 (PASS): still img max-height 70vh may band on short desktop win
 DriveBC pictures: link-only live since deploy 50022000310 (full licence note archived). OWNER go needed to email BC.
 GO-LIVE 12-17: ChatGPT NO-GO (docs/chatgpt-prompts/2026-12-17-go-live-review.md ANSWER). Gate: 4 unverified-image sources link-only; OSM share image; re-review home/hub/cities; exclude failing-importer layers; X-Robots-Tag check; 245-page thin audit; contact mail + Search Console + owner 'go live'.
 PICTURES 12-17 (913c818, verifier PASS): ALL 6,292 camera pictures now link-only (no camera source has imagePermission allowed). Ships at next deploy. Restore per source after reading its image terms: docs/source-audits/2026-12-17-camera-picture-terms.md (research running).
-PIC-IDS OPEN: fix page-gate id match (caltrans, digitraffic; wsdot/odot no row) before any restore. See docs/source-audits/2026-12-17-camera-picture-terms.md
-DEPLOY 12-17 13:47 run 50067697361 success 14 min: hazards 4 cards live (wildfires 27). Feeds 69 of 78 fresh; kept old: news (empty), cityplanes (HTTP 429, no retry), aqhi, caalerts, eonet, sun, epic, bolides (fetch failed), imocams (0). OPEN: why 6 fetch failed.
+PIC-IDS OPEN: page-gate id mismatch before any picture restore (detail archived).
+DEPLOY 12-17 13:47 run 50067697361 success 14 min: hazards 4 cards live (wildfires 27). Feeds 69 of 78 fresh; 9 kept old rows (news empty, cityplanes 429, 6 fetch failed, imocams 0). OPEN: why 6 fetch failed.
 MAP FALSE ALARM 12-17: our 61 layers were live all along; map-freshness looked for "ga-x" but the build writes `ga-x` (backticks). Fixed with ops/deploy/map-entries-check.mjs; efe99b7 force-recreate and 9f8ef9b log lines removed. OPEN: freshness red must fail the run.
+SLOW DEPLOY 12-17 run 50068363844 (schedule fired 13:51, 7 h late): camera health 893 s of ~29 min, importers 430 s, build 316 s. Health probes camera PICTURES, but pictures are link-only since 913c818. NEXT: cut health (used by labels, AltCams, filter).
 CRITIC r7b: hazards hub fixed + live (full note archived).
 FROZEN FEEDS 12-17: fixed (aabd624, 0577edc, a6c4ea5, bcd97eb; full note archived). Live after next deploy.
 OPEN other: engine hashed assets no-cache (set immutable); map search coords only; no-WebGL frame on layer pages; brand tests skip when unbuilt; commercial gate before ads; wildfire coverage note; status 90% vs catalogue; region slugs calgary/laval, montreal dup.
