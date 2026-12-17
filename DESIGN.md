@@ -6,7 +6,20 @@ One source of truth for how every page looks and works (owner 12-16: "I need a m
 Owner 12-16, site-wide: "anything that doesn't look like the engine is most likely wrong." and "Only if we can do better, but that is literally a worst case scenario."
 - Tokens: copy section 2, never invent. A value not in section 2 is wrong unless it is in the Deviations table (section 2b) with a measured reason. Guard: site/tests/engine-tokens.test.mjs.
 - Parts: every page part is the nearest engine part (section 3). No engine part fits = deviation: needs measured proof (contrast, size, task time, error rate) recorded in 2b, not an opinion.
-- Features: engine first (embed, share links, gev:view) before our own code (CLAUDE.md rule 1).
+- Features (12-17 root cause: "like the engine" was applied to looks only; embed mode sat unused for weeks): before building or reviewing ANY page part, find the engine feature in this table or in the engine's own docs (gev/README.md, gev/SECURITY.md, gev/.env.example, gev/src) and cite file:line. Not in the table = check the engine first, then add a row. Ours only when the row says why, with proof.
+
+| Engine feature (file) | Our use | Ours kept, why (proof) |
+|---|---|---|
+| Embed mode ?embed=1 (gev/src/app/embed.js, gev/SECURITY.md:140) | /map/, layer hubs, camera pages (tap to load, LayerGlobe) | - |
+| Share hash view #v=2 (gev/src/view) | every globe link (map-params.mjs) | - |
+| gev:view message (embed.js:5) | not used | view set once before load; site search opens our pages (wf_1300c5fa-74f) |
+| Layers and Data Library (ga-* entries) | our data as engine entries (ops/deploy/engine-entries.json) | - |
+| Camera layer CCTV_SOURCES_FILE (cctv/catalog.js) | our cameras on the engine layer (ga-cameras.mjs) | own importers: road, district, names the engine lacks (plan.md CAMERAS 12-17) |
+| Next pass tool (workflows/coreWorkflows.js:255) | not used | menu tool, no link-in; IssPass gives the answer on the page |
+| Place search (gev/src/search) | inside the globe | site search finds our pages, the engine does not (wf_1300c5fa-74f) |
+| Pinned tab (ui/stores/pinned.js) | inside the globe | /saved/ keeps roads and page saves (wf_1300c5fa-74f) |
+| Loading screen (index.html:45) | hidden by embed mode | our loading bar on /map/ (owner asked) |
+| Perimeters layer (layers/perimeters.js) | globe on hazards pages | WildfireList: per-place text answer |
 - Reviewers (ChatGPT, critic, Claude) judge whether a page MATCHES the engine and works; they never choose a colour, font, size or part. A review that proposes a non-engine look is overruled unless it brings measured proof.
 The site was redesigned ~7 times in ~10 days. This design is FROZEN for first release. A change needs a documented defect, evidence, or an owner request, and edits this file first. One build, not three prototypes. Spare height stays unused.
 

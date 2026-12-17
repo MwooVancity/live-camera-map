@@ -15,6 +15,7 @@ How, not what (that is SPEC.md). Checked against files and the live site 2026-12
 3. Owner-approved non-commercial sources: `data/owner-approvals.json` (ends when ads start).
 
 ## How a change is proven (SPEC S41)
+0. Name the engine feature reused, or the DESIGN.md 0 table row saying why ours stays.
 1. Server: each data route answers real data (count > 0), not just 200; one request at a time.
 2. Browser run on the live site (`tests/browser/engine-layers.browser.test.mjs`, browser-layers.yml), phone 390 px + desktop 1536 px, every layer: data loads, no page error, no error label (LOAD FAILED, KEY REQUIRED, unavailable), card opens; a screenshot per view.
 3. Screenshots looked at: every flagged shot (error label, blank or one-colour globe, no points) plus 10% at random, read as images by Claude; a fresh critic judges match to the engine (engine shots beside ours) and function, never picks a look (DESIGN.md 2b). A picture fail beats a machine pass.

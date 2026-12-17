@@ -92,3 +92,10 @@ test('Live wall pages print each picture licence credit', () => {
     if (html.includes('class="lw-tile"')) assert.match(html, credit, page);
   }
 });
+
+// 12-17: the footer said 'shows no camera images: link-out only' on every page while Hong Kong and Iceland show pictures
+test('footer never claims no camera pictures while any page shows one', () => {
+  const home = readFileSync(resolve(DIST, 'index.html'), 'utf8');
+  assert.doesNotMatch(home, /shows no camera images|link-out only/);
+  assert.match(home, /camera pictures only where the agency.{0,6}s licence allows it/);
+});
