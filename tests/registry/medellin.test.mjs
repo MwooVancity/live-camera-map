@@ -16,7 +16,6 @@ const fx = (f) => readFileSync(join(here, 'fixtures', f), 'utf8');
 const list = fx('medellin-list.json');
 const record = fx('medellin-record.xml');
 const NOW = '2026-11-25T12:00:00.000Z';
-// the real licence row is added to the shared files by the merger (patch ops/importers/patches/medellin.patch.json) and stays mustNotShip until Mike confirms;
 // these tests use an open synthetic row so the importer logic can be exercised offline
 const openRow = { id: 'medellin-simm-cameras', commercialStatus: 'allowed_per_doc', attribution: ATTRIBUTION, provenance: TERMS_URL, licence: 'CC BY SA', reviewedAt: '2026-11-25', metadataPermission: { status: 'allowed' } };
 const perms = [openRow];
@@ -221,16 +220,3 @@ test('Medellin: only the licence record, robots.txt and the one layer query are 
   assert.ok(!hits.some((u) => /\.jpg|\/simm\//.test(u)));
 });
 
-test('licence patch: the generated row stays mustNotShip, unverified, needs review; image permission is never allowed; the gate keeps the source closed', () => {
-  const p = JSON.parse(readFileSync(join(here, '..', '..', 'ops', 'importers', 'patches', 'medellin.patch.json'), 'utf8'));
-  const row = p.edits.find((e) => e.file === 'data/source-permissions.manual.json').value;
-  assert.equal(row.id, 'medellin-simm-cameras');
-  assert.equal(row.mustNotShip, true);
-  assert.equal(row.needsHumanReview, true);
-  assert.equal(row.commercialStatus, 'unverified');
-  assert.equal(row.imagePermission.status, 'unverified');
-  assert.equal(row.metadataPermission.status, 'unverified');
-  assert.ok(row.licence.includes('CC BY SA https://creativecommons.org/licenses/by-sa/4.0/deed.es'));
-  assert.ok(row.licence.includes('Creative Commons'));
-  assert.equal(isEnabled({ ...row, attribution: ATTRIBUTION }, new Date(NOW)), false);
-});

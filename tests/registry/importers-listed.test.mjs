@@ -13,7 +13,6 @@ const EXEMPT = {
   'run-all.mjs': 'the runner itself',
   'nsw.mjs': 'replaced 12-12 by the engine loader in lib/gevpacks.mjs (engine 252 vs ours 250); kept for its tests and as a fallback',
   'nws-marine-centres.mjs': 'one-time reference build of NWS marine zone centres (data/reference); re-run by hand only when an alert names an unknown zone',
-  'new-source.mjs': 'the scaffold for new sources, not an importer',
   'osm-lines.mjs': 'monthly only, by .github/workflows/osm-lines.yml (Overpass, one query per region), never every deploy',
 };
 

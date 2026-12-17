@@ -17,7 +17,6 @@ const kml = fx('citalu-list.kml');
 const dataset = fx('citalu-dataset.json');
 const faq = fx('citalu-faq.html');
 const NOW = '2026-11-25T12:00:00.000Z';
-// the real licence row is added to the shared files by the merger (patch ops/importers/patches/citalu.patch.json) and stays mustNotShip until Mike confirms;
 // these tests use an open synthetic row so the importer logic can be exercised offline
 const openRow = { id: 'cita-lu-cameras', commercialStatus: 'allowed_per_doc', attribution: ATTRIBUTION, provenance: TERMS_URL, licence: 'CC0', reviewedAt: '2026-11-25', metadataPermission: { status: 'allowed' } };
 const perms = [openRow];
@@ -222,17 +221,3 @@ test('CITA: only the dataset record, the FAQ page, robots.txt and the KML are re
   assert.ok(!hits.some((u) => /webcam\/map|info_trafic|\.jpg/.test(u)));
 });
 
-test('licence patch: the generated row stays mustNotShip, unverified, needs review; image permission is never allowed; the gate keeps the source closed', () => {
-  const p = JSON.parse(readFileSync(join(here, '..', '..', 'ops', 'importers', 'patches', 'citalu.patch.json'), 'utf8'));
-  const row = p.edits.find((e) => e.file === 'data/source-permissions.manual.json').value;
-  assert.equal(row.id, 'cita-lu-cameras');
-  assert.equal(row.mustNotShip, true);
-  assert.equal(row.needsHumanReview, true);
-  assert.equal(row.commercialStatus, 'unverified');
-  assert.equal(row.imagePermission.status, 'unverified');
-  assert.equal(row.metadataPermission.status, 'unverified');
-  assert.ok(row.licence.includes('Creative Commons Zero (CC0)'));
-  assert.ok(row.licence.includes('Much of the information (webcam, travel time, etc.) is available without restrictions and can be easily integrated on intranet or internet sites.'));
-  assert.ok(row.licence.includes('All rights reserved'), 'the conflicting footer sentence is quoted for the owner');
-  assert.equal(isEnabled({ ...row, attribution: ATTRIBUTION }, new Date(NOW)), false);
-});

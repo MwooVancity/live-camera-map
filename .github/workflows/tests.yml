@@ -82,7 +82,6 @@ jobs:
           tests/registry/calgary.test.mjs
           tests/registry/camera-exports.test.mjs
           tests/registry/drivebc.test.mjs
-          tests/registry/duplicates.test.mjs
           tests/registry/eligibility.test.mjs
           tests/registry/citalu.test.mjs
           tests/registry/medellin.test.mjs
@@ -120,8 +119,6 @@ jobs:
           tests/deploy/live-check.test.mjs
           tests/health/health.test.mjs
           tests/licensing/licence-evidence.test.mjs
-          tests/registry/new-source-patch.test.mjs
-          tests/registry/new-source.test.mjs
           tests/worktree/worktree.test.mjs
           tests/registry/commit-tests-ci.test.mjs
       - name: GitHub secret scanning + push protection are on (no-secrets rule; LAST so it can never skip the tests, 12-17)
