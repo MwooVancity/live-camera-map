@@ -376,15 +376,15 @@ export function buildSitemap(pages, siteUrl) {
 }
 
 // Hazards hub (DESIGN.md 4/5, order item 4): four live cards, each one fact from its own feed with the feed's own time, linking to its layer page.
-// A feed that is missing or too old keeps its card and says UNAVAILABLE: never a zero, never an invented time.
+// A feed that is too old shows its last good value with LAST GOOD and its time (owner 12-16, same as the home cards); UNAVAILABLE only when there was never a value. Never a zero, never an invented time.
 import { freshPart } from './layer-pages.mjs';
 import { LAYER_PAGES, layerPageRoute } from './layer-single.mjs';
 const lp = (id) => layerPageRoute(LAYER_PAGES.find((p) => p.id === id));
 export function hazardCards(parts, now) {
   const card = (id, name, href, what, fact) => {
-    const p = freshPart(parts, id, now);
-    const f = p?.rows?.length ? fact(p) : p && id === 'cyclones' ? 'No active storms with an advisory' : null;
-    return { id, name, href, what, fact: f, asof: f ? (p.asof || p.fetchedAt || null) : null, state: f ? 'live' : 'unavailable' };
+    const fresh = freshPart(parts, id, now), p = fresh || parts?.[id]; // layers.json keeps a failed part's old rows: the raw part is the last good value
+    const f = p?.rows?.length ? fact(p) : fresh && !fresh.stale && id === 'cyclones' ? 'No active storms with an advisory' : null; // "no storms" only from a fresh feed
+    return { id, name, href, what, fact: f, asof: f ? (p.asof || p.fetchedAt || null) : null, state: !f ? 'unavailable' : fresh && !fresh.stale ? 'live' : 'stale' };
   };
   const k = (x) => x.toLocaleString('en-US');
   return [

@@ -18,6 +18,15 @@ test('hazard cards: four cards, live fact with source time, missing feed says UN
   assert.equal(c.alerts.href, '/layers/weather/#alerts');
 });
 
+test('hazard cards: an old feed shows its last good value marked stale; old empty storms list is not "no storms" (owner 12-16)', () => {
+  const old = '2026-12-10T10:00:00Z', now = new Date('2026-12-16T11:00:00Z');
+  const c = Object.fromEntries(hazardCards({ quakes: { asof: old, rows: [{ mag: 5.5, place: 'B' }] }, cyclones: { asof: old, rows: [] } }, now).map((x) => [x.id, x]));
+  assert.equal(c.quakes.fact, 'M 5.5 strongest: B');
+  assert.equal(c.quakes.state, 'stale');
+  assert.equal(c.quakes.asof, old);
+  assert.equal(c.cyclones.state, 'unavailable');
+});
+
 test('stretch towns: placeholder "Xxx" and street/ramp names are never a town choice', () => {
   const cam = (city, at) => ({ city, regionSlug: 'california', regionName: 'California', at });
   const t = stretchTowns([cam('Pasadena', 1), cam('Xxx', 2), cam('Baseline St Onramp', 3), cam('E. Fifth St', 4), cam('Azusa', 5)], (c) => c.at);
