@@ -507,9 +507,9 @@ test('fair budget: the shared age rule (checker and page use the same functions)
   assert.equal(effectiveStatus({ status: 'reachable' }, now, now - 3600000), 'reachable', 'falls back to the run time');
   assert.equal(effectiveStatus({ status: 'nonsense', lastChecked: iso(1) }, now), 'unknown');
   assert.equal(effectiveStatus(rec(1, 'unavailable'), now), 'unavailable');
-  assert.equal(checkedAgoText(rec(5.9), now), 'last checked 5 h ago');
-  assert.equal(checkedAgoText(rec(0.2), now), 'last checked less than 1 h ago');
-  assert.equal(checkedAgoText(rec(72.5), now), 'last checked 3 days ago');
+  assert.equal(checkedAgoText(rec(5.9), now), 'last checked 6 h ago');
+  assert.equal(checkedAgoText(rec(0.2), now), 'last checked 12 min ago');
+  assert.equal(checkedAgoText(rec(72.5), now), 'last checked 3 d ago');
   assert.equal(checkedAgoText({ status: 'unknown', lastChecked: null }, now), '');
 });
 

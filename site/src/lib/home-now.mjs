@@ -1,7 +1,8 @@
 // Home page only: "Happening now" cards and the hero globe still.
 // No node imports: the page's browser script uses ago().
 
-export const ago = (ms) => { const m = Math.max(0, Math.round(ms / 6e4)); return m < 60 ? `${m} min ago` : m < 2880 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; };
+// Engine words (gev/src/ui/contextTime.js:10-17 contextAge): s under 60 s, min under 60 min, h under 48 h, else d.
+export const ago = (ms) => { const s = Math.max(0, Math.round(ms / 1000)), m = Math.round(s / 60), h = Math.round(m / 60); return s < 60 ? `${s} s ago` : m < 60 ? `${m} min ago` : h < 48 ? `${h} h ago` : `${Math.round(h / 24)} d ago`; };
 
 // 12-16 owner: a missing or stale feed shows its last good value with its age; UNAVAILABLE only when there was never a value.
 // layers.json keeps a failed part's old rows (ops/importers/layers.mjs), so the raw part IS the last good value.

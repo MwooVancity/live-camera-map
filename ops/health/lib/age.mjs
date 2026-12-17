@@ -1,3 +1,4 @@
+import { ago } from '../../../site/src/lib/home-now.mjs';
 // The ONE place that decides how old a camera's own check may be before it stops counting as current.
 // Used by the checker (when it carries an unchecked camera forward) and by the site (at build, when it shows a status), so the
 // two can never disagree. No network, no clock of its own: the caller passes "now" in milliseconds.
@@ -24,8 +25,5 @@ export function effectiveStatus(rec, nowMs, asofMs = NaN, maxH = MAX_CHECK_AGE_H
 export function checkedAgoText(rec, nowMs) {
   const t = Date.parse((rec && rec.lastChecked) || '');
   if (!Number.isFinite(t)) return '';
-  const h = Math.max(0, Math.floor((nowMs - t) / 3600000));
-  if (h < 1) return 'last checked less than 1 h ago';
-  if (h < MAX_CHECK_AGE_H) return `last checked ${h} h ago`;
-  return `last checked ${Math.floor(h / 24)} days ago`;
+  return 'last checked ' + ago(nowMs - t);
 }
