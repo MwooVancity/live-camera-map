@@ -111,3 +111,15 @@ test('spare addresses are noindex in the headers file and the real domain never 
   assert.deepEqual(robots, ['https://worldtrafficcameras.pages.dev/*', 'https://worldtrafficcameras.com/*', 'https://www.worldtrafficcameras.com/*']);
   assert.ok(!robots.some((p) => p.startsWith('/') || p.includes('godsatlas.com')));
 });
+
+// 12-17: renamed engine files (rebrand-dist adds -ga<8 hex>, a content hash) got no-cache; the year-long rule must match them.
+test('nginx year-long cache rule matches renamed and plain hashed assets, not unhashed ones', () => {
+  const conf = readFileSync(new URL('../../ops/proxy/nginx.allowlist.conf', import.meta.url), 'utf8');
+  const m = /"~(\^200 \/assets\/[^"]+)" "public, max-age=31536000, immutable"/.exec(conf);
+  assert.ok(m, 'cache rule present');
+  const re = new RegExp(m[1].replace(/\\\\/g, '\\'));
+  assert.ok(re.test('200 /assets/index-NDH4N-Qp-gaa5df1891.js'), 'renamed file (live 12-17)');
+  assert.ok(re.test('200 /assets/index-NDH4N-Qp.js'), 'plain hashed file');
+  assert.ok(!re.test('200 /assets/logo.svg'), 'unhashed file stays default');
+  assert.ok(!re.test('404 /assets/index-NDH4N-Qp-gaa5df1891.js'), 'never cache a 404');
+});
