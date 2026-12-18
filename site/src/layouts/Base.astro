@@ -13,7 +13,8 @@ const { route, crumbs = [], noindex = false, noSearch = false, ld2 = null, image
 const title = fitTitle(Astro.props.title, SITE_NAME), description = fitDesc(Astro.props.description);
 const ogImage = image && SITE_URL + image;
 const canonical = SITE_URL + route;
-const trail = [{ name: 'Home', route: '/' }, ...crumbs];
+// 12-17 critic: 'Finland / Finland / Oulu' — a middle step that repeats the step before it (region named like its country) is dropped; the current page always stays.
+const trail = [{ name: 'Home', route: '/' }, ...crumbs].filter((x, i, a) => i === 0 || i === a.length - 1 || x.name !== a[i - 1].name);
 // Self-hosted Inter + JetBrains Mono (OFL, same families as GEV; no third-party font request). Tokens are checked against data/gev-design-tokens.json by site/tests/design.test.mjs.
 const base = import.meta.env.PUBLIC_BASE_PATH ?? '';
 const face = (fam, w, file) => `@font-face{font-family:'${fam}';font-weight:${w};font-style:normal;font-display:swap;src:url('${base}/fonts/${file}.woff2') format('woff2')}`;
