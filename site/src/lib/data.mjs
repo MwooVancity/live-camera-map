@@ -13,10 +13,9 @@ const read = (f) => JSON.parse(readFileSync(resolve(dir, f), 'utf8'));
 const readOpt = (f) => (existsSync(resolve(dir, f)) ? read(f) : null);
 
 // cities and WA/OR roads filled from the gazetteer for lists with no city field (lib/places-assign.mjs)
-// Finnish road codes from Fintraffic (vt4, kt50, st101) read as raw codes (critic 12-17): show Finland's road class
-// in English (Finnish Transport Infrastructure Agency names) and keep the code people search for.
-const FI_ROAD = { vt: 'National road', kt: 'Main road', st: 'Regional road', yt: 'Connecting road' };
-export const roadText = (r) => { const m = /^(vt|kt|st|yt)(\d+)$/.exec(r || ''); return m ? `${FI_ROAD[m[1]]} ${m[2]} (${m[1]} ${m[2]})` : r; };
+// Finnish road codes from Fintraffic (vt4, kt50, st101) read as raw codes (critic 12-17). Same wording as the corridor
+// page (lib/corridors.mjs 'Highway 4 (vt4)'); kt/st/yt get a plain 'Road' (their English class names are unverified).
+export const roadText = (r) => { const m = /^(vt|kt|st|yt)(\d+)$/.exec(r || ''); return m ? `${m[1] === 'vt' ? 'Highway' : 'Road'} ${m[2]} (${r})` : r; };
 export const cameras = addViews(enrich(read('cameras.json'), JSON.parse(readFileSync(resolve(process.cwd(), '../data/places.json'), 'utf8')).places)).map((c) => (c.regionSlug === 'finland' && c.road ? { ...c, road: roadText(c.road) } : c));
 export const sources = read('sources.json');
 export const report = read('import-report.json'); // Caltrans (districts)

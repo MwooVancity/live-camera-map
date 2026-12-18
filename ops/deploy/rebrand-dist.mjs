@@ -91,6 +91,10 @@ export function rebrandDist(dir) {
   const rel = (f) => relative(dir, f).split(sep).join('/');
   const text = walk(dir).filter((f) => /\.(html|js|json|css|webmanifest)$/.test(f) && !rel(f).startsWith('cesium/') && !/LICENSE/i.test(rel(f)));
   const content = new Map(text.map((f) => [f, readFileSync(f, 'utf8')]));
+  // 12-17 reviewer of 7248315: renamed files are cached a year, so a name must change whenever the written bytes can.
+  // Bytes = this script's rules applied to the engine's original file (whose Vite name already covers its imports):
+  // hash the original plus this script, never a half-rewritten copy.
+  const original = new Map(content), rules = createHash('sha256').update(readFileSync(fileURLToPath(import.meta.url))).digest('hex');
   const changed = new Set();
   for (const [f, s] of content) { const out = rebrand(s); if (out !== s) { content.set(f, out); changed.add(f); } }
   const renamed = new Map(); // old basename -> new basename
@@ -98,7 +102,7 @@ export function rebrandDist(dir) {
   while (todo.length) {
     for (const f of todo) {
       const name = basename(f), dot = name.lastIndexOf('.');
-      const fresh = `${name.slice(0, dot)}-ga${createHash('sha256').update(content.get(f)).digest('hex').slice(0, 8)}${name.slice(dot)}`;
+      const fresh = `${name.slice(0, dot)}-ga${createHash('sha256').update(rules).update(original.get(f)).digest('hex').slice(0, 8)}${name.slice(dot)}`;
       renamed.set(name, fresh);
     }
     const next = [];
