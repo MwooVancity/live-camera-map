@@ -87,6 +87,7 @@ test('Live wall pages print each picture licence credit', () => {
     ['cameras/hong-kong/hong-kong/index.html', /Transport Department, The Government of the Hong Kong Special Administrative Region, via DATA\.GOV\.HK, retrieved \d{4}-\d\d-\d\d/],
     ['cameras/iceland/iceland/index.html', /Icelandic Road and Coastal Administration[^<]*<a href="https:\/\/creativecommons\.org\/licenses\/by\/4\.0\/"[^>]*>CC BY 4\.0<\/a>[^<]*retrieved \d{4}-\d\d-\d\d/],
   ];
+  assert.match(readFileSync(new URL("../src/components/LiveWall.astro", import.meta.url), "utf8"), /class="lw-tile"/, "tile class renamed: this test would skip silently");
   for (const [page, credit] of cases) {
     const html = readFileSync(resolve(DIST, page), 'utf8');
     if (html.includes('class="lw-tile"')) assert.match(html, credit, page);
