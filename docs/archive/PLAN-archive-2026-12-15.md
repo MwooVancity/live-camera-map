@@ -176,3 +176,8 @@ OPEN WATERS 12-17: linked credit live on /layers/ships/ + /sources/ (deploy 5012
   12-17 browser-layers 50178158529: rail/paths 404, inciweb 502, terrain 502 = engine/upstream (EDGE-CASES.md). Terrain 429 was CI's one address (phone visit: none). Engine retries terrain (terrain.js:242,262). Stripped UCS files harmless (satellites ok, 0 errors).
   GATE DONE 12-17: failing importers imocams (quiet page, noindex) + news (19 last-good); noindex on 3 hosts; launch build 244 pages, 138 indexed = sitemap; no thin city page; finland/finland dup + /near/ noindexed.
   12-17 route audit + proxy decisions + engine faults: moved to docs/archive/PLAN-archive-2026-12-15.md (12-17 section).
+
+## Moved from plan.md 2026-12-18 (replaced goal line; finished DONE line)
+Goal: every GEV layer on our own pages, globe-first, licensed. NO LIVE DATE (owner 12-18: not going live until nothing is left and the site is like the engine; only Mike says 'go live'/index). Launch bar = good enough (owner 12-13): each layer works as the engine draws it (phone + desktop), every source licensed, owner look-and-tick. No new items before launch; ships with Finland only do not block. Open edge cases: EDGE-CASES.md. Old: docs/archive/.
+DONE 12-17 (proof): layer hubs + camera pages tap-to-load engine globe (546d15d..c63ef6a, verified); static map retired, guards on live build (1dfa6bc); map built into its image before swap, server deploy 50172258332 + 50174824152 OK, disk 9.7/38 GB;
+  CACHE 12-17: renamed engine assets now year-cached, live (deploy 50216279864: /assets/index-NDH4N-Qp-ga7c8dd794.js immutable); hash = rules + original (2704fb0).

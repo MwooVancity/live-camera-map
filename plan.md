@@ -1,11 +1,10 @@
 # Plan: God's Atlas (godsatlas.com)
 
-Goal: every GEV layer on our own pages, globe-first, licensed. LIVE TARGET 2026-12-19 (owner 12-12). Launch bar = good enough (owner 12-13): each layer works as the engine draws it (phone + desktop), every source licensed, owner look-and-tick. No new items before launch; ships with Finland only do not block. Open edge cases: EDGE-CASES.md. Old: docs/archive/.
+Goal: every GEV layer on our own pages, globe-first, licensed, the site like the engine. NO LIVE DATE: GO-LIVE RULE below replaces the 12-13 'good enough' bar. Every source licensed; owner look-and-tick. Open edge cases: EDGE-CASES.md. Old: docs/archive/.
 
 ## Before search engines (noindex off): phases (owner 12-14, update after every step)
 KEEP CURRENT (owner 12-15, improved prompt): get every engine and upstream update live as fast as checks allow, with the least owner input. gev-update moves the pin daily by itself; ops/engine-needs.md (rewritten automatically on each pin move) lists what the update needs. Claude items: done by Claude the same session, no asking.
   OWNER items: only sign-ups, passwords, payment, go-live; batched into Owner item 5, asked once. Session start: read ops/engine-needs.md + last gev-update run; red run or pin over 7 days = fix before plan work.
-DONE 12-17 (proof): layer hubs + camera pages tap-to-load engine globe (546d15d..c63ef6a, verified); static map retired, guards on live build (1dfa6bc); map built into its image before swap, server deploy 50172258332 + 50174824152 OK, disk 9.7/38 GB;
   weather readings live (d6faecd..b6a739a, /api/weather-effects 200, panel shows 1 °C); engine job list 15 -> 1 (SeeSat-L, owner). Engine reads 50 of 5,967 files in full; changelog read is in the overnight workflow.
 OVERNIGHT 12-17 wf_63c6f2e9-a96 results: approved-route health probe 45a7930 (verified); agency-vanish test (in 43735ea, passes, 17 sources); changelog 181/181 read, 7 DESIGN.md rows 53718b5 (verified); bikes/events/tides stay ours (engine entries browser-direct, refused by its server; gbfs not proxied).
   OPEN 12-17 flaky: tests/registry/commit-tests-ci.test.mjs '#41' failed once inside pre-commit, passed alone (2/2); find the shared-state cause.
@@ -36,6 +35,8 @@ VERIFIER c2518fe (PASS): failed feed can ship rows older than live (no age check
 IMPORTERS 12-17 (deploy 49979459001, red step fired first time): taiwanwra made optional (verifier bbfede9: also ECONNRESET from laptop = site down/geo-block, not GitHub; fix why text, keep error cause in log, RE-CHECK BY 2026-12-24 else drop its pages);
   nws per-city forecast fails because our 'forecast old' rule rejects normal NWS update gaps (4/15 written locally): loosen to NWS's own cadence + test; tfl licence page 403 (never retry): check terms page by hand once. Hand deploy took 25 min: measure.
 VERIFIER 9fcf186 (PASS): no test on printed 'Issued by NWS' line, missing-time case untested, assumes +00:00; check live city page with forecast after deploy.
+GO-LIVE RULE (owner 12-18, verbatim): "Don't index until we're sure our site is pretty much perfect." "we are not going live until we are sure we have nothing left to do. That our site is literally like an engine"
+  "only I can say the site is now due index or live index." Claude never flips noindex/LAUNCH. Finish line = every GO-LIVE gate item PASS with proof + ChatGPT GO; then Claude asks Mike once.
 GO-LIVE 12-17: Gate left: OSM share image; re-review home/hub/cities; contact mail + Search Console + owner 'go live'. OWNER 12-17: keep every layer page; thin check = city link-list pages only.
   OSM share image OPEN: og:image has no OSM credit inside; 4 critic rounds rejected a burned-in credit; next: ChatGPT picks from screenshots, or drop og:image ('or removed' allowed). 4 unverified-image sources DONE 12-17: launch <img> only Iceland+HK; proxy frames only those 2.
   RE-REVIEW 12-17 critic (5 pages, phone+desktop shots): hazards PASS; home/Vancouver/Oulu/LA REJECT. LA 36 of 51 'not answering' is real: Caltrans serves its placeholder picture (health 12-17 14:09, 8 failures, last real 12-04); page states it honestly.
@@ -48,7 +49,7 @@ INFRA DIAGNOSIS 12-17 (fresh agent): root causes = same fact in many files (5 pi
 FEEDS 12-17: the 6 "fetch failed" on run 50067697361 were a one-off (runs 50022000310, 50068363844 fine). Repeat failures: cityplanes (adsb.lol 429, no retry), imocams (0 rows). Checked 12-17: imocams = vedur.is answers 503 (one request, no retry); cityplanes = adsb.lol 429 (never retry, rule 4). Both keep last good rows (run 50122552561). Source-side; layers kept (owner: every layer unique).
 PONYTAIL 12-17 (whole-repo audit): done: commit hook site build cut (165 s to ~20 s, 97aedc7). hook-skills deleted (888c326); importer runner tried and dropped (saved 113 lines, not 900; added a layer 12 of 27 sources cannot use); old worktrees deleted 12-17 (edits saved in Desktop/worktree-patches-2026-12-17); 40 old screenshots deleted.
 REMOVAL AUDIT 12-17 (docs/source-audits/2026-12-17-removal-audit.md): deleted 8 files (13e11c4). Static map kept: gev-update.yml:63 engine-update gate (restricted data, brand, CSP). site.yml kept separate (runs only on site paths; measured 5-6 min, run 50108742170; its 40-70 min notes are stale).
-OPEN other: [engine renamed assets got no-cache: rule fixed this commit, live after next server deploy]; map search coords only; no-WebGL frame on layer pages; brand tests skip when unbuilt; commercial gate before ads; wildfire coverage note; status 90% vs catalogue; region slugs calgary/laval, montreal dup.
+OPEN other: map search coords only; no-WebGL frame on layer pages; brand tests skip when unbuilt; commercial gate before ads; wildfire coverage note; status 90% vs catalogue; region slugs calgary/laval, montreal dup.
 LOGO: interim cyan ring live; NEXT design a God's Atlas mark, phone + desktop shots, critic PASS, replace site/public/logo.svg.
 HOW WE CHECK: SPEC S41 + ARCHITECTURE.md "How a change is proven" (owner 12-16: screenshots are part of the design). Todo: review step for flagged shots; 10-layer screenshot gate in gev-update.
 STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stopping. Each item: do, test on real data, look (phone+desktop), commit+push, update plan.md (rule 8). Visual: critic vs engine shots; 3 rounds = change approach. Owner-only items: mark OWNER with one action, skip on. Stop only when all DONE/OWNER/BLOCKED, then one short report. Free CI only.
@@ -73,7 +74,7 @@ HOW: phases above; ops/harness/hard-rules.json (R1-R16), EDGE-CASES.md. Engine d
 ### Owner
 - OWNER security 12-17 (exact steps in workflow wf_f997dca8 report): split Cloudflare token (Pages-only + DNS/Tunnel-only) as 2 repo secrets; server host key from Hetzner console into var SERVER_HOST_KEY; deploy user instead of root. Claude switches workflows after.
 - OWNER 12-17: sign in to UptimeRobot in Chrome (logged out; Claude never logs in), then Claude adds godsatlas.com + live.godsatlas.com monitors.
-4. OWNER look-and-tick checklist on staging (phone + desktop; P11 real phone), then ChatGPT GO. Launch 12-19.
+4. OWNER look-and-tick checklist on staging (phone + desktop; P11 real phone), then ChatGPT GO, then Mike alone says 'go live'.
 5. OWNER keys/logins (data/accounts.json; read it + gh secret list + Gmail before any sign-up). Saved 12-15: NREL, Trafikverket, BODS, BarentsWatch (Swiss 12-11). UCDP token asked by email 12-15 (mertcan.yilmaz@pcr.uu.se), WAITING; then gh secret set UCDP_TOKEN. Network Rail BLOCKED (full). Left: ECMWF, Estonia DATEX, 511NY, Fuel UK, Roundshot; TDX + Ontario keys not checked.
 6. OWNER 5 Gmail drafts ready to send (agency re-walk passed 12-14 desktop: nuclear list+globe card, GBIF credit+globe, home; phone in item 4) (IAEA, GBIF, TrafficWatchNI, Global Fishing Watch, Gatineau). Freesound form. Traffic Scotland sign-up. Edmonton call 780-496-5656.
 7. OWNER licences: signed agreements 511NY, Michigan, Panomax; ask terms MN 511, COtrip; ask Acartia (whale layer, no licence on its site); eBird likely no; 36 parked (gap-candidates.json).
@@ -81,7 +82,7 @@ HOW: phases above; ops/harness/hard-rules.json (R1-R16), EDGE-CASES.md. Engine d
 - Claude at go-live (12-10 NO-GO item, docs/archive/2026-12-10-go-live-review.md:45): before noindex comes off, check index allowlist + sitemap + robots + canonicals on the godsatlas.com launch build.
 
 ### After launch
-9. WAITING 2026-12-12 on: launch 12-19. Then trails + power lines (data/reference/osm-lines.json), open-licence share picture, engine extras (UCS satellite info, plane/ship photos, camera health, visitor language), re-read Esri terms before ads.
+9. WAITING on Mike's 'go live' (no date). Then trails + power lines (data/reference/osm-lines.json), open-licence share picture, engine extras (UCS satellite info, plane/ship photos, camera health, visitor language), re-read Esri terms before ads.
 10. WAITING 2026-12-11 on: this session closing. Then move projects to Desktop/Claude projects; keystores stay.
 
 ## Facts to keep
