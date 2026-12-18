@@ -15,7 +15,7 @@ const when = (iso) => (iso ? iso.slice(0, 16).replace('T', ' ') + ' UTC' : 'not 
       <table>
         <thead><tr><th>Road</th><th>Direction</th><th>What</th><th>Starts (UTC)</th><th>Ends (UTC)</th><th>Position</th></tr></thead>
         <tbody>
-          {z.rows.map((r) => <tr data-id={r.id}><td>{r.road || 'not named'}</td><td>{r.direction || 'not given'}</td><td>{r.text || 'no description'}</td><td>{r.start ? r.start.slice(0, 10) : 'not given'}</td><td>{r.end ? r.end.slice(0, 10) : 'not given'}</td><td>{Number(r.lat).toFixed(4)}, {Number(r.lon).toFixed(4)}</td></tr>)}
+          {z.rows.map((r) => <tr data-id={r.id}><td>{r.road || 'not named'}</td><td>{r.direction || 'not given'}</td><td>{r.text || 'no description'}</td><td>{r.start ? r.start.slice(0, 10) : 'not given'}</td><td>{r.end ? r.end.slice(0, 10) : 'not given'}</td><td>{r.lat != null && r.lon != null && Number.isFinite(+r.lat) && Number.isFinite(+r.lon) ? `${(+r.lat).toFixed(4)}, ${(+r.lon).toFixed(4)}` : 'not given'}</td></tr>)}
         </tbody>
       </table>
       <p class="meta">Position is the first point of the zone. Credit: {z.attribution}. {z.link && <a href={z.link} rel="nofollow noopener">Open the official feed</a>}.</p>

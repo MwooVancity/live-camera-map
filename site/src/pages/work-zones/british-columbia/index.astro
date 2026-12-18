@@ -20,7 +20,7 @@ const label = { INCIDENT: 'Incidents', CONSTRUCTION: 'Construction and road work
           <table>
             <thead><tr><th>Road</th><th>Status</th><th>What</th><th>Updated (UTC)</th><th>Position</th></tr></thead>
             <tbody>
-              {t.rows.map((r) => <tr data-id={r.id}><td>{r.road || 'not named'}</td><td>{r.closed ? 'Closed' : (r.roadState || 'not given')}</td><td>{r.text || 'no description'}</td><td>{r.updated ? r.updated.slice(0, 16).replace('T', ' ') : 'not given'}</td><td>{Number(r.lat).toFixed(4)}, {Number(r.lon).toFixed(4)}</td></tr>)}
+              {t.rows.map((r) => <tr data-id={r.id}><td>{r.road || 'not named'}</td><td>{r.closed ? 'Closed' : (r.roadState || 'not given')}</td><td>{r.text || 'no description'}</td><td>{r.updated ? r.updated.slice(0, 16).replace('T', ' ') : 'not given'}</td><td>{r.lat != null && r.lon != null && Number.isFinite(+r.lat) && Number.isFinite(+r.lon) ? `${(+r.lat).toFixed(4)}, ${(+r.lon).toFixed(4)}` : 'not given'}</td></tr>)}
             </tbody>
           </table>
         </div>
