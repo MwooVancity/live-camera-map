@@ -38,7 +38,7 @@ const iss = silo.slug === 'space' ? (freshPart(parts, 'stations')?.rows || []).f
 const hz = silo.slug === 'hazards' ? hazardCards(parts).sort((a, b) => Number(!a.fact) - Number(!b.fact)) : []; // DESIGN 5 hub: cards with data before UNAVAILABLE ones
 const hub = hz.length > 0; // DESIGN 5 hub: the lists live on the layer pages, not here
 const hhmm = (t) => t ? new Date(t).toISOString().slice(0, 16).replace('T', ' ') + ' UTC' : '';
-const hrs = (t) => ago(Date.now() - Date.parse(t));
+const hrs = (t) => (Number.isFinite(Date.parse(t)) ? ago(Date.now() - Date.parse(t)) : 'time not given'); // 12-18 review: never 'NaN d ago'
 ---
 <Base title={`${silo.title} | ${SITE_NAME}`} description={`${silo.lead} Free, no account, each row linked or credited to its source.`} route={route} crumbs={[{ name: 'Layers', route: '/layers/' }, { name: silo.name, route }]} noindex={Boolean(silo.noindex)}>
   <h1>{silo.h1}</h1>

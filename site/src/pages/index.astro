@@ -12,9 +12,9 @@ const hhmm = (t) => t ? new Date(t).toISOString().slice(11, 16) + ' UTC' : '';
 // One fact per feed; a missing or old feed shows its last good value with its age; UNAVAILABLE only when there was never a value (never zero).
 const card = (id, name, href, fact) => ({ name, href, ...nowCard(parts, freshPart(parts, id), id, fact, BUILD_NOW.getTime()) });
 const NOW = [
-  card('quakes', 'Earthquakes', '/layers/hazards/#quakes', (p) => `Strongest in the past day: M ${p.rows[0].mag.toFixed(1)}, ${p.rows[0].place}`),
-  card('fires', 'Wildfires', '/layers/hazards/#fires', (p) => `${num(p.rows.filter((r) => r.contained !== 100).length)} mapped US wildfires not fully contained`),
-  card('alerts', 'Weather alerts', '/layers/weather/#alerts', (p) => `${num(p.total ?? p.rows.length)} US weather alerts in force`),
+  card('quakes', 'Earthquakes', '/layers/hazards/earthquake-map/', (p) => { const q = p.rows.filter((r) => Number.isFinite(r.mag)).sort((a, b) => b.mag - a.mag)[0]; return q ? `Strongest in the past day: M ${q.mag.toFixed(1)}, ${q.place}` : null; }), // 12-18 review: real page (the #quakes anchor does not exist), no crash on a row without magnitude
+  card('fires', 'Wildfires', '/layers/hazards/wildfire-map/', (p) => `${num(p.rows.filter((r) => r.contained !== 100).length)} mapped US wildfires not reported fully contained`), // 12-18 review: 16 of 28 fires have no containment figure
+  card('alerts', 'Weather alerts', '/layers/weather/', (p) => `${num(p.total ?? p.rows.length)} US weather alerts in force`),
   card('flights', 'Flights', '/layers/flights/', (p) => `${num(p.rows.length)} aircraft in the air near five busy airports`),
 ];
 const TOPICS = [
@@ -37,7 +37,7 @@ const TOPICS = [
     <h2 id="now">Happening now</h2>
     <ul class="h-cards">{NOW.map((c) => <li class="h-card" data-state={c.fact || c.none ? 'ok' : 'unavailable'}>
       <h3>{c.name}</h3>
-      {c.fact ? <><p>{c.fact}</p><p class="h-time">{c.stale ? <>LAST GOOD · <span data-t={c.time}>{c.age}</span></> : `UPDATED ${hhmm(c.time)}`}</p></> : c.none ? <><p>None listed right now</p>{c.time && <p class="h-time">UPDATED {hhmm(c.time)}</p>}</> : <p class="h-live">UNAVAILABLE</p>}
+      {c.fact ? <><p>{c.fact}</p><p class="h-time">{c.stale ? <>LAST GOOD{c.age && <> · <span data-t={c.time}>{c.age}</span></>}</> : `UPDATED ${hhmm(c.time)}`}</p></> : c.none ? <><p>None listed right now</p>{c.time && <p class="h-time">UPDATED {hhmm(c.time)}</p>}</> : <p class="h-live">UNAVAILABLE</p>}
       <a href={c.href}>Open map</a>
     </li>)}</ul>
   </section>

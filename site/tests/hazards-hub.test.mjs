@@ -15,7 +15,7 @@ test('hazard cards: four cards, live fact with source time, missing feed says UN
   assert.equal(c.fires.state, 'unavailable');
   assert.equal(c.fires.fact, null);
   assert.equal(c.cyclones.fact, 'No active storms with an advisory'); // fresh feed, no storms: a true statement, not UNAVAILABLE
-  assert.equal(c.alerts.href, '/layers/weather/#alerts');
+  assert.equal(c.alerts.href, '/layers/weather/'); // 12-18 review: #alerts is not drawn when the alerts table is empty
 });
 
 test('hazard cards: an old feed shows its last good value marked stale; old empty storms list is not "no storms" (owner 12-16)', () => {

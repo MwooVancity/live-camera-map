@@ -122,7 +122,7 @@ const towns = stretchTowns(here, ord.along);
   <section data-block="coverage" data-basis="registry" data-source={source.name} data-asof={registryDate}>
     <h2>Coverage gaps on {road}</h2>
     <p>{cov.n} cameras cover about {km(cov.lengthKm)} km of road, from the first camera to the last.{cov.longest ? ` The longest stretch with no camera is ${km(cov.longest.km)} km, between ${cleanLabel(cov.longest.from)} and ${cleanLabel(cov.longest.to)}.` : ''}</p>
-    <ul>{ord.groups.map((g) => <li>{g.label}: {g.gap ? `the largest gap is ${km(g.gap.km)} km, between ${g.gap.from.name} and ${g.gap.to.name}.` : `${g.cams.length} camera, so there is no gap to measure.`}</li>)}</ul>
+    <ul>{ord.groups.map((g) => <li>{g.label}: {g.gap ? `the largest gap is ${km(g.gap.km)} km, between ${cleanLabel(g.gap.from)} and ${cleanLabel(g.gap.to)}.` : `${g.cams.length} camera, so there is no gap to measure.`}</li>)}</ul>
     <p class="meta">A gap is the straight-line distance between two neighbouring cameras in the order above, for a road that runs {axisText} overall. Source: {source.name}{here.some((c) => c.regionSlug === 'california') ? `, Caltrans districts ${loadedDistricts.join(', ')}` : ''}. Registry date {registryDate}. {linkCheckText(hres)} Closures, chain controls and signs are listed only when one of these cameras is within {NEAR_KM} km.</p>
   </section>
 

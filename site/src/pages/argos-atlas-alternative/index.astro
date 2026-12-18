@@ -5,7 +5,7 @@
 import Base from '../../layouts/Base.astro';
 import { SITE_NAME } from '../../config.mjs';
 import { cameras, splitCount, countsBy } from '../../lib/data.mjs';
-import { loadHealth, tally } from '../../lib/health.mjs';
+import { loadHealth, cityHealth } from '../../lib/health.mjs';
 import { layerCounts } from '../../lib/layer-pages.mjs';
 const LC = layerCounts(); // 12-18 review: the one layer count, never a hard-coded 'over 70'
 const { traffic } = splitCount(cameras);
@@ -13,7 +13,7 @@ const countries = Object.keys(countsBy(cameras, 'country')).length;
 const regions = Object.keys(countsBy(cameras, 'region')).length;
 const video = cameras.filter((c) => c.feedType === 'video').length;
 const health = loadHealth();
-const t = health ? tally(cameras, health) : null;
+const t = cityHealth(cameras, health).block?.counts ?? null; // 12-18 review: a check older than 24 h is not shown as current (same rule as /status/)
 const checked = health?.generatedAt.slice(0, 10);
 const READ = '2026-12-06';
 const fmt = (n) => n.toLocaleString('en-US');
@@ -46,7 +46,7 @@ const fmt = (n) => n.toLocaleString('en-US');
     dl.vs dd + dd b { color: var(--link); }
     .notice { border-left: 3px solid currentColor; padding-left: 0.75rem; }
   </style>
-  <p class="meta">Argos figures are what its pages said on {READ}; we did not test its service and cannot confirm them. A "listed" camera here is one official camera entry: some share a picture address or a spot, so the counts are not measured the same way.</p>
+  <p class="meta">Argos figures are what its pages said on {READ} (its homepage camera counter on 13 Dec 2026); we did not test its service and cannot confirm them. A "listed" camera here is one official camera entry: some share a picture address or a spot, so the counts are not measured the same way.</p>
 
   <h2 id="pick">Pick Argos Atlas if</h2>
   <ul>

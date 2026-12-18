@@ -16,7 +16,7 @@ export function getStaticPaths() {
 const { c } = Astro.props;
 const { def, n, segments, left, leftOut, sources, asof } = c;
 const title = def.title;
-const regionName = allCameras.find((x) => x.regionSlug === def.region).regionName;
+const regionName = allCameras.find((x) => x.regionSlug === def.region)?.regionName ?? def.region;
 const region = regionRoute(def.region);
 const all = segments.flatMap((s) => s.cams.map((x) => x.camera));
 const hres = cityHealth(all, loadHealth());
@@ -38,7 +38,7 @@ const plural = (k, one, many) => `${k} ${k === 1 ? one : many}`;
     {segments.map((s, i) => (<>
       {segments.length > 1 && <h3 id={`segment-${i + 1}`}>Segment {i + 1} of {segments.length}: {plural(s.cams.length, 'camera', 'cameras')}, from {cleanLabel(s.cams[0].camera)} to {cleanLabel(s.cams.at(-1).camera)}</h3>}
       <ol>{s.cams.map(({ camera: x }) => (
-        <li data-camera={x.id}><a href={x.officialUrl} rel="noopener" title={x.name}>{cleanLabel(x)}</a> <span class="meta">{[x.feedType === 'still' ? 'still image' : x.feedType === 'video' ? 'video' : ''].filter(Boolean).join(', ')}{sources.length > 1 ? ` Source: ${sources.find((q) => q.id === x.sourceId)?.name}.` : ''}</span>{hb && <> <span class="meta" data-status={hb.statusOf(x.id)} title={`${MEANING[hb.statusOf(x.id)]}${hb.record(x.id)?.lastChecked ? '; last checked ' + when(hb.record(x.id).lastChecked) : ''}`}>Status: {hb.statusOf(x.id)}.</span>{hb.checkedText(x.id) && <span class="meta"> {hb.checkedText(x.id)}.</span>}</>}<CamPic c={x} record={hb?.record(x.id)} /></li>
+        <li data-camera={x.id}><a href={x.officialUrl} rel="noopener" title={x.name}>{cleanLabel(x)}</a> <span class="meta">{[x.feedType === 'still' ? 'still image' : x.feedType === 'video' ? 'video' : ''].filter(Boolean).join(', ')}{sources.length > 1 ? ` Source: ${sources.find((q) => q.id === x.sourceId)?.name ?? x.sourceId}.` : ''}</span>{hb && <> <span class="meta" data-status={hb.statusOf(x.id)} title={`${MEANING[hb.statusOf(x.id)]}${hb.record(x.id)?.lastChecked ? '; last checked ' + when(hb.record(x.id).lastChecked) : ''}`}>Status: {hb.statusOf(x.id)}.</span>{hb.checkedText(x.id) && <span class="meta"> {hb.checkedText(x.id)}.</span>}</>}<CamPic c={x} record={hb?.record(x.id)} /></li>
       ))}</ol>
     </>))}
   </section>

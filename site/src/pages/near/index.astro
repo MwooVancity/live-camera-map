@@ -11,7 +11,7 @@ const ca = caClosures(live, now);
 const sets = [
   { id: 'cameras', title: 'Cameras, by area', km: 80, max: 5, asof: '', maxH: null, rows: nearCells(cameras) },
   { id: 'closures', title: 'California lane closures and chain controls', km: 40, max: 10, box: [32.4, -124.6, 42.1, -114], covers: 'California', asof: ca.asof, maxH: 6, rows: ca.items.map((i) => [`${[i.road, i.direction, i.place || i.locationName].filter(Boolean).join(', ')}: ${i.text || i.status}`, '', i.lat, i.lon]) },
-  set('fires', 'fires', 'Mapped US wildfires', 100, 8, (p) => p.rows.map((r) => [`${r.name}, ${r.state}${r.acres === null ? '' : `, ${Math.round(r.acres)} acres`}`, '/layers/hazards/#fires', r.lat, r.lon]), [18, -180, 72, -66], 'the United States'),
+  set('fires', 'fires', 'Mapped US wildfires', 100, 8, (p) => p.rows.map((r) => [`${r.name}, ${r.state}${r.acres == null ? '' : `, ${Math.round(r.acres)} acres`}`, '/layers/hazards/#fires', r.lat, r.lon]), [18, -180, 72, -66], 'the United States'),
   set('quakes', 'quakes', 'Earthquakes of the past day', 250, 8, (p) => p.rows.map((r) => [`Magnitude ${r.mag.toFixed(1)}, ${r.place}`, r.url, r.lat, r.lon])),
   set('air', 'aqhi', 'Air quality, Canada', 80, 2, (p) => p.rows.map((r) => [`${r.place}: index ${r.aqhi.toFixed(1)}`, '/layers/weather/#aqhi', r.lat, r.lon]), [41.6, -141.1, 84, -52], 'Canada'),
 ];
