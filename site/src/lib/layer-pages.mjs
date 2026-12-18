@@ -16,7 +16,7 @@ export const SHIPS_COVERAGE = 'Ship detail (speed, heading, nearby cameras) cove
 export function layerCounts(parts = loadLayers()) {
   const onMap = layerRegistry().filter((c) => c.status === 'built' && c.category !== 'cameras').length;
   const ids = Object.keys(JSON.parse(readFileSync(resolve('..', 'data', 'layer-index.json'), 'utf8')).layers);
-  const live = ids.filter((id) => freshPart(parts, id)?.rows?.length).length; // 12-18 review: same freshness as the pages (raw file said 76, pages showed 43)
+  const live = ids.filter((id) => { const p = freshPart(parts, id); return p?.rows?.length && !p.stale; }).length; // 12-18: stale (kept up to 30 d, dated) is not "data now" // 12-18 review: same freshness as the pages (raw file said 76, pages showed 43)
   return { onMap, checked: ids.length, live, notLive: ids.length - live, line: `${onMap} map layers; of the ${ids.length} we copy and check, ${live} have data now and ${ids.length - live} are listed but not live.` };
 }
 export const SILOS = [
