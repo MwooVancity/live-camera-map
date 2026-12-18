@@ -32,7 +32,7 @@ export const LAYERS = [
 // /map/?lib=<2-char token>: one of our layers in the engine's Data Library (ops/deploy/engine-entries.json)
 export const layerOf = (search) => {
   const q = new URLSearchParams(search), lib = q.get('lib');
-  if (lib && /^[0-9a-z]{2}$/.test(lib)) return { id: 'lib', token: '', lib, name: (q.get('name') || 'Map').slice(0, 80) };
+  if (lib && /^[0-9a-z]{2}$/.test(lib)) return { id: 'lib', token: '', lib, name: (q.get('name') || 'Map').slice(0, 80).replace(/god['’`]?s[\s-]*eye/gi, 'Viewpoint') }; // rule 9: a crafted ?name= never shows the old brand
   return LAYERS.find((l) => l.id === q.get('layer')) || null;
 };
 export const layerUrl = (l) => `/map/?layer=${l.id}`;
