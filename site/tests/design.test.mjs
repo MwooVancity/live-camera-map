@@ -8,7 +8,8 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const base = readFileSync(resolve(root, 'site/src/layouts/Base.astro'), 'utf8');
 const tokens = JSON.parse(readFileSync(resolve(root, 'data/gev-design-tokens.json'), 'utf8'));
-const v = (name) => new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{6})`).exec(base)?.[1]?.toLowerCase();
+// 12-18: engine tokens are rgba (foundation.css:13,42); measure what renders: the colour blended over the page bg #0a0a0f
+const v = (name, under = '#0a0a0f') => { const m = new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{6}|rgba\\([^)]*\\))`).exec(base)?.[1]?.toLowerCase(); if (!m || m[0] === '#') return m; const [r, g, b, a] = m.slice(5, -1).split(',').map(Number), u = [1, 3, 5].map((i) => parseInt(under.slice(i, i + 2), 16)); return '#' + [r, g, b].map((c, i) => Math.round(c * a + u[i] * (1 - a)).toString(16).padStart(2, '0')).join(''); };
 
 const lum = (hex) => {
   const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
@@ -35,7 +36,7 @@ test('site fonts are the GEV families, self-hosted (no third-party font request)
 
 test('WCAG AA contrast (4.5:1) for every text pair the theme uses', () => {
   const bg = v('bg'), panel = v('panel');
-  const pairs = [['fg on bg', v('fg'), bg], ['fg on panel', v('fg'), panel], ['link on bg', v('link'), bg], ['link on panel', v('link'), panel], ['muted on bg', v('mut'), bg], ['muted on panel', v('mut'), panel], ['button text on cta', v('ctatext'), v('cta')]];
+  const pairs = [['fg on bg', v('fg'), bg], ['fg on panel', v('fg'), panel], ['link on bg', v('link'), bg], ['link on panel', v('link'), panel], ['muted on bg', v('mut'), bg], ['muted on panel', v('mut', panel), panel], ['button text on cta', v('ctatext'), v('cta')]];
   for (const [name, a, b] of pairs) assert.ok(contrast(a, b) >= 4.5, `${name} is ${contrast(a, b).toFixed(2)}:1`);
 });
 

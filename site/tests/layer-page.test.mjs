@@ -38,7 +38,7 @@ test('template-intro (auto) pages: the sentence and description come from the da
 
 // critic REJECT 12-16 (docs/screens-2026-12-16): each fix below fails without its change.
 const css = readFileSync(new URL('../src/styles/terminal.css', import.meta.url), 'utf8');
-const engineBlock = css.slice(css.indexOf('/* ENGINE 12-17'));
+const engineBlock = css; // 12-18: terminal.css is one engine layer (the stacked rounds were deleted)
 const mapPage = readFileSync(new URL('../src/pages/map/index.astro', import.meta.url), 'utf8');
 const design = readFileSync(new URL('../../DESIGN.md', import.meta.url), 'utf8');
 
@@ -51,13 +51,13 @@ test('#1 #12 the still is the newest engine capture, captioned with its capture 
 });
 
 test('#3 phone tab bar copies mobile-shell.css: 58 px, rgba(8,14,22,0.94), blur 18; page padding clears it', () => {
-  assert.match(engineBlock, /#tabs \{ height: calc\(58px \+ env\(safe-area-inset-bottom, 0px\)\);[^}]*background: rgba\(8, 14, 22, 0\.94\);[^}]*backdrop-filter: blur\(18px\)/);
+  assert.match(engineBlock, /#tabs \{[^}]*height: calc\(58px \+ env\(safe-area-inset-bottom, 0px\)\);[^}]*background: rgba\(8, 14, 22, 0\.94\);[^}]*backdrop-filter: blur\(18px\)/);
   const pad = engineBlock.match(/body \{ padding-bottom: calc\((\d+)px/); assert.ok(pad && +pad[1] >= 58 + 16, 'bottom padding over the bar height');
   assert.match(design, /\| Phone tab bar items \|/, 'DESIGN 2b row for our tab items');
 });
 
 test('#4 main button has no glow (action-button.css has no shadow)', () => {
-  assert.match(engineBlock, /main \.cta \{[^}]*box-shadow: none !important/);
+  assert.match(engineBlock, /main \.cta \{[^}]*box-shadow: none;/);
 });
 
 test('#5 related: 3 at most, as action buttons, not chips', () => {
@@ -71,7 +71,7 @@ test('#6 rows are entity cards (entity-card.css:4-11), facts in JetBrains Mono',
 
 test('#7 #10 status badge with ok dot and the key number in the answer', () => {
   assert.match(page, /<p class="badge"><i><\/i>\{MAX_AGE_H\[p\.id\] \? 'LIVE · ' : ''\}UPDATED/);
-  assert.match(engineBlock, /main \.badge i \{[^}]*background: #4be3a0/);
+  assert.match(engineBlock, /main \.badge i, main \[data-status\]::before \{[^}]*background: var\(--ok\)/); assert.match(engineBlock, /--ok: #4be3a0;/);
   assert.match(page, /<p>\{lead\}\{key && <> <b class="key">\{key\}<\/b><\/>\}<\/p>/);
   assert.doesNotMatch(page, /Data time \$\{dataTime\}/);
 });
@@ -94,6 +94,6 @@ test('#8 /map/: atlas H1, globe frame before the one main action, real stage bar
 });
 
 test('#9 #14 warning callout = engine status text; breadcrumb has its 2b row', () => {
-  assert.match(engineBlock, /\.notice \{ color: #ffd488;[^}]*border: 1px solid rgba\(255, 212, 136, 0\.55\)/);
+  assert.match(engineBlock, /\.notice \{[^}]*border: 1px solid rgba\(255, 212, 136, 0\.55\)[^}]*color: var\(--warn-text\)/); assert.match(engineBlock, /--warn-text: #ffd488;/);
   assert.match(design, /\| Breadcrumb \|/);
 });

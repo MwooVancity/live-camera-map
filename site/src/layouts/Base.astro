@@ -41,8 +41,8 @@ const ld = JSON.stringify({
   <link rel="preload" as="font" type="font/woff2" crossorigin href={`${base}/fonts/inter-latin-400-normal.woff2`} />
   <style is:inline set:html={fontFaces}></style>
   <style>
-    /* GEV look (plan item 14): measured from the running GEV (data/gev-design-tokens.json): bg #0a0a0f, text #e8eaed, accent #00d4ff, Inter body, JetBrains Mono spaced uppercase labels. Dark only, high contrast. */
-    :root { color-scheme: dark; --fg:#e8eaed; --bg:#0a0a0f; --mut:#8b98a5; --line:rgba(255, 255, 255, 0.1); --link:#00d4ff; --cta:#00d4ff; --ctatext:#0a0a0f; --panel:#12121c; --field:#536875; --warn:#ffb547; --bad:#ff5c6c; --font-body:Inter,-apple-system,BlinkMacSystemFont,sans-serif; --font-mono:'JetBrains Mono','SF Mono','Fira Code',monospace; }
+    /* Engine tokens (DESIGN.md section 2 with file:line); styles/terminal.css holds the full engine layer and wins on conflict. */
+    :root { color-scheme: dark; --fg:#e8eaed; --bg:#0a0a0f; --mut:rgba(232, 234, 237, 0.5); --line:rgba(255, 255, 255, 0.08); --link:#00d4ff; --cta:#00d4ff; --ctatext:#0a0a0f; --panel:rgba(14, 16, 22, 0.72); --field:#536875; --warn:#ffb547; --bad:#ff5c6c; --font-body:Inter,-apple-system,BlinkMacSystemFont,sans-serif; --font-mono:'JetBrains Mono','SF Mono','Fira Code',monospace; }
     body { margin:0; font:16px/1.55 var(--font-body); color:var(--fg); background:var(--bg); }
     header,main,footer { max-width:64rem; margin:0 auto; padding:0 16px; }
     @media (min-width:700px) { header,main,footer { padding-left:24px; padding-right:24px; } }

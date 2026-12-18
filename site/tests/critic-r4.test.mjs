@@ -7,7 +7,7 @@ const base = read('../src/layouts/Base.astro'), css = read('../src/styles/termin
 const map = read('../src/pages/map/index.astro'), layer = read('../src/pages/layers/[silo]/[layer].astro');
 
 test('#1 phone dock: logo mark only, search fills the rest, placeholder readable', () => {
-  const phone = css.slice(css.indexOf('critic r4 #1'));
+  const phone = css.slice(css.indexOf('@media (max-width: 600px)'));
   assert.match(phone, /a\.brand \{ flex: none; font-size: 0;/);
   assert.match(phone, /a\.brand b \{ display: none; \}/);
   assert.match(css, /\.dock #site-search \{ flex: 1 1 auto;/);
@@ -20,7 +20,7 @@ test('#2 nav links are inside the one dock, after the search', () => {
   assert.ok(dock.lastIndexOf('</div>') > dock.indexOf('href="/sources/"'), 'links close inside the dock');
 });
 test('#3 tab bar (58 px) never covers content: phone body padding >= 58 + 24', () => {
-  const m = [...css.matchAll(/max-width: 720px\) \{ body \{ padding-bottom: calc\((\d+)px/g)].at(-1);
+  const m = [...css.slice(css.indexOf('@media (max-width: 720px) {\n  #tabs')).matchAll(/body \{ padding-bottom: calc\((\d+)px/g)].at(0);
   assert.ok(m && Number(m[1]) >= 82, `padding ${m?.[1]}`);
 });
 test('#4 /map/ loading frame is a glass panel, radius 16, centred stage pill, 3 links', () => {
