@@ -122,7 +122,7 @@ test('every city page prints the radius count from greaterArea, the exact count 
     assert.ok(sec.includes(`${g.within.toLocaleString("en-US")} cameras within ${g.km} km`), `${route}: heading`);
     assert.ok(sec.includes(`${g.exact} are listed under`), `${route}: exact count`);
     assert.ok(sec.includes(`means within ${g.km} km of the centre of the ${g.exact}`), `${route}: definition printed`);
-    assert.ok(html.includes(`All ${g.exact} cameras`), `${route}: exact count also in the camera list heading`);
+    assert.ok(html.includes('<h2 id="camera-list">All cameras</h2>') && !html.includes(`All ${g.exact} cameras`), `${route}: list heading says the count no more (12-18 critic: count said once, like the engine)`);
     const rows = [...sec.matchAll(/: (\d+) cameras? \(/g)].reduce((s, x) => s + Number(x[1]), 0);
     assert.equal(rows + g.noTown + g.exact, g.within, `${route}: rows add up to the heading number`);
   }

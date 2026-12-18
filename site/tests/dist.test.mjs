@@ -92,7 +92,7 @@ test('city pages: title, intro, data-count and list all equal countsBy of the pa
     assert.ok(titleOf(html).includes(`${city} traffic cameras: ${n} official links`), `${route}: title count`);
     assert.ok(html.includes(`<p>${n} ${agency} cameras are listed near`), `${route}: intro count`);
     assert.ok(html.includes(`data-count="${n}"`), `${route}: data-count`);
-    assert.ok(html.includes(`All ${n} cameras`), `${route}: list heading`);
+    assert.ok(html.includes('<h2 id="camera-list">All cameras</h2>'), `${route}: list heading (count said once, 12-18)`);
     const block = html.match(/<section data-block="cameras"[\s\S]*?<\/section>/)[0];
     assert.equal((block.match(/<li>/g) || []).length, n, `${route}: list length`);
     // the city index gate (lib/pages.mjs cityQuality) decides; a page it shuts is noindex, never the other way
