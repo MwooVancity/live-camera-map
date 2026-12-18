@@ -16,7 +16,7 @@ test('home and /layers/ state the layer count from layerCounts(), never their ow
   }
   const c = layerCounts({});
   assert.equal(c.live + c.notLive, c.checked);
-  assert.ok(c.onMap > 0 && c.line.includes(`${c.onMap} map layers`) && c.line.includes('listed but not live'));
+  assert.ok(c.onMap > 0 && c.line.includes(`${c.onMap} map layers`) && c.line.includes('out of date or empty'));
 });
 
 test('ships coverage is one sentence on /layers/ships/, /map/ and /globe/', () => {

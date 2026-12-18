@@ -12,12 +12,12 @@ import { layerRegistry } from './layer-registry.mjs';
 // 12-17: a credit line a licence asks us to link, from its one row in data/source-permissions.json ('Text (https://...)').
 export const creditOf = (id, file = resolve('..', 'data', 'source-permissions.json')) => { const r = JSON.parse(readFileSync(file, 'utf8')).sources.find((x) => x.id === id); const m = r?.attribution?.match(/^(.*?)\s*\((https:\/\/[^)\s]+)\)\s*$/); return m ? { text: m[1], url: m[2] } : null; };
 export const SHIPS_COVERAGE = 'Ship detail (speed, heading, nearby cameras) covers Finland and the Baltic, from Fintraffic Digitraffic; the globe shows ships only inside 14 busy-water areas (Open Waters AIS), not the open ocean.';
-// One layer count for every page (home, /layers/): map layers on the globe, and of the layers we copy and check, how many have data now.
+// One layer count for every page (home, /layers/): map layers on the globe, and of the layers we copy and check, how many have fresh data now.
 export function layerCounts(parts = loadLayers()) {
   const onMap = layerRegistry().filter((c) => c.status === 'built' && c.category !== 'cameras').length;
   const ids = Object.keys(JSON.parse(readFileSync(resolve('..', 'data', 'layer-index.json'), 'utf8')).layers);
-  const live = ids.filter((id) => { const p = freshPart(parts, id); return p?.rows?.length && !p.stale; }).length; // 12-18: stale (kept up to 30 d, dated) is not "data now" // 12-18 review: same freshness as the pages (raw file said 76, pages showed 43)
-  return { onMap, checked: ids.length, live, notLive: ids.length - live, line: `${onMap} map layers; of the ${ids.length} we copy and check, ${live} have data now and ${ids.length - live} are listed but not live.` };
+  const live = ids.filter((id) => { const p = freshPart(parts, id); return p?.rows?.length && !p.stale; }).length; // 12-18: fresh only; 30-day kept copies are dated, not "now"
+  return { onMap, checked: ids.length, live, notLive: ids.length - live, line: `${onMap} map layers; of the ${ids.length} we copy and check, ${live} have fresh data now and ${ids.length - live} are out of date or empty.` };
 }
 export const SILOS = [
   { slug: 'weather', name: 'Weather', title: 'Weather alerts for the US and Canada, wind and air quality', h1: 'Weather on the map', lead: 'Weather alerts in force across the United States and Canada, forecast wind and Canadian air quality, with the cameras to look at.', parts: ['alerts', 'caalerts', 'drought', 'aqhi', 'wind', 'floodeng', 'pegel', 'dwdwarn', 'wmowarn', 'jmawarn', 'rivflood', 'snowdepth', 'rivercams', 'imocams'], layers: ['weather-radar', 'weather-satellite', 'weather-lightning', 'wind'], not: 'Rain radar covers the contiguous United States only; a gap is not proof of dry weather. Lightning is a density picture, not single strikes: never use it to decide you are safe outdoors.' },
