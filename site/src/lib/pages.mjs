@@ -318,7 +318,10 @@ export const countryName = (slug) => Object.values(REGION_COUNTRY).find((c) => c
 export const MIN_UNCHECKED = 10;
 export const regionIsIndexable = (cams, slug) => {
   const n = countsBy(cams, 'region')[slug] || 0;
-  return isIndexable(n) && !(CONFIG.perSource?.[regionInfo(slug).sourceId]?.skip && n < MIN_UNCHECKED);
+  if (!isIndexable(n) || (CONFIG.perSource?.[regionInfo(slug).sourceId]?.skip && n < MIN_UNCHECKED)) return false;
+  // 12-17 launch audit: the only region of a country whose page is indexed repeats that page (same title and count): keep one.
+  const country = countryOf(slug)?.countrySlug;
+  return !(regionsOfCountry(cams, country).length === 1 && countryIsIndexable(cams, country));
 };
 export const regionsOfCountry = (cams, countrySlug) => regionsWithPages(cams).filter((r) => countryOf(r).countrySlug === countrySlug);
 // C4: a country with one region and no city page repeats that region's page, so it stays out of the index.
@@ -341,7 +344,7 @@ export function pageList(cams, cities, registryDate, roads = [], dates = {}, cor
     { route: '/data/', kind: 'data', count: cams.length, indexable: true, lastmod: registryDate },
     { route: '/globe/', kind: 'explainer', count: null, indexable: true, lastmod: '2026-11-28' },
     { route: '/argos-atlas-alternative/', kind: 'explainer', count: null, indexable: true, lastmod: '2026-12-06' }, // owner 2026-12-06: indexed
-    { route: '/near/', kind: 'near', count: null, indexable: true, lastmod: '2026-11-30' },
+    { route: '/near/', kind: 'near', count: null, indexable: false, lastmod: '2026-11-30' }, // 12-17 launch audit: JavaScript-only, content depends on the visitor's position; Google would see an empty page
     { route: '/layers/', kind: 'layers', count: null, indexable: true, lastmod: '2026-11-30' },
     ...['weather', 'hazards', 'space', 'airspace', 'infrastructure', 'sea-and-outdoors', 'cyclones', 'radio', 'news', 'ships', 'flights', 'air-quality', 'trains', 'bike-share', 'fuel-france'].map((x) => ({ route: `/layers/${x}/`, kind: 'layers', count: null, indexable: true, lastmod: '2026-11-30' })),
     { route: '/about/', kind: 'about', count: null, indexable: true, lastmod: '2026-11-26' },

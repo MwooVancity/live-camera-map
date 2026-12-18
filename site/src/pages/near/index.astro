@@ -16,7 +16,7 @@ const sets = [
   set('air', 'aqhi', 'Air quality, Canada', 80, 2, (p) => p.rows.map((r) => [`${r.place}: index ${r.aqhi.toFixed(1)}`, '/layers/weather/#aqhi', r.lat, r.lon]), [41.6, -141.1, 84, -52], 'Canada'),
 ];
 ---
-<Base title={`Near me: cameras, closures, fires and quakes | ${SITE_NAME}`} description="See the public road cameras, California closures, US wildfires, earthquakes and Canadian air quality listed around you. Your position stays in your browser." route="/near/" crumbs={[{ name: 'Near me', route: '/near/' }]}>
+<Base noindex={true} title={`Near me: cameras, closures, fires and quakes | ${SITE_NAME}`} description="See the public road cameras, California closures, US wildfires, earthquakes and Canadian air quality listed around you. Your position stays in your browser." route="/near/" crumbs={[{ name: 'Near me', route: '/near/' }]}>
   <h1>What is near me</h1>
   <p>Cameras, closures, fires, quakes and air quality around one place. Your position stays in your browser.</p>
   <p class="notice">Do not use this page while driving. In an emergency follow your local service.</p>
