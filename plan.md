@@ -37,7 +37,7 @@ IMPORTERS 12-17 (deploy 49979459001, red step fired first time): taiwanwra made 
 GO-LIVE RULE (owner 12-18, verbatim): "Don't index until we're sure our site is pretty much perfect." "we are not going live until we are sure we have nothing left to do. That our site is literally like an engine"
   "only I can say the site is now due index or live index." Claude never flips noindex/LAUNCH. Finish line = every GO-LIVE gate item PASS with proof + ChatGPT GO; then Claude asks Mike once.
 GO-LIVE ORDER (owner 12-18): 1 engine-match fixes; 2 whole-site /code-review medium, site/ in parts; 3 ChatGPT GO; 4 Mike says go live.
-  CODE REVIEW 12-18: part 1: 4 bugs fixed 0d7c578 (verified). Part 2 lib: 13 small files read, 3 found, fixed (next commit). Lib B: 5 fixed a03baa5 + argos count. OPEN: freshPart keeps old layers 30 d; brand filter misses 'God Eye'.
+  CODE REVIEW 12-18: part 1: 4 bugs fixed 0d7c578 (verified). Part 2 lib: 13 small files read, 3 found, fixed (next commit). Lib B: 5 fixed a03baa5 + argos count. OPEN: freshPart keeps old layers 30 d.
   Lib A: 5 fixed 10ef6cb; road sitemap counts match on real data (22 roads). Pages: 13 of 13 fixed (f5a11a8 verified; work-zone position 'not given' when missing, next commit).
 GO-LIVE 12-17: Gate left: OSM share image; re-review home/hub/cities; contact mail + Search Console + owner 'go live'. OWNER 12-17: keep every layer page; thin check = city link-list pages only.
   OSM share image OPEN: og:image has no OSM credit inside; 4 critic rounds rejected a burned-in credit; next: ChatGPT picks from screenshots, or drop og:image ('or removed' allowed).

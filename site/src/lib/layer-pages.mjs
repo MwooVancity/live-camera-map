@@ -48,7 +48,7 @@ export const MAX_AGE_H = { evocm: 2160, nukeout: 168, /* 12-14: EIA daily outage
 const layersMemo = new Map();
 // HARD RULE 9 (owner 12-16): no page or served file ever shows "God's Eye". Source rows can carry it (OSM viewpoint n6454457185
 // is named "God's eye"); every string in every row is rewritten once here, so pages and /data/ exports both get the clean text.
-export const BRAND = /god['’`]?s[\s-]*eye/gi;
+export const BRAND = /god['’`]?s?[\s-]*eye/gi;
 const scrub = (v) => typeof v === 'string' ? v.replace(BRAND, 'Viewpoint') : Array.isArray(v) ? v.map(scrub) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, scrub(x)])) : v;
 export const loadLayers = (file = process.env.LAYERS_FILE || resolve('..', 'data', 'conditions', 'layers.json')) => {
   try { const key = `${file}|${statSync(file).mtimeMs}`; if (!layersMemo.has(key)) layersMemo.set(key, scrub(JSON.parse(readFileSync(file, 'utf8')).parts || {})); return layersMemo.get(key); } catch { return {}; }
