@@ -186,3 +186,4 @@ DONE 12-17 (proof): layer hubs + camera pages tap-to-load engine globe (546d15d.
 ## Moved from plan.md 2026-12-18 (open verifier notes, word for word)
 VERIFIER c2518fe (PASS): failed feed can ship rows older than live (no age check, production.yml:68-75); scoreboard also reused on hand deploys; production.yml:7,9 notes stale; quick-deploy test should fail on ANY if on feed steps.
 VERIFIER 9fcf186 (PASS): no test on printed 'Issued by NWS' line, missing-time case untested, assumes +00:00; check live city page with forecast after deploy.
+  RE-REVIEW 12-17 critic (5 pages, phone+desktop shots): hazards PASS; home/Vancouver/Oulu/LA REJECT. LA 36 of 51 'not answering' is real: Caltrans serves its placeholder picture (health 12-17 14:09, 8 failures, last real 12-04); page states it honestly.

@@ -36,7 +36,7 @@ export function alternatives(c, pool, statusOf, n = 3) {
 }
 // The one sentence about our link check, derived from cityHealth's result so it can never say "never run" beside real markers.
 export const linkCheckText = ({ block, reason }) => (block ? `Link check by us: last run ${block.asof.slice(0, 16).replace('T', ' ')} UTC.`
-  : reason === 'stale' ? 'Link check by us: the last run is more than 24 hours old, so no status is shown.' : 'Link check by us: not run yet.');
+  : reason === 'stale' ? 'Link check by us: the last run is more than 24 hours old, so no status is shown.' : reason === 'missing' ? 'Link check by us: no finished run yet.' : 'Link check by us: the last run did not finish or its file could not be read, so no status is shown.');
 
 
 const healthFile = () => process.env.HEALTH_FILE || resolve(process.cwd(), '../data/health/health.json');
@@ -102,7 +102,7 @@ export const signText = (record) => (record?.reason === 'placeholder-signature' 
 export const SKIP_WORDS = { 'host-blocks-automated-checks': 'the agency blocks automated checks', 'host-blocked': 'the agency blocks automated checks', 'link-is-a-web-page': 'the link opens a web page, not a picture', 'head-proves-nothing': 'the server answers the same way whether the picture works or not', 'host-ignores-range-and-head': 'the server answers the same way whether the picture works or not', 'unverifiable-kind': 'the server answers the same way whether the picture works or not', 'picture-host-not-reviewed': 'we have not yet checked that the picture server allows automated checks' };
 export function unknownWhy(cams, health, now = new Date()) {
   const out = {};
-  for (const c of cams) if (statusOf(c.id, health, now) === 'unknown') { const w = SKIP_WORDS[health.cameras[c.id]?.reason] || 'the check did not finish or is more than 48 hours old'; out[w] = (out[w] || 0) + 1; }
+  for (const c of cams) if (statusOf(c.id, health, now) === 'unknown') { const w = SKIP_WORDS[health.cameras[c.id]?.reason] || `the check did not finish or is more than ${MAX_CHECK_AGE_H} hours old`; out[w] = (out[w] || 0) + 1; }
   return Object.entries(out).sort((a, b) => b[1] - a[1]);
 }
 export const signCount = (cams, health, now = new Date()) => cams.filter((c) => health.cameras[c.id]?.reason === 'placeholder-signature' && statusOf(c.id, health, now) === 'unavailable').length;

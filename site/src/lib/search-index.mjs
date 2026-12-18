@@ -90,9 +90,11 @@ export function buildEntries(cams, gazetteer = []) {
   for (const l of LAYERS) if (routes.has(l.page)) add({ id: `layer:${l.id}`, kind: 'layer', name: l.name, norm: normalize(l.words), countrySlug: 'world', country: 'World', region: 'Map layers', lat: 0, lon: 0, url: l.page });
   // camera names: the link goes to the camera's city page, else its road page, else the official source. Neither city nor road pages have per-camera anchors, so no anchor is added.
   for (const c of usable) {
+    if (!c.officialUrl && !c.city && !c.road) continue; // 12-18 review: no link at all would crash validateEntries
     const cityUrl = c.city ? cityRoute(c.regionSlug, c.city) : null;
     const roadUrl = ROAD_REGIONS.includes(c.regionSlug) && roadSlug(c.road) ? `/roads/${roadSlug(c.road)}/` : null;
     const url = cityUrl && routes.has(cityUrl) ? cityUrl : roadUrl && routes.has(roadUrl) ? roadUrl : c.officialUrl;
+    if (!url) continue;
     add({ id: c.id, kind: 'camera', name: c.name, ...where(c.regionSlug), region: c.regionName, road: c.road || '', lat: r5(c.lat), lon: r5(c.lon), url });
   }
   return out;

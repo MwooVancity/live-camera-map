@@ -391,7 +391,7 @@ export function hazardCards(parts, now) {
   };
   const k = (x) => x.toLocaleString('en-US');
   return [
-    card('quakes', 'Earthquakes', lp('quakes'), 'Every earthquake of the past day, from the USGS.', (p) => { const q = [...p.rows].sort((a, b) => b.mag - a.mag)[0]; return `M ${q.mag.toFixed(1)} strongest: ${q.place}`; }),
+    card('quakes', 'Earthquakes', lp('quakes'), 'Every earthquake of the past day, from the USGS.', (p) => { const q = p.rows.filter((r) => Number.isFinite(r.mag)).sort((a, b) => b.mag - a.mag)[0]; return q ? `M ${q.mag.toFixed(1)} strongest: ${q.place}` : null; } /* 12-18 review: a row with no magnitude never crashes or prints NaN */),
     card('fires', 'Wildfires', lp('fires'), 'Mapped US wildfires with size and containment.', (p) => `${k(p.rows.filter((r) => r.contained !== 100).length)} US wildfires not fully contained`),
     card('alerts', 'Weather alerts', '/layers/weather/#alerts', 'US weather alerts in force, from the National Weather Service.', (p) => `${k(p.total ?? p.rows.length)} US weather alerts in force`),
     card('cyclones', 'Hurricanes and cyclones', lp('cyclones'), 'Tropical storms with an official advisory.', (p) => `${k(p.rows.length)} active storm${p.rows.length === 1 ? '' : 's'}`),

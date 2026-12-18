@@ -96,7 +96,7 @@ export function fiRoads(cams, { onlyBad = false, title }, live = loadLive(), now
   const by = new Map(cams.map((c) => [c.id, c]));
   const all = doc.items.filter((i) => i && by.has(i.cameraId) && Array.isArray(i.steps) && i.steps.length && i.steps.every((s) => CONDITIONS[s.condition]))
     .map((i) => ({ ...i, camera: by.get(i.cameraId), worst: Math.max(...i.steps.map((s) => SEVERITY[s.condition] || 0)), nowSev: SEVERITY[i.steps[0].condition] || 0 }));
-  const items = (onlyBad ? all.filter((i) => i.worst >= 2) : all).sort((a, b) => b.nowSev - a.nowSev || b.worst - a.worst || a.road.localeCompare(b.road, undefined, { numeric: true }) || a.cameraId.localeCompare(b.cameraId));
+  const items = (onlyBad ? all.filter((i) => i.worst >= 2) : all).sort((a, b) => b.nowSev - a.nowSev || b.worst - a.worst || String(a.road ?? '').localeCompare(String(b.road ?? ''), undefined, { numeric: true }) || a.cameraId.localeCompare(b.cameraId));
   if (!items.length) return [];
   return [{ id: 'fi-roads', title, items, checked: all.length, source: row.name.replace(/ \(.*$/, ''), attribution: row.attribution, link: 'https://www.digitraffic.fi/en/road-traffic/', asof: doc.generatedAt, maxAgeMin: FI_MAX_AGE_MIN }];
 }
