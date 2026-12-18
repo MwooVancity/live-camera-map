@@ -26,3 +26,10 @@ test('home page uses them, no hard-coded still', () => {
   const s = readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
   assert.ok(s.includes('nowCard(') && s.includes('newestShot(') && !s.includes('quakes-2026-12-13.webp'));
 });
+// 12-18 code review: a fresh feed with nothing listed is 'none', never UNAVAILABLE; a never-filled feed stays UNAVAILABLE
+test('fresh empty feed is none, not unavailable', () => {
+  const fresh = { asof: '2026-12-18T00:00:00Z', rows: [] };
+  const c = nowCard({ cyclones: fresh }, fresh, 'cyclones', () => 'x', Date.parse('2026-12-18T01:00:00Z'));
+  assert.equal(c.fact, null); assert.equal(c.none, true); assert.equal(c.time, fresh.asof);
+  assert.equal(nowCard({}, null, 'cyclones', () => 'x').none, undefined, 'never a value: still unavailable');
+});

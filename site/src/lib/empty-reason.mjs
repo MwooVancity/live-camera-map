@@ -6,7 +6,7 @@ import { CHARTS } from './engine-charts.mjs';
 // same rows as the page globe (globeOf): fires only while burning and updated in the last 30 days
 export const rowsOf = (id, p, now) => (p ? (p.pts || p.rows).filter((r) => Number.isFinite(r.lat) && Number.isFinite(r.lon))
   .filter((r) => id !== 'fires' || (r.contained !== 100 && now - Date.parse(r.updated) < 30 * 864e5)) : []);
-export const at = (t) => String(t).slice(0, 16).replace('T', ' ') + ' UTC';
+export const at = (t) => { const d = new Date(typeof t === 'number' ? t : Date.parse(t)); return Number.isFinite(+d) ? d.toISOString().slice(0, 16).replace('T', ' ') + ' UTC' : 'time unknown'; }; // 12-18 review: an epoch-ms time printed as digits
 // S15: why a layer's file has 0 features, in plain words for the map page; null when it has features
 export function emptyReason(id, parts = loadLayers(), now = BUILD_NOW) {
   const raw = parts[id], p = freshPart(parts, id, now);

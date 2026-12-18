@@ -35,9 +35,9 @@ const TOPICS = [
   </section>
   <section class="h-sec">
     <h2 id="now">Happening now</h2>
-    <ul class="h-cards">{NOW.map((c) => <li class="h-card" data-state={c.fact ? 'ok' : 'unavailable'}>
+    <ul class="h-cards">{NOW.map((c) => <li class="h-card" data-state={c.fact || c.none ? 'ok' : 'unavailable'}>
       <h3>{c.name}</h3>
-      {c.fact ? <><p>{c.fact}</p><p class="h-time">{c.stale ? <>LAST GOOD · <span data-t={c.time}>{c.age}</span></> : `UPDATED ${hhmm(c.time)}`}</p></> : <p class="h-live">UNAVAILABLE</p>}
+      {c.fact ? <><p>{c.fact}</p><p class="h-time">{c.stale ? <>LAST GOOD · <span data-t={c.time}>{c.age}</span></> : `UPDATED ${hhmm(c.time)}`}</p></> : c.none ? <><p>None listed right now</p>{c.time && <p class="h-time">UPDATED {hhmm(c.time)}</p>}</> : <p class="h-live">UNAVAILABLE</p>}
       <a href={c.href}>Open map</a>
     </li>)}</ul>
   </section>

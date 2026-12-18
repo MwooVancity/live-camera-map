@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-export const OWN = /^(?:[a-z0-9-]+\.)*godsatlas\.com$|^nearbycams\.example$|^localhost$|^127\.0\.0\.1$/i;
+export const OWN = /^(?:[a-z0-9-]+\.)*godsatlas\.com$|^localhost$|^127\.0\.0\.1$/i;
 export const isExternal = (href) => { const m = /^(?:https?:)?\/\/([^/?#:]+)/i.exec(href || ''); return Boolean(m) && !OWN.test(m[1]); };
 
 export function nofollowHtml(html) {

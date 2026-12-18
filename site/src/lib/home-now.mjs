@@ -7,6 +7,8 @@ export const ago = (ms) => { const s = Math.max(0, Math.round(ms / 1000)), m = M
 // 12-16 owner: a missing or stale feed shows its last good value with its age; UNAVAILABLE only when there was never a value.
 // layers.json keeps a failed part's old rows (ops/importers/layers.mjs), so the raw part IS the last good value.
 export function nowCard(parts, fresh, id, fact, now = Date.now()) {
+  // 12-18 code review: a fresh feed that lists nothing right now (no storms, no alerts) is 'none', not UNAVAILABLE
+  if (fresh && Array.isArray(fresh.rows) && !fresh.rows.length && !fresh.stale) return { fact: null, none: true, time: fresh.asof || fresh.fetchedAt, stale: false, age: '' };
   const f = fresh || parts[id], p = f?.rows?.length ? f : null;
   const time = p && (p.asof || p.fetchedAt), t = Date.parse(time);
   return { fact: p ? fact(p) : null, time, stale: !!p && (!fresh || !!fresh.stale), age: Number.isFinite(t) ? ago(now - t) : '' };
