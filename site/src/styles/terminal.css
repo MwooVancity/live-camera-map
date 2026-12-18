@@ -78,7 +78,7 @@ main ul.cards a:hover, main ul.lgrid li:hover { border-color: var(--glass-line-h
 main ul.cards a, main ul.lgrid a, main ul.clist a, main .hl-go, main .hl-cam { text-decoration: none; }
 
 /* folds */
-main summary { list-style: none; display: flex; align-items: center; gap: 10px; font: 500 0.875rem/1.3 var(--font-mono); letter-spacing: 1.2px; color: var(--fg); border-radius: var(--btn-radius); }
+main summary { list-style: none; display: flex; align-items: center; gap: 10px; font: 500 1rem/1.3 var(--font-body); letter-spacing: 0.3px; color: var(--fg); border-radius: var(--btn-radius); } /* item names = engine .data-name (radio.css:401-406: sans 500, 0.3px); size per 2b */
 main summary::-webkit-details-marker { display: none; }
 main summary::before { content: '+'; flex: none; width: 24px; height: 24px; display: grid; place-items: center; border: 1px solid var(--btn-line); border-radius: 7px; background: var(--well); color: var(--mut); }
 main details[open] > summary::before { content: '\2212'; }
@@ -133,7 +133,7 @@ main [data-status='unknown'], .pill { border-color: var(--glass-line-hover); bac
 main [data-status='unknown']::before { background: var(--mut); }
 [data-status="reachable"], [data-status="reachable"] + .meta { display: none; }
 /* warning text = last-known status text (status.css:230-233), box badge radius 8 (status-badge.css:25) */
-.notice { margin: 0 0 12px; padding: 8px 12px; border: 1px solid rgba(255, 212, 136, 0.55); border-radius: 8px; background: none; color: var(--warn-text); font-size: 0.9375rem; }
+.notice { max-width: none !important; margin: 0 0 12px; padding: 8px 12px; border: 1px solid rgba(255, 212, 136, 0.55); border-radius: 8px; background: none; color: var(--warn-text); font-size: 0.9375rem; }
 
 /* tables */
 main table { border: 0; background: none; padding: 0; }

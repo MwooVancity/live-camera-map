@@ -28,6 +28,7 @@ const { href, still, src, label = 'Live 3D globe' } = Astro.props; // src: the e
   .lg { margin: 16px 0 24px; border: 1px solid var(--glass-line); border-radius: 16px; overflow: hidden; background: var(--glass); }
   .lg img { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; background: #000; } /* #000 = the still's own space background, so the sides read as sky, not bands */
   .lg-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 16px; }
+  .lg:not(:has(.lg-still)) { border: 0; background: none; } .lg:not(:has(.lg-still)) .lg-bar { padding: 0; } /* critic r3 12-18: no panel around a lone button (the engine has none) */
   .lg-bar .lg-load { min-height: 44px; padding: 0 16px; cursor: pointer; } /* 12-18: the engine action button (terminal.css main button = action-button.css:10-17), not an underlined link */
   .lg-nogl { margin: 0; flex-basis: 100%; }
   .lg figcaption { padding: 8px 16px 0; font-size: 14px; color: rgba(232, 234, 237, 0.5); }
