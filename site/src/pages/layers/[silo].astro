@@ -46,7 +46,7 @@ const hrs = (t) => ago(Date.now() - Date.parse(t));
   {(silo.credits || []).map((id) => creditOf(id)).filter(Boolean).map((c) => <p class="meta credit"><a href={c.url} rel="noopener">{c.text}</a></p>)}
   {globe && <p class="actions"><a class="cta" href={full}>Open on the full-screen globe</a></p>}
   {globe && <LayerGlobe href={full} src={embed ? embed + layerHash(globe) : undefined} label={`Live 3D globe: ${silo.name}`} />}
-  {hz.length > 0 && <ul class="hz" aria-label="Hazards now">{hz.map((c) => <li data-state={c.state}><a href={c.href}><h2>{c.name}</h2><p>{c.what}</p>{c.fact ? <><p class="hz-fact">{c.fact}</p>{c.asof && <p class="hz-time">{c.state === 'stale' ? 'LAST GOOD' : 'UPDATED'} {hhmm(c.asof)}</p>}</> : <p class="hz-un">UNAVAILABLE</p>}<span class="hz-go">Open map</span></a></li>)}</ul>}
+  {hz.length > 0 && <ul class="hz" aria-label="Hazards now">{hz.map((c) => <li data-state={c.state}><a href={c.href}><h2>{c.name}</h2><p>{c.what}</p>{c.fact ? <><p class="hz-fact">{c.fact}</p>{c.asof && <p class="hz-time">{c.state === 'stale' ? <>LAST GOOD · {ago(Date.now() - Date.parse(c.asof))}</> : `UPDATED ${hhmm(c.asof)}`}</p>}</> : <p class="hz-un">UNAVAILABLE</p>}<span class="hz-go">Open map</span></a></li>)}</ul>}
   {news.length > 0 && <ol class="news">{news.map((r, i) => <li class={i === 0 ? 'top' : ''}><a href={r.url} rel="noopener">{r.headline}</a><span>{r.publisher} · {r.place} · {r.mentions} reports · {hrs(r.time)}</span></li>)}</ol>}
   {iss && <IssPass l1={iss.l1} l2={iss.l2} omm={iss.omm} epoch={iss.epoch} />}
   {singles.length > 0 && (hub
@@ -81,14 +81,14 @@ const hrs = (t) => ago(Date.now() - Date.parse(t));
   #hub-q:focus { outline: none; border-color: rgba(170, 232, 255, 0.55); background: rgba(255, 255, 255, 0.09); }
   .hz { list-style: none; padding: 0; margin: 24px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   @media (min-width: 900px) { .hz { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  .hz li { background: var(--glass); border: 1px solid var(--glass-line); border-radius: 12px; }
-  .hz a { display: block; padding: 16px; color: #e8eaed; text-decoration: none; min-height: 44px; }
+  .hz li { background: rgba(40, 44, 52, 0.55); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 10px; } /* entity-card.css:4-11; 12-18 critic r2 */
+  .hz a { display: block; padding: 16px; color: var(--fg); text-decoration: none; min-height: 44px; }
   .hz a:focus-visible, .hz a:hover { outline: 2px solid #00d4ff; outline-offset: -2px; }
-  .hz h2 { font: 600 17px/23px system-ui, sans-serif; margin: 0 0 8px; border: 0; padding: 0; text-transform: none; letter-spacing: 0; }
-  .hz p { margin: 0 0 8px; font-size: 14px; line-height: 20px; color: rgba(232, 234, 237, 0.7); }
-  .hz .hz-fact { color: #e8eaed; font-size: 16px; line-height: 24px; }
-  .hz .hz-time { font: 12px/16px ui-monospace, monospace; color: rgba(232, 234, 237, 0.5); }
-  .hz .hz-un { color: #ffb547; font-weight: 600; }
+  .hz h2 { font: 600 17px/23px var(--font-body); margin: 0 0 8px; border: 0; padding: 0; text-transform: none; letter-spacing: 0; color: var(--fg); }
+  .hz p { margin: 0 0 8px; font-size: 14px; line-height: 20px; color: var(--mut); }
+  .hz .hz-fact { color: var(--fg); font-size: 16px; line-height: 24px; }
+  .hz .hz-time { font: 12px/16px var(--font-mono); color: var(--mut); }
+  .hz .hz-un { color: var(--warn); font-weight: 600; }
   .hz-go { color: #00d4ff; }
   .scroll { overflow-x: auto; max-height: 34rem; overflow-y: auto; }
   table { width: 100%; border-collapse: collapse; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }

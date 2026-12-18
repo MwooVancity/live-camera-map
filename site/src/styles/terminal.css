@@ -5,7 +5,7 @@
 :root {
   --bg: #0a0a0f;                                  /* foundation.css:7 */
   --fg: #e8eaed;                                  /* :41 text-primary */
-  --mut: rgba(232, 234, 237, 0.5);                /* :42 text-secondary: 4.74:1 on bg, 4.63:1 on glass (site/tests/design.test.mjs blends it) */
+  --mut: rgba(232, 234, 237, 0.5);                /* :42 text-secondary: 4.61:1 on bg, 4.63:1 on glass (site/tests/design.test.mjs blends it) */
   --label: rgba(206, 232, 239, 0.72);             /* :53 dock / panel label colour */
   --glass: rgba(14, 16, 22, 0.72);                /* :13 */
   --glass-strong: rgba(14, 16, 22, 0.8);          /* :16 */
@@ -45,7 +45,7 @@ body > header:not(#x) a:not(.brand) { color: var(--mut); font: 500 0.8rem var(--
 body > header:not(#x) a:not(.brand):hover, body > header:not(#x) a[aria-current] { color: var(--cta); border-color: var(--cta); background: rgba(0, 212, 255, 0.14); }
 body > header:not(#x) .dock a.nl { flex: none; min-height: 40px; }
 /* search field = omnibar field: no box of its own inside the dock (search-field.css:12-16), placeholder #dde2ea (omnibar-dock.css:195) */
-.search input { background: none !important; border: 0 !important; border-radius: var(--btn-radius) !important; color: var(--fg); }
+.search input { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgba(199,225,231,0.65)' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") no-repeat 12px center / 1.1rem !important; padding-left: 40px !important; border: 0 !important; border-radius: var(--btn-radius) !important; color: var(--fg); } /* search icon: Omnibar.vue:1591,1759-1765 (1.1rem, rgba(199,225,231,0.65)) */
 .search input:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 body > header:not(#x) .dock #site-search input::placeholder { color: #dde2ea; opacity: 1; }
 .search ul { background: var(--glass-strong) !important; border: 1px solid var(--glass-line) !important; border-radius: var(--radius) !important; overflow: hidden; -webkit-backdrop-filter: var(--backdrop); backdrop-filter: var(--backdrop); box-shadow: var(--elevation); }
@@ -120,10 +120,10 @@ main ul.road-chips a { font-size: 0.875rem; min-height: 44px; }
 main button:focus-visible, main a:focus-visible, main select:focus-visible, main summary:focus-visible { outline: none; border-color: var(--focus-line); box-shadow: var(--focus-ring); }
 main .filters label { font: 0.78rem var(--font-mono); letter-spacing: 1.2px; text-transform: uppercase; color: var(--mut); }
 /* read-only chips (chip.css:4-22) */
-main .chips li { padding: 2px 9px; border: 1px solid var(--glass-line-hover); border-radius: 999px; color: var(--mut); font: 0.75rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+main .chips li { padding: 2px 7px; border: 1px solid var(--glass-line-hover); border-radius: 999px; color: var(--mut); font: 0.75rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
 
 /* live and status labels = status badge (status-badge.css:4-29) with the view-context dot colours */
-main .badge, main [data-status], .pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; margin: 3px 0; border: 1px solid rgba(0, 212, 255, 0.32); border-radius: 999px; background: rgba(0, 212, 255, 0.09); color: var(--soft); font: 0.75rem/1.5 var(--font-mono); letter-spacing: 1.3px; text-transform: uppercase; white-space: nowrap; }
+main .badge, main [data-status], .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; margin: 3px 0; border: 1px solid rgba(0, 212, 255, 0.32); border-radius: 999px; background: rgba(0, 212, 255, 0.09); color: var(--soft); font: 0.75rem/1.5 var(--font-mono); letter-spacing: 1.3px; text-transform: uppercase; white-space: nowrap; }
 main .badge i, main [data-status]::before { content: ''; flex: none; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--ok); }
 main [data-status='stale'], .pill.warm { border-color: rgba(255, 212, 136, 0.55); background: none; color: var(--warn-text); }
 main [data-status='stale']::before { background: var(--warn); }
