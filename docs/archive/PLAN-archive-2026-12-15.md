@@ -182,3 +182,7 @@ Goal: every GEV layer on our own pages, globe-first, licensed. NO LIVE DATE (own
 DONE 12-17 (proof): layer hubs + camera pages tap-to-load engine globe (546d15d..c63ef6a, verified); static map retired, guards on live build (1dfa6bc); map built into its image before swap, server deploy 50172258332 + 50174824152 OK, disk 9.7/38 GB;
   CACHE 12-17: renamed engine assets now year-cached, live (deploy 50216279864: /assets/index-NDH4N-Qp-ga7c8dd794.js immutable); hash = rules + original (2704fb0).
 4 unverified-image sources DONE 12-17: launch <img> only Iceland+HK; proxy frames only those 2.
+
+## Moved from plan.md 2026-12-18 (open verifier notes, word for word)
+VERIFIER c2518fe (PASS): failed feed can ship rows older than live (no age check, production.yml:68-75); scoreboard also reused on hand deploys; production.yml:7,9 notes stale; quick-deploy test should fail on ANY if on feed steps.
+VERIFIER 9fcf186 (PASS): no test on printed 'Issued by NWS' line, missing-time case untested, assumes +00:00; check live city page with forecast after deploy.

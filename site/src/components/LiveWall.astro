@@ -47,7 +47,7 @@ const cols = first.length === 4 ? 'lw-grid lw-4' : 'lw-grid';
     const tiles = [...wall.querySelectorAll<HTMLAnchorElement>('.lw-tile')];
     let next = tiles.length;
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    tiles.forEach((t) => t.querySelector('img')!.addEventListener('error', () => swap(t), { once: true }));
+    tiles.forEach((t) => { const im = t.querySelector('img')!; if (im.complete && im.naturalWidth === 0 && im.currentSrc) swap(t); else im.addEventListener('error', () => swap(t), { once: true }); }); // a picture that failed before this script ran fires no new error
     function swap(t: HTMLAnchorElement, tries = 0) {
       if (tries > pool.length || !pool.length) return;
       const it = pool[next++ % pool.length];
