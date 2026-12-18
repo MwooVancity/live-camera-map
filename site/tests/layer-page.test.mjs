@@ -94,6 +94,6 @@ test('#8 /map/: atlas H1, globe frame before the one main action, real stage bar
 });
 
 test('#9 #14 warning callout = engine status text; breadcrumb has its 2b row', () => {
-  assert.match(engineBlock, /\.notice \{[^}]*border: 1px solid rgba\(255, 212, 136, 0\.55\)[^}]*color: var\(--warn-text\)/); assert.match(engineBlock, /--warn-text: #ffd488;/);
+  assert.match(engineBlock, /\.notice(?::not\(#x\))? \{[^}]*border: 1px solid rgba\(255, 212, 136, 0\.55\)[^}]*color: var\(--warn-text\)/); assert.match(engineBlock, /--warn-text: #ffd488;/);
   assert.match(design, /\| Breadcrumb \|/);
 });

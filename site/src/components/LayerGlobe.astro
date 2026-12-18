@@ -3,7 +3,7 @@
 // No WebGL: the frame never goes dead; it keeps the still (if this layer has one) and a link to the full globe.
 const { href, still, src, label = 'Live 3D globe' } = Astro.props; // src: the engine's own ?embed=1 address; without it the frame opens our /map/ page
 ---
-<figure class="lg" data-href={src || href} data-label={label} style={still ? `max-width:${still.w}px` : undefined}>{/* verifier 84bae21: full width left wide black bands; the frame is as wide as the still, the live globe (on tap) takes full width */}
+<figure class={still ? 'lg' : 'lg nostill'} data-href={src || href} data-label={label} style={still ? `max-width:${still.w}px` : undefined}>{/* verifier 84bae21: full width left wide black bands; the frame is as wide as the still, the live globe (on tap) takes full width */}
   {still && <a class="lg-still" href={href}><img data-own src={still.src} width={still.w} height={still.h} alt={still.alt} loading="eager" /></a>}{/* #1: the still opens the same globe as the main action */}
   {still && <figcaption>{still.caption}</figcaption>}{/* critic r5 #4: caption directly under the picture */}
   <div class="lg-bar">
@@ -28,7 +28,7 @@ const { href, still, src, label = 'Live 3D globe' } = Astro.props; // src: the e
   .lg { margin: 16px 0 24px; border: 1px solid var(--glass-line); border-radius: 16px; overflow: hidden; background: var(--glass); }
   .lg img { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; background: #000; } /* #000 = the still's own space background, so the sides read as sky, not bands */
   .lg-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 16px; }
-  .lg:not(:has(.lg-still)) { border: 0; background: none; } .lg:not(:has(.lg-still)) .lg-bar { padding: 0; } /* critic r3 12-18: no panel around a lone button (the engine has none) */
+  .lg.nostill:not(:has(iframe)) { border: 0; background: none; } .lg.nostill:not(:has(iframe)) .lg-bar { padding: 0; } /* critic r3 12-18: no panel around a lone button before the globe loads (the engine has none); reviewer of 27403ab: keyed on the build-time still, never on the still being removed by a tap */
   .lg-bar .lg-load { min-height: 44px; padding: 0 16px; cursor: pointer; } /* 12-18: the engine action button (terminal.css main button = action-button.css:10-17), not an underlined link */
   .lg-nogl { margin: 0; flex-basis: 100%; }
   .lg figcaption { padding: 8px 16px 0; font-size: 14px; color: rgba(232, 234, 237, 0.5); }

@@ -133,7 +133,7 @@ main [data-status='unknown'], .pill { border-color: var(--glass-line-hover); bac
 main [data-status='unknown']::before { background: var(--mut); }
 [data-status="reachable"], [data-status="reachable"] + .meta { display: none; }
 /* warning text = last-known status text (status.css:230-233), box badge radius 8 (status-badge.css:25) */
-.notice { max-width: none !important; margin: 0 0 12px; padding: 8px 12px; border: 1px solid rgba(255, 212, 136, 0.55); border-radius: 8px; background: none; color: var(--warn-text); font-size: 0.9375rem; }
+.notice:not(#x) { max-width: none; margin: 0 0 12px; padding: 8px 12px; border: 1px solid rgba(255, 212, 136, 0.55); border-radius: 8px; background: none; color: var(--warn-text); font-size: 0.9375rem; }
 
 /* tables */
 main table { border: 0; background: none; padding: 0; }
