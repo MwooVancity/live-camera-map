@@ -168,3 +168,10 @@ FROZEN FEEDS 12-17: fixed (aabd624, 0577edc, a6c4ea5, bcd97eb; full note archive
 ENGINE AUDIT 12-17 (owner: 'fix everything you missed'; fresh adversarial agent, 12 items). DONE 546d15d+07d4bfb: engine globe tap-to-load on layer hubs + camera pages, Earth.astro deleted. Audit wrong: home uses a real globe still; /passes/ = mountain passes.
   KEPT: ISS box, wildfire list, /map/ hash, our loader; workflow wf_1300c5fa-74f (4 builders, all NO-CHANGE with file:line proof): saved page (engine has no saved list), search (engine finds places, not our pages), /globe/ counts (computed), thin city noindex + meta noindex live.
 OPEN WATERS 12-17: linked credit live on /layers/ships/ + /sources/ (deploy 50122552561); reply sent in thread 1a270d785892148f. Their email was in Gmail Trash (check filter).
+
+
+## Moved from plan.md 2026-12-17 (finished, word for word)
+  DONE 12-17 route audit = browser-layers run 50178158529 (records every >=400 per layer; no new script needed). Catalog + transit/vessel sprites opened 5859533 (live: server deploy 50184992733 12-17, catalog/transit sprite/layer-counts/mapillary overview 200, adsbdb route 403 as meant).
+  12-17 judged: opened mapillary/overview (c108b24). Closed on purpose: adsbdb/route (no publishing without D. J. Taylor's OK; c5c9a61), setup/status, realtime/debug-log, local-receivers (operator tools), satellites/classified (SeeSat-L), flights/track (OpenSky). layer-counts opened (sources all already open).
+  12-17 browser-layers 50178158529: rail/paths 404, inciweb 502, terrain 502 = engine/upstream (EDGE-CASES.md). Terrain 429 was CI's one address (phone visit: none). Engine retries terrain (terrain.js:242,262). Stripped UCS files harmless (satellites ok, 0 errors).
+  GATE DONE 12-17: failing importers imocams (quiet page, noindex) + news (19 last-good); noindex on 3 hosts; launch build 244 pages, 138 indexed = sitemap; no thin city page; finland/finland dup + /near/ noindexed.
