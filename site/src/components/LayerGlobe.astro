@@ -34,5 +34,10 @@ const { href, still, src, label = 'Live 3D globe' } = Astro.props; // src: the e
   .lg.nostill:not(:has(iframe)) { border: 0; background: none; } .lg.nostill:not(:has(iframe)) .lg-bar { padding: 0; } /* critic r3 12-18: no panel around a lone button before the globe loads (the engine has none); reviewer of 27403ab: keyed on the build-time still, never on the still being removed by a tap */
   .lg-bar .lg-load { min-height: 44px; padding: 0 16px; cursor: pointer; } /* 12-18: the engine action button (terminal.css main button = action-button.css:10-17), not an underlined link */
   .lg-nogl { margin: 0; flex-basis: 100%; }
+  /* 12-18 visitor check: phones showed a 50-53% empty first screen (globe waits for a tap). With no still, the tap target is the globe's own
+     space: a full-width engine panel (foundation.css glass, radius 16) with the button in its centre. Wide screens reserve the frame height before
+     the globe loads by itself, so nothing below jumps and a click on "Open on the 3D globe" cannot miss (3 desktop misses 12-18). */
+  @media (max-width: 1023px) { .lg.nostill .lg-load { width: 100%; min-height: 45vh; border-radius: 16px; background: var(--glass); border: 1px solid var(--glass-line); font-size: 1rem; } }
+  @media (min-width: 1024px) { .lg { min-height: calc(100dvh - 130px); } .lg:has(iframe) { min-height: 0; } }
   .lg figcaption { padding: 8px 16px 0; font-size: 14px; color: rgba(232, 234, 237, 0.5); }
 </style>
