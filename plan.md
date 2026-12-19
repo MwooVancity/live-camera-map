@@ -22,7 +22,7 @@ VISITOR CHECK 12-18 (numbers, not opinions): tests/browser/layer-pages.browser.m
 FEEDS RED 12-19 (deploy 50448250402; site still deployed): gevpacks txdot-its 263 of 400 cameras x3 (required; shape change?); iceland robots.txt 502 x1 (required); tfl licence page 403 x18; taiwanwra robots fetch failed x19; mn-wzdx: feed really 56 (hand check 12-19); 3-runs-in-a-row rule 3f47df2 writes it after 3 deploys; caltrans-conditions x1.
   Nobody saw these for days: the prompt hook must report repeated importer failures.
 ENGINE FEATURES 12-18 (agent; README + folder names): every engine feature is in the full app (forward f4f76b5). Proxy refuses: place search /api/geocode (licence row first), flight + military track, transit trail, rail schedule, Street Level photos, adsbdb route, part of air quality.
-  CHAT/voice buttons show with no AI key. Our own copies of engine features: search, passes, wildfire list, near-me.
+  Opened 12-19 (5fe8777): transit trail (MBTA only, engine historyRetention; encoded vehicle ids still 403 by $bad_path), rail schedule (404: no timetable packs built; Montpellier ODbL needs a licence check before building). CHAT/voice buttons show with no AI key. Our own copies of engine features: search, passes, wildfire list, near-me.
 OVERNIGHT 12-17 (owner asleep: "make sure you're not missing anything"). Per finished workflow, in order, no skipping:
   1 read EVERY agent result to its last line (journal.jsonl if cut); a FAIL/REJECT = fix + re-run that part, never merge it.
   2 merge passing worktree diffs (git apply --3way), full site + repo tests, commit, fresh verifier per commit (report in docs/verifications/<sha>.md), push.
@@ -83,6 +83,6 @@ HOW: phases above; ops/harness/hard-rules.json (R1-R16), EDGE-CASES.md. Engine d
 - Claude at go-live (12-10 NO-GO item, docs/archive/2026-12-10-go-live-review.md:45): before noindex comes off, check index allowlist + sitemap + robots + canonicals on the godsatlas.com launch build.
 
 ### After launch
-9. WAITING 2026-12-18 on: Mike's 'go live' (no date; post-launch work). Then trails + power lines (data/reference/osm-lines.json), open-licence share picture, engine extras (UCS satellite info, plane/ship photos, camera health, visitor language), re-read Esri terms before ads.
+9. WAITING 2026-12-18 on: Mike's 'go live' (no date; post-launch work). Then trails + power lines (data/reference/osm-lines.json), open-licence share picture, engine extras (UCS satellite info, plane/ship photos, camera health, visitor language).
 
 ## Facts to keep
