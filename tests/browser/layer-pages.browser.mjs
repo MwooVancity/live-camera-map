@@ -92,8 +92,8 @@ await Promise.all(Array.from({ length: 4 }, async () => {
       await page.waitForTimeout(12000);
       globe = page.url().replace(SITE, '');
       // 12-18: /map/ hands the visitor to the full engine (its own page) with the layer set; a layer that is not available stays on /map/ with its reason
-      const h = new URLSearchParams(page.url().split('#')[1] || ''), tokens = (h.get('l') || '').split(/[,_.]/).filter(Boolean);
-      const inEngine = page.url().startsWith(ENGINE) && h.get('v') === '2' && (wantLib ? h.get('lib') === wantLib : wantTok ? tokens.includes(wantTok) || (h.get('l') || '').includes(wantTok) : false);
+      const h = new URLSearchParams(page.url().split('#')[1] || ''), tokens = (h.get('l') || '').split('.').filter(Boolean); // the engine joins layer tokens with '.' (gev/src/data/layerState.test.mjs:524)
+      const inEngine = page.url().startsWith(ENGINE) && h.get('v') === '2' && (wantLib ? h.get('lib') === wantLib : wantTok ? tokens.includes(wantTok) : false);
       const explained = /\/map\/\?(lib|layer)=/.test(globe) && await page.locator('#layer-empty:not([hidden])').count().catch(() => 0);
       if (!inEngine && !explained) errors.push('globe link landed on ' + globe);
       await page.screenshot({ path: `${OUT}/${slug}-${view.name}-globe.png`, timeout: 60000 }).catch(() => {});
