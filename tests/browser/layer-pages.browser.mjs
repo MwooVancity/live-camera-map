@@ -9,6 +9,7 @@ import { shard } from './shard.mjs';
 process.chdir(new URL('../../site/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
 const { LAYER_PAGES, layerPageRoute } = await import('../../site/src/lib/layer-single.mjs');
 const SITE = (process.env.SITE_URL || 'https://godsatlas.com').replace(/\/$/, '');
+const ENGINE = (process.env.ENGINE_URL || 'https://live.godsatlas.com').replace(/\/$/, '');
 const OUT = '../browser-report/pages';
 mkdirSync(OUT, { recursive: true });
 const VIEWS = [{ name: 'desktop', width: 1536, height: 864 }, { name: 'phone', width: 390, height: 844 }];
@@ -83,10 +84,13 @@ await Promise.all(Array.from({ length: 4 }, async () => {
     let globe = null;
     const cta = page.getByRole('link', { name: /open on the 3d globe/i }).first();
     if (await cta.count().catch(() => 0)) {
-      await Promise.all([page.waitForURL(/\/map\//, { timeout: 30000 }).catch(() => {}), cta.click({ timeout: 5000 }).catch(() => {})]);
+      await Promise.all([page.waitForURL((u) => !u.href.startsWith(SITE + route), { timeout: 30000 }).catch(() => {}), cta.click({ timeout: 5000 }).catch(() => {})]);
       await page.waitForTimeout(12000);
       globe = page.url().replace(SITE, '');
-      if (!/\/map\/\?(lib|layer)=/.test(globe)) errors.push('globe link landed on ' + globe);
+      // 12-18: /map/ hands the visitor to the full engine (its own page) with the layer set; a layer that is not available stays on /map/ with its reason
+      const inEngine = page.url().startsWith(ENGINE) && /#v=2&.*(&l=|&lib=)/.test(page.url());
+      const explained = /\/map\/\?(lib|layer)=/.test(globe) && await page.locator('#layer-empty:not([hidden])').count().catch(() => 0);
+      if (!inEngine && !explained) errors.push('globe link landed on ' + globe);
       await page.screenshot({ path: `${OUT}/${slug}-${view.name}-globe.png`, timeout: 60000 }).catch(() => {});
     }
     out.push({ route, view: view.name, status: r?.status() ?? null, title, inline, globeSeconds, emptyShare: m?.emptyShare ?? null, smallestTextPx: m?.smallestTextPx ?? null, tapsAboveFold: m?.tapsAboveFold ?? null, globe, errors });
