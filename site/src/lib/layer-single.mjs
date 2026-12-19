@@ -57,5 +57,5 @@ export function layerPage(p, parts, cams, now = BUILD_NOW) {
   // words; quiet pages are noindex and left out of the sitemap. Picture layers (overlay) have no dots and are never quiet.
   const quiet = !globe[0] || (!globe[0].overlay && !FIXED_SIZE.has(p.id) && items.length < MIN);
   return { silo, globe: globe[0] ? globe : [{ id: p.id }], quiet, why: items.length || globe[0]?.overlay ? null : emptyReason(p.id, parts, now),
-    credit: globe[0]?.credit || '', checked: globe[0]?.checked || null, asof: globe[0]?.asof || null, rows: items.map((it) => ({ title: it[3], facts: it[4] || [], href: it[5] || null, hrefText: it[6] || 'Source' })) };
+    credit: globe[0]?.credit || '', checked: globe[0]?.checked || null, asof: globe[0]?.asof || null, rows: items.map((it) => ({ lat: it[0], lon: it[1], title: it[3], facts: it[4] || [], href: it[5] || null, hrefText: it[6] || 'Source' })) };
 }

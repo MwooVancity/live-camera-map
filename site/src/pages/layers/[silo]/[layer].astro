@@ -68,7 +68,7 @@ const magOf = (r) => /^Magnitude (\d+\.\d)/.exec(r.title)?.[1];
     <p class="meta">{meta} <a href="/sources/">Licences and terms</a></p>
     <label class="find"><span class="sr">Search this list</span><input type="search" placeholder={`Search all ${d.rows.length.toLocaleString('en-US')}`} data-find /></label>
     {d.rows.length > LIST_MAX && <p class="meta">The first {LIST_MAX.toLocaleString('en-US')} are listed here; all {d.rows.length.toLocaleString('en-US')} are on the 3D globe.</p>}
-    <ol class="items">{d.rows.slice(0, LIST_MAX).map((r, i) => <li class="card" hidden={i >= FIRST}><b>{p.id === 'quakes' && magOf(r) ? <><i class="mag" style={`--band:${band(r)}`}>M{magOf(r)}</i> {r.title.replace(/^Magnitude \d+\.\d: /, '')}</> : r.title}</b><span>{shown(r.facts).join(' · ')}</span>{r.href && <a href={r.href} rel="nofollow noopener">{r.hrefText} ›</a>}</li>)}</ol>
+    <ol class="items" data-fly={core ? core.id : undefined}>{d.rows.slice(0, LIST_MAX).map((r, i) => <li class="card" hidden={i >= FIRST} data-lat={r.lat} data-lon={r.lon} tabindex={core ? 0 : undefined}><b>{p.id === 'quakes' && magOf(r) ? <><i class="mag" style={`--band:${band(r)}`}>M{magOf(r)}</i> {r.title.replace(/^Magnitude \d+\.\d: /, '')}</> : r.title}</b><span>{shown(r.facts).join(' · ')}</span>{r.href && <a href={r.href} rel="nofollow noopener">{r.hrefText} ›</a>}</li>)}</ol>
     {d.rows.length > FIRST && <button type="button" class="act" data-all>Show all {Math.min(d.rows.length, LIST_MAX).toLocaleString('en-US')}</button>}
   </section>}
   <h2>More on this globe</h2>
@@ -84,11 +84,33 @@ const magOf = (r) => /^Magnitude (\d+\.\d)/.exec(r.title)?.[1];
       all?.addEventListener('click', () => { open = true; all.remove(); show(); });
     }
   </script>
+  {core && <script>
+    // 12-18 owner "use the engine": a row click steers the engine globe on this page through its own embed message (gev/src/app/embed.js:
+    // { type: 'gev:view', view: { camera, layers, annotations } }): it flies there, keeps this layer on and pins the place. Links inside a row still open.
+    const list = document.querySelector<HTMLElement>('ol.items[data-fly]');
+    const fig = document.querySelector<HTMLElement>('figure.lg');
+    let ready = false, pending: unknown = null, n = 0;
+    const frame = () => fig?.querySelector('iframe');
+    addEventListener('message', (e) => { if (e.source === frame()?.contentWindow && e.data?.type === 'gev:ready') { ready = true; if (pending) { send(pending); pending = null; } } });
+    const send = (view: unknown) => frame()?.contentWindow?.postMessage({ type: 'gev:view', id: 'row-' + ++n, view }, new URL(frame()!.src).origin);
+    const fly = (li: HTMLElement) => {
+      const lat = Number(li.dataset.lat), lon = Number(li.dataset.lon);
+      if (!Number.isFinite(lat) || !Number.isFinite(lon) || !fig) return;
+      const view = { camera: { lat, lon, altitude_m: 900000 }, layers: [list!.dataset.fly], annotations: [{ type: 'pin', latitude: lat, longitude: lon }] };
+      list!.querySelectorAll('li[aria-current]').forEach((x) => x.removeAttribute('aria-current')); li.setAttribute('aria-current', 'true');
+      fig.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (!frame()) fig.querySelector<HTMLButtonElement>('.lg-load')?.click();
+      if (ready) send(view); else pending = view;
+    };
+    list?.addEventListener('click', (e) => { const t = e.target as HTMLElement; if (t.closest('a,button,input')) return; const li = t.closest<HTMLElement>('li[data-lat]'); if (li) fly(li); });
+    list?.addEventListener('keydown', (e) => { if (e.key !== 'Enter') return; const li = (e.target as HTMLElement).closest<HTMLElement>('li[data-lat]'); if (li) fly(li); });
+  </script>}
 </Base>
 <style>
   /* rows = entity cards (entity-card.css:4-11); facts (times, depths, counts) in JetBrains Mono (DESIGN 2 Type) */
   .items { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
   .items .card { padding: 0.7rem 0.75rem 0.6rem; color: rgba(225, 236, 242, 0.92); background: rgba(40, 44, 52, 0.55); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 10px; }
+  .items[data-fly] .card { cursor: pointer; } .items[data-fly] .card:hover, .items .card[aria-current] { border-color: rgba(0, 212, 255, 0.55); } /* 12-18: a row flies the globe; engine accent #00d4ff on the chosen row */
   .items b { display: block; font-size: 17px; } .items span { display: block; color: rgba(232, 234, 237, 0.5); font: 14px/1.5 var(--font-mono); margin: 4px 0 0; }
   .items a { display: inline-block; min-height: 44px; line-height: 44px; }
   .mag { display: inline-block; margin-right: 6px; padding: 0 6px; border-left: 3px solid var(--band); background: rgba(14, 16, 22, 0.72); font: 600 15px var(--font-mono); font-style: normal; } /* engine magnitude label: dark glass shelf + depth-band bar */

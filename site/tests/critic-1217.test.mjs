@@ -36,7 +36,7 @@ test('#5 logo + search inside the omnibar dock (radius 18, height 56)', () => {
 });
 // #7 superseded by critic r5 #3 (same trail everywhere, ellipsis): tests/critic-r5.test.mjs
 test('#8 first 10 rows, then Show all reveals the rest; search filters every row', () => {
-  assert.match(page, /const FIRST = 10;/); assert.match(page, /<li class="card" hidden=\{i >= FIRST\}>/);
+  assert.match(page, /const FIRST = 10;/); assert.match(page, /<li class="card" hidden=\{i >= FIRST\}/);
   assert.match(page, /<button type="button" class="act" data-all>Show all/);
   assert.match(page, /li\.hidden = q \? !li\.textContent!\.toLowerCase\(\)\.includes\(q\) : !open && i >= 10;/);
 });
