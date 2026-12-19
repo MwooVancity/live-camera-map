@@ -188,7 +188,7 @@ export function gate(dist, pagesMd = '', now = new Date()) {
 
   // 4) near-duplicate pages (shared sentences), compared within one kind: city pages together, road pages together, country hubs together
   for (const group of [cities, roads, countries]) {
-    const sents = new Map(group.map((c) => [c, new Set(textOf(pages.get(c).html.replace(/<footer[\s\S]*<\/footer>/i, ' ')) /* the footer is the same on every page by design: only the body counts */.split(/(?<=[.!?])\s+/).map((s) => s.toLowerCase().replace(/[0-9]+/g, '#')).filter((s) => s.split(' ').length >= 5))]));
+    const sents = new Map(group.map((c) => [c, new Set(textOf(pages.get(c).html.replace(/<footer[\s\S]*<\/footer>/i, ' ')) /* the footer is the same on every page by design: only the body counts */.split(/(?<=[.!?])\s+/).map((s) => s.toLowerCase().replace(/(?<![a-z.-]|\b(?:sr|us|i|mp|hwy|route|highway|road) )\b\d+(?:\.\d+)?\b(?![a-z])/g, '#')) /* 12-18: counts become #, road and street numbers stay (SR 522 at NE 145th St is not SR 520) */.filter((s) => s.split(' ').length >= 5))]));
     for (let i = 0; i < group.length; i++) for (let j = i + 1; j < group.length; j++) {
       const a = sents.get(group[i]), b = sents.get(group[j]);
       if (!a.size || !b.size) continue;
