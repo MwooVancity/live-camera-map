@@ -1,0 +1,27 @@
+# One-off (owner 12-18): www.godsatlas.com served a second copy of the site (HTTP 200). This sets a Cloudflare
+# Redirect Rule: www.godsatlas.com/* -> https://godsatlas.com/* (301, path and query kept). Safe to re-run: it replaces
+# the zone's dynamic-redirect entry point with this one rule only if no other redirect rule exists.
+name: cf-www-redirect
+on: workflow_dispatch
+permissions: {}
+jobs:
+  redirect:
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          CF: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          api() { curl -sS -H "Authorization: Bearer $CF" -H 'Content-Type: application/json' "$@"; }
+          ZONE=$(api 'https://api.cloudflare.com/client/v4/zones?name=godsatlas.com' | jq -r '.result[0].id')
+          [ -n "$ZONE" ] && [ "$ZONE" != null ] || { echo 'zone not found (token lacks Zone:Read?)'; exit 1; }
+          CUR=$(api "https://api.cloudflare.com/client/v4/zones/$ZONE/rulesets/phases/http_request_dynamic_redirect/entrypoint" || true)
+          OTHER=$(echo "$CUR" | jq '[.result.rules[]? | select(.description != "www to apex")] | length' 2>/dev/null || echo 0)
+          [ "$OTHER" = 0 ] || { echo "zone already has $OTHER other redirect rules; not overwriting"; echo "$CUR" | jq '.result.rules'; exit 1; }
+          BODY='{"rules":[{"description":"www to apex","expression":"(http.host eq \"www.godsatlas.com\")","action":"redirect","action_parameters":{"from_value":{"status_code":301,"preserve_query_string":true,"target_url":{"expression":"concat(\"https://godsatlas.com\", http.request.uri.path)"}}}}]}'
+          OUT=$(api -X PUT "https://api.cloudflare.com/client/v4/zones/$ZONE/rulesets/phases/http_request_dynamic_redirect/entrypoint" --data "$BODY")
+          echo "$OUT" | jq '{success, errors}'
+          [ "$(echo "$OUT" | jq -r .success)" = true ] || { echo 'token lacks Zone > Single Redirect / Dynamic Redirect edit permission'; exit 1; }
+          sleep 20
+          curl -sI https://www.godsatlas.com/cameras/?x=1 | grep -iE '^(HTTP|location)'

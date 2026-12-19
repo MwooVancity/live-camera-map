@@ -35,7 +35,7 @@ const TOPICS = [
     <h1>Explore the live world.</h1>
     <p class="h-lead">See what's happening across Earth and find places, roads and events on one interactive globe.</p>
     <p class="h-act"><a class="cta" href={openGlobe}>Open the 3D globe</a></p>
-    {SHOT && <figure class="h-globe"><a href="/map/"><img data-own src={SHOT.src} width="480" height="477" alt="Our 3D globe showing recent earthquakes, each marked with its magnitude" /></a><figcaption>Earthquake layer on our globe, captured {SHOT.date}. Map © OpenStreetMap contributors</figcaption></figure>}
+    {SHOT && <figure class="h-globe"><a href={openGlobe}><img data-own src={SHOT.src} width="480" height="477" alt="Our 3D globe showing recent earthquakes, each marked with its magnitude" /></a><figcaption>Earthquake layer on our globe, captured {SHOT.date}. Map © OpenStreetMap contributors</figcaption></figure>}
   </section>
   <section class="h-sec">
     <h2 id="now">Happening now</h2>
