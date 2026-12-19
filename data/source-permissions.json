@@ -154,10 +154,10 @@
       },
       "imagePermission": {
         "status": "restricted",
-        "quote": "Section 12: You may use the Mapillary Services only for the following commercial purposes (improvement/training, client services; ads not listed). Section 11: images served from your own servers need the Mapillary logo and a link back.",
+        "quote": "\"You may use the Mapillary Services only for the following commercial purposes\" (s.12); \"visibly displaying the Mapillary logo\" (s.11)",
         "url": "https://www.mapillary.com/terms",
         "reviewedAt": "2026-12-19",
-        "note": "Licenses help article 403 (not read). Street Level photos stay blocked on our proxy (/api/mapillary/graph) until owner decides; coverage lines stay."
+        "note": "Paraphrase: s.12 lists improvement/training and client services, not ads; s.11 asks for the logo and a link back when images are served from our own servers. Licenses help article 403 (not read). Street Level photos stay blocked on our proxy (/api/mapillary/graph); coverage lines stay."
       }
     },
     {
