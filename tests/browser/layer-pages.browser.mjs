@@ -12,9 +12,11 @@ const SITE = (process.env.SITE_URL || 'https://godsatlas.com').replace(/\/$/, ''
 const OUT = '../browser-report/pages';
 mkdirSync(OUT, { recursive: true });
 const VIEWS = [{ name: 'desktop', width: 1536, height: 864 }, { name: 'phone', width: 390, height: 844 }];
-const routes = LAYER_PAGES.map((p) => { try { return layerPageRoute(p); } catch { return null; } }).filter(Boolean);
+const { SILOS } = await import('../../site/src/lib/layer-pages.mjs');
+// 12-18: the 15 topic hubs too (owner: "literally every layer")
+const routes = [...SILOS.map((x) => `/layers/${x.slug}/`), ...LAYER_PAGES.map((p) => { try { return layerPageRoute(p); } catch { return null; } }).filter(Boolean)];
 const work = shard(routes.flatMap((route) => VIEWS.map((view) => ({ route, view }))), (process.argv.find((a) => a.startsWith('--shard=')) || '').slice(8));
-const browser = await chromium.launch();
+const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); // same as engine-layers: headless has no GPU, the globe never draws without this
 const out = [];
 // ponytail: 4 pages at once; pages are static HTML, so this is quick
 await Promise.all(Array.from({ length: 4 }, async () => {
@@ -29,6 +31,18 @@ await Promise.all(Array.from({ length: 4 }, async () => {
     const slug = route.split('/').filter(Boolean).pop();
     await page.screenshot({ path: `${OUT}/${slug}-${view.name}.png`, fullPage: true, timeout: 60000 /* owner 12-13: top to bottom, for ChatGPT to scrutinize as a visitor */ }).catch((e) => errors.push('screenshot: ' + e.message.slice(0, 80)));
     const title = await page.title().catch(() => '');
+    // 12-18 visitor walk: the inline globe showed "This content is blocked" and no test tapped it. Tap it and wait for the engine's own
+    // drawing area (a canvas inside the engine frame; Playwright can look inside a cross-site frame). None in 30 s = the visitor sees no globe.
+    let inline = null;
+    const tap = page.getByRole('button', { name: /show the live globe here/i }).first();
+    if (await tap.count().catch(() => 0)) {
+      await tap.click({ timeout: 5000 }).catch(() => {});
+      inline = await page.frameLocator('figure.lg iframe').first().locator('canvas').first().waitFor({ state: 'attached', timeout: 30000 }).then(() => 'drawn', () => 'no globe after 30 s');
+      if (inline !== 'drawn') errors.push('inline globe: ' + inline);
+      await page.locator('figure.lg').first().scrollIntoViewIfNeeded().catch(() => {});
+      await page.waitForTimeout(4000);
+      await page.screenshot({ path: `${OUT}/${slug}-${view.name}-inline.png`, timeout: 60000 }).catch(() => {});
+    }
     // a visitor's next click: "Open on the 3D globe" must land on the map with this layer, and the map page must show it
     let globe = null;
     const cta = page.getByRole('link', { name: /open on the 3d globe/i }).first();
@@ -39,7 +53,7 @@ await Promise.all(Array.from({ length: 4 }, async () => {
       if (!/\/map\/\?(lib|layer)=/.test(globe)) errors.push('globe link landed on ' + globe);
       await page.screenshot({ path: `${OUT}/${slug}-${view.name}-globe.png`, timeout: 60000 }).catch(() => {});
     }
-    out.push({ route, view: view.name, status: r?.status() ?? null, title, globe, errors });
+    out.push({ route, view: view.name, status: r?.status() ?? null, title, inline, globe, errors });
     await page.close();
   }
 }));
