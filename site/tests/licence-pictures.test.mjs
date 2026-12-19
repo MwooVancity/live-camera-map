@@ -43,7 +43,7 @@ test('globe still: OSM only (no Esri), credited on home, layer page and og:image
   assert.deepEqual(shots.filter((f) => /candidate/.test(f)), []);
   const pages = readPages();
   const home = pages.get('/');
-  assert.match(home, /h-globe[\s\S]*?© OpenStreetMap contributors<\/figcaption>/);
+  assert.match(home, /h-globe[\s\S]*?© OpenStreetMap contributors; night lights NASA Earth Observatory \/ GIBS \(VIIRS Black Marble\)<\/figcaption>/);
   assert.match(home, /og:image:alt" content="[^"]*© OpenStreetMap contributors/);
   const quake = [...pages].find(([r, h]) => /\/layers\//.test(r) && h.includes('globe-shots/quakes-'));
   assert.ok(quake && quake[1].includes('Map © OpenStreetMap contributors'), 'quake layer page credits OSM');

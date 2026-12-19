@@ -25,11 +25,11 @@ async function accept(png, when) {
 }
 
 if (mode === '--live') {
-  const [lat = 38, lon = -122, alt = 2500000] = rest.slice(0, 3).map(Number), [map, tag] = rest.slice(3);
+  const [lat = 38, lon = -122, alt = 2500000] = rest.slice(0, 3).map(Number), [map, tag, lib] = rest.slice(3); // lib: engine data-library token (ledger.json), e.g. 03 = NASA Black Marble (public domain, 12-19)
   const { chromium } = req('playwright');
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const page = await browser.newPage({ viewport: { width: 420, height: 420 }, deviceScaleFactor: 2 }); // phone-sized view: engine labels stay the size a phone shows them (critic 12-16 #2)
-  await page.goto(`https://live.godsatlas.com/?embed=1&welcome=0#v=2&lat=${lat}&lon=${lon}&alt=${alt}&heading=360&pitch=-90&roll=0&l=e&sc=0${map ? '&map=' + map : ''}`, { waitUntil: 'load', timeout: 90000 });
+  await page.goto(`https://live.godsatlas.com/?embed=1&welcome=0#v=2&lat=${lat}&lon=${lon}&alt=${alt}&heading=360&pitch=-90&roll=0&l=e&sc=0${map && map !== '-' ? '&map=' + map : ''}${lib ? '&lib=' + lib : ''}`, { waitUntil: 'load', timeout: 90000 });
   // same readiness signal as tests/browser/engine-layers.browser.test.mjs:61
   await page.waitForFunction(() => window.__godsEyeView?.viewer?.scene?.globe?.tilesLoaded === true, null, { timeout: 90000, polling: 1000 }).catch(() => console.log('tiles not reported loaded after 90 s'));
   await page.waitForTimeout(8000);
