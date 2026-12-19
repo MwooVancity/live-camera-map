@@ -199,3 +199,5 @@ OWNER-ONLY 12-17: OSM globe still live, credited. openstreetmap imagePermission 
   C Layer hub/silo/layer pages: grey chips, link lists, small pale globe still; no big globe or screenshots.
   D Camera/road pages: walls of tiny text, stats box beside empty gap, no map; 700 px column on wide screens; text 11-12 px; boilerplate pushes content down. /near/ nearly empty.
   B Home: small headline/button, pale static globe, text-only cards; rivals: huge live count, big button, screenshot feature grid.
+UX WALK 12-18 (live, desktop; owner "list everything wrong"). FIX ORDER A-E. Not walked: phone, guides, passes, corridors, saved, data, privacy, work-zones, 404.
+PICTURES 12-17 (docs/source-audits/2026-12-17-picture-terms-7.md): Iceland + HK allowed (owner yes 12-17); region LiveWall shows 6 each with linked credit (38cc7d9, 99c86de, deploys daily). DriveBC 403 (run 50105185297). Fintraffic, Toronto, Taiwan WRA, BRLA off. OPEN: credit test skips in CI (no health file); tile rename guarded.
