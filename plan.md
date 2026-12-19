@@ -19,11 +19,9 @@ ENGINE GITHUB 12-17 (agent, 6 local docs + 7 issue threads read, discussions not
   OPEN: engine hardened image (upstream PR #1424) would replace our own build; browser keys bake in at build (12-17: now image build args, ops/deploy/map.Dockerfile; a key change needs a new image); Mike: provider key limits and budget alerts.
 VISITOR CHECK 12-18 (numbers, not opinions): tests/browser/layer-pages.browser.mjs taps the globe on 15 hubs + 70 layer pages, phone + desktop; fails on no globe or over 20 s, first screen over 45% empty, text under 12 px, dead link. Local: layer pages 55-65% empty.
   NEXT: points drawn vs data; Lighthouse; side by side vs godseyeview.ai/Argos; home + camera/road pages in the same check.
+ENGINE DIFF 12-18 (fresh agent, 22 rows, cites file:line): root causes = document site wrapped around an app; embed mode strips the engine's panel/search/cards so we rebuilt copies; lists written for Google repeat what the globe shows; "like the engine" applied to colours, not layout; no rule for sending visitors to the full app.
+  Sev 1: embed everywhere (fix: open-the-globe = full app with share link); text dumps (sources 4,173 words, Vancouver 2,638, earthquake 54 cards, /map/ 120 rows); 55% empty on wide screens; globe after the lists on city/road pages; pale OSM still on home.
 UX WALK 12-18 (live, desktop; owner "list everything wrong"). FIX ORDER A-E. Not walked: phone, guides, passes, corridors, saved, data, privacy, work-zones, 404.
-  A BROKEN: layer-page "Show the live globe here" = grey "content is blocked" box; /map/ engine in embed mode (no panel/search), pale OSM ball; Esri off (owner 12-18: use Esri); no loading bar.
-  B Home: small headline/button, pale static globe, text-only cards; rivals: huge live count, big button, screenshot feature grid.
-  C Layer hub/silo/layer pages: grey chips, link lists, small pale globe still; no big globe or screenshots.
-  D Camera/road pages: walls of tiny text, stats box beside empty gap, no map; 700 px column on wide screens; text 11-12 px; boilerplate pushes content down. /near/ nearly empty.
 OVERNIGHT 12-17 (owner asleep: "make sure you're not missing anything"). Per finished workflow, in order, no skipping:
   1 read EVERY agent result to its last line (journal.jsonl if cut); a FAIL/REJECT = fix + re-run that part, never merge it.
   2 merge passing worktree diffs (git apply --3way), full site + repo tests, commit, fresh verifier per commit (report in docs/verifications/<sha>.md), push.
