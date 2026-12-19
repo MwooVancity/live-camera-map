@@ -194,3 +194,4 @@ OPEN UI (owner 12-16: front end first, keep all layers): happening-now cards sho
 - NEXT GUARD: updater lists new .env.example keys as OWNER lines automatically; summary of engine changes for owner.
 - P3 final report: only OWNER / BLOCKED left, each with its next action. Then owner says "go live".
 OWNER-ONLY 12-17: OSM globe still live, credited. openstreetmap imagePermission stays 'unverified' until Mike adds it to data/owner-approvals.json imageApprovals (rule 2). DriveBC + Esri rows 'restricted'; imageDenied blocks their <img> (site/tests/licence-pictures.test.mjs).
+  OPEN flaky in pre-commit (pass alone): commit-tests-ci '#41' (12-17); health A2 time-budget (12-18, twice; its comment already widened once). Never two jobs on site/dist at once.
