@@ -88,7 +88,7 @@ await Promise.all(Array.from({ length: 4 }, async () => {
       // the layer this page asks for, read from its own link (/map/?layer=<id> or ?lib=<token>), so the engine must open THAT layer (verifier b51a005)
       const want = new URL(await cta.getAttribute('href').catch(() => '') || '/', SITE).searchParams;
       const wantLib = want.get('lib'), wantTok = want.get('layer') ? LAYERS.find((l) => l.id === want.get('layer'))?.token : null;
-      await Promise.all([page.waitForURL((u) => !u.href.startsWith(SITE + route), { timeout: 30000 }).catch(() => {}), cta.click({ timeout: 5000 }).catch(() => {})]);
+      await Promise.all([page.waitForURL((u) => !u.href.startsWith(SITE + route), { timeout: 30000 }).catch(() => {}), cta.click({ timeout: 15000 }) /* 12-19: 4 software-drawn globes at once slow the runner; alone the click lands in 16 s (wildfire probe) */.catch(() => {})]);
       await page.waitForTimeout(12000);
       globe = page.url().replace(SITE, '');
       // 12-18: /map/ hands the visitor to the full engine (its own page) with the layer set; a layer that is not available stays on /map/ with its reason
