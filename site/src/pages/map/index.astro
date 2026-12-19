@@ -21,7 +21,7 @@ import { curatedPlaces, regionsWithPages, countriesWithPages, countryName, count
 const wordOf = (slug) => camWord(cameras.filter((c) => countryOf(c.regionSlug)?.countrySlug === slug));
 const regionWord = (slug) => camWord(cameras.filter((c) => c.regionSlug === slug));
 const raw = (import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim();
-const embed = raw ? raw.split(/[?#]/)[0] : ''; // 12-18 owner: the full engine (layer panel, search, controls), not embed mode
+const embed = raw ? raw.split(/[?#]/)[0] + '?embed=1' : ''; // the full engine refuses framing (frame-ancestors 'none'); the full app is a link (Open full screen)
 const places = curatedPlaces(cameras);
 const byRegion = countsBy(cameras, 'region');
 const regionName = (slug) => cameras.find((c) => c.regionSlug === slug).regionName;
