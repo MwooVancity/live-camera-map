@@ -8,6 +8,7 @@ import { shard } from './shard.mjs';
 
 process.chdir(new URL('../../site/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
 const { LAYER_PAGES, layerPageRoute } = await import('../../site/src/lib/layer-single.mjs');
+const { LAYERS } = await import('../../site/src/lib/layers.mjs');
 const SITE = (process.env.SITE_URL || 'https://godsatlas.com').replace(/\/$/, '');
 const ENGINE = (process.env.ENGINE_URL || 'https://live.godsatlas.com').replace(/\/$/, '');
 const OUT = '../browser-report/pages';
@@ -84,11 +85,15 @@ await Promise.all(Array.from({ length: 4 }, async () => {
     let globe = null;
     const cta = page.getByRole('link', { name: /open on the 3d globe/i }).first();
     if (await cta.count().catch(() => 0)) {
+      // the layer this page asks for, read from its own link (/map/?layer=<id> or ?lib=<token>), so the engine must open THAT layer (verifier b51a005)
+      const want = new URL(await cta.getAttribute('href').catch(() => '') || '/', SITE).searchParams;
+      const wantLib = want.get('lib'), wantTok = want.get('layer') ? LAYERS.find((l) => l.id === want.get('layer'))?.token : null;
       await Promise.all([page.waitForURL((u) => !u.href.startsWith(SITE + route), { timeout: 30000 }).catch(() => {}), cta.click({ timeout: 5000 }).catch(() => {})]);
       await page.waitForTimeout(12000);
       globe = page.url().replace(SITE, '');
       // 12-18: /map/ hands the visitor to the full engine (its own page) with the layer set; a layer that is not available stays on /map/ with its reason
-      const inEngine = page.url().startsWith(ENGINE) && /#v=2&.*(&l=|&lib=)/.test(page.url());
+      const h = new URLSearchParams(page.url().split('#')[1] || ''), tokens = (h.get('l') || '').split(/[,_.]/).filter(Boolean);
+      const inEngine = page.url().startsWith(ENGINE) && h.get('v') === '2' && (wantLib ? h.get('lib') === wantLib : wantTok ? tokens.includes(wantTok) || (h.get('l') || '').includes(wantTok) : false);
       const explained = /\/map\/\?(lib|layer)=/.test(globe) && await page.locator('#layer-empty:not([hidden])').count().catch(() => 0);
       if (!inEngine && !explained) errors.push('globe link landed on ' + globe);
       await page.screenshot({ path: `${OUT}/${slug}-${view.name}-globe.png`, timeout: 60000 }).catch(() => {});
