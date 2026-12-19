@@ -153,9 +153,11 @@
         "url": "gev/DATA_SOURCES.md:23"
       },
       "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
+        "status": "restricted",
+        "quote": "Section 12: You may use the Mapillary Services only for the following commercial purposes (improvement/training, client services; ads not listed). Section 11: images served from your own servers need the Mapillary logo and a link back.",
+        "url": "https://www.mapillary.com/terms",
+        "reviewedAt": "2026-12-19",
+        "note": "Licenses help article 403 (not read). Street Level photos stay blocked on our proxy (/api/mapillary/graph) until owner decides; coverage lines stay."
       }
     },
     {
