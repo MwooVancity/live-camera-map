@@ -7,7 +7,7 @@ KEEP CURRENT (owner 12-15, improved prompt): get every engine and upstream updat
   OWNER items: only sign-ups, passwords, payment, go-live; batched into Owner item 5, asked once. Session start: read ops/engine-needs.md + last gev-update run; red run or pin over 7 days = fix before plan work.
   weather readings live (d6faecd..b6a739a, /api/weather-effects 200, panel shows 1 °C); engine job list 15 -> 1 (SeeSat-L, owner). Engine reads 50 of 5,967 files in full; changelog read is in the overnight workflow.
 OVERNIGHT 12-17 wf_63c6f2e9-a96 results: approved-route health probe 45a7930 (verified); agency-vanish test (in 43735ea, passes, 17 sources); changelog 181/181 read, 7 DESIGN.md rows 53718b5 (verified); bikes/events/tides stay ours (engine entries browser-direct, refused by its server; gbfs not proxied).
-  OPEN 12-18: deploy cron skipped; hand run 50300717062 FAILED page gate: wa-sr-520 vs wa-sr-522 61% shared (local 52%). Gate turns digits into #, so "SR 522 at MP 4: NE 145th St" matches SR 520 names. 3 gate fixes tried, reverted (rule: wrong target).
+  OPEN 12-18: 06:47 deploy cron skipped once (run list); page-gate SR-520/522 false alarm fixed da77280.
 AFTER IT: screenshots + fresh critic of layer-page globe after daily deploy (~06:47 UTC); one-place-per-fact for route state (root cause of 3 review rounds 12-17); layer data copies (rule 1); CI-built map image pulled by server.
 OWNER: look-and-tick phone + desktop, Search Console, contact mail test, Cloudflare token split, UptimeRobot sign-in, picture approval Commons + Sentinel-2, SeeSat-L stays off unless you say post, then 'go live'.
 ENGINE BACKEND AUDIT 12-17 (fresh agent, 9 findings): 1 static map still built on every engine update: no longer holds the update (12-17); delete after moving its guards (restricted data, privacy hosts, rebrand, cctvSources) to the live build; 2 layers.mjs fetches bikes/events/tides the engine serves (/api/gbfs, library entries);
@@ -83,6 +83,6 @@ HOW: phases above; ops/harness/hard-rules.json (R1-R16), EDGE-CASES.md. Engine d
 - Claude at go-live (12-10 NO-GO item, docs/archive/2026-12-10-go-live-review.md:45): before noindex comes off, check index allowlist + sitemap + robots + canonicals on the godsatlas.com launch build.
 
 ### After launch
-9. WAITING 2026-12-18 on: Mike's 'go live' (no date; post-launch work). Then trails + power lines (data/reference/osm-lines.json), open-licence share picture, engine extras (UCS satellite info, plane/ship photos, camera health, visitor language).
+9. WAITING 2026-12-18 on: Mike's 'go live' (no date; post-launch work). Then trails + power lines (data/reference/osm-lines.json), open-licence share picture, engine extras (UCS satellite info, plane/ship photos, camera health, visitor language), re-read Esri terms before ads (Esri imagery on our pages since 12-18).
 
 ## Facts to keep
