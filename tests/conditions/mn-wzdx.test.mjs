@@ -72,6 +72,12 @@ test('empty or collapsed feed keeps the old good file', async () => {
   assert.equal((await run(opts(dir, doc(many.slice(0, 5))))).written, true);
 });
 
+test('an empty feed is never written, even 3 runs in a row (rule 4; verifier 74ad73d)', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'mnwz-'));
+  await run(opts(dir, doc(Array.from({ length: 30 }, (_, i) => feat(`E-${i}`)))));
+  for (let i = 0; i < 4; i++) assert.equal((await run(opts(dir, doc([])))).written, false);
+});
+
 test('a closed licence row stops the run before any fetch', async () => {
   let called = false;
   const r = await run(opts(mkdtempSync(join(tmpdir(), 'mnwz-')), fx, { perms: [], fetchJson: async () => { called = true; return fx; } }));

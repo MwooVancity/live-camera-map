@@ -88,13 +88,13 @@ export async function run({ fetchJson: fj = fetchJson, outDir = COND_DIR, now = 
   const usable = items.length + (drop.expired || 0); // expired zones are correctly dropped, not a shape problem
   let reason = null;
   if (j.features.length > 0 && usable < j.features.length * 0.5) reason = `only ${usable} of ${j.features.length} features usable (shape change?)`;
+  else if (items.length === 0) reason = 'zero items'; // first (verifier 74ad73d): an empty feed never replaces a good file, however many runs
   else if (old && Array.isArray(old.items) && old.items.length >= 20 && items.length < old.items.length * 0.5) {
     // 12-19: the feed really fell from 116 to 56 zones (season end, checked by hand) and this guard kept the old 116 for 8 runs. A one-off drop is
     // still refused (a glitch); the same lower count (within 20%) on 3 runs in a row is the source's truth and is written.
-    const seen = readJsonOrNull(seenFile), runs = seen && Math.abs(seen.count - items.length) <= Math.max(3, seen.count * 0.2) ? seen.runs + 1 : 1;
+    const seen = readJsonOrNull(seenFile), runs = seen && Math.abs(seen.count - items.length) <= seen.count * 0.2 ? seen.runs + 1 : 1;
     if (runs < 3) { writeJsonAtomic(seenFile, { count: items.length, runs }); reason = `count fell from ${old.items.length} to ${items.length} (seen on ${runs} of 3 runs)`; }
   }
-  else if (items.length === 0) reason = 'zero items'; // an empty feed never replaces a good file
   if (reason) return fail(reason, report);
   rmSync(seenFile, { force: true });
   writeJsonAtomic(file, { feed: MN_ID, sourceId: MN_ID, generatedAt: new Date(now).toISOString(), feedUpdated: iso(info.update_date), timeNote: 'start/end/updated are UTC; position is the first point of the zone', licence: MN_LICENCE, ...report, items });
