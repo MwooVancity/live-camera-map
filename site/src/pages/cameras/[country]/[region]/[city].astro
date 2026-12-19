@@ -78,6 +78,8 @@ const plural = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
   <p class="actions"><a class="cta" href={mapUrl(me.lat, me.lon)}>Open the map at {city}</a></p>
   <p>{fmt(n)} official cameras{onRoads}. Filter by road below; the list is grouped by road.</p>
   <FreeLine />
+  {/* 12-18 engine diff row 5: the globe comes first, as in the engine, not after the lists */}
+  <Scope cams={here} place={city} />
   <LiveWall cams={here} health={loadHealth()} title={`Live in ${city} now`} pool={24} />
   <p class="notice">Do not use this page while driving.</p>
   {ga.within > ga.exact && <p><a href="#greater">{fmt(ga.within)} cameras within {ga.km} km</a> of {city}.</p>}
@@ -113,7 +115,6 @@ const plural = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
   <dl class="tiles"><div><dt>Cameras</dt><dd>{n}</dd></div>{roads.length > 0 && <div><dt>Roads</dt><dd>{roads.length}</dd></div>}{hb && <><div><dt>Links answered</dt><dd>{hb.counts.reachable}</dd></div>{hb.counts.stale > 0 && <div><dt>Old picture</dt><dd>{hb.counts.stale}</dd></div>}<div><dt>Not working</dt><dd>{hb.counts.unavailable}</dd></div><div><dt>No result</dt><dd>{hb.counts.unknown}</dd></div><div><dt>Last check UTC</dt><dd>{hb.asof.slice(5, 16).replace('T', ' ')}</dd></div></>}</dl>
   <p>{n} {info.agency} cameras are listed near {city}{onRoads}: {feeds.still || 0} still-image and {feeds.video || 0} video feeds. Each name below is a link to the official {info.agency} source. Part of <a href={regionRoute(region)}>{regionName} traffic cameras</a>, {country.countryName}.</p>
   </div>
-  <Scope cams={here} place={city} />
   </div>
   <section data-block="coverage" data-basis="registry" data-source={source.name} data-asof={regionDate}>
     <h2>Roads covered</h2>

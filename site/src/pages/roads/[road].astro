@@ -69,6 +69,8 @@ const towns = stretchTowns(here, ord.along);
 <Base title={`${road} traffic cameras in driving order: ${stateText} | ${SITE_NAME}`} description={`${n} ${agencyText} traffic cameras on ${road} in driving order for each direction, with the closures, chain controls and message signs on the road linked to their nearest cameras.`} route={`/roads/${slug}/`} crumbs={[{ name: 'Roads', route: '/roads/' }, { name: road, route: `/roads/${slug}/` }]} noindex={n < ROAD_INDEX_MIN}>
   <h1>{road} traffic cameras: {n}</h1>
   <FreeLine />
+  {/* 12-18 engine diff row 5: the globe comes first, as in the engine, not after the lists */}
+  <Scope cams={here} place={road} />
   <LiveWall cams={here} health={loadHealth()} title={`Live on ${road} now`} pool={24} spread="city" />
   <p class="jump"><a href="#camera-list">Camera list</a>{live.length > 0 && <a href="#alerts">Alerts</a>}{PASSES.filter((p) => p.roadSlug === slug && passCams(p, allCameras).length >= 3).map((p) => <a href={`/passes/${p.slug}/`}>{p.name}</a>)}</p>{/* pass pages linked from their road (footer link removed, critic r4 #6) */}
   <p class="notice">Do not use this page while driving.</p>
@@ -133,7 +135,6 @@ const towns = stretchTowns(here, ord.along);
   <p>{n} cameras from {agencyText} are listed on {road} in {stateText}, United States: {ord.groups.map((g, i) => <>{i > 0 && ', '}<a href={`#${dirId(g)}`}>{g.cams.length} {g.label === 'Direction not recorded' ? 'with no direction recorded' : g.label.toLowerCase()}</a></>)}. Each name below is a link to the official source. Part of <a href="/roads/">traffic cameras by road</a>.</p>
   <p><a href="/map/">Open the map</a></p>
   </div>
-  <Scope cams={here} place={road} />
   </div>
   <h2>Related roads</h2>
   <ul>{related.map((r) => <li><a href={`/roads/${roadSlug(r.road)}/`}>{r.road} traffic cameras</a> ({byRoad.get(r.road).length}){r.shared ? `, shares ${r.shared} ${r.shared === 1 ? 'city' : 'cities'} with ${road}` : `, closest cameras of the two roads are ${km(r.km)} km apart`}</li>)}</ul>
