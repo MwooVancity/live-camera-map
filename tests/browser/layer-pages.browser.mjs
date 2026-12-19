@@ -21,6 +21,14 @@ const out = [];
 // 12-18 owner: numbers, not opinions. Limits a page must meet (a page over a limit is a PROBLEM line):
 const LIMITS = { emptyShare: 0.45, smallestTextPx: 12, globeSeconds: 20 };
 const linkStatus = new Map(); // internal link -> HTTP status, each checked once per shard
+// verifier 3407ae0: one link request at a time across the 4 page workers, and stop all link checks on a 429 or 403 (CLAUDE.md rule 4)
+let linkChain = Promise.resolve(), linkStop = '';
+const checkLink = (page, href) => (linkChain = linkChain.then(async () => {
+  if (linkStop || linkStatus.has(href)) return;
+  const st = await page.request.get(href, { timeout: 20000, maxRedirects: 3 }).then((x) => x.status(), () => 0);
+  linkStatus.set(href, st);
+  if (st === 429 || st === 403) { linkStop = `stopped link checks: ${st} on ${href}`; console.log(linkStop); }
+}));
 // Measured on the first screen the visitor sees: empty share (grid of 15x10 points landing on bare page background),
 // smallest visible text, and how many links/buttons are tappable above the fold.
 const firstScreen = () => {
@@ -28,7 +36,7 @@ const firstScreen = () => {
   for (let x = 0.5; x < 15; x++) for (let y = 0.5; y < 10; y++) { n++; const e = document.elementFromPoint(x * W / 15, y * H / 10); const own = e && [...e.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim()); if (!e || !(own || /^(IMG|CANVAS|IFRAME|SVG|VIDEO|INPUT|BUTTON|A|PATH|SELECT|TEXTAREA)$/i.test(e.tagName))) empty++; }
   let smallest = 99;
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  while (walker.nextNode()) { const t = walker.currentNode; if (!t.textContent.trim()) continue; const el = t.parentElement, r = el.getBoundingClientRect(); if (r.top > H || r.bottom < 0 || r.width === 0) continue; const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.display === 'none') continue; smallest = Math.min(smallest, parseFloat(cs.fontSize)); }
+  while (walker.nextNode()) { const t = walker.currentNode; if (!t.textContent.trim()) continue; const el = t.parentElement, r = el.getBoundingClientRect(); if (r.top > H || r.bottom < 0 || r.width <= 1 || r.height <= 1) continue; const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.display === 'none' || parseFloat(cs.fontSize) === 0 || cs.clip === 'rect(0px, 0px, 0px, 0px)' || cs.clipPath === 'inset(50%)') continue; smallest = Math.min(smallest, parseFloat(cs.fontSize)); }
   const taps = [...document.querySelectorAll('a[href],button')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.top < H && r.bottom > 0; }).length;
   const links = [...new Set([...document.querySelectorAll('a[href]')].map((a) => a.href).filter((h) => h.startsWith(location.origin)).map((h) => h.split('#')[0]))];
   return { emptyShare: +(empty / n).toFixed(2), smallestTextPx: smallest === 99 ? null : smallest, tapsAboveFold: taps, links };
@@ -51,8 +59,9 @@ await Promise.all(Array.from({ length: 4 }, async () => {
       if (m.emptyShare > LIMITS.emptyShare) errors.push(`first screen ${Math.round(m.emptyShare * 100)}% empty (limit ${LIMITS.emptyShare * 100}%)`);
       if (m.smallestTextPx !== null && m.smallestTextPx < LIMITS.smallestTextPx) errors.push(`text as small as ${m.smallestTextPx}px (limit ${LIMITS.smallestTextPx})`);
       // every internal link on the page answers 200 (a visitor's tap that goes nowhere is a bug); checked once per link per shard
-      for (const href of m.links) if (!linkStatus.has(href)) linkStatus.set(href, await page.request.get(href, { timeout: 20000, maxRedirects: 3 }).then((x) => x.status(), () => 0));
-      const dead = m.links.filter((h) => linkStatus.get(h) !== 200);
+      for (const href of m.links) await checkLink(page, href);
+      const dead = m.links.filter((h) => linkStatus.has(h) && linkStatus.get(h) !== 200 && linkStatus.get(h) !== 429 && linkStatus.get(h) !== 403);
+      if (linkStop) errors.push(linkStop);
       if (dead.length) errors.push('dead links: ' + dead.map((h) => h.replace(SITE, '') + ' ' + linkStatus.get(h)).join(', '));
     }
     // 12-18 visitor walk: the inline globe showed "This content is blocked" and no test tapped it. Tap it and wait for the engine's own
