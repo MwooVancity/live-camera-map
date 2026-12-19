@@ -113,7 +113,7 @@ test('homepage layers: only real GEV layers, none that cannot run here, every li
   for (const l of LAYERS) {
     assert.ok(rows.includes('layer ' + l.id + ' (share token ' + l.token + ')'), l.id);
     assert.ok(!['ais-live-vessels', 'traffic', 'alpr-cameras', 'telegeography-submarine-cables', 'gnss-integrity', 'cctv'].includes(l.id), l.id + ' does not run here'); // 12-13: military + wildlife-sightings seen drawing on live.godsatlas.com (aircraft cards, 34 whale sightings)
-    assert.ok(layerHash(l).includes('map=osm&l=' + l.token + '&sc=0'), 'a partial hash falls back to imagery with unknown terms');
+    assert.ok(layerHash(l).includes('&l=' + l.token + '&sc=0') && !layerHash(l).includes('map=osm'), 'owner 12-18: engine default imagery (Esri), no map=osm');
     assert.doesNotMatch(l.name + l.note, /live|real.?time/i);
   }
   assert.equal(new Set(LAYERS.map((l) => l.token)).size, LAYERS.length);

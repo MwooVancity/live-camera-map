@@ -7,7 +7,7 @@ import { loadLayers, MAX_AGE_H } from '../../../lib/layer-pages.mjs';
 import { LAYER_PAGES, layerPage, layerPageRoute, layerPagesFor, layerIndexable } from '../../../lib/layer-single.mjs';
 import { ENGINE, ENGINE_LIB } from '../../../lib/layer-looks.mjs';
 import gevLedger from '../../../../../gev/src/library/ledger.json';
-import { LAYERS, layerUrl } from '../../../lib/layers.mjs';
+import { LAYERS, layerUrl, layerHash } from '../../../lib/layers.mjs';
 import LayerGlobe from '../../../components/LayerGlobe.astro';
 import engineEntries from '../../../../../ops/deploy/engine-entries.json';
 import { readdirSync } from 'node:fs';
@@ -31,6 +31,9 @@ const ids = d.globe.map((g) => g.id);
 const engineId = ids.map((id) => ENGINE[id]).find(Boolean), core = engineId && LAYERS.find((l) => l.id === engineId);
 const libTokens = ids.map((id) => (ENGINE_LIB[id] ? GEV.get(ENGINE_LIB[id]) : LEDGER.get('ga-' + id.replace(/_/g, '-')))).filter(Boolean);
 const open3d = core ? layerUrl(core) : libTokens.length ? `/map/?lib=${libTokens[0]}&name=${encodeURIComponent(p.h1)}` : null;
+// 12-18 visitor walk: without src the frame loaded our own /map/ page, which the site's frame rule blocks ("content is blocked"); frame the engine itself
+const rawEmbed = (import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim(), embed = rawEmbed ? rawEmbed.split(/[?#]/)[0] + '?embed=1' : '';
+const embedSrc = embed && (core ? embed + layerHash(core) : libTokens.length ? embed + layerHash({ token: '', lib: libTokens[0] }) : undefined);
 // S20: the data's own time first (a re-fetch of an old file must not look new), else when we checked; status badge (DESIGN 3)
 const stamp = d.asof || d.checked, hhmm = stamp ? new Date(stamp).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' }).replace(',', '') + ' UTC' : null; // day too: a reference layer's time can be weeks old
 // real stills of THIS layer on our globe (DESIGN 6), newest engine capture (ops/reports/globe-shot.mjs); none = no picture box
@@ -55,7 +58,7 @@ const magOf = (r) => /^Magnitude (\d+\.\d)/.exec(r.title)?.[1];
   <h1>{p.h1}</h1>
   <p>{lead}{key && <> <b class="key">{key}</b></>}</p>
   {open3d && <p><a class="cta" href={open3d}>Open on the 3D globe</a></p>}{/* critic 12-17 #1: the one main action, under the intro, above the still */}
-  {open3d ? <LayerGlobe href={open3d} still={STILLS[p.id]} /> : null}
+  {open3d ? <LayerGlobe href={open3d} src={embedSrc || undefined} still={STILLS[p.id]} /> : null}
   {p.id === 'fires' && <p class="notice">Coverage: United States only. These are fires mapped by US agencies (NIFC); fires in other countries are not in this list.{fireStates.length > 0 && ` States in this build: ${fireStates.join(', ')}.`}</p>}
   {d.quiet && <p class="notice">{d.rows.length ? `Quiet right now: only ${d.rows.length} listed by the source. The list grows when it posts more.` : `Nothing to show right now: ${d.why || 'the source listed nothing'}`}</p>}
   {!d.rows.length && d.credit && <p class="meta">{hhmm && `Updated ${hhmm}. `}{meta} <a href="/sources/">Licences and terms</a></p>}

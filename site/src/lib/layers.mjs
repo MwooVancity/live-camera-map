@@ -37,4 +37,4 @@ export const layerOf = (search) => {
 };
 export const layerUrl = (l) => `/map/?layer=${l.id}`;
 // same complete hash as map-params.mjs, with one layer instead of the cameras
-export const layerHash = ({ token, lib, at: [lat, lon, alt] = [35, -82.5, 23000000] }) => `#v=2&lat=${lat}&lon=${lon}&alt=${alt}&heading=360&pitch=-90&roll=0&style=normal&map=osm&l=${token}&sc=0${lib ? '&lib=' + lib : ''}`;
+export const layerHash = ({ token, lib, at: [lat, lon, alt] = [35, -82.5, 23000000] }) => `#v=2&lat=${lat}&lon=${lon}&alt=${alt}&heading=360&pitch=-90&roll=0&style=normal&l=${token}&sc=0${lib ? '&lib=' + lib : ''}`;

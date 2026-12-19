@@ -21,7 +21,7 @@ import { curatedPlaces, regionsWithPages, countriesWithPages, countryName, count
 const wordOf = (slug) => camWord(cameras.filter((c) => countryOf(c.regionSlug)?.countrySlug === slug));
 const regionWord = (slug) => camWord(cameras.filter((c) => c.regionSlug === slug));
 const raw = (import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim();
-const embed = raw ? raw.split(/[?#]/)[0] + '?embed=1' : '';
+const embed = raw ? raw.split(/[?#]/)[0] : ''; // 12-18 owner: the full engine (layer panel, search, controls), not embed mode
 const places = curatedPlaces(cameras);
 const byRegion = countsBy(cameras, 'region');
 const regionName = (slug) => cameras.find((c) => c.regionSlug === slug).regionName;
@@ -37,7 +37,7 @@ const near = buildEntries(cameras).filter((e) => e.kind === 'city' || e.kind ===
   <script type="application/json" id="map-empty" set:html={JSON.stringify(empty).replace(/</g, '\\u003c')}></script>
   {/* critic 12-16 #8: globe frame first, then one main action, then the other links */}
   {embed
-    ? <div class="map-wrap"><iframe class="map" title="3D globe: live layers, traffic cameras and places (open-source 3D engine)" src={embed + defaultGevHash} sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe><div class="map-loading" id="map-loading" role="status"><p><strong>Loading the 3D globe</strong></p><ol class="map-stages">{STAGES.map(([, label]) => <li data-done="false">{label}</li>)}</ol><p id="map-loading-text">About 5 to 10 seconds on a fast connection. While you wait, search a city or road at the top, or <a href="/cameras/">browse cameras by country</a>.</p><p class="map-links"><a href="/cameras/">Camera lists</a><a href="/roads/">Roads</a><a href="/layers/">Layer pages</a></p><div class="map-failed"><p><strong>The globe did not load.</strong> Our map server did not answer within 45 seconds. Try again, or use the <a href="/layers/">layer pages</a> and <a href="/cameras/">camera lists</a>, which work without it.</p><button type="button">Try again</button></div></div></div>
+    ? <div class="map-wrap"><iframe class="map" title="3D globe: live layers, traffic cameras and places (open-source 3D engine)" src={embed + defaultGevHash} sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe><div class="map-loading" id="map-loading" role="status"><p><strong>Loading the 3D globe</strong></p><div class="map-progress" aria-hidden="true"><span></span></div><ol class="map-stages">{STAGES.map(([, label]) => <li data-done="false">{label}</li>)}</ol><p id="map-loading-text">About 5 to 10 seconds on a fast connection. While you wait, search a city or road at the top, or <a href="/cameras/">browse cameras by country</a>.</p><p class="map-links"><a href="/cameras/">Camera lists</a><a href="/roads/">Roads</a><a href="/layers/">Layer pages</a></p><div class="map-failed"><p><strong>The globe did not load.</strong> Our map server did not answer within 45 seconds. Try again, or use the <a href="/layers/">layer pages</a> and <a href="/cameras/">camera lists</a>, which work without it.</p><button type="button">Try again</button></div></div></div>
     : <p class="meta">The map engine is not deployed yet. The lists below work now.</p>}
   {embed && <p class="map-bar"><a class="cta" href={raw.split(/[?#]/)[0] + '?welcome=0' + defaultGevHash /* engine switch, gev/src/firstRunExperience.js:197: no welcome popup */} rel="noopener">Full screen with layers</a></p>}
   <p class="notice" id="drive">Do not use this map while driving.</p>
@@ -76,7 +76,7 @@ const near = buildEntries(cameras).filter((e) => e.kind === 'city' || e.kind ===
     let gl = null; try { const cv = document.createElement('canvas'); gl = cv.getContext('webgl2') || cv.getContext('webgl'); } catch { /* none */ }
     if (frame && !gl) { frame.removeAttribute('src'); if (cover?.firstElementChild) cover.firstElementChild.textContent = 'No 3D globe in this browser'; const t = document.getElementById('map-loading-text'); document.querySelector('.map-wrap')?.classList.add('no-globe'); if (t) t.innerHTML = 'This browser cannot draw the 3D globe (WebGL is off or missing). The <a href="/cameras/">camera lists</a> and <a href="/roads/">road lists</a> work without it.'; }
     // 12-16: stages move only on real events (page, frame load, engine 'gev:ready'); no ready in 45 s = honest error + retry, never a grey box.
-    if (frame && cover && gl) watchLoading({ frame, cover, origin: new URL(frame.getAttribute('src'), location.href).origin });
+    if (frame && cover && gl) watchLoading({ frame, cover, origin: new URL(frame.getAttribute('src'), location.href).origin, fullApp: !/[?&]embed=1/.test(frame.getAttribute('src')) });
     if (p && frame && gl) {
       // The engine reads its camera from the share hash (#v=2&lat=&lon=&alt=); the iframe keeps its ?embed=1 address.
       frame.src = frame.getAttribute('src').split('#')[0] + gevHash(p);
@@ -103,6 +103,13 @@ const near = buildEntries(cameras).filter((e) => e.kind === 'city' || e.kind ===
     :global(iframe.map), .map-loading { border-radius:16px; }
     .map-loading { background:rgba(14, 16, 22, 0.72); border:1px solid rgba(255, 255, 255, 0.1); box-shadow:inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 30px rgba(0, 0, 0, 0.42), 0 1px 3px rgba(0, 0, 0, 0.3); -webkit-backdrop-filter:blur(22px) saturate(1.6); backdrop-filter:blur(22px) saturate(1.6); }
     .map-stages { margin:12px auto; }
+    /* 12-18: the full engine needs the whole screen width (its layer panel and search sit at the edges) */
+    .map-wrap { width:100vw; margin-left:calc(50% - 50vw); } :global(iframe.map) { border-radius:0; border-left:0; border-right:0; height:calc(100dvh - 90px); }
+    /* 12-18 owner: a loading bar. Fills to the share of real stages reached (--done), with a moving sheen so it never looks stuck; engine accent #00d4ff */
+    .map-progress { width:min(320px, 70%); height:4px; margin:14px auto 0; border-radius:2px; background:rgba(255, 255, 255, 0.08); overflow:hidden; }
+    .map-progress span { display:block; height:100%; width:calc(max(var(--done, 0.15), 0.15) * 100%); background:linear-gradient(90deg, rgba(0, 212, 255, 0.55), #00d4ff, rgba(0, 212, 255, 0.55)); background-size:200% 100%; animation:map-sheen 1.2s linear infinite; transition:width 0.4s ease; }
+    @keyframes map-sheen { from { background-position:200% 0; } to { background-position:0 0; } }
+    @media (prefers-reduced-motion: reduce) { .map-progress span { animation:none; } }
     .map-links { display:flex; flex-wrap:wrap; justify-content:center; gap:8px 20px; margin:0; } .map-links a { display:inline-flex; align-items:center; min-height:44px; }    .map-stages li { display:none; }
     .map-stages li[data-current='true'] { display:block; }
     .map-stages li[data-done='true'] { color:#00e1ff; }

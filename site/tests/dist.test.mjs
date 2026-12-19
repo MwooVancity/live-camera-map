@@ -143,7 +143,7 @@ test('failing fixture: the sitemap check catches a noindex page that is listed',
   assert.match(v[0], /noindex page \/tiny\/ is in the sitemap/);
 });
 
-test('map page: works without JS, fallback when no engine, iframe src ends ?embed=1', async () => {
+test('map page: works without JS, fallback when no engine, iframe is the full engine', async () => {
   const map = pages.get('/map/');
   assert.ok(!/<iframe/.test(map) && map.includes('The map engine is not deployed yet'));
   // JS only enhances (search box, /map/?lat= position): every script is data (ld+json, application/json) or a first-party module, and the lists below work without it.
@@ -152,7 +152,7 @@ test('map page: works without JS, fallback when no engine, iframe src ends ?embe
   assert.ok(/<noscript>/.test(map) && /<ul class="cols"[ >]/.test(map), 'the plain link lists and the search fallback are in the HTML');
   const built = (await renderPages(['/map/'], { PUBLIC_GEV_EMBED_URL: 'https://gev.example/app?x=1#h' })).get('/map/');
   const src = built.match(/<iframe[^>]*\bsrc="([^"]+)"/)[1];
-  assert.equal(src.replace(/&#38;|&amp;/g, '&'), 'https://gev.example/app?embed=1#v=2&lat=35&lon=-82.5&alt=23000000&heading=360&pitch=-90&roll=0&style=normal&map=osm&l=c&sc=0', 'iframe src: embed shape plus a complete hash that selects the OSM basemap (not the default Esri)');
+  assert.equal(src.replace(/&#38;|&amp;/g, '&'), 'https://gev.example/app#v=2&lat=35&lon=-82.5&alt=23000000&heading=360&pitch=-90&roll=0&style=normal&l=c&sc=0', 'owner 12-18: the full engine (no embed) on its default imagery (no map=osm)');
   assert.match(built, /<iframe[^>]*sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"/);
 });
 
