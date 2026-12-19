@@ -641,7 +641,7 @@
     },
     {
       "id": "transit",
-      "pattern": "^/api/transit/(feeds|vehicles/[A-Za-z0-9_.-]+)(\\?.*)?$",
+      "pattern": "^/api/transit/(feeds|vehicles/[A-Za-z0-9_.-]+|trail/[A-Za-z0-9_.-]+/[A-Za-z0-9_.~%:+-]+)(\\?.*)?$",
       "probe": "/api/transit/feeds",
       "expect": [
         200,
@@ -656,7 +656,7 @@
     },
     {
       "id": "rail",
-      "pattern": "^/api/rail/(feeds|(trains|updates|paths)/[A-Za-z0-9_.-]+)(\\?.*)?$",
+      "pattern": "^/api/rail/(feeds|(trains|updates|paths|schedule)/[A-Za-z0-9_.-]+)(\\?.*)?$",
       "probe": "/api/rail/feeds",
       "expect": [
         200,
