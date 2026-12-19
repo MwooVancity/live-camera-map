@@ -11,7 +11,6 @@ OVERNIGHT 12-17 wf_63c6f2e9-a96 results: approved-route health probe 45a7930 (ve
   OPEN 12-18: deploy cron skipped; hand run 50300717062 FAILED page gate: wa-sr-520 vs wa-sr-522 61% shared (local 52%). Gate turns digits into #, so "SR 522 at MP 4: NE 145th St" matches SR 520 names. 3 gate fixes tried, reverted (rule: wrong target).
 AFTER IT: screenshots + fresh critic of layer-page globe after daily deploy (~06:47 UTC); one-place-per-fact for route state (root cause of 3 review rounds 12-17); layer data copies (rule 1); CI-built map image pulled by server.
 OWNER: look-and-tick phone + desktop, Search Console, contact mail test, Cloudflare token split, UptimeRobot sign-in, picture approval Commons + Sentinel-2, SeeSat-L stays off unless you say post, then 'go live'.
-  OPEN: LiveWall vs engine, layer data copies (rule 1). Phone load + screenshots after next deploy.
 ENGINE BACKEND AUDIT 12-17 (fresh agent, 9 findings): 1 static map still built on every engine update: no longer holds the update (12-17); delete after moving its guards (restricted data, privacy hosts, rebrand, cctvSources) to the live build; 2 layers.mjs fetches bikes/events/tides the engine serves (/api/gbfs, library entries);
   3 CCTV_CALTRANS_DISTRICTS= is the Caltrans off switch (gev-exclusion.env:3 says none); 4 live map runs vite preview, engine ships dev server only (smoke-test every route); 5 no OpenSky login; 6 Nominatim cap: WRONG, Nominatim is off unless NOMINATIM_URL is set (gev/.env.example:323-334), search uses bundled data then Photon; 7 health check copied; 9 ISS telemetry unset.
 ENGINE READ 12-17: 50 of 5,967 engine files read in full (29 docs/, README, SECURITY, .env.example...). Never read: src/data 1,661, src/layers 1,049, src/ui 893, server/providers 260, changelog.d 181 and the rest of src/ and scripts/.
@@ -19,7 +18,11 @@ ENGINE JOBS 12-17: ops/engine-needs.md 15 -> 1 (verified 6653976). Rows added: W
   Known gap: a host shared by many rows (s3.amazonaws.com, 11 rows) can close a new source's job without its own row; fix if it happens = rows list their own hosts.
 ENGINE GITHUB 12-17 (agent, 6 local docs + 7 issue threads read, discussions not read): we follow the authors' hosting advice. OPEN: /api/terrain/heights has no per-visitor nginx limit (engine issue #2147 terrain 429s); measure terrain requests in one real session first, then add it to quota_key.
   OPEN: engine hardened image (upstream PR #1424) would replace our own build; browser keys bake in at build (12-17: now image build args, ops/deploy/map.Dockerfile; a key change needs a new image); Mike: provider key limits and budget alerts.
-OPEN UI (owner 12-16: front end first, keep all layers): happening-now cards show last good value + age instead of UNAVAILABLE; globe still refreshed automatically (not hand-picked); footer one sentence; then globe loading screen live check, earthquake page, hazards hub, Vancouver city page; roll out.
+UX WALK 12-18 (live, desktop; owner "list everything wrong"). FIX ORDER A-E. Not walked: phone, guides, passes, corridors, saved, data, privacy, work-zones, 404.
+  A BROKEN: layer-page "Show the live globe here" = grey "content is blocked" box; /map/ engine in embed mode (no panel/search), pale OSM ball; Esri off (owner 12-18: use Esri); no loading bar.
+  B Home: small headline/button, pale static globe, text-only cards; rivals: huge live count, big button, screenshot feature grid.
+  C Layer hub/silo/layer pages: grey chips, link lists, small pale globe still; no big globe or screenshots.
+  D Camera/road pages: walls of tiny text, stats box beside empty gap, no map; 700 px column on wide screens; text 11-12 px; boilerplate pushes content down. /near/ nearly empty.
 OVERNIGHT 12-17 (owner asleep: "make sure you're not missing anything"). Per finished workflow, in order, no skipping:
   1 read EVERY agent result to its last line (journal.jsonl if cut); a FAIL/REJECT = fix + re-run that part, never merge it.
   2 merge passing worktree diffs (git apply --3way), full site + repo tests, commit, fresh verifier per commit (report in docs/verifications/<sha>.md), push.
@@ -31,7 +34,6 @@ OVERNIGHT 12-17 (owner asleep: "make sure you're not missing anything"). Per fin
 SIMPLIFY 12-17 (ChatGPT B, docs/chatgpt-prompts/2026-12-17-simplify-to-engine.md): engine owns data; keep extra APIs; 10-20 pages at launch. Inventory: at most 6 more can switch; ~59 have no engine route (correction in packet). ChatGPT code audit: 11 yes, 9 partly (sampled/bbox), 58 no; delete only with code+data+deploy proof.
 CAMERAS 12-17 engine-loader test (1 call each): engine caps packs (Caltrans 300/3449, TfL 250/792, DriveBC 250/1040, Iceland 250/499; CCTV_<X>_MAX_SOURCES raises), Austin 0, Taiwan loader name wrong.
 Same name+place: HK 1005/1011, Calgary 213/222; Caltrans, Toronto, Iceland, Fintraffic 0. Ids map (hk-x = hongkong-traffic-x). But engine rows carry no road or district: switching drops road pages + location lines. OWNER: switch anyway (rule 1) or keep own importers where richer.
-OWNER-ONLY 12-17: OSM globe still live, credited. openstreetmap imagePermission stays 'unverified' until Mike adds it to data/owner-approvals.json imageApprovals (rule 2). DriveBC + Esri rows 'restricted'; imageDenied blocks their <img> (site/tests/licence-pictures.test.mjs).
 IMPORTERS 12-17 (deploy 49979459001, red step fired first time): taiwanwra made optional (verifier bbfede9: also ECONNRESET from laptop = site down/geo-block, not GitHub; fix why text, keep error cause in log, RE-CHECK BY 2026-12-24 else drop its pages);
   nws per-city forecast fails because our 'forecast old' rule rejects normal NWS update gaps (4/15 written locally): loosen to NWS's own cadence + test; tfl licence page 403 (never retry): check terms page by hand once. Hand deploy took 25 min: measure.
 GO-LIVE RULE (owner 12-18, verbatim): "Don't index until we're sure our site is pretty much perfect." "we are not going live until we are sure we have nothing left to do. That our site is literally like an engine"
@@ -54,13 +56,11 @@ OPEN other: map search coords only; no-WebGL frame on layer pages; brand tests s
 LOGO: interim cyan ring live; NEXT design a God's Atlas mark, phone + desktop shots, critic PASS, replace site/public/logo.svg.
 HOW WE CHECK: SPEC S41 + ARCHITECTURE.md "How a change is proven" (owner 12-16: screenshots are part of the design). Todo: review step for flagged shots; 10-layer screenshot gate in gev-update.
 STANDING ORDER (owner 12-14 "Okay"): work this list top to bottom without stopping. Each item: do, test on real data, look (phone+desktop), commit+push, update plan.md (rule 8). Visual: critic vs engine shots; 3 rounds = change approach. Owner-only items: mark OWNER with one action, skip on. Stop only when all DONE/OWNER/BLOCKED, then one short report. Free CI only.
-- NEXT GUARD: updater lists new .env.example keys as OWNER lines automatically; summary of engine changes for owner.
 - WORLD COVERAGE 12-16 (audit): ~14 layers world, ~4 fill-as-you-look (OpenAQ: whole-world view gave 5 stations, engine spends 1/4 of the free hourly quota per pass), ~15 regional by source.
   Ours-limited: ships 14 boxes (Open Waters key caps 400 sq deg: OWNER better key or more boxes); Open-Meteo air quality + weather effects open while no ads (owner 12-16, 12-17; close both before ads);
   GDACS + /api/air-quality field/national/regional not allowlisted (licence first); library tiles JRC/Black Marble/Macrostrat: check render.
 - GUARD MISSING 12-15: nothing checks upstream engine for fixes to our engine-deviations rows (news/air 'can never answer' 12-13 was never re-checked). Add a weekly upstream-changelog check vs engine-deviations.json.
 - P2f OPEN: 10 visitor walkthroughs on a phone browser + fresh critic (full text: docs/archive/PLAN-archive-2026-12-15.md).
-- P3 final report: only OWNER / BLOCKED left, each with its next action. Then owner says "go live".
 
 
 History: docs/archive/PLAN-archive-2026-12-15.md (12-17 NOW-only trim); git log is the diary. Open-item lists: EDGE-CASES.md, data/permission-requests.json, docs/chatgpt-prompts/actions.json, data/gap-candidates.json.
@@ -84,6 +84,5 @@ HOW: phases above; ops/harness/hard-rules.json (R1-R16), EDGE-CASES.md. Engine d
 
 ### After launch
 9. WAITING 2026-12-18 on: Mike's 'go live' (no date; post-launch work). Then trails + power lines (data/reference/osm-lines.json), open-licence share picture, engine extras (UCS satellite info, plane/ship photos, camera health, visitor language), re-read Esri terms before ads.
-10. WAITING 2026-12-11 on: this session closing. Then move projects to Desktop/Claude projects; keystores stay.
 
 ## Facts to keep

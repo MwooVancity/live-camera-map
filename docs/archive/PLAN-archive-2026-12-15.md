@@ -188,3 +188,9 @@ VERIFIER c2518fe (PASS): failed feed can ship rows older than live (no age check
 VERIFIER 9fcf186 (PASS): no test on printed 'Issued by NWS' line, missing-time case untested, assumes +00:00; check live city page with forecast after deploy.
   RE-REVIEW 12-17 critic (5 pages, phone+desktop shots): hazards PASS; home/Vancouver/Oulu/LA REJECT. LA 36 of 51 'not answering' is real: Caltrans serves its placeholder picture (health 12-17 14:09, 8 failures, last real 12-04); page states it honestly.
 VERIFIER notes c2518fe, 9fcf186 (feed age, NWS line tests): moved to docs/archive/PLAN-archive-2026-12-15.md 12-18; still OPEN there.
+OPEN UI (owner 12-16: front end first, keep all layers): happening-now cards show last good value + age instead of UNAVAILABLE; globe still refreshed automatically (not hand-picked); footer one sentence; then globe loading screen live check, earthquake page, hazards hub, Vancouver city page; roll out.
+  OPEN: LiveWall vs engine, layer data copies (rule 1). Phone load + screenshots after next deploy.
+10. WAITING 2026-12-11 on: this session closing. Then move projects to Desktop/Claude projects; keystores stay.
+- NEXT GUARD: updater lists new .env.example keys as OWNER lines automatically; summary of engine changes for owner.
+- P3 final report: only OWNER / BLOCKED left, each with its next action. Then owner says "go live".
+OWNER-ONLY 12-17: OSM globe still live, credited. openstreetmap imagePermission stays 'unverified' until Mike adds it to data/owner-approvals.json imageApprovals (rule 2). DriveBC + Esri rows 'restricted'; imageDenied blocks their <img> (site/tests/licence-pictures.test.mjs).
