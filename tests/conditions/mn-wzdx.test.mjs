@@ -67,6 +67,9 @@ test('empty or collapsed feed keeps the old good file', async () => {
   await run(opts(dir, doc(many)));
   const r = await run(opts(dir, doc(many.slice(0, 5))));
   assert.equal(r.written, false); assert.match(r.reason, /count fell/);
+  // 12-19: the same lower count on 3 runs in a row is real and is written (feed fell 116 to 56 for good)
+  assert.equal((await run(opts(dir, doc(many.slice(0, 5))))).written, false);
+  assert.equal((await run(opts(dir, doc(many.slice(0, 5))))).written, true);
 });
 
 test('a closed licence row stops the run before any fetch', async () => {
