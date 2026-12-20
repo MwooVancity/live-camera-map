@@ -24,10 +24,10 @@ test('fitTitle never cuts; fitDesc caps at 160', () => {
 
 let site;
 const get = async () => site ??= await (async () => {
-  const first = await renderPages(['/robots.txt', '/sitemap.xml', '/', '/status/', '/404/']);
+  const first = await renderPages(['/robots.txt', '/sitemap.xml', '/', '/sources/', '/404/']);
   const locs = [...first.get('/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   const step = Math.max(1, Math.floor(locs.length / 12)); // one sample spread over the sitemap; a full render is the dist check below
-  const sample = locs.filter((_, i) => i % step === 0).map((u) => u.slice(ORIGIN.length)).filter((r) => r !== '/' && r !== '/status/');
+  const sample = locs.filter((_, i) => i % step === 0).map((u) => u.slice(ORIGIN.length)).filter((r) => r !== '/' && r !== '/sources/');
   return { first, locs, pages: new Map([...first, ...await renderPages(sample)]) };
 })();
 
@@ -59,12 +59,11 @@ test('every page: og:image (a real globe still), twitter:card, description <= 16
   assert.ok(shot && existsSync('public' + shot.src), 'default og:image file exists');
 });
 
-test('footer is one sentence plus the credits and the link row; status shows the share of the whole catalogue', async () => {
+test('footer is one sentence plus the credits and the link row', async () => {
   const { pages } = await get();
-  const f = pages.get('/status/').match(/<footer[\s\S]*<\/footer>/)[0];
+  const f = pages.get('/sources/').match(/<footer[\s\S]*<\/footer>/)[0];
   const lead = f.split('<details')[0].replace(/<[^>]+>/g, '').trim();
   assert.equal((lead.match(/[.!?](\s|$)/g) || []).length, 1, `footer lead is one sentence: ${lead}`);
-  const st = pages.get('/status/'); if (/health-pct/.test(st)) assert.match(st, /data-catalogue-share>\([\d.]+% of all [\d,]+ cameras in the catalogue\)/); // no health file = no 90% line to sit next to
 });
 
 test('built site (when present): no noindex page is in the sitemap', { skip: !existsSync(join(DIST, 'sitemap.xml')) && 'no build' }, async () => {

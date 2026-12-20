@@ -7,5 +7,5 @@ import { GUIDES } from '../../lib/guides.mjs';
   <h1>Guides</h1>
   {GUIDES.length ? <><p>Each guide was done on a real machine, checked against its sources and argued over by three reviewers before it went up.</p>
   <ul class="cards guides">{GUIDES.map((x) => <li><a href={`/guides/${x.slug}/`}>{x.title}<span class="meta">{x.desc}</span></a></li>)}</ul></>
-    : <p>New guides are being tested. <a href="/cameras/">Browse the cameras</a> or <a href="/map/">open the globe</a>.</p>}
+    : <p>New guides are being tested. <a href="/layers/">Browse the layers</a> or <a href="/map/">open the globe</a>.</p>}
 </Base>

@@ -7,7 +7,6 @@ import { resolve } from 'node:path';
 import { LAYERS } from './layers.mjs';
 
 export const CATEGORIES = [
-  { id: 'cameras', name: 'Cameras', hub: '/cameras/' },
   { id: 'weather+earth', name: 'Weather + Earth', hub: '/layers/weather-earth/' },
   { id: 'sky+space', name: 'Sky + Space', hub: '/layers/sky-space/' },
   { id: 'transport', name: 'Transport', hub: '/layers/transport/' },
@@ -50,7 +49,7 @@ const cardId = (r) => {
   return 'aerial-imagery'; // ponytail: every other library entry on 2026-12-07 is an aerial photo set; a new non-photo entry needs a line above
 };
 const categoryOf = (r, id) => (id === 'street-level-extra' ? 'people+nature' : r.category !== 'library' ? r.category
-  : id === 'library-cameras' ? 'cameras' : id === 'aerial-imagery' ? 'people+nature' : 'weather+earth');
+  : id === 'library-cameras' ? 'transport' : id === 'aerial-imagery' ? 'people+nature' : 'weather+earth');
 
 export function buildRegistry(rows) {
   const cards = new Map();

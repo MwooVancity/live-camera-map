@@ -72,12 +72,6 @@
    "kind": "unknown",
    "why": "12-12 deploy: 52 live; feed numberMatched 52 at 13:3x but kind stays unknown until measured each deploy"
   },
-  "cityplanes": {
-   "live": null,
-   "kind": "by-design",
-   "why": "fixed city panels",
-   "ownerApproved": false
-  },
   "coral": {
    "live": 214,
    "kind": "known",

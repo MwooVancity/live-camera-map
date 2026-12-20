@@ -26,13 +26,11 @@ const CONTRACT = {
   'wildlife-sightings': { fields: ['lat', 'lon', 'time'] }, // one sighting (engine /api/acartia/sightings rows)
   transit: { fields: ['route', 'lat', 'lon'] }, // one bus/tram (engine /api/transit/vehicles: routeId, lat, lon)
 };
-// where a job keeps the engine's items when it is not the contract default (cityplanes: aircraft per city, in `top`)
-const PATH = { cityplanes: (p) => p.rows.flatMap((r) => r.top || []) };
 
 export function check(part, engineId, snap) {
   const c = CONTRACT[engineId];
   if (!c) return `${part} -> ${engineId}: engine layer has no declared contract in mapping-contract.test.mjs`;
-  const items = (PATH[part] ? PATH[part](snap) : snap?.[c.from || 'rows']) || [];
+  const items = snap?.[c.from || 'rows'] || [];
   if (!items.length) return PARTS[part]?.mayBeEmpty ? null : `${part} -> ${engineId}: no sample rows to compare`;
   for (const [i, r] of items.slice(0, 20).entries()) {
     const gone = c.fields.filter((f) => r == null || typeof r !== 'object' || r[f] == null || r[f] === '');
@@ -58,6 +56,6 @@ console.log(`mapping-contract: ${Object.keys(ENGINE).length} mappings match thei
 import { tablesOf, SILOS as SILOS_T13 } from '../../site/src/lib/layer-pages.mjs';
 {
   const silo = SILOS_T13.find((s) => s.slug === 'hazards');
-  const t = tablesOf(silo, { heat: { rows: [{ source: 'VIIRS_SNPP_NRT', n: 5 }], fetchedAt: new Date().toISOString() } }, [], () => '#').find((x) => x.id === 'heat');
+  const t = tablesOf(silo, { heat: { rows: [{ source: 'VIIRS_SNPP_NRT', n: 5 }], fetchedAt: new Date().toISOString() } }, []).find((x) => x.id === 'heat');
   assert.equal(t?.link?.href, '/map/?layer=local-firms', 'heat table must link to the engine fire layer');
 }

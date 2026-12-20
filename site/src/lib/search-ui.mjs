@@ -1,5 +1,5 @@
 // Search box wiring (plain JS, no library). Loads nothing until the box is first focused. Results are real links (textContent only, never innerHTML).
-import { createLoader, KIND_LABEL } from './search-core.mjs';
+import { createLoader } from './search-core.mjs';
 
 export const DEBOUNCE_MS = 120;
 // Arrow keys move through n results with wrap-around; -1 = none highlighted.
@@ -13,7 +13,7 @@ export function initSearchUi(root, fetchFn = (...a) => fetch(...a), wait = setTi
   const box = root?.querySelector('input[type=search]'), list = root?.querySelector('[role=listbox]'), form = root?.querySelector('form'), status = root?.querySelector('[role=status]');
   if (!box || !list || !form) return null;
   form.hidden = false; // with JavaScript off the form stays hidden and the <noscript> links show instead
-  const loader = createLoader(fetchFn, `${base}/search/`);
+  const loader = createLoader(fetchFn, `${base}/search.json`);
   let items = [], active = -1, timer = 0, seq = 0;
   const say = (t) => { if (status) status.textContent = t; };
   const mark = (i) => {
@@ -29,12 +29,12 @@ export function initSearchUi(root, fetchFn = (...a) => fetch(...a), wait = setTi
       li.id = `${list.id || 'sr'}-${k}`;
       // per-list ids: the home page has a second search box
       li.setAttribute('role', 'option'); a.href = withBase(base, e.url);
-      b.textContent = e.name; s.textContent = ` ${KIND_LABEL[e.kind] || e.kind} · ${e.region}, ${e.country}`;
+      b.textContent = e.name; s.textContent = ` ${e.kind}${e.where ? ` · ${e.where}` : ''}`;
       a.append(b, s); li.append(a); list.append(li);
     });
-    if (!res.length) { const li = document.createElement('li'); li.textContent = 'No results. Try a city, road or region name, and check the spelling.'; li.className = 'none'; list.append(li); } // sighted visitors must see a failed search too
+    if (!res.length) { const li = document.createElement('li'); li.textContent = 'No results. Try a place or layer name, and check the spelling.'; li.className = 'none'; list.append(li); } // sighted visitors must see a failed search too
     list.hidden = false; box.setAttribute('aria-expanded', 'true'); mark(-1);
-    say(res.length ? `${res.length} results` : 'No results. Try a city, road or region name.');
+    say(res.length ? `${res.length} results` : 'No results. Try a place or layer name.');
   };
   const open = (e) => location.assign(withBase(base, e.url));
   const run = (go = false) => {

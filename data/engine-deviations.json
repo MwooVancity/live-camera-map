@@ -98,12 +98,6 @@
    "why": "Globe uses the engine flights layer (site/src/lib/layer-looks.mjs ENGINE). Our fetch only feeds the static page list; the engine has no page lists. Corrects a wrong 12-13 note: a bare /api/flights without lat/lon gives 502, the app always sends them."
   },
   {
-   "id": "cityplanes",
-   "engine": "flights (engine layer; /api/flights?lat=&lon= answered 69 aircraft near Seattle on live.godsatlas.com 12-13)",
-   "engineHasNone": true,
-   "why": "Globe uses the engine flights layer (site/src/lib/layer-looks.mjs ENGINE). Our fetch only feeds the static page list; the engine has no page lists. Corrects a wrong 12-13 note: a bare /api/flights without lat/lon gives 502, the app always sends them."
-  },
-  {
    "id": "airquality",
    "engine": "/api/air-quality/openaq (gev/server/providers/openAq.js)",
    "engineBlocked": "The engine refuses any request carrying proxy/CDN headers on its quota-bearing routes (gev/src/localRequestGate.mjs:105, \"Proxied requests are not accepted\"); behind Cloudflare it can never answer visitors, live.godsatlas.com returned that 403 on 12-13. Our build-time snapshot is the only public path.",

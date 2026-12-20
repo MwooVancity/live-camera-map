@@ -7,8 +7,7 @@
 // with no retry (next month tries again). A region that fails or comes back empty keeps its old rows.
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
-import { writeJsonAtomic, readJsonOrNull } from './lib/registry.mjs';
-import { UA } from './lib/conditions.mjs';
+import { writeJsonAtomic, readJsonOrNull, UA } from './lib/registry.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const OUT = join(ROOT, 'data', 'reference', 'osm-lines.json');

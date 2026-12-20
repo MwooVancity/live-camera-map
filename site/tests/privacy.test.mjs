@@ -61,7 +61,7 @@ test('every frame is the engine globe from PUBLIC_GEV_EMBED_URL in embed mode (m
   assert.equal((src.match(/<iframe/g) || []).length, 1);
   assert.ok(/PUBLIC_GEV_EMBED_URL/.test(src));
   const privacy = readFileSync(resolve(DIST, 'privacy/index.html'), 'utf8');
-  assert.ok(privacy.includes('Layer and camera pages load no map until the globe is needed'), 'privacy page names when the globe loads (12-18: by itself on wide screens)'); // verifier 07d4bfb
+  assert.ok(privacy.includes('Layer pages load no map until the globe is needed'), 'privacy page names when the globe loads (12-18: by itself on wide screens)'); // verifier 07d4bfb
   // the setting, else our one real map host (never read from the build: a build framing a foreign host must fail; verifier 5f143c3)
   const host = (process.env.PUBLIC_GEV_EMBED_URL || 'https://live.godsatlas.com/').trim().split(/[?#]/)[0];
   for (const f of walk(DIST).filter((x) => x.endsWith('.html'))) for (const m of readFileSync(f, 'utf8').match(/<iframe[^>]*>/gi) || []) assert.ok(/class="map"/.test(m) ? host && (m.includes(`src="${host}?embed=1#`) || m.includes(`src="${host}#`)) : false, `${f}: unexpected frame ${m.slice(0, 120)}`);
@@ -74,13 +74,7 @@ test('the privacy page lists every map-engine host, and the engine files still n
   for (const h of MAP_BROWSER_HOSTS) assert.ok(readFileSync(join(gev, h.file), 'utf8').includes(h.host), `${h.file} no longer names ${h.host}: the page may be wrong`);
 });
 
-test('near-me and saved cameras: no network call; only the search loader fetches, from our own files', () => {
-  const home = readFileSync(resolve('src/pages/near/index.astro'), 'utf8');
-  const near = home.slice(home.indexOf('<script>'), home.lastIndexOf('</script>'));
-  assert.ok(near.includes('getCurrentPosition'));
-  assert.ok(!/fetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|Image\s*\(|localStorage|sessionStorage|\.cookie/.test(near), 'the near-me code sends or stores something');
-  const saved = readFileSync(resolve('src/scripts/saved.ts'), 'utf8');
-  assert.ok(!/fetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket/.test(saved) && /const KEY = 'wtc-saved-cameras-v1'/.test(saved), 'saved cameras are local only, one key');
+test('only the search loader fetches, from our own files', () => {
   const users = [];
   for (const f of walk(resolve('src')).filter((x) => /\.(astro|mjs|ts|js)$/.test(x))) if (/\bfetch\s*\(|XMLHttpRequest|sendBeacon/.test(readFileSync(f, 'utf8').replace(/\/\/.*$/gm, ''))) users.push(f.split(/[\\/]src[\\/]/)[1].replace(/\\/g, '/'));
   assert.deepEqual(users.sort(), ['lib/search-ui.mjs'], 'a new file makes network requests: say so on /privacy/');

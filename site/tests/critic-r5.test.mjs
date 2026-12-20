@@ -11,11 +11,11 @@ test('#1 related buttons cannot widen the phone page (that pushed the tab labels
   assert.match(layer, /flex-wrap: nowrap; \} \.related li \{ min-width: 0; \} \.related \.act \{ display: block;/);
   assert.match(css, /#tabs \{[^}]*height: calc\(58px \+ env\(safe-area-inset-bottom, 0px\)\);/);
 });
-test('#2 header and tab bar use the same section names: Globe, Cameras, Layers, Sources', () => {
+test('#2 header and tab bar use the same section names: Globe, Layers, Sources', () => {
   const dock = base.slice(base.indexOf('<div class="dock">'), base.indexOf('</header>'));
   const tabs = base.slice(base.indexOf('<nav id="tabs"'), base.indexOf('<footer>'));
-  assert.deepEqual(names(dock).filter((n) => n !== 'God'), ['Globe', 'Cameras', 'Layers', 'Sources']);
-  assert.deepEqual(names(tabs), ['Globe', 'Cameras', 'Layers', 'Sources']);
+  assert.deepEqual(names(dock).filter((n) => n !== 'God'), ['Globe', 'Layers', 'Sources']);
+  assert.deepEqual(names(tabs), ['Globe', 'Layers', 'Sources']);
 });
 test('#3 breadcrumb keeps every crumb on phones and ends in an ellipsis', () => {
   assert.doesNotMatch(css, /\.here \{ display: none/);

@@ -70,44 +70,18 @@ jobs:
         with:
           path: |
             data/conditions/layers.json
-            data/conditions/importer-streaks.json
-            data/conditions/mn-wzdx.json
-            data/conditions/mn-wzdx.drop.json
           key: layers-${{ github.run_id }}
           restore-keys: layers-
-      - name: Refresh feeds and camera lists (ops/importers/run-all.json; each importer runs alone with its own time limit; a failed one keeps its last committed rows and never stops the deploy; `required` in run-all.json only picks an error or a warning annotation, because this step has continue-on-error)
+      - name: Refresh the layer feeds (a source that fails keeps its last good rows; a run that gets nothing at all turns red at the end, after the deploy)
         id: importers
         continue-on-error: true
         env:
           OPENAQ_API_KEY: ${{ secrets.OPENAQ_API_KEY }}
           NPS_API_KEY: ${{ secrets.NPS_API_KEY }}
-          IDAHO511_KEY: ${{ secrets.IDAHO511_KEY }}
-          UDOT_KEY: ${{ secrets.UDOT_KEY }}
-          AZ511_KEY: ${{ secrets.AZ511_KEY }}
-          WISCONSIN511_KEY: ${{ secrets.WISCONSIN511_KEY }}
-          ALASKA511_KEY: ${{ secrets.ALASKA511_KEY }}
-          MANITOBA511_KEY: ${{ secrets.MANITOBA511_KEY }}
-          NEWBRUNSWICK511_KEY: ${{ secrets.NEWBRUNSWICK511_KEY }}
-          OHGO_KEY: ${{ secrets.OHGO_KEY }}
           EIA_KEY: ${{ secrets.EIA_KEY }}
           OCM_KEY: ${{ secrets.OCM_KEY }}
-        run: node ops/importers/run-all.mjs
-      - name: Camera health check (fair budget by source, previous result from the live site or, on the first run, from staging)
-        timeout-minutes: 22
-        run: |
-          curl --fail --silent --location --max-time 30 -o previous-health.json "$PUBLIC_SITE_URL/health.json" || curl --fail --silent --location --max-time 30 -o previous-health.json "https://worldtrafficcameras.pages.dev/health.json" || curl --fail --silent --location --max-time 30 -o previous-health.json "https://mwoovancity.github.io/live-camera-map/health.json" || { echo "no previous health.json: starting fresh"; rm -f previous-health.json; }
-          if [ -s previous-health.json ]; then PREV="--previous previous-health.json"; else PREV=""; fi
-          # 5-step "delete" (2026-12-06): a hand-started deploy (code change) reuses a live result under 3 h old instead of
-          # re-checking every agency for 15 min; the scheduled deploy always checks. 12-12: window 3 h -> 12 h (health step was 14.7 of 32 min in run 48916067647; site hides statuses over 24 h, cards show the check time).
-          age=$(node -e "try{const h=require('./previous-health.json');console.log(Math.round((Date.now()-Date.parse(h.generatedAt))/60000))}catch{console.log(99999)}")
-          if [ "$GITHUB_EVENT_NAME" != "schedule" ] && [ "${{ inputs.refresh }}" != "true" ] && [ -s previous-health.json ] && node -e "process.exit(require('./previous-health.json').runOk?0:1)"; then
-            echo "reusing live health.json ($age min old)"; mkdir -p data/health; cp previous-health.json data/health/health.json
-          else
-            node ops/health/check.mjs $PREV --out data/health/health.json || echo "health checker crashed (exit $?): the deploy continues without a new health.json"
-          fi
-          mkdir -p site/public
-          if [ ! -f data/health/health.json ] && [ -s previous-health.json ]; then mkdir -p data/health; cp previous-health.json data/health/health.json; fi
-          if [ -f data/health/health.json ]; then cp data/health/health.json site/public/health.json; else echo "no health.json to publish"; fi
+        timeout-minutes: 6
+        run: node ops/importers/layers.mjs
       - run: npm ci
         working-directory: site
       # Owner 2026-12-08 ("K"): the full site test suite (about 40 min) already runs on every push in site.yml; the deploy
@@ -131,9 +105,6 @@ jobs:
             break
           done
           test -n "$ok" || { echo "no passing site.yml run covers $GITHUB_SHA (paths site.yml tests changed since its last tested commit; wait for site.yml)"; exit 1; }
-      - name: Refresh the 15-minute feeds right before the build (closures, chain controls, signs, BC events; fetched at the start they were always too old and never shown)
-        continue-on-error: true
-        run: node ops/importers/run-all.mjs --only=caltrans-conditions,drivebc-events
       # 12-12: the scoreboard was only run by hand on a 2-day-old layers.json. Now each deploy scores THIS fetch
       # (layers.json sourceTotal) and publishes /scoreboard.json, so the live score is read, not remembered.
       - name: Scoreboard from this deploy's fetch (hand-started deploys reuse the live one, like health)
@@ -157,7 +128,7 @@ jobs:
           npm run build
         working-directory: site
       # 12-17 Musk audit: guide-gate, politeness, one-background and scale tests moved to tests.yml (code bugs fail on push, not at minute 28 here)
-      - run: node ops/harness/page-gate.mjs site/dist site/PAGES.md
+      - run: node ops/harness/page-gate.mjs site/dist
       - name: Make the uploaded copy (hidden from search unless the repository variable LAUNCH is exactly live)
         env:
           LAUNCH: ${{ vars.LAUNCH }}
@@ -209,9 +180,9 @@ jobs:
         env:
           LAUNCH: ${{ vars.LAUNCH }}
         run: node --test tests/deploy/live-check.test.mjs && node ops/deploy/live-check.mjs https://godsatlas.com
-      - name: A required importer failed 3 runs in a row (run-all.mjs exit 1) - the site still deployed above; this only turns the run red (12-17)
+      - name: The layer feeds could not be refreshed - the site still deployed above with the last good data; this only turns the run red
         if: always() && steps.importers.outcome == 'failure'
-        run: echo "::error::run-all.mjs reported a required importer red (see the Refresh feeds step)"; exit 1
+        run: echo "::error::ops/importers/layers.mjs got no data (see the Refresh the layer feeds step)"; exit 1
   feeds:
     continue-on-error: true # no failure email (owner 2026-11-29); ci-state.mjs reports a red job at the next prompt
     needs: deploy

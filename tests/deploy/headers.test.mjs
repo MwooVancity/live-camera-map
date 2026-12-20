@@ -67,7 +67,7 @@ export function headerProblems(text) {
   }
   const cc = (p) => val(rules.find((r) => r.path === p), 'cache-control') || '';
   for (const p of ['/_astro/*', '/fonts/*']) if (!(/immutable/.test(cc(p)) && Number((/max-age=(\d+)/.exec(cc(p)) || [])[1]) >= 31536000)) out.push(`${p}: needs a one-year immutable cache`);
-  for (const p of ['/data/*', '/health.json']) if (!(/must-revalidate/.test(cc(p)) && Number((/max-age=(\d+)/.exec(cc(p)) || [])[1]) <= 3600)) out.push(`${p}: needs a short cache with must-revalidate`);
+  for (const p of ['/data/*']) if (!(/must-revalidate/.test(cc(p)) && Number((/max-age=(\d+)/.exec(cc(p)) || [])[1]) <= 3600)) out.push(`${p}: needs a short cache with must-revalidate`);
   const csp = val(all, 'content-security-policy') || '';
   if (!/(^|;)\s*frame-src [^;]*https:\/\/live\.godsatlas\.com/.test(csp)) out.push('/* CSP needs frame-src https://live.godsatlas.com (allowlist, 12-16)');
   if (!/(^|;)\s*script-src /.test(csp)) out.push('/* CSP needs a script-src allowlist (12-16)');

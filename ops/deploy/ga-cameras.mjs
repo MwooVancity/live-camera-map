@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildRows, PERMISSION_ROW } from '../exports/camera-exports.mjs';
-import { GEV_PACKS } from '../importers/lib/gevpacks.mjs';
+import { ENGINE_PACK_IDS } from '../importers/lib/registry.mjs';
 import { isEnabled } from '../../tests/licensing/gate.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -36,7 +36,7 @@ export function cctvSources(rows, cap = CAMERA_CAP) {
 // 2026-11-26 "GEV SAYS USABLE = USE IT") and Georgia 511 while its owner-approval row (2026-11-25, link-only) stays enabled.
 export function mapOnlySources(perms, now = new Date()) {
   const rowed = new Set(perms.map((p) => p.id));
-  const open = new Set(GEV_PACKS.map((p) => p.sourceId).filter((id) => !rowed.has(PERMISSION_ROW[id] || id)));
+  const open = new Set(ENGINE_PACK_IDS.filter((id) => !rowed.has(PERMISSION_ROW[id] || id)));
   for (const [row, src] of [['georgia-511-cameras', 'georgia-511'], ['idaho-511-cameras', 'idaho-511'], ['udot-cameras', 'udot-traffic'], ['az-511-cameras', 'az-511'], ['wi-511-cameras', 'wi-511'], ['ak-511-cameras', 'ak-511'], ['mb-511-cameras', 'mb-511'], ['nb-511-cameras', 'nb-511'], ['ohgo-cameras', 'ohgo']]) if (isEnabled(perms.find((p) => p.id === row), now)) open.add(src); // owner-approved link-only rows (2026-11-25, 2026-12-06)
   return open;
 }
@@ -44,7 +44,7 @@ export function registryRows(root = ROOT) {
   const j = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
   const c = j('data/camera-registry/cameras.json'), s = j('data/camera-registry/sources.json');
   const perms = j('data/source-permissions.json').sources;
-  return buildRows(c.cameras || c, s.sources || s, {}, perms, new Date(), NaN, mapOnlySources(perms)).rows;
+  return buildRows(c.cameras || c, s.sources || s, perms, new Date(), mapOnlySources(perms)).rows;
 }
 
 // The engine's server catalog shares one cap across packs (CCTV_MAX_SOURCES_CEILING 8000 in gev cctv/constants.js).
@@ -60,7 +60,7 @@ export const ENGINE_SERVES = ['a22-brennero', 'austin-traffic', 'calgary-traffic
 // 12-17 audit (docs/source-audits/2026-12-17-picture-terms-7.md): taiwan-wra and brla terms do not clearly cover the images.
 export const PICTURE_SOURCES = ['hongkong-traffic'];
 export function engineCameras(rows, cap = ENGINE_FILE_CAP, pictures = PICTURE_SOURCES) {
-  const own = new Set([...GEV_PACKS.map((p) => p.sourceId), ...ENGINE_SERVES]);
+  const own = new Set([...ENGINE_PACK_IDS, ...ENGINE_SERVES]);
   const byId = new Map(rows.map((r) => [r.camera_id, r]));
   return cctvSources(rows.filter((r) => !own.has(r.source_id)), cap).sources.map((c) => (pictures.includes(c.pack)
     ? { ...c, sourceKind: 'ga-open-image', feedType: 'image', url: byId.get(c.id).official_url }

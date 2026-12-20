@@ -13,7 +13,7 @@ const noteOf = (c) => LAYERS.find((l) => l.id === c.id)?.note || NOTES[c.id] || 
 <Base title={`Map layers: weather, quakes, fires, satellites, airspace | ${SITE_NAME}`} description="Every map layer that works here, by topic: weather alerts, earthquakes, wildfires, satellites, launches, airspace, data centers, dams and shipwrecks. Free, no account." route="/layers/" crumbs={[{ name: 'Layers', route: '/layers/' }]}>
   <h1>Map layers</h1>
   <p>Read the list, then open the same layer on the 3D globe. No account.</p>
-  <p class="meta" data-layer-count={COUNTS.live}>{COUNTS.line} {SILOS.length} topic pages, plus traffic cameras.</p>
+  <p class="meta" data-layer-count={COUNTS.live}>{COUNTS.line} {SILOS.length} topic pages.</p>
   {SILOS.map((x) => (
     <section class="panel">
       <h2><a href={`/layers/${x.slug}/`}>{x.name}</a></h2>
@@ -30,7 +30,6 @@ const noteOf = (c) => LAYERS.find((l) => l.id === c.id)?.note || NOTES[c.id] || 
       <a class="ltop" href="#all">Back to topics</a>
     </section>
   ))}
-  <section class="panel"><h2><a href="/cameras/">Traffic cameras</a></h2><p>Public road cameras by country, city and road, in driving order.</p></section>
   <p class="meta">Each layer was opened and seen working on {SEEN}; a source can fail later. Live flights come from adsb.lol; ships do not move on the globe (<a href="/layers/ships/">Finland ship list</a>, <a href="/globe/">why</a>). The globe is built on an open-source 3D engine.</p>
 </Base>
 <style>section.panel { margin: 16px 0; } ul.lrows { list-style: none; padding: 0; } ul.lrows li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; padding: 6px 0; border-bottom: 1px solid var(--line); } ul.lrows .lname { flex: 1; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; } ul.lrows .lglobe { min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px; font: 600 0.8rem var(--font-mono); text-decoration: none; } ul.lrows .lnote { flex-basis: 100%; font: 0.92rem/1.4 var(--font-body); color: var(--mut); margin-top: -8px; padding-bottom: 8px; } ul.lrows li { padding: 2px 0; } a.ltop { display: inline-flex; min-height: 44px; align-items: center; }</style>

@@ -439,37 +439,6 @@
   }
  },
  {
-  "id": "cityplanes",
-  "tracker": "layer-flights",
-  "engine": {
-   "mode": "native",
-   "target": "flights"
-  },
-  "geometry": "point",
-  "time": "observed",
-  "perm": [
-   "adsb-lol",
-   "adsb-lol-point-api"
-  ],
-  "page": null,
-  "url": "/map/?layer=flights",
-  "feeds": "engine-own-fetch",
-  "fields": [
-   "key",
-   "n",
-   "top"
-  ],
-  "card": null,
-  "done": {
-   "data": true,
-   "licence": true,
-   "engineDrawn": true,
-   "route": true,
-   "browserProof": false,
-   "phoneProof": false
-  }
- },
- {
   "id": "coral",
   "tracker": "coral-reef-watch",
   "engine": {

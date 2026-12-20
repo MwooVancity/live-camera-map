@@ -27,5 +27,7 @@ test('every test path named in the last 60 commits exists', (t) => {
   // 12-13: a test moved later (git mv) still counts when its new path exists
   const renames = new Map(execFileSync('git', ['log', '-60', '-M', '--diff-filter=R', '--name-status', '--format='], { encoding: 'utf8' })
     .split('\n').map((l) => l.split('\t')).filter((x) => /^R\d*$/.test(x[0]) && x.length === 3).map((x) => [x[1], x[2]]));
-  assert.deepEqual(missing(log, (p) => existsSync(`${root}/${p}`) || (renames.has(p) && existsSync(`${root}/${renames.get(p)}`))), []);
+  // a test deleted on purpose later (or in the commit being made) is not a wrong name
+  const gone = new Set((execFileSync('git', ['log', '-60', '--diff-filter=D', '--name-only', '--format='], { encoding: 'utf8' }) + execFileSync('git', ['diff', 'HEAD', '--diff-filter=D', '--name-only'], { encoding: 'utf8' })).split('\n'));
+  assert.deepEqual(missing(log, (p) => gone.has(p) || existsSync(`${root}/${p}`) || (renames.has(p) && existsSync(`${root}/${renames.get(p)}`))), []);
 });

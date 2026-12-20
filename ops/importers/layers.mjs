@@ -4,10 +4,8 @@
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
 import { readFileSync, existsSync } from 'node:fs';
-import { writeJsonAtomic, readJsonOrNull } from './lib/registry.mjs';
-import { UA } from './lib/conditions.mjs';
+import { writeJsonAtomic, readJsonOrNull, UA } from './lib/registry.mjs';
 import { isEnabled } from '../../tests/licensing/gate.mjs';
-import { enrich } from '../../site/src/lib/places-assign.mjs';
 import { MAX_AGE_H } from '../../site/src/lib/layer-pages.mjs';
 import { geometryOf } from '../../gev/src/data/adminBoundaries.js';
 // 12-12: a country the WMO member list lacks is placed at the engine's own Natural Earth label point (25 of 218 travel advisories were dropped)
@@ -205,23 +203,6 @@ export const PARTS = {
     },
   },
   airquality: { perm: ['openaq-api-openaq-org-v3'], load: () => loadOpenAq(), read: (rows) => ({ asof: rows.map((r) => r.time).sort().at(-1) ?? null, rows: rows.sort((a, b) => b.pm25 - a.pm25) }) },
-  // live planes over each indexed city (centre = mean of its cameras); the list is read from pages.mjs so it never drifts
-  cityplanes: {
-    serial: true,
-    perm: ['adsb-lol', 'adsb-lol-point-api'],
-    get cities() {
-      const keys = [...readFileSync(join(ROOT, 'site', 'src', 'lib', 'pages.mjs'), 'utf8').match(/INDEXED_CITIES = new Set\(\[([^\]]*)\]/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
-      const cams = JSON.parse(readFileSync(join(ROOT, 'data', 'camera-registry', 'cameras.json'), 'utf8'));
-      const all = enrich(Array.isArray(cams) ? cams : cams.cameras, JSON.parse(readFileSync(join(ROOT, 'data', 'places.json'), 'utf8')).places);
-      return keys.map((k) => { const [region, city] = k.split('/'); const c = all.filter((x) => x.regionSlug === region && x.city === city && Number.isFinite(x.lat)); return c.length ? { key: k, lat: +(c.reduce((a, x) => a + x.lat, 0) / c.length).toFixed(3), lon: +(c.reduce((a, x) => a + x.lon, 0) / c.length).toFixed(3) } : null; }).filter(Boolean);
-    },
-    get urls() { return this.cities.map((c) => `https://api.adsb.lol/v2/lat/${c.lat}/lon/${c.lon}/dist/15`); },
-    read(all) {
-      const cities = this.cities, rows = [];
-      all.forEach((d, i) => { const ac = list(d.ac, 'cityplanes').filter((a) => !(a.dbFlags & 1) && Number.isFinite(a.alt_baro) && s(a.flight, 10)); rows.push({ key: cities[i].key, n: ac.length, top: ac.sort((a, b) => a.alt_baro - b.alt_baro).slice(0, 5).map((a) => ({ flight: s(a.flight, 10), type: s(a.t, 8), feet: a.alt_baro })) }); });
-      return { asof: new Date(Math.max(...all.map((d) => num(d.now) || 0))).toISOString(), rows };
-    },
-  },
   caalerts: {
     perm: ['environment-and-climate-change-canada-msc-geomet-ogc-api'], url: 'https://api.weather.gc.ca/collections/weather-alerts/items?f=json&lang=en&limit=1000', mayBeEmpty: true,
     read: (d) => { const rows = list(d.features, 'caalerts').map((f) => ({ alert: s(f.properties?.alert_short_name_en || f.properties?.alert_name_en, 60), type: s(f.properties?.alert_type, 20), area: s(f.properties?.feature_name_en, 100), prov: s(f.properties?.province, 4), colour: s(f.properties?.risk_colour_en, 12), ends: iso(f.properties?.event_end_datetime || f.properties?.expiration_datetime), pub: iso(f.properties?.publication_datetime), ...centre(f.geometry?.type === 'MultiPolygon' ? f.geometry.coordinates : [f.geometry?.coordinates]) })).filter((r) => r.alert && r.area && r.lat !== undefined); return { asof: rows.map((r) => r.pub).filter(Boolean).sort().at(-1) ?? null, rows: rows.sort((a, b) => (a.type === 'warning' ? 0 : 1) - (b.type === 'warning' ? 0 : 1) || a.prov.localeCompare(b.prov)) }; },

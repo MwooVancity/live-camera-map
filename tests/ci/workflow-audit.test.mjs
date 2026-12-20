@@ -12,10 +12,6 @@ for (const [f, y] of Object.entries(wfs)) {
 }
 // E2 a workflow with no trigger never runs and only looks alive.
 for (const [f, y] of Object.entries(wfs)) assert.match(y, /^on:/m, `${f}: no on: trigger`);
-// E3 (Q7) camera health leaves the deploy with no other job publishing health.json -> site loses statuses. Static site, no backend:
-// only a job that deploys site/public/health.json can publish it, so the check must stay in a deploying workflow.
-const publishers = Object.entries(wfs).filter(([, y]) => y.includes('ops/health/check.mjs') && y.includes('site/public/health.json') && /pages deploy/.test(y));
-assert.ok(publishers.some(([f]) => f === 'production.yml'), 'Q7: production.yml must run ops/health/check.mjs and publish site/public/health.json (no separate publisher exists)');
 // E4 a rule names a deleted enforcer file.
 for (const [, p] of readFileSync(new URL('ops/harness/rules.mjs', root), 'utf8').matchAll(/'((?:ops|tests)\/[\w./-]+\.mjs)'/g)) assert.ok(existsSync(new URL(p, root)), `rules.mjs enforcer missing: ${p}`);
 console.log(`workflow-audit: ${Object.keys(wfs).length} workflows OK`);

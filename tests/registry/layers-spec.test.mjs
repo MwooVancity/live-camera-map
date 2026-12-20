@@ -25,7 +25,7 @@ const row = (id, target, url, done = { data: 1, licence: 1, engineDrawn: target 
   ({ id, engine: { mode: target ? 'native' : 'none', target }, url, done });
 assert.equal(matrixProblems([row('a', 'x', null)]).length, 1, 'guard: engine target without a one-click link');
 assert.equal(matrixProblems([row('a', 'x', '/m'), row('b', 'x', '/m')]).length, 1, 'guard: two jobs silently share one engine layer');
-assert.equal(matrixProblems([row('a', 'flights', '/m'), row('b', 'flights', '/m')]).length, 0, 'SHARED reason allows flights');
+assert.equal(matrixProblems([row('a', 'rail', '/m'), row('b', 'rail', '/m')]).length, 0, 'SHARED reason allows rail');
 assert.equal(matrixProblems([{ ...row('a', 'x', '/m'), done: { data: 1 } }]).length, 1, 'guard: D1 checklist keys missing');
 assert.equal(matrixProblems([{ ...row('a', null, '/m') }]).length, 1, 'guard: no target but claims a link');
 // A8 acceptance edges: each fails without its guard in acceptance()

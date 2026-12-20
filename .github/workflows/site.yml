@@ -32,5 +32,5 @@ jobs:
         working-directory: site
       - run: npm test
         working-directory: site
-      - run: node ops/harness/page-gate.mjs site/dist site/PAGES.md
+      - run: node ops/harness/page-gate.mjs site/dist
       - run: node ops/lint/preflight.mjs

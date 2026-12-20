@@ -7,7 +7,7 @@
 //   news, bikes: engine routes closed on a public host (news 403 "Proxied requests are not accepted" 12-13; bikes unlicensed operators).
 export const ENGINE = {
   quakes: 'earthquakes', wind: 'wind', cyclones: 'weather-cyclones',
-  stations: 'satellites', launches: 'rocket-launches', radio: 'radio', flights: 'flights', cityplanes: 'flights',
+  stations: 'satellites', launches: 'rocket-launches', radio: 'radio', flights: 'flights',
   airspace: 'drone-airspace', dams: 'local-dams', datacenters: 'local-datacenters', wrecks: 'shipwrecks',
   trains: 'rail', trainsus: 'rail', transitus: 'transit', // 12-13: engine MBTA 381 vehicles vs our 305; engine token j (gev/src/data/layerState.js:778)
   // 12-13 audit: same feeds, answered on live.godsatlas.com (military 200, fire-perimeters 200, acartia 200); engine adds InciWeb, FIRMS, whale filter

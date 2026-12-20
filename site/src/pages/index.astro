@@ -30,10 +30,10 @@ const TOPICS = [
   ['Infrastructure', 'Power plants, dams, data centers and bases.', '/layers/infrastructure/'],
 ];
 ---
-<Base title={`Explore the live world on one globe | ${SITE_NAME}`} description="See what's happening across Earth and find places, roads and events on one interactive globe. Free, no account." route="/" ld2={{ '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/', isAccessibleForFree: true }}>
+<Base title={`Explore the live world on one globe | ${SITE_NAME}`} description="See what's happening across Earth and find places and events on one interactive globe. Free, no account." route="/" ld2={{ '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/', isAccessibleForFree: true }}>
   <section class="h-hero">
     <h1>Explore the live world.</h1>
-    <p class="h-lead">See what's happening across Earth and find places, roads and events on one interactive globe.</p>
+    <p class="h-lead">See what's happening across Earth and find places and events on one interactive globe.</p>
     <p class="h-act"><a class="cta" href={openGlobe}>Open the 3D globe</a></p>
     {SHOT && <figure class="h-globe"><a href={openGlobe}><img data-own src={SHOT.src} width="480" height="477" alt="Our 3D globe showing recent earthquakes, each marked with its magnitude" /></a><figcaption>Earthquake layer on our globe, captured {SHOT.date}. Map © OpenStreetMap contributors; night lights NASA Earth Observatory / GIBS (VIIRS Black Marble)</figcaption></figure>}
   </section>
@@ -48,12 +48,6 @@ const TOPICS = [
   <section class="h-sec">
     <h2>Pick a topic</h2>
     <ul class="h-cards h-topics">{TOPICS.map(([name, line, href]) => <li class="h-card"><a href={href}><h3>{name}</h3><p>{line}</p></a></li>)}</ul>
-  </section>
-  <section class="h-sec">
-    <h2>Find cameras along your route.</h2>
-    <p>Search a road or city in the search bar at the top, or see the official road cameras near you (your location is asked only when you tap).</p>
-    <p class="h-act"><a class="cta" href="/near/">Cameras near me</a></p>
-    <p class="h-links"><a href="/cameras/">Cameras by country</a> <a href="/roads/">Cameras by road</a></p>
   </section>
   <script>
     import { ago } from '../lib/home-now.mjs';

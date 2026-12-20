@@ -2,7 +2,7 @@
 // Fetches a few real pages ONE AT A TIME, no retries. Usage: node ops/deploy/live-check.mjs [base] (env LAUNCH: "live" or not)
 import { fileURLToPath } from 'node:url';
 
-export const PAGES = ['/', '/map/', '/layers/', '/cameras/'];
+export const PAGES = ['/', '/map/', '/layers/', '/sources/'];
 export const MISSING = '/live-check-no-such-page-404/';
 const BRAND = /god.?s\s*eye/i; // covers text, attributes and iframe title="..."
 const NOINDEX = /<meta[^>]+name=["']robots["'][^>]*content=["'][^"']*noindex/i;

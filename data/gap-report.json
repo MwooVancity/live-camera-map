@@ -150,13 +150,6 @@
   },
   {
    "severity": "mid",
-   "what": "cityplanes: no browser proof yet",
-   "evidence": "layers.spec.json",
-   "action": "browser-layers run must show it ok",
-   "checkedAt": "2026-12-12T12:57:49.147Z"
-  },
-  {
-   "severity": "mid",
    "what": "coral: no browser proof yet",
    "evidence": "layers.spec.json",
    "action": "browser-layers run must show it ok",

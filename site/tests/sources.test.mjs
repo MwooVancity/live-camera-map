@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { DIST, SITE_URL } from './helpers.mjs';
-import { GEV_PACKS } from '../../ops/importers/lib/gevpacks.mjs';
+import { ENGINE_PACK_IDS } from '../../ops/importers/lib/registry.mjs';
 
 const root = resolve(process.cwd(), '..');
 const J = (f) => JSON.parse(readFileSync(resolve(root, f), 'utf8'));
@@ -17,9 +17,9 @@ const KEYED = ['idaho-511', 'udot-traffic', 'ohgo', 'ak-511'];
 
 test('every registry source with cameras maps to an existing licence row', () => {
   for (const s of withCams) { assert.ok(map[s.id], `no mapping for ${s.id}`); assert.ok(rows.has(map[s.id]), `row ${map[s.id]} missing for ${s.id}`); }
-  // a GEV pack is mapped before its first successful download (ops/importers/lib/gevpacks.mjs): its row must exist even then
+  // a GEV pack is mapped before its first successful download (ops/importers/lib/registry.mjs): its row must exist even then
   // keyed importers (Idaho, Utah, Ohio) write cameras only in CI where their keys live, so they too are mapped before a local copy has them
-  for (const id of Object.keys(map)) assert.ok(sources.some((s) => s.id === id) || ((GEV_PACKS.some((p) => p.sourceId === id) || KEYED.includes(id)) && rows.has(map[id])), `mapping for unknown source ${id}`);
+  for (const id of Object.keys(map)) assert.ok(sources.some((s) => s.id === id) || ((ENGINE_PACK_IDS.includes(id) || KEYED.includes(id)) && rows.has(map[id])), `mapping for unknown source ${id}`);
 });
 
 test('/sources/ renders one card per source with the data-file numbers, no pictures, no Argos name, in the sitemap', () => {
@@ -29,7 +29,7 @@ test('/sources/ renders one card per source with the data-file numbers, no pictu
     const i = html.indexOf(`data-source-id="${s.id}"`); assert.ok(i > 0, s.id);
     const card = html.slice(i, html.indexOf('</section>', i));
     const n = cams.filter((c) => c.sourceId === s.id).length;
-    assert.ok(new RegExp(`Cameras listed</dt><dd>${n}</dd>`).test(card), `${s.id} count ${n}`);
+    assert.ok(new RegExp(`Cameras on our list</dt><dd>${n}</dd>`).test(card), `${s.id} count ${n}`);
     const row = rows.get(map[s.id]);
     const enc = (t) => t.replace(/&/g, '&#38;').replace(/</g, '&#60;').replace(/"/g, '&#34;');
     const quote = row.metadataPermission.quote.replace(/https?:\/\/\S+/g, '[link]');
@@ -43,5 +43,4 @@ test('/sources/ renders one card per source with the data-file numbers, no pictu
   assert.ok(!/argos/i.test(html), 'Argos named');
   assert.ok(readFileSync(join(DIST, 'sitemap.xml'), 'utf8').includes(`${SITE_URL}/sources/`));
   assert.ok(html.includes('href="/sources/"'), 'footer link');
-  assert.ok(readFileSync(join(DIST, 'status', 'index.html'), 'utf8').includes('href="/sources/"'), 'status link');
 });

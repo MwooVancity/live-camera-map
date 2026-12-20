@@ -5,7 +5,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { fetchText } from '../importers/lib/runner.mjs';
 import { decide } from './hook-pretool.mjs';
 
 const ALLOWED = new Set(['en.wikipedia.org', 'data.police.uk']);
@@ -25,12 +24,6 @@ test('hotlinked pictures load only when scrolled into view', () => {
   assert.deepEqual(bad, []);
 });
 
-test('importers never retry a 429 or 403', async () => {
-  let calls = 0; const real = globalThis.fetch;
-  globalThis.fetch = async () => { calls++; return new Response('slow down', { status: 429 }); };
-  try { await assert.rejects(fetchText('https://example.org/x')); } finally { globalThis.fetch = real; }
-  assert.equal(calls, 1);
-});
 
 test('running importers by hand needs RATE-OK', () => {
   assert.ok(decide('Bash', { command: 'node ops/importers/layers.mjs' }));

@@ -7,9 +7,10 @@ import { readFileSync } from 'node:fs';
 const y = readFileSync(new URL('../../.github/workflows/production.yml', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
 const stepIf = (name) => { const i = y.indexOf(`- name: ${name}`); assert.ok(i > 0, name); return y.slice(i, y.indexOf('\n      - ', i + 1)); };
 
-test('feeds are always refreshed (12-17: a reused saved copy shipped 7-day-old quakes live); only camera health is reused on hand deploys', () => {
-  for (const n of ['Refresh feeds and camera lists', 'Refresh the 15-minute feeds']) assert.doesNotMatch(stepIf(n), /if: github\.event_name == 'schedule'/, n);
-  assert.match(y, /refresh: \{[^}]*type: boolean, default: false/);
+test('the layer feeds are refreshed on every deploy (12-17: a reused saved copy shipped 7-day-old quakes live), and a failed refresh turns the run red', () => {
+  const f = stepIf('Refresh the layer feeds');
+  assert.doesNotMatch(f, /\n        if:/); assert.match(f, /run: node ops\/importers\/layers\.mjs/);
+  assert.match(y, /steps\.importers\.outcome == 'failure'/);
 });
 
 test('a hand-started deploy reuses the live /scoreboard.json instead of dropping it (Musk audit 12-17)', () => {
@@ -20,11 +21,6 @@ test('a hand-started deploy reuses the live /scoreboard.json instead of dropping
   assert.match(sc, /curl --fail[^\n]*-o site\/public\/scoreboard\.json "\$PUBLIC_SITE_URL\/scoreboard\.json"/);
 });
 
-test('camera health is reused on a hand-started deploy whatever its age', () => {
-  const h = stepIf('Camera health check');
-  assert.match(h, /inputs\.refresh \}\}" != "true" \] && \[ -s previous-health\.json \]/);
-  assert.doesNotMatch(h, /"\$age" -lt 720/);
-});
 
 test('production runs once a day: no rebuild-chain, no job that re-dispatches it (owner 12-17 "we can do once a day")', async () => {
   const { existsSync } = await import('node:fs');

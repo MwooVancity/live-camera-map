@@ -1,13 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { SITE_NAME } from '../../config.mjs';
-import { cameras, countsBy, splitCount, riverTail, camWord } from '../../lib/data.mjs';
-const { traffic } = splitCount(cameras);
-const rivers = riverTail(cameras);
-import { countryOf } from '../../../../ops/importers/lib/registry.mjs';
 import { defaultGevHash } from '../../lib/map-params.mjs';
 import { STAGES } from '../../lib/map-loading.mjs';
-import { buildEntries } from '../../lib/search-index.mjs';
 import { loadLayers, SHIPS_COVERAGE } from '../../lib/layer-pages.mjs';
 import { emptyReason } from '../engine-data/[id].geojson.js';
 import engineEntries from '../../../../ops/deploy/engine-entries.json';
@@ -15,53 +10,28 @@ import engineEntries from '../../../../ops/deploy/engine-entries.json';
 const tokenOf = new Map(engineEntries.ledger);
 const parts = loadLayers();
 const empty = Object.fromEntries(engineEntries.entries.filter((e) => e.kind !== 'tiles').map((e) => [tokenOf.get(e.id), [e.title, emptyReason(e.source.url.match(/engine-data\/([^/]+)\.(?:geojson|parquet)$/)[1], parts)]]).filter(([t, [, r]]) => t && r));
-import { curatedPlaces, regionsWithPages, countriesWithPages, countryName, countryRoute, regionRoute, cityRoute } from '../../lib/pages.mjs';
 
 // Iframe src always ends in ?embed=1; empty env means the engine is not deployed yet.
-const wordOf = (slug) => camWord(cameras.filter((c) => countryOf(c.regionSlug)?.countrySlug === slug));
-const regionWord = (slug) => camWord(cameras.filter((c) => c.regionSlug === slug));
 const raw = (import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim();
 const embed = raw ? raw.split(/[?#]/)[0] + '?embed=1' : ''; // the full engine refuses framing (frame-ancestors 'none'); the full app is a link (Open full screen)
-const places = curatedPlaces(cameras);
-const byRegion = countsBy(cameras, 'region');
-const regionName = (slug) => cameras.find((c) => c.regionSlug === slug).regionName;
-const names = regionsWithPages(cameras).map(regionName);
-const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
-// Pages near a position (for /map/?lat=&lon=): city and road pages only, [name, url, lat, lon, label].
-const near = buildEntries(cameras).filter((e) => e.kind === 'city' || e.kind === 'road').map((e) => [e.name, e.url, e.lat, e.lon, e.kind]);
 ---
-<Base title={`Live 3D globe: layers, cameras and places | ${SITE_NAME}`} description={`The whole atlas on one 3D globe: live layers such as earthquakes and wildfires, ${traffic} official traffic camera links${rivers}, and places.`} route="/map/" crumbs={[{ name: 'Map', route: '/map/' }]}>
+<Base title={`Live 3D globe: layers, cameras and places | ${SITE_NAME}`} description={`The whole atlas on one 3D globe: live layers such as earthquakes, wildfires, flights, ships and traffic cameras.`} route="/map/" crumbs={[{ name: 'Map', route: '/map/' }]}>
   <h1>Live 3D globe</h1>
-  <p>Every layer, traffic camera and place in the atlas on one globe. Turn layers on in full screen; pick a camera to open it at its official source.</p>
+  <p>Every layer, traffic camera and place in the atlas on one globe. Turn layers on in full screen; pick anything on it to see its source.</p>
   <p class="notice" id="layer-empty" role="status" hidden></p>
   <script type="application/json" id="map-empty" set:html={JSON.stringify(empty).replace(/</g, '\\u003c')}></script>
   {/* critic 12-16 #8: globe frame first, then one main action, then the other links */}
   {embed
-    ? <div class="map-wrap"><iframe class="map" title="3D globe: live layers, traffic cameras and places (open-source 3D engine)" src={embed + defaultGevHash} sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe><div class="map-loading" id="map-loading" role="status"><p><strong>Loading the 3D globe</strong></p><div class="map-progress" aria-hidden="true"><span></span></div><ol class="map-stages">{STAGES.map(([, label]) => <li data-done="false">{label}</li>)}</ol><p id="map-loading-text">About 5 to 10 seconds on a fast connection. While you wait, search a city or road at the top, or <a href="/cameras/">browse cameras by country</a>.</p><p class="map-links"><a href="/cameras/">Camera lists</a><a href="/roads/">Roads</a><a href="/layers/">Layer pages</a></p><div class="map-failed"><p><strong>The globe did not load.</strong> Our map server did not answer within 45 seconds. Try again, or use the <a href="/layers/">layer pages</a> and <a href="/cameras/">camera lists</a>, which work without it.</p><button type="button">Try again</button></div></div></div>
-    : <p class="meta">The map engine is not deployed yet. The lists below work now.</p>}
+    ? <div class="map-wrap"><iframe class="map" title="3D globe: live layers, traffic cameras and places (open-source 3D engine)" src={embed + defaultGevHash} sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe><div class="map-loading" id="map-loading" role="status"><p><strong>Loading the 3D globe</strong></p><div class="map-progress" aria-hidden="true"><span></span></div><ol class="map-stages">{STAGES.map(([, label]) => <li data-done="false">{label}</li>)}</ol><p id="map-loading-text">About 5 to 10 seconds on a fast connection. While you wait, search a place at the top, or <a href="/layers/">browse the layers</a>.</p><p class="map-links"><a href="/layers/">Layer pages</a></p><div class="map-failed"><p><strong>The globe did not load.</strong> Our map server did not answer within 45 seconds. Try again, or use the <a href="/layers/">layer pages</a> and <a href="/cameras/">camera lists</a>, which work without it.</p><button type="button">Try again</button></div></div></div>
+    : <p class="meta">The map engine is not deployed yet. The <a href="/layers/">layer pages</a> work now.</p>}
   {embed && <p class="map-bar"><a class="cta" href={raw.split(/[?#]/)[0] + '?welcome=0' + defaultGevHash /* engine switch, gev/src/firstRunExperience.js:197: no welcome popup */} rel="noopener">Full screen with layers</a></p>}
   <p class="notice" id="drive">Do not use this map while driving.</p>
-  {embed && <p class="map-bar"><a href="/cameras/">Camera lists</a> <a href="/layers/">Every layer as a page</a> <a href="/globe/">What works here</a></p>} {/* S30: the globe is a canvas; every layer and camera is also reachable as a list page */}
+  {embed && <p class="map-bar"><a href="/layers/">Every layer as a page</a> <a href="/globe/">What works here</a></p>} {/* S30: the globe is a canvas; every layer is also reachable as a page */}
   {embed && <p class="meta">Recent satellite pictures: in full screen, turn on Recent imagery, zoom to a city, then press USE VIEW or draw a box.</p>}
   {embed && <p>The full-screen map adds a camera panel and a layer list. Its own search finds coordinates and a handful of big cities only; for any other place use the search box at the top of this page. {/^https?:\/\/([^/?#]*\.)?godsatlas\.com(?:[/:?#]|$)/.test(raw) ? `Live military aircraft come from our map server. ${SHIPS_COVERAGE} Some layers and data-library entries that need keys or sources we do not have do not load yet.` : 'Some of its layers and data-library entries need a server we do not run yet and do not load.'}</p>}
-  <p>We list {traffic} official traffic camera links{rivers} in {list}, and the map shows their locations (a few without a secure link are in the lists only). Selecting a camera sends you to the official source; where the agency allows it, the camera lists show its latest picture, loaded straight from the agency. The same cameras are listed below as plain links, so you can browse without the map: start with <a href="/cameras/">all camera countries</a>, a country, a region, or a city.</p>
-  <noscript><style>.map-wrap{display:none}</style><p>The 3D globe needs JavaScript. The <a href="/cameras/">camera lists</a> and <a href="/roads/">road lists</a> work without it, and so do the <a href="/layers/">layer pages</a>.</p></noscript>
-  <section id="map-here" hidden>
-    <h2>Map position</h2>
-    <p id="map-here-pos"></p>
-    <ul id="map-here-near"></ul>
-  </section>
-  <script type="application/json" id="map-near" set:html={JSON.stringify(near).replace(/</g, '\\u003c')}></script>
-  <h2>Countries</h2>
-  <ul>{countriesWithPages(cameras).map((c) => <li><a href={countryRoute(c)}>{countryName(c)} {wordOf(c)}</a> ({countsBy(cameras, 'country')[c]})</li>)}</ul>
-  <h2>Regions</h2>
-  <ul>{regionsWithPages(cameras).map((r) => <li><a href={regionRoute(r)}>{regionName(r).replace(/ rivers$/, '')} {regionWord(r)}</a> ({byRegion[r]})</li>)}</ul>
-  <h2>Cities</h2>
-  <ul class="cols">{places.map((p) => <li><a href={cityRoute(p.region, p.city)}>{p.city} traffic cameras</a> ({p.n})</li>)}</ul>
-  <h2>Roads</h2>
-  <p><a href="/roads/">Traffic cameras by road, in driving order</a></p>
+  <noscript><style>.map-wrap{display:none}</style><p>The 3D globe needs JavaScript. The <a href="/layers/">layer pages</a> work without it.</p></noscript>
   <script>
-    import { parseMapParams, gevHash, nearest, defaultGevHash } from '../../lib/map-params.mjs';
+    import { parseMapParams, gevHash, defaultGevHash } from '../../lib/map-params.mjs';
     import { layerOf, layerHash } from '../../lib/layers.mjs';
     import { watchLoading } from '../../lib/map-loading.mjs';
     const layer = layerOf(location.search);
@@ -74,7 +44,7 @@ const near = buildEntries(cameras).filter((e) => e.kind === 'city' || e.kind ===
     const frame = document.querySelector('iframe.map');
     const cover = document.getElementById('map-loading');
     let gl = null; try { const cv = document.createElement('canvas'); gl = cv.getContext('webgl2') || cv.getContext('webgl'); } catch { /* none */ }
-    if (frame && !gl) { frame.removeAttribute('src'); if (cover?.firstElementChild) cover.firstElementChild.textContent = 'No 3D globe in this browser'; const t = document.getElementById('map-loading-text'); document.querySelector('.map-wrap')?.classList.add('no-globe'); if (t) t.innerHTML = 'This browser cannot draw the 3D globe (WebGL is off or missing). The <a href="/cameras/">camera lists</a> and <a href="/roads/">road lists</a> work without it.'; }
+    if (frame && !gl) { frame.removeAttribute('src'); if (cover?.firstElementChild) cover.firstElementChild.textContent = 'No 3D globe in this browser'; const t = document.getElementById('map-loading-text'); document.querySelector('.map-wrap')?.classList.add('no-globe'); if (t) t.innerHTML = 'This browser cannot draw the 3D globe (WebGL is off or missing). The <a href="/layers/">layer pages</a> work without it.'; }
     // 12-18 owner "do what the engine does": the full engine runs on its own page (it refuses framing on purpose). Every globe link on the site
     // points here, so with WebGL this page hands the visitor straight to the full engine, same place and layer; it stays as the fallback list page
     // without WebGL, without JS, or for a layer that is not available.
@@ -88,16 +58,6 @@ const near = buildEntries(cameras).filter((e) => e.kind === 'city' || e.kind ===
       frame.src = frame.getAttribute('src').split('#')[0] + layerHash(layer);
       document.querySelector('h1').textContent = layer.name; document.title = `${layer.name} | God's Atlas`; if (layer.lib) document.getElementById('drive')?.remove(); // a layer view is not the camera map (walkthrough 12-13)
       const full = document.querySelector('.map-bar .cta'); if (full) full.href = full.href.split('#')[0] + layerHash(layer);
-    } else if (p) {
-      const here = document.getElementById('map-here');
-      document.getElementById('map-here-pos').textContent = `Position: ${p.lat}, ${p.lon}. ${frame ? 'This browser cannot draw the globe' : 'The map engine is not deployed yet'}; these are the nearest pages.`;
-      const ul = document.getElementById('map-here-near');
-      for (const { i, km } of nearest(JSON.parse(document.getElementById('map-near').textContent), p)) {
-        const li = document.createElement('li'), a = document.createElement('a');
-        a.href = i[1]; a.textContent = `${i[0]} (${i[4]})`;
-        li.append(a, ` ${Math.round(km)} km away`); ul.append(li);
-      }
-      here.hidden = false;
     }
   </script>
   <style>

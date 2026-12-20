@@ -9,16 +9,10 @@ test('one button part: no filled-teal home button left in src', () => {
   const walk = (d) => readdirSync(new URL(d, import.meta.url), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(`${d}${e.name}/`) : [`${d}${e.name}`]);
   for (const f of walk('../src/').filter((f) => /\.(astro|css)$/.test(f))) assert.ok(!/h-btn/.test(read(f)), f);
 });
-test('live dot is engine green, never red', () => {
-  const lw = read('../src/components/LiveWall.astro');
-  assert.match(lw, /\.lw-dot \{[^}]*background: #4be3a0/);
-  assert.ok(!lw.includes('#ff3b3b'));
-});
-test('home: header search shows, road block points to it (one search box, verifier 35d5a97)', () => {
+test('home: header search shows (one search box, verifier 35d5a97)', () => {
   const h = dist('/');
   assert.ok(h.includes('id="site-search"'), 'header search');
   assert.ok(!h.includes('placeholder="Search road or city"'), 'no second road search box');
-  assert.ok(/class="cta" href="\/near\/"/.test(h));
 });
 test('hazards hub: button, cards with data first, searchable rows, no embedded tables', () => {
   const h = dist('/layers/hazards/');
@@ -28,12 +22,6 @@ test('hazards hub: button, cards with data first, searchable rows, no embedded t
   assert.ok(h.includes('id="hub-q"') && h.includes('data-hub-list'), 'searchable rows');
   assert.ok(!h.includes('<table'), 'no table on the hub');
   assert.ok(!h.includes('data-layer="'), 'no embedded list panels');
-});
-test('city: H1 not led by a count, map link framed at the city, no jump buttons', () => {
-  const h = dist('/cameras/canada/british-columbia/vancouver/');
-  assert.match(h, /<h1[^>]*>Vancouver traffic cameras<\/h1>/);
-  assert.match(h, /class="cta" href="\/map\/\?lat=/);
-  assert.ok(!h.includes('class="jump"'));
 });
 
 test('home page has exactly one search box (the header one), verifier 35d5a97', async () => {

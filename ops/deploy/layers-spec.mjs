@@ -83,7 +83,7 @@ export function geometryOf(id, { read, rows = [], engine = {}, tiles, chart, ite
 
 // D1: every job carries this checklist; P2: every engine job has a working link, and no two jobs share a target unless listed here.
 export const DONE_KEYS = ['data', 'licence', 'engineDrawn', 'route', 'browserProof', 'phoneProof'];
-export const SHARED = { flights: 'flights and cityplanes are the same ADS-B aircraft feed', rail: 'trains and trainsus are both live train positions' };
+export const SHARED = { rail: 'trains and trainsus are both live train positions' };
 export function matrixProblems(spec, shared = SHARED) {
   const bad = [], by = {};
   for (const r of spec) {

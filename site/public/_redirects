@@ -1,7 +1,19 @@
 # Only where the new page really answers the old address. Other deleted guides are 404.
-/guides/how-to-read-last-checked-status/ /status/ 301
+/guides/how-to-read-last-checked-status/ /sources/ 301
 /guides/use-the-3d-globe/ /globe/ 301
 /gods-eye-view/ /globe/ 301
 /guides/how-caltrans-cameras-work/ /sources/ 301
 /guides/how-drivebc-cameras-work/ /sources/ 301
 /guides/what-link-out-only-means/ /about/ 301
+# Camera site deleted 2026-12-20 (owner): /map/ hands the visitor to the full engine, which shows the cameras.
+/cameras/* /map/ 301
+/roads/* /map/ 301
+/corridors/* /map/ 301
+/passes/* /map/ 301
+/observability/* /map/ 301
+/briefing/* /map/ 301
+/near/ /map/ 301
+/work-zones/* /map/ 301
+/saved/ /map/ 301
+/status/ /sources/ 301
+/data/ /sources/ 301

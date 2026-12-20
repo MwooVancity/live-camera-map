@@ -2,7 +2,6 @@ export const MAP_ZOOM = 11;
 export const mapUrl = (lat, lon, z = MAP_ZOOM) => `/map/?lat=${lat.toFixed(4)}&lon=${lon.toFixed(4)}&z=${z}`;
 // /map/?lat=&lon=&z= helpers. Pure, browser-safe. Beats Argos by: a search result for a town with no page opens the map at that position, and with no map
 // engine deployed the page still names the position and the nearest city and road pages (Argos has no such fallback list).
-import { distKm } from './geo.mjs';
 
 // Strictly validated: anything not a plain number in range returns null (never passed on to the embed).
 export function parseMapParams(search) {
@@ -25,5 +24,3 @@ const BASEMAP = 'heading=360&pitch=-90&roll=0&style=normal&l=c&sc=0'; // owner 1
 export const gevHash = ({ lat, lon, z, pin = true }) => `#v=2&lat=${lat}&lon=${lon}&alt=${altFromZoom(lat, z)}&${BASEMAP}${pin ? `&an=${encodeURIComponent(JSON.stringify([{ type: 'pin', latitude: lat, longitude: lon }]))}` : ''}`;
 export const defaultGevHash = `#v=2&lat=35&lon=-82.5&alt=23000000&${BASEMAP}`;
 
-// items = [[name, url, lat, lon, kindLabel]]; the n closest to p, nearest first (ties by name).
-export const nearest = (items, p, n = 3) => items.map((i) => ({ i, km: distKm(p.lat, p.lon, i[2], i[3]) })).sort((a, b) => a.km - b.km || (a.i[0] < b.i[0] ? -1 : 1)).slice(0, n);

@@ -26,11 +26,11 @@ test('guard catches a job-level continue-on-error', () => {
   assert.deepEqual(hiddenJobs('jobs:\n  a:\n    runs-on: x\n  b:\n    continue-on-error: true\n', ['a']), []);
 });
 
-// 12-17: run-all.mjs exits 1 after STREAK_RED failed runs, but its step has continue-on-error, so nothing turned red.
+// 12-17: the importer step has continue-on-error, so a refresh that got no data turned nothing red.
 // The deploy must still happen first (CLAUDE.md rule 10); a LAST step reads the step outcome and fails the run.
-test('importer red streak turns the production run red after the deploy', () => {
+test('a feed refresh that got no data turns the production run red after the deploy', () => {
   const y = readFileSync(new URL('../../.github/workflows/production.yml', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
-  assert.match(y, /\n        id: importers\n        continue-on-error: true\n[\s\S]*?run: node ops\/importers\/run-all\.mjs\n/);
+  assert.match(y, /\n        id: importers\n        continue-on-error: true\n[\s\S]*?run: node ops\/importers\/layers\.mjs\n/);
   const deploy = y.split('\n  deploy:\n')[1].split(/\n  [\w-]+:\n/)[0];
   const steps = deploy.split('\n      - name: ');
   const last = steps[steps.length - 1];

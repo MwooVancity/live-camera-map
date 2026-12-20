@@ -3,32 +3,23 @@ import Base from '../../layouts/Base.astro';
 import { SITE_NAME, CONTACT_EMAIL } from '../../config.mjs';
 import { MAP_BROWSER_HOSTS, MAP_LAYER_HOSTS } from '../../lib/privacy-facts.mjs';
 import { pictureHosts } from '../../../../ops/harness/page-gate.mjs';
-import { cameras, sources } from '../../lib/data.mjs';
-const picHosts = pictureHosts(cameras, sources).sort();
 const embedUrl = (import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim();
 const embedded = Boolean(embedUrl);
 const embedHost = embedded ? (/^https?:\/\/([^/?#]+)/.exec(embedUrl)?.[1] ?? embedUrl) : ''; // 12-18 review: an address without a scheme never fails the build
 ---
-<Base title={`Privacy: what ${SITE_NAME} stores and loads`} description={`What this site sets in your browser, which outside hosts its pages contact, what the saved list and the near-me button do, and what the map page adds. Checked 2026-12-03.`} route="/privacy/" crumbs={[{ name: 'Privacy', route: '/privacy/' }]}>
+<Base title={`Privacy: what ${SITE_NAME} stores and loads`} description={`What this site sets in your browser, which outside hosts its pages contact, and what the map page adds. Checked 2026-12-20.`} route="/privacy/" crumbs={[{ name: 'Privacy', route: '/privacy/' }]}>
   <h1>Privacy</h1>
-  <p class="meta">Checked against the site's code and built pages on 2026-12-03. A test fails if these facts change without this page being updated.</p>
+  <p class="meta">Checked against the site's code and built pages on 2026-12-20. A test fails if these facts change without this page being updated.</p>
 
   <h2>Our own pages</h2>
   <ul>
-    <li>Layer and camera pages load no map until the globe is needed: on a wide screen it loads by itself when you scroll to it, on a phone when you tap "Show the live globe here"; it loads the same map engine as the map page, described below. Their "Open on the full-screen globe" link opens the map page.</li>
-    <li>We set no cookies and show no cookie banner. Visits are counted only by Cloudflare Web Analytics (static.cloudflareinsights.com), which our host adds to every page; Cloudflare's documentation says it "does not collect or use your visitors' personal data" (developers.cloudflare.com/web-analytics/about, read 2026-12-03). Every other script, font and style comes from this site only. Other web addresses inside our pages are camera pictures (next point), links you choose to click, and standard format identifiers (schema.org, w3.org, sitemaps.org), which are labels, not requests.</li>
+    <li>Layer pages load no map until the globe is needed: on a wide screen it loads by itself when you scroll to it, on a phone when you tap "Show the live globe here"; it loads the same map engine as the map page, described below. Their "Open on the full-screen globe" link opens the map page.</li>
+    <li>We set no cookies and show no cookie banner. Visits are counted only by Cloudflare Web Analytics (static.cloudflareinsights.com), which our host adds to every page; Cloudflare's documentation says it "does not collect or use your visitors' personal data" (developers.cloudflare.com/web-analytics/about, read 2026-12-03). Every other script, font and style comes from this site only. Other web addresses inside our pages are pictures that belong to a data row (for example a space photo), links you choose to click, and standard format identifiers (schema.org, w3.org, sitemaps.org), which are labels, not requests.</li>
     <li>We run no advertising. Cloudflare Web Analytics counts page views by page address, referring site, country, browser, device type and operating system, without the query string; we see totals, not people.</li>
-    <li>On city, road, corridor and pass pages, the latest camera pictures are loaded by your browser directly from each agency's own server (for example Caltrans or DriveBC), as you scroll to them. That server sees your IP address and browser details, as any web server does, and has its own privacy rules; we send it no referrer. We never copy, store or pass on these pictures. A "Live" button next to a camera plays that agency's video stream (for example from video.deldot.gov or www.quebec511.info) straight to your browser, only after you tap it; the player code comes from this site. Each camera is also a link: when you click it you leave this site for the official source. <details><summary>Picture hosts ({picHosts.length})</summary>{picHosts.join(', ')}.</details></li>
   </ul>
-
-  <h2>Saved cameras</h2>
-  <p>The Save buttons keep your list in this browser's local storage, under one key. The list is never sent to us or anyone else; we have no account system and no copy. Clearing your browser data removes it.</p>
 
   <h2>Search box</h2>
   <p>Search runs in your browser. It downloads index files from this site when you first use the box, and the text you type is not sent anywhere. The name of an index file requested can show which country's index your search needed.</p>
-
-  <h2>Cameras near me</h2>
-  <p>The What is near me page and the Nearest to me buttons ask your browser for your position only after you tap. The position is compared with a list of pages already loaded in your browser, and the nearest pages are shown. The code makes no network request with your position, and your position is not stored. If you refuse, nothing happens. The map page can be opened with a position in its address (for example from a search result for a town); that position is passed to the map engine's page described below.</p>
 
   <h2>The map page and the globe on other pages</h2>
   {embedded
@@ -48,7 +39,7 @@ const embedHost = embedded ? (/^https?:\/\/([^/?#]+)/.exec(embedUrl)?.[1] ?? emb
   <p>Some sources ask to be credited with their web address. Those addresses appear as text only, so your browser does not contact them: <code>www.emtmadrid.es</code> (Madrid bike share).</p>
 
   <h2>Hosting and logs</h2>
-  <p>The site is hosted on Cloudflare Pages; a test copy runs on GitHub Pages. Like any web host, they receive your IP address and the page you request, and keep server logs under their own policies, which we do not control. On 2026-11-29 we read the response headers of the home page, a city page and a road page: the host set no cookie.</p>
+  <p>The site is hosted on Cloudflare Pages; a test copy runs on GitHub Pages. Like any web host, they receive your IP address and the page you request, and keep server logs under their own policies, which we do not control. On 2026-11-29 we read the response headers of the home page and two other pages: the host set no cookie.</p>
 
   <h2>If this changes</h2>
   <p>If we add advertising or other analytics later, this page will name them before they go live. Until then, the statements above are the whole of what we know.</p>

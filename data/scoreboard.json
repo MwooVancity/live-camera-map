@@ -229,19 +229,6 @@
    "why": "no source total checked yet"
   },
   {
-   "id": "cityplanes",
-   "status": "UNKNOWN",
-   "checks": {
-    "coverage": "UNKNOWN",
-    "browser": "PASS",
-    "card": "UNKNOWN",
-    "licence": "PASS"
-   },
-   "live": null,
-   "total": null,
-   "why": "fixed city panels"
-  },
-  {
    "id": "cyclones",
    "status": "UNKNOWN",
    "checks": {
