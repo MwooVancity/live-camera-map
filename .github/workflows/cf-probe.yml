@@ -1,5 +1,5 @@
 # Read-only probe (owner 12-20, plan item 21): can our Cloudflare token READ the zone's Origin Rules and list its DNS records?
-# Prints status words only, never the token. Changes nothing. Run by hand: gh workflow run cf-probe.yml
+# Prints rule counts, error words and DNS record type, name and proxied flag only; never the token, an address or a target. Changes nothing. Run by hand: gh workflow run cf-probe.yml
 name: cf-probe
 on: workflow_dispatch
 permissions: {}
@@ -21,4 +21,5 @@ jobs:
             R=$(api "$B/zones/$ZONE/rulesets/phases/$P/entrypoint")
             echo "$P: success=$(jq -r .success <<<"$R") rules=$(jq '[.result.rules[]?] | length' <<<"$R") errors=$(jq -c '[.errors[]?.message]' <<<"$R")"
           done
-          api "$B/zones/$ZONE/dns_records?per_page=100" | jq -r '.result[]? | select(.type=="CNAME" or .type=="A" or .type=="AAAA") | "dns \(.type) \(.name) -> \(.content | sub("[0-9a-f-]{36}"; "<id>")) proxied=\(.proxied)"'
+          # the log of a public repo is public: print record type, name and proxied flag only, never an address or a target
+          api "$B/zones/$ZONE/dns_records?per_page=100" | jq -r '.result[]? | select(.type=="CNAME" or .type=="A" or .type=="AAAA") | "dns \(.type) \(.name) proxied=\(.proxied)"'
