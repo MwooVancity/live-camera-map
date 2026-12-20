@@ -16,7 +16,7 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
 ## Next (top to bottom; the Stop hook reads this heading)
 1. S25 S26: time one hand-started and one daily deploy after the host-only cut (was 29 min; the build fell from 76 s to 1 s on the laptop); read every job result.
 2. S41: live check after the deploy: home, layers, 3 layer pages, sources, /map/, the globe, phone + desktop screenshots beside godseyeview.ai, then the visitor check (tests/browser/layer-pages.browser.mjs).
-3. S18: licence rows for sources no longer used can go from data/source-permissions.json (598 KB) once the engine's own list is matched; row for BA Ecobici (ops/engine-needs.md).
+3. S18: 28 unused licence rows removed 12-20 (393 to 365); the 29 others not in the engine carry an approval, an email or a test and stay as records. Left: BA Ecobici (ops/engine-needs.md) gets a row once its terms are read at the source; our server refuses the whole bike-share route, so nobody sees it.
 7. S28: our own logo mark (interim ring is live); phone + desktop shots, fresh critic PASS.
 8. S40: final ChatGPT review: zip of the code without secrets, screenshots beside the engine, and the question why nobody said "use the engine itself". Open rows: docs/chatgpt-prompts/actions.json (P11 phone performance and the no-WebGL fallback on a real phone; W6, W7, G6, G7).
 9. S40: at go-live, before noindex comes off: index allowlist, sitemap, robots and canonicals on the launch build; re-read the Esri terms before any ads.

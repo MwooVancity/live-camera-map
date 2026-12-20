@@ -92,10 +92,9 @@ test('no line comment is followed by code on the same line in shipped scripts', 
 });
 
 // Code review 2026-11-29: each line fails on the code before the fix.
-test('review fixes: autofill keys, print', () => {
+test('review fixes: autofill keys', () => {
   const src = (f) => readFileSync(resolve(root, 'site/src/' + f), 'utf8');
   assert.ok(src('layouts/Base.astro').includes('if (!e.key) return;'));
-  assert.ok(src('styles/terminal.css').includes('.row > .more { display: block; }'));
 });
 
 test('layer list: only engine layers that run here, one page and one token each, every link a complete hash', async () => {

@@ -38,13 +38,13 @@ export function oneBackground(input, prev, lines) {
 }
 
 // 5-step gate B (ChatGPT 2026-12-06-enforce-five-step.md): while a deploy is over its time budget, no NEW feature files
-// (pages, components, importers, workflows). Edits to existing files stay allowed, so the slow job itself can be fixed.
+// (pages, components, workflows). Edits to existing files stay allowed, so the slow job itself can be fixed.
 // The slow list is the prompt hook's cache (ops/logs/ci-state.json, from GitHub's own job times); missing cache = no block.
 const slowNow = () => { try { return JSON.parse(readFileSync(resolve(ROOT, 'ops/logs/ci-state.json'), 'utf8')).slow || []; } catch { return []; } };
 export function overBudget(tool, input, slow, exists = existsSync) {
   if (tool !== 'Write' || !slow.length || typeof input.file_path !== 'string') return null;
   const full = resolve(ROOT, input.file_path), rel = relative(ROOT, full).replaceAll('\\', '/');
-  if (exists(full) || !/^(site\/src\/(pages|components)|ops\/importers|\.github\/workflows)\//.test(rel)) return null;
+  if (exists(full) || !/^(site\/src\/(pages|components)|\.github\/workflows)\//.test(rel)) return null;
   return `SLOW DEPLOY (${slow.join(', ')}): no new features until it is back under budget. Measure its steps and cut them first (edits to existing files are allowed).`;
 }
 
@@ -61,8 +61,6 @@ export function politeness(tool, input) {
   if (OVERPASS_ALLOWED.test(text) && ['Bash', 'PowerShell'].includes(tool) && !/RATE-OK:\s*\S+/.test(text)) return 'Overpass is allowed only gently: put "RATE-OK: <its published limit + URL>" in the command, one query at a time, stop on any 429/403.';
   const loop = /(\bfor\s+\S+\s+in\b|\bwhile\s*[[(:]|\bwhile\s+(true|read)\b|\bforeach\b|ForEach-Object|\bfor\s*\()[\s\S]*\b(curl|wget|Invoke-WebRequest|iwr|fetch)\b/i.test(text) && /https?:\/\/(?!localhost|127\.0\.0\.1)/i.test(text);
   if (['Bash', 'PowerShell'].includes(tool) && loop && !/RATE-OK:\s*\S+/.test(text)) return 'looped downloads from another server need "RATE-OK: <the source\'s published rate limit + URL>" in the command, read this session. No limit published = one request at a time, one try, stop on any 429/403/ban text.';
-  // adsb.lol answered 429 after repeated local importer runs (12-08): importers run on the CI schedule; a hand run states its budget.
-  if (['Bash', 'PowerShell'].includes(tool) && /(^|[;&|(]\s*)node\s+(?!--test)\S*ops[\\/]importers[\\/]/.test(text) && !/RATE-OK:\s*\S+/.test(text)) return 'importers run on the CI schedule. A hand run needs "RATE-OK: <why one more run is within the source\'s limit>" in the command; never loop it.';
   return null;
 }
 

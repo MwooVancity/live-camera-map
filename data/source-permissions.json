@@ -792,33 +792,6 @@
       "engineAttribution": "Imagery: NASA Global Imagery Browse Services (GIBS), part of NASA ESDIS"
     },
     {
-      "id": "copernicus-sentinel-5p-tropomi",
-      "name": "Copernicus Sentinel-5P TROPOMI NO2 (shown via NASA GIBS tiles)",
-      "section": "Live sources (fetched at runtime — not stored in this repo)",
-      "folder": "",
-      "licence": "EU law (Regulation (EU) No 377/2014, Delegated Regulation (EU) No 1159/2013): free, full and open access; reproduction, distribution, communication to the public and adaptation allowed; notice required. \"users shall have a free, full and open access to Copernicus Sentinel Data\"",
-      "commercialStatus": "allowed_per_doc",
-      "statusReason": "Read 2026-12-13, Legal notice on the use of Copernicus Sentinel Data (https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice): \"EU law grants free access to Copernicus Sentinel Data and Service Information for the purpose of the following use in so far as it is lawful: (a) reproduction; (b) distribution; (c) communication to the public; (d) adaptation, modification and combination with other data and information\"",
-      "attribution": "Contains modified Copernicus Sentinel data {year}",
-      "provenance": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice ; tiles: GIBS layer TROPOMI_L2_Nitrogen_Dioxide_Tropospheric_Column",
-      "reviewedAt": "2026-12-13",
-      "reviewedBy": "claude",
-      "needsHumanReview": false,
-      "mustNotShip": false,
-      "enabled": true,
-      "metadataPermission": {
-        "status": "allowed",
-        "quote": "users shall have a free, full and open access to Copernicus Sentinel Data",
-        "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
-      },
-      "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
-      },
-      "termsUrl": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
-    },
-    {
       "id": "nifc-wfigs-wildland-fire-interagency-geospatial-services-arcgis-feature-service",
       "name": "NIFC WFIGS (Wildland Fire Interagency Geospatial Services, ArcGIS feature service)",
       "section": "Live sources (fetched at runtime — not stored in this repo)",
@@ -8776,33 +8749,6 @@
       "enabled": true
     },
     {
-      "id": "singapore-lta-cameras",
-      "name": "Traffic Images, Land Transport Authority (LTA) Singapore, via data.gov.sg (api.data.gov.sg/v1/transport/traffic-images)",
-      "section": "Camera registry sources (read by ops/importers/singapore.mjs)",
-      "folder": "",
-      "licence": "Singapore Open Data Licence version 1.0 (https://data.gov.sg/open-data-licence, read by Claude 2026-12-05 and re-read as page text by the importer every run): \"You can use, access, download, copy, distribute, transmit, modify and adapt the datasets, or any derived analyses or applications, whether commercially or non-commercially (“Use”).\" Condition: \"You must include in your products, applications or websites that Use the datasets, a conspicuous notice acknowledging the source of the datasets and including a link to the most recent version of this Licence.\" Restriction: \"You must not use the datasets in a way that suggests any official status or that an Agency endorses you or your Use of the datasets.\" Feed: https://api.data.gov.sg/v1/transport/traffic-images (no key; 8 cameras on 2026-12-05, 90 on 2026-06-01 when queried by date_time; every picture address is a new file each minute, so it is never kept). Camera names come from LTA's OneMotoring traffic-cameras page (https://onemotoring.lta.gov.sg/content/onemotoring/home/driving/traffic_information/traffic-cameras.html, the img alt text of the same 8 camera ids, read 2026-12-05); that page is the link-out for every camera. OWNER MUST SEE: OneMotoring is an LTA site outside the data.gov.sg licence; we take only the 8 short place labels and link to it. The importer stops if the licence page loses \"whether commercially or non-commercially\", the attribution sentence or \"Singapore Open Data Licence\".",
-      "commercialStatus": "allowed_per_doc",
-      "statusReason": "quoted text: the Singapore Open Data Licence allows use whether commercially or non-commercially, with a conspicuous source notice and a link to the licence, and no suggestion of official endorsement; applies to the camera list, pictures unverified (link-out only); needs human review",
-      "attribution": "Contains information from Traffic Images (Land Transport Authority) accessed from data.gov.sg, made available under the Singapore Open Data Licence version 1.0.",
-      "provenance": "https://data.gov.sg/open-data-licence and https://api.data.gov.sg/v1/transport/traffic-images, read 2026-12-05; api.data.gov.sg/robots.txt answers 403 (no rules readable); data.gov.sg/robots.txt says Allow: /; onemotoring.lta.gov.sg/robots.txt sets only Crawl-delay: 1",
-      "imageStatus": "unverified: the licence covers datasets; whether the camera pictures are covered is not stated separately; link-out only to the OneMotoring page",
-      "reviewedAt": "2026-12-05",
-      "reviewedBy": "claude-doc-read",
-      "needsHumanReview": true,
-      "mustNotShip": false,
-      "metadataPermission": {
-        "status": "allowed",
-        "quote": "whether commercially or non-commercially",
-        "url": "https://data.gov.sg/open-data-licence"
-      },
-      "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
-      },
-      "enabled": true
-    },
-    {
       "id": "brla-dotd-cameras",
       "name": "Traffic Camera, Louisiana DOTD cameras in Greater Baton Rouge, City of Baton Rouge open data (Socrata dataset 6z6u-ts44)",
       "section": "Camera registry sources (read by ops/importers/brla.mjs)",
@@ -8848,32 +8794,6 @@
         "status": "allowed",
         "quote": "Licencia Creative Commons Attribution 4.0 International (CC BY 4.0)",
         "url": "https://datos.madrid.es/dataset/202088-0-trafico-camaras"
-      },
-      "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
-      },
-      "enabled": true
-    },
-    {
-      "id": "mn-wzdx",
-      "name": "Minnesota DOT work zones, WZDx feed (mn.carsprogram.org/carsapi_v1/api/wzdx)",
-      "section": "Live conditions feeds (read by ops/importers/mn-wzdx.mjs)",
-      "folder": "",
-      "licence": "The feed states its own licence in road_event_feed_info (HTTP 200, no key, read 2026-11-25): \"license\":\"https://creativecommons.org/publicdomain/zero/1.0/\" (Creative Commons CC0 1.0 public domain dedication). robots.txt on mn.carsprogram.org answers 404 (no rules). The importer stops and writes nothing if that license field changes. No pictures in this feed.",
-      "commercialStatus": "allowed_per_doc",
-      "statusReason": "quoted text: the feed itself carries the CC0 licence URL; public domain dedication, commercial use fine; no key needed",
-      "attribution": "Source: Minnesota Department of Transportation (MnDOT), WZDx feed, CC0",
-      "provenance": "https://mn.carsprogram.org/carsapi_v1/api/wzdx (road_event_feed_info.license) and https://creativecommons.org/publicdomain/zero/1.0/, read 2026-11-25",
-      "reviewedAt": "2026-11-25",
-      "reviewedBy": "claude-doc-read",
-      "needsHumanReview": true,
-      "mustNotShip": false,
-      "metadataPermission": {
-        "status": "allowed",
-        "quote": "\"license\":\"https://creativecommons.org/publicdomain/zero/1.0/\"",
-        "url": "https://mn.carsprogram.org/carsapi_v1/api/wzdx"
       },
       "imagePermission": {
         "status": "unverified",
@@ -9472,111 +9392,6 @@
       }
     },
     {
-      "id": "iem-webcams-mesonet-agron-iastate-edu",
-      "name": "Iowa Environmental Mesonet webcam list (mesonet.agron.iastate.edu)",
-      "section": "Live sources (fetched at runtime — not stored in this repo)",
-      "folder": "",
-      "licence": "IEM disclaimer: The materials found on this website are in the public domain and may be used freely by anyone for any lawful purpose. Pictures belong to TV stations and are not shown.",
-      "commercialStatus": "allowed_per_doc",
-      "statusReason": "IEM disclaimer: \"The materials found on this website are in the public domain and may be used freely by anyone for any lawful purpose.\" (read 2026-12-07); names, places and links only",
-      "attribution": "\"Iowa Environmental Mesonet, Iowa State University\"",
-      "provenance": "https://mesonet.agron.iastate.edu/disclaimer.php",
-      "reviewedAt": "2026-12-07",
-      "reviewedBy": "claude",
-      "needsHumanReview": false,
-      "mustNotShip": false,
-      "enabled": true,
-      "metadataPermission": {
-        "status": "allowed",
-        "quote": "The materials found on this website are in the public domain and may be used freely by anyone for any lawful purpose.",
-        "url": "https://mesonet.agron.iastate.edu/disclaimer.php"
-      },
-      "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
-      }
-    },
-    {
-      "id": "emsc-seismicportal-eu",
-      "name": "EMSC felt reports (seismicportal.eu testimonies API)",
-      "section": "Live sources (fetched at runtime — not stored in this repo)",
-      "folder": "",
-      "licence": "The data on the seismicportal.eu is distributed under a CC BY 4.0 license",
-      "commercialStatus": "allowed_per_doc",
-      "statusReason": "Written yes from EMSC 2026-12-07 (data/permission-requests.json emsc-lastquake): \"The data on the seismicportal.eu is distributed under a CC BY 4.0 license\" (https://www.seismicportal.eu/terms.html, read 2026-12-07)",
-      "attribution": "\"EMSC\" with a link to the event page on emsc-csem.org",
-      "provenance": "https://www.seismicportal.eu/terms.html",
-      "reviewedAt": "2026-12-07",
-      "reviewedBy": "claude",
-      "needsHumanReview": false,
-      "mustNotShip": false,
-      "enabled": true,
-      "metadataPermission": {
-        "status": "allowed",
-        "quote": "The data on the seismicportal.eu is distributed under a CC BY 4.0 license",
-        "url": "https://www.seismicportal.eu/terms.html"
-      },
-      "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
-      }
-    },
-    {
-      "id": "us-drought-monitor-unl-edu",
-      "name": "US Drought Monitor statistics (usdmdataservices.unl.edu)",
-      "section": "Live sources (fetched at runtime — not stored in this repo)",
-      "folder": "",
-      "licence": "The U.S. Drought Monitor map and associated data are available and authorized for use by third parties, including by commercial and non-commercial entities.",
-      "commercialStatus": "allowed_per_doc",
-      "statusReason": "Written yes from NDMC 2026-12-07 plus the Permission page: \"The U.S. Drought Monitor map and associated data are available and authorized for use by third parties, including by commercial and non-commercial entities.\" (https://droughtmonitor.unl.edu/About/Permission.aspx, read 2026-12-07)",
-      "attribution": "The U.S. Drought Monitor is jointly produced by the National Drought Mitigation Center at the University of Nebraska-Lincoln, the U.S. Department of Agriculture, the National Oceanic and Atmospheric Administration and NASA. Data courtesy of NDMC, via droughtmonitor.unl.edu",
-      "provenance": "https://droughtmonitor.unl.edu/About/Permission.aspx",
-      "reviewedAt": "2026-12-07",
-      "reviewedBy": "claude",
-      "needsHumanReview": false,
-      "mustNotShip": false,
-      "enabled": true,
-      "metadataPermission": {
-        "status": "allowed",
-        "quote": "The U.S. Drought Monitor map and associated data are available and authorized for use by third parties, including by commercial and non-commercial entities.",
-        "url": "https://droughtmonitor.unl.edu/About/Permission.aspx"
-      },
-      "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
-      },
-      "engineAttribution": "U.S. Drought Monitor: National Drought Mitigation Center (University of Nebraska-Lincoln), USDA, NOAA and NASA"
-    },
-    {
-      "id": "us-census-gazetteer-counties",
-      "name": "US Census Bureau Gazetteer files (county centre points)",
-      "section": "Reference files (stored in this repo)",
-      "folder": "data/reference",
-      "licence": "US federal government work (public domain, 17 U.S.C. 105). Census public-use statement: Data users who create their own estimates using data from disseminated tables and other data should cite the Census Bureau as the source of the original data only.",
-      "commercialStatus": "allowed_per_doc",
-      "statusReason": "US federal data, public domain; checked 2026-12-08 at https://www.census.gov/about/policies/citation.html: \"Data users who create their own estimates using data from disseminated tables and other data should cite the Census Bureau as the source of the original data only.\"",
-      "attribution": "\"County centres: US Census Bureau\"",
-      "provenance": "https://www.census.gov/about/policies/citation.html",
-      "reviewedAt": "2026-12-08",
-      "reviewedBy": "claude",
-      "needsHumanReview": false,
-      "mustNotShip": false,
-      "enabled": true,
-      "metadataPermission": {
-        "status": "allowed",
-        "quote": "Data users who create their own estimates using data from disseminated tables and other data should cite the Census Bureau as the source of the original data only.",
-        "url": "https://www.census.gov/about/policies/citation.html"
-      },
-      "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
-      }
-    },
-    {
       "id": "usgs-volcano-alerts-hans",
       "name": "USGS Volcano Hazards Program alert levels (HANS public API)",
       "section": "Live sources (fetched at runtime — not stored in this repo)",
@@ -9600,58 +9415,6 @@
         "status": "allowed",
         "quote": "USGS-authored or produced data and information are considered to be in the U.S. Public Domain.",
         "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
-      }
-    },
-    {
-      "id": "nws-tsunami-warning-centers",
-      "name": "NWS Tsunami Warning Centers (NTWC Palmer, PTWC Honolulu) Atom feeds, tsunami.gov",
-      "section": "Live sources (fetched at runtime — not stored in this repo)",
-      "folder": "",
-      "licence": "US federal (NOAA/NWS). The information on National Weather Service (NWS) Web pages are in the public domain, unless specifically noted otherwise, and may be used without charge for any lawful purpose; do not claim it as your own or imply endorsement.",
-      "commercialStatus": "allowed_per_doc",
-      "statusReason": "US federal data, public domain; checked 2026-12-08 at https://www.weather.gov/disclaimer: \"The information on National Weather Service (NWS) Web pages are in the public domain, unless specifically noted otherwise, and may be used without charge for any lawful purpose\"",
-      "attribution": "\"Tsunami messages: NOAA/NWS Tsunami Warning Centers (tsunami.gov)\"",
-      "provenance": "https://www.weather.gov/disclaimer",
-      "reviewedAt": "2026-12-08",
-      "reviewedBy": "claude",
-      "needsHumanReview": false,
-      "mustNotShip": false,
-      "enabled": true,
-      "metadataPermission": {
-        "status": "allowed",
-        "quote": "The information on National Weather Service (NWS) Web pages are in the public domain, unless specifically noted otherwise, and may be used without charge for any lawful purpose",
-        "url": "https://www.weather.gov/disclaimer"
-      },
-      "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
-      }
-    },
-    {
-      "id": "ea-flood-monitoring-england",
-      "name": "Environment Agency flood-monitoring API (England flood warnings)",
-      "section": "Live sources (fetched at runtime — not stored in this repo)",
-      "folder": "",
-      "licence": "Open Government Licence v3.0, no registration. If you make use of this data please acknowledge this with the following attribution statement: this uses Environment Agency flood and river level data from the real-time data API (Beta)",
-      "commercialStatus": "allowed_per_doc",
-      "statusReason": "Open Government Licence v3.0 (commercial use allowed with attribution); checked 2026-12-08 at https://environment.data.gov.uk/flood-monitoring/doc/reference: \"If you make use of this data please acknowledge this with the following attribution statement: this uses Environment Agency flood and river level data from the real-time data API (Beta)\"",
-      "attribution": "\"this uses Environment Agency flood and river level data from the real-time data API (Beta)\"",
-      "provenance": "https://environment.data.gov.uk/flood-monitoring/doc/reference",
-      "reviewedAt": "2026-12-08",
-      "reviewedBy": "claude",
-      "needsHumanReview": false,
-      "mustNotShip": false,
-      "enabled": true,
-      "metadataPermission": {
-        "status": "allowed",
-        "quote": "If you make use of this data please acknowledge this with the following attribution statement: this uses Environment Agency flood and river level data from the real-time data API (Beta)",
-        "url": "https://environment.data.gov.uk/flood-monitoring/doc/reference"
-      },
-      "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
       }
     },
     {
@@ -9681,110 +9444,6 @@
       }
     },
     {
-      "id": "safecast-measurements",
-      "name": "Safecast radiation measurements API (api.safecast.org)",
-      "section": "Live sources (fetched at runtime — not stored in this repo)",
-      "folder": "",
-      "licence": "CC0 designation. This is a public domain designation and means the data is free and open for anyone to use under any circumstance.",
-      "commercialStatus": "allowed_per_doc",
-      "statusReason": "CC0; checked 2026-12-08 at https://safecast.org/data/: \"This is a public domain designation and means the data is free and open for anyone to use under any circumstance.\"",
-      "attribution": "\"Radiation readings: Safecast\"",
-      "provenance": "https://safecast.org/data/",
-      "reviewedAt": "2026-12-08",
-      "reviewedBy": "claude",
-      "needsHumanReview": false,
-      "mustNotShip": false,
-      "enabled": true,
-      "metadataPermission": {
-        "status": "allowed",
-        "quote": "This is a public domain designation and means the data is free and open for anyone to use under any circumstance.",
-        "url": "https://safecast.org/data/"
-      },
-      "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
-      }
-    },
-    {
-      "id": "pegelonline-wsv",
-      "name": "PEGELONLINE (German Waterways and Shipping Administration) river gauges REST API",
-      "section": "Live sources (fetched at runtime — not stored in this repo)",
-      "folder": "",
-      "licence": "Datenlizenz Deutschland Zero 2.0 (no conditions). Page text: \"Die Daten sind unter der Lizenz DL-DE->Zero-2.0 frei verfügbar.\"",
-      "commercialStatus": "allowed_per_doc",
-      "statusReason": "DL-DE Zero 2.0 (free use, no attribution required); checked 2026-12-08 at https://www.pegelonline.wsv.de/webservice/ueberblick: \"Die Daten sind unter der Lizenz DL-DE->Zero-2.0 frei verfügbar.\"",
-      "attribution": "\"River levels: PEGELONLINE (WSV)\"",
-      "provenance": "https://www.pegelonline.wsv.de/webservice/ueberblick",
-      "reviewedAt": "2026-12-08",
-      "reviewedBy": "claude",
-      "needsHumanReview": false,
-      "mustNotShip": false,
-      "enabled": true,
-      "metadataPermission": {
-        "status": "allowed",
-        "quote": "Die Daten sind unter der Lizenz DL-DE->Zero-2.0",
-        "url": "https://www.pegelonline.wsv.de/webservice/ueberblick"
-      },
-      "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
-      }
-    },
-    {
-      "id": "sondehub-radiosondes",
-      "name": "SondeHub radiosonde telemetry API (api.v2.sondehub.org)",
-      "section": "Live sources (fetched at runtime — not stored in this repo)",
-      "folder": "",
-      "licence": "Creative Commons BY-SA 2.0 (commercial use allowed with credit and share-alike). Radiosonde and Amateur balloon telemetry data captured in the SondeHub database is licensed under Creative Commons BY-SA v2.0",
-      "commercialStatus": "allowed_per_doc",
-      "statusReason": "CC BY-SA 2.0; checked 2026-12-08 at https://github.com/projecthorus/sondehub-infra/wiki/API-Beta: \"Radiosonde and Amateur balloon telemetry data captured in the SondeHub database is licensed under Creative Commons BY-SA v2.0\"",
-      "attribution": "\"Weather balloons: SondeHub (CC BY-SA 2.0)\"",
-      "provenance": "https://github.com/projecthorus/sondehub-infra/wiki/API-Beta",
-      "reviewedAt": "2026-12-08",
-      "reviewedBy": "claude",
-      "needsHumanReview": false,
-      "mustNotShip": false,
-      "enabled": true,
-      "metadataPermission": {
-        "status": "allowed",
-        "quote": "Radiosonde and Amateur balloon telemetry data captured in the SondeHub database is licensed under Creative Commons BY-SA v2.0",
-        "url": "https://github.com/projecthorus/sondehub-infra/wiki/API-Beta"
-      },
-      "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
-      }
-    },
-    {
-      "id": "dwd-warnings-geoserver",
-      "name": "Deutscher Wetterdienst warnings by county (maps.dwd.de GeoServer WFS dwd:Warnungen_Landkreise)",
-      "section": "Live sources (fetched at runtime — not stored in this repo)",
-      "folder": "",
-      "licence": "CC BY 4.0. All open spatial data and spatial data services of the DWD as well as all DWD services that are defined as high-value datasets (HVD) may be re-used under the Creative Commons licence conditions CC BY 4.0 providing the source is acknowledged. County shapes: Geobasisdaten Copyright Bundesamt fuer Kartographie und Geodaesie (used only for each county centre).",
-      "commercialStatus": "allowed_per_doc",
-      "statusReason": "CC BY 4.0 with source credit; checked 2026-12-08 at https://www.dwd.de/EN/service/legal_notice/legal_notice_node.html: \"All open spatial data and spatial data services of the DWD as well as all DWD services that are defined as high-value datasets (HVD) may be re-used under the Creative Commons licence conditions CC BY 4.0 providing the source is acknowledged.\"",
-      "attribution": "\"Weather warnings: Deutscher Wetterdienst (CC BY 4.0); county shapes: BKG\"",
-      "provenance": "https://www.dwd.de/EN/service/legal_notice/legal_notice_node.html",
-      "reviewedAt": "2026-12-08",
-      "reviewedBy": "claude",
-      "needsHumanReview": false,
-      "mustNotShip": false,
-      "enabled": true,
-      "metadataPermission": {
-        "status": "allowed",
-        "quote": "All open spatial data and spatial data services of the DWD as well as all DWD services that are defined as high-value datasets (HVD) may be re-used under the Creative Commons licence conditions CC BY 4.0 providing the source is acknowledged.",
-        "url": "https://www.dwd.de/EN/service/legal_notice/legal_notice_node.html"
-      },
-      "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
-      }
-    },
-    {
       "id": "wikidata-sparql",
       "name": "Wikidata Query Service (query.wikidata.org SPARQL)",
       "section": "Live sources (fetched at runtime — not stored in this repo)",
@@ -9803,84 +9462,6 @@
         "status": "allowed",
         "quote": "Wikidata requires a CC0 license, which is equivalent to public domain",
         "url": "https://www.wikidata.org/wiki/Wikidata:Licensing"
-      },
-      "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
-      }
-    },
-    {
-      "id": "prix-carburants-france",
-      "name": "Prix des carburants en France, flux instantané v2 (data.economie.gouv.fr)",
-      "section": "Live sources (fetched at runtime — not stored in this repo)",
-      "folder": "",
-      "licence": "Licence Ouverte v2.0 (Etalab), per the dataset metadata. Le « Concédant » concède au « Réutilisateur » un droit non exclusif et gratuit de libre « Réutilisation » de l’« Information » objet de la présente licence, à des fins commerciales ou non; condition: name the source and the date of the last update.",
-      "commercialStatus": "allowed_per_doc",
-      "statusReason": "Licence Ouverte 2.0; read in Chrome 2026-12-08 at https://www.data.gouv.fr/pages/legal/licences/etalab-2-0: \"Le « Concédant » concède au « Réutilisateur » un droit non exclusif et gratuit de libre « Réutilisation » de l’« Information » objet de la présente licence, à des fins commerciales ou non\"",
-      "attribution": "\"Fuel prices: Ministère de l’Économie, prix-carburants (Licence Ouverte 2.0)\"",
-      "provenance": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0",
-      "reviewedAt": "2026-12-08",
-      "reviewedBy": "claude",
-      "needsHumanReview": false,
-      "mustNotShip": false,
-      "enabled": true,
-      "metadataPermission": {
-        "status": "allowed",
-        "quote": "Le « Concédant » concède au « Réutilisateur » un droit non exclusif et gratuit de libre « Réutilisation » de l’« Information » objet de la présente licence, à des fins commerciales ou non",
-        "url": "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0"
-      },
-      "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
-      }
-    },
-    {
-      "id": "gmn-trajectories",
-      "name": "Global Meteor Network daily trajectory summary",
-      "section": "Live sources (fetched at runtime — not stored in this repo)",
-      "folder": "",
-      "licence": "CC BY 4.0. The data are released under the CC BY 4.0 license.",
-      "commercialStatus": "allowed_per_doc",
-      "statusReason": "CC BY 4.0 (commercial use allowed with credit); checked 2026-12-08 at https://globalmeteornetwork.org/data/: \"The data are released under the CC BY 4.0 license\"",
-      "attribution": "\"Meteors: Global Meteor Network (CC BY 4.0)\"",
-      "provenance": "https://globalmeteornetwork.org/data/",
-      "reviewedAt": "2026-12-08",
-      "reviewedBy": "claude",
-      "needsHumanReview": false,
-      "mustNotShip": false,
-      "enabled": true,
-      "metadataPermission": {
-        "status": "allowed",
-        "quote": "The data are released under the CC BY 4.0 license",
-        "url": "https://globalmeteornetwork.org/data/"
-      },
-      "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
-      }
-    },
-    {
-      "id": "data-police-uk-street-crime",
-      "name": "data.police.uk street-level crime API (England, Wales, Northern Ireland)",
-      "section": "Live sources (fetched at runtime — not stored in this repo)",
-      "folder": "",
-      "licence": "Open Government Licence v3.0 (commercial use allowed with attribution). Page metadata: licence: Open Government Licence v3.0",
-      "commercialStatus": "allowed_per_doc",
-      "statusReason": "OGL v3.0; checked 2026-12-08 at https://data.police.uk/about/: \"licence: Open Government Licence v3.0\"",
-      "attribution": "\"Crime: data.police.uk (Open Government Licence v3.0)\"",
-      "provenance": "https://data.police.uk/about/",
-      "reviewedAt": "2026-12-08",
-      "reviewedBy": "claude",
-      "needsHumanReview": false,
-      "mustNotShip": false,
-      "enabled": true,
-      "metadataPermission": {
-        "status": "allowed",
-        "quote": "licence: Open Government Licence v3.0",
-        "url": "https://data.police.uk/about/"
       },
       "imagePermission": {
         "status": "unverified",
@@ -9941,84 +9522,6 @@
       "enabled": true
     },
     {
-      "id": "noaa-coral-reef-watch",
-      "name": "NOAA Coral Reef Watch 5km virtual stations (coralreefwatch.noaa.gov/product/vs/vs_polygons.json)",
-      "section": "Live sources (fetched at runtime — not stored in this repo)",
-      "folder": "",
-      "licence": "Coral Reef Watch program statement: The data produced by Coral Reef Watch are available for use without restriction, but Coral Reef Watch relies on the ethics and integrity of the user to ensure that the source of the data and products is appropriately cited and credited. Credit NOAA Coral Reef Watch. (The same licence field restricts only the OSTIA 1985-2002 sea temperature input to academic use; we use the current station alert levels, not that historical grid.)",
-      "commercialStatus": "allowed_per_doc",
-      "statusReason": "Read 2026-12-08 in the license attribute of https://coastwatch.pfeg.noaa.gov/erddap/info/NOAA_DHW/index.html: \"The data produced by Coral Reef Watch are available for use without restriction, but Coral Reef Watch relies on the ethics and integrity of the user to ensure that the source of the data and products is appropriately cited and credited.\"",
-      "attribution": "\"Coral bleaching heat stress: NOAA Coral Reef Watch\"",
-      "provenance": "https://coastwatch.pfeg.noaa.gov/erddap/info/NOAA_DHW/index.html ; data: https://coralreefwatch.noaa.gov/product/vs/vs_polygons.json",
-      "reviewedAt": "2026-12-08",
-      "reviewedBy": "claude",
-      "needsHumanReview": false,
-      "mustNotShip": false,
-      "enabled": true,
-      "metadataPermission": {
-        "status": "allowed",
-        "quote": "The data produced by Coral Reef Watch are available for use without restriction, but Coral Reef Watch relies on the ethics and integrity of the user to ensure that the source of the data and products is appropriately cited and credited.",
-        "url": "https://coastwatch.pfeg.noaa.gov/erddap/info/NOAA_DHW/index.html"
-      },
-      "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
-      }
-    },
-    {
-      "id": "bnetza-ladesaeulenregister",
-      "name": "Bundesnetzagentur Ladesaeulenregister (monthly CSV linked from the Ladesaeulenkarte page)",
-      "section": "Live sources (fetched at runtime — not stored in this repo)",
-      "folder": "",
-      "licence": "CC BY 4.0. Die Daten sind durch eine Creative Commons Namensnennung 4.0 International Lizenz lizenziert.",
-      "commercialStatus": "allowed_per_doc",
-      "statusReason": "Read 2026-12-08 at https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Ladesaeulenkarte/start.html: \"Die Daten sind durch eine Creative Commons Namensnennung 4.0 International Lizenz lizenziert\"",
-      "attribution": "\"Ladesäulenregister: Bundesnetzagentur, CC BY 4.0\"",
-      "provenance": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Ladesaeulenkarte/start.html",
-      "reviewedAt": "2026-12-08",
-      "reviewedBy": "claude",
-      "needsHumanReview": false,
-      "mustNotShip": false,
-      "enabled": true,
-      "metadataPermission": {
-        "status": "allowed",
-        "quote": "Die Daten sind durch eine Creative Commons Namensnennung 4.0 International Lizenz lizenziert",
-        "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Ladesaeulenkarte/start.html"
-      },
-      "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
-      }
-    },
-    {
-      "id": "jma-bosai-warnings",
-      "name": "Japan Meteorological Agency warnings (www.jma.go.jp/bosai/warning/data/r8/map.json + common/const/geojson/class10s.json)",
-      "section": "Live sources (fetched at runtime — not stored in this repo)",
-      "folder": "",
-      "licence": "Public Data Terms of Use 1.0 (公共データ利用規約 第1.0版), with the source named: 気象庁ホームページで公開している情報（以下「コンテンツ」といいます。）は、権利表記の記載がない限り「公共データ利用規約（第1.0版）」に準拠した利用条件の下で、利用することができます。 Credit: 出典：気象庁ホームページ.",
-      "commercialStatus": "allowed_per_doc",
-      "statusReason": "Read 2026-12-08 at https://www.jma.go.jp/jma/kishou/info/coment.html: \"気象庁ホームページで公開している情報（以下「コンテンツ」といいます。）は、権利表記の記載がない限り「公共データ利用規約（第1.0版）」に準拠した利用条件の下で、利用することができます。\"",
-      "attribution": "\"出典：気象庁ホームページ (Japan Meteorological Agency)\"",
-      "provenance": "https://www.jma.go.jp/jma/kishou/info/coment.html ; data: https://www.jma.go.jp/bosai/warning/",
-      "reviewedAt": "2026-12-08",
-      "reviewedBy": "claude",
-      "needsHumanReview": false,
-      "mustNotShip": false,
-      "enabled": true,
-      "metadataPermission": {
-        "status": "allowed",
-        "quote": "気象庁ホームページで公開している情報（以下「コンテンツ」といいます。）は、権利表記の記載がない限り「公共データ利用規約（第1.0版）」に準拠した利用条件の下で、利用することができます。",
-        "url": "https://www.jma.go.jp/jma/kishou/info/coment.html"
-      },
-      "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
-      }
-    },
-    {
       "id": "cbp-border-wait-times",
       "name": "US CBP Border Wait Times (bwt.cbp.gov/api/bwtnew)",
       "section": "Live sources (fetched at runtime — not stored in this repo)",
@@ -10037,84 +9540,6 @@
         "status": "allowed",
         "quote": "Unless a copyright is indicated, information on the U.S. Customs and Border Protection website is in the public domain and may be reproduced, published or otherwise used without the permission of the CBP.",
         "url": "https://www.cbp.gov/site-policy-notices/copyright-notice"
-      },
-      "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
-      }
-    },
-    {
-      "id": "bts-border-crossing-ports",
-      "name": "BTS Border Crossing Entry Data, port coordinates (data.bts.gov keg4-3bc2)",
-      "section": "Live sources (fetched at runtime — not stored in this repo)",
-      "folder": "",
-      "licence": "Public Domain",
-      "commercialStatus": "allowed_per_doc",
-      "statusReason": "Read 2026-12-08 at https://data.bts.gov/api/views/keg4-3bc2.json: \"Public Domain\"",
-      "attribution": "\"Port locations: Bureau of Transportation Statistics\"",
-      "provenance": "https://data.bts.gov/api/views/keg4-3bc2.json",
-      "reviewedAt": "2026-12-08",
-      "reviewedBy": "claude",
-      "needsHumanReview": false,
-      "mustNotShip": false,
-      "enabled": true,
-      "metadataPermission": {
-        "status": "allowed",
-        "quote": "Public Domain",
-        "url": "https://data.bts.gov/api/views/keg4-3bc2.json"
-      },
-      "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
-      }
-    },
-    {
-      "id": "faa-nas-airport-status",
-      "name": "FAA NAS Status airport status information (nasstatus.faa.gov/api/airport-status-information)",
-      "section": "Live sources (fetched at runtime — not stored in this repo)",
-      "folder": "",
-      "licence": "Work of the US Government (FAA): 17 U.S.C. 105. Copyright protection under this title is not available for any work of the United States Government. No other terms found on faa.gov/web_policies (read 2026-12-08).",
-      "commercialStatus": "allowed_per_doc",
-      "statusReason": "Read 2026-12-08 at https://www.copyright.gov/title17/92chap1.html (section 105): \"Copyright protection under this title is not available for any work of the United States Government\"",
-      "attribution": "\"Airport status: Federal Aviation Administration\"",
-      "provenance": "https://www.copyright.gov/title17/92chap1.html ; data: https://nasstatus.faa.gov/api/airport-status-information",
-      "reviewedAt": "2026-12-08",
-      "reviewedBy": "claude",
-      "needsHumanReview": false,
-      "mustNotShip": false,
-      "enabled": true,
-      "metadataPermission": {
-        "status": "allowed",
-        "quote": "Copyright protection under this title is not available for any work of the United States Government",
-        "url": "https://www.copyright.gov/title17/92chap1.html"
-      },
-      "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
-      }
-    },
-    {
-      "id": "state-dept-travel-advisories",
-      "name": "US State Department travel advisories (cadataapi.state.gov/api/TravelAdvisories)",
-      "section": "Live sources (fetched at runtime — not stored in this repo)",
-      "folder": "",
-      "licence": "Unless a copyright is indicated, information on State Department websites is in the public domain and may be copied and distributed without permission. (State Department photos are a separate matter; we use text only.)",
-      "commercialStatus": "allowed_per_doc",
-      "statusReason": "Read 2026-12-08 at https://www.state.gov/copyright-information/: \"Unless a copyright is indicated, information on State Department websites is in the public domain and may be copied and distributed without permission.\"",
-      "attribution": "\"Travel advisories: U.S. Department of State\"",
-      "provenance": "https://www.state.gov/copyright-information/ ; data: https://cadataapi.state.gov/api/TravelAdvisories",
-      "reviewedAt": "2026-12-08",
-      "reviewedBy": "claude",
-      "needsHumanReview": false,
-      "mustNotShip": false,
-      "enabled": true,
-      "metadataPermission": {
-        "status": "allowed",
-        "quote": "Unless a copyright is indicated, information on State Department websites is in the public domain and may be copied and distributed without permission.",
-        "url": "https://www.state.gov/copyright-information/"
       },
       "imagePermission": {
         "status": "unverified",
@@ -10146,58 +9571,6 @@
         "status": "allowed",
         "quote": "NASA content used in a factual manner that does not imply endorsement may be used without needing explicit permission.",
         "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
-      }
-    },
-    {
-      "id": "usgs-uswtdb",
-      "name": "US Wind Turbine Database (energy.usgs.gov/api/uswtdb/v1/turbines)",
-      "section": "Live sources (fetched at runtime — not stored in this repo)",
-      "folder": "",
-      "licence": "License and Attribution: Map services and data downloaded from the U.S. Wind Turbine Database are free and in the public domain.",
-      "commercialStatus": "allowed_per_doc",
-      "statusReason": "Read 2026-12-08 at https://energy.usgs.gov/uswtdb/: \"...U.S. Wind Turbine Database are free and in the public domain.\"",
-      "attribution": "\"U.S. Wind Turbine Database (USGS, LBNL, ACP)\"",
-      "provenance": "https://energy.usgs.gov/uswtdb/ ; data: https://energy.usgs.gov/api/uswtdb/v1/turbines",
-      "reviewedAt": "2026-12-08",
-      "reviewedBy": "claude",
-      "needsHumanReview": false,
-      "mustNotShip": false,
-      "enabled": true,
-      "metadataPermission": {
-        "status": "allowed",
-        "quote": "Wind Turbine Database are free and in the public domain.",
-        "url": "https://energy.usgs.gov/uswtdb/"
-      },
-      "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
-      }
-    },
-    {
-      "id": "argo-gdac",
-      "name": "Argo GDAC weekly profile index (data-argo.ifremer.fr/ar_index_this_week_prof.txt)",
-      "section": "Live sources (fetched at runtime — not stored in this repo)",
-      "folder": "",
-      "licence": "CC BY 4.0, from the licence field of the Argo GDAC dataset page \"Argo float data and metadata from Global Data Assembly Centre (Argo GDAC)\": \"license\":\"https://creativecommons.org/licenses/by/4.0/\". Cite the Argo DOI (argo.ucsd.edu/data).",
-      "commercialStatus": "allowed_per_doc",
-      "statusReason": "Read 2026-12-08 at https://www.seanoe.org/data/00311/42182/: \"license\":\"https://creativecommons.org/licenses/by/4.0/\"",
-      "attribution": "\"Argo float data: Argo (2000), Argo GDAC, SEANOE, doi:10.17882/42182\"",
-      "provenance": "https://www.seanoe.org/data/00311/42182/ ; data: https://data-argo.ifremer.fr/ar_index_this_week_prof.txt",
-      "reviewedAt": "2026-12-08",
-      "reviewedBy": "claude",
-      "needsHumanReview": false,
-      "mustNotShip": false,
-      "enabled": true,
-      "metadataPermission": {
-        "status": "allowed",
-        "quote": "\"license\":\"https://creativecommons.org/licenses/by/4.0/\"",
-        "url": "https://www.seanoe.org/data/00311/42182/"
-      },
-      "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
       }
     },
     {
@@ -10251,33 +9624,6 @@
         "quote": "Materials published by the NASA EPIC Team, including imagery, are freely available for re-production or re-use, including commercial purposes.",
         "url": "https://epic.gsfc.nasa.gov/about"
       }
-    },
-    {
-      "id": "nga-world-port-index",
-      "name": "NGA World Port Index (Pub 150) snapshot in data/reference/wpi-ports.json",
-      "section": "Live sources (fetched at runtime — not stored in this repo)",
-      "folder": "",
-      "licence": "Written answer from NGA (Dick Johnson, WPI Ops Lead, email 2026-12-07, recorded in data/permission-requests.json nga-ports): NGA claims no copyright or other intellectual property right in the nautical products posted on this website for public use. Required disclaimer shown with the layer: \"This reproduction, partial or complete, of any National Geospatial-Intelligence Agency (NGA), National Imagery and Mapping Agency (NIMA) or Defense Mapping Agency (DMA) product, information or data is not approved, authorized or endorsed by the Secretary of Defense, the Director of National Intelligence, the Director, NGA or any other element of the US Government. The US Government and NGA accept no liability for the accuracy or quality of this reproduction or the use of any NGA, NIMA or DMA products, information or data.\" No NGA name, seal or initials used to suggest endorsement.",
-      "commercialStatus": "allowed_per_doc",
-      "statusReason": "NGA email 2026-12-07 quotes its MSI conditions: \"NGA claims no copyright or other intellectual property right in the nautical products posted on this website for public use.\"",
-      "attribution": "\"World Port Index: US National Geospatial-Intelligence Agency. This reproduction, partial or complete, of any National Geospatial-Intelligence Agency (NGA), National Imagery and Mapping Agency (NIMA) or Defense Mapping Agency (DMA) product, information or data is not approved, authorized or endorsed by the Secretary of Defense, the Director of National Intelligence, the Director, NGA or any other element of the US Government. The US Government and NGA accept no liability for the accuracy or quality of this reproduction or the use of any NGA, NIMA or DMA products, information or data.\"",
-      "provenance": "email 2026-12-07 (Gmail thread \"Permission to show World ports (NGA WPI) on godsatlas.com\"); data: https://msi.nga.mil/apology_objects/WPI.zip",
-      "reviewedAt": "2026-12-08",
-      "reviewedBy": "claude",
-      "needsHumanReview": false,
-      "mustNotShip": false,
-      "enabled": true,
-      "metadataPermission": {
-        "status": "allowed",
-        "quote": "NGA claims no copyright or other intellectual property right in the nautical products posted on this website for public use.",
-        "url": "https://msi.nga.mil/"
-      },
-      "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
-      },
-      "engineAttribution": "World Port Index: NGA. Not approved, authorized or endorsed by the Secretary of Defense, the DNI, the Director, NGA or any other element of the US Government."
     },
     {
       "id": "az-511-cameras",
@@ -10462,32 +9808,6 @@
       "engineAttribution": "Occurrence data: GBIF.org (2026), GBIF Occurrence Download, doi: 10.15468/dl.kbnnz3. Map reproduced from GBIF.org; © OpenStreetMap contributors; © OpenMapTiles"
     },
     {
-      "id": "nohrsc-snow-depth",
-      "name": "NOAA NOHRSC snow depth station report (nohrsc.noaa.gov/nsa/discussions_text/National/snowdepth)",
-      "section": "Live sources (fetched at runtime — not stored in this repo)",
-      "folder": "",
-      "licence": "Written answer from NOHRSC (Shawn, email 2026-12-07, recorded in data/permission-requests.json nohrsc-snow): \"Our data is produced by US Federal resources and personnel which makes it Public Domain. You are free to use it how you wish.\" The file itself says: \"THESE DATA ARE UNOFFICIAL AND PROVISIONAL\"; the card says so.",
-      "commercialStatus": "allowed_per_doc",
-      "statusReason": "NOHRSC email 2026-12-07: \"Our data is produced by US Federal resources and personnel which makes it Public Domain. You are free to use it how you wish.\"",
-      "attribution": "\"Snow depth: NOAA National Operational Hydrologic Remote Sensing Center (unofficial, provisional)\"",
-      "provenance": "https://www.nohrsc.noaa.gov/nsa/ ; email 2026-12-07 (Gmail thread \"Permission to show US snow depth on godsatlas.com\")",
-      "reviewedAt": "2026-12-08",
-      "reviewedBy": "claude",
-      "needsHumanReview": false,
-      "mustNotShip": false,
-      "enabled": true,
-      "metadataPermission": {
-        "status": "allowed",
-        "quote": "Our data is produced by US Federal resources and personnel which makes it Public Domain. You are free to use it how you wish.",
-        "url": "https://www.nohrsc.noaa.gov/nsa/"
-      },
-      "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
-      }
-    },
-    {
       "id": "nps-webcams-api",
       "name": "National Park Service webcams list (developer.nps.gov/api/v1/webcams, key on the owner account)",
       "section": "Live sources (fetched at runtime — not stored in this repo)",
@@ -10670,32 +9990,6 @@
       }
     },
     {
-      "id": "maus-mining-polygons",
-      "name": "Global-scale mining polygons v2 (Maus et al. 2022, PANGAEA)",
-      "section": "Reference data stored in this repo",
-      "folder": "data/reference",
-      "licence": "PANGAEA record read 2026-12-08, License: \"Creative Commons Attribution-ShareAlike 4.0 International (CC-BY-SA-4.0)\". Points derived from the polygons are offered under the same licence (share-alike), credited on every card.",
-      "commercialStatus": "allowed_per_doc",
-      "statusReason": "CC BY-SA 4.0 (commercial use allowed with credit and share-alike): \"Creative Commons Attribution-ShareAlike 4.0 International (CC-BY-SA-4.0)\"",
-      "attribution": "\"Mining areas: Maus et al. (2022), PANGAEA, CC BY-SA 4.0\"",
-      "provenance": "https://doi.pangaea.de/10.1594/PANGAEA.942325",
-      "reviewedAt": "2026-12-08",
-      "reviewedBy": "claude",
-      "needsHumanReview": false,
-      "mustNotShip": false,
-      "enabled": true,
-      "metadataPermission": {
-        "status": "allowed",
-        "quote": "Creative Commons Attribution-ShareAlike 4.0 International (CC-BY-SA-4.0)",
-        "url": "https://doi.pangaea.de/10.1594/PANGAEA.942325"
-      },
-      "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
-      }
-    },
-    {
       "id": "imo-iceland-webcams",
       "name": "Icelandic Met Office web cameras (en.vedur.is/weather/observations/webcams)",
       "section": "Live sources (fetched at runtime — not stored in this repo)",
@@ -10740,32 +10034,6 @@
         "status": "allowed",
         "quote": "気象庁ホームページで公開している情報（以下「コンテンツ」といいます。）は、権利表記の記載がない限り「公共データ利用規約（第1.0版）」に準拠した利用条件の下で、利用することができます。",
         "url": "https://www.jma.go.jp/jma/kishou/info/coment.html"
-      },
-      "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
-      }
-    },
-    {
-      "id": "eia-api",
-      "name": "US Energy Information Administration API v2 (api.eia.gov/v2: nuclear outages, generator positions)",
-      "section": "Live sources (fetched at runtime — not stored in this repo)",
-      "folder": "",
-      "licence": "US government publication, public domain: \"U.S. government publications are in the public domain and are not subject to copyright protection.\" Free key required (EIA API Terms of Service).",
-      "commercialStatus": "allowed_per_doc",
-      "statusReason": "Read 2026-12-11 at https://www.eia.gov/about/copyrights_reuse.php: \"U.S. government publications are in the public domain and are not subject to copyright protection.\"",
-      "attribution": "\"Source: U.S. Energy Information Administration\"",
-      "provenance": "https://www.eia.gov/about/copyrights_reuse.php ; data: https://www.eia.gov/opendata/",
-      "reviewedAt": "2026-12-11",
-      "reviewedBy": "claude",
-      "needsHumanReview": false,
-      "mustNotShip": false,
-      "enabled": true,
-      "metadataPermission": {
-        "status": "allowed",
-        "quote": "U.S. government publications are in the public domain and are not subject to copyright protection.",
-        "url": "https://www.eia.gov/about/copyrights_reuse.php"
       },
       "imagePermission": {
         "status": "unverified",

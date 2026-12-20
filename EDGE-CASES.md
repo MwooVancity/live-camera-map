@@ -11,6 +11,7 @@ Every edge case named in a reply goes here the same turn (owner 12-13). Each lin
 - Overpass "temporarily unavailable" banner, shipwreck panel titled with a raw id, stacked cards, long stems at whole-globe view. | Kept as the engine draws them (owner 12-14) | accepted
 - Whale panel shows "iNaturalist HTTP 403": that route also serves non-commercial records, so we refuse it and use our filtered layer (owner chose this 12-13). | accepted
 - Earthquakes are one engine primitive: the browser test cannot click a single quake. | Test zooms at screen centre | accepted
+- Air quality shows one or two stations after 20 s (live, 12-20: 4 of 47 to 435 read per look): the free OpenAQ key is limited. | No page for it; the layer stays in the globe | accepted
 
 ## Ours
 - A network the engine drops or that stops answering leaves the globe until it is back. | Engine behaviour; count in /api/cctv/sources after each engine update | accepted

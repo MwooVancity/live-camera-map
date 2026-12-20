@@ -1,8 +1,6 @@
 // Page list and sitemap (no Astro here, so tests can read it).
 import { LAYERS, layerPage } from './layers.mjs';
 
-export const slugify = (s) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-
 // Every page: { route, kind, indexable, lastmod }.
 export function pageList() {
   const out = [

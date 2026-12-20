@@ -21,7 +21,7 @@
         "gev/server/providers/cctv.js:379 /media/ uses source?.url (live HLS/MJPEG only; stills refused just after, same handler)",
         "gev/server/providers/cctv.js:354-359 /stream/ returns buildStreamPayload(source) (URLs and feed type)"
       ],
-      "note": "Which cameras exist depends on the pack env flags (catalog.js:56-195). NYC, Florida, Houston, Lithuania are opt-in (default off); Austin and Caltrans always load. These three routes are NOT allowlisted, so no camera image, stream or stream URL reaches a visitor."
+      "note": "Which cameras exist depends on the pack env flags (catalog.js:56-195). NYC, Florida, Houston, Lithuania are opt-in (default off); Austin and Caltrans always load. Only /frame/ for Iceland (is-vegagerdin-) and Hong Kong (hk-) ids is allowlisted (ops/proxy/nginx.allowlist.conf); no other camera image, and no stream or stream URL, reaches a visitor."
     }
   },
   "groups": [
@@ -303,7 +303,7 @@
     },
     {
       "id": "cctv-packs-not-allowed",
-      "title": "Other CCTV packs with unknown permission (Austin, Caltrans, TxDOT, TfL, WSDOT, DelDOT, King County, HK, Catalonia, Tallinn, Tarktee, Warendorf, Vegvesen, Romania, Lithuania, Ottawa, Taiwan)",
+      "title": "Other CCTV packs with unknown permission (Austin, Caltrans, TxDOT, TfL, WSDOT, DelDOT, King County, Catalonia, Tallinn, Tarktee, Warendorf, Vegvesen, Romania, Lithuania, Ottawa, Taiwan)",
       "mechanism": "default-on CCTV packs with env kill switches (Austin and Caltrans have none)",
       "routes": [
         {

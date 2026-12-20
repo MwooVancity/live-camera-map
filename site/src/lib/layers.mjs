@@ -1,5 +1,7 @@
 // THE layer list: the engine's own layers that run on our map, one page each. Owner 2026-12-20: "We just need to literally host the engine."
 // token = the engine's share-link token (src/data/layerState.js in the engine; tests/registry/layer-links-engine.test.mjs checks every one).
+// Left out 12-20 after looking at the live globe: air-quality (one or two dots after 20 s: our key reads a few stations at a time) and
+// recent-imagery (the frame has no day picker, so it shows the plain map). Both are still in the full globe's own layer list.
 // source = who provides the data, as the engine's DATA_SOURCES.md names it. No data is copied here: the engine fetches it.
 export const TOPICS = ['Earth and hazards', 'Weather and air', 'Transport', 'Space', 'Sea and nature', 'Places and news'];
 const [EARTH, WEATHER, MOVE, SPACE, SEA, PLACES] = TOPICS;
@@ -20,14 +22,12 @@ export const LAYERS = [
     lead: 'Where lightning struck in the last 15 minutes of data, over the Americas and the Pacific.', not: 'This is a density picture on a grid of about 8 km, not single strikes. Never use it to decide you are safe outdoors.' },
   { id: 'weather-cyclones', slug: 'hurricanes', topic: WEATHER, token: 'y', name: 'Hurricane and typhoon tracker', words: 'hurricane typhoon cyclone tropical storm', note: 'official storm advisories', source: 'NOAA NHC and CPHC, and the Joint Typhoon Warning Center',
     lead: 'Every tropical storm with an official advisory: where it is and where it is forecast to go.', not: 'When no storm has an advisory, the globe shows none. Follow your national weather service, not this page.' },
-  { id: 'air-quality', slug: 'air-quality', topic: WEATHER, token: '4', name: 'Air quality map', words: 'air pollution pm2.5 aqi smog', note: 'monitoring stations and a model', source: 'OpenAQ stations, and the CAMS model through Open-Meteo', at: [47.6, -122.3, 900000],
-    lead: 'Air pollution from monitoring stations around the world, with a model estimate where no station is near.', not: 'Stations fill in as you move the map. The index is worked out by the map from station readings; it is not an official reading.' },
   { id: 'flights', slug: 'flights', topic: MOVE, token: 'f', name: 'Live flight tracker', words: 'flight tracker planes aircraft', note: 'aircraft worldwide', source: 'OpenSky Network, with adsb.lol', limit: null,
-    lead: 'Aircraft in the air worldwide. Pick one to see its height, speed and route where known.', not: 'Positions come from each aircraft’s own radio, picked up by volunteers; some aircraft are not received. Not for navigation.' },
+    lead: 'Aircraft in the air worldwide. Pick one to see its height and speed.', not: 'Positions come from each aircraft’s own radio, picked up by volunteers; some aircraft are not received. Not for navigation.' },
   { id: 'military', slug: 'military-aircraft', topic: MOVE, token: 'm', name: 'Military aircraft', words: 'military planes jets tankers', note: 'aircraft broadcasting their position', source: 'adsb.lol', at: [38.9, -77.0, 3000000],
     lead: 'Military aircraft that broadcast their own position, on a 3D globe.', not: 'Only aircraft with their radio on and a volunteer receiver near them are shown.' },
   { id: 'ais-live-vessels', slug: 'ships', topic: MOVE, token: 'a', name: 'Ship tracker', words: 'ships vessels boats marine traffic ais', note: 'ships in 14 busy-water areas', source: 'Open Waters AIS', credit: 'openwaters-ais', at: [51, 1.5, 1500000],
-    lead: 'Ships broadcasting their position in 14 busy-water areas, among them the English Channel, the Baltic and Singapore.', not: 'The open ocean is not covered, and some ships switch their radio off. Not for navigation.' },
+    lead: 'Ships broadcasting their position in 14 busy-water areas, among them the English Channel, Singapore and New York.', not: 'The open ocean is not covered, and some ships switch their radio off. Not for navigation.' },
   { id: 'rail', slug: 'trains', topic: MOVE, token: '02', name: 'Live train map', words: 'trains railway rail', note: 'trains in Finland, Norway, Spain, the US and more', source: 'the railways’ own open feeds', at: [60.5, 25, 900000],
     lead: 'Trains moving now in Finland, Norway, Spain, Ireland, parts of the United States and Australia.', not: 'Only railways that publish open positions are shown. For timetables use the operator.' },
   { id: 'transit', slug: 'buses-and-trams', topic: MOVE, token: 'j', name: 'Live bus and tram map', words: 'bus buses tram metro transit', note: 'city transit vehicles', source: 'the transit agencies’ own open feeds', at: [42.36, -71.06, 60000],
@@ -38,8 +38,6 @@ export const LAYERS = [
     lead: 'Satellites and space stations circling a 3D globe. Pick one to follow it.', not: 'Positions are calculated from published orbits; nobody here tracks the satellites.' },
   { id: 'rocket-launches', slug: 'rocket-launches', topic: SPACE, token: 'x', name: 'Rocket launches', words: 'rocket launch space missions', note: 'launches of the last 30 days', source: 'Launch Library 2, The Space Devs',
     lead: 'Recent rocket launches, each placed at its launch site with its mission.', not: 'Launch details can change after a flight.' },
-  { id: 'recent-imagery', slug: 'satellite-pictures', topic: SPACE, token: '1', name: 'Recent satellite pictures', words: 'satellite imagery sentinel landsat', note: 'new pictures of any place', source: 'NASA GIBS, and Copernicus Sentinel-2', at: [49.28, -123.12, 60000],
-    lead: 'The newest satellite pictures of a place you choose, laid over the globe.', not: 'Zoom to a place, press USE VIEW, then pick a day with little cloud.' },
   { id: 'wildlife-sightings', slug: 'whales', topic: SEA, token: '9', name: 'Whale sightings', words: 'whale orca dolphin wildlife', note: 'Salish Sea reports', source: 'Acartia', at: [48.5, -123.5, 600000],
     lead: 'Whales and other sea mammals reported around Seattle and Vancouver Island.', not: 'Reports come from people, and places are rounded. Give whales room.' },
   { id: 'shipwrecks', slug: 'shipwrecks', topic: SEA, token: '01', name: 'Shipwreck map', words: 'shipwreck wrecks sunken ships', note: 'recorded wrecks', source: 'EMODnet and Wikidata',

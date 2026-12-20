@@ -14,19 +14,20 @@ import { SITE_NAME } from '../../config.mjs';
       <tr><td>Camera pictures</td><td>Hong Kong and Iceland</td><td>Every other camera is a link to its owner, because the terms we read do not clearly cover its pictures</td></tr>
       <tr><td>Earthquakes, disaster alerts (GDACS), natural events (NASA EONET), US weather alerts</td><td>Worked</td><td>Read in your browser from the source</td></tr>
       <tr><td>Satellites, launches, active fires, fire perimeters, storms, wind, shipwrecks, restricted airspace</td><td>Worked</td><td>Fetched from the source by the map server; each layer shows its own data time</td></tr>
-      <tr><td>Data centers, dams, mapped installations</td><td>Worked</td><td>Bundled with the map</td></tr>
+      <tr><td>Data centers, dams, mapped installations</td><td>Worked</td><td>From OpenStreetMap; data centers and dams are bundled with the map</td></tr>
       <tr><td>NASA recent imagery</td><td>Worked</td><td>Zoom in, switch it on, press Use view, then Show on a day with little cloud</td></tr>
       <tr><td>Directions</td><td>Worked</td><td>Drive, cycle or walk, up to 600 km. Your two points go to FOSSGIS (OpenStreetMap routing, Germany)</td></tr>
       <tr><td>Street-level photo lines (Mapillary), sea marks</td><td>Worked</td><td>Zoom in to a city or harbour first</td></tr>
       <tr><td>Street traffic</td><td>Not real cars</td><td>Without a traffic key the project draws simulated vehicles (VEH labels) on the streets</td></tr>
       <tr><td>Ski pistes</td><td>Worked</td><td>Run lines from OpenSnowMap; move to a ski area first (we looked at the Alps)</td></tr>
-      <tr><td>Rain radar (contiguous US), satellite clouds, lightning density</td><td>Worked</td><td>Read in your browser from NOAA; clouds can show square edges where its pictures meet</td></tr>
+      <tr><td>Rain radar (contiguous US), satellite clouds, lightning density</td><td>Worked</td><td>From NOAA, through our map server; clouds can show square edges where its pictures meet</td></tr>
       <tr><td>Buses, trams and trains</td><td>Works</td><td>Operators that publish open positions; every other operator is left out</td></tr>
       <tr><td>Bike share</td><td>Not available</td><td>Some operators' terms do not allow it</td></tr>
       <tr><td>Radio stations, world news</td><td>Worked</td><td>Fetched from the source by the map server; local news needs a key</td></tr>
       <tr><td>Flights</td><td>Works</td><td>Worldwide positions from the OpenSky Network (free for non-commercial use), with adsb.lol (ODbL)</td></tr>
       <tr><td>Ships</td><td>Some waters</td><td>Ships show only inside 14 busy-water areas (Open Waters AIS), not the open ocean</td></tr>
-      <tr><td>Military aircraft, air quality</td><td>Works</td><td>Aircraft from adsb.lol; air quality from OpenAQ stations and the Open-Meteo model</td></tr>
+      <tr><td>Military aircraft</td><td>Works</td><td>From adsb.lol</td></tr>
+      <tr><td>Air quality</td><td>Slow</td><td>A few OpenAQ stations appear at a time; the Open-Meteo model fills in where no station is near</td></tr>
       <tr><td>Wildlife (except Salish Sea whales), submarine cables, mapped plate-reader cameras</td><td>Not available</td><td>Needs terms we cannot meet</td></tr>
       <tr><td>Google photorealistic 3D buildings, voice assistant</td><td>Not available</td><td>Needs your own keys in your own copy</td></tr>
     </tbody>

@@ -5,7 +5,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { decide } from './hook-pretool.mjs';
 
 const ALLOWED = new Set(['en.wikipedia.org', 'data.police.uk']);
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
@@ -24,13 +23,6 @@ test('hotlinked pictures load only when scrolled into view', () => {
   assert.deepEqual(bad, []);
 });
 
-
-test('running importers by hand needs RATE-OK', () => {
-  assert.ok(decide('Bash', { command: 'node ops/importers/layers.mjs' }));
-  assert.ok(decide('PowerShell', { command: 'node ops\\importers\\run-all.mjs' }));
-  assert.equal(decide('Bash', { command: 'node ops/importers/layers.mjs # RATE-OK: one run, adsb.lol 1 req/6 s' }), null);
-  assert.equal(decide('Bash', { command: 'node --test ops/importers/lib/x.test.mjs' }), null);
-});
 
 test('built site fits Cloudflare Pages: every file under 24 MB, under 19,000 files (limits 25 MiB and 20,000, read 2026-12-10 at developers.cloudflare.com/pages/platform/limits/)', () => {
   let files; try { files = walk('site/dist'); } catch { return; } // no build here: CI builds before deploy

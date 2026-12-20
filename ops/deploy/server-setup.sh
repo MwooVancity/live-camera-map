@@ -52,7 +52,7 @@ old="$(docker image inspect ga-map:current --format '{{.Id}}' 2>/dev/null || tru
 # Free keys (AISSTREAM_API_KEY, FIRMS_MAP_KEY, MAPILLARY_CLIENT_TOKEN, OPENAQ_API_KEY) and TUNNEL_TOKEN arrive as environment variables
 # from the deploy workflow (`sudo -E`); compose reads them from the environment, so they are never written to disk here.
 profile=""; [ -n "${TUNNEL_TOKEN:-}" ] && profile="--profile tunnel"
-# Finished build with our layers and God's Atlas name, not the Vite dev server (owner 2026-12-11 kept the server; SPEC S16).
+# Finished build with the God's Atlas name, not the Vite dev server (owner 2026-12-11 kept the server; SPEC S16).
 files="-f ops/deploy/docker-compose.yml -f ops/deploy/docker-compose.preview.yml"
 # 12-17: build both images FIRST (engine base, then our finished map). A failed build or restricted-data check stops here,
 # before any container is replaced, so the running map keeps serving (set -e above ends the script).
