@@ -24,10 +24,37 @@ for (const l of LAYERS) {
   await p.waitForTimeout(22000);
   const said = await p.evaluate(() => { const d = window.__godsEyeView?.dataManager; return d ? d.getAll().filter((x) => x.enabled).map((x) => `${x.id}: ${x.stats?.count ?? '?'}${x.stats?.error ? ' ERROR' : ''}${x.stats?.sourceUnavailable ? ' UNAVAILABLE' : ''}`).join(', ') : 'engine did not start'; });
   await p.screenshot({ path: join(dir, `${l.slug}.png`) });
-  rows.push(`| ${l.slug} | ${said} | ${l.slug}.png | (a person or critic writes one plain line here) |`);
+  // USE it like a visitor (owner 12-20: a loaded page and one screenshot is not using the layer): close the Stories card, click the first
+  // item in the layer's list, look at the card that opens, zoom in on the globe, then switch the layer off and on again.
+  const used = [], bad = [];
+  p.on('pageerror', (e) => bad.push(e.message.slice(0, 80)));
+  const not = p.getByText('NOT NOW', { exact: true }); if (await not.count()) { await not.first().click().catch(() => {}); used.push('closed Stories card'); }
+  const row = p.locator('button:has-text(" km")').first();
+  if (await row.count()) {
+    const before = await p.locator('body').innerText();
+    await row.click().catch(() => {}); await p.waitForTimeout(5000);
+    const after = await p.locator('body').innerText();
+    used.push(after !== before ? 'clicked first list item: panel changed' : 'clicked first list item: NOTHING CHANGED');
+    await p.screenshot({ path: join(dir, `${l.slug}-card.png`) });
+  } else used.push('no list item to click');
+  await p.mouse.move(720, 450); for (let i = 0; i < 6; i++) { await p.mouse.wheel(0, -500); await p.waitForTimeout(400); }
+  await p.waitForTimeout(6000); used.push('zoomed in 6 wheel steps'); await p.screenshot({ path: join(dir, `${l.slug}-zoom.png`) });
+  // the desperate visitor also: taps the globe itself, tries Follow and Enter Cockpit on a flight, searches for the layer, presses play on the timeline
+  await p.mouse.click(720, 450).catch(() => {}); await p.waitForTimeout(3000); used.push('clicked the globe centre'); await p.screenshot({ path: join(dir, `${l.slug}-click.png`) });
+  for (const [label, name] of [['FOLLOW', 'follow'], ['ENTER COCKPIT', 'cockpit']]) {
+    const b2 = p.getByText(label, { exact: false }).first();
+    if (await b2.count() && await b2.isVisible().catch(() => false)) { await b2.click().catch(() => {}); await p.waitForTimeout(7000); used.push(`pressed ${label}`); await p.screenshot({ path: join(dir, `${l.slug}-${name}.png`) }); break; }
+  }
+  await p.keyboard.press('Control+K').catch(() => {}); await p.keyboard.type(l.name.split(' ')[0], { delay: 40 }).catch(() => {}); await p.waitForTimeout(2500);
+  used.push(`searched "${l.name.split(' ')[0]}"`); await p.screenshot({ path: join(dir, `${l.slug}-search.png`) }); await p.keyboard.press('Escape').catch(() => {});
+  const play = p.locator('button:has-text("play_arrow")').first();
+  if (await play.count() && await play.isVisible().catch(() => false)) { await play.click().catch(() => {}); await p.waitForTimeout(5000); used.push('pressed play on the timeline'); await p.screenshot({ path: join(dir, `${l.slug}-play.png`) }); await play.click().catch(() => {}); }
+  const toggled = await p.evaluate(async () => { const d = window.__godsEyeView.dataManager; const ids = d.getAll().filter((x) => x.enabled).map((x) => x.id); if (!ids[0]) return 'nothing on to toggle'; await d.setEnabled(ids[0], false); await new Promise((r) => setTimeout(r, 1500)); const off = d.isEnabled(ids[0]); await d.setEnabled(ids[0], true); await new Promise((r) => setTimeout(r, 4000)); return `${ids[0]} off=${!off ? 'yes' : 'NO'} then on=${d.isEnabled(ids[0]) ? 'yes' : 'NO'}`; }).catch((e) => 'toggle failed ' + String(e).slice(0, 40));
+  used.push('toggled ' + toggled);
+  rows.push(`${l.slug.padEnd(22)} USED: ${used.join('; ')}${bad.length ? '; PAGE ERRORS ' + bad.join(' | ') : ''} || engine says ${said} || pictures ${l.slug}*.png || SEES: (a person or critic writes one plain line here)`);
   console.log(l.slug.padEnd(22), said);
   await ctx.close();
 }
 await b.close();
-writeFileSync(join(dir, 'index.txt'), `# Layer walk ${day} on ${base}\n\nOne row per layer page. The last column is filled in by someone who LOOKED at the picture.\n\n| layer | engine says | picture | what a visitor sees |\n|---|---|---|---|\n${rows.join('\n')}\n`);
+writeFileSync(join(dir, 'index.txt'), `# Layer walk ${day} on ${base}\n\nOne row per layer page. The last column is filled in by someone who LOOKED at the picture.\n\n${rows.join('\n')}\n`);
 console.log('wrote', join(dir, 'index.txt'));

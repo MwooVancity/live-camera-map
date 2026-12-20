@@ -32,8 +32,10 @@ export function layerWalkProblem(reply, cwd, resultText) {
   if (!resultText.includes(text.slice(0, 40).toLowerCase())) return 'the layer walk was not read this turn (a tool result must show it: cat it)';
   if (age > 12 * 3600e3 || age < -60e3) return 'the layer walk is stale or future-dated: walk again';
   if (text.includes(WALK_PLACEHOLDER)) return 'some layers still have no visitor line';
-  const missing = slugsOf(cwd).filter((slug) => !text.split('\n').some((l) => l.trimStart().startsWith(slug) && l.trim().length > slug.length + 14));
-  return missing.length ? `these layers have no visitor line: ${missing.slice(0, 6).join(', ')}` : '';
+  // owner 12-20: a loaded page and a screenshot is not using the layer: every slug line must say what was USED (clicked, zoomed, toggled) and what the visitor SEES
+  const ok = (slug) => text.split('\n').some((l) => l.trimStart().startsWith(slug) && /\bused:\s*\S+/i.test(l) && /\bsees:\s*\S+(?:\s+\S+){2,}/i.test(l));
+  const missing = slugsOf(cwd).filter((slug) => !ok(slug));
+  return missing.length ? `these layers have no USED: and SEES: line (use the layer, then say what a visitor sees): ${missing.slice(0, 6).join(', ')}` : '';
 }
 // entries: parsed transcript lines. Returns a reason string to block, or null.
 // 12-17 audit #37: a proof must be a result, not a word. A named file must exist on disk (cwd); a bare `backticked` word
