@@ -18,21 +18,19 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
 
 ## Next (top to bottom; the Stop hook reads this heading)
 1. WAITING 2026-12-20 on: GitHub's daily engine run (about 15:00 to 16:00 UTC; a hand-started one moves nothing). S25 S26: time its server deploy, read every job. Timed after the cut: server 2 min 55 s and 2 min 0 s (runs 50605343232, 50605977001), pages 1 min 38 s (50605649013; was 29 min).
-2. S41: 12-20 live and checked (commit 3819145e, "SHIPPED AND CHECKED"): home, layer list, 26 layer pages, 404 in the new look; phone search fixed; globe links name the map (no Google key message). Globe button 2.6 s phone-size, 2.9 s desktop. Visitor check run 50613001712 (old pictures): 0 errors.
+2. WAITING 2026-12-20 on: GitHub visitor check run 50624568831 (about 25 min). S41: 12-20 live and checked (commit 3819145e, "SHIPPED AND CHECKED"): home, layer list, 26 layer pages, 404 in the new look; phone search fixed; globe links name the map (no Google key message). Globe button 2.6 s phone-size, 2.9 s desktop. Visitor check run 50613001712 (old pictures): 0 errors.
    Left: read the new visitor check run 50624568831 (it waits until the globe is drawn) and look at its pictures; fix what it finds.
-3. S18: BA Ecobici bike share: terms read 12-20. The operator's feed states no licence, the city's own copies are CC BY 2.5 AR. Needs a row only if bike share is ever switched on: our server refuses the whole route. WAITING 2026-12-20 on: the owner switching bike share on.
-7. S28: new logo mark (a desk globe, 12-20; the ring read as an eye). Left: look at it live on the pages and on the globe, phone + desktop.
+3. S18: BA Ecobici bike share: terms read 12-20. The operator's feed states no licence, the city's own copies are CC BY 2.5 AR. Needs a row only if bike share is ever switched on: our server refuses the whole route. WAITING 2027-01-31 on: the owner switching bike share on.
 8. S40: final ChatGPT review: zip of the code without secrets, screenshots beside the engine, and the question why nobody said "use the engine itself". Open rows: docs/chatgpt-prompts/actions.json (P11 phone performance and the no-WebGL fallback on a real phone; W6, W7, G6, G7).
-9. S40: at go-live, before noindex comes off: index allowlist, sitemap, robots and canonicals on the launch build; re-read the Esri terms before any ads.
+9. WAITING 2027-01-31 on: go-live (Mike). S40: before noindex comes off: index allowlist, sitemap, robots and canonicals on the launch build; re-read the Esri terms before any ads.
    Checked on the build 12-20: titles, descriptions, H1s and canonicals unique. /map/ only forwards to the globe, so it is out of the index and the sitemap (site/tests/seo-launch.test.mjs).
    Risk (S9): the 26 layer pages are about 60 to 115 words on one template; Google may treat them as thin. Ask the final review which ones to index; index only those, never pad.
 10. WAITING 2026-12-13 on: Datalastic, AISHub and VesselFinder replies (whole-world ships). UCDP token asked 12-15.
 
 ### Owner (only Mike can do these)
 11. OWNER decide: an AI key for the globe's chat (costs money per use, needs a cap). Without it the chat shows an error to visitors.
-12. S5: new home page 12-20 (globe fills the first screen). The old picture and its OpenStreetMap approval question are gone: NASA pictures are allowed. Left: look at it live, phone + desktop.
 19. S5: one pass over about, privacy, globe, sources and the header: tap sizes (breadcrumb 17 px, body links 20 px) and /sources/ at 320 px (licence column cuts words). Test: add those pages to tests/browser/narrow-screens.test.mjs.
-13. OWNER decide: hide the engine's "Map Stories" card? It covers half the globe on a phone, first visit only. Engine default, so it stays until you say yes.
+13. OWNER decide: hide the engine's "Map Stories" card? It covers half the globe on a phone, first visit only. Mike 12-20: "Why are you hiding it? That's not the root issue." So it stays; not asked again.
     Google 3D buildings: Mike 12-20: yes, "use the 1000 free". Google's pages read 12-20: 1,000 globe opens a month free per billing account, then $6 per 1,000; a lowered daily quota is the hard stop, a budget is not.
     OWNER: Google billing account + Map Tiles API key (a secret: only Mike creates it). Then Claude wires it like Mapillary (ARG in ops/deploy/map.Dockerfile, compose, server-deploy.yml secret), tests the fallback when Google refuses, sets quota 30 a day.
     OWNER decide: SeeSat-L satellites stay off unless you say post; Mapillary terms.

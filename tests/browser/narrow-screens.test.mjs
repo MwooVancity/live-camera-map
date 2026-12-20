@@ -9,7 +9,7 @@ const dist = new URL('../../site/dist/', import.meta.url).pathname.replace(/^\/(
 const { LAYERS, layerPage } = await import('../../site/src/lib/layers.mjs');
 let chromium = null; try { chromium = createRequire(new URL('../../site/package.json', import.meta.url))('playwright').chromium; } catch { /* no browser library: skipped below */ }
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2' };
-const routes = ['/', '/layers/', '/404.html', '/globe/', '/about/', ...LAYERS.map(layerPage)];
+const routes = ['/', '/layers/', '/404.html', '/globe/', '/about/', '/privacy/', '/sources/', ...LAYERS.map(layerPage)];
 
 test('every page fits a 320 and a 360 px screen; no card word is cut', { skip: !process.env.CI && (!chromium || !existsSync(dist)) && 'no playwright or no site/dist', timeout: 240000 } /* on GitHub (CI) a missing browser library or build FAILS, never skips: run 12-20 would have stayed green with the guard doing nothing */, async () => {
   assert.ok(chromium && existsSync(dist), 'no playwright or no site/dist');
@@ -93,6 +93,26 @@ test('card rows are full on wide screens', { skip: !process.env.CI && (!chromium
     await p.goto('https://godsatlas.com' + r, { waitUntil: 'load' });
     const bad = await p.evaluate(() => [...document.querySelectorAll('ul.h-cards')].flatMap((ul) => { const right = ul.getBoundingClientRect().right, rows = {}; for (const c of ul.children) { const q = c.getBoundingClientRect(); (rows[Math.round(q.top)] ||= []).push(q.right); } return Object.values(rows).filter((rr) => Math.abs(Math.max(...rr) - right) > 2).map((rr) => `${ul.children.length} cards, a row ends ${Math.round(right - Math.max(...rr))}px short`); }));
     if (bad.length) problems.push(`${r} at ${w}: ${bad.join('; ')}`);
+    await p.close();
+  }
+  await b.close();
+  assert.deepEqual(problems, []);
+});
+
+// 12-20: the breadcrumb links ("Home", "Layers") are tap targets: 44 px tall on a phone, on every kind of page.
+test('breadcrumb links are 44 px tall on a phone', { skip: !process.env.CI && (!chromium || !existsSync(dist)) && 'no playwright or no site/dist', timeout: 120000 }, async () => {
+  assert.ok(chromium && existsSync(dist), 'no playwright or no site/dist');
+  const b = await chromium.launch(), problems = [];
+  for (const r of ['/layers/', '/layers/wind/', '/about/', '/privacy/', '/sources/', '/globe/', '/404.html']) {
+    const p = await b.newPage({ viewport: { width: 390, height: 844 } });
+    await p.route('https://godsatlas.com/**', (x) => {
+      let f = join(dist, decodeURIComponent(new URL(x.request().url()).pathname));
+      if (existsSync(f) && statSync(f).isDirectory()) f = join(f, 'index.html');
+      return existsSync(f) ? x.fulfill({ status: 200, contentType: T[extname(f)] || 'application/octet-stream', body: readFileSync(f) }) : x.fulfill({ status: 404, body: '' });
+    });
+    await p.goto('https://godsatlas.com' + r, { waitUntil: 'load' });
+    const m = await p.evaluate(() => { const a = [...document.querySelectorAll('nav.crumbs a')]; return { n: a.length, small: a.filter((e) => e.getBoundingClientRect().height < 43.5).map((e) => e.textContent) }; });
+    if (!m.n) problems.push(`${r}: no breadcrumb link`); if (m.small.length) problems.push(`${r}: breadcrumb link under 44 px: ${m.small.join(' | ')}`);
     await p.close();
   }
   await b.close();

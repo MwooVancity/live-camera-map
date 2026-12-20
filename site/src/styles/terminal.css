@@ -111,7 +111,8 @@ main button:focus-visible, main a:focus-visible, main select:focus-visible, main
 /* tables */
 main table { border: 0; background: none; padding: 0; }
 main th { font: 500 0.78rem/1.4 var(--font-mono); letter-spacing: 1.2px; text-transform: uppercase; color: var(--label); border-bottom: 1px solid var(--glass-line); padding: 8px 12px 8px 0; }
-main td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); }
+main td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); overflow-wrap: normal; } /* a word is never cut: the table scrolls inside its own box */
+nav.crumbs:not(#x) a { display: inline-flex; align-items: center; min-height: 44px; } /* breadcrumb links are tap targets */
 
 /* links: no underline in lists, chips, nav; a faint line inside sentences (accessibility) */
 main a { text-decoration: none; }
