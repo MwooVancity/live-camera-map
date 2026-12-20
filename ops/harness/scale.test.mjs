@@ -32,13 +32,6 @@ test('running importers by hand needs RATE-OK', () => {
   assert.equal(decide('Bash', { command: 'node --test ops/importers/lib/x.test.mjs' }), null);
 });
 
-test('every importer retry loop stops on 429/403', () => {
-  const dir = 'ops/importers';
-  const files = walk(dir).filter((p) => /\.mjs$/.test(p) && !/\.test\.mjs$/.test(p));
-  const bad = files.filter((f) => { const t = readFileSync(f, 'utf8'); return /catch \(e\) \{ err = e;/.test(t) && !/HTTP \(429\|403\)/.test(t); });
-  assert.deepEqual(bad, [], 'a retry loop must break on HTTP 429/403 (they asked us to stop)');
-});
-
 test('built site fits Cloudflare Pages: every file under 24 MB, under 19,000 files (limits 25 MiB and 20,000, read 2026-12-10 at developers.cloudflare.com/pages/platform/limits/)', () => {
   let files; try { files = walk('site/dist'); } catch { return; } // no build here: CI builds before deploy
   const big = files.filter((f) => statSync(f).size > 24e6);

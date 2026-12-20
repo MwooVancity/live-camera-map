@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { BRAND } from '../src/lib/layer-pages.mjs';
+const BRAND = /god['’`]?s?[\s-]*eye/i;
 
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]);
 test('the brand scrub catches every spelling', () => { for (const s of ["God's eye", 'GODS EYE', 'god’s-eye', 'Gods Eye', 'God Eye']) assert.match(s, new RegExp(BRAND.source, 'i')); });

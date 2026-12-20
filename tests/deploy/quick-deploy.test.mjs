@@ -1,16 +1,11 @@
-// Owner 12-17: "Shouldn't it only take a few minutes? It's a code change." A hand-started production deploy reuses the
-// last deploy's feeds and camera health; only the daily schedule (or refresh=true) fetches again.
+// Owner 12-17: "Shouldn't it only take a few minutes? It's a code change." One build, one deploy, nothing fetched.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const y = readFileSync(new URL('../../.github/workflows/production.yml', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
-const stepIf = (name) => { const i = y.indexOf(`- name: ${name}`); assert.ok(i > 0, name); return y.slice(i, y.indexOf('\n      - ', i + 1)); };
-
-test('the layer feeds are refreshed on every deploy (12-17: a reused saved copy shipped 7-day-old quakes live), and a failed refresh turns the run red', () => {
-  const f = stepIf('Refresh the layer feeds');
-  assert.doesNotMatch(f, /\n        if:/); assert.match(f, /run: node ops\/importers\/layers\.mjs/);
-  assert.match(y, /steps\.importers\.outcome == 'failure'/);
+test('the deploy fetches no data: the engine does that for each visitor (owner 12-20, host only)', () => {
+  assert.doesNotMatch(y, /importers|layers\.json|OPENAQ|EIA_KEY|NPS_API|OCM_KEY/);
 });
 
 test('production runs once a day: no rebuild-chain, no job that re-dispatches it (owner 12-17 "we can do once a day")', async () => {

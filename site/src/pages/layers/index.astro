@@ -1,35 +1,19 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { SITE_NAME } from '../../config.mjs';
-import { LAYERS, SEEN, layerUrl } from '../../lib/layers.mjs';
-import { SILOS, layerCounts } from '../../lib/layer-pages.mjs';
-import { layerRegistry, CATEGORIES, NOTES, PAGE_ONLY } from '../../lib/layer-registry.mjs';
-// Beats Argos by: one free list of every layer on the globe, by topic, with what it shows and its source (redesign R2).
-const REG = layerRegistry().filter((c) => c.status === 'built' && c.category !== 'cameras');
-const TOPICS = CATEGORIES.map((k) => ({ ...k, slug: k.hub.split('/').filter(Boolean).pop(), cards: REG.filter((c) => c.category === k.id) })).filter((t) => t.cards.length);
-const COUNTS = layerCounts();
-const noteOf = (c) => LAYERS.find((l) => l.id === c.id)?.note || NOTES[c.id] || '';
+import { LAYERS, TOPICS, layerPage, layerUrl } from '../../lib/layers.mjs';
+const slug = (t) => t.toLowerCase().replace(/[^a-z]+/g, '-');
 ---
-<Base title={`Map layers: weather, quakes, fires, satellites, airspace | ${SITE_NAME}`} description="Every map layer that works here, by topic: weather alerts, earthquakes, wildfires, satellites, launches, airspace, data centers, dams and shipwrecks. Free, no account." route="/layers/" crumbs={[{ name: 'Layers', route: '/layers/' }]}>
+<Base title={`Map layers: earthquakes, weather, flights, ships, satellites | ${SITE_NAME}`} description="Every layer on the 3D globe, by topic, with what it shows and who provides the data. Free, no account." route="/layers/" crumbs={[{ name: 'Layers', route: '/layers/' }]}>
   <h1>Map layers</h1>
-  <p>Read the list, then open the same layer on the 3D globe. No account.</p>
-  <p class="meta" data-layer-count={COUNTS.live}>{COUNTS.line} {SILOS.length} topic pages.</p>
-  {SILOS.map((x) => (
-    <section class="panel">
-      <h2><a href={`/layers/${x.slug}/`}>{x.name}</a></h2>
-      <p>{x.lead}</p>
-      <ul class="road-chips" aria-label={`${x.name} on the globe`}>{x.layers.map((id) => LAYERS.find((l) => l.id === id)).map((l) => <li><a href={layerUrl(l)}>{l.name}</a></li>)}</ul>
-    </section>
-  ))}
-  <h2 id="all">Everything on the globe, by topic</h2>
-  <ul class="road-chips" aria-label="Topics">{TOPICS.map((t) => <li><a href={`#${t.slug}`}>{t.name} ({t.cards.length})</a></li>)}</ul>
+  <p>{LAYERS.length} layers, free, no account. Pick one to see it on the 3D globe.</p>
+  <ul class="road-chips" aria-label="Topics">{TOPICS.map((t) => <li><a href={`#${slug(t)}`}>{t}</a></li>)}</ul>
   {TOPICS.map((t) => (
     <section class="panel">
-      <h3 id={t.slug}>{t.name}</h3>
-      <ul class="lrows">{t.cards.map((c) => { const l = LAYERS.find((x) => x.id === c.id); return <li>{l ? <a class="lname" href={l.page}>{c.name}</a> : PAGE_ONLY[c.id] ? <a class="lname" href={PAGE_ONLY[c.id]}>{c.name}</a> : <span class="lname">{c.name}</span>}{!PAGE_ONLY[c.id] && <a class="lglobe" href={l ? layerUrl(l) : '/map/'}>Globe ›</a>}<span class="lnote">{noteOf(c)}</span></li>; })}</ul>
-      <a class="ltop" href="#all">Back to topics</a>
+      <h2 id={slug(t)}>{t}</h2>
+      <ul class="lrows">{LAYERS.filter((l) => l.topic === t).map((l) => <li><a class="lname" href={layerPage(l)}>{l.name}</a><a class="lglobe" href={layerUrl(l)} aria-label={`${l.name} on the globe`}>Globe ›</a><span class="lnote">{l.note}</span></li>)}</ul>
     </section>
   ))}
-  <p class="meta">Each layer was opened and seen working on {SEEN}; a source can fail later. Ships show only inside 14 busy-water areas (<a href="/layers/ships/">ship list</a>, <a href="/globe/">what works and what does not</a>). The globe is built on an open-source 3D engine.</p>
+  <p class="meta">The globe runs on an open-source 3D engine and has more to turn on. <a href="/globe/">What the globe shows and what it does not</a></p>
 </Base>
-<style>section.panel { margin: 16px 0; } ul.lrows { list-style: none; padding: 0; } ul.lrows li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; padding: 6px 0; border-bottom: 1px solid var(--line); } ul.lrows .lname { flex: 1; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; } ul.lrows .lglobe { min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px; font: 600 0.8rem var(--font-mono); text-decoration: none; } ul.lrows .lnote { flex-basis: 100%; font: 0.92rem/1.4 var(--font-body); color: var(--mut); margin-top: -8px; padding-bottom: 8px; } ul.lrows li { padding: 2px 0; } a.ltop { display: inline-flex; min-height: 44px; align-items: center; }</style>
+<style>section.panel { margin: 16px 0; } ul.lrows { list-style: none; padding: 0; } ul.lrows li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; padding: 2px 0; border-bottom: 1px solid var(--line); } ul.lrows .lname { flex: 1; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; } ul.lrows .lglobe { min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px; font: 600 0.8rem var(--font-mono); text-decoration: none; } ul.lrows .lnote { flex-basis: 100%; font: 0.92rem/1.4 var(--font-body); color: var(--mut); margin-top: -8px; padding-bottom: 8px; }</style>

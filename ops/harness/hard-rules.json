@@ -2,83 +2,19 @@
   "_note": "Hard rules from the ChatGPT review 2026-12-10 (docs/chatgpt-prompts/2026-12-10-be-like-gev-master-answer.md section 5). A rule is 'built' only when its guard file exists and fails on the mistake. ops/harness/hard-rules.test.mjs checks this file; the number of 'todo' rules may only go down. Work them top to bottom.",
   "rules": [
     {
-      "id": "R1",
-      "rule": "Every data job has one valid engine destination (engine layer with a one-click route, or a Data Library entry).",
-      "guard": "tests/registry/layer-looks.test.mjs",
-      "status": "built",
-      "catches": "dot globe counted as done; 4 mappings with no route; heat mapped to the wrong layer",
-      "spec": "S11"
-    },
-    {
-      "id": "R7",
-      "rule": "Engine entries only from sources whose EVERY licence row is on, shippable and names real terms.",
-      "guard": "tests/registry/engine-layers.test.mjs",
-      "status": "built",
-      "catches": "privacy page used as licence link; only first licence row checked",
-      "spec": "S18"
-    },
-    {
       "id": "R8",
-      "rule": "Overpass (public allowed again, owner 12-12) one query at a time with RATE-OK; no retry on 429/403; hand-run importers need RATE-OK.",
+      "rule": "Overpass one query at a time with RATE-OK; no retry on 429/403.",
       "guard": "ops/harness/politeness.test.mjs",
       "status": "built",
-      "catches": "Overpass IP ban 2026-12-09; back-to-back requests over a host published limit (data/host-limits.json, tests/conditions/host-limits.test.mjs)",
+      "catches": "Overpass IP ban 2026-12-09",
       "spec": "S21"
     },
     {
       "id": "R2",
-      "rule": "A layer is not done until a browser opens its route or lib= token in the real engine and sees it drawn (desktop + phone screenshot). Acceptance (A8) = that layer's OWN report entry, status ok and card seen, per view (acceptance() in ops/deploy/layers-spec.mjs, tested by tests/registry/layers-spec.test.mjs); card = a real click opens the engine selection, per run in data/browser-proof.json (ops/reports/browser-proof.mjs, tests/registry/browser-proof.test.mjs); open-globe 4/4 never counts.",
+      "rule": "A layer is not done until a browser opens its page link in the real engine and sees it drawn (desktop + phone screenshot).",
       "guard": "tests/browser/engine-layers.browser.test.mjs",
       "status": "built",
       "catches": "12-10/11: 46 layers counted done while visitors could not see them; live map was a dev server without them. Runs in .github/workflows/browser-layers.yml (desktop + phone screenshots, report.json).",
-      "spec": "S11"
-    },
-    {
-      "id": "R4",
-      "rule": "Shapes our data already holds (fire outlines) reach the engine as areas, never dots.",
-      "guard": "tests/registry/geometry.test.mjs",
-      "status": "built",
-      "catches": "12-10: engine-data turned fire outlines into dots.",
-      "spec": "S11"
-    },
-    {
-      "id": "R4b",
-      "rule": "German weather warnings (dwdwarn) keep their area outlines from the importer to the engine.",
-      "guard": "tests/registry/geometry-areas.test.mjs",
-      "status": "built",
-      "catches": "12-10: dwdwarn importer reduced warning polygons to centre points.",
-      "spec": "S11"
-    },
-    {
-      "id": "R4c",
-      "rule": "Warning areas (alerts, floodeng, jmawarn, wmowarn) keep their polygons from the importer, and camera/photo layers show their picture in the engine card. Photos: the engine Data Library manifest has no image display field (DISPLAY_KEYS in the engine library manifest.js), so our features carry a `photo` field (engine-data geojson route, first https picture) and a build-time patch (ops/deploy/gev-static.vite.config.mjs addPhotoHero) shows it in the card's photo hero. wmowarn has no polygon in its source feed (wmo_all.json) and stays a point.",
-      "guard": "tests/registry/geometry-areas-rest.test.mjs",
-      "status": "built",
-      "catches": "importer reduces warning polygons to centre points; camera layers lose their pictures",
-      "spec": "S12"
-    },
-    {
-      "id": "R5",
-      "rule": "Validate data before publishing: no 0,0, no duplicates, values in range, dates sane.",
-      "guard": "tests/registry/data-quality.test.mjs",
-      "status": "built",
-      "catches": "12-10: argo 34 at 0,0; bolides 7 past the date line (wrapped); exact duplicates meteors 50, alerts 162, dwdwarn 6. NOT yet checked: per-field value ranges (meteor magnitude -55) and near-duplicates (news). Gate: ops/importers/layers.mjs clean().",
-      "spec": "S19"
-    },
-    {
-      "id": "R6",
-      "rule": "Never show stale data as current; one clock per build; true age visible.",
-      "guard": "tests/registry/freshness.test.mjs",
-      "status": "built",
-      "catches": "old source time + new fetch counted as fresh; future times; per-page clocks (12-10 orphan page). Prints the stale list each run. 12-14: slow data stays shown with its date and a stale line (topic pages name each missing list and why); only LIVE_ONLY parts are hidden when out of date. Guard also site/tests/ago.test.mjs.",
-      "spec": "S20"
-    },
-    {
-      "id": "R3",
-      "rule": "An engine mapping must draw the SAME data as our job (declared data contract, sample rows checked).",
-      "guard": "tests/registry/mapping-contract.test.mjs",
-      "status": "built",
-      "catches": "heat -> local-firms",
       "spec": "S11"
     },
     {
@@ -106,44 +42,12 @@
       "spec": "S25"
     },
     {
-      "id": "R12",
-      "rule": "Weekly automatic 'what are we still missing' report (jobs, engine layers, licences, freshness, browser results, candidates), triggered from the server, alert if missing.",
-      "guard": "ops/reports/atlas-gap.mjs",
-      "status": "built",
-      "catches": "owner having to ask what is missing",
-      "spec": "S40"
-    },
-    {
-      "id": "R13",
-      "rule": "A map layer whose file has 0 features shows 'not available yet' with the reason on /map/, never a silent empty globe.",
-      "guard": "site/tests/empty-layers.test.mjs",
-      "status": "built",
-      "catches": "airquality opened as an empty globe with no word why (T2 2026-12-12)",
-      "spec": "S15"
-    },
-    {
       "id": "R14",
       "rule": "site.yml clones the pinned upstream map before building, no step has continue-on-error, and the deploy gate reads the site.yml JOB conclusion (jobs[0].conclusion = success).",
       "guard": "ops/harness/site-ci.test.mjs",
       "status": "built",
       "catches": "12-08: site.yml had no map clone; every build failed yet showed green and the deploy gate read the run (failures.jsonl). The site.yml before 60ce540 fails this test.",
       "spec": "S26"
-    },
-    {
-      "id": "R15",
-      "rule": "Every engine data file says sourceCount and keptCount; a cut (kept < source) sets capped and puts a note on every card.",
-      "guard": "tests/registry/data-integrity.test.mjs",
-      "status": "built",
-      "catches": "12-12 round2-attack A1: evocm silently cut to 20000 of 121517+ rows (MAX in engine-data/[id].geojson.js).",
-      "spec": "S40"
-    },
-    {
-      "id": "R16",
-      "rule": "The engine draws first. A layer we supply (ga- entry) is the last resort and ships only with a design row in data/our-drawn.json: engine searched, why ours, design, a real screenshot looked at, date.",
-      "guard": "tests/registry/our-drawn.test.mjs",
-      "status": "built",
-      "catches": "12-13 agency walkthrough: map card showed only our fetch time, internal fields listed as facts, legends with missing colours, no legends on picture layers; owner: 'We have so many fuck ups.'",
-      "spec": "S14"
     }
   ]
 }

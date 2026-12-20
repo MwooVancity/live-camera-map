@@ -22,16 +22,6 @@
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
-/data/*
-  ! Cache-Control
-  Cache-Control: public, max-age=300, must-revalidate
-
-# Our layers' GeoJSON for the 3D engine, which runs on its own host (ops/deploy/engine-layers.mjs)
-/engine-data/*
-  Access-Control-Allow-Origin: *
-  ! Cache-Control
-  Cache-Control: public, max-age=300, must-revalidate
-
 # Same files on other addresses stay out of search, before and after go-live (developers.cloudflare.com/pages/configuration/headers/).
 https://worldtrafficcameras.pages.dev/*
   X-Robots-Tag: noindex

@@ -69,7 +69,7 @@ test('every built page has the GEV shell', () => {
     const html = readFileSync(new URL(f.split(sep).join('/'), dir), 'utf8'), r = f.split(sep).join('/');
     assert.ok(html.includes('id="tabs"'), r);
   }
-  assert.ok(pages.length > 80, String(pages.length));
+  assert.ok(pages.length > 30, String(pages.length));
 });
 
 // Owner 2026-11-29: "edge cases browser vs terminal for our users too". Measured in real Chrome that day; these keep the fixes.
@@ -98,44 +98,15 @@ test('review fixes: autofill keys, print', () => {
   assert.ok(src('styles/terminal.css').includes('.row > .more { display: block; }'));
 });
 
-test('homepage layers: only real GEV layers, none that cannot run here, every link a complete hash', async () => {
-  const { LAYERS, layerHash, SEEN } = await import('../src/lib/layers.mjs');
+test('layer list: only engine layers that run here, one page and one token each, every link a complete hash', async () => {
+  const { LAYERS, TOPICS, layerHash } = await import('../src/lib/layers.mjs');
   for (const l of LAYERS) {
-    assert.ok(!['ais-live-vessels', 'traffic', 'alpr-cameras', 'telegeography-submarine-cables', 'gnss-integrity', 'cctv'].includes(l.id), l.id + ' does not run here'); // 12-13: military + wildlife-sightings seen drawing on live.godsatlas.com (aircraft cards, 34 whale sightings)
+    assert.ok(!['traffic', 'alpr-cameras', 'telegeography-submarine-cables', 's2-ghostmaps', 'bikeshare'].includes(l.id), l.id + ' does not run here');
     assert.ok(layerHash(l).includes('&l=' + l.token + '&sc=0') && !layerHash(l).includes('map=osm'), 'owner 12-18: engine default imagery (Esri), no map=osm');
-    assert.doesNotMatch(l.name + l.note, /live|real.?time/i);
+    assert.match(l.slug, /^[a-z0-9-]+$/); assert.ok(TOPICS.includes(l.topic), l.id);
+    for (const k of ['name', 'words', 'note', 'source', 'lead', 'not']) assert.ok(l[k], `${l.id}: no ${k}`);
   }
-  assert.equal(new Set(LAYERS.map((l) => l.token)).size, LAYERS.length);
-  assert.match(SEEN, /^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/);
-});
-
-
-test('layer pages: old, future, unknown or broken parts show no rows; every silo layer exists; no row is invented', async () => {
-  const { SILOS, MAX_AGE_H, freshPart, tablesOf, near } = await import('../src/lib/layer-pages.mjs');
-  const { LAYERS } = await import('../src/lib/layers.mjs');
-  const { PARTS, run } = await import('../../ops/importers/layers.mjs');
-  const now = new Date('2026-11-30T12:00:00Z'), at = (h) => new Date(now - h * 36e5).toISOString();
-  assert.deepEqual(SILOS.flatMap((x) => x.layers).sort(), LAYERS.map((l) => l.id).sort(), 'each layer in exactly one silo');
-  assert.deepEqual(SILOS.flatMap((x) => x.parts).sort(), Object.keys(PARTS).sort());
-  for (const id of Object.keys(PARTS)) assert.ok(id in MAX_AGE_H, id);
-  const ok = { asof: at(1), fetchedAt: at(0), rows: [1] };
-  assert.ok(freshPart({ quakes: ok }, 'quakes', now));
-  for (const bad of [{ ...ok, asof: at(25) }, { ...ok, asof: at(-2) }, { ...ok, asof: 'x' }, { ...ok, rows: null }, undefined]) assert.equal(freshPart({ quakes: bad }, 'quakes', now), null);
-  assert.equal(freshPart({ zzz: ok }, 'zzz', now), null);
-  assert.deepEqual(tablesOf(SILOS[0], {}, now), []);
-  const { nowRows } = await import('../src/lib/layer-pages.mjs');
-  assert.deepEqual(nowRows({}, now), []); assert.deepEqual(nowRows({ alerts: { asof: at(7), rows: [1], total: 5 } }, now), [], 'an old number is never shown as the latest');
-  assert.equal(nowRows({ alerts: { asof: at(1), rows: [1], total: 5 } }, now)[0].big, '5');
-  for (const [id, p] of Object.entries(PARTS)) for (const bad of [null, {}, '<html>', { features: 'x', rows: 1 }]) if (!p.file) assert.throws(() => { const x = p.read(bad); if (!x.rows.length) throw new Error('empty'); }, undefined, id);
-  // one bad feed keeps its old rows and does not stop the others; a closed licence drops the part
-  const { mkdtempSync, writeFileSync, readFileSync: rd } = await import('node:fs'); const { tmpdir } = await import('node:os');
-  const outFile = resolve(mkdtempSync(resolve(tmpdir(), 'ly-')), 'l.json');
-  writeFileSync(outFile, JSON.stringify({ parts: { quakes: { asof: at(3), rows: ['old'] }, heat: { rows: ['old'] } } }));
-  const perms = JSON.parse(readFileSync(resolve(root, 'data/source-permissions.json'), 'utf8')).sources.map((x) => (x.id === 'nasa-firms-active-fires' ? { ...x, commercialStatus: 'unknown' } : x));
-  const r = await run({ get: async (p, id) => { if (id === 'dams') return [{ properties: { tags: { operator: 'A' } } }]; throw new Error('down'); }, outFile, now, perms, log() {} });
-  const doc = JSON.parse(rd(outFile, 'utf8'));
-  assert.equal(r.written, true); assert.deepEqual(doc.parts.quakes.rows, ['old']); assert.equal(doc.parts.heat, undefined); assert.equal(doc.parts.dams.total, 1);
-  assert.equal((await run({ get: async () => { throw new Error('down'); }, outFile, now, perms, log() {} })).written, false);
+  for (const k of ['id', 'slug', 'token', 'name']) assert.equal(new Set(LAYERS.map((l) => l[k])).size, LAYERS.length, 'duplicate ' + k);
 });
 
 test('phone length: no page opens with more than 80 camera rows unfolded', { skip: !existsSync(resolve(root, 'site/dist/index.html')) && 'no dist' }, () => {
@@ -146,17 +117,6 @@ test('phone length: no page opens with more than 80 camera rows unfolded', { ski
 });
 
 
-test('flights part: military, ground, unnamed and repeat aircraft left out; air quality without a key is skipped', async () => {
-  const { PARTS } = await import('../../ops/importers/layers.mjs');
-  const a = { hex: 'a', flight: 'ASA1 ', t: 'B738', alt_baro: 3000, gs: 200, lat: 47.5, lon: -122.3 };
-  const d = { now: Date.parse('2026-12-06T00:00:00Z'), ac: [a, { ...a, hex: 'm', dbFlags: 1 }, { ...a, hex: 'g', alt_baro: 'ground' }, { ...a, hex: 'n', flight: '  ' }] };
-  const x = PARTS.flights.read([d, d, d, d, d]);
-  assert.deepEqual(x.rows.map((r) => [r.flight, r.hub]), [['ASA1', 'Seattle']]);
-  assert.equal(x.asof, '2026-12-06T00:00:00.000Z');
-  const k = process.env.OPENAQ_API_KEY; delete process.env.OPENAQ_API_KEY;
-  await assert.rejects(PARTS.airquality.load(), /no OPENAQ_API_KEY/);
-  if (k) process.env.OPENAQ_API_KEY = k;
-});
 // S16 12-12 (measured 390 px): /privacy/ was 396 px wide (unbreakable host name); fold list links were 20 px tall
 test('S16: long words wrap and panel heading links are 44 px', () => {
   const css = readFileSync(new URL('../src/styles/terminal.css', import.meta.url), 'utf8');

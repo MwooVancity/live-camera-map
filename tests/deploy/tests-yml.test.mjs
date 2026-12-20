@@ -21,7 +21,7 @@ test('tests.yml fails loudly', () => {
 test('every test file (except the 10-min browser run) runs on push in tests.yml or immutability.yml', () => {
   const walk = (d) => readdirSync(new URL(`../../${d}/`, import.meta.url), { withFileTypes: true }).flatMap((e) => e.name === 'node_modules' ? [] : e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]);
   const files = [...walk('tests'), ...walk('ops')].filter((f) => f.endsWith('.test.mjs') && !f.endsWith('.browser.test.mjs'));
-  assert.ok(files.length > 60);
+  assert.ok(files.length > 40);
   const missing = files.filter((f) => !t.includes(f) && !imm.includes(f));
   assert.deepEqual(missing, [], 'add these to tests.yml');
 });

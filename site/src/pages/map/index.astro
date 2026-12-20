@@ -3,13 +3,6 @@ import Base from '../../layouts/Base.astro';
 import { SITE_NAME } from '../../config.mjs';
 import { defaultGevHash } from '../../lib/map-params.mjs';
 import { STAGES } from '../../lib/map-loading.mjs';
-import { loadLayers, SHIPS_COVERAGE } from '../../lib/layer-pages.mjs';
-import { emptyReason } from '../engine-data/[id].geojson.js';
-import engineEntries from '../../../../ops/deploy/engine-entries.json';
-// S15: /map/?lib=<token> for a layer whose file has 0 features says so, with the reason (the engine itself shows nothing)
-const tokenOf = new Map(engineEntries.ledger);
-const parts = loadLayers();
-const empty = Object.fromEntries(engineEntries.entries.filter((e) => e.kind !== 'tiles').map((e) => [tokenOf.get(e.id), [e.title, emptyReason(e.source.url.match(/engine-data\/([^/]+)\.(?:geojson|parquet)$/)[1], parts)]]).filter(([t, [, r]]) => t && r));
 
 // Iframe src always ends in ?embed=1; empty env means the engine is not deployed yet.
 const raw = (import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim();
@@ -18,8 +11,6 @@ const embed = raw ? raw.split(/[?#]/)[0] + '?embed=1' : ''; // the full engine r
 <Base title={`Live 3D globe: layers, cameras and places | ${SITE_NAME}`} description={`The whole atlas on one 3D globe: live layers such as earthquakes, wildfires, flights, ships and traffic cameras.`} route="/map/" crumbs={[{ name: 'Map', route: '/map/' }]}>
   <h1>Live 3D globe</h1>
   <p>Every layer, traffic camera and place in the atlas on one globe. Turn layers on in full screen; pick anything on it to see its source.</p>
-  <p class="notice" id="layer-empty" role="status" hidden></p>
-  <script type="application/json" id="map-empty" set:html={JSON.stringify(empty).replace(/</g, '\\u003c')}></script>
   {/* critic 12-16 #8: globe frame first, then one main action, then the other links */}
   {embed
     ? <div class="map-wrap"><iframe class="map" title="3D globe: live layers, traffic cameras and places (open-source 3D engine)" src={embed + defaultGevHash} sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe><div class="map-loading" id="map-loading" role="status"><p><strong>Loading the 3D globe</strong></p><div class="map-progress" aria-hidden="true"><span></span></div><ol class="map-stages">{STAGES.map(([, label]) => <li data-done="false">{label}</li>)}</ol><p id="map-loading-text">About 5 to 10 seconds on a fast connection. While you wait, search a place at the top, or <a href="/layers/">browse the layers</a>.</p><p class="map-links"><a href="/layers/">Layer pages</a></p><div class="map-failed"><p><strong>The globe did not load.</strong> Our map server did not answer within 45 seconds. Try again, or use the <a href="/layers/">layer pages</a>, which work without it.</p><button type="button">Try again</button></div></div></div>
@@ -28,18 +19,13 @@ const embed = raw ? raw.split(/[?#]/)[0] + '?embed=1' : ''; // the full engine r
   <p class="notice" id="drive">Do not use this map while driving.</p>
   {embed && <p class="map-bar"><a href="/layers/">Every layer as a page</a> <a href="/globe/">What works here</a></p>} {/* S30: the globe is a canvas; every layer is also reachable as a page */}
   {embed && <p class="meta">Recent satellite pictures: in full screen, turn on Recent imagery, zoom to a city, then press USE VIEW or draw a box.</p>}
-  {embed && <p>The full-screen map adds a camera panel, a layer list and its own place search. {/^https?:\/\/([^/?#]*\.)?godsatlas\.com(?:[/:?#]|$)/.test(raw) ? `Live military aircraft come from our map server. ${SHIPS_COVERAGE} Some layers and data-library entries that need keys or sources we do not have do not load yet.` : 'Some of its layers and data-library entries need a server we do not run yet and do not load.'}</p>}
+  {embed && <p>The full-screen map has the layer list, its own place search and the camera panel. <a href="/globe/">What works here and what does not</a></p>}
   <noscript><style>.map-wrap{display:none}</style><p>The 3D globe needs JavaScript. The <a href="/layers/">layer pages</a> work without it.</p></noscript>
   <script>
     import { parseMapParams, gevHash, defaultGevHash } from '../../lib/map-params.mjs';
     import { layerOf, layerHash } from '../../lib/layers.mjs';
     import { watchLoading } from '../../lib/map-loading.mjs';
     const layer = layerOf(location.search);
-    const [title, why] = (layer?.lib && JSON.parse(document.getElementById('map-empty').textContent)[layer.lib]) || [];
-    // bare ?lib= links have no &name=: use the engine title, not 'Map'
-    if (why && !new URLSearchParams(location.search).has('name')) layer.name = title;
-    if (why) { const n = document.getElementById('layer-empty'); n.textContent = `${layer.name}: not available yet. Reason: ${why}`; n.hidden = false; }
-    else if (layer?.limit) { const n = document.getElementById('layer-empty'); n.textContent = layer.limit; n.hidden = false; }
     const p = parseMapParams(location.search);
     const frame = document.querySelector('iframe.map');
     const cover = document.getElementById('map-loading');
@@ -47,8 +33,8 @@ const embed = raw ? raw.split(/[?#]/)[0] + '?embed=1' : ''; // the full engine r
     if (frame && !gl) { frame.removeAttribute('src'); if (cover?.firstElementChild) cover.firstElementChild.textContent = 'No 3D globe in this browser'; const t = document.getElementById('map-loading-text'); document.querySelector('.map-wrap')?.classList.add('no-globe'); if (t) t.innerHTML = 'This browser cannot draw the 3D globe (WebGL is off or missing). The <a href="/layers/">layer pages</a> work without it.'; }
     // 12-18 owner "do what the engine does": the full engine runs on its own page (it refuses framing on purpose). Every globe link on the site
     // points here, so with WebGL this page hands the visitor straight to the full engine, same place and layer; it stays as the fallback list page
-    // without WebGL, without JS, or for a layer that is not available.
-    if (frame && gl && !why) { location.replace(frame.getAttribute('src').split(/[?#]/)[0] + (p ? gevHash(p) : layer ? layerHash(layer) : defaultGevHash)); }
+    // without WebGL or without JS.
+    if (frame && gl) { location.replace(frame.getAttribute('src').split(/[?#]/)[0] + (p ? gevHash(p) : layer ? layerHash(layer) : defaultGevHash)); }
     // 12-16: stages move only on real events (page, frame load, engine 'gev:ready'); no ready in 45 s = honest error + retry, never a grey box.
     if (frame && cover && gl) watchLoading({ frame, cover, origin: new URL(frame.getAttribute('src'), location.href).origin });
     if (p && frame && gl) {
@@ -56,7 +42,7 @@ const embed = raw ? raw.split(/[?#]/)[0] + '?embed=1' : ''; // the full engine r
       frame.src = frame.getAttribute('src').split('#')[0] + gevHash(p);
     } else if (layer && frame && gl) {
       frame.src = frame.getAttribute('src').split('#')[0] + layerHash(layer);
-      document.querySelector('h1').textContent = layer.name; document.title = `${layer.name} | God's Atlas`; if (layer.lib) document.getElementById('drive')?.remove(); // a layer view is not the camera map (walkthrough 12-13)
+      document.querySelector('h1').textContent = layer.name; document.title = `${layer.name} | God's Atlas`;
       const full = document.querySelector('.map-bar .cta'); if (full) full.href = full.href.split('#')[0] + layerHash(layer);
     }
   </script>

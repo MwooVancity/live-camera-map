@@ -1,284 +1,304 @@
 [
- {
-  "id": "odot-tripcheck",
-  "name": "Oregon Department of Transportation (TripCheck): traffic and road cameras",
-  "status": "active",
-  "api": {
-   "auth": "none",
-   "rateLimit": "one catalog read per run, at most every 3 h (the run-all schedule); picture links are not checked by the health checker",
-   "docsUrl": "https://tripcheck.com/Pages/Frequently-Asked-Questions"
+  {
+    "id": "odot-tripcheck",
+    "name": "Oregon Department of Transportation (TripCheck): traffic and road cameras",
+    "status": "active",
+    "api": {
+      "auth": "none",
+      "rateLimit": "one catalog read per run, at most every 3 h (the run-all schedule); picture links are not checked by the health checker",
+      "docsUrl": "https://tripcheck.com/Pages/Frequently-Asked-Questions"
+    },
+    "permissions": {
+      "metadata_commercial": "unverified",
+      "image_display": "allowed",
+      "image_caching": "unverified",
+      "image_redistribution": "unverified",
+      "image_redistribution_evidence": {
+        "url": "https://www.tripcheck.com/",
+        "quote": "allows businesses, private citizens and organizations to use data and images (credit: Camera courtesy of ODOT; weak: redistribution not named)",
+        "readOn": "2026-12-12"
+      },
+      "image_redistribution_note": "12-17 audit docs/source-audits/2026-12-17-picture-terms-7.md: agency terms do not clearly allow the images"
+    },
+    "attribution": "Camera courtesy of ODOT",
+    "license": "Mixed: ODOT TripCheck public images (ODOT permits use with credit) and MLIT site content under terms compatible with CC BY 4.0. Frames are not bundled or persisted; the server holds a bounded in-memory cache.",
+    "licenseUrl": "https://tripcheck.com/Pages/Frequently-Asked-Questions",
+    "reviewedAt": "2026-11-22"
   },
-  "permissions": {
-   "metadata_commercial": "unverified",
-   "image_display": "allowed",
-   "image_caching": "unverified",
-   "image_redistribution": "unverified",
-   "image_redistribution_evidence": {
-    "url": "https://www.tripcheck.com/",
-    "quote": "allows businesses, private citizens and organizations to use data and images (credit: Camera courtesy of ODOT; weak: redistribution not named)",
-    "readOn": "2026-12-12"
-   },
-   "image_redistribution_note": "12-17 audit docs/source-audits/2026-12-17-picture-terms-7.md: agency terms do not clearly allow the images"
+  {
+    "id": "mlit-river",
+    "name": "MLIT river cameras (Japan): river cameras (they watch rivers, not roads)",
+    "status": "active",
+    "api": {
+      "auth": "none",
+      "rateLimit": "one catalog read per run, at most every 3 h (the run-all schedule); picture links are not checked by the health checker",
+      "docsUrl": "https://github.com/bilawalsidhu/gods-eye-view/blob/aac6be77735f6bcad583204724a43302227abc4d/DATA_SOURCES.md"
+    },
+    "permissions": {
+      "metadata_commercial": "unverified",
+      "image_display": "allowed",
+      "image_caching": "unverified",
+      "image_redistribution": "unverified"
+    },
+    "attribution": "出典：国土交通省 川の防災情報 (Ministry of Land, Infrastructure, Transport and Tourism, Japan)",
+    "license": "Mixed: ODOT TripCheck public images (ODOT permits use with credit) and MLIT site content under terms compatible with CC BY 4.0. Frames are not bundled or persisted; the server holds a bounded in-memory cache.",
+    "licenseUrl": "https://github.com/bilawalsidhu/gods-eye-view/blob/aac6be77735f6bcad583204724a43302227abc4d/DATA_SOURCES.md",
+    "reviewedAt": "2026-11-22"
   },
-  "attribution": "Camera courtesy of ODOT",
-  "license": "Mixed: ODOT TripCheck public images (ODOT permits use with credit) and MLIT site content under terms compatible with CC BY 4.0. Frames are not bundled or persisted; the server holds a bounded in-memory cache.",
-  "licenseUrl": "https://tripcheck.com/Pages/Frequently-Asked-Questions",
-  "reviewedAt": "2026-11-22"
- },
- {
-  "id": "mlit-river",
-  "name": "MLIT river cameras (Japan): river cameras (they watch rivers, not roads)",
-  "status": "active",
-  "api": {
-   "auth": "none",
-   "rateLimit": "one catalog read per run, at most every 3 h (the run-all schedule); picture links are not checked by the health checker",
-   "docsUrl": "https://github.com/bilawalsidhu/gods-eye-view/blob/aac6be77735f6bcad583204724a43302227abc4d/DATA_SOURCES.md"
+  {
+    "id": "quebec-mtmd",
+    "name": "Camera de circulation (Ministere des Transports et de la Mobilite durable du Quebec, via Donnees Quebec)",
+    "status": "active",
+    "api": {
+      "auth": "none",
+      "rateLimit": "one request for the list per run; the camera links are never requested",
+      "docsUrl": "https://www.donneesquebec.ca/recherche/dataset/camera-de-circulation"
+    },
+    "permissions": {
+      "metadata_commercial": "unverified",
+      "image_display": "allowed",
+      "image_caching": "unverified",
+      "image_redistribution": "unverified"
+    },
+    "attribution": "Contains data from the Ministere des Transports et de la Mobilite durable du Quebec, Donnees Quebec, licence CC-BY 4.0",
+    "license": "Attribution (CC-BY 4.0)",
+    "licenseUrl": "https://www.donneesquebec.ca/licence/#cc-by",
+    "reviewedAt": "2026-11-23"
   },
-  "permissions": {
-   "metadata_commercial": "unverified",
-   "image_display": "allowed",
-   "image_caching": "unverified",
-   "image_redistribution": "unverified"
+  {
+    "id": "montreal-osm-cameras",
+    "name": "Ville de Montréal camera locations (OpenStreetMap): intersection cameras",
+    "status": "active",
+    "api": {
+      "auth": "none",
+      "rateLimit": "one catalog read per run, at most every 3 h (the run-all schedule); picture links are not checked by the health checker",
+      "docsUrl": "https://www.openstreetmap.org/copyright"
+    },
+    "permissions": {
+      "metadata_commercial": "unverified",
+      "image_display": "allowed",
+      "image_caching": "unverified",
+      "image_redistribution": "unverified"
+    },
+    "attribution": "© OpenStreetMap contributors (ODbL)",
+    "license": "Mixed: MTQ locations CC BY 4.0; Montréal camera nodes ODbL 1.0; scenic records retain per-record provenance. No video files are bundled or cached.",
+    "licenseUrl": "https://www.openstreetmap.org/copyright",
+    "reviewedAt": "2026-11-22"
   },
-  "attribution": "出典：国土交通省 川の防災情報 (Ministry of Land, Infrastructure, Transport and Tourism, Japan)",
-  "license": "Mixed: ODOT TripCheck public images (ODOT permits use with credit) and MLIT site content under terms compatible with CC BY 4.0. Frames are not bundled or persisted; the server holds a bounded in-memory cache.",
-  "licenseUrl": "https://github.com/bilawalsidhu/gods-eye-view/blob/aac6be77735f6bcad583204724a43302227abc4d/DATA_SOURCES.md",
-  "reviewedAt": "2026-11-22"
- },
- {
-  "id": "quebec-mtmd",
-  "name": "Camera de circulation (Ministere des Transports et de la Mobilite durable du Quebec, via Donnees Quebec)",
-  "status": "active",
-  "api": {
-   "auth": "none",
-   "rateLimit": "one request for the list per run; the camera links are never requested",
-   "docsUrl": "https://www.donneesquebec.ca/recherche/dataset/camera-de-circulation"
+  {
+    "id": "toronto-traffic",
+    "name": "Traffic Cameras (City of Toronto Open Data)",
+    "status": "active",
+    "api": {
+      "auth": "none",
+      "rateLimit": "one request for the list per run (CKAN datastore_search, allowed by the portal robots.txt); picture links are checked by the health checker at most 2 a second",
+      "docsUrl": "https://open.toronto.ca/dataset/traffic-cameras/"
+    },
+    "permissions": {
+      "metadata_commercial": "unverified",
+      "image_display": "allowed",
+      "image_caching": "unverified",
+      "image_redistribution": "unverified",
+      "image_redistribution_evidence": {
+        "url": "https://open.toronto.ca/open-data-licence/",
+        "quote": "Copy, modify, publish, translate, adapt, distribute or otherwise use the Information",
+        "readOn": "2026-12-12"
+      },
+      "image_redistribution_note": "12-17 audit docs/source-audits/2026-12-17-picture-terms-7.md: agency terms do not clearly allow the images"
+    },
+    "attribution": "Contains information licensed under the Open Government Licence – Toronto",
+    "license": "Open Government Licence - Toronto",
+    "licenseUrl": "https://open.toronto.ca/open-data-licence/",
+    "reviewedAt": "2026-11-23"
   },
-  "permissions": {
-   "metadata_commercial": "unverified",
-   "image_display": "allowed",
-   "image_caching": "unverified",
-   "image_redistribution": "unverified"
+  {
+    "id": "caltrans",
+    "name": "Caltrans CCTV (California DOT)",
+    "status": "active",
+    "api": {
+      "auth": "none",
+      "rateLimit": "unknown; importer is sequential with retries",
+      "docsUrl": "https://cwwp2.dot.ca.gov/documentation/cctv/cctv.htm"
+    },
+    "permissions": {
+      "metadata_commercial": "unverified",
+      "image_display": "allowed",
+      "image_caching": "unverified",
+      "image_redistribution": "unverified"
+    },
+    "attribution": "Caltrans",
+    "license": "unverified",
+    "licenseUrl": null,
+    "reviewedAt": "2026-11-22"
   },
-  "attribution": "Contains data from the Ministere des Transports et de la Mobilite durable du Quebec, Donnees Quebec, licence CC-BY 4.0",
-  "license": "Attribution (CC-BY 4.0)",
-  "licenseUrl": "https://www.donneesquebec.ca/licence/#cc-by",
-  "reviewedAt": "2026-11-23"
- },
- {
-  "id": "montreal-osm-cameras",
-  "name": "Ville de Montréal camera locations (OpenStreetMap): intersection cameras",
-  "status": "active",
-  "api": {
-   "auth": "none",
-   "rateLimit": "one catalog read per run, at most every 3 h (the run-all schedule); picture links are not checked by the health checker",
-   "docsUrl": "https://www.openstreetmap.org/copyright"
+  {
+    "id": "digitraffic",
+    "name": "Fintraffic Digitraffic weather cameras (Finland)",
+    "status": "active",
+    "api": {
+      "auth": "none",
+      "rateLimit": "one request for the list per run; picture links are checked by the health checker at under 60 requests a minute (Digitraffic image limit without the Digitraffic-User header)",
+      "docsUrl": "https://www.digitraffic.fi/en/road-traffic/"
+    },
+    "permissions": {
+      "metadata_commercial": "unverified",
+      "image_display": "allowed",
+      "image_caching": "unverified",
+      "image_redistribution": "unverified"
+    },
+    "attribution": "Source: Fintraffic / digitraffic.fi, license CC 4.0 BY",
+    "license": "Creative Commons 4.0 BY",
+    "licenseUrl": "https://www.digitraffic.fi/en/terms-of-service/",
+    "reviewedAt": "2026-11-23"
   },
-  "permissions": {
-   "metadata_commercial": "unverified",
-   "image_display": "allowed",
-   "image_caching": "unverified",
-   "image_redistribution": "unverified"
+  {
+    "id": "drivebc",
+    "name": "DriveBC HighwayCams (Government of British Columbia)",
+    "status": "active",
+    "api": {
+      "auth": "none",
+      "rateLimit": "one request per run for the list; the health checker throttles per host",
+      "docsUrl": "https://catalogue.data.gov.bc.ca/dataset/drivebc-highway-cams"
+    },
+    "permissions": {
+      "metadata_commercial": "unverified",
+      "image_display": "allowed",
+      "image_caching": "unverified",
+      "image_redistribution": "unverified"
+    },
+    "attribution": "Contains information licensed under the Open Government Licence - British Columbia",
+    "license": "Open Government Licence - British Columbia",
+    "licenseUrl": "https://www2.gov.bc.ca/gov/content?id=A519A56BC2BF44E4A008B33FCF527F61",
+    "reviewedAt": "2026-11-22"
   },
-  "attribution": "© OpenStreetMap contributors (ODbL)",
-  "license": "Mixed: MTQ locations CC BY 4.0; Montréal camera nodes ODbL 1.0; scenic records retain per-record provenance. No video files are bundled or cached.",
-  "licenseUrl": "https://www.openstreetmap.org/copyright",
-  "reviewedAt": "2026-11-22"
- },
- {
-  "id": "toronto-traffic",
-  "name": "Traffic Cameras (City of Toronto Open Data)",
-  "status": "active",
-  "api": {
-   "auth": "none",
-   "rateLimit": "one request for the list per run (CKAN datastore_search, allowed by the portal robots.txt); picture links are checked by the health checker at most 2 a second",
-   "docsUrl": "https://open.toronto.ca/dataset/traffic-cameras/"
+  {
+    "id": "nsw-live-traffic",
+    "name": "Live Traffic Cameras (Transport for NSW)",
+    "status": "active",
+    "api": {
+      "auth": "none",
+      "rateLimit": "one request for the list per run; picture links are not requested by the health checker (the picture host answers automated requests with a placeholder page)",
+      "docsUrl": "https://opendata.transport.nsw.gov.au/dataset/live-traffic-cameras"
+    },
+    "permissions": {
+      "metadata_commercial": "unverified",
+      "image_display": "allowed",
+      "image_caching": "unverified",
+      "image_redistribution": "unverified"
+    },
+    "attribution": "Source: Transport for NSW, Live Traffic Cameras, CC BY 4.0.",
+    "license": "Creative Commons Attribution 4.0 (Transport for NSW Open Data Hub data licence)",
+    "licenseUrl": "https://opendata.transport.nsw.gov.au/datalicence",
+    "reviewedAt": "2026-11-24"
   },
-  "permissions": {
-   "metadata_commercial": "unverified",
-   "image_display": "allowed",
-   "image_caching": "unverified",
-   "image_redistribution": "unverified",
-   "image_redistribution_evidence": {
-    "url": "https://open.toronto.ca/open-data-licence/",
-    "quote": "Copy, modify, publish, translate, adapt, distribute or otherwise use the Information",
-    "readOn": "2026-12-12"
-   },
-   "image_redistribution_note": "12-17 audit docs/source-audits/2026-12-17-picture-terms-7.md: agency terms do not clearly allow the images"
+  {
+    "id": "iceland-vegagerdin",
+    "name": "Road cameras (Icelandic Road and Coastal Administration, Vegagerðin)",
+    "status": "active",
+    "api": {
+      "auth": "none",
+      "rateLimit": "one request for the list per run; picture links are checked by the health checker at most 4 a second",
+      "docsUrl": "https://www.vegagerdin.is/vegagerdin/gagnasafn/vefthjonustur/terms-and-conditions"
+    },
+    "permissions": {
+      "metadata_commercial": "unverified",
+      "image_display": "allowed",
+      "image_caching": "unverified",
+      "image_redistribution": "allowed",
+      "image_redistribution_evidence": {
+        "url": "https://www.vegagerdin.is/",
+        "quote": "All IRCA data made available for reuse is licensed under CC BY 4.0 (covers photographs)",
+        "readOn": "2026-12-12"
+      }
+    },
+    "attribution": "Source: Icelandic Road and Coastal Administration (Vegagerðin), road camera list, CC BY 4.0.",
+    "license": "CC BY 4.0 (Icelandic Road and Coastal Administration terms of use, Act No. 45/2018)",
+    "licenseUrl": "https://www.vegagerdin.is/vegagerdin/gagnasafn/vefthjonustur/terms-and-conditions",
+    "reviewedAt": "2026-11-24"
   },
-  "attribution": "Contains information licensed under the Open Government Licence – Toronto",
-  "license": "Open Government Licence - Toronto",
-  "licenseUrl": "https://open.toronto.ca/open-data-licence/",
-  "reviewedAt": "2026-11-23"
- },
- {
-  "id": "caltrans",
-  "name": "Caltrans CCTV (California DOT)",
-  "status": "active",
-  "api": {
-   "auth": "none",
-   "rateLimit": "unknown; importer is sequential with retries",
-   "docsUrl": "https://cwwp2.dot.ca.gov/documentation/cctv/cctv.htm"
+  {
+    "id": "calgary-traffic",
+    "name": "Traffic Cameras (City of Calgary Open Data)",
+    "status": "active",
+    "api": {
+      "auth": "none",
+      "rateLimit": "one request for the list per run (Socrata resource endpoint, allowed by the portal robots.txt, Crawl-delay 1); picture links are checked by the health checker at most 2 a second",
+      "docsUrl": "https://data.calgary.ca/resource/k7p9-kppz.json"
+    },
+    "permissions": {
+      "metadata_commercial": "unverified",
+      "image_display": "allowed",
+      "image_caching": "unverified",
+      "image_redistribution": "unverified"
+    },
+    "attribution": "Contains information licensed under the Open Government Licence – City of Calgary.",
+    "license": "Open Government Licence - City of Calgary",
+    "licenseUrl": "https://data.calgary.ca/stories/s/Open-Data-Terms/u45n-7awa",
+    "reviewedAt": "2026-11-23"
   },
-  "permissions": {
-   "metadata_commercial": "unverified",
-   "image_display": "allowed",
-   "image_caching": "unverified",
-   "image_redistribution": "unverified"
+  {
+    "id": "a22-brennero",
+    "name": "A22 Brenner motorway webcams (Autostrada del Brennero, via the Open Data Hub)",
+    "status": "active",
+    "api": {
+      "auth": "none",
+      "rateLimit": "one list request per run; picture links are not requested by the health checker (www.autobrennero.it answers automated requests with a Cloudflare challenge)",
+      "docsUrl": "https://docs.opendatahub.com/licensing"
+    },
+    "permissions": {
+      "metadata_commercial": "unverified",
+      "image_display": "allowed",
+      "image_caching": "unverified",
+      "image_redistribution": "unverified"
+    },
+    "attribution": "Source: Autostrada del Brennero S.p.A. (A22), via the Open Data Hub (NOI Techpark), CC0.",
+    "license": "CC0 per record (Open Data Hub LicenseInfo, licence holder Autostrada del Brennero); the Hub says this does not extend to the picture behind Webcamurl",
+    "licenseUrl": "https://docs.opendatahub.com/licensing",
+    "reviewedAt": "2026-11-24"
   },
-  "attribution": "Caltrans",
-  "license": "unverified",
-  "licenseUrl": null,
-  "reviewedAt": "2026-11-22"
- },
- {
-  "id": "digitraffic",
-  "name": "Fintraffic Digitraffic weather cameras (Finland)",
-  "status": "active",
-  "api": {
-   "auth": "none",
-   "rateLimit": "one request for the list per run; picture links are checked by the health checker at under 60 requests a minute (Digitraffic image limit without the Digitraffic-User header)",
-   "docsUrl": "https://www.digitraffic.fi/en/road-traffic/"
+  {
+    "id": "hongkong-traffic",
+    "name": "Traffic Snapshot Images (Transport Department, DATA.GOV.HK)",
+    "status": "active",
+    "api": {
+      "auth": "none",
+      "rateLimit": "one request for the list per run; picture links are checked by the health checker at most 4 a second",
+      "docsUrl": "https://data.gov.hk/en-data/dataset/hk-td-tis_2-traffic-snapshot-images"
+    },
+    "permissions": {
+      "metadata_commercial": "unverified",
+      "image_display": "allowed",
+      "image_caching": "unverified",
+      "image_redistribution": "allowed",
+      "image_redistribution_evidence": {
+        "url": "https://data.gov.hk/en/terms-and-conditions",
+        "quote": "browse, download, distribute, reproduce, hyperlink to, and print the Data",
+        "readOn": "2026-12-12"
+      }
+    },
+    "attribution": "Source: Transport Department, The Government of the Hong Kong Special Administrative Region, via DATA.GOV.HK.",
+    "license": "DATA.GOV.HK Terms and Conditions Version 1.2",
+    "licenseUrl": "https://data.gov.hk/en/terms-and-conditions",
+    "reviewedAt": "2026-11-24"
   },
-  "permissions": {
-   "metadata_commercial": "unverified",
-   "image_display": "allowed",
-   "image_caching": "unverified",
-   "image_redistribution": "unverified"
-  },
-  "attribution": "Source: Fintraffic / digitraffic.fi, license CC 4.0 BY",
-  "license": "Creative Commons 4.0 BY",
-  "licenseUrl": "https://www.digitraffic.fi/en/terms-of-service/",
-  "reviewedAt": "2026-11-23"
- },
- {
-  "id": "drivebc",
-  "name": "DriveBC HighwayCams (Government of British Columbia)",
-  "status": "active",
-  "api": {
-   "auth": "none",
-   "rateLimit": "one request per run for the list; the health checker throttles per host",
-   "docsUrl": "https://catalogue.data.gov.bc.ca/dataset/drivebc-highway-cams"
-  },
-  "permissions": {
-   "metadata_commercial": "unverified",
-   "image_display": "allowed",
-   "image_caching": "unverified",
-   "image_redistribution": "unverified"
-  },
-  "attribution": "Contains information licensed under the Open Government Licence - British Columbia",
-  "license": "Open Government Licence - British Columbia",
-  "licenseUrl": "https://www2.gov.bc.ca/gov/content?id=A519A56BC2BF44E4A008B33FCF527F61",
-  "reviewedAt": "2026-11-22"
- },
- {
-  "id": "nsw-live-traffic",
-  "name": "Live Traffic Cameras (Transport for NSW)",
-  "status": "active",
-  "api": {
-   "auth": "none",
-   "rateLimit": "one request for the list per run; picture links are not requested by the health checker (the picture host answers automated requests with a placeholder page)",
-   "docsUrl": "https://opendata.transport.nsw.gov.au/dataset/live-traffic-cameras"
-  },
-  "permissions": {
-   "metadata_commercial": "unverified",
-   "image_display": "allowed",
-   "image_caching": "unverified",
-   "image_redistribution": "unverified"
-  },
-  "attribution": "Source: Transport for NSW, Live Traffic Cameras, CC BY 4.0.",
-  "license": "Creative Commons Attribution 4.0 (Transport for NSW Open Data Hub data licence)",
-  "licenseUrl": "https://opendata.transport.nsw.gov.au/datalicence",
-  "reviewedAt": "2026-11-24"
- },
- {
-  "id": "iceland-vegagerdin",
-  "name": "Road cameras (Icelandic Road and Coastal Administration, Vegagerðin)",
-  "status": "active",
-  "api": {
-   "auth": "none",
-   "rateLimit": "one request for the list per run; picture links are checked by the health checker at most 4 a second",
-   "docsUrl": "https://www.vegagerdin.is/vegagerdin/gagnasafn/vefthjonustur/terms-and-conditions"
-  },
-  "permissions": {
-   "metadata_commercial": "unverified",
-   "image_display": "allowed",
-   "image_caching": "unverified",
-   "image_redistribution": "allowed",
-   "image_redistribution_evidence": {
-    "url": "https://www.vegagerdin.is/",
-    "quote": "All IRCA data made available for reuse is licensed under CC BY 4.0 (covers photographs)",
-    "readOn": "2026-12-12"
-   }
-  },
-  "attribution": "Source: Icelandic Road and Coastal Administration (Vegagerðin), road camera list, CC BY 4.0.",
-  "license": "CC BY 4.0 (Icelandic Road and Coastal Administration terms of use, Act No. 45/2018)",
-  "licenseUrl": "https://www.vegagerdin.is/vegagerdin/gagnasafn/vefthjonustur/terms-and-conditions",
-  "reviewedAt": "2026-11-24"
- },
- {
-  "id": "calgary-traffic",
-  "name": "Traffic Cameras (City of Calgary Open Data)",
-  "status": "active",
-  "api": {
-   "auth": "none",
-   "rateLimit": "one request for the list per run (Socrata resource endpoint, allowed by the portal robots.txt, Crawl-delay 1); picture links are checked by the health checker at most 2 a second",
-   "docsUrl": "https://data.calgary.ca/resource/k7p9-kppz.json"
-  },
-  "permissions": {
-   "metadata_commercial": "unverified",
-   "image_display": "allowed",
-   "image_caching": "unverified",
-   "image_redistribution": "unverified"
-  },
-  "attribution": "Contains information licensed under the Open Government Licence – City of Calgary.",
-  "license": "Open Government Licence - City of Calgary",
-  "licenseUrl": "https://data.calgary.ca/stories/s/Open-Data-Terms/u45n-7awa",
-  "reviewedAt": "2026-11-23"
- },
- {
-  "id": "a22-brennero",
-  "name": "A22 Brenner motorway webcams (Autostrada del Brennero, via the Open Data Hub)",
-  "status": "active",
-  "api": {
-   "auth": "none",
-   "rateLimit": "one list request per run; picture links are not requested by the health checker (www.autobrennero.it answers automated requests with a Cloudflare challenge)",
-   "docsUrl": "https://docs.opendatahub.com/licensing"
-  },
-  "permissions": {
-   "metadata_commercial": "unverified",
-   "image_display": "allowed",
-   "image_caching": "unverified",
-   "image_redistribution": "unverified"
-  },
-  "attribution": "Source: Autostrada del Brennero S.p.A. (A22), via the Open Data Hub (NOI Techpark), CC0.",
-  "license": "CC0 per record (Open Data Hub LicenseInfo, licence holder Autostrada del Brennero); the Hub says this does not extend to the picture behind Webcamurl",
-  "licenseUrl": "https://docs.opendatahub.com/licensing",
-  "reviewedAt": "2026-11-24"
- },
- {
-  "id": "hongkong-traffic",
-  "name": "Traffic Snapshot Images (Transport Department, DATA.GOV.HK)",
-  "status": "active",
-  "api": {
-   "auth": "none",
-   "rateLimit": "one request for the list per run; picture links are checked by the health checker at most 4 a second",
-   "docsUrl": "https://data.gov.hk/en-data/dataset/hk-td-tis_2-traffic-snapshot-images"
-  },
-  "permissions": {
-   "metadata_commercial": "unverified",
-   "image_display": "allowed",
-   "image_caching": "unverified",
-   "image_redistribution": "allowed",
-   "image_redistribution_evidence": {
-    "url": "https://data.gov.hk/en/terms-and-conditions",
-    "quote": "browse, download, distribute, reproduce, hyperlink to, and print the Data",
-    "readOn": "2026-12-12"
-   }
-  },
-  "attribution": "Source: Transport Department, The Government of the Hong Kong Special Administrative Region, via DATA.GOV.HK.",
-  "license": "DATA.GOV.HK Terms and Conditions Version 1.2",
-  "licenseUrl": "https://data.gov.hk/en/terms-and-conditions",
-  "reviewedAt": "2026-11-24"
- }
+  {
+    "id": "austin-traffic",
+    "name": "Traffic Cameras (City of Austin Open Data, Austin Transportation & Public Works)",
+    "status": "active",
+    "api": {
+      "auth": "none",
+      "rateLimit": "one request for the list per run (Socrata resource endpoint; portal robots.txt asks Crawl-delay 1); picture links are checked by the health checker at most 4 a second",
+      "docsUrl": "https://data.austintexas.gov/d/b4k4-adkb"
+    },
+    "permissions": {
+      "metadata_commercial": "unverified",
+      "image_display": "allowed",
+      "image_caching": "unverified",
+      "image_redistribution": "unverified"
+    },
+    "attribution": "Source: City of Austin, Texas - data.austintexas.gov, Austin Transportation & Public Works, Traffic Cameras.",
+    "license": "Public Domain (dataset licence); City of Austin Open Data Terms of Use",
+    "licenseUrl": "https://data.austintexas.gov/stories/s/ranj-cccq",
+    "reviewedAt": "2026-11-24"
+  }
 ]

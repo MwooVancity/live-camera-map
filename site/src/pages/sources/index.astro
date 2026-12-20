@@ -3,9 +3,8 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import Base from '../../layouts/Base.astro';
 import { SITE_NAME } from '../../config.mjs';
-import { sources } from '../../lib/data.mjs';
-import { creditOf, ODBL, GLOBE, loadLayers } from '../../lib/layer-pages.mjs';
-const layerParts = loadLayers(), shareAlike = ODBL.filter((id) => layerParts[id]);
+import { sources, creditOf } from '../../lib/data.mjs';
+import { LAYERS, layerPage } from '../../lib/layers.mjs';
 // 12-17: map data whose licence asks for a linked credit on this page (Open Waters email, data/permission-requests.json)
 const mapCredits = ['openwaters-ais'].map((id) => creditOf(id)).filter(Boolean);
 
@@ -17,15 +16,18 @@ const readOn = cards.map((c) => c.row.reviewedAt).sort().at(-1);
 const noUrl = (q) => q.replace(/https?:\/\/\S+/g, '[link]'); // a web address inside a quote shows as [link]; the source link beside it carries the address
 const isUrl = (u) => /^https?:\/\//.test(u || '');
 ---
-<Base title={`Sources and licences: who provides the data | ${SITE_NAME}`} description={`The ${cards.length} official camera networks on the globe with the licence sentence we rely on, and the layer data we offer under share-alike licences.`} route="/sources/" crumbs={[{ name: 'Sources', route: '/sources/' }]}>
+<Base title={`Sources and licences: who provides the data | ${SITE_NAME}`} description={`The ${cards.length} official camera networks on the globe with the licence sentence we rely on, and who provides each map layer.`} route="/sources/" crumbs={[{ name: 'Sources', route: '/sources/' }]}>
   <h1>Sources and licences</h1>
-  <p>Each <a href="/layers/">layer page</a> names its own source beside the data. This page covers the rest: the {cards.length} official camera networks the map engine shows on the globe, with the licence sentence for each, and the layer data we offer for download.</p>
+  <p>The globe fetches live data from its providers; we keep no copy. Inside the globe, "Data attribution" at the bottom left lists every credit.</p>
+  <section id="layers"><h2>Who provides each layer</h2><table><thead><tr><th>Layer</th><th>Provider</th></tr></thead><tbody>{LAYERS.map((l) => <tr><td><a href={layerPage(l)}>{l.name}</a></td><td>{l.source}</td></tr>)}</tbody></table></section>
+  <h2 id="cameras">Camera networks</h2>
+  <p>The {cards.length} official camera networks on the globe, with the licence sentence for each.</p>
   <div data-block="sources" data-basis="registry" data-source="data/source-permissions.json and data/camera-registry" data-asof={readOn} data-count={cards.length}>
   {cards.map(({ s, row }) => {
     const mp = row?.metadataPermission;
     return (
       <section id={s.id} data-source-id={s.id}>
-        <h2>{s.name}</h2>
+        <h3>{s.name}</h3>
         <dl>
           <dt>Official documentation</dt><dd>{isUrl(s.api?.docsUrl) ? <a href={s.api.docsUrl} rel="nofollow noopener">open the publisher page</a> : 'not recorded'}</dd>
           <dt>Licence</dt><dd>{s.license && s.license !== 'unverified' ? s.license : row?.enabled ? 'no licence stated by the source; listed as links only, by the site owner\'s recorded decision' : 'unverified'}</dd>
@@ -38,9 +40,5 @@ const isUrl = (u) => /^https?:\/\//.test(u || '');
   })}
   </div>
   <p class="meta">"allowed" and "unverified" are our own records of what the cited sentence permits, not legal advice.</p>
-  {shareAlike.length > 0 && <section id="share-alike"><h2>Map layer data under share-alike licences</h2>
-    <p>These layers are built from data under the Open Database License (ODbL) 1.0 or Creative Commons BY-SA. The data behind each is offered here under the same licence as its source; each file names its source.</p>
-    <ul>{shareAlike.map((id) => <li><a href={`/data/odbl/${id}.json`}>{GLOBE[id]?.name || id}</a></li>)}</ul>
-    <p class="meta">Licence text: <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="nofollow noopener">ODbL 1.0</a>. Map data © OpenStreetMap contributors.</p></section>}
   {mapCredits.length > 0 && <section id="map-data"><h2>Map data</h2><ul>{mapCredits.map((c) => <li><a href={c.url} rel="noopener">{c.text}</a></li>)}</ul></section>}
 </Base>

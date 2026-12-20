@@ -11,7 +11,6 @@ on:
       - '!ops/engine-needs.md'
       # files our own jobs commit: a push by a workflow starts no site.yml, so listing them would block every deploy after it
       - '!ops/upstream-base.txt'
-      - '!data/reference/osm-lines.json'
       - '.github/workflows/site.yml'
   workflow_dispatch:
 permissions:
@@ -31,9 +30,6 @@ jobs:
           node-version: '24'
       - run: npm ci
         working-directory: site
-      # site/tests/zoom-all.test.mjs reads our GeoParquet files with the ENGINE's own reader, which imports hyparquet:
-      # install that one package, at the engine's pinned version, into this fresh CI clone only (--no-save: no file changes)
-      - run: npm install --no-save --ignore-scripts --prefix gev "hyparquet@$(node -p "require('./gev/package.json').dependencies.hyparquet")"
       - run: npm run build
         working-directory: site
       - run: npm test

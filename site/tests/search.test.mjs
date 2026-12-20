@@ -19,7 +19,7 @@ for (const [q, where, lat, lon] of [['Los Angeles', 'California, United States',
     const r = top(q), m = /^\/map\/\?lat=(-?[\d.]+)&lon=(-?[\d.]+)&z=11$/.exec(r.url);
     assert.ok(m && Math.abs(m[1] - lat) < 0.5 && Math.abs(m[2] - lon) < 0.5 && r.where.includes(where), JSON.stringify(r));
   });
-for (const [q, url] of [['earthquake', '/layers/hazards/earthquake-map/'], ['tsunami', '/layers/hazards/tsunami-messages-map/'], ['wildfire', '/layers/hazards/wildfire-map/']])
+for (const [q, url] of [['earthquake', '/layers/earthquakes/'], ['ship', '/layers/ships/'], ['hurricane', '/layers/hurricanes/']])
   test(`"${q}" offers its layer page first`, () => assert.equal(top(q)?.url, url));
 
 test('nothing for gibberish, blanks and typos; at most 10; no result twice; every place says where it is', () => {

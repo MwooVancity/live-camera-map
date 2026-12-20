@@ -50,7 +50,7 @@ export function gate(dist, now = new Date()) {
   // 1) link-out only
   for (const [route, p] of pages) {
     // every tag of these kinds whole (a quoted > does not end it), then each of its address attributes, quoted or not
-    for (const t of p.html.matchAll(/<(img|video|source|iframe|embed|object|picture)\b((?:"[^"]*"|'[^']*'|[^>"'])*)>/gi)) for (const a of t[2].matchAll(/(?:^|\s)(?:src|srcset|data|poster)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/gi)) {
+    for (const t of p.html.matchAll(/<(img|video|source|iframe|embed|object|picture|image|input)\b((?:"[^"]*"|'[^']*'|[^>"'])*)>/gi)) for (const a of t[2].matchAll(/(?:^|\s)(?:src|srcset|data|poster|(?:xlink:)?href)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/gi)) {
       const url = a[1] ?? a[2] ?? a[3];
       if (anyOutside(url)) errors.push(`${route}: outside media on page (${t[1]} ${url.slice(0, 60)}) breaks link-out only`);
       if (t[1].toLowerCase() === 'video') errors.push(`${route}: <video> tag breaks link-out only`);

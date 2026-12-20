@@ -1,30 +1,21 @@
 // Hard rule R2 (ops/harness/hard-rules.json, SPEC S11): a layer is not done until a real browser opens it in the LIVE engine
 // and its data arrives. Runs in GitHub Actions (.github/workflows/browser-layers.yml), never on the owner's laptop.
-// For every Data Library layer (ops/deploy/engine-entries.json) and every one-click engine layer (site/src/lib/layers.mjs):
-//   open MAP_URL with that layer on, wait, record: data request status + feature count (library layers), page errors,
-//   and a desktop + phone screenshot. Writes browser-report/report.json. Fails on a broken layer; an EMPTY layer
-//   (0 features: data stale or none today) is reported, not failed (SPEC S15 message is a separate task).
+// For every layer page (site/src/lib/layers.mjs): open MAP_URL with that layer on, wait, record page errors and failed requests,
+//   and take a desktop + phone screenshot. Writes browser-report/report.json. Fails on a layer that does not load.
 // Usage: MAP_URL=https://live.godsatlas.com node tests/browser/engine-layers.browser.test.mjs [--only=id,id]
-import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { shard } from './shard.mjs';
 import { cardSeen, paintedNear } from './card-seen.mjs';
 import { SEARCH_BOX, LAYERS_PHONE, LAYERS_DESKTOP } from './finders.mjs';
-// 12-13 engine reader on live files (source.js view filter): Seattle has 0 mines and 1 peak; Denver 4 mines, Alps 590 peaks, Denver 620 parks
-const ZOOM_AT = { 'ga-volcanoes': [52.08, -176.11, 2500000], 'ga-tsunami': [51.1, 176.6, 2500000], 'ga-sun': [-23.27, 161.75, 4000000], 'ga-spacewx': [-23.27, 160.25, 4000000], 'ga-drought': [39.5, -98.35, 4000000], /* 12-14: 1-3 point layers, open over their points */ 'ga-jmacams': [36.2, 138.3, 900000], 'ga-jmawarn': [36.2, 138.3, 1500000], /* 12-14: Japan faced away, never seen drawn */ 'ga-mines-all': [39.75, -105.0, 30000], 'ga-peaks-all': [46.05, 7.85, 30000], 'ga-powerplants-all': [46.05, 7.85, 30000], 'ga-parks-all': [39.75, -105.0, 30000] };
 
 const MAP = (process.env.MAP_URL || 'https://live.godsatlas.com').replace(/\/$/, '');
 const OUT = 'browser-report';
 const only = (process.argv.find((a) => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
-const entries = JSON.parse(readFileSync(new URL('../../ops/deploy/engine-entries.json', import.meta.url), 'utf8'));
-const live = new Set(entries.entries.map((e) => e.id));
-// tile entries (T03): proof is a 200 picture from the source's own tile host, not an /engine-data/ file
-const tileHost = new Map(entries.entries.filter((e) => e.kind === 'tiles').map((e) => [e.id, new URL(e.source.url.replace(/[{}]/g, '')).origin]));
 const { LAYERS, layerHash } = await import('../../site/src/lib/layers.mjs');
 
 const jobs = [
-  ...entries.ledger.filter(([id]) => live.has(id)).map(([id, token]) => ({ id, kind: 'library', hash: layerHash({ token: '', lib: token, at: ZOOM_AT[id] || (id.endsWith('-all') ? [47.6, -122.3, 30000] : [20, 0, 20000000]) }) /* -all entries draw only below 50 km (layer-looks ZOOM_ALL_ALT_M): open each where it has points */, data: id.replace(/^ga-/, '').replace(/-/g, '_') })),
-  ...LAYERS.map((l) => ({ id: l.id, kind: 'engine', hash: layerHash(l) })),
+  ...LAYERS.map((l) => ({ id: l.id, hash: layerHash(l) })),
 ].filter((j) => !only.length || only.includes(j.id));
 
 mkdirSync(OUT, { recursive: true });
@@ -42,36 +33,17 @@ async function check(job, view) {
     // 12-13: on phone the journey tap landed on the engine Stories teaser (opened the stories list, no card); mark it seen like a returning visitor
     await page.addInitScript(() => { try { localStorage.setItem('gevStoriesPopSeen', '1'); } catch {} });
     const errors = [], notes = []; // notes: slow, not broken (full run 48982664901: desktop never reported tiles loaded)
-    let data = null;
     page.on('pageerror', (e) => errors.push(String(e.message).slice(0, 200)));
     // 12-13 what a visitor would hit without a crash: failed requests and console errors, plus how long until the globe is ready
     const failed = [], consoleErrors = [], t0 = Date.now(); let readyMs = null;
     page.on('response', (r) => { if (r.status() >= 400 && failed.length < 20) failed.push(`${r.status()} ${r.url().slice(0, 140)}`); });
     page.on('console', (m) => { if (m.type() === 'error' && consoleErrors.length < 20) consoleErrors.push(m.text().slice(0, 200)); });
-    page.on('response', async (r) => {
-      if (job.kind === 'library' && r.url().includes('/engine-data/')) {
-        let features = null;
-        try { features = (await r.json()).features?.length ?? null; } catch { /* not json */ }
-        data = { status: r.status(), features };
-      } else if (tileHost.has(job.id) && r.url().startsWith(tileHost.get(job.id)) && !(data?.status === 200)) data = { status: r.status(), features: null };
-    });
     await page.goto(`${MAP}/?welcome=0&browser-test=${encodeURIComponent(job.id)}${job.hash}`, { waitUntil: 'load', timeout: 90000 }).catch((e) => errors.push('load: ' + e.message.slice(0, 120)));
     // 12-12 run 48980453048: data arriving is NOT ready: screenshots showed the 'Restoring shared view' loading screen and
     // clicks hit it (rerun 48982039806: text gone but logo still up). First wait (up to 90 s) until the text is gone AND the engine says its globe tiles are loaded, then the data answer, then 8 s to draw.
     await page.waitForFunction(() => !/Restoring shared view/i.test(document.body?.innerText || '') && window.__godsEyeView?.viewer?.scene?.globe?.tilesLoaded === true, null, { timeout: 60000, polling: 1000 }).catch(() => notes.push('globe tiles not reported loaded after 60 s'));
     readyMs = Date.now() - t0;
-    for (let t = 0; t < 25000 && !(job.kind === 'library' && data); t += 500) await page.waitForTimeout(500);
-    if (job.kind === 'library' && data) await page.waitForTimeout(8000);
-    // 12-13: GeoParquet entries (-all) are fetched inside the engine's worker, which page 'response' never sees (seen by hand:
-    // panel 'ON, 83' with no page request). Read the engine's own Data Layers panel instead: '<title>\n<count>\nON'.
-    if (job.kind === 'library' && !data && job.id.endsWith('-all')) {
-      const title = entries.entries.find((e) => e.id === job.id)?.title || '';
-      await page.getByText('DATA LAYERS', { exact: true }).first().click({ timeout: 5000 }).catch(() => {});
-      for (let t = 0; t < 20000 && !data; t += 1000) {
-        const m = await page.evaluate((tt) => { const s = document.body.innerText, i = s.indexOf(tt); return i < 0 ? null : s.slice(i + tt.length, i + tt.length + 40).match(/^\s*([\d,]+)\s*ON\b/); }, title).catch(() => null);
-        if (m) data = { status: 200, features: +m[1].replace(/,/g, ''), via: 'engine panel' }; else await page.waitForTimeout(1000);
-      }
-    }
+    await page.waitForTimeout(25000);
     // a slow WebGL frame must not crash the whole run (run 48918226412 died on one 30 s screenshot timeout)
     await page.screenshot({ path: `${OUT}/${job.id}-${view.name}.png`, timeout: 60000 }).catch((e) => errors.push('screenshot: ' + e.message.slice(0, 80)));
     // 12-12 rerun 48982335611: the 'Map Stories' pop-up covered the phone globe; a visitor closes it, so the test does too
@@ -82,12 +54,10 @@ async function check(job, view) {
     // 12-13 run 49160834289: weather layers animate, every shot waited its full timeout and 3 shards hit 40 min; the journey gets 2 minutes
     notes.push(...(await Promise.race([journey(page, job, view), new Promise((res) => setTimeout(() => res(['journey: stopped at the 4-minute cap']), 240000) /* 12-14: tile waits pushed 174 views past 2 min */)]).catch((e) => ['journey: ' + String(e.message).slice(0, 80)])));
     await page.close().catch(() => {});
-    const status = errors.some((e) => e.startsWith('load:')) ? 'broken'
-      : job.kind === 'library' && (!data || data.status !== 200) ? 'broken'
-        : job.kind === 'library' && data.features === 0 ? 'empty' : 'ok';
-    results.push({ id: job.id, kind: job.kind, view: view.name, status, data, errors, notes, failed, consoleErrors, readyMs, card: cardSeen.card, cardWhy: cardSeen.why || null, cardLayer: cardSeen.layer || null });
+    const status = errors.some((e) => e.startsWith('load:')) ? 'broken' : 'ok';
+    results.push({ id: job.id, view: view.name, status, errors, notes, failed, consoleErrors, readyMs, card: cardSeen.card, cardWhy: cardSeen.why || null, cardLayer: cardSeen.layer || null });
     writeFileSync(`${OUT}/report.json`, JSON.stringify({ map: MAP, checkedAt: new Date().toISOString(), results }, null, 1)); // after every layer: a cancelled shard keeps its results
-    console.log(`${status.padEnd(6)} ${job.kind.padEnd(7)} ${view.name.padEnd(7)} ${job.id} ${data ? `data ${data.status} features ${data.features}` : ''}`);
+    console.log(`${status.padEnd(6)} ${view.name.padEnd(7)} ${job.id}`);
   }
 }
 // A8: a REAL mouse click on a drawn feature must open its card. Card = the engine's own selection
@@ -166,7 +136,7 @@ async function journey(page, job, view) {
   await page.mouse.move(Math.round(view.width / 2) - 200, Math.round(view.height / 2) + 60, { steps: 12 }); await page.mouse.up();
   await page.waitForTimeout(3000); await shot('drag');
   // the engine's own search: type the layer's name, as a visitor looking for it would
-  const title = (entries.entries.find((e) => e.id === job.id)?.title || LAYERS.find((l) => l.id === job.id)?.name || job.id).split(':')[0];
+  const title = (LAYERS.find((l) => l.id === job.id)?.name || job.id).split(':')[0];
   // 12-15: 40 of 49 'no search box' views had a card open; the box is there (live check 12-15), the open card took the click
   await page.keyboard.press('Escape').catch(() => {}); await page.waitForTimeout(500);
   const box = page.locator(SEARCH_BOX).first(); // 12-16: engine Omnibar input id; placeholder text missed 68 views

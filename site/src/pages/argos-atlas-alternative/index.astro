@@ -4,8 +4,7 @@
 // Owner 2026-12-06: "An Argos Atlas alternative page, and do index that page." Name used only to identify; no logo, prose or pictures of theirs.
 import Base from '../../layouts/Base.astro';
 import { SITE_NAME } from '../../config.mjs';
-import { layerCounts } from '../../lib/layer-pages.mjs';
-const LC = layerCounts(); // 12-18 review: the one layer count, never a hard-coded 'over 70'
+import { LAYERS } from '../../lib/layers.mjs';
 const READ = '2026-12-06';
 ---
 <Base title={`Argos Atlas alternative: a free traffic camera map with no account | ${SITE_NAME}`} description={`How this free camera map compares with Argos Atlas: account, price, layers, cameras, and where Argos is the better choice.`} route="/argos-atlas-alternative/" crumbs={[{ name: 'Argos Atlas alternative', route: '/argos-atlas-alternative/' }]}>
@@ -18,13 +17,13 @@ const READ = '2026-12-06';
   <h2>Side by side</h2>
   <dl class="vs">
     <dt>Road cameras</dt><dd><b>Argos:</b> 234,052 cameras on its homepage counter (read 13 Dec 2026)</dd><dd><b>Here:</b> fewer; road agency cameras shown on the globe</dd>
-    <dt>Including webcams</dt><dd><b>Argos:</b> 200,000+ cameras and webcams in 190+ countries</dd><dd><b>Here:</b> no webcams; road agency cameras only</dd>
+    <dt>Including webcams</dt><dd><b>Argos:</b> 200,000+ cameras and webcams in 190+ countries</dd><dd><b>Here:</b> a few webcams and river cameras; almost all are road agency cameras</dd>
     <dt>Video cameras</dt><dd><b>Argos:</b> has video cameras; we have not counted them</dd><dd><b>Here:</b> not counted; most road agencies publish still pictures</dd>
     <dt>Account</dt><dd><b>Argos:</b> free account needed for the map</dd><dd><b>Here:</b> none</dd>
     <dt>Price</dt><dd><b>Argos:</b> free account; paid plans (prices on its site)</dd><dd><b>Here:</b> free; no paid plan</dd>
     <dt>Recording, playback, alerts</dt><dd><b>Argos:</b> not checked</dd><dd><b>Here:</b> no</dd>
     <dt>Where a camera comes from</dt><dd><b>Argos:</b> a sources and method page names official portals</dd><dd><b>Here:</b> every camera links to its agency page; each source's licence is quoted on <a href="/sources/">our sources page</a></dd>
-    <dt>Other layers</dt><dd><b>Argos:</b> flights, ships, airports, ports, power plants and verified events</dd><dd><b>Here:</b> {LC.onMap} map layers ({LC.live} of the {LC.checked} we copy and check had fresh data at the last build): flights, ships, earthquakes, fires, storms, weather warnings, volcanoes, satellites, power plants and more (<a href="/layers/">all layers</a>)</dd>
+    <dt>Other layers</dt><dd><b>Argos:</b> flights, ships, airports, ports, power plants and verified events</dd><dd><b>Here:</b> {LAYERS.length} layers with their own page: flights, ships, earthquakes, fires, storms, satellites, trains, news and more (<a href="/layers/">all layers</a>)</dd>
   </dl>
   <style>
     dl.vs { display: block; }

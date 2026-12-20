@@ -1,0 +1,26 @@
+---
+// One page per engine layer: what it shows, who provides the data, and the engine's own globe with that layer on. No copied data (owner 2026-12-20).
+import Base from '../../layouts/Base.astro';
+import LayerGlobe from '../../components/LayerGlobe.astro';
+import { SITE_NAME } from '../../config.mjs';
+import { creditOf } from '../../lib/data.mjs';
+import { LAYERS, layerPage, layerUrl, layerHash } from '../../lib/layers.mjs';
+
+export const getStaticPaths = () => LAYERS.map((l) => ({ params: { slug: l.slug }, props: { l } }));
+const { l } = Astro.props;
+const raw = (import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim();
+const src = raw ? raw.split(/[?#]/)[0] + '?embed=1' + layerHash(l) : undefined;
+const credit = l.credit && creditOf(l.credit);
+const related = LAYERS.filter((x) => x.topic === l.topic && x !== l);
+---
+<Base title={`${l.name}: free on a 3D globe | ${SITE_NAME}`} description={`${l.lead} Free, no account.`} route={layerPage(l)} crumbs={[{ name: 'Layers', route: '/layers/' }, { name: l.name, route: layerPage(l) }]}>
+  <h1>{l.name}</h1>
+  <p>{l.lead}</p>
+  <p><a class="cta" href={layerUrl(l)}>Open on the 3D globe</a></p>
+  <LayerGlobe href={layerUrl(l)} src={src} label={`Live 3D globe: ${l.name}`} />
+  <h2>Good to know</h2>
+  <p class="notice">{l.not}</p>
+  <p>Data: {credit ? <a href={credit.url} rel="noopener">{credit.text}</a> : l.source}. <a href="/sources/">Sources and licences</a></p>
+  <h2>More layers</h2>
+  <ul class="road-chips">{related.map((x) => <li><a href={layerPage(x)}>{x.name}</a></li>)}<li><a href="/layers/">All layers</a></li></ul>
+</Base>

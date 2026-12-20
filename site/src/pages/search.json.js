@@ -1,9 +1,8 @@
-// The one file the search box reads: every layer page, every map layer, and 7,000+ cities worldwide (data/places.json, Natural Earth,
+// The one file the search box reads: every layer page and 7,000+ cities worldwide (data/places.json, Natural Earth,
 // public domain, most important first). A city opens the globe there.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { LAYERS } from '../lib/layers.mjs';
-import { LAYER_PAGES, layerPageRoute } from '../lib/layer-single.mjs';
+import { LAYERS, layerPage } from '../lib/layers.mjs';
 
 const country = new Intl.DisplayNames(['en'], { type: 'region' });
 const countryName = (cc) => { try { return country.of(cc); } catch { return ''; } }; // Natural Earth marks a few disputed places '-99'
@@ -11,7 +10,7 @@ const countryName = (cc) => { try { return country.of(cc); } catch { return ''; 
 export function searchData() {
   const { places } = JSON.parse(readFileSync(resolve(process.cwd(), '../data/places.json'), 'utf8'));
   return {
-    layers: [...LAYER_PAGES.map((p) => [p.h1, p.words || '', layerPageRoute(p)]), ...LAYERS.map((l) => [l.name, l.words || '', l.page])],
+    layers: LAYERS.map((l) => [l.name, l.words, layerPage(l)]),
     places: places.map(([name, lat, lon, region, cc]) => [name, [region !== name && region, countryName(cc)].filter(Boolean).join(', '), lat, lon]),
   };
 }

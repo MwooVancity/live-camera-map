@@ -14,16 +14,6 @@ test('home: header search shows (one search box, verifier 35d5a97)', () => {
   assert.ok(h.includes('id="site-search"'), 'header search');
   assert.ok(!h.includes('placeholder="Search road or city"'), 'no second road search box');
 });
-test('hazards hub: button, cards with data first, searchable rows, no embedded tables', () => {
-  const h = dist('/layers/hazards/');
-  assert.ok(h.indexOf('class="cta"') < h.indexOf('class="hz"'), 'button before cards');
-  const states = [...h.matchAll(/<li data-state="([a-z]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(states, [...states].sort((a, b) => (a === 'unavailable') - (b === 'unavailable')));
-  assert.ok(h.includes('id="hub-q"') && h.includes('data-hub-list'), 'searchable rows');
-  assert.ok(!h.includes('<table'), 'no table on the hub');
-  assert.ok(!h.includes('data-layer="'), 'no embedded list panels');
-});
-
 test('home page has exactly one search box (the header one), verifier 35d5a97', async () => {
   const { readFileSync, existsSync } = await import('node:fs');
   assert.ok(existsSync('dist/index.html'), 'site not built');

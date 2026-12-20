@@ -21,8 +21,6 @@ ops/graphify-out/
 
 .claude/worktree-backups-*/
 
-# importer failure streaks (ops/importers/run-all.mjs writes it each run)
-data/conditions/importer-streaks.json
 
 # fresh verifier reports: read once, not kept
 docs/verifications/

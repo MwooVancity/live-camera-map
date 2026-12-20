@@ -18,12 +18,6 @@ test('S6 a stranger finds things without technical names: search box and the top
   assert.match(h, /type="search"/);
   assert.match(h, /href="\/layers\//);
 });
-test('S8 every layer page: data time, source, and one "Open on the 3D globe" button', { skip: !built && 'no build' }, () => {
-  const lp = [...pages].filter(([r]) => /^\/layers\/[^/]+\/[^/]+\/$/.test(r));
-  assert.ok(lp.length > 20, 'layer pages exist');
-  const bad = lp.filter(([, h]) => (h.match(/Open on the 3D globe/g) || []).length < 1 || !/[Ss]ource/.test(h) || !/<time|UTC|updated|ago|Nothing to show right now/.test(h)).map(([r]) => r);
-  assert.deepEqual(bad, []);
-});
 test('about page says how to use the site: information only, emergencies go to official warnings, sources own their data', { skip: !built && 'no build' }, () => {
   const h = pages.get('/about/');
   assert.match(h, /Using this site/); assert.match(h, /In an emergency, follow official warnings/); assert.match(h, /their terms apply/);
@@ -31,21 +25,6 @@ test('about page says how to use the site: information only, emergencies go to o
 test('no page tells visitors data is "too old to" show or answer (owner 12-14); a lagging source says it plainly', { skip: !built && 'no build' }, () => {
   assert.deepEqual([...pages].filter(([, h]) => /too old to (show|answer)/i.test(h)).map(([r]) => r), []);
 });
-test('topic pages: one main "Open on the 3D globe" button, no duplicate globe chip list (critic 12-14)', { skip: !built && 'no build' }, () => {
-  const tp = [...pages].filter(([r]) => /^\/layers\/[^/]+\/$/.test(r));
-  assert.ok(tp.length > 5);
-  assert.deepEqual(tp.filter(([, h]) => /Open on the globe: /.test(h)).map(([r]) => r), []);
-});
-
-test('quiet layer pages are noindex and left out of the sitemap (12-15)', async () => {
-  const { layerIndexable } = await import('../src/lib/layer-single.mjs');
-  assert.equal(layerIndexable({ quiet: true, rows: [] }), false);
-  assert.equal(layerIndexable({ quiet: false, rows: [1] }), true);
-  const { readFileSync } = await import('node:fs');
-  assert.match(readFileSync(new URL('../src/pages/sitemap.xml.js', import.meta.url), 'utf8'), /filter\(\(x\) => layerIndexable\(x\.d\)\)/);
-  assert.match(readFileSync(new URL('../src/pages/layers/[silo]/[layer].astro', import.meta.url), 'utf8'), /noindex=\{!layerIndexable\(d\)\}/);
-});
-
 test('_headers never noindexes godsatlas.com itself; only old domains (12-15 go-live guard)', () => {
   const h = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
   const blocks = h.split(/\n(?=\S)/).filter((b) => /X-Robots-Tag/i.test(b));

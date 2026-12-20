@@ -33,35 +33,14 @@ jobs:
           tests/licensing/picture-lists.test.mjs
           tests/licensing/off-needs-proof.test.mjs
           tests/browser/no-webgl.test.mjs
-          tests/health/gap-report.test.mjs
           tests/registry/review-a-audit.test.mjs
-          tests/registry/licence-email-sync.test.mjs
-          tests/registry/our-drawn.test.mjs
-          tests/registry/rich-cards.test.mjs
-          tests/registry/layer-completeness.test.mjs
-          tests/registry/layer-looks.test.mjs
-          tests/registry/mapping-contract.test.mjs
-          tests/registry/layers-spec.test.mjs
-          tests/registry/browser-proof.test.mjs
-          tests/registry/engine-layers.test.mjs
-          tests/registry/engine-charts.test.mjs
           ops/harness/hard-rules.test.mjs
           ops/harness/site-ci.test.mjs
           ops/harness/commit-tests.test.mjs
-          tests/registry/data-quality.test.mjs
-          tests/registry/freshness.test.mjs
-          tests/registry/geometry.test.mjs
-          tests/registry/source-time.test.mjs
-          tests/registry/data-integrity.test.mjs
-          tests/registry/engine-controls.test.mjs
-          tests/registry/geometry-areas.test.mjs
-          tests/registry/geometry-areas-rest.test.mjs
           tests/registry/chatgpt-actions.test.mjs
           tests/registry/spec-links.test.mjs
-          tests/conditions/aurora.test.mjs tests/conditions/news-dedupe.test.mjs tests/conditions/evde-encoding.test.mjs tests/conditions/emsc-felt.test.mjs tests/registry/prompt-packets.test.mjs tests/registry/accounts.test.mjs tests/registry/docs-fresh.test.mjs tests/deploy/gev-needs.test.mjs tests/conditions/layers-pool.test.mjs tests/conditions/layers-polite.test.mjs tests/conditions/openaq.test.mjs tests/conditions/host-limits.test.mjs tests/registry/atlas-gap.test.mjs tests/browser/shard.test.mjs tests/browser/card-seen.test.mjs tests/ci/one-build.test.mjs tests/registry/coverage.test.mjs tests/conditions/aqhi.test.mjs tests/conditions/inat.test.mjs tests/conditions/layers-total.test.mjs tests/conditions/value-ranges.test.mjs tests/conditions/layers-retry.test.mjs tests/conditions/no-row-caps.test.mjs tests/conditions/wrecks.test.mjs tests/conditions/stations-omm.test.mjs tests/registry/engine-docs-read.test.mjs tests/deploy/pieces.test.mjs tests/deploy/noindex-copy.test.mjs tests/immutability/pin-update.test.mjs tests/registry/docs-allowlist.test.mjs tests/registry/brain-map.test.mjs tests/registry/layer-links-engine.test.mjs tests/registry/engine-deviations.test.mjs
-          tests/conditions/osm-lines.test.mjs
+          tests/registry/prompt-packets.test.mjs tests/registry/accounts.test.mjs tests/registry/docs-fresh.test.mjs tests/deploy/gev-needs.test.mjs tests/browser/shard.test.mjs tests/browser/card-seen.test.mjs tests/ci/one-build.test.mjs tests/registry/engine-docs-read.test.mjs tests/deploy/noindex-copy.test.mjs tests/immutability/pin-update.test.mjs tests/registry/docs-allowlist.test.mjs tests/registry/brain-map.test.mjs tests/registry/layer-links-engine.test.mjs
           tests/licensing/evidence.test.mjs
-          tests/registry/layer-registry.test.mjs
           ops/harness/politeness.test.mjs
           ops/harness/one-background.test.mjs
           ops/harness/scale.test.mjs
@@ -69,7 +48,6 @@ jobs:
           ops/harness/hook-truth.test.mjs
           tests/deploy/gev-update.test.mjs
           tests/deploy/headers.test.mjs
-          tests/deploy/map-entries-check.test.mjs
           tests/deploy/live-check.test.mjs
           tests/licensing/licence-evidence.test.mjs
           tests/registry/commit-tests-ci.test.mjs

@@ -26,14 +26,3 @@ test('guard catches a job-level continue-on-error', () => {
   assert.deepEqual(hiddenJobs('jobs:\n  a:\n    runs-on: x\n  b:\n    continue-on-error: true\n', ['a']), []);
 });
 
-// 12-17: the importer step has continue-on-error, so a refresh that got no data turned nothing red.
-// The deploy must still happen first (CLAUDE.md rule 10); a LAST step reads the step outcome and fails the run.
-test('a feed refresh that got no data turns the production run red after the deploy', () => {
-  const y = readFileSync(new URL('../../.github/workflows/production.yml', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
-  assert.match(y, /\n        id: importers\n        continue-on-error: true\n[\s\S]*?run: node ops\/importers\/layers\.mjs\n/);
-  const deploy = y.split('\n  deploy:\n')[1].split(/\n  [\w-]+:\n/)[0];
-  const steps = deploy.split('\n      - name: ');
-  const last = steps[steps.length - 1];
-  assert.match(last, /if: always\(\) && steps\.importers\.outcome == 'failure'\n\s+run: [^\n]*exit 1/);
-  assert.ok(deploy.indexOf('steps.importers.outcome') > deploy.indexOf('Deploy to Cloudflare Pages'), 'red check runs after the deploy');
-});

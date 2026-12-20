@@ -1,7 +1,7 @@
 # Plan: God's Atlas (godsatlas.com)
 
 Goal (owner 12-20): "Host the engine. That's literally all the point of this project." "We are literally just the engine. With some extra benefits."
-The extra benefits = one page per layer that Google and a phone can read, our extra layers, our name. Everything else is cut.
+12-20 evening: "We could delete everything... We just need to literally host the engine." "Do what you think is best." Chosen: the engine plus one short page per layer.
 Rules: CLAUDE.md. What it must be: SPEC.md. How it is built: ARCHITECTURE.md. Look: DESIGN.md. Faults and edge cases: EDGE-CASES.md.
 
 ## Go-live rule (owner 12-18, his words)
@@ -9,16 +9,14 @@ Rules: CLAUDE.md. What it must be: SPEC.md. How it is built: ARCHITECTURE.md. Lo
 Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clean; 3 ChatGPT says GO; 4 Mike says go live.
 
 ## Where it stands (12-20)
-- Cut 12-20: camera, road, corridor, pass, near-me, status, saved, CSV, briefing and guide pages; all camera importers; our list of engine features; 224 unused docs. Old addresses forward to the globe, Sources or About. Full copy before the cut: git 19017068.
+- Cut 12-20: cameras, roads, guides, then everything of our own (59 extra layers, lists, importers, 80 MB of copied data). Full copies: git 19017068 (cameras), 142fdf39 (layers and lists).
 - Cameras on the globe are the engine's own (12-20): our frozen list of 2,700 extra dots is gone; the engine's Hong Kong feed with pictures is on.
 - Every engine feature is on live.godsatlas.com. The engine updates itself daily (gev-update.yml); what an update needs from us is in ops/engine-needs.md.
 
 ## Next (top to bottom; the Stop hook reads this heading)
-1. S25 S26: after the cut, time one hand-started and one daily deploy (was 29 min, budget 25); read every job result; run health.yml once.
-2. S41: live check after the deploy: home, layers, 3 layer pages, sources, /map/, the globe with cameras, phone + desktop screenshots beside godseyeview.ai, then the visitor check (tests/browser/layer-pages.browser.mjs).
-4. S21: /api/terrain/heights has no per-visitor limit (upstream issue #2147 is about its 429s). Count the requests of one real visit first, then add it to the nginx quota key.
-5. S10: the engine ships a hardened image (upstream PR #1424). Test it in place of our own map image; delete ours if it starts and keeps our name.
-6. S14: data/engine-deviations.json is never re-checked against new engine versions. Re-measure every row once; switch each layer the engine now serves itself.
+1. S25 S26: time one hand-started and one daily deploy after the host-only cut (was 29 min; the build fell from 76 s to 1 s on the laptop); read every job result.
+2. S41: live check after the deploy: home, layers, 3 layer pages, sources, /map/, the globe, phone + desktop screenshots beside godseyeview.ai, then the visitor check (tests/browser/layer-pages.browser.mjs).
+3. S18: licence rows for sources no longer used can go from data/source-permissions.json (598 KB) once the engine's own list is matched; row for BA Ecobici (ops/engine-needs.md).
 7. S28: our own logo mark (interim ring is live); phone + desktop shots, fresh critic PASS.
 8. S40: final ChatGPT review: zip of the code without secrets, screenshots beside the engine, and the question why nobody said "use the engine itself". Open rows: docs/chatgpt-prompts/actions.json (P11 phone performance and the no-WebGL fallback on a real phone; W6, W7, G6, G7).
 9. S40: at go-live, before noindex comes off: index allowlist, sitemap, robots and canonicals on the launch build; re-read the Esri terms before any ads.
@@ -34,9 +32,10 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
 17. OWNER licences before ads: OpenSky and Open-Meteo are free only without ads (data/owner-approvals.json).
 
 ### After launch
-18. WAITING 2027-01-31 on: go-live. Then: which pages get visits (Search Console); cut the layer pages nobody opens.
+18. WAITING 2027-01-31 on: go-live. Then: which pages get visits (Search Console); cut or improve the layer pages nobody opens.
 
 ## Facts to keep
+- Upstream's hardened image (PR #1424) is still an open pull request (read 12-20), not in our engine. Look again when an update brings it.
 - Hard rules and their guards: ops/harness/hard-rules.json. Agency answers: data/permission-requests.json. Owner accounts: data/accounts.json (read it, `gh secret list` and Gmail before any sign-up).
 - "The engine" = godseyeview.ai or a local run, never live.godsatlas.com (our renamed copy).
 - Esri map stills may not be used as pictures on pages. A 403 or 429 is never retried.

@@ -1,20 +1,19 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { SITE_NAME } from '../../config.mjs';
-import { SHIPS_COVERAGE } from '../../lib/layer-pages.mjs';
 ---
 <Base title={`The God's Atlas globe: what it shows and what it does not | ${SITE_NAME}`} description={`A free 3D globe in your browser with live world layers and traffic cameras. Which layers work here and which need a server.`} route="/globe/" crumbs={[{ name: 'The globe', route: '/globe/' }]}>
   <h1>The God's Atlas globe: what works and what does not</h1>
-  <p>{SITE_NAME} runs a 3D globe in your browser, built on an open-source 3D globe engine, and adds its own data layers. No install, no key, no account. We are not affiliated with the engine's makers.</p>
+  <p>{SITE_NAME} runs a 3D globe in your browser, built on an open-source 3D globe engine. No install, no key, no account. We are not affiliated with the engine's makers.</p>
   <p><a class="cta" href="/map/">Open the globe</a></p>
   <h2>What works here and what does not</h2>
   <table>
     <thead><tr><th>Part</th><th>Here</th><th>Why</th></tr></thead>
     <tbody>
-      <tr><td>Camera positions with a link to the source</td><td>Works</td><td>The engine's own camera sets, from 13 official networks</td></tr>
+      <tr><td>Camera positions with a link to the source</td><td>Works</td><td>The engine's own camera sets, from official road agencies</td></tr>
       <tr><td>Camera pictures</td><td>Hong Kong and Iceland</td><td>Every other camera is a link to its owner, because the terms we read do not clearly cover its pictures</td></tr>
       <tr><td>Earthquakes, disaster alerts (GDACS), natural events (NASA EONET), US weather alerts</td><td>Worked</td><td>Read in your browser from the source</td></tr>
-      <tr><td>Satellites, launches, active fires, fire perimeters, storms, wind, shipwrecks, restricted airspace</td><td>Worked</td><td>Mostly copied when the map is built, so it can be hours old</td></tr>
+      <tr><td>Satellites, launches, active fires, fire perimeters, storms, wind, shipwrecks, restricted airspace</td><td>Worked</td><td>Fetched from the source by the map server; each layer shows its own data time</td></tr>
       <tr><td>Data centers, dams, mapped installations</td><td>Worked</td><td>Bundled with the map</td></tr>
       <tr><td>NASA recent imagery</td><td>Worked</td><td>Zoom in, switch it on, press Use view, then Show on a day with little cloud</td></tr>
       <tr><td>Directions</td><td>Worked</td><td>Drive, cycle or walk, up to 600 km. Your two points go to FOSSGIS (OpenStreetMap routing, Germany)</td></tr>
@@ -22,10 +21,11 @@ import { SHIPS_COVERAGE } from '../../lib/layer-pages.mjs';
       <tr><td>Street traffic</td><td>Not real cars</td><td>Without a traffic key the project draws simulated vehicles (VEH labels) on the streets</td></tr>
       <tr><td>Ski pistes</td><td>Worked</td><td>Run lines from OpenSnowMap; move to a ski area first (we looked at the Alps)</td></tr>
       <tr><td>Rain radar (contiguous US), satellite clouds, lightning density</td><td>Worked</td><td>Read in your browser from NOAA; clouds can show square edges where its pictures meet</td></tr>
-      <tr><td>Bike share, buses and trains</td><td>Some operators</td><td>Only operators whose feed a browser may read (tried: New York, Lisbon, Prague, Finland); every other operator is left out</td></tr>
-      <tr><td>Radio stations, world news</td><td>Worked</td><td>Station list and news rows are copied when the map is built, so they can be hours old; local news needs a key</td></tr>
+      <tr><td>Buses, trams and trains</td><td>Works</td><td>Operators that publish open positions; every other operator is left out</td></tr>
+      <tr><td>Bike share</td><td>Not available</td><td>Some operators' terms do not allow it</td></tr>
+      <tr><td>Radio stations, world news</td><td>Worked</td><td>Fetched from the source by the map server; local news needs a key</td></tr>
       <tr><td>Flights</td><td>Works</td><td>Worldwide positions from the OpenSky Network (free for non-commercial use), with adsb.lol (ODbL)</td></tr>
-      <tr><td>Ships</td><td>Some waters</td><td>{SHIPS_COVERAGE}</td></tr>
+      <tr><td>Ships</td><td>Some waters</td><td>Ships show only inside 14 busy-water areas (Open Waters AIS), not the open ocean</td></tr>
       <tr><td>Military aircraft, air quality</td><td>Works</td><td>Aircraft from adsb.lol; air quality from OpenAQ stations and the Open-Meteo model</td></tr>
       <tr><td>Wildlife (except Salish Sea whales), submarine cables, mapped plate-reader cameras</td><td>Not available</td><td>Needs terms we cannot meet</td></tr>
       <tr><td>Google photorealistic 3D buildings, voice assistant</td><td>Not available</td><td>Needs your own keys in your own copy</td></tr>
@@ -33,7 +33,7 @@ import { SHIPS_COVERAGE } from '../../lib/layer-pages.mjs';
   </table>
   <p class="meta">Each switch was tried once between 2026-11-28 and 2026-12-01. A layer can fail later because its own source is down.</p>
   <h2>Our copy or your own?</h2>
-  <p>Use this one to look at cameras and the open layers without setting anything up. Run your own copy if you want the parts marked not available: the code is free, and the project's own notes say which keys and data terms apply. Its README calls it a foundation for exploration and learning, not a hardened production service.</p>
+  <p>Use this one to look at the open layers without setting anything up. Run your own copy if you want the parts marked not available: the code is free, and the project's own notes say which keys and data terms apply. Its README calls it a foundation for exploration and learning, not a hardened production service.</p>
   <h2>Where the project lives</h2>
   <ul>
     <li><a href="https://github.com/bilawalsidhu/gods-eye-view" rel="noopener">the engine's code on GitHub</a>. Its README states the MIT licence and names the maintainers, Bilawal Sidhu and Sameh Khamis at Halfpixel.</li>

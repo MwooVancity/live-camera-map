@@ -1,12 +1,10 @@
 name: production
-# Builds the real site (godsatlas.com) with fresh feeds and deploys it to Cloudflare Pages.
-# Daily cron = feeds + camera health. Hand-started = feeds refreshed (12-17: reusing the saved copy shipped 7-day-old quakes live), camera health reused. Nothing else starts it.
+# Builds the site (godsatlas.com) and deploys it to Cloudflare Pages. The pages hold no live data: the engine fetches it.
+# The daily run keeps our saved engine copy alive and re-checks the live site. Nothing else starts it but a hand start.
 # The site stays HIDDEN from search (noindex on every page, robots.txt Disallow, empty sitemap) until the owner sets the repository
 # variable LAUNCH to the value live (Settings > Secrets and variables > Actions > Variables).
 on:
-  workflow_dispatch: # hand-started = code change: reuses last deploy's data (12-17 owner: "Shouldn't it only take a few minutes? It's a code change.")
-    inputs:
-      refresh: { description: 'Also refresh feeds and re-check cameras', type: boolean, default: false }
+  workflow_dispatch:
   schedule:
     - cron: '47 6 * * *' # once a day (12-16; was every 3 h)
 permissions:
@@ -63,25 +61,6 @@ jobs:
           node tests/immutability/check.mjs
           node --test tests/licensing/licensing.test.mjs
           node ops/lint/preflight.mjs
-      # 12-13: a failed source kept the OLD rows, but the only old copy was the repo file from 12-10 (drought went empty).
-      # Carry each deploy's fresh layers.json to the next deploy; the job end saves this run's copy.
-      - name: Last deploy's feed data (fallback when a source fails)
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            data/conditions/layers.json
-          key: layers-${{ github.run_id }}
-          restore-keys: layers-
-      - name: Refresh the layer feeds (a source that fails keeps its last good rows; a run that gets nothing at all turns red at the end, after the deploy)
-        id: importers
-        continue-on-error: true
-        env:
-          OPENAQ_API_KEY: ${{ secrets.OPENAQ_API_KEY }}
-          NPS_API_KEY: ${{ secrets.NPS_API_KEY }}
-          EIA_KEY: ${{ secrets.EIA_KEY }}
-          OCM_KEY: ${{ secrets.OCM_KEY }}
-        timeout-minutes: 12 # 228 s on 12-19; the file is written only at the end, so a cut run saves nothing (review 12-20)
-        run: node ops/importers/layers.mjs
       - run: npm ci
         working-directory: site
       # Owner 2026-12-08 ("K"): the full site test suite (about 40 min) already runs on every push in site.yml; the deploy
@@ -98,7 +77,7 @@ jobs:
             rid=${row%%:*}; sha=${row##*:}
             git cat-file -e "$sha^{commit}" 2>/dev/null || continue
             git merge-base --is-ancestor "$sha" "$GITHUB_SHA" || continue
-            if [ -n "$(git diff --name-only "$sha" "$GITHUB_SHA" -- site data ops ':!ops/harness/failures.jsonl' ':!data/secret-scanning-check.json' ':!ops/engine-needs.md' ':!ops/upstream-base.txt' ':!data/reference/osm-lines.json')" ]; then continue; fi
+            if [ -n "$(git diff --name-only "$sha" "$GITHUB_SHA" -- site data ops ':!ops/harness/failures.jsonl' ':!data/secret-scanning-check.json' ':!ops/engine-needs.md' ':!ops/upstream-base.txt')" ]; then continue; fi
             c=$(gh run view "$rid" --repo "$GITHUB_REPOSITORY" --json jobs -q '.jobs[0].conclusion')
             echo "site tests for $GITHUB_SHA: run $rid on $sha (no change since in the paths site.yml tests): $c"
             test "$c" = success && ok=1
@@ -168,9 +147,6 @@ jobs:
         env:
           LAUNCH: ${{ vars.LAUNCH }}
         run: node --test tests/deploy/live-check.test.mjs && node ops/deploy/live-check.mjs https://godsatlas.com
-      - name: The layer feeds could not be refreshed - the site still deployed above with the last good data; this only turns the run red
-        if: always() && steps.importers.outcome == 'failure'
-        run: echo "::error::ops/importers/layers.mjs got no data (see the Refresh the layer feeds step)"; exit 1
   feeds:
     continue-on-error: true # no failure email (owner 2026-11-29); ci-state.mjs reports a red job at the next prompt
     needs: deploy

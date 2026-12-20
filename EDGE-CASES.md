@@ -14,13 +14,15 @@ Every edge case named in a reply goes here the same turn (owner 12-13). Each lin
 
 ## Ours
 - A network the engine drops or that stops answering leaves the globe until it is back. | Engine behaviour; count in /api/cctv/sources after each engine update | accepted
-- Old camera, road and guide addresses: they redirect; none was ever indexed (noindex). | site/public/_redirects, checked live after each deploy | open until the live check
-- A layer source that fails keeps the last deploy's rows until they are too old, then the page says so. | layers.json cache in production.yml; quiet-pages test | accepted
-- No fetch at all on a deploy: the site still ships with the last good data and the run turns red. | last step of production.yml | accepted
+- Old camera, road, guide, hub and list addresses: they redirect; none was ever indexed (noindex). | site/public/_redirects, checked live after each deploy | open until the live check
 - OpenSky free flights from one server address: their daily limit for us is unread (terms page 403). | Red run when flights have under 100 rows | open
-- Chrome or phone without WebGL: the page says so and keeps the list. | tests/browser/no-webgl.test.mjs; a real phone not yet (P11) | open
+- Chrome or phone without WebGL: the page says so and keeps its text. | tests/browser/no-webgl.test.mjs; a real phone not yet (P11) | open
 - No backup of the server. | It rebuilds from git | accepted
 - Truth hook: a claim worded in a way its pattern misses still passes, and a second attempt is let through. | Add the word when one slips | accepted
+
+- Every layer now depends on the engine's own route: if one fails, its page opens an empty globe. | The engine shows its own state; weekly browser run (browser-layers.yml) | accepted
+- Our old share links (?lib=...) open the globe without a layer. | None was ever indexed | accepted
+- The visitor loses our extra layers (weather warnings outside the US, volcano cameras, EV chargers and others, about 55). | Owner chose host-only 12-20; git 142fdf39 has them | accepted
 
 ## Licences
 - The old public test copy (mwoovancity.github.io) showed the banned brand; unpublished 12-20, its cache may answer for a while. | Check it answers 404 | open

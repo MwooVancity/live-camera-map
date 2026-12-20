@@ -10,6 +10,23 @@
 /work-zones/* /map/ 301
 /saved/ /map/ 301
 /status/ /sources/ 301
-/data/ /sources/ 301
 # Guides deleted 2026-12-20: none had passed review, so only the hub was ever public.
 /guides/* /about/ 301
+# Our own layers and lists deleted 2026-12-20 (host-only): one page per engine layer now.
+/engine-data/* /layers/ 301
+/data/* /sources/ 301
+/layers/bike-share/* /layers/ 301
+/layers/fuel-france/* /layers/ 301
+/layers/hazards/* /layers/earthquakes/ 301
+/layers/weather/* /layers/rain-radar/ 301
+/layers/space/* /layers/satellites/ 301
+/layers/airspace/* /layers/restricted-airspace/ 301
+/layers/infrastructure/* /layers/data-centers/ 301
+/layers/sea-and-outdoors/* /layers/shipwrecks/ 301
+/layers/cyclones/* /layers/hurricanes/ 301
+/layers/radio/:page/ /layers/radio/ 301
+/layers/news/:page/ /layers/news/ 301
+/layers/ships/:page/ /layers/ships/ 301
+/layers/flights/:page/ /layers/flights/ 301
+/layers/air-quality/:page/ /layers/air-quality/ 301
+/layers/trains/:page/ /layers/trains/ 301

@@ -2,33 +2,15 @@
 // DESIGN.md section 4: the frozen 5-block home. Hero picture = newest real globe still in public/globe-shots; none = no picture (never a grey box).
 import Base from '../layouts/Base.astro';
 import { SITE_URL, SITE_NAME } from '../config.mjs';
-import { loadLayers, freshPart, BUILD_NOW } from '../lib/layer-pages.mjs';
-import { nowCard, newestShot } from '../lib/home-now.mjs';
+import { newestShot } from '../lib/home-now.mjs';
+import { LAYERS, layerPage } from '../lib/layers.mjs';
 import { readdirSync, existsSync } from 'node:fs';
 import { defaultGevHash } from '../lib/map-params.mjs';
 // 12-18: the full engine (layer panel, search, controls) runs on its own page; it refuses to be framed, so the main button goes straight to it
 const engineHome = (import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim().split(/[?#]/)[0];
 const openGlobe = engineHome ? engineHome + defaultGevHash : '/map/';
 const SHOT = newestShot(existsSync('public/globe-shots') ? readdirSync('public/globe-shots') : []);
-const parts = loadLayers();
-const num = (n) => n.toLocaleString('en-US');
-const hhmm = (t) => t ? new Date(t).toISOString().slice(11, 16) + ' UTC' : '';
-// One fact per feed; a missing or old feed shows its last good value with its age; UNAVAILABLE only when there was never a value (never zero).
-const card = (id, name, href, fact) => ({ name, href, ...nowCard(parts, freshPart(parts, id), id, fact, BUILD_NOW.getTime()) });
-const NOW = [
-  card('quakes', 'Earthquakes', '/layers/hazards/earthquake-map/', (p) => { const q = p.rows.filter((r) => Number.isFinite(r.mag)).sort((a, b) => b.mag - a.mag)[0]; return q ? `Strongest in the past day: M ${q.mag.toFixed(1)}, ${q.place}` : null; }), // 12-18 review: real page (the #quakes anchor does not exist), no crash on a row without magnitude
-  card('fires', 'Wildfires', '/layers/hazards/wildfire-map/', (p) => `${num(p.rows.filter((r) => r.contained !== 100).length)} mapped US wildfires not reported fully contained`), // 12-18 review: 16 of 28 fires have no containment figure
-  card('alerts', 'Weather alerts', '/layers/weather/', (p) => `${num(p.total ?? p.rows.length)} US weather alerts in force`),
-  card('flights', 'Flights', '/layers/flights/', (p) => `${num(p.rows.length)} aircraft in the air near five busy airports`),
-];
-const TOPICS = [
-  ['Earth & hazards', 'Earthquakes, wildfires, volcanoes and disaster alerts.', '/layers/hazards/'],
-  ['Weather', 'Radar, warnings, wind, heat and air quality.', '/layers/weather/'],
-  ['Transport', 'Flights, ships, trains and city bikes.', '/layers/#transport'],
-  ['Space', 'Satellites, launches, aurora and space weather.', '/layers/space/'],
-  ['Water', 'Sea, tides, rivers, buoys and ski and street views.', '/layers/sea-and-outdoors/'],
-  ['Infrastructure', 'Power plants, dams, data centers and bases.', '/layers/infrastructure/'],
-];
+const TOP = ['earthquakes', 'flights', 'ais-live-vessels', 'weather-radar', 'weather-cyclones', 'satellites', 'local-firms', 'cctv'].map((id) => LAYERS.find((l) => l.id === id));
 ---
 <Base title={`Explore the live world on one globe | ${SITE_NAME}`} description="See what's happening across Earth and find places and events on one interactive globe. Free, no account." route="/" ld2={{ '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/', isAccessibleForFree: true }}>
   <section class="h-hero">
@@ -38,22 +20,10 @@ const TOPICS = [
     {SHOT && <figure class="h-globe"><a href={openGlobe}><img data-own src={SHOT.src} width="480" height="477" alt="Our 3D globe showing recent earthquakes, each marked with its magnitude" /></a><figcaption>Earthquake layer on our globe, captured {SHOT.date}. Map © OpenStreetMap contributors; night lights NASA Earth Observatory / GIBS (VIIRS Black Marble)</figcaption></figure>}
   </section>
   <section class="h-sec">
-    <h2 id="now">Happening now</h2>
-    <ul class="h-cards">{NOW.map((c) => <li class="h-card" data-state={c.fact || c.none ? 'ok' : 'unavailable'}>
-      <h3>{c.name}</h3>
-      {c.fact ? <><p>{c.fact}</p><p class="h-time">{c.stale ? <>LAST GOOD{c.age && <> · <span data-t={c.time}>{c.age}</span></>}</> : `UPDATED ${hhmm(c.time)}`}</p></> : c.none ? <><p>None listed right now</p>{c.time && <p class="h-time">UPDATED {hhmm(c.time)}</p>}</> : <p class="h-live">UNAVAILABLE</p>}
-      <a href={c.href}>Open map</a>
-    </li>)}</ul>
+    <h2>Pick a layer</h2>
+    <ul class="h-cards">{TOP.map((l) => <li class="h-card"><a href={layerPage(l)}><h3>{l.name}</h3><p>{l.lead}</p></a></li>)}</ul>
+    <p class="h-links"><a href="/layers/">All {LAYERS.length} layers</a></p>
   </section>
-  <section class="h-sec">
-    <h2>Pick a topic</h2>
-    <ul class="h-cards h-topics">{TOPICS.map(([name, line, href]) => <li class="h-card"><a href={href}><h3>{name}</h3><p>{line}</p></a></li>)}</ul>
-  </section>
-  <script>
-    import { ago } from '../lib/home-now.mjs';
-    // the page is built once a day: recount each old value's age when it is opened
-    for (const e of document.querySelectorAll('[data-t]')) { const t = Date.parse(e.dataset.t); if (Number.isFinite(t)) e.textContent = ago(Date.now() - t); }
-  </script>
 </Base>
 <style is:global>
   /* engine tokens only (terminal.css :root = DESIGN.md 2 with file:line); 12-18 critic r2: no own values here */
@@ -69,15 +39,13 @@ const TOPICS = [
   .h-sec { margin: 40px 0; }
   main .h-sec h2 { margin: 0 0 16px; } /* 12-18: same section title as every page (terminal.css main h2 = engine panel title) */
   .h-cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  @media (min-width: 900px) { .h-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } .h-topics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 900px) { .h-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
   .h-card { background: rgba(40, 44, 52, 0.55); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 10px; padding: 16px; color: rgba(225, 236, 242, 0.92); } /* entity-card.css:4-11 (padding 16 = 2b tap size) */
   .h-card > a, .h-card a:only-child { display: block; color: inherit; text-decoration: none; }
   .h-card h3 { font: 600 17px/23px var(--font-body); margin: 0 0 8px; padding: 0; border: 0; color: var(--h-text); letter-spacing: 0; text-transform: none; }
   .h-card p { margin: 0 0 8px; font-size: 14px; line-height: 20px; color: var(--h-text2); }
   .h-card > a:not(:only-child), .h-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--h-cyan); }
-  .h-time { font: 12px/16px var(--font-mono) !important; color: var(--h-muted) !important; }
-  .h-live { font-weight: 700; color: var(--h-warn) !important; }
   .h-links { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 12px 0 0; }
   .h-foot { margin: 40px 0 0; padding: 24px 0; border-top: 1px solid var(--h-border); color: var(--h-text2); }
 </style>

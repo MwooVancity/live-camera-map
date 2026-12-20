@@ -1,40 +1,71 @@
-// Globe layers the homepage may name. Only a layer SEEN drawing its data on the live map goes here (every row opened and looked at 2026-11-30);
-// flights seen drawing live 2026-12-06 (plan.md 2c). A layer that needs a server or a key we do not run (ships) is on /globe/ as "not available", never here.
-// Beats Argos by: each name opens the globe with that one layer on, no account.
-export const SEEN = '2026-11-30';
+// THE layer list: the engine's own layers that run on our map, one page each. Owner 2026-12-20: "We just need to literally host the engine."
+// token = the engine's share-link token (src/data/layerState.js in the engine; tests/registry/layer-links-engine.test.mjs checks every one).
+// source = who provides the data, as the engine's DATA_SOURCES.md names it. No data is copied here: the engine fetches it.
+export const TOPICS = ['Earth and hazards', 'Weather and air', 'Transport', 'Space', 'Sea and nature', 'Places and news'];
+const [EARTH, WEATHER, MOVE, SPACE, SEA, PLACES] = TOPICS;
 export const LAYERS = [
-  { id: 'earthquakes', page: '/layers/hazards/', words: 'earthquakes earthquake map quakes', token: 'e', name: 'Earthquake map', note: 'USGS, last 24 hours' },
-  { id: 'local-firms', page: '/layers/hazards/', words: 'fires wildfires wildfire active fire map', token: 'w', name: 'Active fire map', note: 'NASA FIRMS detections; can be hours old' },
-  { id: 'wind', page: '/layers/weather/', words: 'wind map weather winds', token: 'k', name: 'Wind map', note: 'forecast model wind speed' },
-  { id: 'weather-radar', page: '/layers/weather/', words: 'rain radar weather radar precipitation', token: 'v', name: 'Rain radar, US', note: 'NOAA; contiguous United States', at: [38, -97, 6000000] },
-  { id: 'weather-satellite', page: '/layers/weather/', words: 'clouds satellite cloud map', token: 'o', name: 'Satellite clouds', note: 'cloud cover from NOAA satellites, best over North America', at: [38, -97, 6000000] },
-  { id: 'weather-lightning', page: '/layers/weather/', words: 'lightning map strikes thunderstorm', token: 'l', name: 'Lightning density', note: 'NOAA; 15 minutes of strikes, Americas and Pacific', at: [25, -85, 9000000] },
-  { id: 'satellites', page: '/layers/space/', words: 'satellites satellite tracker iss space station', token: 's', name: 'Satellite tracker', note: 'positions worked out from published orbits' },
-  { id: 'rocket-launches', page: '/layers/space/', words: 'rocket launches launch rockets', token: 'x', name: 'Rocket launches', note: 'missions with a launch site' },
-  { id: 'weather-cyclones', page: '/layers/cyclones/', words: 'hurricane tracker typhoon cyclone tropical storm', token: 'y', name: 'Hurricane and typhoon tracker', note: 'NHC, CPHC and JTWC advisories' },
-  { id: 'radio', page: '/layers/radio/', words: 'radio stations world radio map live radio', token: 'r', name: 'World radio map', note: 'Radio Browser directory; plays from the broadcaster' },
-  { id: 'military', page: '/layers/flights/', words: 'military aircraft planes map', token: 'm', name: 'Military aircraft', note: 'aircraft broadcasting their position (engine military layer)', at: [38.9, -77.0, 3000000] },
-  { id: 'fire-perimeters', page: '/layers/hazards/', words: 'fire perimeters outlines burn area', token: '2', name: 'Wildfire outlines', note: 'US current fire perimeters (engine layer)', at: [39.5, -110, 4000000] },
-  { id: 'wildlife-sightings', page: '/layers/sea-and-outdoors/', words: 'whale sightings orca map', token: '9', name: 'Whale sightings', note: 'Acartia sightings (engine wildlife layer)', at: [48.5, -123.5, 600000] },
-  { id: 'transit', page: '/layers/trains/', words: 'bus map live buses transit tram metro', token: 'j', name: 'Live transit map', note: 'buses and trams from 53 city feeds (engine transit layer)', at: [42.36, -71.06, 60000] },
-  { id: 'rail', page: '/layers/trains/', words: 'train map live trains railway rail', token: '02', name: 'Live train map', note: 'Finland: Digitraffic GPS positions', at: [60.5, 25, 900000] },
-  { id: 'flights', page: '/layers/flights/', words: 'flight tracker flights planes aircraft live flights', token: 'f', name: 'Live flight tracker', note: 'OpenSky Network and adsb.lol receivers', limit: null /* 12-14: OpenSky on (owner, no ads), worldwide planes show; set a text here if a layer needs a standing notice */ },
-  { id: 'drone-airspace', page: '/layers/airspace/', words: 'airspace restricted prohibited drone', token: '8', name: 'Restricted airspace', note: 'United States; not for flight planning', at: [36, -115, 900000] },
-  { id: 'military-installations', page: '/layers/infrastructure/', words: 'military bases installations', token: 'i', name: 'Military installations', note: 'as mapped in OpenStreetMap', at: [36, -115, 900000] },
-  { id: 'local-datacenters', page: '/layers/infrastructure/', words: 'data centers data center map datacenters', token: 'd', name: 'Data center map', note: 'data centers by operator, OpenStreetMap' },
-  { id: 'local-dams', page: '/layers/infrastructure/', words: 'dams dam map', token: 'q', name: 'Dam map', note: 'dams by operator, OpenStreetMap' },
-  { id: 'shipwrecks', page: '/layers/sea-and-outdoors/', words: 'shipwrecks shipwreck map wrecks', token: '01', name: 'Shipwreck map', note: 'EMODnet and Wikidata records' },
-  { id: 'sea-marks', page: '/layers/sea-and-outdoors/', words: 'sea marks harbour harbor buoys', token: '6', name: 'Sea marks', note: 'OpenSeaMap; not for navigation', at: [51.95, 4.05, 12000] },
-  { id: 'ski-pistes', page: '/layers/sea-and-outdoors/', words: 'ski pistes ski runs skiing', token: '7', name: 'Ski pistes', note: 'OpenSnowMap; opens at Chamonix', at: [45.92, 6.87, 20000] },
-  { id: 'street-level', page: '/layers/sea-and-outdoors/', words: 'street level photos street photos mapillary', token: '0', name: 'Street-level photo coverage', note: 'Mapillary lines; opens at Amsterdam', at: [52.37, 4.9, 3000] },
+  { id: 'earthquakes', slug: 'earthquakes', topic: EARTH, token: 'e', name: 'Earthquake map', words: 'earthquakes earthquake quakes seismic', note: 'USGS, last 24 hours', source: 'U.S. Geological Survey',
+    lead: 'Earthquakes of the last 24 hours on a 3D globe, each marked with its magnitude.', not: 'Follow your local emergency service, not this page.' },
+  { id: 'local-firms', slug: 'active-fires', topic: EARTH, token: 'w', name: 'Active fire map', words: 'fires wildfires wildfire hotspots', note: 'NASA FIRMS detections', source: 'NASA FIRMS',
+    lead: 'Places where satellites detected heat from fires, on a 3D globe.', not: 'A detection is a hot spot seen from space: it can be hours old, and it is not always a wildfire.' },
+  { id: 'fire-perimeters', slug: 'wildfire-outlines', topic: EARTH, token: '2', name: 'US wildfire outlines', words: 'fire perimeters burn area containment', note: 'current US fire perimeters', source: 'NIFC WFIGS, with incident links from InciWeb', at: [39.5, -110, 4000000],
+    lead: 'The mapped outline of each current US wildfire, with its size and containment.', not: 'United States only. Outlines are redrawn when agencies map a fire again, so a fire can be larger than shown.' },
+  { id: 'wind', slug: 'wind', topic: WEATHER, token: 'k', name: 'Wind map', words: 'weather winds gusts', note: 'forecast model wind', source: 'NOAA GFS, or ECMWF IFS if you pick it',
+    lead: 'Wind across the whole world, 10 metres above the ground, flowing over a 3D globe.', not: 'This is a forecast model run four times a day, not a measurement.' },
+  { id: 'weather-radar', slug: 'rain-radar', topic: WEATHER, token: 'v', name: 'Rain radar, US', words: 'weather radar precipitation storm', note: 'contiguous United States', source: 'NOAA nowCOAST', at: [38, -97, 6000000],
+    lead: 'Rain and storms over the contiguous United States, updated about every four minutes at the source.', not: 'Contiguous United States only. A gap is not proof of dry weather.' },
+  { id: 'weather-satellite', slug: 'satellite-clouds', topic: WEATHER, token: 'o', name: 'Satellite clouds', words: 'clouds infrared satellite weather', note: 'cloud pictures from space', source: 'NOAA nowCOAST (GOES satellites)', at: [38, -97, 6000000],
+    lead: 'Clouds seen from space in infrared, day and night, on a 3D globe.', not: 'Sharpest over the Americas; the worldwide picture is updated hourly. Square edges can show where pictures meet.' },
+  { id: 'weather-lightning', slug: 'lightning', topic: WEATHER, token: 'l', name: 'Lightning map', words: 'lightning strikes thunderstorm', note: '15 minutes of strikes, Americas and Pacific', source: 'NOAA nowCOAST', at: [25, -85, 9000000],
+    lead: 'Where lightning struck in the last 15 minutes of data, over the Americas and the Pacific.', not: 'This is a density picture on a grid of about 8 km, not single strikes. Never use it to decide you are safe outdoors.' },
+  { id: 'weather-cyclones', slug: 'hurricanes', topic: WEATHER, token: 'y', name: 'Hurricane and typhoon tracker', words: 'hurricane typhoon cyclone tropical storm', note: 'official storm advisories', source: 'NOAA NHC and CPHC, and the Joint Typhoon Warning Center',
+    lead: 'Every tropical storm with an official advisory: where it is and where it is forecast to go.', not: 'When no storm has an advisory, the globe shows none. Follow your national weather service, not this page.' },
+  { id: 'air-quality', slug: 'air-quality', topic: WEATHER, token: '4', name: 'Air quality map', words: 'air pollution pm2.5 aqi smog', note: 'monitoring stations and a model', source: 'OpenAQ stations, and the CAMS model through Open-Meteo', at: [47.6, -122.3, 900000],
+    lead: 'Air pollution from monitoring stations around the world, with a model estimate where no station is near.', not: 'Stations fill in as you move the map. The index is worked out by the map from station readings; it is not an official reading.' },
+  { id: 'flights', slug: 'flights', topic: MOVE, token: 'f', name: 'Live flight tracker', words: 'flight tracker planes aircraft', note: 'aircraft worldwide', source: 'OpenSky Network, with adsb.lol', limit: null,
+    lead: 'Aircraft in the air worldwide. Pick one to see its height, speed and route where known.', not: 'Positions come from each aircraft’s own radio, picked up by volunteers; some aircraft are not received. Not for navigation.' },
+  { id: 'military', slug: 'military-aircraft', topic: MOVE, token: 'm', name: 'Military aircraft', words: 'military planes jets tankers', note: 'aircraft broadcasting their position', source: 'adsb.lol', at: [38.9, -77.0, 3000000],
+    lead: 'Military aircraft that broadcast their own position, on a 3D globe.', not: 'Only aircraft with their radio on and a volunteer receiver near them are shown.' },
+  { id: 'ais-live-vessels', slug: 'ships', topic: MOVE, token: 'a', name: 'Ship tracker', words: 'ships vessels boats marine traffic ais', note: 'ships in 14 busy-water areas', source: 'Open Waters AIS', credit: 'openwaters-ais', at: [51, 1.5, 1500000],
+    lead: 'Ships broadcasting their position in 14 busy-water areas, among them the English Channel, the Baltic and Singapore.', not: 'The open ocean is not covered, and some ships switch their radio off. Not for navigation.' },
+  { id: 'rail', slug: 'trains', topic: MOVE, token: '02', name: 'Live train map', words: 'trains railway rail', note: 'trains in Finland, Norway, Spain, the US and more', source: 'the railways’ own open feeds', at: [60.5, 25, 900000],
+    lead: 'Trains moving now in Finland, Norway, Spain, Ireland, parts of the United States and Australia.', not: 'Only railways that publish open positions are shown. For timetables use the operator.' },
+  { id: 'transit', slug: 'buses-and-trams', topic: MOVE, token: 'j', name: 'Live bus and tram map', words: 'bus buses tram metro transit', note: 'city transit vehicles', source: 'the transit agencies’ own open feeds', at: [42.36, -71.06, 60000],
+    lead: 'City buses and trams moving now, from Boston and Toronto to Helsinki, Prague and Rio de Janeiro.', not: 'Only cities that publish open positions are shown. For timetables use the operator.' },
+  { id: 'cctv', slug: 'traffic-cameras', topic: MOVE, token: 'c', name: 'Traffic cameras', words: 'traffic cameras cctv road cams webcam', note: 'official road cameras', source: 'official road agencies, listed on the Sources page', at: [22.32, 114.17, 60000],
+    lead: 'Road cameras from official agencies, placed on a 3D globe. Opens over Hong Kong.', not: 'Pictures show for Hong Kong and Iceland. Every other camera is a link to the agency that runs it. Do not use this map while driving.' },
+  { id: 'satellites', slug: 'satellites', topic: SPACE, token: 's', name: 'Satellite tracker', words: 'satellites iss space station starlink', note: 'positions from published orbits', source: 'CelesTrak',
+    lead: 'Satellites and space stations circling a 3D globe. Pick one to follow it.', not: 'Positions are calculated from published orbits; nobody here tracks the satellites.' },
+  { id: 'rocket-launches', slug: 'rocket-launches', topic: SPACE, token: 'x', name: 'Rocket launches', words: 'rocket launch space missions', note: 'launches of the last 30 days', source: 'Launch Library 2, The Space Devs',
+    lead: 'Recent rocket launches, each placed at its launch site with its mission.', not: 'Launch details can change after a flight.' },
+  { id: 'recent-imagery', slug: 'satellite-pictures', topic: SPACE, token: '1', name: 'Recent satellite pictures', words: 'satellite imagery sentinel landsat', note: 'new pictures of any place', source: 'NASA GIBS, and Copernicus Sentinel-2', at: [49.28, -123.12, 60000],
+    lead: 'The newest satellite pictures of a place you choose, laid over the globe.', not: 'Zoom to a place, press USE VIEW, then pick a day with little cloud.' },
+  { id: 'wildlife-sightings', slug: 'whales', topic: SEA, token: '9', name: 'Whale sightings', words: 'whale orca dolphin wildlife', note: 'Salish Sea reports', source: 'Acartia', at: [48.5, -123.5, 600000],
+    lead: 'Whales and other sea mammals reported around Seattle and Vancouver Island.', not: 'Reports come from people, and places are rounded. Give whales room.' },
+  { id: 'shipwrecks', slug: 'shipwrecks', topic: SEA, token: '01', name: 'Shipwreck map', words: 'shipwreck wrecks sunken ships', note: 'recorded wrecks', source: 'EMODnet and Wikidata',
+    lead: 'Recorded shipwrecks: about 7,000 in European waters, and famous wrecks worldwide.', not: 'Not for navigation or diving plans.' },
+  { id: 'sea-marks', slug: 'sea-marks', topic: SEA, token: '6', name: 'Sea marks', words: 'buoys harbour harbor lights nautical', note: 'buoys and lights; opens at Rotterdam', source: 'OpenSeaMap', at: [51.95, 4.05, 12000],
+    lead: 'Buoys, lights and harbour marks, drawn over the map.', not: 'Not for navigation.' },
+  { id: 'ski-pistes', slug: 'ski-pistes', topic: SEA, token: '7', name: 'Ski runs', words: 'ski pistes slopes skiing', note: 'opens at Chamonix', source: 'OpenSnowMap', at: [45.92, 6.87, 20000],
+    lead: 'Ski runs drawn on the mountains in 3D. Opens at Chamonix.', not: 'Runs are mapped by volunteers; the map does not say which are open.' },
+  { id: 'news', slug: 'news', topic: PLACES, token: '00', name: 'World news map', words: 'news headlines conflict world', note: 'reports of the last 24 hours', source: 'GDELT Project',
+    lead: 'Conflict news of the last 24 hours, placed where it happened, each linked to its publisher.', not: 'Places are worked out by computer and can be wrong. Open the story to read it.' },
+  { id: 'radio', slug: 'radio', topic: PLACES, token: 'r', name: 'World radio map', words: 'radio stations live radio music', note: 'live stations by place', source: 'Radio Browser',
+    lead: 'Internet radio stations placed on a globe. Pick one and it plays straight from its broadcaster.', not: 'Station details come from a community directory, and a station can stop at any time.' },
+  { id: 'drone-airspace', slug: 'restricted-airspace', topic: PLACES, token: '8', name: 'Restricted airspace', words: 'airspace prohibited restricted drone', note: 'United States', source: 'Federal Aviation Administration', at: [36, -115, 900000],
+    lead: 'Prohibited and restricted airspace over the United States, with heights and times.', not: 'Not for flight planning: temporary restrictions are not shown.' },
+  { id: 'military-installations', slug: 'military-bases', topic: PLACES, token: 'i', name: 'Military bases', words: 'military installations base', note: 'as mapped in OpenStreetMap', source: 'OpenStreetMap contributors', at: [36, -115, 900000],
+    lead: 'Military sites around the world, as mapped in OpenStreetMap.', not: 'Mapped by volunteers: these are mapped sites, not all sites.' },
+  { id: 'local-datacenters', slug: 'data-centers', topic: PLACES, token: 'd', name: 'Data center map', words: 'data centers datacenters server farm', note: 'by operator', source: 'OpenStreetMap contributors',
+    lead: 'Data centers around the world, with the operator where it is known.', not: 'Mapped by volunteers: these are mapped sites, not all sites.' },
+  { id: 'local-dams', slug: 'dams', topic: PLACES, token: 'q', name: 'Dam map', words: 'dams reservoir hydro', note: 'by operator', source: 'OpenStreetMap contributors',
+    lead: 'Dams around the world, with the operator where it is known.', not: 'Mapped by volunteers: these are mapped dams, not all dams.' },
+  { id: 'street-level', slug: 'street-photos', topic: PLACES, token: '0', name: 'Street photos', words: 'street view level mapillary photos', note: 'opens at Amsterdam', source: 'Mapillary, KartaView and Panoramax', at: [52.37, 4.9, 3000],
+    lead: 'Streets that have photos taken from the ground. Zoom in, then pick a street.', not: 'Photos are taken by volunteers; many streets have none.' },
 ];
+export const layerPage = (l) => `/layers/${l.slug}/`;
 // /map/?layer=<id>: only an id in the list above; anything else is no layer
-// /map/?lib=<2-char token>: one of our layers in the engine's Data Library (ops/deploy/engine-entries.json)
-export const layerOf = (search) => {
-  const q = new URLSearchParams(search), lib = q.get('lib');
-  if (lib && /^[0-9a-z]{2}$/.test(lib)) return { id: 'lib', token: '', lib, name: (q.get('name') || 'Map').slice(0, 80).replace(/god['’`]?s[\s-]*eye/gi, 'Viewpoint') }; // rule 9: a crafted ?name= never shows the old brand
-  return LAYERS.find((l) => l.id === q.get('layer')) || null;
-};
+export const layerOf = (search) => LAYERS.find((l) => l.id === new URLSearchParams(search).get('layer')) || null;
 export const layerUrl = (l) => `/map/?layer=${l.id}`;
 // same complete hash as map-params.mjs, with one layer instead of the cameras
-export const layerHash = ({ token, lib, at: [lat, lon, alt] = [35, -82.5, 23000000] }) => `#v=2&lat=${lat}&lon=${lon}&alt=${alt}&heading=360&pitch=-90&roll=0&style=normal&l=${token}&sc=0${lib ? '&lib=' + lib : ''}`;
+export const layerHash = ({ token, at: [lat, lon, alt] = [35, -82.5, 23000000] }) => `#v=2&lat=${lat}&lon=${lon}&alt=${alt}&heading=360&pitch=-90&roll=0&style=normal&l=${token}&sc=0`;

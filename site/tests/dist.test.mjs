@@ -11,7 +11,7 @@ const pages = readPages();
 
 test('page count: layers, globe and a few site pages', () => {
   const n = [...pages.keys()].filter((r) => r !== '/404/').length;
-  assert.ok(n >= 80 && n <= 130, `built ${n} pages`);
+  assert.ok(n >= 30 && n <= 60, `built ${n} pages`);
 });
 
 test('every page: one h1, unique title, canonical, breadcrumb JSON-LD', () => {
@@ -122,7 +122,7 @@ test('launch switch: PUBLIC_NOINDEX=1 hides every page template and offers no UR
   const seen = new Set(), sample = [];
   for (const r of pages.keys()) { const t = templateOf(r === '/404/' ? '/404' : r); if (!seen.has(t)) { seen.add(t); sample.push(r === '/404/' ? '/404' : r); } }
   const out = await renderPages([...sample, '/robots.txt', '/sitemap.xml'], { PUBLIC_NOINDEX: '1' });
-  assert.ok(sample.length >= 11 && !seen.has(undefined), 'templates: ' + sample.length);
+  assert.ok(sample.length >= 10 && !seen.has(undefined), 'templates: ' + sample.length);
   for (const r of sample) assert.match(out.get(r), /<meta name="robots" content="noindex,nofollow"/, r + ' is not noindex,nofollow');
   assert.doesNotMatch(out.get('/robots.txt'), /Disallow/, 'crawling allowed so Google can read noindex');
   assert.doesNotMatch(out.get('/robots.txt'), /Sitemap:/);
@@ -139,6 +139,6 @@ test('the camera site stays deleted: no camera, road, corridor, pass, status, sa
     assert.ok(![...pages.keys()].some((r) => r.startsWith(`/${d}/`)), d);
     assert.ok(red.includes(`\n/${d}/* /map/ 301\n`), d);
   }
-  for (const d of ['saved', 'status', 'data', 'near']) { assert.ok(!pages.has(`/${d}/`), d); assert.ok(red.includes(`\n/${d}/ /`), d); }
+  for (const d of ['saved', 'status', 'near']) { assert.ok(!pages.has(`/${d}/`), d); assert.ok(red.includes(`\n/${d}/ /`), d); }
   for (const l of red.split('\n').filter((x) => x.startsWith('/'))) { const to = l.split(/\s+/)[1]; assert.ok(pages.has(to), `redirect goes to ${to}, which is not a built page`); }
 });

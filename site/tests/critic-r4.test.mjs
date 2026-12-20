@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
 const base = read('../src/layouts/Base.astro'), css = read('../src/styles/terminal.css');
-const map = read('../src/pages/map/index.astro'), layer = read('../src/pages/layers/[silo]/[layer].astro');
+const map = read('../src/pages/map/index.astro');
 
 test('#1 phone dock: logo mark only, search fills the rest, placeholder readable', () => {
   const phone = css.slice(css.indexOf('@media (max-width: 600px)'));
@@ -28,11 +28,6 @@ test('#4 /map/ loading frame is a glass panel, radius 16, centred stage pill, li
   assert.match(map, /:global\(iframe\.map\), \.map-loading \{ border-radius:16px; \}/);
   assert.match(map, /\.map-stages \{ margin:12px auto; \}/);
   assert.equal((map.match(/<p class="map-links">(.*?)<\/p>/)[1].match(/<a /g) || []).length, 1);
-});
-test('#5 related = engine action buttons, radius 10, full width one line on phone', () => {
-  assert.match(layer, /\.act \{[^}]*border-radius: 10px;/);
-  assert.match(layer, /\.related \.act \{ margin-top: 0; white-space: nowrap; \}/);
-  assert.match(layer, /max-width: 600px\) \{ \.related \{ flex-direction: column; flex-wrap: nowrap; \} \.related li \{ min-width: 0; \} \.related \.act \{ display: block; width: 100%;/);
 });
 test('#6 footer: Sources, About, Privacy', () => {
   const foot = base.slice(base.indexOf('<footer>'), base.indexOf('</footer>'));

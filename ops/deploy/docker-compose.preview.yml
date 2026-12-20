@@ -2,7 +2,7 @@
 # Used by ops/deploy/server-setup.sh by default since 2026-12-11 (owner kept the server; SPEC S10/S16, plan item 10):
 #   docker compose -f ops/deploy/docker-compose.yml -f ops/deploy/docker-compose.preview.yml up -d --build --wait
 # The pinned upstream Dockerfile and gev/ stay untouched. The build uses OUR vite config (read-only mount of this repo at /ga):
-# it adds our Data Library layers (ops/deploy/engine-entries.json) and stubs restricted data; then the built files are
+# it stubs restricted data; then the built files are
 # renamed to God's Atlas (ops/deploy/rebrand-dist.mjs). The engine's live /api routes (flights etc.) run in preview mode too.
 # Vite says preview is not an official production server: a tested, constrained setup, not a supported one.
 services:

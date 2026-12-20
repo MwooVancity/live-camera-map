@@ -51,6 +51,6 @@ test('deploy gate and site.yml watch the same files, and none that our own jobs 
   const gate = /git diff --name-only "\$sha" "\$GITHUB_SHA" -- ([^)]*)\)/.exec(rd('production.yml'))[1];
   const out = [...gate.matchAll(/':!([^']+)'/g)].map((m) => m[1]).sort(), skip = [...rd('site.yml').matchAll(/- '!([^']+)'/g)].map((m) => m[1]).sort();
   assert.deepEqual(out, skip);
-  for (const f of ['gev-update.yml', 'osm-lines.yml', 'browser-layers.yml']) for (const [, a] of rd(f).matchAll(/git add (?:-A )?(\S+)/g)) assert.ok(out.includes(a), f + ' commits ' + a);
+  for (const f of ['gev-update.yml', 'browser-layers.yml']) for (const [, a] of rd(f).matchAll(/git add (?:-A )?(\S+)/g)) assert.ok(out.includes(a), f + ' commits ' + a);
   assert.ok(out.includes('ops/upstream-base.txt'), 'gev-update commits the pin with git commit -a');
 });
