@@ -11,4 +11,5 @@ assert.equal(isSurprise(403, '/api/inaturalist/grid', allow), false, 'deny-list 
 assert.equal(isSurprise(502, '/api/terrain/heights?points=1,2', allow), false, 'a data source failing is expected');
 assert.equal(isSurprise(503, '/api/adsbdb/type/a04243', allow), false, 'a busy aircraft-type source is expected');
 assert.equal(isSurprise(404, '/api/adsbdb/type/a04243', allow), true, 'a missing aircraft-type route is a surprise');
+assert.equal(isSurprise(503, '/api/some-other-route', allow), true, 'a 503 elsewhere is a surprise');
 console.log('live-gaps rules OK');

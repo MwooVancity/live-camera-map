@@ -18,7 +18,8 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
 
 ## Next (top to bottom; the Stop hook reads this heading)
 3. WAITING 2027-01-31 on: the owner switching bike share on (Mike). S18: BA Ecobici bike share: terms read 12-20. The operator's feed states no licence, the city's own copies are CC BY 2.5 AR. Needs a row only if bike share is ever switched on: our server refuses the whole route.
-8. S40: the final ChatGPT review ran 12-20: NO-GO for Google, hosting approved; its rows are in docs/chatgpt-prompts/actions.json (F1 to F8; older P11, W6, W7, G6, G7). Engine static files: 146 of 151 served, the 5 refused are licence or a README (12-20). Claude: find why the camera page takes 21.6 s at phone size (engine, source or our hosting).
+8. S40: the final ChatGPT review ran 12-20: NO-GO for Google, hosting approved; its rows are in docs/chatgpt-prompts/actions.json (F1 to F8; older P11, W6, W7, G6, G7). Engine static files: 146 of 151 served, the 5 refused are licence or a README (12-20).
+   Camera page 12-20 (phone size, one view): loading screen gone at 16.1 s; no slow request (slowest 3.3 s, 206 in all), so the time is the engine drawing, not our hosting; cause not found.
    OWNER: test on a real phone (Android and iPhone) before indexing; written OpenSky and ship-data licence answers before any ad. Which layer pages go in Google is decided at go-live (item 9).
 9. WAITING 2027-01-31 on: go-live (Mike). S40: before noindex comes off: index allowlist, sitemap, robots and canonicals on the launch build; re-read the Esri terms before any ads.
    Checked on the build 12-20: titles, descriptions, H1s and canonicals unique. /map/ only forwards to the globe, so it is out of the index and the sitemap (site/tests/seo-launch.test.mjs).
@@ -34,8 +35,8 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
 16. OWNER look-and-tick on your phone and desktop; test mail to the contact address; then say "go live".
     Email: new commits use GitHub's private address since 12-20 (Mike: yes). OWNER decide: the old ones (nearly every commit, one commit message, old versions of data/accounts.json) still show it; cleaning them rewrites the whole public history and cannot be undone.
 17. OWNER licences before ads: OpenSky and Open-Meteo are free only without ads (data/owner-approvals.json).
-    Mike 12-20: traffic first; ads only after hundreds of thousands of visits, paying for licences then. Providers were already emailed 12-07 to 12-17 (data/permission-requests.json; replies in Gmail).
-    Replies: Open-Meteo no for the free API on a commercial site; Datalastic paid only; AISHub community feeds only; VesselFinder paid API; Open Waters yes while ad-free; OpenSky acknowledged (tickets 838041, 838418). Ask OpenSky and VesselFinder for prices only when traffic justifies it.
+    Mike 12-20: traffic first; ads only after hundreds of thousands of visits, paying for licences then. Providers were emailed 12-07 to 12-14 (data/permission-requests.json holds the sends; Open-Meteo and Open Waters answers are in it).
+    Other replies are only in Gmail (read as subjects and starts 12-20, not yet copied into that file): Datalastic paid plans only; AISHub community feeds only; VesselFinder paid API; OpenSky tickets 838041 (11-24) and 838418 (12-14), the first answer not fully read. Claude: copy these into that file. Ask for prices only when traffic justifies it.
 
 ### After launch
 18. WAITING 2027-01-31 on: go-live. Then: which pages get visits (Search Console); cut or improve the layer pages nobody opens.
