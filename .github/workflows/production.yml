@@ -80,7 +80,7 @@ jobs:
           NPS_API_KEY: ${{ secrets.NPS_API_KEY }}
           EIA_KEY: ${{ secrets.EIA_KEY }}
           OCM_KEY: ${{ secrets.OCM_KEY }}
-        timeout-minutes: 6
+        timeout-minutes: 12 # 228 s on 12-19; the file is written only at the end, so a cut run saves nothing (review 12-20)
         run: node ops/importers/layers.mjs
       - run: npm ci
         working-directory: site
@@ -92,13 +92,13 @@ jobs:
         run: |
           # site.yml jobs use continue-on-error, so the run says success even when the job failed: read the job itself.
           # Speed plan f (12-12): the tested commit must be THIS commit, or an earlier one with no change since in
-          # site/, data/camera-registry/ or ops/importers/lib/ (the paths that trigger site.yml). Before, any newer push could ship on an older green run.
+          # site/, data/ or ops/ (the paths that trigger site.yml; the build reads files from all three). Before, any newer push could ship on an older green run.
           ok=""
           for row in $(gh run list --repo "$GITHUB_REPOSITORY" --workflow site.yml --branch main --status completed --limit 20 --json databaseId,headSha -q '.[] | "\(.databaseId):\(.headSha)"'); do
             rid=${row%%:*}; sha=${row##*:}
             git cat-file -e "$sha^{commit}" 2>/dev/null || continue
             git merge-base --is-ancestor "$sha" "$GITHUB_SHA" || continue
-            if [ -n "$(git diff --name-only "$sha" "$GITHUB_SHA" -- site data/camera-registry ops/importers/lib)" ]; then continue; fi
+            if [ -n "$(git diff --name-only "$sha" "$GITHUB_SHA" -- site data ops ':!ops/harness/failures.jsonl' ':!data/secret-scanning-check.json' ':!ops/engine-needs.md')" ]; then continue; fi
             c=$(gh run view "$rid" --repo "$GITHUB_REPOSITORY" --json jobs -q '.jobs[0].conclusion')
             echo "site tests for $GITHUB_SHA: run $rid on $sha (no change since in the paths site.yml tests): $c"
             test "$c" = success && ok=1

@@ -41,7 +41,7 @@ import { GLOBE as G6 } from '../../site/src/lib/layer-pages.mjs';
 import { LEGEND } from '../../ops/deploy/engine-layers.mjs';
 t5('legend thresholds match the size formulas', () => {
   const lv = (s) => (s >= 0.5 ? 'high' : s >= 0.25 ? 'mid' : 'low');
-  const at = (id, r) => lv(G6[id].item({ lat: 0, lon: 0, ...r }, [], Date.now())[2]);
+  const at = (id, r) => lv(G6[id].item({ lat: 0, lon: 0, ...r }, Date.now())[2]);
   assert5.deepEqual([at('quakes', { mag: 4.8, place: 'x', time: '2026-01-01T00:00:00Z' }), at('quakes', { mag: 4.7, place: 'x', time: '2026-01-01T00:00:00Z' }), at('quakes', { mag: 3.7, place: 'x', time: '2026-01-01T00:00:00Z' }), at('quakes', { mag: 3.6, place: 'x', time: '2026-01-01T00:00:00Z' })], ['high', 'mid', 'mid', 'low']);
   assert5.deepEqual([at('fires', { acres: 317, name: 'x' }), at('fires', { acres: 316, name: 'x' }), at('fires', { acres: 18, name: 'x' }), at('fires', { acres: 17, name: 'x' })], ['high', 'mid', 'mid', 'low']);
   assert5.ok(Object.keys(LEGEND).every((id) => G6[id] && LEGEND[id].length === 3 && LEGEND[id].every((t) => t.length <= 40)));
@@ -50,7 +50,7 @@ t5('legend thresholds match the size formulas', () => {
 t5('legend edges for count layers match their formulas', () => {
   const lv = (s) => (s >= 0.5 ? 'high' : s >= 0.25 ? 'mid' : 'low');
   const base = { lat: 0, lon: 0, name: 'x', kind: 'x', time: '2026-01-01T00:00:00Z', headline: 'x', place: 'x', serial: 'x', code: '1', town: 'x', docks: 0, pts: 0, fast: 0, free: 0, ops: [], up: 0, tempC: 0, at: '2026-01-01T00:00:00Z' };
-  const at = (id, r) => lv(G6[id].item({ ...base, ...r }, [], Date.now())[2]);
+  const at = (id, r) => lv(G6[id].item({ ...base, ...r }, Date.now())[2]);
   const E = [['whales', 'n', null, null, 11, 10], ['news', 'mentions', 64, 63, 26, 25], ['bikes', 'bikes', null, null, 12, 11], ['evfr', 'n', 70, 69, 3, 2], ['evde', 'n', 56, 55, 3, 2],
     ['mines', 'km2', 22, 21, 0.17, 0.16], ['wind_us', 'n', 32, 31, 2, 1], ['sondes', 'm', 22500, 22499, 3750, 3749], ['wmowarn', 'n', 17, 16, 1, null]];
   const bad = [];
@@ -66,7 +66,7 @@ t5('legend edges for count layers match their formulas', () => {
 t5('legend words for category layers match their formulas', () => {
   const lv = (s) => (s >= 0.5 ? 'high' : s >= 0.25 ? 'mid' : 'low');
   const base = { lat: 0, lon: 0, name: 'x', code: 'X', at: '2026-01-01T00:00:00Z', items: [] };
-  const at = (id, r) => lv(G6[id].item({ ...base, ...r }, [], Date.now())[2]);
+  const at = (id, r) => lv(G6[id].item({ ...base, ...r }, Date.now())[2]);
   assert5.deepEqual([4, 3, 2, 1].map((level) => at('travel', { level })), ['high', 'high', 'mid', 'low']);
   assert5.deepEqual(['Large', 'Medium', 'Small', ''].map((size) => at('ports', { size })), ['high', 'high', 'mid', 'mid']);
   assert5.deepEqual([50, 30, 20].map((top) => at('jmawarn', { top })), ['high', 'high', 'mid']);

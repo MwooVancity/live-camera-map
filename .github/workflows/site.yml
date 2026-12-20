@@ -4,8 +4,11 @@ on:
   push:
     paths:
       - 'site/**'
-      - 'data/camera-registry/**'
-      - 'ops/importers/lib/**'
+      - 'data/**'
+      - 'ops/**'
+      - '!ops/harness/failures.jsonl'
+      - '!data/secret-scanning-check.json'
+      - '!ops/engine-needs.md'
       - '.github/workflows/site.yml'
   workflow_dispatch:
 permissions:

@@ -1,6 +1,5 @@
 // Facts for the /layers/ pages. Run: node ops/importers/layers.mjs   Writes data/conditions/layers.json (one request per part).
 // Each part stands alone: an error, a web page, an empty list or a closed licence keeps that part's old rows and old time; the page hides a part that is too old.
-// Beats Argos by: each event carries the number of public road cameras near it, with no account.
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
 import { readFileSync, existsSync } from 'node:fs';
@@ -660,12 +659,14 @@ const inRange = (id, rows, log) => {
   if (n) log(`layers ${id}: blanked ${n} value${n > 1 ? 's' : ''} out of range (${[...fields].join(', ')})`);
   return out;
 };
+// the card of these layers is built on this number: a row whose number was blanked has nothing to show and crashed the build (review 12-20)
+const MAIN = { quakes: 'mag', meteors: 'mag', aqhi: 'aqhi', peaks: 'ele', powerplants: 'mw', safecast: 'cpm', ships: 'knots' };
 export function clean(id, x, log = console.log) {
   const out = { ...x };
   for (const key of ['rows', 'pts']) {
     if (!Array.isArray(x[key])) continue;
-    const kept = dedupe(inRange(id, x[key], log).map(wrapLon).filter((r) => !r || typeof r !== 'object' || Array.isArray(r) || okPos(r)));
-    if (kept.length < x[key].length) log(`layers ${id}: dropped ${x[key].length - kept.length} ${key} (off the globe, 0,0 or duplicate)`);
+    const kept = dedupe(inRange(id, x[key], log).map(wrapLon).filter((r) => !r || typeof r !== 'object' || Array.isArray(r) || (okPos(r) && r[MAIN[id]] !== null)));
+    if (kept.length < x[key].length) log(`layers ${id}: dropped ${x[key].length - kept.length} ${key} (off the globe, 0,0, duplicate or an impossible main number)`);
     out[key] = kept;
   }
   return out;

@@ -4,7 +4,8 @@ import { resolve } from 'node:path';
 import Base from '../../layouts/Base.astro';
 import { SITE_NAME } from '../../config.mjs';
 import { cameras, sources, registryDate } from '../../lib/data.mjs';
-import { creditOf } from '../../lib/layer-pages.mjs';
+import { creditOf, ODBL, GLOBE, loadLayers } from '../../lib/layer-pages.mjs';
+const layerParts = loadLayers(), shareAlike = ODBL.filter((id) => layerParts[id]);
 // 12-17: map data whose licence asks for a linked credit on this page (Open Waters email, data/permission-requests.json)
 const mapCredits = ['openwaters-ais'].map((id) => creditOf(id)).filter(Boolean);
 
@@ -40,5 +41,9 @@ const isUrl = (u) => /^https?:\/\//.test(u || '');
   })}
   </div>
   <p class="meta">"allowed" and "unverified" are our own records of what the cited sentence permits, not legal advice.</p>
+  {shareAlike.length > 0 && <section id="share-alike"><h2>Map layer data under share-alike licences</h2>
+    <p>These layers are built from data under the Open Database License (ODbL) 1.0 or Creative Commons BY-SA. The data behind each is offered here under the same licence as its source; each file names its source.</p>
+    <ul>{shareAlike.map((id) => <li><a href={`/data/odbl/${id}.json`}>{GLOBE[id]?.name || id}</a></li>)}</ul>
+    <p class="meta">Licence text: <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="nofollow noopener">ODbL 1.0</a>. Map data © OpenStreetMap contributors.</p></section>}
   {mapCredits.length > 0 && <section id="map-data"><h2>Map data</h2><ul>{mapCredits.map((c) => <li><a href={c.url} rel="noopener">{c.text}</a></li>)}</ul></section>}
 </Base>

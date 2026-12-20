@@ -24,9 +24,10 @@ import { SHIPS_COVERAGE } from '../../lib/layer-pages.mjs';
       <tr><td>Rain radar (contiguous US), satellite clouds, lightning density</td><td>Worked</td><td>Read in your browser from NOAA; clouds can show square edges where its pictures meet</td></tr>
       <tr><td>Bike share, buses and trains</td><td>Some operators</td><td>Only operators whose feed a browser may read (tried: New York, Lisbon, Prague, Finland); every other operator is left out</td></tr>
       <tr><td>Radio stations, world news</td><td>Worked</td><td>Station list and news rows are copied when the map is built, so they can be hours old; local news needs a key</td></tr>
-      <tr><td>Flights (civil aircraft near the view)</td><td>Worked</td><td>From adsb.lol (ODbL); OpenSky is never used</td></tr>
+      <tr><td>Flights</td><td>Works</td><td>Worldwide positions from the OpenSky Network (free for non-commercial use), with adsb.lol (ODbL)</td></tr>
       <tr><td>Ships</td><td>Some waters</td><td>{SHIPS_COVERAGE}</td></tr>
-      <tr><td>Military aircraft, air quality, wildlife (except Salish Sea whales), submarine cables, mapped plate-reader cameras</td><td>Not available</td><td>Needs a server or a key we do not run, or terms we cannot meet</td></tr>
+      <tr><td>Military aircraft, air quality</td><td>Works</td><td>Aircraft from adsb.lol; air quality from OpenAQ stations and the Open-Meteo model</td></tr>
+      <tr><td>Wildlife (except Salish Sea whales), submarine cables, mapped plate-reader cameras</td><td>Not available</td><td>Needs terms we cannot meet</td></tr>
       <tr><td>Google photorealistic 3D buildings, voice assistant</td><td>Not available</td><td>Needs your own keys in your own copy</td></tr>
     </tbody>
   </table>

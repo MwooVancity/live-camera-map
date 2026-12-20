@@ -1,7 +1,6 @@
 // One GeoJSON file per layer the 3D engine has no built-in layer for. The engine's Data Library reads it
 // (entries made by ops/deploy/engine-layers.mjs). Same rows and card text as the layer pages.
 import { GLOBE, loadLayers, freshPart, BUILD_NOW } from '../../lib/layer-pages.mjs';
-import { cameras } from '../../lib/data.mjs';
 import { ENGINE } from '../../lib/layer-looks.mjs';
 import { CHARTS } from '../../lib/engine-charts.mjs';
 
@@ -64,18 +63,17 @@ export function GET({ params }) {
 
 // one layer's features, at most max (the engine limit for the spread file; Infinity for the zoom-in GeoParquet file)
 export function layerFeatures(id, max = MAX, p = freshPart(loadLayers(), id), g = GLOBE[id]) {
-  const cams = cameras.filter((c) => !c.regionSlug.endsWith('-rivers'));
   const now = BUILD_NOW;
   const rows = rowsOf(id, p, now);
   const kept = Math.min(rows.length, max), gate = integrity(rows.length, kept);
-  const features0 = rows.map((r) => [g.item(r, cams, now), r])
+  const features0 = rows.map((r) => [g.item(r, now), r])
     .sort((a, b) => b[0][2] - a[0][2])
   const picked = spread(features0, max, ([[lat, lon]]) => Math.floor(lat / 2) + ':' + Math.floor(lon / 2));
   const features = picked
     .map(([[lat, lon, size, title, lines = [], href, , media], r]) => ({
       // keep the real shape (fire outlines: flat [lon,lat,...] rings) instead of a dot (ChatGPT review 12-10)
       type: 'Feature', geometry: r.line?.length >= 4 ? { type: 'LineString', coordinates: line(r.line) } : r.rings?.length === 1 ? { type: 'Polygon', coordinates: [ring(r.rings[0])] } : r.rings?.length > 1 ? { type: 'MultiPolygon', coordinates: r.rings.map((x) => [ring(x)]) } : { type: 'Point', coordinates: [+lon.toFixed(5), +lat.toFixed(5)] },
-      properties: { name: text(title), time: timeOf(r, p), level: level(size), rank: Math.round(size * 1000), ...Object.fromEntries(lines.filter(Boolean).map(text).filter((t) => t && !t.startsWith('No road cameras')).slice(0, 3).map((t, i) => ['info' + (i + 1), t])), ...(gate.note ? { note: gate.note } : {}), ...(href ? { link: href } : {}), ...(/^https:\/\//.test(media?.[0]?.[0] || '') ? { photo: media[0][0] } : {}) },
+      properties: { name: text(title), time: timeOf(r, p), level: level(size), rank: Math.round(size * 1000), ...Object.fromEntries(lines.filter(Boolean).map(text).filter((t) => t).slice(0, 3).map((t, i) => ['info' + (i + 1), t])), ...(gate.note ? { note: gate.note } : {}), ...(href ? { link: href } : {}), ...(/^https:\/\//.test(media?.[0]?.[0] || '') ? { photo: media[0][0] } : {}) },
     }));
   return { gate, features: features.map(forCard) };
 }

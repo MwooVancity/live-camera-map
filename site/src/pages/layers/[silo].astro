@@ -4,7 +4,6 @@ import { ago } from '../../lib/home-now.mjs';
 import IssPass from '../../components/IssPass.astro';
 import LayerGlobe from '../../components/LayerGlobe.astro';
 import { SITE_NAME } from '../../config.mjs';
-import { cameras } from '../../lib/data.mjs';
 import { hazardCards } from '../../lib/pages.mjs';
 import { LAYERS, SEEN, layerUrl, layerHash } from '../../lib/layers.mjs';
 import engineEntries from '../../../../ops/deploy/engine-entries.json';
@@ -14,9 +13,8 @@ import { layerPagesFor, layerPage, layerPageRoute } from '../../lib/layer-single
 
 export function getStaticPaths() { return SILOS.map((silo) => ({ params: { silo: silo.slug }, props: { silo } })); }
 const { silo } = Astro.props;
-const roadCams = cameras.filter((c) => !c.regionSlug.endsWith('-rivers'));
 const parts = loadLayers();
-const tables = tablesOf(silo, parts, roadCams);
+const tables = tablesOf(silo, parts);
 // 12-14: say which list is missing and why, instead of one vague line
 // only lists with no data at all (emptyReason set); a part shown as a layer link, not a table, is not missing (12-14: airports was wrongly named)
 const missing = silo.parts.filter((id) => !tables.some((t) => t.id === id)).map((id) => ({ name: GLOBE[id]?.name || id, why: emptyReason(id, parts) })).filter((m) => m.why);
@@ -30,7 +28,7 @@ const globe = layers[0] || (lib ? { token: '', lib, ...(AT[silo.slug] ? { at: AT
 const full = globe && (globe.lib ? `/map/?lib=${globe.lib}&name=${encodeURIComponent(silo.name)}` : layerUrl(globe));
 const raw = (import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim();
 const embed = raw ? raw.split(/[?#]/)[0] + '?embed=1' : '';
-const singles = layerPagesFor(silo.slug).filter((p) => layerPage(p, parts, roadCams)); // only pages that were built
+const singles = layerPagesFor(silo.slug).filter((p) => layerPage(p, parts)); // only pages that were built
 const route = `/layers/${silo.slug}/`;
 // News reads like a news front page: headlines first, white on black (owner 12-07); the globe follows.
 const news = silo.slug === 'news' ? (freshPart(parts, 'news')?.rows || []).slice(0, 40) : [];

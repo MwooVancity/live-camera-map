@@ -16,7 +16,7 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
 ## Next (top to bottom; the Stop hook reads this heading)
 1. S25 S26: after the cut, time one hand-started and one daily deploy (was 29 min, budget 25); read every job result; run health.yml once.
 2. S41: live check after the deploy: home, layers, 3 layer pages, sources, /map/, the globe with cameras, phone + desktop screenshots beside godseyeview.ai, then the visitor check (tests/browser/layer-pages.browser.mjs).
-3. S10: decide the camera copy with numbers: does the engine's own camera layer show enough without our list? If yes, delete cameras.json, ga-cameras.mjs and the "cameras near" counts (rule 1).
+3. S10: decide the camera copy with numbers: does the engine's own camera layer show enough without our list? If yes, delete cameras.json and ga-cameras.mjs (rule 1). The "cameras near" counts on layer pages went 12-20.
 4. S21: /api/terrain/heights has no per-visitor limit (upstream issue #2147 is about its 429s). Count the requests of one real visit first, then add it to the nginx quota key.
 5. S10: the engine ships a hardened image (upstream PR #1424). Test it in place of our own map image; delete ours if it starts and keeps our name.
 6. S14: data/engine-deviations.json is never re-checked against new engine versions. Re-measure every row once; switch each layer the engine now serves itself.

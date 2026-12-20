@@ -15,7 +15,7 @@ export function hiddenMedia(parts, now = new Date()) {
     const rows = parts[id]?.rows || parts[id]?.pts || [];
     for (const r of rows) {
       if (!hasMedia(r) || !Number.isFinite(r.lat) || !Number.isFinite(r.lon)) continue;
-      if (!pics(g.item(r, [], now))) { bad.push(id); break; }
+      if (!pics(g.item(r, now))) { bad.push(id); break; }
     }
   }
   return bad;
@@ -51,7 +51,7 @@ test('engine features carry the picture/stream their card has', { skip: !existsS
     for (const { params } of getStaticPaths()) {
       const fs = (await GET({ params }).json()).features;
       if (!fs.length) continue; // stale or empty layer: nothing drawn, nothing to lose
-      const its = (parts[params.id]?.rows || parts[params.id]?.pts || []).filter((r) => Number.isFinite(r.lat) && Number.isFinite(r.lon)).map((r) => GLOBE[params.id].item(r, [], new Date()));
+      const its = (parts[params.id]?.rows || parts[params.id]?.pts || []).filter((r) => Number.isFinite(r.lat) && Number.isFinite(r.lon)).map((r) => GLOBE[params.id].item(r, new Date()));
       if (its.some((it) => /^https:\/\//.test(it[7]?.[0]?.[0] || '')) && !fs.some((f) => /^https:\/\//.test(f.properties.photo || ''))) bad.push(params.id + ':photo');
       if (its.some((it) => /^https:\/\//.test(it[8] || '')) && !fs.some((f) => /^https:\/\//.test(f.properties.video || ''))) bad.push(params.id + ':video');
     }

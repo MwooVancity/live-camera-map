@@ -21,7 +21,7 @@ const { href, still, src, label = 'Live 3D globe' } = Astro.props; // src: the e
       fr.className = 'map'; fr.src = f.dataset.href!; fr.title = f.dataset.label || 'Live 3D globe'; fr.allow = 'fullscreen';
       fr.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox'); fr.referrerPolicy = 'no-referrer'; // same as the /map/ frame (verifier 6ac0a4e)
       f.style.maxWidth = ''; f.classList.remove('lg-reserve'); f.querySelector('.lg-still')?.remove(); f.querySelector('figcaption')?.remove(); btn.remove(); f.prepend(fr);
-    });
+    }, { once: true }); // a row click and the scroll observer both press this button: one globe, never two (review 12-20)
     // 12-18 visitor check: layer pages were 55-65% empty on desktop. On a wide screen the globe loads by itself when it scrolls into view
     // (full width, the engine's own size); a phone still taps, to save data.
     if (matchMedia('(min-width: 1024px)').matches) f.classList.add('lg-reserve');

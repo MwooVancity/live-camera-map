@@ -28,7 +28,7 @@ const embed = raw ? raw.split(/[?#]/)[0] + '?embed=1' : ''; // the full engine r
   <p class="notice" id="drive">Do not use this map while driving.</p>
   {embed && <p class="map-bar"><a href="/layers/">Every layer as a page</a> <a href="/globe/">What works here</a></p>} {/* S30: the globe is a canvas; every layer is also reachable as a page */}
   {embed && <p class="meta">Recent satellite pictures: in full screen, turn on Recent imagery, zoom to a city, then press USE VIEW or draw a box.</p>}
-  {embed && <p>The full-screen map adds a camera panel and a layer list. Its own search finds coordinates and a handful of big cities only; for any other place use the search box at the top of this page. {/^https?:\/\/([^/?#]*\.)?godsatlas\.com(?:[/:?#]|$)/.test(raw) ? `Live military aircraft come from our map server. ${SHIPS_COVERAGE} Some layers and data-library entries that need keys or sources we do not have do not load yet.` : 'Some of its layers and data-library entries need a server we do not run yet and do not load.'}</p>}
+  {embed && <p>The full-screen map adds a camera panel, a layer list and its own place search. {/^https?:\/\/([^/?#]*\.)?godsatlas\.com(?:[/:?#]|$)/.test(raw) ? `Live military aircraft come from our map server. ${SHIPS_COVERAGE} Some layers and data-library entries that need keys or sources we do not have do not load yet.` : 'Some of its layers and data-library entries need a server we do not run yet and do not load.'}</p>}
   <noscript><style>.map-wrap{display:none}</style><p>The 3D globe needs JavaScript. The <a href="/layers/">layer pages</a> work without it.</p></noscript>
   <script>
     import { parseMapParams, gevHash, defaultGevHash } from '../../lib/map-params.mjs';

@@ -56,6 +56,6 @@ console.log(`mapping-contract: ${Object.keys(ENGINE).length} mappings match thei
 import { tablesOf, SILOS as SILOS_T13 } from '../../site/src/lib/layer-pages.mjs';
 {
   const silo = SILOS_T13.find((s) => s.slug === 'hazards');
-  const t = tablesOf(silo, { heat: { rows: [{ source: 'VIIRS_SNPP_NRT', n: 5 }], fetchedAt: new Date().toISOString() } }, []).find((x) => x.id === 'heat');
+  const t = tablesOf(silo, { heat: { rows: [{ source: 'VIIRS_SNPP_NRT', n: 5 }], fetchedAt: new Date().toISOString() } }).find((x) => x.id === 'heat');
   assert.equal(t?.link?.href, '/map/?layer=local-firms', 'heat table must link to the engine fire layer');
 }

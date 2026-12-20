@@ -1,4 +1,4 @@
-// The saved camera list (data/camera-registry): "cameras near" counts on the layer pages, and the sources page.
+// The saved camera list (data/camera-registry): read by the sources page.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 

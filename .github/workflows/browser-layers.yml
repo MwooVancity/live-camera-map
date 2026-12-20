@@ -11,7 +11,7 @@ on:
   schedule:
     - cron: '23 6 * * 1'
 permissions:
-  contents: write # the quakes shard commits the new home hero still (site/public/globe-shots/)
+  contents: read
 jobs:
   layers:
     continue-on-error: true # no failure email (owner 2026-11-29); ops/harness/ci-state.mjs reports it at the next prompt
@@ -23,12 +23,11 @@ jobs:
         shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] # 12-13: run 49125793107 had 3 of 8 shards hit the 40-min limit; 12 shards
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: { fetch-depth: 0 } # globe-shot push rebases onto a moved main
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
       - name: Install a browser (in the runner only)
-        run: npm install --no-save --no-audit --no-fund playwright@1.49.1 sharp && npx playwright install --with-deps chromium
+        run: npm install --no-save --no-audit --no-fund playwright@1.49.1 && npx playwright install --with-deps chromium
       - name: Open this shard's layers in the live map
         env:
           MAP_URL: https://live.godsatlas.com
@@ -38,14 +37,6 @@ jobs:
         env:
           SITE_URL: https://godsatlas.com
         run: node tests/browser/layer-pages.browser.mjs --shard=${{ matrix.shard }}/12
-      - name: Refresh the home hero still from this shard's quakes screenshot (only the shard that has it; keeps the old still unless quakes passed)
-        if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
-        run: |
-          node ops/reports/globe-shot.mjs browser-report
-          git add -A site/public/globe-shots
-          git diff --cached --quiet && exit 0
-          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -m "Home hero still from browser-layers run ${{ github.run_id }}"
-          git pull --rebase && git push
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

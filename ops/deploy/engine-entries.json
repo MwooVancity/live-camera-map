@@ -6,7 +6,7 @@
    "family": "infrastructure",
    "title": "Airports",
    "provider": "OurAirports open data",
-   "description": "Airports on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "Airports on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -61,7 +61,7 @@
    "family": "environment",
    "title": "PM2.5 stations",
    "provider": "OpenAQ",
-   "description": "PM2.5 stations on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "PM2.5 stations on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -116,7 +116,7 @@
    "family": "weather",
    "title": "Canada air quality",
    "provider": "Environment and Climate Change …",
-   "description": "Canada air quality on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "Canada air quality on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -176,7 +176,7 @@
    "family": "environment",
    "title": "Ocean robot floats (Argo)",
    "provider": "Argo GDAC weekly profile index",
-   "description": "Ocean robot floats (Argo) on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "Ocean robot floats (Argo) on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -286,7 +286,7 @@
    "family": "events",
    "title": "City bike stations",
    "provider": "Oslo / Bergen / Trondheim Bysyk…",
-   "description": "City bike stations on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "City bike stations on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -401,7 +401,7 @@
    "family": "infrastructure",
    "title": "US border wait times",
    "provider": "US CBP Border Wait Times",
-   "description": "US border wait times on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "US border wait times on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -521,7 +521,7 @@
    "family": "weather",
    "title": "Canada weather alerts",
    "provider": "Environment and Climate Change …",
-   "description": "Canada weather alerts on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "Canada weather alerts on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -581,7 +581,7 @@
    "family": "environment",
    "title": "Coral bleaching heat stress",
    "provider": "NOAA Coral Reef Watch 5km virtu…",
-   "description": "Coral bleaching heat stress on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "Coral bleaching heat stress on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -691,7 +691,7 @@
    "family": "weather",
    "title": "Germany weather warnings",
    "provider": "Deutscher Wetterdienst warnings…",
-   "description": "Germany weather warnings on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "Germany weather warnings on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -751,7 +751,7 @@
    "family": "events",
    "title": "Felt reports",
    "provider": "EMSC felt reports",
-   "description": "Felt reports on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "Felt reports on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -806,7 +806,7 @@
    "family": "events",
    "title": "Whole Earth photos (DSCOVR)",
    "provider": "NASA EPIC",
-   "description": "Whole Earth photos (DSCOVR) on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "Whole Earth photos (DSCOVR) on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -981,7 +981,7 @@
    "family": "infrastructure",
    "title": "EV chargers (world)",
    "provider": "Open Charge Map API v3",
-   "description": "EV chargers (world) on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "EV chargers (world) on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1036,7 +1036,7 @@
    "family": "movement",
    "title": "US airport delays and closures",
    "provider": "FAA NAS Status airport status i…",
-   "description": "US airport delays and closures on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "US airport delays and closures on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1096,7 +1096,7 @@
    "family": "weather",
    "title": "England flood warnings",
    "provider": "Environment Agency flood-monito…",
-   "description": "England flood warnings on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "England flood warnings on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1156,7 +1156,7 @@
    "family": "infrastructure",
    "title": "Cheapest diesel (France)",
    "provider": "Prix des carburants en France, …",
-   "description": "Cheapest diesel (France) on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "Cheapest diesel (France) on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1249,7 +1249,7 @@
    "family": "environment",
    "title": "World Heritage sites",
    "provider": "Wikidata Query Service",
-   "description": "World Heritage sites on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "World Heritage sites on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1304,7 +1304,7 @@
    "family": "weather",
    "title": "Iceland weather webcams (IMO)",
    "provider": "Icelandic Met Office web cameras",
-   "description": "Iceland weather webcams (IMO) on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "Iceland weather webcams (IMO) on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1419,7 +1419,7 @@
    "family": "events",
    "title": "Volcano cameras (Japan)",
    "provider": "Japan Meteorological Agency vol…",
-   "description": "Volcano cameras (Japan) on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "Volcano cameras (Japan) on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1479,7 +1479,7 @@
    "family": "weather",
    "title": "Japan weather warnings",
    "provider": "Japan Meteorological Agency war…",
-   "description": "Japan weather warnings on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "Japan weather warnings on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1539,7 +1539,7 @@
    "family": "events",
    "title": "Bright meteors (yesterday)",
    "provider": "Global Meteor Network daily tra…",
-   "description": "Bright meteors (yesterday) on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "Bright meteors (yesterday) on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1649,7 +1649,7 @@
    "family": "events",
    "title": "News",
    "provider": "GDELT 2.0 events and GKG",
-   "description": "News on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "News on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1874,7 +1874,7 @@
    "family": "infrastructure",
    "title": "US nuclear plants out today",
    "provider": "US Energy Information Administr…",
-   "description": "US nuclear plants out today on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "US nuclear plants out today on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1934,7 +1934,7 @@
    "family": "environment",
    "title": "Parks and national parks",
    "provider": "Wikidata Query Service",
-   "description": "Every national park and named park with a location in Wikidata, on a 3D globe, with its Wikipedia article and the road cameras nearby.",
+   "description": "Every national park and named park with a location in Wikidata, on a 3D globe, with its Wikipedia article.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -1989,7 +1989,7 @@
    "family": "environment",
    "title": "Mountains and peaks",
    "provider": "Wikidata Query Service",
-   "description": "Every mountain with a recorded height in Wikidata, on a 3D globe, in metres and feet, with its Wikipedia article and the road cameras nearby.",
+   "description": "Every mountain with a recorded height in Wikidata, on a 3D globe, in metres and feet, with its Wikipedia article.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2044,7 +2044,7 @@
    "family": "weather",
    "title": "Germany river levels",
    "provider": "PEGELONLINE",
-   "description": "Germany river levels on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "Germany river levels on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2159,7 +2159,7 @@
    "family": "environment",
    "title": "World ports",
    "provider": "NGA World Port Index",
-   "description": "World ports on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "World ports on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2329,7 +2329,7 @@
    "family": "weather",
    "title": "US rivers in flood",
    "provider": "NWS river gauges",
-   "description": "US rivers in flood on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "US rivers in flood on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2389,7 +2389,7 @@
    "family": "events",
    "title": "Radiation readings (Safecast)",
    "provider": "Safecast radiation measurements…",
-   "description": "Radiation readings (Safecast) on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "Radiation readings (Safecast) on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2499,7 +2499,7 @@
    "family": "movement",
    "title": "Ships",
    "provider": "Fintraffic / Digitraffic marine…",
-   "description": "Ships on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "Ships on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2559,7 +2559,7 @@
    "family": "weather",
    "title": "Snow depth (US stations)",
    "provider": "NOAA NOHRSC snow depth station …",
-   "description": "Snow depth (US stations) on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "Snow depth (US stations) on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2619,7 +2619,7 @@
    "family": "movement",
    "title": "Weather balloons",
    "provider": "SondeHub radiosonde telemetry A…",
-   "description": "Weather balloons on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "Weather balloons on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2729,7 +2729,7 @@
    "family": "events",
    "title": "The Sun now (NASA SDO)",
    "provider": "NASA Solar Dynamics Observatory…",
-   "description": "The Sun now (NASA SDO) on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "The Sun now (NASA SDO) on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2789,7 +2789,7 @@
    "family": "environment",
    "title": "Tide stations (US)",
    "provider": "US tide stations",
-   "description": "Tide stations (US) on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "Tide stations (US) on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2844,7 +2844,7 @@
    "family": "events",
    "title": "US travel advisories",
    "provider": "US State Department travel advi…",
-   "description": "US travel advisories on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "US travel advisories on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2899,7 +2899,7 @@
    "family": "events",
    "title": "Tsunami messages",
    "provider": "NWS Tsunami Warning Centers",
-   "description": "Tsunami messages on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "Tsunami messages on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -2954,7 +2954,7 @@
    "family": "environment",
    "title": "Viewpoints",
    "provider": "OpenStreetMap",
-   "description": "Every named scenic viewpoint in OpenStreetMap, on a 3D globe, with its height, the way it looks and the road cameras nearby.",
+   "description": "Every named scenic viewpoint in OpenStreetMap, on a 3D globe, with its height and the way it looks.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -3009,7 +3009,7 @@
    "family": "events",
    "title": "US volcanoes on alert",
    "provider": "USGS Volcano Hazards Program al…",
-   "description": "US volcanoes on alert on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "US volcanoes on alert on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -3064,7 +3064,7 @@
    "family": "infrastructure",
    "title": "US wind farms",
    "provider": "US Wind Turbine Database",
-   "description": "US wind farms on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "US wind farms on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {
@@ -3119,7 +3119,7 @@
    "family": "weather",
    "title": "World weather warnings",
    "provider": "WMO Severe Weather Information …",
-   "description": "World weather warnings on a 3D globe: each one with its details, time and source, and the road cameras near it. Free, no account.",
+   "description": "World weather warnings on a 3D globe: each one with its details, time and source. Free, no account.",
    "icon": "●",
    "maintainer": "God's Atlas",
    "coverage": {

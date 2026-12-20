@@ -46,6 +46,6 @@ test('loadLayers parses a file once, and again after it changes', () => {
 import { GLOBE as G2 } from '../src/lib/layer-pages.mjs';
 test('card wording: rounded coral, flood stage, port region', () => {
   assert.match(G2.coral.item({ lat: 0, lon: 0, level: 0, name: 'Reef', dhw: 4.969, anom: null, sst: null })[4][0], /Heat stress 5\.0 degree/);
-  assert.match(G2.rivflood.item({ lat: 0, lon: 0, status: 'minor', obs: 3, flood: null, at: null }, [], new Date())[4][1], /No flood stage set by NOAA/);
-  assert.equal(G2.ports.item({ lat: 0, lon: 0, name: 'P', region: '48350' }, [])[4][0], 'Region not given');
+  assert.match(G2.rivflood.item({ lat: 0, lon: 0, status: 'minor', obs: 3, flood: null, at: null }, new Date())[4][1], /No flood stage set by NOAA/);
+  assert.equal(G2.ports.item({ lat: 0, lon: 0, name: 'P', region: '48350' })[4][0], 'Region not given');
 });

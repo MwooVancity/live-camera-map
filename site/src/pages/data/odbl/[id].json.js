@@ -11,6 +11,6 @@ export function getStaticPaths() {
   return out;
 }
 export function GET({ props: { id, p, rows, i, more } }) {
-  const body = { layer: id, licence: 'Same licence as its source (ODbL 1.0 or CC BY-SA); see the credit line and /data/', credit: p.credit || null, fetchedAt: p.fetchedAt || null, asof: p.asof || null, rows, points: i ? undefined : p.pts || undefined, ...(more?.length ? { more } : {}) };
+  const body = { layer: id, licence: 'Same licence as its source (ODbL 1.0 or CC BY-SA); see the credit line and /sources/#share-alike', credit: p.credit || null, fetchedAt: p.fetchedAt || null, asof: p.asof || null, rows, points: i ? undefined : p.pts || undefined, ...(more?.length ? { more } : {}) };
   return new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json' } });
 }

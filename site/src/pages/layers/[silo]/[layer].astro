@@ -2,7 +2,6 @@
 // One layer, one search: its own title, H1, description, globe and full list (owner 2026-12-08, SEO from the start).
 import Base from '../../../layouts/Base.astro';
 import { SITE_NAME } from '../../../config.mjs';
-import { cameras } from '../../../lib/data.mjs';
 import { loadLayers, MAX_AGE_H } from '../../../lib/layer-pages.mjs';
 import { LAYER_PAGES, layerPage, layerPageRoute, layerPagesFor, layerIndexable } from '../../../lib/layer-single.mjs';
 import { ENGINE, ENGINE_LIB } from '../../../lib/layer-looks.mjs';
@@ -17,15 +16,15 @@ const GEV = new Map(gevLedger); // layers that open the engine's own library ent
 const LEDGER = new Map(engineEntries.ledger.filter(([id]) => live.has(id)));
 
 export function getStaticPaths() {
-  const parts = loadLayers(), cams = cameras.filter((c) => !c.regionSlug.endsWith('-rivers'));
-  return LAYER_PAGES.map((p) => ({ p, d: layerPage(p, parts, cams) })).filter((x) => x.d).map(({ p, d }) => ({ params: { silo: d.silo.slug, layer: p.slug }, props: { p, d } }));
+  const parts = loadLayers();
+  return LAYER_PAGES.map((p) => ({ p, d: layerPage(p, parts) })).filter((x) => x.d).map(({ p, d }) => ({ params: { silo: d.silo.slug, layer: p.slug }, props: { p, d } }));
 }
 const { p, d } = Astro.props;
 const route = layerPageRoute(p);
 const FIRST = 10; // critic 12-17 #8: first 10 rows, then "Show all" reveals the rest without a reload
 const LIST_MAX = 3000; // ponytail: the written list stops at 3,000 so the page loads on phones; the globe shows every item
-const parts = loadLayers(), cams = cameras.filter((c) => !c.regionSlug.endsWith('-rivers'));
-const siblings = layerPagesFor(d.silo.slug).filter((x) => x !== p && layerPage(x, parts, cams)); // only pages that were built
+const parts = loadLayers();
+const siblings = layerPagesFor(d.silo.slug).filter((x) => x !== p && layerPage(x, parts)); // only pages that were built
 // the real 3D engine with this layer on: its own layer (layer-looks ENGINE) or our Data Library entry (engine-entries.json)
 const ids = d.globe.map((g) => g.id);
 const engineId = ids.map((id) => ENGINE[id]).find(Boolean), core = engineId && LAYERS.find((l) => l.id === engineId);
