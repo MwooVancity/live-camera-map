@@ -17,7 +17,9 @@
 /data/* /sources/ 301
 /layers/bike-share/* /layers/ 301
 /layers/fuel-france/* /layers/ 301
+/layers/hazards/wildfire-map /layers/wildfire-outlines/ 301
 /layers/hazards/wildfire-map/ /layers/wildfire-outlines/ 301
+/layers/space/rocket-launch-map /layers/rocket-launches/ 301
 /layers/space/rocket-launch-map/ /layers/rocket-launches/ 301
 /layers/hazards/* /layers/earthquakes/ 301
 /layers/weather/* /layers/rain-radar/ 301

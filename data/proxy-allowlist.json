@@ -104,7 +104,7 @@
     },
     {
       "id": "root-assets",
-      "pattern": "^(/style\\.css|/logo\\.svg|/location\\.svg|/mic\\.svg|/pin\\.svg|/visual-presets\\.svg|/manifest\\.webmanifest|/quebec-cameras\\.json|/favicon\\.ico)(\\?.*)?$",
+      "pattern": "^(/style\\.css|/logo\\.svg|/location\\.svg|/mic\\.svg|/pin\\.svg|/visual-presets\\.svg|/manifest\\.webmanifest|/quebec-cameras\\.json|/LICENSE-engine\\.txt|/favicon\\.ico)(\\?.*)?$",
       "probe": "/style.css",
       "expect": [
         200

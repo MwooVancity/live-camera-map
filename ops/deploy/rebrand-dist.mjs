@@ -12,7 +12,7 @@ const walk = (d) => readdirSync(d).flatMap((e) => { const p = join(d, e); return
 
 // Map wording. Owner 2026-12-06: "We're not God's eye view, we're God's atlas. Change it all." The built copy's visible
 // name becomes God's Atlas; credit stays on the site footer and /globe/. GEV is MIT: upstream files untouched, the built copy
-// is edited, licence ships as /LICENSE-gods-eye-view.txt (that file is never rebranded).
+// is edited, licence ships as /LICENSE-engine.txt (shipLicence below; that file is never rebranded).
 export const BRAND = [
   [/God('|&#39;|&#x27;|’|\\')s Eye(?: View)?(?![\w-])/g, (_, q) => `God${q}s Atlas`], // keeps the original apostrophe form, so quoting in HTML/JS stays valid
   [/NO PLACE LEFT BEHIND/g, 'PUBLIC CAMERA LINKS, ONE MAP'],
@@ -87,7 +87,11 @@ export function restrictedProblems(outDir, gevDir) {
 // Restricted files by name are removed (the proxy also refuses them: data/proxy-allowlist.json deny-built-restricted-data).
 export function stripRestricted(dir) { for (const f of walk(dir)) if (RESTRICTED_NAME.test(relOf(dir, f))) rmSync(f); }
 
+// MIT: the notice goes with every copy of the engine. The build left it out until 12-20 (checker). A missing LICENSE stops the build.
+export const shipLicence = (dir, engineDir) => copyFileSync(join(engineDir, 'LICENSE'), join(dir, 'LICENSE-engine.txt'));
+
 export function rebrandDist(dir) {
+  for (const f of walk(dir)) if (/\.md$/i.test(f)) rmSync(f); // the engine's own notes: no page uses them and they carry the old brand
   const rel = (f) => relative(dir, f).split(sep).join('/');
   const text = walk(dir).filter((f) => /\.(html|js|json|css|webmanifest)$/.test(f) && !rel(f).startsWith('cesium/') && !/LICENSE/i.test(rel(f)));
   const content = new Map(text.map((f) => [f, readFileSync(f, 'utf8')]));
@@ -132,5 +136,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const problems = restrictedProblems(dir, dirname(resolve(dir))); // dist sits inside the engine checkout (/app/dist)
   if (problems.length) { console.error(`restricted data in the map build:\n${problems.join('\n')}`); process.exit(1); }
   const { changed, renamed } = rebrandDist(dir);
+  shipLicence(dir, dirname(resolve(dir)));
   console.log(`rebrand-dist: ${changed} files renamed to God's Atlas in ${dir}; ${renamed} asset files given new names`);
 }

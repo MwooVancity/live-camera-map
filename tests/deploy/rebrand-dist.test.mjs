@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { rebrandDist } from '../../ops/deploy/rebrand-dist.mjs';
+import { rebrandDist, shipLicence } from '../../ops/deploy/rebrand-dist.mjs';
 
 test('changed assets and every file pointing at them get new names; untouched files keep theirs', () => {
   const d = mkdtempSync(join(tmpdir(), 'rb-'));
@@ -36,6 +36,23 @@ test('engine 12-16 header (backtick strings) and new tagline are renamed', async
   assert.ok(out.includes("Z(`GOD'S `)") && out.includes('`title-accent`},`ATLAS`') && out.includes('PUBLIC CAMERA LINKS, ONE MAP'), out);
   assert.ok(!/EYE|VIEW|WINDOW/.test(out), out);
   assert.equal(rebrand('"Your window to the world": "Dein Fenster zur Welt"'), '"Public camera links, one map": "Public camera links, one map"');
+});
+
+test('the engine notes (.md) are left out of the built map: /models/README.md showed the old brand (checker 12-20)', () => {
+  const d = mkdtempSync(join(tmpdir(), 'md-'));
+  mkdirSync(join(d, 'models')); writeFileSync(join(d, 'models/README.md'), "God's Eye View models"); writeFileSync(join(d, 'models/iss.glb'), 'x'); writeFileSync(join(d, 'LICENSE-gods-eye-view.txt'), 'MIT'); writeFileSync(join(d, 'index.html'), '<h1>x</h1>');
+  rebrandDist(d);
+  assert.ok(!existsSync(join(d, 'models/README.md'))); assert.ok(existsSync(join(d, 'models/iss.glb')) && existsSync(join(d, 'LICENSE-gods-eye-view.txt')), 'models and the licence stay');
+  rmSync(d, { recursive: true, force: true });
+});
+
+test('the MIT licence of the engine ships with the built map, unchanged, and a missing one stops the build', () => {
+  const e = mkdtempSync(join(tmpdir(), 'lic-')); mkdirSync(join(e, 'dist'));
+  assert.throws(() => shipLicence(join(e, 'dist'), e));
+  writeFileSync(join(e, 'LICENSE'), "MIT License, God's Eye View"); shipLicence(join(e, 'dist'), e);
+  assert.equal(readFileSync(join(e, 'dist/LICENSE-engine.txt'), 'utf8'), "MIT License, God's Eye View");
+  assert.match(readFileSync(new URL('../../ops/proxy/nginx.allowlist.conf', import.meta.url), 'utf8'), /LICENSE-engine\[\.\]txt/, 'the proxy must let visitors read it');
+  rmSync(e, { recursive: true, force: true });
 });
 
 test('our logo replaces the engine logo and favicon (owner 12-16)', () => {
@@ -68,6 +85,7 @@ async function fakeEngine(extra = {}) {
   const { RESTRICTED_SOURCES } = await import('../../ops/deploy/rebrand-dist.mjs');
   const up = mkdtempSync(join(tmpdir(), 'rbchk-'));
   for (const [i, dir] of RESTRICTED_SOURCES.entries()) put(up, `${dir}/data${i}.json`, JSON.stringify(SECRET.map(([a, b]) => [a + i * 100, b + i * 100])));
+  put(up, 'LICENSE', 'MIT');
   for (const [p, t] of Object.entries({ 'index.html': '<title>x</title>', 'assets/index-AAAAAAAA.js': 'ok()', 'assets/cable-geo-AAAAAAAA.json': '{}', 'events/e/event.json': '{}', ...extra })) put(up, `dist/${p}`, t);
   return up;
 }
@@ -78,6 +96,7 @@ test('restricted files are removed; a clean build passes', async () => {
   const r = runCli(join(up, 'dist'));
   assert.equal(r.status, 0, r.stderr);
   for (const p of ['assets/cable-geo-AAAAAAAA.json', 'events/e/event.json']) assert.ok(!existsSync(join(up, 'dist', p)), p);
+  assert.equal(readFileSync(join(up, 'dist/LICENSE-engine.txt'), 'utf8'), 'MIT', 'the real build step ships the licence');
   rmSync(up, { recursive: true, force: true });
 });
 

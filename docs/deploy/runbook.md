@@ -9,7 +9,7 @@ What runs today (2026-12-20). Old hand-run Docker steps: docs/archive/runbook-be
 
 ## Re-run a failed deploy
 - `gh workflow run production.yml` (or Actions tab > production > Run workflow). Runs queue, never cancel (concurrency group `production`).
-- Jobs use continue-on-error, so a run can say "success" while a step failed: read the steps, not the badge.
+- The deploy job in production.yml and the tests in site.yml turn the run red when they fail. Some other jobs use continue-on-error: read the job results, not the badge.
 
 ## Rollback
 - Site: Cloudflare dashboard > Workers & Pages > the project > Deployments > an earlier one > Rollback. Or run the GitHub workflow rollback-drill (S24), which rolls back one release, checks it, and rolls forward; to stay on the older one, stop after its rollback step.
