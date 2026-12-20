@@ -2,7 +2,7 @@
 // Blocks a final reply that makes a claim ("can't", "doesn't exist", "no data", "done", "fixed", "working", "live", "pushed")
 // unless this turn ran at least one tool AND the reply names its proof (URL, file path, `command` or commit hash).
 // ponytail: word match, not meaning; a claim worded another way slips through. Add words to CLAIM when one does.
-import { readFileSync, appendFileSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, appendFileSync, existsSync, mkdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 // 12-13 (owner: "make it impossible for you to claim anything"): cause claims slipped through ("aged past its limit", "honest-empty",
@@ -10,8 +10,11 @@ import { resolve } from 'node:path';
 export const CLAIM = /\b(can'?t|cannot|impossible|does ?n[o']t exist|doesn'?t exist|no data|not available|(is|are|now) (done|fixed|working|live|fine|broken)|it works|works now|pushed|verified|confirmed|proven|because|caused by|the cause|root cause|not a (site )?bug|honest(ly)?[- ]empty|aged (past|out))\b/i;
 // a reply may still guess, if it says so: the claim's sentence carries one of these
 export const HEDGE = /\b(guess|haven'?t checked|not checked|unverified|unknown|unconfirmed)\b/i;
-export const LAYER_READY = /\blayers?\b[^\n]*\b(ready|are working|is working|work fine|look(s)? (right|good|fine)|all good|are done)\b/i;
+// verb list is wide on purpose (verifier of 8c850296: "layers work", "layers are OK", "all 26 layers look great" slipped through); lines about git or tests are skipped
+export const LAYER_READY = /\blayers?\b(?:\W+\w+){0,8}?\W+(ready|works?|working|ok|okay|live|fixed|good|great|fine|done|all good|look(?:s|ing)? (?:right|good|great|fine))\b/i;
+export const LAYER_SKIP = /\b(git|commit(?:ted)?|push(?:ed)?|test(?:s|ed)?|hook|script|branch|merge[d]?|deploy(?:ed)?)\b/i;
 export const LAYER_WALK = /ops\/reports\/layer-walk\/[\w.-]+\/index\.txt/i;
+const WALK_PLACEHOLDER = '(a person or critic writes one plain line here)';
 export const PROOF = /(https?:\/\/\S+|[\w./-]+\.(mjs|js|json|astro|md|ts|css|txt|yml|html)\b|`[^`]+`|\b[0-9a-f]{7,40}\b)/i;
 
 // Edge cases and the 5-step Delete line are checked by the global Stop hook ~/.claude/hooks/five-step-reply.mjs (verified refs),
@@ -38,9 +41,15 @@ export function check(entries, cwd = process.cwd()) {
   const ran = JSON.stringify(entries.slice(start + 1).flatMap((e) => (Array.isArray(e.message?.content) ? e.message.content.filter((c) => c.type === 'tool_use').map((c) => c.input) : []))).toLowerCase();
   // 12-20 owner ("you keep fucking up on whether or not the layers are ready"): a reply may call layers ready, working or good only
   // after the layer walk (ops/reports/layer-walk.mjs) was read this turn: one picture and one plain line per layer, written by someone who looked.
-  if (last.split(/\n+/).some((x) => LAYER_READY.test(x) && !HEDGE.test(x))) {
+  if (last.split(/\n+/).some((x) => LAYER_READY.test(x) && !LAYER_SKIP.test(x) && !HEDGE.test(x))) {
     const walk = last.match(LAYER_WALK)?.[0];
-    if (!walk || !existsSync(resolve(cwd, walk)) || !seen.includes(walk.toLowerCase())) return `LAYER RULE (CLAUDE.md 11): this reply says layers are ready or working without the layer walk. Run node ops/reports/layer-walk.mjs, look at every picture, fill in the visitor line for each layer, read ops/reports/layer-walk/<date>/index.txt this turn and name it, or mark the line "guess".`;
+    const file = walk && resolve(cwd, walk);
+    let why = '';
+    if (!walk || !existsSync(file)) why = 'no layer walk file named';
+    else if (!seen.includes(walk.toLowerCase()) || !seen.includes('layer walk 20')) why = 'the layer walk was not read this turn (name it and cat it)';
+    else if (Date.now() - statSync(file).mtimeMs > 12 * 3600e3) why = 'the layer walk is older than 12 hours: walk again';
+    else if (readFileSync(file, 'utf8').includes(WALK_PLACEHOLDER)) why = 'some layers still have no visitor line: look at each picture and write one';
+    if (why) return `LAYER RULE (CLAUDE.md 11): this reply calls layers ready or working, but ${why}. Run node ops/reports/layer-walk.mjs, look at every picture, write a visitor line per layer in ops/reports/layer-walk/<date>/index.txt, read it this turn and name it, or mark the line "guess".`;
   }
   const claims = last.split(/\n+/).filter((x) => CLAIM.test(x) && !HEDGE.test(x));
   if (!claims.length) return null;
