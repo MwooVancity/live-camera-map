@@ -9,9 +9,10 @@ Every edge case named in a reply goes here the same turn (owner 12-13). Each lin
 - /api/terrain/heights 502 x23 of 69 on one phone visit (12-17). | Engine's upstream; recheck | open
 - "LOAD FAILED" tag appeared once beside the time-slider frames; cause not found. | Watch the browser run | open
 - Overpass "temporarily unavailable" banner, shipwreck panel titled with a raw id, stacked cards, long stems at whole-globe view. | Kept as the engine draws them (owner 12-14) | accepted
-- Whale panel shows "iNaturalist HTTP 403": that route also serves non-commercial records, so we refuse it and use our filtered layer (owner chose this 12-13). | accepted
+- Whale panel shows "iNaturalist HTTP 403": that route also serves non-commercial records, so we refuse it; whales come from Acartia only. | accepted
 - Earthquakes are one engine primitive: the browser test cannot click a single quake. | Test zooms at screen centre | accepted
 - Air quality shows one or two stations after 20 s (live, 12-20: 4 of 47 to 435 read per look): the free OpenAQ key is limited. | No page for it; the layer stays in the globe | accepted
+- Austin cameras: the engine always loads them, the live list had 0 on 12-20; cause not found. | Recheck after the server deploy; /sources/ says a network can be empty | open
 - Military aircraft blank on the live globe (12-20 08:30 UTC): /api/military answers 502 after 12 s, twice; api.adsb.lol/v2/mil answered 200 in 0.8 s from another address. Cause between our server and adsb.lol not found. | Re-test once after the next server deploy; if still 502, read the server log, then take the page out | open
 - Looked at 12-20, all 27 layer links on the live globe: 25 drew data, hurricanes had none to draw (feed: 0 storms), military failed (line above). | Weekly browser run | accepted
 

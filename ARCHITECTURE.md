@@ -8,7 +8,7 @@ How, not what (that is SPEC.md). Rewritten 2026-12-20: host only.
 Behind the proxy (engine way): `GEV_TRUSTED_PROXY_IPS` names nginx on the fixed `edge` network; nginx sends one X-Forwarded-For and limits each visitor on the quota routes (news, air quality, Mapillary).
 
 ## Data
-The engine fetches everything, on its own routes, with its own limits and cache. We copy nothing. The page list is `site/src/lib/layers.mjs`.
+The engine fetches everything, on its own routes, with its own limits and cache. We copy nothing; a few lists (data centers, dams, some cameras) ship inside the engine. The page list is `site/src/lib/layers.mjs`.
 - `ops/deploy/gev-exclusion.env` switches off the networks whose terms we may not use; `data/camera-registry/sources.json` holds the camera credits.
 - Licences: `data/source-permissions.json`.
 

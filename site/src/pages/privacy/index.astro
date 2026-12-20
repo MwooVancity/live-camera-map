@@ -8,7 +8,7 @@ const embedHost = embedded ? (/^https?:\/\/([^/?#]+)/.exec(embedUrl)?.[1] ?? emb
 ---
 <Base title={`Privacy: what ${SITE_NAME} stores and loads`} description={`What this site sets in your browser, which outside hosts its pages contact, and what the map page adds. Checked 2026-12-20.`} route="/privacy/" crumbs={[{ name: 'Privacy', route: '/privacy/' }]}>
   <h1>Privacy</h1>
-  <p class="meta">Checked against the site's code and built pages on 2026-12-20. A test fails if these facts change without this page being updated.</p>
+  <p class="meta">Checked against the site's code and built pages on 2026-12-20. Automatic tests check some of these facts.</p>
 
   <h2>Our own pages</h2>
   <ul>
@@ -28,7 +28,7 @@ const embedHost = embedded ? (/^https?:\/\/([^/?#]+)/.exec(embedUrl)?.[1] ?? emb
   <ul>
     {MAP_BROWSER_HOSTS.map((h) => <li><code>{h.host}</code>: {h.what}</li>)}
   </ul>
-  <p>These are contacted only if you turn the matching layer on:</p>
+  <p>These are contacted only if you turn the matching layer on, or pick the item named:</p>
   <ul>
     {MAP_LAYER_HOSTS.map((h) => <li><code>{h.host}</code>: {h.what}</li>)}
   </ul>

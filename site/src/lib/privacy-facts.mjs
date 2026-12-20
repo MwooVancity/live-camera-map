@@ -25,6 +25,8 @@ export const MAP_LAYER_HOSTS = [
   { host: 'api.planespotters.net', what: 'one photo of an aircraft you select (Planespotters.net)', permId: 'planespotters-net-api-planespotters-net-pub-photos-hex-hex' },
   { host: 'www.wikidata.org', what: 'finding a photo of a ship you select', permId: 'wikimedia-commons-wikidata-vessel-photos' },
   { host: 'commons.wikimedia.org', what: 'the photo of that ship (Wikimedia Commons)', permId: 'wikimedia-commons-wikidata-vessel-photos' },
+  ...['upload.wikimedia.org', 'thumb.wikimedia.org'].map((host) => ({ host, what: 'the picture file of that ship', permId: 'wikimedia-commons-wikidata-vessel-photos' })),
+  { host: '*.plnspttrs.net', what: 'the picture file of that aircraft', permId: 'planespotters-net-api-planespotters-net-pub-photos-hex-hex' },
   { host: 'tiles.openseamap.org', what: 'the Sea Marks layer (OpenSeaMap)', permId: 'openseamap-tiles-openseamap-org' },
   { host: 'www.opensnowmap.org', what: 'the Ski Pistes layer (OpenSnowMap)', permId: 'opensnowmap-www-opensnowmap-org' },
   ...['gibs-a', 'gibs-b', 'gibs-c', 'wvs', 'cmr'].map((h) => ({ host: `${h}.earthdata.nasa.gov`, what: 'the Recent Imagery layer (NASA)', permId: 'nasa-gibs-wmts-tiles-worldview-snapshots-and-nasa-cmr-granule-catalog' })),

@@ -10,7 +10,7 @@ const embed = raw ? raw.split(/[?#]/)[0] + '?embed=1' : ''; // the full engine r
 ---
 <Base title={`Live 3D globe: layers, cameras and places | ${SITE_NAME}`} description={`The whole atlas on one 3D globe: live layers such as earthquakes, wildfires, flights, ships and traffic cameras.`} route="/map/" crumbs={[{ name: 'Map', route: '/map/' }]}>
   <h1>Live 3D globe</h1>
-  <p>Every layer, traffic camera and place in the atlas on one globe. Turn layers on in full screen; pick anything on it to see its source.</p>
+  <p>Layers, traffic cameras and places on one globe. Turn layers on in full screen.</p>
   {/* critic 12-16 #8: globe frame first, then one main action, then the other links */}
   {embed
     ? <div class="map-wrap"><iframe class="map" title="3D globe: live layers, traffic cameras and places (open-source 3D engine)" src={embed + defaultGevHash} sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe><div class="map-loading" id="map-loading" role="status"><p><strong>Loading the 3D globe</strong></p><div class="map-progress" aria-hidden="true"><span></span></div><ol class="map-stages">{STAGES.map(([, label]) => <li data-done="false">{label}</li>)}</ol><p id="map-loading-text">About 5 to 10 seconds on a fast connection. While you wait, search a place at the top, or <a href="/layers/">browse the layers</a>.</p><p class="map-links"><a href="/layers/">Layer pages</a></p><div class="map-failed"><p><strong>The globe did not load.</strong> Our map server did not answer within 45 seconds. Try again, or use the <a href="/layers/">layer pages</a>, which work without it.</p><button type="button">Try again</button></div></div></div>
