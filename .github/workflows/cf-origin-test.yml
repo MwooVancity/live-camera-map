@@ -1,0 +1,55 @@
+# One-domain merge, step 2 (owner 12-20, plan item 21): a SPARE host, test.godsatlas.com, serves the site from Cloudflare Pages and sends the engine's
+# root paths to the map (live.godsatlas.com) with ONE Origin Rule scoped to that host only. godsatlas.com itself is not touched.
+# mode=apply: attach the host to the Pages project, add its proxied CNAME if missing, set the rule, then print HTTP status words only.
+# mode=remove: empty the zone's Origin Rules and print status words. Aborts if the zone already has an Origin Rule that is not ours.
+# The log of a public repo is public: only status codes, counts and rule names are printed, never an address, a target or a token.
+name: cf-origin-test
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: apply or remove
+        required: true
+        default: apply
+        type: choice
+        options: [apply, remove]
+permissions: {}
+jobs:
+  origin:
+    continue-on-error: true # no failure email (owner 2026-11-29)
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          CF: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          B=https://api.cloudflare.com/client/v4; T=test.godsatlas.com; M=live.godsatlas.com; NAME="merge test"
+          api() { curl -sS -H "Authorization: Bearer $CF" -H 'Content-Type: application/json' "$@"; }
+          ZONE=$(api "$B/zones?name=godsatlas.com" | jq -r '.result[0].id // empty')
+          [ -n "$ZONE" ] || { echo 'zone not found'; exit 1; }
+          CUR=$(api "$B/zones/$ZONE/rulesets/phases/http_request_origin/entrypoint")
+          OTHER=$(jq --arg n "$NAME" '[.result.rules[]? | select(.description != $n)] | length' <<<"$CUR")
+          [ "$OTHER" = 0 ] || { echo "the zone already has $OTHER Origin Rules that are not ours; not touching them"; exit 1; }
+          if [ "$MODE" = remove ]; then
+            BODY='{"rules":[]}'
+          else
+            # Pages must know the host first (an unattached CNAME can answer 522), then the proxied CNAME
+            api -X POST "$B/accounts/$ACCT/pages/projects/worldtrafficcameras/domains" --data "{\"name\":\"$T\"}" | jq -c '{success, errors: [.errors[]?.message]}'
+            HAVE=$(api "$B/zones/$ZONE/dns_records?name=$T" | jq '[.result[]?] | length')
+            if [ "$HAVE" = 0 ]; then
+              api -X POST "$B/zones/$ZONE/dns_records" --data "{\"type\":\"CNAME\",\"name\":\"$T\",\"content\":\"worldtrafficcameras.pages.dev\",\"proxied\":true}" | jq -c '{success, errors: [.errors[]?.message]}'
+            fi
+            EXPR="http.host eq \"$T\" and (starts_with(http.request.uri.path, \"/api/\") or starts_with(http.request.uri.path, \"/assets/\") or starts_with(http.request.uri.path, \"/cesium/\") or starts_with(http.request.uri.path, \"/icons/\") or starts_with(http.request.uri.path, \"/models/\") or starts_with(http.request.uri.path, \"/sprites/\") or starts_with(http.request.uri.path, \"/share/\"))"
+            BODY=$(jq -n --arg n "$NAME" --arg e "$EXPR" --arg m "$M" '{rules:[{description:$n, expression:$e, action:"route", action_parameters:{host_header:$m, origin:{host:$m}, sni:{value:$m}}}]}')
+          fi
+          OUT=$(api -X PUT "$B/zones/$ZONE/rulesets/phases/http_request_origin/entrypoint" --data "$BODY")
+          jq -c '{success, rules: [.result.rules[]?.description], errors: [.errors[]?.message]}' <<<"$OUT"
+          [ "$(jq -r .success <<<"$OUT")" = true ] || exit 1
+          if [ "$MODE" = apply ]; then
+            sleep 45
+            for P in / /api/layer-counts /assets/ /cesium/ /icons/; do
+              printf '%s %s\n' "$P" "$(curl -s -o /dev/null -w 'status=%{http_code} type=%{content_type} server=%header{server}' "https://$T$P")"
+            done
+          fi
