@@ -1,40 +1,39 @@
-// Refreshes the earthquake still (home hero + layer page) from the ENGINE itself.
-// Usage (live engine, headless, critic 12-16): node ops/reports/globe-shot.mjs --live [lat lon altMetres [mapStack [tag]]]
-//   mapStack = engine map= value (gev/src/maps/catalog.js: osm, esri-imagery, ...); omitted = engine default. tag names the candidate file.
-//   Opens https://live.godsatlas.com/?embed=1#v=2&...&l=e (engine default basemap: satellite Earth on stars), waits for
-//   tiles, screenshots 420x420 at 2x, writes the candidate to site/public/globe-shots/quakes-<date>.candidate.png. It does NOT
-//   replace the still: a person looks at the candidate first (dark on stars, magnitudes readable), then runs --accept.
-// --accept <png>: crops square, writes site/public/globe-shots/quakes-<date>.webp (960x954, 2x of the 480x477 box) and deletes older quakes-*.webp.
-// The pages pick the newest quakes-*.webp at build (site/src/lib/home-now.mjs).
-import { readdirSync, rmSync, statSync } from 'node:fs';
+// Retakes the home page picture from OUR live globe: the engine's own satellites over NASA Black Marble, and no other map or layer.
+// No planes: OpenSky is approved for the live globe only (data/owner-approvals.json), not for a saved picture.
+//   node ops/reports/globe-shot.mjs --live <candidate.png> [lat lon altMetres]    then LOOK at it
+//   node ops/reports/globe-shot.mjs --accept <candidate.png>                      writes site/public/globe-shots/home-<date>.webp and home-<date>-800.webp, deletes older ones
+// Licence: Esri stills are restricted, so Esri and OpenStreetMap are blocked while the picture is taken; NASA GIBS pictures are public domain
+// (data/source-permissions.json nasa-gibs-...). Latitude stays at or under 25: above it the pole shows, where NASA has no picture.
+import { mkdirSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const req = createRequire(new URL('../../site/package.json', import.meta.url));
-const out = new URL('../../site/public/globe-shots/', import.meta.url);
-const [mode, ...rest] = process.argv.slice(2);
-if (!mode) throw new Error('usage: globe-shot.mjs --live [lat lon alt] | --accept <png>');
-
-async function accept(png, when) {
-  const sharp = req('sharp'), name = `quakes-${when.toISOString().slice(0, 10)}.webp`;
-  const { width, height } = await sharp(png).metadata(), s = Math.min(width, height);
-  await sharp(png).extract({ left: Math.floor((width - s) / 2), top: Math.floor((height - s) / 2), width: s, height: s }).resize(960, 954).webp({ quality: 82 }).toFile(fileURLToPath(new URL(name, out))); // 2x of the 480x477 box: sharp on phones
-  for (const f of readdirSync(out)) if (/^quakes-.*\.(webp|candidate\.png)$/.test(f) && f !== name) rmSync(new URL(f, out));
-  console.log('wrote site/public/globe-shots/' + name);
-}
+const out = new URL('../../site/public/globe-shots/', import.meta.url), [mode, png, ...view] = process.argv.slice(2);
+if (!png || !['--live', '--accept'].includes(mode)) throw new Error('usage: --live <candidate.png> [lat lon alt] | --accept <candidate.png>');
 
 if (mode === '--live') {
-  const [lat = 38, lon = -122, alt = 2500000] = rest.slice(0, 3).map(Number), [map, tag, lib] = rest.slice(3); // lib: engine data-library token (ledger.json), e.g. 03 = NASA Black Marble (public domain, 12-19)
-  const { chromium } = req('playwright');
-  const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const page = await browser.newPage({ viewport: { width: 420, height: 420 }, deviceScaleFactor: 2 }); // phone-sized view: engine labels stay the size a phone shows them (critic 12-16 #2)
-  await page.goto(`https://live.godsatlas.com/?embed=1&welcome=0#v=2&lat=${lat}&lon=${lon}&alt=${alt}&heading=360&pitch=-90&roll=0&l=e&sc=0${map && map !== '-' ? '&map=' + map : ''}${lib ? '&lib=' + lib : ''}`, { waitUntil: 'load', timeout: 90000 });
-  // same readiness signal as tests/browser/engine-layers.browser.test.mjs:61
-  await page.waitForFunction(() => window.__godsEyeView?.viewer?.scene?.globe?.tilesLoaded === true, null, { timeout: 90000, polling: 1000 }).catch(() => console.log('tiles not reported loaded after 90 s'));
-  await page.waitForTimeout(8000);
-  const when = new Date(), png = fileURLToPath(new URL(`quakes-${when.toISOString().slice(0, 10)}${tag ? '-' + tag : ''}.candidate.png`, out));
-  await page.screenshot({ path: png });
-  await browser.close();
-  console.log('candidate ' + png + ' (look at it, then: --accept <that png>)');
-} else if (mode === '--accept') {
-  await accept(rest[0], new Date(statSync(rest[0]).mtime));
-} else throw new Error('usage: --live or --accept');
+  const [lat = 23, lon = -74, alt = 9500000] = view.map(Number);
+  const { chromium } = req('playwright'), b = await chromium.launch({ args: ['--ignore-gpu-blocklist', '--enable-gpu'] }), p = await b.newPage({ viewport: { width: 1600, height: 1600 } });
+  await p.route(/arcgisonline\.com|arcgis\.com|openstreetmap\.org/, (r) => r.abort());
+  await p.goto(`https://live.godsatlas.com/?embed=1&welcome=0#v=2&lat=${lat}&lon=${lon}&alt=${alt}&heading=360&pitch=-90&roll=0&style=normal&l=s&sc=0&map=osm&lib=03`, { waitUntil: 'load', timeout: 90000 });
+  const wait = (f) => p.waitForFunction(f, null, { timeout: 90000, polling: 500 });
+  await wait(() => window.__godsEyeView?.dataManager?.isEnabled('satellites') && window.__godsEyeView.viewer.imageryLayers.length > 1);
+  const kept = await p.evaluate(() => {
+    const { viewer: v } = window.__godsEyeView, L = v.imageryLayers; let n = 0;
+    for (let i = 0; i < L.length; i++) { const l = L.get(i), nasa = /gibs\.earthdata\.nasa\.gov/.test(String(l.imageryProvider?.url)); l.show = nasa; if (nasa) { l.alpha = 1; n++; } }
+    return n;
+  });
+  if (kept !== 1) throw new Error('expected one NASA layer, found ' + kept);
+  await wait(() => { const g = window.__godsEyeView; return g.dataManager.getAll().find((r) => r.id === 'satellites')?.stats?.lastUpdate && g.viewer.scene.globe.tilesLoaded; });
+  await p.waitForTimeout(6000); // satellites fade in after their data; nothing on the page marks the end of that
+  const on = await p.evaluate(() => { const d = window.__godsEyeView.dataManager; return [...d.layers.keys()].filter((id) => d.isEnabled(id)); });
+  console.log('layers on: ' + on.join(', ')); if (!on.includes('satellites') || on.some((id) => !['satellites', 'lib-nasa-black-marble'].includes(id))) throw new Error('wrong layers in the picture');
+  await p.screenshot({ path: png }); await b.close(); console.log('look at it, then: --accept ' + png);
+} else {
+  const sharp = req('sharp'), day = statSync(png).mtime.toISOString().slice(0, 10), names = [`home-${day}.webp`, `home-${day}-800.webp`];
+  mkdirSync(out, { recursive: true });
+  // 1480 of 1600: leaves out the globe's own small "Data attribution" link, whose credits the page writes out
+  for (const [i, size] of [1480, 800].entries()) await sharp(png).extract({ left: 60, top: 60, width: 1480, height: 1480 }).resize(size, size).webp({ quality: 80 }).toFile(fileURLToPath(new URL(names[i], out)));
+  for (const f of readdirSync(out)) if (!names.includes(f)) rmSync(new URL(f, out));
+  console.log('wrote ' + names.join(', '));
+}

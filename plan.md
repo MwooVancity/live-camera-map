@@ -18,9 +18,9 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
 
 ## Next (top to bottom; the Stop hook reads this heading)
 1. WAITING 2026-12-20 on: GitHub's daily engine run (about 15:00 to 16:00 UTC; a hand-started one moves nothing). S25 S26: time its server deploy, read every job. Timed after the cut: server 2 min 55 s and 2 min 0 s (runs 50605343232, 50605977001), pages 1 min 38 s (50605649013; was 29 min).
-2. S41: 12-20 looked at live: home, earthquakes, ships, cameras, the globe. Left: the other shots beside godseyeview.ai, then the visitor check (tests/browser/layer-pages.browser.mjs, browser-layers.yml).
-   Re-time the globe button after the ?welcome=0 change is deployed: 3.1 s measured on that address (was 11.2 s). The camera page still waits 11.7 to 21.6 s: the engine looks up ground heights first, its own design.
-   Looked at 12-20 in the waiting build, phone + desktop: about, privacy, argos, globe, 404, hurricanes, satellites, news: fine.
+2. S41: visitor check run 50613001712 (12-20, commit 17f9b2e1): 52 page views and 52 layer views, 0 errors. Its pictures were taken too early (white globes), so all 26 page globes were looked at again in a normal browser: all draw; hurricanes has no storm to show.
+   Left: run it once more after the links fix is live, and look at its pictures (it now waits until the globe is drawn).
+   Globe button live 12-20: 2.5 s desktop, 2.6 s phone size (was 11.2 s). The camera page waits 11.7 to 21.6 s: the engine looks up ground heights first, its own design.
 3. S18: BA Ecobici bike share: terms read 12-20. The operator's feed states no licence, the city's own copies are CC BY 2.5 AR. Needs a row only if bike share is ever switched on: our server refuses the whole route. WAITING 2026-12-20 on: the owner switching bike share on.
 7. S28: new logo mark (a desk globe, 12-20; the ring read as an eye). Left: look at it live on the pages and on the globe, phone + desktop.
 8. S40: final ChatGPT review: zip of the code without secrets, screenshots beside the engine, and the question why nobody said "use the engine itself". Open rows: docs/chatgpt-prompts/actions.json (P11 phone performance and the no-WebGL fallback on a real phone; W6, W7, G6, G7).
@@ -31,8 +31,11 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
 
 ### Owner (only Mike can do these)
 11. OWNER decide: an AI key for the globe's chat (costs money per use, needs a cap). Without it the chat shows an error to visitors.
-12. OWNER approve or refuse: OpenStreetMap + NASA Black Marble stills on our pages (data/owner-approvals.json).
-13. OWNER decide: SeeSat-L satellites stay off unless you say post; Mapillary terms.
+12. S5: new home page 12-20 (globe fills the first screen). The old picture and its OpenStreetMap approval question are gone: NASA pictures are allowed. Left: look at it live, phone + desktop.
+13. OWNER decide: hide the engine's "Map Stories" card? It covers half the globe on a phone, first visit only. Engine default, so it stays until you say yes.
+    Google 3D buildings: Mike 12-20: yes, "use the 1000 free". Google's pages read 12-20: 1,000 globe opens a month free per billing account, then $6 per 1,000; a lowered daily quota is the hard stop, a budget is not.
+    Claude now: make the deploy take the key, prove the globe falls back to the normal map when Google says no, check that link pages do not eat opens. OWNER then: Google billing account and the key; Claude sets 30 a day.
+    OWNER decide: SeeSat-L satellites stay off unless you say post; Mapillary terms.
     Military feed: left out of our build (Mike: yes, 12-20) and reported at github.com/bilawalsidhu/gods-eye-view/issues/2589. WAITING 2026-12-20 on: their answer. Once it works, take leaveOutMilitary out of ops/deploy/gev-static.vite.config.mjs and bring the page back.
 14. OWNER sign in: UptimeRobot, Search Console. Claude does the rest.
 15. OWNER security: split the Cloudflare token in two (Pages only, DNS and tunnel only); server host key from the Hetzner console; a deploy user instead of root.

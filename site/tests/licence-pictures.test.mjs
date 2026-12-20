@@ -13,15 +13,16 @@ test('permission rows: OSM static image quoted (unverified until owner approval)
   assert.equal(row('drivebc-cameras').imagePermission.status, 'restricted');
 });
 
-test('globe still: OSM only (no Esri), credited on home, layer page and og:image', () => {
+test('globe still: NASA night lights only (no Esri, no OSM), credited on home and in the share picture', () => {
+  assert.equal(perms.find((r) => r.id.startsWith('nasa-gibs')).imagePermission.status, 'allowed');
   const shots = readdirSync(resolve(process.cwd(), 'public/globe-shots'));
-  assert.deepEqual(shots.filter((f) => /candidate/.test(f)), []);
-  const pages = readPages();
-  const home = pages.get('/');
-  assert.match(home, /h-globe[\s\S]*?© OpenStreetMap contributors; night lights NASA Earth Observatory \/ GIBS \(VIIRS Black Marble\)<\/figcaption>/);
-  assert.match(home, /og:image:alt" content="[^"]*© OpenStreetMap contributors/);
-  const quake = [...pages].find(([r, h]) => /\/layers\//.test(r) && h.includes('globe-shots/quakes-'));
-  assert.ok(quake && quake[1].includes('Map © OpenStreetMap contributors'), 'quake layer page credits OSM');
+  assert.ok(shots.length === 2 && shots.every((f) => /^home-\d{4}-\d{2}-\d{2}(-800)?\.webp$/.test(f)), shots.join(' '));
+  const home = readPages().get('/');
+  assert.match(home, /h-credit[\s\S]*?Night lights NASA Earth Observatory \/ GIBS \(VIIRS Black Marble\); orbital data from <a href="https:\/\/celestrak\.org"/);
+  assert.match(home, /og:image:alt" content="[^"]*NASA Earth Observatory/);
+  const tool = readFileSync(resolve(process.cwd(), '../ops/reports/globe-shot.mjs'), 'utf8');
+  assert.match(tool, /p\.route\(\/arcgisonline\\\.com\|arcgis\\\.com\|openstreetmap\\\.org\/, \(r\) => r\.abort\(\)\)/, 'the picture tool blocks Esri and OSM');
+  assert.match(tool, /!\['satellites', 'lib-nasa-black-marble'\]\.includes\(id\)\)\) throw/, 'the picture tool refuses any other layer: OpenSky planes are approved for the live globe only');
 });
 
 test('home: one search box (header), no hero search', () => {

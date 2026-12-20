@@ -21,6 +21,7 @@ test('the map page the links open is built', () => assert.ok(pages.has('/map/'))
 test('old layer and data addresses forward to a page that exists', async () => {
   const { readFileSync } = await import('node:fs');
   const rows = readFileSync(new URL('../public/_redirects', import.meta.url), 'utf8').split(/\r?\n/).filter((x) => x.startsWith('/')).map((x) => x.split(/\s+/));
+  for (const from of ['/layers/military-aircraft', '/layers/military-aircraft/*']) assert.deepEqual(rows.find((r) => r[0] === from)?.[1], '/layers/flights/', from);
   for (const [from, to] of rows) assert.ok(pages.has(to), `${from} goes to ${to}, which is not built`);
   for (const [from] of rows) assert.ok(!pages.has(from), `${from} is a real page and would be forwarded away`);
 });

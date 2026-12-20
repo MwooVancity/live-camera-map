@@ -41,14 +41,15 @@ body > header:not(#x) .dock #site-search { flex: 1 1 auto; min-width: 0; max-wid
 body > header:not(#x) a.brand { display: inline-flex; align-items: center; gap: 10px; font: 500 1.05rem var(--font-mono); letter-spacing: 0.32em; text-transform: uppercase; color: var(--fg); }
 body > header:not(#x) a.brand::before { content: ''; width: 46px; height: 32px; background: url(/logo.svg) center / contain no-repeat; }
 body > header:not(#x) a.brand b { color: var(--cta); font-weight: 500; }
-body > header:not(#x) a:not(.brand) { color: var(--mut); font: 500 0.8rem var(--font-mono); letter-spacing: 1.2px; padding: 0 12px; border: 1px solid transparent; border-radius: var(--btn-radius); text-decoration: none; }
-body > header:not(#x) a:not(.brand):hover, body > header:not(#x) a[aria-current] { color: var(--cta); border-color: var(--cta); background: rgba(0, 212, 255, 0.14); }
+body > header:not(#x) a.nl { color: var(--mut); font: 500 0.8rem var(--font-mono); letter-spacing: 1.2px; padding: 0 12px; border: 1px solid transparent; border-radius: var(--btn-radius); text-decoration: none; }
+body > header:not(#x) a.nl:hover, body > header:not(#x) a[aria-current] { color: var(--cta); border-color: var(--cta); background: rgba(0, 212, 255, 0.14); }
 body > header:not(#x) .dock a.nl { flex: none; min-height: 40px; }
 /* search field = omnibar field: no box of its own inside the dock (search-field.css:12-16), placeholder #dde2ea (omnibar-dock.css:195) */
 .search input { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgba(199,225,231,0.65)' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") no-repeat 12px center / 1.1rem !important; padding-left: 40px !important; border: 0 !important; border-radius: var(--btn-radius) !important; color: var(--fg); } /* search icon: Omnibar.vue:1591,1759-1765 (1.1rem, rgba(199,225,231,0.65)) */
 .search input:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 body > header:not(#x) .dock #site-search input::placeholder { color: #dde2ea; opacity: 1; }
-.search ul { background: var(--glass-strong) !important; border: 1px solid var(--glass-line) !important; border-radius: var(--radius) !important; overflow: hidden; -webkit-backdrop-filter: var(--backdrop); backdrop-filter: var(--backdrop); box-shadow: var(--elevation); }
+/* solid engine menu surface (foundation.css:45): glass inside the glass bar cannot blur, the page showed through the results (12-20) */
+.search ul { background: var(--menu) !important; border: 1px solid var(--glass-line) !important; border-radius: var(--radius) !important; overflow: hidden; box-shadow: var(--elevation); }
 .search li.on a, .search li a:hover { background: var(--well-hover) !important; }
 .search li span { color: var(--mut) !important; }
 
@@ -153,7 +154,6 @@ body > footer:not(#x) nav.foot a:hover { color: var(--cta); }
 @media (max-width: 720px) {
   #tabs { display: grid; }
   body { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); } /* the last control never sits under the bar */
-  body > header:not(#x) a:not(.brand) { display: none; }
   body > header:not(#x) .dock { flex-basis: 100%; }
   body > header:not(#x) .dock a.nl { display: none; }
   main section[data-block], main .panel { padding: 12px 12px 14px; }

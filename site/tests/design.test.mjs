@@ -101,7 +101,7 @@ test('layer list: only engine layers that run here, one page and one token each,
   const { LAYERS, TOPICS, layerHash } = await import('../src/lib/layers.mjs');
   for (const l of LAYERS) {
     assert.ok(!['traffic', 'alpr-cameras', 'telegeography-submarine-cables', 's2-ghostmaps', 'bikeshare'].includes(l.id), l.id + ' does not run here');
-    assert.ok(layerHash(l).includes('&l=' + l.token + '&sc=0') && !layerHash(l).includes('map=osm'), 'owner 12-18: engine default imagery (Esri), no map=osm');
+    assert.ok(layerHash(l).includes('&l=' + l.token + '&sc=0') && layerHash(l).includes('&map=esri-imagery&'), 'owner 12-18: engine default imagery (Esri), no map=osm; a link that names no map shows visitors "Needs GOOGLE_MAPS_API_KEY" (12-20)');
     assert.match(l.slug, /^[a-z0-9-]+$/); assert.ok(TOPICS.includes(l.topic), l.id);
     for (const k of ['name', 'words', 'note', 'source', 'lead', 'not']) assert.ok(l[k], `${l.id}: no ${k}`);
   }

@@ -47,7 +47,7 @@ ENGINE REFERENCE (owner 12-18): "the engine" = godseyeview.ai (named in the engi
 ## 2b. Deviations (the only allowed ones; each needs a measured reason)
 | What | Engine | Ours | Measured reason |
 |---|---|---|---|
-| Text size | 8-10 px (status-badge.css:18, controls.css:11, mobile-shell.css:57) | body 16, min 14, timestamps 12; headings H1 30-36, H2 23, card title 17 | WCAG/readability on phone pages; engine has no page headings (it is an app, not pages) |
+| Text size | 8-10 px (status-badge.css:18, controls.css:11, mobile-shell.css:57) | body 16, min 14, timestamps 12; headings H1 30-36 (home only: 44-56 phone, 64-96 desktop; godseyeview.ai H1 measured 12-20: 36 px at 390, 92 px at 1440), H2 23, card title 17 | WCAG/readability on phone pages; engine has no page headings (it is an app, not pages) |
 | Reading-text colour | text-dim 0.3 on #0a0a0f = 2.3:1 | text-2 (0.5 = 4.5:1 on #0a0a0f) or text; dim only for decoration | WCAG 4.5:1 |
 | Input border | field rgba(255,255,255,0.14) (action-button.css:11) = 1.42:1 on #0a0a0f | #536875 = 3.39:1 on bg, 3.31:1 on glass, inputs and selects only; buttons keep 0.14 | WCAG 1.4.11 (3:1 for an input's boundary); measured 12-18 |
 | Tap targets | buttons ~1.9rem (action-button.css:115), padding 6px 9px (:17) | min 44x44 | WCAG 2.5.5 / phone thumbs |
@@ -58,7 +58,7 @@ Anything else differing from section 2 is a bug: fix the site, or add a row here
 
 ## 3. Shared components (engine part each copies; each with its states)
 - Header 56 = omnibar dock (omnibar-dock.css:43-59: glass, 18 radius, glass border): logo left; search + menu right (menu: Globe, Layers, Sources). Phone nav = mobile tab bar (mobile-shell.css:28-57).
-- Search 56 = omnibar field (glass well, focus border + ring): empty, typing, results (glass-bg-strong list), no results, unavailable.
+- Search 56 = omnibar field (glass well, focus border + ring): empty, typing, results (solid menu surface: glass inside glass does not blur), no results, unavailable.
 - Button = action button (action-button.css:10-17: well bg, 0.14 border, radius 7-10, mono label; hover/pressed accent text + accent border + rgba(0,212,255,0.14) bg, :35-37); focus, loading, disabled. One main action per section.
 - Panel/section = panel surface (foundation.css glass + 16 radius; panel title = controls.css panel-title).
 - Card = entity card (entity-card.css:4-11: rgba(40,44,52,0.55), border 0.09, radius 10); default, focus, unavailable.
@@ -66,8 +66,10 @@ Anything else differing from section 2 is a bug: fix the site, or add a row here
 - Live label = status badge (status-badge.css:4-29) + view-context dot colour: LIVE (ok) / UPDATED hh:mm / LAST GOOD · age (attention) / UNAVAILABLE (unavailable) / UNKNOWN (text-2); missing data never shows as zero.
 - Media: fixed aspect ratio; no licensed picture = the card has NO picture (never a grey box).
 ## 4. Home (2 blocks)
-1. Hero: H1 "Explore the live world.", one line, button "Open the 3D globe", a real still captured from our globe (no engine on home). The header search is the one search.
-2. Pick a layer: 8 cards (name, one line), then "All layers". No copied numbers, no inventory, no promo.
+1. Hero (owner 12-20, of the boxed picture: "looks unattractive"): the globe fills the first screen behind the words, as on godseyeview.ai. H1 "Explore the live world.", one line, the engine's solid accent button "Open the 3D globe".
+   The picture is a real capture of our globe (ops/reports/globe-shot.mjs: live satellites over NASA night lights; no planes, Esri or OSM: not approved for stills), credited under it. No engine on home. The header search is the one search.
+   Up to 600 px: our name in words above the H1. Phones 700 px high or more: the credits end above the fixed menu; on shorter ones they come just below the first screen.
+2. Pick a layer: 8 cards (a symbol from the engine's icon set, name, one line), then "All layers". No copied numbers, no inventory, no promo.
 
 ## 5. Other templates
 - Layer page (all the same): H1 matching the search, one sentence, "Open on the 3D globe", the globe frame, what it does not show, who provides the data, related layers.

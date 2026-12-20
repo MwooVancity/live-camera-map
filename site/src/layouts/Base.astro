@@ -32,7 +32,7 @@ const ld = JSON.stringify({
   {NOINDEX_ALL ? <meta name="robots" content="noindex,nofollow" /> : noindex && <meta name="robots" content="noindex,follow" />}
   <script type="application/ld+json" set:html={ld}></script>
   {ld2 && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...ld2 }).replace(/</g, '\\u003c')}></script>}
-  <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:type" content="website" />{ogImage && <><meta property="og:image" content={ogImage} /><meta property="og:image:alt" content="Our 3D globe. Map © OpenStreetMap contributors; night lights NASA Earth Observatory / GIBS (VIIRS Black Marble)" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={ogImage} /></>}
+  <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:type" content="website" />{ogImage && <><meta property="og:image" content={ogImage} /><meta property="og:image:alt" content="Our 3D globe at night with live satellites. Night lights: NASA Earth Observatory / GIBS (VIIRS Black Marble)" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={ogImage} /></>}
   <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
   <link rel="preload" as="font" type="font/woff2" crossorigin href={`${base}/fonts/inter-latin-400-normal.woff2`} />
   <style is:inline set:html={fontFaces}></style>
@@ -93,7 +93,7 @@ const ld = JSON.stringify({
     {!noSearch && <div id="site-search" class="search" role="search">
       <form hidden>
         <label class="sr" for="site-search-box">Search places and layers</label>
-        <input id="site-search-box" type="search" placeholder="Search a place or layer" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="site-search-list" aria-autocomplete="list" />
+        <input id="site-search-box" type="search" placeholder="Place or layer" aria-label="Search a place or layer" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="site-search-list" aria-autocomplete="list" />
         <ul id="site-search-list" role="listbox" aria-label="Search results" hidden></ul>
         <div class="sr" role="status" aria-live="polite"></div>
       </form>

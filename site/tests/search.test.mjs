@@ -57,7 +57,7 @@ test('map params: valid values parse; out-of-range, text and injection are refus
   for (const bad of ['', '?lat=91&lon=0', '?lat=0&lon=181', '?lat=abc&lon=0', '?lat=1&lon=2&z=99', '?lat=1&lon=2&z=0', '?lat=1e3&lon=2', '?lat=1&lon=2&z=<script>', '?lat=1&lat=2']) assert.equal(parseMapParams(bad), null, bad);
 });
 test('GEV hash: the verified form #v=2&lat=&lon=&alt= (format read in gev/scripts/qa-stories.mjs)', () => {
-  const h = gevHash({ lat: 49.6239, lon: -123.2062, z: 11 }); assert.match(h, /^#v=2&lat=49\.6239&lon=-123\.2062&alt=\d+&heading=360&pitch=-90&roll=0&style=normal&sc=0&an=[^&]+$/);
+  const h = gevHash({ lat: 49.6239, lon: -123.2062, z: 11 }); assert.match(h, /^#v=2&lat=49\.6239&lon=-123\.2062&alt=\d+&heading=360&pitch=-90&roll=0&style=normal&map=esri-imagery&sc=0&an=[^&]+$/);
   assert.ok(altFromZoom(49, 5) > altFromZoom(49, 11)); assert.ok(altFromZoom(0, 20) >= 200);
 });
 
@@ -82,4 +82,10 @@ test('withBase prefixes root-relative paths only', () => {
 test('cleanBase accepts one simple folder name and nothing else', () => {
   assert.equal(cleanBase('/live-camera-map'), '/live-camera-map');
   for (const bad of ['', undefined, 'live', '/a/b', 'javascript:alert(1)', '//evil.example', '/"><script>']) assert.equal(cleanBase(bad), '');
+});
+
+// 12-20: a phone style hid every header link but the logo, so search results on a phone were an empty box. Results are links inside the header.
+test('no style touches header links in general (search results are header links)', () => {
+  const css = readFileSync(new URL('../src/styles/terminal.css', import.meta.url), 'utf8');
+  assert.doesNotMatch(css, /header[^{},]*\sa(:not\(\.brand\))?(:hover)?\s*[,{]/, 'a style for all header links also hits the results: name the menu links (a.nl)');
 });

@@ -13,6 +13,7 @@ test('home is the hero and 8 layers', { skip: !existsSync(f) && 'no dist' }, () 
   assert.match(html, /<h1>Explore the live world\.<\/h1>/);
   for (const c of ['Earthquake map', 'Live flight tracker', 'Ship tracker', 'Traffic cameras']) assert.match(html, new RegExp(`<h3[^>]*>${c}</h3>`), c);
   assert.equal((html.match(/class="h-card"/g) || []).length, 8);
+  assert.equal((html.match(/class="h-card"[^>]*><a [^>]*><svg [^>]*><path d="M/g) || []).length, 8, 'a card without its symbol: add the layer to site/src/lib/layer-icons.mjs');
   for (const gone of ['Happening now', 'class="earth"', 'class="tiles', 'Cameras by country</h2>', 'Traffic cameras by city', 'map layers, all free', 'What else you can do', 'class="lgrid']) assert.ok(!html.includes(gone), gone);
   assert.ok(html.includes('href="/sources/"') && html.includes('href="/privacy/"'), 'site footer links stay; no second home footer');
 });
