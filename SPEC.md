@@ -20,6 +20,7 @@ Owner 12-20: "We are literally just the engine. With some extra benefits." Chang
 - **S10** The engine is never edited (gev/ immutable), updated daily by gev-update.yml and never blocked (owner 12-16: only a build or start failure holds an update; everything else ships, turns red, is fixed the same day). Guard: tests/immutability.
 - **S11** Every layer page opens that layer in the engine in one click. Guard: tests/registry/layer-links-engine.test.mjs, browser run (S41).
 - **S14** Every layer is the engine's own; legends, cards, data times and empty states are the engine's. We add no layer.
+- **S43** User first (owner 12-20): a layer is ready only when a person used it as a visitor, every button and view, on phone and desktop, beside the engine's own site, and it worked and looked right. Guard: the visitor-journey check, not built yet (plan.md item 20).
 
 ## Phone
 - **S16** Works at 390 px: no sideways scroll, 44 px targets. Guard: phone checks; engine on phone via S41.

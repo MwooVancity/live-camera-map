@@ -43,7 +43,7 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
 
 19. S40: Mike 12-20 used the live globe and found: (a) the mic button shows an error (voice and chat need a paid AI key); he says remove them if unused. Claude: hide the mic and CHAT buttons in the built map (ops/deploy/rebrand-dist.mjs), his yes is in this note; (b) fire layers show almost nothing; (c) the flight POV view looks bad.
     Looked 12-20: (b) is real data, thin in December (61,086 fire points, 29 perimeters drawn as a few small dots); (c) not yet reproduced. Claude: click a flight, try its follow view, compare with the engine's own site.
-20. S40: Claude: write the visitor-journey check Mike asked for ("how we double check the site works"): press every button on the globe, open each layer, follow a flight, screenshot, a fresh critic judges. Our checks so far prove "opens, no errors", not "works and looks right".
+20. S43: Claude: write the visitor-journey check Mike asked for ("how we double check the site works"): press every button on the globe, open each layer, follow a flight, screenshot, a fresh critic judges. Our checks so far prove "opens, no errors", not "works and looks right".
 
 ## Facts to keep
 - Upstream's hardened image (PR #1424) is still an open pull request (read 12-20), not in our engine. Look again when an update brings it.
