@@ -13,7 +13,7 @@ const rowsById = new Map(JSON.parse(readFileSync(resolve(root, 'data/source-perm
 const map = JSON.parse(readFileSync(resolve(root, 'data/source-cards.json'), 'utf8')).map;
 const cards = sources.map((s) => ({ s, row: rowsById.get(map[s.id]) }));
 const readOn = cards.map((c) => c.row.reviewedAt).sort().at(-1);
-const noUrl = (q) => q.replace(/https?:\/\/\S+/g, '[link]'); // a web address inside a quote shows as [link]; the source link beside it carries the address
+const noUrl = (q) => q.replace(/\s*\(https?:\/\/[^\s)]+\)/g, '').replace(/https?:\/\/\S+/g, '[link]'); // a web address in brackets is dropped, any other shows as [link]; the source link beside it carries the address
 const isUrl = (u) => /^https?:\/\//.test(u || '');
 ---
 <Base title={`Sources and licences: who provides the data | ${SITE_NAME}`} description={`The ${cards.length} camera networks on the globe with the licence sentence we rely on, and who provides each map layer.`} route="/sources/" crumbs={[{ name: 'Sources', route: '/sources/' }]}>
