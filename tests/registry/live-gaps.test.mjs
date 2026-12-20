@@ -1,0 +1,12 @@
+// The live gap check must fail on a refused request nobody explained, and pass on the ones we explained (owner 12-20).
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { isSurprise } from '../../ops/deploy/live-gaps-rules.mjs';
+const allow = JSON.parse(readFileSync(new URL('../../data/proxy-allowlist.json', import.meta.url), 'utf8'));
+assert.equal(isSurprise(404, '/assets/new-engine-file-abc.js', allow), true, 'a missing engine file is a surprise');
+assert.equal(isSurprise(403, '/api/some-new-route', allow), true, 'a new refused route is a surprise');
+assert.equal(isSurprise(500, '/api/satellites/classified', allow), true, 'an expected path with another status is a surprise');
+assert.equal(isSurprise(403, '/assets/cable-geo-i2PzBJi6.json', allow), false, 'licence-blocked cables are expected');
+assert.equal(isSurprise(403, '/api/inaturalist/grid', allow), false, 'deny-list routes are expected');
+assert.equal(isSurprise(502, '/api/terrain/heights?points=1,2', allow), false, 'a data source failing is expected');
+console.log('live-gaps rules OK');

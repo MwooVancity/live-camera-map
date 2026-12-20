@@ -665,6 +665,66 @@
         "status": "todo",
         "ref": "before the GO review"
       }
+    ],
+    "2026-12-20-final-review.md": [
+      {
+        "id": "F1",
+        "item": "Check what our build or proxy still removes from the engine",
+        "decision": "do",
+        "status": "done",
+        "ref": "ops/deploy/live-gaps.mjs, run after each deploy"
+      },
+      {
+        "id": "F2",
+        "item": "Ask first: what does the engine already do, is our change needed to host it",
+        "decision": "reject",
+        "status": "done",
+        "reason": "already CLAUDE.md rules 1 and 10"
+      },
+      {
+        "id": "F3",
+        "item": "Real phone test (Android and iPhone) before indexing",
+        "decision": "owner",
+        "status": "todo",
+        "ref": "plan item 8",
+        "reason": "needs a real phone in hand: only Mike has one"
+      },
+      {
+        "id": "F4",
+        "item": "Index only layer pages that beat the engine for a searcher; not all 26",
+        "decision": "do",
+        "status": "todo",
+        "ref": "plan item 9"
+      },
+      {
+        "id": "F5",
+        "item": "Find why the camera page takes 21.6 s at phone size",
+        "decision": "do",
+        "status": "todo",
+        "ref": "plan item 8"
+      },
+      {
+        "id": "F6",
+        "item": "No ads at first; written OpenSky and ship-data answers before any ad",
+        "decision": "owner",
+        "status": "todo",
+        "ref": "plan item 17",
+        "reason": "only Mike can email the providers"
+      },
+      {
+        "id": "F7",
+        "item": "Hide or label the AI chat error without a key",
+        "decision": "reject",
+        "status": "done",
+        "reason": "engine behaviour; owner decides on a key (plan item 11), we do not edit the engine"
+      },
+      {
+        "id": "F8",
+        "item": "Home picture without OpenSky planes",
+        "decision": "do",
+        "status": "done",
+        "ref": "12-20 satellites-only picture"
+      }
     ]
   }
 }

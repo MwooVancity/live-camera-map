@@ -48,3 +48,16 @@ Measured 2026-12-20 on the live site:
 Verdict first. Then a table: item, evidence (file:line, screenshot name or URL), severity, fix. No general advice.
 
 GAP CHECK before you answer: list what is MISSING from my situation or this prompt that would change your answer (facts, numbers, files, constraints, risks, alternatives, and the questions an expert reviewer would ask me first), ranked by how much each would change your verdict. For each item say how I can check it. Name the assumption in my prompt most likely to be wrong. If nothing is missing, say 'nothing missing' and list what you checked. Do not fill gaps with guesses.
+
+# ANSWER (ChatGPT, temporary chat, 2026-12-20; condensed by Claude; packet text only, the code zip would not attach, so file-level points are UNKNOWN)
+Verdict: NO-GO for Google indexing; hosting the engine unedited approved; private (noindexed) production OK.
+1. Build may still remove files the engine expects (two satellite files were found only by eye). UNKNOWN. Checked 12-20 with ops/deploy/live-gaps.mjs: 17 refused requests, all explained.
+2. Why no review said "use the engine itself": reviews were asked how to build more, never what the engine already does. Ask first: what does the engine already do, which file, is our change needed to host it (already CLAUDE.md rules 1 and 10).
+3. Test on a real phone (Android and iPhone) before indexing.
+4. Do not index all 26 layer pages; index only those a searcher cannot get faster elsewhere. It could not rank them without the page list.
+5. Camera page 21.6 s at phone size: find out if engine, source or our hosting. UNKNOWN.
+6. Visitors choose us for no sign-in and direct layer links; the authors' free tier may remove that lead.
+7. Money: no ads at first; written OpenSky and ship-data answers before any ad, sponsor or affiliate.
+8. AI chat error without a key: disable or label (engine decision, not changed).
+9. Home picture must not show OpenSky planes (fixed 12-20).
+GAP CHECK (its list of what was missing, ranked): the engine-vs-deployed file comparison; the 26 page URLs; written provider licences; a real phone; a camera-page network waterfall; the AI key setup; the authors' future free-tier terms.
