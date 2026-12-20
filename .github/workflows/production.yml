@@ -98,7 +98,7 @@ jobs:
             rid=${row%%:*}; sha=${row##*:}
             git cat-file -e "$sha^{commit}" 2>/dev/null || continue
             git merge-base --is-ancestor "$sha" "$GITHUB_SHA" || continue
-            if [ -n "$(git diff --name-only "$sha" "$GITHUB_SHA" -- site data ops ':!ops/harness/failures.jsonl' ':!data/secret-scanning-check.json' ':!ops/engine-needs.md')" ]; then continue; fi
+            if [ -n "$(git diff --name-only "$sha" "$GITHUB_SHA" -- site data ops ':!ops/harness/failures.jsonl' ':!data/secret-scanning-check.json' ':!ops/engine-needs.md' ':!ops/upstream-base.txt' ':!data/reference/osm-lines.json')" ]; then continue; fi
             c=$(gh run view "$rid" --repo "$GITHUB_REPOSITORY" --json jobs -q '.jobs[0].conclusion')
             echo "site tests for $GITHUB_SHA: run $rid on $sha (no change since in the paths site.yml tests): $c"
             test "$c" = success && ok=1

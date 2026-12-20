@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { DIST, SITE_URL, PIC_HOSTS } from './helpers.mjs';
+import { DIST, SITE_URL } from './helpers.mjs';
 import { MAP_BROWSER_HOSTS } from '../src/lib/privacy-facts.mjs';
 
 const walk = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : [p]; });
@@ -41,7 +41,6 @@ test('no external script, stylesheet, font, image, frame or media request outsid
     const t = readFileSync(f, 'utf8');
     for (const m of t.matchAll(/<(script|link|img|source|video|audio|embed|object|iframe)\b[^>]*?\b(?:src|href|data)="(https?:)?\/\/([^"/]+)[^"]*"/gi)) {
       if (m[1].toLowerCase() === 'link' && /rel="(canonical|alternate)"/i.test(m[0])) continue;
-      if (m[1].toLowerCase() === 'img' && PIC_HOSTS.has(m[3])) continue; // agency pictures of image_display-allowed sources (owner 2026-12-05), hosts named on /privacy/
       if (m[1].toLowerCase() === 'iframe') continue; // the map frame: its host is set by PUBLIC_GEV_EMBED_URL and is covered by the map-engine section (see the next test)
       assert.fail(`${f}: ${m[1]} loads from ${m[3]}`);
     }

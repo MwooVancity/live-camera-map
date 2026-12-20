@@ -28,16 +28,8 @@ services:
       # A new commit changes this value, so compose recreates gev from the new image; a re-run of the same commit leaves the
       # running container alone (server-setup.sh writes it into ops/deploy/.env).
       GA_BUILD: ${GA_BUILD:-unknown}
-      # G15: our licensed link-only cameras join the engine CCTV layer (ops/deploy/ga-cameras.mjs). FORCE_AUSTIN keeps the
-      # engine's own packs on (a file source switches them off otherwise); 8000 = the engine ceiling, room for both.
-      CCTV_SOURCES_FILE: /tmp/ga-cameras.json
-      CCTV_FORCE_AUSTIN: "1"
-      CCTV_MAX_SOURCES: "8000"
     # mem_limit: removed 12-17 (verifier): build peak unmeasured; a cap could kill the build and loop. Measure docker stats during a build first.
-    # The image already holds the finished build; start only writes our camera file and serves.
-    command:
-      - sh
-      - -c
-      - '(node /ga/ops/deploy/ga-cameras.mjs /tmp/ga-cameras.json || echo "ga-cameras failed: engine packs only"); exec ./node_modules/.bin/vite preview --configLoader native --config /ga/ops/deploy/gev-static.vite.config.mjs --host 0.0.0.0 --port 4173 --strictPort'
+    # The image already holds the finished build; start only serves it.
+    command: ["./node_modules/.bin/vite", "preview", "--configLoader", "native", "--config", "/ga/ops/deploy/gev-static.vite.config.mjs", "--host", "0.0.0.0", "--port", "4173", "--strictPort"]
     healthcheck:
       start_period: 120s

@@ -10,7 +10,7 @@ Behind the proxy (engine way): `GEV_TRUSTED_PROXY_IPS` names nginx on the fixed 
 ## Data
 Rule, in order: 1 the engine has a route or library entry: use it, delete our fetch. 2 the engine has nothing: our job, with the engine's host rules (limits, cache, backoff). Reasons: `data/engine-deviations.json`.
 - `ops/importers/layers.mjs` fetches all our extra layers once per deploy into `data/conditions/layers.json`. `ops/importers/osm-lines.mjs` runs monthly (`osm-lines.yml`).
-- `data/camera-registry/cameras.json` is a saved list (2026-12-14, not refreshed). `ops/deploy/ga-cameras.mjs` turns it into extra cameras for the engine's camera layer.
+- Cameras: the engine's own camera layer, no list of ours (12-20). `ops/deploy/gev-exclusion.env` switches off the networks whose terms we may not use; `data/camera-registry/sources.json` holds the credits.
 - Licences: `data/source-permissions.json`.
 
 ## What runs by itself

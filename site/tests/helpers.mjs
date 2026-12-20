@@ -4,19 +4,6 @@ import { join, resolve } from 'node:path';
 
 export const DIST = resolve(process.cwd(), 'dist');
 export const SITE_URL = (process.env.PUBLIC_SITE_URL || 'https://godsatlas.com').replace(/\/$/, '');
-export const CAMERA_HOSTS = ['cwwp2.dot.ca.gov', 'wzmedia.dot.ca.gov', 'drivebc.ca', 'weathercam.digitraffic.fi', 'quebec511.info'];
-// Owner 2026-12-05: a CamPic figure whose picture host belongs only to image_display-allowed sources is allowed; strip those
-// (and only those) before a no-picture check, so a picture of any other source still fails the test.
-import { pictureHosts } from '../../ops/harness/page-gate.mjs';
-const reg = (n) => JSON.parse(readFileSync(resolve(process.cwd(), '../data/camera-registry', n), 'utf8'));
-export const PIC_HOSTS = new Set(pictureHosts(reg('cameras.json'), reg('sources.json')));
-const allowedPic = (all, src) => { try { return PIC_HOSTS.has(new URL(src.replace(/&amp;/g, '&')).hostname) ? '' : all; } catch { return all; } };
-// approved agency pictures: CamPic figures and LiveWall tiles; a picture from any other host stays in the page and fails the caller's check
-export const stripPics = (html) => html
-  .replace(/<figure class="campic"[^>]*><img [^>]*?src="([^"]+)"[^>]*>[\s\S]*?<\/figure>/g, allowedPic)
-  .replace(/<a class="lw-tile"[^>]*><img [^>]*?src="([^"]+)"[^>]*>[\s\S]*?<\/a>/g, allowedPic)
-  .replace(/<a class="hl-cam"[^>]*><img [^>]*?src="([^"]+)"[^>]*>[\s\S]*?<\/a>/g, allowedPic); // home layer sections: nearest live camera (owner 12-07)
-
 function walk(dir, out = []) {
   for (const f of readdirSync(dir)) {
     const p = join(dir, f);

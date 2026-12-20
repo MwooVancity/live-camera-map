@@ -9,6 +9,9 @@ on:
       - '!ops/harness/failures.jsonl'
       - '!data/secret-scanning-check.json'
       - '!ops/engine-needs.md'
+      # files our own jobs commit: a push by a workflow starts no site.yml, so listing them would block every deploy after it
+      - '!ops/upstream-base.txt'
+      - '!data/reference/osm-lines.json'
       - '.github/workflows/site.yml'
   workflow_dispatch:
 permissions:

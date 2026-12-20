@@ -2,10 +2,7 @@
 import '../styles/terminal.css';
 import { SITE_NAME, SITE_URL, NOINDEX_ALL } from '../config.mjs';
 import { fitTitle, fitDesc } from '../lib/meta.mjs';
-import { sourceOf } from '../lib/data.mjs';
-import { ENGINE_PACK_IDS } from '../../../ops/importers/lib/registry.mjs';
-const gev = ENGINE_PACK_IDS.map(sourceOf);
-const fi = sourceOf('digitraffic'), qc = sourceOf('quebec-mtmd'), tor = sourceOf('toronto-traffic'), cgy = sourceOf('calgary-traffic'), hk = sourceOf('hongkong-traffic'), is = sourceOf('iceland-vegagerdin'), atx = sourceOf('austin-traffic'), ldn = sourceOf('tfl-jamcams'), nsw = sourceOf('nsw-live-traffic'), tw = sourceOf('taiwan-thb'), ia = sourceOf('iowa-dot'), ga = sourceOf('georgia-511'), a22 = sourceOf('a22-brennero'), sg = sourceOf('singapore-lta'), bra = sourceOf('brla-dotd'), mad = sourceOf('madrid-camaras'), src_citalu = sourceOf('cita-lu-cameras'), src_medellin = sourceOf('medellin-simm-cameras'), src_mdchart = sourceOf('maryland-chart-cameras'), src_taiwanwra = sourceOf('taiwan-wra-cameras'); // attribution lines come from sources.json (one place), shown only when that source is in the registry
+import { sources } from '../lib/data.mjs';
 import { readdirSync } from 'node:fs';
 import { newestShot } from '../lib/home-now.mjs';
 const { route, crumbs = [], noindex = false, noSearch = false, ld2 = null, image = newestShot(readdirSync('public/globe-shots'))?.src } = Astro.props; // default og:image: the newest real still of our globe
@@ -124,7 +121,7 @@ const ld = JSON.stringify({
   </nav>
   <footer>
     <p>Public live data on an open-source 3D globe, each linked to its source; no ads, no cookies, no stored camera images, {route === '/map/' ? 'but the globe frame loads fonts and map pictures from other hosts (see Privacy)' : 'no other third-party scripts or fonts until a globe loads (by itself on a wide screen when you scroll to it, on a phone when you tap) (see Privacy)'}.</p>
-    <details class="credits"><summary>Data credits and licences</summary><p>Camera data: official agency lists, among them Caltrans (California Department of Transportation) for California and DriveBC (Government of British Columbia) for British Columbia; every source is credited below. Each camera links to the official source. California licence terms are not yet confirmed; the British Columbia camera list and road events are under the Open Government Licence - British Columbia, which does not say whether the pictures are covered.{(gev.some(Boolean) || fi || qc || tor || cgy || hk || is || atx || ldn || nsw || tw || ia || ga || a22 || sg || bra || mad || src_citalu || src_medellin || src_mdchart || src_taiwanwra) && <> Credits for the other countries: {[...gev, fi, qc, tor, cgy, hk, is, atx, ldn, nsw, tw, ia, ga, a22, sg, bra, mad, src_citalu, src_medellin, src_mdchart, src_taiwanwra].filter(Boolean).map((s, i) => <>{i ? '; ' : ''}{s.attribution} (<a href={s.licenseUrl}>licence</a>)</>)}. Changes by us: road, direction and place are read from the agency text and repeated positions are left out.</>}</p></details>
+    <details class="credits"><summary>Data credits and licences</summary><p>Camera data on the globe comes from official agency lists, through the map engine: {sources.map((s, i) => <>{i ? '; ' : ''}{s.attribution}{s.licenseUrl && <> (<a href={s.licenseUrl}>licence</a>)</>}</>)}. California licence terms are not yet confirmed. Changes by the engine: positions and names are read from the agency lists, and large lists are shortened.</p></details>
     <nav class="foot" aria-label="Site"><a href="/sources/">Sources &amp; licences</a><a href="/about/">About</a><a href="/privacy/">Privacy</a></nav>
   </footer>
   <script>

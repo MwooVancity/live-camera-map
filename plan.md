@@ -10,13 +10,12 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
 
 ## Where it stands (12-20)
 - Cut 12-20: camera, road, corridor, pass, near-me, status, saved, CSV, briefing and guide pages; all camera importers; our list of engine features; 224 unused docs. Old addresses forward to the globe, Sources or About. Full copy before the cut: git 19017068.
-- Our camera list (data/camera-registry/cameras.json) is a saved copy from 12-14 and no longer refreshes. It only adds extra cameras to the engine's own camera layer (ops/deploy/ga-cameras.mjs). Dead cameras will pile up in it.
+- Cameras on the globe are the engine's own (12-20): our frozen list of 2,700 extra dots is gone; the engine's Hong Kong feed with pictures is on.
 - Every engine feature is on live.godsatlas.com. The engine updates itself daily (gev-update.yml); what an update needs from us is in ops/engine-needs.md.
 
 ## Next (top to bottom; the Stop hook reads this heading)
 1. S25 S26: after the cut, time one hand-started and one daily deploy (was 29 min, budget 25); read every job result; run health.yml once.
 2. S41: live check after the deploy: home, layers, 3 layer pages, sources, /map/, the globe with cameras, phone + desktop screenshots beside godseyeview.ai, then the visitor check (tests/browser/layer-pages.browser.mjs).
-3. S10: decide the camera copy with numbers: does the engine's own camera layer show enough without our list? If yes, delete cameras.json and ga-cameras.mjs (rule 1). The "cameras near" counts on layer pages went 12-20.
 4. S21: /api/terrain/heights has no per-visitor limit (upstream issue #2147 is about its 429s). Count the requests of one real visit first, then add it to the nginx quota key.
 5. S10: the engine ships a hardened image (upstream PR #1424). Test it in place of our own map image; delete ours if it starts and keeps our name.
 6. S14: data/engine-deviations.json is never re-checked against new engine versions. Re-measure every row once; switch each layer the engine now serves itself.

@@ -193,8 +193,8 @@
     },
     {
       "id": "cctv-frame-licensed",
-      "pattern": "^/api/cctv/frame/(is-vegagerdin-|hongkong-traffic-)[A-Za-z0-9_.-]+(\\?.*)?$",
-      "probe": "/api/cctv/frame/hongkong-traffic-K101F",
+      "pattern": "^/api/cctv/frame/(is-vegagerdin-|hk-)[A-Za-z0-9_.-]+(\\?.*)?$",
+      "probe": "/api/cctv/frame/hk-k101f",
       "expect": [
         200
       ],

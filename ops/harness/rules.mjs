@@ -10,7 +10,7 @@ export const RULES = [
   { id: 'proxy-allowlist', text: 'The proxy allows only listed routes and methods; credential setup is never reachable.', enforcedBy: ['tests/security/methods.mjs', 'tests/security/probe.mjs'] },
   { id: 'deploy-lint', text: 'GEV port is never published, trusted peers none, no secret in compose.', enforcedBy: ['tests/deploy/compose-lint.test.mjs'] },
   { id: 'preflight', text: 'Workflow YAML valid, action tags exist, no add_header inside an nginx if.', enforcedBy: ['ops/lint/preflight.mjs', 'ops/lint/preflight.test.mjs'] },
-  { id: 'link-out-only', text: 'A camera picture appears only as an <img> whose host belongs only to sources with sources.json permissions.image_display "allowed" (owner 2026-12-05, data/owner-approvals.json pictureDisplay), loaded by the browser from the agency; every other camera image, thumbnail, video, iframe or CSS picture is refused, and we never proxy, cache or store one.', enforcedBy: ['ops/harness/page-gate.mjs'] },
+  { id: 'link-out-only', text: 'A page shows no picture, video, frame or CSS picture from another site; we never proxy, cache or store a camera picture on a page. Camera pictures are the engine\'s, on the globe, only where nginx opens them (tests/licensing/picture-lists.test.mjs).', enforcedBy: ['ops/harness/page-gate.mjs'] },
   { id: 'silo', text: 'Every page is reachable from / within 3 clicks and none is an orphan.', enforcedBy: ['ops/harness/page-gate.mjs'] },
   { id: 'block-proof', text: 'Every data block on a page names its source and as-of time.', enforcedBy: ['ops/harness/page-gate.mjs'] },
   { id: 'commit-gate', text: 'A commit runs preflight, harness selftest and the unit tests.', enforcedBy: ['.githooks/pre-commit'] },

@@ -1,7 +1,8 @@
 // Hazards hub cards (DESIGN.md 4/5) and road stretch towns (plan: /roads/i-210/ "Xxx (1)").
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { hazardCards } from '../src/lib/pages.mjs';
 
 test('hazard cards: four cards, live fact with source time, missing feed says UNAVAILABLE (never zero)', () => {
@@ -34,4 +35,10 @@ test('topic hubs and the layer list do not link the deleted camera site (2026-12
 // Review 2026-12-20: the camera list stopped refreshing 12-14, so a layer page never counts or ranks by it.
 test('layer pages and map cards promise no nearby road cameras', () => {
   for (const f of ['../src/lib/layer-pages.mjs', '../src/lib/layer-single.mjs', '../../ops/deploy/engine-entries.json']) assert.doesNotMatch(readFileSync(new URL(f, import.meta.url), 'utf8'), /road cameras?\b/i, f);
+});
+
+// Verifier 2026-12-20: text shown only with the globe built in still linked /cameras/, which the local build never renders. Read the source instead.
+test('no page source links a deleted section', () => {
+  const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
+  for (const f of walk('src').filter((x) => /\.(astro|mjs|js)$/.test(x))) assert.doesNotMatch(readFileSync(f, 'utf8'), /href=\\?["'`]\/(cameras|roads|corridors|passes|near|status|saved|guides|briefing|observability|work-zones)\//, f);
 });

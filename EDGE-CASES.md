@@ -13,7 +13,7 @@ Every edge case named in a reply goes here the same turn (owner 12-13). Each lin
 - Earthquakes are one engine primitive: the browser test cannot click a single quake. | Test zooms at screen centre | accepted
 
 ## Ours
-- The camera list is a saved copy from 12-14: cameras that die or move stay on the globe. | plan.md Next item on the camera copy | open
+- A network the engine drops or that stops answering leaves the globe until it is back. | Engine behaviour; count in /api/cctv/sources after each engine update | accepted
 - Old camera, road and guide addresses: they redirect; none was ever indexed (noindex). | site/public/_redirects, checked live after each deploy | open until the live check
 - A layer source that fails keeps the last deploy's rows until they are too old, then the page says so. | layers.json cache in production.yml; quiet-pages test | accepted
 - No fetch at all on a deploy: the site still ships with the last good data and the run turns red. | last step of production.yml | accepted

@@ -11,7 +11,7 @@ const camId = (r) => r.cameraSourceId || r.id.replace(/-cameras$/, '');
 const camRegistry = new Set(j('data/camera-registry/sources.json').map((s) => s.id));
 const allowed = new Set(rows.filter((r) => r.imagePermission?.status === 'allowed').map(camId).filter((id) => camRegistry.has(id)));
 // map-server picture route prefix per camera source (engine frame ids)
-const PREFIX = { 'iceland-vegagerdin': 'is-vegagerdin-', 'hongkong-traffic': 'hongkong-traffic-' };
+const PREFIX = { 'iceland-vegagerdin': 'is-vegagerdin-', 'hongkong-traffic': 'hk-' };
 
 test('camera registry: image_redistribution allowed exactly for permission rows allowed', () => {
   const reg = new Set(j('data/camera-registry/sources.json').filter((s) => s.permissions?.image_redistribution === 'allowed').map((s) => s.id));
@@ -26,11 +26,6 @@ test('map server (nginx + proxy-allowlist.json) opens pictures only for allowed 
   assert.deepEqual([...open].sort(), want.sort());
   const json = readFileSync(new URL('../../data/proxy-allowlist.json', import.meta.url), 'utf8');
   assert.ok(json.includes('cctv/frame/(' + open.join('|') + ')'), 'proxy-allowlist.json frame pattern differs from nginx');
-});
-
-test('ga-cameras picture sources are all allowed', async () => {
-  const { PICTURE_SOURCES } = await import('../../ops/deploy/ga-cameras.mjs');
-  assert.deepEqual(PICTURE_SOURCES.filter((id) => !allowed.has(id)), []);
 });
 
 test('FIXTURE: a restricted source in the registry list makes the check fail', () => {

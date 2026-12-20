@@ -5,7 +5,7 @@ import { readFileSync, existsSync, mkdtempSync, mkdirSync, writeFileSync } from 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { renderPages, templateOf } from './render.mjs';
-import { DIST, SITE_URL, CAMERA_HOSTS, stripPics, readPages, titleOf, isNoindex, sitemapViolations } from './helpers.mjs';
+import { DIST, SITE_URL, readPages, titleOf, isNoindex, sitemapViolations } from './helpers.mjs';
 
 const pages = readPages();
 
@@ -39,17 +39,15 @@ test('descriptions are unique', () => {
   }
 });
 
-test('no camera image or media on any page, except agency pictures of image_display-allowed sources (owner 2026-12-05)', () => {
-  assert.equal(stripPics('<figure class="campic"><img src="https://informo.madrid.es/cameras/C.jpg"></figure>').includes('<img'), true, 'a non-allowed source picture is kept, so it fails below');
-  for (const [route, full] of pages) {
-    const html = stripPics(full);
+test('no camera image or media on any page, except stills of our own globe', () => {
+  for (const [route, html] of pages) {
     // 12-16: stills captured from our own globe (DESIGN.md 6), only from /globe-shots/
     const ours = html.replace(/<img\b[^>]*\bsrc="\/globe-shots\/[\w.-]+\.webp"[^>]*>/gi, '');
     assert.ok(!/<img\b/i.test(ours), `${route}: has an <img>`);
     assert.ok(!/<(video|source|embed|object)\b/i.test(html), `${route}: has a media tag`);
     for (const m of html.matchAll(/<(?:img|iframe|script|link)\b[^>]*?(?:src|href)="([^"]+)"/gi)) {
       if (/<a\b/i.test(m[0])) continue;
-      assert.ok(!CAMERA_HOSTS.some((h) => m[1].includes(h)), `${route}: loads ${m[1]}`);
+      assert.ok(!/^(https?:)?\/\//.test(m[1]) || /^https:\/\/([a-z0-9-]+\.)*godsatlas\.com/.test(m[1]), `${route}: loads ${m[1]}`);
     }
   }
 });
@@ -115,7 +113,7 @@ test('footer credits link to the licence terms and say what we changed (CC BY: l
     if (route === '/404/') continue;
     const f = html.match(/<footer[^>]*>[\s\S]*<\/footer>/)[0];
     for (const id of ['digitraffic', 'quebec-mtmd']) assert.ok(f.includes(`href="${srcs.find((s) => s.id === id).licenseUrl}"`), `${route} footer has no licence link for ${id}`);
-    assert.ok(/Changes by us:/.test(f), `${route} footer does not say what we changed`);
+    assert.ok(/Changes by the engine:/.test(f), `${route} footer does not say what was changed`);
   }
 });
 // ---- launch switch (owner 2026-11-23): PUBLIC_NOINDEX=1 hides EVERY page, robots disallows all, sitemap is empty ----

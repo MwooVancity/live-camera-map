@@ -46,12 +46,12 @@
     "gev/docs/VOICE-OWNERSHIP.md": 65,
     "gev/docs/VUE-MIGRATION.md": 749,
     "gev/README.md": 734,
-    "gev/DATA_SOURCES.md": 885,
+    "gev/DATA_SOURCES.md": 886,
     "gev/CHANGELOG.md": 6051,
     "gev/CONTRIBUTING.md": 298,
     "gev/SECURITY.md": 152,
     "gev/TESTING.md": 257,
     "gev/.env.example": 414
   },
-  "lastRead": "2026-12-16: diff adced13be..3e632c19 of 14 changed docs read by a subagent; findings in plan.md (ENGINE 3e632c19 line); 12-16 README/SECURITY/DATA_SOURCES/.env.example: diffs read filtered (proxy, keys, licence cells), not line by line"
+  "lastRead": "2026-12-20: 3e632c19..0c50de84 diff of the watched docs read (one new row: BA Ecobici bike share). 2026-12-16: diff adced13be..3e632c19 of 14 changed docs read by a subagent; findings in plan.md (ENGINE 3e632c19 line); 12-16 README/SECURITY/DATA_SOURCES/.env.example: diffs read filtered (proxy, keys, licence cells), not line by line"
 }

@@ -20,7 +20,7 @@ test('#2 nav links are inside the one dock, after the search', () => {
   assert.ok(dock.lastIndexOf('</div>') > dock.indexOf('href="/sources/"'), 'links close inside the dock');
 });
 test('#3 tab bar (58 px) never covers content: phone body padding >= 58 + 24', () => {
-  const m = [...css.slice(css.indexOf('@media (max-width: 720px) {\n  #tabs')).matchAll(/body \{ padding-bottom: calc\((\d+)px/g)].at(0);
+  const m = [...css.slice(css.search(/@media \(max-width: 720px\) \{\r?\n  #tabs/)).matchAll(/body \{ padding-bottom: calc\((\d+)px/g)].at(0);
   assert.ok(m && Number(m[1]) >= 82, `padding ${m?.[1]}`);
 });
 test('#4 /map/ loading frame is a glass panel, radius 16, centred stage pill, link to the layer pages', () => {

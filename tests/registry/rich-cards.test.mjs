@@ -31,18 +31,9 @@ test('real layers: no card hides a picture, video or stream its row carries', { 
   assert.deepEqual(hiddenMedia(parts), [], 'cards drop media the source gave; show it (CLAUDE.md RICHEST CARD)');
 });
 
-// Cameras: a video camera whose agency gives an HLS stream on its own https host must carry it (pages play it in place).
-test('road cameras: DelDOT video cameras carry their live stream address', { skip: !existsSync('data/camera-registry/cameras.json') }, () => {
-  const all = JSON.parse(readFileSync('data/camera-registry/cameras.json', 'utf8'));
-  const del = (all.cameras || all).filter((c) => c.sourceId === 'delaware-deldot' && c.feedType === 'video');
-  const bad = del.filter((c) => !/^https:\/\/video\.deldot\.gov\/\S+\.m3u8$/.test(c.videoUrl || ''));
-  assert.ok(del.length > 0, 'no DelDOT video cameras in the registry');
-  assert.ok(bad.length <= del.length * 0.05, bad.length + ' of ' + del.length + ' DelDOT video cameras have no stream (CLAUDE.md Media)');
-});
-
 // T10 (P6, M9): the engine globe card gets the same media. Every engine-data layer whose card has an https picture
 // (or live stream) must hand one to its engine features as `photo` (or `video`); else the engine card is bare.
-test('engine features carry the picture/stream their card has', { skip: !existsSync('data/conditions/layers.json') || !existsSync('data/camera-registry/cameras.json') }, async () => {
+test('engine features carry the picture/stream their card has', { skip: !existsSync('data/conditions/layers.json') }, async () => {
   const parts = JSON.parse(readFileSync('data/conditions/layers.json', 'utf8')).parts || {};
   const back = process.cwd(); process.chdir('site'); // site/src/lib/data.mjs reads ../data from cwd
   try {

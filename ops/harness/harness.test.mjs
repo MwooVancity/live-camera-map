@@ -60,11 +60,6 @@ test('agency camera pictures and video fail: <img>, <iframe>, <video>, unquoted 
   bad(layer('<div style="background:url(https://cwwp2.dot.ca.gov/x.jpg)">x</div>'), /url\(/);
   assert.deepStrictEqual(gate(site(layer('<img src="/logo.svg" alt="x"><div style="color:red">x</div><a href="https://www.drivebc.ca/x">link</a>'))), []);
 });
-test('pictureHosts: a host shared with a non-allowed source is refused', async () => {
-  const { pictureHosts } = await import('./page-gate.mjs');
-  const src = [{ id: 'a', permissions: { image_display: 'allowed' } }, { id: 'b', permissions: { image_display: 'unverified' } }];
-  assert.deepStrictEqual(pictureHosts([{ sourceId: 'a', officialUrl: 'https://x.org/1.jpg' }, { sourceId: 'a', officialUrl: 'https://y.org/1.jpg' }, { sourceId: 'b', officialUrl: 'https://y.org/2.jpg' }], src, [{ id: 'a', imagePermission: { status: 'allowed' } }]), ['x.org']);
-});
 test('a data block without source or time, or over 24 h old, fails; a saved-list block may be old', () => {
   bad(layer('<section data-block="w"><p>w</p></section>'), /no data-source/);
   bad(layer('<section data-block="w" data-source="s"><p>w</p></section>'), /no data-asof/);

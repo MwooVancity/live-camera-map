@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import Base from '../../layouts/Base.astro';
 import { SITE_NAME } from '../../config.mjs';
-import { cameras, sources, registryDate } from '../../lib/data.mjs';
+import { sources } from '../../lib/data.mjs';
 import { creditOf, ODBL, GLOBE, loadLayers } from '../../lib/layer-pages.mjs';
 const layerParts = loadLayers(), shareAlike = ODBL.filter((id) => layerParts[id]);
 // 12-17: map data whose licence asks for a linked credit on this page (Open Waters email, data/permission-requests.json)
@@ -12,24 +12,21 @@ const mapCredits = ['openwaters-ais'].map((id) => creditOf(id)).filter(Boolean);
 const root = resolve(process.cwd(), '..');
 const rowsById = new Map(JSON.parse(readFileSync(resolve(root, 'data/source-permissions.json'), 'utf8')).sources.map((r) => [r.id, r]));
 const map = JSON.parse(readFileSync(resolve(root, 'data/source-cards.json'), 'utf8')).map;
-const cards = sources
-  .map((s) => ({ s, n: cameras.filter((c) => c.sourceId === s.id).length, row: rowsById.get(map[s.id]) }))
-  .filter((r) => r.n)
-  .sort((a, b) => b.n - a.n || a.s.name.localeCompare(b.s.name));
+const cards = sources.map((s) => ({ s, row: rowsById.get(map[s.id]) }));
+const readOn = cards.map((c) => c.row.reviewedAt).sort().at(-1);
 const noUrl = (q) => q.replace(/https?:\/\/\S+/g, '[link]'); // a web address inside a quote shows as [link]; the source link beside it carries the address
 const isUrl = (u) => /^https?:\/\//.test(u || '');
 ---
-<Base title={`Who runs each camera network and what licence lists it | ${SITE_NAME}`} description={`For each of ${cards.length} official traffic camera networks: the publisher, the licence sentence we rely on, and the date we read it.`} route="/sources/" crumbs={[{ name: 'Camera sources', route: '/sources/' }]}>
-  <h1>Camera sources and licences</h1>
-  <p>{SITE_NAME} keeps a list of {cameras.length} cameras from {cards.length} official networks; part of it adds cameras to the globe next to the map engine's own. Each card says who runs the network, the licence sentence that lets us use its camera list, and the date we last read those terms.</p>
-  <div data-block="sources" data-basis="registry" data-source="data/source-permissions.json and data/camera-registry" data-asof={registryDate} data-count={cards.length}>
-  {cards.map(({ s, n, row }) => {
+<Base title={`Sources and licences: who provides the data | ${SITE_NAME}`} description={`The ${cards.length} official camera networks on the globe with the licence sentence we rely on, and the layer data we offer under share-alike licences.`} route="/sources/" crumbs={[{ name: 'Sources', route: '/sources/' }]}>
+  <h1>Sources and licences</h1>
+  <p>Each <a href="/layers/">layer page</a> names its own source beside the data. This page covers the rest: the {cards.length} official camera networks the map engine shows on the globe, with the licence sentence for each, and the layer data we offer for download.</p>
+  <div data-block="sources" data-basis="registry" data-source="data/source-permissions.json and data/camera-registry" data-asof={readOn} data-count={cards.length}>
+  {cards.map(({ s, row }) => {
     const mp = row?.metadataPermission;
     return (
       <section id={s.id} data-source-id={s.id}>
         <h2>{s.name}</h2>
         <dl>
-          <dt>Cameras on our list</dt><dd>{n}</dd>
           <dt>Official documentation</dt><dd>{isUrl(s.api?.docsUrl) ? <a href={s.api.docsUrl} rel="nofollow noopener">open the publisher page</a> : 'not recorded'}</dd>
           <dt>Licence</dt><dd>{s.license && s.license !== 'unverified' ? s.license : row?.enabled ? 'no licence stated by the source; listed as links only, by the site owner\'s recorded decision' : 'unverified'}</dd>
           <dt>Licence sentence</dt>

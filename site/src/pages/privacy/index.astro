@@ -2,7 +2,6 @@
 import Base from '../../layouts/Base.astro';
 import { SITE_NAME, CONTACT_EMAIL } from '../../config.mjs';
 import { MAP_BROWSER_HOSTS, MAP_LAYER_HOSTS } from '../../lib/privacy-facts.mjs';
-import { pictureHosts } from '../../../../ops/harness/page-gate.mjs';
 const embedUrl = (import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim();
 const embedded = Boolean(embedUrl);
 const embedHost = embedded ? (/^https?:\/\/([^/?#]+)/.exec(embedUrl)?.[1] ?? embedUrl) : ''; // 12-18 review: an address without a scheme never fails the build

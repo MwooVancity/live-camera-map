@@ -43,3 +43,14 @@ test('guards fail on the reverted ymls', () => {
   assert.ok(gateProblems(prod.replace("--json jobs -q '.jobs[0].conclusion'", "--json conclusion -q '.conclusion'")).includes('gate does not read jobs[0].conclusion'));
   assert.ok(gateProblems(prod.replace('test "$c" = success', 'true')).includes('gate does not require success'));
 });
+
+// Verifier 2026-12-20: pushes made by a workflow start no other workflow. A file our own jobs commit must not count as "untested",
+// or the daily deploy refuses to ship until a person pushes (it would have happened after the next engine update).
+test('deploy gate and site.yml watch the same files, and none that our own jobs commit', () => {
+  const rd = (f) => readFileSync(new URL('../../.github/workflows/' + f, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+  const gate = /git diff --name-only "\$sha" "\$GITHUB_SHA" -- ([^)]*)\)/.exec(rd('production.yml'))[1];
+  const out = [...gate.matchAll(/':!([^']+)'/g)].map((m) => m[1]).sort(), skip = [...rd('site.yml').matchAll(/- '!([^']+)'/g)].map((m) => m[1]).sort();
+  assert.deepEqual(out, skip);
+  for (const f of ['gev-update.yml', 'osm-lines.yml', 'browser-layers.yml']) for (const [, a] of rd(f).matchAll(/git add (?:-A )?(\S+)/g)) assert.ok(out.includes(a), f + ' commits ' + a);
+  assert.ok(out.includes('ops/upstream-base.txt'), 'gev-update commits the pin with git commit -a');
+});

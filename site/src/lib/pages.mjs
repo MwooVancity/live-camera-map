@@ -3,11 +3,11 @@
 export const slugify = (s) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 // Every page except the one-layer pages (lib/layer-single.mjs): { route, kind, indexable, lastmod }.
-export function pageList(registryDate) {
+export function pageList() {
   const out = [
-    { route: '/', kind: 'home', indexable: true, lastmod: registryDate },
-    { route: '/map/', kind: 'map', indexable: true, lastmod: registryDate },
-    { route: '/sources/', kind: 'sources', indexable: true, lastmod: registryDate },
+    { route: '/', kind: 'home', indexable: true, lastmod: '2026-12-20' },
+    { route: '/map/', kind: 'map', indexable: true, lastmod: '2026-12-20' },
+    { route: '/sources/', kind: 'sources', indexable: true, lastmod: '2026-12-20' },
     { route: '/globe/', kind: 'explainer', indexable: true, lastmod: '2026-12-20' },
     { route: '/argos-atlas-alternative/', kind: 'explainer', indexable: true, lastmod: '2026-12-20' }, // owner 2026-12-06: indexed
     { route: '/layers/', kind: 'layers', indexable: true, lastmod: '2026-11-30' },

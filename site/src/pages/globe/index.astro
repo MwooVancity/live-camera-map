@@ -5,14 +5,14 @@ import { SHIPS_COVERAGE } from '../../lib/layer-pages.mjs';
 ---
 <Base title={`The God's Atlas globe: what it shows and what it does not | ${SITE_NAME}`} description={`A free 3D globe in your browser with live world layers and traffic cameras. Which layers work here and which need a server.`} route="/globe/" crumbs={[{ name: 'The globe', route: '/globe/' }]}>
   <h1>The God's Atlas globe: what works and what does not</h1>
-  <p>{SITE_NAME} runs a 3D globe in your browser, built on an open-source 3D globe engine, and adds its own data layers and extra traffic cameras. No install, no key, no account. We are not affiliated with the engine's makers.</p>
+  <p>{SITE_NAME} runs a 3D globe in your browser, built on an open-source 3D globe engine, and adds its own data layers. No install, no key, no account. We are not affiliated with the engine's makers.</p>
   <p><a class="cta" href="/map/">Open the globe</a></p>
   <h2>What works here and what does not</h2>
   <table>
     <thead><tr><th>Part</th><th>Here</th><th>Why</th></tr></thead>
     <tbody>
-      <tr><td>Camera positions with a link to the source</td><td>Works</td><td>The engine's own camera sets, plus cameras from our licensed list</td></tr>
-      <tr><td>Pictures for the cameras we add</td><td>Hong Kong only</td><td>Every other camera we add is a link to its owner, because the terms we read do not clearly cover its pictures</td></tr>
+      <tr><td>Camera positions with a link to the source</td><td>Works</td><td>The engine's own camera sets, from 13 official networks</td></tr>
+      <tr><td>Camera pictures</td><td>Hong Kong and Iceland</td><td>Every other camera is a link to its owner, because the terms we read do not clearly cover its pictures</td></tr>
       <tr><td>Earthquakes, disaster alerts (GDACS), natural events (NASA EONET), US weather alerts</td><td>Worked</td><td>Read in your browser from the source</td></tr>
       <tr><td>Satellites, launches, active fires, fire perimeters, storms, wind, shipwrecks, restricted airspace</td><td>Worked</td><td>Mostly copied when the map is built, so it can be hours old</td></tr>
       <tr><td>Data centers, dams, mapped installations</td><td>Worked</td><td>Bundled with the map</td></tr>

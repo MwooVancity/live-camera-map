@@ -21,4 +21,4 @@ jobs:
       - run: node --test tests/licensing/licensing.test.mjs tests/licensing/odbl-offer.test.mjs
       - run: node ops/lint/preflight.mjs
       - run: node --test ops/lint/preflight.test.mjs
-      - run: node --test tests/exclusion/exclusion.test.mjs tests/deploy/compose-lint.test.mjs tests/deploy/red-runs.test.mjs tests/deploy/quick-deploy.test.mjs ops/budget/check.test.mjs tests/browser/finders.test.mjs tests/deploy/rebrand-dist.test.mjs tests/deploy/deploy-keys.test.mjs tests/deploy/ga-cameras.test.mjs tests/deploy/gate-steps.test.mjs tests/deploy/live-feeds.test.mjs tests/deploy/tests-yml.test.mjs
+      - run: node --test tests/exclusion/exclusion.test.mjs tests/deploy/compose-lint.test.mjs tests/deploy/red-runs.test.mjs tests/deploy/quick-deploy.test.mjs ops/budget/check.test.mjs tests/browser/finders.test.mjs tests/deploy/rebrand-dist.test.mjs tests/deploy/deploy-keys.test.mjs tests/deploy/gate-steps.test.mjs tests/deploy/live-feeds.test.mjs tests/deploy/tests-yml.test.mjs

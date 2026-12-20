@@ -4,38 +4,10 @@ import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const CAMERA_HOSTS = ['cwwp2.dot.ca.gov', 'wzmedia.dot.ca.gov', 'drivebc.ca', 'weathercam.digitraffic.fi', 'quebec511.info', 'opendata.toronto.ca', 'trafficcam.calgary.ca', 'tdcctv.data.one.gov.hk', 'www.vegagerdin.is', 'cctv.austinmobility.io']; // drivebc.ca covers www.drivebc.ca picture addresses; the last four are the Finland, Quebec, Toronto and Calgary link-out hosts
-
-// B8: camera hosts = the fixed list above plus every host the registry names (officialUrl, imageUrl, streamUrl), so a new importer widens the rule by itself.
-function registryHosts() {
-  const f = fileURLToPath(new URL('../../data/camera-registry/cameras.json', import.meta.url));
-  if (!existsSync(f)) return [];
-  const j = JSON.parse(readFileSync(f, 'utf8'));
-  const hosts = new Set();
-  for (const c of Array.isArray(j) ? j : j.cameras || []) for (const k of ['officialUrl', 'imageUrl', 'streamUrl']) { try { if (c[k]) hosts.add(new URL(c[k]).hostname); } catch { /* not a URL */ } }
-  return [...hosts];
-}
-const REG_HOSTS = registryHosts();
-// Owner 2026-12-05: a camera picture may show in an <img> only when its host belongs ONLY to sources whose sources.json
-// permissions.image_display is "allowed" (a host shared with a non-allowed source stays refused). Video, iframe and CSS stay refused.
-// Licence gate (12-17, tightened): a camera picture (<img>) shows only when the source's data/source-permissions.json row
-// (id = sourceId or sourceId-cameras) says imagePermission "allowed"; unverified, restricted or no row = text link to the official camera.
-// This gate uses it. Globe/OSM stills are not camera pictures (governed separately).
-// the site build bundles this file (import.meta.url moves), so also try ../data from site/; missing file = throw, never "nothing denied"
-const PERMS = (() => { const p = [fileURLToPath(new URL('../../data/source-permissions.json', import.meta.url)), resolve(process.cwd(), '../data/source-permissions.json'), resolve(process.cwd(), 'data/source-permissions.json')].find(existsSync); if (!p) throw new Error('data/source-permissions.json not found'); return JSON.parse(readFileSync(p, 'utf8')).sources; })();
-// 12-17: the credit the licence asks for under each picture (Iceland CC BY 4.0 needs licensor, dataset, date, licence), from the same row.
-export const pictureCredit = (sourceId, perms = PERMS) => perms.find((r) => (r.id === sourceId || r.id === sourceId + '-cameras' || r.cameraSourceId === sourceId) && r.imagePermission?.status === 'allowed')?.imagePermission?.credit || null;
-export const imageDenied = (sourceId, perms = PERMS) => { const rows = perms.filter((r) => r.id === sourceId || r.id === sourceId + '-cameras' || r.cameraSourceId === sourceId); /* 12-17: rows named differently from the camera source say which one they cover */ return !rows.length || rows.some((r) => r.imagePermission?.status !== 'allowed'); };
-export function pictureHosts(cams, sources, perms = PERMS) {
-  const ok = new Set((sources || []).filter((s) => s && s.permissions && s.permissions.image_display === 'allowed' && !imageDenied(s.id, perms)).map((s) => s.id));
-  const yes = new Set(), no = new Set();
-  for (const c of cams || []) { try { (ok.has(c.sourceId) ? yes : no).add(new URL(c.officialUrl).hostname); } catch { /* not a URL */ } }
-  return [...yes].filter((h) => !no.has(h));
-}
-const readReg = (n) => { const p = fileURLToPath(new URL('../../data/camera-registry/' + n, import.meta.url)); return existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : []; };
-const PIC_HOSTS = new Set(pictureHosts(readReg('cameras.json'), readReg('sources.json')));
-const isPictureHost = (url) => { if (/\s|,/.test(url.trim())) return false; /* a srcset list: refuse */ try { return PIC_HOSTS.has(new URL(url).hostname); } catch { return false; } };
-const isCameraHost = (url) => { try { const h = new URL(url, 'https://own.invalid/').hostname; return REG_HOSTS.some((x) => h === x || h.endsWith('.' + x)); } catch { return false; } };
+// Pages show no picture, video or frame from another site (camera pictures are the engine's job, on the globe).
+const outside = (url) => /^\s*(?:https?:)?\/\//i.test(url) && !/^\s*(?:https?:)?\/\/(?:[a-z0-9-]+\.)*godsatlas\.com(?:[/:?#]|\s|$)/i.test(url);
+// a srcset is a list: every address in it counts
+const anyOutside = (v) => v.split(',').some(outside);
 
 function walk(dir, out = []) {
   for (const f of readdirSync(dir)) {
@@ -79,17 +51,16 @@ export function gate(dist, now = new Date()) {
   for (const [route, p] of pages) {
     // every tag of these kinds whole (a quoted > does not end it), then each of its address attributes, quoted or not
     for (const t of p.html.matchAll(/<(img|video|source|iframe|embed|object|picture)\b((?:"[^"]*"|'[^']*'|[^>"'])*)>/gi)) for (const a of t[2].matchAll(/(?:^|\s)(?:src|srcset|data|poster)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/gi)) {
-      const m = t, url = a[1] ?? a[2] ?? a[3];
-      if (m[1].toLowerCase() === 'img' && isPictureHost(url)) continue; // owner 2026-12-05: pictures of image_display-allowed sources, <img> only
-      if (CAMERA_HOSTS.some((h) => url.includes(h)) || isCameraHost(url) || (m[1].toLowerCase() === 'img' && /cctv|\/camera\//i.test(url))) errors.push(`${route}: camera media on page (${m[1]} ${url.slice(0, 60)}) breaks link-out only`);
-      if (m[1].toLowerCase() === 'video') errors.push(`${route}: <video> tag breaks link-out only`);
+      const url = a[1] ?? a[2] ?? a[3];
+      if (anyOutside(url)) errors.push(`${route}: outside media on page (${t[1]} ${url.slice(0, 60)}) breaks link-out only`);
+      if (t[1].toLowerCase() === 'video') errors.push(`${route}: <video> tag breaks link-out only`);
     }
   }
 
   // 1b) a CSS url() in a style attribute is a way to show a picture without an <img> (B8)
   for (const [route, p] of pages) for (const m of p.html.matchAll(/\sstyle=["']([^"']*url\([^"']*)["']/gi)) errors.push(`${route}: style attribute uses url( (${m[1].slice(0, 60)}) breaks link-out only`);
 
-  for (const [route, p] of pages) for (const s of p.html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) for (const m of s[1].matchAll(/url\(\s*["']?([^"')]+)/gi)) if (CAMERA_HOSTS.some((h) => m[1].includes(h)) || isCameraHost(m[1])) errors.push(`${route}: <style> loads ${m[1].slice(0, 60)}, which breaks link-out only`);
+  for (const [route, p] of pages) for (const s of p.html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) for (const m of s[1].matchAll(/url\(\s*["']?([^"')]+)/gi)) if (outside(m[1])) errors.push(`${route}: <style> loads ${m[1].slice(0, 60)}, which breaks link-out only`);
 
   // 2) silo: reachability and depth from /
   const depth = new Map([['/', 0]]);

@@ -166,7 +166,7 @@ test('preview: the map is built into its image, start only serves; small serve h
   const cmd = gev.command.join(' ');
   assert.equal(gev.build.dockerfile, 'ops/deploy/map.Dockerfile');
   assert.doesNotMatch(cmd, /vite build/); // 12-17: no build at start, so a failed build can never leave the map down
-  assert.match(cmd, /exec \.\/node_modules\/\.bin\/vite preview /);
+  assert.match(cmd, /^\.\/node_modules\/\.bin\/vite preview /); // no shell in between: vite gets the stop signal itself
   const heap = Number(/--max-old-space-size=(\d+)/.exec(gev.environment.NODE_OPTIONS)[1]);
   assert.ok(heap <= 1024, `serve heap ${heap} MB`);
   // mem_limit stays absent until a build's peak is measured (a cap could kill the build and loop).
@@ -188,3 +188,8 @@ test('server-deploy caches playwright-core', () => {
   assert.match(y, /cd "\$RUNNER_TEMP\/pw"\n\s+\[ "\$\{\{ steps\.pw-cache\.outputs\.cache-hit \}\}" = true \] \|\| \{ npm init -y > \/dev\/null && npm i --no-audit --no-fund playwright-core@1\.56\.0; \}\n\s+node "\$GITHUB_WORKSPACE\/ops\/deploy\/map-smoke\.mjs"/);
 });
 
+// 2026-12-20 rule 1: the engine shows its own cameras. Our frozen list stayed on the globe for days after its importers were deleted.
+test('the map serves the engine camera layer as it is: no camera file of ours', () => {
+  const y = readFileSync(new URL('../../ops/deploy/docker-compose.preview.yml', import.meta.url), 'utf8') + readFileSync(new URL('../../ops/deploy/docker-compose.yml', import.meta.url), 'utf8');
+  assert.doesNotMatch(y, /CCTV_SOURCES_FILE|CCTV_FORCE_AUSTIN|ga-cameras/);
+});

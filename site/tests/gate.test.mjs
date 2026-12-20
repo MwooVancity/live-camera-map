@@ -8,7 +8,7 @@ test('a noindex page never reaches the sitemap', () => {
   const xml = buildSitemap(pages, 'https://x.test');
   assert.ok(xml.includes('https://x.test/a/</loc><lastmod>2026-12-20')); assert.ok(!xml.includes('/b/'));
 });
-test('the page list has no camera, road, corridor or pass page', () => assert.deepEqual(pageList(null).filter((p) => /^\/(cameras|roads|corridors|passes|status|saved|data|near|work-zones)\//.test(p.route)), []));
+test('the page list has no camera, road, corridor or pass page', () => assert.deepEqual(pageList().filter((p) => /^\/(cameras|roads|corridors|passes|status|saved|data|near|work-zones)\//.test(p.route)), []));
 test('slugify drops accents instead of splitting the word (Finnish and Quebec place names)', async () => {
   const { slugify } = await import('../src/lib/pages.mjs');
   assert.equal(slugify('Hämeenlinna'), 'hameenlinna');

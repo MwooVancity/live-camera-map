@@ -62,8 +62,6 @@ jobs:
           tests/conditions/osm-lines.test.mjs
           tests/licensing/evidence.test.mjs
           tests/registry/layer-registry.test.mjs
-          tests/registry/eligibility.test.mjs
-          tests/registry/registry.test.mjs
           ops/harness/politeness.test.mjs
           ops/harness/one-background.test.mjs
           ops/harness/scale.test.mjs

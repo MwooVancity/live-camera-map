@@ -14,7 +14,7 @@ Owner 12-16, site-wide: "anything that doesn't look like the engine is most like
 | Share hash view #v=2 (gev/src/view) | every globe link (map-params.mjs) | - |
 | gev:view message (gev/src/app/embed.js:6,37) | not used | view set once before load; site search opens our pages (wf_1300c5fa-74f) |
 | Layers and Data Library (ga-* entries) | our data as engine entries (ops/deploy/engine-entries.json) | - |
-| Camera layer CCTV_SOURCES_FILE (gev/server/providers/cctv/catalog.js loadSourcesFromFile, per ga-cameras.mjs:2) | extra cameras from our saved list (ga-cameras.mjs) | saved copy of 12-14, not refreshed; keep or delete is in plan.md |
+| Camera layer (gev/server/providers/cctv/catalog.js) | the engine's own cameras, on the globe | - |
 | Next pass tool (workflows/coreWorkflows.js:255) | not used | menu tool, no link-in; IssPass gives the answer on the page |
 | Place search (gev/src/search) | inside the globe | site search finds our pages, the engine does not (wf_1300c5fa-74f) |
 | Pinned tab (ui/stores/pinned.js) | inside the globe | - (our /saved/ page was deleted 12-20) |
