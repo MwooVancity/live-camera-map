@@ -3,7 +3,7 @@
 // slider to min / middle / max, toggle each checkbox twice. After each step: a picture, whether the panel changed, new page errors,
 // new refused requests. The controls come from the page itself, never from a hand-written list, so new layers get the same sweep.
 // Known limits (dams trial 12-20): opening a list item's card replaces the list, so controls after it read 'control gone' (the sweep presses plain controls first, ONE list item next,
-// layout togglers last); 'NOTHING CHANGED' compares the panel's words with digits removed, so a button that only changes the map shows as unchanged: look at its picture.
+// layout togglers last); 'NOTHING CHANGED' compares the panel's words with clocks and "N min/h ago" ages removed (counts are kept); a button that only changes the map still shows as unchanged: look at its picture.
 // Usage: node ops/reports/feature-sweep.mjs [layer-slug,slug...] [https://live.godsatlas.com]   RATE-OK: our own map server, one page view per layer, no retries
 import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -38,7 +38,7 @@ for (const l of LAYERS.filter((x) => !want.length || want.includes(x.slug))) {
     return [...panel.querySelectorAll('button, [role=tab], select, input[type=range], input[type=checkbox]')].filter(vis).map((e, i) => ({ i, tag: e.tagName.toLowerCase(), type: e.type || '', label: (e.getAttribute('aria-label') || e.innerText || e.title || e.id || '').trim().replace(/\s+/g, ' ').slice(0, 40), long: (e.getAttribute('aria-label') || e.innerText || '').trim().length > 38 }));
   });
   // the layer panel's own words with digits removed: a clock or a live counter must not make a dead button look alive
-  async function panelText() { return p.evaluate(() => { const panel = [...document.querySelectorAll('aside, section, div')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 250 && r.width < 500 && r.height > 300 && r.left > innerWidth - 560; }).sort((a, d) => d.getBoundingClientRect().height - a.getBoundingClientRect().height)[0] || document.body; return panel.innerText.replace(/[0-9]+/g, '#'); }).catch(() => ''); }
+  async function panelText() { return p.evaluate(() => { const panel = [...document.querySelectorAll('aside, section, div')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 250 && r.width < 500 && r.height > 300 && r.left > innerWidth - 560; }).sort((a, d) => d.getBoundingClientRect().height - a.getBoundingClientRect().height)[0] || document.body; return panel.innerText.replace(/\d{1,2}:\d{2}(:\d{2})?( UTC)?/g, '#').replace(/\d+ ?(s|sec|min|h|hr|d)\b( ago)?/gi, '#'); }).catch(() => ''); }
   const seen = new Set(); const uniq = found.filter((c) => { const k = c.tag + c.type + c.label; if (seen.has(k)) return false; seen.add(k); return true; });
   const rows = [];
   let n = 0;
