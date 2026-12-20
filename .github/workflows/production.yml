@@ -105,17 +105,6 @@ jobs:
             break
           done
           test -n "$ok" || { echo "no passing site.yml run covers $GITHUB_SHA (paths site.yml tests changed since its last tested commit; wait for site.yml)"; exit 1; }
-      # 12-12: the scoreboard was only run by hand on a 2-day-old layers.json. Now each deploy scores THIS fetch
-      # (layers.json sourceTotal) and publishes /scoreboard.json, so the live score is read, not remembered.
-      - name: Scoreboard from this deploy's fetch (hand-started deploys reuse the live one, like health)
-        continue-on-error: true
-        run: |
-          mkdir -p site/public
-          if [ "$GITHUB_EVENT_NAME" = schedule ] || [ "${{ inputs.refresh }}" = true ]; then
-            node ops/reports/scoreboard.mjs && cp data/scoreboard.json site/public/scoreboard.json
-          else
-            curl --fail --silent --location --max-time 30 -o site/public/scoreboard.json "$PUBLIC_SITE_URL/scoreboard.json" || { echo "::warning::no live scoreboard.json to reuse"; rm -f site/public/scoreboard.json; }
-          fi
       # Speed plan (a) 12-12 (docs/chatgpt-prompts/2026-12-12-speed-plan.md): ONE build (was two, 23 of ~34 min). Every gate
       # below runs on this exact build; the uploaded copy is made from it by ops/deploy/noindex-copy.mjs and checked again.
       - name: Build the site once (indexable; the gates run on it)
@@ -127,7 +116,6 @@ jobs:
           echo "PUBLIC_GEV_EMBED_URL=$PUBLIC_GEV_EMBED_URL"
           npm run build
         working-directory: site
-      # 12-17 Musk audit: guide-gate, politeness, one-background and scale tests moved to tests.yml (code bugs fail on push, not at minute 28 here)
       - run: node ops/harness/page-gate.mjs site/dist
       - name: Make the uploaded copy (hidden from search unless the repository variable LAUNCH is exactly live)
         env:

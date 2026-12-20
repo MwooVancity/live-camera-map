@@ -26,3 +26,5 @@ data/conditions/importer-streaks.json
 
 # fresh verifier reports: read once, not kept
 docs/verifications/
+browser-report/
+gevtest-out/

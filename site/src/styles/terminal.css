@@ -1,7 +1,7 @@
 /* The engine look for pages: ONE layer, every value copied from the engine (gev/src/ui/styles, MIT, Copyright (c) 2026 Bilawal
    Sidhu) as DESIGN.md sections 2-3 list them with file:line. Allowed differences only as in DESIGN.md 2b (text size, reading
    colour, tap targets, tab bar items, breadcrumb, loading text, list search). 12-18: replaced five stacked restyles (CLEAN 12-07,
-   ENGINE 12-14 x3, ENGINE 12-17) whose final values were not the engine's (audit in docs/verifications/142f7f5.md). */
+   ENGINE 12-14 x3, ENGINE 12-17) whose final values were not the engine's. */
 :root {
   --bg: #0a0a0f;                                  /* foundation.css:7 */
   --fg: #e8eaed;                                  /* :41 text-primary */
@@ -66,16 +66,16 @@ main h3 a { color: inherit; }
 main .meta { font: 0.875rem/1.5 var(--font-body); color: var(--mut); } /* sentences: body font (the engine keeps mono for labels and numbers) */
 
 /* panel = panel surface (foundation.css glass + 16 radius + elevation) */
-main section[data-block], main .panel, body > footer:not(#x), main ul.clist, .hl-vis {
+main section[data-block], main .panel, body > footer:not(#x) {
   background: var(--glass); border: 1px solid var(--glass-line); border-radius: var(--radius); box-shadow: var(--elevation);
   -webkit-backdrop-filter: var(--backdrop); backdrop-filter: var(--backdrop); }
 main section[data-block], main .panel { padding: 14px 18px 18px; }
 
 /* card = entity card (entity-card.css:4-11) */
-main ul.cards a, main ul.lgrid li, .hl-cam, .tiles > div, main dl:not(.tiles) {
+main ul.cards a, .tiles > div, main dl:not(.tiles) {
   background: rgba(40, 44, 52, 0.55); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 10px; color: rgba(225, 236, 242, 0.92); }
-main ul.cards a:hover, main ul.lgrid li:hover { border-color: var(--glass-line-hover); }
-main ul.cards a, main ul.lgrid a, main ul.clist a, main .hl-go, main .hl-cam { text-decoration: none; }
+main ul.cards a:hover { border-color: var(--glass-line-hover); }
+main ul.cards a { text-decoration: none; }
 
 /* folds */
 main summary { list-style: none; display: flex; align-items: center; gap: 10px; font: 500 1rem/1.3 var(--font-body); letter-spacing: 0.3px; color: var(--fg); border-radius: var(--btn-radius); } /* item names = engine .data-name (radio.css:401-406: sans 500, 0.3px); size per 2b */
@@ -86,52 +86,27 @@ main summary:hover { color: var(--cta); }
 main summary:hover::before { color: var(--cta); border-color: var(--cta); }
 
 /* rows: camera lists and every link list */
-main ul:not([class]):not([role]), main ul.cols, main .city-groups ul { list-style: none; padding: 0; margin: 6px 0; }
-main ul.cols { columns: 2 17rem; column-gap: 18px; }
-main ul:not([class]):not([role]):not([data-camera-list]) > li, main ul.cols > li, main .city-groups li { padding: 9px 10px; border: 0; border-radius: 8px; margin: 0; }
-main ul:not([class]):not([role]) > li:hover, main ul.cols > li:hover, main .city-groups li:hover, main [data-camera-list] > li:hover, main [data-road-list] > li:hover { background: var(--well); }
-main ul:not([class]):not([role]) > li > a:first-child, main ul.cols > li > a:first-child, main .city-groups li > a, main [data-camera-list] > li > a:first-child, main [data-road-list] > li > a:first-child { color: var(--fg); font-weight: 600; text-decoration: none; }
+main ul:not([class]):not([role]) { list-style: none; padding: 0; margin: 6px 0; }
+main ul:not([class]):not([role]) > li { padding: 9px 10px; border: 0; border-radius: 8px; margin: 0; }
+main ul:not([class]):not([role]) > li:hover { background: var(--well); }
+main ul:not([class]):not([role]) > li > a:first-child { color: var(--fg); font-weight: 600; text-decoration: none; }
 main ul > li > a:first-child:hover, main ol > li > a:first-child:hover { color: var(--cta); }
-main [data-camera-list] > li, main [data-road-list] > li { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 10px; }
-main [data-camera-list] > li { padding-right: 92px; }
-main ol[data-road-list] > li::marker { font: 0.8rem var(--font-mono); color: var(--mut); }
-@media (min-width: 900px) { main [data-camera-list] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 14px; } }
-main ul.clist { padding: 0; }
-main ul.clist li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
-main ul.clist li:last-child { border-bottom: 0; }
-main ul.clist a { color: var(--fg); }
-main ul.clist li::after { content: '\203A'; color: var(--mut); margin-left: 10px; }
-main ul.clist span { text-align: right; }
-@media (max-width: 720px) { main ul.clist { columns: 1; } }
-main ul.cards.roads b { font: 700 1.35rem/1.2 var(--font-body); }
 
 /* buttons = action button (action-button.css:10-17 well, 0.14 border, mono; hover :30-37); main action = primary (:61-66) */
-main [data-camera-list] > li > button, main .cta2, main .hl-go, main ul.road-chips a, main .chips a, .jump a, main button {
+main ul.road-chips a, main button {
   background: var(--well); border: 1px solid var(--btn-line); border-radius: var(--btn-radius); color: var(--mut);
   font: 500 0.875rem var(--font-mono); letter-spacing: 1.2px; text-decoration: none; }
-main [data-camera-list] > li > button { right: 10px; font-size: 0.8rem; }
-main select, main .filters input { background: var(--well); border: 1px solid var(--field); border-radius: var(--btn-radius); color: var(--fg); }
-main [data-camera-list] > li > button:hover, main .cta2:hover, main .hl-go:hover, main ul.road-chips a:hover, main .chips a:hover, .jump a:hover, main button:hover, main select:hover,
-main [data-camera-list] > li > button[aria-pressed='true'] { color: var(--cta); border-color: var(--cta); background: rgba(0, 212, 255, 0.14); filter: none; }
+main select { background: var(--well); border: 1px solid var(--field); border-radius: var(--btn-radius); color: var(--fg); }
+main ul.road-chips a:hover, main button:hover, main select:hover { color: var(--cta); border-color: var(--cta); background: rgba(0, 212, 255, 0.14); filter: none; }
 main .cta { display: inline-flex; align-items: center; color: var(--cta); border: 1px solid rgba(0, 212, 255, 0.55); background: rgba(0, 212, 255, 0.1); border-radius: var(--btn-radius); font: 600 0.9375rem var(--font-mono); letter-spacing: 1.2px; padding: 13px 20px; box-shadow: none; }
 main .cta:hover { border-color: var(--cta); background: rgba(0, 212, 255, 0.14); filter: none; }
-main .hl-go { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; }
 main ul.road-chips a { font-size: 0.875rem; min-height: 44px; }
 main button:focus-visible, main a:focus-visible, main select:focus-visible, main summary:focus-visible { outline: none; border-color: var(--focus-line); box-shadow: var(--focus-ring); }
-main .filters label { font: 0.78rem var(--font-mono); letter-spacing: 1.2px; text-transform: uppercase; color: var(--mut); }
 /* read-only chips (chip.css:4-22) */
-main .chips li { padding: 2px 7px; border: 1px solid var(--glass-line-hover); border-radius: 999px; color: var(--mut); font: 0.75rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
 
 /* live and status labels = status badge (status-badge.css:4-29) with the view-context dot colours */
-main .badge, main [data-status], .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; margin: 3px 0; border: 1px solid rgba(0, 212, 255, 0.32); border-radius: 999px; background: rgba(0, 212, 255, 0.09); color: var(--soft); font: 0.75rem/1.5 var(--font-mono); letter-spacing: 1.3px; text-transform: uppercase; white-space: nowrap; }
-main .badge i, main [data-status]::before { content: ''; flex: none; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--ok); }
-main [data-status='stale'], .pill.warm { border-color: rgba(255, 212, 136, 0.55); background: none; color: var(--warn-text); }
-main [data-status='stale']::before { background: var(--warn); }
-main [data-status='unavailable'], .pill.hot { border-color: rgba(255, 98, 82, 0.55); background: none; color: var(--bad-text); }
-main [data-status='unavailable']::before { background: var(--bad); }
-main [data-status='unknown'], .pill { border-color: var(--glass-line-hover); background: none; color: var(--mut); }
-main [data-status='unknown']::before { background: var(--mut); }
-[data-status="reachable"], [data-status="reachable"] + .meta { display: none; }
+main .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; margin: 3px 0; border: 1px solid rgba(0, 212, 255, 0.32); border-radius: 999px; background: rgba(0, 212, 255, 0.09); color: var(--soft); font: 0.75rem/1.5 var(--font-mono); letter-spacing: 1.3px; text-transform: uppercase; white-space: nowrap; }
+main .badge i { content: ''; flex: none; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--ok); }
 /* warning text = last-known status text (status.css:230-233), box badge radius 8 (status-badge.css:25) */
 .notice:not(#x) { max-width: none; margin: 0 0 12px; padding: 8px 12px; border: 1px solid rgba(255, 212, 136, 0.55); border-radius: 8px; background: none; color: var(--warn-text); font-size: 0.9375rem; }
 
@@ -147,30 +122,13 @@ main p a, main li > p a, main td a { text-decoration: underline; text-decoration
 
 /* task first: pick a road, folded lists */
 .pick { display: grid; gap: 14px; margin: 8px 0 18px; }
-details.fold { border-bottom: 1px solid var(--line); }
-details.fold > summary { display: flex; justify-content: space-between; align-items: center; min-height: 52px; font-size: 1rem; }
-details.fold > summary b { margin-right: auto; }
-details.fold > summary span { flex: none; white-space: nowrap; margin-left: 12px; color: var(--mut); font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 /* S16 12-12: tap targets 44 px; long words never widen the page */
 main p, main li, main dd { overflow-wrap: break-word; }
-details.fold li > a:only-child, .panel h2 > a { display: inline-flex; align-items: center; min-height: 44px; }
-[data-out] { display: none !important; }
-form[data-stretch] h2, form[data-stretch] p { flex: 1 1 100%; margin: 0; }
-form[data-stretch] select { max-width: 100%; min-height: 44px; }
+.panel h2 > a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* deck: viewport in the middle, panels either side */
-.deck { display: grid; gap: 16px; align-items: start; margin: 8px 0 18px; }
-.deck > * { min-width: 0; }
-.deck .side > p { margin: 8px 0; }
-@media (min-width: 1000px) { .deck { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr) minmax(0, 20rem); } }
-@media (min-width: 1000px) { .deck.two { grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); } }
-@media (min-width: 1000px) { .deck.read { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); } .tiles.wide { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-.deck.read > .panel:first-child { padding: 18px 22px 22px; }
+@media (min-width: 1000px) { .tiles.wide { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .scope { position: relative; text-align: center; }
-main .deck .side ul.plain { list-style: none; margin: 0; padding: 0; max-height: 25rem; overflow: auto; scrollbar-width: thin; scrollbar-color: rgba(0, 212, 255, 0.46) rgba(255, 255, 255, 0.06); }
-main .deck .side ul.plain a { display: flex; justify-content: space-between; gap: 12px; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: var(--fg); font-weight: 600; text-decoration: none; }
-main .deck .side ul.plain a:hover { background: var(--well); color: var(--cta); }
-main .deck .side ul.plain .n { font: 0.875rem var(--font-mono); color: var(--mut); font-variant-numeric: tabular-nums; }
 
 /* tiles (number + label) */
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 8px 0 14px; }
@@ -184,15 +142,9 @@ main dl:not(.tiles) dd { margin: 0; overflow-wrap: anywhere; }
 
 .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: start; }
 .row > strong { font-weight: 600; }
-.row > .pill { grid-column: 2; }
 .row > .more { grid-column: 1 / -1; color: var(--mut); font-size: 0.9375rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .row > .more:focus { -webkit-line-clamp: none; }
 .row > .meta { grid-column: 1 / -1; }
-.jump { display: none; }
-.hl-num { display: none; }
-main .hero .kicker { font: 500 0.75rem/1.4 var(--font-mono); letter-spacing: 0.13rem; text-transform: uppercase; color: var(--label); }
-.hl-vis { padding: 10px; }
-.hl-vis video { border-radius: 10px; }
 
 /* phone tab bar = mobile-shell.css:28-58 (58 px + safe area, rgba(8,14,22,0.94), blur 18, glass border, text-2 labels, accent when current) */
 #tabs { position: fixed; inset: auto 0 0 0; z-index: 20; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); height: calc(58px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; padding: 0 4px env(safe-area-inset-bottom, 0px); background: rgba(8, 14, 22, 0.94); border-top: 1px solid var(--glass-line); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
@@ -220,11 +172,6 @@ body > footer:not(#x) nav.foot a:hover { color: var(--cta); }
   .tiles > div { padding: 7px 8px; }
   .tiles dt { font-size: 0.6875rem; }
   .tiles dd { font-size: 1.05rem; }
-  .jump { display: flex; gap: 8px; margin: 0 0 10px; }
-  .jump a { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 44px; }
-  main .deck .side ul.road-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
-  main .deck .side ul.road-chips a { white-space: nowrap; }
-  main .deck .side ul.plain { max-height: 17rem; }
   .hero .mid { order: -1; }
   .earth { --y: .70 !important; --r: .42 !important; }
 }
@@ -247,5 +194,5 @@ main a, main button, main summary, main select, main input { scroll-margin-botto
   body, body > footer:not(#x), main section[data-block], main .panel, main table, .tiles > div { background: #fff !important; color: #000 !important; box-shadow: none !important; }
   .row > .more { display: block; }
   main *, body > header:not(#x) *, body > footer:not(#x) *, nav.crumbs:not(#x) * { color: #000 !important; }
-  #site-search, #tabs, .filters, .scope .cta, .jump, .skip, [data-camera-list] button { display: none !important; }
+  #site-search, #tabs, .scope .cta, .skip { display: none !important; }
 }

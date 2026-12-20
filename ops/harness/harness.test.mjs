@@ -228,7 +228,7 @@ test('no failure emails: every workflow job has continue-on-error, deploys are n
     const y = readFileSync(new URL(f, dir), 'utf8').replaceAll('\r\n', '\n'), jobs = y.slice(y.indexOf('\njobs:'));
     const heads = [...jobs.matchAll(/^  ([\w-]+):\s*$/gm)];
     assert.ok(heads.length, f);
-    const red = { 'site.yml': ['site'], 'tests.yml': ['tests'], 'immutability.yml': ['gev-immutable'], 'gev-install-test.yml': ['install'], 'production.yml': ['configured', 'deploy'] }[f] || []; // must turn red (12-16)
+    const red = { 'site.yml': ['site'], 'tests.yml': ['tests'], 'immutability.yml': ['gev-immutable'], 'production.yml': ['configured', 'deploy'] }[f] || []; // must turn red (12-16)
     for (const h of heads) if (red.includes(h[1])) assert.doesNotMatch(jobs.slice(h.index).split('\n')[1], /^    continue-on-error:/, f + ' ' + h[1] + ' must turn red'); else assert.match(jobs.slice(h.index).split('\n')[1], /^    continue-on-error: true/, f + ' ' + h[1]);
   }
   const suite = (w, at, conclusion, min = 5, status = 'COMPLETED') => ({ createdAt: at, status, workflowRun: { workflow: { name: w } }, checkRuns: { nodes: [{ name: 'deploy', conclusion, startedAt: '2026-01-01T00:00:00Z', completedAt: new Date(Date.parse('2026-01-01T00:00:00Z') + min * 60000).toISOString() }] } });

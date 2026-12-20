@@ -5,4 +5,3 @@ export const SITE_URL = (process.env.PUBLIC_SITE_URL || 'https://godsatlas.com')
 // Launch switch: PUBLIC_NOINDEX=1 hides EVERY page from search (noindex meta, empty sitemap; robots.txt still allows crawling so Google can read the noindex, see pages/robots.txt.js).
 // The production workflow sets it until the owner sets the repository variable LAUNCH=live.
 export const NOINDEX_ALL = process.env.PUBLIC_NOINDEX === '1';
-export const MIN_CAMERAS = 3; // pages below this are noindex and not in the sitemap

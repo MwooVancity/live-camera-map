@@ -1,37 +1,32 @@
-# ARCHITECTURE: how God's Atlas is built today
-How, not what (that is SPEC.md). Checked against files and the live site 2026-12-16.
+# ARCHITECTURE: how God's Atlas is built
+How, not what (that is SPEC.md). Rewritten 2026-12-20 after the camera site was removed.
 
-## Parts
-- Site: Astro static site in `site/`, Cloudflare Pages project `worldtrafficcameras` (godsatlas.com). No backend, no database.
-- Map: `/map/`, layer and camera pages frame `live.godsatlas.com` (engine embed mode): the engine, unmodified, on one Hetzner server (`ops/deploy/docker-compose.yml` + `docker-compose.preview.yml`: engine, nginx `ops/proxy/nginx.allowlist.conf`, Cloudflare tunnel; no open port). Serves our layers, our name (`rebrand-dist.mjs`), the engine's live `/api`. No backup map (12-16).
-- Behind the proxy (engine way, 12-16): `GEV_TRUSTED_PROXY_IPS` names nginx on the fixed `edge` network; nginx sends one X-Forwarded-For, drops Cloudflare headers, limits each visitor on the quota routes (news, air quality, Mapillary).
-- Data: JSON in `data/` written by `ops/importers/` (list `run-all.json`); layer snapshots `data/conditions/layers.json`. These feed the static pages; the globe uses the engine's live feeds.
-- Server cron: osm-monthly.sh. OSM lines: `osm-lines.yml`.
+## Two parts
+1. The map, live.godsatlas.com: the engine, unmodified, on one Hetzner server (`ops/deploy/docker-compose.yml` + `docker-compose.preview.yml`: engine, nginx `ops/proxy/nginx.allowlist.conf`, Cloudflare tunnel; no open port). Our name is applied at build time (`ops/deploy/rebrand-dist.mjs`), our extra layers are added as engine entries (`ops/deploy/engine-entries.json`).
+2. The pages, godsatlas.com: an Astro static site in `site/` on Cloudflare Pages (project `worldtrafficcameras`). No backend, no database. Layer pages frame the map in the engine's embed mode; `/map/` forwards to the full engine.
 
-## Keeping current (owner 12-16: as live as possible, least owner input)
-1. `gev-update.yml` daily: newest upstream commit at least 3 days old. Never blocked (owner 12-16): only build and the real server stack booting hold it; terms, tests, browser and brand leaks ship and turn the run red (Alerts step) for a same-day fix. 
-   Our name and logo are applied on every build (`rebrand-dist.mjs`). Then it moves the pin (`ops/upstream-base.txt`), writes `ops/engine-needs.md` (new keys = owner, new settings and sources = Claude) and starts `server-deploy.yml`.
-2. Red after 7 days stuck; undo = old hash in `ops/upstream-base.txt`.
-3. Owner-approved non-commercial sources: `data/owner-approvals.json` (ends when ads start).
+Behind the proxy (engine way): `GEV_TRUSTED_PROXY_IPS` names nginx on the fixed `edge` network; nginx sends one X-Forwarded-For and limits each visitor on the quota routes (news, air quality, Mapillary).
+
+## Data
+Rule, in order: 1 the engine has a route or library entry: use it, delete our fetch. 2 the engine has nothing: our job, with the engine's host rules (limits, cache, backoff). Reasons: `data/engine-deviations.json`.
+- `ops/importers/layers.mjs` fetches all our extra layers once per deploy into `data/conditions/layers.json`. `ops/importers/osm-lines.mjs` runs monthly (`osm-lines.yml`).
+- `data/camera-registry/cameras.json` is a saved list (2026-12-14, not refreshed). `ops/deploy/ga-cameras.mjs` turns it into extra cameras for the engine's camera layer.
+- Licences: `data/source-permissions.json`.
+
+## What runs by itself
+- `gev-update.yml` daily: newest upstream commit at least 3 days old. Only the build and the real server stack starting can hold it; everything else ships and turns the run red. It moves the pin (`ops/upstream-base.txt`), writes `ops/engine-needs.md` and starts `server-deploy.yml`. Undo = the old hash in `ops/upstream-base.txt`.
+- `production.yml` daily: fetch layers, build, page gate, deploy, live check. `health.yml` and `map-freshness.yml` daily. `browser-layers.yml` weekly: every layer opened on phone and desktop, with screenshots.
 
 ## How a change is proven (SPEC S41)
-0. Name the engine feature reused, or the DESIGN.md 0 row saying why ours stays.
-1. Server: each data route answers real data (count > 0), not just 200; one request at a time.
-2. Browser run on the live site (`tests/browser/engine-layers.browser.test.mjs`, browser-layers.yml), phone 390 px + desktop 1536 px, every layer: data loads, no page error, no error label (LOAD FAILED, KEY REQUIRED, unavailable), card opens; a screenshot per view.
-3. Screenshots looked at: every flagged shot (error label, blank or one-colour globe, no points) plus 10% at random, read as images by Claude; a fresh critic judges match to the engine (engine shots beside ours) and function, never picks a look (DESIGN.md 2b). A picture fail beats a machine pass.
-4. Engine update: step 1 of "Keeping current", then 2-3 on the 10 most-used layers (todo): problems raise alerts, never hold the update.
-5. Each run's id and pass/fail counts go in plan.md; not looked at = not checked.
-
-## Data: the engine way (owner 12-12)
-Rule for every data part, in order: 1 engine route or library entry exists: use it, delete our fetch. 2 engine loader runs at build (camera packs): `gevpacks.mjs`. 3 engine has nothing: keep our job with the engine's host rules (limits, cache, backoff). Deviations with reasons: `data/engine-deviations.json`.
-
-## Schedules
-`production.yml` once a day (owner 12-17; hand-started = code only, reuses data); `health.yml` :17/:47; `map-freshness.yml` daily (live map has every entry); `gev-update.yml` daily; `browser-layers.yml` scheduled.
+1. Name the engine feature reused, or the DESIGN.md 0 row saying why ours stays.
+2. Each data route answers real data (count > 0), not just 200; one request at a time.
+3. Browser run on the live site, phone 390 px and desktop: data loads, no page error, no error label, card opens.
+4. Claude looks at every flagged screenshot plus 10% at random; a fresh critic judges match to the engine and function. Not looked at = not checked.
 
 ## Guards
-Claude hooks `ops/harness/`, git hooks `.githooks/`, tests `tests/`, `site/tests/`. Licences `data/source-permissions.json`. Secrets: GitHub secret scanning + push protection (`ops/harness/secret-scanning.mjs` in tests.yml).
+Claude hooks `ops/harness/`, git hooks `.githooks/`, tests `tests/` and `site/tests/`, secret scanning (`ops/harness/secret-scanning.mjs`).
 
 ## Single points of failure
-- Hetzner server: if it dies, /map/ is blank (it restarts itself; uptime alert to the owner is an owner item).
-- Cloudflare account + `CLOUDFLARE_API_TOKEN`; `production.yml` does all refresh and deploy.
+- The Hetzner server: if it dies, the globe is blank; pages stay up.
+- The Cloudflare account and `CLOUDFLARE_API_TOKEN`.
 - `addOurLayers` (`ops/deploy/gev-static.vite.config.mjs`) throws if the engine's `catalog.js` changes shape; gev-update catches it first.

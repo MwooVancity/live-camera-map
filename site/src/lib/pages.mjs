@@ -1,5 +1,4 @@
 // Pure helpers (no Astro): page list, sitemap, hazard cards. Camera, road, corridor and pass pages were deleted 2026-12-20 (owner: "We can delete"): the engine's globe shows cameras.
-import { GUIDES } from './guides.mjs';
 
 export const slugify = (s) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -16,8 +15,6 @@ export function pageList(registryDate) {
     { route: '/about/', kind: 'about', indexable: true, lastmod: '2026-12-20' },
     { route: '/privacy/', kind: 'privacy', indexable: true, lastmod: '2026-12-20' }, // site/tests/privacy.test.mjs fails when its facts change
   ];
-  if (GUIDES.length) out.push({ route: '/guides/', kind: 'guides-hub', indexable: true, lastmod: GUIDES.map((g) => g.date).sort().at(-1) });
-  for (const g of GUIDES) out.push({ route: `/guides/${g.slug}/`, kind: 'guide', indexable: true, lastmod: g.date });
   return out;
 }
 

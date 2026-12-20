@@ -43,12 +43,10 @@ test('no camera image or media on any page, except agency pictures of image_disp
   assert.equal(stripPics('<figure class="campic"><img src="https://informo.madrid.es/cameras/C.jpg"></figure>').includes('<img'), true, 'a non-allowed source picture is kept, so it fails below');
   for (const [route, full] of pages) {
     const html = stripPics(full);
-    // our own recorded guide media is the one exception, and only from our own folder
-    const rest = /^\/guides\/[a-z0-9-]+\/$/.test(route) ? html.replace(/<(?:img|source)\b[^>]*\bsrc="\/guide-media\/[a-z0-9-]+\/[\w.-]+"[^>]*>/gi, '').replace(/<video\b[^>]*\bposter="\/guide-media\/[a-z0-9-]+\/[\w.-]+"[^>]*>/gi, '') : html;
     // 12-16: stills captured from our own globe (DESIGN.md 6), only from /globe-shots/
-    const ours = rest.replace(/<img\b[^>]*\bsrc="\/globe-shots\/[\w.-]+\.webp"[^>]*>/gi, '');
+    const ours = html.replace(/<img\b[^>]*\bsrc="\/globe-shots\/[\w.-]+\.webp"[^>]*>/gi, '');
     assert.ok(!/<img\b/i.test(ours), `${route}: has an <img>`);
-    assert.ok(!/<(video|source|embed|object)\b/i.test(rest), `${route}: has a media tag`);
+    assert.ok(!/<(video|source|embed|object)\b/i.test(html), `${route}: has a media tag`);
     for (const m of html.matchAll(/<(?:img|iframe|script|link)\b[^>]*?(?:src|href)="([^"]+)"/gi)) {
       if (/<a\b/i.test(m[0])) continue;
       assert.ok(!CAMERA_HOSTS.some((h) => m[1].includes(h)), `${route}: loads ${m[1]}`);
@@ -126,7 +124,7 @@ test('launch switch: PUBLIC_NOINDEX=1 hides every page template and offers no UR
   const seen = new Set(), sample = [];
   for (const r of pages.keys()) { const t = templateOf(r === '/404/' ? '/404' : r); if (!seen.has(t)) { seen.add(t); sample.push(r === '/404/' ? '/404' : r); } }
   const out = await renderPages([...sample, '/robots.txt', '/sitemap.xml'], { PUBLIC_NOINDEX: '1' });
-  assert.ok(sample.length >= 12 && !seen.has(undefined), 'templates: ' + sample.length);
+  assert.ok(sample.length >= 11 && !seen.has(undefined), 'templates: ' + sample.length);
   for (const r of sample) assert.match(out.get(r), /<meta name="robots" content="noindex,nofollow"/, r + ' is not noindex,nofollow');
   assert.doesNotMatch(out.get('/robots.txt'), /Disallow/, 'crawling allowed so Google can read noindex');
   assert.doesNotMatch(out.get('/robots.txt'), /Sitemap:/);

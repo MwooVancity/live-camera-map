@@ -71,7 +71,7 @@ test('#6 rows are entity cards (entity-card.css:4-11), facts in JetBrains Mono',
 
 test('#7 #10 status badge with ok dot and the key number in the answer', () => {
   assert.match(page, /<p class="badge"><i><\/i>\{MAX_AGE_H\[p\.id\] \? 'LIVE · ' : ''\}UPDATED/);
-  assert.match(engineBlock, /main \.badge i, main \[data-status\]::before \{[^}]*background: var\(--ok\)/); assert.match(engineBlock, /--ok: #4be3a0;/);
+  assert.match(engineBlock, /main \.badge i \{[^}]*background: var\(--ok\)/); assert.match(engineBlock, /--ok: #4be3a0;/);
   assert.match(page, /<p>\{lead\}\{key && <> <b class="key">\{key\}<\/b><\/>\}<\/p>/);
   assert.doesNotMatch(page, /Data time \$\{dataTime\}/);
 });

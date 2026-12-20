@@ -13,15 +13,6 @@ test('the layer feeds are refreshed on every deploy (12-17: a reused saved copy 
   assert.match(y, /steps\.importers\.outcome == 'failure'/);
 });
 
-test('a hand-started deploy reuses the live /scoreboard.json instead of dropping it (Musk audit 12-17)', () => {
-  const sc = stepIf('Scoreboard from this deploy');
-  assert.doesNotMatch(sc, /\n        if:/, 'the step must run on every deploy');
-  assert.match(sc, /"\$GITHUB_EVENT_NAME" = schedule \] \|\| \[ "\$\{\{ inputs\.refresh \}\}" = true \]/);
-  assert.match(sc, /node ops\/reports\/scoreboard\.mjs/);
-  assert.match(sc, /curl --fail[^\n]*-o site\/public\/scoreboard\.json "\$PUBLIC_SITE_URL\/scoreboard\.json"/);
-});
-
-
 test('production runs once a day: no rebuild-chain, no job that re-dispatches it (owner 12-17 "we can do once a day")', async () => {
   const { existsSync } = await import('node:fs');
   assert.ok(!existsSync(new URL('../../.github/workflows/rebuild-chain.yml', import.meta.url)), 'rebuild-chain.yml must stay deleted');

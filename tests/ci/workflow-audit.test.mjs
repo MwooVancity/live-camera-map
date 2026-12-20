@@ -28,7 +28,7 @@ console.log(`workflow-audit: ${Object.keys(wfs).length} workflows OK`);
   assert.match(h, /cron: '\d+ \d+ \* \* \*'/, 'health once a day');
   assert.match(h, /live-check\.mjs https:\/\/godsatlas\.com/);
   assert.match(h, /healthcheck\.mjs "\$\{HEALTH_BASE_URL:-https:\/\/live\.godsatlas\.com\}"/, 'map host always checked');
-  for (const f of ['rollback-drill.yml', 'gev-install-test.yml']) assert.doesNotMatch(wfs[f], /^\s*(schedule|push|pull_request|workflow_run):/m, f + ' is hand-started only');
+  for (const f of ['rollback-drill.yml']) assert.doesNotMatch(wfs[f], /^\s*(schedule|push|pull_request|workflow_run):/m, f + ' is hand-started only');
 }
 
 // 12-17 reviewer: an approved route answering 403 must fail the post-deploy health check.
