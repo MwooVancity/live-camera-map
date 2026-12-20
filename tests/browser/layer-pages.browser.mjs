@@ -87,7 +87,7 @@ await Promise.all(Array.from({ length: 4 }, async () => {
       const wantTok = want.get('layer') ? LAYERS.find((l) => l.id === want.get('layer'))?.token : null;
       await Promise.all([page.waitForURL((u) => !u.href.startsWith(SITE + route), { timeout: 30000 }).catch(() => {}), cta.click({ timeout: 15000 }) /* 12-19: 4 software-drawn globes at once slow the runner; alone the click lands in 16 s (wildfire probe) */.catch(() => {})]);
       // run 50613001712: after a fixed 12 s, 5 of 26 shots showed a white globe and 6 the loading screen (software drawing is slow); a real browser drew those maps. Wait for the engine itself.
-      await page.waitForFunction(() => document.getElementById('loading-screen')?.classList.contains('hidden') && window.__godsEyeView?.viewer?.scene?.globe?.tilesLoaded === true, null, { timeout: 60000, polling: 500 }).catch(() => errors.push('globe not fully drawn after 60 s'));
+      await page.waitForFunction(() => document.getElementById('loading-screen')?.classList.contains('hidden') && window.__godsEyeView?.viewer?.scene?.globe?.tilesLoaded === true, null, { timeout: 20000, polling: 500 }).catch(() => errors.push('globe not fully drawn after 20 s')); // 12-20 review: 60 s per page doubled shard time (22 min of a 40 min limit)
       globe = page.url().replace(SITE, '');
       // 12-18: /map/ hands the visitor to the full engine (its own page) with the layer set
       const h = new URLSearchParams(page.url().split('#')[1] || ''), tokens = (h.get('l') || '').split('.').filter(Boolean); // the engine joins layer tokens with '.' (gev/src/data/layerState.test.mjs:524)

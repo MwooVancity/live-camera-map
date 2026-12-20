@@ -34,6 +34,6 @@ if (mode === '--live') {
   mkdirSync(out, { recursive: true });
   // 1480 of 1600: leaves out the globe's own small "Data attribution" link, whose credits the page writes out
   for (const [i, size] of [1480, 800].entries()) await sharp(png).extract({ left: 60, top: 60, width: 1480, height: 1480 }).resize(size, size).webp({ quality: 80 }).toFile(fileURLToPath(new URL(names[i], out)));
-  for (const f of readdirSync(out)) if (!names.includes(f)) rmSync(new URL(f, out));
+  for (const f of readdirSync(out)) if (/^home-\d{4}-\d{2}-\d{2}(-800)?\.webp$/.test(f) && !names.includes(f)) rmSync(new URL(f, out));
   console.log('wrote ' + names.join(', '));
 }

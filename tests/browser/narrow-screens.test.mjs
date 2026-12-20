@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
-const dist = new URL('../../site/dist/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+import { fileURLToPath } from 'node:url';
+const dist = fileURLToPath(new URL('../../site/dist/', import.meta.url));
 const { LAYERS, layerPage } = await import('../../site/src/lib/layers.mjs');
 let chromium = null; try { chromium = createRequire(new URL('../../site/package.json', import.meta.url))('playwright').chromium; } catch { /* no browser library: skipped below */ }
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2' };
