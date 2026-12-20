@@ -98,8 +98,24 @@ test('map page: works without JS, fallback when no engine, iframe is the engine 
   assert.ok(/<noscript>/.test(map) && map.includes('href="/layers/"'), 'the layer pages are linked without JS');
   const built = (await renderPages(['/map/'], { PUBLIC_GEV_EMBED_URL: 'https://gev.example/app?x=1#h' })).get('/map/');
   const src = built.match(/<iframe[^>]*\bsrc="([^"]+)"/)[1];
-  assert.equal(src.replace(/&#38;|&amp;/g, '&'), 'https://gev.example/app?embed=1#v=2&lat=35&lon=-82.5&alt=23000000&heading=360&pitch=-90&roll=0&style=normal&l=c&sc=0', 'embed mode (the full engine refuses framing) on its default imagery (no map=osm)');
+  assert.equal(src.replace(/&#38;|&amp;/g, '&'), 'https://gev.example/app?embed=1', 'embed mode (the full engine refuses framing) on its default imagery (no map=osm)');
   assert.match(built, /<iframe[^>]*sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"/);
+});
+
+test('pages built the way production builds them promise no layer that was taken out', async () => {
+  const live = await renderPages(['/', '/map/', '/privacy/', '/layers/flights/'], { PUBLIC_GEV_EMBED_URL: 'https://live.godsatlas.com/' });
+  assert.match(live.get('/privacy/'), /Live layers such as flights are fetched by that server/, 'the sentence only a production build shows');
+  for (const [route, html] of [...pages, ...live]) assert.doesNotMatch(html, /military aircraft/i, route);
+});
+
+test('globe buttons: no welcome card and no layer named (the loading screen waits for each: 11.2 s with cameras, 3.1 s without)', async () => {
+  const home = (await renderPages(['/'], { PUBLIC_GEV_EMBED_URL: 'https://gev.example/app?x=1#h' })).get('/');
+  const links = [...home.matchAll(/href="(https:\/\/gev\.example[^"]*)"/g)].map((m) => m[1]);
+  assert.ok(links.length >= 1 && links.every((l) => l === 'https://gev.example/app?welcome=0'), links.join(' '));
+  const map = (await renderPages(['/map/'], { PUBLIC_GEV_EMBED_URL: 'https://gev.example/app?x=1#h' })).get('/map/');
+  assert.equal(map.match(/<a class="cta" href="([^"]*)"[^>]*>Full screen with layers/)[1], 'https://gev.example/app?welcome=0');
+  const src = readFileSync('src/pages/map/index.astro', 'utf8');
+  assert.match(src, /location\.replace\([^;]*layerHash\(layer\) : GLOBE_START\)/, '/map/ hands a visitor over with the same start');
 });
 
 test('footer credit lines come from sources.json (one place): Finland and Quebec attribution appear on every page', () => {

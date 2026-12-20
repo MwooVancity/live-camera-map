@@ -87,4 +87,4 @@ Empty or broken image box; image unrelated to its heading; home over 3,376 px at
 Done: home, globe, layer pages, hubs. Next: see plan.md.
 
 ## 10. Open owner choices
-Look = engine tokens (section 2), not an owner pick. New logo: being designed (plan.md).
+Look = engine tokens (section 2), not an owner pick. Logo: a desk globe in the engine's cyan (site/public/logo.svg, favicon.svg; 12-20). It must never look like an eye, the engine's own mark.

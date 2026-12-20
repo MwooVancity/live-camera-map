@@ -23,3 +23,9 @@ test('site state: live', () => {
   assert.ok(siteProblems('User-agent: *\nDisallow: /\n', full, 404, 'live').length);
   assert.ok(siteProblems('', empty, 404, 'live').length);
 });
+test('live: a page that only forwards must stay hidden, and the list is the site list', async () => {
+  const { NEVER_INDEXED } = await import('../../ops/deploy/live-check.mjs'), { pageList } = await import('../../site/src/lib/pages.mjs');
+  assert.deepEqual(NEVER_INDEXED, pageList().filter((p) => !p.indexable).map((p) => p.route));
+  assert.deepEqual(pageProblems('/map/', 200, hidden(''), 'live'), []);
+  assert.ok(pageProblems('/map/', 200, '<html><head></head></html>', 'live').some((x) => /must stay out/.test(x)));
+});

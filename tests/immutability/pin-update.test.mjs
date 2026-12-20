@@ -18,3 +18,17 @@ test('the checked-out engine is the pinned commit, unchanged', { skip: !!process
   assert.equal(execFileSync('git', ['-C', GEV, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), pin);
   assert.equal(execFileSync('git', ['-C', GEV, 'status', '--porcelain'], { encoding: 'utf8' }).trim(), '', 'engine checkout has edits');
 });
+
+test('the military source is left out: the engine still has that one line, and still reads null as "not configured"', async () => {
+  const { leaveOutMilitary, SOURCES_FILE, MILITARY_LINE } = await import('../../ops/deploy/gev-static.vite.config.mjs'), { readFileSync } = await import('node:fs');
+  const src = readFileSync(join(GEV, SOURCES_FILE), 'utf8'), out = leaveOutMilitary().transform(src, 'C:\\x' + SOURCES_FILE.replaceAll('/', '\\') + '?v=1');
+  assert.equal(src.split(MILITARY_LINE).length, 2, 'the line moved: Military Flights fails in red again for every visitor');
+  assert.equal(out.code, src.replace(MILITARY_LINE, 'military: null,'));
+  assert.equal(leaveOutMilitary().transform(src, '/src/other.js'), null);
+  const { resolveCatalogSources } = await import((await import('node:url')).pathToFileURL((await import('node:path')).resolve(GEV, 'src/app/sourceComposition.js')).href);
+  assert.equal(resolveCatalogSources({ military: null }).isConfigured('military'), false);
+});
+test('the build really uses both changes', () => {
+  const cfg = readFileSync(new URL('../../ops/deploy/gev-static.vite.config.mjs', import.meta.url), 'utf8');
+  assert.match(cfg, /plugins: \[stubRestricted\(\), leaveOutMilitary\(\), /);
+});

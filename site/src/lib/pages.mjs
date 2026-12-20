@@ -5,7 +5,7 @@ import { LAYERS, layerPage } from './layers.mjs';
 export function pageList() {
   const out = [
     { route: '/', kind: 'home', indexable: true, lastmod: '2026-12-20' },
-    { route: '/map/', kind: 'map', indexable: true, lastmod: '2026-12-20' },
+    { route: '/map/', kind: 'map', indexable: false }, // it only forwards to the globe: a search result would open an empty step
     { route: '/sources/', kind: 'sources', indexable: true, lastmod: '2026-12-20' },
     { route: '/globe/', kind: 'explainer', indexable: true, lastmod: '2026-12-20' },
     { route: '/argos-atlas-alternative/', kind: 'explainer', indexable: true, lastmod: '2026-12-20' }, // owner 2026-12-06: indexed

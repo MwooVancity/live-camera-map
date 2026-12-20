@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Page not found | God's Atlas" description="This page does not exist." route="/404/" noindex={true}>
+<Base title="Page not found | God's Atlas" description="This page does not exist." route="/404/" noindex={true} crumbs={[{ name: 'Page not found', route: '/404/' }]}>
   <h1>Page not found</h1>
   <p><a href="/layers/">Browse the layers</a> or <a href="/map/">open the map</a>.</p>
 </Base>

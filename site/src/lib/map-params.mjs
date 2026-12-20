@@ -18,9 +18,10 @@ export const altFromZoom = (lat, z) => Math.max(200, Math.round(((1000 * 156543 
 // The GEV share-hash form, verified in gev/scripts/qa-stories.mjs ('v=2&lat=20&lon=10&alt=2500000&...') and gev/src/share/viewCodec.js (fields lat, lon, alt).
 // The engine only honours map=osm when the share hash is complete (checked in a browser 2026-11-24); a partial hash falls back to its default Esri imagery, whose use terms are unknown.
 // sc=0: GEV's round scope mask off, it hid the corners of the map (human-testing finding 6; looked at 2026-11-28)
-const BASEMAP = 'heading=360&pitch=-90&roll=0&style=normal&l=c&sc=0'; // owner 12-18: engine default imagery (Esri), no map=osm
+// No l=c (every camera) since 12-20: the engine's loading screen waits for each layer in the link, 11.7 s with cameras against 6.5 s without (median of 3).
+const BASEMAP = 'heading=360&pitch=-90&roll=0&style=normal&sc=0'; // owner 12-18: engine default imagery (Esri), no map=osm
 // an=: the engine's own pin at the asked place (gev/src/view/index.js ANNOTATION_PARAM, type 'pin'), so the visitor sees exactly where they asked for.
 // pin: false for an area view (a camera page's middle point is not a place the visitor asked for)
+export const GLOBE_START = '?welcome=0'; // the engine's own start (its default live layers) without its welcome card (owner 12-13: no pop-ups). Never name layers here: the loading screen waits for them
 export const gevHash = ({ lat, lon, z, pin = true }) => `#v=2&lat=${lat}&lon=${lon}&alt=${altFromZoom(lat, z)}&${BASEMAP}${pin ? `&an=${encodeURIComponent(JSON.stringify([{ type: 'pin', latitude: lat, longitude: lon }]))}` : ''}`;
-export const defaultGevHash = `#v=2&lat=35&lon=-82.5&alt=23000000&${BASEMAP}`;
 

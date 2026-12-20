@@ -20,5 +20,6 @@ test('engine reads the place link as camera there plus one pin there', () => {
   const q = new URLSearchParams(gevHash({ lat: 49.2827, lon: -123.1207, z: 11 }).slice(1));
   const v = viewFromParams(q);
   assert.equal(+v.camera.lat.toFixed(4), 49.2827);
+  assert.deepEqual(v.layers ?? [], [], 'a place link switches no layer on: the loading screen would wait for it');
   assert.deepEqual(annotationsFromParams(q), [{ type: 'pin', latitude: 49.2827, longitude: -123.1207 }]);
 });

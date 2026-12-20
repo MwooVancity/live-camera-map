@@ -60,9 +60,9 @@
     },
     {
       "id": "deny-built-restricted-data",
-      "pattern": "^/assets/(cable-geo|landing-point-geo|ucs_satellites|imaging_sensors|cctv_ground_heights|ucsSatellites|imagingSensors)-[A-Za-z0-9_-]{8}[.](json|js)",
+      "pattern": "^/assets/(cable-geo|landing-point-geo|cctv_ground_heights)-[A-Za-z0-9_-]{8}[.](json|js)",
       "probe": "/assets/cable-geo-AAAAAAAA.json",
-      "reason": "vite build turns the restricted local_data files (TeleGeography CC BY-NC-SA, UCS, imaging sensors, cctv ground heights) into hashed /assets/ files; the /src/ carve-outs above no longer reach them under vite preview"
+      "reason": "vite build turns the restricted local_data files (TeleGeography CC BY-NC-SA, cctv ground heights) into hashed /assets/ files; the /src/ carve-outs above no longer reach them under vite preview"
     }
   ],
   "pathCharset": "[A-Za-z0-9_@.+~=,/-]",

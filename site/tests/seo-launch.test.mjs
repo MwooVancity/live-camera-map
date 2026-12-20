@@ -36,6 +36,10 @@ test('robots.txt allows crawling and names the sitemap', async () => {
   assert.match(r, /Allow: \//); assert.doesNotMatch(r, /Disallow: \/\s/); assert.match(r, new RegExp(`Sitemap: ${ORIGIN}/sitemap.xml`));
 });
 
+test('/map/ only forwards to the globe: kept out of search at launch', async () => {
+  const { pageList } = await import('../src/lib/pages.mjs');
+  assert.deepEqual(pageList().filter((p) => !p.indexable).map((p) => p.route), ['/map/']);
+});
 test('sitemap: only godsatlas.com URLs, each page indexable with a self canonical', async () => {
   const { locs, pages } = await get();
   assert.ok(locs.length > 20, 'sitemap lists pages');

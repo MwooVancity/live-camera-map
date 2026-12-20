@@ -282,3 +282,8 @@ test('B15 /src/data/fixtures/ is denied by nginx and by the JSON mirror', () => 
     assert.equal(jsonAllows(real.allow, 'GET', p), false, 'JSON allows ' + p);
   }
 });
+test('the list of refused built data files is the same in the allowlist and in nginx', async () => {
+  const { readFileSync } = await import('node:fs'), at = (p) => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
+  const names = at('data/proxy-allowlist.json').match(/"id": "deny-built-restricted-data",\s*"pattern": "\^\/assets\/\(([^)]+)\)/)[1];
+  assert.ok(at('ops/proxy/nginx.allowlist.conf').includes(`"~^/assets/(${names})-`), 'nginx refuses a different list than ' + names);
+});

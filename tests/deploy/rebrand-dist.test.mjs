@@ -127,3 +127,34 @@ test('the image build runs the check: vite build, then rebrand-dist, in one RUN 
     assert.ok(d.includes(`ARG ${k}=`), k); assert.ok(d.includes(`${k}="$${k}"`), k); assert.ok(pv.includes(`\n        ${k}: `), k);
   }
 });
+
+test('the build deletes only data that is switched off: an approved pack the engine asks for stays', async () => {
+  const fs = await import('node:fs'), os = await import('node:os'), path = await import('node:path');
+  const { stripRestricted, RESTRICTED_SOURCES } = await import('../../ops/deploy/rebrand-dist.mjs');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'strip-')), assets = path.join(dir, 'assets');
+  fs.mkdirSync(assets);
+  const stay = ['imagingSensors-DX0QEdq0.js', 'imaging_sensors-AAAAAAAA.js', 'ucsSatellites-AAAAAAAA.js', 'ucs_satellites-AAAAAAAA.json'], go = ['cable-geo-AAAAAAAA.json', 'landing-point-geo-AAAAAAAA.json', 'cctv_ground_heights-AAAAAAAA.json'];
+  for (const f of [...stay, ...go]) fs.writeFileSync(path.join(assets, f), '1');
+  stripRestricted(dir);
+  assert.deepEqual(fs.readdirSync(assets).sort(), [...stay].sort());
+  fs.rmSync(dir, { recursive: true });
+  // the licence rows decide: no folder of a switched-on, approved source is on the delete list
+  const raw = JSON.parse(fs.readFileSync(new URL('../../data/source-permissions.json', import.meta.url), 'utf8')), rows = Array.isArray(raw) ? raw : raw.sources;
+  const on = rows.filter((r) => r.enabled && r.folder).map((r) => 'src/data/local_data/' + r.folder.replace(/\/$/, ''));
+  assert.ok(on.includes('src/data/local_data/imaging_sensors'), 'the sensor pack row is on');
+  assert.deepEqual(RESTRICTED_SOURCES.filter((s) => on.includes(s)), []);
+});
+
+test('the engine eye leaves the home-screen icons too: ours by name, an unknown one is dropped', async () => {
+  const fs = await import('node:fs'), os = await import('node:os'), path = await import('node:path');
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'icons-')), NEED = ['icon-180.png', 'icon-192.png', 'icon-32.png', 'icon-512-maskable.png', 'icon-512.png'];
+  fs.mkdirSync(path.join(d, 'icons')); fs.writeFileSync(path.join(d, 'index.html'), '<h1>x</h1>');
+  for (const f of [...NEED, 'icon-new.png']) fs.writeFileSync(path.join(d, 'icons', f), 'engine eye');
+  rebrandDist(d);
+  assert.deepEqual(fs.readdirSync(path.join(d, 'icons')).sort(), NEED);
+  for (const f of NEED) {
+    const b = fs.readFileSync(path.join(d, 'icons', f)), size = Number(f.match(/\d+/)[0]);
+    assert.equal(b.toString('latin1', 1, 4), 'PNG', f); assert.deepEqual([b.readUInt32BE(16), b.readUInt32BE(20)], [size, size], f);
+  }
+  fs.rmSync(d, { recursive: true });
+});

@@ -32,5 +32,8 @@
 /layers/news/:page/ /layers/news/ 301
 /layers/ships/:page/ /layers/ships/ 301
 /layers/flights/:page/ /layers/flights/ 301
+/layers/air-quality /layers/ 301
 /layers/air-quality/* /layers/ 301
+/layers/military-aircraft /layers/flights/ 301
+/layers/military-aircraft/* /layers/flights/ 301
 /layers/trains/:page/ /layers/trains/ 301

@@ -3,6 +3,7 @@
 import { fileURLToPath } from 'node:url';
 
 export const PAGES = ['/', '/map/', '/layers/', '/sources/'];
+export const NEVER_INDEXED = ['/map/']; // only forwards to the globe (site/src/lib/pages.mjs); the test keeps the two lists equal
 export const MISSING = '/live-check-no-such-page-404/';
 const BRAND = /god.?s\s*eye/i; // covers text, attributes and iframe title="..."
 const NOINDEX = /<meta[^>]+name=["']robots["'][^>]*content=["'][^"']*noindex/i;
@@ -12,7 +13,9 @@ export function pageProblems(path, status, html, launch) {
   if (status !== 200) p.push(`${path}: status ${status}`);
   if (BRAND.test(html)) p.push(`${path}: shows the banned brand words (${html.match(BRAND)[0]})`);
   const hidden = NOINDEX.test(html);
-  if (launch === 'live' && hidden) p.push(`${path}: noindex meta while LAUNCH is live`);
+  const keepOut = NEVER_INDEXED.includes(path);
+  if (launch === 'live' && hidden && !keepOut) p.push(`${path}: noindex meta while LAUNCH is live`);
+  if (launch === 'live' && status === 200 && !hidden && keepOut) p.push(`${path}: open to search, it must stay out`);
   if (launch !== 'live' && status === 200 && !hidden) p.push(`${path}: no noindex meta while hidden`);
   return p;
 }

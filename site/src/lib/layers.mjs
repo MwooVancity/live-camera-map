@@ -1,7 +1,8 @@
 // THE layer list: the engine's own layers that run on our map, one page each. Owner 2026-12-20: "We just need to literally host the engine."
 // token = the engine's share-link token (src/data/layerState.js in the engine; tests/registry/layer-links-engine.test.mjs checks every one).
 // Left out 12-20 after looking at the live globe: air-quality (one or two dots after 20 s: our key reads a few stations at a time) and
-// recent-imagery (the frame has no day picker, so it shows the plain map). Both are still in the full globe's own layer list.
+// recent-imagery (the frame has no day picker, so it shows the plain map); military aircraft (adsb.lol never answers the engine's client
+// name, EDGE-CASES.md). All three are still in the full globe's own layer list.
 // source = who provides the data, as the engine's DATA_SOURCES.md names it. No data is copied here: the engine fetches it.
 export const TOPICS = ['Earth and hazards', 'Weather and air', 'Transport', 'Space', 'Sea and nature', 'Places and news'];
 const [EARTH, WEATHER, MOVE, SPACE, SEA, PLACES] = TOPICS;
@@ -24,8 +25,6 @@ export const LAYERS = [
     lead: 'Tropical storms with a current advisory: where they are and where they are forecast to go.', not: 'When no storm has an advisory, the globe shows none. Follow your national weather service, not this page.' },
   { id: 'flights', slug: 'flights', topic: MOVE, token: 'f', name: 'Live flight tracker', words: 'flight tracker planes aircraft', note: 'aircraft worldwide', source: 'OpenSky Network, with adsb.lol',
     lead: 'Aircraft in the air worldwide. Pick one to see its height and speed.', not: 'Positions come from each aircraft’s own radio, picked up by volunteers; some aircraft are not received. Not for navigation.' },
-  { id: 'military', slug: 'military-aircraft', topic: MOVE, token: 'm', name: 'Military aircraft', words: 'military planes jets tankers', note: 'aircraft broadcasting their position', source: 'adsb.lol', at: [38.9, -77.0, 3000000],
-    lead: 'Military aircraft that broadcast their own position, on a 3D globe.', not: 'Only aircraft with their radio on and a volunteer receiver near them are shown.' },
   { id: 'ais-live-vessels', slug: 'ships', topic: MOVE, token: 'a', name: 'Ship tracker', words: 'ships vessels boats marine traffic ais', note: 'ships in 14 busy-water areas', source: 'Open Waters AIS', credit: 'openwaters-ais', at: [51, 1.5, 1500000],
     lead: 'Ships broadcasting their position in 14 busy-water areas, among them the English Channel, Singapore and New York.', not: 'The open ocean is not covered, and some ships switch their radio off. Not for navigation.' },
   { id: 'rail', slug: 'trains', topic: MOVE, token: '02', name: 'Live train map', words: 'trains railway rail', note: 'trains in Finland, Norway, Spain, the US and more', source: 'the railways’ own open feeds', at: [60.5, 25, 900000],
@@ -65,5 +64,5 @@ export const layerPage = (l) => `/layers/${l.slug}/`;
 // /map/?layer=<id>: only an id in the list above; anything else is no layer
 export const layerOf = (search) => LAYERS.find((l) => l.id === new URLSearchParams(search).get('layer')) || null;
 export const layerUrl = (l) => `/map/?layer=${l.id}`;
-// same complete hash as map-params.mjs, with one layer instead of the cameras
+// same complete hash as map-params.mjs, with one layer
 export const layerHash = ({ token, at: [lat, lon, alt] = [35, -82.5, 23000000] }) => `#v=2&lat=${lat}&lon=${lon}&alt=${alt}&heading=360&pitch=-90&roll=0&style=normal&l=${token}&sc=0`;

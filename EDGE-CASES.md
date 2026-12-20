@@ -2,19 +2,22 @@
 
 Every edge case named in a reply goes here the same turn (owner 12-13). Each line: what breaks | guard or fix | status. Closed ones were removed 12-20 (git history has them).
 
-## Engine or upstream faults (no workaround, rule 1)
+## Engine or upstream faults (no workaround without Mike's yes, rule 1)
 - Chat and voice show "Could not connect": the engine wants an AI key in the server env. | Owner decision (plan.md) | open
 - HUD says "SGP4 DEGRADED": our proxy refuses /api/satellites/classified (SeeSat-L, off by owner decision). | Stays while it is off | accepted
 - /api/rail/paths/<feed> 404 x31 and /api/fire-perimeters/inciweb 502 x52 in browser run 50178158529. Layers still drew. | Recheck on the next run | open
 - /api/terrain/heights 502 x23 of 69 on one phone visit (12-17). | Engine's upstream; recheck | open
-- "LOAD FAILED" tag appeared once beside the time-slider frames; cause not found. | Watch the browser run | open
 - Overpass "temporarily unavailable" banner, shipwreck panel titled with a raw id, stacked cards, long stems at whole-globe view. | Kept as the engine draws them (owner 12-14) | accepted
 - Whale panel shows "iNaturalist HTTP 403": that route also serves non-commercial records, so we refuse it; whales come from Acartia only. | accepted
 - Earthquakes are one engine primitive: the browser test cannot click a single quake. | Test zooms at screen centre | accepted
 - Air quality shows one or two stations after 20 s (live, 12-20: 4 of 47 to 435 read per look): the free OpenAQ key is limited. | No page for it; the layer stays in the globe | accepted
 - Austin cameras empty: the engine's address (data.austintexas.gov/api/views/b4k4-adkb/rows.json) answers 410 Gone; the city's /resource/b4k4-adkb.json answers 200 (both read 12-20). | Upstream fix; reporting it on their GitHub needs Mike's yes. /sources/ says a network can be empty | open
-- Military aircraft blank on the live globe (12-20 08:30 UTC): /api/military answers 502 after 12 s, twice; api.adsb.lol/v2/mil answered 200 in 0.8 s from another address. Cause between our server and adsb.lol not found. | Re-test once after the next server deploy; if still 502, read the server log, then take the page out | open
-- Looked at 12-20, all 27 layer links on the live globe: 25 drew data, hurricanes had none to draw (feed: 0 storms), military failed (line above). | Weekly browser run | accepted
+- Military aircraft and GPS interference do not work: adsb.lol never answers the engine's client names (gods-eye-view-adsblol-proxy/1.0, gods-eye-view-gnss-integrity/1.0: no reply in 14 s from our server or a laptop, 12-20); curl's and Node's own names get 200 in under 0.4 s. | Page removed, /globe/ names both. No other name sent to get round it; reported 12-20 as bilawalsidhu/gods-eye-view issue 2589 | open
+- The engine starts Military Flights by itself, so every visitor saw a red "LOAD FAILED" 8 to 17 s after opening the globe (live, 12-20). | Mike said yes 12-20: our build leaves that source out (ops/deploy/gev-static.vite.config.mjs); tests/immutability/pin-update.test.mjs turns red if the engine moves the line | open until seen live
+- Flights have no spare: the engine's fallback when OpenSky fails is adsb.lol with a name of the same kind (gods-eye-view-adsblol-regional-fallback/1.0, not tested). | Red run when flights have under 100 rows | open
+- The engine's loading screen stays until every layer in the link has loaded; cameras are slow (camera page 11.7 to 21.6 s, 12-20). | Our globe button and place links name no layer. The button: the engine then starts live layers of its own choice (seen 12-20: flights, satellites, storms). The camera page keeps the wait | open
+- A city search opens a plain map with a pin and no layers (12-20; before, every camera was on and it took 11.7 s, now 6.5 s). | The engine's panel says "Turn on layers to see what is around"; chosen for speed, most cities have no camera | accepted
+- Looked at 12-20, all 27 layer links on the live globe: 25 drew data, hurricanes had none to draw (feed: 0 storms), military failed (its own line in this list). | Weekly browser run | accepted
 
 ## Ours
 - A network the engine drops or that stops answering leaves the globe until it is back. | Engine behaviour; count in /api/cctv/sources after each engine update | accepted

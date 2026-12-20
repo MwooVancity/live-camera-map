@@ -5,17 +5,17 @@ import { SITE_URL, SITE_NAME } from '../config.mjs';
 import { newestShot } from '../lib/home-now.mjs';
 import { LAYERS, layerPage } from '../lib/layers.mjs';
 import { readdirSync, existsSync } from 'node:fs';
-import { defaultGevHash } from '../lib/map-params.mjs';
+import { GLOBE_START } from '../lib/map-params.mjs';
 // 12-18: the full engine (layer panel, search, controls) runs on its own page; it refuses to be framed, so the main button goes straight to it
 const engineHome = (import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim().split(/[?#]/)[0];
-const openGlobe = engineHome ? engineHome + defaultGevHash : '/map/';
+const openGlobe = engineHome ? engineHome + GLOBE_START : '/map/';
 const SHOT = newestShot(existsSync('public/globe-shots') ? readdirSync('public/globe-shots') : []);
 const TOP = ['earthquakes', 'flights', 'ais-live-vessels', 'weather-radar', 'weather-cyclones', 'satellites', 'local-firms', 'cctv'].map((id) => LAYERS.find((l) => l.id === id));
 ---
 <Base title={`Explore the live world on one globe | ${SITE_NAME}`} description="See what's happening across Earth and find places and events on one interactive globe. Free, no account." route="/" ld2={{ '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/', isAccessibleForFree: true }}>
   <section class="h-hero">
     <h1>Explore the live world.</h1>
-    <p class="h-lead">See what's happening across Earth and find places and events on one interactive globe.</p>
+    <p class="h-lead">See what's happening across Earth and find places and events on one interactive globe. Free, no account.</p>
     <p class="h-act"><a class="cta" href={openGlobe}>Open the 3D globe</a></p>
     {SHOT && <figure class="h-globe"><a href={openGlobe}><img data-own src={SHOT.src} width="480" height="477" alt="Our 3D globe showing recent earthquakes, each marked with its magnitude" /></a><figcaption>Earthquake layer on our globe, captured {SHOT.date}. Map © OpenStreetMap contributors; night lights NASA Earth Observatory / GIBS (VIIRS Black Marble)</figcaption></figure>}
   </section>

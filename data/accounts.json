@@ -1,9 +1,9 @@
 {
-  "_rule": "Before any sign-up or key request: read this file, run gh secret list, AND search the owner Gmail for the site's domain. Owner 12-15: 'how do we make sure we're actually sure'. 12-15 I opened a Swiss sign-up that already existed (12-11). Passwords never stored here; keys only as GitHub secrets.",
+  "_rule": "Before any sign-up or key request: read this file, run gh secret list, AND search the owner Gmail for the site's domain. Owner 12-15: 'how do we make sure we're actually sure'. 12-15 I opened a Swiss sign-up that already existed (12-11). Passwords never stored here; keys only as GitHub secrets. This repo is public: write 'owner' for the owner's address, never the address.",
   "accounts": [
     {
       "service": "NREL / NLR developer (US EV chargers, AFDC)",
-      "email": "mwoo778@gmail.com",
+      "email": "owner",
       "since": "2026-12-15",
       "proof": "Gmail 'Your developer.nlr.gov API key' 12-15",
       "key": "emailed",
@@ -12,7 +12,7 @@
     },
     {
       "service": "Trafikverket Open API (Sweden)",
-      "email": "mwoo778@gmail.com",
+      "email": "owner",
       "since": "2026-12-06",
       "proof": "Gmail 'Activate account' 12-06; key 'godsatlas' created 12-15",
       "key": "on Mina system page",
@@ -21,7 +21,7 @@
     },
     {
       "service": "Bus Open Data Service (UK buses)",
-      "email": "mwoo778@gmail.com",
+      "email": "owner",
       "since": "2026-12-15",
       "proof": "Gmail 'Confirm your email address' 12-15; owner logged in",
       "key": "Account settings page",
@@ -30,7 +30,7 @@
     },
     {
       "service": "opentransportdata.swiss API Manager",
-      "email": "mwoo778@gmail.com",
+      "email": "owner",
       "since": "2026-12-11",
       "proof": "Gmail 'Welcome to our self service API Manager' 12-11",
       "key": "saved 2026-12-11",
@@ -39,7 +39,7 @@
     },
     {
       "service": "TDX Taiwan",
-      "email": "mwoo778@gmail.com",
+      "email": "owner",
       "username": "godsatlas",
       "since": "2026-12-08",
       "proof": "Gmail membership approved 12-08",
@@ -75,9 +75,9 @@
     },
     {
       "service": "BarentsWatch (Norway ships)",
-      "email": "mwoo778@gmail.com",
+      "email": "owner",
       "since": "2026-12-15",
-      "proof": "AIS-API client mwoo778@gmail.com:godsatlas created 12-15 22:48 (Min side page read)",
+      "proof": "AIS-API client owner:godsatlas created 12-15 22:48 (Min side page read)",
       "key": "client id saved; client secret = owner password",
       "secret": "BARENTSWATCH_CLIENT_ID + BARENTSWATCH_CLIENT_SECRET",
       "secretSet": true

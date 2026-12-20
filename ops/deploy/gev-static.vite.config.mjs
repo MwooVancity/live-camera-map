@@ -1,4 +1,4 @@
-// External vite config for the live map build (docker-compose.preview.yml): GEV's own config, plus one thing. Run with cwd = the GEV checkout:
+// External vite config for the live map build (docker-compose.preview.yml): GEV's own config, plus two things (restricted data stubbed, the military source left out). Run with cwd = the GEV checkout:
 //   npx vite build --config <this file>      (GEV_DIR = absolute path of that checkout)
 // GEV compiles the Bhote Koshi coordinates (CC BY-NC 4.0, mustNotShip: gev/public/events/bhote-koshi-2026/README.md) into the main
 // bundle, so deleting events/ is not enough. Those two data modules are swapped for empty stand-ins at load time; no file in gev/ changes.
@@ -24,9 +24,22 @@ export const stubRestricted = () => ({
   },
 });
 
+// Mike 2026-12-20, yes: adsb.lol never answers the engine, and the engine starts Military Flights by itself, so every visitor saw a red LOAD FAILED.
+// The engine lets a host leave a source out (null = "not configured", src/app/sourceComposition.js); it then never starts that layer. One line, built copy only.
+// If an engine update moves the line the build goes on unchanged and tests/immutability/pin-update.test.mjs turns red.
+export const SOURCES_FILE = '/src/standalone/layerSources.js', MILITARY_LINE = 'military: createMilitarySource(),';
+export const leaveOutMilitary = () => ({
+  name: 'ga-leave-out-military',
+  enforce: 'pre',
+  transform(code, id) {
+    if (!id.split('?')[0].replace(/\\/g, '/').endsWith(SOURCES_FILE)) return null;
+    return code.includes(MILITARY_LINE) ? { code: code.replace(MILITARY_LINE, 'military: null,'), map: null } : null;
+  },
+});
+
 export default async (env) => {
   const gev = process.env.GEV_DIR || process.cwd();
   const base = (await import(pathToFileURL(join(gev, 'server/standalone/vite.config.js')).href)).default;
   const config = await (typeof base === 'function' ? base(env) : base);
-  return { ...config, plugins: [stubRestricted(), ...(config.plugins || [])] };
+  return { ...config, plugins: [stubRestricted(), leaveOutMilitary(), ...(config.plugins || [])] };
 };

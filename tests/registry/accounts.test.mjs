@@ -8,6 +8,7 @@ test('every account row has a service and proof; no secrets stored', () => {
   assert.match(f._rule, /search the owner Gmail/);
   for (const a of f.accounts) {
     assert.ok(a.service && a.proof, `row needs service + proof: ${JSON.stringify(a)}`);
+    assert.doesNotMatch(JSON.stringify(a), /@(gmail|outlook|hotmail|yahoo|icloud)\./i, `this repo is public, write 'owner': ${a.service}`);
     assert.doesNotMatch(JSON.stringify(a), /password"\s*:|[A-Za-z0-9]{32,}/, `no password or key value: ${a.service}`);
   }
 });

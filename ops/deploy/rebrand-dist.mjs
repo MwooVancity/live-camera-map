@@ -40,10 +40,11 @@ export const BRAND = [
 ];
 export function rebrand(text) { return BRAND.reduce((s, [re, to]) => s.replace(re, to), text); }
 
-// Same list as deny-built-restricted-data in data/proxy-allowlist.json (plus the camelCase loader chunks it also names).
-const RESTRICTED_NAME = /(^|\/)(cable-geo|landing-point-geo|ucs_satellites|imaging_sensors|cctv_ground_heights)(-[A-Za-z0-9_-]{8})?\.(json|js|geojson)$|(^|\/)(ucsSatellites|imagingSensors)-[A-Za-z0-9_-]{8}\.(json|js)$|(^|\/)events(\/|$)|telegeography_submarine_cables/;
+// Same list as deny-built-restricted-data in data/proxy-allowlist.json. The UCS satellite and imaging sensor packs are approved (2026-11-24) and ship:
+// until 12-20 this line still deleted them, so the live globe asked for imagingSensors-*.js and got 404.
+const RESTRICTED_NAME = /(^|\/)(cable-geo|landing-point-geo|cctv_ground_heights)(-[A-Za-z0-9_-]{8})?\.(json|js|geojson)$|(^|\/)events(\/|$)|telegeography_submarine_cables/;
 // Source files (inside the GEV checkout) whose CONTENT must not be anywhere in the output, under any name.
-export const RESTRICTED_SOURCES = ['src/data/local_data/telegeography_submarine_cables', 'src/data/local_data/ucs_satellites', 'src/data/local_data/imaging_sensors', 'src/data/local_data/cctv_ground_heights', 'public/events'];
+export const RESTRICTED_SOURCES = ['src/data/local_data/telegeography_submarine_cables', 'src/data/local_data/cctv_ground_heights', 'public/events'];
 const relOf = (base, f) => relative(base, f).split(sep).join('/');
 const sha = (b) => createHash('sha256').update(b).digest('hex');
 
@@ -125,6 +126,9 @@ export function rebrandDist(dir) {
   // owner 12-16: our logo, never the engine's eye (SPEC S28)
   const OUR_LOGO = new URL('../../site/public/logo.svg', import.meta.url);
   for (const f of ['logo.svg', 'favicon.svg']) if (existsSync(join(dir, f))) copyFileSync(OUR_LOGO, join(dir, f));
+  // the engine's home-screen icons are drawn from its eye: ours take their place by name, and one we have no drawing for is left out
+  const icons = join(dir, 'icons'), ours = fileURLToPath(new URL('./icons/', import.meta.url));
+  if (existsSync(icons)) for (const f of readdirSync(icons)) { rmSync(join(icons, f), { recursive: true }); if (existsSync(join(ours, f))) copyFileSync(join(ours, f), join(icons, f)); }
   for (const f of text) if (renamed.has(basename(f))) renameSync(f, join(dirname(f), renamed.get(basename(f))));
   return { changed: changed.size, renamed: renamed.size };
 }
