@@ -9,4 +9,6 @@ assert.equal(isSurprise(500, '/api/satellites/classified', allow), true, 'an exp
 assert.equal(isSurprise(403, '/assets/cable-geo-i2PzBJi6.json', allow), false, 'licence-blocked cables are expected');
 assert.equal(isSurprise(403, '/api/inaturalist/grid', allow), false, 'deny-list routes are expected');
 assert.equal(isSurprise(502, '/api/terrain/heights?points=1,2', allow), false, 'a data source failing is expected');
+assert.equal(isSurprise(503, '/api/adsbdb/type/a04243', allow), false, 'a busy aircraft-type source is expected');
+assert.equal(isSurprise(404, '/api/adsbdb/type/a04243', allow), true, 'a missing aircraft-type route is a surprise');
 console.log('live-gaps rules OK');
