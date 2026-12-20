@@ -14,3 +14,12 @@ assert.deepEqual(judge([row('flights', { en: false })], off).warn, ['flights: wo
 assert.match(judge([row('a', { error: new Error('boom') })], off).red[0], /boom/, 'an Error object shows its message');
 assert.ok(KNOWN.every(([, why]) => why.length > 10), 'every explained layer says why');
 console.log('journey rules OK');
+
+// a new layer needs a visitor job before it ships (CLAUDE.md rule 11, owner 12-20)
+import { readFileSync } from 'node:fs';
+const slugs = [...readFileSync(new URL('../../site/src/lib/layers.mjs', import.meta.url), 'utf8').matchAll(/slug: '([a-z0-9-]+)'/g)].map((m) => m[1]);
+const { jobs } = JSON.parse(readFileSync(new URL('../../data/layer-jobs.json', import.meta.url), 'utf8'));
+assert.ok(slugs.length >= 26, 'the layer list could not be read');
+assert.deepEqual(slugs.filter((s) => !(jobs[s] && jobs[s].length > 25)), [], 'layers without a visitor job in data/layer-jobs.json');
+assert.deepEqual(Object.keys(jobs).filter((s) => !slugs.includes(s)), [], 'jobs for layers that no longer exist');
+console.log('layer jobs OK');

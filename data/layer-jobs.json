@@ -1,0 +1,31 @@
+{
+ "_note": "Owner 12-20 (CLAUDE.md rule 11): the visitor's JOB per layer, one line each. The layer walk does generic clicks; a person or critic must also do this job start to finish and say if it worked. A new layer needs a job here before it ships.",
+ "jobs": {
+  "flights": "Find a flight near you, open its card, read altitude and speed, press FOLLOW and ENTER COCKPIT and see the view.",
+  "ships": "Find a ship near a port, open its card, read its name, type and speed, follow it.",
+  "trains": "Find a train in view, open its card and see where it is going.",
+  "buses-and-trams": "Zoom to a city, click a bus or tram, read its line and next stop.",
+  "traffic-cameras": "Zoom to a city, open a camera, and see a live picture or a working link to it.",
+  "satellites": "Click a satellite, read its name and orbit, switch a group (such as imaging) on and off.",
+  "rocket-launches": "Open the next launch, read the rocket, site and time, see its track.",
+  "earthquakes": "Click the largest quake, read magnitude, depth and place, change the time window.",
+  "active-fires": "Find the fires nearest you, open one, read intensity, change the confidence filter, zoom until single fires are visible.",
+  "wildfire-outlines": "Open the largest burn area, read its acres and containment, zoom until its outline is visible.",
+  "hurricanes": "Open a storm and see its track and category; if none, the page must say why (no active storm).",
+  "wind": "See the flow, change the altitude or speed range, scrub time and see it move.",
+  "rain-radar": "Zoom to your region, see rain, scrub the timeline back one hour.",
+  "satellite-clouds": "Zoom to your region, see clouds, scrub the timeline.",
+  "lightning": "Zoom to a stormy region, see strikes, read the density scale.",
+  "whales": "Open a sighting, read species, time and place, zoom to the Salish Sea.",
+  "shipwrecks": "Zoom to a coast, open a wreck, read its name and year.",
+  "sea-marks": "Zoom to a harbour, see buoys and lights, open one.",
+  "ski-pistes": "Zoom to an alpine resort, see pistes, open one and read its name and difficulty.",
+  "news": "Click a news marker, read its headline and source, open the story link.",
+  "radio": "Pick a station, press play, hear or see that it is playing, change the filter.",
+  "restricted-airspace": "Open a restricted zone, read its name and limits.",
+  "military-bases": "Open a base, read its name and country.",
+  "data-centers": "Open a data center, read its operator and place.",
+  "dams": "Open a dam, read its name, height and river.",
+  "street-photos": "Zoom to a city, see street lines, open a photo."
+ }
+}

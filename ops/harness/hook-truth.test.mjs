@@ -110,5 +110,10 @@ test('layer-ready gate: wordings, skipped lines, and every proof check on its ow
   assert.match(check([user('ok?'), tool('cat'), toolOut(good), say(claim)], cwd), /stale or future/, 'future-dated');
   writeFileSync(file, 'Layer walk 2099-01-01 on x\\nwhales   orca labels over the salish sea\\ndams     blue pins across north america\\n');
   assert.match(check([user('ok?'), tool('cat'), toolOut('Layer walk 2099-01-01 on x\\nwhales   orca labels over the salish sea\\ndams     blue pins across north america\\n'), say(claim)], cwd), /no USED: and SEES: line/, 'looking only, no use, is not enough');
+  for (const bad of ['whales USED: || SEES: orca labels over the salish sea', 'whales USED:  SEES: orca labels over the salish sea', 'whales USED: clicked a row || SEES: two words']) {
+    const body = `Layer walk 2099-01-01 on x\n${bad}\ndams USED: clicked first list item; zoomed in || SEES: blue pins across north america\n`;
+    writeFileSync(file, body); const now = new Date(); utimesSync(file, now, now); // fresh, so only the line itself can fail
+    assert.match(check([user('ok?'), tool('cat'), toolOut(body), say(claim)], cwd), /no USED: and SEES: line.*whales/, bad);
+  }
   assert.equal(check([null]), null); assert.equal(check([{ type: 'assistant', message: { content: 'plain string' } }]), null); assert.equal(check(null), null); assert.equal(check([user('x'), { type: 'assistant', message: { content: [null, { type: 'text', text: 'hi' }] } }]), null);
 });
