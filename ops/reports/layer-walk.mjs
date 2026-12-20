@@ -37,8 +37,8 @@ for (const l of LAYERS) {
     used.push(after !== before ? 'clicked first list item: panel changed' : 'clicked first list item: NOTHING CHANGED');
     await p.screenshot({ path: join(dir, `${l.slug}-card.png`) });
   } else used.push('no list item to click');
-  await p.mouse.move(720, 450); for (let i = 0; i < 6; i++) { await p.mouse.wheel(0, -500); await p.waitForTimeout(400); }
-  await p.waitForTimeout(6000); used.push('zoomed in 6 wheel steps'); await p.screenshot({ path: join(dir, `${l.slug}-zoom.png`) });
+  await p.mouse.move(720, 450); for (let i = 0; i < 2; i++) { await p.mouse.wheel(0, -500); await p.waitForTimeout(600); } /* 2 steps: 6 steps took every layer to blurred ground (12-20) */
+  await p.waitForTimeout(6000); used.push('zoomed in 2 wheel steps'); await p.screenshot({ path: join(dir, `${l.slug}-zoom.png`) });
   // the desperate visitor also: taps the globe itself, tries Follow and Enter Cockpit on a flight, searches for the layer, presses play on the timeline
   await p.mouse.click(720, 450).catch(() => {}); await p.waitForTimeout(3000); used.push('clicked the globe centre'); await p.screenshot({ path: join(dir, `${l.slug}-click.png`) });
   for (const [label, name] of [['FOLLOW', 'follow'], ['ENTER COCKPIT', 'cockpit']]) {
@@ -49,7 +49,7 @@ for (const l of LAYERS) {
   used.push(`searched "${l.name.split(' ')[0]}"`); await p.screenshot({ path: join(dir, `${l.slug}-search.png`) }); await p.keyboard.press('Escape').catch(() => {});
   const play = p.locator('button:has-text("play_arrow")').first();
   if (await play.count() && await play.isVisible().catch(() => false)) { await play.click().catch(() => {}); await p.waitForTimeout(5000); used.push('pressed play on the timeline'); await p.screenshot({ path: join(dir, `${l.slug}-play.png`) }); await play.click().catch(() => {}); }
-  const toggled = await p.evaluate(async () => { const d = window.__godsEyeView.dataManager; const ids = d.getAll().filter((x) => x.enabled).map((x) => x.id); if (!ids[0]) return 'nothing on to toggle'; await d.setEnabled(ids[0], false); await new Promise((r) => setTimeout(r, 1500)); const off = d.isEnabled(ids[0]); await d.setEnabled(ids[0], true); await new Promise((r) => setTimeout(r, 4000)); return `${ids[0]} off=${!off ? 'yes' : 'NO'} then on=${d.isEnabled(ids[0]) ? 'yes' : 'NO'}`; }).catch((e) => 'toggle failed ' + String(e).slice(0, 40));
+  const toggled = await p.evaluate(async (layerId) => { const d = window.__godsEyeView.dataManager; const ids = [layerId, ...d.getAll().filter((x) => x.enabled).map((x) => x.id)].filter((id, i, a) => d.layers.has(id) && a.indexOf(id) === i); /* the page's OWN layer first (12-20: the toggle step had been switching flights off and on for 22 of 26 layers) */ if (!ids[0]) return 'nothing on to toggle'; await d.setEnabled(ids[0], false); await new Promise((r) => setTimeout(r, 1500)); const off = d.isEnabled(ids[0]); await d.setEnabled(ids[0], true); await new Promise((r) => setTimeout(r, 4000)); return `${ids[0]} off=${!off ? 'yes' : 'NO'} then on=${d.isEnabled(ids[0]) ? 'yes' : 'NO'}`; }, l.id).catch((e) => 'toggle failed ' + String(e).slice(0, 40));
   used.push('toggled ' + toggled);
   rows.push(`${l.slug.padEnd(22)} USED: ${used.join('; ')}${bad.length ? '; PAGE ERRORS ' + bad.join(' | ') : ''} || engine says ${said} || pictures ${l.slug}*.png || SEES: (a person or critic writes one plain line here)`);
   console.log(l.slug.padEnd(22), said);
