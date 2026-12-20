@@ -47,3 +47,4 @@ Every edge case named in a reply goes here the same turn (owner 12-13). Each lin
 - NASA terms page answers our script 403. | US federal, public domain | accepted
 - Open-Meteo and OpenSky: free only while we run no ads. | data/owner-approvals.json ends when ads start | open
 - Our server refuses or loses some engine requests with every layer on (12-20: 17 of them). | Deny list ones are licence rules; 6 more are explained in ops/deploy/live-gaps.mjs (EXPECTED); terrain heights gave 48 502s in a burst, then 200, the data source's doing. Checked after every deploy; a new unexplained one turns the run red | open
+- Street photos: clicking a Mapillary row shows 'No street-level imagery within 50 m of that point' (12-20, Amsterdam). | The engine asks graph.mapillary.com directly, not through our server; Mapillary answered 200 with nothing, so it is their data or token, not our proxy. Engine fault: no workaround, Mike told | open
