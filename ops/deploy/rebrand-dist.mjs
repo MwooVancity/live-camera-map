@@ -92,6 +92,8 @@ export function stripRestricted(dir) { for (const f of walk(dir)) if (RESTRICTED
 export const shipLicence = (dir, engineDir) => copyFileSync(join(engineDir, 'LICENSE'), join(dir, 'LICENSE-engine.txt'));
 
 export const HIDE_AI_BUTTONS = '#gev-voice-button,#gev-chat-button{display:none!important}';
+// owner 12-20: the engine's first-load Stories promo (#hPop, inside #gev-stories) covers the layer panel title; on a phone about 40% of the screen. The Stories button stays.
+export const HIDE_STORIES_POPUP = '#gev-stories #hPop{display:none!important}';
 
 export function rebrandDist(dir) {
   for (const f of walk(dir)) if (/\.md$/i.test(f)) rmSync(f); // the engine's own notes: no page uses them and they carry the old brand
@@ -130,7 +132,7 @@ export function rebrandDist(dir) {
   const index = join(dir, 'index.html');
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
-    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${HIDE_AI_BUTTONS}</style></head>`));
+    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}</style></head>`));
     else if (!html.includes('id="ga-no-voice"')) console.warn('rebrand-dist: index.html has no </head>; the AI buttons are NOT hidden');
   }
   // owner 12-16: our logo, never the engine's eye (SPEC S28)

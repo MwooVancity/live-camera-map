@@ -166,6 +166,8 @@ test('the mic and CHAT buttons are hidden once, by id, and nothing else is (owne
   const html = readFileSync(join(d, 'index.html'), 'utf8');
   assert.equal(html.split('id="ga-no-voice"').length - 1, 1, 'exactly one style block');
   assert.match(html, /#gev-voice-button,#gev-chat-button\{display:none!important\}/);
+  assert.match(html, /#gev-stories #hPop\{display:none!important\}/, 'the Stories promo popup is hidden');
+  assert.doesNotMatch(html, /#gev-stories\{|stories-button/, 'only the popup, not the Stories button or its box');
   assert.doesNotMatch(html, /gev-voice-control|gev-search/, 'the bar around the buttons is left alone');
   rmSync(d, { recursive: true, force: true });
 });
