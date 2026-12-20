@@ -30,9 +30,6 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
 ### Owner (only Mike can do these)
 11. OWNER decide: an AI key for the globe's chat (costs money per use, needs a cap). Without it the chat shows an error to visitors.
 19. WAITING 2026-12-21 on: the fresh checker and deploy of e7b87a50 (running). S5: one pass over about, privacy, globe, sources and the header: tap sizes (breadcrumb 17 px, body links 20 px) and /sources/ at 320 px (licence column cuts words). Test: add those pages to tests/browser/narrow-screens.test.mjs.
-13. OWNER decide: hide the engine's "Map Stories" card? It covers half the globe on a phone, first visit only. Mike 12-20: "Why are you hiding it? That's not the root issue." So it stays; not asked again.
-    Google 3D buildings: Mike 12-20: yes, "use the 1000 free". Google's pages read 12-20: 1,000 globe opens a month free per billing account, then $6 per 1,000; a lowered daily quota is the hard stop, a budget is not.
-    OWNER: Google billing account + Map Tiles API key (a secret: only Mike creates it). Then Claude wires it like Mapillary (ARG in ops/deploy/map.Dockerfile, compose, server-deploy.yml secret), tests the fallback when Google refuses, sets quota 30 a day.
     OWNER decide: SeeSat-L satellites stay off unless you say post; Mapillary terms.
     Military feed: left out of our build (Mike: yes, 12-20) and reported at github.com/bilawalsidhu/gods-eye-view/issues/2589. WAITING 2026-12-20 on: their answer. Once it works, take leaveOutMilitary out of ops/deploy/gev-static.vite.config.mjs and bring the page back.
 14. OWNER sign in: UptimeRobot, Search Console. Claude does the rest.
