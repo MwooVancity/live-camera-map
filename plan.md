@@ -17,7 +17,6 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
 - Owner 12-20: "Of course we need to launch this site." Settled, do not ask again. Ask the final review (item 8) what makes a visitor pick us over theirs, and how the site earns money while ships, flights and weather data are free only without ads (item 17).
 
 ## Next (top to bottom; the Stop hook reads this heading)
-1. WAITING 2026-12-20 on: GitHub's daily engine run (about 15:00 to 16:00 UTC; a hand-started one moves nothing). S25 S26: time its server deploy, read every job. Timed after the cut: server 2 min 55 s and 2 min 0 s (runs 50605343232, 50605977001), pages 1 min 38 s (50605649013; was 29 min).
 3. WAITING 2027-01-31 on: the owner switching bike share on (Mike). S18: BA Ecobici bike share: terms read 12-20. The operator's feed states no licence, the city's own copies are CC BY 2.5 AR. Needs a row only if bike share is ever switched on: our server refuses the whole route.
 8. OWNER captcha: ChatGPT showed "Verify you are human" 12-20 (never solved by me); you open it or reconnect Chrome. Ready: docs/chatgpt-prompts/2026-12-20-final-review.md, code.zip of 434c2861 (0 secrets). Bug review done (800ee27f). S40: shots beside the engine; why nobody said "use the engine itself"; rows in docs/chatgpt-prompts/actions.json (P11, W6, W7, G6, G7).
 9. WAITING 2027-01-31 on: go-live (Mike). S40: before noindex comes off: index allowlist, sitemap, robots and canonicals on the launch build; re-read the Esri terms before any ads.
