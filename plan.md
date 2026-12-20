@@ -41,7 +41,7 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
 ### After launch
 18. WAITING 2027-01-31 on: go-live. Then: which pages get visits (Search Console); cut or improve the layer pages nobody opens.
 
-19. S40: Mike 12-20 used the live globe: mic button errored (hidden live, journey check shows both buttons at width 0); fire layers look thin in December (real data, small dots); flight view is flat Esri imagery. Full notes: docs/archive/plan-2026-12-20-walk-notes.md.
+19. OWNER decide: hide the engine's Map Stories card? It covers the top of every layer panel on first load; you said leave it as shipped, before this finding. Also: fire layers look thin in December (real data), flight view is flat Esri imagery (no Google 3D). Mic and CHAT are hidden live (journey check: width 0). Notes: docs/archive/plan-2026-12-20-walk-notes.md.
 20. S43: visitor-journey check runs after each deploy (ops/deploy/journey.mjs); layer walk (ops/reports/layer-walk.mjs) and feature sweep (ops/reports/feature-sweep.mjs) run by Claude after map changes and before go-live (CLAUDE.md rule 11, hard rule R15).
     First USED walk 12-20 (26 layers): item cards work on 12 layers; not exercised: news, radio, cameras, street photos, buses, sea marks, ski pistes; rocket-launches first list item is a satellite; hurricanes empty with no visitor message; Map Stories card covers the panel title on every layer (Mike decides).
     By hand in real Chrome: flights, cameras, radio (sound unverified), news worked; street photos did not (a click only highlights a path). Sweep of 7 layers: 0 page errors. Running: sweep of the other 19. Then: phone-size pass, a critic beside the engine, jobs left (fires, ships, satellites, whales).
