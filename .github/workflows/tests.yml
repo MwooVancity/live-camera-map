@@ -26,8 +26,11 @@ jobs:
         working-directory: site
       - run: npm run build
         working-directory: site
+      - run: npm install --no-save --no-audit --no-fund playwright@1.49.1 && npx playwright install --with-deps chromium # same version as browser-layers.yml
+        working-directory: site
       - run: >-
           node --test --test-concurrency=4
+          tests/browser/narrow-screens.test.mjs
           tests/ci/workflow-audit.test.mjs
           tests/licensing/licensing.test.mjs
           tests/licensing/picture-lists.test.mjs

@@ -72,8 +72,8 @@ Anything else differing from section 2 is a bug: fix the site, or add a row here
 2. Pick a layer: 8 cards (a symbol from the engine's icon set, name, one line), then "All layers". No copied numbers, no inventory, no promo.
 
 ## 5. Other templates
-- Layer page (all the same): H1 matching the search, one sentence, "Open on the 3D globe", the globe frame, what it does not show, who provides the data, related layers.
-- All layers: one list by topic. Sources, about, privacy: plain text.
+- Layer page (all the same): H1 matching the search, one sentence, the solid "Open on the 3D globe", the globe frame (our own globe picture with its credit and a button until the globe loads, never a grey box), what it does not show, who provides the data, 4 layer cards.
+- All layers: the home page cards, by topic. 404: button and cards. Sources, about, privacy: plain text.
 - Globe (/map/): forwards to the full engine on live.godsatlas.com, which shows its own loading screen.
 
 ## 6. Pictures

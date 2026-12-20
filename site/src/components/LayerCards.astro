@@ -1,0 +1,24 @@
+---
+// One card per layer (engine entity card: entity-card.css:4-11). Used on home, /layers/, layer pages and the 404. brief: symbol and name only.
+import { layerPage } from '../lib/layers.mjs';
+import { LAYER_ICONS } from '../lib/layer-icons.mjs';
+const { layers, brief = false } = Astro.props;
+---
+<ul class={brief ? 'h-cards brief' : 'h-cards'}>{layers.map((l) => <li class="h-card"><a href={layerPage(l)}><svg viewBox="0 -960 960 960" aria-hidden="true"><path d={LAYER_ICONS[l.id]} /></svg><h3>{l.name}</h3>{!brief && <p>{l.lead.replace(', on a 3D globe', '')}</p>}</a></li>)}</ul>
+<style is:global>
+  .h-cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 340px) { .h-cards { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 380px) { .brief { grid-template-columns: minmax(0, 1fr); } } /* two columns leave a title 66 px: words broke in the middle at 320 */
+  .h-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; margin: 12px 0 0; } .h-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  @media (max-width: 899px) { .h-card:last-child:nth-child(odd) { grid-column: 1 / -1; } } /* no lone half card */
+  @media (min-width: 900px) { .h-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } .h-cards:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); } .h-cards:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } .h-cards:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } } /* four to a row, as on home; 2, 3 and 5 fill the row; the home page and the 404 (8) are two rows of four */
+  @media (min-width: 900px) { .h-cards:has(> :nth-child(7):last-child) { grid-template-columns: repeat(12, minmax(0, 1fr)); } .h-cards:has(> :nth-child(7):last-child) > .h-card { grid-column: span 3; } .h-cards:has(> :nth-child(7):last-child) > .h-card:nth-child(n+5) { grid-column: span 4; } } /* 7 cards: 4 over 3, both rows full */
+  .h-card:hover { border-color: var(--cta); }
+  .h-card svg { display: block; width: 28px; height: 28px; margin: 0 0 12px; fill: var(--cta); }
+  .h-card { background: rgba(40, 44, 52, 0.55); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 10px; padding: 16px; color: rgba(225, 236, 242, 0.92); } /* entity-card.css:4-11 (padding 16 = 2b tap size) */
+  .h-card > a { display: block; color: inherit; text-decoration: none; }
+  .h-card h3 { font: 600 17px/23px var(--font-body); margin: 0 0 8px; padding: 0; border: 0; color: var(--fg); letter-spacing: 0; text-transform: none; }
+  .h-card p { margin: 0 0 8px; font-size: 14px; line-height: 20px; color: var(--fg); }
+  .h-card { display: flex; min-width: 0; } .h-card > a { flex: 1; min-width: 0; margin: -16px; padding: 16px; overflow-wrap: break-word; } /* the whole card is the link */
+  .brief .h-card > a { display: flex; align-items: center; gap: 12px; } .brief .h-card svg { margin: 0; flex: none; } .brief .h-card h3 { margin: 0; font-size: 15px; line-height: 20px; }
+</style>

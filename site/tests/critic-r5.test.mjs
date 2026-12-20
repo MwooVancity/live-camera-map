@@ -20,11 +20,6 @@ test('#3 breadcrumb keeps every crumb on phones and ends in an ellipsis', () => 
   assert.doesNotMatch(css, /\.here \{ display: none/);
   assert.match(css, /nav\.crumbs:not\(#x\) \{[^}]*white-space: nowrap; overflow: hidden; text-overflow: ellipsis; \}/);
 });
-test('#4 caption sits directly under the picture, before the button bar', () => {
-  assert.ok(globe.indexOf('<figcaption>') < globe.indexOf('<div class="lg-bar">'));
-});
-test('#6 picture frame is as wide as the still (verifier 84bae21: full width left wide black bands); the live globe resets it', () => {
-  assert.match(globe, /max-width:\$\{still\.w\}px/);
-  assert.match(globe, /f\.style\.maxWidth = ''/);
-  assert.match(globe, /\.lg img \{[^}]*object-fit: contain;/);
+test('#4 the picture credit sits directly under the picture', () => {
+  assert.ok(globe.indexOf('class="lg-load"') < globe.indexOf('<figcaption>'));
 });

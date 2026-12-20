@@ -66,3 +66,5 @@ export const layerOf = (search) => LAYERS.find((l) => l.id === new URLSearchPara
 export const layerUrl = (l) => `/map/?layer=${l.id}`;
 // same complete hash as map-params.mjs, with one layer. map= is needed: a link without it makes the engine ask for Google 3D and show "Needs GOOGLE_MAPS_API_KEY" (live, 12-20)
 export const layerHash = ({ token, at: [lat, lon, alt] = [35, -82.5, 23000000] }) => `#v=2&lat=${lat}&lon=${lon}&alt=${alt}&heading=360&pitch=-90&roll=0&style=normal&map=esri-imagery&l=${token}&sc=0`;
+// the eight most asked for: home page, and the fill on pages with few neighbours
+export const TOP = ['earthquakes', 'flights', 'ais-live-vessels', 'weather-radar', 'weather-cyclones', 'satellites', 'local-firms', 'cctv'].map((id) => LAYERS.find((l) => l.id === id));

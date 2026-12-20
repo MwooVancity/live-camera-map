@@ -42,7 +42,7 @@ const ld = JSON.stringify({
     body { margin:0; font:16px/1.55 var(--font-body); color:var(--fg); background:var(--bg); }
     header,main,footer { max-width:64rem; margin:0 auto; padding:0 16px; }
     @media (min-width:700px) { header,main,footer { padding-left:24px; padding-right:24px; } }
-    main :global(p) { max-width:44rem; }
+    main :global(p), main :global(ul:not([class]) > li) { max-width:44rem; }
     header { display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; padding-top:12px; padding-bottom:12px; border-bottom:1px solid var(--line); }
     header a.brand { font-weight:700; color:var(--fg); text-decoration:none; }
     :global(a) { color:var(--link); }
@@ -120,7 +120,7 @@ const ld = JSON.stringify({
     <a href="/sources/" aria-current={route === '/sources/' ? 'page' : undefined}><Fragment set:html={'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg>'} />Sources</a>
   </nav>
   <footer>
-    <p>Public data on an open-source 3D globe, with its sources credited; no ads, no cookies, {route === '/map/' ? 'but the globe frame loads fonts and map pictures from other hosts (see Privacy)' : 'no other third-party scripts or fonts until a globe loads (by itself on layer pages on a wide screen, on a phone when you tap) (see Privacy)'}.</p>
+    <p>Public data on an open-source 3D globe, with its sources credited; no ads, no cookies, {route === '/map/' ? 'but the globe frame loads fonts and map pictures from other hosts (see Privacy)' : 'only cookie-free Cloudflare visit counting and no other third-party scripts or fonts until a globe loads (by itself on layer pages on a wide screen, on a phone when you tap) (see Privacy)'}.</p>
     <details class="credits"><summary>Data credits and licences</summary><p>Camera data on the globe comes from these networks, through the map engine: {sources.map((s, i) => <>{i ? '; ' : ''}{s.attribution}{s.licenseUrl && <> (<a href={s.licenseUrl}>licence</a>)</>}</>)}. California licence terms are not yet confirmed. Changes by the engine: positions and names are read from the agency lists, and large lists are shortened.</p></details>
     <nav class="foot" aria-label="Site"><a href="/sources/">Sources &amp; licences</a><a href="/about/">About</a><a href="/privacy/">Privacy</a></nav>
   </footer>

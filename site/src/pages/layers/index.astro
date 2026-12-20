@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { SITE_NAME } from '../../config.mjs';
-import { LAYERS, TOPICS, layerPage, layerUrl } from '../../lib/layers.mjs';
+import { LAYERS, TOPICS } from '../../lib/layers.mjs';
+import LayerCards from '../../components/LayerCards.astro';
 const slug = (t) => t.toLowerCase().replace(/[^a-z]+/g, '-');
 ---
 <Base title={`Map layers: earthquakes, weather, flights, ships, satellites | ${SITE_NAME}`} description="The main layers on the 3D globe, by topic, with what each one shows and who provides the data. Free, no account." route="/layers/" crumbs={[{ name: 'Layers', route: '/layers/' }]}>
@@ -9,11 +10,11 @@ const slug = (t) => t.toLowerCase().replace(/[^a-z]+/g, '-');
   <p>{LAYERS.length} layers, free, no account. Pick one to see it on the 3D globe.</p>
   <ul class="road-chips" aria-label="Topics">{TOPICS.map((t) => <li><a href={`#${slug(t)}`}>{t}</a></li>)}</ul>
   {TOPICS.map((t) => (
-    <section class="panel">
+    <section class="lsec">
       <h2 id={slug(t)}>{t}</h2>
-      <ul class="lrows">{LAYERS.filter((l) => l.topic === t).map((l) => <li><a class="lname" href={layerPage(l)}>{l.name}</a><a class="lglobe" href={layerUrl(l)} aria-label={`${l.name} on the globe`}>Globe ›</a><span class="lnote">{l.note}</span></li>)}</ul>
+      <LayerCards layers={LAYERS.filter((l) => l.topic === t)} />
     </section>
   ))}
-  <p class="meta">The globe runs on an open-source 3D engine and has more to turn on. <a href="/globe/">What the globe shows and what it does not</a></p>
+  <p class="meta h-links">The globe runs on an open-source 3D engine and has more to turn on. <a href="/globe/">What the globe shows and what it does not</a></p>
 </Base>
-<style>section.panel { margin: 16px 0; } ul.lrows { list-style: none; padding: 0; } ul.lrows li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; padding: 2px 0; border-bottom: 1px solid var(--line); } ul.lrows .lname { flex: 1; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; } ul.lrows .lglobe { min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px; font: 600 0.8rem var(--font-mono); text-decoration: none; } ul.lrows .lnote { flex-basis: 100%; font: 0.92rem/1.4 var(--font-body); color: var(--mut); margin-top: -8px; padding-bottom: 8px; }</style>
+<style>.lsec { margin: 32px 0; }</style>

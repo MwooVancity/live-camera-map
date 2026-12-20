@@ -29,3 +29,9 @@ test('C9: NOINDEX_ALL is true only for PUBLIC_NOINDEX=1; unset builds are indexa
 });
 
 // Owner 2026-11-29, fresh review: on a phone the first camera came after 157 road buttons (Atlanta) or a wall of source text (Georgia).
+
+// 12-20: Cloudflare Web Analytics is added to every page by the host, so the footer must not read as "no third-party script at all".
+test('the footer names the visit counting (Privacy: Cloudflare Web Analytics on every page)', () => {
+  const f = (pages.get('/about/').match(/<footer[\s\S]*<\/footer>/) || [''])[0];
+  assert.ok(/only cookie-free Cloudflare visit counting and no other third-party scripts or fonts/.test(f));
+});

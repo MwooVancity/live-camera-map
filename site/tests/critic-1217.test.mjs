@@ -8,10 +8,9 @@ const page = read('../src/pages/layers/[slug].astro'), globe = read('../src/comp
 const base = read('../src/layouts/Base.astro'), css = read('../src/styles/terminal.css');
 const body = page.split('---').slice(2).join('---');
 
-test('#1 one main action under the intro, above the still; the still links to it', () => {
+test('#1 one main action under the intro, above the globe frame', () => {
   const cta = body.indexOf('<a class="cta" href={layerUrl(l)}>Open on the 3D globe</a>');
-  assert.ok(cta > body.indexOf('{l.lead}') && cta < body.indexOf('<LayerGlobe'), 'main action between intro and still');
-  assert.match(globe, /<a class="lg-still" href=\{href\}><img/);
+  assert.ok(cta > body.indexOf('{l.lead}') && cta < body.indexOf('<LayerGlobe'), 'main action between intro and globe');
 });
 test('#2 /map/ shows only the last stage reached: "Globe drawn" never before gev:ready', () => {
   const ev = () => { const h = {}; return { addEventListener: (t, f) => { (h[t] ||= []).push(f); }, fire: (t, e = {}) => h[t]?.forEach((f) => f(e)) }; };
