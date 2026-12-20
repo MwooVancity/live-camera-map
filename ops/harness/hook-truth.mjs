@@ -11,8 +11,9 @@ export const CLAIM = /\b(can'?t|cannot|impossible|does ?n[o']t exist|doesn'?t ex
 // a reply may still guess, if it says so: the claim's sentence carries one of these
 export const HEDGE = /\b(guess|haven'?t checked|not checked|unverified|unknown|unconfirmed)\b/i;
 // verb list is wide on purpose (verifier of 8c850296: "layers work", "layers are OK", "all 26 layers look great" slipped through); lines about git or tests are skipped
-export const LAYER_READY = /\blayers?\b(?:\W+\w+){0,8}?\W+(ready|works?|working|ok|okay|live|fixed|good|great|fine|done|all good|look(?:s|ing)? (?:right|good|great|fine))\b/i;
-export const LAYER_SKIP = /\b(git|commit(?:ted)?|push(?:ed)?|test(?:s|ed)?|hook|script|branch|merge[d]?|deploy(?:ed)?)\b/i;
+export const LAYER_READY = /\blayers?\b(?:\W+\w+){0,8}?\W+(ready|works?|working|ok|okay|live|fixed|good|great|fine|done|healthy|complete[d]?|green|pass(?:es|ed)?|render(?:s|ed)?|all good|look(?:s|ing)? (?:right|good|great|fine))\b/i;
+// lines about git or tests, and honest negatives, are not claims that layers are ready
+export const LAYER_SKIP = /\b(git|commit(?:ted)?|push(?:ed)?|test(?:s|ed)?|hook|script|branch|merge[d]?|deploy(?:ed)?|not|no|never|yet|isn'?t|aren'?t|n'?t|code|page|pages|list|toggle|button|file)\b/i;
 export const LAYER_WALK = /ops\/reports\/layer-walk\/[\w.-]+\/index\.txt/i;
 const WALK_PLACEHOLDER = '(a person or critic writes one plain line here)';
 export const PROOF = /(https?:\/\/\S+|[\w./-]+\.(mjs|js|json|astro|md|ts|css|txt|yml|html)\b|`[^`]+`|\b[0-9a-f]{7,40}\b)/i;
@@ -20,36 +21,46 @@ export const PROOF = /(https?:\/\/\S+|[\w./-]+\.(mjs|js|json|astro|md|ts|css|txt
 // Edge cases and the 5-step Delete line are checked by the global Stop hook ~/.claude/hooks/five-step-reply.mjs (verified refs),
 // so this hook no longer keeps its own weaker copy.
 
+// What counts as "the layers were looked at" (verifier rounds on 8c850296 and f79c3042 broke every softer rule):
+// the named file exists (case-exact), came back inside a TOOL RESULT this turn, is not older than 12 h nor dated in the future,
+// has no placeholder, and every layer slug of the site has its own line with a visitor sentence after the slug.
+const slugsOf = (cwd) => { try { return [...readFileSync(resolve(cwd, 'site/src/lib/layers.mjs'), 'utf8').matchAll(/slug: '([a-z0-9-]+)'/g)].map((m) => m[1]); } catch { return []; } };
+export function layerWalkProblem(reply, cwd, resultText) {
+  const walk = reply.match(/ops\/reports\/layer-walk\/[\w.-]+\/index\.txt/)?.[0];
+  if (!walk || !existsSync(resolve(cwd, walk))) return 'no layer walk file named';
+  const file = resolve(cwd, walk), text = readFileSync(file, 'utf8'), age = Date.now() - statSync(file).mtimeMs;
+  if (!resultText.includes(text.slice(0, 40).toLowerCase())) return 'the layer walk was not read this turn (a tool result must show it: cat it)';
+  if (age > 12 * 3600e3 || age < -60e3) return 'the layer walk is stale or future-dated: walk again';
+  if (text.includes(WALK_PLACEHOLDER)) return 'some layers still have no visitor line';
+  const missing = slugsOf(cwd).filter((slug) => !text.split('\n').some((l) => l.trimStart().startsWith(slug) && l.trim().length > slug.length + 14));
+  return missing.length ? `these layers have no visitor line: ${missing.slice(0, 6).join(', ')}` : '';
+}
 // entries: parsed transcript lines. Returns a reason string to block, or null.
 // 12-17 audit #37: a proof must be a result, not a word. A named file must exist on disk (cwd); a bare `backticked` word
 // counts only if it is part of a command this turn ran (a tool_use input), not text that merely showed up in some output.
 export const FILE = /^[\w./-]+\.(mjs|js|json|astro|md|ts|css|txt|yml|html)$/i;
 export function check(entries, cwd = process.cwd()) {
+  entries = (Array.isArray(entries) ? entries : []).filter((e) => e && typeof e === 'object'); // a null entry must never crash the hook
   let start = -1;
   for (let i = entries.length - 1; i >= 0; i--) {
     const e = entries[i];
     if (e.type === 'user' && typeof e.message?.content === 'string') { start = i; break; }
-    if (e.type === 'user' && Array.isArray(e.message?.content) && e.message.content.some((c) => c.type === 'text')) { start = i; break; }
+    if (e.type === 'user' && Array.isArray(e.message?.content) && e.message.content.some((c) => c?.type === 'text')) { start = i; break; }
   }
   const turn = entries.slice(start + 1).filter((e) => e.type === 'assistant');
-  const parts = turn.flatMap((e) => (Array.isArray(e.message?.content) ? e.message.content : []));
-  const tools = parts.filter((c) => c.type === 'tool_use').length;
-  const last = [...turn].reverse().map((e) => (e.message?.content || []).filter((c) => c.type === 'text').map((c) => c.text).join('\n')).find((t) => t.trim()) || '';
+  const parts = turn.flatMap((e) => (Array.isArray(e.message?.content) ? e.message.content.filter(Boolean) : []));
+  const tools = parts.filter((c) => c?.type === 'tool_use').length;
+  const last = [...turn].reverse().map((e) => (Array.isArray(e.message?.content) ? e.message.content : []).filter((c) => c?.type === 'text').map((c) => c.text).join('\n')).find((t) => t.trim()) || '';
   // 12-13 owner: "I don't want you to make any claim ever, unless it's been tested and logged". Each LINE that claims
   // something (not marked guess) must carry its own proof, and that proof must appear in this turn's tool calls/results.
-  const seen = JSON.stringify(entries.slice(start + 1).flatMap((e) => (Array.isArray(e.message?.content) ? e.message.content.filter((c) => c.type === 'tool_use' || c.type === 'tool_result') : []))).toLowerCase();
-  const ran = JSON.stringify(entries.slice(start + 1).flatMap((e) => (Array.isArray(e.message?.content) ? e.message.content.filter((c) => c.type === 'tool_use').map((c) => c.input) : []))).toLowerCase();
+  const seen = JSON.stringify(entries.slice(start + 1).flatMap((e) => (Array.isArray(e.message?.content) ? e.message.content.filter((c) => c?.type === 'tool_use' || c?.type === 'tool_result') : []))).toLowerCase();
+  const resultText = entries.slice(start + 1).flatMap((e) => (Array.isArray(e.message?.content) ? e.message.content.filter((c) => c?.type === 'tool_result').map((c) => (typeof c.content === 'string' ? c.content : Array.isArray(c.content) ? c.content.map((t) => t?.text || '').join('\n') : '')) : [])).join('\n').toLowerCase();
+  const ran = JSON.stringify(entries.slice(start + 1).flatMap((e) => (Array.isArray(e.message?.content) ? e.message.content.filter((c) => c?.type === 'tool_use').map((c) => c.input) : []))).toLowerCase();
   // 12-20 owner ("you keep fucking up on whether or not the layers are ready"): a reply may call layers ready, working or good only
   // after the layer walk (ops/reports/layer-walk.mjs) was read this turn: one picture and one plain line per layer, written by someone who looked.
   if (last.split(/\n+/).some((x) => LAYER_READY.test(x) && !LAYER_SKIP.test(x) && !HEDGE.test(x))) {
-    const walk = last.match(LAYER_WALK)?.[0];
-    const file = walk && resolve(cwd, walk);
-    let why = '';
-    if (!walk || !existsSync(file)) why = 'no layer walk file named';
-    else if (!seen.includes(walk.toLowerCase()) || !seen.includes('layer walk 20')) why = 'the layer walk was not read this turn (name it and cat it)';
-    else if (Date.now() - statSync(file).mtimeMs > 12 * 3600e3) why = 'the layer walk is older than 12 hours: walk again';
-    else if (readFileSync(file, 'utf8').includes(WALK_PLACEHOLDER)) why = 'some layers still have no visitor line: look at each picture and write one';
-    if (why) return `LAYER RULE (CLAUDE.md 11): this reply calls layers ready or working, but ${why}. Run node ops/reports/layer-walk.mjs, look at every picture, write a visitor line per layer in ops/reports/layer-walk/<date>/index.txt, read it this turn and name it, or mark the line "guess".`;
+    const why = layerWalkProblem(last, cwd, resultText);
+    if (why) return `LAYER RULE (CLAUDE.md 11): this reply calls layers ready or working, but ${why}. Run node ops/reports/layer-walk.mjs, look at every picture, write a visitor line for EVERY layer slug in ops/reports/layer-walk/<date>/index.txt, cat it this turn and name it, or mark the line "guess".`;
   }
   const claims = last.split(/\n+/).filter((x) => CLAIM.test(x) && !HEDGE.test(x));
   if (!claims.length) return null;

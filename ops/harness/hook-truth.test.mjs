@@ -78,23 +78,35 @@ test('a hook fault is written to logs/hook-errors.log, not swallowed', () => {
   assert.ok(existsSync(join(d, 'logs', 'hook-errors.log')));
 });
 
-// 12-20 owner: layers may be called ready only after a fresh, filled-in layer walk was read this turn
-test('layer-ready gate: wordings, skipped lines, stale and unfilled walks', async () => {
+// 12-20 owner: layers may be called ready only after a fresh walk, with a visitor line for every layer, came back in a tool result this turn.
+// Each check has its own case: removing any one must fail (verifier rounds on 8c850296 and f79c3042).
+const toolOut = (text) => ({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: 'x', content: text }] } });
+test('layer-ready gate: wordings, skipped lines, and every proof check on its own', async () => {
   const { mkdtempSync, mkdirSync, writeFileSync, utimesSync } = await import('node:fs');
   const { tmpdir } = await import('node:os'); const { join } = await import('node:path');
-  const cwd = mkdtempSync(join(tmpdir(), 'lw-')); mkdirSync(join(cwd, 'ops/reports/layer-walk/2099-01-01'), { recursive: true });
+  const cwd = mkdtempSync(join(tmpdir(), 'lw-')); mkdirSync(join(cwd, 'ops/reports/layer-walk/2099-01-01'), { recursive: true }); mkdirSync(join(cwd, 'site/src/lib'), { recursive: true });
+  writeFileSync(join(cwd, 'site/src/lib/layers.mjs'), "export const LAYERS = [{ id: 'a', slug: 'whales' }, { id: 'b', slug: 'dams' }];");
   const walk = 'ops/reports/layer-walk/2099-01-01/index.txt', file = join(cwd, walk);
-  writeFileSync(file, 'Layer walk 2099-01-01 on x\nwhales   ORCA labels');
-  const read = tool(`cat ${walk} # layer walk 2099`);
-  for (const w of ['All layers are ready.', 'layers work', 'every layer works fine', 'layers are OK', 'layers are live', 'All 26 layers look great', 'layers are fixed', 'layers are good'])
-    assert.match(check([user('ok?'), tool('ls'), say(w)], cwd), /LAYER RULE/, w);
-  assert.match(check([user('ok?'), tool('ls'), say(`All layers are ready, see ${walk}`)], cwd), /not read this turn/, 'named but not read');
-  assert.ok(passes(check([user('ok?'), read, say(`All layers are ready: ${walk}`)], cwd)), 'fresh and filled in passes');
-  assert.ok(passes(check([user('ok?'), tool('ls'), say('The layers are ready, a guess: unverified.')], cwd)));
-  assert.ok(passes(check([user('ok?'), tool('ls'), say('Layers committed; tests ready to run.')], cwd)), 'git and test lines are skipped');
-  assert.ok(passes(check([user('hi'), say('Building the layers list next.')], cwd)));
-  writeFileSync(file, 'Layer walk 2099-01-01\nwhales  (a person or critic writes one plain line here)');
-  assert.match(check([user('ok?'), read, say(`All layers are ready: ${walk}`)], cwd), /no visitor line/, 'placeholder rows');
-  writeFileSync(file, 'Layer walk 2099-01-01\nwhales ok'); const old = new Date(Date.now() - 48 * 3600e3); utimesSync(file, old, old);
-  assert.match(check([user('ok?'), read, say(`All layers are ready: ${walk}`)], cwd), /older than 12 hours/, 'stale walk');
+  const good = 'Layer walk 2099-01-01 on x\nwhales   orca labels over the salish sea\ndams     blue pins across north america\n';
+  writeFileSync(file, good);
+  const said = (t, ...mid) => check([user('ok?'), tool('ls'), ...mid, say(t)], cwd);
+  for (const w of ['All layers are ready.', 'layers work', 'every layer works fine', 'layers are OK', 'layers are live', 'All 26 layers look great', 'layers are fixed', 'layers are good', 'Every layer renders correctly', 'Layers are 100% complete', 'Layers are healthy', 'layers pass', 'Layers all green'])
+    assert.match(said(w), /LAYER RULE/, w);
+  for (const w of ['The layers are not ready.', 'No layers are ready.', 'Layers page code looks ok.', 'Layers committed; tests ready to run.', 'The layers are ready, a guess: unverified.', 'Building the layers list next.'])
+    assert.ok(passes(said(w)), w);
+  const claim = `All layers are ready: ${walk}`;
+  assert.match(said(claim), /no layer walk|not read this turn/, 'named, never read');
+  assert.match(check([user('ok?'), tool(`ls ${walk} # layer walk 2099`), say(claim)], cwd), /not read this turn/, 'a command naming the file is not a read');
+  assert.match(check([user('ok?'), tool(`cat ${walk}`), toolOut('cat: no such file'), say(claim)], cwd), /not read this turn/, 'a failed cat is not a read');
+  assert.ok(passes(check([user('ok?'), tool(`cat ${walk}`), toolOut(good), say(claim)], cwd)), 'fresh, filled in, read: passes');
+  assert.match(check([user('ok?'), tool('ls'), say(`All layers are ready: ${walk.replace('index.txt', 'INDEX.TXT')}`)], cwd), /no layer walk/, 'path is case-exact');
+  writeFileSync(file, good.replace('dams     blue pins across north america', 'dams'));
+  assert.match(check([user('ok?'), tool('cat'), toolOut(good.replace('dams     blue pins across north america', 'dams')), say(claim)], cwd), /no visitor line: dams/, 'a layer with no line');
+  writeFileSync(file, good + 'rail  (a person or critic writes one plain line here)');
+  assert.match(check([user('ok?'), tool('cat'), toolOut(good + 'rail  (a person or critic writes one plain line here)'), say(claim)], cwd), /no visitor line/, 'placeholder');
+  writeFileSync(file, good); const old = new Date(Date.now() - 48 * 3600e3); utimesSync(file, old, old);
+  assert.match(check([user('ok?'), tool('cat'), toolOut(good), say(claim)], cwd), /stale or future/, 'stale');
+  const future = new Date(Date.now() + 5 * 365 * 24 * 3600e3); utimesSync(file, future, future);
+  assert.match(check([user('ok?'), tool('cat'), toolOut(good), say(claim)], cwd), /stale or future/, 'future-dated');
+  assert.equal(check([null]), null); assert.equal(check([{ type: 'assistant', message: { content: 'plain string' } }]), null); assert.equal(check(null), null); assert.equal(check([user('x'), { type: 'assistant', message: { content: [null, { type: 'text', text: 'hi' }] } }]), null);
 });
