@@ -18,7 +18,8 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
 
 ## Next (top to bottom; the Stop hook reads this heading)
 3. WAITING 2027-01-31 on: the owner switching bike share on (Mike). S18: BA Ecobici bike share: terms read 12-20. The operator's feed states no licence, the city's own copies are CC BY 2.5 AR. Needs a row only if bike share is ever switched on: our server refuses the whole route.
-8. OWNER captcha: ChatGPT showed "Verify you are human" 12-20 (never solved by me); you open it or reconnect Chrome. Ready: docs/chatgpt-prompts/2026-12-20-final-review.md, code.zip of 434c2861 (0 secrets). Bug review done (800ee27f). S40: shots beside the engine; why nobody said "use the engine itself"; rows in docs/chatgpt-prompts/actions.json (P11, W6, W7, G6, G7).
+8. S40: the final ChatGPT review ran 12-20 (temporary chat, packet text only, no zip): NO-GO for Google, hosting approved. Claude: add its rows to docs/chatgpt-prompts/actions.json (P11, W6, W7, G6, G7); name which layer pages to index; compare the engine's own file list with our live site (not done).
+   OWNER: test on a real phone (Android and iPhone) before indexing; it also asked for written OpenSky and ship-data licence answers.
 9. WAITING 2027-01-31 on: go-live (Mike). S40: before noindex comes off: index allowlist, sitemap, robots and canonicals on the launch build; re-read the Esri terms before any ads.
    Checked on the build 12-20: titles, descriptions, H1s and canonicals unique. /map/ only forwards to the globe, so it is out of the index and the sitemap (site/tests/seo-launch.test.mjs).
    Risk (S9): the 26 layer pages are about 60 to 115 words on one template; Google may treat them as thin. Ask the final review which ones to index; index only those, never pad.

@@ -46,3 +46,4 @@ Every edge case named in a reply goes here the same turn (owner 12-13). Each lin
 - Acartia (engine whale layer) states no data licence. | Ask Acartia; rests on gev/DATA_SOURCES.md until then | open
 - NASA terms page answers our script 403. | US federal, public domain | accepted
 - Open-Meteo and OpenSky: free only while we run no ads. | data/owner-approvals.json ends when ads start | open
+- Our server refuses or loses some engine requests with every layer on (12-20: 17 of them). | Deny list ones are licence rules; 6 more explained in ops/deploy/live-gaps.mjs (EXPECTED); terrain heights gave 48 502s in a burst, then 200; engine and source side, nothing to fix here. Run after every deploy; a new unexplained one turns the run red | ops/deploy/live-gaps.mjs | open
