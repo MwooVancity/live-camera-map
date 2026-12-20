@@ -10,6 +10,8 @@ import { resolve } from 'node:path';
 export const CLAIM = /\b(can'?t|cannot|impossible|does ?n[o']t exist|doesn'?t exist|no data|not available|(is|are|now) (done|fixed|working|live|fine|broken)|it works|works now|pushed|verified|confirmed|proven|because|caused by|the cause|root cause|not a (site )?bug|honest(ly)?[- ]empty|aged (past|out))\b/i;
 // a reply may still guess, if it says so: the claim's sentence carries one of these
 export const HEDGE = /\b(guess|haven'?t checked|not checked|unverified|unknown|unconfirmed)\b/i;
+export const LAYER_READY = /\blayers?\b[^\n]*\b(ready|are working|is working|work fine|look(s)? (right|good|fine)|all good|are done)\b/i;
+export const LAYER_WALK = /ops\/reports\/layer-walk\/[\w.-]+\/index\.txt/i;
 export const PROOF = /(https?:\/\/\S+|[\w./-]+\.(mjs|js|json|astro|md|ts|css|txt|yml|html)\b|`[^`]+`|\b[0-9a-f]{7,40}\b)/i;
 
 // Edge cases and the 5-step Delete line are checked by the global Stop hook ~/.claude/hooks/five-step-reply.mjs (verified refs),
@@ -34,6 +36,12 @@ export function check(entries, cwd = process.cwd()) {
   // something (not marked guess) must carry its own proof, and that proof must appear in this turn's tool calls/results.
   const seen = JSON.stringify(entries.slice(start + 1).flatMap((e) => (Array.isArray(e.message?.content) ? e.message.content.filter((c) => c.type === 'tool_use' || c.type === 'tool_result') : []))).toLowerCase();
   const ran = JSON.stringify(entries.slice(start + 1).flatMap((e) => (Array.isArray(e.message?.content) ? e.message.content.filter((c) => c.type === 'tool_use').map((c) => c.input) : []))).toLowerCase();
+  // 12-20 owner ("you keep fucking up on whether or not the layers are ready"): a reply may call layers ready, working or good only
+  // after the layer walk (ops/reports/layer-walk.mjs) was read this turn: one picture and one plain line per layer, written by someone who looked.
+  if (last.split(/\n+/).some((x) => LAYER_READY.test(x) && !HEDGE.test(x))) {
+    const walk = last.match(LAYER_WALK)?.[0];
+    if (!walk || !existsSync(resolve(cwd, walk)) || !seen.includes(walk.toLowerCase())) return `LAYER RULE (CLAUDE.md 11): this reply says layers are ready or working without the layer walk. Run node ops/reports/layer-walk.mjs, look at every picture, fill in the visitor line for each layer, read ops/reports/layer-walk/<date>/index.txt this turn and name it, or mark the line "guess".`;
+  }
   const claims = last.split(/\n+/).filter((x) => CLAIM.test(x) && !HEDGE.test(x));
   if (!claims.length) return null;
   if (!tools) return `TRUTH RULE (CLAUDE.md): reply says "${claims[0].match(CLAIM)[0]}" but no tool ran this turn. Test it now, or say "I haven't checked".`;

@@ -77,3 +77,17 @@ test('a hook fault is written to logs/hook-errors.log, not swallowed', () => {
   const d = runHook(() => ({ transcript_path: join(tmpdir(), 'no-such-transcript-xyz.jsonl') }));
   assert.ok(existsSync(join(d, 'logs', 'hook-errors.log')));
 });
+
+// 12-20 owner: layers may be called ready only after the layer walk was read this turn
+test('layers called ready with no layer walk is blocked; the walk read this turn passes; a guess passes', async () => {
+  const { mkdtempSync, mkdirSync, writeFileSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os'); const { join } = await import('node:path');
+  const cwd = mkdtempSync(join(tmpdir(), 'lw-')); mkdirSync(join(cwd, 'ops/reports/layer-walk/2099-01-01'), { recursive: true });
+  writeFileSync(join(cwd, 'ops/reports/layer-walk/2099-01-01/index.txt'), 'x');
+  const walk = 'ops/reports/layer-walk/2099-01-01/index.txt';
+  assert.match(check([user('are layers ok?'), tool('ls'), say('All layers are ready.')], cwd), /LAYER RULE/);
+  assert.match(check([user('are layers ok?'), tool('ls'), say(`All layers are ready, see ${walk}`)], cwd), /LAYER RULE/, 'named but not read this turn');
+  assert.ok(passes(check([user('are layers ok?'), tool(`cat ${walk}`), say(`All layers are ready: ${walk}`)], cwd)));
+  assert.ok(passes(check([user('are layers ok?'), tool('ls'), say('The layers are ready, a guess: unverified.')], cwd)));
+  assert.ok(passes(check([user('hi'), say('Building the layers list next.')], cwd)));
+});

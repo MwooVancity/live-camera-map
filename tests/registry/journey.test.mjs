@@ -9,6 +9,8 @@ assert.equal(judge([row('new-layer', { error: 'HTTP 500' })], off).red.length, 1
 assert.equal(judge([row('new-layer', { unavailable: true })], off).red.length, 1, 'a new layer with no source is red');
 assert.deepEqual(judge([row('new-layer', { count: 0 })], off), { red: [], warn: ['new-layer: empty'] }, 'an empty layer is a warning only');
 assert.equal(judge([row('military', { unavailable: true, count: 0 })], off).red.length, 0, 'the military layer is explained');
-assert.equal(judge([row('flights', { en: false, error: 'x' })], off).red.length, 0, 'a layer that is off is not judged');
+assert.equal(judge([row('flights', { en: false, error: 'x' })], off).red.length, 0, 'a layer that is off is not red');
+assert.deepEqual(judge([row('flights', { en: false })], off).warn, ['flights: would not turn on'], 'a layer that would not turn on is named');
+assert.match(judge([row('a', { error: new Error('boom') })], off).red[0], /boom/, 'an Error object shows its message');
 assert.ok(KNOWN.every(([, why]) => why.length > 10), 'every explained layer says why');
 console.log('journey rules OK');

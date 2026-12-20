@@ -12,10 +12,12 @@ export const KNOWN = [
   ['wildlife-sightings', 'source states no licence yet (EDGE-CASES.md)'],
 ];
 const known = (id) => KNOWN.some(([k]) => k === id);
-const text = (v) => (v && typeof v === 'object' ? JSON.stringify(v) : String(v ?? '')).slice(0, 90);
+const text = (v) => (v instanceof Error ? v.message : v && typeof v === 'object' ? JSON.stringify(v) : String(v ?? '')).slice(0, 90);
 export function judge(rows, buttons) {
   const red = [], warn = [];
   for (const b of buttons) if (b.width > 0) red.push(`the ${b.id} button is visible (it errors without a paid AI key)`);
+  // a layer the engine lists but that would not turn on is invisible to every check below (verifier of fbda5302): say so
+  for (const r of rows.filter((x) => !x.en && !known(x.id))) warn.push(`${r.id}: would not turn on`);
   for (const r of rows.filter((x) => x.en)) {
     if (r.unavailable && !known(r.id)) red.push(`${r.id}: source unavailable`);
     else if (r.error && !known(r.id)) red.push(`${r.id}: ${text(r.error)}`);
