@@ -23,7 +23,6 @@ Every edge case named in a reply goes here the same turn (owner 12-13). Each lin
 - The engine's "Map Stories" card covers half a phone globe on a first visit. | Mike 12-20 ("that's not the root issue"): left as the engine ships it; our build does not hide it | accepted
 - Layer and place links named no base map, so the engine tried Google 3D and showed visitors "Needs GOOGLE_MAPS_API_KEY" for a moment (live, 12-20). | Both link builders name esri-imagery; site/tests/design.test.mjs, search.test.mjs | open until seen live
 - Search on a phone showed an empty list: one phone style hid every header link but the logo, and results are header links (found 12-20). | Style deleted; site/tests/search.test.mjs | open until seen live
-- The engine's own "Map Stories" card covers half the globe on a phone on the first visit to any layer link; it has no link switch. SPEC S5 says no pop-up. | Hiding it changes the built engine: needs Mike's yes (plan.md 13) | open
 - A city search opens a plain map with a pin and no layers (12-20; before, every camera was on and it took 11.7 s, now 6.5 s). | The engine's panel says "Turn on layers to see what is around"; chosen for speed, most cities have no camera | accepted
 - Looked at 12-20, all 27 layer links on the live globe: 25 drew data, hurricanes had none to draw (feed: 0 storms), military failed (its own line in this list). | Weekly browser run | accepted
 
