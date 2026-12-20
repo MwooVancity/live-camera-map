@@ -1,0 +1,14 @@
+// The visitor-journey check must be red for what a visitor would call broken and quiet for what we explained (owner 12-20, SPEC S43).
+import assert from 'node:assert/strict';
+import { judge, KNOWN } from '../../ops/deploy/journey-rules.mjs';
+const row = (id, o = {}) => ({ id, en: true, count: 5, error: null, unavailable: false, ...o });
+const off = [{ id: 'gev-voice-button', width: 0 }, { id: 'gev-chat-button', width: 0 }];
+assert.deepEqual(judge([row('flights'), row('cctv')], off), { red: [], warn: [] }, 'healthy layers are quiet');
+assert.equal(judge([row('flights')], [{ id: 'gev-voice-button', width: 40 }, off[1]]).red.length, 1, 'a visible mic button is red');
+assert.equal(judge([row('new-layer', { error: 'HTTP 500' })], off).red.length, 1, 'a new layer with an error is red');
+assert.equal(judge([row('new-layer', { unavailable: true })], off).red.length, 1, 'a new layer with no source is red');
+assert.deepEqual(judge([row('new-layer', { count: 0 })], off), { red: [], warn: ['new-layer: empty'] }, 'an empty layer is a warning only');
+assert.equal(judge([row('military', { unavailable: true, count: 0 })], off).red.length, 0, 'the military layer is explained');
+assert.equal(judge([row('flights', { en: false, error: 'x' })], off).red.length, 0, 'a layer that is off is not judged');
+assert.ok(KNOWN.every(([, why]) => why.length > 10), 'every explained layer says why');
+console.log('journey rules OK');

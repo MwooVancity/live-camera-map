@@ -7,6 +7,7 @@ export const EXPECTED = [
   [/^\/api\/air-quality\/field\//, 403, 'model field needs a local folder, engine shows stations only'],
   [/^\/api\/satellites\/classified/, 403, 'SeeSat-L amateur observer files stay off until Mike says post (plan.md item 11)'],
   [/^\/api\/(terrain\/heights|celestrak\/active|fire-perimeters\/inciweb|gnss-integrity)/, 502, 'data source answered badly; engine serves stale or falls back'],
+  [/^\/api\/terrain\/heights/, 429, 'the engine\'s own per-visitor limit; one browser with every layer on asks for many heights at once (CI run 50654204624); the engine falls back to its bundled geoid'],
   [/^\/api\/adsbdb\//, 503, 'aircraft type lookup: its source was briefly busy (first CI run 12-20 caught one; the same route answered 200 later)'],
 ];
 export function isSurprise(status, path, allow) {

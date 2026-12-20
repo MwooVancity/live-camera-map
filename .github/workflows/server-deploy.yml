@@ -129,3 +129,9 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/pw"
           node "$GITHUB_WORKSPACE/ops/deploy/live-gaps.mjs" "https://$MAP_HOST"
+      # What a visitor would call broken (a visible AI button, a layer that errors), read from the engine's own layer list. Machine check only: it cannot judge looks (SPEC S43).
+      - name: Visitor journey check (every layer the engine lists)
+        if: steps.gate.outputs.go == '1'
+        run: |
+          cd "$RUNNER_TEMP/pw"
+          node "$GITHUB_WORKSPACE/ops/deploy/journey.mjs" "https://$MAP_HOST"

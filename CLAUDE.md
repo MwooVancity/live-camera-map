@@ -20,4 +20,5 @@ Start with `plan.md`. How it is built: `ARCHITECTURE.md`. How pages look: `DESIG
     Every critic prompt asks first: "does the engine already do this? where?" Critics judge match-to-engine and function, never choose a look.
 11. HARD RULE (owner 12-20, USER FIRST): "done", "ready" or "live" means a person did the visitor's job and it worked and looked like the engine. Open the live page as a visitor (phone and desktop), press every button, open each layer, follow a flight, and look at the screenshot beside godseyeview.ai (same layer, same view).
     Say what the visitor sees in plain words. "No errors" and "tests pass" prove nothing about use.
+    "Each layer" = every layer the engine lists (read from it, never from memory): one screenshot each, looked at, one plain line each in the report before any "ready". A table of numbers is not looking.
     A button that errors for visitors is a bug even if the engine ships it (hide it only with Mike's yes). An empty map must say why (season, no data) or be fixed. Guard: the visitor-journey check (plan.md item 20, S43).

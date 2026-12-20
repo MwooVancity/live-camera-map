@@ -42,8 +42,13 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
 18. WAITING 2027-01-31 on: go-live. Then: which pages get visits (Search Console); cut or improve the layer pages nobody opens.
 
 19. S40: Mike 12-20 used the live globe and found: (a) the mic button shows an error (voice and chat need a paid AI key); he says remove them if unused. Claude: hide the mic and CHAT buttons in the built map (ops/deploy/rebrand-dist.mjs), his yes is in this note; (b) fire layers show almost nothing; (c) the flight POV view looks bad.
-    Looked 12-20: (b) is real data, thin in December (61,086 fire points, 29 perimeters drawn as a few small dots); (c) not yet reproduced. Claude: click a flight, try its follow view, compare with the engine's own site.
-20. S43: Claude: write the visitor-journey check Mike asked for ("how we double check the site works"): press every button on the globe, open each layer, follow a flight, screenshot, a fresh critic judges. Our checks so far prove "opens, no errors", not "works and looks right".
+    Looked 12-20: (b) is real data, thin in December (61,086 fire points, 29 perimeters drawn as a few small dots).
+    (c) flight card works (ENTER COCKPIT, FOLLOW, PIN buttons); the close-in view is small white planes on the flat Esri picture. Guess: the engine's own globe uses Google 3D, which we have no key for; its globe needs a sign-in, so no side-by-side yet. (a) hidden live (journey run 12-20: both buttons width 0).
+20. S43: Claude: the visitor-journey check runs after each deploy since 12-20 (ops/deploy/journey.mjs, machine part only). Still to do: a screenshot of every layer, looked at, with a fresh critic beside the engine.
+    Mike asked for this ("how we double check the site works"): press every button, open each layer, follow a flight, a critic judges. Checks so far prove "opens, no errors", not "works and looks right".
+
+21. S10: Mike 12-20: one domain, not godsatlas.com plus live.godsatlas.com. Checked 12-20: the engine asks for /cesium /assets /icons /models /sprites and /api at the root; our site shares only index.html and logo.svg with it (same logo). Plan: root paths and /api go to the server, the globe page at /map/, the rest static; redirect the old live address; keep noindex on the globe page.
+    Unchecked: how Cloudflare routes a path to the server here, service worker and header clashes. Claude: try it on a spare address first, then the visitor-journey check on both before switching.
 
 ## Facts to keep
 - Upstream's hardened image (PR #1424) is still an open pull request (read 12-20), not in our engine. Look again when an update brings it.
