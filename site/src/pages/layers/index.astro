@@ -4,7 +4,7 @@ import { SITE_NAME } from '../../config.mjs';
 import { LAYERS, TOPICS, layerPage, layerUrl } from '../../lib/layers.mjs';
 const slug = (t) => t.toLowerCase().replace(/[^a-z]+/g, '-');
 ---
-<Base title={`Map layers: earthquakes, weather, flights, ships, satellites | ${SITE_NAME}`} description="Every layer on the 3D globe, by topic, with what it shows and who provides the data. Free, no account." route="/layers/" crumbs={[{ name: 'Layers', route: '/layers/' }]}>
+<Base title={`Map layers: earthquakes, weather, flights, ships, satellites | ${SITE_NAME}`} description="The main layers on the 3D globe, by topic, with what it shows and who provides the data. Free, no account." route="/layers/" crumbs={[{ name: 'Layers', route: '/layers/' }]}>
   <h1>Map layers</h1>
   <p>{LAYERS.length} layers, free, no account. Pick one to see it on the 3D globe.</p>
   <ul class="road-chips" aria-label="Topics">{TOPICS.map((t) => <li><a href={`#${slug(t)}`}>{t}</a></li>)}</ul>

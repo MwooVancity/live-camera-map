@@ -5,7 +5,7 @@
 //   tiles, screenshots 420x420 at 2x, writes the candidate to site/public/globe-shots/quakes-<date>.candidate.png. It does NOT
 //   replace the still: a person looks at the candidate first (dark on stars, magnitudes readable), then runs --accept.
 // --accept <png>: crops square, writes site/public/globe-shots/quakes-<date>.webp (960x954, 2x of the 480x477 box) and deletes older quakes-*.webp.
-// The pages pick the newest quakes-*.webp at build (STILLS in site/src/pages/layers/[silo]/[layer].astro and site/src/lib/home-now.mjs).
+// The pages pick the newest quakes-*.webp at build (site/src/lib/home-now.mjs).
 import { readdirSync, rmSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';

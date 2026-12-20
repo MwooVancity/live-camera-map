@@ -118,7 +118,7 @@ test('no analytics events are sent (owner 12-13: Google Analytics removed)', () 
 test('S30: the globe frame is named for screen readers and every layer is reachable as a page before it', () => {
   const m = readFileSync(new URL('../src/pages/map/index.astro', import.meta.url), 'utf8');
   assert.match(m, /<iframe class="map" title="3D globe: live layers/);
-  assert.match(m, /<a href="\/layers\/">Every layer as a page<\/a>/);
+  assert.match(m, /<a href="\/layers\/">The main layers as pages<\/a>/);
 });
 
 // frames made by script on tap are not in the built HTML: check the component source (verifier 6ac0a4e)

@@ -17,7 +17,7 @@ const embed = raw ? raw.split(/[?#]/)[0] + '?embed=1' : ''; // the full engine r
     : <p class="meta">The map engine is not deployed yet. The <a href="/layers/">layer pages</a> work now.</p>}
   {embed && <p class="map-bar"><a class="cta" href={raw.split(/[?#]/)[0] + '?welcome=0' + defaultGevHash /* engine switch, gev/src/firstRunExperience.js:197: no welcome popup */} rel="noopener">Full screen with layers</a></p>}
   <p class="notice" id="drive">Do not use this map while driving.</p>
-  {embed && <p class="map-bar"><a href="/layers/">Every layer as a page</a> <a href="/globe/">What works here</a></p>} {/* S30: the globe is a canvas; every layer is also reachable as a page */}
+  {embed && <p class="map-bar"><a href="/layers/">The main layers as pages</a> <a href="/globe/">What works here</a></p>} {/* S30: the globe is a canvas; every layer is also reachable as a page */}
   {embed && <p class="meta">Recent satellite pictures: in full screen, turn on Recent imagery, zoom to a city, then press USE VIEW or draw a box.</p>}
   {embed && <p>The full-screen map has the layer list, its own place search and the camera panel. <a href="/globe/">What works here and what does not</a></p>}
   <noscript><style>.map-wrap{display:none}</style><p>The 3D globe needs JavaScript. The <a href="/layers/">layer pages</a> work without it.</p></noscript>

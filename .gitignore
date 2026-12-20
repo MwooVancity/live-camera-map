@@ -13,7 +13,6 @@ research-private/
 
 # cache folder GEV handlers create when we run them for map snapshots
 .gev-cache/
-data/gap-report.json
 
 # graphify output (generated: /graphify rebuilds it)
 graphify-out/
