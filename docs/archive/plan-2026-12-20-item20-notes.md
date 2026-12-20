@@ -19,3 +19,6 @@ Buses by hand 12-20: WORKED (Prague, 717 vehicles: 380 bus, 259 tram, 36 metro; 
 Sea marks by hand 12-20 (Rotterdam port): marks draw correctly (red and green buoys, lights, rings) but clicking a buoy opens nothing and the layer card has no list, only a 'Live' badge on static data: a visitor can see marks but cannot learn what one is. Engine behaviour, report only.
 Ski pistes by hand 12-20 (Chamonix): runs, lifts and big blue icon labels draw; no list or card on the layer, only a 'Live' badge on static data; at 20 km altitude the icons crowd the map. My one click missed a piste, so piste click is NOT tested. Page load: splash hidden at 6.9 s.
 Left for the go-live Level 3 pass (small): satellites card click (the walk clicked its first list item), hurricanes empty-state (API has no storm today), a real piste click, and all of it again on a real phone.
+
+## Item 19 (finished 12-20: Mike said go; card hidden, deploy run 50692089609)
+19. OWNER decide: hide the engine's Map Stories card? It covers the top of every layer panel on first load; you said leave it as shipped, before this finding. Also: fire layers look thin in December (real data), flight view is flat Esri imagery (no Google 3D). Mic and CHAT are hidden live (journey check: width 0). Notes: docs/archive/plan-2026-12-20-walk-notes.md.

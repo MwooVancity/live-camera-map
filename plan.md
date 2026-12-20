@@ -41,10 +41,9 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
 ### After launch
 18. WAITING 2027-01-31 on: go-live. Then: which pages get visits (Search Console); cut or improve the layer pages nobody opens.
 
-19. OWNER decide: hide the engine's Map Stories card? It covers the top of every layer panel on first load; you said leave it as shipped, before this finding. Also: fire layers look thin in December (real data), flight view is flat Esri imagery (no Google 3D). Mic and CHAT are hidden live (journey check: width 0). Notes: docs/archive/plan-2026-12-20-walk-notes.md.
 20. WAITING 2026-12-21 on: Mike (real-phone test item 8, Map Stories answer item 19) and the go-live pass. S43: visitor-journey check runs after each deploy (ops/deploy/journey.mjs); layer walk (ops/reports/layer-walk.mjs) and feature sweep (ops/reports/feature-sweep.mjs) run by Claude after map changes and before go-live (CLAUDE.md rule 11, hard rule R15).
     12-20 results (full text: docs/archive/plan-2026-12-20-item20-notes.md): walk of 26 layers and sweep done, 0 page errors; hand jobs worked: fires (filter + nearest fire), ships, rocket launches, whales, buses; not achieved: street photos (Mapillary returns no photo, EDGE-CASES.md); sea marks and ski pistes draw but open no card.
-    Fresh critic: only the Map Stories card was ours to change (hidden, commit a1b1e329).
+    Fresh critic: only the Map Stories card was ours to change (hidden: commit a1b1e329, deploy run 50692089609; fresh phone visitor on the live map shows no card, popup display none, Stories button still there, picture phone/after-card-hide.png).
     Left for the go-live pass: satellites card click, hurricanes empty-state, a real piste click, all of it again on a real phone.
 21. WAITING 2026-12-21 on: Mike adding 'Zone > Origin Rules > Edit' (name is a guess) to the Cloudflare token for godsatlas.com. S10: GO from Mike 12-20 (merge before go-live, no pages indexed yet). Mike 12-20: one domain, not godsatlas.com plus live.godsatlas.com.
     Checked 12-20: the engine asks for /cesium /assets /icons /models /sprites and /api at the root; our site shares only index.html and logo.svg with it (same logo).
