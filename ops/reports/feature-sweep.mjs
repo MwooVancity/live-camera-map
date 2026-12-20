@@ -26,6 +26,7 @@ for (const l of LAYERS.filter((x) => !want.length || want.includes(x.slug))) {
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' }), p = await ctx.newPage(), errs = [], refused = [];
   p.on('pageerror', (e) => errs.push(e.message.slice(0, 90)));
   p.on('response', (r) => { if (r.status() >= 400 && new URL(r.url()).host === new URL(base).host) refused.push(`${r.status()} ${new URL(r.url()).pathname.slice(0, 50)}`); });
+  try {
   await p.goto(`${base}/?welcome=0${layerHash(l)}`, { waitUntil: 'commit' });
   await p.waitForFunction(() => document.getElementById('loading-screen')?.classList.contains('hidden'), null, { timeout: 90000 }).catch(() => {});
   await p.waitForTimeout(20000);
@@ -34,7 +35,7 @@ for (const l of LAYERS.filter((x) => !want.length || want.includes(x.slug))) {
   const found = await p.evaluate(() => {
     const panel = [...document.querySelectorAll('aside, section, div')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 250 && r.width < 500 && r.height > 300 && r.left > innerWidth - 560; }).sort((a, c) => c.getBoundingClientRect().height - a.getBoundingClientRect().height)[0] || document.body;
     const vis = (e) => { const r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && getComputedStyle(e).visibility !== 'hidden'; };
-    return [...panel.querySelectorAll('button, [role=tab], select, input[type=range], input[type=checkbox]')].filter(vis).map((e, i) => ({ i, tag: e.tagName.toLowerCase(), type: e.type || '', label: (e.getAttribute('aria-label') || e.innerText || e.title || e.id || '').trim().replace(/\s+/g, ' ').slice(0, 40) }));
+    return [...panel.querySelectorAll('button, [role=tab], select, input[type=range], input[type=checkbox]')].filter(vis).map((e, i) => ({ i, tag: e.tagName.toLowerCase(), type: e.type || '', label: (e.getAttribute('aria-label') || e.innerText || e.title || e.id || '').trim().replace(/\s+/g, ' ').slice(0, 40), long: (e.getAttribute('aria-label') || e.innerText || '').trim().length > 38 }));
   });
   // the layer panel's own words with digits removed: a clock or a live counter must not make a dead button look alive
   async function panelText() { return p.evaluate(() => { const panel = [...document.querySelectorAll('aside, section, div')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 250 && r.width < 500 && r.height > 300 && r.left > innerWidth - 560; }).sort((a, d) => d.getBoundingClientRect().height - a.getBoundingClientRect().height)[0] || document.body; return panel.innerText.replace(/[0-9]+/g, '#'); }).catch(() => ''); }
@@ -42,7 +43,7 @@ for (const l of LAYERS.filter((x) => !want.length || want.includes(x.slug))) {
   const rows = [];
   let n = 0;
   // layout togglers (collapse, expand, hide rows) hide the other controls, so they are pressed LAST (dams trial 12-20: 10 controls vanished after 'Collapse CONTEXT')
-  const layout = (c) => (/collapse|expand|hide|show|minimi[sz]e|maximi[sz]e/i.test(c.label) ? 2 : /\d[\d,.]* ?(km|m)\b/.test(c.label) ? 1 : 0);
+  const layout = (c) => (/collapse|expand|hide|show|minimi[sz]e|maximi[sz]e/i.test(c.label) ? 2 : (/\d[\d,.]* ?(km|m)\b/.test(c.label) || (c.long && c.tag === 'button')) ? 1 : 0);
   // order: plain controls, then ONE list item (opening its card hides the list), then layout togglers
   let pickedItem = false;
   const order = [...uniq].sort((a, d) => layout(a) - layout(d)).filter((c) => { if (layout(c) !== 1) return true; if (pickedItem) return false; pickedItem = true; return true; });
@@ -61,14 +62,17 @@ for (const l of LAYERS.filter((x) => !want.length || want.includes(x.slug))) {
       if (c.type === 'checkbox') { el.click(); await new Promise((r) => setTimeout(r, 900)); el.click(); return 'checkbox toggled twice'; }
       el.click(); return 'clicked';
     }, { c }).catch((x) => 'failed ' + String(x).slice(0, 40));
+    if (res === 'control gone') { rows.push(`gone before it could be pressed: "${c.label}" (an earlier control changed the panel)`); continue; }
     await p.waitForTimeout(1500);
     const after = await panelText();
     n++; await p.screenshot({ path: join(dir, `${l.slug}-${String(n).padStart(2, '0')}.jpg`), type: 'jpeg', quality: 55 }).catch(() => {});
     rows.push(`${c.tag}${c.type ? ':' + c.type : ''} "${c.label}" -> ${res}; ${after !== before ? 'panel changed' : 'NOTHING CHANGED'}${errs.length > e0 ? '; PAGE ERROR ' + errs.slice(e0).join(' | ') : ''}${refused.length > r0 ? '; REFUSED ' + refused.slice(r0).join(' | ') : ''}`);
   }
   report.push(`${l.slug}: ${found.length} controls found, ${n} operated\n  ${rows.join('\n  ')}`);
+  writeFileSync(join(dir, 'features.txt'), `Feature sweep ${day} on ${base}\n\n${report.join('\n\n')}\n`);
   console.log(`${l.slug.padEnd(22)} ${found.length} controls, ${n} operated, page errors ${errs.length}, refused ${refused.length}`);
-  await ctx.close();
+  } catch (e) { report.push(`${l.slug}: SWEEP FAILED ${String(e).slice(0, 80)}`); console.log(l.slug, 'SWEEP FAILED', String(e).slice(0, 80)); }
+  await ctx.close().catch(() => {});
 }
 await b.close();
 writeFileSync(join(dir, 'features.txt'), `Feature sweep ${day} on ${base}\n\n${report.join('\n\n')}\n`);
