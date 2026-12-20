@@ -46,11 +46,10 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
     12-20 results (full text: docs/archive/plan-2026-12-20-item20-notes.md): walk of 26 layers and sweep done, 0 page errors; hand jobs worked: fires (filter + nearest fire), ships, rocket launches, whales, buses; not achieved: street photos (Mapillary returns no photo, EDGE-CASES.md); sea marks and ski pistes draw but open no card.
     Fresh critic: only the Map Stories card was ours to change (hidden, commit a1b1e329).
     Left for the go-live pass: satellites card click, hurricanes empty-state, a real piste click, all of it again on a real phone.
-21. WAITING 2027-01-31 on: go-live and Mike's yes (Cloudflare account). S10: Mike 12-20: one domain, not godsatlas.com plus live.godsatlas.com. Checked 12-20: the engine asks for /cesium /assets /icons /models /sprites and /api at the root; our site shares only index.html and logo.svg with it (same logo).
-    Plan: root paths and /api go to the server, the globe page at /map/, the rest static; redirect the old live address; keep noindex on the globe page.
-    Checked 12-20 in the repo: godsatlas.com is Cloudflare Pages (static, no proxy) and the map is a tunnel to the Hetzner server (ARCHITECTURE.md, docker-compose tunnel profile).
-    Pages cannot send paths to a server, so one domain needs a Cloudflare Worker route on godsatlas.com/* (engine paths to the tunnel, the rest to Pages) plus a Cloudflare token Claude does not hold (item 15), plus a CSP and iframe change in site/public/_headers.
-    Lazy option, recommended: keep two hostnames until traffic proves it matters; visitors see live.godsatlas.com only in the address bar of the full map. Not started: it changes every page address after go-live, and noindex is still on. Revisit with the Search Console data in item 18.
+21. S10: GO from Mike 12-20 (merge before go-live, no pages indexed yet). Mike 12-20: one domain, not godsatlas.com plus live.godsatlas.com. Checked 12-20: the engine asks for /cesium /assets /icons /models /sprites and /api at the root; our site shares only index.html and logo.svg with it (same logo).
+    Method 12-20 (searched, unverified on our zone): a Worker route costs per request (free plan 100,000 a day, paid plan from $5 a month; a map visit is 160+ requests) so a Cloudflare Origin Rule is better: on godsatlas.com a path match (/cesium /assets /icons /models /sprites /api) rewrites Host and DNS target to the tunnel host.
+    Steps, spare host first: 1 CI probe of the existing token (can it read and edit Rulesets on the zone?); 2 spare host test.godsatlas.com on the Pages project plus the rule; 3 journey check on it; 4 switch godsatlas.com, redirect live.godsatlas.com, update CSP in site/public/_headers. Not started: step 1 needs a small probe workflow.
+    Edge: if the rule breaks, the whole site goes down; keep the old address answering until both pass; noindex stays.
 
 ## Facts to keep
 - Upstream's hardened image (PR #1424) is still an open pull request (read 12-20), not in our engine. Look again when an update brings it.
