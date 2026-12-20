@@ -27,6 +27,7 @@ export const MAP_LAYER_HOSTS = [
   { host: 'commons.wikimedia.org', what: 'the photo of that ship (Wikimedia Commons)', permId: 'wikimedia-commons-wikidata-vessel-photos' },
   ...['upload.wikimedia.org', 'thumb.wikimedia.org'].map((host) => ({ host, what: 'the picture file of that ship', permId: 'wikimedia-commons-wikidata-vessel-photos' })),
   { host: '*.plnspttrs.net', what: 'the picture file of that aircraft', permId: 'planespotters-net-api-planespotters-net-pub-photos-hex-hex' },
+  { host: 'tiles.dontgetflocked.com', what: 'the plate-reader camera layer (OpenStreetMap data)', permId: 'openstreetmap' },
   { host: 'tiles.openseamap.org', what: 'the Sea Marks layer (OpenSeaMap)', permId: 'openseamap-tiles-openseamap-org' },
   ...['earth-search.aws.element84.com', 'sentinel-cogs.s3.us-west-2.amazonaws.com'].map((host) => ({ host, what: 'the Recent Imagery layer (Sentinel-2)', permId: 'element84-earth-search-sentinel-2-l2a-cogs' })),
   { host: 'www.opensnowmap.org', what: 'the Ski Pistes layer (OpenSnowMap)', permId: 'opensnowmap-www-opensnowmap-org' },

@@ -1,6 +1,6 @@
 name: gev-update
 # Moves the GEV pin by itself, once a day, to the newest GEV commit that is at least 3 days old and passes every check. Any failure keeps
-# the old pin and the site stays as it is. The next production run (once a day) deploys a moved pin. Undo: put the old hash back in ops/upstream-base.txt.
+# the old pin and the site stays as it is. A moved pin starts server-deploy.yml. Undo: put the old hash back in ops/upstream-base.txt.
 on:
   workflow_dispatch: # a hand-started run checks the newest commit and moves nothing
   schedule:
