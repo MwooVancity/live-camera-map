@@ -20,6 +20,8 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
 7. S28: our own logo mark (interim ring is live); phone + desktop shots, fresh critic PASS.
 8. S40: final ChatGPT review: zip of the code without secrets, screenshots beside the engine, and the question why nobody said "use the engine itself". Open rows: docs/chatgpt-prompts/actions.json (P11 phone performance and the no-WebGL fallback on a real phone; W6, W7, G6, G7).
 9. S40: at go-live, before noindex comes off: index allowlist, sitemap, robots and canonicals on the launch build; re-read the Esri terms before any ads.
+   Checked on the build 12-20: 36 pages, titles, descriptions, H1s and canonicals unique, sitemap 35. /map/ only forwards to the globe: keep it out of the index at launch.
+   Risk (S9): the 27 layer pages are 71 to 115 words on one template; Google may treat them as thin. Ask the final review which ones to index; index only those, never pad.
 10. WAITING 2026-12-13 on: Datalastic, AISHub and VesselFinder replies (whole-world ships). UCDP token asked 12-15.
 
 ### Owner (only Mike can do these)

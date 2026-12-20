@@ -121,7 +121,7 @@ const ld = JSON.stringify({
   </nav>
   <footer>
     <p>Public live data on an open-source 3D globe, each linked to its source; no ads, no cookies, no stored camera images, {route === '/map/' ? 'but the globe frame loads fonts and map pictures from other hosts (see Privacy)' : 'no other third-party scripts or fonts until a globe loads (by itself on a wide screen when you scroll to it, on a phone when you tap) (see Privacy)'}.</p>
-    <details class="credits"><summary>Data credits and licences</summary><p>Camera data on the globe comes from official agency lists, through the map engine: {sources.map((s, i) => <>{i ? '; ' : ''}{s.attribution}{s.licenseUrl && <> (<a href={s.licenseUrl}>licence</a>)</>}</>)}. California licence terms are not yet confirmed. Changes by the engine: positions and names are read from the agency lists, and large lists are shortened.</p></details>
+    <details class="credits"><summary>Data credits and licences</summary><p>Camera data on the globe comes from these networks, through the map engine: {sources.map((s, i) => <>{i ? '; ' : ''}{s.attribution}{s.licenseUrl && <> (<a href={s.licenseUrl}>licence</a>)</>}</>)}. California licence terms are not yet confirmed. Changes by the engine: positions and names are read from the agency lists, and large lists are shortened.</p></details>
     <nav class="foot" aria-label="Site"><a href="/sources/">Sources &amp; licences</a><a href="/about/">About</a><a href="/privacy/">Privacy</a></nav>
   </footer>
   <script>

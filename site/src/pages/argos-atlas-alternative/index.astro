@@ -9,7 +9,7 @@ const READ = '2026-12-06';
 ---
 <Base title={`Argos Atlas alternative: a free traffic camera map with no account | ${SITE_NAME}`} description={`How this free camera map compares with Argos Atlas: account, price, layers, cameras, and where Argos is the better choice.`} route="/argos-atlas-alternative/" crumbs={[{ name: 'Argos Atlas alternative', route: '/argos-atlas-alternative/' }]}>
   <h1>A free Argos Atlas alternative: no account, no paid plan</h1>
-  <p>Everything here is free: the globe, every camera and every layer. There is no paid plan, no account and no card. Argos Atlas and this site both put public traffic cameras on a 3D globe; Argos lists far more cameras and also sells paid plans. This site lists fewer and links every camera to the agency that runs it. Below is what each one offers, as far as we could check, and who should use which.</p>
+  <p>Everything here is free: the globe, every camera and every layer. There is no paid plan, no account and no card. Argos Atlas and this site both put public traffic cameras on a 3D globe; Argos lists far more cameras and also sells paid plans. This site shows fewer and names the networks they come from. Below is what each one offers, as far as we could check, and who should use which.</p>
   <p class="notice">{SITE_NAME} is an independent project. It is not affiliated with, endorsed by or sponsored by Argos Atlas. The name is used only to say which service we compare with.</p>
   <p><a class="cta" href="/map/">Try the map, no sign-up</a></p>
   <p><a href="#pick">Which one should I use?</a></p>
@@ -17,12 +17,12 @@ const READ = '2026-12-06';
   <h2>Side by side</h2>
   <dl class="vs">
     <dt>Road cameras</dt><dd><b>Argos:</b> 234,052 cameras on its homepage counter (read 13 Dec 2026)</dd><dd><b>Here:</b> fewer; road agency cameras shown on the globe</dd>
-    <dt>Including webcams</dt><dd><b>Argos:</b> 200,000+ cameras and webcams in 190+ countries</dd><dd><b>Here:</b> a few webcams and river cameras; almost all are road agency cameras</dd>
-    <dt>Video cameras</dt><dd><b>Argos:</b> has video cameras; we have not counted them</dd><dd><b>Here:</b> not counted; most road agencies publish still pictures</dd>
+    <dt>Including webcams</dt><dd><b>Argos:</b> 200,000+ cameras and webcams in 190+ countries</dd><dd><b>Here:</b> a few webcams and river cameras; most are road cameras</dd>
+    <dt>Video cameras</dt><dd><b>Argos:</b> has video cameras; we have not counted them</dd><dd><b>Here:</b> no video; still pictures for Hong Kong and Iceland</dd>
     <dt>Account</dt><dd><b>Argos:</b> free account needed for the map</dd><dd><b>Here:</b> none</dd>
     <dt>Price</dt><dd><b>Argos:</b> free account; paid plans (prices on its site)</dd><dd><b>Here:</b> free; no paid plan</dd>
     <dt>Recording, playback, alerts</dt><dd><b>Argos:</b> not checked</dd><dd><b>Here:</b> no</dd>
-    <dt>Where a camera comes from</dt><dd><b>Argos:</b> a sources and method page names official portals</dd><dd><b>Here:</b> every camera links to its agency page; each source's licence is quoted on <a href="/sources/">our sources page</a></dd>
+    <dt>Where a camera comes from</dt><dd><b>Argos:</b> a sources and method page names official portals</dd><dd><b>Here:</b> each camera network and its licence is listed on <a href="/sources/">our sources page</a></dd>
     <dt>Other layers</dt><dd><b>Argos:</b> flights, ships, airports, ports, power plants and verified events</dd><dd><b>Here:</b> {LAYERS.length} layers with their own page: flights, ships, earthquakes, fires, storms, satellites, trains, news and more (<a href="/layers/">all layers</a>)</dd>
   </dl>
   <style>
@@ -42,7 +42,7 @@ const READ = '2026-12-06';
   <h2>Pick this site if</h2>
   <ul>
     <li>you want it free: no plan to buy, no account, no card;</li>
-    <li>you want to see who runs a camera before you open it;</li>
+    <li>you want to see which networks the cameras come from;</li>
     <li>you want to open the map with no sign-up.</li>
   </ul>
 
@@ -50,7 +50,7 @@ const READ = '2026-12-06';
   <h3>Is there a free alternative to Argos Atlas?</h3>
   <p>Yes. This map is free and needs no account. It covers fewer countries.</p>
   <h3>Are these traffic cameras live video?</h3>
-  <p>Mostly not. Most road agencies publish a still picture every few minutes. The agency decides.</p>
+  <p>Not here. Hong Kong and Iceland cameras show a still picture; the others show where the camera is.</p>
   <h3>Why do the camera numbers differ so much?</h3>
-  <p>Argos counts more countries and includes webcams. We show only camera networks whose terms allow it.</p>
+  <p>Argos counts more countries and includes webcams. We show the networks listed on <a href="/sources/">our sources page</a>.</p>
 </Base>
