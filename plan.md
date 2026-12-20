@@ -18,9 +18,9 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
 
 ## Next (top to bottom; the Stop hook reads this heading)
 3. WAITING 2027-01-31 on: the owner switching bike share on (Mike). S18: BA Ecobici bike share: terms read 12-20. The operator's feed states no licence, the city's own copies are CC BY 2.5 AR. Needs a row only if bike share is ever switched on: our server refuses the whole route.
-8. S40: the final ChatGPT review ran 12-20: NO-GO for Google, hosting approved; its rows are in docs/chatgpt-prompts/actions.json (F1 to F8; older P11, W6, W7, G6, G7). Engine static files: 146 of 151 served, the 5 refused are licence or a README (12-20).
-   Camera page 12-20 (phone size, one view): loading screen gone at 16.1 s; no slow request (slowest 3.3 s, 206 in all), so the time is the engine drawing, not our hosting; cause not found.
-   OWNER: test on a real phone (Android and iPhone) before indexing; written OpenSky and ship-data licence answers before any ad. Which layer pages go in Google is decided at go-live (item 9).
+8. WAITING 2026-12-21 on: Mike's real-phone test (Android and iPhone) before indexing. S40: final ChatGPT review 12-20: NO-GO for Google, hosting approved; rows F1 to F8 in docs/chatgpt-prompts/actions.json (older P11, W6, W7, G6, G7).
+   Engine static files 146 of 151 served (5 refused: licence or a README). Gap check runs after each deploy (ops/deploy/live-gaps.mjs; GitHub run 50651839514: 0 unexplained).
+   Camera page 12-20, phone size, one view: loading screen gone at 16.1 s, slowest request 3.3 s of 206, so the time is the engine drawing, not our hosting; cause not found. Claude: look again only if a real phone is also slow. OWNER: written OpenSky and ship-data licence answers before any ad (item 17).
 9. WAITING 2027-01-31 on: go-live (Mike). S40: before noindex comes off: index allowlist, sitemap, robots and canonicals on the launch build; re-read the Esri terms before any ads.
    Checked on the build 12-20: titles, descriptions, H1s and canonicals unique. /map/ only forwards to the globe, so it is out of the index and the sitemap (site/tests/seo-launch.test.mjs).
    Risk (S9): the 26 layer pages are about 60 to 115 words on one template; Google may treat them as thin. Ask the final review which ones to index; index only those, never pad.
