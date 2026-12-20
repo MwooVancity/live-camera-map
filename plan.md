@@ -18,9 +18,8 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
 
 ## Next (top to bottom; the Stop hook reads this heading)
 1. WAITING 2026-12-20 on: GitHub's daily engine run (about 15:00 to 16:00 UTC; a hand-started one moves nothing). S25 S26: time its server deploy, read every job. Timed after the cut: server 2 min 55 s and 2 min 0 s (runs 50605343232, 50605977001), pages 1 min 38 s (50605649013; was 29 min).
-2. S41: visitor check run 50613001712 (12-20, commit 17f9b2e1): 52 page views and 52 layer views, 0 errors. Its pictures were taken too early (white globes), so all 26 page globes were looked at again in a normal browser: all draw; hurricanes has no storm to show.
-   Left: run it once more after the links fix is live, and look at its pictures (it now waits until the globe is drawn).
-   Globe button live 12-20: 2.5 s desktop, 2.6 s phone size (was 11.2 s). The camera page waits 11.7 to 21.6 s: the engine looks up ground heights first, its own design.
+2. S41: 12-20 live and checked (commit 3819145e, "SHIPPED AND CHECKED"): home, layer list, 26 layer pages, 404 in the new look; phone search fixed; globe links name the map (no Google key message). Globe button 2.6 s phone-size, 2.9 s desktop. Visitor check run 50613001712 (old pictures): 0 errors.
+   Left: read the new visitor check run 50624568831 (it waits until the globe is drawn) and look at its pictures; fix what it finds.
 3. S18: BA Ecobici bike share: terms read 12-20. The operator's feed states no licence, the city's own copies are CC BY 2.5 AR. Needs a row only if bike share is ever switched on: our server refuses the whole route. WAITING 2026-12-20 on: the owner switching bike share on.
 7. S28: new logo mark (a desk globe, 12-20; the ring read as an eye). Left: look at it live on the pages and on the globe, phone + desktop.
 8. S40: final ChatGPT review: zip of the code without secrets, screenshots beside the engine, and the question why nobody said "use the engine itself". Open rows: docs/chatgpt-prompts/actions.json (P11 phone performance and the no-WebGL fallback on a real phone; W6, W7, G6, G7).
