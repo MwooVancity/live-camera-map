@@ -18,10 +18,8 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
 
 ## Next (top to bottom; the Stop hook reads this heading)
 1. WAITING 2026-12-20 on: GitHub's daily engine run (about 15:00 to 16:00 UTC; a hand-started one moves nothing). S25 S26: time its server deploy, read every job. Timed after the cut: server 2 min 55 s and 2 min 0 s (runs 50605343232, 50605977001), pages 1 min 38 s (50605649013; was 29 min).
-2. WAITING 2026-12-21 on: GitHub visitor check run 50624568831, shards 1 and 3 still running (shards 2 and 4 done: 26 page views and 26 layer views, 0 errors; 502 only on the InciWeb fire list). S41: live and checked 12-20, e7b87a50 ("SHIPPED AND CHECKED"): new look on home, list, 26 layer pages, 404; phone search; map-named globe links. Globe button 2.6 s phone, 2.5 s desktop.
-   Left: read shards 1 and 3 when done; look at the run's pictures. The camera page still waits 11.7 to 21.6 s: the engine looks up ground heights first, its own design.
 3. WAITING 2027-01-31 on: the owner switching bike share on (Mike). S18: BA Ecobici bike share: terms read 12-20. The operator's feed states no licence, the city's own copies are CC BY 2.5 AR. Needs a row only if bike share is ever switched on: our server refuses the whole route.
-8. WAITING 2026-12-21 on: the visitor check run 50624568831 and the e7b87a50 deploy (zip and shots of the final code; then /code-review medium, then ChatGPT). S40: final ChatGPT review: code zip, shots beside the engine, why nobody said "use the engine itself". Open rows: docs/chatgpt-prompts/actions.json (P11 real-phone speed and no-WebGL; W6, W7, G6, G7).
+8. S40 (bug review of today's code done 12-20, 7 findings fixed in 800ee27f; the zip and shots must be of that code): final ChatGPT review: code zip, shots beside the engine, why nobody said "use the engine itself". Open rows: docs/chatgpt-prompts/actions.json (P11 real-phone speed and no-WebGL; W6, W7, G6, G7).
 9. WAITING 2027-01-31 on: go-live (Mike). S40: before noindex comes off: index allowlist, sitemap, robots and canonicals on the launch build; re-read the Esri terms before any ads.
    Checked on the build 12-20: titles, descriptions, H1s and canonicals unique. /map/ only forwards to the globe, so it is out of the index and the sitemap (site/tests/seo-launch.test.mjs).
    Risk (S9): the 26 layer pages are about 60 to 115 words on one template; Google may treat them as thin. Ask the final review which ones to index; index only those, never pad.
@@ -29,7 +27,6 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
 
 ### Owner (only Mike can do these)
 11. OWNER decide: an AI key for the globe's chat (costs money per use, needs a cap). Without it the chat shows an error to visitors.
-19. WAITING 2026-12-21 on: the fresh checker and deploy of e7b87a50 (running). S5: one pass over about, privacy, globe, sources and the header: tap sizes (breadcrumb 17 px, body links 20 px) and /sources/ at 320 px (licence column cuts words). Test: add those pages to tests/browser/narrow-screens.test.mjs.
     OWNER decide: SeeSat-L satellites stay off unless you say post; Mapillary terms.
     Military feed: left out of our build (Mike: yes, 12-20) and reported at github.com/bilawalsidhu/gods-eye-view/issues/2589. WAITING 2026-12-20 on: their answer. Once it works, take leaveOutMilitary out of ops/deploy/gev-static.vite.config.mjs and bring the page back.
 14. OWNER sign in: UptimeRobot, Search Console. Claude does the rest.
