@@ -91,6 +91,8 @@ export function stripRestricted(dir) { for (const f of walk(dir)) if (RESTRICTED
 // MIT: the notice goes with every copy of the engine. The build left it out until 12-20 (checker). A missing LICENSE stops the build.
 export const shipLicence = (dir, engineDir) => copyFileSync(join(engineDir, 'LICENSE'), join(dir, 'LICENSE-engine.txt'));
 
+export const HIDE_AI_BUTTONS = '#gev-voice-button,#gev-chat-button{display:none!important}';
+
 export function rebrandDist(dir) {
   for (const f of walk(dir)) if (/\.md$/i.test(f)) rmSync(f); // the engine's own notes: no page uses them and they carry the old brand
   const rel = (f) => relative(dir, f).split(sep).join('/');
@@ -123,6 +125,14 @@ export function rebrandDist(dir) {
     todo = next;
   }
   for (const f of changed) writeFileSync(f, content.get(f));
+  // owner 12-20: the mic and CHAT buttons showed an error to every visitor (they need a paid AI key we do not have), so they are hidden here.
+  // Only the two buttons: the search bar and timeline keep their places (looked at live 12-20). Remove this when an AI key is added (plan.md item 11).
+  const index = join(dir, 'index.html');
+  if (existsSync(index)) {
+    const html = readFileSync(index, 'utf8');
+    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${HIDE_AI_BUTTONS}</style></head>`));
+    else if (!html.includes('id="ga-no-voice"')) console.warn('rebrand-dist: index.html has no </head>; the AI buttons are NOT hidden');
+  }
   // owner 12-16: our logo, never the engine's eye (SPEC S28)
   const OUR_LOGO = new URL('../../site/public/logo.svg', import.meta.url);
   for (const f of ['logo.svg', 'favicon.svg']) if (existsSync(join(dir, f))) copyFileSync(OUR_LOGO, join(dir, f));
