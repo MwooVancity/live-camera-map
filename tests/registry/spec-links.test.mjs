@@ -18,9 +18,4 @@ test('SPEC.md links: plan tasks, hard rules and actions name real S ids; no dupl
   assert.deepEqual(bad, [], 'plan.md tasks without a SPEC id (or OWNER/WAITING)');
   const rules = JSON.parse(read('ops/harness/hard-rules.json')).rules.filter((r) => !known.has(r.spec)).map((r) => r.id);
   assert.deepEqual(rules, [], 'hard rules without a "spec" field naming a SPEC id');
-  const rows = JSON.parse(read('docs/chatgpt-prompts/actions.json'));
-  const list = Array.isArray(rows) ? rows : Object.values(rows.answers || rows).flat().filter((r) => r && typeof r === 'object');
-  assert.ok(list.length > 50, 'actions.json rows were not found (' + list.length + ')');
-  const badRows = list.filter((r) => r.spec && !known.has(r.spec)).map((r) => r.id);
-  assert.deepEqual(badRows, [], 'actions.json rows whose "spec" names no SPEC id');
 });

@@ -11,12 +11,12 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
 ## Where it stands (12-21)
 - Hosting only: the engine plus one short page per layer. Everything of our own was cut 12-20 (git 19017068 cameras, 142fdf39 layers and lists). The engine updates itself daily (gev-update.yml; what an update needs from us: ops/engine-needs.md).
 - godseyeview.ai now needs an invite for its globe; ours needs none. Owner 12-20: "Of course we need to launch this site." Settled, do not ask again.
-- 12-21: map deploy run 50730517242 and site deploy run 50731535088 green; five fresh critics used all 26 layers (docs/archive/plan-2026-12-21-item22-r5-notes.md); our faults fixed (street photos start on KartaView, trains text, /sources/ layout);
+- 12-21: map deploy run 50730517242 and site deploy run 50731535088 green; five fresh critics used all 26 layers; our faults fixed (street photos start on KartaView, trains text, /sources/ layout);
 fresh ChatGPT review GO-AFTER (docs/chatgpt-prompts/2026-12-21-go-live-review.md). Thin layer pages: Mike says not a worry, do not pad.
 
 ## Next (top to bottom; the Stop hook reads this heading)
 3. WAITING 2027-01-31 on: Mike deciding BA Ecobici, Bicing and the other Spanish PBSC feeds (no licence published; closed). S18: bike share is ON since 12-21 for the approved GBFS operators (route /api/gbfs, proxy rule in nginx.allowlist.conf, real-nginx test tests/security/real-nginx.test.mjs).
-8. WAITING 2026-12-22 on: Mike: real Android and iPhone test, real-GPU pictures (R7, R9), items 14 and 16. S40: ChatGPT 12-21 GO-AFTER, rows L1 to L10 and R4 to R9 in docs/chatgpt-prompts/actions.json (older P11, W6, W7, G6, G7).
+8. WAITING 2026-12-22 on: Mike: real Android and iPhone test, real-GPU pictures (R7, R9), items 14 and 16. S40: ChatGPT 12-21 GO-AFTER.
    Gap check runs after each deploy (ops/deploy/live-gaps.mjs). Camera page on a phone is slow because the engine draws (16.1 s, slowest request 3.3 s); look again only if a real phone is also slow.
     HUMAN TEST (Mike, 3 different people, 5 minutes each, say nothing, note where they stop or say huh): 1 'Open godsatlas.com:
     what do you think this is?' 2 'Find if there is a fire or earthquake near you.' 3 'Find something you would want to look at and show me.' 4 'What confused you?' 5 'Would you send this to a friend, why or why not?' Pick: one non-technical on their own phone, one iPhone, one older.
@@ -45,12 +45,13 @@ fresh ChatGPT review GO-AFTER (docs/chatgpt-prompts/2026-12-21-go-live-review.md
 - Upstream's hardened image (PR #1424) is still an open pull request (read 12-20), not in our engine. Look again when an update brings it.
 - Hard rules and their guards: ops/harness/hard-rules.json. Agency answers: data/permission-requests.json. Owner accounts: data/accounts.json (read it, `gh secret list` and Gmail before any sign-up).
 - "The engine" = godseyeview.ai or a local run, never live.godsatlas.com (our renamed copy).
-- CHATGPT 12-21 evening (docs/chatgpt-prompts/2026-12-21-go-now-adversarial.md, rows N1 to N7): GO-AFTER, no indexing today; hosting may stay public. It could not run the globe or a real device (said so first). It advised keeping engine + proxy + 27 pages.
-    Its stale-cache claims (78 layers, five airports) are refuted. Its own audit prompt for the next review: docs/chatgpt-prompts/2026-12-21-release-audit-prompt.md.
-- REAL GPU 12-21 night: this laptop's Chrome uses the Intel UHD GPU (WebGL renderer string read); five layer pages walked on it (bike-share, wind, flights, satellite-clouds, earthquakes): globe loads, 0 page errors, pictures look right (qa-bug-hunt/evidence/gpu-*.png, git-ignored).
-    Integrated GPU, desktop size only, no person: not the owner's phone or discrete-GPU sign-off. ChatGPT again said NO to running a browser; its friend instruction sheet is in docs/chatgpt-prompts/2026-12-21-human-test-how.md (rows H1 to H4).
+- BIGGEST GAP 12-21 night (owner: earthquake page only zooms, fire page shows nothing): on every layer page the framed globe is the engine's ?embed=1 mode: a globe and a small tooltip, no side panel. The full map (live.godsatlas.com) shows far more:
+    for fire 101,674 detections, confidence filter, intensity histogram, nearest-fires list; for a quake the full detail panel. Pictures qa-bug-hunt/evidence/ab-active-fires-A-page.png and -B-full.png, quake-click-700.png and quake-fullmap2.png (git-ignored). Proposed, not done:
+    each layer page's main button opens the full map on that layer; drop the embedded preview and /map/. No page-vs-full-map-vs-local-engine comparison exists for all 27 layers yet: the layer walk never compared (owner was told otherwise: wrong).
+- CHATGPT 12-21 night (packets in docs/chatgpt-prompts/): GO-AFTER, no indexing today; it cannot run a browser or a device (said NO twice); keep engine + proxy + 27 pages as navigation. Next review prompt: release-audit-prompt.md; friend test sheet: human-test-how.md. Real GPU:
+    this laptop's Chrome uses the Intel UHD (renderer string read); five layers loaded with 0 page errors; not a phone or discrete-GPU sign-off.
 - RELEASE IDENTITY 12-21: site built from 6c0266d2 (production run 50850945964); map built from 57d27374 (server-deploy run 50842133152; later commits, e.g. the rebrand phrases 05b8c1e2, are on main but not deployed to the map yet); engine pin c2f42cc0; rollback drill run 50868289800 OK.
 - Surprise 12-21: the scheduled gev-update had not run by 18:12 UTC (newest run 12-20 15:16; earlier days started 15:01 to 15:48). Look again next hour; its pin job runs only on a schedule event.
-- Visitor-journey check runs after each deploy (ops/deploy/journey.mjs); layer walk and feature sweep (ops/reports/) after map changes and before go-live (CLAUDE.md rule 11, hard rule R15; SPEC S43). Cut items: docs/archive/plan-2026-12-21-trim-4.md.
+- Visitor-journey check runs after each deploy (ops/deploy/journey.mjs); layer walk and feature sweep (ops/reports/) after map changes and before go-live (CLAUDE.md rule 11, hard rule R15; SPEC S43).
 - Esri map stills may not be used as pictures on pages. A 403 or 429 is never retried.
 - Older plans: git history of this file.

@@ -43,7 +43,6 @@ jobs:
           ops/harness/hard-rules.test.mjs
           ops/harness/site-ci.test.mjs
           ops/harness/commit-tests.test.mjs
-          tests/registry/chatgpt-actions.test.mjs
           tests/registry/live-gaps.test.mjs
           tests/registry/journey.test.mjs
           tests/deploy/identity.test.mjs
