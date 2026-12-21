@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import Base from '../../layouts/Base.astro';
 import { SITE_NAME } from '../../config.mjs';
 import { sources, creditOf } from '../../lib/data.mjs';
-import { LAYERS, layerPage } from '../../lib/layers.mjs';
+import { LAYERS } from '../../lib/layers.mjs';
 // 12-17: map data whose licence asks for a linked credit on this page (Open Waters email, data/permission-requests.json)
 const mapCredits = ['openwaters-ais'].map((id) => creditOf(id)).filter(Boolean);
 
@@ -19,8 +19,7 @@ const isUrl = (u) => /^https?:\/\//.test(u || '');
 <Base title={`Sources and licences: who provides the data | ${SITE_NAME}`} description={`The ${cards.length} camera networks on the globe with the licence sentence we rely on, and who provides each map layer.`} route="/sources/" crumbs={[{ name: 'Sources', route: '/sources/' }]}>
   <h1>Sources and licences</h1>
   <p>The globe gets its data from the providers below. Most of it is fetched live; some lists, such as data centers, dams and part of the cameras, come with the engine and change when it is updated. Inside the globe, "Data attribution" at the bottom left lists every credit.</p>
-  <section id="layers"><h2>Who provides each layer</h2><table><thead><tr><th>Layer</th><th>Provider</th></tr></thead><tbody>{LAYERS.map((l) => <tr><td><a href={layerPage(l)}>{l.name}</a></td><td>{l.id === 'cctv' ? <a href="#cameras">the camera networks listed below</a> : l.source}</td></tr>)}</tbody></table></section>
-  <p>Layer icons: <a href="https://github.com/google/material-design-icons" rel="noopener">Material Symbols</a> by Google, <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener">Apache License 2.0</a>.</p>
+  <section id="layers"><h2>Who provides each layer</h2><table><thead><tr><th>Layer</th><th>Provider</th></tr></thead><tbody>{LAYERS.map((l) => <tr><td>{l.name}</td><td>{l.id === 'cctv' ? <a href="#cameras">the camera networks listed below</a> : l.source}</td></tr>)}</tbody></table></section>
   <h2 id="cameras">Camera networks</h2>
   <p>The {cards.length} camera networks the globe can show, with the licence sentence for each. A network can be empty when its own feed is down. The Quebec set also includes a few webcams from other operators.</p>
   <div data-block="sources" data-basis="registry" data-source="data/source-permissions.json and data/camera-registry" data-asof={readOn} data-count={cards.length}>

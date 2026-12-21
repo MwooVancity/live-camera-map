@@ -36,12 +36,11 @@ test('no cookie is written by any built page or script', () => {
   }
 });
 
-test('no external script, stylesheet, font, image, frame or media request outside the map frame', () => {
+test('no external script, stylesheet, font, image, frame or media request', () => {
   for (const f of walk(DIST).filter((x) => x.endsWith('.html'))) {
     const t = readFileSync(f, 'utf8');
     for (const m of t.matchAll(/<(script|link|img|source|video|audio|embed|object|iframe)\b[^>]*?\b(?:src|href|data)="(https?:)?\/\/([^"/]+)[^"]*"/gi)) {
       if (m[1].toLowerCase() === 'link' && /rel="(canonical|alternate)"/i.test(m[0])) continue;
-      if (m[1].toLowerCase() === 'iframe') continue; // the map frame: its host is set by PUBLIC_GEV_EMBED_URL and is covered by the map-engine section (see the next test)
       assert.fail(`${f}: ${m[1]} loads from ${m[3]}`);
     }
     assert.ok(!/@import\s+url\(\s*['"]?https?:/i.test(t) && !/url\(\s*['"]?https?:/i.test(t), `${f}: CSS loads an outside url`);
@@ -55,15 +54,9 @@ test('every external host found anywhere in the built site is named on the priva
   assert.ok(privacy.includes('We set no cookies'), 'cookies: none'); // owner 12-13 removed Google Analytics
 });
 
-test('every frame is the engine globe from PUBLIC_GEV_EMBED_URL in embed mode (map, layer and camera pages, owner 12-17)', () => {
-  const src = readFileSync(resolve('src/pages/map/index.astro'), 'utf8');
-  assert.equal((src.match(/<iframe/g) || []).length, 1);
-  assert.ok(/PUBLIC_GEV_EMBED_URL/.test(src));
-  const privacy = readFileSync(resolve(DIST, 'privacy/index.html'), 'utf8');
-  assert.ok(privacy.includes('Layer pages load no globe'), 'privacy page says layer pages load no globe (12-21)'); assert.ok(!privacy.includes('by themselves'), 'the old by-itself wording is gone'); const base = readFileSync(new URL('../src/layouts/Base.astro', import.meta.url), 'utf8'); assert.ok(!/by itself on layer pages/.test(base) && !base.includes('tap to load'), 'no page footer promises a tap-to-load globe: layer pages load none (12-21)'); // verifier 07d4bfb
-  // the setting, else our one real map host (never read from the build: a build framing a foreign host must fail; verifier 5f143c3)
-  const host = (process.env.PUBLIC_GEV_EMBED_URL || 'https://live.godsatlas.com/').trim().split(/[?#]/)[0];
-  for (const f of walk(DIST).filter((x) => x.endsWith('.html'))) for (const m of readFileSync(f, 'utf8').match(/<iframe[^>]*>/gi) || []) assert.ok(/class="map"/.test(m) ? host && (m.includes(`src="${host}?embed=1#`) || m.includes(`src="${host}#`)) : false, `${f}: unexpected frame ${m.slice(0, 120)}`);
+test('no page frames the map: the pages are text (12-21)', () => {
+  for (const f of walk(DIST).filter((x) => x.endsWith('.html'))) assert.ok(!/<iframe/i.test(readFileSync(f, 'utf8')), f);
+  assert.ok(privacy.includes('Our pages are text and load no globe'));
 });
 
 test('the privacy page lists every map-engine host, and the engine files still name them (when gev/ is present)', () => {
@@ -73,10 +66,9 @@ test('the privacy page lists every map-engine host, and the engine files still n
   for (const h of MAP_BROWSER_HOSTS) assert.ok(readFileSync(join(gev, h.file), 'utf8').includes(h.host), `${h.file} no longer names ${h.host}: the page may be wrong`);
 });
 
-test('only the search loader fetches, from our own files', () => {
-  const users = [];
-  for (const f of walk(resolve('src')).filter((x) => /\.(astro|mjs|ts|js)$/.test(x))) if (/\bfetch\s*\(|XMLHttpRequest|sendBeacon/.test(readFileSync(f, 'utf8').replace(/\/\/.*$/gm, ''))) users.push(f.split(/[\\/]src[\\/]/)[1].replace(/\\/g, '/'));
-  assert.deepEqual(users.sort(), ['lib/search-ui.mjs'], 'a new file makes network requests: say so on /privacy/');
+test('no file of ours makes a network request', () => {
+  const users = walk(resolve('src')).filter((x) => /\.(astro|mjs|ts|js)$/.test(x) && /\bfetch\s*\(|XMLHttpRequest|sendBeacon/.test(readFileSync(x, 'utf8').replace(/\/\/.*$/gm, '')));
+  assert.deepEqual(users, [], 'a file makes network requests: say so on /privacy/');
 });
 
 test('the page is built, linked from the footer of every page, in the sitemap, and does not name the competitor', () => {
@@ -111,14 +103,7 @@ test("no Google Analytics, no cookie banner: layout loads no Google script, priv
 });
 
 test('no analytics events are sent (owner 12-13: Google Analytics removed)', () => {
-  const home = readFileSync(join(DIST, 'index.html'), 'utf8');
-  assert.ok(!/gtag|site_search'|globe_failed/.test(home + readFileSync(new URL('../src/pages/map/index.astro', import.meta.url), 'utf8')));
-});
-
-test('S30: the globe frame is named for screen readers and every layer is reachable as a page before it', () => {
-  const m = readFileSync(new URL('../src/pages/map/index.astro', import.meta.url), 'utf8');
-  assert.match(m, /<iframe class="map" title="3D globe: live layers/);
-  assert.match(m, /<a href="\/layers\/">The main layers as pages<\/a>/);
+  for (const f of walk(DIST).filter((x) => x.endsWith('.html'))) assert.ok(!/gtag|site_search'|globe_failed/.test(readFileSync(f, 'utf8')), f);
 });
 
 

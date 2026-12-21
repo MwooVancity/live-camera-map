@@ -32,11 +32,6 @@ jobs:
         env:
           MAP_URL: https://live.godsatlas.com
         run: node tests/browser/engine-layers.browser.test.mjs --shard=${{ matrix.shard }}/4 ${{ inputs.only && format('--only={0}', inputs.only) || '' }}
-      - name: Screenshot this shard's layer pages on the live site (owner 12-13 one-pass check)
-        if: ${{ !cancelled() && !inputs.only }}
-        env:
-          SITE_URL: https://godsatlas.com
-        run: node tests/browser/layer-pages.browser.mjs --shard=${{ matrix.shard }}/4
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

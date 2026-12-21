@@ -1,38 +1,20 @@
-/gods-eye-view/ /globe/ 301
-# Camera site deleted 2026-12-20 (owner): /map/ hands the visitor to the full engine, which shows the cameras.
-/cameras/* /map/ 301
-/roads/* /map/ 301
-/corridors/* /map/ 301
-/passes/* /map/ 301
-/observability/* /map/ 301
-/briefing/* /map/ 301
-/near/ /map/ 301
-/work-zones/* /map/ 301
-/saved/ /map/ 301
+# godsatlas.com is the engine's front door (owner 12-21): "/" and every removed address forward to the live map.
+/ https://live.godsatlas.com/ 302
+/map/* https://live.godsatlas.com/ 302
+/globe/* https://live.godsatlas.com/ 302
+/layers/* https://live.godsatlas.com/ 302
+/argos-atlas-alternative/* https://live.godsatlas.com/ 302
+/gods-eye-view/* https://live.godsatlas.com/ 302
+/cameras/* https://live.godsatlas.com/ 302
+/roads/* https://live.godsatlas.com/ 302
+/corridors/* https://live.godsatlas.com/ 302
+/passes/* https://live.godsatlas.com/ 302
+/observability/* https://live.godsatlas.com/ 302
+/briefing/* https://live.godsatlas.com/ 302
+/near/* https://live.godsatlas.com/ 302
+/work-zones/* https://live.godsatlas.com/ 302
+/saved/* https://live.godsatlas.com/ 302
+/engine-data/* https://live.godsatlas.com/ 302
 /status/ /sources/ 301
-# Guides deleted 2026-12-20: none had passed review, so only the hub was ever public.
-/guides/* /about/ 301
-# Our own layers and lists deleted 2026-12-20 (host-only): one page per engine layer now.
-/engine-data/* /layers/ 301
 /data/* /sources/ 301
-/layers/fuel-france/* /layers/ 301
-/layers/hazards/wildfire-map /layers/wildfire-outlines/ 301
-/layers/hazards/wildfire-map/ /layers/wildfire-outlines/ 301
-/layers/space/rocket-launch-map /layers/rocket-launches/ 301
-/layers/space/rocket-launch-map/ /layers/rocket-launches/ 301
-/layers/hazards/* /layers/earthquakes/ 301
-/layers/weather/* /layers/rain-radar/ 301
-/layers/space/* /layers/satellites/ 301
-/layers/airspace/* /layers/restricted-airspace/ 301
-/layers/infrastructure/* /layers/data-centers/ 301
-/layers/sea-and-outdoors/* /layers/shipwrecks/ 301
-/layers/cyclones/* /layers/hurricanes/ 301
-/layers/radio/:page/ /layers/radio/ 301
-/layers/news/:page/ /layers/news/ 301
-/layers/ships/:page/ /layers/ships/ 301
-/layers/flights/:page/ /layers/flights/ 301
-/layers/air-quality /layers/ 301
-/layers/air-quality/* /layers/ 301
-/layers/military-aircraft /layers/flights/ 301
-/layers/military-aircraft/* /layers/flights/ 301
-/layers/trains/:page/ /layers/trains/ 301
+/guides/* /about/ 301

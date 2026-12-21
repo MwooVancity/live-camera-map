@@ -29,7 +29,7 @@ test('proof named but never read this turn is blocked', () => {
   assert.match(check([user('why blank?'), tool('ls'), say('Blank because of plan.md item 15.')]), /was not read or run this turn/);
 });
 test('cause claim whose proof was read this turn passes', () => {
-  assert.ok(passes(check([user('why blank?'), tool('cat data/places.json'), say('Blank because data/places.json is from 12-10.')])));
+  assert.ok(passes(check([user('why blank?'), tool('cat data/accounts.json'), say('Blank because data/accounts.json is from 12-10.')])));
 });
 test('a sentence marked guess passes', () => {
   assert.ok(passes(check([user('why?'), tool('ls'), say('My guess: it is blank because the feed was down.')])));

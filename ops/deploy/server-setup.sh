@@ -2,7 +2,7 @@
 # One command to turn a fresh Ubuntu server (or the CI runner) into the map engine host:
 #   sudo bash ops/deploy/server-setup.sh <public hostname> <site origin>
 # Run from a clone of this repo. Safe to run again (update = git pull, then this). Never edits gev/, never takes a key.
-# The result listens on 127.0.0.1:8080 only; connecting a tunnel to it is a separate step (docs/deploy/runbook.md).
+# The result listens on 127.0.0.1:8080 only; connecting a tunnel to it is a separate step (server-deploy.yml).
 set -euo pipefail
 host="${1:?usage: server-setup.sh <public hostname> <site origin, e.g. https://godsatlas.com>}"
 origin="${2:?usage: server-setup.sh <public hostname> <site origin>}"
@@ -45,7 +45,7 @@ git -C gev checkout --quiet "$base"
 # GA_BUILD: a new commit recreates gev from the newly built map image (map.Dockerfile); restarts only serve.
 printf 'GEV_ALLOWED_HOSTS=%s\nGEV_EMBED_FRAME_ANCESTORS=%s\nGEV_IMAGE_TAG=current\nGA_BUILD=%s\n' "$host" "$origin" "$(git rev-parse HEAD)" > ops/deploy/.env
 
-# Keep the running image for rollback (runbook "Rollback").
+# Keep the running image for rollback (plan.md "Map rollback").
 old="$(docker image inspect ga-map:current --format '{{.Id}}' 2>/dev/null || true)"
 # Tag it now: once the rebuild moves :current, an untagged old image can be removed before we tag it (deploy 2026-12-06 failed so).
 [ -n "$old" ] && docker tag "$old" ga-map:pending-rollback

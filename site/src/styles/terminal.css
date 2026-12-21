@@ -1,5 +1,5 @@
 /* The engine look for pages: ONE layer, every value copied from the engine (gev/src/ui/styles, MIT, Copyright (c) 2026 Bilawal
-   Sidhu) as DESIGN.md sections 2-3 list them with file:line. Allowed differences only as in DESIGN.md 2b (text size, reading
+   Sidhu), with a few allowed differences (text size, reading
    colour, tap targets, tab bar items, breadcrumb, loading text, list search). 12-18: replaced five stacked restyles (CLEAN 12-07,
    ENGINE 12-14 x3, ENGINE 12-17) whose final values were not the engine's. */
 :root {
@@ -31,27 +31,17 @@
   --btn-line: rgba(255, 255, 255, 0.14);          /* action-button.css:11 */
   --field: #536875;                               /* input borders: 2b row (engine 0.14 white = 1.42:1, WCAG 1.4.11 needs 3:1) */
 }
-body { background: var(--bg); padding-bottom: 96px; }
+body { background: var(--bg); }
 body > header:not(#x), body > main:not(#x), body > footer:not(#x) { max-width: 84rem; }
 
 /* header = omnibar dock (omnibar-dock.css:38-66: 56 high, glass, 18 radius, elevation) */
 body > header:not(#x) { border-bottom: 0; padding-top: 18px; gap: 6px 22px; position: relative; z-index: 10; } /* the search list opens over the page: no page part (a globe button) may sit on top of it */
 body > header:not(#x) .dock { display: flex; align-items: center; gap: 12px; flex: 1 1 100%; max-width: none; min-width: 0; height: 56px; box-sizing: border-box; padding: 0 8px 0 12px; border: 1px solid var(--glass-line); border-radius: 18px; background: var(--glass); box-shadow: var(--elevation); -webkit-backdrop-filter: var(--backdrop); backdrop-filter: var(--backdrop); }
-body > header:not(#x) .dock #site-search { flex: 1 1 auto; min-width: 0; max-width: none; }
 body > header:not(#x) a.brand { display: inline-flex; align-items: center; gap: 10px; font: 500 1.05rem var(--font-mono); letter-spacing: 0.32em; text-transform: uppercase; color: var(--fg); }
 body > header:not(#x) a.brand::before { content: ''; width: 46px; height: 32px; background: url(/logo.svg) center / contain no-repeat; }
 body > header:not(#x) a.brand b { color: var(--cta); font-weight: 500; }
-body > header:not(#x) a.nl { color: var(--label); font: 500 0.8rem var(--font-mono); letter-spacing: 1.2px; padding: 0 12px; border: 1px solid transparent; border-radius: var(--btn-radius); text-decoration: none; }
-body > header:not(#x) a.nl:hover, body > header:not(#x) a[aria-current] { color: var(--cta); border-color: var(--cta); background: rgba(0, 212, 255, 0.14); }
-body > header:not(#x) .dock a.nl { flex: none; min-height: 40px; }
 /* search field = omnibar field: no box of its own inside the dock (search-field.css:12-16), placeholder #dde2ea (omnibar-dock.css:195) */
-.search input { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgba(199,225,231,0.65)' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") no-repeat 12px center / 1.1rem !important; padding-left: 40px !important; border: 0 !important; border-radius: var(--btn-radius) !important; color: var(--fg); } /* search icon: Omnibar.vue:1591,1759-1765 (1.1rem, rgba(199,225,231,0.65)) */
-.search input:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-body > header:not(#x) .dock #site-search input::placeholder { color: #dde2ea; opacity: 1; }
 /* solid engine menu surface (foundation.css:45): glass inside the glass bar cannot blur, the page showed through the results (12-20) */
-.search ul { background: var(--menu) !important; border: 1px solid var(--glass-line) !important; border-radius: var(--radius) !important; overflow: hidden; box-shadow: var(--elevation); }
-.search li.on a, .search li a:hover { background: var(--well-hover) !important; }
-.search li span { color: var(--mut) !important; }
 
 /* breadcrumb (2b): text-2 line above H1 */
 nav.crumbs:not(#x) { font: 0.875rem var(--font-body); color: var(--mut); margin: 4px 0 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -139,12 +129,6 @@ main dl:not(.tiles) dd { margin: 0; overflow-wrap: anywhere; }
 
 
 /* phone tab bar = mobile-shell.css:28-58 (58 px + safe area, rgba(8,14,22,0.94), blur 18, glass border, text-2 labels, accent when current) */
-#tabs { position: fixed; inset: auto 0 0 0; z-index: 20; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); height: calc(58px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; padding: 0 4px env(safe-area-inset-bottom, 0px); background: rgba(8, 14, 22, 0.94); border-top: 1px solid var(--glass-line); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
-@media (min-width: 721px) { #tabs { display: none; } }
-#tabs a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px 0 4px; color: var(--label); text-decoration: none; font: 500 14px/1.2 var(--font-body); letter-spacing: 0.04em; }
-#tabs a svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-#tabs a[aria-current] { color: var(--cta); }
-#tabs a:focus-visible { outline: 2px solid var(--cta); outline-offset: -4px; }
 
 /* footer: one row of plain links in the panel */
 body > footer:not(#x) { box-sizing: border-box; margin-top: 2.5rem; padding: 14px 18px; font-size: 0.875rem; color: var(--label); }
@@ -154,10 +138,8 @@ body > footer:not(#x) nav.foot a { display: inline-flex; align-items: center; mi
 body > footer:not(#x) nav.foot a:hover { color: var(--cta); }
 
 @media (max-width: 720px) {
-  #tabs { display: grid; }
-  body { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); } /* the last control never sits under the bar */
+  body { } /* the last control never sits under the bar */
   body > header:not(#x) .dock { flex-basis: 100%; }
-  body > header:not(#x) .dock a.nl { display: none; }
   main section[data-block], main .panel { padding: 12px 12px 14px; }
   .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .tiles > div { padding: 7px 8px; }
@@ -169,7 +151,6 @@ body > footer:not(#x) nav.foot a:hover { color: var(--cta); }
   body > header:not(#x) .dock { gap: 8px; padding: 0 6px 0 8px; }
   body > header:not(#x) .dock a.brand { flex: none; font-size: 0; letter-spacing: 0; gap: 0; }
   body > header:not(#x) .dock a.brand b { display: none; }
-  body > header:not(#x) .dock #site-search input { font-size: 16px; min-height: 44px; padding: 0 10px; }
   /* 12-21: at 320 px the label column left the value column 52 px wide and cut words (checker 12-20): stack label over value */
   main dl:not(.tiles) { grid-template-columns: minmax(0, 1fr); }
   main dl:not(.tiles) dt { border-bottom: 0; padding-bottom: 0; }
@@ -185,5 +166,4 @@ main a, main button, main summary, main select, main input { scroll-margin-botto
   :root { color-scheme: light; }
   body, body > footer:not(#x), main section[data-block], main .panel, main table, .tiles > div { background: #fff !important; color: #000 !important; box-shadow: none !important; }
   main *, body > header:not(#x) *, body > footer:not(#x) *, nav.crumbs:not(#x) * { color: #000 !important; }
-  #site-search, #tabs, .skip { display: none !important; }
 }

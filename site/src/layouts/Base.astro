@@ -3,11 +3,8 @@ import '../styles/terminal.css';
 import { SITE_NAME, SITE_URL, NOINDEX_ALL } from '../config.mjs';
 import { fitTitle, fitDesc } from '../lib/meta.mjs';
 import { sources } from '../lib/data.mjs';
-import { readdirSync } from 'node:fs';
-import { newestShot } from '../lib/home-now.mjs';
-const { route, crumbs = [], noindex = false, noSearch = false, ld2 = null, image = newestShot(readdirSync('public/globe-shots'))?.src } = Astro.props; // default og:image: the newest real still of our globe
+const { route, crumbs = [], noindex = false } = Astro.props;
 const title = fitTitle(Astro.props.title, SITE_NAME), description = fitDesc(Astro.props.description);
-const ogImage = image && SITE_URL + image;
 const canonical = SITE_URL + route;
 const trail = [{ name: 'Home', route: '/' }, ...crumbs];
 // Self-hosted Inter + JetBrains Mono (OFL, same families as GEV; no third-party font request). Tokens are checked against data/gev-design-tokens.json by site/tests/design.test.mjs.
@@ -25,19 +22,17 @@ const ld = JSON.stringify({
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="site-base" content={import.meta.env.PUBLIC_BASE_PATH ?? ''} />
   <title>{title}</title>
   <meta name="description" content={description} />
   {!noindex && <link rel="canonical" href={canonical} />}
   {NOINDEX_ALL ? <meta name="robots" content="noindex,nofollow" /> : noindex && <meta name="robots" content="noindex,follow" />}
   <script type="application/ld+json" set:html={ld}></script>
-  {ld2 && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...ld2 }).replace(/</g, '\\u003c')}></script>}
-  <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:type" content="website" />{ogImage && <><meta property="og:image" content={ogImage} /><meta property="og:image:alt" content="Our 3D globe at night with live satellites. Night lights: NASA Earth Observatory / GIBS (VIIRS Black Marble)" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={ogImage} /></>}
+  <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
   <link rel="preload" as="font" type="font/woff2" crossorigin href={`${base}/fonts/inter-latin-400-normal.woff2`} />
   <style is:inline set:html={fontFaces}></style>
   <style>
-    /* Engine tokens (DESIGN.md section 2 with file:line); styles/terminal.css holds the full engine layer and wins on conflict. */
+    /* Engine tokens; styles/terminal.css holds the full engine layer and wins on conflict. */
     :root { color-scheme: dark; --fg:#e8eaed; --bg:#0a0a0f; --mut:rgba(232, 234, 237, 0.5); --line:rgba(255, 255, 255, 0.08); --link:#00d4ff; --cta:#00d4ff; --ctatext:#0a0a0f; --panel:rgba(14, 16, 22, 0.72); --field:#536875; --warn:#ffb547; --bad:#ff5c6c; --font-body:Inter,-apple-system,BlinkMacSystemFont,sans-serif; --font-mono:'JetBrains Mono','SF Mono','Fira Code',monospace; }
     body { margin:0; font:16px/1.55 var(--font-body); color:var(--fg); background:var(--bg); }
     header,main,footer { max-width:64rem; margin:0 auto; padding:0 16px; }
@@ -52,59 +47,31 @@ const ld = JSON.stringify({
     :global(table) { display:block; max-width:100%; overflow-x:auto; border-collapse:collapse; } /* wide tables scroll inside their own box, never the page */
     :global(th), :global(td) { padding:4px 10px 4px 0; text-align:left; vertical-align:top; overflow-wrap:break-word; } :global(td:first-child) { min-width:7rem; } /* break-word, not the section's 'anywhere': headings were cut letter by letter on a phone */
     :global([hidden]) { display:none !important; }
-    :global(ul.road-chips) { display:flex; flex-wrap:wrap; gap:8px; padding:0; list-style:none; } :global(ul.road-chips a) { display:inline-flex; align-items:center; min-height:44px; padding:0 14px; border:1px solid var(--field); border-radius:6px; text-decoration:none; }
     :global(summary) { min-height:44px; display:list-item; padding:10px 0; box-sizing:border-box; cursor:pointer; }
     :global(.cta) { display:inline-block; background:var(--cta); color:var(--ctatext); padding:10px 18px; border-radius:6px; text-decoration:none; font-weight:700; }
     header a { font-size:.95rem; display:inline-flex; align-items:center; min-height:44px; }
     header a.brand { font-size:.95rem; letter-spacing:.2em; }
-    @media (max-width:600px) { header { gap:4px 12px; padding-top:8px; padding-bottom:8px; flex-wrap:wrap; } header a { letter-spacing:.02em; font-size:.72rem; display:inline-flex; align-items:center; min-height:44px; } header a.brand { font-size:.8rem; letter-spacing:.02em; } #site-search { flex:1 1 100%; max-width:none; } header nav { flex-wrap:wrap; max-width:100%; } }
+    @media (max-width:600px) { header { gap:4px 12px; padding-top:8px; padding-bottom:8px; flex-wrap:wrap; } header a { letter-spacing:.02em; font-size:.72rem; display:inline-flex; align-items:center; min-height:44px; } header a.brand { font-size:.8rem; letter-spacing:.02em; } }
     nav.crumbs { letter-spacing:.04em; }
-    :global(button), :global(select), :global(.search input) { background:var(--panel); color:var(--fg); border:1px solid var(--field); border-radius:6px; }
-    :global(::placeholder) { color:var(--mut); opacity:1; } header a { text-decoration:none; } header a[aria-current] { color:var(--fg); }
+    :global(button), :global(select) { background:var(--panel); color:var(--fg); border:1px solid var(--field); border-radius:6px; }
+    :global(::placeholder) { color:var(--mut); opacity:1; } header a { text-decoration:none; }
     :global(button:hover), :global(select:hover) { border-color:var(--cta); }
     :global(a:hover), :global(button:hover) { filter:brightness(1.12); }
     :global(button:active) { transform:translateY(1px); }
     @media (prefers-reduced-motion: reduce) { :global(*), :global(*::before), :global(*::after) { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; } }
-    :global(a:focus-visible), :global(button:focus-visible), :global(select:focus-visible), :global(.search input:focus-visible) { outline:2px solid var(--cta); outline-offset:2px; }
+    :global(a:focus-visible), :global(button:focus-visible), :global(select:focus-visible) { outline:2px solid var(--cta); outline-offset:2px; }
     :global(section[data-block]) { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px 16px; }
     :global(h2) { letter-spacing:.02em; }
     :global(.meta) { color:var(--mut); font-size:.9rem; overflow-wrap:anywhere; } :global(section[data-block]) { overflow-wrap:anywhere; }
     :global(section[data-block]) { margin-top:1.5rem; }
     footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; padding-bottom:2rem; font-size:.9rem; color:var(--mut); }
-    :global(.search) { position:relative; flex:1 1 14rem; max-width:24rem; }
-    :global(.search input) { width:100%; box-sizing:border-box; padding:8px 10px; min-height:44px; font:inherit; color:var(--fg); background:var(--bg); border:1px solid var(--field); border-radius:6px; }
-    :global(.search ul) { position:absolute; left:0; right:0; top:100%; z-index:5; margin:4px 0 0; padding:0; list-style:none; background:var(--bg); border:1px solid var(--line); border-radius:6px; }
-    :global(.search li a) { display:flex; flex-wrap:wrap; align-items:center; column-gap:.3em; min-height:44px; box-sizing:border-box; overflow-wrap:anywhere; padding:8px 10px; color:var(--fg); text-decoration:none; }
-    :global(.search li.none) { padding:8px 10px; }
-    :global(.search li.on a), :global(.search li a:hover) { background:var(--line); }
-    :global(.search li span) { color:var(--mut); font-size:.9rem; }
-    :global(.sr) { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-    :global(iframe.map) { display:block; width:100%; height:calc(100dvh - 130px); min-height:420px; box-sizing:border-box; border:1px solid var(--line); }
-    :global(.map-wrap) { position:relative; } :global(.map-bar) { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin:8px 0; } :global(.map-bar a) { display:inline-flex; align-items:center; min-height:44px; }
-    :global(.map-loading) { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:16px; background:var(--bg, #0a0a0f); border:1px solid var(--line); }
   </style>
   {/* Owner 12-13: no analytics popup; visits counted only by Cloudflare Web Analytics (cookie-free, added by the host). */}
 </head>
-<body class={route === '/map/' ? 'on-map' : undefined}>
+<body>
   <a class="skip" href="#main">Skip to content</a>
   <header>
-    <div class="dock">{/* critic 12-17 #5: logo + search in the engine omnibar dock (omnibar-dock.css:38-66) */}
-    <a class="brand" href="/" aria-label={SITE_NAME}>{SITE_NAME.replace(/ \S+$/, '')}&nbsp;<b>{SITE_NAME.split(' ').at(-1)}</b></a>
-    {!noSearch && <div id="site-search" class="search" role="search">
-      <form hidden>
-        <label class="sr" for="site-search-box">Search places and layers</label>
-        <input id="site-search-box" type="search" placeholder="Place or layer" aria-label="Search a place or layer" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="site-search-list" aria-autocomplete="list" />
-        <ul id="site-search-list" role="listbox" aria-label="Search results" hidden></ul>
-        <div class="sr" role="status" aria-live="polite"></div>
-      </form>
-      <noscript>Search needs JavaScript. <a href="/layers/">All layers</a></noscript>
-    </div>}
-    {/* critic r4 #2: nav links inside the one omnibar dock, after the search (DESIGN 3: "search + menu right") */}
-    {/* critic r5 #2: one set of section names (DESIGN 3 menu), same in the phone tab bar */}
-    <a class="nl" href="/map/" aria-current={route === '/map/' ? 'page' : undefined}>Globe</a>
-    <a class="nl" href="/layers/" aria-current={route.startsWith('/layers/') ? 'page' : undefined}>Layers</a>
-    <a class="nl" href="/sources/" aria-current={route === '/sources/' ? 'page' : undefined}>Sources</a>
-    </div>
+    <div class="dock"><a class="brand" href="/" aria-label={SITE_NAME}>{SITE_NAME.replace(/ \S+$/, '')}&nbsp;<b>{SITE_NAME.split(' ').at(-1)}</b></a></div>
   </header>
   <main id="main" tabindex="-1">
     {crumbs.length > 0 && (
@@ -114,27 +81,10 @@ const ld = JSON.stringify({
     )}
     <slot />
   </main>
-  <nav id="tabs" aria-label="Main">
-    <a href="/map/" aria-current={route === '/map/' ? 'page' : undefined}><Fragment set:html={'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>'} />Globe</a>
-    <a href="/layers/" aria-current={route.startsWith('/layers/') ? 'page' : undefined}><Fragment set:html={'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>'} />Layers</a>
-    <a href="/sources/" aria-current={route === '/sources/' ? 'page' : undefined}><Fragment set:html={'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg>'} />Sources</a>
-  </nav>
   <footer>
-    <p>Public data on an open-source 3D globe, with its sources credited; no ads, no cookies, {route === '/map/' ? '(visits are counted cookie-free by Cloudflare) but the globe frame loads fonts and map pictures from other hosts (see Privacy)' : 'only cookie-free Cloudflare visit counting and no other third-party scripts or fonts (see Privacy)'}.</p>
+    <p>Public data on an open-source 3D globe, with its sources credited; no ads, no cookies, only cookie-free Cloudflare visit counting and no other third-party scripts or fonts (see Privacy).</p>
     <details class="credits"><summary>Data credits and licences</summary><p>Camera data on the globe comes from these networks, through the map engine: {sources.map((s, i) => <>{i ? '; ' : ''}{s.attribution}{s.licenseUrl && <> (<a href={s.licenseUrl}>licence</a>)</>}</>)}. California licence terms are not yet confirmed. Changes by the engine: positions and names are read from the agency lists, and large lists are shortened.</p></details>
     <nav class="foot" aria-label="Site"><a href="/sources/">Sources &amp; licences</a><a href="/about/">About</a><a href="/privacy/">Privacy</a></nav>
   </footer>
-  <script>
-    import { initSearchUi } from '../lib/search-ui.mjs';
-    initSearchUi(document.getElementById('site-search'));
-    // Same keys as GEV (Ctrl K) plus "/"; never while typing in a field.
-    addEventListener('keydown', (e) => {
-      if (!e.key) return; // browser autofill sends keydown without a key
-      const t = e.target as HTMLElement, typing = t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);
-      if (!((e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey) || (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey))) return;
-      const box = document.querySelector<HTMLInputElement>('#site-search-box');
-      if (box && !box.closest('[hidden]')) { e.preventDefault(); box.focus(); box.select(); }
-    });
-  </script>
 </body>
 </html>

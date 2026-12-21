@@ -15,4 +15,6 @@ assert.equal(isSurprise(429, '/api/terrain/heights?points=1,2', allow), false, '
 assert.equal(isSurprise(429, '/api/adsbdb/type/a5d1b9', allow), false, 'the aircraft-type lookup limit is expected');
 assert.equal(isSurprise(429, '/api/adsbdb/other', allow), true, 'a 429 on another adsbdb route is a surprise');
 assert.equal(isSurprise(429, '/api/news/feed', allow), true, 'a 429 on another route is a surprise');
+assert.equal(isSurprise(502, '/api/military', allow), false, 'adsb.lol does not answer the engine');
+assert.equal(isSurprise(404, '/api/military', allow), true, 'a missing military route is a surprise');
 console.log('live-gaps rules OK');

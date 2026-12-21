@@ -1,20 +1,6 @@
-// Page list and sitemap (no Astro here, so tests can read it).
-import { LAYERS, layerPage } from './layers.mjs';
-
-// Every page: { route, kind, indexable, lastmod }.
+// Page list and sitemap (no Astro here, so tests can read it). "/" and every removed address forward to the engine (public/_redirects).
 export function pageList() {
-  const out = [
-    { route: '/', kind: 'home', indexable: true, lastmod: '2026-12-20' },
-    { route: '/map/', kind: 'map', indexable: false }, // it only forwards to the globe: a search result would open an empty step
-    { route: '/sources/', kind: 'sources', indexable: true, lastmod: '2026-12-20' },
-    { route: '/globe/', kind: 'explainer', indexable: true, lastmod: '2026-12-20' },
-    { route: '/argos-atlas-alternative/', kind: 'explainer', indexable: true, lastmod: '2026-12-20' }, // owner 2026-12-06: indexed
-    { route: '/layers/', kind: 'layers', indexable: true, lastmod: '2026-12-20' },
-    ...LAYERS.map((l) => ({ route: layerPage(l), kind: 'layers', indexable: true, lastmod: '2026-12-20' })),
-    { route: '/about/', kind: 'about', indexable: true, lastmod: '2026-12-20' },
-    { route: '/privacy/', kind: 'privacy', indexable: true, lastmod: '2026-12-20' }, // site/tests/privacy.test.mjs fails when its facts change
-  ];
-  return out;
+  return ['sources', 'about', 'privacy'].map((k) => ({ route: `/${k}/`, kind: k, indexable: true, lastmod: '2026-12-21' }));
 }
 
 export function buildSitemap(pages, siteUrl) {

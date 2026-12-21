@@ -100,9 +100,6 @@ test('every config/cctv_sources pack on disk is accounted for', () => {
   const missing = files.filter((f) => !text.includes(f.replace('cctv_sources.', '').replace('.json', '').toLowerCase()));
   assert.deepEqual(missing, []);
 });
-test('source doc and csv exist', () => {
-  assert.ok(existsSync(resolve(root, 'docs/source-audits/source-inventory.csv')));
-});
 
 // ---- Regenerating the inventory never re-dates a row nobody changed (the run of 2026-11-23 re-dated ~290 rows) ----
 import { keepReviewDates } from '../../ops/audit/review-dates.mjs';

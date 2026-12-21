@@ -3,7 +3,7 @@
 // A layer that is switched on and reports an error, or says its source is unavailable, is red unless KNOWN says why.
 // An empty layer is only a warning: many layers show nothing until the camera is close, or in a quiet season.
 export const KNOWN = [
-  ['military', 'adsb.lol never answers the engine (EDGE-CASES.md)'],
+  ['military', 'adsb.lol never answers the engine (plan.md)'],
   ['gnss-integrity', 'GPS interference feed rides the military source, same reason'],
   ['local-adsb', 'needs a receiver on the visitor\'s own network'],
 ];

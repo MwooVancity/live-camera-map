@@ -1,5 +1,5 @@
 name: rollback-drill
-# S24 (SPEC): the rollback in docs/deploy/runbook.md, tried for real. Manual only. Rolls a Cloudflare Pages project back to its
+# The Pages rollback, tried for real. Manual only. Rolls a Cloudflare Pages project back to its
 # previous production deployment, checks Cloudflare now serves that one, then rolls forward to the one it started from and checks
 # again. The site is noindex until go-live, so a minute on the previous release harms no visitor.
 on:

@@ -11,11 +11,9 @@ export const RULES = [
   { id: 'deploy-lint', text: 'GEV port is never published, trusted peers none, no secret in compose.', enforcedBy: ['tests/deploy/compose-lint.test.mjs'] },
   { id: 'preflight', text: 'Workflow YAML valid, action tags exist, no add_header inside an nginx if.', enforcedBy: ['ops/lint/preflight.mjs', 'ops/lint/preflight.test.mjs'] },
   { id: 'link-out-only', text: 'A page shows no picture, video, frame or CSS picture from another site; we never proxy, cache or store a camera picture on a page. Camera pictures are the engine\'s, on the globe, only where nginx opens them (tests/licensing/picture-lists.test.mjs).', enforcedBy: ['ops/harness/page-gate.mjs'] },
-  { id: 'silo', text: 'Every page is reachable from / within 3 clicks and none is an orphan.', enforcedBy: ['ops/harness/page-gate.mjs'] },
   { id: 'block-proof', text: 'Every data block on a page names its source and as-of time.', enforcedBy: ['ops/harness/page-gate.mjs'] },
   { id: 'commit-gate', text: 'A commit runs preflight, harness selftest and the unit tests.', enforcedBy: ['.githooks/pre-commit'] },
   { id: 'revenue-slots', text: 'Ad slots only after each source permits images/data beside ads (plan.md sections 1 and 6). Until then no ad code ships.', enforcedBy: ['site/tests/privacy.test.mjs'] },
   { id: 'block-stale', text: 'A built page block whose data-asof is older than 24 h fails the page gate unless it is registry-based (data-basis="registry").', enforcedBy: ['ops/harness/page-gate.mjs'] },
-  { id: 'search', text: 'One search box on every page. It reads one file, only after the box is focused, under 200 KB gzip; every result names its kind and place and opens a built page or the globe at that spot.', enforcedBy: ['site/tests/search.test.mjs', 'ops/harness/page-gate.mjs'] },
   { id: 'review-dates-kept', text: 'Regenerating data/source-permissions.json never re-dates a generated licence row whose content did not change (a row is dated today only when new or changed), so an unread row never looks freshly reviewed and the 180-day expiry cannot slide.', enforcedBy: ['tests/licensing/licensing.test.mjs', 'ops/audit/review-dates.mjs'] },
 ];

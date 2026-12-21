@@ -87,13 +87,7 @@ jobs:
       # Speed plan (a) 12-12 (docs/chatgpt-prompts/2026-12-12-speed-plan.md): ONE build (was two, 23 of ~34 min). Every gate
       # below runs on this exact build; the uploaded copy is made from it by ops/deploy/noindex-copy.mjs and checked again.
       - name: Build the site once (indexable; the gates run on it)
-        env:
-          LIVE_MAP_URL: https://${{ vars.MAP_HOST || 'live.godsatlas.com' }}
-        run: |
-          # Owner 12-16: one map, the live server (the static Pages backup map is deleted). It restarts itself; an uptime alert is the owner item.
-          export PUBLIC_GEV_EMBED_URL="$LIVE_MAP_URL/"
-          echo "PUBLIC_GEV_EMBED_URL=$PUBLIC_GEV_EMBED_URL"
-          npm run build
+        run: npm run build
         working-directory: site
       - run: node ops/harness/page-gate.mjs site/dist
       - name: Make the uploaded copy (hidden from search unless the repository variable LAUNCH is exactly live)

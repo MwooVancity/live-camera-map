@@ -2,29 +2,21 @@
 import Base from '../../layouts/Base.astro';
 import { SITE_NAME, CONTACT_EMAIL } from '../../config.mjs';
 import { MAP_BROWSER_HOSTS, MAP_LAYER_HOSTS } from '../../lib/privacy-facts.mjs';
-const embedUrl = (import.meta.env.PUBLIC_GEV_EMBED_URL || '').trim();
-const embedded = Boolean(embedUrl);
-const embedHost = embedded ? (/^https?:\/\/([^/?#]+)/.exec(embedUrl)?.[1] ?? embedUrl) : ''; // 12-18 review: an address without a scheme never fails the build
 ---
-<Base title={`Privacy: what ${SITE_NAME} stores and loads`} description={`What this site sets in your browser, which outside hosts its pages contact, and what the map page adds. Checked 2026-12-20.`} route="/privacy/" crumbs={[{ name: 'Privacy', route: '/privacy/' }]}>
+<Base title={`Privacy: what ${SITE_NAME} stores and loads`} description={`What this site sets in your browser, which outside hosts its pages contact, and what the map page adds. Checked 2026-12-21.`} route="/privacy/" crumbs={[{ name: 'Privacy', route: '/privacy/' }]}>
   <h1>Privacy</h1>
-  <p class="meta">Checked against the site's code and built pages on 2026-12-20. Automatic tests check some of these facts.</p>
+  <p class="meta">Checked against the site's code and built pages on 2026-12-21. Automatic tests check some of these facts.</p>
 
   <h2>Our own pages</h2>
   <ul>
-    <li>Layer pages load no globe: they are text, and nothing is requested from outside hosts until you press "Open on the 3D globe", which opens the full map (the same map engine, described below).</li>
+    <li>Our pages are text and load no globe. The front page of this site forwards you to the map at <code>live.godsatlas.com</code> (the map engine, described below).</li>
     <li>We set no cookies and show no cookie banner. Visits are counted only by Cloudflare Web Analytics (static.cloudflareinsights.com), which our host adds to every page; Cloudflare's documentation says it "does not collect or use your visitors' personal data" (developers.cloudflare.com/web-analytics/about, read 2026-12-03). Every other script, font and style comes from this site only. Other web addresses inside our pages are links you choose to click, and standard format identifiers (schema.org, w3.org, sitemaps.org), which are labels, not requests.</li>
     <li>We run no advertising. Cloudflare Web Analytics counts page views by page address, referring site, country, browser, device type and operating system, without the query string; we see totals, not people.</li>
   </ul>
 
-  <h2>Search box</h2>
-  <p>Search runs in your browser. It downloads one index file from this site when you first use the box, and the text you type is not sent anywhere.</p>
-
-  <h2>The map page and the globe on other pages</h2>
-  {embedded
-    ? <p>This build of the map page embeds the map engine (an open-source globe) in a frame from <code>{embedHost}</code>, apart from this site.{embedHost.endsWith('godsatlas.com') && ' That host is a server we rent in Helsinki, Finland, reached through Cloudflare. Its web proxy keeps a short rolling access log (address, time, page asked for) that is overwritten as it grows; we do not use it to track anyone. Live layers such as flights are fetched by that server, not by your browser.'}</p>
-    : <p>This build of the map page does not embed the map engine yet, so it loads nothing from outside hosts. When the engine is switched on it runs in a frame on its own host, apart from this site, and the rest of this section applies.</p>}
-  <p>When the engine is shown, your browser contacts these outside hosts directly, verified in the engine's own files and by a measurement in a real browser:</p>
+  <h2>The map</h2>
+  <p>The map is an open-source globe engine on its own host, <code>live.godsatlas.com</code>. That host is a server we rent in Helsinki, Finland, reached through Cloudflare. Its web proxy keeps a short rolling access log (address, time, page asked for) that is overwritten as it grows; we do not use it to track anyone. Live layers such as flights are fetched by that server, not by your browser.</p>
+  <p>When you open the map, your browser contacts these outside hosts directly, verified in the engine's own files and by a measurement in a real browser:</p>
   <ul>
     {MAP_BROWSER_HOSTS.map((h) => <li><code>{h.host}</code>: {h.what}</li>)}
   </ul>

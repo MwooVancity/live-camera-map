@@ -38,7 +38,6 @@ jobs:
           tests/licensing/licensing.test.mjs
           tests/licensing/picture-lists.test.mjs
           tests/licensing/off-needs-proof.test.mjs
-          tests/browser/no-webgl.test.mjs
           tests/registry/review-a-audit.test.mjs
           ops/harness/hard-rules.test.mjs
           ops/harness/site-ci.test.mjs
@@ -46,7 +45,7 @@ jobs:
           tests/registry/live-gaps.test.mjs
           tests/registry/journey.test.mjs
           tests/deploy/identity.test.mjs
-          tests/registry/prompt-packets.test.mjs tests/registry/accounts.test.mjs tests/deploy/gev-needs.test.mjs tests/browser/shard.test.mjs tests/browser/card-seen.test.mjs tests/registry/engine-docs-read.test.mjs tests/deploy/noindex-copy.test.mjs tests/immutability/pin-update.test.mjs tests/registry/layer-links-engine.test.mjs
+          tests/registry/accounts.test.mjs tests/deploy/gev-needs.test.mjs tests/browser/shard.test.mjs tests/browser/card-seen.test.mjs tests/registry/engine-docs-read.test.mjs tests/deploy/noindex-copy.test.mjs tests/immutability/pin-update.test.mjs
           tests/licensing/evidence.test.mjs
           ops/harness/politeness.test.mjs
           ops/harness/one-background.test.mjs

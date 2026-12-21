@@ -54,10 +54,6 @@ const bad = (over, re) => { const e = gate(site(over)); assert.ok(e.some((x) => 
 const layer = (html) => ({ 'layers/hazards/quakes': page(html) });
 
 test('good fixture passes the page gate', () => assert.deepStrictEqual(gate(site()), []));
-test('orphan page, and a page 4 clicks deep, fail', () => {
-  bad({ lonely: page('<p>hi</p>') }, /lonely\/: orphan/);
-  bad({ 'layers/hazards/quakes': page(a('/layers/hazards/quakes/deep/')), 'layers/hazards/quakes/deep': page('<p>x</p>') }, /4 clicks from/);
-});
 test('agency camera pictures and video fail: <img>, <iframe>, <video>, unquoted and poster addresses, CSS url()', () => {
   for (const h of ['<img src="https://informo.madrid.es/cameras/Camara08337.jpg">', '<img src="https://cwwp2.dot.ca.gov/x.jpg">', '<iframe src="https://webcams.transport.nsw.gov.au/livetraffic-webcams/cameras/x.jpg"></iframe>', '<img src=https://www.drivebc.ca/images/1.jpg>', '<video src="/x.mp4" poster="https://weathercam.digitraffic.fi/C1.jpg"></video>']) bad(layer(h), /link-out/);
   bad(layer('<div style="background:url(https://cwwp2.dot.ca.gov/x.jpg)">x</div>'), /url\(/);
@@ -68,11 +64,6 @@ test('a data block without source or time, or over 24 h old, fails; a saved-list
   bad(layer('<section data-block="w" data-source="s"><p>w</p></section>'), /no data-asof/);
   bad(layer(`<section data-block="w" data-source="s" data-asof="${iso(30)}"><p>w</p></section>`), /older than 24 h/);
   assert.deepStrictEqual(gate(site(layer(`<section data-block="w" data-basis="registry" data-source="s" data-asof="${iso(900)}"><p>w</p></section>`))), []);
-});
-test('every page needs the search box with a <noscript> link to the layers', () => {
-  bad({ map: bare('<p>Map.</p>') }, /map\/: no search box/);
-  bad({ map: bare('<form><input type="search"></form>') }, /no search box/);
-  bad({ map: bare('<div role="search"><input type="search"></div>') }, /no <noscript> fallback/);
 });
 
 // ---- prompt hook (12-12 rules audit, owner yes): no banner; the CI line prints only when it changed ----
@@ -89,10 +80,6 @@ test('prompt hook prints no banner, and the same CI line is not repeated', () =>
 
 // Gap check (owner 2026-11-24): every ChatGPT row in plan.md section 9 dated 2026-11-25 or later lists what was MISSING from our prompt.
 // 12-14: the plan.md section 9 test was removed (section gone); its guard is tests/registry/prompt-packets.test.mjs
-test('the prompt template itself carries every required section', () => {
-  const t = readFileSync(new URL('../../docs/chatgpt-prompts/TEMPLATE.md', import.meta.url), 'utf8');
-  for (const s of ['OWNER SAID', 'SITUATION', 'CONSTRAINTS', 'EXACT EVIDENCE', 'MY QUESTION', 'GAP CHECK before you answer', 'Restate in 3 lines']) assert.ok(t.includes(s), 'template lacks ' + s);
-});
 test('the MISSING: label check rejects a bare none', () => {
   const ok = (s) => /VERIFIED\([^)]{3,}\)|UNKNOWN|NOT MATERIAL|nothing missing; checked: \S{3,}/.test(s);
   assert.equal(ok('MISSING: none'), false);

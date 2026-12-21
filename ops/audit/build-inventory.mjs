@@ -1,5 +1,4 @@
 // Parses gev/DATA_SOURCES.md (read-only) into:
-//   docs/source-audits/source-inventory.csv
 //   data/source-permissions.json
 // Run: node ops/audit/build-inventory.mjs
 // Status values: restricted | allowed_per_doc | unknown. Unknown FAILS CLOSED (enabled=false).
@@ -153,16 +152,9 @@ for (const m of JSON.parse(readFileSync(resolve(root, 'data/source-permissions.m
   out.push({ ...m, enabled: isEnabled(m, new Date()) }); // manual rows carry their own evidence fields (npm: node ops/audit/permission-evidence.mjs --migrate-manual)
 }
 
-mkdirSync(resolve(root, 'docs/source-audits'), { recursive: true });
 mkdirSync(resolve(root, 'data'), { recursive: true });
 writeFileSync(resolve(root, 'data/source-permissions.json'), JSON.stringify({ generatedFrom: SRC, reviewedAt: out.map((o) => o.reviewedAt).sort().at(-1), sources: out }, null, 2) + '\n');
 
-const q = (v) => `"${String(v).replace(/"/g, '""')}"`;
-const cols = ['id', 'name', 'section', 'commercialStatus', 'enabled', 'mustNotShip', 'licence', 'attribution', 'provenance', 'reviewedAt', 'needsHumanReview', 'statusReason'];
-writeFileSync(
-  resolve(root, 'docs/source-audits/source-inventory.csv'),
-  [cols.join(','), ...out.map((o) => cols.map((c) => q(o[c])).join(','))].join('\n') + '\n',
-);
 
 const n = (f) => out.filter(f).length;
 console.log(`rows=${out.length} allowed_per_doc=${n((o) => o.commercialStatus === 'allowed_per_doc')} restricted=${n((o) => o.commercialStatus === 'restricted')} unknown=${n((o) => o.commercialStatus === 'unknown')} enabled=${n((o) => o.enabled)}`);

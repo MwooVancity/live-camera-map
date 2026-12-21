@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { pageProblems, siteProblems } from '../../ops/deploy/live-check.mjs';
+import { pageProblems, siteProblems, frontDoorProblems, FRONT_DOOR } from '../../ops/deploy/live-check.mjs';
 
 const hidden = (body) => `<html><head><meta name="robots" content="noindex,nofollow" /><title>God's Atlas</title></head><body>${body}</body></html>`;
 test('a clean hidden page passes', () => assert.deepEqual(pageProblems('/', 200, hidden('<p>map</p>'), undefined), []));
@@ -23,9 +23,8 @@ test('site state: live', () => {
   assert.ok(siteProblems('User-agent: *\nDisallow: /\n', full, 404, 'live').length);
   assert.ok(siteProblems('', empty, 404, 'live').length);
 });
-test('live: a page that only forwards must stay hidden, and the list is the site list', async () => {
-  const { NEVER_INDEXED } = await import('../../ops/deploy/live-check.mjs'), { pageList } = await import('../../site/src/lib/pages.mjs');
-  assert.deepEqual(NEVER_INDEXED, pageList().filter((p) => !p.indexable).map((p) => p.route));
-  assert.deepEqual(pageProblems('/map/', 200, hidden(''), 'live'), []);
-  assert.ok(pageProblems('/map/', 200, '<html><head></head></html>', 'live').some((x) => /must stay out/.test(x)));
+test('the front door must forward to the engine', () => {
+  assert.deepEqual(frontDoorProblems(302, FRONT_DOOR), []);
+  assert.ok(frontDoorProblems(200, null).length);
+  assert.ok(frontDoorProblems(302, 'https://example.org/').length);
 });

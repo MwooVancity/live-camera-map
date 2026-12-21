@@ -1,8 +1,8 @@
 // THE RULE (CLAUDE.md 1): one picture per engine layer, our map on the left, the engine's own app on the right, same layer and camera.
-// Every layer the engine registers is shown (not only the ones with a page), so a new engine layer gets its pair automatically.
+// Every layer the engine registers is shown, so a new engine layer gets its pair automatically.
 // A machine cannot judge "looks the same" (live data differs on every load): a person or a fresh critic looks at each pair.
 // Usage: node ops/reports/side-by-side.mjs [layer-id,id...]   env: OURS (default https://live.godsatlas.com), ENGINE (default http://127.0.0.1:5173 = the engine run in a terminal: npm --prefix gev run dev -- --port 5173)
-// Needs playwright (same install as tests.yml). One page at a time, one try per page, the engine runs on this machine: a layer whose key it was not given shows KEY REQUIRED there while ours has data. That difference is expected (EDGE-CASES.md); anything else is a bug.
+// Needs playwright (same install as tests.yml). One page at a time, one try per page, the engine runs on this machine: a layer whose key it was not given shows KEY REQUIRED there while ours has data. That difference is expected (expected); anything else is a bug.
 import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -16,7 +16,7 @@ const { LAYERS, layerHash } = await import(pathToFileURL(resolve(root, 'site/src
 const OURS = (process.env.OURS || 'https://live.godsatlas.com').replace(/\/$/, ''), ENGINE = (process.env.ENGINE || 'http://127.0.0.1:5173').replace(/\/$/, '');
 const only = process.argv[2] ? process.argv[2].split(',') : null;
 const out = resolve(root, 'ops/reports/side-by-side'); mkdirSync(out, { recursive: true });
-const hashOf = ({ id, token }) => { const page = LAYERS.find((l) => l.id === id); return layerHash(page || { token }); }; // page camera when there is one, else the global default
+const hashOf = ({ id, token }) => { const page = LAYERS.find((l) => l.id === id); return layerHash(page || { token }); }; // our list's camera when there is one, else the global default
 
 const b = await chromium.launch({ args: process.env.CI ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : ['--use-angle=d3d11'] });
 // CLAUDE.md 1: phone and desktop. The desktop files keep the plain name; phone files end in -phone.
@@ -47,7 +47,7 @@ for (const l of LAYER_STATE_REGISTRY) {
     await pg.screenshot({ path: `${out}/${l.id}${tag}-SIDE-BY-SIDE.png`, fullPage: true });
     } finally { await pg.close(); }
   } catch (e) { failed.push(`${l.id}${tag}: ${String(e.message).split('\n')[0]}`); } // one bad layer never loses the others
-  rows.push(`${l.id}\t${LAYERS.some((x) => x.id === l.id) ? 'has a page' : 'NO PAGE'}`); console.log('pair', l.id);
+  rows.push(l.id); console.log('pair', l.id);
 }
 await b.close();
 writeFileSync(`${out}/index.txt`, [...rows, ...failed.map((f) => `FAILED ${f}`)].join('\n') + '\n');
