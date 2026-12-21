@@ -22,6 +22,9 @@ test('hook blocks Bash writes in gev/, allows reads', () => {
   assert.ok(decide('Bash', { command: 'cd gev && npm install' }));
   assert.ok(decide('Bash', { command: 'git -C gev checkout main' }));
   for (const command of ['rm -rf /c/Users/x/live-camera-map/gev/src', 'rm -rf "$PWD/gev/src"', 'cd ./gev; rm a', 'sed -Ei s/a/b/ gev/a', 'perl -i -pe 1 gev/a', 'npm i --prefix gev']) assert.ok(decide('Bash', { command }), command);
+  // 12-21 bug hunt P6-3: a bare redirect after cd into the engine folder wrote there unseen
+  for (const command of ['cd gev && echo hi > a.txt', 'cd gev; echo hi >> a.txt', 'cd ./gev/src && printf x > b.js']) assert.ok(decide('Bash', { command }), command);
+  for (const command of ['cd gev && git log --oneline', 'cd gev && git log > /dev/null', 'cd gev && ls 2>&1', 'cd site && echo hi > out.txt']) assert.strictEqual(decide('Bash', { command }), null, command);
   assert.ok(decide('Edit', { file_path: 'C:/x/GEV/src/a.js' }));
   assert.strictEqual(decide('Bash', { command: 'curl https://godsatlas.com/ > out.txt; rm out.txt' }), null);
   assert.strictEqual(decide('Bash', { command: 'git -C gev status --porcelain' }), null);
