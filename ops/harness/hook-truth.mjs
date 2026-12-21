@@ -44,9 +44,9 @@ export function layerWalkProblem(reply, cwd, resultText) {
   // EVIDENCE the browser wrote: the layer id of THAT page and the hash of THAT page's picture on disk. Claude can read it, not fake it.
   const ids = idsOf(cwd), dir = dirname(file);
   const bad = slugsOf(cwd).filter((slug) => {
-    const m = lineOf(slug)?.match(/\bEVIDENCE layer=(\S+)\b.*?\bsha=([0-9a-f]{8})\b/);
-    if (!m || (ids[slug] && m[1] !== ids[slug])) return true;
-    try { return createHash('sha256').update(readFileSync(join(dir, `${slug}.png`))).digest('hex').slice(0, 8) !== m[2]; } catch { return true; }
+    const m = lineOf(slug)?.match(/\bEVIDENCE layer=(\S+) toggled=(yes|no) errors=(\d+) sha=([0-9a-f]{8})\b/);
+    if (!m || (ids[slug] && m[1] !== ids[slug]) || m[2] !== 'yes' || m[3] !== '0') return true; // the browser toggled THIS page's layer off and on, with no page error
+    try { return createHash('sha256').update(readFileSync(join(dir, `${slug}.png`))).digest('hex').slice(0, 8) !== m[4]; } catch { return true; }
   });
   return bad.length ? `these layers have no browser EVIDENCE that matches the layer and its picture on disk (the walk writes it; never type it): ${bad.slice(0, 6).join(', ')}. Re-run node ops/reports/layer-walk.mjs` : '';
 }

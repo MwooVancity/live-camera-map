@@ -125,6 +125,8 @@ test('layer-ready gate: wordings, skipped lines, and every proof check on its ow
   assert.ok(passes(fresh(good)), 'matching evidence passes');
   assert.match(fresh(good.replace('layer=a', 'layer=b')), /no browser EVIDENCE.*whales/, 'evidence names another layer');
   assert.match(fresh(good.replace(L1, L1.split(' || EVIDENCE')[0] + ' || SEES: orca labels over the salish sea')), /no browser EVIDENCE.*whales/, 'no evidence at all');
+  assert.match(fresh(good.replace('toggled=yes errors=0', 'toggled=no errors=0')), /no browser EVIDENCE.*whales/, 'the browser could not toggle the layer');
+  assert.match(fresh(good.replace('errors=0', 'errors=9')), /no browser EVIDENCE.*whales/, 'page errors during the walk');
   writeFileSync(join(dir, 'whales.png'), 'X'); // the picture was swapped after the walk
   assert.match(fresh(good), /no browser EVIDENCE.*whales/, 'picture hash does not match the picture on disk');
   writeFileSync(join(dir, 'whales.png'), 'W');

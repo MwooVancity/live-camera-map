@@ -52,9 +52,9 @@ for (const l of LAYERS) {
   if (await play.count() && await play.isVisible().catch(() => false)) { await play.click().catch(() => {}); await p.waitForTimeout(5000); used.push('pressed play on the timeline'); await p.screenshot({ path: join(dir, `${l.slug}-play.png`) }); await play.click().catch(() => {}); }
   const toggled = await p.evaluate(async (layerId) => { const d = window.__godsEyeView.dataManager; const ids = [layerId, ...d.getAll().filter((x) => x.enabled).map((x) => x.id)].filter((id, i, a) => d.layers.has(id) && a.indexOf(id) === i); /* the page's OWN layer first (12-20: the toggle step had been switching flights off and on for 22 of 26 layers) */ if (!ids[0]) return 'nothing on to toggle'; await d.setEnabled(ids[0], false); await new Promise((r) => setTimeout(r, 1500)); const off = d.isEnabled(ids[0]); await d.setEnabled(ids[0], true); await new Promise((r) => setTimeout(r, 4000)); return `${ids[0]} off=${!off ? 'yes' : 'NO'} then on=${d.isEnabled(ids[0]) ? 'yes' : 'NO'}`; }, l.id).catch((e) => 'toggle failed ' + String(e).slice(0, 40));
   used.push('toggled ' + toggled);
-  // 12-21 rule 12 (ChatGPT review): evidence the BROWSER produced, which the reply gate (hook-truth.mjs) checks against the layer's real id and the picture on disk: Claude may read it, never write it
+  // 12-21 rule 12 (ChatGPT review; verifier 314491ba: layer= must be what the browser toggled, not l.id from the list, or the 12-20 wrong-layer bug hides): evidence the BROWSER produced, which the reply gate (hook-truth.mjs) checks against the layer's real id and the picture on disk: Claude may read it, never write it
   const sha = createHash('sha256').update(readFileSync(join(dir, `${l.slug}.png`))).digest('hex').slice(0, 8);
-  const evidence = `EVIDENCE layer=${l.id} toggled=${/off=yes then on=yes/.test(toggled) ? 'yes' : 'no'} errors=${bad.length} sha=${sha}`;
+  const evidence = `EVIDENCE layer=${String(toggled).split(' ')[0]} toggled=${/off=yes then on=yes/.test(toggled) ? 'yes' : 'no'} errors=${bad.length} sha=${sha}`;
   rows.push(`${l.slug.padEnd(22)} USED: ${used.join('; ')}${bad.length ? '; PAGE ERRORS ' + bad.join(' | ') : ''} || engine says ${said} || ${evidence} || pictures ${l.slug}*.png || SEES: (a person or critic writes one plain line here)`);
   console.log(l.slug.padEnd(22), said);
   await ctx.close();
