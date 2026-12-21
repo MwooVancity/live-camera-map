@@ -803,8 +803,8 @@
     "id": "L1",
     "item": "KartaView image permission before go-live",
     "decision": "owner",
-    "status": "todo",
-    "reason": "Terms read 12-21 (kartaview.org/terms section 4): street images are CC BY-SA 4.0, free to copy and distribute with the credit '© Grab and KartaView Contributors'. Only Mike can mark image permission allowed in data/owner-approvals.json; the engine's own credit text says '© KartaView contributors' (no Grab), an engine fault to record, not patch."
+    "status": "done",
+    "reason": "Terms read 12-21 (kartaview.org/terms section 4): street images are CC BY-SA 4.0, free to copy and distribute with the credit '© Grab and KartaView Contributors'. Mike approved in chat 12-21 ('Approve KartaView photos'): recorded in data/owner-approvals.json and the source row. The engine's own credit text says '© KartaView contributors' (no Grab), an engine fault to record, not patch."
    },
    {
     "id": "L2",

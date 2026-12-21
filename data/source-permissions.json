@@ -191,11 +191,11 @@
       "name": "KartaView (api.kartaview.org coverage tiles and photo API, cdn.kartaview.org image proxy, storage*.openstreetcam.org photos)",
       "section": "Live sources (fetched at runtime — not stored in this repo)",
       "folder": "",
-      "licence": "Imagery CC BY-SA 4.0 (KartaView terms §4); the public API needs no token",
+      "licence": "Imagery CC BY-SA 4.0 (KartaView terms §4); the public API needs no token Images, terms read 2026-12-21 at https://kartaview.org/terms section 4: licensing the street images made available on KartaView and 3D spatial data under Creative Commons Attribution-ShareAlike 4.0 International. Credit required: '\u00a9 Grab and KartaView Contributors'.",
       "commercialStatus": "allowed_per_doc",
       "statusReason": "doc names a permissive licence",
       "attribution": "\"© KartaView contributors, CC BY-SA 4.0\", shown on the globe while the provider is on",
-      "provenance": "gev/DATA_SOURCES.md:25",
+      "provenance": "gev/DATA_SOURCES.md:25 ; images: https://kartaview.org/terms",
       "reviewedAt": "2026-11-22",
       "reviewedBy": "claude-doc-parse",
       "needsHumanReview": true,
@@ -207,9 +207,9 @@
         "url": "gev/DATA_SOURCES.md:25"
       },
       "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
+        "status": "allowed",
+        "quote": "licensing the street images made available on KartaView and 3D spatial data under Creative Commons Attribution-ShareAlike 4.0 International",
+        "url": "https://kartaview.org/terms"
       }
     },
     {
