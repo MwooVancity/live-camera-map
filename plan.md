@@ -36,12 +36,16 @@ fresh ChatGPT review GO-AFTER (docs/chatgpt-prompts/2026-12-21-go-live-review.md
     BIKE SHARE PAGE LIVE 12-21: godsatlas.com/layers/bike-share/ (27th layer; site deploy run 50850945964, verifiers PASS for 33909e50 and 6c0266d2; first verifier caught a leftover /layers/bike-share/* redirect, deleted, test added). Visitor walk desktop and phone:
     tap the globe, stations over New York load (/api/gbfs 200 x3), pictures qa-bug-hunt/evidence/bike-page-*.png. In-globe Data attribution opened on desktop and its text names NLOD (script text check, not read line by line); the phone credit panel click timed out, so phone credits are unchecked.
     SURPRISE 12-21: that deploy's visitor journey went red: shipwrecks banner 'Wikidata unavailable; showing EMODnet only' (/api/shipwrecks sources wikidata:false at 16:15 UTC). Engine upstream outage, not ours; check again next deploy. Earlier 12-21 red: adsbdb type 429 burst, now an explained refusal (rules in live-gaps-rules.mjs).
-    High: licence rows saying "no licence" pass the gate as allowed (bicing, irish-rail, acartia). Also: source-permissions.json out of step with its generator, rollback drill can go green on a failed rollback, engine-folder write guard misses `cd` plus redirect, two tests turn red by clock (2027-05-21, 2027-10-02), dead spec-links check, 23 actions.json refs to deleted files. Nothing fixed yet.
+    High: licence rows saying "no licence" pass the gate as allowed (bicing, irish-rail, acartia). Also:
+    source-permissions.json out of step with its generator, rollback drill can go green on a failed rollback, engine-folder write guard misses `cd` plus redirect, two tests turn red by clock (2027-05-21, 2027-10-02), dead spec-links check, 23 actions.json refs to deleted files.
+    FIXED 12-21 (verifier PASS each, CI green after push): P3-1 search folding, P4-1 rollback drill, P4-3 pin tests, P4-6 action pins, P5-2 key check, P6-1 dead rule, P6-3 and P6-5 guards, P7-1 spec check, P10-3 and P10-4 hygiene, P1-01 and P1-02 and P12-1 notes, P11 F1 F2 F5 F6 docs.
+    STILL OPEN, ours: P5-3 GEV text after rebrand, P8-3 and P8-5 and P8-7 test gaps, P7-2 and P8-6 clock tests (they turn red by design 2027-05 and 2027-10), P11-F3 and F4 doc refs, P4-4 P4-5 P4-7 suspected. HELD for Mike: P9 licence rows and ledger, P10-1 email in history.
 
 ## Facts to keep
 - Upstream's hardened image (PR #1424) is still an open pull request (read 12-20), not in our engine. Look again when an update brings it.
 - Hard rules and their guards: ops/harness/hard-rules.json. Agency answers: data/permission-requests.json. Owner accounts: data/accounts.json (read it, `gh secret list` and Gmail before any sign-up).
 - "The engine" = godseyeview.ai or a local run, never live.godsatlas.com (our renamed copy).
+- Surprise 12-21: the scheduled gev-update had not run by 18:12 UTC (newest run 12-20 15:16; earlier days started 15:01 to 15:48). Look again next hour; its pin job runs only on a schedule event.
 - Visitor-journey check runs after each deploy (ops/deploy/journey.mjs); layer walk and feature sweep (ops/reports/) after map changes and before go-live (CLAUDE.md rule 11, hard rule R15; SPEC S43). Cut items: docs/archive/plan-2026-12-21-trim-4.md.
 - Esri map stills may not be used as pictures on pages. A 403 or 429 is never retried.
 - Older plans: git history of this file.
