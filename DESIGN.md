@@ -1,6 +1,6 @@
 # DESIGN: the master design for every God's Atlas page
 
-One source of truth for how every page looks and works (owner 12-16: "I need a master prompt design for literally every page"). Every page change follows this file; a design change edits this file first. Rules: SPEC S5, S8, S41, S42. v3 12-16: every token and part is the engine's, with file:line (gev/src/ui/styles/); v2's invented values (raised #171D25, ok #45C58A, warn #F2B84B, error #F07171, system sans, 8/12 radii, 48/52 heights, "glass banned") removed.
+One source of truth for how every page looks and works (owner 12-16). Every page change follows this file; a design change edits this file first. Rules: SPEC S5, S8, S41, S42. Every token and part is the engine's, with file:line (gev/src/ui/styles/).
 
 ## 0. Engine first (read first)
 Owner 12-16, site-wide: "anything that doesn't look like the engine is most likely wrong." and "Only if we can do better, but that is literally a worst case scenario."
@@ -12,7 +12,7 @@ Owner 12-16, site-wide: "anything that doesn't look like the engine is most like
 |---|---|---|
 | Embed mode ?embed=1 (gev/src/app/embed.js, gev/SECURITY.md:140) | layer pages (LayerGlobe); /map/ forwards to the full engine | - |
 | Share hash view #v=2 (gev/src/view) | every globe link (map-params.mjs) | - |
-| gev:view message (gev/src/app/embed.js:6,37) | not used | view set once before load; site search opens our pages (wf_1300c5fa-74f) |
+| Not used (host-app APIs; our pages link out instead): gev:view message, external media consent, tools.keep, card/area sections, atlas markers; data age and Valhalla routing are the engine's own | listed in ops/engine-needs.md | check before ads or consent work |
 | Layers and Data Library | the engine's own, nothing added (12-20) | - |
 | Camera layer (gev/server/providers/cctv/catalog.js) | the engine's own cameras, on the globe | - |
 | Next pass tool (workflows/coreWorkflows.js:255) | inside the globe | - |
@@ -21,12 +21,6 @@ Owner 12-16, site-wide: "anything that doesn't look like the engine is most like
 | Loading screen (index.html:45) | the full engine shows it; embed mode hides it | - |
 | Perimeters layer (gev/src/app/layers/perimeters.js) | page /layers/wildfire-outlines/ | - |
 | Trusted proxy GEV_TRUSTED_PROXY_IPS (changelog.d/1013) | set in ops/deploy/docker-compose.yml | - |
-| External media consent configureExternalMedia (changelog.d/2148) | not used | host-app API, not reachable through ?embed=1; check before ads/consent work |
-| Keep work across visits tools.keep (changelog.d/2428) | not used | host-app API; Core stores nothing itself |
-| Card/area sections addContextCardSection, areaPageSection (changelog.d/2346, 2344) | not used | host-app API; our pages link out instead |
-| Atlas markers layerPresentation, News hostFarView (changelog.d/2237, 2406, 2438) | not used | host-app options; listed in ops/engine-needs.md |
-| Data age instead of STALE (changelog.d/2408) | inside the globe | our page age text not checked against it (guess: differs) |
-| Valhalla routing.endpoint (changelog.d/2399) | engine default (no routing config in our code) | - |
 - Reviewers (ChatGPT, critic, Claude) judge whether a page MATCHES the engine and works; they never choose a colour, font, size or part. A review that proposes a non-engine look is overruled unless it brings measured proof.
 The site was redesigned ~7 times in ~10 days. This design is FROZEN for first release. A change needs a documented defect, evidence, or an owner request, and edits this file first. One build, not three prototypes. Spare height stays unused.
 
@@ -42,7 +36,7 @@ ENGINE REFERENCE (owner 12-18): "the engine" = godseyeview.ai (named in the engi
 - Radii: panel 16 (foundation.css:48), button/field 10 (:49), card 10 (entity-card.css:10), omnibar/search 18 (omnibar-dock.css:59), box badge 8 (status-badge.css:25), pill 999 (status-badge.css:14, chip.css:8). Motion 150/300 ms cubic-bezier(0.4,0,0.2,1) (foundation.css:50,56).
 - Heights: header/search 56 (omnibar-dock.css:43), phone tab bar 58 (mobile-shell.css:6), tab bar bg rgba(8,14,22,0.94) + blur 18 (mobile-shell.css:40-42).
 - Banned (not in engine): gradients on page backgrounds, neon text, invented colours, stock photos, random camera pictures, empty image boxes, fake live dots.
-- Our logo only; never the words "God's Eye" (CLAUDE.md rule 9).
+- Our logo only (a desk globe in the engine's cyan: site/public/logo.svg, favicon.svg; it must never look like an eye, the engine's own mark); never the words "God's Eye" (CLAUDE.md rule 8).
 
 ## 2b. Deviations (the only allowed ones; each needs a measured reason)
 | What | Engine | Ours | Measured reason |
@@ -79,16 +73,10 @@ Anything else differing from section 2 is a bug: fix the site, or add a row here
 - Globe (/map/): forwards to the full engine on live.godsatlas.com, which shows its own loading screen.
 
 ## 6. Pictures
-Real stills or 2-4 s silent loops recorded from our own globe for that layer (poster + WebM, plays when visible, max 3, reduced motion = still), only where the licence allows. Agency camera pictures only where terms allow. Script records, Claude looks at phone size, fresh critic passes.
+Real stills or 2-4 s silent loops recorded from our own globe (ops/reports/globe-shot.mjs), only where the licence allows; agency camera pictures only where terms allow. Claude looks at phone size, a fresh critic passes.
 
 ## 7. Speed
 Useful content under 1.5 s on mid-range 4G; pages under 200 KB before pictures; pictures lazy with fixed size; home never loads the globe engine.
 
 ## 8. Acceptance: hard fails (any one = REJECT, machine-checked where possible)
 Empty or broken image box; image unrelated to its heading; home over 3,376 px at 390; text under 14 px (timestamps 12); invented status, time or count; fake progress; dead link, search or button; sideways scroll at 390; any extra promo or inventory section; globe engine loaded on home; info only on hover; camera picture without permission; a colour, font, radius or part not in section 2/3 and not in 2b. Then phone 390 + desktop 1536 screenshots of the real build beside engine screenshots, read by Claude; a fresh critic (judges match to engine + function, never picks a look) that must open every image and click every link (looks alone never pass); owner approves.
-
-## 9. Order
-Done: home, globe, layer pages, hubs. Next: see plan.md.
-
-## 10. Open owner choices
-Look = engine tokens (section 2), not an owner pick. Logo: a desk globe in the engine's cyan (site/public/logo.svg, favicon.svg; 12-20). It must never look like an eye, the engine's own mark.
