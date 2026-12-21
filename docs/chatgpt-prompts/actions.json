@@ -764,10 +764,10 @@
    },
    {
     "id": "R6",
-    "item": "Deployment identity: prove the served build is the pinned engine commit",
+    "item": "Record which site commit, which pinned engine commit and which engine bundle are live after each deploy (an equality proof is not possible: the engine build carries no commit id, and a marker file of ours needs Mike's yes under rule 1)",
     "decision": "do",
-    "status": "todo",
-    "ref": "ops/deploy/journey.mjs (new check) + tests/registry/journey.test.mjs"
+    "status": "done",
+    "ref": "ops/deploy/identity.mjs + tests/deploy/identity.test.mjs + server-deploy.yml step Deploy identity record"
    },
    {
     "id": "R7",

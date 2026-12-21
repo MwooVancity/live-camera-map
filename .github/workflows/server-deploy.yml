@@ -129,6 +129,11 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/pw"
           node "$GITHUB_WORKSPACE/ops/deploy/live-gaps.mjs" "https://$MAP_HOST"
+      # Which site commit, which pinned engine commit and which engine bundle are live (R6, 12-21). A record only: it never fails a deploy.
+      - name: Deploy identity record
+        if: steps.gate.outputs.go == '1'
+        continue-on-error: true
+        run: node "$GITHUB_WORKSPACE/ops/deploy/identity.mjs" "https://$MAP_HOST"
       # What a visitor would call broken (a visible AI button, a layer that errors), read from the engine's own layer list. Machine check only: it cannot judge looks (SPEC S43).
       - name: Visitor journey check (every layer the engine lists)
         if: steps.gate.outputs.go == '1'

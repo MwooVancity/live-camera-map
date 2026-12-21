@@ -43,6 +43,7 @@ jobs:
           tests/registry/chatgpt-actions.test.mjs
           tests/registry/live-gaps.test.mjs
           tests/registry/journey.test.mjs
+          tests/deploy/identity.test.mjs
           tests/registry/spec-links.test.mjs
           tests/registry/prompt-packets.test.mjs tests/registry/accounts.test.mjs tests/registry/docs-fresh.test.mjs tests/deploy/gev-needs.test.mjs tests/browser/shard.test.mjs tests/browser/card-seen.test.mjs tests/ci/one-build.test.mjs tests/registry/engine-docs-read.test.mjs tests/deploy/noindex-copy.test.mjs tests/immutability/pin-update.test.mjs tests/registry/docs-allowlist.test.mjs tests/registry/brain-map.test.mjs tests/registry/layer-links-engine.test.mjs
           tests/licensing/evidence.test.mjs
