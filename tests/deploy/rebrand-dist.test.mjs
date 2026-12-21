@@ -72,6 +72,14 @@ test('the built map carries our name and the Open Waters ships credit their perm
   assert.equal(rebrand(`[te("GOD'S EYE "),X("span",{class:"title-accent"},"VIEW")]`), `[te("GOD'S "),X("span",{class:"title-accent"},"ATLAS")]`);
   assert.equal(rebrand(`a='God\\'s Eye View'`), `a='God\\'s Atlas'`, 'escaped JS apostrophe kept');
   assert.equal(rebrand('God&#39;s Eye View'), 'God&#39;s Atlas', 'HTML entity kept');
+  // 12-21 bug hunt P5-3: English short-form labels are renamed; a bare GEV in code stays
+  assert.equal(rebrand('e("The studio behind GEV")'), 'e("The studio behind the map")');
+  assert.equal(rebrand('e("A GEV scene, played on the live globe.")'), 'e("A map scene, played on the live globe.")');
+  assert.equal(rebrand('"GEV scene":"GEV-Szene"'), '"Map scene":"GEV-Szene"');
+  assert.equal(rebrand('e("A scene you made in GEV, played")'), 'e("A scene you made in the map, played")');
+  assert.equal(rebrand('html:"US AQI: computed by GEV from station"'), 'html:"US AQI: computed by the map from station"');
+  assert.equal(rebrand('{source:"GEV news"}'), '{source:"Map news"}');
+  assert.equal(rebrand('creator:"GEV",NP="GEV"'), 'creator:"GEV",NP="GEV"', 'a bare GEV code name is left alone');
   assert.equal(rebrand('gods-eye-view'), 'gods-eye-view', 'URLs and ids untouched');
   const out = rebrand(`{key:"aisstream",html:'Live vessels (AIS): <a href="https://aisstream.io" target="_blank" rel="noopener">AISStream.io</a>'}`);
   assert.ok(out.includes('Vessel positions: <a href="https://openwaters.io/ais/" target="_blank" rel="noopener">Open Waters AIS</a>'), out);

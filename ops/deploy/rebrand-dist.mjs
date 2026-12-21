@@ -28,6 +28,9 @@ export const BRAND = [
   [/\bask GEV\b/g, 'ask the map'],
   [/\bAsk GEV\b/g, 'Ask the map'],
   [/\bMessage GEV\b/g, 'Message the map'], [/\bOpen(ed)? in GEV\b/g, 'Open$1 in the map'], [/\bOpen this moment in GEV\b/g, 'Open this moment in the map'],
+  // 12-21 bug hunt P5-3: short-form brand in English labels a visitor can read (exact phrases only: a bare GEV is also a code name and must stay)
+  [/The studio behind GEV\b/g, 'The studio behind the map'], [/\bA GEV scene\b/g, 'A map scene'], [/\bGEV scene\b/g, 'Map scene'], [/\bA scene you made in GEV\b/g, 'A scene you made in the map'],
+  [/computed by GEV\b/g, 'computed by the map'], [/"GEV news"/g, '"Map news"'],
   [/\bBack to GEV\b/g, 'Back to the map'], [/\bGEV CHAT\b/g, 'MAP CHAT'], [/\bGEV Story\b/g, 'Map Story'],
   // the header wordmark is split in two pieces ("GOD'S EYE " + accent "VIEW"), which the rule above misses (seen live 2026-12-11, SPEC S28)
   [/GOD('|\\')S EYE (?=["<`])/g, (_, q) => `GOD${q}S `], // engine 12-16 (Vite 8) writes text in backticks
