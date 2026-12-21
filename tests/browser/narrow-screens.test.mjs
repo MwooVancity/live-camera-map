@@ -119,3 +119,19 @@ test('breadcrumb links are 44 px tall on a phone', { skip: !process.env.CI && (!
   await b.close();
   assert.deepEqual(problems, []);
 });
+
+// 12-21: at 320 px the licence value column on /sources/ was 52 px wide and cut words (checker 12-20); labels now stack over values.
+test('sources page: every licence value is at least 200 px wide on a 320 px screen', { skip: !process.env.CI && (!chromium || !existsSync(dist)) && 'no playwright or no site/dist', timeout: 120000 }, async () => {
+  assert.ok(chromium && existsSync(dist), 'no playwright or no site/dist');
+  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 320, height: 700 } });
+  await p.route('https://godsatlas.com/**', (x) => {
+    let f = join(dist, decodeURIComponent(new URL(x.request().url()).pathname));
+    if (existsSync(f) && statSync(f).isDirectory()) f = join(f, 'index.html');
+    return existsSync(f) ? x.fulfill({ status: 200, contentType: T[extname(f)] || 'application/octet-stream', body: readFileSync(f) }) : x.fulfill({ status: 404, body: '' });
+  });
+  await p.goto('https://godsatlas.com/sources/', { waitUntil: 'load' });
+  const w = await p.evaluate(() => [...document.querySelectorAll('main dl dd')].map((d) => Math.round(d.getBoundingClientRect().width)));
+  await b.close();
+  assert.ok(w.length > 10, `found ${w.length} licence values`);
+  assert.ok(Math.min(...w) >= 200, `narrowest value column ${Math.min(...w)} px`);
+});
