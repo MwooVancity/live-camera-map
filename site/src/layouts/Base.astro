@@ -120,7 +120,7 @@ const ld = JSON.stringify({
     <a href="/sources/" aria-current={route === '/sources/' ? 'page' : undefined}><Fragment set:html={'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg>'} />Sources</a>
   </nav>
   <footer>
-    <p>Public data on an open-source 3D globe, with its sources credited; no ads, no cookies, {route === '/map/' ? '(visits are counted cookie-free by Cloudflare) but the globe frame loads fonts and map pictures from other hosts (see Privacy)' : 'only cookie-free Cloudflare visit counting and no other third-party scripts or fonts until you tap to load a globe (see Privacy)'}.</p>
+    <p>Public data on an open-source 3D globe, with its sources credited; no ads, no cookies, {route === '/map/' ? '(visits are counted cookie-free by Cloudflare) but the globe frame loads fonts and map pictures from other hosts (see Privacy)' : 'only cookie-free Cloudflare visit counting and no other third-party scripts or fonts (see Privacy)'}.</p>
     <details class="credits"><summary>Data credits and licences</summary><p>Camera data on the globe comes from these networks, through the map engine: {sources.map((s, i) => <>{i ? '; ' : ''}{s.attribution}{s.licenseUrl && <> (<a href={s.licenseUrl}>licence</a>)</>}</>)}. California licence terms are not yet confirmed. Changes by the engine: positions and names are read from the agency lists, and large lists are shortened.</p></details>
     <nav class="foot" aria-label="Site"><a href="/sources/">Sources &amp; licences</a><a href="/about/">About</a><a href="/privacy/">Privacy</a></nav>
   </footer>

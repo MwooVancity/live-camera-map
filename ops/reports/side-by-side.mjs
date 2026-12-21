@@ -19,24 +19,29 @@ const out = resolve(root, 'ops/reports/side-by-side'); mkdirSync(out, { recursiv
 const hashOf = ({ id, token }) => { const page = LAYERS.find((l) => l.id === id); return layerHash(page || { token }); }; // page camera when there is one, else the global default
 
 const b = await chromium.launch({ args: process.env.CI ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : ['--use-angle=d3d11'] });
-const shot = async (url, path) => {
-  const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } }), p = await ctx.newPage();
+// CLAUDE.md 1: phone and desktop. The desktop files keep the plain name; phone files end in -phone.
+const VIEWS = [['', { viewport: { width: 1280, height: 800 } }, 1260], ['-phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 }, 390]];
+const shot = async (url, path, view) => {
+  const ctx = await b.newContext(view), p = await ctx.newPage();
   await p.goto(url, { waitUntil: 'load', timeout: 45000 }).catch(() => {});
   await p.waitForTimeout(18000);
   await p.screenshot({ path }); await ctx.close();
 };
 const img = (f) => 'data:image/png;base64,' + readFileSync(f).toString('base64');
-const sheet = await b.newContext({ viewport: { width: 2580, height: 860 } });
+const sheet = await b.newContext({ viewport: { width: 820, height: 600 } });
 const rows = [];
 for (const l of LAYER_STATE_REGISTRY) {
   if (only && !only.includes(l.id)) continue;
-  const q = '/?welcome=0' + hashOf(l), a = `${out}/${l.id}-ours.png`, e = `${out}/${l.id}-engine.png`;
-  await shot(OURS + q, a); await shot(ENGINE + q, e);
-  const pg = await sheet.newPage();
-  await pg.setContent(`<body style="margin:0;background:#222;color:#fff;font:20px sans-serif"><div style="display:flex;gap:20px;padding:10px"><div><div>OURS ${OURS}: ${l.id}</div><img src="${img(a)}" width="1260"></div><div><div>ENGINE ${ENGINE}: ${l.id}</div><img src="${img(e)}" width="1260"></div></div>`);
-  await pg.screenshot({ path: `${out}/${l.id}-SIDE-BY-SIDE.png` }); await pg.close();
+  const q = '/?welcome=0' + hashOf(l);
+  for (const [tag, view, w] of VIEWS) {
+    const a = `${out}/${l.id}${tag}-ours.png`, e = `${out}/${l.id}${tag}-engine.png`;
+    await shot(OURS + q, a, view); await shot(ENGINE + q, e, view);
+    const pg = await sheet.newPage();
+    await pg.setContent(`<body style="margin:0;background:#222;color:#fff;font:16px sans-serif"><div style="display:inline-flex;gap:20px;padding:10px"><div><div>OURS: ${l.id}</div><img src="${img(a)}" width="${w}"></div><div><div>ENGINE: ${l.id}</div><img src="${img(e)}" width="${w}"></div></div>`);
+    await pg.screenshot({ path: `${out}/${l.id}${tag}-SIDE-BY-SIDE.png`, fullPage: true }); await pg.close();
+  }
   rows.push(`${l.id}\t${LAYERS.some((x) => x.id === l.id) ? 'has a page' : 'NO PAGE'}`); console.log('pair', l.id);
 }
 await b.close();
 writeFileSync(`${out}/index.txt`, rows.join('\n') + '\n');
-console.log(`${rows.length} pairs in ops/reports/side-by-side/ (open each *-SIDE-BY-SIDE.png and look)`);
+console.log(`${rows.length} layers, desktop and phone pairs, in ops/reports/side-by-side/ (open each *-SIDE-BY-SIDE.png and look)`);
