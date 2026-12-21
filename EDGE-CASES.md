@@ -50,3 +50,6 @@ Every edge case named in a reply goes here the same turn (owner 12-13). Each lin
 - Street photos: clicking a Mapillary row shows 'No street-level imagery within 50 m of that point' (12-20, Amsterdam). | The engine asks graph.mapillary.com directly, not through our server; Mapillary answered 200 with nothing, so it is their data or token, not our proxy. Engine fault: no workaround, Mike told | open
 - Trains (critic 12-21, real Chrome): Rail says 'No feed here yet' at Rotterdam/Stockholm/London, 0 in view at Helsinki; godsatlas.com promises trains in Finland, Norway, Spain. | Engine feed coverage or our page text is wrong; Norway/Spain/Australia unchecked | open
 - Trains round 2 (critic 12-21): none found in Spain, Ireland (night) or Australia (engine: 'No feed here yet'); cards show no destination. | godsatlas.com trains page promises all three; fix text or confirm by day | open
+- Ski pistes (critic 12-21): lines draw in Zermatt but four clicks open no card. | Engine behaviour; page says 'Opens at Chamonix', unproven | open
+- Lightning (critic 12-21): switches on with 'nowCOAST 20m ago' but nothing visible after flying to the Americas. | Engine data or draw; not ours to patch | open
+- Whales (critic 12-21): 'LOAD FAILED' badge shows while 31 sightings load; card has no date. | iNaturalist 403 known; badge wording is the engine's | open
