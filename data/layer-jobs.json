@@ -3,7 +3,7 @@
  "jobs": {
   "flights": "Find a flight near you, open its card, read altitude and speed, press FOLLOW and ENTER COCKPIT and see the view.",
   "ships": "Find a ship near a port, open its card, read its name, type and speed, follow it.",
-  "trains": "Find a train in view, open its card and see where it is going.",
+  "trains": "Find a train in view, open its card and read its route and operator.",
   "buses-and-trams": "Zoom to a city, click a bus or tram, read its line and next stop.",
   "traffic-cameras": "Zoom to a city, open a camera, and see a live picture or a working link to it.",
   "satellites": "Click a satellite, read its name and orbit, switch a group (such as imaging) on and off.",
