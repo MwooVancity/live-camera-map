@@ -60,7 +60,7 @@ test('every frame is the engine globe from PUBLIC_GEV_EMBED_URL in embed mode (m
   assert.equal((src.match(/<iframe/g) || []).length, 1);
   assert.ok(/PUBLIC_GEV_EMBED_URL/.test(src));
   const privacy = readFileSync(resolve(DIST, 'privacy/index.html'), 'utf8');
-  assert.ok(privacy.includes('layer pages load the globe by themselves, usually as soon as the page opens'), 'privacy page names when the globe loads (12-18: by itself on wide screens)'); // verifier 07d4bfb
+  assert.ok(privacy.includes('The live globe loads only when you tap'), 'privacy page names when the globe loads (12-21: on a tap, on every screen size)'); assert.ok(!privacy.includes('by themselves'), 'the old by-itself wording is gone'); // verifier 07d4bfb
   // the setting, else our one real map host (never read from the build: a build framing a foreign host must fail; verifier 5f143c3)
   const host = (process.env.PUBLIC_GEV_EMBED_URL || 'https://live.godsatlas.com/').trim().split(/[?#]/)[0];
   for (const f of walk(DIST).filter((x) => x.endsWith('.html'))) for (const m of readFileSync(f, 'utf8').match(/<iframe[^>]*>/gi) || []) assert.ok(/class="map"/.test(m) ? host && (m.includes(`src="${host}?embed=1#`) || m.includes(`src="${host}#`)) : false, `${f}: unexpected frame ${m.slice(0, 120)}`);

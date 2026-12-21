@@ -889,8 +889,8 @@
     "id": "E3",
     "item": "Nine human-type persona runs (Google arrival, emergency, skeptic, verifier, hobbyist, wrong-turn, impatient, keyboard-only, non-English)",
     "decision": "do",
-    "status": "todo",
-    "ref": "plan.md item 22; AI persona evidence only, labelled as such; run after the explorer pass, no audio"
+    "status": "done",
+    "ref": "Workflow wx3gyzf21, 9 personas; reports in docs/archive/persona-reports-2026-12-21.md; AI role-play evidence only"
    }
   ]
  }

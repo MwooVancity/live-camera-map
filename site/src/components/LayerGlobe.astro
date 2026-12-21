@@ -1,5 +1,5 @@
 ---
-// Layer page globe (DESIGN.md 5). The engine loads on a tap, or by itself on a wide screen. Until then: a real picture of our globe, never a grey box (12-20).
+// Layer page globe (DESIGN.md 5). The engine loads on a tap, on every screen size (12-21: nine persona runs and our privacy page showed that loading it by itself cost an 8 to 25 s black splash and sent the visitor's address to outside hosts before any choice). Until then: a real picture of our globe, never a grey box (12-20).
 // No WebGL: the frame never goes dead; it says so and links to the full globe.
 import { existsSync, readdirSync } from 'node:fs';
 import { newestShot } from '../lib/home-now.mjs';
@@ -22,11 +22,10 @@ const shot = newestShot(existsSync('public/globe-shots') ? readdirSync('public/g
       fr.className = 'map'; fr.src = f.dataset.href!; fr.title = f.dataset.label || 'Live 3D globe'; fr.allow = 'fullscreen';
       fr.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox'); fr.referrerPolicy = 'no-referrer'; // same as the /map/ frame (verifier 6ac0a4e)
       f.classList.remove('lg-reserve'); f.replaceChildren(fr); fr.focus(); // the button is gone: keyboard focus moves to the globe
-    }, { once: true }); // a row click and the scroll observer both press this button: one globe, never two (review 12-20)
-    // 12-18 visitor check: layer pages were 55-65% empty on desktop. On a wide screen the globe loads by itself when it scrolls into view
-    // (full width, the engine's own size); a phone still taps, to save data.
+    }, { once: true }); // a row click presses this button: one globe, never two (review 12-20)
+    // 12-18 visitor check: layer pages were 55-65% empty on desktop, so a wide screen keeps the tall picture and button (lg-reserve: nothing below jumps).
+    // 12-21: the globe no longer loads by itself on a wide screen; it loads only on a tap.
     if (matchMedia('(min-width: 1024px)').matches) f.classList.add('lg-reserve');
-    if (matchMedia('(min-width: 1024px)').matches) new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); btn.click(); } }, { rootMargin: '200px' }).observe(f);
   }
 </script>
 <style>
@@ -41,7 +40,7 @@ const shot = newestShot(existsSync('public/globe-shots') ? readdirSync('public/g
   .lg-nogl { margin: 0; padding: 16px; }
   .lg figcaption a.credit { display: flex; align-items: center; min-height: 44px; } /* a link is a tap target: its own 44 px line */
   .lg figcaption { padding: 8px 16px 10px; font-size: 12px; line-height: 16px; color: var(--label); background: var(--bg); }
-  /* set by the script only when this globe will load by itself: nothing below jumps (3 desktop misses 12-18); no WebGL or no JS never leaves a tall empty box */
+  /* set by the script on a wide screen: the tall picture and button fill the space (3 desktop misses 12-18); no WebGL or no JS never leaves a tall empty box */
   .lg.lg-reserve { min-height: calc(100dvh - 130px); } .lg-reserve .lg-load { min-height: calc(100dvh - 190px); }
   .lg-reserve .lg-load img { top: 0; width: auto; height: 70vh; }
 </style>
