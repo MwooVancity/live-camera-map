@@ -170,6 +170,9 @@ body > footer:not(#x) nav.foot a:hover { color: var(--cta); }
   body > header:not(#x) .dock a.brand { flex: none; font-size: 0; letter-spacing: 0; gap: 0; }
   body > header:not(#x) .dock a.brand b { display: none; }
   body > header:not(#x) .dock #site-search input { font-size: 16px; min-height: 44px; padding: 0 10px; }
+  /* 12-21: at 320 px the label column left the value column 52 px wide and cut words (checker 12-20): stack label over value */
+  main dl:not(.tiles) { grid-template-columns: minmax(0, 1fr); }
+  main dl:not(.tiles) dt { border-bottom: 0; padding-bottom: 0; }
 }
 
 /* browser users, not only terminal users: keyboard, print, low windows */
