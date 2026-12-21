@@ -759,8 +759,8 @@
     "id": "R5",
     "item": "Independent critic that gets only the visitor job and its own browser, never Claude's USED/SEES or conclusions",
     "decision": "do",
-    "status": "todo",
-    "ref": "CLAUDE.md rule 11 Level 2 (to write into ops/reports/layer-walk.mjs notes)"
+    "status": "done",
+    "ref": "12-21: 5 fresh critics (own real Chrome, job text and URL only) used all 26 layers at desktop size; results in plan.md item 22 and EDGE-CASES.md. Phone size and real GPU stay in R7 and R9. Not automated: each run is an agent prompt"
    },
    {
     "id": "R6",
