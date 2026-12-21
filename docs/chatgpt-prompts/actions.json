@@ -968,6 +968,37 @@
     "status": "done",
     "ref": "docs/chatgpt-prompts/2026-12-21-release-audit-prompt.md"
    }
+  ],
+  "2026-12-21-human-test-how.md": [
+   {
+    "id": "H1",
+    "item": "instruction sheet and five questions for non-technical friends to test on their own phones",
+    "decision": "do",
+    "status": "done",
+    "ref": "docs/chatgpt-prompts/2026-12-21-human-test-how.md"
+   },
+   {
+    "id": "H2",
+    "item": "real-GPU desktop evidence on a real GPU, not software rendering",
+    "decision": "do",
+    "status": "done",
+    "ref": "plan.md item 23 (Intel UHD, five layers, gpu-walk.log)"
+   },
+   {
+    "id": "H3",
+    "item": "real-device cloud services (BrowserStack, TestingBot, AWS Device Farm) for phone testing",
+    "decision": "reject",
+    "status": "done",
+    "reason": "Free minutes cannot cover 27 layers on several devices and setup is heavy; friends and the owner's own phone are cheaper (row N2 is the todo)."
+   },
+   {
+    "id": "H4",
+    "item": "phones and people: the owner or volunteers run the instruction sheet on a real Android and iPhone",
+    "decision": "owner",
+    "status": "done",
+    "reason": "Same work as row N2 (still todo there); recorded here so the sheet and N2 are linked, not counted twice.",
+    "ref": "plan.md items 8 and 14"
+   }
   ]
  }
 }
