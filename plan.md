@@ -16,7 +16,9 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
 - Layer pages are text plus one button to the full map (d6d8babf; deployed run 50877763766). Read live: fire page 0 iframes, button opens the full map with data on desktop. Buttons on the other 26 layers all opened the map with the layer token and 0 page errors, but no picture of them was judged yet.
 - Engine registers 39 layers, 27 have pages; the other 12 (list NO_PAGE_YET in tests/registry/layer-links-engine.test.mjs) have no recorded decision: OWNER decide page or none. A new engine layer turns that test red and names it (never blocks an update).
 - Pin job: gev-update/pin failed 12-21 (push rejected, two writers); fixed f4a96bb6 (rebase before push), unproven until the next scheduled run (daily around 15:00 UTC). Layer-page footer still says 'tap to load a globe': stale text in site/src/layouts/Base.astro.
-- Ponytail audit 12-21 (more to delete): wording-only tests (17 deleted), then these need the OWNER's own yes because they are guard hooks on Claude itself: hook-truth, hook-prompt, ci-state, selftest, hook-pretool shrink to the engine-folder block only, page-gate shrink, ops/budget, commit-msg. Never remove them without Mike's yes.
+- Ponytail audit 12-21 (more to delete): wording-only tests (12 deleted;
+    the 5 deploy-path guards deploy-keys, gate-steps, red-runs, tests-yml, workflow-audit were restored after a verifier found they protect secrets and the deploy), then these need the OWNER's own yes because they are guard hooks on Claude itself:
+    hook-truth, hook-prompt, ci-state, selftest, hook-pretool shrink to the engine-folder block only, page-gate shrink, ops/budget, commit-msg. Never remove them without Mike's yes.
 - Also held for Mike: licence rows (gate finding P9-3, Irish Rail, Carris, NOAA, Acartia, OpenSky before ads), his email in public git history, real phone and GPU test, go live word. Claude never flips noindex or LAUNCH.
 
 ## Where it stands (12-21)
