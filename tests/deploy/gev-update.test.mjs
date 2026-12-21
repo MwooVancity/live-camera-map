@@ -46,3 +46,12 @@ test('only the real server stack holds an engine update; no static build step is
   assert.match(ok, /steps\.server\.outcome == 'success'/);
   assert.doesNotMatch(y, /steps\.(build|look)\.|static-map\.test|map-sw\.test/);
 });
+
+// 12-21 bug hunt P4-3: the pin commit is pushed with the workflow token, which starts no workflow; so the update starts the tests itself
+test('gev-update starts tests and immutability after moving the pin, and both can be started by hand', () => {
+  const wf = (n) => readFileSync(new URL(`../../.github/workflows/${n}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+  const upd = wf('gev-update.yml');
+  assert.match(upd, /gh workflow run tests\.yml --ref main/); assert.match(upd, /gh workflow run immutability\.yml --ref main/);
+  for (const n of ['tests.yml', 'immutability.yml']) assert.match(wf(n), /\non:\n  workflow_dispatch:/, n + ' needs workflow_dispatch');
+});
+

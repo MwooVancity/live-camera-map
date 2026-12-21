@@ -30,7 +30,8 @@ const ITEM = /^- ((?:OWNER|Claude)[^\n]*)$/gm;
 export const carried = (md) => [...(md || '').matchAll(ITEM)].map((m) => m[1]);
 export function stillOpen(item, ours) {
   const key = item.match(/(?:setting|key) ([A-Z][A-Z0-9_]{3,})/)?.[1];
-  if (key) return !ours.config.includes(key + ':') && !ours.config.includes(key + '=');
+  // 12-21 bug hunt P5-2: the key must be SET on a live line (not commented out, not the tail of another key's name). An empty value counts: gev-exclusion.env forces keys empty on purpose, that is how we say "handled".
+  if (key) return !ours.config.split('\n').some((l) => !/^\s*#/.test(l) && new RegExp(`(^|[^A-Za-z0-9_])${key}\\s*[:=]`).test(l));
   const src = item.match(/new engine source (.+?)(?: \(|, |: licence)/)?.[1];
   // 12-17: match by the source's web hosts, not its name (names differ: 'Open-Meteo Air Quality API, CAMS global model' vs row 'Open-Meteo').
   // The exact host (www. dropped) must appear in one licence row; parent domains are too loose (wikidata.org would match a different Wikidata row). No host = stays open.

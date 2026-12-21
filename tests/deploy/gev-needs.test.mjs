@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
-import { needs, toMarkdown, merge, carried } from '../../ops/deploy/gev-needs.mjs';
+import { needs, toMarkdown, merge, carried, stillOpen } from '../../ops/deploy/gev-needs.mjs';
 
 const tree = (files) => {
   const d = mkdtempSync(join(tmpdir(), 'gevn-'));
@@ -61,3 +61,16 @@ test('file names in a URL path are not hosts: a SeeSat-L style item closes when 
   assert.equal(open([]), 1);
   assert.equal(open(['{"u":"https://www.mmccants.org/tles/"}']), 0);
 });
+
+// 12-21 bug hunt P5-2: an owner key item closes only when our config SETS that key on a live line
+const keyItem = 'OWNER sign-up: new engine key NEWS_API_KEY (see engine .env.example)';
+test('a key item closes on a live line, an empty forced value included (gev-exclusion.env does that on purpose)', () => {
+  assert.equal(stillOpen(keyItem, { config: 'NEWS_API_KEY=\n', rows: [] }), false);
+  assert.equal(stillOpen(keyItem, { config: '      - NEWS_API_KEY: ${X}\n', rows: [] }), false);
+});
+test('a key item stays open when the key is commented out, or only the tail of another key name', () => {
+  assert.equal(stillOpen(keyItem, { config: '# NEWS_API_KEY=abc\n', rows: [] }), true);
+  assert.equal(stillOpen(keyItem, { config: 'OLD_NEWS_API_KEY=x\n', rows: [] }), true);
+  assert.equal(stillOpen(keyItem, { config: 'NEWS_API_KEY_2=x\n', rows: [] }), true);
+});
+

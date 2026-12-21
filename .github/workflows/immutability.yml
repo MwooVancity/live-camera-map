@@ -1,5 +1,6 @@
 name: immutability
 on:
+  workflow_dispatch: # gev-update starts it after moving the engine pin
   push:
     paths-ignore: ['docs/**'] # docs-only commits (owner Musk audit 12-17)
   pull_request:

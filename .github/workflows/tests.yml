@@ -2,6 +2,7 @@ name: tests
 # B4 (code review 2026-11-25): test files that no other gate ran (registry importers, conditions, observability, parity, evidence).
 # Explicit list on purpose: ops/harness/selftest.mjs fails when a *.test.mjs file is named in no workflow, hook or site/package.json.
 on:
+  workflow_dispatch: # gev-update starts it after moving the engine pin (its own push starts nothing)
   push:
     paths-ignore: ['docs/**'] # docs/ commits run no code tests (root .md files are tested) (owner Musk audit 12-17)
   pull_request:
