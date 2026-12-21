@@ -11,7 +11,8 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
 ## Where it stands (12-21)
 - Hosting only: the engine plus one short page per layer. Everything of our own was cut 12-20 (git 19017068 cameras, 142fdf39 layers and lists). The engine updates itself daily (gev-update.yml; what an update needs from us: ops/engine-needs.md).
 - godseyeview.ai now needs an invite for its globe; ours needs none. Owner 12-20: "Of course we need to launch this site." Settled, do not ask again.
-- 12-21: map deploy run 50730517242 and site deploy run 50731535088 green; five fresh critics used all 26 layers (docs/archive/plan-2026-12-21-item22-r5-notes.md); our faults fixed (street photos start on KartaView, trains text, /sources/ layout); fresh ChatGPT review GO-AFTER (docs/chatgpt-prompts/2026-12-21-go-live-review.md). Thin layer pages: Mike says not a worry, do not pad.
+- 12-21: map deploy run 50730517242 and site deploy run 50731535088 green; five fresh critics used all 26 layers (docs/archive/plan-2026-12-21-item22-r5-notes.md); our faults fixed (street photos start on KartaView, trains text, /sources/ layout);
+fresh ChatGPT review GO-AFTER (docs/chatgpt-prompts/2026-12-21-go-live-review.md). Thin layer pages: Mike says not a worry, do not pad.
 
 ## Next (top to bottom; the Stop hook reads this heading)
 3. WAITING 2027-01-31 on: the owner switching bike share on (Mike). S18: BA Ecobici terms read 12-20: operator feed states no licence, the city's copies are CC BY 2.5 AR; our server refuses the route until a row exists.
@@ -35,6 +36,10 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
 22. WAITING 2026-12-22 on: Mike (items 8, 14, 16). S43: the visitor-journey check runs after each deploy (ops/deploy/journey.mjs); layer walk and feature sweep (ops/reports/) are run by Claude after map changes and before go-live (CLAUDE.md rule 11, hard rule R15).
     The hosted copy differs from the engine only on purpose: ops/deploy/gev-static.vite.config.mjs, gev-exclusion.env, rebrand-dist.mjs; gev/ is the clean clone at pin c2f42cc0. Engine-same by design, no fix: ski pistes, sea marks (picture tiles), lightning (faint grid), hurricanes empty when no storm, no trains in Dublin or Sydney.
     Google 3D: free Cesium ion is non-commercial only (1,000 root tiles a month; $149 a month commercial); the engine's base maps are Google 3D, Bing x2 (need ion), Esri (ours), OSM. KartaView images approved by Mike 12-21; the engine's credit text omits Grab (EDGE-CASES).
+    EXPLORER PASS 12-21 (7 agents, all 26 layers, four kinds; reports in docs/archive/explorer-reports-2026-12-21.md): nothing broken that is ours; our job lines fixed; engine behaviours and visible-error lines listed in EDGE-CASES (Mike decides whether any is hidden). Persona runs (row E3) next.
+    HUMAN TEST (Mike, 3 different people, 5 minutes each, say nothing, note where they stop or say huh): 1 'Open godsatlas.com:
+    what do you think this is?' 2 'Find if there is a fire or earthquake near you.' 3 'Find something you would want to look at and show me.' 4 'What confused you?' 5 'Would you send this to a friend, why or why not?' Pick: one non-technical on their own phone, one iPhone, one older.
+    AI persona runs 12-21 (labelled AI evidence, not human): Google arrival, emergency user, skeptic, verifier, hobbyist, wrong-turn clicker, impatient on slow network, keyboard-only, non-English.
     Older detail: docs/archive/plan-2026-12-21-trim-3.md, plan-2026-12-21-item22-notes-2.md.
 
 ## Facts to keep

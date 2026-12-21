@@ -869,6 +869,29 @@
     "status": "done",
     "reason": "Already recorded: plan.md item 22 and DESIGN.md 2b list every difference (stubs, left-out sources, switched-off packs, rename, hidden buttons, Esri basemap)."
    }
+  ],
+  "2026-12-21-explorer-prompt.md": [
+   {
+    "id": "E1",
+    "item": "Master prompt for a fresh explorer on every layer (all kinds of visitor use)",
+    "decision": "do",
+    "status": "done",
+    "ref": "Workflow wzw3salui, 7 agents, 26 layers, four kinds each; reports in docs/archive/explorer-reports-2026-12-21.md"
+   },
+   {
+    "id": "E2",
+    "item": "Mobile emulation and touch for the explorer",
+    "decision": "reject",
+    "status": "done",
+    "reason": "Real Chrome cannot be resized below 1552 px or do touch, and a resized desktop browser is not a phone (CLAUDE.md rule 12); the real-phone test (plan items 8 and 22) is the one that counts."
+   },
+   {
+    "id": "E3",
+    "item": "Nine human-type persona runs (Google arrival, emergency, skeptic, verifier, hobbyist, wrong-turn, impatient, keyboard-only, non-English)",
+    "decision": "do",
+    "status": "todo",
+    "ref": "plan.md item 22; AI persona evidence only, labelled as such; run after the explorer pass, no audio"
+   }
   ]
  }
 }
