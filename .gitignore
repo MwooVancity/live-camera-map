@@ -37,3 +37,4 @@ ops/reports/layer-walk/
 .env.*
 !.env.example
 ops/reports/side-by-side/
+ops/reports/*.log
