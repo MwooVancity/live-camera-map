@@ -26,6 +26,7 @@
   "military-bases": "Open a base and read its name and type.",
   "data-centers": "Open a data center, read its operator and place.",
   "dams": "Open a dam, read its name, operator, output and the year it opened.",
-  "street-photos": "Zoom to a city, see street lines, open a photo."
+  "street-photos": "Zoom to a city, see street lines, open a photo.",
+  "bike-share": "Zoom to a city, click a station dot, read how many bikes and free docks it reports."
  }
 }
