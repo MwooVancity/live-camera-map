@@ -43,7 +43,7 @@ Every edge case named in a reply goes here the same turn (owner 12-13). Each lin
 - Our server refuses some engine requests with every layer on: deploy run 50730517242 (12-21): 38 of 41 layers on, 17 refused (all explained in ops/deploy/live-gaps.mjs), 0 unexplained, 0 lost, 0 page errors; journey 0 red. | Checked after every deploy; a new unexplained one turns the run red | accepted
 - Whales (critic 12-21): 'LOAD FAILED' badge shows while 31 sightings load; card has no date. | iNaturalist 403 known; badge wording is the engine's | accepted
 
-- KartaView photos are now the default street source: the source-permissions row says CC BY-SA 4.0 and no token, but imagePermission is 'unverified' and needsHumanReview is true (verifier 1fd09536, 12-21). | Read KartaView's terms page before go-live; engine provider order checked: Mapillary, Google, KartaView, Panoramax (streetLevel.js lines 19-22 in the engine's app layers) | open
+- KartaView photos are the default street source. Terms read 12-21 (kartaview.org/terms section 4): street images CC BY-SA 4.0, free to copy and distribute, and "We require that you use the credit '© Grab and KartaView Contributors'". The engine's own credit text says '© KartaView contributors' (no Grab): an engine fault, recorded only (rule 1). Mike must mark image permission allowed in data/owner-approvals.json (row stays unverified until then). | owner decision; credit text reported upstream only with Mike's yes | open
 - Round 5 critic 12-21: dam cards show no height (job text fixed); engine banner 'SIMULATED traffic service unreachable' appears after the engine auto-switches layers on; data-center card shows 'Local' and repeats name as operator. | Engine behaviour, recorded only (rule 1) | accepted
 
 

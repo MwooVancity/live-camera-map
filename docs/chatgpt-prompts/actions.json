@@ -797,6 +797,78 @@
     "status": "done",
     "reason": "ChatGPT says to buy nothing before the free checks exist; both cost money or time and do not prove engine fidelity. Revisit after R4 to R7 and the phone test."
    }
+  ],
+  "2026-12-21-go-live-review.md": [
+   {
+    "id": "L1",
+    "item": "KartaView image permission before go-live",
+    "decision": "owner",
+    "status": "todo",
+    "reason": "Terms read 12-21 (kartaview.org/terms section 4): street images are CC BY-SA 4.0, free to copy and distribute with the credit '© Grab and KartaView Contributors'. Only Mike can mark image permission allowed in data/owner-approvals.json; the engine's own credit text says '© KartaView contributors' (no Grab), an engine fault to record, not patch."
+   },
+   {
+    "id": "L2",
+    "item": "Real Android and iPhone test of the live site",
+    "decision": "owner",
+    "status": "todo",
+    "reason": "Only Mike has the phones; plan item 8 holds it."
+   },
+   {
+    "id": "L3",
+    "item": "Real-GPU screenshots under tilesSettled",
+    "decision": "owner",
+    "status": "todo",
+    "reason": "Needs a real graphics session; same as R7 in the 12-21 real-user-check answer, kept in plan item 22."
+   },
+   {
+    "id": "L4",
+    "item": "Phone-size independent review of all 26 layers",
+    "decision": "reject",
+    "status": "done",
+    "reason": "A headless or resized desktop browser is not a phone (CLAUDE.md rule 12); the real phone test L2 is the one that counts."
+   },
+   {
+    "id": "L5",
+    "item": "Search Console sign-in, domain check, sitemap and robots",
+    "decision": "owner",
+    "status": "todo",
+    "reason": "Needs Mike's Google sign-in on the property; plan item 14."
+   },
+   {
+    "id": "L6",
+    "item": "Engine fidelity against a reproducible reference deployment",
+    "decision": "reject",
+    "status": "done",
+    "reason": "The engine's hosted globe needs an invite (Mike's account is not invited, read 12-21); the local engine run with no keys is the reference and every difference is listed in plan.md item 22."
+   },
+   {
+    "id": "L7",
+    "item": "Audit every enabled source against production config",
+    "decision": "do",
+    "status": "done",
+    "ref": "tests/exclusion/exclusion.test.mjs, tests/licensing/ and the deploy's live gap check (run 50730517242: 17 refused, all explained, 0 unexplained)"
+   },
+   {
+    "id": "L8",
+    "item": "Check HTTPS, redirects, canonicals and console errors live",
+    "decision": "do",
+    "status": "done",
+    "ref": "Read live 12-21: HSTS, CSP, nosniff, referrer and permissions policy present, canonical on the home page, http to https 301; journey check 0 page errors (run 50730517242); tests/deploy/headers.test.mjs"
+   },
+   {
+    "id": "L9",
+    "item": "Rollback drill and health monitoring",
+    "decision": "do",
+    "status": "done",
+    "ref": ".github/workflows/rollback-drill.yml (run 49064786417 green 12-13) and health.yml (run 50631424071 green 12-20)"
+   },
+   {
+    "id": "L10",
+    "item": "'We are literally just hosting the engine' is not literally true",
+    "decision": "reject",
+    "status": "done",
+    "reason": "Already recorded: plan.md item 22 and DESIGN.md 2b list every difference (stubs, left-out sources, switched-off packs, rename, hidden buttons, Esri basemap)."
+   }
   ]
  }
 }

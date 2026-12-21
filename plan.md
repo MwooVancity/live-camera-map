@@ -52,7 +52,7 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
     Done 12-21, verified live: five fresh critics used all 26 layers (notes: docs/archive/plan-2026-12-21-item22-r5-notes.md). Our faults fixed: street photos start on KartaView, trains text, /sources/ layout. Engine-same by design, no fix: ski pistes and sea marks (picture tiles), lightning (faint grid), no trains in Dublin or Sydney, hurricanes empty.
     The hosted copy differs from the engine only on purpose: ops/deploy/gev-static.vite.config.mjs, gev-exclusion.env, rebrand-dist.mjs. gev/ is the clean clone at pin c2f42cc0. godseyeview.ai's globe needs an invite (Mike's account is not invited; waitlist not joined), so the local engine run is the reference.
     Google 3D: free Cesium ion is non-commercial only (1,000 root tiles a month; $149 a month commercial; cannot combine with a non-Google map); no signup. The engine's base maps: Google 3D, Bing x2 (both need ion), Esri (ours), OSM.
-    Mike 12-21: thin pages are not a worry (do not pad). Before go-live, Mike's own: real phone, Search Console sign-in, KartaView image licence read, fresh ChatGPT review, then 'go live'. Older detail: docs/archive/plan-2026-12-21-item22-notes-2.md.
+    Mike 12-21: thin pages are not a worry (do not pad). Fresh ChatGPT review 12-21: GO-AFTER (docs/chatgpt-prompts/2026-12-21-go-live-review.md). Before go-live, Mike's own: real phone, real GPU, Search Console sign-in, approve KartaView images in data/owner-approvals.json (terms read 12-21), then 'go live'. Older detail: docs/archive/plan-2026-12-21-item22-notes-2.md.
 
 ## Facts to keep
 - Upstream's hardened image (PR #1424) is still an open pull request (read 12-20), not in our engine. Look again when an update brings it.
