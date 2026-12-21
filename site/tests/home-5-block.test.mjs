@@ -27,7 +27,7 @@ test('every layer has its symbol, and no layer page opens on an empty box (2026-
   const { LAYERS } = await import('../src/lib/layers.mjs'), { LAYER_ICONS } = await import('../src/lib/layer-icons.mjs');
   assert.deepEqual(Object.keys(LAYER_ICONS).sort(), LAYERS.map((l) => l.id).sort());
   assert.equal((readFileSync(new URL('../dist/layers/index.html', import.meta.url), 'utf8').match(/class="h-card"/g) || []).length, LAYERS.length);
-  for (const l of LAYERS) { const h = readFileSync(new URL(`../dist/layers/${l.slug}/index.html`, import.meta.url), 'utf8'); assert.match(h, /class="lg-load"[^>]*><img data-own src="\/globe-shots\/home-[\d-]+-800\.webp"/, l.slug); assert.match(h, /<figcaption[\s\S]*?NASA Earth Observatory \/ GIBS[\s\S]*?CelesTrak/, l.slug + ': picture without its credit'); }
+  for (const l of LAYERS) { const h = readFileSync(new URL(`../dist/layers/${l.slug}/index.html`, import.meta.url), 'utf8'); assert.doesNotMatch(h, /<iframe/, l.slug + ': no embedded globe'); assert.match(h, /Open on the 3D globe/, l.slug); }
 });
 
 // 12-20: at 320 px a card link without min-width: 0 spilled past the screen, and two card columns broke titles in the middle of words.
@@ -44,11 +44,4 @@ test('no style attribute holds a picture, and the header sits above the page so 
   const css = readFileSync(new URL('../src/styles/terminal.css', import.meta.url), 'utf8');
   assert.match(css, /body > header:not\(#x\) \{[^}]*position: relative; z-index: 10;/);
   for (const [route, html] of readPages()) assert.doesNotMatch(html, /\sstyle=["'][^"']*url\(/i, route + ': a picture in a style attribute');
-});
-test('no WebGL hides the picture caption with the picture', () => {
-  assert.match(readFileSync(new URL('../src/components/LayerGlobe.astro', import.meta.url), 'utf8'), /querySelector<HTMLElement>\('figcaption'\)\?\.setAttribute\('hidden', ''\)/);
-});
-
-test('the keyboard focus follows the button to the globe once it loads (12-20)', () => {
-  assert.match(readFileSync(new URL('../src/components/LayerGlobe.astro', import.meta.url), 'utf8'), /f\.replaceChildren\(fr\); fr\.focus\(\);/);
 });

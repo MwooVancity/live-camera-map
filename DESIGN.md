@@ -10,7 +10,7 @@ Owner 12-16, site-wide: "anything that doesn't look like the engine is most like
 
 | Engine feature (file) | Our use | Ours kept, why (proof) |
 |---|---|---|
-| Embed mode ?embed=1 (gev/src/app/embed.js, gev/SECURITY.md:140) | layer pages (LayerGlobe); /map/ forwards to the full engine | - |
+| Embed mode ?embed=1 (gev/src/app/embed.js, gev/SECURITY.md:140) | /map/ forwards to the full engine | - |
 | Share hash view #v=2 (gev/src/view) | every globe link (map-params.mjs) | - |
 | Not used (host-app APIs; our pages link out instead): gev:view message, external media consent, tools.keep, card/area sections, atlas markers; data age and Valhalla routing are the engine's own | listed in ops/engine-needs.md | check before ads or consent work |
 | Layers and Data Library | the engine's own, nothing added (12-20) | - |

@@ -4,7 +4,6 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
 const base = read('../src/layouts/Base.astro'), css = read('../src/styles/terminal.css');
-const globe = read('../src/components/LayerGlobe.astro');
 const names = (html) => [...html.matchAll(/(?:>|\/>)([A-Z][a-z]+)<\/a>/g)].map((m) => m[1]);
 
 test('#1 the tab bar keeps its height, labels on screen', () => {
@@ -19,7 +18,4 @@ test('#2 header and tab bar use the same section names: Globe, Layers, Sources',
 test('#3 breadcrumb keeps every crumb on phones and ends in an ellipsis', () => {
   assert.doesNotMatch(css, /\.here \{ display: none/);
   assert.match(css, /nav\.crumbs:not\(#x\) \{[^}]*white-space: nowrap; overflow: hidden; text-overflow: ellipsis; \}/);
-});
-test('#4 the picture credit sits directly under the picture', () => {
-  assert.ok(globe.indexOf('class="lg-load"') < globe.indexOf('<figcaption>'));
 });

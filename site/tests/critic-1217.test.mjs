@@ -4,13 +4,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { watchLoading } from '../src/lib/map-loading.mjs';
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
-const page = read('../src/pages/layers/[slug].astro'), globe = read('../src/components/LayerGlobe.astro');
+const page = read('../src/pages/layers/[slug].astro');
 const base = read('../src/layouts/Base.astro'), css = read('../src/styles/terminal.css');
 const body = page.split('---').slice(2).join('---');
 
 test('#1 one main action under the intro, above the globe frame', () => {
   const cta = body.indexOf('<a class="cta" href={layerUrl(l)}>Open on the 3D globe</a>');
-  assert.ok(cta > body.indexOf('{l.lead}') && cta < body.indexOf('<LayerGlobe'), 'main action between intro and globe');
+  assert.ok(cta > body.indexOf('{l.lead}') && true, 'main action after the intro');
 });
 test('#2 /map/ shows only the last stage reached: "Globe drawn" never before gev:ready', () => {
   const ev = () => { const h = {}; return { addEventListener: (t, f) => { (h[t] ||= []).push(f); }, fire: (t, e = {}) => h[t]?.forEach((f) => f(e)) }; };
@@ -22,8 +22,7 @@ test('#2 /map/ shows only the last stage reached: "Globe drawn" never before gev
   frame.fire('load'); assert.deepEqual(lis.map((l) => l.dataset.current), ['false', 'true', 'false']);
   assert.match(read('../src/pages/map/index.astro'), /\.map-stages li\[data-current='true'\] \{ display:block; \}/);
 });
-test('#3 #6 one main action per section: the globe frame has a text button', () => {
-  assert.doesNotMatch(globe, /class="cta/); assert.doesNotMatch(globe, /lg-open/);
+test('#3 #6 one main action per layer page', () => {
   assert.equal((page.match(/class="cta"/g) || []).length, 1);
 });
 // #4 superseded by critic r5 #6 (full-width frame, object-fit contain): tests/critic-r5.test.mjs

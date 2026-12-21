@@ -20,7 +20,6 @@ test('globe still: NASA night lights only (no Esri, no OSM), credited on home an
   const home = readPages().get('/');
   assert.match(home, /h-credit[\s\S]*?Night lights NASA Earth Observatory \/ GIBS \(VIIRS Black Marble\)\. <a class="credit" href="https:\/\/celestrak\.org"[^>]*>Orbital data from CelesTrak<\/a>/);
   assert.doesNotMatch(home, /UCS Satellite Database/, 'the picture shows dots only: no UCS details to credit (the UCS row has no image permission)');
-  assert.match(readFileSync(resolve(process.cwd(), 'src/components/LayerGlobe.astro'), 'utf8'), /<a class="credit" href="https:\/\/celestrak\.org"[^>]*>Orbital data from CelesTrak<\/a>/);
   assert.match(home, /og:image:alt" content="[^"]*NASA Earth Observatory/);
   const tool = readFileSync(resolve(process.cwd(), '../ops/reports/globe-shot.mjs'), 'utf8');
   assert.match(tool, /p\.route\(\/arcgisonline\\\.com\|arcgis\\\.com\|openstreetmap\\\.org\/, \(r\) => r\.abort\(\)\)/, 'the picture tool blocks Esri and OSM');
