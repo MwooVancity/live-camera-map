@@ -95,7 +95,7 @@ test('layer-ready gate: wordings, skipped lines, and every proof check on its ow
   const good = `Layer walk 2099-01-01 on x\n${L1}\n${L2}\n`;
   writeFileSync(file, good);
   const said = (t, ...mid) => check([user('ok?'), tool('ls'), ...mid, say(t)], cwd);
-  for (const w of ['All layers are ready.', 'layers work', 'every layer works fine', 'layers are OK', 'layers are live', 'All 26 layers look great', 'layers are fixed', 'layers are good', 'Every layer renders correctly', 'Layers are 100% complete', 'Layers are healthy', 'layers pass', 'Layers all green'])
+  for (const w of ['All layers are ready.', 'All 26 layers are ready, no errors.', 'Every layer page works.', 'layers work', 'every layer works fine', 'layers are OK', 'layers are live', 'All 26 layers look great', 'layers are fixed', 'layers are good', 'Every layer renders correctly', 'Layers are 100% complete', 'Layers are healthy', 'layers pass', 'Layers all green'])
     assert.match(said(w), /LAYER RULE/, w);
   for (const w of ['The layers are not ready.', 'No layers are ready.', 'Layers page code looks ok.', 'Layers committed; tests ready to run.', 'The layers are ready, a guess: unverified.', 'Building the layers list next.'])
     assert.ok(passes(said(w)), w);

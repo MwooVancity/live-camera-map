@@ -14,7 +14,7 @@ export const HEDGE = /\b(guess|haven'?t checked|not checked|unverified|unknown|u
 // verb list is wide on purpose (verifier of 8c850296: "layers work", "layers are OK", "all 26 layers look great" slipped through); lines about git or tests are skipped
 export const LAYER_READY = /\blayers?\b(?:\W+\w+){0,8}?\W+(ready|works?|working|ok|okay|live|fixed|good|great|fine|done|healthy|complete[d]?|green|pass(?:es|ed)?|render(?:s|ed)?|all good|look(?:s|ing)? (?:right|good|great|fine))\b/i;
 // lines about git or tests, and honest negatives, are not claims that layers are ready
-export const LAYER_SKIP = /\b(git|commit(?:ted)?|push(?:ed)?|test(?:s|ed)?|hook|script|branch|merge[d]?|deploy(?:ed)?|not|no|never|yet|isn'?t|aren'?t|n'?t|code|page|pages|list|toggle|button|file)\b/i;
+export const LAYER_SKIP = /\b(git|commit(?:ted)?|push(?:ed)?|test(?:s|ed)?|hook|script|branch|merge[d]?|deploy(?:ed)?|not|no\s+layers?|never|yet|isn'?t|aren'?t|n'?t|code|list|toggle|button|file)\b/i; // 12-21 bug hunt P6-5: "no" and "page(s)" no longer skip a line ("All 26 layers are ready, no errors." and "Every layer page works." are claims)
 export const LAYER_WALK = /ops\/reports\/layer-walk\/[\w.-]+\/index\.txt/i;
 const WALK_PLACEHOLDER = '(a person or critic writes one plain line here)';
 export const PROOF = /(https?:\/\/\S+|[\w./-]+\.(mjs|js|json|astro|md|ts|css|txt|yml|html)\b|`[^`]+`|\b[0-9a-f]{7,40}\b)/i;
