@@ -6,7 +6,7 @@ How, not what (that is SPEC.md). Rewritten 2026-12-20: host only.
    Changed in the built copy only: our name and logo (`ops/deploy/rebrand-dist.mjs`); three restricted data files stubbed out and the military source left out (`ops/deploy/gev-static.vite.config.mjs`).
 2. The pages, godsatlas.com: an Astro static site in `site/` on Cloudflare Pages (project `worldtrafficcameras`). No backend, no database. Layer pages frame the map in the engine's embed mode; `/map/` forwards to the full engine.
 
-Behind the proxy (engine way): `GEV_TRUSTED_PROXY_IPS` names nginx on the fixed `edge` network; nginx sends one X-Forwarded-For and limits each visitor on the quota routes (news, air quality, Mapillary).
+Behind the proxy (engine way): `GEV_TRUSTED_PROXY_IPS` names nginx on the fixed `edge` network; nginx sends one X-Forwarded-For and limits each visitor on the quota routes (news, air quality, Mapillary, weather effects, bike share).
 
 ## Data
 The engine fetches everything, on its own routes, with its own limits and cache. We copy nothing; a few lists (data centers, dams, some cameras) ship inside the engine. The page list is `site/src/lib/layers.mjs`.

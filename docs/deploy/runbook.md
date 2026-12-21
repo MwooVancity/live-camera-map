@@ -1,6 +1,6 @@
 # Deploy runbook
 
-What runs today (2026-12-20). Old hand-run Docker steps: docs/archive/runbook-before-trim-2026-12-11.md.
+What runs today (2026-12-20). Old hand-run Docker steps: git history of this file (the 12-11 copy was deleted 12-20).
 
 ## How production deploys
 - `.github/workflows/production.yml`: once a day or by hand. Order: gates (noindex, immutability, licensing, preflight), a passing site.yml run, build, page gate, upload to Cloudflare Pages project `worldtrafficcameras`, live check.
