@@ -23,7 +23,7 @@ Goal: host the engine; side-by-side with the local engine is the check. Rules: C
 11. OWNER decide: an AI key for the globe's chat (costs money; needs a cap).
 
 ## Facts to keep
-- Opened 12-21 while there are no ads or income: submarine cables, GhostMaps, iNaturalist, GBIF, Bhote Koshi, military. Switch off before any (data/owner-approvals.json). Before ads also: OpenSky, Open-Meteo, "no licence" rows.
+- Opened 12-21 while there are no ads or income: submarine cables, GhostMaps, iNaturalist, GBIF, Bhote Koshi, military. Switch off before any (data/owner-approvals.json). Before ads also: OpenSky, Open-Meteo, Carris, NOAA, the "no licence" rows (bicing, irish-rail, acartia), and re-read the Esri terms.
 - Still blocked: FL511 (paid), NYC DOT (follow-up sent 12-21), Houston, no-licence feeds, SeeSat-L.
 - godsatlas.com only forwards to the map and keeps privacy, sources, about.
 - Never block an engine update. Pin fix f4a96bb6 unproven until a scheduled update moves the pin. Guards: ops/harness/hard-rules.json.
