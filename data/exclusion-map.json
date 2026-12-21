@@ -332,7 +332,7 @@
     },
     {
       "id": "transit-bike-rail",
-      "title": "Bike-share feeds via /api/gbfs (route needs a % in its path, which the proxy rejects; security review first)",
+      "title": "Bike-share feeds via /api/gbfs: open 12-21 for the exact operator hosts that have a permission row; this group now holds only the bare route, which stays denied",
       "mechanism": "server-proxied",
       "routes": [
         {
@@ -662,6 +662,20 @@
         "gdelt-project-doc-2-0"
       ],
       "reason": "GDELT only; keyed news sources forced empty (closed-routes audit 2026-11-28)"
+    },
+    "gbfs": {
+      "basis": "enabled-source",
+      "sourceIds": [
+        "gbfs-lyft-bcycle-social-bicycles-pbsc",
+        "bike-share-toronto-toronto-publicbikesystem-net",
+        "bike-ita-tembici-publicbikesystem-net-seven-brazilian-cities-santiago-and-bogot",
+        "bicimad-madrid-publicbikesystem-net",
+        "ambici-nextbike-gbfs-nextbike-net",
+        "oslo-bergen-trondheim-bysykkel-urban-sharing-gbfs-urbansharing-com",
+        "kolumbus-farte-bysykkel-entur-mobility-api-entur-io-mobility-v2-gbfs",
+        "jcdecaux-cyclocity-api-cyclocity-fr"
+      ],
+      "reason": "12-21 bike share: only operator hosts with a row; Bicing, other Spanish PBSC and Buenos Aires Ecobici publish no licence and are not in the pattern"
     },
     "transit": {
       "basis": "enabled-source",

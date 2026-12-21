@@ -54,7 +54,8 @@ function nginxAllows(m, method, uri) {
 // ---- JSON mirror (same logic as tests/security/methods.mjs) ----
 const nonCanonical = (p) => !p.startsWith('/') || /^[^?]*(%|\/\/|;|\\|[^ -~]|\/\.\.?(\/|\?|$))/.test(p);
 function jsonAllows(allow, method, p) {
-  if (nonCanonical(p)) return false;
+  const gbfs = allow.routes.find((r) => r.id === 'gbfs'); // the one route whose path carries % (nginx exempts exactly this shape)
+  if (nonCanonical(p) && !(gbfs && new RegExp(gbfs.pattern).test(p))) return false;
   if ((allow.deny || []).some((d) => new RegExp(d.pattern).test(p))) return false;
   return allow.routes.some((r) => new RegExp(r.pattern).test(p) && r.methods.includes(method));
 }
