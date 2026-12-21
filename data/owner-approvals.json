@@ -1,9 +1,44 @@
 {
   "approvedAt": "2026-11-24",
   "by": "Mike (owner), in chat 2026-11-24: \"Everything is confirmed approved. I want everything in gev\"",
-  "scope": "Every row whose commercialStatus is unknown (licence unclear in the doc). NEVER a restricted row and never a mustNotShip row: ads make the site commercial, so non-commercial and agreement-only data stays closed until the licensor allows it.",
+  "scope": "Every row whose commercialStatus is unknown (licence unclear in the doc). NEVER a restricted row and never a mustNotShip row: ads make the site commercial, so non-commercial and agreement-only data stays closed until the licensor allows it. Exception: a sources[] entry of kind noncommercial (owner 2026-12-21), only while the site has no ads or revenue.",
   "doc": "Read by ops/audit/build-inventory.mjs. An approved row becomes commercialStatus allowed_per_owner and is enabled only if it also has attribution, provenance, licence text and a review date. Roll back by deleting this file and regenerating. Per-source approvals (sources[]): a row whose ownerApprovedAt differs from approvedAt is open only when an entry here has the same id AND the same date (tests/licensing/gate.mjs); an entry never opens another source.",
   "sources": [
+    {
+      "id": "telegeography-submarine-cable-map-712-cables-1-917-landing-points",
+      "kind": "noncommercial",
+      "approvedAt": "2026-12-21",
+      "by": "Mike (owner), in chat 2026-12-21: \"I think we should show them. We don't have any ads... Show every layer exactly like the fucking local engine... Anything that disagrees with the local engine, we are wrong. Hard rule\"",
+      "scope": "THIS SOURCE ID ONLY. Non-commercial licence, shown with its attribution, ONLY while the site has no ads or revenue: valid while the site has no ads. Remove this entry before any ads or paid feature."
+    },
+    {
+      "id": "s2-underground-ghostmaps-github-com-s2underground-ghostmaps",
+      "kind": "noncommercial",
+      "approvedAt": "2026-12-21",
+      "by": "Mike (owner), in chat 2026-12-21: \"I think we should show them. We don't have any ads... Show every layer exactly like the fucking local engine... Anything that disagrees with the local engine, we are wrong. Hard rule\"",
+      "scope": "THIS SOURCE ID ONLY. Non-commercial licence, shown with its attribution, ONLY while the site has no ads or revenue: valid while the site has no ads. Remove this entry before any ads or paid feature."
+    },
+    {
+      "id": "inaturalist-api-api-inaturalist-org-v2-observations-v1-grid-z-x-y-grid-json",
+      "kind": "noncommercial",
+      "approvedAt": "2026-12-21",
+      "by": "Mike (owner), in chat 2026-12-21: \"I think we should show them. We don't have any ads... Show every layer exactly like the fucking local engine... Anything that disagrees with the local engine, we are wrong. Hard rule\"",
+      "scope": "THIS SOURCE ID ONLY. Non-commercial licence, shown with its attribution, ONLY while the site has no ads or revenue: valid while the site has no ads. Remove this entry before any ads or paid feature."
+    },
+    {
+      "id": "biodiversity-records-gbif-gbif-occurrence-density-api-gbif-org",
+      "kind": "noncommercial",
+      "approvedAt": "2026-12-21",
+      "by": "Mike (owner), in chat 2026-12-21: \"I think we should show them. We don't have any ads... Show every layer exactly like the fucking local engine... Anything that disagrees with the local engine, we are wrong. Hard rule\"",
+      "scope": "THIS SOURCE ID ONLY. Non-commercial licence, shown with its attribution, ONLY while the site has no ads or revenue: valid while the site has no ads. Remove this entry before any ads or paid feature."
+    },
+    {
+      "id": "bhote-koshi-event-pack-vantor-imagery-crops-geopera-river-centerline",
+      "kind": "noncommercial",
+      "approvedAt": "2026-12-21",
+      "by": "Mike (owner), in chat 2026-12-21: \"I think we should show them. We don't have any ads... Show every layer exactly like the fucking local engine... Anything that disagrees with the local engine, we are wrong. Hard rule\"",
+      "scope": "THIS SOURCE ID ONLY. Non-commercial licence, shown with its attribution, ONLY while the site has no ads or revenue: valid while the site has no ads. Remove this entry before any ads or paid feature."
+    },
     {
       "id": "idaho-511-cameras",
       "approvedAt": "2026-12-06",

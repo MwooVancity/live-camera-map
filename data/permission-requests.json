@@ -835,7 +835,8 @@
       "contactSource": "https://ieee-dataport.org/documents/nyc-real-time-traffic-speed-data-feed (cites NYC DOT, 2018); https://nyc.gov/html/dot/html/about/datafeeds.shtml",
       "whatWeNeed": "show camera names, locations and links; pictures hotlinked from your server",
       "status": "sent",
-      "sentAt": "2026-12-07"
+      "sentAt": "2026-12-07",
+      "followedUpAt": "2026-12-21"
     },
     {
       "id": "511-sd",

@@ -20,12 +20,14 @@ Older plan text: git history of this file. Claude never flips noindex or LAUNCH;
 5. OWNER decide: remove Claude's guard hooks (hook-truth, hook-prompt, ci-state, selftest, commit-msg, ops/budget). Claude never removes them without a yes.
 6. OWNER decide: security (split Cloudflare token, deploy user, server host key); old commits show Mike's email (rewriting history cannot be undone).
 7. OWNER say "go live". Before that: index allowlist, sitemap, robots, canonicals on the launch build (site/tests/seo-launch.test.mjs); re-read Esri terms before ads.
-8. OWNER decide: on our map GhostMaps and submarine cables are listed but show 'Unavailable' (blocked for licence). Hide them from the layer list, or leave them.
+8. OWNER say if Claude may fill in Houston TranStar's contact form with your name and email (houstontranstar.org/contact).
 9. WAITING 2027-01-31 on: Spanish PBSC and BA Ecobici bike feeds (no licence published; closed). Military layer: engine issue 2589.
 10. OWNER send a test mail to the contact address.
 11. OWNER decide: an AI key for the globe's chat (costs money per use, needs a cap; without it the chat shows an error). SeeSat-L satellites stay off unless you say post.
 
 ## Facts to keep
+- Guards behind the rules: ops/harness/hard-rules.json.
+- 12-21 (owner: show every layer like the local engine): submarine cables, GhostMaps, iNaturalist, GBIF, Bhote Koshi and military opened while the site has no ads or income; switch off before any. Closed: FL511 (paid API), NYC (follow-up sent 12-21), Houston (web form only), no-licence feeds, SeeSat-L.
 - Layer pages are text plus one button to the full map. /map/ forwards to the engine.
 - A new engine layer turns layer-links-engine.test red and names it. A new data route the proxy refuses turns the map deploy red. Never block an engine update.
 - Pin fix f4a96bb6 (rebase before push) is unproven until a scheduled gev-update moves the pin.

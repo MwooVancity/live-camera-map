@@ -10,4 +10,7 @@ We host the open-source God's Eye View engine (`gev/`, never edited) on the web,
 5. No page or map ever shows "God's Eye".
 6. Engine fault (route down, key refused, layer blank, licence gap): write it in `EDGE-CASES.md`, tell Mike, no workaround. Never block an engine update; red CI is fixed the same day.
 
-Everything else (rules, hooks, checks) is a cost: delete it unless it protects one of the six lines above.
+7. THE LOCAL ENGINE IS THE TRUTH (owner 12-21): where our map differs from it, we are wrong. Exception: a licence that forbids it even with no ads or income.
+8. Before any ads or paid feature, switch the non-commercial sources off (data/owner-approvals.json).
+
+Everything else (rules, hooks, checks) is a cost: delete it unless it protects one of the lines above.

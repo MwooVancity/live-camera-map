@@ -5,11 +5,10 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { holdReasons } from '../../ops/deploy/gev-update-gate.mjs';
-import { STUBS } from '../../ops/deploy/gev-static.vite.config.mjs';
 
 const tree = (over = {}) => {
   const d = mkdtempSync(join(tmpdir(), 'gevu-'));
-  const files = { LICENSE: 'MIT\n---\nnotes', 'DATA_SOURCES.md': '| **A** | use | CC BY | x |\n', 'package.json': '{"scripts":{"build":"x"}}', ...Object.fromEntries(Object.keys(STUBS).map((f) => [f, 'x'])), ...over };
+  const files = { LICENSE: 'MIT\n---\nnotes', 'DATA_SOURCES.md': '| **A** | use | CC BY | x |\n', 'package.json': '{"scripts":{"build":"x"}}', ...over };
   for (const [f, t] of Object.entries(files)) if (t !== null) { mkdirSync(dirname(join(d, f)), { recursive: true }); writeFileSync(join(d, f), t); }
   return d;
 };
@@ -27,7 +26,6 @@ test('each change of terms or of what runs at install holds the update', () => {
   assert.match(hold({ 'DATA_SOURCES.md': '| **A** | use | CC BY. Closed to new keys; ends 31 Dec 2026 | x |\n' }), /turned restrictive/);
   assert.match(hold({ 'DATA_SOURCES.md': null }), /unreadable/);
   assert.match(hold({ 'src/data/local_data/new/a.json': '1' }), /no licence row: new/);
-  assert.match(hold({ [Object.keys(STUBS)[0]]: null }), /restricted file moved/);
   assert.match(hold({ 'package.json': '{"scripts":{"postinstall":"x"}}' }), /install script/);
 });
 test('the job that runs GEV code has no write token, and the deploy runs GEV only in the sandbox', () => {

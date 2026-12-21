@@ -121,3 +121,11 @@ test('S30: the globe frame is named for screen readers and every layer is reacha
   assert.match(m, /<a href="\/layers\/">The main layers as pages<\/a>/);
 });
 
+
+// owner 12-21: non-commercial sources are on only while the site has no ads or revenue
+test('no ad or payment code while a non-commercial approval exists (data/owner-approvals.json)', () => {
+  const nc = JSON.parse(readFileSync(resolve('../data/owner-approvals.json'), 'utf8')).sources.filter((a) => /no ads/.test(a.scope || ''));
+  if (!nc.length) return;
+  const PAID = /js\.stripe\.com|paypal\.com\/sdk|buymeacoffee|ko-fi\.com|patreon\.com/i;
+  for (const f of [...walk(DIST), ...walk(resolve('src'))].filter((x) => /\.(html|js|mjs|astro|ts)$/i.test(x))) { const s = readFileSync(f, 'utf8'); assert.ok(!AD_CODE.test(s) && !PAID.test(s), `${f}: ads or payment code; first remove: ${nc.map((a) => a.id).join(', ')}`); }
+});

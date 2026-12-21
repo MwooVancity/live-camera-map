@@ -85,7 +85,7 @@ test('the built map carries our name and the Open Waters ships credit their perm
   assert.ok(out.includes('Vessel positions: <a href="https://openwaters.io/ais/" target="_blank" rel="noopener">Open Waters AIS</a>'), out);
 });
 
-// The vite config stubs the Bhote Koshi data (CC BY-NC); the container build (docker-compose.preview.yml -> rebrand-dist.mjs) fails if it,
+// The container build (docker-compose.preview.yml -> rebrand-dist.mjs) fails if it,
 // or any other restricted source, is still in dist under any name.
 const SECRET = Array.from({ length: 40 }, (_, i) => [85.123456 + i, 28.654321 + i]);
 const put = (root, p, text) => { mkdirSync(join(root, p, '..'), { recursive: true }); writeFileSync(join(root, p), text); };
@@ -94,7 +94,7 @@ async function fakeEngine(extra = {}) {
   const up = mkdtempSync(join(tmpdir(), 'rbchk-'));
   for (const [i, dir] of RESTRICTED_SOURCES.entries()) put(up, `${dir}/data${i}.json`, JSON.stringify(SECRET.map(([a, b]) => [a + i * 100, b + i * 100])));
   put(up, 'LICENSE', 'MIT');
-  for (const [p, t] of Object.entries({ 'index.html': '<title>x</title>', 'assets/index-AAAAAAAA.js': 'ok()', 'assets/cable-geo-AAAAAAAA.json': '{}', 'events/e/event.json': '{}', ...extra })) put(up, `dist/${p}`, t);
+  for (const [p, t] of Object.entries({ 'index.html': '<title>x</title>', 'assets/index-AAAAAAAA.js': 'ok()', 'assets/cctv_ground_heights-AAAAAAAA.json': '{}', 'events/e/event.json': '{}', 'events/bhote-koshi-2026/event.json': '{}', ...extra })) put(up, `dist/${p}`, t);
   return up;
 }
 const runCli = (dist) => spawnSync(process.execPath, [fileURLToPath(new URL('../../ops/deploy/rebrand-dist.mjs', import.meta.url)), dist], { encoding: 'utf8' });
@@ -103,7 +103,8 @@ test('restricted files are removed; a clean build passes', async () => {
   const up = await fakeEngine();
   const r = runCli(join(up, 'dist'));
   assert.equal(r.status, 0, r.stderr);
-  for (const p of ['assets/cable-geo-AAAAAAAA.json', 'events/e/event.json']) assert.ok(!existsSync(join(up, 'dist', p)), p);
+  for (const p of ['assets/cctv_ground_heights-AAAAAAAA.json', 'events/e/event.json']) assert.ok(!existsSync(join(up, 'dist', p)), p);
+  assert.ok(existsSync(join(up, 'dist/events/bhote-koshi-2026/event.json')), 'the approved pack stays');
   assert.equal(readFileSync(join(up, 'dist/LICENSE-engine.txt'), 'utf8'), 'MIT', 'the real build step ships the licence');
   rmSync(up, { recursive: true, force: true });
 });
@@ -144,7 +145,7 @@ test('the build deletes only data that is switched off: an approved pack the eng
   const { stripRestricted, RESTRICTED_SOURCES } = await import('../../ops/deploy/rebrand-dist.mjs');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'strip-')), assets = path.join(dir, 'assets');
   fs.mkdirSync(assets);
-  const stay = ['imagingSensors-DX0QEdq0.js', 'imaging_sensors-AAAAAAAA.js', 'ucsSatellites-AAAAAAAA.js', 'ucs_satellites-AAAAAAAA.json'], go = ['cable-geo-AAAAAAAA.json', 'landing-point-geo-AAAAAAAA.json', 'cctv_ground_heights-AAAAAAAA.json'];
+  const stay = ['imagingSensors-DX0QEdq0.js', 'imaging_sensors-AAAAAAAA.js', 'ucsSatellites-AAAAAAAA.js', 'ucs_satellites-AAAAAAAA.json', 'cable-geo-AAAAAAAA.json', 'landing-point-geo-AAAAAAAA.json'], go = ['cctv_ground_heights-AAAAAAAA.json'];
   for (const f of [...stay, ...go]) fs.writeFileSync(path.join(assets, f), '1');
   stripRestricted(dir);
   assert.deepEqual(fs.readdirSync(assets).sort(), [...stay].sort());

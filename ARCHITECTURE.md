@@ -3,7 +3,7 @@ How, not what (that is SPEC.md). Rewritten 2026-12-20: host only.
 
 ## Two parts
 1. The map, live.godsatlas.com: the engine, unmodified, on one Hetzner server (`ops/deploy/docker-compose.yml` + `docker-compose.preview.yml`: engine, nginx `ops/proxy/nginx.allowlist.conf`, Cloudflare tunnel; no open port).
-   Changed in the built copy only: our name and logo (`ops/deploy/rebrand-dist.mjs`); three restricted data files stubbed out and the military source left out (`ops/deploy/gev-static.vite.config.mjs`).
+   Changed in the built copy only: our name and logo (`ops/deploy/rebrand-dist.mjs`); nothing is stubbed or left out (owner 12-21).
 2. The pages, godsatlas.com: an Astro static site in `site/` on Cloudflare Pages (project `worldtrafficcameras`). No backend, no database. Layer pages frame the map in the engine's embed mode; `/map/` forwards to the full engine.
 
 Behind the proxy (engine way): `GEV_TRUSTED_PROXY_IPS` names nginx on the fixed `edge` network; nginx sends one X-Forwarded-For and limits each visitor on the quota routes (news, air quality, Mapillary, weather effects, bike share).

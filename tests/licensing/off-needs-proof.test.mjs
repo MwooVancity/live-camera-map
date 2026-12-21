@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const RECHECK = [
-    'iNaturalist API', 'Google News RSS',
+    'Google News RSS',
 ];
 export const proven = (s) => /"[^"]{12,}"/.test(s.statusReason || '') || /owner/i.test(s.statusReason || '');
 

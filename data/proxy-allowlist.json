@@ -10,8 +10,6 @@
     "/api/openai/",
     "/api/gemini/",
     "/api/realtime/",
-    "/api/ghostmaps",
-    "/api/inaturalist",
     "/api/regional-brief",
     "/@fs/",
     "/api/flights/",
@@ -22,17 +20,10 @@
     "/api/cctv/frame",
     "/api/cctv/media",
     "/api/cctv/stream",
-    "/events/",
     "/api/library/tile/",
     "/api/library/index/"
   ],
   "deny": [
-    {
-      "id": "deny-telegeography",
-      "pattern": "^/src/data/local_data/telegeography_submarine_cables/",
-      "probe": "/src/data/local_data/telegeography_submarine_cables/cable-geo.json",
-      "reason": "TeleGeography CC BY-NC-SA 3.0, mustNotShip"
-    },
     {
       "id": "deny-cctv-ground-heights",
       "pattern": "^/src/data/local_data/cctv_ground_heights/",
@@ -46,12 +37,6 @@
       "reason": "GEV test fixtures (tile and feed captures, e.g. a proprietary TomTom tile); only unit tests read them, the app never fetches them (code review B15)"
     },
     {
-      "id": "deny-bhote-koshi-events",
-      "pattern": "^/events/bhote-koshi-2026(/|\\?|$)",
-      "probe": "/events/bhote-koshi-2026/event.json",
-      "reason": "Bhote Koshi event pack CC BY-NC 4.0, mustNotShip (belt and braces: /events/ is no longer allowlisted at all)"
-    },
-    {
       "id": "deny-vite-id-paths",
       "pattern": "^/@id/(?!__x00__)",
       "probe": "/@id/src/data/local_data/telegeography_submarine_cables/cable-geo.json?import",
@@ -59,9 +44,9 @@
     },
     {
       "id": "deny-built-restricted-data",
-      "pattern": "^/assets/(cable-geo|landing-point-geo|cctv_ground_heights)-[A-Za-z0-9_-]{8}[.](json|js)",
-      "probe": "/assets/cable-geo-AAAAAAAA.json",
-      "reason": "vite build turns the restricted local_data files (TeleGeography CC BY-NC-SA, cctv ground heights) into hashed /assets/ files; the /src/ carve-outs above no longer reach them under vite preview"
+      "pattern": "^/assets/(cctv_ground_heights)-[A-Za-z0-9_-]{8}[.](json|js)",
+      "probe": "/assets/cctv_ground_heights-AAAAAAAA.json",
+      "reason": "vite build turns cctv ground heights into a hashed /assets/ file"
     }
   ],
   "pathCharset": "[A-Za-z0-9_@.+~=,/-]",
@@ -139,7 +124,7 @@
         "GET",
         "HEAD"
       ],
-      "note": "Session 4: /events/ removed, it holds only the Bhote Koshi pack (CC BY-NC, mustNotShip)"
+      "note": "/events/ is open for the one Bhote Koshi pack only (route bhote-koshi-events)"
     },
     {
       "id": "vite-modules",
@@ -597,6 +582,50 @@
         "GET",
         "HEAD"
       ]
+    },
+    {
+      "id": "ghostmaps",
+      "pattern": "^/api/ghostmaps/(catalog|events|file/[a-z0-9-]{1,40})(\\?.*)?$",
+      "probe": "/api/ghostmaps/catalog",
+      "expect": [
+        200,
+        429,
+        502,
+        503
+      ],
+      "methods": [
+        "GET"
+      ],
+      "note": "owner approval 12-21, non-commercial licence, only while the site has no ads or revenue"
+    },
+    {
+      "id": "inaturalist",
+      "pattern": "^/api/inaturalist/(observations|grid)(\\?.*)?$",
+      "probe": "/api/inaturalist/observations",
+      "expect": [
+        200,
+        400,
+        429,
+        502,
+        503
+      ],
+      "methods": [
+        "GET"
+      ],
+      "note": "owner approval 12-21, non-commercial licence, only while the site has no ads or revenue"
+    },
+    {
+      "id": "bhote-koshi-events",
+      "pattern": "^/events/bhote-koshi-2026/[A-Za-z0-9_-]+[.](json|webp)(\\?.*)?$",
+      "probe": "/events/bhote-koshi-2026/event.json",
+      "expect": [
+        200
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "note": "owner approval 12-21, non-commercial licence, only while the site has no ads or revenue"
     },
     {
       "id": "library",

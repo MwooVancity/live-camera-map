@@ -21,6 +21,10 @@ export const MAP_LAYER_HOSTS = [
   ...['api.kartaview.org', 'cdn.kartaview.org', '*.openstreetcam.org'].map((host) => ({ host, what: 'KartaView street-level photos (Street Level layer)', permId: 'kartaview-api-kartaview-org-coverage-tiles-and-photo-api-cdn-kartaview-org-image' })),
   ...['api.panoramax.xyz', 'panoramax.openstreetmap.fr', 'panoramax.ign.fr'].map((host) => ({ host, what: 'Panoramax street-level photos (Street Level layer)', permId: 'panoramax-api-panoramax-xyz-meta-catalogue-vector-tiles-and-stac-search-pictures' })),
   ...['tiles.mapillary.com', 'graph.mapillary.com', '*.xx.fbcdn.net'].map((host) => ({ host, what: 'Mapillary street-level photos (Street Level layer)', permId: 'mapillary-vector-tiles-graph-api-mapillaryjs' })),
+  // owner 12-21, non-commercial sources (only while the site has no ads or revenue)
+  { host: 'api.gbif.org', what: 'the biodiversity records layer (GBIF)', permId: 'biodiversity-records-gbif-gbif-occurrence-density-api-gbif-org' },
+  { host: 'inaturalist-open-data.s3.amazonaws.com', what: 'wildlife sighting photos (iNaturalist)', permId: 'inaturalist-api-api-inaturalist-org-v2-observations-v1-grid-z-x-y-grid-json' },
+  ...['platform.twitter.com', 'connect.facebook.net', 'www.facebook.com', 'i.ytimg.com'].map((host) => ({ host, what: 'a witness post embedded in the Bhote Koshi flood layer, loaded when you open it', permId: 'bhote-koshi-event-pack-vantor-imagery-crops-geopera-river-centerline' })),
   { host: 'tiles.openfreemap.org', what: 'map shapes and place outlines, such as the Military bases layer (OpenFreeMap)', permId: 'openfreemap-openmaptiles' },
   { host: 'api.planespotters.net', what: 'one photo of an aircraft you select (Planespotters.net)', permId: 'planespotters-net-api-planespotters-net-pub-photos-hex-hex' },
   { host: 'www.wikidata.org', what: 'finding a photo of a ship you select', permId: 'wikimedia-commons-wikidata-vessel-photos' },

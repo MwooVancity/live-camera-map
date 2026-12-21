@@ -1,7 +1,6 @@
 // The rule that decides what is a surprise. Pure, so tests/registry/live-gaps.test.mjs can prove it fails on a bad case.
 // A refusal is expected only if the owner's deny list (data/proxy-allowlist.json) says so or EXPECTED says why. Keep EXPECTED short: every line hides a failure.
 export const EXPECTED = [
-  [/^\/assets\/(cable-geo|landing-point-geo)-/, 403, 'TeleGeography cables, licence says do not ship'],
   [/^\/api\/local-receivers\//, 403, 'owner-run ADS-B receivers, none here'],
   [/^\/api\/overpass\/status/, 403, 'engine capability probe, engine skips when refused'],
   [/^\/api\/air-quality\/field\//, 403, 'model field needs a local folder, engine shows stations only'],

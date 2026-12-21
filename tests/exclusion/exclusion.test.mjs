@@ -170,9 +170,9 @@ test('every restricted/unknown/mustNotShip permission row is classified into an 
 
 test('named restricted sources are each denied on every route we know serves them', () => {
   const must = {
-    ghostmaps: ['/api/ghostmaps/catalog'], inaturalist: ['/api/inaturalist/grid'], 'google-news': ['/api/regional-brief'],
-    'imf-portwatch': ['/api/library/data/imf-portwatch-chokepoints'], telegeography: ['/src/data/local_data/telegeography_submarine_cables/cable-geo.json'],
-    'bhote-koshi': ['/events/bhote-koshi-2026/event.json'], 'nyc-dot': ['/api/cctv/frame/nyc-1', '/api/cctv/media/nyc-1', '/api/cctv/stream/nyc-1'],
+    'google-news': ['/api/regional-brief'],
+    'imf-portwatch': ['/api/library/data/imf-portwatch-chokepoints'],
+    'nyc-dot': ['/api/cctv/frame/nyc-1', '/api/cctv/media/nyc-1', '/api/cctv/stream/nyc-1'],
   };
   const m = nginxModel(real.nginxText);
   for (const [gid, paths] of Object.entries(must)) {
@@ -196,11 +196,11 @@ test('OpenSky reachable only with the owner approval (12-14: no ads); otherwise 
   assert.equal(nginxAllows(m, 'GET', '/api/flights/track?icao24=abc123'), false);
 });
 
-test('session 3B regressions stay fixed: restricted library id, /events/, telegeography data files', () => {
+test('session 3B regressions stay fixed: restricted library id, other /events/ and cctv heights', () => {
   const m = nginxModel(real.nginxText);
   assert.equal(nginxAllows(m, 'GET', '/api/library/data/imf-portwatch-chokepoints'), false);
-  assert.equal(nginxAllows(m, 'GET', '/events/bhote-koshi-2026/pre.webp'), false);
-  assert.equal(nginxAllows(m, 'GET', '/src/data/local_data/telegeography_submarine_cables/cable-geo.json?import'), false);
+  assert.equal(nginxAllows(m, 'GET', '/events/other-pack/pre.webp'), false);
+  assert.equal(nginxAllows(m, 'GET', '/src/data/local_data/cctv_ground_heights/cctv_ground_heights.json?import'), false);
   // the same prefix must not swallow the boot path
   assert.equal(nginxAllows(m, 'GET', '/src/main.js'), true);
   assert.equal(nginxAllows(m, 'GET', '/api/library/data/eia-power-plants'), true);
@@ -210,9 +210,9 @@ test('session 3B regressions stay fixed: restricted library id, /events/, telege
 test('FIXTURE: a restricted route added to a copy of the nginx allowlist makes the check FAIL', () => {
   const hook = '"~^(GET|HEAD)[ ]/([?].*)?$" 1;';
   assert.ok(real.nginxText.includes(hook));
-  const bad = real.nginxText.replace(hook, hook + '\n    "~^(GET|HEAD)[ ]/api/ghostmaps/catalog([?].*)?$" 1;');
+  const bad = real.nginxText.replace(hook, hook + '\n    "~^(GET|HEAD)[ ]/api/regional-brief([?].*)?$" 1;');
   const v = checkExclusion({ ...real, nginxText: bad });
-  assert.ok(v.some((x) => x.startsWith('ghostmaps: nginx ALLOWS GET /api/ghostmaps/catalog')), v.join('\n'));
+  assert.ok(v.some((x) => x.startsWith('google-news: nginx ALLOWS GET /api/regional-brief')), v.join('\n'));
 });
 
 test('FIXTURE: a restricted route added to a copy of the allowlist JSON makes the check FAIL', () => {
@@ -230,11 +230,9 @@ test('FIXTURE: widening the library regex back to any id makes the check FAIL', 
   assert.ok(v.some((x) => x.includes('imf-portwatch: nginx ALLOWS GET /api/library/data/imf-portwatch-chokepoints')), v.join('\n'));
 });
 
-test('FIXTURE: dropping the telegeography deny line from nginx makes the check FAIL', () => {
-  const bad = real.nginxText.replace(/\n\s*"~\^\/src\/data\/local_data\/telegeography_submarine_cables\/" 1;/, '');
-  assert.notEqual(bad, real.nginxText);
-  const v = checkExclusion({ ...real, nginxText: bad });
-  assert.ok(v.some((x) => x.startsWith('telegeography: nginx ALLOWS GET')), v.join('\n'));
+test('FIXTURE: opening the FL511 camera pack in a copy of the deploy env makes the check FAIL', () => {
+  const v = checkExclusion({ ...real, envText: real.envText.replace('cctv-florida-fl511,', '') });
+  assert.ok(v.some((x) => x.includes('cctv-florida-fl511')), v.join('\n'));
 });
 
 test('FIXTURE: a new restricted permission row with no exclusion group makes the check FAIL', () => {
@@ -253,7 +251,7 @@ test('FIXTURE: justifying a route with a restricted source makes the check FAIL'
 
 test('FIXTURE: an allow rule line the model cannot parse makes the check THROW (never a silent pass)', () => {
   const hook = '"~^(GET|HEAD)[ ]/([?].*)?$" 1;';
-  const bad = real.nginxText.replace(hook, hook + '\n    "~^(GET|HEAD)[ ]/api/ghostmaps/catalog([?].*)?$"   1 ;');
+  const bad = real.nginxText.replace(hook, hook + '\n    "~^(GET|HEAD)[ ]/api/regional-brief([?].*)?$"   1 ;');
   assert.throws(() => checkExclusion({ ...real, nginxText: bad }), /cannot parse rule line/);
 });
 

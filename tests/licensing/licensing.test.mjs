@@ -53,16 +53,11 @@ const NAMED = [
   ['FL511', /fl511/i],
   ['NYC DOT', /nyc dot/i],
   ['Houston TranStar', /transtar/i],
-  ['S2 GhostMaps', /ghostmaps/i],
   ['Google News RSS', /google news/i],
-  ['iNaturalist', /inaturalist/i],
-  ['TeleGeography', /telegeography/i],
-  ['Bhote Koshi pack', /bhote koshi/i],
 ];
 for (const [label, re] of NAMED) {
   test(`named restricted source is present and disabled: ${label}`, () => {
-    // iNaturalist answered by email 2026-12-08 ('Please abide by the licenses of the data and photos'): the one row that requests only CC0/CC BY/CC BY-SA records is allowed (owner 12-08 'just add everything'); every other iNaturalist row stays off.
-    const hits = sources.filter((s) => re.test(s.name) && !(s.id === 'inaturalist-observations' && /license=cc0,cc-by,cc-by-sa/.test(s.name)));
+    const hits = sources.filter((s) => re.test(s.name));
     assert.ok(hits.length > 0, `${label} missing from inventory`);
     for (const h of hits) {
       assert.equal(h.enabled, false, `${h.id} enabled`);
@@ -70,10 +65,25 @@ for (const [label, re] of NAMED) {
     }
   });
 }
-test('TeleGeography and Bhote Koshi are flagged mustNotShip', () => {
-  for (const re of [/telegeography/i, /bhote koshi/i]) {
-    for (const h of sources.filter((s) => re.test(s.name))) assert.equal(h.mustNotShip, true, h.id);
-  }
+// owner 12-21: non-commercial sources open only by name, only while the site has no ads or revenue
+const NC = [
+  'telegeography-submarine-cable-map-712-cables-1-917-landing-points',
+  's2-underground-ghostmaps-github-com-s2underground-ghostmaps',
+  'inaturalist-api-api-inaturalist-org-v2-observations-v1-grid-z-x-y-grid-json',
+  'biodiversity-records-gbif-gbif-occurrence-density-api-gbif-org',
+  'bhote-koshi-event-pack-vantor-imagery-crops-geopera-river-centerline'
+];
+test('non-commercial approvals are exactly the five the owner named, each limited to no ads, and their licence text is kept', () => {
+  const rec = JSON.parse(readFileSync(resolve(root, 'data/owner-approvals.json'), 'utf8'));
+  const nc = rec.sources.filter((a) => a.kind === 'noncommercial');
+  assert.deepEqual(nc.map((a) => a.id).sort(), [...NC].sort());
+  for (const a of nc) assert.match(a.scope, /ONLY while the site has no ads or revenue/, a.id);
+  for (const id of NC) { const r = sources.find((s) => s.id === id); assert.equal(r.enabled, true, id); assert.match(r.licence, /BY-NC/, id); assert.match(r.statusReason, /^NON-COMMERCIAL/, id); assert.equal(isEnabled(r, now, { ...rec, sources: [] }), false, id + ' closes without its approval'); }
+});
+test('FL511, NYC DOT, Houston and every unknown source stay closed even if an approval is written for them', () => {
+  const closed = sources.filter((s) => /fl511|florida 511|nyc dot|transtar|google news|portwatch/i.test(s.name) || s.commercialStatus === 'unknown');
+  assert.ok(closed.length >= 4);
+  for (const s of closed) assert.equal(s.enabled, false, s.id);
 });
 
 // Bundled datasets: every folder on disk must be covered by an inventory row (a dataset nobody listed is the risk).

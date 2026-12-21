@@ -3,7 +3,6 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { STUBS } from './gev-static.vite.config.mjs';
 
 const read = (d, f) => (existsSync(join(d, f)) ? readFileSync(join(d, f), 'utf8').replaceAll('\r\n', '\n') : '');
 const dirs = (d, f) => (existsSync(join(d, f)) ? readdirSync(join(d, f), { withFileTypes: true }).filter((x) => x.isDirectory()).map((x) => x.name) : []);
@@ -20,7 +19,6 @@ export function holdReasons(oldDir, newDir, inventoried) {
   const RED = /non-?commercial|\bNC\b|BY-NC|closed|ends \d|discontinu|prohibit|not permitted|no longer/i;
   for (const [n, l] of b) if (a.has(n) && a.get(n) !== l && RED.test(l) && !RED.test(a.get(n)) && !ACCEPTED.includes(n)) out.push(`licence turned restrictive: ${n}`);
   for (const f of ['src/data/local_data', 'public/events']) for (const d of dirs(newDir, f)) if (!dirs(oldDir, f).includes(d) && !inventoried.some((x) => x.includes(d))) out.push(`new bundled data with no licence row: ${d}`);
-  for (const f of Object.keys(STUBS)) if (!existsSync(join(newDir, f))) out.push(`restricted file moved: ${f}`);
   const scripts = JSON.parse(read(newDir, 'package.json') || '{}').scripts || {};
   for (const s of ['preinstall', 'install', 'postinstall', 'prepare']) if (scripts[s]) out.push(`install script added: ${s}`);
   return out;

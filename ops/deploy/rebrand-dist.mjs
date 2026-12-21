@@ -45,9 +45,9 @@ export function rebrand(text) { return BRAND.reduce((s, [re, to]) => s.replace(r
 
 // Same list as deny-built-restricted-data in data/proxy-allowlist.json. The UCS satellite and imaging sensor packs are approved (2026-11-24) and ship:
 // until 12-20 this line still deleted them, so the live globe asked for imagingSensors-*.js and got 404.
-const RESTRICTED_NAME = /(^|\/)(cable-geo|landing-point-geo|cctv_ground_heights)(-[A-Za-z0-9_-]{8})?\.(json|js|geojson)$|(^|\/)events(\/|$)|telegeography_submarine_cables/;
+const RESTRICTED_NAME = /(^|\/)(cctv_ground_heights)(-[A-Za-z0-9_-]{8})?\.(json|js|geojson)$|(^|\/)events\/(?!bhote-koshi-2026\/)/;
 // Source files (inside the GEV checkout) whose CONTENT must not be anywhere in the output, under any name.
-export const RESTRICTED_SOURCES = ['src/data/local_data/telegeography_submarine_cables', 'src/data/local_data/cctv_ground_heights', 'public/events'];
+export const RESTRICTED_SOURCES = ['src/data/local_data/cctv_ground_heights'];
 const relOf = (base, f) => relative(base, f).split(sep).join('/');
 const sha = (b) => createHash('sha256').update(b).digest('hex');
 

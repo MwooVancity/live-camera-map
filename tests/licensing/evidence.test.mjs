@@ -69,7 +69,7 @@ test('real data: every row carries both fields and has no evidence problems', ()
 });
 test('real data: every restricted or mustNotShip row is restricted for metadata and images', () => {
   const r = sources.filter((s) => s.commercialStatus === 'restricted' || s.mustNotShip);
-  assert.ok(r.length >= 16);
+  assert.ok(r.length >= 13); // 18 until 12-21: five non-commercial rows opened by owner approval while no ads
   assert.deepEqual(r.filter((s) => s.metadataPermission.status !== 'restricted' || s.imagePermission.status !== 'restricted').map((s) => s.id), []);
 });
 test('regression: every source enabled before P0-4 (295) is still enabled (new sources may be added, none closed)', () => {

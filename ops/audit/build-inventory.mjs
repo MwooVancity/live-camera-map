@@ -111,8 +111,11 @@ const out = rows.map((r) => {
     cls.why = 'non-commercial licence on a file that ships in public/';
     cls.mustNotShip = true;
   }
+  // owner 12-21: a non-commercial source opens only by its own entry (kind noncommercial); the licence text is never changed
+  const nc = OWNER?.sources.find((a) => a.kind === 'noncommercial' && a.id === id);
+  if (nc) Object.assign(cls, { status: 'allowed_per_owner', why: `NON-COMMERCIAL licence, shown by owner approval ${nc.approvedAt} only while the site has no ads or revenue (data/owner-approvals.json). Before that: ${cls.why}`, mustNotShip: false });
   const attributionOk = r.attribution.length > 0 && !/^[-—n/a]*$/i.test(r.attribution);
-  let ownerApprovedAt;
+  let ownerApprovedAt = nc?.approvedAt;
   if (cls.status === 'unknown' && OWNER) { cls.status = 'allowed_per_owner'; cls.why = `owner approval ${OWNER.approvedAt} (data/owner-approvals.json); licence was unclear in the doc`; ownerApprovedAt = OWNER.approvedAt; }
   // Fail closed: enabled only when permissive per doc (or owner-approved) AND attribution AND provenance AND review date are all present.
   const enabled = (cls.status === 'allowed_per_doc' || cls.status === 'allowed_per_owner') && attributionOk && Boolean(REVIEWED_AT);

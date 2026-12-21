@@ -26,48 +26,6 @@
   },
   "groups": [
     {
-      "id": "ghostmaps",
-      "title": "S2 Underground GhostMaps (CC BY-NC-SA)",
-      "mechanism": "server-proxied",
-      "routes": [
-        {
-          "route": "/api/ghostmaps/*",
-          "evidence": "gev/server/providers/ghostMaps.js:431"
-        }
-      ],
-      "probePaths": [
-        "/api/ghostmaps",
-        "/api/ghostmaps/catalog",
-        "/api/ghostmaps/events",
-        "/api/ghostmaps/file?path=x"
-      ],
-      "proxyEnforced": true,
-      "note": "session3 saw /api/ghostmaps/catalog answer 200 from the origin; now proxy-denied",
-      "permissionIds": [
-        "s2-underground-ghostmaps-github-com-s2underground-ghostmaps"
-      ]
-    },
-    {
-      "id": "inaturalist",
-      "title": "iNaturalist (per-record NC licences)",
-      "mechanism": "server-proxied",
-      "routes": [
-        {
-          "route": "/api/inaturalist/*",
-          "evidence": "gev/server/providers/inaturalist/observations.js:337 (upstream client.js:16,18)"
-        }
-      ],
-      "probePaths": [
-        "/api/inaturalist",
-        "/api/inaturalist/grid",
-        "/api/inaturalist/observations"
-      ],
-      "proxyEnforced": true,
-      "permissionIds": [
-        "inaturalist-api-api-inaturalist-org-v2-observations-v1-grid-z-x-y-grid-json"
-      ]
-    },
-    {
       "id": "google-news",
       "title": "Google News RSS (personal, non-commercial ToS)",
       "mechanism": "server-proxied",
@@ -187,81 +145,6 @@
       ],
       "permissionIds": [
         "houston-transtar-traffic-houstontranstar-org-frames-www-houstontranstar-org"
-      ]
-    },
-    {
-      "id": "gbif",
-      "title": "GBIF occurrence density (CC BY-NC records)",
-      "mechanism": "library tiles, fetch=browser-direct (browser calls api.gbif.org itself)",
-      "routes": [
-        {
-          "route": "/api/library/tile/gbif-occurrence-density/z/x/y",
-          "evidence": "not allowlisted; entry source.fetch=browser-direct so the proxy cannot see the real traffic"
-        }
-      ],
-      "probePaths": [
-        "/api/library/tile/gbif-occurrence-density/1/1/1"
-      ],
-      "proxyEnforced": true,
-      "envEnforced": [
-        "GEV_LIBRARY_DISABLE"
-      ],
-      "gaps": [
-        "BD-1"
-      ],
-      "permissionIds": [
-        "biodiversity-records-gbif-gbif-occurrence-density-api-gbif-org"
-      ]
-    },
-    {
-      "id": "telegeography",
-      "title": "TeleGeography submarine cables (CC BY-NC-SA, mustNotShip)",
-      "mechanism": "bundled data files under /src/",
-      "routes": [
-        {
-          "route": "/src/data/local_data/telegeography_submarine_cables/*.json",
-          "evidence": "gev/src/layers/submarineCables/bundledSource.js:7,13 (fetched at runtime, not imported)"
-        }
-      ],
-      "probePaths": [
-        "/src/data/local_data/telegeography_submarine_cables/cable-geo.json",
-        "/src/data/local_data/telegeography_submarine_cables/landing-point-geo.json",
-        "/src/data/local_data/telegeography_submarine_cables/source.json"
-      ],
-      "proxyEnforced": true,
-      "note": "WAS REACHABLE in session 3B through the open /src/ prefix. Fixed session 4 (deny rule). Code-only module telegeographySubmarineCables.js stays reachable and holds no data.",
-      "permissionIds": [
-        "telegeography-submarine-cable-map-712-cables-1-917-landing-points"
-      ]
-    },
-    {
-      "id": "bhote-koshi",
-      "title": "Bhote Koshi event pack (CC BY-NC, mustNotShip)",
-      "mechanism": "bundled public assets + bundled code module",
-      "routes": [
-        {
-          "route": "/events/bhote-koshi-2026/*",
-          "evidence": "gev/src/data/bhoteKoshiEvent.js:52 EVENT_ASSET_ROOT"
-        },
-        {
-          "route": "/src/data/bhoteKoshiFloodPath.js (river centreline, 19 KB, statically imported)",
-          "evidence": "gev/src/app/constructCatalog.js:45-46 -> bhoteKoshiLocator.js:20"
-        }
-      ],
-      "probePaths": [
-        "/events/bhote-koshi-2026/event.json",
-        "/events/bhote-koshi-2026/pre.webp",
-        "/events/bhote-koshi-2026/post.webp",
-        "/events/bhote-koshi-2026/README.md",
-        "/events/x"
-      ],
-      "proxyEnforced": true,
-      "gaps": [
-        "BK-1"
-      ],
-      "note": "WAS REACHABLE in session 3B via /events/. Assets fixed; the flood-path JS module is a gap.",
-      "permissionIds": [
-        "bhote-koshi-event-pack-vantor-imagery-crops-geopera-river-centerline"
       ]
     },
     {
@@ -472,8 +355,7 @@
     },
     "built-assets": {
       "basis": "static-boot",
-      "reason": "vite build output (assets, cesium) the browser needs to boot in preview mode; the restricted data files vite bundles into /assets/ (TeleGeography cable-geo and landing-point-geo, cctv ground heights) are refused by deny-built-restricted-data; bhote chunk code is the same accepted gap BK-1",
-      "knownGap": "BK-1"
+      "reason": "vite build output (assets, cesium) the browser needs to boot in preview mode; the restricted data files vite bundles into /assets/ (TeleGeography cable-geo and landing-point-geo, cctv ground heights) are refused by deny-built-restricted-data; bhote chunk code is the same accepted gap BK-1"
     },
     "public-dirs": {
       "basis": "static-boot",
@@ -481,8 +363,7 @@
     },
     "vite-modules": {
       "basis": "static-boot",
-      "reason": "dev-server code the browser needs to boot; restricted data files carved out by deny; bhoteKoshiFloodPath.js is gap BK-1",
-      "knownGap": "BK-1"
+      "reason": "dev-server code the browser needs to boot; restricted data files carved out by deny; bhoteKoshiFloodPath.js is gap BK-1"
     },
     "src-boot": {
       "basis": "static-boot",
@@ -882,13 +763,30 @@
         "open-meteo"
       ],
       "reason": "gev/server/providers/regional/weather-effects.js fetches api.open-meteo.com (forecast). Owner approval widened 2026-12-17 (\"Ok\") while the site has no ads (data/owner-approvals.json open-meteo)."
+    },
+    "ghostmaps": {
+      "basis": "enabled-source",
+      "sourceIds": [
+        "s2-underground-ghostmaps-github-com-s2underground-ghostmaps"
+      ]
+    },
+    "inaturalist": {
+      "basis": "enabled-source",
+      "sourceIds": [
+        "inaturalist-api-api-inaturalist-org-v2-observations-v1-grid-z-x-y-grid-json"
+      ]
+    },
+    "bhote-koshi-events": {
+      "basis": "enabled-source",
+      "sourceIds": [
+        "bhote-koshi-event-pack-vantor-imagery-crops-geopera-river-centerline"
+      ]
     }
   },
   "libraryDisabledIds": [
     "cctv-florida-fl511",
     "cctv-lithuania",
     "cctv-nyc-dot",
-    "gbif-occurrence-density",
     "imf-portwatch-chokepoints",
     "imf-portwatch-disruptions"
   ],
@@ -901,10 +799,10 @@
   "knownGaps": [
     {
       "id": "BK-1",
-      "status": "open",
+      "status": "closed",
       "severity": "high for public launch, accepted for private beta",
       "what": "(Review 2026-11-22: the pack is wider than one file. bhoteKoshiEvent.js (135 KB, credits Vantor CC BY-NC 4.0 at :68), bhoteKoshiLocator.js, bhoteKoshiShotPaths.js, bhoteKoshiIncidentPlaces.js, bhoteKoshiEmbeddedMedia.js and src/scenes/nepalEvidencePack.js are also served by the open /src/ prefix; whether each embeds NC data was not read line by line.) gev/src/data/bhoteKoshiFloodPath.js (river centreline, CC BY-NC, mustNotShip) is a code module the app imports statically at boot (constructCatalog.js:45-46 -> bhoteKoshiLocator.js:20). The open /src/ prefix serves it, and blocking it would break boot for every visitor.",
-      "fix": "Serve a production build with this module stubbed or tree-shaken by the build config (external to gev/), or swap in a proxy-side stub response for that one path after a real-browser boot test. Not done: cannot be verified without Docker or a browser here.",
+      "fix": "CLOSED 2026-12-21: owner approval shows the pack while the site has no ads or revenue. Before any ads: stub or remove it again.",
       "owner": "next session (build/deploy)"
     },
     {

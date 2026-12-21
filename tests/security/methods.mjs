@@ -50,11 +50,11 @@ function record(kind, method, path, r, ok, why) {
 
 // 1) every inventory route + fixed list, every method: prediction from the JSON, behaviour from the proxy.
 const fixed = ['/api/setup/status', '/api/setup/keys', '/api/setup/anything', '/mcp', '/mcp.json', '/mcp/x', '/api/openai/chat', '/api/gemini/chat', '/api/realtime/token',
-  '/api/ghostmaps/catalog', '/api/inaturalist/grid', '/api/regional-brief', '/@fs/etc/passwd', '/@fs/app/.env', '/.env', '/.git/config', '/vite.config.js', '/package.json',
+  '/api/regional-brief', '/@fs/etc/passwd', '/@fs/app/.env', '/.env', '/.git/config', '/vite.config.js', '/package.json',
   '/api/flights', '/api/vessels', '/api/celestrak/active', '/api/adsbdb', '/api/tomtom/status', '/api/geocode', '/api/does-not-exist', '/api',
   // session 4: restricted assets and routes that must stay blocked (see data/exclusion-map.json)
-  ...(allow.deny || []).map((d) => d.probe), '/events/bhote-koshi-2026/event.json', '/events/x', '/api/library/data/imf-portwatch-chokepoints',
-  '/api/library/data/cctv-nyc-dot', '/api/library/tile/gbif-occurrence-density/1/1/1', '/api/cctv/frame/x', '/api/cctv/media/x', '/api/cctv/stream/x'];
+  ...(allow.deny || []).map((d) => d.probe), '/events/x', '/api/library/data/imf-portwatch-chokepoints',
+  '/api/library/data/cctv-nyc-dot', '/api/cctv/frame/x', '/api/cctv/media/x', '/api/cctv/stream/x'];
 const paths = [...new Set([...inv.map((r) => r.route.replace(/\{z\}/g, '1').replace(/\{x\}/g, '1').replace(/\{y\}/g, '1').replace('...', 'x')), ...fixed])];
 for (const p of paths) {
   for (const m of METHODS) {
@@ -65,7 +65,7 @@ for (const p of paths) {
 }
 
 // 2) bypass variants of denied AND allowed paths: all must be blocked by the proxy (GET and POST).
-const targets = ['/api/setup/keys', '/mcp', '/api/ghostmaps/catalog', '/@fs/etc/passwd', '/api/regional-brief'];
+const targets = ['/api/setup/keys', '/mcp', '/api/library/data/cctv-florida-fl511', '/@fs/etc/passwd', '/api/regional-brief'];
 const smuggle = [];
 for (const t of targets) {
   smuggle.push(t.replace(/\/([^/]+)/, (m, s) => '/%' + s.charCodeAt(0).toString(16) + s.slice(1)), // %xx first letter

@@ -191,7 +191,7 @@
       "name": "KartaView (api.kartaview.org coverage tiles and photo API, cdn.kartaview.org image proxy, storage*.openstreetcam.org photos)",
       "section": "Live sources (fetched at runtime — not stored in this repo)",
       "folder": "",
-      "licence": "Imagery CC BY-SA 4.0 (KartaView terms §4); the public API needs no token Images, terms read 2026-12-21 at https://kartaview.org/terms section 4: licensing the street images made available on KartaView and 3D spatial data under Creative Commons Attribution-ShareAlike 4.0 International. Credit required: '\u00a9 Grab and KartaView Contributors'.",
+      "licence": "Imagery CC BY-SA 4.0 (KartaView terms §4); the public API needs no token Images, terms read 2026-12-21 at https://kartaview.org/terms section 4: licensing the street images made available on KartaView and 3D spatial data under Creative Commons Attribution-ShareAlike 4.0 International. Credit required: '© Grab and KartaView Contributors'.",
       "commercialStatus": "allowed_per_doc",
       "statusReason": "doc names a permissive licence",
       "attribution": "\"© KartaView contributors, CC BY-SA 4.0\", shown on the globe while the provider is on",
@@ -824,25 +824,26 @@
       "section": "Live sources (fetched at runtime — not stored in this repo)",
       "folder": "",
       "licence": "CC BY-NC-SA 4.0 (repository README: \"S2 Underground © 2025 by S2A1\"); non-commercial, attribution required; files are fetched at runtime, never stored in this repository",
-      "commercialStatus": "restricted",
-      "statusReason": "GhostMaps README licence line: \"BY-NC-SA 4.0\" (https://github.com/s2underground/GhostMaps, read 2026-12-07)",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "NON-COMMERCIAL licence, shown by owner approval 2026-12-21 only while the site has no ads or revenue (data/owner-approvals.json). Before that: GhostMaps README licence line: \"BY-NC-SA 4.0\" (https://github.com/s2underground/GhostMaps, read 2026-12-07)",
       "attribution": "\"S2 GhostMaps intel products: S2 Underground © by S2A1, CC BY-NC-SA 4.0\" — shown in-app",
       "provenance": "gev/DATA_SOURCES.md:47",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-21",
       "reviewedBy": "claude-doc-parse",
       "needsHumanReview": true,
       "mustNotShip": false,
-      "enabled": false,
+      "enabled": true,
       "metadataPermission": {
-        "status": "restricted",
-        "quote": "",
+        "status": "allowed",
+        "quote": "S2 Underground © 2025 by S2A1",
         "url": "gev/DATA_SOURCES.md:47"
       },
       "imagePermission": {
-        "status": "restricted",
+        "status": "unverified",
         "quote": "",
         "url": ""
-      }
+      },
+      "ownerApprovedAt": "2026-12-21"
     },
     {
       "id": "news-server-gev-news-origin-optional-none-by-default",
@@ -1067,24 +1068,28 @@
       "section": "Live sources (fetched at runtime — not stored in this repo)",
       "folder": "",
       "licence": "Per-record licences; observations default CC BY-NC. Photos CC0/BY/BY-SA/BY-NC/BY-NC-SA shown; ND and all-rights-reserved photos link-only. Keyless via /api/inaturalist/observations (5-min cache; global sample 10 min; stale ≤ 1 h; 60 requests/min and 8,000/day upstream caps). NonCommercial content: commercial redistributors must filter to CC0/BY/BY-SA or remove the layer. No AI training on this content",
-      "commercialStatus": "restricted",
-      "statusReason": "iNaturalist: non-commercial by default",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "NON-COMMERCIAL licence, shown by owner approval 2026-12-21 only while the site has no ads or revenue (data/owner-approvals.json). Before that: iNaturalist: non-commercial by default",
       "attribution": "\"Wildlife sightings: iNaturalist contributors (licences per record; photos credited on each card)\"",
       "provenance": "gev/DATA_SOURCES.md:56",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-21",
       "reviewedBy": "claude-doc-parse",
       "needsHumanReview": true,
       "mustNotShip": false,
-      "enabled": false,
+      "enabled": true,
       "metadataPermission": {
-        "status": "restricted",
+        "status": "unverified",
         "quote": "",
         "url": "gev/DATA_SOURCES.md:56"
       },
       "imagePermission": {
-        "status": "restricted",
+        "status": "unverified",
         "quote": "",
         "url": ""
+      },
+      "ownerApprovedAt": "2026-12-21",
+      "metadataGrandfather": {
+        "reason": "owner approval 2026-12-21 (data/owner-approvals.json): the doc licence text is unclear or non-commercial, so no sentence permits publishing names and coordinates"
       }
     },
     {
@@ -5359,24 +5364,28 @@
       "section": "Data Library entries (fetched at runtime — not stored in this repo)",
       "folder": "",
       "licence": "GBIF data use agreement (records under CC0, CC BY or CC BY-NC)",
-      "commercialStatus": "restricted",
-      "statusReason": "GBIF data user agreement: \"Users must comply with the terms and conditions included in the licence selected by each Data Publisher\" (gbif.org/terms/data-user, read 2026-12-07); the density tiles mix CC BY-NC records, so OFF. A CC0/CC BY-only filter is allowed (plan 1b).",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "NON-COMMERCIAL licence, shown by owner approval 2026-12-21 only while the site has no ads or revenue (data/owner-approvals.json). Before that: GBIF data user agreement: \"Users must comply with the terms and conditions included in the licence selected by each Data Publisher\" (gbif.org/terms/data-user, read 2026-12-07); the density tiles mix CC BY-NC records, so OFF. A CC0/CC BY-only filter is allowed (plan 1b).",
       "attribution": "\"GBIF.org — Global Biodiversity Information Facility\"",
       "provenance": "gev/DATA_SOURCES.md:330",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-21",
       "reviewedBy": "claude-doc-parse",
       "needsHumanReview": true,
       "mustNotShip": false,
-      "enabled": false,
+      "enabled": true,
       "metadataPermission": {
-        "status": "restricted",
+        "status": "unverified",
         "quote": "",
         "url": "gev/DATA_SOURCES.md:330"
       },
       "imagePermission": {
-        "status": "restricted",
+        "status": "unverified",
         "quote": "",
         "url": ""
+      },
+      "ownerApprovedAt": "2026-12-21",
+      "metadataGrandfather": {
+        "reason": "owner approval 2026-12-21 (data/owner-approvals.json): the doc licence text is unclear or non-commercial, so no sentence permits publishing names and coordinates"
       }
     },
     {
@@ -7680,24 +7689,28 @@
       "section": "Bundled snapshots",
       "folder": "telegeography_submarine_cables/",
       "licence": "CC BY-NC-SA 3.0",
-      "commercialStatus": "restricted",
-      "statusReason": "Owner decision (CLAUDE.md): TeleGeography never ships or is reachable; licence CC BY-NC-SA.",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "NON-COMMERCIAL licence, shown by owner approval 2026-12-21 only while the site has no ads or revenue (data/owner-approvals.json). Before that: Owner decision (CLAUDE.md): TeleGeography never ships or is reachable; licence CC BY-NC-SA.",
       "attribution": "\"© TeleGeography — submarinecablemap.com\"",
       "provenance": "gev/DATA_SOURCES.md:423",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-21",
       "reviewedBy": "claude-doc-parse",
       "needsHumanReview": true,
-      "mustNotShip": true,
-      "enabled": false,
+      "mustNotShip": false,
+      "enabled": true,
       "metadataPermission": {
-        "status": "restricted",
+        "status": "unverified",
         "quote": "",
         "url": "gev/DATA_SOURCES.md:423"
       },
       "imagePermission": {
-        "status": "restricted",
+        "status": "unverified",
         "quote": "",
         "url": ""
+      },
+      "ownerApprovedAt": "2026-12-21",
+      "metadataGrandfather": {
+        "reason": "owner approval 2026-12-21 (data/owner-approvals.json): the doc licence text is unclear or non-commercial, so no sentence permits publishing names and coordinates"
       }
     },
     {
@@ -8134,24 +8147,28 @@
       "section": "Bundled snapshots (prose)",
       "folder": "public/events/bhote-koshi-2026",
       "licence": "CC BY-NC 4.0 (public/events/bhote-koshi-2026/README.md); same for src/data/bhoteKoshiFloodPath.js",
-      "commercialStatus": "restricted",
-      "statusReason": "Bundled README licence column: \"CC BY-NC 4.0\" (gev/public/events/bhote-koshi-2026/README.md, read 2026-12-07)",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "NON-COMMERCIAL licence, shown by owner approval 2026-12-21 only while the site has no ads or revenue (data/owner-approvals.json). Before that: Bundled README licence column: \"CC BY-NC 4.0\" (gev/public/events/bhote-koshi-2026/README.md, read 2026-12-07)",
       "attribution": "Vantor; GeoPera (see event pack README)",
       "provenance": "gev/DATA_SOURCES.md:413 + public/events/bhote-koshi-2026/README.md",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-21",
       "reviewedBy": "claude-doc-parse",
       "needsHumanReview": true,
-      "mustNotShip": true,
-      "enabled": false,
+      "mustNotShip": false,
+      "enabled": true,
       "metadataPermission": {
-        "status": "restricted",
+        "status": "unverified",
         "quote": "",
         "url": "gev/DATA_SOURCES.md:413"
       },
       "imagePermission": {
-        "status": "restricted",
+        "status": "unverified",
         "quote": "",
         "url": ""
+      },
+      "ownerApprovedAt": "2026-12-21",
+      "metadataGrandfather": {
+        "reason": "owner approval 2026-12-21 (data/owner-approvals.json): the doc licence text is unclear or non-commercial, so no sentence permits publishing names and coordinates"
       }
     },
     {

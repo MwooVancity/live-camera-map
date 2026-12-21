@@ -23,7 +23,7 @@ export function derive(r) {
   const statusOk = r.commercialStatus === 'allowed_per_doc' || (r.commercialStatus === 'allowed_per_owner' && Boolean(r.ownerApprovedAt));
   if (quote && url && statusOk && !restricts(quote)) return { metadataPermission: { status: 'allowed', quote, url }, imagePermission };
   const out = { metadataPermission: { status: 'unverified', quote: '', url }, imagePermission };
-  if (r.commercialStatus === 'allowed_per_owner' && r.ownerApprovedAt) out.metadataGrandfather = { reason: `owner approval ${r.ownerApprovedAt} (data/owner-approvals.json): the doc licence text is unclear, so no sentence permits publishing names and coordinates` };
+  if (r.commercialStatus === 'allowed_per_owner' && r.ownerApprovedAt) out.metadataGrandfather = { reason: `owner approval ${r.ownerApprovedAt} (data/owner-approvals.json): the doc licence text is unclear or non-commercial, so no sentence permits publishing names and coordinates` };
   return out;
 }
 
