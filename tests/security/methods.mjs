@@ -31,8 +31,8 @@ function req(method, path) {
 // What the allowlist SAYS (independent JS mirror of the nginx rules).
 const nonCanonical = (p) => !p.startsWith('/') || /^[^?]*(%|\/\/|;|\\|[^ -~]|\/\.\.?(\/|\?|$))/.test(p);
 const deny = (allow.deny || []).map((d) => new RegExp(d.pattern)); // session 4: restricted assets beat every route
-const gbfsRe = new RegExp(allow.routes.find((r) => r.id === 'gbfs').pattern); // the one route whose path carries % (nginx exempts exactly this shape)
-const allowedBy = (method, p) => (!nonCanonical(p) || gbfsRe.test(p)) && !deny.some((re) => re.test(p)) && routes.some((r) => r.re.test(p) && r.methods.includes(method));
+const percent = allow.routes.filter((r) => r.percent).map((r) => new RegExp(r.pattern)); // the only shapes whose path carries % (nginx exempts exactly these)
+const allowedBy = (method, p) => (!nonCanonical(p) || percent.some((re) => re.test(p))) && !deny.some((re) => re.test(p)) && routes.some((r) => r.re.test(p) && r.methods.includes(method));
 
 const proxyBlocked = (r) => (r.status === 403 || r.status === 404 || r.status === 400 || r.status === 405) &&
   (r.headers['x-proxy-deny'] === '1' || /PROXY_DENY|nginx/i.test(r.body) ||

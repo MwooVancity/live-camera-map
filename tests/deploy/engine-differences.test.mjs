@@ -1,0 +1,68 @@
+// R1: every way the hosted map differs from the engine is in data/engine-differences.json (derived here from the config files).
+// R2: every /api route of the engine is allowed by the proxy or listed there. Unlisted AND stale entries fail.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, BRAND } from '../../ops/deploy/rebrand-dist.mjs';
+
+const root = new URL('../../', import.meta.url);
+const read = (p) => readFileSync(new URL(p, root), 'utf8').replace(/\r\n/g, '\n');
+const allow = JSON.parse(read('data/proxy-allowlist.json'));
+
+function configDifferences() {
+  const out = [];
+  for (const f of ['docker-compose.yml', 'docker-compose.preview.yml']) {
+    const gev = read('ops/deploy/' + f).split(/\n {2}gev:\n/)[1].split(/\n {2}proxy:\n/)[0];
+    for (const [, k] of gev.matchAll(/^ {6}([A-Z][A-Z0-9_]+):/gm)) if (k !== 'context') out.push('env:' + k);
+    if (/^\s+extra_hosts:/m.test(gev)) out.push('env:extra_hosts');
+  }
+  for (const [, k, v] of read('ops/deploy/gev-exclusion.env').matchAll(/^([A-Z0-9_]+)=(.*)$/gm))
+    if (k === 'GEV_LIBRARY_DISABLE') out.push(...v.split(',').map((id) => 'library-off:' + id));
+    else out.push(`env:${k}=${v}`);
+  const vite = read('ops/deploy/gev-static.vite.config.mjs').replace(/^\s*\/\/.*$/gm, '');
+  if (!vite.includes("return typeof base === 'function' ? base(env) : base;") || /plugins|alias|define|stub/.test(vite)) out.push('vite:config-changed');
+  for (const [, selector] of (HIDE_AI_BUTTONS + HIDE_STORIES_POPUP).matchAll(/([^{}]+)\{display:none[^}]*\}/g))
+    out.push(...selector.split(',').map((s) => 'hide:' + s.trim()));
+  if (BRAND.length) out.push('rebrand:names-and-logo');
+  out.push('strip:' + /const RESTRICTED_NAME = \/(.*)\/;/.exec(read('ops/deploy/rebrand-dist.mjs'))[1]);
+  if (!allow.routes.some((r) => r.methods.includes('POST'))) out.push('proxy:no-POST');
+  return out;
+}
+
+const files = (dir) => readdirSync(new URL(dir, root), { recursive: true }).map((f) => dir + String(f).replaceAll('\\', '/'))
+  .filter((f) => /\.js$/.test(f) && !/\.test\.|fixture/i.test(f));
+const literals = (dir) => files(dir).flatMap((f) => [...read(f).matchAll(/['"`](\/api\/[A-Za-z0-9_/-]+)/g)].map((m) => m[1]));
+// A server path (mount) is open when anything under it is; a client path must be open itself, unless it ends in "/" (an id follows).
+const BASES = ['/api/rail', '/api/rail/updates', '/api/transit', '/api/mapillary/tiles']; // client string prefixes, never requested bare
+function deniedRoutes(serverPaths, clientPaths) {
+  const mounts = new Set(serverPaths.map((p) => p.split('/')[2]));
+  const trim = (p) => p.replace(/\/$/, '');
+  const client = clientPaths.filter((p) => mounts.has(p.split('/')[2]));
+  const res = allow.routes.filter((r) => r.methods.includes('GET')).map((r) => new RegExp(r.pattern));
+  const probes = allow.routes.map((r) => r.probe.split('?')[0]);
+  const open = (p) => res.some((re) => re.test(p));
+  const under = (p) => probes.some((q) => q.startsWith(p + '/')) || ['/abc123', '/x/y', '/status', '/type/abc123'].some((s) => open(p + s));
+  const denied = [...serverPaths.map(trim).filter((p) => !open(p) && !under(p)), ...client.filter((p) => !BASES.includes(p) && !open(trim(p)) && !(p.endsWith('/') && under(trim(p)))).map(trim)];
+  return [...new Set(denied)].map((p) => 'proxy:' + p);
+}
+
+export function problems(derived, listed) {
+  return [
+    ...derived.filter((id) => !listed[id]).map((id) => 'unlisted difference from the engine: ' + id),
+    ...Object.keys(listed).filter((id) => !derived.includes(id)).map((id) => 'stale entry, no longer a difference: ' + id),
+    ...Object.entries(listed).filter(([, e]) => !['licence', 'safety', 'brand', 'no-key'].includes(e.reason)).map(([id]) => 'bad reason: ' + id),
+  ];
+}
+
+const listed = JSON.parse(read('data/engine-differences.json')).differences;
+const server = literals('gev/server/'), client = literals('gev/src/');
+const derived = () => [...new Set([...configDifferences(), ...deniedRoutes(server, client)])];
+
+test('R1 + R2: every difference from the engine is listed, none stale', () => {
+  assert.ok(server.length > 40, 'engine server routes not found: is gev/ cloned?');
+  assert.deepEqual(problems(derived(), listed), []);
+});
+test('FIXTURE: a new engine route fails with its name', () => {
+  const v = problems([...configDifferences(), ...deniedRoutes([...server, '/api/brand-new'], client)], listed);
+  assert.deepEqual(v, ['unlisted difference from the engine: proxy:/api/brand-new']);
+});

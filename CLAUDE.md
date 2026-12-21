@@ -12,5 +12,7 @@ We host the open-source God's Eye View engine (`gev/`, never edited) on the web,
 
 7. THE LOCAL ENGINE IS THE TRUTH (owner 12-21): where our map differs from it, we are wrong. Exception: a licence that forbids it even with no ads or income.
 8. Before any ads or paid feature, switch the non-commercial sources off (data/owner-approvals.json).
+9. HARD RULE R1 (owner 12-21): the hosted copy differs from the engine only for licence, safety, brand or no-key, each listed in data/engine-differences.json; unlisted or stale fails tests/deploy/engine-differences.test.mjs.
+10. HARD RULE R2 (owner 12-21): every engine /api route is open in the proxy or listed there; a new engine route turns that test red with its name. Never edit the test to pass it.
 
 Everything else (rules, hooks, checks) is a cost: delete it unless it protects one of the lines above.

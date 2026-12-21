@@ -781,6 +781,86 @@
       "sourceIds": [
         "bhote-koshi-event-pack-vantor-imagery-crops-geopera-river-centerline"
       ]
+    },
+    "flights-track": {
+      "basis": "enabled-source",
+      "sourceIds": [
+        "opensky-network"
+      ],
+      "reason": "tracks.js calls only OpenSky /tracks/all; owner approval while no ads"
+    },
+    "military-track": {
+      "basis": "static-boot",
+      "reason": "fixed \"history unavailable\" answer, no third-party data"
+    },
+    "capability-status": {
+      "basis": "static-boot",
+      "reason": "yes/no capability flag, no third-party data"
+    },
+    "transit-trail-encoded": {
+      "basis": "enabled-source",
+      "sourceIds": [
+        "kolumbus-farte-bysykkel-entur-mobility-api-entur-io-mobility-v2-gbfs",
+        "capmetro-data-texas-gov",
+        "metro-transit-metropolitan-council",
+        "ttc-bustime-ttc-ca",
+        "durham-region-transit-drtonline-durhamregiontransit-com",
+        "guelph-transit-glphtrpcloud-com",
+        "kingston-transit-api-cityofkingston-ca",
+        "barrie-transit-myridebarrie-ca",
+        "burlington-transit-opendata-burlington-ca",
+        "metro-north-api-endpoint-mta-info-rrgtfsfeeds-s3-amazonaws-com",
+        "lirr-api-endpoint-mta-info-rrgtfsfeeds-s3-amazonaws-com",
+        "mbta-rail-cdn-mbta-com",
+        "septa-regional-rail-www3-septa-org-github-com",
+        "marc-mdotmta-gtfs-rt-s3-amazonaws-com-feeds-mta-maryland-gov",
+        "tri-rail-gtfsr-tri-rail-com-gtfs-tri-rail-com",
+        "capmetro-metrorail-data-texas-gov",
+        "metro-light-rail-svc-metrotransit-org",
+        "lynx-gtfsrealtime-ridetransit-org",
+        "queensland-rail-citytrain-gtfsrt-api-translink-com-au",
+        "g-link-gtfsrt-api-translink-com-au",
+        "adelaide-metro-gtfs-adelaidemetro-com-au",
+        "irish-rail-api-irishrail-ie-www-transportforireland-ie",
+        "renfe-long-and-medium-distance-gtfsrt-renfe-com-ssl-renfe-com",
+        "renfe-cercan-as-gtfsrt-renfe-com-ssl-renfe-com",
+        "seattle-streetcar-s3-amazonaws-com-metro-kingcounty-gov",
+        "connector-streetcar-tmgtfsprd-sorttrpcloud-com-www-go-metro-com",
+        "many-sen-gtfs-rt-files-buscatch-jp-api-gtfs-data-jp",
+        "toyama-tram-gtfs-rt-files-buscatch-jp",
+        "bordeaux-tram-bdx-mecatran-com",
+        "montpellier-tram-gtfsproxy-e-tam-fr",
+        "carris-metropolitana-api-carrismetropolitana-pt",
+        "warsaw-buses-and-trams-mkuran-pl",
+        "sendai-city-bus-api-public-odpt-org",
+        "pozna-buses-and-trams-ztm-poznan-pl",
+        "gda-sk-buses-and-trams-ckan2-multimediagdansk-pl",
+        "edmonton-transit-service-gtfs-edmonton-ca",
+        "halifax-transit-gtfs-halifax-ca",
+        "victoria-regional-transit-bct-tmix-se",
+        "montpellier-tam-gtfsproxy-e-tam-fr",
+        "krak-w-buses-gtfs-ztp-krakow-pl",
+        "krak-w-trams-gtfs-ztp-krakow-pl",
+        "bucharest-public-transport-gtfs-tpbi-ro",
+        "venice-actv-buses-tpl-actv-it",
+        "venice-actv-waterbuses-tpl-actv-it",
+        "adelaide-metro-gtfs-adelaidemetro-com-au-2",
+        "marta-buses-gtfs-rt-itsmarta-com",
+        "cluj-napoca-ctp-cluj-rt-feed-gtfs-ro",
+        "ia-i-ctp-iasi-rt-feed-gtfs-ro",
+        "m-laga-emt-gtfs-emtmalaga-es",
+        "portland-metro-rlis-oregon-aerial-photos-portland-metro-or-utility-arcgis-com",
+        "global-power-plants-wri-wri-global-power-plants-raw-githubusercontent-com",
+        "ukraine-outline-rail-layer-no-positions-rule-1-ring-7-801-points"
+      ],
+      "reason": "GEV transit feeds, each with its own enabled row (closed-routes audit 2026-11-28)"
+    },
+    "osm-features": {
+      "basis": "enabled-source",
+      "sourceIds": [
+        "openstreetmap"
+      ],
+      "reason": "fixed query presets against Overpass (OpenStreetMap, ODbL, allowed_per_doc)"
     }
   },
   "libraryDisabledIds": [

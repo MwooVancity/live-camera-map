@@ -54,8 +54,8 @@ function nginxAllows(m, method, uri) {
 // ---- JSON mirror (same logic as tests/security/methods.mjs) ----
 const nonCanonical = (p) => !p.startsWith('/') || /^[^?]*(%|\/\/|;|\\|[^ -~]|\/\.\.?(\/|\?|$))/.test(p);
 function jsonAllows(allow, method, p) {
-  const gbfs = allow.routes.find((r) => r.id === 'gbfs'); // the one route whose path carries % (nginx exempts exactly this shape)
-  if (nonCanonical(p) && !(gbfs && new RegExp(gbfs.pattern).test(p))) return false;
+  // routes marked percent carry % in the path (nginx exempts exactly these shapes)
+  if (nonCanonical(p) && !allow.routes.some((r) => r.percent && new RegExp(r.pattern).test(p))) return false;
   if ((allow.deny || []).some((d) => new RegExp(d.pattern).test(p))) return false;
   return allow.routes.some((r) => new RegExp(r.pattern).test(p) && r.methods.includes(method));
 }
@@ -193,7 +193,8 @@ test('OpenSky reachable only with the owner approval (12-14: no ads); otherwise 
   const ok = JSON.parse(read('data/owner-approvals.json')).sources.some((s) => s.id === 'opensky-network' && /no ads/.test(s.scope));
   if (nginxAllows(m, 'GET', '/api/flights')) assert.ok(openskyBlocked(compose) || ok, '/api/flights is open, OpenSky is not blackholed and has no owner approval');
   assert.equal(openskyBlocked(compose.replace('"auth.opensky-network.org:127.0.0.1"', '"x:127.0.0.1"')), false);
-  assert.equal(nginxAllows(m, 'GET', '/api/flights/track?icao24=abc123'), false);
+  if (nginxAllows(m, 'GET', '/api/flights/track?icao24=abc123')) assert.ok(openskyBlocked(compose) || ok, 'plane trails come from OpenSky: owner approval needed');
+  assert.equal(nginxAllows(m, 'GET', '/api/flights/track/x'), false);
 });
 
 test('session 3B regressions stay fixed: restricted library id, other /events/ and cctv heights', () => {

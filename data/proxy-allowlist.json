@@ -510,7 +510,7 @@
     },
     {
       "id": "adsbdb",
-      "pattern": "^/api/adsbdb/type/[A-Za-z0-9]{2,8}(\\?.*)?$",
+      "pattern": "^/api/adsbdb/(type|route)/[A-Za-z0-9]{2,8}(\\?.*)?$",
       "probe": "/api/adsbdb/type/A0B1C2",
       "expect": [
         200,
@@ -748,7 +748,80 @@
         "GET",
         "HEAD"
       ],
-      "note": "12-21 bike share: exact encoded feed address on an operator host that has a permission row (GBFS family owner approval 2026-11-24); engine also checks its own host list. nginx exempts this one shape from the percent rule."
+      "note": "12-21 bike share: exact encoded feed address on an operator host that has a permission row (GBFS family owner approval 2026-11-24); engine also checks its own host list. nginx exempts this one shape from the percent rule.",
+      "percent": true
+    },
+    {
+      "id": "flights-track",
+      "pattern": "^/api/flights/track(\\?.*)?$",
+      "probe": "/api/flights/track?icao24=abc123",
+      "expect": [
+        200,
+        404,
+        429,
+        502
+      ],
+      "methods": [
+        "GET"
+      ],
+      "note": "selected-plane trail: OpenSky /tracks/all, 4 credits per call, engine 60 s cache, 30/min limiter and 429 cooldown (tracks.js); remove before any ads"
+    },
+    {
+      "id": "military-track",
+      "pattern": "^/api/military/track(\\?.*)?$",
+      "probe": "/api/military/track?hex=abc123",
+      "expect": [
+        503
+      ],
+      "methods": [
+        "GET"
+      ],
+      "note": "engine answers history_unavailable and calls no upstream"
+    },
+    {
+      "id": "capability-status",
+      "pattern": "^/api/(overpass|geocode)/status(\\?.*)?$",
+      "probe": "/api/overpass/status",
+      "expect": [
+        200
+      ],
+      "methods": [
+        "GET"
+      ],
+      "note": "a configured yes/no flag"
+    },
+    {
+      "id": "transit-trail-encoded",
+      "pattern": "^(?=[^?]*%)/api/transit/trail/(?![.]{1,2}(?:[/?]|$))[A-Za-z0-9_.-]+/(?![.]{1,2}(?:[?]|$))(?:[A-Za-z0-9_.~:+-]|%(?:2[0-46-9A-D]|[3468-9A-F][0-9A-F]|5[0-9ABD-F]|7[0-9A-E]))+(\\?.*)?$",
+      "probe": "/api/transit/trail/x/a%3Ab",
+      "expect": [
+        200,
+        404,
+        429,
+        502,
+        503
+      ],
+      "methods": [
+        "GET"
+      ],
+      "note": "engine sends encodeURIComponent(vehicleId); only this shape may carry %",
+      "percent": true
+    },
+    {
+      "id": "osm-features",
+      "pattern": "^/api/osm/features(\\?.*)?$",
+      "probe": "/api/osm/features",
+      "expect": [
+        200,
+        400,
+        429,
+        502,
+        503
+      ],
+      "methods": [
+        "GET"
+      ],
+      "note": "12-21 engine parity: OSM places (gev/server/providers/overpass/osmFeaturesRoute.js), Overpass only, ODbL, engine rate limit 12/min"
     }
   ]
 }
