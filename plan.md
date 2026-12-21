@@ -8,7 +8,7 @@ Older plan text: git history of this file. Claude never flips noindex or LAUNCH;
 - Local engine: `npm --prefix gev run dev -- --port 5173 --host 127.0.0.1` with .env in its environment. Never edit gev/. This laptop lacks AISSTREAM, MAPILLARY and OPENAQ keys.
 - CI: .github/workflows/side-by-side.yml (after each map deploy, all engine layers, the four hosted keys). `gh run download <id> -n side-by-side`. A person or fresh critic must look; a machine cannot judge.
 - 12-21 keyed CI run 50889916542 (39 layers, desktop only; a fresh model read all 39; no human yet): 21 match, 6 differ, 12 unclear.
-  All 6 differences are deliberate blocks (data/exclusion-map.json, live-gaps-rules.mjs): submarine cables, GhostMaps, Bhote Koshi (licences), military (Mike 12-20), wildlife (iNaturalist), satellites 1,299 vs 1,512 (SeeSat-L off, probable cause, not proven).
+  5 differences are deliberate blocks, the 6th (satellites) probably (data/exclusion-map.json, live-gaps-rules.mjs): submarine cables, GhostMaps, Bhote Koshi (licences), military (Mike 12-20), wildlife (iNaturalist), satellites 1,299 vs 1,512 (likely SeeSat-L off, not proven). The engine side of military also failed (502).
   Unclear: air-quality (ours 56 stations, engine 4), AIS, shipwrecks and street photos (engine side failed to draw), GNSS (502 both), and layers empty on both sides.
 - Not yet done: a phone run in CI, and a human look.
 
@@ -20,13 +20,15 @@ Older plan text: git history of this file. Claude never flips noindex or LAUNCH;
 5. OWNER decide: remove Claude's guard hooks (hook-truth, hook-prompt, ci-state, selftest, commit-msg, ops/budget). Claude never removes them without a yes.
 6. OWNER decide: security (split Cloudflare token, deploy user, server host key); old commits show Mike's email (rewriting history cannot be undone).
 7. OWNER say "go live". Before that: index allowlist, sitemap, robots, canonicals on the launch build (site/tests/seo-launch.test.mjs); re-read Esri terms before ads.
-9. OWNER decide: on our map GhostMaps and submarine cables are listed but show 'Unavailable' (blocked for licence). Hide them from the layer list, or leave them.
-8. WAITING 2027-01-31 on: Spanish PBSC and BA Ecobici bike feeds (no licence published; closed). Military layer: engine issue 2589.
+8. OWNER decide: on our map GhostMaps and submarine cables are listed but show 'Unavailable' (blocked for licence). Hide them from the layer list, or leave them.
+9. WAITING 2027-01-31 on: Spanish PBSC and BA Ecobici bike feeds (no licence published; closed). Military layer: engine issue 2589.
+10. OWNER send a test mail to the contact address.
+11. OWNER decide: an AI key for the globe's chat (costs money per use, needs a cap; without it the chat shows an error). SeeSat-L satellites stay off unless you say post.
 
 ## Facts to keep
 - Layer pages are text plus one button to the full map. /map/ forwards to the engine.
 - A new engine layer turns layer-links-engine.test red and names it. A new data route the proxy refuses turns the map deploy red. Never block an engine update.
 - Pin fix f4a96bb6 (rebase before push) is unproven until a scheduled gev-update moves the pin.
-- Actions use 356 min in 24 h against a 120 budget (public repo, no bill); side-by-side adds about an hour per map deploy.
+- Actions use 356 min in 24 h against a 120 budget (public repo, no bill); side-by-side took 31 min desktop only; phone pairs roughly double it.
 - Unfixed test gaps and clock tests (turn red 2027-05 and 2027-10 by design): git history of this file, bug hunt 12-21.
 - Accounts: data/accounts.json and `gh secret list` before any sign-up. A 403 or 429 is never retried. Esri map stills are not used as pictures.
