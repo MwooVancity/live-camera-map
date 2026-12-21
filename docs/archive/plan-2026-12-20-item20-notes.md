@@ -22,3 +22,12 @@ Left for the go-live Level 3 pass (small): satellites card click (the walk click
 
 ## Item 19 (finished 12-20: Mike said go; card hidden, deploy run 50692089609)
 19. OWNER decide: hide the engine's Map Stories card? It covers the top of every layer panel on first load; you said leave it as shipped, before this finding. Also: fire layers look thin in December (real data), flight view is flat Esri imagery (no Google 3D). Mic and CHAT are hidden live (journey check: width 0). Notes: docs/archive/plan-2026-12-20-walk-notes.md.
+
+## Item 21 before 12-21 (one-domain plan with Origin Rules, closed by the free-plan refusal)
+21. WAITING 2026-12-21 on: Mike adding 'Zone > Origin Rules > Edit' (name is a guess) to the Cloudflare token for godsatlas.com. S10: GO from Mike 12-20 (merge before go-live, no pages indexed yet). Mike 12-20: one domain, not godsatlas.com plus live.godsatlas.com.
+Checked 12-20: the engine asks for /cesium /assets /icons /models /sprites and /api at the root; our site shares only index.html and logo.svg with it (same logo).
+Method 12-20 (searched, unverified on our zone): a Worker route costs per request (free plan 100,000 a day, paid plan from $5 a month; a map visit is 160+ requests) so a Cloudflare Origin Rule is better: on godsatlas.com a path match (/cesium /assets /icons /models /sprites /api) rewrites Host and DNS target to the tunnel host.
+Steps, spare host first: 1 CI probe of the existing token (can it read and edit Rulesets on the zone?); 2 spare host test.godsatlas.com on the Pages project plus the rule; 3 journey check on it; 4 switch godsatlas.com, redirect live.godsatlas.com, update CSP in site/public/_headers. Not started: step 1 needs a small probe workflow.
+Edge: if the rule breaks, the whole site goes down; keep the old address answering until both pass; noindex stays.
+Probe 12-20 (cf-probe.yml, run 50692442889): zone found; redirect phase readable (1 rule); Origin Rules and Transform Rules answer 'request is not authorized'; DNS: godsatlas.com, live.godsatlas.com and www are proxied CNAMEs. So Claude cannot create the Origin Rule yet; the rule itself is then a 1-minute API call from CI.
+Fallback if Mike prefers: he adds the one rule by hand in the Cloudflare dashboard (Rules > Origin Rules). Claude writes the exact rule text and the spare-host test first.
