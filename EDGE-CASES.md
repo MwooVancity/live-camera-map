@@ -23,14 +23,12 @@ Every edge case named in a reply goes here the same turn (owner 12-13). Each lin
 - Cards spilled past a 320 px screen and broke titles mid-word (found 12-20 by a checker; my first test covered one page). | Card rules in site/tests/home-5-block.test.mjs; a browser run over every page at 320 and 360 px found 0 sideways scroll | accepted
 - No Google 3D map: it needs a billing card and a key (first 1,000 opens a month free, then $6 per 1,000; a daily quota is the only hard stop). | Mike 12-20: "I'm not signing up with my credit card": no card, no key, not asked again; the globe stays on the free Esri map and shows the engine's brief "Loading Google 3D Tiles..." line | accepted
 - The engine's "Map Stories" card covers half a phone globe on a first visit. | Mike 12-20 ("that's not the root issue"): left as the engine ships it; our build does not hide it | accepted
-- Layer and place links named no base map, so the engine tried Google 3D and showed visitors "Needs GOOGLE_MAPS_API_KEY" for a moment (live, 12-20). | Both link builders name esri-imagery; site/tests/design.test.mjs, search.test.mjs | open until seen live
 - Search on a phone showed an empty list: one phone style hid every header link but the logo, and results are header links (found 12-20). | Style deleted; site/tests/search.test.mjs | open until seen live
 - A city search opens a plain map with a pin and no layers (12-20; before, every camera was on and it took 11.7 s, now 6.5 s). | The engine's panel says "Turn on layers to see what is around"; chosen for speed, most cities have no camera | accepted
 - Looked at 12-20, all 27 layer links on the live globe: 25 drew data, hurricanes had none to draw (feed: 0 storms), military failed (its own line in this list). | Weekly browser run | accepted
 
 ## Ours
 - A network the engine drops or that stops answering leaves the globe until it is back. | Engine behaviour; count in /api/cctv/sources after each engine update | accepted
-- Old camera, road, guide, hub and list addresses: they redirect; none was ever indexed (noindex). | site/public/_redirects, checked live after each deploy | open until the live check
 - OpenSky free flights from one server address: their daily limit for us is unread (terms page 403). | Red run when flights have under 100 rows | open
 - Chrome or phone without WebGL: the page says so and keeps its text. | tests/browser/no-webgl.test.mjs; a real phone not yet (P11) | open
 - No backup of the server. | It rebuilds from git | accepted
