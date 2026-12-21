@@ -1,5 +1,5 @@
 // Licence-evidence checklist for ONE source (plan item 40 step 3). It captures and checks evidence; it never makes the decision.
-//   node ops/audit/licence-evidence.mjs --init <source-id>   print an empty record (ops/audit/licence-evidence.template.json)
+//   node ops/audit/licence-evidence.mjs --init <source-id>   print an empty record
 //   node ops/audit/licence-evidence.mjs <record.json>        print the verdict; exit 0 READY, 1 HOLD, 2 REJECT
 // READY needs: no conflict, every checked field verified with a quoted sentence, metadata sentence + URL, AND a recorded human decision "approve".
 // HOLD: two statements disagree (dataset tag vs legal notice), a field is unverified, the host's bot check blocked us, or the human has not decided.
