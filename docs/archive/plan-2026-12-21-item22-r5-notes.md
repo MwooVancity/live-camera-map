@@ -20,3 +20,34 @@
     WHY 12-21: sea marks and ski pistes are picture tiles (OpenSeaMap, OpenSnowMap) in gev/src/data/osmOverlays.js, so no card is by design; lightning is a faint 8 km grid by design; our jobs were wrong and are fixed. Street photos:
     Mapillary Graph image search with the token in our build returns {"data":[]} in 3 busy city boxes (Amsterdam, London, Berlin; 12-21, 4 single requests) while the map draws 2,221 lines, so clicks find no photo;
     cause unknown (token type or scope?), engine asks the Graph directly with that token (source.js:122). Next: read Mapillary's token docs, or try a second token only with Mike's yes.
+
+## Per-layer record, all 26 slugs of site/src/lib/layers.mjs (from the five critic reports; agent-written, desktop Chrome, not machine evidence)
+
+| slug | round | critic result |
+|---|---|---|
+| active-fires | 1 | worked: card NASA FIRMS 12 MW, NOMINAL unexplained |
+| ships | 1 | worked: tug card (type, speed); course 344 vs heading 57 unexplained |
+| trains | 1, 2, local run | Finland, Norway, Boston, Madrid found; Dublin, Sydney none; no destination on cards |
+| earthquakes | 2 | worked: M4.0 Alaska card, USGS source |
+| flights | 2 | worked: altitude and speed on cards |
+| wind | 2 | worked: streamlines, no legend, first click missed |
+| traffic-cameras | 2 | worked: picture shown, SNAPSHOT OK |
+| satellites | 3 | worked: GPS BIII-8 card, 20,173 km |
+| lightning | 3, local run | draws faint grid by design; nothing visible; same on engine |
+| ski-pistes | 3, local run | picture tiles, no card by design; same on engine |
+| whales | 3 | worked: Gray Whale card; LOAD FAILED badge, no date |
+| buses-and-trams | 3 | worked: Prague route 901 popup; No recent fix vs Reported 1 min ago |
+| shipwrecks | 3 | worked: H. L. Hunley card, era Undated |
+| hurricanes | 4 | partly: 0 advisories, empty globe, no on-map message |
+| news | 4 | worked: GDELT story card |
+| street-photos | 4, local run | failed on live (Mapillary returns no photos); local engine opened a KartaView photo; fix in repo |
+| sea-marks | 4, local run | picture tiles, no card by design; same on engine |
+| rocket-launches | 4 | worked: LONG MARCH 8A card |
+| radio | 4 | worked: station list, now-playing bar; audio not checked |
+| wildfire-outlines | 5 | worked: Willow, Colorado, 7,359 ac, 100% contained |
+| rain-radar | 5 | worked: faint echoes, scale 10-80 dBZ without plain words |
+| satellite-clouds | 5 | worked: cloud over north-west and Great Lakes, no legend |
+| restricted-airspace | 5 | worked: R-4806W card, floor, ceiling, Informational only |
+| military-bases | 5 | worked: Nellis AFB card, thin (no operator) |
+| data-centers | 5 | worked: Meta card; Local unexplained, name repeated as operator |
+| dams | 5 | partly: Lockhart Dam card has output and year, NO height |
