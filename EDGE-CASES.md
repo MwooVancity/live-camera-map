@@ -55,3 +55,4 @@ Every edge case named in a reply goes here the same turn (owner 12-13). Each lin
 - Whales (critic 12-21): 'LOAD FAILED' badge shows while 31 sightings load; card has no date. | iNaturalist 403 known; badge wording is the engine's | open
 - Sea marks (critic 12-21): buoys and lights draw, clicks open no card. | Engine behaviour | open
 - Hurricanes (critic 12-21): 0 advisories, empty globe with no message on the map. | Engine; page text is honest | open
+- Local engine run (12-21, critic): ski pistes, sea marks and lightning behave the same on the engine and on our host. | Engine behaviour, hosting is not the cause | accepted, still bad for a visitor
