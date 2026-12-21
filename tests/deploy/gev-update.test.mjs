@@ -55,3 +55,8 @@ test('gev-update starts tests and immutability after moving the pin, and both ca
   for (const n of ['tests.yml', 'immutability.yml']) assert.match(wf(n), /\non:\n  workflow_dispatch:/, n + ' needs workflow_dispatch');
 });
 
+
+test('the pin step rebases before it pushes, so a push to main during the run cannot kill the pin (12-21 19:08 UTC)', () => {
+  const upd = readFileSync(new URL('../../.github/workflows/gev-update.yml', import.meta.url), 'utf8');
+  assert.match(upd, /git pull --rebase -q origin main; git push/);
+});
