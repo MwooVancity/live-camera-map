@@ -43,10 +43,12 @@ for (const [why, uri] of [
   ['an encoded CRLF', enc(good) + '%0d%0aX:1'], ['lowercase hex of the colon', '/api/gbfs/https%3a%2F%2Fgbfs.lyft.com%2Fx%2Fstation_information.json'], ['an encoded backslash', enc(good).replace('%2Fbkn', '%5Cbkn')],
   ['the bare route', '/api/gbfs'], ['a percent in another route', '/api/weather%2Fx'],
 ]) test(`real nginx denies: ${why}`, async () => { const r = await get(uri); assert.ok(r.st === '403' || r.st === '400', `${uri} -> ${r.st}`); assert.ok(!/UPSTREAM/.test(r.d), 'the stub upstream must never see it'); });
-for (const u of ['/api/flights/track?icao24=abc123', '/api/military/track?hex=abc123', '/api/adsbdb/route/BAW1', '/api/overpass/status', '/api/geocode/status', '/api/transit/trail/mbta/y%3A12%20b%2B'])
+for (const u of ['/api/military/track?hex=abc123', '/api/overpass/status', '/api/geocode/status', '/api/transit/trail/mbta/y%3A12%20b%2B'])
   test(`real nginx serves ${u}`, async () => { assert.equal((await get(u)).st, '200'); assert.equal((await get(u, 'POST')).st, '403'); });
 for (const id of ['%2e%2e', '%2E', 'a%2Fb', 'a%5Cb', 'a%252e', 'a%0a', 'a%00', 'a%7F', 'a%2f', '..', 'a/%41', 'a%4'])
   test(`real nginx denies transit trail id ${id}`, async () => { const r = await get('/api/transit/trail/mbta/' + id); assert.ok(r.st === '403' || r.st === '400', r.st); assert.ok(!/UPSTREAM/.test(r.d)); });
+for (const u of ['/api/flights/track?icao24=abc123', '/api/adsbdb/route/BAW1'])
+  test(`real nginx denies (licence) ${u}`, async () => { assert.equal((await get(u)).st, '403'); });
 test('real nginx denies a dot feed before an encoded trail id', async () => { assert.equal((await get('/api/transit/trail/../a%3Ab')).st, '403'); });
 test('real nginx: a raw newline cannot smuggle a second path past the allowlist', async () => {
   const d = await raw(`GET /api/gbfs/x\nGET ${enc(good)} HTTP/1.1\r\nHost: t\r\nConnection: close\r\n\r\n`);

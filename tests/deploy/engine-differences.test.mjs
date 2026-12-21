@@ -26,6 +26,8 @@ function configDifferences() {
   if (BRAND.length) out.push('rebrand:names-and-logo');
   out.push('strip:' + /const RESTRICTED_NAME = \/(.*)\/;/.exec(read('ops/deploy/rebrand-dist.mjs'))[1]);
   if (!allow.routes.some((r) => r.methods.includes('POST'))) out.push('proxy:no-POST');
+  // the engine builds this address at run time (adsbdb/<kind>/), so it is probed by name; allowing it again makes the entry stale
+  if (!allow.routes.some((r) => new RegExp(r.pattern).test('/api/adsbdb/route/BAW1'))) out.push('proxy:/api/adsbdb/route');
   return out;
 }
 

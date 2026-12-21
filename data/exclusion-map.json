@@ -782,13 +782,6 @@
         "bhote-koshi-event-pack-vantor-imagery-crops-geopera-river-centerline"
       ]
     },
-    "flights-track": {
-      "basis": "enabled-source",
-      "sourceIds": [
-        "opensky-network"
-      ],
-      "reason": "tracks.js calls only OpenSky /tracks/all; owner approval while no ads"
-    },
     "military-track": {
       "basis": "static-boot",
       "reason": "fixed \"history unavailable\" answer, no third-party data"

@@ -193,8 +193,7 @@ test('OpenSky reachable only with the owner approval (12-14: no ads); otherwise 
   const ok = JSON.parse(read('data/owner-approvals.json')).sources.some((s) => s.id === 'opensky-network' && /no ads/.test(s.scope));
   if (nginxAllows(m, 'GET', '/api/flights')) assert.ok(openskyBlocked(compose) || ok, '/api/flights is open, OpenSky is not blackholed and has no owner approval');
   assert.equal(openskyBlocked(compose.replace('"auth.opensky-network.org:127.0.0.1"', '"x:127.0.0.1"')), false);
-  if (nginxAllows(m, 'GET', '/api/flights/track?icao24=abc123')) assert.ok(openskyBlocked(compose) || ok, 'plane trails come from OpenSky: owner approval needed');
-  assert.equal(nginxAllows(m, 'GET', '/api/flights/track/x'), false);
+  assert.equal(nginxAllows(m, 'GET', '/api/flights/track?icao24=abc123'), false);
 });
 
 test('session 3B regressions stay fixed: restricted library id, other /events/ and cctv heights', () => {
