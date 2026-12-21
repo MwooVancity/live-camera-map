@@ -915,6 +915,59 @@
     "status": "done",
     "ref": "Workflow wx3gyzf21, 9 personas; reports in docs/archive/persona-reports-2026-12-21.md; AI role-play evidence only"
    }
+  ],
+  "2026-12-21-go-now-adversarial.md": [
+   {
+    "id": "N1",
+    "item": "licence gate: a quote that says no licence published must not count as allowed; owner approval per exception; decide Irish Rail positions, Carris, NOAA, Acartia",
+    "decision": "owner",
+    "status": "todo",
+    "reason": "Changes what ships (Irish Rail trains and Carris buses are live); plan.md item 23 holds the High finding; only the owner decides which rows close.",
+    "ref": "plan.md item 23"
+   },
+   {
+    "id": "N2",
+    "item": "real Android, iPhone and desktop GPU acceptance plus three unassisted people, and Search Console and uptime sign-ins",
+    "decision": "owner",
+    "status": "todo",
+    "reason": "Needs the owner's own devices and people; CLAUDE.md rule 12 forbids counting software rendering as sign-off.",
+    "ref": "plan.md items 8 and 14"
+   },
+   {
+    "id": "N3",
+    "item": "one 27-layer release checklist file",
+    "decision": "reject",
+    "status": "done",
+    "reason": "Already exists as data/layer-jobs.json plus ops/reports/layer-walk.mjs and feature-sweep.mjs; a second checklist file would duplicate them."
+   },
+   {
+    "id": "N4",
+    "item": "the layers index shows 78 layers and the flights page lists five airports",
+    "decision": "reject",
+    "status": "done",
+    "reason": "Refuted 12-21: live /layers/ lists 27 pages, those strings are absent, all 27 pages return 200; ChatGPT read a cached copy of the deleted own-layers site."
+   },
+   {
+    "id": "N5",
+    "item": "remove the 27 layer pages and host the engine alone, or rebuild the engine",
+    "decision": "reject",
+    "status": "done",
+    "reason": "ChatGPT, asked to challenge the frame, advised keeping engine, proxy and 27 pages as navigation only; matches the owner's 12-20 choice; keep."
+   },
+   {
+    "id": "N6",
+    "item": "establish the release identity (production site SHA, engine SHA, proxy revision)",
+    "decision": "do",
+    "status": "done",
+    "ref": "plan.md item 23 (site 6c0266d2 run 50850945964, map 57d27374 run 50842133152, engine pin c2f42cc0)"
+   },
+   {
+    "id": "N7",
+    "item": "use ChatGPT's own audit prompt for the next independent review",
+    "decision": "do",
+    "status": "done",
+    "ref": "docs/chatgpt-prompts/2026-12-21-release-audit-prompt.md"
+   }
   ]
  }
 }
