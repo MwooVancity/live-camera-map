@@ -124,8 +124,11 @@ test('the image build runs the check: vite build, then rebrand-dist, in one RUN 
   // every setting the engine reads at build time reaches the image build (verifier c36b50d: Mapillary was lost)
   const pv = readFileSync(new URL('../../ops/deploy/docker-compose.preview.yml', import.meta.url), 'utf8');
   for (const k of ['MAPILLARY_CLIENT_TOKEN', 'GEV_EMBED_FRAME_ANCESTORS']) {
-    assert.ok(d.includes(`ARG ${k}=`), k); assert.ok(d.includes(`${k}="$${k}"`), k); assert.ok(pv.includes(`\n        ${k}: `), k);
+    assert.ok(d.includes(`ARG ${k}=`), k); assert.ok(d.includes(`${k}="$${k}"`), k);
   }
+  assert.ok(pv.includes('\n        GEV_EMBED_FRAME_ANCESTORS: '));
+  // 12-21: the Mapillary token is NOT built into the page. With it the engine starts on Mapillary, whose photo search returns an empty list for our token (4 requests in 3 cities, and the docs' own sample box), so no photo opens. Without it the engine starts on keyless KartaView, as the local engine did, and a photo opens.
+  assert.ok(!/MAPILLARY_CLIENT_TOKEN/.test(pv));
 });
 
 test('the build deletes only data that is switched off: an approved pack the engine asks for stays', async () => {

@@ -58,3 +58,4 @@ Every edge case named in a reply goes here the same turn (owner 12-13). Each lin
 - Local engine run (12-21, critic): ski pistes, sea marks and lightning behave the same on the engine and on our host. | Engine behaviour, hosting is not the cause | accepted, still bad for a visitor
 
 - Sea marks and ski pistes open no card: by design. The engine lays OpenSeaMap and OpenSnowMap picture tiles over the globe (gev/src/data/osmOverlays.js, read 12-21); a picture has nothing to click. | Our jobs asked for a card; fixed in data/layer-jobs.json | closed
+- Street photos: our Mapillary token returns no images; fixed by building without it so the engine starts on KartaView (12-21). | ops/deploy/docker-compose.preview.yml, tests/deploy/rebrand-dist.test.mjs | open until seen live after deploy
