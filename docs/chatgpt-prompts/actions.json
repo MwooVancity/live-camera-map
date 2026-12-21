@@ -752,8 +752,8 @@
     "id": "R4",
     "item": "Make the walk write machine evidence per layer (layer id toggled, counts before and after, console errors) and make hook-truth fail on filler, a wrong layer id or a picture of another layer",
     "decision": "do",
-    "status": "todo",
-    "ref": "ops/reports/layer-walk.mjs + ops/harness/hook-truth.mjs + hook-truth.test.mjs"
+    "status": "done",
+    "ref": "ops/reports/layer-walk.mjs (EVIDENCE) + ops/harness/hook-truth.mjs + hook-truth.test.mjs; real walk 12-21 passed the gate, a swapped picture failed it"
    },
    {
     "id": "R5",
