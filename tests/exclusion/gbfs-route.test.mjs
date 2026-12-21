@@ -31,6 +31,13 @@ for (const [why, uri] of [
   ['Buenos Aires Ecobici (no licence published, plan item 3)', enc('https://buenosaires.publicbikesystem.net/customer/gbfs/v2/en/station_information.json')],
   ['Zaragoza (no licence published)', enc('https://zaragoza.publicbikesystem.net/customer/gbfs/v2/en/station_information.json')],
   ['a nested publicbikesystem subdomain', enc('https://a.b.publicbikesystem.net/x/station_information.json')],
+  ['a trailing newline (PCRE $ would let it pass)', enc('https://gbfs.lyft.com/x/station_information.json') + '\n'],
+  ['an encoded newline at the end', enc('https://gbfs.lyft.com/x/station_information.json') + '%0a'],
+  ['double encoding', '/api/gbfs/https%253A%252F%252Fgbfs.lyft.com%252Fx%252Fstation_information.json'],
+  ['an encoded NUL', enc('https://gbfs.lyft.com/x/station_information.json').replace('station', '%00station')],
+  ['lowercase hex of the colon', '/api/gbfs/https%3a%2F%2Fgbfs.lyft.com%2Fx%2Fstation_information.json'],
+  ['an encoded CRLF', enc('https://gbfs.lyft.com/x/station_information.json') + '%0d%0aX:1'],
+  ['an encoded backslash', enc('https://gbfs.lyft.com/x/station_information.json').replace('%2Fx', '%5Cx')],
   ['the bare route', '/api/gbfs'], ['the bare route with a slash', '/api/gbfs/'],
   ['a percent in another route', '/api/weather%2Fx'], ['an encoded slash after the gbfs route name', '/api%2Fgbfs/https%3A%2F%2Fgbfs.lyft.com%2Fx%2Fstation_information.json'],
 ]) test(`denied: ${why}`, () => { assert.ok(!allowed('GET', uri), uri); assert.ok(!allowed('HEAD', uri), uri); });

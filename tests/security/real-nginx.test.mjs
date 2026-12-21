@@ -1,0 +1,49 @@
+// The REAL nginx running the repo's ops/proxy/nginx.allowlist.conf (three lines changed: port, upstream, log path) in front of a stub
+// that echoes the raw request line it receives. Needs an nginx binary: NGINX_BIN, else `nginx` on PATH. A missing binary FAILS (never a silent pass).
+// CI: tests.yml installs nginx with apt. Laptop: set NGINX_BIN to an nginx.exe. Run: node --test tests/security/real-nginx.test.mjs
+import test, { before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawn, execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync, mkdirSync, mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import http from 'node:http';
+import net from 'node:net';
+
+const NGX = process.env.NGINX_BIN || 'nginx', PORT = 18480, UP = 18481;
+const dir = mkdtempSync(join(tmpdir(), 'nginx-allow-'));
+let proc, stub;
+const raw = (text) => new Promise((res) => { const s = net.connect(PORT, '127.0.0.1'); let d = ''; s.on('data', (c) => (d += c)); s.on('close', () => res(d)); s.on('error', () => res(d)); s.write(text); setTimeout(() => s.destroy(), 1500); });
+const get = async (path, method = 'GET') => { const d = await raw(`${method} ${path} HTTP/1.1\r\nHost: t\r\nConnection: close\r\n\r\n`); return { st: /^HTTP\/1\.1 (\d+)/.exec(d)?.[1], d }; };
+const enc = (u) => '/api/gbfs/' + encodeURIComponent(u); // exactly what the engine's bike share layer sends
+
+before(async () => {
+  for (const port of [PORT, UP]) await new Promise((ok, no) => { const c = net.connect(port, '127.0.0.1'); c.on('connect', () => { c.destroy(); no(new Error('port ' + port + ' is already in use: a leftover server would answer instead of this config')); }); c.on('error', ok); });
+  for (const d of ['conf', 'logs', 'temp']) mkdirSync(join(dir, d), { recursive: true });
+  let conf = readFileSync(new URL('../../ops/proxy/nginx.allowlist.conf', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+  for (const [a, b] of [['listen 8080;', `listen ${PORT};`], ['proxy_pass http://172.31.250.2:4173;', `proxy_pass http://127.0.0.1:${UP};`], ['access_log /dev/stdout;', 'access_log logs/access.log;']]) { assert.ok(conf.includes(a), 'conf line moved: ' + a); conf = conf.replace(a, b); }
+  writeFileSync(join(dir, 'conf/nginx.conf'), 'pid logs/nginx.pid;\nerror_log logs/error.log;\n' + conf);
+  stub = http.createServer((q, r) => { r.setHeader('x-raw-url', q.url); r.end('UPSTREAM'); }).listen(UP);
+  execFileSync(NGX, ['-p', dir, '-c', 'conf/nginx.conf', '-t'], { stdio: 'pipe' }); // throws when the binary is missing or the config is bad
+  proc = spawn(NGX, ['-p', dir, '-c', 'conf/nginx.conf', '-g', 'daemon off;'], { stdio: 'ignore' });
+  await new Promise((r) => setTimeout(r, 1500));
+});
+after(() => { try { execFileSync(NGX, ['-p', dir, '-c', 'conf/nginx.conf', '-s', 'stop'], { stdio: 'ignore' }); } catch { /* already gone */ } proc?.kill(); stub?.close(); });
+
+for (const u of ['https://gbfs.lyft.com/gbfs/2.3/bkn/en/station_information.json', 'https://toronto.publicbikesystem.net/customer/gbfs/v2/en/station_status.json', 'https://api.entur.io/mobility/v2/gbfs/v2/kolumbus/station_status.json'])
+  test(`real nginx serves bike share and hands the engine the raw address: ${u.slice(8, 40)}`, async () => {
+    const g = await get(enc(u)); assert.equal(g.st, '200'); assert.ok(g.d.includes('x-raw-url: ' + enc(u)), 'the upstream must see the encoded path unchanged');
+    assert.equal((await get(enc(u), 'HEAD')).st, '200'); assert.equal((await get(enc(u), 'POST')).st, '403');
+  });
+const good = 'https://gbfs.lyft.com/gbfs/2.3/bkn/en/station_information.json';
+for (const [why, uri] of [
+  ['an unlisted host', enc('https://evil.example/x/station_information.json')], ['Bicing', enc('https://barcelona.publicbikesystem.net/customer/gbfs/v2/en/station_information.json')],
+  ['Buenos Aires Ecobici', enc('https://buenosaires.publicbikesystem.net/customer/gbfs/v2/en/station_information.json')], ['encoded dot segments', '/api/gbfs/https%3A%2F%2Fgbfs.lyft.com%2Fa%2F%2e%2e%2Fstation_information.json'],
+  ['a query string', enc(good) + '?a=b'], ['an encoded newline at the end', enc(good) + '%0a'], ['double encoding', '/api/gbfs/https%253A%252F%252Fgbfs.lyft.com%252Fx%252Fstation_information.json'],
+  ['an encoded CRLF', enc(good) + '%0d%0aX:1'], ['lowercase hex of the colon', '/api/gbfs/https%3a%2F%2Fgbfs.lyft.com%2Fx%2Fstation_information.json'], ['an encoded backslash', enc(good).replace('%2Fbkn', '%5Cbkn')],
+  ['the bare route', '/api/gbfs'], ['a percent in another route', '/api/weather%2Fx'],
+]) test(`real nginx denies: ${why}`, async () => { const r = await get(uri); assert.ok(r.st === '403' || r.st === '400', `${uri} -> ${r.st}`); assert.ok(!/UPSTREAM/.test(r.d), 'the stub upstream must never see it'); });
+test('real nginx: a raw newline cannot smuggle a second path past the allowlist', async () => {
+  const d = await raw(`GET /api/gbfs/x\nGET ${enc(good)} HTTP/1.1\r\nHost: t\r\nConnection: close\r\n\r\n`);
+  assert.ok(!/UPSTREAM/.test(d), d.slice(0, 80));
+});

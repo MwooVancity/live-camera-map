@@ -700,7 +700,7 @@
     },
     {
       "id": "gbfs",
-      "pattern": "^/api/gbfs/https%3A%2F%2F(?:gbfs[.]lyft[.]com|gbfs[.]bcycle[.]com|reddybikeshare[.]socialbicycles[.]com|gbfs[.]nextbike[.]net|gbfs[.]urbansharing[.]com|api[.]entur[.]io|api[.]cyclocity[.]fr|(?:detroit|pittsburgh|aspen|kona|austin|hon|chat|tucson|fortworth|toronto|saopaulo|riodejaneiro|salvador|recife|portoalegre|brasilia|curitiba|bogota|santiago|madrid)[.]publicbikesystem[.]net)(?:%2F[A-Za-z0-9_-][A-Za-z0-9_.-]*){1,8}%2Fstation_(?:information|status)[.]json$",
+      "pattern": "^/api/gbfs/https%3A%2F%2F(?:gbfs[.]lyft[.]com|gbfs[.]bcycle[.]com|reddybikeshare[.]socialbicycles[.]com|gbfs[.]nextbike[.]net|gbfs[.]urbansharing[.]com|api[.]entur[.]io|api[.]cyclocity[.]fr|(?:detroit|pittsburgh|aspen|kona|austin|hon|chat|tucson|fortworth|toronto|saopaulo|riodejaneiro|salvador|recife|portoalegre|brasilia|curitiba|bogota|santiago|madrid)[.]publicbikesystem[.]net)(?:%2F[A-Za-z0-9_-][A-Za-z0-9_.-]*){1,8}%2Fstation_(?:information|status)[.]json(?![\\s\\S])$",
       "probe": "/api/gbfs/https%3A%2F%2Fgbfs.lyft.com%2Fgbfs%2F2.3%2Fbkn%2Fen%2Fstation_information.json",
       "expect": [
         200,
