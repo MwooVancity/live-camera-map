@@ -26,3 +26,13 @@ docs/verifications/
 browser-report/
 gevtest-out/
 ops/reports/layer-walk/
+
+# keys and key stores never belong in this public repo (bug hunt P10-3, 12-21)
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+.env.*
+!.env.example

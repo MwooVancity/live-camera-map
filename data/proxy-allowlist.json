@@ -86,7 +86,8 @@
         200
       ],
       "methods": [
-        "GET"
+        "GET",
+        "HEAD"
       ]
     },
     {
@@ -174,7 +175,8 @@
         200
       ],
       "methods": [
-        "GET"
+        "GET",
+        "HEAD"
       ]
     },
     {
@@ -211,7 +213,8 @@
         200
       ],
       "methods": [
-        "GET"
+        "GET",
+        "HEAD"
       ]
     },
     {
@@ -578,7 +581,8 @@
         404
       ],
       "methods": [
-        "GET"
+        "GET",
+        "HEAD"
       ]
     },
     {
@@ -590,7 +594,8 @@
         404
       ],
       "methods": [
-        "GET"
+        "GET",
+        "HEAD"
       ]
     },
     {
@@ -619,7 +624,8 @@
         502
       ],
       "methods": [
-        "GET"
+        "GET",
+        "HEAD"
       ],
       "note": "probe was gvp-holocene-volcanoes (Smithsonian non-commercial, restricted); replaced in session 4. 502 = upstream unreachable from CI, still proves the proxy let it through"
     },

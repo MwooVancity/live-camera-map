@@ -1,7 +1,7 @@
 name: production
 # Builds the site (godsatlas.com) and deploys it to Cloudflare Pages. The pages hold no live data: the engine fetches it.
 # The daily run keeps our saved engine copy alive and re-checks the live site. Nothing else starts it but a hand start.
-# The site stays HIDDEN from search (noindex on every page, robots.txt Disallow, empty sitemap) until the owner sets the repository
+# The site stays HIDDEN from search (noindex on every page, robots.txt allows crawling on purpose so Google can read the noindex, empty sitemap) until the owner sets the repository
 # variable LAUNCH to the value live (Settings > Secrets and variables > Actions > Variables).
 on:
   workflow_dispatch:

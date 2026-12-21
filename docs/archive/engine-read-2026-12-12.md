@@ -65,5 +65,5 @@ Still not read:
 - Pass-1 note: parts 3, 8 and 23 (CSS) were grep-only there; pass 2 parts 8-11 and 63-67 now cover them.
 
 Files:
-- Pass-1 synthesis: C:/Users/mwoo7/AppData/Local/Temp/claude/f84783da78ce1d4f/7ae50d99-7ca6-447b-9c21-96953177c165/scratchpad/synth.md
-- Checked: C:/Users/mwoo7/Desktop/live-camera-map/site/src/pages/map/index.astro, C:/Users/mwoo7/Desktop/live-camera-map/ops/deploy/build-static-map.mjs, C:/Users/mwoo7/Desktop/live-camera-map/ops/deploy/engine-layers.mjs, C:/Users/mwoo7/Desktop/live-camera-map/site/src/lib/layers.mjs, C:/Users/mwoo7/Desktop/live-camera-map/ops/deploy/gev-snapshots.mjs
+- Pass-1 synthesis: C:/Users/USER/AppData/Local/Temp/claude/f84783da78ce1d4f/7ae50d99-7ca6-447b-9c21-96953177c165/scratchpad/synth.md
+- Checked: C:/Users/USER/Desktop/live-camera-map/site/src/pages/map/index.astro, C:/Users/USER/Desktop/live-camera-map/ops/deploy/build-static-map.mjs, C:/Users/USER/Desktop/live-camera-map/ops/deploy/engine-layers.mjs, C:/Users/USER/Desktop/live-camera-map/site/src/lib/layers.mjs, C:/Users/USER/Desktop/live-camera-map/ops/deploy/gev-snapshots.mjs
