@@ -42,6 +42,8 @@ fresh ChatGPT review GO-AFTER (docs/chatgpt-prompts/2026-12-21-go-live-review.md
     what do you think this is?' 2 'Find if there is a fire or earthquake near you.' 3 'Find something you would want to look at and show me.' 4 'What confused you?' 5 'Would you send this to a friend, why or why not?' Pick: one non-technical on their own phone, one iPhone, one older.
     AI persona runs 12-21 (labelled AI evidence, not human): Google arrival, emergency user, skeptic, verifier, hobbyist, wrong-turn clicker, impatient on slow network, keyboard-only, non-English.
     Older detail: docs/archive/plan-2026-12-21-trim-3.md, plan-2026-12-21-item22-notes-2.md.
+23. OWNER decide: which bug-hunt fixes first. S40: qa-bug-hunter whole-repo run 12-21 (HEAD 9a7eb583, 12 partitions, 6 repros re-run by Claude and failing as claimed): 0 Critical, 1 High, about 14 Medium. Report: qa-bug-hunt/bug-report-20261221-123252-whole-repo.md (git-ignored; findings/Pn.md hold the records).
+    High: licence rows saying "no licence" pass the gate as allowed (bicing, irish-rail, acartia). Also: source-permissions.json out of step with its generator, rollback drill can go green on a failed rollback, engine-folder write guard misses `cd` plus redirect, two tests turn red by clock (2027-05-21, 2027-10-02), dead spec-links check, 23 actions.json refs to deleted files. Nothing fixed yet.
 
 ## Facts to keep
 - Upstream's hardened image (PR #1424) is still an open pull request (read 12-20), not in our engine. Look again when an update brings it.
