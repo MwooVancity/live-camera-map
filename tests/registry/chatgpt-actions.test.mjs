@@ -28,6 +28,11 @@ for (const [f, rows] of Object.entries(answers)) {
     assert.ok(['done', 'todo'].includes(r.status), `${f} ${r.id}: status must be done or todo`);
     if (r.decision !== 'do') assert.ok(r.reason?.length > 20, `${f} ${r.id}: ${r.decision} needs a real reason`);
     if (r.decision === 'do') assert.ok(r.ref, `${f} ${r.id}: a 'do' row names the rule, file or test that carries it`);
+    // 12-21 bug hunt P11-F2: a done row may not cite a proof file that is gone, unless it says so ("deleted")
+    if (r.status === 'done' && r.ref && !r.deleted) {
+      const gone = (r.ref.match(/[\w.-]+(?:\/[\w.-]+)+\.(?:mjs|js|json|md|yml|astro|css|txt)\b/g) || []).filter((x) => !existsSync(new URL(x, root)));
+      assert.deepEqual(gone, [], `${f} ${r.id}: done, but its proof file is missing (restore it, or add a "deleted" note)`);
+    }
     if (r.status === 'todo') todo++;
   }
 }

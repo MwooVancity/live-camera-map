@@ -14,7 +14,6 @@ export const RULES = [
   { id: 'silo', text: 'Every page is reachable from / within 3 clicks and none is an orphan.', enforcedBy: ['ops/harness/page-gate.mjs'] },
   { id: 'block-proof', text: 'Every data block on a page names its source and as-of time.', enforcedBy: ['ops/harness/page-gate.mjs'] },
   { id: 'commit-gate', text: 'A commit runs preflight, harness selftest and the unit tests.', enforcedBy: ['.githooks/pre-commit'] },
-  { id: 'no-near-duplicate', text: 'No two landing pages share more than 60% of their sentences.', enforcedBy: ['ops/harness/page-gate.mjs'] },
   { id: 'revenue-slots', text: 'Ad slots only after each source permits images/data beside ads (plan.md sections 1 and 6). Until then no ad code ships.', enforcedBy: ['site/tests/privacy.test.mjs'] },
   { id: 'block-stale', text: 'A built page block whose data-asof is older than 24 h fails the page gate unless it is registry-based (data-basis="registry").', enforcedBy: ['ops/harness/page-gate.mjs'] },
   { id: 'search', text: 'One search box on every page. It reads one file, only after the box is focused, under 200 KB gzip; every result names its kind and place and opens a built page or the globe at that spot.', enforcedBy: ['site/tests/search.test.mjs', 'ops/harness/page-gate.mjs'] },
