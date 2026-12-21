@@ -59,11 +59,11 @@ test('search results are never covered by the page, on home, a layer page and th
   assert.deepEqual(problems, []);
 });
 
-// 12-20: a 12 px credit link is still a tap target: 44 px tall on a phone (home credit and every layer page caption).
+// 12-20: a 12 px credit link is still a tap target: 44 px tall on a phone (the home credit; layer pages have no picture since 12-21).
 test('credit links under the globe picture are 44 px tall on a phone', { skip: !process.env.CI && (!chromium || !existsSync(dist)) && 'no playwright or no site/dist', timeout: 120000 }, async () => {
   assert.ok(chromium && existsSync(dist), 'no playwright or no site/dist');
   const b = await chromium.launch(), problems = [];
-  for (const r of ['/', '/layers/wind/', '/layers/earthquakes/']) {
+  for (const r of ['/']) {
     const p = await b.newPage({ viewport: { width: 390, height: 844 } });
     await p.route('https://godsatlas.com/**', (x) => {
       let f = join(dist, decodeURIComponent(new URL(x.request().url()).pathname));
