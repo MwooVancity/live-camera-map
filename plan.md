@@ -15,7 +15,7 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
 fresh ChatGPT review GO-AFTER (docs/chatgpt-prompts/2026-12-21-go-live-review.md). Thin layer pages: Mike says not a worry, do not pad.
 
 ## Next (top to bottom; the Stop hook reads this heading)
-3. WAITING 2027-01-31 on: the owner switching bike share on (Mike). S18: BA Ecobici terms read 12-20: operator feed states no licence, the city's copies are CC BY 2.5 AR; our server refuses the route until a row exists.
+3. WAITING 2027-01-31 on: Mike deciding BA Ecobici, Bicing and the other Spanish PBSC feeds (no licence published; closed). S18: bike share is ON since 12-21 for the approved GBFS operators (route /api/gbfs, proxy rule in nginx.allowlist.conf, real-nginx test tests/security/real-nginx.test.mjs).
 8. WAITING 2026-12-22 on: Mike: real Android and iPhone test, real-GPU pictures (R7, R9), items 14 and 16. S40: ChatGPT 12-21 GO-AFTER, rows L1 to L10 and R4 to R9 in docs/chatgpt-prompts/actions.json (older P11, W6, W7, G6, G7).
    Gap check runs after each deploy (ops/deploy/live-gaps.mjs). Camera page on a phone is slow because the engine draws (16.1 s, slowest request 3.3 s); look again only if a real phone is also slow.
 9. WAITING 2027-01-31 on: go-live (Mike). S40: before noindex comes off: index allowlist, sitemap, robots and canonicals on the launch build (site/tests/seo-launch.test.mjs); re-read the Esri terms before any ads.
@@ -43,6 +43,8 @@ fresh ChatGPT review GO-AFTER (docs/chatgpt-prompts/2026-12-21-go-live-review.md
     AI persona runs 12-21 (labelled AI evidence, not human): Google arrival, emergency user, skeptic, verifier, hobbyist, wrong-turn clicker, impatient on slow network, keyboard-only, non-English.
     Older detail: docs/archive/plan-2026-12-21-trim-3.md, plan-2026-12-21-item22-notes-2.md.
 23. OWNER decide: which bug-hunt fixes first. S40: qa-bug-hunter whole-repo run 12-21 (HEAD 9a7eb583, 12 partitions, 6 repros re-run by Claude and failing as claimed): 0 Critical, 1 High, about 14 Medium. Report: qa-bug-hunt/bug-report-20261221-123252-whole-repo.md (git-ignored; findings/Pn.md hold the records).
+    12-21 BIKE SHARE WORKS LIVE (Mike: get it to work): visitor walk on live.godsatlas.com, real Chrome, desktop and phone, New York: 2,521 stations loaded, station card Laight St & Hudson St 72 bikes 8 docks 87 cap (qa-bug-hunt/evidence/bike-click-desktop.png, bike-manhattan-*.png); live GET /api/gbfs Lyft 200, Bicing 403; deploy run 50842133152 gap check 0 unexplained.
+    SURPRISE 12-21: that deploy's visitor journey went red: shipwrecks banner 'Wikidata unavailable; showing EMODnet only' (/api/shipwrecks sources wikidata:false at 16:15 UTC). Engine upstream outage, not ours; check again next deploy. Earlier 12-21 red: adsbdb type 429 burst, now an explained refusal (rules in live-gaps-rules.mjs).
     High: licence rows saying "no licence" pass the gate as allowed (bicing, irish-rail, acartia). Also: source-permissions.json out of step with its generator, rollback drill can go green on a failed rollback, engine-folder write guard misses `cd` plus redirect, two tests turn red by clock (2027-05-21, 2027-10-02), dead spec-links check, 23 actions.json refs to deleted files. Nothing fixed yet.
 
 ## Facts to keep
