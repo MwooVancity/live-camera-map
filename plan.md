@@ -36,7 +36,7 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
     Email: new commits use GitHub's private address since 12-20 (Mike: yes). OWNER decide: the old ones (nearly every commit, one commit message, old versions of data/accounts.json) still show it; cleaning them rewrites the whole public history and cannot be undone.
 17. OWNER licences before ads: OpenSky and Open-Meteo are free only without ads (data/owner-approvals.json).
     Mike 12-20: traffic first; ads only after hundreds of thousands of visits, paying for licences then. Providers were emailed 12-07 to 12-14 (data/permission-requests.json holds the sends; Open-Meteo and Open Waters answers are in it).
-    Other replies are only in Gmail (read as subjects and starts 12-20, not yet copied into that file): Datalastic paid plans only; AISHub community feeds only; VesselFinder paid API; OpenSky tickets 838041 (11-24) and 838418 (12-14), the first answer not fully read. Claude: copy these into that file. Ask for prices only when traffic justifies it.
+    Replies copied into data/permission-requests.json 12-21: Datalastic paid only; AISHub community members only; VesselFinder paid APIs only; OpenSky 11-24 commercial licence $99 a month (terms in its row), 12-14 non-commercial request still unanswered. Ask for prices only when traffic justifies it.
 
 ### After launch
 18. WAITING 2027-01-31 on: go-live. Then: which pages get visits (Search Console); cut or improve the layer pages nobody opens.

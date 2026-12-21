@@ -1556,8 +1556,12 @@
       "contactType": "email",
       "contactSource": "https://datalastic.com/contact/",
       "whatWeNeed": "free or non-commercial access, and whether public display of current ship positions is allowed on any plan",
-      "status": "sent",
-      "sentAt": "2026-12-13"
+      "status": "answered",
+      "sentAt": "2026-12-13",
+      "answer": "no",
+      "answeredAt": "2026-12-14",
+      "answerQuote": "Datalastic support: \"We don't offer a free or non-commercial tier for public-facing display of vessel data. All our plans are paid subscriptions.\"",
+      "reviewNote": "Their reply says the general terms allow showing data in your own products only if they do not expose or redistribute the underlying data; whether a public ship map counts was not answered. Paid only."
     },
     {
       "id": "aishub",
@@ -1567,8 +1571,12 @@
       "contactType": "form",
       "contactSource": "https://www.aishub.net/contact",
       "whatWeNeed": "any way a free public site without its own receiver can use AISHub data (AISStream shuts 2026-12-31)",
-      "status": "sent",
-      "sentAt": "2026-12-13"
+      "status": "answered",
+      "sentAt": "2026-12-13",
+      "answer": "no",
+      "answeredAt": "2026-12-14",
+      "answerQuote": "AISHub team: \"We do not have a public API access program for websites that do not operate a receiver.\"",
+      "reviewNote": "Community model: access only for members who contribute their own AIS data."
     },
     {
       "id": "vesselfinder",
@@ -1578,8 +1586,12 @@
       "contactType": "form",
       "contactSource": "https://www.vesselfinder.com/contact",
       "whatWeNeed": "written authorization to show current ship positions on a free public map, or cheapest plan that allows it",
-      "status": "sent",
-      "sentAt": "2026-12-13"
+      "status": "answered",
+      "sentAt": "2026-12-13",
+      "answer": "paid",
+      "answeredAt": "2026-12-15",
+      "answerQuote": "VesselFinder team: lists credit-based and subscription-based API services; no free tier and no statement on public display.",
+      "reviewNote": "The reply did not answer the written-authorization question; every route they named is paid."
     },
     {
       "id": "opensky-network",
@@ -1590,7 +1602,15 @@
       "contactSource": "https://openskynetwork.github.io/opensky-api/",
       "whatWeNeed": "confirm non-commercial use of the live REST API on a free, ad-free public globe (owner approved use 2026-12-14)",
       "status": "sent",
-      "sentAt": "2026-12-14"
+      "sentAt": "2026-12-14",
+      "openskyEarlierAnswer": {
+        "ticket": "838041",
+        "answeredAt": "2026-11-24",
+        "answer": "commercial licence needed for an ad-supported map",
+        "terms": "Startup Commercial License $99/month ($79.20/month on a 12-month term), live REST API from a fixed server address, 14,000 credits a day; attribution \"Aircraft data: OpenSky Network (opensky-network.org)\" on every page that shows the data; cite Schafer et al. IPSN 2014; browsers must not call OpenSky directly; no long-term archive or resale",
+        "source": "OpenSky reply to our 11-24 commercial request (Gmail thread, read 12-21)"
+      },
+      "reviewNote": "The 12-14 non-commercial request (ticket 838418) has only the automatic acknowledgement so far (read 12-21)."
     },
     {
       "id": "odot-tripcheck-images",
