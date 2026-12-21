@@ -56,3 +56,5 @@ Every edge case named in a reply goes here the same turn (owner 12-13). Each lin
 - Sea marks (critic 12-21): buoys and lights draw, clicks open no card. | Engine behaviour | open
 - Hurricanes (critic 12-21): 0 advisories, empty globe with no message on the map. | Engine; page text is honest | open
 - Local engine run (12-21, critic): ski pistes, sea marks and lightning behave the same on the engine and on our host. | Engine behaviour, hosting is not the cause | accepted, still bad for a visitor
+
+- Sea marks and ski pistes open no card: by design. The engine lays OpenSeaMap and OpenSnowMap picture tiles over the globe (gev/src/data/osmOverlays.js, read 12-21); a picture has nothing to click. | Our jobs asked for a card; fixed in data/layer-jobs.json | closed
