@@ -5,8 +5,6 @@ Every edge case named in a reply goes here the same turn (owner 12-13). Each lin
 ## Engine or upstream faults (no workaround without Mike's yes, rule 1)
 - Chat and voice show "Could not connect": the engine wants an AI key in the server env. | Owner decision (plan.md) | open
 - HUD says "SGP4 DEGRADED": our proxy refuses /api/satellites/classified (SeeSat-L, off by owner decision). | Stays while it is off | accepted
-- /api/rail/paths/<feed> 404 x31 and /api/fire-perimeters/inciweb 502 x52 in browser run 50178158529. Layers still drew. | Recheck on the next run | open
-- /api/terrain/heights 502 x23 of 69 on one phone visit (12-17). | Engine's upstream; recheck | open
 - Overpass "temporarily unavailable" banner, shipwreck panel titled with a raw id, stacked cards, long stems at whole-globe view. | Kept as the engine draws them (owner 12-14) | accepted
 - Whale panel shows "iNaturalist HTTP 403": that route also serves non-commercial records, so we refuse it; whales come from Acartia only. | accepted
 - Earthquakes are one engine primitive: the browser test cannot click a single quake. | Test zooms at screen centre | accepted
@@ -23,7 +21,6 @@ Every edge case named in a reply goes here the same turn (owner 12-13). Each lin
 - Cards spilled past a 320 px screen and broke titles mid-word (found 12-20 by a checker; my first test covered one page). | Card rules in site/tests/home-5-block.test.mjs; a browser run over every page at 320 and 360 px found 0 sideways scroll | accepted
 - No Google 3D map: it needs a billing card and a key (first 1,000 opens a month free, then $6 per 1,000; a daily quota is the only hard stop). | Mike 12-20: "I'm not signing up with my credit card": no card, no key, not asked again; the globe stays on the free Esri map and shows the engine's brief "Loading Google 3D Tiles..." line | accepted
 - The engine's "Map Stories" card covers half a phone globe on a first visit. | Mike 12-20 ("that's not the root issue"): left as the engine ships it; our build does not hide it | accepted
-- Search on a phone showed an empty list: one phone style hid every header link but the logo, and results are header links (found 12-20). | Style deleted; site/tests/search.test.mjs | open until seen live
 - A city search opens a plain map with a pin and no layers (12-20; before, every camera was on and it took 11.7 s, now 6.5 s). | The engine's panel says "Turn on layers to see what is around"; chosen for speed, most cities have no camera | accepted
 - Looked at 12-20, all 27 layer links on the live globe: 25 drew data, hurricanes had none to draw (feed: 0 storms), military failed (its own line in this list). | Weekly browser run | accepted
 
@@ -43,7 +40,7 @@ Every edge case named in a reply goes here the same turn (owner 12-13). Each lin
 - Acartia (engine whale layer) states no data licence. | Ask Acartia; rests on gev/DATA_SOURCES.md until then | open
 - NASA terms page answers our script 403. | US federal, public domain | accepted
 - Open-Meteo and OpenSky: free only while we run no ads. | data/owner-approvals.json ends when ads start | open
-- Our server refuses or loses some engine requests with every layer on (12-20: 17 of them). | Deny list ones are licence rules; 6 more are explained in ops/deploy/live-gaps.mjs (EXPECTED); terrain heights gave 48 502s in a burst, then 200, the data source's doing. Checked after every deploy; a new unexplained one turns the run red | open
+- Our server refuses some engine requests with every layer on: deploy run 50730517242 (12-21): 38 of 41 layers on, 17 refused (all explained in ops/deploy/live-gaps.mjs), 0 unexplained, 0 lost, 0 page errors; journey 0 red. | Checked after every deploy; a new unexplained one turns the run red | accepted
 - Whales (critic 12-21): 'LOAD FAILED' badge shows while 31 sightings load; card has no date. | iNaturalist 403 known; badge wording is the engine's | accepted
 
 - KartaView photos are now the default street source: the source-permissions row says CC BY-SA 4.0 and no token, but imagePermission is 'unverified' and needsHumanReview is true (verifier 1fd09536, 12-21). | Read KartaView's terms page before go-live; engine provider order checked: Mapillary, Google, KartaView, Panoramax (streetLevel.js lines 19-22 in the engine's app layers) | open
