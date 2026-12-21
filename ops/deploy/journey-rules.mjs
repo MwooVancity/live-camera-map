@@ -5,6 +5,7 @@
 export const KNOWN = [
   ['military', 'adsb.lol never answers the engine (plan.md)'],
   ['gnss-integrity', 'GPS interference feed rides the military source, same reason'],
+  ['osm-places', 'no place-search server: the engine says use only an Overpass you run or pay for, and we have none (plan.md)'],
   ['local-adsb', 'needs a receiver on the visitor\'s own network'],
 ];
 const known = (id) => KNOWN.some(([k]) => k === id);
