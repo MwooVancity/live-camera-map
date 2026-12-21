@@ -50,6 +50,7 @@ Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clea
     Left, both with a cost: a Cloudflare Worker route (Workers paid from about $5 a month, a map visit is 160+ requests) or serving the static site from the Hetzner server (no money, but the whole site then depends on that one server). Lazy path chosen: keep two hostnames, which costs nothing. Old text: docs/archive/plan-2026-12-20-item20-notes.md.
 22. S43: evidence checks from ChatGPT's literal-engine review 12-21 (docs/chatgpt-prompts/2026-12-21-real-user-check.md, rows R4 to R7 in actions.json). Claude does R4 first: the walk writes machine evidence per layer and hook-truth.mjs fails on filler, a wrong layer id or another layer's picture.
     Then R6 (served build equals the pinned engine commit), R5 (critic with its own browser, no access to Claude's notes), R7 (headful real-GPU pictures, tilesSettled). Done 12-21: engine QA matrix (its layer QA needs a dev seam the hosted build lacks), rule 12 in CLAUDE.md, basemap row in DESIGN.md 2b. Phone: item 8.
+    R4 gate and walk evidence written 12-21 (hook-truth.mjs checks layer id and picture hash; walk writes EVIDENCE); R4 stays open until one real walk run produces and passes it.
 
 ## Facts to keep
 - Upstream's hardened image (PR #1424) is still an open pull request (read 12-20), not in our engine. Look again when an update brings it.

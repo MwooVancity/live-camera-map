@@ -3,7 +3,8 @@
 // unless this turn ran at least one tool AND the reply names its proof (URL, file path, `command` or commit hash).
 // ponytail: word match, not meaning; a claim worded another way slips through. Add words to CLAIM when one does.
 import { readFileSync, appendFileSync, existsSync, mkdirSync, statSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { resolve, dirname, join } from 'node:path';
+import { createHash } from 'node:crypto';
 
 // 12-13 (owner: "make it impossible for you to claim anything"): cause claims slipped through ("aged past its limit", "honest-empty",
 // "not a site bug") and a proof never opened this turn counted. Now cause words are claims, and the proof must appear in this turn's tool calls/results.
@@ -25,6 +26,8 @@ export const PROOF = /(https?:\/\/\S+|[\w./-]+\.(mjs|js|json|astro|md|ts|css|txt
 // the named file exists (case-exact), came back inside a TOOL RESULT this turn, is not older than 12 h nor dated in the future,
 // has no placeholder, and every layer slug of the site has its own line with a visitor sentence after the slug.
 const slugsOf = (cwd) => { try { return [...readFileSync(resolve(cwd, 'site/src/lib/layers.mjs'), 'utf8').matchAll(/slug: '([a-z0-9-]+)'/g)].map((m) => m[1]); } catch { return []; } };
+// slug -> the engine layer id the page is about (layers.mjs lists id before slug); the walk's EVIDENCE must name that id
+const idsOf = (cwd) => { try { return Object.fromEntries([...readFileSync(resolve(cwd, 'site/src/lib/layers.mjs'), 'utf8').matchAll(/id: '([a-z0-9-]+)', slug: '([a-z0-9-]+)'/g)].map((m) => [m[2], m[1]])); } catch { return {}; } };
 export function layerWalkProblem(reply, cwd, resultText) {
   const walk = reply.match(/ops\/reports\/layer-walk\/[\w.-]+\/index\.txt/)?.[0];
   if (!walk || !existsSync(resolve(cwd, walk))) return 'no layer walk file named';
@@ -33,9 +36,19 @@ export function layerWalkProblem(reply, cwd, resultText) {
   if (age > 12 * 3600e3 || age < -60e3) return 'the layer walk is stale or future-dated: walk again';
   if (text.includes(WALK_PLACEHOLDER)) return 'some layers still have no visitor line';
   // owner 12-20: a loaded page and a screenshot is not using the layer: every slug line must say what was USED (clicked, zoomed, toggled) and what the visitor SEES
-  const ok = (slug) => text.split('\n').some((l) => l.trimStart().startsWith(slug) && /\bused:\s*(?!\|\||sees:)\S/i.test(l) && /\bsees:\s*\S+(?:\s+\S+){2,}/i.test(l));
+  const lineOf = (slug) => text.split('\n').find((l) => l.trimStart().startsWith(slug));
+  const ok = (slug) => { const l = lineOf(slug); return !!l && /\bused:\s*(?!\|\||sees:)\S/i.test(l) && /\bsees:\s*\S+(?:\s+\S+){4,}/i.test(l); }; // 12-21: a visitor line is at least 5 words
   const missing = slugsOf(cwd).filter((slug) => !ok(slug));
-  return missing.length ? `these layers have no USED: and SEES: line (use the layer, then say what a visitor sees): ${missing.slice(0, 6).join(', ')}` : '';
+  if (missing.length) return `these layers have no USED: and SEES: line (use the layer, then say what a visitor sees, in 5 words or more): ${missing.slice(0, 6).join(', ')}`;
+  // 12-21 rule 12 (ChatGPT review: the AI certified its own work, and the walk once toggled the wrong layer on 23 of 26 pages): the line must carry the
+  // EVIDENCE the browser wrote: the layer id of THAT page and the hash of THAT page's picture on disk. Claude can read it, not fake it.
+  const ids = idsOf(cwd), dir = dirname(file);
+  const bad = slugsOf(cwd).filter((slug) => {
+    const m = lineOf(slug)?.match(/\bEVIDENCE layer=(\S+)\b.*?\bsha=([0-9a-f]{8})\b/);
+    if (!m || (ids[slug] && m[1] !== ids[slug])) return true;
+    try { return createHash('sha256').update(readFileSync(join(dir, `${slug}.png`))).digest('hex').slice(0, 8) !== m[2]; } catch { return true; }
+  });
+  return bad.length ? `these layers have no browser EVIDENCE that matches the layer and its picture on disk (the walk writes it; never type it): ${bad.slice(0, 6).join(', ')}. Re-run node ops/reports/layer-walk.mjs` : '';
 }
 // entries: parsed transcript lines. Returns a reason string to block, or null.
 // 12-17 audit #37: a proof must be a result, not a word. A named file must exist on disk (cwd); a bare `backticked` word

@@ -87,7 +87,12 @@ test('layer-ready gate: wordings, skipped lines, and every proof check on its ow
   const cwd = mkdtempSync(join(tmpdir(), 'lw-')); mkdirSync(join(cwd, 'ops/reports/layer-walk/2099-01-01'), { recursive: true }); mkdirSync(join(cwd, 'site/src/lib'), { recursive: true });
   writeFileSync(join(cwd, 'site/src/lib/layers.mjs'), "export const LAYERS = [{ id: 'a', slug: 'whales' }, { id: 'b', slug: 'dams' }];");
   const walk = 'ops/reports/layer-walk/2099-01-01/index.txt', file = join(cwd, walk);
-  const good = 'Layer walk 2099-01-01 on x\nwhales USED: clicked first list item; zoomed in || SEES: orca labels over the salish sea\ndams USED: clicked first list item; zoomed in || SEES: blue pins across north america\n';
+  // 12-21 rule 12: each line carries the EVIDENCE the walk writes: the layer id of that page and the hash of that page's own picture on disk
+  const { createHash } = await import('node:crypto'); const sha = (s) => createHash('sha256').update(s).digest('hex').slice(0, 8);
+  const dir = join(cwd, 'ops/reports/layer-walk/2099-01-01'); writeFileSync(join(dir, 'whales.png'), 'W'); writeFileSync(join(dir, 'dams.png'), 'D');
+  const L1 = `whales USED: clicked first list item; zoomed in || engine says a: 3 || EVIDENCE layer=a toggled=yes errors=0 sha=${sha('W')} || SEES: orca labels over the salish sea`;
+  const L2 = `dams USED: clicked first list item; zoomed in || engine says b: 9 || EVIDENCE layer=b toggled=yes errors=0 sha=${sha('D')} || SEES: blue pins across north america`;
+  const good = `Layer walk 2099-01-01 on x\n${L1}\n${L2}\n`;
   writeFileSync(file, good);
   const said = (t, ...mid) => check([user('ok?'), tool('ls'), ...mid, say(t)], cwd);
   for (const w of ['All layers are ready.', 'layers work', 'every layer works fine', 'layers are OK', 'layers are live', 'All 26 layers look great', 'layers are fixed', 'layers are good', 'Every layer renders correctly', 'Layers are 100% complete', 'Layers are healthy', 'layers pass', 'Layers all green'])
@@ -100,8 +105,8 @@ test('layer-ready gate: wordings, skipped lines, and every proof check on its ow
   assert.match(check([user('ok?'), tool(`cat ${walk}`), toolOut('cat: no such file'), say(claim)], cwd), /not read this turn/, 'a failed cat is not a read');
   assert.ok(passes(check([user('ok?'), tool(`cat ${walk}`), toolOut(good), say(claim)], cwd)), 'fresh, filled in, read: passes');
   assert.match(check([user('ok?'), tool('ls'), say(`All layers are ready: ${walk.replace('index.txt', 'INDEX.TXT')}`)], cwd), /no layer walk/, 'path is case-exact');
-  writeFileSync(file, good.replace('dams USED: clicked first list item; zoomed in || SEES: blue pins across north america', 'dams'));
-  assert.match(check([user('ok?'), tool('cat'), toolOut(good.replace('dams USED: clicked first list item; zoomed in || SEES: blue pins across north america', 'dams')), say(claim)], cwd), /no USED: and SEES: line.*dams/, 'a layer with no line');
+  writeFileSync(file, good.replace(L2, 'dams'));
+  assert.match(check([user('ok?'), tool('cat'), toolOut(good.replace(L2, 'dams')), say(claim)], cwd), /no USED: and SEES: line.*dams/, 'a layer with no line');
   writeFileSync(file, good + 'rail USED: loaded only || SEES: (a person or critic writes one plain line here)');
   assert.match(check([user('ok?'), tool('cat'), toolOut(good + 'rail USED: loaded only || SEES: (a person or critic writes one plain line here)'), say(claim)], cwd), /no visitor line|some layers still/, 'placeholder');
   writeFileSync(file, good); const old = new Date(Date.now() - 48 * 3600e3); utimesSync(file, old, old);
@@ -111,9 +116,21 @@ test('layer-ready gate: wordings, skipped lines, and every proof check on its ow
   writeFileSync(file, 'Layer walk 2099-01-01 on x\\nwhales   orca labels over the salish sea\\ndams     blue pins across north america\\n');
   assert.match(check([user('ok?'), tool('cat'), toolOut('Layer walk 2099-01-01 on x\\nwhales   orca labels over the salish sea\\ndams     blue pins across north america\\n'), say(claim)], cwd), /no USED: and SEES: line/, 'looking only, no use, is not enough');
   for (const bad of ['whales USED: || SEES: orca labels over the salish sea', 'whales USED:  SEES: orca labels over the salish sea', 'whales USED: clicked a row || SEES: two words']) {
-    const body = `Layer walk 2099-01-01 on x\n${bad}\ndams USED: clicked first list item; zoomed in || SEES: blue pins across north america\n`;
+    const body = `Layer walk 2099-01-01 on x\n${bad}\n${L2}\n`;
     writeFileSync(file, body); const now = new Date(); utimesSync(file, now, now); // fresh, so only the line itself can fail
     assert.match(check([user('ok?'), tool('cat'), toolOut(body), say(claim)], cwd), /no USED: and SEES: line.*whales/, bad);
   }
+  // 12-21 rule 12: the evidence must be the browser's, for THIS layer and THIS picture (each case writes a fresh file so only the evidence can fail)
+  const fresh = (body) => { writeFileSync(file, body); const n = new Date(); utimesSync(file, n, n); return check([user('ok?'), tool('cat'), toolOut(body), say(claim)], cwd); };
+  assert.ok(passes(fresh(good)), 'matching evidence passes');
+  assert.match(fresh(good.replace('layer=a', 'layer=b')), /no browser EVIDENCE.*whales/, 'evidence names another layer');
+  assert.match(fresh(good.replace(L1, L1.split(' || EVIDENCE')[0] + ' || SEES: orca labels over the salish sea')), /no browser EVIDENCE.*whales/, 'no evidence at all');
+  writeFileSync(join(dir, 'whales.png'), 'X'); // the picture was swapped after the walk
+  assert.match(fresh(good), /no browser EVIDENCE.*whales/, 'picture hash does not match the picture on disk');
+  writeFileSync(join(dir, 'whales.png'), 'W');
+  const { rmSync } = await import('node:fs'); rmSync(join(dir, 'dams.png'));
+  assert.match(fresh(good), /no browser EVIDENCE.*dams/, 'the picture is missing');
+  writeFileSync(join(dir, 'dams.png'), 'D');
+  assert.match(fresh(good.replace('orca labels over the salish sea', 'looks fine to me')), /no USED: and SEES: line.*whales/, 'a four-word visitor line is filler');
   assert.equal(check([null]), null); assert.equal(check([{ type: 'assistant', message: { content: 'plain string' } }]), null); assert.equal(check(null), null); assert.equal(check([user('x'), { type: 'assistant', message: { content: [null, { type: 'text', text: 'hi' }] } }]), null);
 });
