@@ -53,3 +53,5 @@ Every edge case named in a reply goes here the same turn (owner 12-13). Each lin
 - Ski pistes (critic 12-21): lines draw in Zermatt but four clicks open no card. | Engine behaviour; page says 'Opens at Chamonix', unproven | open
 - Lightning (critic 12-21): switches on with 'nowCOAST 20m ago' but nothing visible after flying to the Americas. | Engine data or draw; not ours to patch | open
 - Whales (critic 12-21): 'LOAD FAILED' badge shows while 31 sightings load; card has no date. | iNaturalist 403 known; badge wording is the engine's | open
+- Sea marks (critic 12-21): buoys and lights draw, clicks open no card. | Engine behaviour | open
+- Hurricanes (critic 12-21): 0 advisories, empty globe with no message on the map. | Engine; page text is honest | open
