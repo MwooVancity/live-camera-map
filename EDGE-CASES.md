@@ -41,7 +41,7 @@ Every edge case named in a reply goes here the same turn (owner 12-13). Each lin
 - The visitor loses our extra layers (weather warnings outside the US, volcano cameras, EV chargers and others, about 55). | Owner chose host-only 12-20; git 142fdf39 has them | accepted
 
 ## Licences
-- The old public test copy (mwoovancity.github.io) showed the banned brand; unpublished 12-20, its cache may answer for a while. | Check it answers 404 | open
+- The old public test copy (mwoovancity.github.io) showed the banned brand; unpublished 12-20, its cache may answer for a while. | Check it answers 404 | closed 12-21: answers 404
 - The weekly browser run put an Esri picture on the home page; step removed 12-20. | tests/ci/workflow-audit.test.mjs | accepted
 - Acartia (engine whale layer) states no data licence. | Ask Acartia; rests on gev/DATA_SOURCES.md until then | open
 - NASA terms page answers our script 403. | US federal, public domain | accepted
@@ -59,3 +59,4 @@ Every edge case named in a reply goes here the same turn (owner 12-13). Each lin
 
 - Sea marks and ski pistes open no card: by design. The engine lays OpenSeaMap and OpenSnowMap picture tiles over the globe (gev/src/data/osmOverlays.js, read 12-21); a picture has nothing to click. | Our jobs asked for a card; fixed in data/layer-jobs.json | closed
 - Street photos: our Mapillary token returns no images; fixed by building without it so the engine starts on KartaView (12-21). | ops/deploy/docker-compose.preview.yml, tests/deploy/rebrand-dist.test.mjs | open until seen live after deploy
+- KartaView photos are now the default street source: the source-permissions row says CC BY-SA 4.0 and no token, but imagePermission is 'unverified' and needsHumanReview is true (verifier 1fd09536, 12-21). | Read KartaView's terms page before go-live; engine provider order checked: Mapillary, Google, KartaView, Panoramax (streetLevel.js lines 19-22 in the engine's app layers) | open
