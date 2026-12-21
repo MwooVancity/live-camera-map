@@ -41,25 +41,16 @@ Every edge case named in a reply goes here the same turn (owner 12-13). Each lin
 - The visitor loses our extra layers (weather warnings outside the US, volcano cameras, EV chargers and others, about 55). | Owner chose host-only 12-20; git 142fdf39 has them | accepted
 
 ## Licences
-- The old public test copy (mwoovancity.github.io) showed the banned brand; unpublished 12-20, its cache may answer for a while. | Check it answers 404 | closed 12-21: answers 404
 - The weekly browser run put an Esri picture on the home page; step removed 12-20. | tests/ci/workflow-audit.test.mjs | accepted
 - Acartia (engine whale layer) states no data licence. | Ask Acartia; rests on gev/DATA_SOURCES.md until then | open
 - NASA terms page answers our script 403. | US federal, public domain | accepted
 - Open-Meteo and OpenSky: free only while we run no ads. | data/owner-approvals.json ends when ads start | open
 - Our server refuses or loses some engine requests with every layer on (12-20: 17 of them). | Deny list ones are licence rules; 6 more are explained in ops/deploy/live-gaps.mjs (EXPECTED); terrain heights gave 48 502s in a burst, then 200, the data source's doing. Checked after every deploy; a new unexplained one turns the run red | open
-- Street photos: clicking a Mapillary row shows 'No street-level imagery within 50 m of that point' (12-20, Amsterdam). | The engine asks graph.mapillary.com directly, not through our server; Mapillary answered 200 with nothing, so it is their data or token, not our proxy. Engine fault: no workaround, Mike told | open
-- Trains (critic 12-21, real Chrome): Rail says 'No feed here yet' at Rotterdam/Stockholm/London, 0 in view at Helsinki; godsatlas.com promises trains in Finland, Norway, Spain. | Engine feed coverage or our page text is wrong; Norway/Spain/Australia unchecked | open
-- Trains round 2 (critic 12-21): none found in Spain, Ireland (night) or Australia (engine: 'No feed here yet'); cards show no destination. | godsatlas.com trains page promises all three; fix text or confirm by day | open
-- Ski pistes (critic 12-21): lines draw in Zermatt but four clicks open no card. | Engine behaviour; page says 'Opens at Chamonix', unproven | open
-- Lightning (critic 12-21): switches on with 'nowCOAST 20m ago' but nothing visible after flying to the Americas. | Engine data or draw; not ours to patch | open
-- Whales (critic 12-21): 'LOAD FAILED' badge shows while 31 sightings load; card has no date. | iNaturalist 403 known; badge wording is the engine's | open
-- Sea marks (critic 12-21): buoys and lights draw, clicks open no card. | Engine behaviour | open
-- Hurricanes (critic 12-21): 0 advisories, empty globe with no message on the map. | Engine; page text is honest | open
-- Local engine run (12-21, critic): ski pistes, sea marks and lightning behave the same on the engine and on our host. | Engine behaviour, hosting is not the cause | accepted, still bad for a visitor
+- Whales (critic 12-21): 'LOAD FAILED' badge shows while 31 sightings load; card has no date. | iNaturalist 403 known; badge wording is the engine's | accepted
 
-- Sea marks and ski pistes open no card: by design. The engine lays OpenSeaMap and OpenSnowMap picture tiles over the globe (gev/src/data/osmOverlays.js, read 12-21); a picture has nothing to click. | Our jobs asked for a card; fixed in data/layer-jobs.json | closed
-- Street photos: our Mapillary token returns no images; fixed by building without it so the engine starts on KartaView (12-21). | ops/deploy/docker-compose.preview.yml, tests/deploy/rebrand-dist.test.mjs | open until seen live after deploy
 - KartaView photos are now the default street source: the source-permissions row says CC BY-SA 4.0 and no token, but imagePermission is 'unverified' and needsHumanReview is true (verifier 1fd09536, 12-21). | Read KartaView's terms page before go-live; engine provider order checked: Mapillary, Google, KartaView, Panoramax (streetLevel.js lines 19-22 in the engine's app layers) | open
 - Round 5 critic 12-21: dam cards show no height (job text fixed); engine banner 'SIMULATED traffic service unreachable' appears after the engine auto-switches layers on; data-center card shows 'Local' and repeats name as operator. | Engine behaviour, recorded only (rule 1) | accepted
 
-- Recheck after deploy 12-21 (fresh critic, live): street photos now start on KartaView (791 purple lines in Amsterdam, no Mapillary lines) and a KartaView photo card opened at about 500 m; three clicks at 2.5 km opened none (engine needs a close, exact click). Trains page text matches the map (Finland 108 in view, Madrid 131). /sources/ text complete. | engine behaviour at far zoom; fixes confirmed live | closed
+
+- Engine behaviour, same on the local engine run (12-21): ski pistes and sea marks are picture tiles (no card), lightning is a faint 8 km grid, hurricanes are empty when no storm, Dublin and Sydney have no trains, trains show no destination. | Recorded only (rule 1); bad for a visitor but not ours | accepted
+- Street photos: the build leaves out the Mapillary token so the engine starts on KartaView; live 12-21 a photo opened at about 500 m, clicks at 2.5 km open none (engine needs a close, exact click). | docker-compose.preview.yml, tests/deploy/rebrand-dist.test.mjs | accepted
