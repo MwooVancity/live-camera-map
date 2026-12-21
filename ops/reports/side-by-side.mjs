@@ -15,6 +15,7 @@ const { LAYER_STATE_REGISTRY } = await import(pathToFileURL(resolve(root, 'gev/s
 const { LAYERS, layerHash } = await import(pathToFileURL(resolve(root, 'site/src/lib/layers.mjs')).href);
 const OURS = (process.env.OURS || 'https://live.godsatlas.com').replace(/\/$/, ''), ENGINE = (process.env.ENGINE || 'http://127.0.0.1:5173').replace(/\/$/, '');
 const only = process.argv[2] ? process.argv[2].split(',') : null;
+const [part, parts] = (process.env.SHARD || '0/1').split('/').map(Number); // CI splits the layers over several jobs
 const out = resolve(root, 'ops/reports/side-by-side'); mkdirSync(out, { recursive: true });
 const hashOf = ({ id, token }) => { const page = LAYERS.find((l) => l.id === id); return layerHash(page || { token }); }; // our list's camera when there is one, else the global default
 
@@ -35,7 +36,7 @@ const shot = async (url, path, view) => {
 const img = (f) => 'data:image/png;base64,' + readFileSync(f).toString('base64');
 const sheet = await b.newContext({ viewport: { width: 820, height: 600 } });
 const rows = [];
-for (const l of LAYER_STATE_REGISTRY) {
+for (const l of LAYER_STATE_REGISTRY.filter((_, i) => i % parts === part)) {
   if (only && !only.includes(l.id)) continue;
   const q = '/?welcome=0' + hashOf(l);
   for (const [tag, view, w] of VIEWS) try {

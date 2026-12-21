@@ -49,3 +49,5 @@ Older plan text: git history of this file. Claude never flips noindex or LAUNCH;
 ## Map rollback
 - ops/deploy/server-setup.sh keeps the previous image. Simplest: revert the commit (or old hash in ops/upstream-base.txt), run server-deploy.
 - Site rollback: Cloudflare Pages dashboard, or the rollback-drill workflow.
+- OWNER before go-live: the map has no link to godsatlas.com/privacy/ or /sources/. Adding one changes how the engine looks: say yes or no.
+- Side-by-side artifacts are side-by-side-0 to -3.
