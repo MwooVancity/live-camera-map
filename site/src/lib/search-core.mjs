@@ -3,7 +3,8 @@
 import { mapUrl } from './map-params.mjs';
 
 export const MAX_RESULTS = 10;
-export const normalize = (s) => String(s ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/['’`]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const FOLD = { ł: 'l', ø: 'o', đ: 'd', ı: 'i', ð: 'd', þ: 'th', æ: 'ae', œ: 'oe', ß: 'ss' }; // letters NFD cannot split
+export const normalize = (s) => String(s ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[łøđıðþæœß]/g, (c) => FOLD[c]).replace(/['’`]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
 // "seattle wa", "london uk": the words after a place may name its region or country, in full or by these codes
 const CODES = { ca: 'california', wa: 'washington', or: 'oregon', tx: 'texas', ga: 'georgia', ny: 'new york', bc: 'british columbia', uk: 'united kingdom', england: 'united kingdom', usa: 'united states', us: 'united states' };

@@ -30,6 +30,6 @@ jobs:
           echo "live before: $(live)  newest: $now  previous: $prev"
           test "$(live)" = "$now" || { echo "::error::live is not the newest deployment; drill stopped, nothing changed"; exit 1; }
           curl -sf -X POST -H "Authorization: Bearer $T" "$api/deployments/$prev/rollback" > /dev/null
-          sleep 20; test "$(live)" = "$prev" && echo "rolled back to $prev: OK"
+          sleep 20; test "$(live)" = "$prev" || { echo "::error::rollback to $prev did not take effect"; exit 1; }; echo "rolled back to $prev: OK"
           curl -sf -X POST -H "Authorization: Bearer $T" "$api/deployments/$now/rollback" > /dev/null
-          sleep 20; test "$(live)" = "$now" && echo "rolled forward to $now: OK"
+          sleep 20; test "$(live)" = "$now" || { echo "::error::roll forward to $now did not take effect"; exit 1; }; echo "rolled forward to $now: OK"

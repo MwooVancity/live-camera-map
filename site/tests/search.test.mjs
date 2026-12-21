@@ -22,6 +22,8 @@ for (const [q, where, lat, lon] of [['Los Angeles', 'California, United States',
 for (const [q, url] of [['earthquake', '/layers/earthquakes/'], ['ship', '/layers/ships/'], ['hurricane', '/layers/hurricanes/']])
   test(`"${q}" offers its layer page first`, () => assert.equal(top(q)?.url, url));
 
+test('normalize folds letters NFD cannot split: ł ø đ ı (Łódź, Tromsø, Đà Nẵng, Şanlıurfa)', () => { assert.equal(normalize('Łódź'), 'lodz'); assert.equal(normalize('Tromsø'), 'tromso'); assert.equal(normalize('Đà Nẵng'), 'da nang'); assert.equal(normalize('Şanlıurfa'), 'sanliurfa'); });
+
 test('nothing for gibberish, blanks and typos; at most 10; no result twice; every place says where it is', () => {
   for (const q of ['zzzzqq', '', '   ', '--', 'Sacremento']) assert.deepEqual(search(rows, q), [], q);
   for (const q of ['a', 'san', 'map', 'new']) { const r = search(rows, q); assert.ok(r.length > 0 && r.length <= 10); assert.equal(new Set(r).size, r.length); }
