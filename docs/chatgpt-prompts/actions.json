@@ -25,7 +25,7 @@
    },
    {
     "id": "M4",
-    "deleted": "proof files removed in the 12-20 host-only cut (git 19017068, 142fdf39)",
+    "deleted": "proof files deleted in earlier cuts, mostly 53bfa5a2 (Host only, 12-20); find each with git log --diff-filter=D -- <path>",
     "item": "generated 'reviewed' date not a real review",
     "decision": "do",
     "status": "done",
@@ -33,7 +33,7 @@
    },
    {
     "id": "M5",
-    "deleted": "proof files removed in the 12-20 host-only cut (git 19017068, 142fdf39)",
+    "deleted": "proof files deleted in earlier cuts, mostly 53bfa5a2 (Host only, 12-20); find each with git log --diff-filter=D -- <path>",
     "item": "share tokens must be permanent",
     "decision": "do",
     "status": "done",
@@ -41,7 +41,7 @@
    },
    {
     "id": "M6",
-    "deleted": "proof files removed in the 12-20 host-only cut (git 19017068, 142fdf39)",
+    "deleted": "proof files deleted in earlier cuts, mostly 53bfa5a2 (Host only, 12-20); find each with git log --diff-filter=D -- <path>",
     "item": "layer-looks test uses a string search of layerState.js; import the real registry",
     "decision": "do",
     "status": "done",
@@ -49,7 +49,7 @@
    },
    {
     "id": "M7",
-    "deleted": "proof files removed in the 12-20 host-only cut (git 19017068, 142fdf39)",
+    "deleted": "proof files deleted in earlier cuts, mostly 53bfa5a2 (Host only, 12-20); find each with git log --diff-filter=D -- <path>",
     "item": "aurora, spacewx, drought need charts; gbif, no2, seaice need tile entries (not points)",
     "decision": "do",
     "status": "done",
@@ -71,7 +71,7 @@
    },
    {
     "id": "M10",
-    "deleted": "proof files removed in the 12-20 host-only cut (git 19017068, 142fdf39)",
+    "deleted": "proof files deleted in earlier cuts, mostly 53bfa5a2 (Host only, 12-20); find each with git log --diff-filter=D -- <path>",
     "item": "warning areas reduced to centre points",
     "decision": "do",
     "status": "done",
@@ -86,7 +86,7 @@
    },
    {
     "id": "P1",
-    "deleted": "proof files removed in the 12-20 host-only cut (git 19017068, 142fdf39)",
+    "deleted": "proof files deleted in earlier cuts, mostly 53bfa5a2 (Host only, 12-20); find each with git log --diff-filter=D -- <path>",
     "item": "Prompt 1: per-layer visual parity matrix vs the real renderer",
     "decision": "do",
     "status": "done",
@@ -101,7 +101,7 @@
    },
    {
     "id": "P3",
-    "deleted": "proof files removed in the 12-20 host-only cut (git 19017068, 142fdf39)",
+    "deleted": "proof files deleted in earlier cuts, mostly 53bfa5a2 (Host only, 12-20); find each with git log --diff-filter=D -- <path>",
     "item": "Prompt 3: real runtime engine layer inventory (39 state ids, 34 layer folders)",
     "decision": "do",
     "status": "done",
@@ -109,7 +109,7 @@
    },
    {
     "id": "P4",
-    "deleted": "proof files removed in the 12-20 host-only cut (git 19017068, 142fdf39)",
+    "deleted": "proof files deleted in earlier cuts, mostly 53bfa5a2 (Host only, 12-20); find each with git log --diff-filter=D -- <path>",
     "item": "Prompt 4: sub-layers, switches, sliders vs what the Data Library manifest can express",
     "decision": "do",
     "status": "done",
@@ -138,7 +138,7 @@
    },
    {
     "id": "P8",
-    "deleted": "proof files removed in the 12-20 host-only cut (git 19017068, 142fdf39)",
+    "deleted": "proof files deleted in earlier cuts, mostly 53bfa5a2 (Host only, 12-20); find each with git log --diff-filter=D -- <path>",
     "item": "Prompt 8: freshness and failure handling",
     "decision": "do",
     "status": "done",
@@ -146,7 +146,7 @@
    },
    {
     "id": "P9",
-    "deleted": "proof files removed in the 12-20 host-only cut (git 19017068, 142fdf39)",
+    "deleted": "proof files deleted in earlier cuts, mostly 53bfa5a2 (Host only, 12-20); find each with git log --diff-filter=D -- <path>",
     "item": "Prompt 9: per-host politeness budget for every importer",
     "decision": "do",
     "status": "done",
@@ -189,7 +189,7 @@
    },
    {
     "id": "P15",
-    "deleted": "proof files removed in the 12-20 host-only cut (git 19017068, 142fdf39)",
+    "deleted": "proof files deleted in earlier cuts, mostly 53bfa5a2 (Host only, 12-20); find each with git log --diff-filter=D -- <path>",
     "item": "Prompt 15: weekly gap report",
     "decision": "do",
     "status": "done",
@@ -211,7 +211,7 @@
    },
    {
     "id": "G8",
-    "deleted": "proof files removed in the 12-20 host-only cut (git 19017068, 142fdf39)",
+    "deleted": "proof files deleted in earlier cuts, mostly 53bfa5a2 (Host only, 12-20); find each with git log --diff-filter=D -- <path>",
     "item": "prototype one line, one polygon, one tile, one time layer in the pinned engine",
     "decision": "do",
     "status": "done",
@@ -226,7 +226,7 @@
    },
    {
     "id": "G15",
-    "deleted": "proof files removed in the 12-20 host-only cut (git 19017068, 142fdf39)",
+    "deleted": "proof files deleted in earlier cuts, mostly 53bfa5a2 (Host only, 12-20); find each with git log --diff-filter=D -- <path>",
     "item": "is our camera feed connected to the engine CCTV pack",
     "decision": "do",
     "status": "done",
@@ -360,7 +360,7 @@
   "2026-12-11-parity-and-refactor.md": [
    {
     "id": "Q1",
-    "deleted": "proof files removed in the 12-20 host-only cut (git 19017068, 142fdf39)",
+    "deleted": "proof files deleted in earlier cuts, mostly 53bfa5a2 (Host only, 12-20); find each with git log --diff-filter=D -- <path>",
     "item": "Remove LayerGlobe.astro (second renderer) from layers/[silo].astro and layers/[silo]/[layer].astro; keep SEO page + link to /map/; delete layer-data/[id].json.js only when no consumer",
     "decision": "do",
     "status": "done",
@@ -375,7 +375,7 @@
    },
    {
     "id": "Q3",
-    "deleted": "proof files removed in the 12-20 host-only cut (git 19017068, 142fdf39)",
+    "deleted": "proof files deleted in earlier cuts, mostly 53bfa5a2 (Host only, 12-20); find each with git log --diff-filter=D -- <path>",
     "item": "Browser parity test of every connected destination on desktop AND 390 px phone: right layer/token, features drawn, card + source link, legend, empty state, no JS errors",
     "decision": "do",
     "status": "done",
@@ -418,7 +418,7 @@
    },
    {
     "id": "Q9",
-    "deleted": "proof files removed in the 12-20 host-only cut (git 19017068, 142fdf39)",
+    "deleted": "proof files deleted in earlier cuts, mostly 53bfa5a2 (Host only, 12-20); find each with git log --diff-filter=D -- <path>",
     "item": "Prototype four representations (point, line, polygon, raster tile); exporter emits tile entries and uses engine library colorBy legends",
     "decision": "do",
     "status": "done",
@@ -426,7 +426,7 @@
    },
    {
     "id": "Q10",
-    "deleted": "proof files removed in the 12-20 host-only cut (git 19017068, 142fdf39)",
+    "deleted": "proof files deleted in earlier cuts, mostly 53bfa5a2 (Host only, 12-20); find each with git log --diff-filter=D -- <path>",
     "item": "Pass source timestamps through to globe rows and cards for every library dataset",
     "decision": "do",
     "status": "done",
@@ -455,7 +455,7 @@
    },
    {
     "id": "Q14",
-    "deleted": "proof files removed in the 12-20 host-only cut (git 19017068, 142fdf39)",
+    "deleted": "proof files deleted in earlier cuts, mostly 53bfa5a2 (Host only, 12-20); find each with git log --diff-filter=D -- <path>",
     "item": "Regenerate data/gev-parity.json against the pinned engine (it says complete:false, 2026-11-24)",
     "decision": "do",
     "status": "done",
@@ -463,7 +463,7 @@
    },
    {
     "id": "Q15",
-    "deleted": "proof files removed in the 12-20 host-only cut (git 19017068, 142fdf39)",
+    "deleted": "proof files deleted in earlier cuts, mostly 53bfa5a2 (Host only, 12-20); find each with git log --diff-filter=D -- <path>",
     "item": "Never restore removed native mappings just to raise a count",
     "decision": "do",
     "status": "done",
@@ -480,7 +480,7 @@
   "2026-12-12-host-rate-limits.md": [
    {
     "id": "H1",
-    "deleted": "proof files removed in the 12-20 host-only cut (git 19017068, 142fdf39)",
+    "deleted": "proof files deleted in earlier cuts, mostly 53bfa5a2 (Host only, 12-20); find each with git log --diff-filter=D -- <path>",
     "item": "One request at a time is not a rate: space requests by each host published limit",
     "decision": "do",
     "status": "done",
@@ -495,7 +495,7 @@
    },
    {
     "id": "H3",
-    "deleted": "proof files removed in the 12-20 host-only cut (git 19017068, 142fdf39)",
+    "deleted": "proof files deleted in earlier cuts, mostly 53bfa5a2 (Host only, 12-20); find each with git log --diff-filter=D -- <path>",
     "item": "Verify the limits ChatGPT named that I could not open: iNaturalist (403), adsb.lol 500/day, EIA, NWS alerts 30 s, other 511 hosts, which hosts sit behind api.data.gov",
     "decision": "do",
     "status": "done",
@@ -547,7 +547,7 @@
    },
    {
     "id": "A7",
-    "deleted": "proof files removed in the 12-20 host-only cut (git 19017068, 142fdf39)",
+    "deleted": "proof files deleted in earlier cuts, mostly 53bfa5a2 (Host only, 12-20); find each with git log --diff-filter=D -- <path>",
     "item": "Source-time test checks freshness (max age per layer), not only that a time exists",
     "decision": "do",
     "status": "done",
@@ -555,7 +555,7 @@
    },
    {
     "id": "A8",
-    "deleted": "proof files removed in the 12-20 host-only cut (git 19017068, 142fdf39)",
+    "deleted": "proof files deleted in earlier cuts, mostly 53bfa5a2 (Host only, 12-20); find each with git log --diff-filter=D -- <path>",
     "item": "Acceptance for a layer = its own browser draw + card, never the open-globe 4/4 test",
     "decision": "do",
     "status": "done",
