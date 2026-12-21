@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readPages } from './helpers.mjs';
-import { LAYERS, layerPage, layerUrl, layerHash } from '../src/lib/layers.mjs';
+import { LAYERS, layerPage, layerUrl } from '../src/lib/layers.mjs';
 
 const pages = readPages(), text = (s) => s.replaceAll('&amp;', '&').replaceAll('&#38;', '&').replaceAll('&#39;', "'");
 test('one page per engine layer, and no other layer page', () => {

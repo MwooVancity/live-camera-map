@@ -10,7 +10,7 @@ const body = page.split('---').slice(2).join('---');
 
 test('#1 one main action under the intro, above the globe frame', () => {
   const cta = body.indexOf('<a class="cta" href={layerUrl(l)}>Open on the 3D globe</a>');
-  assert.ok(cta > body.indexOf('{l.lead}') && true, 'main action after the intro');
+  assert.ok(cta > body.indexOf('{l.lead}'), 'main action after the intro');
 });
 test('#2 /map/ shows only the last stage reached: "Globe drawn" never before gev:ready', () => {
   const ev = () => { const h = {}; return { addEventListener: (t, f) => { (h[t] ||= []).push(f); }, fire: (t, e = {}) => h[t]?.forEach((f) => f(e)) }; };
