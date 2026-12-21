@@ -23,10 +23,14 @@ const b = await chromium.launch({ args: process.env.CI ? ['--use-angle=swiftshad
 const VIEWS = [['', { viewport: { width: 1280, height: 800 } }, 1260], ['-phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 }, 390]];
 const failed = []; // a page that did not load or a picture not taken: listed in index.txt and the run turns red
 const shot = async (url, path, view) => {
-  const ctx = await b.newContext(view), p = await ctx.newPage();
-  await p.goto(url, { waitUntil: 'load', timeout: 45000 }).catch((e) => failed.push(`${path.split('/').pop()}: page did not load (${String(e.message).split('\n')[0]})`));
-  await p.waitForTimeout(18000);
-  await p.screenshot({ path }); await ctx.close();
+  const ctx = await b.newContext(view);
+  try {
+    const p = await ctx.newPage(), name = path.split('/').pop();
+    const res = await p.goto(url, { waitUntil: 'load', timeout: 45000 }).catch((e) => { failed.push(`${name}: page did not load (${String(e.message).split('\n')[0]})`); });
+    if (res && res.status() >= 400) failed.push(`${name}: page answered HTTP ${res.status()}`);
+    await p.waitForTimeout(18000);
+    await p.screenshot({ path });
+  } finally { await ctx.close(); }
 };
 const img = (f) => 'data:image/png;base64,' + readFileSync(f).toString('base64');
 const sheet = await b.newContext({ viewport: { width: 820, height: 600 } });
@@ -38,8 +42,10 @@ for (const l of LAYER_STATE_REGISTRY) {
     const a = `${out}/${l.id}${tag}-ours.png`, e = `${out}/${l.id}${tag}-engine.png`;
     await shot(OURS + q, a, view); await shot(ENGINE + q, e, view);
     const pg = await sheet.newPage();
+    try {
     await pg.setContent(`<body style="margin:0;background:#222;color:#fff;font:16px sans-serif"><div style="display:inline-flex;gap:20px;padding:10px"><div><div>OURS: ${l.id}</div><img src="${img(a)}" width="${w}"></div><div><div>ENGINE: ${l.id}</div><img src="${img(e)}" width="${w}"></div></div>`);
-    await pg.screenshot({ path: `${out}/${l.id}${tag}-SIDE-BY-SIDE.png`, fullPage: true }); await pg.close();
+    await pg.screenshot({ path: `${out}/${l.id}${tag}-SIDE-BY-SIDE.png`, fullPage: true });
+    } finally { await pg.close(); }
   } catch (e) { failed.push(`${l.id}${tag}: ${String(e.message).split('\n')[0]}`); } // one bad layer never loses the others
   rows.push(`${l.id}\t${LAYERS.some((x) => x.id === l.id) ? 'has a page' : 'NO PAGE'}`); console.log('pair', l.id);
 }

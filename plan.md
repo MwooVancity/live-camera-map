@@ -70,6 +70,6 @@ fresh ChatGPT review GO-AFTER (docs/chatgpt-prompts/2026-12-21-go-live-review.md
     this laptop's Chrome uses the Intel UHD (renderer string read); five layers loaded with 0 page errors; not a phone or discrete-GPU sign-off.
 - RELEASE IDENTITY 12-21: site built from 6c0266d2 (production run 50850945964); map built from 57d27374 (server-deploy run 50842133152; later commits, e.g. the rebrand phrases 05b8c1e2, are on main but not deployed to the map yet); engine pin c2f42cc0; rollback drill run 50868289800 OK.
 - Surprise 12-21: the scheduled gev-update had not run by 18:12 UTC (newest run 12-20 15:16; earlier days started 15:01 to 15:48). Look again next hour; its pin job runs only on a schedule event.
-- Visitor-journey check runs after each deploy (ops/deploy/journey.mjs); side-by-side pictures (ops/reports/side-by-side.mjs, CLAUDE.md rule 1) after map changes and before go-live.
+- Visitor-journey check runs after each deploy (ops/deploy/journey.mjs); side-by-side pictures (ops/reports/side-by-side.mjs, CLAUDE.md rule 1) after map changes and before go-live; hook-truth still asks for ops/reports/layer-walk.mjs before any 'layers ready' claim.
 - Esri map stills may not be used as pictures on pages. A 403 or 429 is never retried.
 - Older plans: git history of this file.
