@@ -158,3 +158,14 @@ test('the camera site stays deleted: no camera, road, corridor, pass, status, sa
   for (const d of ['saved', 'status', 'near']) { assert.ok(!pages.has(`/${d}/`), d); assert.ok(red.includes(`\n/${d}/ /`), d); }
   for (const l of red.split('\n').filter((x) => x.startsWith('/'))) { const to = l.split(/\s+/)[1]; assert.ok(pages.has(to), `redirect goes to ${to}, which is not a built page`); }
 });
+
+test('no redirect shadows a built page: a Cloudflare Pages redirect runs before the file, and a splat (*) also matches the bare folder (bike share page, 12-21)', () => {
+  const red = readFileSync('public/_redirects', 'utf8').replaceAll('\r\n', '\n');
+  const rules = red.split('\n').filter((x) => x.startsWith('/')).map((l) => l.split(/\s+/)[0]);
+  const hits = [];
+  for (const path of pages.keys()) for (const src of rules) {
+    const re = new RegExp('^' + src.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/:[A-Za-z]+/g, '[^/]+') + '$');
+    if (re.test(path)) hits.push(`${src} shadows ${path}`);
+  }
+  assert.deepEqual(hits, []);
+});

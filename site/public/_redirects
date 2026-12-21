@@ -15,7 +15,6 @@
 # Our own layers and lists deleted 2026-12-20 (host-only): one page per engine layer now.
 /engine-data/* /layers/ 301
 /data/* /sources/ 301
-/layers/bike-share/* /layers/ 301
 /layers/fuel-france/* /layers/ 301
 /layers/hazards/wildfire-map /layers/wildfire-outlines/ 301
 /layers/hazards/wildfire-map/ /layers/wildfire-outlines/ 301
