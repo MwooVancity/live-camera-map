@@ -8,6 +8,17 @@ Rules: CLAUDE.md. What it must be: SPEC.md. How it is built: ARCHITECTURE.md. Lo
 "we are not going live until we are sure we have nothing left to do. That our site is literally like an engine" and "only I can say the site is now due index or live index."
 Claude never flips noindex or LAUNCH. Order: 1 the list below; 2 bug review clean; 3 ChatGPT says GO; 4 Mike says go live.
 
+## RESUME HERE (written 12-21 night; a fresh session starts from this, then reads Next below)
+- THE RULE (CLAUDE.md 1, owner 12-21): when the engine adds or changes a layer, add its page (site/src/lib/layers.mjs) and look at a side-by-side picture: ours on the left, the engine run in a terminal on the right. That rule replaces the old long rules.
+- The engine reference is the engine run in a terminal, at our pin: npm --prefix gev run dev -- --port 5173 --host 127.0.0.1 (launch.json name gev-dev). Never edit gev/. It has no API keys, so key-based layers (fires, flights) show KEY REQUIRED there while ours has data: expected. godseyeview.ai is not the reference.
+- The tool: node ops/reports/side-by-side.mjs [layer-id,id] writes ops/reports/side-by-side/<id>-SIDE-BY-SIDE.png for every layer the engine registers (39, so a new layer is included before it has a page). .github/workflows/side-by-side.yml runs it after each map deploy (never run in CI yet: unproven).
+  A machine cannot judge 'looks the same' (live data differs on every load): open each picture and look, or give a fresh critic the pair. Evidence from today (qa-bug-hunt/evidence/, git-ignored) may be gone; rerun.
+- Layer pages are text plus one button to the full map (d6d8babf; deployed run 50877763766). Read live: fire page 0 iframes, button opens the full map with data on desktop. Buttons on the other 26 layers all opened the map with the layer token and 0 page errors, but no picture of them was judged yet.
+- Engine registers 39 layers, 27 have pages; the other 12 (list NO_PAGE_YET in tests/registry/layer-links-engine.test.mjs) have no recorded decision: OWNER decide page or none. A new engine layer turns that test red and names it (never blocks an update).
+- Pin job: gev-update/pin failed 12-21 (push rejected, two writers); fixed f4a96bb6 (rebase before push), unproven until the next scheduled run (daily around 15:00 UTC). Layer-page footer still says 'tap to load a globe': stale text in site/src/layouts/Base.astro.
+- Ponytail audit 12-21 (more to delete): wording-only tests (17 deleted), then these need the OWNER's own yes because they are guard hooks on Claude itself: hook-truth, hook-prompt, ci-state, selftest, hook-pretool shrink to the engine-folder block only, page-gate shrink, ops/budget, commit-msg. Never remove them without Mike's yes.
+- Also held for Mike: licence rows (gate finding P9-3, Irish Rail, Carris, NOAA, Acartia, OpenSky before ads), his email in public git history, real phone and GPU test, go live word. Claude never flips noindex or LAUNCH.
+
 ## Where it stands (12-21)
 - Hosting only: the engine plus one short page per layer. Everything of our own was cut 12-20 (git 19017068 cameras, 142fdf39 layers and lists). The engine updates itself daily (gev-update.yml; what an update needs from us: ops/engine-needs.md).
 - godseyeview.ai now needs an invite for its globe; ours needs none. Owner 12-20: "Of course we need to launch this site." Settled, do not ask again.

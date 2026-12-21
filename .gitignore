@@ -36,3 +36,4 @@ ops/reports/layer-walk/
 *.keystore
 .env.*
 !.env.example
+ops/reports/side-by-side/
