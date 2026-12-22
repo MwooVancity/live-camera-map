@@ -122,3 +122,10 @@ test('nginx year-long cache rule matches renamed and plain hashed assets, not un
   assert.ok(!re.test('200 /assets/logo.svg'), 'unhashed file stays default');
   assert.ok(!re.test('404 /assets/index-NDH4N-Qp-gaa5df1891.js'), 'never cache a 404');
 });
+
+import('node:test').then(({ test }) => test('the map proxy tells browsers to use https only', async () => {
+  const { readFileSync } = await import('node:fs');
+  const conf = readFileSync(new URL('../../ops/proxy/nginx.allowlist.conf', import.meta.url), 'utf8');
+  const { default: a } = await import('node:assert/strict');
+  a.match(conf, /\n\s*add_header Strict-Transport-Security "max-age=\d{7,}" always;/);
+}));
