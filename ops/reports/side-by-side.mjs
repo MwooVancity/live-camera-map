@@ -17,19 +17,23 @@ const OURS = (process.env.OURS || 'https://live.godsatlas.com').replace(/\/$/, '
 const only = process.argv[2] ? process.argv[2].split(',') : null;
 const [part, parts] = (process.env.SHARD || '0/1').split('/').map(Number); // CI splits the layers over several jobs
 const out = resolve(root, 'ops/reports/side-by-side'); mkdirSync(out, { recursive: true });
-const hashOf = ({ id, token }) => { const page = LAYERS.find((l) => l.id === id); return layerHash(page || { token }); }; // our list's camera when there is one, else the global default
+// places where a layer has something to draw (our list has none for it, or its own shows nothing)
+const CAM = { military: [36, -115, 900000], 'military-awareness': [36, -115, 900000], 'gnss-integrity': [55, 20, 1500000], 'alpr-cameras': [33.75, -84.39, 8000], traffic: [51.5074, -0.1278, 3000], shipwrecks: [51, 1.5, 500000], 'bhote-koshi-locator': [27.9, 85.95, 40000], 'recent-imagery': [49.28, -123.12, 30000] };
+const hashOf = ({ id, token }) => { const page = LAYERS.find((l) => l.id === id); return layerHash(CAM[id] ? { token, at: CAM[id] } : page || { token }); }; // else our list's camera, else the global default
 
 const b = await chromium.launch({ args: process.env.CI ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : ['--use-angle=d3d11'] });
 // CLAUDE.md 1: phone and desktop. The desktop files keep the plain name; phone files end in -phone.
 const VIEWS = [['', { viewport: { width: 1280, height: 800 } }, 1260], ['-phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 }, 390]];
 const failed = []; // a page that did not load or a picture not taken: listed in index.txt and the run turns red
-const shot = async (url, path, view) => {
+const shot = async (url, path, view, id) => {
   const ctx = await b.newContext(view);
   try {
     const p = await ctx.newPage(), name = path.split('/').pop();
     const res = await p.goto(url, { waitUntil: 'load', timeout: 45000 }).catch((e) => { failed.push(`${name}: page did not load (${String(e.message).split('\n')[0]})`); });
     if (res && res.status() >= 400) failed.push(`${name}: page answered HTTP ${res.status()}`);
-    await p.waitForTimeout(18000);
+    // ready = loading screen gone and the layer counts something, at most 60 s; an empty or failed layer is pictured after that
+    await p.waitForFunction((id) => document.getElementById('loading-screen')?.classList.contains('hidden') !== false && window.__godsEyeView?.dataManager?.getAll().some((l) => l.id === id && l.stats?.count > 0), id, { timeout: 60000, polling: 1000 }).catch(() => {});
+    await p.waitForTimeout(8000);
     await p.addStyleTag({ content: '#gev-stories #hPop{display:none!important}' }).catch(() => {}); // the engine's Stories pop-up (ours hides it the same way); a click missed it when it came late
     await p.screenshot({ path });
   } finally { await ctx.close(); }
@@ -42,7 +46,7 @@ for (const l of LAYER_STATE_REGISTRY.filter((_, i) => i % parts === part)) {
   const q = '/?welcome=0' + hashOf(l);
   for (const [tag, view, w] of VIEWS) try {
     const a = `${out}/${l.id}${tag}-ours.png`, e = `${out}/${l.id}${tag}-engine.png`;
-    await shot(OURS + q, a, view); await shot(ENGINE + q, e, view);
+    await shot(OURS + q, a, view, l.id); await shot(ENGINE + q, e, view, l.id);
     const pg = await sheet.newPage();
     try {
     await pg.setContent(`<body style="margin:0;background:#222;color:#fff;font:16px sans-serif"><div style="display:inline-flex;gap:20px;padding:10px"><div><div>OURS: ${l.id}</div><img src="${img(a)}" width="${w}"></div><div><div>ENGINE: ${l.id}</div><img src="${img(e)}" width="${w}"></div></div>`);
