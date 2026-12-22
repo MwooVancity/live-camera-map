@@ -11,7 +11,7 @@ const camId = (r) => r.cameraSourceId || r.id.replace(/-cameras$/, '');
 const camRegistry = new Set(j('data/camera-registry/sources.json').map((s) => s.id));
 const allowed = new Set(rows.filter((r) => r.imagePermission?.status === 'allowed').map(camId).filter((id) => camRegistry.has(id)));
 // map-server picture route prefix per camera source (engine frame ids)
-const PREFIX = { 'iceland-vegagerdin': 'is-vegagerdin-', 'hongkong-traffic': 'hk-' };
+const PREFIX = { 'iceland-vegagerdin': 'is-vegagerdin-', 'hongkong-traffic': 'hk-', 'usgs-hivis': 'usgs-hivis-' };
 
 test('camera registry: image_redistribution allowed exactly for permission rows allowed', () => {
   const reg = new Set(j('data/camera-registry/sources.json').filter((s) => s.permissions?.image_redistribution === 'allowed').map((s) => s.id));

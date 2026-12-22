@@ -179,7 +179,7 @@
     },
     {
       "id": "cctv-frame-licensed",
-      "pattern": "^/api/cctv/frame/(is-vegagerdin-|hk-)[A-Za-z0-9_.-]+(\\?.*)?$",
+      "pattern": "^/api/cctv/frame/(is-vegagerdin-|hk-|usgs-hivis-)[A-Za-z0-9_.-]+(\\?.*)?$",
       "probe": "/api/cctv/frame/hk-k101f",
       "expect": [
         200

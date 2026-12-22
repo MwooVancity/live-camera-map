@@ -14,6 +14,6 @@ We host the God's Eye View engine (`gev/`, never edited), free. Start with `plan
 5. Never commit secrets. Never retry a 429/403. Never replace good data with empty or partial. Never show "God's Eye".
 6. Engine fault: one line in plan.md, tell Mike, no workaround. Never block an engine update; red CI is fixed the same day.
 7. plan.md is yours to run: add, delete, trim, edit, re-order so Next is in the order you judge smartest (deadlines, go-live blockers, the rest).
-   Do it at session start and after every batch, without asking. Deleted text stays in git history.
+   Do it at session start and after every batch, without asking. Never drop an OWNER item or an open engine fault. Deleted text stays in git history.
 
 Delete any other rule or check unless it protects one of these.

@@ -6,10 +6,9 @@ Host the engine. Check: side-by-side with the local engine (`node ops/reports/si
 Order: deadlines, then what blocks go-live, then the rest. Put a new item in its place, not at the bottom.
 1. OWNER before 2026-12-24: turn on GitHub two-factor (github.com/settings/security) or the account is restricted.
 2. OWNER make a free API client at opensky-network.org and add its two codes as GitHub secrets OPENSKY_CLIENT_ID and OPENSKY_CLIENT_SECRET (flights are 429 without them; wiring is in).
-3. WAITING 2026-12-22 on: the full-pass tester agent, running now. CLAUDE full lost-visitor pass on live phone size, screenshots only, every control and layer; ours vs engine; change nothing.
-4. OWNER say yes or no: a privacy link on the map.
-5. OWNER paste the "Gods Atlas" Mapillary token into GitHub secret MAPILLARY_CLIENT_TOKEN, or leave street photos on KartaView.
-6. OWNER real phone test, then say "go live" (ChatGPT 12-21: GO if the phone test passes, docs/chatgpt-prompts/2026-12-22-go-live-2.md; noindex until then).
+3. OWNER say yes or no: a privacy link on the map.
+4. OWNER paste the "Gods Atlas" Mapillary token into GitHub secret MAPILLARY_CLIENT_TOKEN, or leave street photos on KartaView.
+5. OWNER real phone test, then say "go live" (ChatGPT 12-21: GO if the phone test passes, docs/chatgpt-prompts/2026-12-22-go-live-2.md; noindex until then).
 
 ## Facts to keep
 - Before any ads: switch off the non-commercial sources (data/owner-approvals.json, data/source-permissions.json); Open Waters is ad-free only.
@@ -26,3 +25,6 @@ Order: deadlines, then what blocks go-live, then the rest. Put a new item in its
 - 12-22 live, phone size: Spain, Illinois, Singapore camera pins show (7,350 total). Illinois picture answered 403 by our proxy though its row allows use; /api/terrain/heights answered 502 and 429. Not tapped, not compared with the engine.
 - 12-22 NOT caught by my tests: on a phone the search box's keyboard hides the Layers tab and it shows no full layer list (owner got stuck); Tools/Authoring panels draw over the layer list (not compared with engine); flights once said "Updated 4 h ago". Engine screens, no workaround (rule 6).
 - 12-22 first lost-visitor test (emulated phone): camera picture takes 12+ taps; Tools/Authoring boxes show layer rows through them (engine boxes are solid); globe button is not "back to start"; random "LOAD FAILED"; "GEV news" label shows (brand).
+- Open engine-update work (backlog): ops/engine-needs.md.
+- 12-22 full phone pass (emulated; agent scratchpad/visitor): 429 flights; chat 403; Tools boxes over list; name+Enter flies to wrong place (engine too); London cameras empty; landscape layout broken; military+GNSS 502; traffic "SIMULATED".
+- 12-22 camera pictures: only rows with image allowed are served (USGS, Iceland, Hong Kong); Luxembourg, Illinois, Spain, Singapore stay closed (image unverified, no owner approval). USGS pictures passed from 12-22 (owner: "Yes"); check one on live after the map deploy.

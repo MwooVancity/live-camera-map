@@ -300,5 +300,30 @@
     "license": "Public Domain (dataset licence); City of Austin Open Data Terms of Use",
     "licenseUrl": "https://data.austintexas.gov/stories/s/ranj-cccq",
     "reviewedAt": "2026-11-24"
+  },
+  {
+    "id": "usgs-hivis",
+    "name": "USGS river and stream cameras (HIVIS)",
+    "status": "active",
+    "api": {
+      "auth": "none",
+      "rateLimit": "one request for the camera list per refresh, by the engine",
+      "docsUrl": "https://api.waterdata.usgs.gov/docs/nims/"
+    },
+    "permissions": {
+      "metadata_commercial": "allowed",
+      "image_display": "allowed",
+      "image_caching": "unverified",
+      "image_redistribution": "allowed",
+      "image_redistribution_evidence": {
+        "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+        "quote": "USGS-authored or produced data and information are considered to be in the U.S. Public Domain.",
+        "readOn": "2026-12-08"
+      }
+    },
+    "attribution": "River cameras: U.S. Geological Survey (HIVIS)",
+    "license": "U.S. public domain",
+    "licenseUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+    "reviewedAt": "2026-12-08"
   }
 ]

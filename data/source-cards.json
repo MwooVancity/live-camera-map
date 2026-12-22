@@ -1,6 +1,7 @@
 {
   "note": "Maps each camera registry source id (data/camera-registry/sources.json) to the id of its row in data/source-permissions.json. Read by site/src/pages/sources/index.astro and tested by site/tests/sources.test.mjs. Caltrans has no camera-specific row, so it maps to the publisher-level row (status unverified).",
   "map": {
+    "usgs-hivis": "usgs-hivis",
     "odot-tripcheck": "world-camera-image-subset-2-230-locations",
     "mlit-river": "mlit-river-cameras-1-054-locations",
     "montreal-osm-cameras": "qu-bec-cctv-source-catalog-1-120-locations",
