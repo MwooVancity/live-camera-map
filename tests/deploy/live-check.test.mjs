@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { pageProblems, siteProblems, PAGES } from '../../ops/deploy/live-check.mjs';
+import { pageProblems, siteProblems, frontDoorProblems, FRONT_DOOR } from '../../ops/deploy/live-check.mjs';
 
 const hidden = (body) => `<html><head><meta name="robots" content="noindex,nofollow" /><title>God's Atlas</title></head><body>${body}</body></html>`;
 test('a clean hidden page passes', () => assert.deepEqual(pageProblems('/', 200, hidden('<p>map</p>'), undefined), []));
@@ -23,7 +23,8 @@ test('site state: live', () => {
   assert.ok(siteProblems('User-agent: *\nDisallow: /\n', full, 404, 'live').length);
   assert.ok(siteProblems('', empty, 404, 'live').length);
 });
-test('"/" is the layer list: checked like any page, a forward or error fails', () => {
-  assert.ok(PAGES.includes('/'));
-  assert.ok(pageProblems('/', 302, '', undefined).length);
+test('the front door must forward to the engine', () => {
+  assert.deepEqual(frontDoorProblems(302, FRONT_DOOR), []);
+  assert.ok(frontDoorProblems(200, null).length);
+  assert.ok(frontDoorProblems(302, 'https://example.org/').length);
 });

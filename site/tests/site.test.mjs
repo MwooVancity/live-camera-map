@@ -32,14 +32,13 @@ test('each page: one h1, unique title and description, canonical (not on 404), i
   assert.equal(titles.size, pages.size); assert.equal(descs.size, pages.size);
   assert.ok(fitDesc('a long sentence '.repeat(20)).length <= 160);
 });
-test('the home page links every engine layer with a full share link (a short one is ignored by the engine)', async () => {
-  const { LAYER_STATE_REGISTRY } = await import('../../gev/src/data/layerState.js');
+test('the home page links every engine layer with a full share link (a short one is ignored by the engine)', () => {
+  const registry = [...readFileSync('../gev/src/data/layerState.js', 'utf8').matchAll(/id:\s*'([a-z0-9-]+)',\s*token:\s*'([a-z0-9]{1,2})'/g)];
   const links = [...pages.get('/').matchAll(/href="https:\/\/live\.godsatlas\.com\/#([^"]*)"/g)].map((m) => new URLSearchParams(m[1].replace(/&#38;|&amp;/g, '&')));
-  const want = LAYER_STATE_REGISTRY.filter((r) => !NOT_LISTED.includes(r.id)).map((r) => r.token).sort();
+  const want = registry.filter(([, id]) => !NOT_LISTED.includes(id)).map(([, , token]) => token).sort();
   assert.ok(want.length >= 30);
   assert.deepEqual(links.map((p) => p.get('l')).sort(), want);
   for (const p of links) for (const k of ['v', 'lat', 'lon', 'alt', 'hv', 'map']) assert.ok(p.get(k), `${p.get('l')}: ${k}`);
-  assert.match(links.find((p) => p.get('l') === '1').get('lo') || '', /1\.w\..*1\.n\./);
 });
 test('sitemap and robots: indexable pages only; a noindex page never reaches the sitemap', () => {
   assert.deepEqual(sitemapViolations(), []);

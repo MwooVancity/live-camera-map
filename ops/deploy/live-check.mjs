@@ -2,7 +2,8 @@
 // Fetches a few real pages ONE AT A TIME, no retries. Usage: node ops/deploy/live-check.mjs [base] (env LAUNCH: "live" or not)
 import { fileURLToPath } from 'node:url';
 
-export const PAGES = ['/', '/sources/', '/about/', '/privacy/'];
+export const PAGES = ['/sources/', '/about/', '/privacy/'];
+export const FRONT_DOOR = 'https://live.godsatlas.com/'; // "/" forwards to the engine (site/public/_redirects)
 export const MISSING = '/live-check-no-such-page-404/';
 const BRAND = /god.?s\s*eye/i; // covers text, attributes and iframe title="..."
 const NOINDEX = /<meta[^>]+name=["']robots["'][^>]*content=["'][^"']*noindex/i;
@@ -16,6 +17,7 @@ export function pageProblems(path, status, html, launch) {
   if (launch !== 'live' && status === 200 && !hidden) p.push(`${path}: no noindex meta while hidden`);
   return p;
 }
+export const frontDoorProblems = (status, location) => (status === 302 && location === FRONT_DOOR ? [] : [`/: expected 302 to ${FRONT_DOOR}, got ${status} ${location}`]);
 export function siteProblems(robots, sitemap, missingStatus, launch) {
   const p = [];
   if (missingStatus !== 404) p.push(`${MISSING}: expected 404, got ${missingStatus}`);
@@ -39,6 +41,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   };
   const p = [];
   for (const path of PAGES) { const r = await get(path); p.push(...pageProblems(path, r.status, r.text, launch)); }
+  try { const r = await fetch(base + '/', { redirect: 'manual', signal: AbortSignal.timeout(30000) }); p.push(...frontDoorProblems(r.status, r.headers.get('location'))); }
+  catch (e) { p.push('/: ' + e.message); }
   const miss = await get(MISSING);
   if (BRAND.test(miss.text)) p.push(`${MISSING}: shows the banned brand words`);
   const robots = await get('/robots.txt'), sitemap = await get('/sitemap.xml');

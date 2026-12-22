@@ -3,7 +3,7 @@
 import Base from '../layouts/Base.astro';
 import { SITE_NAME } from '../config.mjs';
 import { homeGroups } from '../lib/home.mjs';
-const groups = await homeGroups();
+const groups = homeGroups();
 const count = groups.reduce((n, g) => n + g.layers.length, 0);
 ---
 <Base title={`Live world map: pick a layer | ${SITE_NAME}`} description={`Pick one of ${count} map layers and open it on a 3D globe: flights, ships, satellites, weather, earthquakes and more. Free, no account.`} route="/">
