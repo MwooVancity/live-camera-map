@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { rebrandDist, shipLicence } from '../../ops/deploy/rebrand-dist.mjs';
+import { rebrandDist, shipLicence, FIRST_VISIT_JS } from '../../ops/deploy/rebrand-dist.mjs';
 
 test('changed assets and every file pointing at them get new names; untouched files keep theirs', () => {
   const d = mkdtempSync(join(tmpdir(), 'rb-'));
@@ -230,4 +230,28 @@ test('the Layers tab is green in the built page, and the engine still marks its 
   assert.match(readFileSync(join(d, 'index.html'), 'utf8'), /\[data-mobile-sheet="layers"\][^}]*color:#2bff88/);
   const src = new URL('../../gev/src/', import.meta.url);
   assert.ok(readdirSync(src, { recursive: true }).filter((f) => /\.(vue|js)$/.test(f) && !/\.test\./.test(f)).some((f) => readFileSync(new URL(String(f).replaceAll('\\', '/'), src), 'utf8').includes('data-mobile-sheet')));
+});
+test('first phone visit: the layer list opens once, after the welcome card, and never for a shared link', () => {
+  const run = ({ hash = '', search = '', stored = null, card = false, open = null, ticks = 5, stillLoading = false }) => {
+    let clicks = 0, fn = null; const store = new Map(stored ? [['ga:layers-shown', stored]] : []);
+    const vis = { getClientRects: () => [1] };
+    const tab = { ...vis, click: () => clicks++ };
+    const loading = { ...vis, classList: { contains: (c) => c === 'hidden' && !stillLoading } };
+    const document = { querySelector: () => tab, getElementById: (id) => (id === 'first-run-launcher' && card ? vis : id === 'loading-screen' ? loading : null), body: { classList: { contains: () => true }, getAttribute: () => open } };
+    new Function('location', 'localStorage', 'document', 'setInterval', 'clearInterval', FIRST_VISIT_JS)(
+      { hash, search }, { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) }, document, (f) => { fn = f; return 1; }, () => { fn = null; });
+    for (let i = 0; i < ticks && fn; i++) fn();
+    return clicks;
+  };
+  assert.equal(run({}), 1);
+  assert.equal(run({ card: true }), 0, 'waits while the welcome card is up');
+  assert.equal(run({ stillLoading: true }), 0, 'waits while loading');
+  assert.match(readFileSync(new URL('../../gev/index.html', import.meta.url), 'utf8'), /id="loading-screen"/);
+  assert.equal(run({ hash: '#v=2&l=e' }), 0); assert.equal(run({ search: '?welcome=0' }), 0);
+  assert.equal(run({ stored: '1' }), 0, 'only once'); assert.equal(run({ open: 'layers' }), 0, 'never closes an open list'); assert.equal(run({ open: 'more' }), 0, 'never takes over a sheet the visitor opened');
+  const d = mkdtempSync(join(tmpdir(), 'fv-'));
+  writeFileSync(join(d, 'index.html'), '<html><head><title>x</title></head><body></body></html>');
+  rebrandDist(d); rebrandDist(d);
+  assert.equal(readFileSync(join(d, 'index.html'), 'utf8').split('src="/ga-first-visit.js"').length - 1, 1);
+  assert.equal(readFileSync(join(d, 'ga-first-visit.js'), 'utf8'), FIRST_VISIT_JS);
 });

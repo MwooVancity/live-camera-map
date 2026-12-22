@@ -113,6 +113,29 @@ export const OUR_MARK = 'svg.eye>*{visibility:hidden}svg.eye{background:url(/log
 export const PHONE_LAYER_LIST = 'body.mobile-shell #left-panel-stack>.ui-panel:not(.collapsed){flex:0 0 auto!important;height:auto!important;max-height:none!important}';
 // owner 12-22: the Layers tab at the bottom left in bold green, so a new visitor finds the layer list
 export const GREEN_LAYERS_TAB = 'body.mobile-shell [data-mobile-sheet="layers"],body.mobile-shell [data-mobile-sheet="layers"] *{color:#2bff88!important;font-weight:800!important}body.mobile-shell [data-mobile-sheet="layers"]{box-shadow:inset 0 0 0 2px #2bff88;border-radius:12px}';
+// owner 12-22: on a phone's first visit the layer list opens by itself, once. It presses the engine's own Layers tab, so new layers show up by themselves.
+// A separate file because the page's security header allows no inline script. Shared links and ?welcome=0 are left alone.
+export const FIRST_VISIT_FILE = 'ga-first-visit.js';
+export const FIRST_VISIT_JS = `(() => {
+  const KEY = 'ga:layers-shown';
+  if (location.hash || /[?&]welcome=0/.test(location.search)) return;
+  try { if (localStorage.getItem(KEY)) return; } catch { return; }
+  const seen = (el) => !!el && el.getClientRects().length > 0;
+  let ready = 0, tries = 0;
+  const timer = setInterval(() => {
+    if (++tries > 600) return clearInterval(timer);
+    const tab = document.querySelector('button[data-mobile-sheet="layers"]'); // the body carries the same attribute while the sheet is open
+    // the engine fades the loading screen out with the class 'hidden' and leaves it in the page
+    const loading = document.getElementById('loading-screen');
+    const busy = (loading && !loading.classList.contains('hidden')) || seen(document.getElementById('first-run-launcher'));
+    ready = document.body.classList.contains('mobile-shell') && seen(tab) && !busy ? ready + 1 : 0;
+    if (ready < 3) return;
+    clearInterval(timer);
+    if (!document.body.getAttribute('data-mobile-sheet')) tab.click(); // a sheet the visitor opened stays
+    try { localStorage.setItem(KEY, '1'); } catch {}
+  }, 1000);
+})();
+`;
 export const HIDE_STORIES_POPUP = '#gev-stories #hPop{display:none!important}';
 // What a search engine reads at go-live (invisible to visitors; noindex is set elsewhere and untouched): the map is the only page worth listing.
 export const SEARCH_META = '<meta name="description" content="Free live 3D globe: flights, ships, satellites, wildfires, earthquakes, weather and public cameras. No account."><link rel="canonical" href="https://live.godsatlas.com/">';
@@ -156,6 +179,11 @@ export function rebrandDist(dir) {
     const html = readFileSync(index, 'utf8');
     if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${PHONE_LAYER_LIST}${GREEN_LAYERS_TAB}${OUR_MARK}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
     else if (!html.includes('id="ga-no-voice"')) console.warn('rebrand-dist: index.html has no </head>; the AI buttons are NOT hidden');
+  }
+  if (existsSync(index)) {
+    const html = readFileSync(index, 'utf8');
+    writeFileSync(join(dir, FIRST_VISIT_FILE), FIRST_VISIT_JS);
+    if (!html.includes(FIRST_VISIT_FILE)) writeFileSync(index, html.replace('</head>', `<script src="/${FIRST_VISIT_FILE}" defer></script></head>`));
   }
   // owner 12-16: our logo, never the engine's eye (SPEC S28)
   const OUR_LOGO = new URL('../../site/public/logo.svg', import.meta.url);
