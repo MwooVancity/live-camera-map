@@ -24,5 +24,6 @@ jobs:
           cd /opt/live-camera-map
           docker compose -f ops/deploy/docker-compose.yml -f ops/deploy/docker-compose.preview.yml logs --no-log-prefix --since 12h gev 2>/dev/null | grep -F '[adsb.lol Proxy]' | tail -20 || echo "no adsb.lol lines in 12 h"
           echo "--- from the server:"
-          curl -s -m 30 -o /dev/null -w 'adsb.lol /v2/mil answered HTTP %{http_code}\n' -A 'gods-eye-view-adsblol-proxy/1.0' https://api.adsb.lol/v2/mil || echo "no connection"
+          echo "provider addresses: $(getent ahosts api.adsb.lol | awk '{print $1}' | sort -u | tr '\n' ' ')"
+          for v in 4 6; do curl -$v -s --connect-timeout 10 -m 20 -o /dev/null -w "IPv$v: HTTP %{http_code}, connected in %{time_connect}s\n" -A 'gods-eye-view-adsblol-proxy/1.0' https://api.adsb.lol/v2/mil || echo "IPv$v: failed (curl exit $?)"; done
           EOF
