@@ -40,3 +40,19 @@ test('engine-update pictures start only after the new map is up, never alongside
   assert.match(gev, /workflow run server-deploy\.yml --ref main -f pictures=true/);
   assert.ok(deploy.indexOf('workflow run side-by-side.yml') > deploy.indexOf('map-smoke.mjs'));
 });
+
+test('server-deploy pictures: the input exists, gates the every-layer checks, and only the pictures job may start workflows', () => {
+  const d = readFileSync(new URL('../../.github/workflows/server-deploy.yml', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+  assert.match(d, /\n  workflow_dispatch:\n    inputs:\n      pictures:\n(        .*\n)*?        type: boolean\n/);
+  for (const name of ['Live gap check', 'Visitor journey check']) {
+    assert.match(d, new RegExp(`- name: ${name}.*\\n        if: inputs\\.pictures && `), name);
+  }
+  const [deploy, pictures] = d.split('\n  pictures:\n');
+  assert.doesNotMatch(deploy, /actions: write|gh workflow run/);
+  assert.match(deploy, /answered: \$\{\{ steps\.smoke\.outcome == 'success' \}\}/);
+  assert.match(deploy, /id: smoke\n(        .*\n|          .*\n)*?.*map-smoke\.mjs/);
+  assert.match(pictures, /needs: deploy\n/);
+  assert.match(pictures, /if: \$\{\{ !cancelled\(\) && inputs\.pictures && needs\.deploy\.outputs\.answered == 'true' \}\}/);
+  assert.match(pictures, /permissions:\n      actions: write\n/);
+  assert.match(pictures, /gh workflow run side-by-side\.yml/);
+});

@@ -65,7 +65,11 @@ export function rebrand(text) { return BRAND.reduce((s, [re, to]) => s.replace(r
 // 12-21: translated text still said GEV. Only in the language files, and only inside a translated value ("english":"value"):
 // keys must keep matching the code, and an all-caps setting name such as GEV_PREFER_CODEX_OAUTH is not the brand.
 export const LANGUAGE_FILE = /^assets\/(?:ar|de|es|fr|he|it|ja|pt|ru|sv|uk|zh-CN|zh-Hant)-[^/]*\.js$/;
-export function rebrandTranslations(text) {
+// The two search-box values also offer the chat we do not have; the clause as each language writes it, cut from those two values only.
+const CHAT_CLAUSE = /،? أو اسأل GEV| oder GEV fragen|,? o pregunta a GEV|,? ou interrogez GEV|, או שאל את GEV| או שאלה ל-GEV| oppure chiedi a GEV|するか、GEVに質問| またはGEVに質問| ou pergunte ao GEV| или спросите GEV| eller fråga GEV| або запитайте GEV|，或向 GEV 提问| 或问 GEV|，或向 GEV 提問| 或問 GEV/g;
+const SEARCH_VALUE = /((["'`])Search places, layers(?:(?!\2)[^\\\n])*\2\s*:\s*)(["'`])((?:\\[\s\S]|(?!\3)[^\\])*)\3/g;
+export function rebrandTranslations(source) {
+  const text = source.replace(SEARCH_VALUE, (m, key, _, q, value) => `${key}${q}${value.replace(CHAT_CLAUSE, '')}${q}`);
   // every string literal is consumed in turn, so a colon inside a key can never shift the pairing; only one after a colon is a value
   return text.replace(/(:\s*)?(["'`])((?:\\[\s\S]|(?!\2)[^\\])*)\2/g, (m, colon, q, value) => (colon ? `${colon}${q}${value.replace(/GEV(?![A-Z0-9_])/g, 'Atlas')}${q}` : m));
 }

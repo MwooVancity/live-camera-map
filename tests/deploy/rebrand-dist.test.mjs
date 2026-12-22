@@ -311,3 +311,27 @@ test('the search box no longer offers the chat we do not have', async () => {
   assert.equal(rebrand('Search places, layers, flights… or ask GEV  ·  > for commands'), 'Search places, layers, flights…  ·  > for commands');
   assert.equal(rebrand('"Search places, layers and things on the map, or ask GEV"'), '"Search places, layers and things on the map"');
 });
+
+test('no language offers the chat we do not have in the search box, and nothing else in its file changes', async () => {
+  const { rebrand, rebrandTranslations } = await import('../../ops/deploy/rebrand-dist.mjs');
+  const dir = new URL('../../gev/src/i18n/locales/', import.meta.url), names = readdirSync(dir).filter((f) => f.endsWith('.json'));
+  assert.equal(names.length, 13);
+  for (const f of names) {
+    // the built file holds the catalog as compact "key":"value" pairs
+    const built = rebrand(JSON.stringify(JSON.parse(readFileSync(new URL(f, dir), 'utf8'))));
+    const before = JSON.parse(built), after = JSON.parse(rebrandTranslations(built));
+    const keys = Object.keys(before).filter((k) => k.startsWith('Search places, layers'));
+    assert.equal(keys.length, 2, f);
+    for (const k of keys) { assert.doesNotMatch(after[k], /GEV|Atlas/, `${f}: ${after[k]}`); assert.ok(after[k].length > 5 && after[k].length < before[k].length, f); }
+    for (const [k, v] of Object.entries(before)) if (!keys.includes(k)) assert.deepEqual(after[k], JSON.parse(rebrandTranslations(JSON.stringify({ x: v }))).x, `${f}: ${k}`);
+  }
+});
+
+test('the built-map check catches the old name in every written form, not ids or our name', async () => {
+  const { problems, MUST } = await import('../../ops/deploy/check-built-map.mjs');
+  const d = mkdtempSync(join(tmpdir(), 'cbm-'));
+  const found = (s) => { writeFileSync(join(d, 'a.js'), `${MUST.join('\n')}\n${s}`); return problems(d).length; };
+  for (const s of ["God's Eye", "God\\'s Eye", 'God’s Eye', 'God&#39;s Eye', 'God&#x27;s Eye', 'God&apos;s Eye', 'God&rsquo;s Eye', "GOD'S EYE", 'GOD’S EYE']) assert.equal(found(s), 1, s);
+  assert.equal(found("God's Atlas gods-eye-view GodsEye"), 0);
+  rmSync(d, { recursive: true, force: true });
+});

@@ -16,14 +16,13 @@ Done for launch = the five phone steps pass after a deploy: (1) first visit show
 - 12-22 five steps on live: pass (sideways re-run after the card fix). Step 2: tapping a thing never tested. A welcome-card tap during the first seconds of loading did nothing once. Sideways the layer list shows about one row.
 - 12-22 audits (emulated): Lighthouse desktop accessibility 89, best practices 92, SEO 66 (noindex, wanted). Slow phone (4x CPU, Fast 4G): map ready in 13 s, 36 files, 5.4 MB. Desktop first visit looks right.
 - Engine page blocks pinch zoom of text (user-scalable=no), one bad ARIA label, heading order.
-- Server: the proxy rate limit covers only news, air quality, Mapillary; other routes rely on engine caches. No load test (owner). CSP allows unsafe-eval (engine). Deploy job holds actions: write.
-- http:// is not redirected to https (Cloudflare "Always Use HTTPS"); 403 pages lack HSTS.
-- Chat wording stays in the 13 other languages. server-logs job: "no lines" message never prints; a failed read looks empty.
+- Server: the proxy rate limit covers only news, air quality, Mapillary; other routes rely on engine caches. No load test (owner). CSP allows unsafe-eval (engine).
+- http:// is not redirected to https (Cloudflare "Always Use HTTPS").
 - Typing a place name plus Enter can fly elsewhere (engine does the same).
 - Sideways: buttons sit over search suggestions.
-- Picture-start step: a failure skips later checks; test is weak; no reminder to run pictures after a layer fix.
+- No reminder to run pictures after a layer fix.
 - London dots: no picture on tap, no link to TfL; ground-heights licence row is off though owner-approved.
-- Built-map check misses other spellings of the old name and some looks (logo, wordmark, green tab).
+- Built-map check misses some looks (logo, wordmark, green tab).
 
 ## Facts to keep
 - Before any ads: switch off the non-commercial sources (data/owner-approvals.json, data/source-permissions.json); Open Waters is ad-free only.

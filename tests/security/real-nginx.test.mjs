@@ -54,3 +54,9 @@ test('real nginx: a raw newline cannot smuggle a second path past the allowlist'
   const d = await raw(`GET /api/gbfs/x\nGET ${enc(good)} HTTP/1.1\r\nHost: t\r\nConnection: close\r\n\r\n`);
   assert.ok(!/UPSTREAM/.test(d), d.slice(0, 80));
 });
+test('real nginx: refused and served answers each carry HSTS and X-Robots-Tag exactly once', async () => {
+  for (const [path, method, st] of [['/api/flights/track', 'GET', '403'], ['/', 'POST', '403'], ['/a//b', 'GET', '403'], ['/', 'GET', '200']]) {
+    const r = await get(path, method); assert.equal(r.st, st, path);
+    for (const h of [/^strict-transport-security:/gim, /^x-robots-tag:/gim]) assert.equal((r.d.match(h) || []).length, 1, `${method} ${path} ${h}`);
+  }
+});

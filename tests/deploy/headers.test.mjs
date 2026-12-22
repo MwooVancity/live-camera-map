@@ -129,3 +129,10 @@ import('node:test').then(({ test }) => test('the map proxy tells browsers to use
   const { default: a } = await import('node:assert/strict');
   a.match(conf, /\n\s*add_header Strict-Transport-Security "max-age=\d{7,}" always;/);
 }));
+
+test('the proxy sets https-only and noindex at server level too, so its own refusals carry them', () => {
+  const conf = readFileSync(new URL('../../ops/proxy/nginx.allowlist.conf', import.meta.url), 'utf8');
+  const server = conf.slice(conf.indexOf('server {'), conf.indexOf('location / {'));
+  assert.match(server, /add_header Strict-Transport-Security "max-age=\d{7,}" always;/);
+  assert.match(server, /add_header X-Robots-Tag "noindex, nofollow" always;/);
+});
