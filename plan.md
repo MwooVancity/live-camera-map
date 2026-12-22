@@ -12,7 +12,7 @@ Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, 
 7. OWNER paste the "Gods Atlas" Mapillary token into GitHub secret MAPILLARY_CLIENT_TOKEN, or leave street photos on KartaView.
 8. OWNER real phone test, then say "go live" (ChatGPT 12-21: GO if the phone test passes, docs/chatgpt-prompts/2026-12-22-go-live-2.md; noindex until then).
 
-4. WAITING 2026-12-22 on: Lyft reply about the "Bluebikes" name (asked bike-data@lyft.com). Owner said open it; on as "Boston bike share". CLAUDE after that deploy: use the Boston layer on a phone.
+4. WAITING 2026-12-22 on: Lyft reply about the "Bluebikes" name (asked bike-data@lyft.com). Boston is live as "Boston bike share" (599 stations, one station card checked on a phone view 12-22).
 
 ## Later (does not block go-live)
 - 12-22 tap test of 35 layers: camera cards give no reason for a missing picture and re-ask a refused frame; ship bridge view unusable on phone; search lands very low; LOAD FAILED banner stays (military).
