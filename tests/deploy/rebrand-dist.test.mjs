@@ -177,6 +177,8 @@ test('the mic and CHAT buttons are hidden once, by id, and nothing else is (owne
   rebrandDist(d); rebrandDist(d); // a second run must not add a second style
   const html = readFileSync(join(d, 'index.html'), 'utf8');
   assert.equal(html.split('id="ga-no-voice"').length - 1, 1, 'exactly one style block');
+  assert.equal(html.split('rel="canonical" href="https://live.godsatlas.com/"').length - 1, 1, 'one canonical');
+  assert.equal(html.split('name="description"').length - 1, 1, 'one description'); assert.doesNotMatch(html, /name="robots"/, 'indexing is not touched here');
   assert.match(html, /#gev-voice-button,#gev-chat-button\{display:none!important\}/);
   assert.match(html, /#gev-stories #hPop\{display:none!important\}/, 'the Stories promo popup is hidden');
   assert.doesNotMatch(html, /#gev-stories\{|stories-button/, 'only the popup, not the Stories button or its box');
