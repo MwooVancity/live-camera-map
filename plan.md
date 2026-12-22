@@ -12,3 +12,4 @@ Host the engine. Check: side-by-side with the local engine (`node ops/reports/si
 ## Facts to keep
 - Last comparison (12-22): desktop 21 match, 10 differ, 8 unclear; phone 23, 7, 9. Ours: satellites (SeeSat off), cameras (licences), street photos.
 - Before any ads: switch off the non-commercial sources (data/owner-approvals.json, data/source-permissions.json); Open Waters is ad-free only.
+- Guards behind the rules: ops/harness/hard-rules.json.
