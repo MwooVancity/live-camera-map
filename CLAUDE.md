@@ -5,7 +5,7 @@ We host the God's Eye View engine (`gev/`, never edited), free. Start with `plan
 1. THE LOCAL ENGINE IS THE TRUTH: where our map differs, we are wrong. It may differ only for safety, brand, no-key, or a licence that
    forbids it even with no ads or income, or the engine's own screen is broken (rule 6), or Mike asked for it, each listed in data/engine-differences.json. Every engine /api route is open in the proxy or listed there. Never edit a test to pass it.
 2. TEST BY USING each layer on the live map, phone first then desktop: on from its row, go where it has data, tap a thing, press
-   every button, tab, filter and slider, off. Not used = "could not test". All layers before go-live; new, changed or differing
+   every button, tab, filter and slider, off. Not used = "could not test". Do it as a first-time visitor too: screenshots only, no knowing where buttons are (owner 12-22 got lost). All layers before go-live; new, changed or differing
    layers after an engine update. No layer is ready without a looked-at phone and desktop picture beside the engine
    (`node ops/reports/side-by-side.mjs <id>`; engine: `npm --prefix gev run dev`, port 5173, `.env` keys in its environment,
    never written into `gev/`). Say when a test was not done.
