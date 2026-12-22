@@ -12,9 +12,11 @@ Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, 
 7. OWNER paste the "Gods Atlas" Mapillary token into GitHub secret MAPILLARY_CLIENT_TOKEN, or leave street photos on KartaView.
 8. OWNER real phone test, then say "go live" (ChatGPT 12-21: GO if the phone test passes, docs/chatgpt-prompts/2026-12-22-go-live-2.md; noindex until then).
 
-4. WAITING 2026-12-22 on: the tester agent tapping every layer live (a deploy now would restart the map under it). CLAUDE then fixes its finds, deploys with b8f6bd15.
+4. OWNER yes or no: open Boston bike share (Bluebikes licence allows use in a product but forbids using its name without written permission; our proxy blocks it with no row and no engine-differences entry).
 
 ## Later (does not block go-live)
+- 12-22 tap test of 35 layers: camera cards give no reason for a missing picture and re-ask a refused frame; ship bridge view unusable on phone; search lands very low; LOAD FAILED banner stays (military).
+- Dams blank over Hoover: engine data has no Hoover Dam. Radar 503 and terrain 502 not reproduced (single tries 200): read the server log before any fix. .gev-cache has no volume.
 - 12-22 five steps on live: pass (sideways re-run after the card fix). Step 2: tapping a thing never tested. A welcome-card tap during the first seconds of loading did nothing once. Sideways the layer list shows about one row.
 - 12-22 audits (emulated): Lighthouse desktop accessibility 89, best practices 92, SEO 66 (noindex, wanted). Slow phone (4x CPU, Fast 4G): map ready in 13 s, 36 files, 5.4 MB. Desktop first visit looks right.
 - Engine page blocks pinch zoom of text (user-scalable=no), one bad ARIA label, heading order.
