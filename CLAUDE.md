@@ -17,4 +17,7 @@ We host the God's Eye View engine (`gev/`, never edited), free. Start with `plan
 7. plan.md is yours to run: add, delete, trim, edit, re-order so Next is in the order you judge smartest (deadlines, go-live blockers, the rest).
    Do it at session start and after every batch, without asking. Never drop an OWNER item or an open engine fault. Deleted text stays in git history.
 
+8. Factory line (owner 12-22: "what would Elon Musk do"): question, delete, simplify, speed up, automate, in that order. Batch changes; one checker and one deploy per batch.
+   Catch faults on push (tests build the map), never first on the live site. Before adding a slow step, delete one. Say how long each step really took.
+
 Delete any other rule or check unless it protects one of these.
