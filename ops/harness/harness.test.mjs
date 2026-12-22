@@ -125,7 +125,7 @@ test('B4b selftest FAILS (exit 1) on an ungated test file; the real-repo check l
 
 // B10: the uploaded build must be hidden unless LAUNCH is exactly "live".
 import { noindexProblems, goLiveProblems } from './deploy-noindex.mjs';
-test('CLAUDE.md 8: no ad code while non-commercial sources are switched on', (t) => {
+test('CLAUDE.md 4: no ad code while non-commercial sources are switched on', (t) => {
   const root = fileURLToPath(new URL('../..', import.meta.url));
   if (!/non.?commercial/i.test(readFileSync(join(root, 'data/owner-approvals.json'), 'utf8'))) return t.skip('no non-commercial source is approved: ads allowed');
   const ads = execFileSync('git', ['ls-files', 'site/src', 'site/public', 'ops/deploy', 'ops/proxy'], { cwd: root, encoding: 'utf8' }).split('\n').filter((f) => f && /adsbygoogle|googlesyndication|carbonads|ca-pub-|mediavine|ezoic|adthrive|raptive/i.test(readFileSync(join(root, f), 'utf8')));

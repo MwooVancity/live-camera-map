@@ -1,4 +1,4 @@
-// THE RULE (CLAUDE.md 1): one picture per engine layer, our map on the left, the engine's own app on the right, same layer and camera.
+// THE RULE (CLAUDE.md 2): one picture per engine layer, our map on the left, the engine's own app on the right, same layer and camera.
 // Every layer the engine registers is shown, so a new engine layer gets its pair automatically.
 // A machine cannot judge "looks the same" (live data differs on every load): a person or a fresh critic looks at each pair.
 // Usage: node ops/reports/side-by-side.mjs [layer-id,id...]   env: OURS (default https://live.godsatlas.com), ENGINE (default http://127.0.0.1:5173 = the engine run in a terminal: npm --prefix gev run dev -- --port 5173)
@@ -22,7 +22,7 @@ const CAM = { military: [36, -115, 900000], 'military-awareness': [36, -115, 900
 const hashOf = ({ id, token }) => { const page = LAYERS.find((l) => l.id === id); return layerHash(CAM[id] ? { token, at: CAM[id] } : page || { token }); }; // else our list's camera, else the global default
 
 const b = await chromium.launch({ args: process.env.CI ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : ['--use-angle=d3d11'] });
-// CLAUDE.md 1: phone and desktop. The desktop files keep the plain name; phone files end in -phone.
+// CLAUDE.md 2: phone and desktop. The desktop files keep the plain name; phone files end in -phone.
 const VIEWS = [['', { viewport: { width: 1280, height: 800 } }, 1260], ['-phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 }, 390]];
 const failed = []; // a page that did not load or a picture not taken: listed in index.txt and the run turns red
 const shot = async (url, path, view, id) => {

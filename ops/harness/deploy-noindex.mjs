@@ -26,7 +26,7 @@ export function goLiveProblems(root, launch, now = new Date(), alreadyLive = fal
   return p;
 }
 
-// CLAUDE.md 1 (owner 12-21 "real thorough"): no go-live until every engine layer was really used on the pinned engine.
+// CLAUDE.md 2 (owner 12-21 "real thorough"): no go-live until every engine layer was really used on the pinned engine.
 // data/layer-test.json: { "pin": engine commit tested, "layers": { "<id>": { "result": "PASS", "seen": "what was done and seen" } } }
 // ponytail: a machine cannot tell whether the words are true; it only makes skipping a layer impossible without writing a false line.
 export function layerTestProblems(root, ids = ENGINE_LAYERS) {
