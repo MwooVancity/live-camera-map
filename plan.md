@@ -4,12 +4,22 @@ Host the engine. Check: side-by-side with the local engine (`node ops/reports/si
 
 ## Next
 Order: deadlines, then what blocks go-live, then the rest. Put a new item in its place, not at the bottom.
+Done for launch = the five phone steps pass after a deploy: (1) first visit shows the layer list; (2) a layer on, tap a thing, off; (3) search a place and get there; (4) sideways, steps 1-3; (5) back to the start view. Other finds go to Later unless legal or security.
 1. OWNER before 2026-12-24: turn on GitHub two-factor (github.com/settings/security) or the account is restricted.
-2. WAITING 2026-12-22 on: the two checker agents. CLAUDE then deploy the map and look live as a first-time visitor (first-visit list, sideways, keyboard tabs, London dots and their credit), then read the server engine log for the military/GNSS 502.
-3. WAITING 2026-12-22 on: the two checker agents (audit what is deployed). CLAUDE audits never done: speed on a slow phone, accessibility, desktop lost-visitor, security of the public server, server cost and limits under many visitors, logs after a day.
-4. OWNER say yes or no: a privacy link on the map.
-5. OWNER paste the "Gods Atlas" Mapillary token into GitHub secret MAPILLARY_CLIENT_TOKEN, or leave street photos on KartaView.
-6. OWNER real phone test, then say "go live" (ChatGPT 12-21: GO if the phone test passes, docs/chatgpt-prompts/2026-12-22-go-live-2.md; noindex until then).
+2. CLAUDE today: when deploy 51184154750 ends, run the five steps on the live map, pass or fail each.
+3. CLAUDE today, one batch, one checker, one deploy: sideways welcome card cut off; sideways layer list about one row; search box says "or ask the map"; military/GNSS 502 (server engine log); faults from item 2.
+4. CLAUDE today, from code and the live page: security (HSTS, CSP unsafe-eval, rate limit, deploy job permission), server limits under many visitors (no load test), accessibility, speed on a slow phone, desktop first visit. Fix what is legal or security; list the rest in Later.
+5. CLAUDE after 2026-12-23: read a day of server logs.
+6. OWNER say yes or no: a privacy link on the map.
+7. OWNER paste the "Gods Atlas" Mapillary token into GitHub secret MAPILLARY_CLIENT_TOKEN, or leave street photos on KartaView.
+8. OWNER real phone test, then say "go live" (ChatGPT 12-21: GO if the phone test passes, docs/chatgpt-prompts/2026-12-22-go-live-2.md; noindex until then).
+
+## Later (does not block go-live)
+- Typing a place name plus Enter can fly elsewhere (engine does the same).
+- Sideways: buttons sit over search suggestions.
+- Picture-start step: a failure skips later checks; test is weak; no reminder to run pictures after a layer fix.
+- London dots: no picture on tap, no link to TfL; ground-heights licence row is off though owner-approved.
+- Built-map check misses other spellings of the old name and some looks (logo, wordmark, green tab).
 
 ## Facts to keep
 - Before any ads: switch off the non-commercial sources (data/owner-approvals.json, data/source-permissions.json); Open Waters is ad-free only.
