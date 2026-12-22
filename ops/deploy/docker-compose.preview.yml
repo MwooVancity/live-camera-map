@@ -23,7 +23,7 @@ services:
       # Memory (12-17): the server has 1.87 GiB (docker stats, run 49918176939); gev used 258 MiB idle there. The serve heap cap
       # (768 MB, about 3x idle) is a GUESS: peak under load and the build's own peak are not measured yet.
       # The build keeps its old 1536 MB cap (map.Dockerfile).
-      NODE_OPTIONS: --max-old-space-size=768
+      NODE_OPTIONS: --max-old-space-size=768 --import /ga/ops/deploy/adsblol-key.mjs
       # A new commit changes this value, so compose recreates gev from the new image; a re-run of the same commit leaves the
       # running container alone (server-setup.sh writes it into ops/deploy/.env).
       GA_BUILD: ${GA_BUILD:-unknown}

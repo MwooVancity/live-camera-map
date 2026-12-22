@@ -32,6 +32,8 @@ services:
       # free OpenSky API client; empty = the engine asks anonymously and runs out of daily requests (12-22)
       OPENSKY_CLIENT_ID: ${OPENSKY_CLIENT_ID:-}
       OPENSKY_CLIENT_SECRET: ${OPENSKY_CLIENT_SECRET:-}
+      # free adsb.lol key (military, GNSS); added to those requests by ops/deploy/adsblol-key.mjs
+      ADSBLOL_API_KEY: ${ADSBLOL_API_KEY:-}
     # OpenSky (worldwide flights) is reachable since 2026-12-14: owner approval while the site is free with no ads (data/owner-approvals.json).
     # Before any ads or paid feature: put these back to block it again (tests/exclusion checks the approval):
     #   extra_hosts: ["opensky-network.org:127.0.0.1", "auth.opensky-network.org:127.0.0.1"]

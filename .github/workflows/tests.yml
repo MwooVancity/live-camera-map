@@ -58,6 +58,7 @@ jobs:
           ops/harness/hook-truth.test.mjs
           tests/deploy/gev-update.test.mjs
           tests/deploy/headers.test.mjs
+          tests/deploy/adsblol-key.test.mjs
           tests/deploy/launch-blockers.test.mjs
           tests/deploy/live-check.test.mjs
           tests/licensing/licence-evidence.test.mjs
