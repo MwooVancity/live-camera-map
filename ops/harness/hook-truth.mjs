@@ -75,7 +75,7 @@ export function check(entries, cwd = process.cwd()) {
   // after the layer walk (ops/reports/layer-walk.mjs) was read this turn: one picture and one plain line per layer, written by someone who looked.
   if (last.split(/\n+/).some((x) => LAYER_READY.test(x) && !LAYER_SKIP.test(x) && !HEDGE.test(x))) {
     const why = layerWalkProblem(last, cwd, resultText);
-    if (why) return `LAYER RULE (CLAUDE.md 11): this reply calls layers ready or working, but ${why}. Run node ops/reports/layer-walk.mjs, look at every picture, write a visitor line for EVERY layer slug in ops/reports/layer-walk/<date>/index.txt, cat it this turn and name it, or mark the line "guess".`;
+    if (why) return `LAYER RULE (CLAUDE.md 2): this reply calls layers ready or working, but ${why}. Run node ops/reports/layer-walk.mjs, look at every picture, write a visitor line for EVERY layer slug in ops/reports/layer-walk/<date>/index.txt, cat it this turn and name it, or mark the line "guess".`;
   }
   const claims = last.split(/\n+/).filter((x) => CLAIM.test(x) && !HEDGE.test(x));
   if (!claims.length) return null;

@@ -123,7 +123,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
           [ "${{ steps.pw-cache.outputs.cache-hit }}" = true ] || { npm init -y > /dev/null && npm i --no-audit --no-fund playwright-core@1.56.0; }
           node "$GITHUB_WORKSPACE/ops/deploy/map-smoke.mjs" "https://$MAP_HOST"
-      # Every layer on, then list what our server refused or lost. Last step: it turns the run red, it never holds a deploy (owner 12-16, rule 9).
+      # Every layer on, then list what our server refused or lost. Last step: it turns the run red, it never holds a deploy (owner 12-16, rule 6).
       - name: Live gap check (every layer on)
         if: steps.gate.outputs.go == '1'
         run: |

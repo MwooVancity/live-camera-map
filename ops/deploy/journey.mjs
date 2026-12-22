@@ -1,6 +1,6 @@
 // After a deploy: open the live map as a visitor, turn every layer the engine lists on, and say what a visitor would call broken.
 // Red = a visible AI button, a layer that errors or says its source is unavailable (unless journey-rules.mjs says why).
-// Warn = an empty layer. Never holds a deploy (rule 9). Usage: node ops/deploy/journey.mjs https://live.godsatlas.com [screenshot folder]
+// Warn = an empty layer. Never holds a deploy (rule 6). Usage: node ops/deploy/journey.mjs https://live.godsatlas.com [screenshot folder]
 import { createRequire } from 'node:module';
 import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';

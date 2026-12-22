@@ -1,5 +1,5 @@
 name: side-by-side
-# THE RULE (CLAUDE.md 1): one picture per engine layer, ours beside the engine's own app. Runs after every map deploy (the engine may have added a layer) and on demand.
+# THE RULE (CLAUDE.md 2): one picture per engine layer, ours beside the engine's own app. Runs after every map deploy (the engine may have added a layer) and on demand.
 # The pictures are an artifact: open each *-SIDE-BY-SIDE.png and look. A machine cannot judge "looks the same" (live data differs on every load).
 on:
   workflow_dispatch:

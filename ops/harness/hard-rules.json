@@ -51,7 +51,7 @@
     },
     {
       "id": "R15",
-      "rule": "USER FIRST (owner 12-20, CLAUDE.md rule 11): a reply may call layers ready or working only after a walk that USED every layer the engine lists (click, card, zoom, toggle, follow, search, play) was read this turn, with a USED: and a SEES: line per layer and fresh pictures. Loading a page and taking one screenshot is not using it.",
+      "rule": "USER FIRST (owner 12-20, CLAUDE.md rule 2): a reply may call layers ready or working only after a walk that USED every layer the engine lists (click, card, zoom, toggle, follow, search, play) was read this turn, with a USED: and a SEES: line per layer and fresh pictures. Loading a page and taking one screenshot is not using it.",
       "guard": "ops/harness/hook-truth.test.mjs",
       "status": "built",
       "catches": "12-20: layers called ready after passive screenshots; the owner found a mic button that errors, thin fire layers and a poor flight view. The older hook-truth.mjs passes 'All layers are ready' with no walk.",
