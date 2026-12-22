@@ -34,3 +34,4 @@ Goal: host the engine; side-by-side with the local engine is the check. Rules: C
 - Whales: "iNaturalist HTTP 403" seen before 12-21. KartaView credit lacks "Grab and". Banners: SIMULATED traffic, SGP4 DEGRADED, WORLDNEWSAPI_KEY.
 - Cameras slow to load (11 to 22 s). OpenSky daily limit unread.
 - 12-21 deploy 50928475799 (fd4d20b7): journey red on osm-places "source unavailable": /api/osm/features now reaches the engine and answers OVERPASS_NOT_CONFIGURED (no place server set). Kept unavailable: the engine says use only an Overpass you run or pay for; marked expected in journey-rules.mjs.
+- 12-22 Mapillary key check (run 50933846260): HTTP 200, no error, 0 photos in Amsterdam, London, Vancouver small boxes. Key accepted, search empty; cause unknown. Try a new Mapillary app key (owner), else ask their forum.
