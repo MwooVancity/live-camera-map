@@ -67,9 +67,10 @@ BRAND.push([/(["'`])Blue Bikes\1/g, '$1Boston bike share$1']);
 // drawing that says why, so nothing is requested. Keep the ids in step with /api/cctv/frame/ in ops/proxy/nginx.allowlist.conf.
 export const OPEN_PICTURES = '^(is-vegagerdin-|hk-|usgs-hivis-)';
 export const NO_PICTURE = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#3a4a5a"/><text x="320" y="188" fill="#fff" font-family="sans-serif" font-size="30" text-anchor="middle">Picture not shown: not licensed</text></svg>')}#`; // the # swallows whatever the engine appends
-BRAND.push([/return(`\$\{[\w$]+\}\/\$\{encodeURIComponent\(([\w$]+)\.id\)\}\?\$\{[\w$]+(?:\.toString\(\))?\}`)/g, (_, url, camera) => `return/${OPEN_PICTURES}/.test(${camera}.id)?${url}:"${NO_PICTURE}"`]);
-// the docked camera counts a picture without a source header as failed; our drawing has none
-BRAND.push([/([\w$]+)\.headers\.get\((["'`])x-cctv-source\2\)/g, '($&??($1.url.startsWith("data:")?"upstream-image":null))']);
+// The template itself, wherever it sits: the minifier folds the engine's two ifs into `return a&&..,b&&..,`url`` (59305665 check: a rule tied to `return` matched nothing).
+BRAND.push([/(`\$\{[\w$]+\}\/\$\{encodeURIComponent\(([\w$]+)\.id\)\}\?\$\{[\w$]+(?:\.toString\(\))?\}`)/g, (_, url, camera) => `(/${OPEN_PICTURES}/.test(${camera}.id)?${url}:"${NO_PICTURE}")`]);
+// the docked camera counts a picture without a source header as failed; our drawing has none. "synthetic" is an engine frame kind that is never called live.
+BRAND.push([/([\w$]+)\.headers\.get\((["'`])x-cctv-source\2\)/g, '($&??($1.url.startsWith("data:")?"synthetic":null))']);
 // 12-23: a provider that does not answer (military flights, GNSS) read as our map breaking
 BRAND.push([/(["'`])LOAD FAILED\1/g, '$1TEMPORARILY UNAVAILABLE$1']);
 // 12-23: the map had no way to the privacy page. Top bar gap on a phone; left of the language button on a desktop; the credits stay clear.

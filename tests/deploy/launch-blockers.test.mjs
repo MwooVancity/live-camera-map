@@ -24,7 +24,8 @@ test('plain http through the tunnel is sent to https; a request without the head
 });
 
 test('a refused camera gets a drawing with the reason and no request; an open one keeps its address', () => {
-  const built = 'function f(e){const s=new URLSearchParams;return`${P}/${encodeURIComponent(e.id)}?${s.toString()}`}';
+  // the shape the minifier really emits (59305665 check)
+  const built = 'function f(e,o){const s=new URLSearchParams;return o&&s.set("liveOnly","1"),`${P}/${encodeURIComponent(e.id)}?${s.toString()}`}';
   const url = new Function('P', `${rebrand(built)};return f`)('/api/cctv/frame');
   assert.equal(url({ id: 'hk-1' }), '/api/cctv/frame/hk-1?');
   assert.equal(url({ id: 'tfl-1' }), NO_PICTURE);
@@ -32,7 +33,7 @@ test('a refused camera gets a drawing with the reason and no request; an open on
   assert.ok(!NO_PICTURE.includes('?') && NO_PICTURE.endsWith('#'));
   assert.ok(read('ops/proxy/nginx.allowlist.conf').includes(`/api/cctv/frame/${OPEN_PICTURES.slice(1)}`), 'picture list differs from the proxy');
   const kind = new Function('r', 'return ' + rebrand('r.headers.get(`x-cctv-source`)'));
-  assert.equal(kind({ url: 'data:x', headers: new Headers() }), 'upstream-image');
+  assert.equal(kind({ url: 'data:x', headers: new Headers() }), 'synthetic');
   assert.equal(kind({ url: 'https://x/', headers: new Headers() }), null);
 });
 
