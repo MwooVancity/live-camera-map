@@ -180,7 +180,7 @@ test('the mic, CHAT and card ask buttons are hidden once, and nothing else is (o
   assert.equal(html.split('id="ga-no-voice"').length - 1, 1, 'exactly one style block');
   assert.equal(html.split('rel="canonical" href="https://live.godsatlas.com/"').length - 1, 1, 'one canonical');
   assert.equal(html.split('name="description"').length - 1, 1, 'one description'); assert.doesNotMatch(html, /name="robots"/, 'indexing is not touched here');
-  assert.match(html, /#gev-voice-button,#gev-chat-button,\.entity-card__action--ask-icon,\.omnibar-item--ask,\.omnibar-item--sel-ask,\.omnibar-item--view-ask\{display:none!important\}/);
+  assert.match(html, /#gev-voice-button,#gev-chat-button,\.entity-card__action--ask-icon\{display:none!important\}/);
   assert.match(html, /#gev-stories #hPop\{display:none!important\}/, 'the Stories promo popup is hidden');
   assert.doesNotMatch(html, /#gev-stories\{|stories-button/, 'only the popup, not the Stories button or its box');
   assert.doesNotMatch(html, /gev-voice-control|gev-search/, 'the bar around the buttons is left alone');
@@ -211,5 +211,5 @@ test('translated text loses the old name; keys and setting names keep it', async
   assert.equal(rebrandTranslations('{"Back to GEV:":"Zurück zu GEV","GEV scene":"GEV-Szene",a:`قصص GEV`}'), '{"Back to GEV:":"Zurück zu Atlas","GEV scene":"Atlas-Szene",a:`قصص Atlas`}');
   assert.equal(rebrandTranslations('x:"set GEV_PREFER_CODEX_OAUTH"'), 'x:"set GEV_PREFER_CODEX_OAUTH"');
   assert.ok(LANGUAGE_FILE.test('assets/de-BLLVwpbF.js') && LANGUAGE_FILE.test('assets/zh-Hant-Bt5.js') && !LANGUAGE_FILE.test('assets/index-Cz4.js'));
-  assert.equal(rebrand('"Search places, layers, flights… or ask GEV  ·  > for commands"'), '"Search places, layers, flights…  ·  > for commands"');
+  assert.equal(rebrand('colours adapted by GEV · x'), 'colours adapted by the map · x');
 });

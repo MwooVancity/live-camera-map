@@ -34,7 +34,7 @@ export const BRAND = [
   [/\bMessage GEV\b/g, 'Message the map'], [/\bOpen(ed)? in GEV\b/g, 'Open$1 in the map'], [/\bOpen this moment in GEV\b/g, 'Open this moment in the map'],
   // 12-21 bug hunt P5-3: short-form brand in English labels a visitor can read (exact phrases only: a bare GEV is also a code name and must stay)
   [/The studio behind GEV\b/g, 'The studio behind the map'], [/\bA GEV scene\b/g, 'A map scene'], [/\bGEV scene\b/g, 'Map scene'], [/\bA scene you made in GEV\b/g, 'A scene you made in the map'],
-  [/computed by GEV\b/g, 'computed by the map'], [/"GEV news"/g, '"Map news"'],
+  [/computed by GEV\b/g, 'computed by the map'], [/adapted by GEV\b/g, 'adapted by the map'], [/"GEV news"/g, '"Map news"'],
   [/\bBack to GEV\b/g, 'Back to the map'], [/\bGEV CHAT\b/g, 'MAP CHAT'], [/\bGEV Story\b/g, 'Map Story'],
   // the header wordmark is split in two pieces ("GOD'S EYE " + accent "VIEW"), which the rule above misses (seen live 2026-12-11, SPEC S28)
   [/GOD('|\\')S EYE (?=["<`])/g, (_, q) => `GOD${q}S `], // engine 12-16 (Vite 8) writes text in backticks
@@ -44,8 +44,6 @@ export const BRAND = [
   [/("Public camera links, one map"\s*:\s*)"[^"]*"/g, '$1"Public camera links, one map"'],
   [/("title-accent"\},")VIEW"/g, '$1ATLAS"'], [/(<span class="title-accent">)VIEW(<\/span>)/g, '$1ATLAS$2'],
   [/(\("b",null,")VIEW"/g, '$1ATLAS"'], [/<b>VIEW<\/b>/g, '<b>ATLAS</b>'],
-  // 12-21: the search box offered a chat we have no key for; the English text is also the translation key, so both change together
-  [/,? or ask the map(?=\s*(?:·|["'`]))/g, ''],
 ];
 export function rebrand(text) { return BRAND.reduce((s, [re, to]) => s.replace(re, to), text); }
 // 12-21: translated text still said GEV. Only in the language files, and only inside a translated value ("english":"value"):
@@ -107,7 +105,7 @@ export function stripRestricted(dir) { for (const f of walk(dir)) if (RESTRICTED
 // MIT: the notice goes with every copy of the engine. The build left it out until 12-20 (checker). A missing LICENSE stops the build.
 export const shipLicence = (dir, engineDir) => copyFileSync(join(engineDir, 'LICENSE'), join(dir, 'LICENSE-engine.txt'));
 
-export const HIDE_AI_BUTTONS = '#gev-voice-button,#gev-chat-button,.entity-card__action--ask-icon,.omnibar-item--ask,.omnibar-item--sel-ask,.omnibar-item--view-ask{display:none!important}';
+export const HIDE_AI_BUTTONS = '#gev-voice-button,#gev-chat-button,.entity-card__action--ask-icon{display:none!important}';
 // owner 12-20: the engine's first-load Stories promo (#hPop, inside #gev-stories) covers the layer panel title; on a phone about 40% of the screen. The Stories button stays.
 // the Stories screens draw the engine's eye inline (svg.eye), not from a file: hide its shapes and show our logo in its place
 export const OUR_MARK = 'svg.eye>*{visibility:hidden}svg.eye{background:url(/logo.svg) center/contain no-repeat}';
