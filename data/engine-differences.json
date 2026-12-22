@@ -1,5 +1,5 @@
 {
-"doc": "Every way the hosted map differs from the engine. Reasons: licence, safety, brand, no-key, broken (engine screen does not work, CLAUDE.md 6). Checked by tests/deploy/engine-differences.test.mjs.",
+"doc": "Every way the hosted map differs from the engine. Reasons: licence, safety, brand, no-key, broken (engine screen does not work, CLAUDE.md 6), owner (Mike asked for it, quoted). Checked by tests/deploy/engine-differences.test.mjs.",
 "differences": {
 "proxy:/api/adsbdb/route": {"reason":"licence","why":"route data may not be published without David J Taylor's permission (data/source-permissions.json)"},
 "proxy:/api/flights/track": {"reason":"licence","why":"OpenSky approval covers /api/flights only; trails could drain the daily credits"},
@@ -43,7 +43,7 @@
 "env:WORLDNEWSAPI_KEY=": {"reason":"licence","why":"keyed news source, no agreement: GDELT only"},
 "env:GEV_NEWS_ORIGIN=": {"reason":"licence","why":"keyed news source, no agreement: GDELT only"},
 "fix:phone-layer-list": {"reason":"broken","why":"owner 12-22: on a phone the layer rows spill out under Tools and Authoring"},
-"fix:phone-keyboard": {"reason":"broken","why":"owner 12-22: the keyboard covered the Layers tab after tapping search"},
+"style:green-layers-tab": {"reason":"owner","why":"owner 12-22: make the Layers tab bold green so people find it"},
 "hide:#gev-voice-button": {"reason":"no-key","why":"paid AI key not set"},
 "hide:#gev-chat-button": {"reason":"no-key","why":"paid AI key not set"},
 "hide:.entity-card__action--ask-icon": {"reason":"no-key","why":"the card button sends the question to the paid AI, no key set"},

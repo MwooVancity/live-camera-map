@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, KEYBOARD_KEEPS_TABS, BRAND } from '../../ops/deploy/rebrand-dist.mjs';
+import { HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, BRAND } from '../../ops/deploy/rebrand-dist.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8').replace(/\r\n/g, '\n');
@@ -24,7 +24,7 @@ function configDifferences() {
   for (const [, selector] of (HIDE_AI_BUTTONS + HIDE_STORIES_POPUP).matchAll(/([^{}]+)\{display:none[^}]*\}/g))
     out.push(...selector.split(',').map((s) => 'hide:' + s.trim()));
   if (PHONE_LAYER_LIST) out.push('fix:phone-layer-list');
-  if (KEYBOARD_KEEPS_TABS) out.push('fix:phone-keyboard');
+  if (GREEN_LAYERS_TAB) out.push('style:green-layers-tab');
   if (BRAND.length) out.push('rebrand:names-and-logo');
   out.push('strip:' + /const RESTRICTED_NAME = \/(.*)\/;/.exec(read('ops/deploy/rebrand-dist.mjs'))[1]);
   if (!allow.routes.some((r) => r.methods.includes('POST'))) out.push('proxy:no-POST');
@@ -55,7 +55,7 @@ export function problems(derived, listed) {
   return [
     ...derived.filter((id) => !listed[id]).map((id) => 'unlisted difference from the engine: ' + id),
     ...Object.keys(listed).filter((id) => !derived.includes(id)).map((id) => 'stale entry, no longer a difference: ' + id),
-    ...Object.entries(listed).filter(([, e]) => !['licence', 'safety', 'brand', 'no-key', 'broken'].includes(e.reason)).map(([id]) => 'bad reason: ' + id),
+    ...Object.entries(listed).filter(([, e]) => !['licence', 'safety', 'brand', 'no-key', 'broken', 'owner'].includes(e.reason)).map(([id]) => 'bad reason: ' + id),
   ];
 }
 
