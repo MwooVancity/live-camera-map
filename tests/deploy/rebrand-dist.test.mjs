@@ -213,3 +213,13 @@ test('translated text loses the old name; keys and setting names keep it', async
   assert.ok(LANGUAGE_FILE.test('assets/de-BLLVwpbF.js') && LANGUAGE_FILE.test('assets/zh-Hant-Bt5.js') && !LANGUAGE_FILE.test('assets/index-Cz4.js'));
   assert.equal(rebrand('colours adapted by GEV · x'), 'colours adapted by the map · x');
 });
+test('phone layer list: the fix is in the built page, and the engine still has the parts it styles (an engine update shows here)', () => {
+  const d = mkdtempSync(join(tmpdir(), 'phone-'));
+  writeFileSync(join(d, 'index.html'), '<html><head><title>x</title></head><body></body></html>');
+  rebrandDist(d);
+  assert.match(readFileSync(join(d, 'index.html'), 'utf8'), /#left-panel-stack>\.ui-panel:not\(\.collapsed\)\{flex:0 0 auto/);
+  const css = readFileSync(new URL('../../gev/src/ui/styles/mobile-shell.css', import.meta.url), 'utf8');
+  assert.match(css, /body\.mobile-shell/);
+  const all = readdirSync(new URL('../../gev/src/ui/styles/', import.meta.url)).filter((f) => f.endsWith('.css')).map((f) => readFileSync(new URL('../../gev/src/ui/styles/' + f, import.meta.url), 'utf8')).join('');
+  assert.match(all, /#left-panel-stack > #data-panel:not\(\.collapsed\)/);
+});

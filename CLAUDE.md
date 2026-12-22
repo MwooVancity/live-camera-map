@@ -3,7 +3,7 @@
 We host the God's Eye View engine (`gev/`, never edited), free. Start with `plan.md`.
 
 1. THE LOCAL ENGINE IS THE TRUTH: where our map differs, we are wrong. It may differ only for safety, brand, no-key, or a licence that
-   forbids it even with no ads or income, each listed in data/engine-differences.json. Every engine /api route is open in the proxy or listed there. Never edit a test to pass it.
+   forbids it even with no ads or income, or the engine's own screen is broken (rule 6), each listed in data/engine-differences.json. Every engine /api route is open in the proxy or listed there. Never edit a test to pass it.
 2. TEST BY USING each layer on the live map, phone first then desktop: on from its row, go where it has data, tap a thing, press
    every button, tab, filter and slider, off. Not used = "could not test". All layers before go-live; new, changed or differing
    layers after an engine update. No layer is ready without a looked-at phone and desktop picture beside the engine
@@ -12,7 +12,8 @@ We host the God's Eye View engine (`gev/`, never edited), free. Start with `plan
 3. Noindex until a fresh ChatGPT GO and Mike says "go live". Claude never flips it.
 4. Every source has a row in data/source-permissions.json quoting its terms. Read the newest row before calling a licence closed or unknown. Before any ads or paid feature, switch non-commercial ones off (data/owner-approvals.json).
 5. Never commit secrets. Never retry a 429/403. Never replace good data with empty or partial. Never show "God's Eye".
-6. Engine fault: one line in plan.md, tell Mike, no workaround. Never block an engine update; red CI is fixed the same day.
+6. Engine fault: fix it on our side (owner 12-22: "fix everything that doesn't work"), never by editing gev/; each fix is listed in data/engine-differences.json
+   and has a check, so an engine update shows when it stops working. Never block an engine update; red CI is fixed the same day.
 7. plan.md is yours to run: add, delete, trim, edit, re-order so Next is in the order you judge smartest (deadlines, go-live blockers, the rest).
    Do it at session start and after every batch, without asking. Never drop an OWNER item or an open engine fault. Deleted text stays in git history.
 

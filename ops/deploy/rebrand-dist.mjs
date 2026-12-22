@@ -109,6 +109,8 @@ export const HIDE_AI_BUTTONS = '#gev-voice-button,#gev-chat-button,.entity-card_
 // owner 12-20: the engine's first-load Stories promo (#hPop, inside #gev-stories) covers the layer panel title; on a phone about 40% of the screen. The Stories button stays.
 // the Stories screens draw the engine's eye inline (svg.eye), not from a file: hide its shapes and show our logo in its place
 export const OUR_MARK = 'svg.eye>*{visibility:hidden}svg.eye{background:url(/logo.svg) center/contain no-repeat}';
+// 12-22 (rule 6): on a phone the engine squeezes the Data Layers box, so its rows spill out under Tools and Authoring. Let the box be as tall as its list.
+export const PHONE_LAYER_LIST = 'body.mobile-shell #left-panel-stack>.ui-panel:not(.collapsed){flex:0 0 auto!important;height:auto!important;max-height:none!important}';
 export const HIDE_STORIES_POPUP = '#gev-stories #hPop{display:none!important}';
 // What a search engine reads at go-live (invisible to visitors; noindex is set elsewhere and untouched): the map is the only page worth listing.
 export const SEARCH_META = '<meta name="description" content="Free live 3D globe: flights, ships, satellites, wildfires, earthquakes, weather and public cameras. No account."><link rel="canonical" href="https://live.godsatlas.com/">';
@@ -150,7 +152,7 @@ export function rebrandDist(dir) {
   const index = join(dir, 'index.html');
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
-    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${OUR_MARK}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
+    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${PHONE_LAYER_LIST}${OUR_MARK}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
     else if (!html.includes('id="ga-no-voice"')) console.warn('rebrand-dist: index.html has no </head>; the AI buttons are NOT hidden');
   }
   // owner 12-16: our logo, never the engine's eye (SPEC S28)

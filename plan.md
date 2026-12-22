@@ -5,7 +5,7 @@ Host the engine. Check: side-by-side with the local engine (`node ops/reports/si
 ## Next
 Order: deadlines, then what blocks go-live, then the rest. Put a new item in its place, not at the bottom.
 1. OWNER before 2026-12-24: turn on GitHub two-factor (github.com/settings/security) or the account is restricted.
-2. OWNER make a free API client at opensky-network.org and add its two codes as GitHub secrets OPENSKY_CLIENT_ID and OPENSKY_CLIENT_SECRET (flights are 429 without them; wiring is in).
+2. CLAUDE fix every fault of the 12-22 full pass (Facts), worst first: layer list under Tools/Authoring boxes, search keyboard hides Layers, sideways screen, dead chat option, London cameras, name+Enter, back to start.
 3. OWNER say yes or no: a privacy link on the map.
 4. OWNER paste the "Gods Atlas" Mapillary token into GitHub secret MAPILLARY_CLIENT_TOKEN, or leave street photos on KartaView.
 5. OWNER real phone test, then say "go live" (ChatGPT 12-21: GO if the phone test passes, docs/chatgpt-prompts/2026-12-22-go-live-2.md; noindex until then).
@@ -27,4 +27,5 @@ Order: deadlines, then what blocks go-live, then the rest. Put a new item in its
 - 12-22 first lost-visitor test (emulated phone): camera picture takes 12+ taps; Tools/Authoring boxes show layer rows through them (engine boxes are solid); globe button is not "back to start"; random "LOAD FAILED"; "GEV news" label shows (brand).
 - Open engine-update work (backlog): ops/engine-needs.md.
 - 12-22 full phone pass (emulated; agent scratchpad/visitor): 429 flights; chat 403; Tools boxes over list; name+Enter flies to wrong place (engine too); London cameras empty; landscape layout broken; military+GNSS 502; traffic "SIMULATED".
-- 12-22 camera pictures: only rows with image allowed are served (USGS, Iceland, Hong Kong); Luxembourg, Illinois, Spain, Singapore stay closed (image unverified, no owner approval). USGS pictures passed from 12-22 (owner: "Yes"); check one on live after the map deploy.
+- 12-22 camera pictures: only rows with image allowed are served (USGS, Iceland, Hong Kong); Luxembourg, Illinois, Spain, Singapore stay closed (image unverified, no owner approval). USGS pictures pass (deploy 51154673410; usgs-hivis-AK_Klehini answered 200 image/jpeg). Gap check red: 429 /api/flights; identity and journey skipped.
+- 12-22 flights work with the OpenSky client (deploy 51159332317, 0 unexplained; live 11.3K). Phone layer-list overlap: fix built, check on live after its deploy.
