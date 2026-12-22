@@ -6,7 +6,7 @@ Host the engine. Check: side-by-side with the local engine (`node ops/reports/si
 Order: deadlines, then what blocks go-live, then the rest. Put a new item in its place, not at the bottom.
 Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, and the five phone steps pass after a deploy: (1) first visit shows the layer list; (2) a layer on, tap a thing, off; (3) search a place and get there; (4) sideways, steps 1-3; (5) back to the start view. Other finds go to Later unless legal or security.
 1. OWNER before 2026-12-24: turn on GitHub two-factor (github.com/settings/security) or the account is restricted.
-3. WAITING 2026-12-22 on: adsb.lol reply (apology and question sent to info@adsb.lol 12-22, message 1a29fead10b5c0a0). Military and GNSS stay broken until then; no disguised name, no name change before their answer.
+3. WAITING 2026-12-22 on: adsb.lol key (they replied yes; form and verify email sent 12-22). Then OWNER pastes it as GitHub secret ADSBLOL_API_KEY; CLAUDE adds the x-api-key header on our side. Unproven that a key lifts the name block.
 5. WAITING 2026-12-23 on: a day of server logs to exist. CLAUDE then reads them.
 6. OWNER say yes or no: a privacy link on the map.
 7. OWNER paste the "Gods Atlas" Mapillary token into GitHub secret MAPILLARY_CLIENT_TOKEN, or leave street photos on KartaView.
