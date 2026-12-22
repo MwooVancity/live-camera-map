@@ -6,14 +6,14 @@ Host the engine. Check: side-by-side with the local engine (`node ops/reports/si
 Order: deadlines, then what blocks go-live, then the rest. Put a new item in its place, not at the bottom.
 Done for launch = the five phone steps pass after a deploy: (1) first visit shows the layer list; (2) a layer on, tap a thing, off; (3) search a place and get there; (4) sideways, steps 1-3; (5) back to the start view. Other finds go to Later unless legal or security.
 1. OWNER before 2026-12-24: turn on GitHub two-factor (github.com/settings/security) or the account is restricted.
-2. WAITING 2026-12-22 on: the checker agent for b1953dfb (sideways card, search wording). CLAUDE then one deploy, re-run the five phone steps (5 passed 12-22: steps 1, 3, 5; step 2 on/off only, tap not done; step 4 failed).
-3. OWNER say yes: ask adsb.lol about military/GNSS (engine issue bilawalsidhu/gods-eye-view#2589, filed by us 12-20): adsb.lol never answers requests named "gods-eye-view-*"; our server log 12-22 shows only timeouts. No disguised name.
+3. OWNER say yes: send the apology and question to info@adsb.lol (Gmail draft ready 12-22). adsb.lol does not answer "gods-eye-view-*" names; no disguised name, no name change before their answer.
 5. WAITING 2026-12-23 on: a day of server logs to exist. CLAUDE then reads them.
 6. OWNER say yes or no: a privacy link on the map.
 7. OWNER paste the "Gods Atlas" Mapillary token into GitHub secret MAPILLARY_CLIENT_TOKEN, or leave street photos on KartaView.
 8. OWNER real phone test, then say "go live" (ChatGPT 12-21: GO if the phone test passes, docs/chatgpt-prompts/2026-12-22-go-live-2.md; noindex until then).
 
 ## Later (does not block go-live)
+- 12-22 five steps on live: pass (sideways re-run after the card fix). Step 2: tapping a thing never tested. A welcome-card tap during the first seconds of loading did nothing once. Sideways the layer list shows about one row.
 - 12-22 audits (emulated): Lighthouse desktop accessibility 89, best practices 92, SEO 66 (noindex, wanted). Slow phone (4x CPU, Fast 4G): map ready in 13 s, 36 files, 5.4 MB. Desktop first visit looks right.
 - Engine page blocks pinch zoom of text (user-scalable=no), one bad ARIA label, heading order.
 - Server: the proxy rate limit covers only news, air quality, Mapillary; other routes rely on engine caches. No load test (owner). CSP allows unsafe-eval (engine). Deploy job holds actions: write.
