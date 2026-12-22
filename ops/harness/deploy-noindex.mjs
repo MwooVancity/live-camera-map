@@ -3,7 +3,8 @@
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LAYERS } from '../../site/src/lib/layers.mjs';
+// the engine's own layer list, never our hand-written one (27 of 39; fresh check 12-21). Missing engine clone = go-live refused.
+const ENGINE_LAYERS = await import('../../gev/src/data/layerState.js').then((m) => m.LAYER_STATE_REGISTRY.map((l) => l.id), () => []);
 
 // Owner 2026-11-29: go live is the last step, after the server and a fresh ChatGPT yes. LAUNCH=live alone is refused.
 // data/go-live.json: { "owner": exact words, "date": "YYYY-MM-DD", "serverUrl": "https://...", "packet": "docs/chatgpt-prompts/....md" }
@@ -19,18 +20,19 @@ export function goLiveProblems(root, launch, now = new Date()) {
   if (!/^https:\/\/\S+$/.test(g?.serverUrl || '')) p.push('no server address');
   const f = g?.packet || '';
   if (!/^docs\/chatgpt-prompts\/[\w.-]+\.md$/.test(f) || !existsSync(join(root, f)) || (readFileSync(join(root, f), 'utf8').match(/^VERDICT:.*$/gm) || []).at(-1)?.trim() !== 'VERDICT: GO') p.push('no ChatGPT packet whose last VERDICT line is GO');
-  p.push(...layerTestProblems(root));
+  p.push(...layerTestProblems(root, g?.pin));
   return p;
 }
 
-// CLAUDE.md 1 (owner 12-21 "real thorough"): no go-live until every layer was really used on the engine version we ship.
+// CLAUDE.md 1 (owner 12-21 "real thorough"): no go-live until every layer was really used on the engine version named in
+// data/go-live.json "pin". Not tied to the newest pin: an engine update must never be blocked by this (CLAUDE.md 6).
 // data/layer-test.json: { "pin": engine commit tested, "layers": { "<id>": { "result": "PASS", "seen": "what was done and seen" } } }
 // ponytail: a machine cannot tell whether the words are true; it only makes skipping a layer impossible without writing a false line.
-export function layerTestProblems(root, ids = LAYERS.map((l) => l.id)) {
-  let t, pin;
-  try { t = JSON.parse(readFileSync(join(root, 'data/layer-test.json'), 'utf8')); pin = readFileSync(join(root, 'ops/upstream-base.txt'), 'utf8').trim().split(/\s+/)[0]; }
-  catch { return ['data/layer-test.json (or the engine pin) is missing or unreadable']; }
-  if (!pin || t?.pin !== pin) return ['the layer test was done on another engine version'];
+export function layerTestProblems(root, pin, ids = ENGINE_LAYERS) {
+  if (!ids.length) return ['the engine layer list cannot be read (no engine clone)'];
+  let t;
+  try { t = JSON.parse(readFileSync(join(root, 'data/layer-test.json'), 'utf8')); } catch { return ['data/layer-test.json is missing or unreadable']; }
+  if (!pin || t?.pin !== pin) return ['the layer test was not done on the engine version named in data/go-live.json "pin"'];
   const bad = ids.filter((id) => t.layers?.[id]?.result !== 'PASS' || !(t.layers[id].seen?.length >= 20));
   return bad.length ? [`layers not really tested or not passing: ${bad.join(', ')}`] : [];
 }
