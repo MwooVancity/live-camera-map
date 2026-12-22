@@ -305,3 +305,9 @@ test('London cameras carry the full credit TfL asks for, built from the engine\'
   assert.ok(`Powered by TfL Open Data. ${rebrand(short)}` === credit);
   assert.equal(rebrand('Contains OS data \\xA9 Crown copyright and database rights.'), 'Contains OS data \\xA9 Crown copyright and database rights 2016 and Geomni UK Map data \\xA9 and database rights 2019.');
 });
+
+test('the search box no longer offers the chat we do not have', async () => {
+  const { rebrand } = await import('../../ops/deploy/rebrand-dist.mjs');
+  assert.equal(rebrand('Search places, layers, flights… or ask GEV  ·  > for commands'), 'Search places, layers, flights…  ·  > for commands');
+  assert.equal(rebrand('"Search places, layers and things on the map, or ask GEV"'), '"Search places, layers and things on the map"');
+});

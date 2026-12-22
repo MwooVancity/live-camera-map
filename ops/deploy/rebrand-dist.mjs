@@ -57,6 +57,10 @@ export const BRAND = [
 ];
 // TfL's terms ask for these exact statements (data/source-permissions.json tfl-jamcam-cameras); the engine shows a short form.
 BRAND.push([/Contains OS data (©|\\xA9|\\u00A9) Crown copyright and database rights\./gi, (_, c) => `Contains OS data ${c} Crown copyright and database rights 2016 and Geomni UK Map data ${c} and database rights 2019.`]);
+// 12-22 five phone steps: sideways, the welcome card was squeezed under the search bar and its button was unreachable (proven on live with this CSS).
+export const SIDEWAYS_CARD = '@media (max-height:500px) and (pointer:coarse){#first-run-launcher{top:8px!important;bottom:auto!important;transform:translateX(-50%)!important;height:auto!important;max-height:calc(100dvh - 16px)!important;overflow-y:auto!important}#first-run-launcher>*{flex:0 0 auto!important}#first-run-launcher .first-run-choices,#first-run-launcher .first-run-hero,#first-run-launcher .first-run-tips{display:none!important}}';
+// The chat those words promise needs a paid key we do not have, so the search box must not offer it.
+BRAND.push([/,? or ask the map(?![\w-])/g, '']);
 export function rebrand(text) { return BRAND.reduce((s, [re, to]) => s.replace(re, to), text); }
 // 12-21: translated text still said GEV. Only in the language files, and only inside a translated value ("english":"value"):
 // keys must keep matching the code, and an all-caps setting name such as GEV_PREFER_CODEX_OAUTH is not the brand.
@@ -197,7 +201,7 @@ export function rebrandDist(dir) {
   const index = join(dir, 'index.html');
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
-    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${GREEN_LAYERS_TAB}${OUR_MARK}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
+    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_CARD}${GREEN_LAYERS_TAB}${OUR_MARK}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
     else if (!html.includes('id="ga-no-voice"')) console.warn('rebrand-dist: index.html has no </head>; the AI buttons are NOT hidden');
   }
   if (existsSync(index)) {

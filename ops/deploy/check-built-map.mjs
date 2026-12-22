@@ -4,8 +4,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const MUST = ['Geomni UK Map data', 'Map news', 'Use search to find places, live flights and ships.', 'Tap or click anything for details.', 'SIMULATED — no live traffic data', '(sel-|view-)?ask', 'Open Waters AIS', 'ga-no-voice', 'ga-first-visit.js', '(max-height: 500px) and (pointer: coarse)'];
-export const MUST_NOT = ["God's Eye", 'GEV news', 'Press / to search'];
+export const MUST = ['Geomni UK Map data', 'Map news', 'Use search to find places, live flights and ships.', 'Tap or click anything for details.', 'SIMULATED — no live traffic data', '(sel-|view-)?ask', 'Open Waters AIS', 'ga-no-voice', 'ga-first-visit.js', '(max-height: 500px) and (pointer: coarse)', '#first-run-launcher{top:8px'];
+export const MUST_NOT = ["God's Eye", 'GEV news', 'Press / to search', 'or ask the map'];
 
 export function problems(dir) {
   const all = readdirSync(dir, { recursive: true }).map(String).filter((f) => /\.(html|js|css|json|webmanifest)$/.test(f) && !/^cesium|LICENSE/i.test(f)).map((f) => readFileSync(join(dir, f), 'utf8')).join('\n');
