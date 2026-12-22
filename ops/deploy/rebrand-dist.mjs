@@ -96,7 +96,7 @@ export function stripRestricted(dir) { for (const f of walk(dir)) if (RESTRICTED
 // MIT: the notice goes with every copy of the engine. The build left it out until 12-20 (checker). A missing LICENSE stops the build.
 export const shipLicence = (dir, engineDir) => copyFileSync(join(engineDir, 'LICENSE'), join(dir, 'LICENSE-engine.txt'));
 
-export const HIDE_AI_BUTTONS = '#gev-voice-button,#gev-chat-button,[aria-label^="Ask the map about"]{display:none!important}';
+export const HIDE_AI_BUTTONS = '#gev-voice-button,#gev-chat-button,.entity-card__action--ask-icon{display:none!important}';
 // owner 12-20: the engine's first-load Stories promo (#hPop, inside #gev-stories) covers the layer panel title; on a phone about 40% of the screen. The Stories button stays.
 export const HIDE_STORIES_POPUP = '#gev-stories #hPop{display:none!important}';
 // What a search engine reads at go-live (invisible to visitors; noindex is set elsewhere and untouched): the map is the only page worth listing.

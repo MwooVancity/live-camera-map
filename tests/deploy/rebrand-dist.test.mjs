@@ -179,7 +179,7 @@ test('the mic, CHAT and card ask buttons are hidden once, and nothing else is (o
   assert.equal(html.split('id="ga-no-voice"').length - 1, 1, 'exactly one style block');
   assert.equal(html.split('rel="canonical" href="https://live.godsatlas.com/"').length - 1, 1, 'one canonical');
   assert.equal(html.split('name="description"').length - 1, 1, 'one description'); assert.doesNotMatch(html, /name="robots"/, 'indexing is not touched here');
-  assert.match(html, /#gev-voice-button,#gev-chat-button,\[aria-label\^="Ask the map about"\]\{display:none!important\}/);
+  assert.match(html, /#gev-voice-button,#gev-chat-button,\.entity-card__action--ask-icon\{display:none!important\}/);
   assert.match(html, /#gev-stories #hPop\{display:none!important\}/, 'the Stories promo popup is hidden');
   assert.doesNotMatch(html, /#gev-stories\{|stories-button/, 'only the popup, not the Stories button or its box');
   assert.doesNotMatch(html, /gev-voice-control|gev-search/, 'the bar around the buttons is left alone');
@@ -190,4 +190,10 @@ test('ship cards name Open Waters, not AISStream, as the source', async () => {
   const { rebrand } = await import('../../ops/deploy/rebrand-dist.mjs');
   assert.equal(rebrand('source:`AISStream`,x:"AISStream",y:\'AISStream\''), 'source:`Open Waters AIS`,x:"Open Waters AIS",y:\'Open Waters AIS\'');
   assert.equal(rebrand('AISStreamClient aisstream'), 'AISStreamClient aisstream');
+});
+
+test('the proxy renames the ship feed header the card reads', () => {
+  const conf = readFileSync(new URL('../../ops/proxy/nginx.allowlist.conf', import.meta.url), 'utf8');
+  assert.match(conf, /map \$request_uri \$feed_source \{ "~\^\/api\/vessels" "Open Waters AIS"; default \$upstream_http_x_feed_source; \}/);
+  assert.match(conf, /proxy_hide_header X-Feed-Source;\s+add_header X-Feed-Source \$feed_source always;/);
 });

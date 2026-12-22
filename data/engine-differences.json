@@ -42,7 +42,7 @@
 "env:GEV_NEWS_ORIGIN=": {"reason":"licence","why":"keyed news source, no agreement: GDELT only"},
 "hide:#gev-voice-button": {"reason":"no-key","why":"paid AI key not set"},
 "hide:#gev-chat-button": {"reason":"no-key","why":"paid AI key not set"},
-"hide:[aria-label^=\"Ask the map about\"]": {"reason":"no-key","why":"the card button sends the question to the paid AI, no key set"},
+"hide:.entity-card__action--ask-icon": {"reason":"no-key","why":"the card button sends the question to the paid AI, no key set"},
 "hide:#gev-stories #hPop": {"reason":"brand","why":"owner 12-20: the pop-up covers the layer panel"},
 "rebrand:names-and-logo": {"reason":"brand","why":"owner 12-16: God's Atlas, never God's Eye"},
 "strip:(^|\\/)(cctv_ground_heights)(-[A-Za-z0-9_-]{8})?\\.(json|js|geojson)$|(^|\\/)events\\/(?!bhote-koshi-2026\\/)": {"reason":"licence","why":"CCTV ground heights status unknown; event packs other than the approved one"},
