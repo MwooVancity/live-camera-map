@@ -44,8 +44,17 @@ export const BRAND = [
   [/("Public camera links, one map"\s*:\s*)"[^"]*"/g, '$1"Public camera links, one map"'],
   [/("title-accent"\},")VIEW"/g, '$1ATLAS"'], [/(<span class="title-accent">)VIEW(<\/span>)/g, '$1ATLAS$2'],
   [/(\("b",null,")VIEW"/g, '$1ATLAS"'], [/<b>VIEW<\/b>/g, '<b>ATLAS</b>'],
+  // 12-21: the search box offered a chat we have no key for; the English text is also the translation key, so both change together
+  [/,? or ask the map(?=\s*(?:·|["'`]))/g, ''],
 ];
 export function rebrand(text) { return BRAND.reduce((s, [re, to]) => s.replace(re, to), text); }
+// 12-21: translated text still said GEV. Only in the language files, and only inside a translated value ("english":"value"):
+// keys must keep matching the code, and an all-caps setting name such as GEV_PREFER_CODEX_OAUTH is not the brand.
+export const LANGUAGE_FILE = /^assets\/(?:ar|de|es|fr|he|it|ja|pt|ru|sv|uk|zh-CN|zh-Hant)-[^/]*\.js$/;
+export function rebrandTranslations(text) {
+  // every string literal is consumed in turn, so a colon inside a key can never shift the pairing; only one after a colon is a value
+  return text.replace(/(:\s*)?(["'`])((?:\\[\s\S]|(?!\2)[^\\])*)\2/g, (m, colon, q, value) => (colon ? `${colon}${q}${value.replace(/GEV(?![A-Z0-9_])/g, 'Atlas')}${q}` : m));
+}
 
 // Same list as deny-built-restricted-data in data/proxy-allowlist.json. The UCS satellite and imaging sensor packs are approved (2026-11-24) and ship:
 // until 12-20 this line still deleted them, so the live globe asked for imagingSensors-*.js and got 404.
@@ -98,7 +107,7 @@ export function stripRestricted(dir) { for (const f of walk(dir)) if (RESTRICTED
 // MIT: the notice goes with every copy of the engine. The build left it out until 12-20 (checker). A missing LICENSE stops the build.
 export const shipLicence = (dir, engineDir) => copyFileSync(join(engineDir, 'LICENSE'), join(dir, 'LICENSE-engine.txt'));
 
-export const HIDE_AI_BUTTONS = '#gev-voice-button,#gev-chat-button,.entity-card__action--ask-icon{display:none!important}';
+export const HIDE_AI_BUTTONS = '#gev-voice-button,#gev-chat-button,.entity-card__action--ask-icon,.omnibar-item--ask,.omnibar-item--sel-ask,.omnibar-item--view-ask{display:none!important}';
 // owner 12-20: the engine's first-load Stories promo (#hPop, inside #gev-stories) covers the layer panel title; on a phone about 40% of the screen. The Stories button stays.
 // the Stories screens draw the engine's eye inline (svg.eye), not from a file: hide its shapes and show our logo in its place
 export const OUR_MARK = 'svg.eye>*{visibility:hidden}svg.eye{background:url(/logo.svg) center/contain no-repeat}';
@@ -116,7 +125,7 @@ export function rebrandDist(dir) {
   // hash the original plus this script, never a half-rewritten copy.
   const original = new Map(content), rules = createHash('sha256').update(readFileSync(fileURLToPath(import.meta.url))).digest('hex');
   const changed = new Set();
-  for (const [f, s] of content) { const out = rebrand(s); if (out !== s) { content.set(f, out); changed.add(f); } }
+  for (const [f, s] of content) { const out = LANGUAGE_FILE.test(rel(f)) ? rebrandTranslations(rebrand(s)) : rebrand(s); if (out !== s) { content.set(f, out); changed.add(f); } }
   const renamed = new Map(); // old basename -> new basename
   let todo = [...changed].filter((f) => rel(f).startsWith('assets/'));
   while (todo.length) {
