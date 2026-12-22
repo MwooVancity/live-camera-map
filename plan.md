@@ -2,11 +2,11 @@
 
 Goal: host the engine; side-by-side with the local engine is the check. Rules: CLAUDE.md. History: git. Only Mike says "go live".
 
-## Side-by-side result (run 50905552205, 12-21, 39 layers, four hosted keys; read by two fresh models, no human yet)
-- Desktop: 27 match, 2 differ, 10 unclear. Phone: 18 match, 5 differ, 16 unclear. NOT "the same" yet.
-- Differ: satellites (no pink dots on ours, probably SeeSat-L files off); shipwrecks (Wikidata fails from our server; phone stuck loading); recent imagery (LOAD FAILED on ours, phone); rocket launches (phone camera differs); cameras (different clusters, total 6,284 vs 7,350).
-- Unclear: empty on both, engine side did not draw, or hidden behind the engine's Stories pop-up (the tool now closes it: next run).
-- Run again: `node ops/reports/side-by-side.mjs [id,id]` or .github/workflows/side-by-side.yml (runs after each map deploy; artifacts side-by-side-0 to -3).
+## Side-by-side result (run 50929750846, 12-22, 39 layers, four hosted keys; a fresh model read all 78, no human yet)
+- Desktop: 21 match, 10 differ, 8 unclear. Phone: 23 match, 7 differ, 9 unclear.
+- Ours: satellites lack the SeeSat-L dots (also seen in recent imagery, rocket launches); cameras 6,284 vs 7,350 (licence blocks); street photos use KartaView (our Mapillary key returns no photos).
+- Not ours: AIS and air quality (engine side shows less), military LOAD FAILED (adsb.lol). Unclear layers are empty on both sides.
+- Run again: `node ops/reports/side-by-side.mjs [id,id]` or .github/workflows/side-by-side.yml (after each map deploy; artifacts side-by-side-0 to -3).
 - Local engine: `npm --prefix gev run dev -- --port 5173 --host 127.0.0.1` with .env keys. Never edit gev/.
 
 ## Next

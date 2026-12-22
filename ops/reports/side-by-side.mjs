@@ -30,7 +30,7 @@ const shot = async (url, path, view) => {
     const res = await p.goto(url, { waitUntil: 'load', timeout: 45000 }).catch((e) => { failed.push(`${name}: page did not load (${String(e.message).split('\n')[0]})`); });
     if (res && res.status() >= 400) failed.push(`${name}: page answered HTTP ${res.status()}`);
     await p.waitForTimeout(18000);
-    await p.getByRole('button', { name: /^not now$/i }).click({ timeout: 2000 }).catch(() => {}); // the engine's Stories pop-up hid half of each picture; its label is 'Not now', capitals by CSS
+    await p.addStyleTag({ content: '#gev-stories #hPop{display:none!important}' }).catch(() => {}); // the engine's Stories pop-up (ours hides it the same way); a click missed it when it came late
     await p.screenshot({ path });
   } finally { await ctx.close(); }
 };
