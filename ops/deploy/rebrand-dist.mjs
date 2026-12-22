@@ -111,6 +111,8 @@ export const HIDE_AI_BUTTONS = '#gev-voice-button,#gev-chat-button,.entity-card_
 export const OUR_MARK = 'svg.eye>*{visibility:hidden}svg.eye{background:url(/logo.svg) center/contain no-repeat}';
 // 12-22 (rule 6): on a phone the engine squeezes the Data Layers box, so its rows spill out under Tools and Authoring. Let the box be as tall as its list.
 export const PHONE_LAYER_LIST = 'body.mobile-shell #left-panel-stack>.ui-panel:not(.collapsed){flex:0 0 auto!important;height:auto!important;max-height:none!important}';
+// 12-22 (rule 6): the phone keyboard covered the bottom tabs, so a visitor who tapped search could not reach Layers. Android then shrinks the page above the keyboard (iPhone ignores this).
+export const KEYBOARD_KEEPS_TABS = 'interactive-widget=resizes-content';
 export const HIDE_STORIES_POPUP = '#gev-stories #hPop{display:none!important}';
 // What a search engine reads at go-live (invisible to visitors; noindex is set elsewhere and untouched): the map is the only page worth listing.
 export const SEARCH_META = '<meta name="description" content="Free live 3D globe: flights, ships, satellites, wildfires, earthquakes, weather and public cameras. No account."><link rel="canonical" href="https://live.godsatlas.com/">';
@@ -151,7 +153,9 @@ export function rebrandDist(dir) {
   // Only the two buttons: the search bar and timeline keep their places (looked at live 12-20). Remove this when an AI key is added (plan.md item 11).
   const index = join(dir, 'index.html');
   if (existsSync(index)) {
-    const html = readFileSync(index, 'utf8');
+    let html = readFileSync(index, 'utf8');
+    const fixed = html.replace(/(<meta name="viewport" content="[^"]*)"/, (m, a) => (a.includes(KEYBOARD_KEEPS_TABS) ? m : `${a}, ${KEYBOARD_KEEPS_TABS}"`));
+    if (fixed !== html) { html = fixed; writeFileSync(index, html); }
     if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${PHONE_LAYER_LIST}${OUR_MARK}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
     else if (!html.includes('id="ga-no-voice"')) console.warn('rebrand-dist: index.html has no </head>; the AI buttons are NOT hidden');
   }

@@ -222,4 +222,13 @@ test('phone layer list: the fix is in the built page, and the engine still has t
   assert.match(css, /body\.mobile-shell/);
   const all = readdirSync(new URL('../../gev/src/ui/styles/', import.meta.url)).filter((f) => f.endsWith('.css')).map((f) => readFileSync(new URL('../../gev/src/ui/styles/' + f, import.meta.url), 'utf8')).join('');
   assert.match(all, /#left-panel-stack > #data-panel:not\(\.collapsed\)/);
+  assert.match(all, /\.ui-panel\b/); // the class our fix styles
+});
+test('phone keyboard: the built page shrinks above the keyboard, once, and the engine page still has the setting we add to', () => {
+  const d = mkdtempSync(join(tmpdir(), 'kb-'));
+  writeFileSync(join(d, 'index.html'), readFileSync(new URL('../../gev/index.html', import.meta.url), 'utf8'));
+  rebrandDist(d); rebrandDist(d);
+  const html = readFileSync(join(d, 'index.html'), 'utf8');
+  assert.equal(html.split('interactive-widget=resizes-content').length - 1, 1);
+  assert.match(html, /<meta name="viewport" content="width=device-width[^"]*interactive-widget=resizes-content"/);
 });

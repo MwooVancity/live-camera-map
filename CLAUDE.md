@@ -12,7 +12,7 @@ We host the God's Eye View engine (`gev/`, never edited), free. Start with `plan
 3. Noindex until a fresh ChatGPT GO and Mike says "go live". Claude never flips it.
 4. Every source has a row in data/source-permissions.json quoting its terms. Read the newest row before calling a licence closed or unknown. Before any ads or paid feature, switch non-commercial ones off (data/owner-approvals.json).
 5. Never commit secrets. Never retry a 429/403. Never replace good data with empty or partial. Never show "God's Eye".
-6. Engine fault: fix it on our side (owner 12-22: "fix everything that doesn't work"), never by editing gev/; each fix is listed in data/engine-differences.json
+6. Engine fault: one line in plan.md, tell Mike, fix it on our side (owner 12-22: "fix everything that doesn't work"), never by editing gev/; each fix is listed in data/engine-differences.json
    and has a check, so an engine update shows when it stops working. Never block an engine update; red CI is fixed the same day.
 7. plan.md is yours to run: add, delete, trim, edit, re-order so Next is in the order you judge smartest (deadlines, go-live blockers, the rest).
    Do it at session start and after every batch, without asking. Never drop an OWNER item or an open engine fault. Deleted text stays in git history.

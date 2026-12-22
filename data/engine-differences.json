@@ -43,6 +43,7 @@
 "env:WORLDNEWSAPI_KEY=": {"reason":"licence","why":"keyed news source, no agreement: GDELT only"},
 "env:GEV_NEWS_ORIGIN=": {"reason":"licence","why":"keyed news source, no agreement: GDELT only"},
 "fix:phone-layer-list": {"reason":"broken","why":"owner 12-22: on a phone the layer rows spill out under Tools and Authoring"},
+"fix:phone-keyboard": {"reason":"broken","why":"owner 12-22: the keyboard covered the Layers tab after tapping search"},
 "hide:#gev-voice-button": {"reason":"no-key","why":"paid AI key not set"},
 "hide:#gev-chat-button": {"reason":"no-key","why":"paid AI key not set"},
 "hide:.entity-card__action--ask-icon": {"reason":"no-key","why":"the card button sends the question to the paid AI, no key set"},
