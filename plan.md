@@ -4,13 +4,15 @@ Host the engine. Check: side-by-side with the local engine (`node ops/reports/si
 
 ## Next
 Order: deadlines, then what blocks go-live, then the rest. Put a new item in its place, not at the bottom.
-Done for launch = the five phone steps pass after a deploy: (1) first visit shows the layer list; (2) a layer on, tap a thing, off; (3) search a place and get there; (4) sideways, steps 1-3; (5) back to the start view. Other finds go to Later unless legal or security.
+Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, and the five phone steps pass after a deploy: (1) first visit shows the layer list; (2) a layer on, tap a thing, off; (3) search a place and get there; (4) sideways, steps 1-3; (5) back to the start view. Other finds go to Later unless legal or security.
 1. OWNER before 2026-12-24: turn on GitHub two-factor (github.com/settings/security) or the account is restricted.
 3. WAITING 2026-12-22 on: adsb.lol reply (apology and question sent to info@adsb.lol 12-22, message 1a29fead10b5c0a0). Military and GNSS stay broken until then; no disguised name, no name change before their answer.
 5. WAITING 2026-12-23 on: a day of server logs to exist. CLAUDE then reads them.
 6. OWNER say yes or no: a privacy link on the map.
 7. OWNER paste the "Gods Atlas" Mapillary token into GitHub secret MAPILLARY_CLIENT_TOKEN, or leave street photos on KartaView.
 8. OWNER real phone test, then say "go live" (ChatGPT 12-21: GO if the phone test passes, docs/chatgpt-prompts/2026-12-22-go-live-2.md; noindex until then).
+
+4. CLAUDE today: lost-user tap test of every layer (running 12-22), fix what it finds, deploy b8f6bd15 and the fixes.
 
 ## Later (does not block go-live)
 - 12-22 five steps on live: pass (sideways re-run after the card fix). Step 2: tapping a thing never tested. A welcome-card tap during the first seconds of loading did nothing once. Sideways the layer list shows about one row.
