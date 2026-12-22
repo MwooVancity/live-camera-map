@@ -25,7 +25,7 @@ jobs:
           # The whole log (both streams) stays on the server: only the provider's lines, or the exit code, are printed.
           failed=0
           if log=$(docker compose -f ops/deploy/docker-compose.yml -f ops/deploy/docker-compose.preview.yml logs --no-log-prefix --since 12h gev 2>&1); then
-            grep -F '[adsb.lol Proxy]' <<<"$log" | tail -20 | grep . || echo "no adsb.lol lines in 12 h"
+            grep -F '[adsb.lol Proxy]' <<<"$log" | sed -E 's/sk-lol-[A-Za-z0-9_-]+/(key)/g' | tail -20 | grep . || echo "no adsb.lol lines in 12 h"
           else
             echo "log read FAILED (docker compose exit $?): errors unknown"; failed=1
           fi

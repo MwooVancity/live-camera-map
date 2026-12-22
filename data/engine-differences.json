@@ -13,7 +13,7 @@
 "env:GEV_DIR": {"reason":"safety","why":"how the built copy is served (path, memory cap, version)"},
 "env:NODE_OPTIONS": {"reason":"safety","why":"how the built copy is served (path, memory cap, version)"},
 "env:GA_BUILD": {"reason":"safety","why":"how the built copy is served (path, memory cap, version)"},
-"env:ADSBLOL_API_KEY": {"reason":"broken","why":"adsb.lol stopped answering the engine; its operator gave us a free key (owner asked 12-22), added by ops/deploy/adsblol-key.mjs"},
+"env:ADSBLOL_API_KEY": {"reason":"broken","why":"adsb.lol stopped answering the engine; its operator gave us a free key (owner asked 12-22), added by ops/deploy/adsblol-key.mjs, which also shares each answer for 3 minutes to stay inside the key limits"},
 "env:AISSTREAM_URL": {"reason":"licence","why":"Open Waters, permission 12-13; AISStream closes 12-31"},
 "env:AISSTREAM_BOUNDING_BOXES": {"reason":"no-key","why":"free token refuses a world box"},
 "env:AISSTREAM_API_KEY": {"reason":"no-key","why":"our free key, empty = layer off"},

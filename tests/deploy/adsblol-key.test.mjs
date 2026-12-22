@@ -32,6 +32,30 @@ test('the brake: shared answer, daily stop, and silence after a 429', async () =
   t += 86_400_000; await f(mil); assert.equal(calls, 4);
 });
 
+test('a bad secret is never put in a header, and the key never follows a redirect', async () => {
+  const plain = async () => 1;
+  assert.equal(withKey(plain, 'A\nB'), plain);
+  assert.equal(withKey(plain, 'A\u{1F600}'), plain);
+  let init;
+  await withKey(async (u, i) => { init = i; }, 'K')('https://api.adsb.lol/v2/mil');
+  assert.equal(init.redirect, 'error');
+});
+
+test('the brake: a refused answer can be cancelled, the hour is capped, a burst of 429s costs one request', async () => {
+  let calls = 0;
+  const refusing = withBrake(async () => { calls++; return new Response('x', { status: 429 }); });
+  const all = await Promise.all([1, 2, 3, 4, 5].map((n) => refusing(`https://api.adsb.lol/v2/lat/${n}`)));
+  assert.equal(calls, 1);
+  for (const r of all) { assert.equal(r.status, 429); await r.body?.cancel(); }
+  let sent = 0;
+  const hourly = withBrake(async () => { sent++; return new Response('x'); }, { perHour: 2 });
+  for (const n of [1, 2, 3, 4]) await hourly(`https://api.adsb.lol/v2/lat/${n}`);
+  assert.equal(sent, 2);
+  const one = await hourly('https://api.adsb.lol/v2/lat/1');
+  await one.body.cancel();
+  assert.equal(await (await hourly('https://api.adsb.lol/v2/lat/1')).text(), 'x');
+});
+
 test('the key reaches the engine: deploy, compose and the preload are wired', () => {
   assert.match(read('.github/workflows/server-deploy.yml'), /ADSBLOL_API_KEY: \$\{\{ secrets\.ADSBLOL_API_KEY \}\}/);
   assert.match(read('ops/deploy/docker-compose.yml'), /ADSBLOL_API_KEY: \$\{ADSBLOL_API_KEY:-\}/);
