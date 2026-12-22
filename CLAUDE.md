@@ -4,6 +4,10 @@ We host the open-source God's Eye View engine (`gev/`, never edited) on the web,
 
 1. THE RULE (owner 12-21): when the engine repo adds or changes a layer, take a screenshot of our map beside the engine run in a terminal (`npm --prefix gev run dev`, port 5173) for that layer (phone and desktop, looked at): `node ops/reports/side-by-side.mjs <id>`.
    Start the engine with the keys from `.env` in its process environment (never written into `gev/`); a layer whose key we do not have shows KEY REQUIRED there: expected. No layer is ready without that picture. godsatlas.com has no layer pages: it forwards to the map.
+   HOW TO TEST (owner 12-21 "that's how we should always do the tests. Real thorough"): a picture is not a test. Use each layer
+   like a visitor on the live map, phone first then desktop: on from its row, go where it has data, tap a thing, press every button,
+   tab, filter and slider, off. Not really used = "could not test", never pass. All layers before go-live; after an engine update,
+   every new, changed or differing layer.
 2. Licences: every source has a row in `data/source-permissions.json` quoting its terms. Read the newest row before calling a licence closed or unknown.
 3. Never commit secrets. Never retry a 429/403. Never replace good data with empty or partial.
 4. Noindex until a fresh ChatGPT GO and Mike says "go live". Claude never flips it.
