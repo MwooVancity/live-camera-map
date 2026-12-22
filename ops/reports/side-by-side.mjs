@@ -35,7 +35,7 @@ const shot = async (url, path, view, id) => {
     await p.waitForFunction((id) => document.getElementById('loading-screen')?.classList.contains('hidden') !== false && window.__godsEyeView?.dataManager?.getAll().some((l) => l.id === id && l.stats?.count > 0), id, { timeout: 60000, polling: 1000 }).catch(() => {});
     await p.waitForTimeout(8000);
     await p.addStyleTag({ content: '#gev-stories #hPop{display:none!important}' }).catch(() => {}); // the engine's Stories pop-up (ours hides it the same way); a click missed it when it came late
-    await p.screenshot({ path });
+    await p.screenshot({ path, timeout: 120000 }); // software rendering on CI: a heavy 3D scene (street-level, 12-22) takes more than the 30 s default
   } finally { await ctx.close(); }
 };
 const img = (f) => 'data:image/png;base64,' + readFileSync(f).toString('base64');
