@@ -16,6 +16,7 @@ Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, 
 4. WAITING 2026-12-22 on: Lyft reply about the "Bluebikes" name (asked bike-data@lyft.com). Boston is live as "Boston bike share" (599 stations, one station card checked on a phone view 12-22).
 
 ## Later (does not block go-live)
+- 12-23 docked camera view shows "Frame unavailable", not the licence reason (engine keeps only live frame kinds); calling the drawing live would be false.
 - 12-22 tap test of 35 layers: camera cards give no reason for a missing picture and re-ask a refused frame; ship bridge view unusable on phone; search lands very low; LOAD FAILED banner stays (military).
 - Dams blank over Hoover: engine data has no Hoover Dam. Radar 503 and terrain 502 not reproduced (single tries 200): read the server log before any fix. .gev-cache has no volume.
 - 12-22 five steps on live: pass (sideways re-run after the card fix). Step 2: tapping a thing never tested. A welcome-card tap during the first seconds of loading did nothing once. Sideways the layer list shows about one row.
