@@ -6,8 +6,8 @@ Host the engine. Check: side-by-side with the local engine (`node ops/reports/si
 Order: deadlines, then what blocks go-live, then the rest. Put a new item in its place, not at the bottom.
 Done for launch = the five phone steps pass after a deploy: (1) first visit shows the layer list; (2) a layer on, tap a thing, off; (3) search a place and get there; (4) sideways, steps 1-3; (5) back to the start view. Other finds go to Later unless legal or security.
 1. OWNER before 2026-12-24: turn on GitHub two-factor (github.com/settings/security) or the account is restricted.
-2. CLAUDE today: when deploy 51184154750 ends, run the five steps on the live map, pass or fail each.
-3. CLAUDE today, one batch, one checker, one deploy: sideways welcome card cut off; sideways layer list about one row; search box says "or ask the map"; military/GNSS 502 (server engine log); faults from item 2.
+2. WAITING 2026-12-22 on: the checker agent for b1953dfb (sideways card, search wording). CLAUDE then one deploy, re-run the five phone steps (5 passed 12-22: steps 1, 3, 5; step 2 on/off only, tap not done; step 4 failed).
+3. CLAUDE: military/GNSS 502; needs the server engine log (adsb.lol proxy lines).
 4. CLAUDE today, from code and the live page: security (HSTS, CSP unsafe-eval, rate limit, deploy job permission), server limits under many visitors (no load test), accessibility, speed on a slow phone, desktop first visit. Fix what is legal or security; list the rest in Later.
 5. CLAUDE after 2026-12-23: read a day of server logs.
 6. OWNER say yes or no: a privacy link on the map.
