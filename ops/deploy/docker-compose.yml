@@ -29,6 +29,9 @@ services:
       FIRMS_MAP_KEY: ${FIRMS_MAP_KEY:-}
       MAPILLARY_CLIENT_TOKEN: ${MAPILLARY_CLIENT_TOKEN:-}
       OPENAQ_API_KEY: ${OPENAQ_API_KEY:-}
+      # free OpenSky API client; empty = the engine asks anonymously and runs out of daily requests (12-22)
+      OPENSKY_CLIENT_ID: ${OPENSKY_CLIENT_ID:-}
+      OPENSKY_CLIENT_SECRET: ${OPENSKY_CLIENT_SECRET:-}
     # OpenSky (worldwide flights) is reachable since 2026-12-14: owner approval while the site is free with no ads (data/owner-approvals.json).
     # Before any ads or paid feature: put these back to block it again (tests/exclusion checks the approval):
     #   extra_hosts: ["opensky-network.org:127.0.0.1", "auth.opensky-network.org:127.0.0.1"]

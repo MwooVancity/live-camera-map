@@ -3,10 +3,13 @@
 Host the engine. Check: side-by-side with the local engine (`node ops/reports/side-by-side.mjs`). Rules: CLAUDE.md. History: git.
 
 ## Next
+Order: deadlines, then what blocks go-live, then the rest. Put a new item in its place, not at the bottom.
 1. OWNER before 2026-12-24: turn on GitHub two-factor (github.com/settings/security) or the account is restricted.
-2. OWNER say yes or no: a privacy link on the map.
-3. OWNER paste the "Gods Atlas" Mapillary token into GitHub secret MAPILLARY_CLIENT_TOKEN, or leave street photos on KartaView.
-4. OWNER real phone test, then say "go live" (ChatGPT 12-21: GO if the phone test passes, docs/chatgpt-prompts/2026-12-22-go-live-2.md; noindex until then).
+2. OWNER make a free API client at opensky-network.org and add its two codes as GitHub secrets OPENSKY_CLIENT_ID and OPENSKY_CLIENT_SECRET (flights are 429 without them; wiring is in).
+3. WAITING 2026-12-22 on: the full-pass tester agent, running now. CLAUDE full lost-visitor pass on live phone size, screenshots only, every control and layer; ours vs engine; change nothing.
+4. OWNER say yes or no: a privacy link on the map.
+5. OWNER paste the "Gods Atlas" Mapillary token into GitHub secret MAPILLARY_CLIENT_TOKEN, or leave street photos on KartaView.
+6. OWNER real phone test, then say "go live" (ChatGPT 12-21: GO if the phone test passes, docs/chatgpt-prompts/2026-12-22-go-live-2.md; noindex until then).
 
 ## Facts to keep
 - Before any ads: switch off the non-commercial sources (data/owner-approvals.json, data/source-permissions.json); Open Waters is ad-free only.
@@ -19,5 +22,7 @@ Host the engine. Check: side-by-side with the local engine (`node ops/reports/si
 - ChatGPT's NO-GO points: licensing (Caltrans pins without a licence sentence stay by owner decision 11-24); privacy page says its outside-host list is not complete (full per-layer visit not run: harness rate guard); its camera/layer count mismatch is false (live Sources says 14 networks, home redirects). noindex read on live 12-21.
 - 12-21 every-layer run (qa-bug-hunt/every-layer.txt). ENGINE FAULTS, no workaround (rule 6): rocket Replay label widens the phone page (engine CSS, .mission-replay-overlay-callout); "Ask the map" chat cannot connect without a key (hiding its rows broke keyboard use). Air quality was not broken: a tapped station is listed in its layer card.
 - 12-22 home page of layer links built, then removed (owner: no more pages to test). Same day gev-update moved the pin to 2026-12-18 (5a8284d3): check its CI and test new or changed layers.
-- 12-22 engine 12-18 is in: open = licence rows and compose settings for its new camera packs and library sources (ops/engine-needs.md, 38 items); then use-test what is new.
 - 12-22 38 licence rows added for engine 12-18 (4 with owner-page quotes, the rest engine notes: read owners' pages before ads; DGT Spain non-commercial). Deploy 51116103179: 429 /api/flights, identity and visitor journey skipped.
+- 12-22 live, phone size: Spain, Illinois, Singapore camera pins show (7,350 total). Illinois picture answered 403 by our proxy though its row allows use; /api/terrain/heights answered 502 and 429. Not tapped, not compared with the engine.
+- 12-22 NOT caught by my tests: on a phone the search box's keyboard hides the Layers tab and it shows no full layer list (owner got stuck); Tools/Authoring panels draw over the layer list (not compared with engine); flights once said "Updated 4 h ago". Engine screens, no workaround (rule 6).
+- 12-22 first lost-visitor test (emulated phone): camera picture takes 12+ taps; Tools/Authoring boxes show layer rows through them (engine boxes are solid); globe button is not "back to start"; random "LOAD FAILED"; "GEV news" label shows (brand).

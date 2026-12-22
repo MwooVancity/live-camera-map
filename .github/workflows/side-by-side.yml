@@ -32,6 +32,8 @@ jobs:
           AISSTREAM_API_KEY: ${{ secrets.AISSTREAM_API_KEY }}
           MAPILLARY_CLIENT_TOKEN: ${{ secrets.MAPILLARY_CLIENT_TOKEN }}
           OPENAQ_API_KEY: ${{ secrets.OPENAQ_API_KEY }}
+          OPENSKY_CLIENT_ID: ${{ secrets.OPENSKY_CLIENT_ID }}
+          OPENSKY_CLIENT_SECRET: ${{ secrets.OPENSKY_CLIENT_SECRET }}
         run: npm --prefix gev run dev -- --port 5173 --host 127.0.0.1 > /tmp/engine.log 2>&1 & # the engine as run in a terminal
       - run: timeout 120 bash -c 'until curl -sf http://127.0.0.1:5173/ > /dev/null; do sleep 2; done' # RATE-OK: our own machine
       - run: npm install --no-save --no-audit --no-fund playwright@1.49.1 && npx playwright install --with-deps chromium
