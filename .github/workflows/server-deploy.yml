@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       pictures:
-        description: take the side-by-side pictures once the new map is up (gev-update sets this after an engine update)
+        description: engine update - also check every layer and take the side-by-side pictures (5 extra minutes)
         type: boolean
         default: false
 permissions:
@@ -139,7 +139,7 @@ jobs:
         run: gh workflow run side-by-side.yml --repo "$GITHUB_REPOSITORY" --ref main
       # Every layer on, then list what our server refused or lost. Last step: it turns the run red, it never holds a deploy (owner 12-16, rule 6).
       - name: Live gap check (every layer on)
-        if: steps.gate.outputs.go == '1'
+        if: inputs.pictures && steps.gate.outputs.go == '1' # every layer only after an engine update (owner 12-22); health and browser checks run always
         run: |
           cd "$RUNNER_TEMP/pw"
           node "$GITHUB_WORKSPACE/ops/deploy/live-gaps.mjs" "https://$MAP_HOST"
@@ -150,7 +150,7 @@ jobs:
         run: node "$GITHUB_WORKSPACE/ops/deploy/identity.mjs" "https://$MAP_HOST"
       # What a visitor would call broken (a visible AI button, a layer that errors), read from the engine's own layer list. Machine check only: it cannot judge looks (SPEC S43).
       - name: Visitor journey check (every layer the engine lists)
-        if: steps.gate.outputs.go == '1'
+        if: inputs.pictures && steps.gate.outputs.go == '1' # every layer only after an engine update (owner 12-22); health and browser checks run always
         run: |
           cd "$RUNNER_TEMP/pw"
           node "$GITHUB_WORKSPACE/ops/deploy/journey.mjs" "https://$MAP_HOST"
