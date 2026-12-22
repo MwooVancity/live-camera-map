@@ -67,7 +67,6 @@
 "proxy:/api/realtime/oauth-login": {"reason":"no-key","why":"paid AI key not set"},
 "proxy:/api/realtime/oauth-status": {"reason":"no-key","why":"paid AI key not set"},
 "proxy:/api/realtime/token": {"reason":"no-key","why":"paid AI key not set"},
-"proxy:/api/google": {"reason":"no-key","why":"no Google key"},
 "proxy:/api/google/geocode": {"reason":"no-key","why":"no Google key"},
 "proxy:/api/google/nearby-places": {"reason":"no-key","why":"no Google key"},
 "proxy:/api/google/reverse-geocode": {"reason":"no-key","why":"no Google key"},

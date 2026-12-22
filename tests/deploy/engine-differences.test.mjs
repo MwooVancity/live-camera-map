@@ -33,7 +33,8 @@ function configDifferences() {
 
 const files = (dir) => readdirSync(new URL(dir, root), { recursive: true }).map((f) => dir + String(f).replaceAll('\\', '/'))
   .filter((f) => /\.js$/.test(f) && !/\.test\.|fixture/i.test(f));
-const literals = (dir) => files(dir).flatMap((f) => [...read(f).matchAll(/['"`](\/api\/[A-Za-z0-9_/-]+)/g)].map((m) => m[1]));
+// comment lines are not routes (12-22: a comment in the engine's singapore.js quoted an upstream address)
+const literals = (dir) => files(dir).flatMap((f) => [...read(f).replace(/^\s*(\/\/|\*|\/\*).*$/gm, '').matchAll(/['"`](\/api\/[A-Za-z0-9_/-]+)/g)].map((m) => m[1]));
 // A server path (mount) is open when anything under it is; a client path must be open itself, unless it ends in "/" (an id follows).
 const BASES = ['/api/rail', '/api/rail/updates', '/api/transit', '/api/mapillary/tiles']; // client string prefixes, never requested bare
 function deniedRoutes(serverPaths, clientPaths) {
