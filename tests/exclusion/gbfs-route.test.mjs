@@ -9,7 +9,7 @@ const bad = lines('map $request_uri $bad_path {'), route = lines('map "$request_
 const allowed = (method, uri) => uri.startsWith('/') && !bad.some((re) => re.test(uri)) && route.some((re) => re.test(`${method} ${uri}`));
 const enc = (u) => '/api/gbfs/' + encodeURIComponent(u); // exactly what gev/src/layers/bikeshare/source.js sends
 
-for (const u of ['https://gbfs.lyft.com/gbfs/2.3/bkn/en/station_information.json', 'https://gbfs.bcycle.com/bcycle_indego/station_status.json', 'https://toronto.publicbikesystem.net/customer/gbfs/v2/en/station_information.json',
+for (const u of ['https://gbfs.bluebikes.com/gbfs/en/station_information.json', 'https://gbfs.bluebikes.com/gbfs/en/station_status.json', 'https://gbfs.lyft.com/gbfs/2.3/bkn/en/station_information.json', 'https://gbfs.bcycle.com/bcycle_indego/station_status.json', 'https://toronto.publicbikesystem.net/customer/gbfs/v2/en/station_information.json',
   'https://gbfs.urbansharing.com/oslobysykkel.no/station_status.json', 'https://api.entur.io/mobility/v2/gbfs/v2/kolumbus/station_status.json', 'https://api.cyclocity.fr/contracts/valence/gbfs/station_information.json', 'https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_bs/en/station_status.json'])
   test(`allowed: ${u}`, () => { assert.ok(allowed('GET', enc(u))); assert.ok(allowed('HEAD', enc(u))); assert.ok(!allowed('POST', enc(u))); });
 
