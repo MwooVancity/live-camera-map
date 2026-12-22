@@ -10135,6 +10135,1034 @@
         "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
         "note": "allowed by the notice; needs owner approval before we call it allowed"
       }
+    },
+    {
+      "id": "illinois-dot-gateway-traveler-information-system-travel-midwest",
+      "name": "Illinois DOT, Gateway Traveler Information System (Travel Midwest)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "CC BY-SA 2.0 on IDOT's camera layer, whose SnapShot field is the \"public URL of camera's image file that is suitable for placement in a <img src> tag\" — attribution REQUIRED",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"Illinois Department of Transportation (Gateway Traveler Information System), CC BY-SA 2.0\"",
+      "provenance": "gev/DATA_SOURCES.md:93",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "public URL of camera's image file that is suitable for placement in a <img src> tag",
+        "url": "gev/DATA_SOURCES.md:93"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "land-transport-authority-data-gov-sg-api-data-gov-sg-frames-images-data-gov-sg",
+      "name": "Land Transport Authority / data.gov.sg (api.data.gov.sg, frames images.data.gov.sg)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Singapore Open Data Licence v1.0: notice and licence link REQUIRED | owner page (read 2026-12-22): \"You can use, access, download, copy, distribute, transmit, modify and adapt the datasets\" (https://data.gov.sg/open-data-licence)",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "owner approval 2026-11-24 (data/owner-approvals.json); licence was unclear in the doc",
+      "attribution": "\"Contains information from Traffic Images accessed on {date} from data.gov.sg which is made available under the terms of the Singapore Open Data Licence version 1.0\"",
+      "provenance": "https://data.gov.sg/open-data-licence ; gev/DATA_SOURCES.md:95",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "ownerApprovedAt": "2026-11-24",
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "You can use, access, download, copy, distribute, transmit, modify and adapt the datasets",
+        "url": "https://data.gov.sg/open-data-licence"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      },
+      "metadataGrandfather": {
+        "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear or non-commercial, so no sentence permits publishing names and coordinates"
+      }
+    },
+    {
+      "id": "direcci-n-general-de-tr-fico-dgt-catalog-nap-dgt-es-frames-etraffic-dgt-es-camar",
+      "name": "Dirección General de Tráfico (DGT) (catalog nap.dgt.es, frames etraffic.dgt.es/camarasEtraffic/)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "CC BY (DGT open data) — attribution REQUIRED | Engine's source notes only; owner's own page not read (2026-12-22). DGT legal notice restricts commercialisation (read 2026-12-07): switch off before any ads or paid feature.",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "owner approval 2026-11-24 (data/owner-approvals.json); licence was unclear in the doc",
+      "attribution": "\"Dirección General de Tráfico (DGT), CC BY\"",
+      "provenance": "gev/DATA_SOURCES.md:104",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "ownerApprovedAt": "2026-11-24",
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": "gev/DATA_SOURCES.md:104"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      },
+      "metadataGrandfather": {
+        "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear or non-commercial, so no sentence permits publishing names and coordinates"
+      }
+    },
+    {
+      "id": "ba-ecobici-buenosaires-publicbikesystem-net-buenos-aires",
+      "name": "BA Ecobici (buenosaires.publicbikesystem.net, Buenos Aires)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Operator GBFS feed (PBSC, operated by Tembici for the City), keyless. The feed's system_information.json carries no license_url or attribution fields. The City's own open-data copies (dataset estaciones-bicicletas-publicas and the Ecobici GBFS on api-transporte.buenosaires.gob.ar, which needs client credentials) are CC BY 2.5 AR, owner Secretaría de Transporte y Obras Públicas. Attribution is given to the City and the operator. | Engine's source notes only; owner's own page not read (2026-12-22).",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "owner approval 2026-11-24 (data/owner-approvals.json); licence was unclear in the doc",
+      "attribution": "\"BA Ecobici, Buenos Aires City Government, operated by Tembici\"",
+      "provenance": "gev/DATA_SOURCES.md:108",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "ownerApprovedAt": "2026-11-24",
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": "gev/DATA_SOURCES.md:108"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      },
+      "metadataGrandfather": {
+        "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear or non-commercial, so no sentence permits publishing names and coordinates"
+      }
+    },
+    {
+      "id": "gamma-dose-rate-germany-bfs-odl-network-bfs-gamma-dose-rate-www-imis-bfs-de",
+      "name": "Gamma dose rate, Germany (BfS ODL network) (bfs-gamma-dose-rate, www.imis.bfs.de)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Datenlizenz Deutschland – Namensnennung – Version 2.0 | Engine's source notes only; owner's own page not read (2026-12-22).",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "owner approval 2026-11-24 (data/owner-approvals.json); licence was unclear in the doc",
+      "attribution": "\"© Bundesamt für Strahlenschutz (BfS), dl-de/by-2-0\"",
+      "provenance": "gev/DATA_SOURCES.md:338",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "ownerApprovedAt": "2026-11-24",
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": "gev/DATA_SOURCES.md:338"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      },
+      "metadataGrandfather": {
+        "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear or non-commercial, so no sentence permits publishing names and coordinates"
+      }
+    },
+    {
+      "id": "digitale-orthophotos-brandenburg-mit-berlin-dop-20-cm-brandenburg-berlin-dop20-i",
+      "name": "Digitale Orthophotos Brandenburg mit Berlin (DOP 20 cm) (brandenburg-berlin-dop20, isk.geobasis-bb.de)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Datenlizenz Deutschland – Namensnennung – Version 2.0 | owner page (read 2026-12-22): \"Die Daten können gemäß der „Datenlizenz Deutschland - Namensnennung - Version 2.0“\" (https://geobroker.geobasis-bb.de/gbss.php?MODE=GetProductInformation&PRODUCTID=253b7d3d-6b42-47dc-b127-682de078b7ae)",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "owner approval 2026-11-24 (data/owner-approvals.json); licence was unclear in the doc",
+      "attribution": "\"© GeoBasis-DE/LGB, dl-de/by-2-0; © Geoportal Berlin, dl-de/by-2-0\"",
+      "provenance": "https://geobroker.geobasis-bb.de/gbss.php?MODE=GetProductInformation&PRODUCTID=253b7d3d-6b42-47dc-b127-682de078b7ae ; gev/DATA_SOURCES.md:341",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "ownerApprovedAt": "2026-11-24",
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Die Daten können gemäß der „Datenlizenz Deutschland - Namensnennung - Version 2.0“",
+        "url": "https://geobroker.geobasis-bb.de/gbss.php?MODE=GetProductInformation&PRODUCTID=253b7d3d-6b42-47dc-b127-682de078b7ae"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      },
+      "metadataGrandfather": {
+        "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear or non-commercial, so no sentence permits publishing names and coordinates"
+      }
+    },
+    {
+      "id": "wildfire-burnt-areas-copernicus-effis-copernicus-effis-burnt-areas-maps-effis-em",
+      "name": "Wildfire burnt areas (Copernicus EFFIS) (copernicus-effis-burnt-areas, maps.effis.emergency.copernicus.eu)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "CC BY 4.0 (European Commission / Copernicus EFFIS)",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"European Commission, Joint Research Centre — Copernicus EFFIS (entry contributed by @Sartor87)\"",
+      "provenance": "gev/DATA_SOURCES.md:345",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "CC BY 4.0 (European Commission / Copernicus EFFIS)",
+        "url": "gev/DATA_SOURCES.md:345"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "vessel-positions-northern-baltic-digitraffic-ais-digitraffic-ais-vessels-meri-di",
+      "name": "Vessel positions, northern Baltic (Digitraffic AIS) (digitraffic-ais-vessels, meri.digitraffic.fi)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "CC BY 4.0 (Digitraffic terms of service)",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"Source: Fintraffic / digitraffic.fi, license CC 4.0 BY\"",
+      "provenance": "gev/DATA_SOURCES.md:350",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "CC BY 4.0 (Digitraffic terms of service)",
+        "url": "gev/DATA_SOURCES.md:350"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "lightning-density-germany-dwd-dwd-lightning-density-maps-dwd-de",
+      "name": "Lightning density, Germany (DWD) (dwd-lightning-density, maps.dwd.de)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "CC BY 4.0 (DWD open geodata and geodata services)",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"Quelle: Deutscher Wetterdienst\"",
+      "provenance": "gev/DATA_SOURCES.md:351",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "CC BY 4.0 (DWD open geodata and geodata services)",
+        "url": "gev/DATA_SOURCES.md:351"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "rain-radar-germany-dwd-dwd-rain-radar-maps-dwd-de",
+      "name": "Rain radar, Germany (DWD) (dwd-rain-radar, maps.dwd.de)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "CC BY 4.0 (DWD open geodata and geodata services)",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"Quelle: Deutscher Wetterdienst\"",
+      "provenance": "gev/DATA_SOURCES.md:352",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "CC BY 4.0 (DWD open geodata and geodata services)",
+        "url": "gev/DATA_SOURCES.md:352"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "weather-warnings-germany-dwd-dwd-weather-warnings-maps-dwd-de",
+      "name": "Weather warnings, Germany (DWD) (dwd-weather-warnings, maps.dwd.de)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "CC BY 4.0 (DWD open geodata and geodata services)",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"Quelle: Deutscher Wetterdienst; Warngebiete © GeoBasis-DE / BKG 2021 (Daten modifiziert)\"",
+      "provenance": "gev/DATA_SOURCES.md:353",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "CC BY 4.0 (DWD open geodata and geodata services)",
+        "url": "gev/DATA_SOURCES.md:353"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "oil-and-gas-installations-european-seas-emodnet-emodnet-offshore-installations-o",
+      "name": "Oil and gas installations, European seas (EMODnet) (emodnet-offshore-installations, ows.emodnet-humanactivities.eu)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "CC BY 4.0 (EMODnet Human Activities)",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"EMODnet Human Activities (data originator Cogea), CC BY 4.0\"",
+      "provenance": "gev/DATA_SOURCES.md:356",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "CC BY 4.0 (EMODnet Human Activities)",
+        "url": "gev/DATA_SOURCES.md:356"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "offshore-wind-farm-areas-european-seas-emodnet-emodnet-offshore-wind-farm-areas-",
+      "name": "Offshore wind farm areas, European seas (EMODnet) (emodnet-offshore-wind-farm-areas, ows.emodnet-humanactivities.eu)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "CC BY 4.0 (EMODnet Human Activities)",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"EMODnet Human Activities (data originator CETMAR), CC BY 4.0\"",
+      "provenance": "gev/DATA_SOURCES.md:357",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "CC BY 4.0 (EMODnet Human Activities)",
+        "url": "gev/DATA_SOURCES.md:357"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "offshore-wind-farm-sites-european-seas-emodnet-emodnet-offshore-wind-farm-sites-",
+      "name": "Offshore wind farm sites, European seas (EMODnet) (emodnet-offshore-wind-farm-sites, ows.emodnet-humanactivities.eu)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "CC BY 4.0 (EMODnet Human Activities)",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"EMODnet Human Activities (data originator CETMAR), CC BY 4.0\"",
+      "provenance": "gev/DATA_SOURCES.md:358",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "CC BY 4.0 (EMODnet Human Activities)",
+        "url": "gev/DATA_SOURCES.md:358"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "vessel-traffic-density-2023-european-seas-emodnet-emodnet-vessel-density-ows-emo",
+      "name": "Vessel traffic density 2023, European seas (EMODnet) (emodnet-vessel-density, ows.emodnet-humanactivities.eu)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "CC BY 4.0 (EMODnet Human Activities)",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"EMODnet Human Activities (data originator Cogea), CC BY 4.0\"",
+      "provenance": "gev/DATA_SOURCES.md:359",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "CC BY 4.0 (EMODnet Human Activities)",
+        "url": "gev/DATA_SOURCES.md:359"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "us-fatal-motor-vehicle-crashes-2023-fars-fars-fatal-crashes-2023-services-arcgis",
+      "name": "US fatal motor vehicle crashes, 2023 (FARS) (fars-fatal-crashes-2023, services.arcgis.com)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "U.S. government work: unrestricted public use",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"NHTSA Fatality Analysis Reporting System via USDOT BTS National Transportation Atlas Database\"",
+      "provenance": "gev/DATA_SOURCES.md:363",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "U.S. government work: unrestricted public use",
+        "url": "gev/DATA_SOURCES.md:363"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "ocean-depths-and-land-relief-gebco-2026-gebco-ocean-depths-wms-gebco-net",
+      "name": "Ocean depths and land relief (GEBCO 2026) (gebco-ocean-depths, wms.gebco.net)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "GEBCO Grid: public domain (GEBCO terms of use); not for navigation",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"Imagery reproduced from the GEBCO_2026 Grid, GEBCO Compilation Group (2026) GEBCO 2026 Grid (doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa)\"",
+      "provenance": "gev/DATA_SOURCES.md:367",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "GEBCO Grid: public domain (GEBCO terms of use); not for navigation",
+        "url": "gev/DATA_SOURCES.md:367"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "global-precipitation-half-hourly-nasa-imerg-gibs-precipitation-rate-gibs-earthda",
+      "name": "Global precipitation, half-hourly (NASA IMERG) (gibs-precipitation-rate, gibs.earthdata.nasa.gov)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "NASA data: U.S. public domain; no endorsement implied",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"NASA GIBS — GPM IMERG precipitation rate\"",
+      "provenance": "gev/DATA_SOURCES.md:368",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "NASA data: U.S. public domain; no endorsement implied",
+        "url": "gev/DATA_SOURCES.md:368"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "sea-surface-temperature-daily-nasa-mur-gibs-sea-surface-temperature-gibs-earthda",
+      "name": "Sea surface temperature, daily (NASA MUR) (gibs-sea-surface-temperature, gibs.earthdata.nasa.gov)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "NASA data: U.S. public domain; no endorsement implied",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"NASA GIBS — GHRSST Level 4 MUR sea surface temperature (JPL MUR MEaSUREs Project)\"",
+      "provenance": "gev/DATA_SOURCES.md:369",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "NASA data: U.S. public domain; no endorsement implied",
+        "url": "gev/DATA_SOURCES.md:369"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "hamburg-traffic-camera-positions-hamburg-traffic-cameras-geodienste-hamburg-de",
+      "name": "Hamburg traffic camera positions (hamburg-traffic-cameras, geodienste.hamburg.de)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Datenlizenz Deutschland – Namensnennung – Version 2.0 | Engine's source notes only; owner's own page not read (2026-12-22).",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "owner approval 2026-11-24 (data/owner-approvals.json); licence was unclear in the doc",
+      "attribution": "\"Freie und Hansestadt Hamburg, Behörde für Verkehr und Mobilitätswende (BVM), dl-de/by-2-0\"",
+      "provenance": "gev/DATA_SOURCES.md:374",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "ownerApprovedAt": "2026-11-24",
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": "gev/DATA_SOURCES.md:374"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      },
+      "metadataGrandfather": {
+        "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear or non-commercial, so no sentence permits publishing names and coordinates"
+      }
+    },
+    {
+      "id": "melbourne-pedestrian-counters-melbourne-pedestrian-counters-data-melbourne-vic-g",
+      "name": "Melbourne pedestrian counters (melbourne-pedestrian-counters, data.melbourne.vic.gov.au)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "CC BY 4.0",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"City of Melbourne, Pedestrian Counting System - Sensor Locations\"",
+      "provenance": "gev/DATA_SOURCES.md:405",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "CC BY 4.0",
+        "url": "gev/DATA_SOURCES.md:405"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "norway-weather-warnings-met-norway-met-norway-alerts-api-met-no",
+      "name": "Norway weather warnings (MET Norway) (met-norway-alerts, api.met.no)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "NLOD 2.0 / CC BY 4.0 (MET Norway)",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"Data from MET Norway (MetAlerts 2.0, entry contributed by @trygvehhh)\"",
+      "provenance": "gev/DATA_SOURCES.md:406",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "NLOD 2.0 / CC BY 4.0 (MET Norway)",
+        "url": "gev/DATA_SOURCES.md:406"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "us-geologic-maps-1-24-000-detail-usgs-ngmdb-ngmdb-mapview-detail-ngmdb-usgs-gov",
+      "name": "US geologic maps, 1:24,000 detail (USGS NGMDB) (ngmdb-mapview-detail, ngmdb.usgs.gov)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "USGS National Geologic Map Database: U.S. public domain",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"USGS NGMDB MapView — historical geologic map sheets\"",
+      "provenance": "gev/DATA_SOURCES.md:418",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "USGS National Geologic Map Database: U.S. public domain",
+        "url": "gev/DATA_SOURCES.md:418"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "us-geologic-maps-1-500-000-overview-usgs-ngmdb-ngmdb-mapview-overview-ngmdb-usgs",
+      "name": "US geologic maps, 1:500,000 overview (USGS NGMDB) (ngmdb-mapview-overview, ngmdb.usgs.gov)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "USGS National Geologic Map Database: U.S. public domain",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"USGS NGMDB MapView — historical geologic map sheets\"",
+      "provenance": "gev/DATA_SOURCES.md:419",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "USGS National Geologic Map Database: U.S. public domain",
+        "url": "gev/DATA_SOURCES.md:419"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "us-national-geologic-map-units-usgs-ngmdb-ngmdb-national-geology-services-arcgis",
+      "name": "US national geologic map units (USGS NGMDB) (ngmdb-national-geology, services.arcgis.com)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "USGS National Geologic Map Database: U.S. public domain",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"USGS National Geologic Map Database — National Cooperative Geologic Mapping Program\"",
+      "provenance": "gev/DATA_SOURCES.md:420",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "USGS National Geologic Map Database: U.S. public domain",
+        "url": "gev/DATA_SOURCES.md:420"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "us-aviation-g-airmet-hazards-noaa-awc-noaa-awc-gairmet-aviationweather-gov",
+      "name": "US aviation G-AIRMET hazards (NOAA AWC) (noaa-awc-gairmet, aviationweather.gov)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "NOAA AWC data: U.S. public domain",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"NOAA Aviation Weather Center (G-AIRMET, entry contributed by @jhairgallardo)\"",
+      "provenance": "gev/DATA_SOURCES.md:423",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "NOAA AWC data: U.S. public domain",
+        "url": "gev/DATA_SOURCES.md:423"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "global-aviation-sigmet-hazards-noaa-awc-noaa-awc-isigmet-aviationweather-gov",
+      "name": "Global aviation SIGMET hazards (NOAA AWC) (noaa-awc-isigmet, aviationweather.gov)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "NOAA AWC data: U.S. public domain",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"NOAA Aviation Weather Center (International SIGMETs, entry contributed by @jhairgallardo)\"",
+      "provenance": "gev/DATA_SOURCES.md:424",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "NOAA AWC data: U.S. public domain",
+        "url": "gev/DATA_SOURCES.md:424"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "global-airport-weather-noaa-metar-noaa-awc-metars-aviationweather-gov",
+      "name": "Global airport weather (NOAA METAR) (noaa-awc-metars, aviationweather.gov)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "NOAA/NWS data: U.S. public domain; no endorsement implied",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"NOAA/NWS Aviation Weather Center\"",
+      "provenance": "gev/DATA_SOURCES.md:425",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "NOAA/NWS data: U.S. public domain; no endorsement implied",
+        "url": "gev/DATA_SOURCES.md:425"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "us-nautical-charts-noaa-noaa-nautical-charts-gis-charttools-noaa-gov",
+      "name": "US nautical charts (NOAA) (noaa-nautical-charts, gis.charttools.noaa.gov)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "NOAA Coast Survey data: CC0 1.0 public domain",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"NOAA Office of Coast Survey, NOAA Chart Display Service\"",
+      "provenance": "gev/DATA_SOURCES.md:426",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "NOAA Coast Survey data: CC0 1.0 public domain",
+        "url": "gev/DATA_SOURCES.md:426"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "norway-registered-dams-nve-nve-norway-dams-kart-nve-no",
+      "name": "Norway registered dams (NVE) (nve-norway-dams, kart.nve.no)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "NLOD 2.0 / CC BY (NVE open data) | Engine's source notes only; owner's own page not read (2026-12-22).",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "owner approval 2026-11-24 (data/owner-approvals.json); licence was unclear in the doc",
+      "attribution": "\"Norges vassdrags- og energidirektorat (NVE, Vannkraft1, entry contributed by @trygvehhh)\"",
+      "provenance": "gev/DATA_SOURCES.md:431",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "ownerApprovedAt": "2026-11-24",
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": "gev/DATA_SOURCES.md:431"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      },
+      "metadataGrandfather": {
+        "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear or non-commercial, so no sentence permits publishing names and coordinates"
+      }
+    },
+    {
+      "id": "german-waterway-gauges-water-levels-pegelonline-pegelonline-water-levels-www-peg",
+      "name": "German waterway gauges, water levels (PEGELONLINE) (pegelonline-water-levels, www.pegelonline.wsv.de)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Datenlizenz Deutschland – Zero – Version 2.0 | owner page (read 2026-12-22): \"Die bereitgestellten Daten und Metadaten dürfen für die kommerzielle und nicht kommerzielle Nutzung insbesondere\" (https://www.pegelonline.wsv.de/gast/nutzungsbedingungen)",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "owner approval 2026-11-24 (data/owner-approvals.json); licence was unclear in the doc",
+      "attribution": "\"PEGELONLINE, Wasserstraßen- und Schifffahrtsverwaltung des Bundes (WSV)\"",
+      "provenance": "https://www.pegelonline.wsv.de/gast/nutzungsbedingungen ; gev/DATA_SOURCES.md:439",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "ownerApprovedAt": "2026-11-24",
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Die bereitgestellten Daten und Metadaten dürfen für die kommerzielle und nicht kommerzielle Nutzung insbesondere",
+        "url": "https://www.pegelonline.wsv.de/gast/nutzungsbedingungen"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      },
+      "metadataGrandfather": {
+        "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear or non-commercial, so no sentence permits publishing names and coordinates"
+      }
+    },
+    {
+      "id": "ortofotomapa-polski-hd-gugik-pl-ortofotomapa-hd-mapy-geoportal-gov-pl",
+      "name": "Ortofotomapa Polski HD (GUGiK) (pl-ortofotomapa-hd, mapy.geoportal.gov.pl)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Polish open geodata (free reuse, Prawo geodezyjne art. 40a) | Engine's source notes only; owner's own page not read (2026-12-22).",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "owner approval 2026-11-24 (data/owner-approvals.json); licence was unclear in the doc",
+      "attribution": "\"© GUGiK / geoportal.gov.pl\"",
+      "provenance": "gev/DATA_SOURCES.md:441",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "ownerApprovedAt": "2026-11-24",
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": "gev/DATA_SOURCES.md:441"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      },
+      "metadataGrandfather": {
+        "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear or non-commercial, so no sentence permits publishing names and coordinates"
+      }
+    },
+    {
+      "id": "us-severe-storm-outlook-today-noaa-spc-spc-day1-convective-outlook-www-spc-noaa-",
+      "name": "US severe storm outlook, today (NOAA SPC) (spc-day1-convective-outlook, www.spc.noaa.gov)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "NWS data: U.S. public domain",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"NOAA NWS Storm Prediction Center\"",
+      "provenance": "gev/DATA_SOURCES.md:446",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "NWS data: U.S. public domain",
+        "url": "gev/DATA_SOURCES.md:446"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "aurora-forecast-next-30-90-minutes-noaa-swpc-ovation-swpc-ovation-aurora-service",
+      "name": "Aurora forecast, next 30–90 minutes (NOAA SWPC OVATION) (swpc-ovation-aurora, services.swpc.noaa.gov)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "NOAA SWPC data: U.S. public domain",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"NOAA Space Weather Prediction Center (SWPC)\"",
+      "provenance": "gev/DATA_SOURCES.md:448",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "NOAA SWPC data: U.S. public domain",
+        "url": "gev/DATA_SOURCES.md:448"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "tectonic-plate-boundaries-pb2002-tectonic-plate-boundaries-raw-githubusercontent",
+      "name": "Tectonic plate boundaries (PB2002) (tectonic-plate-boundaries, raw.githubusercontent.com)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "ODC-By 1.0 | owner page (read 2026-12-22): \"This collection of data is made available under the Open Data Commons Attribution License:\" (https://github.com/fraxen/tectonicplates/blob/master/LICENSE.md)",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "owner approval 2026-11-24 (data/owner-approvals.json); licence was unclear in the doc",
+      "attribution": "\"Peter Bird (2003), PB2002; GeoJSON by Hugo Ahlenius, Nordpil\"",
+      "provenance": "https://github.com/fraxen/tectonicplates/blob/master/LICENSE.md ; gev/DATA_SOURCES.md:449",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "ownerApprovedAt": "2026-11-24",
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "This collection of data is made available under the Open Data Commons Attribution License:",
+        "url": "https://github.com/fraxen/tectonicplates/blob/master/LICENSE.md"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      },
+      "metadataGrandfather": {
+        "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear or non-commercial, so no sentence permits publishing names and coordinates"
+      }
+    },
+    {
+      "id": "south-australia-road-incidents-traffic-sa-traffic-sa-road-events-dit-cms-prod-ge",
+      "name": "South Australia road incidents (Traffic SA) (traffic-sa-road-events, dit-cms-prod.geohub.sa.gov.au)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "CC BY 4.0 (Government of South Australia)",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"Government of South Australia, Department for Infrastructure and Transport — Traffic SA (entry contributed by @bennypixel)\"",
+      "provenance": "gev/DATA_SOURCES.md:450",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "CC BY 4.0 (Government of South Australia)",
+        "url": "gev/DATA_SOURCES.md:450"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "us-volcano-alert-status-usgs-usgs-volcano-status-volcanoes-usgs-gov",
+      "name": "US volcano alert status (USGS) (usgs-volcano-status, volcanoes.usgs.gov)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "USGS data: U.S. public domain",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"U.S. Geological Survey — Volcano Hazards Program (entry contributed by @GratefulDave)\"",
+      "provenance": "gev/DATA_SOURCES.md:455",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "USGS data: U.S. public domain",
+        "url": "gev/DATA_SOURCES.md:455"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "iceland-road-weather-stations-vegager-in-vegagerdin-road-weather-gagnaveita-vega",
+      "name": "Iceland road weather stations (Vegagerðin) (vegagerdin-road-weather, gagnaveita.vegagerdin.is)",
+      "section": "Data Library entries (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "CC BY 4.0 (Vegagerðin open data)",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"Vegagerðin (Icelandic Road and Coastal Administration) — Road weather stations\"",
+      "provenance": "gev/DATA_SOURCES.md:457",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "CC BY 4.0 (Vegagerðin open data)",
+        "url": "gev/DATA_SOURCES.md:457"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }
