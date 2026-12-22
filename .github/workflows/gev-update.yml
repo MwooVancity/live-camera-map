@@ -124,7 +124,6 @@ jobs:
           echo "$PIN  # bilawalsidhu/gods-eye-view, main, $DAY. Pinned upstream base. Never edit files from it." > ops/upstream-base.txt
           git config user.name gev-update; git config user.email gev-update@users.noreply.github.com
           git add ops/engine-needs.md 2>/dev/null || true; git commit -qam "GEV pin moved to main $DAY (checked by gev-update)" && { git pull --rebase -q origin main; git push; } # a push to main during this run (12-21 19:08 UTC) made the plain push fail: rebase first
-          gh workflow run server-deploy.yml --ref main && echo "server-deploy started for the new pin"
-          gh workflow run side-by-side.yml --ref main && echo "side-by-side pictures started for the new pin"
+          gh workflow run server-deploy.yml --ref main -f pictures=true && echo "server-deploy started for the new pin"
           # a push made with the workflow token starts no other workflow: run the tests against the new pin ourselves (bug hunt P4-3, 12-21); red runs are fixed the same day, never a block (CLAUDE.md rule 6)
           gh workflow run tests.yml --ref main && gh workflow run immutability.yml --ref main && echo "tests and immutability started for the new pin"

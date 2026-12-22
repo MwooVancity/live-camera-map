@@ -32,3 +32,11 @@ test('production has exactly one schedule cron and is started only by schedule o
   const on = y.slice(y.indexOf('\non:'), y.indexOf('\npermissions:'));
   assert.deepEqual([...on.matchAll(/^  (\w+):/gm)].map((m) => m[1]).sort(), ['schedule', 'workflow_dispatch']);
 });
+
+test('engine-update pictures start only after the new map is up, never alongside the deploy', () => {
+  const read = (f) => readFileSync(new URL(`../../.github/workflows/${f}`, import.meta.url), 'utf8');
+  const gev = read('gev-update.yml'), deploy = read('server-deploy.yml');
+  assert.doesNotMatch(gev, /workflow run side-by-side/);
+  assert.match(gev, /workflow run server-deploy\.yml --ref main -f pictures=true/);
+  assert.ok(deploy.indexOf('workflow run side-by-side.yml') > deploy.indexOf('map-smoke.mjs'));
+});
