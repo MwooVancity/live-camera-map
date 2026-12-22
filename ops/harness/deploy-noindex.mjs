@@ -9,8 +9,10 @@ const ENGINE_LAYERS = await import('../../gev/src/data/layerState.js').then((m) 
 // Owner 2026-11-29: go live is the last step, after the server and a fresh ChatGPT yes. LAUNCH=live alone is refused.
 // data/go-live.json: { "owner": exact words, "date": "YYYY-MM-DD", "serverUrl": "https://...", "packet": "docs/chatgpt-prompts/....md" }
 // The packet must hold the reviewer's own line "VERDICT: GO".
-export function goLiveProblems(root, launch, now = new Date()) {
-  if (launch !== 'live') return [];
+// alreadyLive: the public site is read below, and once it is open to search these are the go-live conditions already met:
+// a later engine update or an old go-live date must never refuse a deploy (CLAUDE.md 6).
+export function goLiveProblems(root, launch, now = new Date(), alreadyLive = false) {
+  if (launch !== 'live' || alreadyLive) return [];
   let g;
   try { g = JSON.parse(readFileSync(join(root, 'data/go-live.json'), 'utf8')); } catch { return ['data/go-live.json is missing or unreadable']; }
   const p = [];
@@ -20,19 +22,19 @@ export function goLiveProblems(root, launch, now = new Date()) {
   if (!/^https:\/\/\S+$/.test(g?.serverUrl || '')) p.push('no server address');
   const f = g?.packet || '';
   if (!/^docs\/chatgpt-prompts\/[\w.-]+\.md$/.test(f) || !existsSync(join(root, f)) || (readFileSync(join(root, f), 'utf8').match(/^VERDICT:.*$/gm) || []).at(-1)?.trim() !== 'VERDICT: GO') p.push('no ChatGPT packet whose last VERDICT line is GO');
-  p.push(...layerTestProblems(root, g?.pin));
+  p.push(...layerTestProblems(root));
   return p;
 }
 
-// CLAUDE.md 1 (owner 12-21 "real thorough"): no go-live until every layer was really used on the engine version named in
-// data/go-live.json "pin". Not tied to the newest pin: an engine update must never be blocked by this (CLAUDE.md 6).
+// CLAUDE.md 1 (owner 12-21 "real thorough"): no go-live until every engine layer was really used on the pinned engine.
 // data/layer-test.json: { "pin": engine commit tested, "layers": { "<id>": { "result": "PASS", "seen": "what was done and seen" } } }
 // ponytail: a machine cannot tell whether the words are true; it only makes skipping a layer impossible without writing a false line.
-export function layerTestProblems(root, pin, ids = ENGINE_LAYERS) {
+export function layerTestProblems(root, ids = ENGINE_LAYERS) {
   if (!ids.length) return ['the engine layer list cannot be read (no engine clone)'];
-  let t;
-  try { t = JSON.parse(readFileSync(join(root, 'data/layer-test.json'), 'utf8')); } catch { return ['data/layer-test.json is missing or unreadable']; }
-  if (!pin || t?.pin !== pin) return ['the layer test was not done on the engine version named in data/go-live.json "pin"'];
+  let t, pin;
+  try { t = JSON.parse(readFileSync(join(root, 'data/layer-test.json'), 'utf8')); pin = readFileSync(join(root, 'ops/upstream-base.txt'), 'utf8').trim().split(/\s+/)[0]; }
+  catch { return ['data/layer-test.json (or the engine pin) is missing or unreadable']; }
+  if (!pin || t?.pin !== pin) return ['the layer test was done on another engine version'];
   const bad = ids.filter((id) => t.layers?.[id]?.result !== 'PASS' || !(t.layers[id].seen?.length >= 20));
   return bad.length ? [`layers not really tested or not passing: ${bad.join(', ')}`] : [];
 }
@@ -60,7 +62,10 @@ export function noindexProblems(dir, launch) {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const gate = goLiveProblems(process.cwd(), process.argv[3]);
+  // one read of our own page; unreachable or still hidden = not live yet, so every condition applies
+  const alreadyLive = process.argv[3] === 'live' && await fetch('https://godsatlas.com/sources/', { signal: AbortSignal.timeout(20000) })
+    .then(async (r) => r.ok && !/name=["']robots["'][^>]*noindex/i.test(await r.text()), () => false);
+  const gate = goLiveProblems(process.cwd(), process.argv[3], new Date(), alreadyLive);
   if (gate.length) { console.error('GO LIVE REFUSED:\n' + gate.join('\n')); process.exit(1); }
   if (process.argv[2] === '--go-live') { console.log('go-live gate OK'); process.exit(0); }
   const probs = noindexProblems(process.argv[2], process.argv[3]);

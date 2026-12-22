@@ -17,5 +17,4 @@ Host the engine. Check: side-by-side with the local engine (`node ops/reports/si
 - 12-21 Open Waters: said yes to the link, told them the Ships page is gone, asked them to check our usage. Waiting for reply.
 - 12-21 owner: side-by-side is judged once per engine version (the workflow still takes pictures after each deploy). Judge again only after an engine update or a fix to a named layer.
 - 12-21 full click-through of every layer on the live map in progress (qa-bug-hunt/every-layer.md). Open Waters ship credit fix live (run 50956527493).
-- The site deploy refuses 14 days after the go-live date (old check in ops/harness/deploy-noindex.mjs): fix before 14 days after go-live.
 - ChatGPT's NO-GO points: licensing (Caltrans pins without a licence sentence stay by owner decision 11-24); privacy page says its outside-host list is not complete (full per-layer visit not run: harness rate guard); its camera/layer count mismatch is false (live Sources says 14 networks, home redirects). noindex read on live 12-21.

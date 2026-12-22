@@ -8,8 +8,8 @@ We host the open-source God's Eye View engine (`gev/`, never edited) on the web,
    like a visitor on the live map, phone first then desktop: on from its row, go where it has data, tap a thing, press every button,
    tab, filter and slider, off. Not really used = "could not test", never pass. All layers before go-live; after an engine update,
    every new, changed or differing layer.
-   Guard: go-live is refused unless data/layer-test.json says PASS, with what was seen, for every engine layer on the version
-   named in data/go-live.json. It does not check engine updates or map deploys, nor rules 6 and 7: say plainly when not done.
+   Guard: go-live is refused unless data/layer-test.json says PASS, with what was seen, for every engine layer on the pinned
+   engine. Checked only until the site is live; engine updates, map deploys and rules 6 and 7 are not checked: say when not done.
 2. Licences: every source has a row in `data/source-permissions.json` quoting its terms. Read the newest row before calling a licence closed or unknown.
 3. Never commit secrets. Never retry a 429/403. Never replace good data with empty or partial.
 4. Noindex until a fresh ChatGPT GO and Mike says "go live". Claude never flips it.

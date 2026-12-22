@@ -136,11 +136,12 @@ test('go live is refused without owner words, date, server and a fresh ChatGPT G
   mkdirSync(join(d, 'data')); mkdirSync(join(d, 'docs/chatgpt-prompts'), { recursive: true });
   const put = (g, verdict) => { writeFileSync(join(d, 'data/go-live.json'), typeof g === 'string' ? g : JSON.stringify(g)); writeFileSync(join(d, 'docs/chatgpt-prompts/x.md'), verdict); };
   assert.ok(LAYER_STATE_REGISTRY.length >= 39, 'the whole engine list, not our shorter one');
+  mkdirSync(join(d, 'ops')); writeFileSync(join(d, 'ops/upstream-base.txt'), 'abc123  # pin\n');
   const used = { result: 'PASS', seen: 'switched on, tapped one, card opened, switched off' };
   const layers = Object.fromEntries(LAYER_STATE_REGISTRY.map((l) => [l.id, used]));
   const record = (o) => writeFileSync(join(d, 'data/layer-test.json'), JSON.stringify({ pin: 'abc123', layers, ...o }));
   record({});
-  const ok = { pin: 'abc123', owner: 'go live', date: new Date().toISOString().slice(0, 10), serverUrl: 'https://s.example', packet: 'docs/chatgpt-prompts/x.md' };
+  const ok = { owner: 'go live', date: new Date().toISOString().slice(0, 10), serverUrl: 'https://s.example', packet: 'docs/chatgpt-prompts/x.md' };
   assert.deepStrictEqual(goLiveProblems(d, ''), []);
   assert.equal(goLiveProblems(d, 'live').length, 1, 'no file');
   put(ok, 'a\nVERDICT: GO\n'); assert.deepStrictEqual(goLiveProblems(d, 'live'), []);
@@ -153,7 +154,9 @@ test('go live is refused without owner words, date, server and a fresh ChatGPT G
   put('null', ''); assert.ok(goLiveProblems(d, 'live').length); put('{', ''); assert.ok(goLiveProblems(d, 'live').length);
   put(ok, 'VERDICT: GO');
   for (const [why, o] of [['old engine', { pin: 'old' }], ['one layer missing', { layers: { ...layers, cctv: undefined } }], ['an engine layer we have no page for', { layers: { ...layers, directions: undefined } }], ['could not test', { layers: { ...layers, cctv: { ...used, result: 'COULD NOT TEST' } } }], ['no words', { layers: { ...layers, cctv: { result: 'PASS', seen: 'ok' } } }]]) { record(o); assert.equal(goLiveProblems(d, 'live').length, 1, why); }
-  record({});
+  record({ pin: 'old', layers: {} }); put({ ...ok, date: '2020-01-01' }, 'VERDICT: GO');
+  assert.deepStrictEqual(goLiveProblems(d, 'live', new Date(), true), [], 'once live, an engine update or an old date never refuses a deploy');
+  record({}); put(ok, 'VERDICT: GO');
   const y = readFileSync(new URL('../../.github/workflows/production.yml', import.meta.url), 'utf8');
   assert.ok(y.indexOf('deploy-noindex.mjs --go-live') > 0 && y.indexOf('deploy-noindex.mjs --go-live') < y.indexOf('pages deploy'));
 });
