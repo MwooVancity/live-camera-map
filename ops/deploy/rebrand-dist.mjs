@@ -63,6 +63,18 @@ export const SIDEWAYS_CARD = '@media (max-height:500px) and (pointer:coarse){#fi
 BRAND.push([/,? or ask the map(?![\w-])/g, '']);
 // Bluebikes' licence allows the data in our product but not the name without written permission (asked 12-22; data/source-permissions.json gbfs-bluebikes).
 BRAND.push([/(["'`])Blue Bikes\1/g, '$1Boston bike share$1']);
+// 12-23: a camera whose pictures our proxy refuses showed nothing and was asked again and again. Its picture address becomes a
+// drawing that says why, so nothing is requested. Keep the ids in step with /api/cctv/frame/ in ops/proxy/nginx.allowlist.conf.
+export const OPEN_PICTURES = '^(is-vegagerdin-|hk-|usgs-hivis-)';
+export const NO_PICTURE = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#3a4a5a"/><text x="320" y="188" fill="#fff" font-family="sans-serif" font-size="30" text-anchor="middle">Picture not shown: not licensed</text></svg>')}#`; // the # swallows whatever the engine appends
+BRAND.push([/return(`\$\{[\w$]+\}\/\$\{encodeURIComponent\(([\w$]+)\.id\)\}\?\$\{[\w$]+(?:\.toString\(\))?\}`)/g, (_, url, camera) => `return/${OPEN_PICTURES}/.test(${camera}.id)?${url}:"${NO_PICTURE}"`]);
+// the docked camera counts a picture without a source header as failed; our drawing has none
+BRAND.push([/([\w$]+)\.headers\.get\((["'`])x-cctv-source\2\)/g, '($&??($1.url.startsWith("data:")?"upstream-image":null))']);
+// 12-23: a provider that does not answer (military flights, GNSS) read as our map breaking
+BRAND.push([/(["'`])LOAD FAILED\1/g, '$1TEMPORARILY UNAVAILABLE$1']);
+// 12-23: the map had no way to the privacy page. Top bar gap on a phone; left of the language button on a desktop; the credits stay clear.
+export const PRIVACY_CSS = '#ga-privacy{position:fixed;right:104px;bottom:14px;z-index:20;padding:4px 6px;border-radius:6px;background:#000a;color:#fff;font:12px/16px sans-serif}body.mobile-shell #ga-privacy{left:72px;top:calc(env(safe-area-inset-top) + 22px);right:auto;bottom:auto}';
+export const PRIVACY_LINK = '<a id="ga-privacy" href="https://godsatlas.com/privacy/" target="_blank" rel="noopener">Privacy</a>';
 export function rebrand(text) { return BRAND.reduce((s, [re, to]) => s.replace(re, to), text); }
 // 12-21: translated text still said GEV. Only in the language files, and only inside a translated value ("english":"value"):
 // keys must keep matching the code, and an all-caps setting name such as GEV_PREFER_CODEX_OAUTH is not the brand.
@@ -207,13 +219,17 @@ export function rebrandDist(dir) {
   const index = join(dir, 'index.html');
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
-    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_CARD}${GREEN_LAYERS_TAB}${OUR_MARK}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
+    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_CARD}${GREEN_LAYERS_TAB}${OUR_MARK}${PRIVACY_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
     else if (!html.includes('id="ga-no-voice"')) console.warn('rebrand-dist: index.html has no </head>; the AI buttons are NOT hidden');
   }
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
     writeFileSync(join(dir, FIRST_VISIT_FILE), FIRST_VISIT_JS);
     if (!html.includes(FIRST_VISIT_FILE)) writeFileSync(index, html.replace('</head>', `<script src="/${FIRST_VISIT_FILE}" defer></script></head>`));
+  }
+  if (existsSync(index)) {
+    const html = readFileSync(index, 'utf8');
+    if (!html.includes('id="ga-privacy"')) writeFileSync(index, html.replace('</body>', `${PRIVACY_LINK}</body>`));
   }
   // owner 12-16: our logo, never the engine's eye (SPEC S28)
   const OUR_LOGO = new URL('../../site/public/logo.svg', import.meta.url);

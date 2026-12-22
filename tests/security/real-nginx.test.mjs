@@ -60,3 +60,8 @@ test('real nginx: refused and served answers each carry HSTS and X-Robots-Tag ex
     for (const h of [/^strict-transport-security:/gim, /^x-robots-tag:/gim]) assert.equal((r.d.match(h) || []).length, 1, `${method} ${path} ${h}`);
   }
 });
+test('real nginx: plain http through the tunnel is redirected to https; https and no header (health checks) are served', async () => {
+  const ask = (proto) => raw(`GET /?a=1 HTTP/1.1\r\nHost: t\r\n${proto ? `X-Forwarded-Proto: ${proto}\r\n` : ''}Connection: close\r\n\r\n`);
+  assert.match(await ask('http'), /^HTTP\/1\.1 301 [\s\S]*\r\nLocation: https:\/\/t\/\?a=1\r\n/);
+  for (const p of ['https', '']) assert.match(await ask(p), /^HTTP\/1\.1 200 /);
+});

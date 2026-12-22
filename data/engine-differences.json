@@ -1,6 +1,9 @@
 {
 "doc": "Every way the hosted map differs from the engine. Reasons: licence, safety, brand, no-key, broken (engine screen does not work, CLAUDE.md 6), owner (Mike asked for it, quoted). Checked by tests/deploy/engine-differences.test.mjs.",
 "differences": {
+"style:privacy-link": {"reason":"safety","why":"the map had no link to our privacy page"},
+"fix:no-picture-reason": {"reason":"licence","why":"cameras whose pictures the proxy refuses say 'Picture not shown: not licensed' and request nothing"},
+"fix:unavailable-wording": {"reason":"broken","why":"'LOAD FAILED' for a provider that does not answer now reads 'TEMPORARILY UNAVAILABLE'"},
 "proxy:/api/adsbdb/route": {"reason":"licence","why":"route data may not be published without David J Taylor's permission (data/source-permissions.json)"},
 "proxy:/api/flights/track": {"reason":"licence","why":"OpenSky approval covers /api/flights only; trails could drain the daily credits"},
 "env:GEV_KEY_SETUP_TRUSTED_PEERS": {"reason":"safety","why":"nobody may set keys on the public server"},

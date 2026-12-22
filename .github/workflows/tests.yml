@@ -58,6 +58,7 @@ jobs:
           ops/harness/hook-truth.test.mjs
           tests/deploy/gev-update.test.mjs
           tests/deploy/headers.test.mjs
+          tests/deploy/launch-blockers.test.mjs
           tests/deploy/live-check.test.mjs
           tests/licensing/licence-evidence.test.mjs
       - name: GitHub secret scanning + push protection are on (no-secrets rule; LAST so it can never skip the tests, 12-17)
