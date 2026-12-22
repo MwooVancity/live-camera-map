@@ -135,7 +135,7 @@ export const FIRST_VISIT_JS = `(() => {
     try { localStorage.setItem(KEY, '1'); } catch {}
   }, 1000);
   // a visitor who is already doing something is never interrupted; taps and keys on the welcome card itself do not count
-  const stop = (e) => { const card = document.getElementById('first-run-launcher'); if (card && (card.contains(e.target) || seen(card))) return; clearInterval(timer); };
+  const stop = (e) => { const card = document.getElementById('first-run-launcher'); if (e.key === 'Escape' || (card && card.contains(e.target))) return; clearInterval(timer); };
   for (const type of ['pointerdown', 'keydown']) document.addEventListener(type, stop, true);
 })();
 `;

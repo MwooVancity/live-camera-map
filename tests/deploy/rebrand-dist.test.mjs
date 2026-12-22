@@ -232,20 +232,26 @@ test('the Layers tab is green in the built page, and the engine still marks its 
   assert.ok(readdirSync(src, { recursive: true }).filter((f) => /\.(vue|js)$/.test(f) && !/\.test\./.test(f)).some((f) => readFileSync(new URL(String(f).replaceAll('\\', '/'), src), 'utf8').includes('data-mobile-sheet')));
 });
 test('first phone visit: the layer list opens once, after the welcome card, and never for a shared link', () => {
-  const run = ({ hash = '', search = '', stored = null, card = false, open = null, act = null, ticks = 5, stillLoading = false }) => {
+  const run = ({ hash = '', search = '', stored = null, card = false, open = null, act = null, inCard = false, esc = false, gone = false, ticks = 5, stillLoading = false }) => {
     let clicks = 0, fn = null; const heard = {}; const store = new Map(stored ? [['ga:layers-shown', stored]] : []);
-    const vis = { getClientRects: () => [1] };
+    const onCard = {}, vis = { getClientRects: () => [1], contains: (x) => x === onCard };
     const tab = { ...vis, click: () => clicks++ };
     const loading = { ...vis, classList: { contains: (c) => c === 'hidden' && !stillLoading } };
     const document = { querySelector: () => tab, getElementById: (id) => (id === 'first-run-launcher' && card ? vis : id === 'loading-screen' ? loading : null), body: { classList: { contains: () => true }, getAttribute: () => open }, addEventListener: (type, f) => { heard[type] = f; } };
     new Function('location', 'localStorage', 'document', 'setInterval', 'clearInterval', FIRST_VISIT_JS)(
       { hash, search }, { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) }, document, (f) => { fn = f; return 1; }, () => { fn = null; });
-    if (act) heard[act]({ target: {} });
+    if (act) heard[act]({ target: inCard ? onCard : {}, key: esc ? 'Escape' : 'a' });
+    if (gone) card = false;
     for (let i = 0; i < ticks && fn; i++) fn();
     return clicks;
   };
   assert.equal(run({}), 1);
   assert.equal(run({ act: 'pointerdown' }), 0, 'a tap cancels it'); assert.equal(run({ act: 'keydown' }), 0, 'typing cancels it');
+  // the card covers only the middle of the screen: a tap outside it while it is up cancels too (checker, 12-22)
+  assert.equal(run({ act: 'pointerdown', card: true }) , 0);
+  const after = (o) => run({ ...o, gone: true });
+  assert.equal(after({ act: 'pointerdown', card: true, inCard: true }), 1, 'entering or skipping the card does not cancel'); assert.equal(after({ act: 'keydown', card: true, esc: true }), 1, 'Esc skips the card');
+  assert.equal(after({ act: 'pointerdown', card: true }), 0, 'a tap outside the card cancels even after the card goes');
   assert.equal(run({ card: true }), 0, 'waits while the welcome card is up');
   assert.equal(run({ stillLoading: true }), 0, 'waits while loading');
   assert.match(readFileSync(new URL('../../gev/index.html', import.meta.url), 'utf8'), /id="loading-screen"/);
