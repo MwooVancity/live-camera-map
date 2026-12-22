@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, FIRST_VISIT_JS, BRAND } from '../../ops/deploy/rebrand-dist.mjs';
+import { HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, FIRST_VISIT_JS, KEYBOARD_TABS, sidewaysPhone, BRAND } from '../../ops/deploy/rebrand-dist.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8').replace(/\r\n/g, '\n');
@@ -26,6 +26,8 @@ function configDifferences() {
   if (PHONE_LAYER_LIST) out.push('fix:phone-layer-list');
   if (GREEN_LAYERS_TAB) out.push('style:green-layers-tab');
   if (FIRST_VISIT_JS) out.push('style:first-visit-layer-list');
+  if (KEYBOARD_TABS) out.push('fix:phone-keyboard-tabs');
+  if (sidewaysPhone('@media (max-width: 720px){') !== '@media (max-width: 720px){') out.push('fix:sideways-phone');
   if (BRAND.length) out.push('rebrand:names-and-logo');
   out.push('strip:' + /const RESTRICTED_NAME = \/(.*)\/;/.exec(read('ops/deploy/rebrand-dist.mjs'))[1]);
   if (!allow.routes.some((r) => r.methods.includes('POST'))) out.push('proxy:no-POST');

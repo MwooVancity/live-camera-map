@@ -33,3 +33,4 @@ Order: deadlines, then what blocks go-live, then the rest. Put a new item in its
 - Owner 12-22, many-visitors audit: NO load test. Never fire traffic at the live map or any data provider (bans). Work it out from code, proxy limits, cache times, provider terms and logs already recorded.
 - 12-22 phone layer list fixed, proven live (deploy 51166787857, panel as tall as its list, nothing drawn over). Keyboard fix 0861f148 failed its checker (engine handles the keyboard itself) and is reverted; next try must hide time bar and corner buttons while typing.
 - 12-22 green Layers tab deploying (51173491318). Layer list opens once on a first phone visit: built (owner: easiest and most helpful); welcome card text still says Press / and Click.
+- 12-22 first-visit list deployed (51177604315). Six more fixes built (sideways, keyboard tabs, Ask the map rows, news label, welcome text, traffic note); military and GNSS 502 needs the server engine log, adsb.lol proxy lines.

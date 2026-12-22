@@ -44,6 +44,16 @@ export const BRAND = [
   [/("Public camera links, one map"\s*:\s*)"[^"]*"/g, '$1"Public camera links, one map"'],
   [/("title-accent"\},")VIEW"/g, '$1ATLAS"'], [/(<span class="title-accent">)VIEW(<\/span>)/g, '$1ATLAS$2'],
   [/(\("b",null,")VIEW"/g, '$1ATLAS"'], [/<b>VIEW<\/b>/g, '<b>ATLAS</b>'],
+  // 12-22 lost-visitor pass: the news source label is in backticks in the built script, so the old quoted rule missed it
+  [/(["'`])GEV news\1/g, '$1Map news$1'],
+  // the welcome card told phone visitors to press keys they do not have
+  [/Press \/ to search places, live flights, ships or (>|&gt;) commands\./g, 'Use search to find places, live flights and ships.'],
+  [/Click anything for details, or press 1–6 for CRT, NVG and FLIR looks\./g, 'Tap or click anything for details.'],
+  // we have no TomTom key, so say what the visitor sees, not that a service failed
+  [/SIMULATED — traffic service unreachable/g, 'SIMULATED — no live traffic data'],
+  // search offered "Ask the map", which needs a paid AI key and only ever failed. The rows are taken out of the engine's own list
+  // (hiding them with CSS left them selectable with the keyboard).
+  [/return\{rows:([\w$]+),placeQuery:/g, 'return{rows:(...a)=>{const r=$1(...a),k=r.rows.filter((x)=>!/^(sel-|view-)?ask$/.test(x.kind));return{...r,rows:k,defaultIndex:k.indexOf(r.rows[r.defaultIndex])}},placeQuery:'],
 ];
 export function rebrand(text) { return BRAND.reduce((s, [re, to]) => s.replace(re, to), text); }
 // 12-21: translated text still said GEV. Only in the language files, and only inside a translated value ("english":"value"):
@@ -139,6 +149,11 @@ export const FIRST_VISIT_JS = `(() => {
   for (const type of ['pointerdown', 'keydown']) document.addEventListener(type, stop, true);
 })();
 `;
+// 12-22: a phone turned sideways is wider than 720px, so it got the desktop screen squeezed into 390px of height. Short touch screens get the phone layout.
+const SHORT_TOUCH = '(max-width: 720px), (max-height: 500px) and (pointer: coarse)';
+export const sidewaysPhone = (s) => s.replace(/(@media ?)\(max-width: ?720px\)(?=\s*\{)/g, `$1${SHORT_TOUCH}`).replace(/(["'`])\(max-width: ?720px\)\1/g, `$1${SHORT_TOUCH}$1`);
+// 12-22: Android lays the keyboard over the page and the engine lifts only the search box, so the bottom tabs were under the keys. Lift the tabs too.
+export const KEYBOARD_TABS = '@media (min-height:501px){body.mobile-shell.mobile-keyboard-open #mobile-tab-bar{bottom:var(--mobile-keyboard-inset)}body.mobile-shell.mobile-keyboard-open:not(#_){--omnibar-dock-raised:calc(var(--mobile-keyboard-inset) + var(--mobile-tab-space) + 8px)!important}}';
 export const HIDE_STORIES_POPUP = '#gev-stories #hPop{display:none!important}';
 // What a search engine reads at go-live (invisible to visitors; noindex is set elsewhere and untouched): the map is the only page worth listing.
 export const SEARCH_META = '<meta name="description" content="Free live 3D globe: flights, ships, satellites, wildfires, earthquakes, weather and public cameras. No account."><link rel="canonical" href="https://live.godsatlas.com/">';
@@ -153,7 +168,7 @@ export function rebrandDist(dir) {
   // hash the original plus this script, never a half-rewritten copy.
   const original = new Map(content), rules = createHash('sha256').update(readFileSync(fileURLToPath(import.meta.url))).digest('hex');
   const changed = new Set();
-  for (const [f, s] of content) { const out = LANGUAGE_FILE.test(rel(f)) ? rebrandTranslations(rebrand(s)) : rebrand(s); if (out !== s) { content.set(f, out); changed.add(f); } }
+  for (const [f, s] of content) { const named = LANGUAGE_FILE.test(rel(f)) ? rebrandTranslations(rebrand(s)) : rebrand(s), out = /\.(js|css)$/.test(f) ? sidewaysPhone(named) : named; if (out !== s) { content.set(f, out); changed.add(f); } }
   const renamed = new Map(); // old basename -> new basename
   let todo = [...changed].filter((f) => rel(f).startsWith('assets/'));
   while (todo.length) {
@@ -180,7 +195,7 @@ export function rebrandDist(dir) {
   const index = join(dir, 'index.html');
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
-    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${PHONE_LAYER_LIST}${GREEN_LAYERS_TAB}${OUR_MARK}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
+    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${GREEN_LAYERS_TAB}${OUR_MARK}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
     else if (!html.includes('id="ga-no-voice"')) console.warn('rebrand-dist: index.html has no </head>; the AI buttons are NOT hidden');
   }
   if (existsSync(index)) {

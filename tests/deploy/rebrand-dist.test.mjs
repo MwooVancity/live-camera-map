@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { rebrandDist, shipLicence, FIRST_VISIT_JS } from '../../ops/deploy/rebrand-dist.mjs';
+import { rebrandDist, shipLicence, FIRST_VISIT_JS, BRAND, sidewaysPhone } from '../../ops/deploy/rebrand-dist.mjs';
 
 test('changed assets and every file pointing at them get new names; untouched files keep theirs', () => {
   const d = mkdtempSync(join(tmpdir(), 'rb-'));
@@ -262,4 +262,35 @@ test('first phone visit: the layer list opens once, after the welcome card, and 
   rebrandDist(d); rebrandDist(d);
   assert.equal(readFileSync(join(d, 'index.html'), 'utf8').split('src="/ga-first-visit.js"').length - 1, 1);
   assert.equal(readFileSync(join(d, 'ga-first-visit.js'), 'utf8'), FIRST_VISIT_JS);
+});
+test('dead "Ask the map" rows, the old name on news and the desktop-only welcome words are gone, and the engine still has each one', () => {
+  const apply = (s) => BRAND.reduce((out, [from, to]) => out.replace(from, to), s);
+  assert.equal(apply('source:`GEV news`'), 'source:`Map news`');
+  const out = apply('return{rows:h,placeQuery:v,lookupQuery:g}');
+  const h = () => ({ rows: [{ kind: 'ask' }, { kind: 'layer', id: 1 }, { kind: 'sel-ask' }, { kind: 'view-ask' }, { kind: 'asked' }], defaultIndex: 1 });
+  const got = new Function('h', 'v', 'g', out)(h, 1, 2).rows();
+  assert.deepEqual(got.rows.map((x) => x.kind), ['layer', 'asked']);
+  assert.equal(got.defaultIndex, 0);
+  const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+  assert.match(gev('ui/omnibarRows.js'), /return \{\n    rows,\n    placeQuery,/);
+  assert.match(gev('ui/omnibarRows.js'), /kind: 'sel-ask'/);
+  assert.match(gev('ui/views/WelcomeView.vue'), /Press \/ to search places, live flights, ships or > commands\./);
+  assert.match(gev('ui/views/WelcomeView.vue'), /Click anything for details, or press 1–6 for CRT, NVG and FLIR looks\./);
+  assert.match(gev('layers/traffic/model.js'), /SIMULATED — traffic service unreachable/);
+});
+test('sideways phone gets the phone layout and the Android keyboard lifts the tabs; the engine still has what both rely on', () => {
+  const short = '(max-width: 720px), (max-height: 500px) and (pointer: coarse)';
+  assert.equal(sidewaysPhone('@media (max-width: 720px) {a{}}'), `@media ${short} {a{}}`);
+  assert.equal(sidewaysPhone('matchMedia(`(max-width: 720px)`)'), `matchMedia(\`${short}\`)`);
+  assert.equal(sidewaysPhone('@container app (max-width: 720px) {}'), '@container app (max-width: 720px) {}', 'container rules cannot take a comma list');
+  const d = mkdtempSync(join(tmpdir(), 'side-'));
+  writeFileSync(join(d, 'index.html'), '<html><head><title>x</title></head><body></body></html>');
+  writeFileSync(join(d, 'a.css'), '@media (max-width: 720px){b{}}');
+  rebrandDist(d);
+  assert.match(readFileSync(join(d, 'a.css'), 'utf8'), /max-height: 500px/);
+  assert.match(readFileSync(join(d, 'index.html'), 'utf8'), /#mobile-tab-bar\{bottom:var\(--mobile-keyboard-inset\)\}/);
+  const src = new URL('../../gev/src/', import.meta.url);
+  const all = readdirSync(src, { recursive: true }).filter((f) => /\.(css|js)$/.test(f) && !/\.test\./.test(f)).map((f) => readFileSync(new URL(String(f).replaceAll('\\', '/'), src), 'utf8')).join('\n');
+  assert.notEqual(sidewaysPhone(all), all, 'the engine no longer writes its phone rule this way');
+  for (const part of ['mobile-keyboard-open', '--mobile-keyboard-inset', 'mobile-tab-bar', '--omnibar-dock-raised', '--mobile-tab-space']) assert.ok(all.includes(part), part);
 });
