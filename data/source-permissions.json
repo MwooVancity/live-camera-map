@@ -11163,6 +11163,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "gbfs-bluebikes",
+      "name": "Bluebikes (Boston) GBFS station feeds, gbfs.bluebikes.com",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "Bluebikes Data License Agreement (https://bluebikes.com/data-license-agreement, dated 2021-01-22, read 2026-12-22): a \"non-exclusive, royalty-free, limited, perpetual license\" to reproduce, modify and distribute the Data \"in your product or service\" for \"any lawful purpose\"; no publishing it \"as a stand-alone dataset\"; no use of the name or logo \"without the written permission of the applicable owners\".",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "licence text allows use inside a product; the name is shown as \"Boston bike share\" until written permission (asked of bike-data@lyft.com 2026-12-22)",
+      "attribution": "Boston bike share station data",
+      "provenance": "https://bluebikes.com/data-license-agreement",
+      "reviewedAt": "2026-12-22",
+      "reviewedBy": "claude-doc-read",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "non-exclusive, royalty-free, limited, perpetual license",
+        "url": "https://bluebikes.com/data-license-agreement"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }

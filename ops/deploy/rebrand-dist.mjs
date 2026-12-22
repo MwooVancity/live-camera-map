@@ -61,6 +61,8 @@ BRAND.push([/Contains OS data (©|\\xA9|\\u00A9) Crown copyright and database ri
 export const SIDEWAYS_CARD = '@media (max-height:500px) and (pointer:coarse){#first-run-launcher{top:8px!important;bottom:auto!important;transform:translateX(-50%)!important;height:auto!important;max-height:calc(100dvh - 16px)!important;overflow-y:auto!important}#first-run-launcher>*{flex:0 0 auto!important}#first-run-launcher .first-run-choices,#first-run-launcher .first-run-hero,#first-run-launcher .first-run-tips{display:none!important}}';
 // The chat those words promise needs a paid key we do not have, so the search box must not offer it.
 BRAND.push([/,? or ask the map(?![\w-])/g, '']);
+// Bluebikes' licence allows the data in our product but not the name without written permission (asked 12-22; data/source-permissions.json gbfs-bluebikes).
+BRAND.push([/(["'`])Blue Bikes\1/g, '$1Boston bike share$1']);
 export function rebrand(text) { return BRAND.reduce((s, [re, to]) => s.replace(re, to), text); }
 // 12-21: translated text still said GEV. Only in the language files, and only inside a translated value ("english":"value"):
 // keys must keep matching the code, and an all-caps setting name such as GEV_PREFER_CODEX_OAUTH is not the brand.

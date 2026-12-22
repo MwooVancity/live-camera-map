@@ -25,7 +25,6 @@ for (const [why, uri] of [
   ['a double slash', enc('https://gbfs.lyft.com//x/station_information.json')],
   ['a query string', enc('https://gbfs.lyft.com/x/station_information.json') + '?a=b'],
   ['a query inside the address', enc('https://gbfs.lyft.com/x/station_information.json?a=1')],
-  ['a host that is not in the approved family (Bluebikes)', enc('https://gbfs.bluebikes.com/gbfs/en/station_information.json')],
   ['a lowercase-hex escape of a letter', '/api/gbfs/https%3A%2F%2Fgbfs.lyft.com%2Fgbfs%2F%62kn%2Fstation_information.json'],
   ['Bicing (no licence published)', enc('https://barcelona.publicbikesystem.net/customer/gbfs/v2/en/station_information.json')],
   ['Buenos Aires Ecobici (no licence published, plan item 3)', enc('https://buenosaires.publicbikesystem.net/customer/gbfs/v2/en/station_information.json')],
