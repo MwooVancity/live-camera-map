@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { withKey } from '../../ops/deploy/adsblol-key.mjs';
+import { withKey, withBrake } from '../../ops/deploy/adsblol-key.mjs';
 
 const read = (p) => readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8');
 
@@ -17,6 +17,19 @@ test('the adsb.lol key goes to api.adsb.lol only, keeping the other headers', as
   for (const [, h] of seen.slice(1)) assert.equal(h, undefined);
   const plain = async () => 1;
   assert.equal(withKey(plain, ''), plain);
+});
+
+test('the brake: shared answer, daily stop, and silence after a 429', async () => {
+  let calls = 0, status = 200, t = Date.UTC(2027, 0, 1);
+  const f = withBrake(async () => { calls++; return new Response('x', { status, headers: { 'retry-after': '120' } }); }, { perDay: 3, now: () => t });
+  const mil = 'https://api.adsb.lol/v2/mil';
+  assert.equal(await (await f(mil)).text(), 'x'); assert.equal(await (await f(mil)).text(), 'x');
+  assert.equal(calls, 1);
+  t += 181_000; status = 429; await f(mil); assert.equal(calls, 2);
+  t += 60_000; assert.equal((await f(mil)).status, 429); assert.equal(calls, 2);
+  t += 61_000; status = 200; await f(mil); assert.equal(calls, 3);
+  t += 181_000; assert.equal((await f(mil)).status, 429); assert.equal(calls, 3);
+  t += 86_400_000; await f(mil); assert.equal(calls, 4);
 });
 
 test('the key reaches the engine: deploy, compose and the preload are wired', () => {
