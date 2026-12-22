@@ -5,8 +5,8 @@ Host the engine. Check: side-by-side with the local engine (`node ops/reports/si
 ## Next
 Order: deadlines, then what blocks go-live, then the rest. Put a new item in its place, not at the bottom.
 1. OWNER before 2026-12-24: turn on GitHub two-factor (github.com/settings/security) or the account is restricted.
-2. WAITING 2026-12-22 on: the fresh checker agent for 6525db24 (it holds the browser). CLAUDE fix every fault of the 12-22 full pass (Facts), worst first: layer list under Tools/Authoring boxes, search keyboard hides Layers, sideways screen, dead chat option, London cameras, name+Enter, back to start.
-3. WAITING 2026-12-22 on: that checker and the next map deploy. CLAUDE after the fixes, audits never done: speed on a slow phone, accessibility, desktop lost-visitor, security of the public server, server cost and limits under many visitors, logs after a day.
+2. CLAUDE after the next map deploy: look live as a first-time visitor (first-visit list, sideways, keyboard tabs, London dots and their credit), then read the server engine log for the military/GNSS 502.
+3. CLAUDE then, audits never done: speed on a slow phone, accessibility, desktop lost-visitor, security of the public server, server cost and limits under many visitors, logs after a day.
 4. OWNER say yes or no: a privacy link on the map.
 5. OWNER paste the "Gods Atlas" Mapillary token into GitHub secret MAPILLARY_CLIENT_TOKEN, or leave street photos on KartaView.
 6. OWNER real phone test, then say "go live" (ChatGPT 12-21: GO if the phone test passes, docs/chatgpt-prompts/2026-12-22-go-live-2.md; noindex until then).
@@ -34,3 +34,4 @@ Order: deadlines, then what blocks go-live, then the rest. Put a new item in its
 - 12-22 phone layer list fixed, proven live (deploy 51166787857, panel as tall as its list, nothing drawn over). Keyboard fix 0861f148 failed its checker (engine handles the keyboard itself) and is reverted; next try must hide time bar and corner buttons while typing.
 - 12-22 green Layers tab deploying (51173491318). Layer list opens once on a first phone visit: built (owner: easiest and most helpful); welcome card text still says Press / and Click.
 - 12-22 first-visit list deployed (51177604315). Six more fixes built (sideways, keyboard tabs, Ask the map rows, news label, welcome text, traffic note); military and GNSS 502 needs the server engine log, adsb.lol proxy lines.
+- 12-22 ENGINE FAULT, no good fix on our side: typing a place name and pressing Enter can fly somewhere else (engine does the same). "Back to start" exists: the top-left logo. London cameras: our env switch removed; dots only, pictures stay closed (unverified).

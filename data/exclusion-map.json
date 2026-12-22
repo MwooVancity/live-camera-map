@@ -186,7 +186,7 @@
     },
     {
       "id": "cctv-packs-not-allowed",
-      "title": "Other CCTV packs with unknown permission (Austin, Caltrans, TxDOT, TfL, WSDOT, DelDOT, King County, Catalonia, Tallinn, Tarktee, Warendorf, Vegvesen, Romania, Lithuania, Ottawa, Taiwan)",
+      "title": "Other CCTV packs with unknown permission (Austin, Caltrans, TxDOT, WSDOT, DelDOT, King County, Catalonia, Tallinn, Tarktee, Warendorf, Vegvesen, Romania, Lithuania, Ottawa, Taiwan)",
       "mechanism": "default-on CCTV packs with env kill switches (Austin and Caltrans have none)",
       "routes": [
         {
