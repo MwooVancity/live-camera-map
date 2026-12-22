@@ -1,3 +1,4 @@
+import { LAYERS } from '../../site/src/lib/layers.mjs';
 // Proves each harness gate can FAIL (and that the good fixture passes). Run: node --test ops/harness/harness.test.mjs
 import test from 'node:test';
 import assert from 'node:assert';
@@ -124,10 +125,21 @@ test('B4b selftest FAILS (exit 1) on an ungated test file; the real-repo check l
 
 // B10: the uploaded build must be hidden unless LAUNCH is exactly "live".
 import { noindexProblems, goLiveProblems } from './deploy-noindex.mjs';
+test('CLAUDE.md 8: no ad code while non-commercial sources are switched on', () => {
+  const root = fileURLToPath(new URL('../..', import.meta.url));
+  if (!/non.?commercial/i.test(readFileSync(join(root, 'data/owner-approvals.json'), 'utf8'))) return;
+  const ads = execFileSync('git', ['ls-files', 'site/src', 'site/public', 'ops/deploy'], { cwd: root, encoding: 'utf8' }).split('\n').filter((f) => f && /adsbygoogle|googlesyndication|carbonads|ca-pub-/i.test(readFileSync(join(root, f), 'utf8')));
+  assert.deepStrictEqual(ads, []);
+});
 test('go live is refused without owner words, date, server and a fresh ChatGPT GO; the workflow asks before anything deploys', () => {
   const d = mkdtempSync(join(tmpdir(), 'gl-'));
   mkdirSync(join(d, 'data')); mkdirSync(join(d, 'docs/chatgpt-prompts'), { recursive: true });
   const put = (g, verdict) => { writeFileSync(join(d, 'data/go-live.json'), typeof g === 'string' ? g : JSON.stringify(g)); writeFileSync(join(d, 'docs/chatgpt-prompts/x.md'), verdict); };
+  mkdirSync(join(d, 'ops')); writeFileSync(join(d, 'ops/upstream-base.txt'), 'abc123  # pin\n');
+  const used = { result: 'PASS', seen: 'switched on, tapped one, card opened, switched off' };
+  const layers = Object.fromEntries(LAYERS.map((l) => [l.id, used]));
+  const record = (o) => writeFileSync(join(d, 'data/layer-test.json'), JSON.stringify({ pin: 'abc123', layers, ...o }));
+  record({});
   const ok = { owner: 'go live', date: new Date().toISOString().slice(0, 10), serverUrl: 'https://s.example', packet: 'docs/chatgpt-prompts/x.md' };
   assert.deepStrictEqual(goLiveProblems(d, ''), []);
   assert.equal(goLiveProblems(d, 'live').length, 1, 'no file');
@@ -139,6 +151,9 @@ test('go live is refused without owner words, date, server and a fresh ChatGPT G
   put({ ...ok, owner: 'do not go live yet' }, 'VERDICT: GO'); assert.equal(goLiveProblems(d, 'live').length, 1);
   put({ ...ok, date: '2020-01-01' }, 'VERDICT: GO'); assert.equal(goLiveProblems(d, 'live').length, 1);
   put('null', ''); assert.ok(goLiveProblems(d, 'live').length); put('{', ''); assert.ok(goLiveProblems(d, 'live').length);
+  put(ok, 'VERDICT: GO');
+  for (const [why, o] of [['old engine', { pin: 'old' }], ['one layer missing', { layers: { ...layers, cctv: undefined } }], ['could not test', { layers: { ...layers, cctv: { ...used, result: 'COULD NOT TEST' } } }], ['no words', { layers: { ...layers, cctv: { result: 'PASS', seen: 'ok' } } }]]) { record(o); assert.equal(goLiveProblems(d, 'live').length, 1, why); }
+  record({});
   const y = readFileSync(new URL('../../.github/workflows/production.yml', import.meta.url), 'utf8');
   assert.ok(y.indexOf('deploy-noindex.mjs --go-live') > 0 && y.indexOf('deploy-noindex.mjs --go-live') < y.indexOf('pages deploy'));
 });
