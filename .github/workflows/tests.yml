@@ -25,6 +25,13 @@ jobs:
       - run: sudo apt-get install -y -qq nginx && NGINX_BIN="$(command -v nginx)" node --test tests/security/real-nginx.test.mjs
       - run: git clone https://github.com/bilawalsidhu/gods-eye-view gev
       - run: git -C gev checkout "$(cut -d' ' -f1 ops/upstream-base.txt)"
+      # Build the map the way the server does (ops/deploy/map.Dockerfile) and check our changes are in it, before any deploy (owner 12-22: build before testing).
+      - run: npm ci --no-audit --no-fund
+        working-directory: gev
+      - run: >-
+          GEV_DIR="$PWD" NODE_OPTIONS=--max-old-space-size=4096 ./node_modules/.bin/vite build --configLoader native --config ../ops/deploy/gev-static.vite.config.mjs
+          && node ../ops/deploy/rebrand-dist.mjs "$PWD/dist" && node ../ops/deploy/check-built-map.mjs "$PWD/dist"
+        working-directory: gev
       - run: npm ci
         working-directory: site
       - run: npm run build
