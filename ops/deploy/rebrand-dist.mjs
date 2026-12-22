@@ -55,6 +55,8 @@ export const BRAND = [
   // (hiding them with CSS left them selectable with the keyboard).
   [/return\{rows:([\w$]+),placeQuery:/g, 'return{rows:(...a)=>{const r=$1(...a),k=r.rows.filter((x)=>!/^(sel-|view-)?ask$/.test(x.kind));return{...r,rows:k,defaultIndex:k.indexOf(r.rows[r.defaultIndex])}},placeQuery:'],
 ];
+// TfL's terms ask for these exact statements (data/source-permissions.json tfl-jamcam-cameras); the engine shows a short form.
+BRAND.push([/Contains OS data (©|\\xA9|\\u00A9) Crown copyright and database rights\./gi, (_, c) => `Contains OS data ${c} Crown copyright and database rights 2016 and Geomni UK Map data ${c} and database rights 2019.`]);
 export function rebrand(text) { return BRAND.reduce((s, [re, to]) => s.replace(re, to), text); }
 // 12-21: translated text still said GEV. Only in the language files, and only inside a translated value ("english":"value"):
 // keys must keep matching the code, and an all-caps setting name such as GEV_PREFER_CODEX_OAUTH is not the brand.

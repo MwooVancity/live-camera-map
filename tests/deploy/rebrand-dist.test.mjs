@@ -294,3 +294,14 @@ test('sideways phone gets the phone layout and the Android keyboard lifts the ta
   assert.notEqual(sidewaysPhone(all), all, 'the engine no longer writes its phone rule this way');
   for (const part of ['mobile-keyboard-open', '--mobile-keyboard-inset', 'mobile-tab-bar', '--omnibar-dock-raised', '--mobile-tab-space']) assert.ok(all.includes(part), part);
 });
+
+test('London cameras carry the full credit TfL asks for, built from the engine\'s own text', async () => {
+  const { rebrand } = await import('../../ops/deploy/rebrand-dist.mjs');
+  const engine = readFileSync(new URL('../../gev/src/data/dataCredits.js', import.meta.url), 'utf8');
+  const short = 'Contains OS data © Crown copyright and database rights.';
+  assert.ok(engine.includes(short), 'engine credit changed: update the rule in rebrand-dist.mjs');
+  const row = JSON.parse(readFileSync(new URL('../../data/source-permissions.json', import.meta.url), 'utf8'));
+  const credit = [...Object.values(row).find(Array.isArray)].find((r) => r.id === 'tfl-jamcam-cameras').attribution;
+  assert.ok(`Powered by TfL Open Data. ${rebrand(short)}` === credit);
+  assert.equal(rebrand('Contains OS data \\xA9 Crown copyright and database rights.'), 'Contains OS data \\xA9 Crown copyright and database rights 2016 and Geomni UK Map data \\xA9 and database rights 2019.');
+});
