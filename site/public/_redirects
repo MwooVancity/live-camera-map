@@ -1,4 +1,5 @@
-# godsatlas.com "/" lists the engine's layers (owner 12-22); every removed address forwards (302) to the live map.
+# godsatlas.com is the engine's front door (owner 12-21): "/" and every removed address forward to the live map.
+/ https://live.godsatlas.com/ 302
 /map https://live.godsatlas.com/ 302
 /map/* https://live.godsatlas.com/ 302
 /globe https://live.godsatlas.com/ 302
