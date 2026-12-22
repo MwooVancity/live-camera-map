@@ -1,4 +1,4 @@
-// The kept site: three text pages, a 404, and redirects to the engine. Run `npm run build` first.
+// The kept site: the layer list, three text pages, a 404, and redirects to the engine. Run `npm run build` first.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -7,13 +7,14 @@ import { renderPages } from './render.mjs';
 import { DIST, SITE_URL, readPages, titleOf, sitemapViolations } from './helpers.mjs';
 import { pageList, buildSitemap } from '../src/lib/pages.mjs';
 import { fitDesc } from '../src/lib/meta.mjs';
+import { NOT_LISTED } from '../src/lib/home.mjs';
 
-const pages = readPages(), KEPT = ['/404/', '/about/', '/privacy/', '/sources/'];
+const pages = readPages(), KEPT = ['/', '/404/', '/about/', '/privacy/', '/sources/'];
 const redirects = readFileSync('public/_redirects', 'utf8').split(/\r?\n/).filter((x) => x.startsWith('/')).map((x) => x.split(/\s+/));
 
 test('only the kept pages are built', () => assert.deepEqual([...pages.keys()].sort(), KEPT));
-test('"/" and every removed address forward (302) to the engine; other redirects reach a built page; none shadows a page', () => {
-  for (const from of ['/', '/map/*', '/layers/*', '/globe/*', '/argos-atlas-alternative/*']) assert.deepEqual(redirects.find((r) => r[0] === from), [from, 'https://live.godsatlas.com/', '302'], from);
+test('every removed address forward (302) to the engine; other redirects reach a built page; none shadows a page', () => {
+  for (const from of ['/map/*', '/layers/*', '/globe/*', '/argos-atlas-alternative/*']) assert.deepEqual(redirects.find((r) => r[0] === from), [from, 'https://live.godsatlas.com/', '302'], from);
   for (const [from, to] of redirects) {
     assert.ok(to === 'https://live.godsatlas.com/' || pages.has(to), `${from} goes to ${to}`);
     const re = new RegExp('^' + from.replace(/\*/g, '.*') + '$');
@@ -31,14 +32,22 @@ test('each page: one h1, unique title and description, canonical (not on 404), i
   assert.equal(titles.size, pages.size); assert.equal(descs.size, pages.size);
   assert.ok(fitDesc('a long sentence '.repeat(20)).length <= 160);
 });
+test('the home page links every engine layer with a full share link (a short one is ignored by the engine)', () => {
+  const registry = [...readFileSync('../gev/src/data/layerState.js', 'utf8').matchAll(/id:\s*'([a-z0-9-]+)',\s*token:\s*'([a-z0-9]{1,2})'/g)];
+  const links = [...pages.get('/').matchAll(/href="https:\/\/live\.godsatlas\.com\/#([^"]*)"/g)].map((m) => new URLSearchParams(m[1].replace(/&#38;|&amp;/g, '&')));
+  const want = registry.filter(([, id]) => !NOT_LISTED.includes(id)).map(([, , token]) => token).sort();
+  assert.ok(want.length >= 30);
+  assert.deepEqual(links.map((p) => p.get('l')).sort(), want);
+  for (const p of links) for (const k of ['v', 'lat', 'lon', 'alt', 'hv', 'map']) assert.ok(p.get(k), `${p.get('l')}: ${k}`);
+});
 test('sitemap and robots: indexable pages only; a noindex page never reaches the sitemap', () => {
   assert.deepEqual(sitemapViolations(), []);
   assert.match(readFileSync(join(DIST, 'robots.txt'), 'utf8'), new RegExp(`Sitemap: ${SITE_URL}/sitemap.xml`));
   assert.ok(!buildSitemap([{ route: '/b/', indexable: false }], 'https://x.test').includes('/b/'));
-  assert.deepEqual(pageList().map((p) => p.route).sort(), KEPT.slice(1));
+  assert.deepEqual(pageList().map((p) => p.route).sort(), KEPT.filter((r) => r !== '/404/'));
 });
 test('launch switch: PUBLIC_NOINDEX=1 hides every page and offers no URL', async () => {
-  const html = ['/404', '/about/', '/privacy/', '/sources/'];
+  const html = ['/', '/404', '/about/', '/privacy/', '/sources/'];
   const out = await renderPages([...html, '/robots.txt', '/sitemap.xml'], { PUBLIC_NOINDEX: '1' });
   for (const r of html) assert.match(out.get(r), /<meta name="robots" content="noindex,nofollow"/, r);
   assert.doesNotMatch(out.get('/robots.txt'), /Disallow|Sitemap:/);

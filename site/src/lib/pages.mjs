@@ -1,6 +1,6 @@
-// Page list and sitemap (no Astro here, so tests can read it). "/" and every removed address forward to the engine (public/_redirects).
+// Page list and sitemap (no Astro here, so tests can read it). Every removed address forwards to the engine (public/_redirects).
 export function pageList() {
-  return ['sources', 'about', 'privacy'].map((k) => ({ route: `/${k}/`, kind: k, indexable: true, lastmod: '2026-12-21' }));
+  return ['', 'sources', 'about', 'privacy'].map((k) => ({ route: k ? `/${k}/` : '/', kind: k || 'home', indexable: true, lastmod: '2026-12-21' }));
 }
 
 export function buildSitemap(pages, siteUrl) {

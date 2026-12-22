@@ -31,3 +31,5 @@ export const LAYERS = [
 ];
 // map= is needed: a link without it makes the engine ask for Google 3D and show "Needs GOOGLE_MAPS_API_KEY" (live, 12-20)
 export const layerHash = ({ token, at: [lat, lon, alt] = [35, -82.5, 23000000] }) => `#v=2&lat=${lat}&lon=${lon}&alt=${alt}&heading=360&pitch=-90&roll=0&style=normal&map=esri-imagery&l=${token}&sc=0`;
+// Start cameras for layers the list above has none for, or that draw nothing from space. Home page links and side-by-side pictures.
+export const PLACES = { military: [36, -115, 900000], 'military-awareness': [36, -115, 900000], 'gnss-integrity': [55, 20, 1500000], 'alpr-cameras': [33.75, -84.39, 8000], traffic: [51.5074, -0.1278, 3000], shipwrecks: [51, 1.5, 500000], 'bhote-koshi-locator': [27.9, 85.95, 40000], 'recent-imagery': [49.28, -123.12, 30000] };
