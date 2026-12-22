@@ -6,7 +6,7 @@ Host the engine. Check: side-by-side with the local engine (`node ops/reports/si
 1. OWNER before 2026-12-24: turn on GitHub two-factor (github.com/settings/security) or the account is restricted.
 2. OWNER say yes or no: a privacy link on the map.
 3. OWNER paste the "Gods Atlas" Mapillary token into GitHub secret MAPILLARY_CLIENT_TOKEN, or leave street photos on KartaView.
-4. OWNER real phone test; then a fresh ChatGPT GO (12-21: conditional NO-GO, docs/chatgpt-prompts/2026-12-21-go-live.md), then you say "go live" (noindex until then).
+4. OWNER real phone test, then say "go live" (ChatGPT 12-21: GO if the phone test passes, docs/chatgpt-prompts/2026-12-22-go-live-2.md; noindex until then).
 
 ## Facts to keep
 - Before any ads: switch off the non-commercial sources (data/owner-approvals.json, data/source-permissions.json); Open Waters is ad-free only.
