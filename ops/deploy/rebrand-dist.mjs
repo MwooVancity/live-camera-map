@@ -23,6 +23,8 @@ export const BRAND = [
   // ships come from Open Waters since 12-13 (AISSTREAM_URL in compose); their permission asks for this exact credit (data/source-permissions.json openwaters-ais)
   [/Live vessels \(AIS\): ' \+\s*'<a href="https:\/\/aisstream\.io" target="_blank" rel="noopener">AISStream\.io<\/a>'/g, "Vessel positions: ' + '<a href=\"https://openwaters.io/ais/\" target=\"_blank\" rel=\"noopener\">Open Waters AIS</a>'"],
   [/Live vessels \(AIS\): <a href="https:\/\/aisstream\.io" target="_blank" rel="noopener">AISStream\.io<\/a>/g, 'Vessel positions: <a href="https://openwaters.io/ais/" target="_blank" rel="noopener">Open Waters AIS</a>'],
+  // 12-21 phone try: the ship card and layer row still named AISStream as the source of Open Waters data (exact quoted word only)
+  [/(["'`])AISStream\1/g, '$1Open Waters AIS$1'],
   [/GEV Stories/g, 'Map Stories'],
   [/Talk to GEV/g, 'Talk to the map'],
   [/\bask GEV\b/g, 'ask the map'],
@@ -94,7 +96,7 @@ export function stripRestricted(dir) { for (const f of walk(dir)) if (RESTRICTED
 // MIT: the notice goes with every copy of the engine. The build left it out until 12-20 (checker). A missing LICENSE stops the build.
 export const shipLicence = (dir, engineDir) => copyFileSync(join(engineDir, 'LICENSE'), join(dir, 'LICENSE-engine.txt'));
 
-export const HIDE_AI_BUTTONS = '#gev-voice-button,#gev-chat-button{display:none!important}';
+export const HIDE_AI_BUTTONS = '#gev-voice-button,#gev-chat-button,[aria-label^="Ask the map about"]{display:none!important}';
 // owner 12-20: the engine's first-load Stories promo (#hPop, inside #gev-stories) covers the layer panel title; on a phone about 40% of the screen. The Stories button stays.
 export const HIDE_STORIES_POPUP = '#gev-stories #hPop{display:none!important}';
 // What a search engine reads at go-live (invisible to visitors; noindex is set elsewhere and untouched): the map is the only page worth listing.

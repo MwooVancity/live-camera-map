@@ -171,7 +171,7 @@ test('the engine eye leaves the home-screen icons too: ours by name, an unknown 
   fs.rmSync(d, { recursive: true });
 });
 
-test('the mic and CHAT buttons are hidden once, by id, and nothing else is (owner 12-20: they error without an AI key)', () => {
+test('the mic, CHAT and card ask buttons are hidden once, and nothing else is (owner 12-20: they error without an AI key)', () => {
   const d = mkdtempSync(join(tmpdir(), 'ai-'));
   writeFileSync(join(d, 'index.html'), '<html><head><title>x</title></head><body><button id="gev-voice-button"></button></body></html>');
   rebrandDist(d); rebrandDist(d); // a second run must not add a second style
@@ -179,9 +179,15 @@ test('the mic and CHAT buttons are hidden once, by id, and nothing else is (owne
   assert.equal(html.split('id="ga-no-voice"').length - 1, 1, 'exactly one style block');
   assert.equal(html.split('rel="canonical" href="https://live.godsatlas.com/"').length - 1, 1, 'one canonical');
   assert.equal(html.split('name="description"').length - 1, 1, 'one description'); assert.doesNotMatch(html, /name="robots"/, 'indexing is not touched here');
-  assert.match(html, /#gev-voice-button,#gev-chat-button\{display:none!important\}/);
+  assert.match(html, /#gev-voice-button,#gev-chat-button,\[aria-label\^="Ask the map about"\]\{display:none!important\}/);
   assert.match(html, /#gev-stories #hPop\{display:none!important\}/, 'the Stories promo popup is hidden');
   assert.doesNotMatch(html, /#gev-stories\{|stories-button/, 'only the popup, not the Stories button or its box');
   assert.doesNotMatch(html, /gev-voice-control|gev-search/, 'the bar around the buttons is left alone');
   rmSync(d, { recursive: true, force: true });
+});
+
+test('ship cards name Open Waters, not AISStream, as the source', async () => {
+  const { rebrand } = await import('../../ops/deploy/rebrand-dist.mjs');
+  assert.equal(rebrand('source:`AISStream`,x:"AISStream",y:\'AISStream\''), 'source:`Open Waters AIS`,x:"Open Waters AIS",y:\'Open Waters AIS\'');
+  assert.equal(rebrand('AISStreamClient aisstream'), 'AISStreamClient aisstream');
 });
