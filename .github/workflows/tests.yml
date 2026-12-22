@@ -45,6 +45,9 @@ jobs:
           tests/licensing/licensing.test.mjs
           tests/licensing/picture-lists.test.mjs
           tests/licensing/off-needs-proof.test.mjs
+          tests/registry/review-a-audit.test.mjs
+          ops/harness/site-ci.test.mjs
+          ops/harness/scale.test.mjs
           tests/registry/live-gaps.test.mjs
           tests/registry/journey.test.mjs
           tests/deploy/identity.test.mjs
