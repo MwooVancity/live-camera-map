@@ -79,7 +79,8 @@ test('the built map carries our name and the Open Waters ships credit their perm
   assert.equal(rebrand('e("A scene you made in GEV, played")'), 'e("A scene you made in the map, played")');
   assert.equal(rebrand('html:"US AQI: computed by GEV from station"'), 'html:"US AQI: computed by the map from station"');
   assert.equal(rebrand('{source:"GEV news"}'), '{source:"Map news"}');
-  assert.equal(rebrand('creator:"GEV",NP="GEV"'), 'creator:"GEV",NP="GEV"', 'a bare GEV code name is left alone');
+  // 12-21: story cards print the creator, so that one is a visible label now (renamed); any other bare GEV stays
+  assert.equal(rebrand('id:"GEV",NP="GEV"'), 'id:"GEV",NP="GEV"', 'a bare GEV code name is left alone');
   assert.equal(rebrand('gods-eye-view'), 'gods-eye-view', 'URLs and ids untouched');
   const out = rebrand(`{key:"aisstream",html:'Live vessels (AIS): <a href="https://aisstream.io" target="_blank" rel="noopener">AISStream.io</a>'}`);
   assert.ok(out.includes('Vessel positions: <a href="https://openwaters.io/ais/" target="_blank" rel="noopener">Open Waters AIS</a>'), out);
@@ -196,4 +197,11 @@ test('the proxy renames the ship feed header the card reads', () => {
   const conf = readFileSync(new URL('../../ops/proxy/nginx.allowlist.conf', import.meta.url), 'utf8');
   assert.match(conf, /map \$request_uri \$feed_source \{ "~\^\/api\/vessels" "Open Waters AIS"; default \$upstream_http_x_feed_source; \}/);
   assert.match(conf, /proxy_hide_header X-Feed-Source;\s+add_header X-Feed-Source \$feed_source always;/);
+});
+
+test('Stories show our name and mark, not the engine\'s', async () => {
+  const { rebrand, OUR_MARK } = await import('../../ops/deploy/rebrand-dist.mjs');
+  assert.equal(rebrand('{creator:`GEV`,x:1}'), '{creator:`Atlas`,x:1}');
+  assert.equal(rebrand('creator: "GEV"'), 'creator: "Atlas"');
+  assert.match(OUR_MARK, /svg\.eye>\*\{visibility:hidden\}.*url\(\/logo\.svg\)/);
 });
