@@ -36,7 +36,7 @@ jobs:
         working-directory: site
       - run: npm run build
         working-directory: site
-      - run: npm install --no-save --no-audit --no-fund playwright@1.49.1 && npx playwright install --with-deps chromium # same version as browser-layers.yml
+      - run: npm install --no-save --no-audit --no-fund playwright@1.49.1 && npx playwright install --with-deps chromium
         working-directory: site
       - run: >-
           node --test --test-concurrency=4
@@ -45,25 +45,18 @@ jobs:
           tests/licensing/licensing.test.mjs
           tests/licensing/picture-lists.test.mjs
           tests/licensing/off-needs-proof.test.mjs
-          tests/registry/review-a-audit.test.mjs
-          ops/harness/hard-rules.test.mjs
-          ops/harness/site-ci.test.mjs
-          ops/harness/commit-tests.test.mjs
           tests/registry/live-gaps.test.mjs
           tests/registry/journey.test.mjs
           tests/deploy/identity.test.mjs
-          tests/registry/accounts.test.mjs tests/deploy/gev-needs.test.mjs tests/browser/shard.test.mjs tests/browser/card-seen.test.mjs tests/registry/engine-docs-read.test.mjs tests/deploy/noindex-copy.test.mjs tests/immutability/pin-update.test.mjs
+          tests/registry/accounts.test.mjs tests/deploy/gev-needs.test.mjs tests/deploy/noindex-copy.test.mjs tests/immutability/pin-update.test.mjs
           tests/licensing/evidence.test.mjs
           ops/harness/politeness.test.mjs
-          ops/harness/one-background.test.mjs
-          ops/harness/scale.test.mjs
           ops/harness/harness.test.mjs ops/harness/secret-scanning.test.mjs
           ops/harness/hook-truth.test.mjs
           tests/deploy/gev-update.test.mjs
           tests/deploy/headers.test.mjs
           tests/deploy/live-check.test.mjs
           tests/licensing/licence-evidence.test.mjs
-          tests/registry/commit-tests-ci.test.mjs
       - name: GitHub secret scanning + push protection are on (no-secrets rule; LAST so it can never skip the tests, 12-17)
         if: always()
         env:

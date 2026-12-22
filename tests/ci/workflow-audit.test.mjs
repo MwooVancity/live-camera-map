@@ -16,17 +16,13 @@ for (const [f, y] of Object.entries(wfs)) assert.match(y, /^on:/m, `${f}: no on:
 for (const [, p] of readFileSync(new URL('ops/harness/rules.mjs', root), 'utf8').matchAll(/'((?:ops|tests)\/[\w./-]+\.mjs)'/g)) assert.ok(existsSync(new URL(p, root)), `rules.mjs enforcer missing: ${p}`);
 console.log(`workflow-audit: ${Object.keys(wfs).length} workflows OK`);
 
-// Musk audit 12-16: health is daily on both hosts; drills start by hand.
+// Musk audit 12-16: health is daily on both hosts.
 {
-  const y = wfs['browser-layers.yml'];
-  // review 12-20: the weekly screenshot uses the engine's default Esri imagery, which may not be a picture on our pages
-  assert.doesNotMatch(y, /globe-shot|contents: write/, 'browser-layers never replaces the home picture');
   assert.doesNotMatch(wfs['gev-update.yml'], /every 3 h/, 'production deploys once a day');
   const h = wfs['health.yml'];
   assert.match(h, /cron: '\d+ \d+ \* \* \*'/, 'health once a day');
   assert.match(h, /live-check\.mjs https:\/\/godsatlas\.com/);
   assert.match(h, /healthcheck\.mjs "\$\{HEALTH_BASE_URL:-https:\/\/live\.godsatlas\.com\}"/, 'map host always checked');
-  for (const f of ['rollback-drill.yml']) assert.doesNotMatch(wfs[f], /^\s*(schedule|push|pull_request|workflow_run):/m, f + ' is hand-started only');
 }
 
 // 12-17 reviewer: an approved route answering 403 must fail the post-deploy health check.

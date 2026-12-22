@@ -1,5 +1,5 @@
 // The engine layers we walk and compare: engine id, share-link token, start camera, and who provides the data (/sources/).
-// Read by /sources/, ops/reports/side-by-side.mjs, ops/reports/layer-walk.mjs, the browser-layers test and ops/harness/hook-truth.mjs (keep id before slug).
+// Read by /sources/, ops/reports/side-by-side.mjs, ops/reports/layer-walk.mjs and ops/harness/hook-truth.mjs (keep id before slug).
 export const LAYERS = [
   { id: 'earthquakes', slug: 'earthquakes', token: 'e', name: 'Earthquake map', source: 'U.S. Geological Survey' },
   { id: 'local-firms', slug: 'active-fires', token: 'w', name: 'Active fire map', source: 'NASA FIRMS' },
