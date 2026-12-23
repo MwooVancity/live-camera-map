@@ -419,7 +419,15 @@ test('phone help: no welcome card, Close presses the open panel tab, history is 
 });
 
 test('the phone swipe check runs on our deploy and can never block an engine update', () => {
-  const read = (p) => readFileSync(new URL(`../../.github/workflows/${p}`, import.meta.url), 'utf8');
-  assert.match(read('server-deploy.yml'), /id: smoke\s+if:[^\n]+\s+env:\s+PHONE_CHECK: '1'/);
-  assert.doesNotMatch(read('gev-update.yml'), /PHONE_CHECK/);
+  const dir = new URL('../../.github/workflows/', import.meta.url);
+  // GitHub rejects a step with a repeated key (12-22: env: twice, no deploy possible); there is no YAML library here
+  for (const f of readdirSync(dir)) {
+    for (const step of readFileSync(new URL(f, dir), 'utf8').split(/^      - /m).slice(1)) {
+      const keys = [...step.split(/^ {0,6}\S/m)[0].matchAll(/^(?: {8})?([a-z-]+):/gm)].map((m) => m[1]);
+      assert.equal(new Set(keys).size, keys.length, `${f}: a step repeats a key: ${keys}`);
+    }
+  }
+  const flow = (f) => readFileSync(new URL(f, dir), 'utf8');
+  assert.match(flow('server-deploy.yml'), /id: smoke[\s\S]{0,300}PHONE_CHECK: \$\{\{ !inputs\.pictures && '1' \|\| '' \}\}/);
+  assert.doesNotMatch(flow('gev-update.yml'), /PHONE_CHECK/);
 });
