@@ -13,6 +13,7 @@ export const MUST_MATCH = [
   /urlTemplate,tileSize:128,/, // sharp sea marks and ski pistes
   /&&!\/\^news:\(country\|hotspot\|developing\):\/\.test\(/, // no empty card on a news badge
   /\.globeDotsLimit\?\?1000/, // dam dots from far out
+  /section:["'`]local["'`]\}\}\),document\.body\.classList\.contains\("mobile-shell"\)/, // news country tap opens the story list on a phone
 ];
 // the old name with any apostrophe (plain, escaped, curly, HTML entity), as written or in capitals; ids such as gods-eye-view stay
 const OLD_NAME = /(?:God|GOD)(?:'|\\'|’|\\u2019|&(?:#39|#x27|#8217|#x2019|apos|rsquo);)[sS] (?:Eye|EYE)/;

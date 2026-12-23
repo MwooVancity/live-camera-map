@@ -89,6 +89,9 @@ BRAND.push([/(=(["'`])strong\2,[\w$]+=)100(?=[,;])/g, (_, start) => `${start}50`
 BRAND.push([/(kind:(["'`])xyz\2,url:[\w$]+\.urlTemplate,)/g, (_, spec) => `${spec}tileSize:128,`]);
 // News: a tap on a country badge or hotspot also opened an empty card, because the layer claimed those ids for Context. Only news ids start so.
 BRAND.push([/&&String\(([\w$]+)\)\.startsWith\((?:[\w$]+|(["'`])news:\2)\)/g, (claim, id) => `${claim}&&!/^news:(country|hotspot|developing):/.test(${id})`]);
+// News: on a phone a country badge tap only moved the camera and the badge vanished; the story list it promises sits in the
+// closed Context sheet. Open it with the engine's own tab.
+BRAND.push([/\.setParams\(\{filters:\{section:(["'`])local\1\}\}\)/g, '$&,document.body.classList.contains("mobile-shell")&&!document.body.hasAttribute("data-mobile-sheet")&&document.querySelector(\'button[data-mobile-sheet="context"]\')?.click()']);
 // Dams (706 worldwide) showed nothing from far out: draw them all as dots there. Anchored on the dam glyph, so data centres stay as they are.
 BRAND.push([/(\?\?(["'`])dam\2,[\s\S]{0,700}?\.globeDotsLimit\?\?)0(?![\d.])/g, (_, dams) => `${dams}1000`]);
 // the engine stops pinch zoom, so small text cannot be enlarged

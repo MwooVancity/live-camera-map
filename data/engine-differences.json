@@ -30,7 +30,7 @@
 "env:OPENAQ_API_KEY": {"reason":"no-key","why":"our free key, empty = layer off"},
 "env:CCTV_LITHUANIA_ENABLED=1": {"reason":"owner","why":"owner 12-23: everything on; this pack is opt-in in the engine"},
 "env:CCTV_FORCE_AUSTIN=1": {"reason":"broken","why":"the Romania camera file alone switched every live camera pack off (live site showed 1 camera, 12-23); despite its name this loads all packs as well as the file"},
-"env:CCTV_SOURCES_FILE=config/cctv_sources.romania.json": {"reason":"owner","why":"owner 12-23: everything on; the engine's default Austin file is empty"},
+"env:CCTV_SOURCES_FILE=/ga/ops/deploy/cctv_sources.ga.json": {"reason":"broken","why":"the engine's Austin address answers 410 (deprecated by the portal), so no Austin cameras; the image build reads the same dataset from its current address and adds them after our Romania camera (ops/deploy/austin-cameras.mjs, checked by tests/deploy/austin-cameras.test.mjs)"},
 "env:GEV_LIBRARY_ENABLE": {"reason":"owner","why":"owner 12-23: everything on; 34 opt-in library entries switched on"},
 "env:CCTV_NYC_ENABLED=0": {"reason":"licence","why":"camera pack not cleared by its terms (data/source-permissions.json)"},
 "env:CCTV_FLORIDA_ENABLED=0": {"reason":"licence","why":"camera pack not cleared by its terms (data/source-permissions.json)"},
