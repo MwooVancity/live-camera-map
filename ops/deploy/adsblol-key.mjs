@@ -57,5 +57,6 @@ export function withBrake(fetchFn, { ttl = 180_000, perHour = 250, perDay = 700,
   };
 }
 
-// the pasted secret may carry spaces or a line break at the ends
-globalThis.fetch = withBrake(withKey(globalThis.fetch, (process.env.ADSBLOL_API_KEY || '').trim()));
+// The secret may hold just the key or the whole key page as pasted (owner 12-22: the page is confusing); the key starts sk-lol-.
+export const keyFrom = (secret = '') => /sk-lol-[\w-]+/.exec(secret)?.[0] ?? secret.trim();
+globalThis.fetch = withBrake(withKey(globalThis.fetch, keyFrom(process.env.ADSBLOL_API_KEY)));

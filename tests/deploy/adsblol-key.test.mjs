@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { withKey, withBrake } from '../../ops/deploy/adsblol-key.mjs';
+import { withKey, withBrake, keyFrom } from '../../ops/deploy/adsblol-key.mjs';
 
 const read = (p) => readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8');
 
@@ -60,4 +60,11 @@ test('the key reaches the engine: deploy, compose and the preload are wired', ()
   assert.match(read('.github/workflows/server-deploy.yml'), /ADSBLOL_API_KEY: \$\{\{ secrets\.ADSBLOL_API_KEY \}\}/);
   assert.match(read('ops/deploy/docker-compose.yml'), /ADSBLOL_API_KEY: \$\{ADSBLOL_API_KEY:-\}/);
   assert.match(read('ops/deploy/docker-compose.preview.yml'), /NODE_OPTIONS: .*--import \/ga\/ops\/deploy\/adsblol-key\.mjs/);
+});
+
+test('the whole pasted key page works as the secret', () => {
+  assert.equal(keyFrom("Key\n…x_9\ncurl \\\n  -H 'x-api-key: sk-lol-Ab-C_9' \\\n  'x'\nOn a 429 $PATH"), 'sk-lol-Ab-C_9');
+  assert.equal(keyFrom(' sk-lol-Ab-C_9\n'), 'sk-lol-Ab-C_9');
+  assert.equal(keyFrom(' other '), 'other');
+  assert.equal(keyFrom(undefined), '');
 });
