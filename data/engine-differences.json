@@ -3,7 +3,8 @@
 "differences": {
 "fix:cloud-default": {"reason":"broken","why":"the engine starts the cloud filter at 100, which leaves almost no cloud visible; ours starts at 50 (the slider still works)"},
 "fix:sharp-sea-marks-pistes": {"reason":"broken","why":"sea mark and ski piste symbols were stretched and blurry on a phone; tiles are asked for one level deeper (about 4 times the requests)"},
-"fix:news-badge-empty-card": {"reason":"broken","why":"a tap on a news country badge or hotspot opened an empty card over the map"},
+"fix:news-local-needs-key": {"reason":"no-key","why":"the Local news list needs a World News API key (paid plan; caching needs written permission): a country tap now stays on the list with stories and the dead switch is hidden"},
+  "fix:news-badge-empty-card": {"reason":"broken","why":"a tap on a news country badge or hotspot opened an empty card over the map"},
 "style:dam-dots": {"reason":"owner","why":"owner 12-23: keep working until it all looks beautiful; dams show as dots from far out instead of an empty globe"},
 "style:privacy-link":{"reason":"safety","why":"the map had no link to our privacy page"},
 "fix:no-picture-reason": {"reason":"licence","why":"cameras whose publisher forbids pictures (DriveBC and the other refused ids) say 'Picture not shown: not licensed' and request nothing"},

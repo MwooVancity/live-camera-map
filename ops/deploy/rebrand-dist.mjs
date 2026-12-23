@@ -89,9 +89,9 @@ BRAND.push([/(=(["'`])strong\2,[\w$]+=)100(?=[,;])/g, (_, start) => `${start}50`
 BRAND.push([/(kind:(["'`])xyz\2,url:[\w$]+\.urlTemplate,)/g, (_, spec) => `${spec}tileSize:128,`]);
 // News: a tap on a country badge or hotspot also opened an empty card, because the layer claimed those ids for Context. Only news ids start so.
 BRAND.push([/&&String\(([\w$]+)\)\.startsWith\((?:[\w$]+|(["'`])news:\2)\)/g, (claim, id) => `${claim}&&!/^news:(country|hotspot|developing):/.test(${id})`]);
-// News: on a phone a country badge tap only moved the camera and the badge vanished; the story list it promises sits in the
-// closed Context sheet. Open it with the engine's own tab.
-BRAND.push([/\.setParams\(\{filters:\{section:(["'`])local\1\}\}\)/g, '$&,document.body.classList.contains("mobile-shell")&&!document.body.hasAttribute("data-mobile-sheet")&&document.querySelector(\'button[data-mobile-sheet="context"]\')?.click()']);
+// News: a country badge tap switched to the Local list, which needs a paid-plan key: "NEWS 0 ... add it in Provider Settings" (12-23).
+// It now stays on the list that holds the badge's reports, and on a phone opens the closed Context sheet with the engine's own tab.
+BRAND.push([/\.setParams\(\{filters:\{section:(["'`])local\1\}\}\)/g, '.setParams({filters:{section:$1conflicts$1}}),document.body.classList.contains("mobile-shell")&&!document.body.hasAttribute("data-mobile-sheet")&&document.querySelector(\'button[data-mobile-sheet="context"]\')?.click()']);
 // Dams (706 worldwide) showed nothing from far out: draw them all as dots there. Anchored on the dam glyph, so data centres stay as they are.
 BRAND.push([/(\?\?(["'`])dam\2,[\s\S]{0,700}?\.globeDotsLimit\?\?)0(?![\d.])/g, (_, dams) => `${dams}1000`]);
 // the engine stops pinch zoom, so small text cannot be enlarged
@@ -163,6 +163,8 @@ export const shipLicence = (dir, engineDir) => copyFileSync(join(engineDir, 'LIC
 export const HIDE_AI_BUTTONS = '#gev-voice-button,#gev-chat-button,.entity-card__action--ask-icon{display:none!important}';
 // owner 12-20: the engine's first-load Stories promo (#hPop, inside #gev-stories) covers the layer panel title; on a phone about 40% of the screen. The Stories button stays.
 // the Stories screens draw the engine's eye inline (svg.eye), not from a file: hide its shapes and show our logo in its place
+// 12-23: without that key the Local news section is only a key notice; with one section left, hide the switch.
+export const HIDE_NEWS_SECTIONS = '.news-readout__sections{display:none!important}';
 export const OUR_MARK = 'svg.eye>*{visibility:hidden}svg.eye{background:url(/logo.svg) center/contain no-repeat}';
 // 12-22 (rule 6): on a phone the engine squeezes the Data Layers box, so its rows spill out under Tools and Authoring. Let the box be as tall as its list.
 export const PHONE_LAYER_LIST = 'body.mobile-shell #left-panel-stack>.ui-panel:not(.collapsed){flex:0 0 auto!important;height:auto!important;max-height:none!important}';
@@ -240,7 +242,7 @@ export function rebrandDist(dir) {
   const index = join(dir, 'index.html');
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
-    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_CARD}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${OUR_MARK}${PRIVACY_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
+    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_CARD}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${OUR_MARK}${PRIVACY_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
     else if (!html.includes('id="ga-no-voice"')) console.warn('rebrand-dist: index.html has no </head>; the AI buttons are NOT hidden');
   }
   if (existsSync(index)) {
