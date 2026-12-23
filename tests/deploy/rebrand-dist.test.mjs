@@ -431,3 +431,12 @@ test('the phone swipe check runs on our deploy and can never block an engine upd
   assert.match(flow('server-deploy.yml'), /id: smoke[\s\S]{0,300}PHONE_CHECK: \$\{\{ !inputs\.pictures && '1' \|\| '' \}\}/);
   assert.doesNotMatch(flow('gev-update.yml'), /PHONE_CHECK/);
 });
+
+test('phone help buttons hide in every full-screen mode of the engine and in embeds', async () => {
+  const { PHONE_HELP_CSS } = await import('../../ops/deploy/rebrand-dist.mjs');
+  const list = /EXCLUSIVE_SURFACE_CLASSES = Object\.freeze\(\[([^\]]+)\]/.exec(readFileSync(new URL('../../gev/src/exclusiveSurfaces.js', import.meta.url), 'utf8'))[1];
+  const names = [...list.matchAll(/'([a-z-]+)'/g)].map((m) => m[1]).concat('ui-embed');
+  assert.ok(names.length >= 5);
+  const hide = /:is\(([^)]+)\) :is\(#ga-close,#ga-streets\)\{display:none!important\}/.exec(PHONE_HELP_CSS)[1];
+  for (const n of names) assert.ok(hide.split(',').includes(`.${n}`), n);
+});
