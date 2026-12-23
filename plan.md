@@ -22,7 +22,7 @@ Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, 
 - Not fixable on our side: Hamburg (no live cameras in the engine; Data Library has 22 positions only), aerial and 15 km blur (engine draws one pixel per screen point; sharper tiles = 4x provider requests), faint GNSS hexes (engine; legend is in the layer row).
 - Welcome-card headline wording: not changed, needs a wording choice.
 - 12-22 finger test of new layers: ALPR, flight trail, bike share useful; traffic (simulated specks, nothing to tap) and Alaska imagery not; Swiss and Arizona imagery partly. A reported pinch jump to Alaska did not reproduce (likely the Alaska card's own ZOOM). Also 502 inciweb list, 404 MTA rail paths.
-- 12-22 finger pass, 26 of 39: 23 useful; ALPR 'tiles unavailable' near Boston (host answers 404); traffic simulated only; Nepal event layer has no visible switch. /api/terrain/heights 502 then 429 in busy views. Other 13 being retested.
+- 12-22 finger pass, all 39 (emulated): 35 useful; broken ALPR near Boston (tile host 404); empty traffic (simulated), GNSS (hexes not seen); Nepal event has no visible switch. /api/terrain/heights 502 (62x) in busy views, 429 once.
 - 12-23 weak layers: build rules for cloud filter 50, sharp sea marks and pistes, no empty news card, dam dots, plus a camera count in deploy. NOT looked at: check each by picture after deploy.
 - Engine: search lands very low; name plus Enter can fly elsewhere; an early welcome-card tap can do nothing; CSP needs unsafe-eval.
 - Sideways, the Stories button sits over the Smart layers switch: a test requires Stories to stay visible.
