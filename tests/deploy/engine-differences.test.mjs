@@ -44,7 +44,7 @@ function configDifferences() {
   if (rebrand('a=`strong`,b=100,') !== 'a=`strong`,b=100,') out.push('fix:cloud-default');
   if (rebrand('{kind:`xyz`,url:e.urlTemplate,').includes('tileSize')) out.push('fix:sharp-sea-marks-pistes');
   if (rebrand('e=>a&&String(e).startsWith(b)').includes('news:')) out.push('fix:news-badge-empty-card');
-  if (rebrand('e.pins?.length>0&&e.pins.every(e=>e.precision===`country`)').includes('ga-news-pins')) out.push('fix:news-country-badges');
+  if (rebrand('((t=e.pins)==null?void 0:t.length)>0&&e.pins.every(n=>n.precision==="country")').includes('ga-news-pins')) out.push('fix:news-country-badges');
   if (rebrand('??`dam`,x:e.globeDotsLimit??0,').includes('??1000')) out.push('style:dam-dots');
   return out;
 }

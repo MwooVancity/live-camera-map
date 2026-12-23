@@ -91,7 +91,7 @@ BRAND.push([/(kind:(["'`])xyz\2,url:[\w$]+\.urlTemplate,)/g, (_, spec) => `${spe
 BRAND.push([/&&String\(([\w$]+)\)\.startsWith\((?:[\w$]+|(["'`])news:\2)\)/g, (claim, id) => `${claim}&&!/^news:(country|hotspot|developing):/.test(${id})`]);
 // News: a country with no exact spot was a numbered badge; tapping it opened no story (empty card, then a key notice, 12-23).
 // Draw those reports as ordinary story markers instead: the engine's own marker tap opens the story.
-BRAND.push([/([\w$]+)\.pins\?\.length>0&&\1\.pins\.every\(\(?([\w$]+)\)?=>\2\.precision===(["'`])country\3\)/g, '!1/*ga-news-pins*/']);
+BRAND.push([/\(\(([\w$]+)=([\w$]+)\.pins\)==null\?void 0:\1\.length\)>0&&\2\.pins\.every\(\(?([\w$]+)\)?=>\3\.precision===(["'`])country\4\)/g, '!1/*ga-news-pins*/']);
 // Dams (706 worldwide) showed nothing from far out: draw them all as dots there. Anchored on the dam glyph, so data centres stay as they are.
 BRAND.push([/(\?\?(["'`])dam\2,[\s\S]{0,700}?\.globeDotsLimit\?\?)0(?![\d.])/g, (_, dams) => `${dams}1000`]);
 // the engine stops pinch zoom, so small text cannot be enlarged

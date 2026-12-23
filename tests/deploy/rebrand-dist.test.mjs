@@ -357,7 +357,7 @@ test('weak layers: cloud default, sharp overlay tiles, no empty news card, dam d
 
 test('country-level news draws as story markers, not badges; the engine still has that rule', () => {
   const run = (t) => BRAND.reduce((x, [re, to]) => x.replace(re, to), t);
-  const countryOnly = new Function(`return ${run('e=>e.pins?.length>0&&e.pins.every(e=>e.precision===`country`)')}`)();
+  const countryOnly = new Function(`return ${run('e=>{var t;return ((t=e.pins)==null?void 0:t.length)>0&&e.pins.every(n=>n.precision==="country")}')}`)();
   assert.equal(countryOnly({ pins: [{ precision: 'country' }] }), false);
   const gev = (p) => readFileSync(new URL(`../../gev/src/${p}`, import.meta.url), 'utf8');
   assert.match(gev('layers/news/model.js'), /report\.pins\?\.length > 0 &&\s+report\.pins\.every\(\(pin\) => pin\.precision === 'country'\);/);
