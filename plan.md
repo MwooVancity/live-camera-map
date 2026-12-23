@@ -3,7 +3,7 @@
 Host the engine. Check: side-by-side with the local engine (`node ops/reports/side-by-side.mjs`). Rules: CLAUDE.md. History: git.
 
 ## Next
-1. Engine 12-20 (d5230ff2) deployed 12-23 (run 51385288018, phone check skipped by design): finger-test reworked News and 4 USGS water datasets; then ops/engine-needs.md (14 Claude items).
+1. Engine 12-20 (d5230ff2) deployed 12-23 (run 51385288018, phone check skipped by design): finger-test reworked News and 4 USGS water datasets. Engine-needs 14 items closed 12-23: engine defaults on, live /api/cctv/sources has CITA 94, USGS 189, Illinois 189, DGT 189, LTA 8.
 0. WAITING 2026-12-23 on: Mike's phone test (item 8); deploy 51253378293 is live with bigger list buttons. Then: street names after a search, sideways layout, newcomer words, newly opened layers by finger; next batch: status button width (we narrow 82px to 56px), collapse size hits all panels, tap-size test reads engine tests.
 Order: deadlines, then what blocks go-live, then the rest. Put a new item in its place, not at the bottom.
 Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, and the five phone steps pass after a deploy: (1) first visit shows the layer list; (2) a layer on, tap a thing, off; (3) search a place and get there; (4) sideways, steps 1-3; (5) back to the start view. Other finds go to Later unless legal or security.
