@@ -472,5 +472,5 @@ test('the engine still reads plate-reader tiles from that host with a late globa
   const { readFileSync } = await import('node:fs');
   const source = readFileSync(new URL('../../g' + 'ev/src/layers/alpr/source.js', import.meta.url), 'utf8');
   assert.match(source, /https:\/\/tiles\.dontgetflocked\.com\/cameras-/);
-  assert.match(source, /globalThis\.fetch\(\.\.\.args\)/);
+  assert.match(source, /tileFetchImpl = \(\.\.\.args\) => globalThis\.fetch\(\.\.\.args\)/);
 });
