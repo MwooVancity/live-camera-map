@@ -47,6 +47,7 @@ function configDifferences() {
   if (rebrand('{kind:`xyz`,url:e.urlTemplate,').includes('tileSize')) out.push('fix:sharp-sea-marks-pistes');
   if (rebrand('e=>a&&String(e).startsWith(b)').includes('news:')) out.push('fix:news-badge-empty-card');
   if (rebrand('((t=e.pins)==null?void 0:t.length)>0&&e.pins.every(n=>n.precision==="country")').includes('ga-news-pins')) out.push('fix:news-country-badges');
+  if (rebrand('basin:nt("Basin"),value:nt("Index")').includes('ga-reading')) out.push('fix:reading-label');
   if (rebrand('??`dam`,x:e.globeDotsLimit??0,').includes('??1000')) out.push('style:dam-dots');
   return out;
 }
@@ -88,4 +89,8 @@ test('R1 + R2: every difference from the engine is listed, none stale', () => {
 test('FIXTURE: a new engine route fails with its name', () => {
   const v = problems([...configDifferences(), ...deniedRoutes([...server, '/api/brand-new'], client)], listed);
   assert.deepEqual(v, ['unlisted difference from the engine: proxy:/api/brand-new']);
+});
+
+test('the gauge label fix is listed with its reason', () => {
+  assert.equal(JSON.parse(readFileSync(new URL('../../data/engine-differences.json', import.meta.url), 'utf8')).differences['fix:reading-label']?.reason, 'broken');
 });

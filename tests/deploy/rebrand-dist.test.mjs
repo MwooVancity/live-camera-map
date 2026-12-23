@@ -337,7 +337,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` o=`strong`,i=50, urlTemplate,tileSize:128, &&!/^news:(country|hotspot|developing):/.test(e) .globeDotsLimit??1000 /*ga-news-pins*/ .news-readout__sections{display:none';
+const LANDED = 'class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` o=`strong`,i=50, urlTemplate,tileSize:128, &&!/^news:(country|hotspot|developing):/.test(e) .globeDotsLimit??1000 /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/';
 
 test('weak layers: cloud default, sharp overlay tiles, no empty news card, dam dots; the engine still has each', () => {
   const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
@@ -446,4 +446,12 @@ test('layer list controls are finger sized on phones; the engine still uses thos
   const dir = new URL('../../gev/src/', import.meta.url);
   const all = readdirSync(dir, { recursive: true }).filter((f) => /\.(js|vue)$/.test(f)).map((f) => readFileSync(new URL(String(f).replaceAll('\\', '/'), dir), 'utf8')).join('');
   for (const [, name] of PHONE_TAP_SIZE.matchAll(/\.((?:data|layer|panel)-[a-z_-]+)/g)) assert.ok(all.includes(name), name);
+});
+
+test('a gauge card says Reading, and the News Sources heading is hidden with its switch', async () => {
+  const m = await import('../../ops/deploy/rebrand-dist.mjs');
+  const built = 'basin:nt("Basin"),value:nt("Index"),band:nt("Level")';
+  const out = m.BRAND.reduce((s, [re, to]) => s.replace(re, to), built);
+  assert.equal(out, 'basin:nt("Basin"),value:nt("Reading"/*ga-reading*/),band:nt("Level")');
+  assert.match(m.HIDE_NEWS_SECTIONS, /^\.news-readout__field:has\(>\.news-readout__sections\)/);
 });
