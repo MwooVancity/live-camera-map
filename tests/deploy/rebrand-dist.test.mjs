@@ -406,18 +406,14 @@ test('phone layer list swipes: the inner list must not hold the swipe', async ()
   assert.match(PHONE_LAYER_LIST, /#data-toggles\{overflow:visible!important;overscroll-behavior:auto!important\}/);
 });
 
-test('phone help: no welcome card, Back closes an open panel without leaving or moving the map', async () => {
+test('phone help: no welcome card, Close presses the open panel tab, history is left alone', async () => {
   const { PHONE_HELP_JS } = await import('../../ops/deploy/rebrand-dist.mjs');
-  const on = {}, stored = {}, history = { state: null, depth: 0, url: 'now', pushState() { this.depth++; }, replaceState(a, b, u) { this.url = u; }, back() { this.depth--; } };
-  let sheet = null, escapes = 0, tick;
-  const el = () => ({ addEventListener() {} });
-  const document = { body: { getAttribute: () => sheet, appendChild() {} }, createElement: el, querySelector: () => null, dispatchEvent: () => { escapes++; sheet = null; } };
-  const location = { search: '', href: 'here' };
-  new Function('location', 'history', 'document', 'sessionStorage', 'addEventListener', 'setInterval', 'KeyboardEvent', PHONE_HELP_JS)(
-    location, history, document, { setItem: (k, v) => { stored[k] = v; } }, (type, f) => { on[type] = f; }, (f) => { tick = f; }, class {});
+  const stored = {}, made = {}, clicked = [];
+  const document = { body: { getAttribute: () => 'layers', appendChild() {} }, createElement: () => ({ addEventListener(t, f) { made[this.id] = f; } }), querySelector: (q) => ({ click: () => clicked.push(q), getAttribute: () => 'false' }) };
+  new Function('location', 'document', 'sessionStorage', 'setInterval', PHONE_HELP_JS)({ search: '' }, document, { setItem: (k, v) => { stored[k] = v; } }, () => {});
   const gev = readFileSync(new URL('../../gev/src/firstRunExperience.js', import.meta.url), 'utf8');
-  assert.ok(Object.keys(stored).every((k) => gev.includes(`'${k}'`)) && Object.keys(stored).length === 1, 'the engine still reads that key');
-  sheet = 'layers'; tick(); assert.equal(history.depth, 1);
-  location.href = 'old'; on.popstate(); assert.deepEqual([escapes, history.url], [1, 'here']);
-  location.href = 'here'; sheet = 'layers'; tick(); sheet = null; tick(); assert.equal(history.depth, 1); // closed by hand: our extra history step is taken back
+  assert.ok(Object.keys(stored).length === 1 && Object.keys(stored).every((k) => gev.includes(`'${k}'`)), 'the engine still reads that key');
+  made['ga-close'](); made['ga-streets']();
+  assert.deepEqual(clicked, ['button[data-mobile-sheet="layers"]', 'button[title="OSM"]']);
+  assert.doesNotMatch(PHONE_HELP_JS, /popstate|pushState|replaceState|history/);
 });
