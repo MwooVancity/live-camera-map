@@ -6,7 +6,7 @@ Host the engine. Check: side-by-side with the local engine (`node ops/reports/si
 0. WAITING 2026-12-23 on: Mike's phone test (item 8); deploy 51253378293 is live with bigger list buttons. Then: street names after a search, sideways layout, newcomer words, newly opened layers by finger; next batch: status button width (we narrow 82px to 56px), collapse size hits all panels, tap-size test reads engine tests.
 Order: deadlines, then what blocks go-live, then the rest. Put a new item in its place, not at the bottom.
 Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, and the five phone steps pass after a deploy: (1) first visit shows the layer list; (2) a layer on, tap a thing, off; (3) search a place and get there; (4) sideways, steps 1-3; (5) back to the start view. Other finds go to Later unless legal or security.
-5. WAITING 2026-12-23 on: a day of server logs to exist. CLAUDE then reads them.
+5. Logs read 12-23 (run 51310865071): no adsb.lol error lines in 12 h; live /api/military 200, 105 aircraft. The server's keyless test curl timed out (app unaffected; cause not checked). GNSS log not covered by that workflow.
 7. OWNER paste the "Gods Atlas" Mapillary token into GitHub secret MAPILLARY_CLIENT_TOKEN, or leave street photos on KartaView.
 8. OWNER real phone test (the five phone steps, a camera, a news icon), then decide on "go live". ChatGPT round 3 12-23: NO-GO for the map (78 unclear sources on), GO for godsatlas.com pages (docs/chatgpt-prompts/2026-12-23-go-live-3-answer.md). Noindex until then.
 
