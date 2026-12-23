@@ -18,7 +18,7 @@ function configDifferences() {
   }
   for (const [, k, v] of read('ops/deploy/gev-exclusion.env').matchAll(/^([A-Z0-9_]+)=(.*)$/gm))
     if (k === 'GEV_LIBRARY_DISABLE') out.push(...v.split(',').map((id) => 'library-off:' + id));
-    else out.push(`env:${k}=${v}`);
+    else out.push(k === 'GEV_LIBRARY_ENABLE' ? 'env:' + k : `env:${k}=${v}`);
   const vite = read('ops/deploy/gev-static.vite.config.mjs').replace(/^\s*\/\/.*$/gm, '');
   if (!vite.includes("return typeof base === 'function' ? base(env) : base;") || /plugins|alias|define|stub/.test(vite)) out.push('vite:config-changed');
   for (const [, selector] of (HIDE_AI_BUTTONS + HIDE_STORIES_POPUP).matchAll(/([^{}]+)\{display:none[^}]*\}/g))
@@ -49,7 +49,7 @@ function deniedRoutes(serverPaths, clientPaths) {
   const mounts = new Set(serverPaths.map((p) => p.split('/')[2]));
   const trim = (p) => p.replace(/\/$/, '');
   const client = clientPaths.filter((p) => mounts.has(p.split('/')[2]));
-  const res = allow.routes.filter((r) => r.methods.includes('GET')).map((r) => new RegExp(r.pattern));
+  const res = allow.routes.filter((r) => r.methods.includes('GET') || r.methods.includes('POST')).map((r) => new RegExp(r.pattern));
   const probes = allow.routes.map((r) => r.probe.split('?')[0]);
   const open = (p) => res.some((re) => re.test(p));
   const under = (p) => probes.some((q) => q.startsWith(p + '/')) || ['/abc123', '/x/y', '/status', '/type/abc123'].some((s) => open(p + s));

@@ -108,8 +108,8 @@ export function checkExclusion({ nginxText, allow, map, perms, envText }) {
   for (const r of allow.routes) {
     const j = map.routeJustification[r.id];
     if (!j) { v.push(`route ${r.id}: allowlisted with no justification`); continue; }
-    if (j.basis === 'static-boot') {
-      if (!j.reason || j.reason.length < 10) v.push(`route ${r.id}: static-boot needs a reason`);
+    if (j.basis === 'static-boot' || j.basis === 'owner-open') {
+      if (!j.reason || j.reason.length < 10) v.push(`route ${r.id}: ${j.basis} needs a reason`);
     } else if (j.basis === 'enabled-source') {
       if (!(j.sourceIds || j.libraryIds)) v.push(`route ${r.id}: enabled-source needs sourceIds or libraryIds`);
       for (const id of j.sourceIds || []) {
@@ -138,13 +138,13 @@ export function checkExclusion({ nginxText, allow, map, perms, envText }) {
   const norm = (x) => x.replace(/\[\?\]/g, '\\?').replace(/\[\.\]/g, '\\.').replace(/\[ \]/g, ' ').replace(/\\\//g, '/'); // RegExp.source escapes /
   const jsonPats = new Set(allow.routes.map((r) => norm(r.pattern)));
   for (const re of m.route) {
-    const b = /^\^(?:\(GET\|HEAD\)|GET) (.*)\$$/.exec(norm(re.source));
+    const b = /^\^(?:\(GET\|HEAD\)|GET|POST) (.*)\$$/.exec(norm(re.source));
     if (!b || !jsonPats.has('^' + b[1] + '$')) v.push(`nginx route regex has no matching JSON pattern: ${norm(re.source).slice(0, 80)}`);
   }
 
   // 5. deployment env switches off what the proxy cannot see (browser-direct, opt-in packs)
   const env = Object.fromEntries(envText.split('\n').filter((l) => l && !l.startsWith('#')).map((l) => { const i = l.indexOf('='); return [l.slice(0, i), l.slice(i + 1)]; }));
-  for (const k of ['CCTV_NYC_ENABLED', 'CCTV_FLORIDA_ENABLED', 'CCTV_HOUSTON_ENABLED', 'CCTV_LITHUANIA_ENABLED']) if (env[k] !== '0') v.push(`env: ${k} must be 0`);
+  for (const k of ['CCTV_NYC_ENABLED', 'CCTV_FLORIDA_ENABLED', 'CCTV_HOUSTON_ENABLED']) if (env[k] !== '0') v.push(`env: ${k} must be 0`);
   const disabled = new Set((env.GEV_LIBRARY_DISABLE || '').split(',').filter(Boolean));
   for (const id of map.libraryDisabledIds) if (!disabled.has(id)) v.push(`env: GEV_LIBRARY_DISABLE is missing ${id}`);
   for (const id of disabled) if (!map.libraryDisabledIds.includes(id)) v.push(`env: GEV_LIBRARY_DISABLE lists ${id}, not in the exclusion map`);
@@ -171,7 +171,7 @@ test('every restricted/unknown/mustNotShip permission row is classified into an 
 test('named restricted sources are each denied on every route we know serves them', () => {
   const must = {
     'google-news': ['/api/regional-brief'],
-    'imf-portwatch': ['/api/library/data/imf-portwatch-chokepoints'],
+    'licence-audit-2026-12-23': ['/api/library/tile/lee-county-fl/1/1/1'],
     'nyc-dot': ['/api/cctv/frame/nyc-1', '/api/cctv/media/nyc-1', '/api/cctv/stream/nyc-1'],
   };
   const m = nginxModel(real.nginxText);
@@ -193,18 +193,19 @@ test('OpenSky reachable only with the owner approval (12-14: no ads); otherwise 
   const ok = JSON.parse(read('data/owner-approvals.json')).sources.some((s) => s.id === 'opensky-network' && /no ads/.test(s.scope));
   if (nginxAllows(m, 'GET', '/api/flights')) assert.ok(openskyBlocked(compose) || ok, '/api/flights is open, OpenSky is not blackholed and has no owner approval');
   assert.equal(openskyBlocked(compose.replace('"auth.opensky-network.org:127.0.0.1"', '"x:127.0.0.1"')), false);
-  assert.equal(nginxAllows(m, 'GET', '/api/flights/track?icao24=abc123'), false);
+  
 });
 
-test('session 3B regressions stay fixed: restricted library id, other /events/ and cctv heights', () => {
+test('session 3B regressions stay fixed: forbidden library id, other /events/ and cctv heights', () => {
   const m = nginxModel(real.nginxText);
-  assert.equal(nginxAllows(m, 'GET', '/api/library/data/imf-portwatch-chokepoints'), false);
+  assert.equal(nginxAllows(m, 'GET', '/api/library/data/cctv-nyc-dot'), false);
+  assert.equal(nginxAllows(m, 'GET', '/api/cctv/frame/drivebc-1'), false);
   assert.equal(nginxAllows(m, 'GET', '/events/other-pack/pre.webp'), false);
   assert.equal(nginxAllows(m, 'GET', '/src/data/local_data/cctv_ground_heights/cctv_ground_heights.json?import'), false);
   // the same prefix must not swallow the boot path
   assert.equal(nginxAllows(m, 'GET', '/src/main.js'), true);
   assert.equal(nginxAllows(m, 'GET', '/api/library/data/eia-power-plants'), true);
-  assert.equal(nginxAllows(m, 'GET', '/api/library/data/eia-power-plants-evil'), false, 'id match must be anchored');
+  assert.equal(nginxAllows(m, 'GET', '/api/library/data/eia-power-plants/evil'), false, 'id match must be anchored');
 });
 
 test('FIXTURE: a restricted route added to a copy of the nginx allowlist makes the check FAIL', () => {
@@ -215,19 +216,24 @@ test('FIXTURE: a restricted route added to a copy of the nginx allowlist makes t
   assert.ok(v.some((x) => x.startsWith('google-news: nginx ALLOWS GET /api/regional-brief')), v.join('\n'));
 });
 
-test('FIXTURE: a restricted route added to a copy of the allowlist JSON makes the check FAIL', () => {
+test('FIXTURE: a forbidden route added to a copy of the allowlist JSON makes the check FAIL', () => {
   const allow = clone(real.allow);
-  allow.routes.push({ id: 'bad-imf', pattern: '^/api/library/data/imf-portwatch-chokepoints(\\?.*)?$', probe: '/api/library/data/imf-portwatch-chokepoints', expect: [200], methods: ['GET'] });
+  allow.routes.push({ id: 'bad-news', pattern: '^/api/regional-brief(\\?.*)?$', probe: '/api/regional-brief', expect: [200], methods: ['GET'] });
   const v = checkExclusion({ ...real, allow });
-  assert.ok(v.some((x) => x.includes('imf-portwatch') && x.includes('JSON ALLOWS')), v.join('\n'));
-  assert.ok(v.some((x) => x.includes('bad-imf') && x.includes('no justification')), v.join('\n'));
+  assert.ok(v.some((x) => x.includes('google-news') && x.includes('JSON ALLOWS')), v.join('\n'));
+  assert.ok(v.some((x) => x.includes('bad-news') && x.includes('no justification')), v.join('\n'));
 });
 
-test('FIXTURE: widening the library regex back to any id makes the check FAIL', () => {
-  const bad = real.nginxText.replace(/\/api\/library\(\/catalog\|\/data\/\([^)]*\)\)\?/, '/api/library(/catalog|/data/[A-Za-z0-9_-]+)?');
-  assert.notEqual(bad, real.nginxText);
+test('FIXTURE: dropping the forbidden-id deny rules from a copy of the nginx file makes the check FAIL', () => {
+  const bad = real.nginxText.split('\n').filter((l) => !/"~\^\/api\/(cctv|library)\/\(/.test(l)).join('\n');
   const v = checkExclusion({ ...real, nginxText: bad });
-  assert.ok(v.some((x) => x.includes('imf-portwatch: nginx ALLOWS GET /api/library/data/imf-portwatch-chokepoints')), v.join('\n'));
+  for (const id of ['nyc-dot', 'licence-audit-2026-12-23']) assert.ok(v.some((x) => x.startsWith(id + ': nginx ALLOWS')), id + v.join('\n'));
+});
+
+test('paid services stay off: no paid key is set and their routes are closed', () => {
+  assert.doesNotMatch(real.envText, /^(LIVEUAMAP_API_KEY|WORLDNEWSAPI_KEY)=\S/m);
+  const m = nginxModel(real.nginxText);
+  for (const p of ['/api/google/tiles-token', '/api/tomtom/flow', '/api/openai/chat', '/api/gemini/chat']) assert.equal(nginxAllows(m, 'GET', p), false, p);
 });
 
 test('FIXTURE: opening the FL511 camera pack in a copy of the deploy env makes the check FAIL', () => {

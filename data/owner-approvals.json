@@ -134,6 +134,32 @@
       "approvedAt": "2026-12-16",
       "by": "Mike (owner), in chat 2026-12-16: \"Yeah, let's do it\" to allowing the global air-quality model while the site has no ads, same rule as OpenSky; 2026-12-17: \"Ok\" to the same approval covering weather effects (/api/weather-effects)",
       "scope": "Global modelled air quality (/api/air-quality/model, Open-Meteo CAMS) and weather effects (/api/weather-effects, api.open-meteo.com) through the engine only, while the site has no ads and no paid features. Credit Open-Meteo (CC BY 4.0) and Copernicus CAMS. Ends for both routes the day ads or paid features are added."
+    },
+    {
+      "id": "maritime-chokepoints-imf-portwatch-imf-portwatch-chokepoints-services9-arcgis-co",
+      "kind": "noncommercial",
+      "approvedAt": "2026-12-23",
+      "by": "Mike (owner), in chat 2026-12-23: \"Literally turn everything on. Don't argue with me. Everything on... The only thing we don't have is paid.\" \"These are obviously for sharing.\"",
+      "scope": "THIS SOURCE ID ONLY. Commercial reuse needs IMF permission: shown ONLY while the site has no ads or revenue: valid while the site has no ads. Remove this entry before any ads or paid feature."
+    },
+    {
+      "id": "port-disruptions-imf-portwatch-imf-portwatch-disruptions-services9-arcgis-com",
+      "kind": "noncommercial",
+      "approvedAt": "2026-12-23",
+      "by": "Mike (owner), in chat 2026-12-23: \"Literally turn everything on. Don't argue with me. Everything on... The only thing we don't have is paid.\" \"These are obviously for sharing.\"",
+      "scope": "THIS SOURCE ID ONLY. Commercial reuse needs IMF permission: shown ONLY while the site has no ads or revenue: valid while the site has no ads. Remove this entry before any ads or paid feature."
+    },
+    {
+      "id": "mmccants-classified-satellite-elements",
+      "approvedAt": "2026-12-23",
+      "by": "Mike (owner), in chat 2026-12-23: \"Literally turn everything on. Don't argue with me. Everything on... The only thing we don't have is paid.\" \"These are obviously for sharing.\"",
+      "scope": "this source only"
+    },
+    {
+      "id": "gbfs-pbsc-biketown-opened-2026-12-23",
+      "approvedAt": "2026-12-23",
+      "by": "Mike (owner), in chat 2026-12-23: \"Literally turn everything on. Don't argue with me. Everything on... The only thing we don't have is paid.\" \"These are obviously for sharing.\"",
+      "scope": "this source only"
     }
   ],
   "pictureDisplay": {
@@ -202,5 +228,12 @@
     "hongkong-traffic-cameras",
     "kartaview-api-kartaview-org-coverage-tiles-and-photo-api-cdn-kartaview-org-image"
   ],
-  "imageApprovalsBy": "Mike (owner), in chat 2026-12-08, asked whether to show NASA pictures (EPIC whole-Earth photos and storm-card GIBS photos): \"Yes if they complain shut it down\" | gbif-maps-api: owner in chat 2026-12-08 \"just add everything\" after GBIF said yes by email with its citation | ndbc-buoycams, nps-webcams-api, inaturalist-observations: Mike (owner), in chat 2026-12-08: \"No photos, what the fuck?\" (asked for photos on the new layer cards) | GVP (federal-credited only), nasa-glm-bolides: Mike (owner), CLAUDE.md Media rule 2026-12-08: \"cameras, photos, videos, GIFs, webms, streams, etc. straight from the source.\" | usgs-volcano-alerts-hans (volcanoes.usgs.gov photos only): Mike (owner), CLAUDE.md Media rule 2026-12-08 | nasa-sdo-sun: Mike (owner), in chat 2026-12-08 on NASA pictures: \"Yes if they complain shut it down\" | phenocam: Mike (owner), CLAUDE.md Media rule 2026-12-08 \"cameras, photos, videos ... straight from the source\" | usgs-hivis: Mike (owner), camera picture rule 2026-12-05 \"Just do it.\" and Media rule 2026-12-08 | imo-iceland-webcams: Mike (owner), camera picture rule 2026-12-05 \"Just do it.\" and 2026-12-08 \"Don't leave any layers out\" | 2026-12-17 Mike (owner) in chat: \"Yes.\" to showing pictures for Iceland and Hong Kong cameras (terms read 12-17: docs/source-audits/2026-12-17-picture-terms-7.md) | kartaview-api-kartaview-org-coverage-tiles-and-photo-api-cdn-kartaview-org-image: Mike (owner), in chat 2026-12-21, chose 'Approve KartaView photos' after Claude read kartaview.org/terms section 4 (street images CC BY-SA 4.0, credit '© Grab and KartaView Contributors'); the engine's own credit text omits Grab, to be reported upstream with Mike's yes."
+  "imageApprovalsBy": "Mike (owner), in chat 2026-12-08, asked whether to show NASA pictures (EPIC whole-Earth photos and storm-card GIBS photos): \"Yes if they complain shut it down\" | gbif-maps-api: owner in chat 2026-12-08 \"just add everything\" after GBIF said yes by email with its citation | ndbc-buoycams, nps-webcams-api, inaturalist-observations: Mike (owner), in chat 2026-12-08: \"No photos, what the fuck?\" (asked for photos on the new layer cards) | GVP (federal-credited only), nasa-glm-bolides: Mike (owner), CLAUDE.md Media rule 2026-12-08: \"cameras, photos, videos, GIFs, webms, streams, etc. straight from the source.\" | usgs-volcano-alerts-hans (volcanoes.usgs.gov photos only): Mike (owner), CLAUDE.md Media rule 2026-12-08 | nasa-sdo-sun: Mike (owner), in chat 2026-12-08 on NASA pictures: \"Yes if they complain shut it down\" | phenocam: Mike (owner), CLAUDE.md Media rule 2026-12-08 \"cameras, photos, videos ... straight from the source\" | usgs-hivis: Mike (owner), camera picture rule 2026-12-05 \"Just do it.\" and Media rule 2026-12-08 | imo-iceland-webcams: Mike (owner), camera picture rule 2026-12-05 \"Just do it.\" and 2026-12-08 \"Don't leave any layers out\" | 2026-12-17 Mike (owner) in chat: \"Yes.\" to showing pictures for Iceland and Hong Kong cameras (terms read 12-17: docs/source-audits/2026-12-17-picture-terms-7.md) | kartaview-api-kartaview-org-coverage-tiles-and-photo-api-cdn-kartaview-org-image: Mike (owner), in chat 2026-12-21, chose 'Approve KartaView photos' after Claude read kartaview.org/terms section 4 (street images CC BY-SA 4.0, credit '© Grab and KartaView Contributors'); the engine's own credit text omits Grab, to be reported upstream with Mike's yes.",
+  "decisions": [
+    {
+      "date": "2026-12-23",
+      "quote": "Literally turn everything on. Don't argue with me. Everything on... The only thing we don't have is paid. \"These are obviously for sharing.\"",
+      "meaning": "every layer and source is on unless it needs a paid service or the provider's official terms explicitly forbid this use or the provider said no; unclear = on"
+    }
+  ]
 }

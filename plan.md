@@ -3,7 +3,7 @@
 Host the engine. Check: side-by-side with the local engine (`node ops/reports/side-by-side.mjs`). Rules: CLAUDE.md. History: git.
 
 ## Next
-0. OWNER call: ChatGPT round 2 (12-23) NO-GO on licences only. Path to GO: read the terms of the owner-approved sources (imagery first), keep the permitted, switch the rest off. Privacy link, https redirect, camera reason are live 12-23.
+0. CLAUDE after deploy: owner 12-23 "turn everything on" is built (data/owner-approvals.json decisions). Use each newly opened layer on live, phone first (camera pictures and video, library imagery, ALPR/roads, place search, flight trails, bike share); read the server log for 403/429. Not yet used on live.
 Order: deadlines, then what blocks go-live, then the rest. Put a new item in its place, not at the bottom.
 Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, and the five phone steps pass after a deploy: (1) first visit shows the layer list; (2) a layer on, tap a thing, off; (3) search a place and get there; (4) sideways, steps 1-3; (5) back to the start view. Other finds go to Later unless legal or security.
 1. OWNER before 2026-12-24: turn on GitHub two-factor (github.com/settings/security) or the account is restricted.
@@ -15,6 +15,8 @@ Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, 
 4. WAITING 2026-12-22 on: Lyft reply about the "Bluebikes" name (asked bike-data@lyft.com). Boston is live as "Boston bike share" (599 stations, one station card checked on a phone view 12-22).
 
 ## Later (does not block go-live)
+- 12-23 still off: paid (Google, TomTom, Liveuamap, World News, AI chat); forbidden (FL511, NYC DOT, Houston, DriveBC pictures, 511WI, 511 Alaska, adsbdb routes, Google News, Grand Forks/Lee/New Orleans imagery, Google 3D-Tiles camera heights).
+- 12-23 not switchable: air-quality model field (no grid files; the engine ships no script to bake them), Shinjuku pack (file not in engine).
 - Do NOT run ops/audit/build-inventory.mjs: hand rows (Wisconsin, Alaska 511 and maybe others) exist only in source-permissions.json and would be dropped.
 - 12-23 military flights back with our adsb.lol key (live /api/military 200, 137 aircraft, run 51204560828). Free key: 1,000 a day; answers shared 3 minutes.
 - 12-23 docked camera view shows "Frame unavailable", not the licence reason (engine keeps only live frame kinds); calling the drawing live would be false.

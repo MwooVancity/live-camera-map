@@ -25,7 +25,33 @@
     }
   },
   "groups": [
-    {"id":"licence-audit-2026-12-23","title":"Sources whose publisher forbids this use (licence audit 2026-12-23)","mechanism":"library tiles switched off by GEV_LIBRARY_DISABLE; 511WI and 511 Alaska are not in any served camera catalog","routes":[{"route":"/api/library/tile/<id>/z/x/y","evidence":"gev/src/library/proxy.js:515-530 (403 when GEV_LIBRARY_DISABLE lists the id)"}],"probePaths":["/api/library/tile/grand-forks-nd/1/1/1","/api/library/tile/lee-county-fl/1/1/1","/api/library/tile/new-orleans-rpc-la/1/1/1"],"proxyEnforced":true,"envEnforced":["GEV_LIBRARY_DISABLE"],"permissionIds":["grand-forks-north-dakota-aerial-photography-grand-forks-nd-ndgishub-nd-gov","lee-county-florida-aerial-imagery-lee-county-fl-gisimageserver-leegov-com","new-orleans-regional-planning-commission-imagery-new-orleans-rpc-la-tiles-arcgis","wi-511-cameras","ak-511-cameras"]},
+    {
+      "id": "licence-audit-2026-12-23",
+      "title": "Sources whose publisher forbids this use (licence audit 2026-12-23)",
+      "mechanism": "library tiles switched off by GEV_LIBRARY_DISABLE; 511WI and 511 Alaska are not in any served camera catalog",
+      "routes": [
+        {
+          "route": "/api/library/tile/<id>/z/x/y",
+          "evidence": "gev/src/library/proxy.js:515-530 (403 when GEV_LIBRARY_DISABLE lists the id)"
+        }
+      ],
+      "probePaths": [
+        "/api/library/tile/grand-forks-nd/1/1/1",
+        "/api/library/tile/lee-county-fl/1/1/1",
+        "/api/library/tile/new-orleans-rpc-la/1/1/1"
+      ],
+      "proxyEnforced": true,
+      "envEnforced": [
+        "GEV_LIBRARY_DISABLE"
+      ],
+      "permissionIds": [
+        "grand-forks-north-dakota-aerial-photography-grand-forks-nd-ndgishub-nd-gov",
+        "lee-county-florida-aerial-imagery-lee-county-fl-gisimageserver-leegov-com",
+        "new-orleans-regional-planning-commission-imagery-new-orleans-rpc-la-tiles-arcgis",
+        "wi-511-cameras",
+        "ak-511-cameras"
+      ]
+    },
     {
       "id": "google-news",
       "title": "Google News RSS (personal, non-commercial ToS)",
@@ -75,7 +101,8 @@
         "/api/cctv/frame/fl511-1",
         "/api/cctv/media/fl511-1",
         "/api/cctv/stream/fl511-1",
-        "/api/library/data/cctv-florida-fl511"
+        "/api/library/data/cctv-florida-fl511",
+        "/api/cctv/frame/fl-1"
       ],
       "proxyEnforced": true,
       "envEnforced": [
@@ -186,35 +213,6 @@
       ]
     },
     {
-      "id": "cctv-packs-not-allowed",
-      "title": "Other CCTV packs with unknown permission (Austin, Caltrans, TxDOT, WSDOT, DelDOT, King County, Catalonia, Tallinn, Tarktee, Warendorf, Vegvesen, Romania, Lithuania, Ottawa, Taiwan)",
-      "mechanism": "default-on CCTV packs with env kill switches (Austin and Caltrans have none)",
-      "routes": [
-        {
-          "route": "/api/cctv/sources (metadata)",
-          "evidence": "gev/server/providers/cctv.js:297 lists every loaded pack"
-        },
-        {
-          "route": "/api/cctv/frame|media|stream/:id",
-          "evidence": "gev/server/providers/cctv.js:354-671"
-        }
-      ],
-      "probePaths": [
-        "/api/cctv/frame/austin-1",
-        "/api/cctv/media/caltrans-1",
-        "/api/cctv/stream/tfl-1"
-      ],
-      "proxyEnforced": true,
-      "envEnforced": [
-        "CCTV_*_ENABLED=0"
-      ],
-      "gaps": [
-        "CCTV-NOSWITCH"
-      ],
-      "note": "Images and streams are proxy-blocked for every pack. Metadata via /api/cctv/sources is only env-blocked.",
-      "permissionIds": []
-    },
-    {
       "id": "transit-bike-rail",
       "title": "Bike-share feeds via /api/gbfs: open 12-21 for the exact operator hosts that have a permission row; this group now holds only the bare route, which stays denied",
       "mechanism": "server-proxied",
@@ -260,80 +258,6 @@
         "liveuamap-a-liveuamap-com-api-liveuamap-api-key-optional-paid-used-only-without-",
         "world-news-api-api-worldnewsapi-com-search-news-worldnewsapi-key-optional-used-o",
         "tomtom-traffic-api-flow-vector-tiles"
-      ]
-    },
-    {
-      "id": "library-tiles-not-allowed",
-      "title": "Data Library imagery/tile entries with unknown permission",
-      "mechanism": "library tiles; some proxied, many browser-direct",
-      "routes": [
-        {
-          "route": "/api/library/tile/<id>/z/x/y",
-          "evidence": "gev/src/library/proxy.js:515-530 (403 when GEV_LIBRARY_DISABLE lists the id)"
-        }
-      ],
-      "probePaths": [
-        "/api/library/tile/naip-x/1/1/1",
-        "/api/library/tile/ny-statewide-imagery/1/1/1",
-        "/api/library/index/x"
-      ],
-      "proxyEnforced": true,
-      "envEnforced": [
-        "GEV_LIBRARY_DISABLE"
-      ],
-      "gaps": [
-        "BD-1"
-      ],
-      "permissionIds": []
-    },
-    {
-      "id": "library-datasets-not-allowed",
-      "title": "Data Library datasets with unknown permission (Amsterdam cameras, GDACS, IMF PortWatch x2)",
-      "mechanism": "library dataset",
-      "routes": [
-        {
-          "route": "/api/library/data/<id>",
-          "evidence": "gev/server/providers/library.js:97"
-        }
-      ],
-      "probePaths": [
-        "/api/library/data/amsterdam-traffic-cameras",
-        "/api/library/data/gdacs-disaster-alerts",
-        "/api/library/data/imf-portwatch-chokepoints",
-        "/api/library/data/imf-portwatch-disruptions"
-      ],
-      "proxyEnforced": true,
-      "envEnforced": [
-        "GEV_LIBRARY_DISABLE"
-      ],
-      "permissionIds": []
-    },
-    {
-      "id": "imf-portwatch",
-      "title": "IMF PortWatch chokepoints and disruptions (commercial reuse needs IMF permission)",
-      "mechanism": "library dataset, fetch=browser-direct (browser calls services9.arcgis.com itself)",
-      "routes": [
-        {
-          "route": "/api/library/data/imf-portwatch-chokepoints",
-          "evidence": "not in the proxy library allowlist (ops/proxy/nginx.allowlist.conf); entry source.fetch=browser-direct"
-        },
-        {
-          "route": "/api/library/data/imf-portwatch-disruptions",
-          "evidence": "not in the proxy library allowlist; entry source.fetch=browser-direct"
-        }
-      ],
-      "probePaths": [
-        "/api/library/data/imf-portwatch-chokepoints",
-        "/api/library/data/imf-portwatch-disruptions"
-      ],
-      "proxyEnforced": true,
-      "envEnforced": [
-        "GEV_LIBRARY_DISABLE"
-      ],
-      "note": "2026-12-06: IMF terms \"For any potential commercial reuse of IMF Data, email copyright@imf.org to request permission.\" Static build closes it because its permission row is disabled (libraryHosts).",
-      "permissionIds": [
-        "maritime-chokepoints-imf-portwatch-imf-portwatch-chokepoints-services9-arcgis-co",
-        "port-disruptions-imf-portwatch-imf-portwatch-disruptions-services9-arcgis-com"
       ]
     }
   ],
@@ -477,38 +401,12 @@
       "reason": "wind model manifest"
     },
     "library": {
-      "basis": "enabled-source",
-      "libraryIds": [
-        "eia-power-plants",
-        "epa-superfund-sites",
-        "epa-toxic-release-facilities",
-        "epc-england-wales",
-        "fema-usa-structures",
-        "gvp-holocene-volcanoes",
-        "nasa-eonet-events",
-        "noaa-tide-stations",
-        "ntad-national-bridges",
-        "nws-active-alerts",
-        "wri-global-power-plants"
-      ],
-      "reason": "catalog metadata + the 10 allowed_per_doc dataset ids"
+      "basis": "owner-open",
+      "reason": "owner 2026-12-23 everything on; forbidden ids refused by the deny rules (data/proxy-allowlist.json deny)"
     },
     "library-data": {
-      "basis": "enabled-source",
-      "libraryIds": [
-        "eia-power-plants",
-        "epa-superfund-sites",
-        "epa-toxic-release-facilities",
-        "epc-england-wales",
-        "fema-usa-structures",
-        "gvp-holocene-volcanoes",
-        "nasa-eonet-events",
-        "noaa-tide-stations",
-        "ntad-national-bridges",
-        "nws-active-alerts",
-        "wri-global-power-plants"
-      ],
-      "reason": "same ids"
+      "basis": "owner-open",
+      "reason": "owner 2026-12-23 everything on; forbidden ids refused by the deny rules (data/proxy-allowlist.json deny)"
     },
     "radio-stations": {
       "basis": "enabled-source",
@@ -743,14 +641,6 @@
       "basis": "static-boot",
       "reason": "icon sprite sheets from the project's own procedural models (MIT, no third-party artwork)"
     },
-    "cctv-frame-licensed": {
-      "basis": "enabled-source",
-      "sourceIds": [
-        "icelandic-road-and-coastal-administration-vegager-in-irca",
-        "hongkong-traffic-cameras"
-      ],
-      "reason": "camera pictures via the engine pass-through for the 2 sources whose agency terms allow the images (12-17 audit docs/source-audits/2026-12-17-picture-terms-7.md)"
-    },
     "air-quality-model": {
       "basis": "enabled-source",
       "sourceIds": [
@@ -855,14 +745,47 @@
         "openstreetmap"
       ],
       "reason": "fixed query presets against Overpass (OpenStreetMap, ODbL, allowed_per_doc)"
+    },
+    "cctv-pictures-video": {
+      "basis": "owner-open",
+      "reason": "owner 2026-12-23 everything on; forbidden ids refused by the deny rules (data/proxy-allowlist.json deny)"
+    },
+    "cctv-media-segments": {
+      "basis": "owner-open",
+      "reason": "owner 2026-12-23 everything on; forbidden ids refused by the deny rules (data/proxy-allowlist.json deny)"
+    },
+    "library-tiles": {
+      "basis": "owner-open",
+      "reason": "owner 2026-12-23 everything on; forbidden ids refused by the deny rules (data/proxy-allowlist.json deny)"
+    },
+    "library-index": {
+      "basis": "owner-open",
+      "reason": "owner 2026-12-23 everything on; forbidden ids refused by the deny rules (data/proxy-allowlist.json deny)"
+    },
+    "overpass": {
+      "basis": "owner-open",
+      "reason": "owner 2026-12-23 everything on; forbidden ids refused by the deny rules (data/proxy-allowlist.json deny)"
+    },
+    "geocode": {
+      "basis": "owner-open",
+      "reason": "owner 2026-12-23 everything on; forbidden ids refused by the deny rules (data/proxy-allowlist.json deny)"
+    },
+    "flight-track": {
+      "basis": "owner-open",
+      "reason": "owner 2026-12-23 everything on; forbidden ids refused by the deny rules (data/proxy-allowlist.json deny)"
+    },
+    "satellites-classified": {
+      "basis": "owner-open",
+      "reason": "owner 2026-12-23 everything on; forbidden ids refused by the deny rules (data/proxy-allowlist.json deny)"
+    },
+    "radio-click": {
+      "basis": "owner-open",
+      "reason": "owner 2026-12-23 everything on; forbidden ids refused by the deny rules (data/proxy-allowlist.json deny)"
     }
   },
   "libraryDisabledIds": [
     "cctv-florida-fl511",
-    "cctv-lithuania",
     "cctv-nyc-dot",
-    "imf-portwatch-chokepoints",
-    "imf-portwatch-disruptions",
     "grand-forks-nd",
     "lee-county-fl",
     "new-orleans-rpc-la"
@@ -870,8 +793,7 @@
   "restrictedCctvProviders": [
     "NYC DOT Traffic Management Center",
     "FL511",
-    "Houston TranStar",
-    "Via Lietuva"
+    "Houston TranStar"
   ],
   "knownGaps": [
     {

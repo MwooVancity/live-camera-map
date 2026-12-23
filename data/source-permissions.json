@@ -5653,28 +5653,28 @@
       "section": "Data Library entries (fetched at runtime — not stored in this repo)",
       "folder": "",
       "licence": "IMF PortWatch terms; attribution required (reuse terms under review)",
-      "commercialStatus": "restricted",
-      "statusReason": "IMF PortWatch: \"For any potential commercial reuse of IMF Data, email copyright@imf.org to request permission.\" (imf.org/en/About/copyright-and-terms, read 2026-12-06); ad-supported = commercial; needs written IMF permission",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "NON-COMMERCIAL: \"For any potential commercial reuse of IMF Data, email copyright@imf.org to request permission.\" Shown while the site has no ads or revenue (owner 2026-12-23).",
       "attribution": "\"IMF PortWatch (portwatch.imf.org)\"",
       "provenance": "gev/DATA_SOURCES.md:340",
-      "reviewedAt": "2026-12-06",
+      "reviewedAt": "2026-12-23",
       "reviewedBy": "claude-doc-parse",
       "needsHumanReview": true,
-      "ownerApprovedAt": "2026-11-24",
+      "ownerApprovedAt": "2026-12-23",
       "mustNotShip": false,
-      "enabled": false,
+      "enabled": true,
       "metadataPermission": {
-        "status": "restricted",
-        "quote": "For any potential commercial reuse of IMF Data, email copyright@imf.org to request permission.",
+        "status": "unverified",
+        "quote": "",
         "url": "https://www.imf.org/en/About/copyright-and-terms"
       },
       "imagePermission": {
-        "status": "restricted",
-        "quote": "For any potential commercial reuse of IMF Data, email copyright@imf.org to request permission.",
-        "url": "https://www.imf.org/en/About/copyright-and-terms"
+        "status": "unverified",
+        "quote": "",
+        "url": ""
       },
       "metadataGrandfather": {
-        "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear, so no sentence permits publishing names and coordinates"
+        "reason": "owner 2026-12-23: non-commercial use; IMF text asks permission only for commercial reuse"
       }
     },
     {
@@ -5683,28 +5683,28 @@
       "section": "Data Library entries (fetched at runtime — not stored in this repo)",
       "folder": "",
       "licence": "IMF PortWatch terms; attribution required (reuse terms under review)",
-      "commercialStatus": "restricted",
-      "statusReason": "IMF PortWatch: \"For any potential commercial reuse of IMF Data, email copyright@imf.org to request permission.\" (imf.org/en/About/copyright-and-terms, read 2026-12-06); ad-supported = commercial; needs written IMF permission",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "NON-COMMERCIAL: \"For any potential commercial reuse of IMF Data, email copyright@imf.org to request permission.\" Shown while the site has no ads or revenue (owner 2026-12-23).",
       "attribution": "\"IMF PortWatch (portwatch.imf.org), with GDACS event data\"",
       "provenance": "gev/DATA_SOURCES.md:341",
-      "reviewedAt": "2026-12-06",
+      "reviewedAt": "2026-12-23",
       "reviewedBy": "claude-doc-parse",
       "needsHumanReview": true,
-      "ownerApprovedAt": "2026-11-24",
+      "ownerApprovedAt": "2026-12-23",
       "mustNotShip": false,
-      "enabled": false,
+      "enabled": true,
       "metadataPermission": {
-        "status": "restricted",
-        "quote": "For any potential commercial reuse of IMF Data, email copyright@imf.org to request permission.",
+        "status": "unverified",
+        "quote": "",
         "url": "https://www.imf.org/en/About/copyright-and-terms"
       },
       "imagePermission": {
-        "status": "restricted",
-        "quote": "For any potential commercial reuse of IMF Data, email copyright@imf.org to request permission.",
-        "url": "https://www.imf.org/en/About/copyright-and-terms"
+        "status": "unverified",
+        "quote": "",
+        "url": ""
       },
       "metadataGrandfather": {
-        "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear, so no sentence permits publishing names and coordinates"
+        "reason": "owner 2026-12-23: non-commercial use; IMF text asks permission only for commercial reuse"
       }
     },
     {
@@ -11169,6 +11169,95 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "nominatim-openstreetmap-search",
+      "name": "Nominatim place search and outlines (nominatim.openstreetmap.org)",
+      "section": "Live sources (opened 2026-12-23)",
+      "folder": "",
+      "licence": "Usage policy: \"an absolute maximum of 1 request per second\"; no client-side autocomplete; attribution required; data ODbL",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "owner 2026-12-23: everything on unless paid or explicitly forbidden",
+      "attribution": "© OpenStreetMap contributors",
+      "provenance": "https://operations.osmfoundation.org/policies/nominatim/",
+      "reviewedAt": "2026-12-23",
+      "reviewedBy": "claude-doc-read",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": "https://operations.osmfoundation.org/policies/nominatim/"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      },
+      "metadataGrandfather": {
+        "reason": "owner 2026-12-23: no official term found that forbids use"
+      }
+    },
+    {
+      "id": "mmccants-classified-satellite-elements",
+      "name": "SeeSat-L amateur orbital elements (mmccants.org)",
+      "section": "Live sources (opened 2026-12-23)",
+      "folder": "",
+      "licence": "No licence page read; no term found that forbids use",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "owner 2026-12-23: everything on unless paid or explicitly forbidden",
+      "attribution": "Mike McCants / SeeSat-L observers",
+      "provenance": "gev/server/providers/space/amateurSatellites.js",
+      "reviewedAt": "2026-12-23",
+      "reviewedBy": "claude-doc-read",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": "gev/server/providers/space/amateurSatellites.js"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      },
+      "metadataGrandfather": {
+        "reason": "owner 2026-12-23: no official term found that forbids use"
+      },
+      "ownerApprovedAt": "2026-12-23"
+    },
+    {
+      "id": "gbfs-pbsc-biketown-opened-2026-12-23",
+      "name": "Bike share: BIKETOWN Portland, Barcelona, A Coruna, Bilbao, Rivas, San Sebastian, Valladolid, Zaragoza, Buenos Aires",
+      "section": "Live sources (opened 2026-12-23)",
+      "folder": "",
+      "licence": "No licence published for these feeds that was found; no term found that forbids use",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "owner 2026-12-23: everything on unless paid or explicitly forbidden",
+      "attribution": "Credit the operator",
+      "provenance": "gev/src/layers/bikeshare",
+      "reviewedAt": "2026-12-23",
+      "reviewedBy": "claude-doc-read",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": "gev/src/layers/bikeshare"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      },
+      "metadataGrandfather": {
+        "reason": "owner 2026-12-23: no official term found that forbids use"
+      },
+      "ownerApprovedAt": "2026-12-23"
     }
   ]
 }

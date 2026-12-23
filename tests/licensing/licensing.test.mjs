@@ -73,15 +73,18 @@ const NC = [
   'biodiversity-records-gbif-gbif-occurrence-density-api-gbif-org',
   'bhote-koshi-event-pack-vantor-imagery-crops-geopera-river-centerline'
 ];
-test('non-commercial approvals are exactly the five the owner named, each limited to no ads, and their licence text is kept', () => {
+// owner 12-23: IMF PortWatch asks permission only for commercial reuse
+const IMF = sources.filter((s) => /imf portwatch/i.test(s.name)).map((s) => s.id);
+test('non-commercial approvals are exactly the five BY-NC ones plus the two IMF ones, each limited to no ads, and their licence text is kept', () => {
   const rec = JSON.parse(readFileSync(resolve(root, 'data/owner-approvals.json'), 'utf8'));
   const nc = rec.sources.filter((a) => a.kind === 'noncommercial');
-  assert.deepEqual(nc.map((a) => a.id).sort(), [...NC].sort());
+  assert.deepEqual(nc.map((a) => a.id).sort(), [...NC, ...IMF].sort());
   for (const a of nc) assert.match(a.scope, /ONLY while the site has no ads or revenue/, a.id);
   for (const id of NC) { const r = sources.find((s) => s.id === id); assert.equal(r.enabled, true, id); assert.match(r.licence, /BY-NC/, id); assert.match(r.statusReason, /^NON-COMMERCIAL/, id); assert.equal(isEnabled(r, now, { ...rec, sources: [] }), false, id + ' closes without its approval'); }
 });
+for (const id of IMF) test(`${id} closes without its approval`, () => assert.equal(isEnabled(sources.find((s) => s.id === id), now, { ...JSON.parse(readFileSync(resolve(root, 'data/owner-approvals.json'), 'utf8')), sources: [] }), false));
 test('FL511, NYC DOT, Houston and every unknown source stay closed even if an approval is written for them', () => {
-  const closed = sources.filter((s) => /fl511|florida 511|nyc dot|transtar|google news|portwatch/i.test(s.name) || s.commercialStatus === 'unknown');
+  const closed = sources.filter((s) => /fl511|florida 511|nyc dot|transtar|google news/i.test(s.name) || s.commercialStatus === 'unknown');
   assert.ok(closed.length >= 4);
   for (const s of closed) assert.equal(s.enabled, false, s.id);
 });

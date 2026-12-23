@@ -892,6 +892,95 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "nominatim-openstreetmap-search",
+      "name": "Nominatim place search and outlines (nominatim.openstreetmap.org)",
+      "section": "Live sources (opened 2026-12-23)",
+      "folder": "",
+      "licence": "Usage policy: \"an absolute maximum of 1 request per second\"; no client-side autocomplete; attribution required; data ODbL",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "owner 2026-12-23: everything on unless paid or explicitly forbidden",
+      "attribution": "© OpenStreetMap contributors",
+      "provenance": "https://operations.osmfoundation.org/policies/nominatim/",
+      "reviewedAt": "2026-12-23",
+      "reviewedBy": "claude-doc-read",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": "https://operations.osmfoundation.org/policies/nominatim/"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      },
+      "metadataGrandfather": {
+        "reason": "owner 2026-12-23: no official term found that forbids use"
+      }
+    },
+    {
+      "id": "mmccants-classified-satellite-elements",
+      "name": "SeeSat-L amateur orbital elements (mmccants.org)",
+      "section": "Live sources (opened 2026-12-23)",
+      "folder": "",
+      "licence": "No licence page read; no term found that forbids use",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "owner 2026-12-23: everything on unless paid or explicitly forbidden",
+      "attribution": "Mike McCants / SeeSat-L observers",
+      "provenance": "gev/server/providers/space/amateurSatellites.js",
+      "reviewedAt": "2026-12-23",
+      "reviewedBy": "claude-doc-read",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": "gev/server/providers/space/amateurSatellites.js"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      },
+      "metadataGrandfather": {
+        "reason": "owner 2026-12-23: no official term found that forbids use"
+      },
+      "ownerApprovedAt": "2026-12-23"
+    },
+    {
+      "id": "gbfs-pbsc-biketown-opened-2026-12-23",
+      "name": "Bike share: BIKETOWN Portland, Barcelona, A Coruna, Bilbao, Rivas, San Sebastian, Valladolid, Zaragoza, Buenos Aires",
+      "section": "Live sources (opened 2026-12-23)",
+      "folder": "",
+      "licence": "No licence published for these feeds that was found; no term found that forbids use",
+      "commercialStatus": "allowed_per_owner",
+      "statusReason": "owner 2026-12-23: everything on unless paid or explicitly forbidden",
+      "attribution": "Credit the operator",
+      "provenance": "gev/src/layers/bikeshare",
+      "reviewedAt": "2026-12-23",
+      "reviewedBy": "claude-doc-read",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": "gev/src/layers/bikeshare"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      },
+      "metadataGrandfather": {
+        "reason": "owner 2026-12-23: no official term found that forbids use"
+      },
+      "ownerApprovedAt": "2026-12-23"
     }
   ]
 }

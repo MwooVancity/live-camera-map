@@ -65,7 +65,7 @@ BRAND.push([/,? or ask the map(?![\w-])/g, '']);
 BRAND.push([/(["'`])Blue Bikes\1/g, '$1Boston bike share$1']);
 // 12-23: a camera whose pictures our proxy refuses showed nothing and was asked again and again. Its picture address becomes a
 // drawing that says why, so nothing is requested. Keep the ids in step with /api/cctv/frame/ in ops/proxy/nginx.allowlist.conf.
-export const OPEN_PICTURES = '^(is-vegagerdin-|hk-|usgs-hivis-)';
+export const OPEN_PICTURES = '^(?!drivebc-|nyc-|fl-|fl511-|houston-|wi-511|ak-511)';
 export const NO_PICTURE = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#3a4a5a"/><text x="320" y="188" fill="#fff" font-family="sans-serif" font-size="30" text-anchor="middle">Picture not shown: not licensed</text></svg>')}#`; // the # swallows whatever the engine appends
 // The template itself, wherever it sits: the minifier folds the engine's two ifs into `return a&&..,b&&..,`url`` (59305665 check: a rule tied to `return` matched nothing).
 BRAND.push([/(`\$\{[\w$]+\}\/\$\{encodeURIComponent\(([\w$]+)\.id\)\}\?\$\{[\w$]+(?:\.toString\(\))?\}`)/g, (_, url, camera) => `(/${OPEN_PICTURES}/.test(${camera}.id)?${url}:"${NO_PICTURE}")`]);

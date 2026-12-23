@@ -18,14 +18,17 @@ test('camera registry: image_redistribution allowed exactly for permission rows 
   assert.deepEqual([...reg].sort(), [...allowed].sort());
 });
 
-test('map server (nginx + proxy-allowlist.json) opens pictures only for allowed sources', () => {
+// owner 12-23: every camera picture is on except where the publisher forbids it. Each camera row marked restricted must be refused.
+const NOT_SERVED = { 'drivebc-cameras': 'drivebc-1', 'wi-511-cameras': 'wi-511-1', 'ak-511-cameras': 'ak-511-1' };
+test('map server (nginx + proxy-allowlist.json) refuses pictures of every restricted camera source', () => {
   const nginx = readFileSync(new URL('../../ops/proxy/nginx.allowlist.conf', import.meta.url), 'utf8');
-  const open = (nginx.match(/cctv\/frame\/\(([^)]*)\)/) || [, ''])[1].split('|').filter(Boolean);
-  const want = [...allowed].map((id) => PREFIX[id]);
-  assert.ok(want.every(Boolean), `allowed source without a known frame prefix: ${[...allowed].filter((id) => !PREFIX[id])}`);
-  assert.deepEqual([...open].sort(), want.sort());
-  const json = readFileSync(new URL('../../data/proxy-allowlist.json', import.meta.url), 'utf8');
-  assert.ok(json.includes('cctv/frame/(' + open.join('|') + ')'), 'proxy-allowlist.json frame pattern differs from nginx');
+  const rule = /"~(\^\/api\/cctv\/\(frame\|stream\|media\)\/\([^)]*\))" 1;/.exec(nginx)[1];
+  const json = j('data/proxy-allowlist.json').deny.find((d) => d.id === 'deny-forbidden-cameras').pattern;
+  assert.equal(new RegExp(rule).source, new RegExp(json).source);
+  const cams = rows.filter((r) => /-cameras$/.test(r.id) && r.imagePermission?.status === 'restricted').map((r) => r.id);
+  assert.deepEqual(cams.filter((id) => !NOT_SERVED[id]), [], 'restricted camera row with no refused prefix');
+  for (const id of [...Object.values(NOT_SERVED), 'nyc-1', 'fl-1', 'houston-1']) assert.match('/api/cctv/frame/' + id, new RegExp(rule));
+  assert.doesNotMatch('/api/cctv/frame/austin-1', new RegExp(rule));
 });
 
 test('FIXTURE: a restricted source in the registry list makes the check fail', () => {

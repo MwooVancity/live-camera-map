@@ -12,7 +12,7 @@ import net from 'node:net';
 
 const NGX = process.env.NGINX_BIN || 'nginx', PORT = 18480, UP = 18481;
 const dir = mkdtempSync(join(tmpdir(), 'nginx-allow-'));
-let proc, stub;
+let proc, stub, hits = 0;
 const raw = (text) => new Promise((res) => { const s = net.connect(PORT, '127.0.0.1'); let d = ''; s.on('data', (c) => (d += c)); s.on('close', () => res(d)); s.on('error', () => res(d)); s.write(text); setTimeout(() => s.destroy(), 1500); });
 const get = async (path, method = 'GET') => { const d = await raw(`${method} ${path} HTTP/1.1\r\nHost: t\r\nConnection: close\r\n\r\n`); return { st: /^HTTP\/1\.1 (\d+)/.exec(d)?.[1], d }; };
 const enc = (u) => '/api/gbfs/' + encodeURIComponent(u); // exactly what the engine's bike share layer sends
@@ -21,9 +21,9 @@ before(async () => {
   for (const port of [PORT, UP]) await new Promise((ok, no) => { const c = net.connect(port, '127.0.0.1'); c.on('connect', () => { c.destroy(); no(new Error('port ' + port + ' is already in use: a leftover server would answer instead of this config')); }); c.on('error', ok); });
   for (const d of ['conf', 'logs', 'temp']) mkdirSync(join(dir, d), { recursive: true });
   let conf = readFileSync(new URL('../../ops/proxy/nginx.allowlist.conf', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
-  for (const [a, b] of [['listen 8080;', `listen ${PORT};`], ['proxy_pass http://172.31.250.2:4173;', `proxy_pass http://127.0.0.1:${UP};`], ['access_log /dev/stdout;', 'access_log logs/access.log;']]) { assert.ok(conf.includes(a), 'conf line moved: ' + a); conf = conf.replace(a, b); }
+  for (const [a, b] of [['listen 8080;', `listen ${PORT};`], ['proxy_pass http://172.31.250.2:4173;', `proxy_pass http://127.0.0.1:${UP};`], ['access_log /dev/stdout;', 'access_log logs/access.log;'], ['proxy_cache_path /var/cache/nginx/frames', 'proxy_cache_path temp/frames']]) { assert.ok(conf.includes(a), 'conf line moved: ' + a); conf = conf.replace(a, b); }
   writeFileSync(join(dir, 'conf/nginx.conf'), 'pid logs/nginx.pid;\nerror_log logs/error.log;\n' + conf);
-  stub = http.createServer((q, r) => { r.setHeader('x-raw-url', q.url); r.end('UPSTREAM'); }).listen(UP);
+  stub = http.createServer((q, r) => { hits++; r.setHeader('x-raw-url', q.url); r.end('UPSTREAM'); }).listen(UP);
   execFileSync(NGX, ['-p', dir, '-c', 'conf/nginx.conf', '-t'], { stdio: 'pipe' }); // throws when the binary is missing or the config is bad
   proc = spawn(NGX, ['-p', dir, '-c', 'conf/nginx.conf', '-g', 'daemon off;'], { stdio: 'ignore' });
   await new Promise((r) => setTimeout(r, 1500));
@@ -37,8 +37,7 @@ for (const u of ['https://gbfs.lyft.com/gbfs/2.3/bkn/en/station_information.json
   });
 const good = 'https://gbfs.lyft.com/gbfs/2.3/bkn/en/station_information.json';
 for (const [why, uri] of [
-  ['an unlisted host', enc('https://evil.example/x/station_information.json')], ['Bicing', enc('https://barcelona.publicbikesystem.net/customer/gbfs/v2/en/station_information.json')],
-  ['Buenos Aires Ecobici', enc('https://buenosaires.publicbikesystem.net/customer/gbfs/v2/en/station_information.json')], ['encoded dot segments', '/api/gbfs/https%3A%2F%2Fgbfs.lyft.com%2Fa%2F%2e%2e%2Fstation_information.json'],
+  ['an unlisted host', enc('https://evil.example/x/station_information.json')], ['encoded dot segments', '/api/gbfs/https%3A%2F%2Fgbfs.lyft.com%2Fa%2F%2e%2e%2Fstation_information.json'],
   ['a query string', enc(good) + '?a=b'], ['an encoded newline at the end', enc(good) + '%0a'], ['double encoding', '/api/gbfs/https%253A%252F%252Fgbfs.lyft.com%252Fx%252Fstation_information.json'],
   ['an encoded CRLF', enc(good) + '%0d%0aX:1'], ['lowercase hex of the colon', '/api/gbfs/https%3a%2F%2Fgbfs.lyft.com%2Fx%2Fstation_information.json'], ['an encoded backslash', enc(good).replace('%2Fbkn', '%5Cbkn')],
   ['the bare route', '/api/gbfs'], ['a percent in another route', '/api/weather%2Fx'],
@@ -47,15 +46,27 @@ for (const u of ['/api/military/track?hex=abc123', '/api/overpass/status', '/api
   test(`real nginx serves ${u}`, async () => { assert.equal((await get(u)).st, '200'); assert.equal((await get(u, 'POST')).st, '403'); });
 for (const id of ['%2e%2e', '%2E', 'a%2Fb', 'a%5Cb', 'a%252e', 'a%0a', 'a%00', 'a%7F', 'a%2f', '..', 'a/%41', 'a%4'])
   test(`real nginx denies transit trail id ${id}`, async () => { const r = await get('/api/transit/trail/mbta/' + id); assert.ok(r.st === '403' || r.st === '400', r.st); assert.ok(!/UPSTREAM/.test(r.d)); });
-for (const u of ['/api/flights/track?icao24=abc123', '/api/adsbdb/route/BAW1'])
+for (const u of ['/api/adsbdb/route/BAW1', '/api/cctv/frame/drivebc-1', '/api/cctv/media/nyc-1', '/api/library/tile/lee-county-fl/1/1/1', '/api/google/tiles-token'])
   test(`real nginx denies (licence) ${u}`, async () => { assert.equal((await get(u)).st, '403'); });
+for (const u of ['/api/cctv/frame/austin-1', '/api/cctv/media/tfl-1/seg_1.ts', '/api/flights/track?icao24=abc123', '/api/geocode?q=a', '/api/library/tile/ngmdb-mapview-detail/1/1/1'])
+  test(`real nginx serves (opened 12-23) ${u}`, async () => { assert.equal((await get(u)).st, '200'); });
+test('real nginx: POST reaches overpass and nothing else new', async () => {
+  const post = (p) => raw(`POST ${p} HTTP/1.1\r\nHost: t\r\nContent-Length: 2000\r\nConnection: close\r\n\r\n${'x'.repeat(2000)}`);
+  assert.match(await post('/api/overpass'), /^HTTP\/1\.1 200 /);
+  for (const p of ['/api/geocode', '/api/setup/keys', '/api/overpass/x']) assert.match(await post(p), /^HTTP\/1\.1 403 /, p);
+});
+test('real nginx: one camera picture is fetched once for two viewers, cache-buster ignored', async () => {
+  const before = hits;
+  for (const t of [1, 2]) assert.equal((await get('/api/cctv/frame/hk-cache?t=' + t)).st, '200');
+  assert.equal(hits - before, 1);
+});
 test('real nginx denies a dot feed before an encoded trail id', async () => { assert.equal((await get('/api/transit/trail/../a%3Ab')).st, '403'); });
 test('real nginx: a raw newline cannot smuggle a second path past the allowlist', async () => {
   const d = await raw(`GET /api/gbfs/x\nGET ${enc(good)} HTTP/1.1\r\nHost: t\r\nConnection: close\r\n\r\n`);
   assert.ok(!/UPSTREAM/.test(d), d.slice(0, 80));
 });
 test('real nginx: refused and served answers each carry HSTS and X-Robots-Tag exactly once', async () => {
-  for (const [path, method, st] of [['/api/flights/track', 'GET', '403'], ['/', 'POST', '403'], ['/a//b', 'GET', '403'], ['/', 'GET', '200']]) {
+  for (const [path, method, st] of [['/api/adsbdb/route/BAW1', 'GET', '403'], ['/', 'POST', '403'], ['/a//b', 'GET', '403'], ['/', 'GET', '200']]) {
     const r = await get(path, method); assert.equal(r.st, st, path);
     for (const h of [/^strict-transport-security:/gim, /^x-robots-tag:/gim]) assert.equal((r.d.match(h) || []).length, 1, `${method} ${path} ${h}`);
   }

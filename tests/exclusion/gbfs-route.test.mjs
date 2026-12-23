@@ -10,7 +10,7 @@ const allowed = (method, uri) => uri.startsWith('/') && !bad.some((re) => re.tes
 const enc = (u) => '/api/gbfs/' + encodeURIComponent(u); // exactly what gev/src/layers/bikeshare/source.js sends
 
 for (const u of ['https://gbfs.bluebikes.com/gbfs/en/station_information.json', 'https://gbfs.bluebikes.com/gbfs/en/station_status.json', 'https://gbfs.lyft.com/gbfs/2.3/bkn/en/station_information.json', 'https://gbfs.bcycle.com/bcycle_indego/station_status.json', 'https://toronto.publicbikesystem.net/customer/gbfs/v2/en/station_information.json',
-  'https://gbfs.urbansharing.com/oslobysykkel.no/station_status.json', 'https://api.entur.io/mobility/v2/gbfs/v2/kolumbus/station_status.json', 'https://api.cyclocity.fr/contracts/valence/gbfs/station_information.json', 'https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_bs/en/station_status.json'])
+  'https://barcelona.publicbikesystem.net/customer/gbfs/v2/en/station_information.json', 'https://gbfs.biketownpdx.com/gbfs/en/station_status.json', 'https://gbfs.urbansharing.com/oslobysykkel.no/station_status.json', 'https://api.entur.io/mobility/v2/gbfs/v2/kolumbus/station_status.json', 'https://api.cyclocity.fr/contracts/valence/gbfs/station_information.json', 'https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_bs/en/station_status.json'])
   test(`allowed: ${u}`, () => { assert.ok(allowed('GET', enc(u))); assert.ok(allowed('HEAD', enc(u))); assert.ok(!allowed('POST', enc(u))); });
 
 for (const [why, uri] of [
@@ -26,9 +26,6 @@ for (const [why, uri] of [
   ['a query string', enc('https://gbfs.lyft.com/x/station_information.json') + '?a=b'],
   ['a query inside the address', enc('https://gbfs.lyft.com/x/station_information.json?a=1')],
   ['a lowercase-hex escape of a letter', '/api/gbfs/https%3A%2F%2Fgbfs.lyft.com%2Fgbfs%2F%62kn%2Fstation_information.json'],
-  ['Bicing (no licence published)', enc('https://barcelona.publicbikesystem.net/customer/gbfs/v2/en/station_information.json')],
-  ['Buenos Aires Ecobici (no licence published, plan item 3)', enc('https://buenosaires.publicbikesystem.net/customer/gbfs/v2/en/station_information.json')],
-  ['Zaragoza (no licence published)', enc('https://zaragoza.publicbikesystem.net/customer/gbfs/v2/en/station_information.json')],
   ['a nested publicbikesystem subdomain', enc('https://a.b.publicbikesystem.net/x/station_information.json')],
   ['a trailing newline (PCRE $ would let it pass)', enc('https://gbfs.lyft.com/x/station_information.json') + '\n'],
   ['an encoded newline at the end', enc('https://gbfs.lyft.com/x/station_information.json') + '%0a'],

@@ -17,11 +17,7 @@
     "/api/radio/click",
     "/api/google",
     "/api/military/",
-    "/api/cctv/frame",
-    "/api/cctv/media",
-    "/api/cctv/stream",
-    "/api/library/tile/",
-    "/api/library/index/"
+    "/api/library/tile/"
   ],
   "deny": [
     {
@@ -47,6 +43,18 @@
       "pattern": "^/assets/(cctv_ground_heights)-[A-Za-z0-9_-]{8}[.](json|js)",
       "probe": "/assets/cctv_ground_heights-AAAAAAAA.json",
       "reason": "vite build turns cctv ground heights into a hashed /assets/ file"
+    },
+    {
+      "id": "deny-forbidden-cameras",
+      "pattern": "^/api/cctv/(frame|stream|media)/(drivebc-|nyc-|fl-|fl511-|houston-|wi-511|ak-511)",
+      "probe": "/api/cctv/frame/drivebc-1",
+      "reason": "publisher forbids redistribution or needs written consent / an agreement"
+    },
+    {
+      "id": "deny-forbidden-library",
+      "pattern": "^/api/library/(data|tile|index)/(grand-forks-nd|lee-county-fl|new-orleans-rpc-la|cctv-florida-fl511|cctv-nyc-dot)([/?]|$)",
+      "probe": "/api/library/tile/lee-county-fl/1/1/1",
+      "reason": "publisher forbids this use"
     }
   ],
   "pathCharset": "[A-Za-z0-9_@.+~=,/-]",
@@ -176,19 +184,6 @@
         "HEAD"
       ],
       "note": "catalog METADATA only (name, lat/lon, sourceUrl); frame/media/stream are not allowlisted. Which packs appear is set by env (ops/deploy/gev-exclusion.env). Austin and Caltrans have no kill switch (session4 gap CCTV-NOSWITCH)"
-    },
-    {
-      "id": "cctv-frame-licensed",
-      "pattern": "^/api/cctv/frame/(is-vegagerdin-|hk-|usgs-hivis-)[A-Za-z0-9_.-]+(\\?.*)?$",
-      "probe": "/api/cctv/frame/hk-k101f",
-      "expect": [
-        200
-      ],
-      "methods": [
-        "GET",
-        "HEAD"
-      ],
-      "note": "12-12 rules rewrite: camera pictures through the engine pass-through only for sources whose data/camera-registry/sources.json row quotes redistribution allowed (Fintraffic CC BY 4.0, DriveBC OGL-BC, Iceland CC BY 4.0, Toronto OGL). Any other camera id, /media and /stream stay denied (neverAllowed)."
     },
     {
       "id": "cctv-health",
@@ -629,7 +624,7 @@
     },
     {
       "id": "library",
-      "pattern": "^/api/library(/catalog|/data/(eia-power-plants|epa-superfund-sites|epa-toxic-release-facilities|epc-england-wales|fema-usa-structures|gvp-holocene-volcanoes|nasa-eonet-events|noaa-tide-stations|ntad-national-bridges|nws-active-alerts|wri-global-power-plants))?(\\?.*)?$",
+      "pattern": "^/api/library(/catalog|/data/[a-z0-9-]+)?(\\?.*)?$",
       "probe": "/api/library",
       "expect": [
         200,
@@ -644,7 +639,7 @@
     },
     {
       "id": "library-data",
-      "pattern": "^/api/library(/catalog|/data/(eia-power-plants|epa-superfund-sites|epa-toxic-release-facilities|epc-england-wales|fema-usa-structures|gvp-holocene-volcanoes|nasa-eonet-events|noaa-tide-stations|ntad-national-bridges|nws-active-alerts|wri-global-power-plants))?(\\?.*)?$",
+      "pattern": "^/api/library(/catalog|/data/[a-z0-9-]+)?(\\?.*)?$",
       "probe": "/api/library/data/eia-power-plants",
       "expect": [
         200,
@@ -735,7 +730,7 @@
     },
     {
       "id": "gbfs",
-      "pattern": "^/api/gbfs/https%3A%2F%2F(?:gbfs[.]lyft[.]com|gbfs[.]bluebikes[.]com|gbfs[.]bcycle[.]com|reddybikeshare[.]socialbicycles[.]com|gbfs[.]nextbike[.]net|gbfs[.]urbansharing[.]com|api[.]entur[.]io|api[.]cyclocity[.]fr|(?:detroit|pittsburgh|aspen|kona|austin|hon|chat|tucson|fortworth|toronto|saopaulo|riodejaneiro|salvador|recife|portoalegre|brasilia|curitiba|bogota|santiago|madrid)[.]publicbikesystem[.]net)(?:%2F[A-Za-z0-9_-][A-Za-z0-9_.-]*){1,8}%2Fstation_(?:information|status)[.]json(?![\\s\\S])$",
+      "pattern": "^/api/gbfs/https%3A%2F%2F(?:gbfs[.]lyft[.]com|gbfs[.]bluebikes[.]com|gbfs[.]bcycle[.]com|reddybikeshare[.]socialbicycles[.]com|gbfs[.]nextbike[.]net|gbfs[.]urbansharing[.]com|gbfs[.]biketownpdx[.]com|api[.]entur[.]io|api[.]cyclocity[.]fr|(?:detroit|pittsburgh|aspen|kona|austin|hon|chat|tucson|fortworth|toronto|saopaulo|riodejaneiro|salvador|recife|portoalegre|brasilia|curitiba|bogota|santiago|madrid|barcelona|acoruna|bilbao|rivas|sansebastian|valladolid|zaragoza|buenosaires)[.]publicbikesystem[.]net)(?:%2F[A-Za-z0-9_-][A-Za-z0-9_.-]*){1,8}%2Fstation_(?:information|status)[.]json(?![\\s\\S])$",
       "probe": "/api/gbfs/https%3A%2F%2Fgbfs.lyft.com%2Fgbfs%2F2.3%2Fbkn%2Fen%2Fstation_information.json",
       "expect": [
         200,
@@ -807,6 +802,171 @@
         "GET"
       ],
       "note": "12-21 engine parity: OSM places (gev/server/providers/overpass/osmFeaturesRoute.js), Overpass only, ODbL, engine rate limit 12/min"
+    },
+    {
+      "id": "cctv-pictures-video",
+      "pattern": "^/api/cctv/(frame|stream|media)/[A-Za-z0-9_.-]+(\\?.*)?$",
+      "probe": "/api/cctv/frame/austin-1",
+      "expect": [
+        200,
+        400,
+        403,
+        404,
+        429,
+        502,
+        503,
+        504
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    {
+      "id": "cctv-media-segments",
+      "pattern": "^/api/cctv/media/[A-Za-z0-9_.-]+/seg_[0-9]+\\.ts(\\?.*)?$",
+      "probe": "/api/cctv/media/tfl-1/seg_1.ts",
+      "expect": [
+        200,
+        400,
+        403,
+        404,
+        429,
+        502,
+        503,
+        504
+      ],
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "library-tiles",
+      "pattern": "^/api/library/tile/[a-z0-9-]+/[0-9]{1,8}/[0-9]{1,8}/[0-9]{1,8}(\\?.*)?$",
+      "probe": "/api/library/tile/ngmdb-mapview-detail/1/1/1",
+      "expect": [
+        200,
+        400,
+        403,
+        404,
+        429,
+        502,
+        503,
+        504
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    {
+      "id": "library-index",
+      "pattern": "^/api/library/index/[a-z0-9-]+(\\?.*)?$",
+      "probe": "/api/library/index/nwa-benton-washington-ar",
+      "expect": [
+        200,
+        400,
+        403,
+        404,
+        429,
+        502,
+        503,
+        504
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    {
+      "id": "overpass",
+      "pattern": "^/api/overpass(\\?.*)?$",
+      "probe": "/api/overpass",
+      "expect": [
+        200,
+        400,
+        403,
+        404,
+        429,
+        502,
+        503,
+        504
+      ],
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "geocode",
+      "pattern": "^/api/geocode(/outline)?(\\?.*)?$",
+      "probe": "/api/geocode?q=Paris",
+      "expect": [
+        200,
+        400,
+        403,
+        404,
+        429,
+        502,
+        503,
+        504
+      ],
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "flight-track",
+      "pattern": "^/api/flights/track(\\?.*)?$",
+      "probe": "/api/flights/track?icao24=abc123",
+      "expect": [
+        200,
+        400,
+        403,
+        404,
+        429,
+        502,
+        503,
+        504
+      ],
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "satellites-classified",
+      "pattern": "^/api/satellites/classified(\\?.*)?$",
+      "probe": "/api/satellites/classified",
+      "expect": [
+        200,
+        400,
+        403,
+        404,
+        429,
+        502,
+        503,
+        504
+      ],
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "radio-click",
+      "pattern": "^/api/radio/click/[0-9a-f-]+(\\?.*)?$",
+      "probe": "/api/radio/click/0a1b-2c",
+      "expect": [
+        200,
+        400,
+        403,
+        404,
+        429,
+        502,
+        503,
+        504
+      ],
+      "methods": [
+        "POST"
+      ]
     }
   ]
 }
