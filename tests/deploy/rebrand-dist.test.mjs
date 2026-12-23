@@ -400,3 +400,8 @@ test('phone finds: pinch zoom allowed, sideways list and search, bridge view, AR
   assert.match(gev('src/ui/views/panels/ViewContext.vue'), /<h3 class="view-context__title">/);
   rmSync(d, { recursive: true, force: true });
 });
+
+test('phone layer list swipes: the inner list must not hold the swipe', async () => {
+  const { PHONE_LAYER_LIST } = await import('../../ops/deploy/rebrand-dist.mjs');
+  assert.match(PHONE_LAYER_LIST, /#data-toggles\{overflow:visible!important;overscroll-behavior:auto!important\}/);
+});

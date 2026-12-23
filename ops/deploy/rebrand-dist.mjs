@@ -167,7 +167,8 @@ export const HIDE_AI_BUTTONS = '#gev-voice-button,#gev-chat-button,.entity-card_
 export const HIDE_NEWS_SECTIONS = '.news-readout__sections{display:none!important}';
 export const OUR_MARK = 'svg.eye>*{visibility:hidden}svg.eye{background:url(/logo.svg) center/contain no-repeat}';
 // 12-22 (rule 6): on a phone the engine squeezes the Data Layers box, so its rows spill out under Tools and Authoring. Let the box be as tall as its list.
-export const PHONE_LAYER_LIST = 'body.mobile-shell #left-panel-stack>.ui-panel:not(.collapsed){flex:0 0 auto!important;height:auto!important;max-height:none!important}';
+// 12-22: the full-height box left the inner list a scroll box with nothing to scroll that still held every swipe (overscroll contain).
+export const PHONE_LAYER_LIST = 'body.mobile-shell #left-panel-stack>.ui-panel:not(.collapsed){flex:0 0 auto!important;height:auto!important;max-height:none!important}body.mobile-shell #data-toggles{overflow:visible!important;overscroll-behavior:auto!important}';
 // owner 12-22: the Layers tab at the bottom left in bold green, so a new visitor finds the layer list
 export const GREEN_LAYERS_TAB = 'body.mobile-shell [data-mobile-sheet="layers"],body.mobile-shell [data-mobile-sheet="layers"] *{color:#2bff88!important;font-weight:800!important}body.mobile-shell [data-mobile-sheet="layers"]{box-shadow:inset 0 0 0 2px #2bff88;border-radius:12px}';
 // owner 12-22: on a phone's first visit the layer list opens by itself, once. It presses the engine's own Layers tab, so new layers show up by themselves.
