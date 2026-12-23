@@ -12,7 +12,7 @@ Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, 
 5. WAITING 2026-12-23 on: a day of server logs to exist. CLAUDE then reads them.
 6. OWNER say yes or no: a privacy link on the map.
 7. OWNER paste the "Gods Atlas" Mapillary token into GitHub secret MAPILLARY_CLIENT_TOKEN, or leave street photos on KartaView.
-8. OWNER real phone test, then say "go live" (ChatGPT 12-21: GO if the phone test passes, docs/chatgpt-prompts/2026-12-22-go-live-2.md; noindex until then).
+8. OWNER real phone test (the five phone steps, a camera, a news icon), then decide on "go live". ChatGPT round 3 12-23: NO-GO for the map (78 unclear sources on), GO for godsatlas.com pages (docs/chatgpt-prompts/2026-12-23-go-live-3-answer.md). Noindex until then.
 
 4. WAITING 2026-12-22 on: Lyft reply about the "Bluebikes" name (asked bike-data@lyft.com). Boston is live as "Boston bike share" (599 stations, one station card checked on a phone view 12-22).
 
