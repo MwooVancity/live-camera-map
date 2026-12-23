@@ -33,9 +33,9 @@ test('engine 12-16 header (backtick strings) and new tagline are renamed', async
   const { rebrand } = await import('../../ops/deploy/rebrand-dist.mjs');
   const live = "Y(`span`,{id:`title-wordmark`,translate:`no`},[Z(`GOD'S EYE `),Y(`span`,{class:`title-accent`},`VIEW`)],-1))]),Y(`p`,WYn,G(K(U)(`YOUR WINDOW TO THE WORLD`)),1)";
   const out = rebrand(live);
-  assert.ok(out.includes("Z(`GOD'S `)") && out.includes('`title-accent`},`ATLAS`') && out.includes('PUBLIC CAMERA LINKS, ONE MAP'), out);
+  assert.ok(out.includes("Z(`GOD'S `)") && out.includes('`title-accent`},`ATLAS`') && out.includes('LIVE PLANES, SHIPS AND CAMERAS'), out);
   assert.ok(!/EYE|VIEW|WINDOW/.test(out), out);
-  assert.equal(rebrand('"Your window to the world": "Dein Fenster zur Welt"'), '"Public camera links, one map": "Public camera links, one map"');
+  assert.equal(rebrand('"Your window to the world": "Dein Fenster zur Welt"'), '"Live planes, ships and cameras": "Live planes, ships and cameras"');
 });
 
 test('the engine notes (.md) are left out of the built map: /models/README.md showed the old brand (checker 12-20)', () => {
@@ -68,7 +68,7 @@ test('the built map carries our name and the Open Waters ships credit their perm
   const { rebrand } = await import('../../ops/deploy/rebrand-dist.mjs');
   // owner 2026-12-06: "We're not God's eye view, we're God's atlas. Change it all."
   assert.equal(rebrand(`<title>God's Eye View</title>`), `<title>God's Atlas</title>`);
-  assert.equal(rebrand('{"NO PLACE LEFT BEHIND":"KEIN ORT BLEIBT ZURÜCK"}'), '{"PUBLIC CAMERA LINKS, ONE MAP":"PUBLIC CAMERA LINKS, ONE MAP"}');
+  assert.equal(rebrand('{"NO PLACE LEFT BEHIND":"KEIN ORT BLEIBT ZURÜCK"}'), '{"LIVE PLANES, SHIPS AND CAMERAS":"LIVE PLANES, SHIPS AND CAMERAS"}');
   assert.equal(rebrand(`[te("GOD'S EYE "),X("span",{class:"title-accent"},"VIEW")]`), `[te("GOD'S "),X("span",{class:"title-accent"},"ATLAS")]`);
   assert.equal(rebrand(`a='God\\'s Eye View'`), `a='God\\'s Atlas'`, 'escaped JS apostrophe kept');
   assert.equal(rebrand('God&#39;s Eye View'), 'God&#39;s Atlas', 'HTML entity kept');

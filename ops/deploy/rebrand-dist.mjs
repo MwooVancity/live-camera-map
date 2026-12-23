@@ -15,9 +15,9 @@ const walk = (d) => readdirSync(d).flatMap((e) => { const p = join(d, e); return
 // is edited, licence ships as /LICENSE-engine.txt (shipLicence below; that file is never rebranded).
 export const BRAND = [
   [/God('|&#39;|&#x27;|’|\\')s Eye(?: View)?(?![\w-])/g, (_, q) => `God${q}s Atlas`], // keeps the original apostrophe form, so quoting in HTML/JS stays valid
-  [/NO PLACE LEFT BEHIND/g, 'PUBLIC CAMERA LINKS, ONE MAP'],
+  [/NO PLACE LEFT BEHIND/g, 'LIVE PLANES, SHIPS AND CAMERAS'],
   // translations are keyed by the English text: after the key above is renamed, its translated value ("KEIN ORT BLEIBT ZURÜCK"...) still showed (audit 12-13)
-  [/("PUBLIC CAMERA LINKS, ONE MAP"\s*:\s*)"[^"]*"/g, '$1"PUBLIC CAMERA LINKS, ONE MAP"'],
+  [/("LIVE PLANES, SHIPS AND CAMERAS"\s*:\s*)"[^"]*"/g, '$1"LIVE PLANES, SHIPS AND CAMERAS"'],
   [/ENTER GOD MODE/g, 'EXPLORE THE MAP'],
   [/Live spatial intelligence in the browser\./g, 'Official traffic cameras and live world data on one map.'],
   // ships come from Open Waters since 12-13 (AISSTREAM_URL in compose); their permission asks for this exact credit (data/source-permissions.json openwaters-ais)
@@ -40,8 +40,8 @@ export const BRAND = [
   [/GOD('|\\')S EYE (?=["<`])/g, (_, q) => `GOD${q}S `], // engine 12-16 (Vite 8) writes text in backticks
   [/(class:`title-accent`\},)`VIEW`/g, '$1`ATLAS`'],
   // new engine tagline (seen in the 12-16 browser-run screenshot, SPEC S28)
-  [/YOUR WINDOW TO THE WORLD/g, 'PUBLIC CAMERA LINKS, ONE MAP'], [/Your window to the world/g, 'Public camera links, one map'],
-  [/("Public camera links, one map"\s*:\s*)"[^"]*"/g, '$1"Public camera links, one map"'],
+  [/YOUR WINDOW TO THE WORLD/g, 'LIVE PLANES, SHIPS AND CAMERAS'], [/Your window to the world/g, 'Live planes, ships and cameras'],
+  [/("Live planes, ships and cameras"\s*:\s*)"[^"]*"/g, '$1"Live planes, ships and cameras"'],
   [/("title-accent"\},")VIEW"/g, '$1ATLAS"'], [/(<span class="title-accent">)VIEW(<\/span>)/g, '$1ATLAS$2'],
   [/(\("b",null,")VIEW"/g, '$1ATLAS"'], [/<b>VIEW<\/b>/g, '<b>ATLAS</b>'],
   // 12-22 lost-visitor pass: the news source label is in backticks in the built script, so the old quoted rule missed it

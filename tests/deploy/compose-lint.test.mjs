@@ -141,7 +141,7 @@ test('no unquoted list item with ": " in any compose file', () => {
 // gone; these are the 17 string pairs it carried (nginx.allowlist.conf before 12-17), each must still be rewritten by rebrand().
 const OLD_SUB_FILTER = [["God's Eye View", "God's Atlas"], ['content="God\'s Eye"', 'content="God\'s Atlas"'],
   ['GOD\'S EYE <span class="title-accent">VIEW</span>', 'GOD\'S <span class="title-accent">ATLAS</span>'],
-  ['NO PLACE LEFT BEHIND', 'PUBLIC CAMERA LINKS, ONE MAP'], ['ENTER GOD MODE', 'EXPLORE THE MAP'], ['GEV Stories', 'Map Stories'],
+  ['NO PLACE LEFT BEHIND', 'LIVE PLANES, SHIPS AND CAMERAS'], ['ENTER GOD MODE', 'EXPLORE THE MAP'], ['GEV Stories', 'Map Stories'],
   ['Talk to GEV', 'Talk to the map'], ['ask GEV', 'ask the map'], ['Ask GEV', 'Ask the map'], ['Message GEV', 'Message the map'],
   ['Open in GEV', 'Open in the map'], ['Opened in GEV', 'Opened in the map'], ['Open this moment in GEV', 'Open this moment in the map'],
   ['Back to GEV', 'Back to the map'], ['GEV CHAT', 'MAP CHAT'], ['GEV Story', 'Map Story'],
