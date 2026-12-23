@@ -3,7 +3,7 @@
 Host the engine. Check: side-by-side with the local engine (`node ops/reports/side-by-side.mjs`). Rules: CLAUDE.md. History: git.
 
 ## Next
-0. WAITING 2026-12-23 on: the fix agent (map privacy link, http to https, camera card, military/GNSS banner); then checker, deploy, fresh ChatGPT review. OWNER call: 168 enabled rows are allowed_per_owner (incl. base map imagery, flights, transit), so switching them off guts the map. Googlebot gets title, description, canonical and 7 words before JavaScript.
+0. OWNER call: ChatGPT round 2 (12-23) NO-GO on licences only. Path to GO: read the terms of the owner-approved sources (imagery first), keep the permitted, switch the rest off. Privacy link, https redirect, camera reason are live 12-23.
 Order: deadlines, then what blocks go-live, then the rest. Put a new item in its place, not at the bottom.
 Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, and the five phone steps pass after a deploy: (1) first visit shows the layer list; (2) a layer on, tap a thing, off; (3) search a place and get there; (4) sideways, steps 1-3; (5) back to the start view. Other finds go to Later unless legal or security.
 1. OWNER before 2026-12-24: turn on GitHub two-factor (github.com/settings/security) or the account is restricted.
