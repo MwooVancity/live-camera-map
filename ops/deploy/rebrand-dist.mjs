@@ -83,6 +83,14 @@ export const PHONE_BRIDGE = '@media (max-width:720px),(max-height:500px) and (po
 // Screen readers: the dock had a label but no role, and the Context title skipped a heading level (attribute only, so its style stays).
 BRAND.push([/\{id:(["'`])command-dock\1,class:(["'`])ui-scroll\2,/g, '$&role:$1group$1,']);
 BRAND.push([/\{class:(["'`])view-context__title(?: view-context__title--place)?\1(?=\})/g, '$&,"aria-level":$12$1']);
+// 12-23 weak layers. Clouds: the engine starts its infrared filter at 100, which leaves almost no cloud to see; start at 50.
+BRAND.push([/(=(["'`])strong\2,[\w$]+=)100(?=[,;])/g, (_, start) => `${start}50`]);
+// Sea Marks and Ski Pistes: symbols are drawn into 256 px tiles and were stretched over a phone screen. Asking one level deeper halves them.
+BRAND.push([/(kind:(["'`])xyz\2,url:[\w$]+\.urlTemplate,)/g, (_, spec) => `${spec}tileSize:128,`]);
+// News: a tap on a country badge or hotspot also opened an empty card, because the layer claimed those ids for Context. Only news ids start so.
+BRAND.push([/&&String\(([\w$]+)\)\.startsWith\((?:[\w$]+|(["'`])news:\2)\)/g, (claim, id) => `${claim}&&!/^news:(country|hotspot|developing):/.test(${id})`]);
+// Dams (706 worldwide) showed nothing from far out: draw them all as dots there. Anchored on the dam glyph, so data centres stay as they are.
+BRAND.push([/(\?\?(["'`])dam\2,[\s\S]{0,700}?\.globeDotsLimit\?\?)0(?![\d.])/g, (_, dams) => `${dams}1000`]);
 // the engine stops pinch zoom, so small text cannot be enlarged
 export const allowPinchZoom = (html) => html.replace(/(<meta name="viewport" content="[^"]*?),\s*maximum-scale=1(?![\d.])/, '$1');
 export function rebrand(text) { return BRAND.reduce((s, [re, to]) => s.replace(re, to), text); }

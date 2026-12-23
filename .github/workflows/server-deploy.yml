@@ -118,6 +118,19 @@ jobs:
           for i in 1 2 3 4 5 6; do node ops/monitoring/healthcheck.mjs "https://$MAP_HOST" && exit 0; sleep 20; done
           exit 1
 
+      # 12-23: one bad camera file left 1 camera on a green deploy. One read; a second only if cameras are still loading.
+      - name: Camera count
+        if: steps.gate.outputs.go == '1'
+        run: |
+          node --input-type=module <<'EOF'
+          const read = async () => (await fetch(`https://${process.env.MAP_HOST}/api/layer-counts`)).json();
+          let body = await read();
+          if (body.warming?.includes('cctv')) { await new Promise((r) => setTimeout(r, 60000)); body = await read(); }
+          const count = body.counts?.cctv?.count;
+          console.log(`cameras: ${count}`);
+          process.exit(count >= 5000 ? 0 : 1);
+          EOF
+
       # A passing health check is not a working map (2026-12-06: green check, map stuck on its splash). Real browser, fresh then returning visit.
       # playwright-core only (the browser is the runner's Chrome); cached by version so a deploy does not reinstall it (audit 12-17 #9)
       - name: Cache playwright-core

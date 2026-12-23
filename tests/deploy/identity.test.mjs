@@ -29,3 +29,8 @@ test('the deploy runs the record as a step that cannot fail the deploy', () => {
   assert.match(step, /ops\/deploy\/identity\.mjs/);
   assert.ok(!/\bexit [1-9]/.test(step), 'no exit code in the step');
 });
+
+test('a deploy fails when the live map has far too few cameras', () => {
+  const yml = readFileSync(new URL('../../.github/workflows/server-deploy.yml', import.meta.url), 'utf8');
+  assert.ok(yml.includes('- name: Camera count') && yml.includes('/api/layer-counts') && yml.includes('count >= 5000 ? 0 : 1'));
+});

@@ -337,7 +337,23 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'class:`title-accent`},`ATLAS` role:`group` "aria-level":`2`';
+const LANDED = 'class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` o=`strong`,i=50, urlTemplate,tileSize:128, &&!/^news:(country|hotspot|developing):/.test(e) .globeDotsLimit??1000';
+
+test('weak layers: cloud default, sharp overlay tiles, no empty news card, dam dots; the engine still has each', () => {
+  const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
+  const run = (s) => BRAND.reduce((t, [re, to]) => t.replace(re, to), s);
+  assert.equal(run('m=`strong`,h=100,g=1'), 'm=`strong`,h=50,g=1');
+  assert.equal(run('{kind:`xyz`,url:e.urlTemplate,maxLevel:18}'), '{kind:`xyz`,url:e.urlTemplate,tileSize:128,maxLevel:18}');
+  const owns = new Function('on', 'P', `return ${run('e=>on&&String(e).startsWith(P)')}`)(true, 'news:');
+  assert.deepEqual(['news:report:1', 'news:country:Iceland', 'news:hotspot:x', 'news:developing:x:y', 'cam-1'].map(owns), [true, false, false, false, false]);
+  const dam = 'badgeGlyph:t.badgeGlyph??`dam`,a:1,globeDotsLimit:t.globeDotsLimit??0,';
+  const centre = 'badgeGlyph:e.badgeGlyph??`datacenter`,globeDotsLimit:e.globeDotsLimit??0,';
+  assert.equal(run(centre + dam), centre + dam.replace('??0', '??1000'));
+  assert.match(gev('layers/weather/index.js'), /let opacity = 'strong';\s+let infrared = 100;/);
+  assert.match(gev('data/osmOverlays.js'), /kind: 'xyz',\s+url: overlay\.urlTemplate,/);
+  assert.match(gev('layers/news/index.js'), /enabled && String\(id\)\.startsWith\(NEWS_PICK_PREFIX\)/);
+  assert.match(gev('data/infrastructure.js'), /\?\? 'dam',[\s\S]{0,700}globeDotsLimit: damStyle\.globeDotsLimit \?\? 0/);
+});
 
 test('the built-map check fails when the ATLAS wordmark, our logo or the green Layers tab did not land', async () => {
   const { problems, MUST } = await import('../../ops/deploy/check-built-map.mjs');

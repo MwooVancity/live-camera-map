@@ -9,6 +9,10 @@ export const MUST = ['Geomni UK Map data', 'Map news', 'Use search to find place
 export const MUST_MATCH = [
   /title-accent["'`]\},\s*["'`]ATLAS["'`]|\("b",null,"ATLAS"/, // header wordmark, in the script (the loading screen's copy in index.html does not count)
   /role:["'`]group["'`]/, /["'`]aria-level["'`]:["'`]2["'`]/,
+  /=["'`]strong["'`],[\w$]+=50[,;]/, // cloud filter default
+  /urlTemplate,tileSize:128,/, // sharp sea marks and ski pistes
+  /&&!\/\^news:\(country\|hotspot\|developing\):\/\.test\(/, // no empty card on a news badge
+  /\.globeDotsLimit\?\?1000/, // dam dots from far out
 ];
 // the old name with any apostrophe (plain, escaped, curly, HTML entity), as written or in capitals; ids such as gods-eye-view stay
 const OLD_NAME = /(?:God|GOD)(?:'|\\'|’|\\u2019|&(?:#39|#x27|#8217|#x2019|apos|rsquo);)[sS] (?:Eye|EYE)/;

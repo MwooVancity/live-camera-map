@@ -22,6 +22,7 @@ Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, 
 - Air-quality model field and Shinjuku pack: the engine ships no grid script and no pack file.
 - Docked camera says "Frame unavailable", not the licence reason: the engine keeps only live frame kinds.
 - Dams blank over Hoover: the engine data has no Hoover Dam.
+- 12-23 weak layers: build rules for cloud filter 50, sharp sea marks and pistes, no empty news card, dam dots, plus a camera count in deploy. NOT looked at: check each by picture after deploy.
 - Engine: search lands very low; name plus Enter can fly elsewhere; an early welcome-card tap can do nothing; CSP needs unsafe-eval.
 - Sideways, the Stories button sits over the Smart layers switch: a test requires Stories to stay visible.
 

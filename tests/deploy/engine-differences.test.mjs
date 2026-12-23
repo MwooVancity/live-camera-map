@@ -41,6 +41,10 @@ function configDifferences() {
   if (!allow.routes.some((r) => r.methods.includes('POST'))) out.push('proxy:no-POST');
   // the engine builds this address at run time (adsbdb/<kind>/), so it is probed by name; allowing it again makes the entry stale
   if (!allow.routes.some((r) => new RegExp(r.pattern).test('/api/adsbdb/route/BAW1'))) out.push('proxy:/api/adsbdb/route');
+  if (rebrand('a=`strong`,b=100,') !== 'a=`strong`,b=100,') out.push('fix:cloud-default');
+  if (rebrand('{kind:`xyz`,url:e.urlTemplate,').includes('tileSize')) out.push('fix:sharp-sea-marks-pistes');
+  if (rebrand('e=>a&&String(e).startsWith(b)').includes('news:')) out.push('fix:news-badge-empty-card');
+  if (rebrand('??`dam`,x:e.globeDotsLimit??0,').includes('??1000')) out.push('style:dam-dots');
   return out;
 }
 
