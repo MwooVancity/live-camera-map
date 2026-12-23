@@ -14,6 +14,7 @@ services:
       dockerfile: ops/deploy/map.Dockerfile
       args:
         BASE: gev-pinned:${GEV_IMAGE_TAG:-current}
+        GA_BUILD: ${GA_BUILD:-unknown}
         GEV_EMBED_FRAME_ANCESTORS: ${GEV_EMBED_FRAME_ANCESTORS:?set GEV_EMBED_FRAME_ANCESTORS in ops/deploy/.env}
     image: ga-map:${GEV_IMAGE_TAG:-current}
     volumes:

@@ -18,8 +18,14 @@ test('a portal failure keeps the Romania camera', async () => {
   assert.deepEqual(list.map((c) => c.id), ['ro-giroc-webcamromania']);
 });
 
-test('the image build writes the file the engine is told to read', () => {
+test('the image build writes the file the engine is told to read, where no mounted folder hides it', () => {
   const read = (p) => readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8');
-  assert.match(read('ops/deploy/map.Dockerfile'), /node \/ga\/ops\/deploy\/austin-cameras\.mjs \/app/);
-  assert.match(read('ops/deploy/gev-exclusion.env'), /^CCTV_SOURCES_FILE=\/ga\/ops\/deploy\/cctv_sources\.ga\.json\r?$/m);
+  assert.match(read('ops/deploy/map.Dockerfile'), /^ARG GA_BUILD=unknown\r?\nRUN node \/ga\/ops\/deploy\/austin-cameras\.mjs \/app\r?$/m);
+  const file = read('ops/deploy/gev-exclusion.env').match(/^CCTV_SOURCES_FILE=(\S+)/m)[1];
+  assert.equal(file, '/app/config/cctv_sources.ga.json');
+  // every folder compose mounts over the image: a file the build wrote under one of them is gone at run time
+  const mounted = ['ops/deploy/docker-compose.yml', 'ops/deploy/docker-compose.preview.yml']
+    .flatMap((p) => [...read(p).matchAll(/^\s+- [^\s:]+:(\/[^\s:]+)(?::ro)?\s*$/gm)].map((m) => m[1]));
+  assert.ok(mounted.includes('/ga'), 'the mount list was not read');
+  assert.deepEqual(mounted.filter((dir) => file.startsWith(`${dir}/`)), []);
 });

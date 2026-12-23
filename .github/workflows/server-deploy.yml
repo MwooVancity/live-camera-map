@@ -126,7 +126,7 @@ jobs:
           const read = async () => (await fetch(`https://${process.env.MAP_HOST}/api/layer-counts`)).json();
           let body = await read();
           if (body.warming?.includes('cctv')) { await new Promise((r) => setTimeout(r, 60000)); body = await read(); }
-          const count = body.counts?.cctv?.count;
+          const count = body.counts?.find((row) => row.layerId === 'cctv')?.count;
           console.log(`cameras: ${count}`);
           process.exit(count >= 5000 ? 0 : 1);
           EOF

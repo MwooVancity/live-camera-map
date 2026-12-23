@@ -1,7 +1,8 @@
 // Austin cameras showed nowhere (12-23): the engine reads data.austintexas.gov .../rows.json, which the portal now answers 410
 // "feature deprecated". The same dataset is open as /resource/b4k4-adkb.json (data/source-permissions.json austin-traffic-cameras).
 // At image build: read it, shape it as the old answer, let the ENGINE'S OWN loader turn it into cameras, and write them after our
-// Romania camera into the camera file (CCTV_SOURCES_FILE in gev-exclusion.env). A failure keeps the Romania camera and never stops the build.
+// Romania camera into the camera file (CCTV_SOURCES_FILE in gev-exclusion.env), inside the image at <engine>/config: NOT under /ga,
+// where the preview compose mounts the repo over whatever the build wrote. A failure keeps the Romania camera and never stops the build.
 // Usage: node austin-cameras.mjs <engine folder>
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -31,6 +32,6 @@ export async function cameraFile(engine, get = fetch) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const list = await cameraFile(process.argv[2]);
-  writeFileSync(new URL('./cctv_sources.ga.json', import.meta.url), JSON.stringify(list));
+  writeFileSync(join(process.argv[2], 'config/cctv_sources.ga.json'), JSON.stringify(list));
   console.log(`austin-cameras: ${list.length} cameras in the camera file`);
 }
