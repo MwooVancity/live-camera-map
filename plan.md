@@ -13,6 +13,7 @@ Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, 
 4. WAITING 2026-12-22 on: Lyft reply about the "Bluebikes" name (asked bike-data@lyft.com). Boston is live as "Boston bike share" (599 stations, one station card checked on a phone view 12-22).
 
 ## Later (does not block go-live; none can be fixed now)
+- 12-23 rivals used (godsviewai.com is the one owner means): theirs better at plane card, wind time slider, layer search with counts; cheap idea ours: count failed camera pictures, hide dead pins. Engine features: none unless owner asks.
 - 12-23 REA captures (CLI 7.2.0): our first 20 s fetch 130+ 3D model files before any tap, and 4 blocked calls (403). Argos map did not render headless, so no load comparison; godsview.ai does not resolve.
 - 12-23 rival check (argosatlas.com, godseyeview.ai; their maps need sign-in, not compared inside): loading screen says "Loading Google 3D Tiles" (false), live robots.txt 403, sprites/models not cached, first visit 14.2 MB. No search pages: noindex and owner choice.
 - 12-23: ALPR near Boston fixed, seen live (run 51448864312: 87 cameras, phone and desktop). Traffic is engine behavior (simulated without a key); GNSS works (faint). No "coming soon" labels unless owner insists. Test gap: not asserted that the engine still passes fetchImpl: tileFetchImpl.
