@@ -34,6 +34,7 @@ function configDifferences() {
   if (allowPinchZoom('<meta name="viewport" content="a, maximum-scale=1" />').includes('content="a"')) out.push('fix:pinch-zoom');
   if (rebrand('{id:"command-dock",class:"ui-scroll",').includes('role:')) out.push('fix:aria-and-headings');
   if (PRIVACY_LINK) out.push('style:privacy-link');
+  if (read('ops/deploy/rebrand-dist.mjs').includes('writeFileSync(join(dir, PHONE_HELP_FILE), PHONE_HELP_JS)')) out.push('owner:phone-help');
   if (BRAND.some(([, to]) => typeof to === 'function' && to('', 'u', 'e').includes(NO_PICTURE))) out.push('fix:no-picture-reason');
   if (rebrand('"LOAD FAILED"') !== '"LOAD FAILED"') out.push('fix:unavailable-wording');
   if (BRAND.length) out.push('rebrand:names-and-logo');

@@ -171,6 +171,39 @@ export const OUR_MARK = 'svg.eye>*{visibility:hidden}svg.eye{background:url(/log
 export const PHONE_LAYER_LIST = 'body.mobile-shell #left-panel-stack>.ui-panel:not(.collapsed){flex:0 0 auto!important;height:auto!important;max-height:none!important}body.mobile-shell #data-toggles{overflow:visible!important;overscroll-behavior:auto!important}';
 // owner 12-22: the Layers tab at the bottom left in bold green, so a new visitor finds the layer list
 export const GREEN_LAYERS_TAB = 'body.mobile-shell [data-mobile-sheet="layers"],body.mobile-shell [data-mobile-sheet="layers"] *{color:#2bff88!important;font-weight:800!important}body.mobile-shell [data-mobile-sheet="layers"]{box-shadow:inset 0 0 0 2px #2bff88;border-radius:12px}';
+// owner 12-22 ("do what's best"): phone help. No welcome card (the map and layer list come first); a Close button and the phone's
+// Back button shut an open panel; one button swaps the satellite picture for the engine's own street map (names and roads).
+// The share link keeps the camera in the address and reloads it on Back, so Back puts the current address back first.
+export const PHONE_HELP_FILE = 'ga-phone-help.js';
+export const PHONE_HELP_JS = `(() => {
+  try { if (!/[?&]welcome=1/.test(location.search)) sessionStorage.setItem('gev:first-run-mission-session:v1', 'dismissed'); } catch {}
+  let pushed = false, here = location.href;
+  const esc = () => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+  const open = () => !!document.body.getAttribute('data-mobile-sheet');
+  addEventListener('popstate', () => {
+    history.replaceState(history.state, '', here);
+    if (!pushed) return;
+    pushed = false;
+    if (open()) esc();
+  });
+  const start = () => {
+    const make = (id, text, act) => { const b = document.createElement('button'); b.id = id; b.type = 'button'; b.textContent = text; b.addEventListener('click', act); document.body.appendChild(b); return b; };
+    make('ga-close', '\\u2715 Close', esc);
+    const chip = (title) => document.querySelector('button[title="' + title + '"]');
+    const streets = () => chip('OSM')?.getAttribute('aria-pressed') === 'true';
+    const swap = make('ga-streets', 'Streets', () => { chip(streets() ? 'Esri Satellite' : 'OSM')?.click(); });
+    setInterval(() => {
+      here = location.href;
+      swap.textContent = streets() ? 'Satellite' : 'Streets';
+      swap.hidden = !chip('OSM');
+      if (open() && !pushed) { pushed = true; history.pushState(history.state, '', here); }
+      else if (!open() && pushed) { pushed = false; history.back(); }
+    }, 400);
+  };
+  if (document.body) start(); else addEventListener('DOMContentLoaded', start);
+})();
+`;
+export const PHONE_HELP_CSS = '#ga-close,#ga-streets{display:none;position:fixed;z-index:2000;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #fff6;background:#000d;color:#fff;font:600 15px/20px sans-serif}body.mobile-shell #ga-streets:not([hidden]){display:block;left:12px;top:88px}body.mobile-shell[data-mobile-sheet] #ga-close{display:block;left:12px;top:88px}body.mobile-shell[data-mobile-sheet] #ga-streets{display:none}@media (max-height:500px){body.mobile-shell[data-mobile-sheet] #ga-close{left:50%;top:30px;transform:translateX(-50%)}}';
 // owner 12-22: on a phone's first visit the layer list opens by itself, once. It presses the engine's own Layers tab, so new layers show up by themselves.
 // A separate file because the page's security header allows no inline script. Shared links and ?welcome=0 are left alone.
 export const FIRST_VISIT_FILE = 'ga-first-visit.js';
@@ -243,13 +276,14 @@ export function rebrandDist(dir) {
   const index = join(dir, 'index.html');
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
-    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_CARD}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${OUR_MARK}${PRIVACY_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
+    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${PHONE_HELP_CSS}${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_CARD}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${OUR_MARK}${PRIVACY_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
     else if (!html.includes('id="ga-no-voice"')) console.warn('rebrand-dist: index.html has no </head>; the AI buttons are NOT hidden');
   }
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
     writeFileSync(join(dir, FIRST_VISIT_FILE), FIRST_VISIT_JS);
-    if (!html.includes(FIRST_VISIT_FILE)) writeFileSync(index, html.replace('</head>', `<script src="/${FIRST_VISIT_FILE}" defer></script></head>`));
+    writeFileSync(join(dir, PHONE_HELP_FILE), PHONE_HELP_JS);
+    if (!html.includes(FIRST_VISIT_FILE)) writeFileSync(index, html.replace('</head>', `<script src="/${PHONE_HELP_FILE}" defer></script><script src="/${FIRST_VISIT_FILE}" defer></script></head>`));
   }
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
