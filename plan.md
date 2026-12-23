@@ -6,7 +6,6 @@ Host the engine. Check: side-by-side with the local engine (`node ops/reports/si
 0. WAITING 2026-12-23 on: Mike's phone test (item 8); deploy 51253378293 is live with bigger list buttons. Then: street names after a search, sideways layout, newcomer words, newly opened layers by finger; next batch: status button width (we narrow 82px to 56px), collapse size hits all panels, tap-size test reads engine tests.
 Order: deadlines, then what blocks go-live, then the rest. Put a new item in its place, not at the bottom.
 Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, and the five phone steps pass after a deploy: (1) first visit shows the layer list; (2) a layer on, tap a thing, off; (3) search a place and get there; (4) sideways, steps 1-3; (5) back to the start view. Other finds go to Later unless legal or security.
-5. Logs read 12-23 (run 51310865071): no adsb.lol error lines in 12 h; live /api/military 200, 105 aircraft. The server's keyless test curl timed out (app unaffected; cause not checked). GNSS log not covered by that workflow.
 7. OWNER paste the "Gods Atlas" Mapillary token into GitHub secret MAPILLARY_CLIENT_TOKEN, or leave street photos on KartaView.
 8. OWNER real phone test (the five phone steps, a camera, a news icon), then decide on "go live". ChatGPT round 3 12-23: NO-GO for the map (78 unclear sources on), GO for godsatlas.com pages (docs/chatgpt-prompts/2026-12-23-go-live-3-answer.md). Noindex until then.
 
@@ -47,4 +46,4 @@ Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, 
 - 12-22 camera pictures: only rows with image allowed are served (USGS, Iceland, Hong Kong); Luxembourg, Illinois, Spain, Singapore stay closed (image unverified, no owner approval). USGS pictures pass (deploy 51154673410; usgs-hivis-AK_Klehini answered 200 image/jpeg). Gap check red: 429 /api/flights; identity and journey skipped.
 - Owner 12-22, many-visitors audit: NO load test. Never fire traffic at the live map or any data provider (bans). Work it out from code, proxy limits, cache times, provider terms and logs already recorded.
 - 12-22 ENGINE FAULT, no good fix on our side: typing a place name and pressing Enter can fly somewhere else (engine does the same). "Back to start" exists: the top-left logo. London cameras: our env switch removed; dots only, pictures stay closed (unverified).
-- Open: military and GNSS 502 seen 12-22 needs the server engine log (item 5); desktop language button label mismatch (axe), not patched.
+- Military 502 (12-22): not seen 12-23 (live /api/military 200, 105 aircraft; no adsb.lol error lines, run 51310865071; a keyless server curl timed out, cause not checked). GNSS 502 not re-checked. Desktop language button label mismatch (axe), not patched.
