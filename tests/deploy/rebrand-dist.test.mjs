@@ -417,3 +417,9 @@ test('phone help: no welcome card, Close presses the open panel tab, history is 
   assert.deepEqual(clicked, ['button[data-mobile-sheet="layers"]', 'button[title="OSM"]']);
   assert.doesNotMatch(PHONE_HELP_JS, /popstate|pushState|replaceState|history/);
 });
+
+test('the phone swipe check runs on our deploy and can never block an engine update', () => {
+  const read = (p) => readFileSync(new URL(`../../.github/workflows/${p}`, import.meta.url), 'utf8');
+  assert.match(read('server-deploy.yml'), /id: smoke\s+if:[^\n]+\s+env:\s+PHONE_CHECK: '1'/);
+  assert.doesNotMatch(read('gev-update.yml'), /PHONE_CHECK/);
+});

@@ -143,6 +143,10 @@ jobs:
       - name: Open the live map in a browser
         id: smoke
         if: steps.gate.outputs.go == '1'
+        env:
+          PHONE_CHECK: '1' # swipe and tap the phone screen; gev-update leaves it unset, so it never holds an engine update
+        env:
+          PHONE_CHECK: '1' # swipe and tap the phone screen; gev-update leaves it unset, so it never holds an engine update
         run: |
           mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
           [ "${{ steps.pw-cache.outputs.cache-hit }}" = true ] || { npm init -y > /dev/null && npm i --no-audit --no-fund playwright-core@1.56.0; }
