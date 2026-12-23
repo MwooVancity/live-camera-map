@@ -1122,8 +1122,11 @@
       "contactType": "email",
       "contactSource": "https://www.ecdc.europa.eu/en/copyright; CDC not looked up 2026-12-07: address found on the contact page; emailed instead of the form.",
       "whatWeNeed": "display your health notices as a map layer with attribution on a free commercial site",
-      "status": "sent",
-      "sentAt": "2026-12-07"
+      "status": "answered",
+      "sentAt": "2026-12-07",
+      "answer": "no",
+      "answerQuote": "ECDC: \"You may incorporate ECDC’s epidemiological maps on your webpage as a quotation.\" \"Any use of ECDC's name or logo for commercial purposes is strictly prohibited.\" Health notices were not addressed; map boundaries and photos belong to third parties.",
+      "answeredAt": "2026-12-23"
     },
     {
       "id": "bhote-koshi-event-pack-vantor-imagery-crops-geopera-river-centerline",
