@@ -4,6 +4,7 @@ Host the engine. Check: side-by-side with the local engine (`node ops/reports/si
 
 ## Next
 1. WAITING 2026-12-23 on: the running finger-test agent (News, 4 USGS datasets; engine d5230ff2). Then redeploy: run 51385288018 is green but its gap check FAILED (502 /api/drone-airspace), so journey check did not run.
+2. WAITING 2026-12-23 on: a running agent finding why ALPR (Boston), traffic and GNSS look empty (owner: fix all, lazy way). ECDC answered: recorded.
 0. WAITING 2026-12-23 on: Mike's phone test (item 8); deploy 51253378293 is live with bigger list buttons. Then: street names after a search, sideways layout, newcomer words, newly opened layers by finger; next batch: status button width (we narrow 82px to 56px), collapse size hits all panels, tap-size test reads engine tests.
 Order: deadlines, then what blocks go-live, then the rest. Put a new item in its place, not at the bottom.
 Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, and the five phone steps pass after a deploy: (1) first visit shows the layer list; (2) a layer on, tap a thing, off; (3) search a place and get there; (4) sideways, steps 1-3; (5) back to the start view. Other finds go to Later unless legal or security.
