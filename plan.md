@@ -13,6 +13,7 @@ Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, 
 4. WAITING 2026-12-22 on: Lyft reply about the "Bluebikes" name (asked bike-data@lyft.com). Boston is live as "Boston bike share" (599 stations, one station card checked on a phone view 12-22).
 
 ## Later (does not block go-live; none can be fixed now)
+
 - Still off by the owner rule: paid (Google, TomTom, Liveuamap, World News, AI chat); forbidden (FL511, NYC DOT, Houston, DriveBC pictures, 511WI, 511 Alaska, adsbdb, Google News, three US imagery, 3D-Tiles camera heights).
 - Ground-heights row stays off: the heights come from Google 3D Tiles (forbidden).
 - Air-quality model field and Shinjuku pack: the engine ships no grid script and no pack file.
