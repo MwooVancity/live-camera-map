@@ -21,7 +21,7 @@ before(async () => {
   for (const port of [PORT, UP]) await new Promise((ok, no) => { const c = net.connect(port, '127.0.0.1'); c.on('connect', () => { c.destroy(); no(new Error('port ' + port + ' is already in use: a leftover server would answer instead of this config')); }); c.on('error', ok); });
   for (const d of ['conf', 'logs', 'temp']) mkdirSync(join(dir, d), { recursive: true });
   let conf = readFileSync(new URL('../../ops/proxy/nginx.allowlist.conf', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
-  for (const [a, b] of [['listen 8080;', `listen ${PORT};`], ['proxy_pass http://172.31.250.2:4173;', `proxy_pass http://127.0.0.1:${UP};`], ['access_log /dev/stdout;', 'access_log logs/access.log;'], ['proxy_cache_path /var/cache/nginx/frames', 'proxy_cache_path temp/frames']]) { assert.ok(conf.includes(a), 'conf line moved: ' + a); conf = conf.replace(a, b); }
+  for (const [a, b] of [['listen 8080;', `listen ${PORT};`], ['proxy_pass http://172.31.250.2:4173;', `proxy_pass http://127.0.0.1:${UP};`], ['access_log /dev/stdout;', 'access_log logs/access.log;'], ['proxy_cache_path /var/cache/nginx/frames', 'proxy_temp_path temp/proxy; proxy_cache_path temp/frames']]) { assert.ok(conf.includes(a), 'conf line moved: ' + a); conf = conf.replace(a, b); }
   writeFileSync(join(dir, 'conf/nginx.conf'), 'pid logs/nginx.pid;\nerror_log logs/error.log;\n' + conf);
   stub = http.createServer((q, r) => { hits++; r.setHeader('x-raw-url', q.url); r.end('UPSTREAM'); }).listen(UP);
   execFileSync(NGX, ['-p', dir, '-c', 'conf/nginx.conf', '-t'], { stdio: 'pipe' }); // throws when the binary is missing or the config is bad
