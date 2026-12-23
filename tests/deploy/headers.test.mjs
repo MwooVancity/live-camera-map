@@ -100,7 +100,7 @@ test('failing fixtures: each defect is caught', () => {
 
 test('the self-hosted proxy cache rule does not touch this site\'s paths', () => {
   const nginx = readFileSync(new URL('../../ops/proxy/nginx.allowlist.conf', import.meta.url), 'utf8');
-  const rule = nginx.match(/map "\$upstream_status \$uri" \$cache_ctl \{[\s\S]*?\n  \}/)[0];
+  const rule = nginx.match(/map "\$is_page \$upstream_status \$uri" \$cache_ctl \{[\s\S]*?\n  \}/)[0];
   assert.ok(!/_astro|fonts|\/data\//.test(rule), 'proxy cache map names only the map engine /assets/ files');
 });
 
@@ -114,13 +114,14 @@ test('spare addresses are noindex in the headers file and the real domain never 
 // 12-17: renamed engine files (rebrand-dist adds -ga<8 hex>, a content hash) got no-cache; the year-long rule must match them.
 test('nginx year-long cache rule matches renamed and plain hashed assets, not unhashed ones', () => {
   const conf = readFileSync(new URL('../../ops/proxy/nginx.allowlist.conf', import.meta.url), 'utf8');
-  const m = /"~(\^200 \/assets\/[^"]+)" "public, max-age=31536000, immutable"/.exec(conf);
+  const m = /"~(\^0 200 \/assets\/[^"]+)" "public, max-age=31536000, immutable"/.exec(conf);
   assert.ok(m, 'cache rule present');
   const re = new RegExp(m[1].replace(/\\\\/g, '\\'));
-  assert.ok(re.test('200 /assets/index-NDH4N-Qp-gaa5df1891.js'), 'renamed file (live 12-17)');
-  assert.ok(re.test('200 /assets/index-NDH4N-Qp.js'), 'plain hashed file');
-  assert.ok(!re.test('200 /assets/logo.svg'), 'unhashed file stays default');
-  assert.ok(!re.test('404 /assets/index-NDH4N-Qp-gaa5df1891.js'), 'never cache a 404');
+  assert.ok(re.test('0 200 /assets/index-NDH4N-Qp-gaa5df1891.js'), 'renamed file (live 12-17)');
+  assert.ok(re.test('0 200 /assets/index-NDH4N-Qp.js'), 'plain hashed file');
+  assert.ok(!re.test('0 200 /assets/logo.svg'), 'unhashed file stays default');
+  assert.ok(!re.test('0 404 /assets/index-NDH4N-Qp-gaa5df1891.js'), 'never cache a 404');
+  assert.ok(!re.test('1 200 /assets/index-NDH4N-Qp.js'), 'never cache the app page under an asset name');
 });
 
 import('node:test').then(({ test }) => test('the map proxy tells browsers to use https only', async () => {

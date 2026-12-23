@@ -484,5 +484,15 @@ test('loading text, robots file and model caching', async () => {
   assert.equal(m.ROBOTS_TXT, 'User-agent: *\nAllow: /\n');
   const nginx = readFileSync(new URL('../../ops/proxy/nginx.allowlist.conf', import.meta.url), 'utf8');
   assert.match(nginx, /\/robots\[\.\]txt/);
-  assert.match(nginx, /"~\^200 \/\(models\|sprites\)\/" "public, max-age=86400";/);
+  assert.match(nginx, /"~\^0 200 \/\(models\|sprites\)\/" "public, max-age=86400";/);
+});
+
+test('a missing file answered with the app page is never cached', async () => {
+  const { readFileSync } = await import('node:fs');
+  const nginx = readFileSync(new URL('../../ops/proxy/nginx.allowlist.conf', import.meta.url), 'utf8');
+  assert.match(nginx, /map \$upstream_http_content_type \$is_page \{ default 0; "~\^text\/html" 1; \}/);
+  const rules = [...nginx.matchAll(/"~(\^[^"]+)" "public, max-age=/g)].map((m) => new RegExp(m[1]));
+  assert.equal(rules.length, 2);
+  assert.ok(rules.some((r) => r.test('0 200 /models/fleet/a.glb')));
+  for (const r of rules) assert.ok(!r.test('1 200 /models/zz-missing.glb') && !r.test('1 200 /assets/index-AbCdEf12.js'));
 });
