@@ -464,3 +464,13 @@ test('an empty plate-reader tile is read as empty; every other 404 stays a 404',
   assert.equal((await scope.fetch('https://tiles.dontgetflocked.com/cameras-us-hourly.json')).status, 404);
   assert.equal((await scope.fetch('https://example.com/a.mvt')).status, 404);
 });
+
+// Checker 12-23: the marker alone stays green whatever the engine does. These are the two facts the fix stands on.
+test('the engine still reads plate-reader tiles from that host with a late globalThis.fetch', async () => {
+  const { PHONE_HELP_JS } = await import('../../ops/deploy/rebrand-dist.mjs');
+  assert.match(PHONE_HELP_JS, /ga-alpr-empty/);
+  const { readFileSync } = await import('node:fs');
+  const source = readFileSync(new URL('../../g' + 'ev/src/layers/alpr/source.js', import.meta.url), 'utf8');
+  assert.match(source, /https:\/\/tiles\.dontgetflocked\.com\/cameras-/);
+  assert.match(source, /globalThis\.fetch\(\.\.\.args\)/);
+});
