@@ -503,6 +503,15 @@ test('phone pills hide over menus, mirror in Arabic, sideways list leaves the ma
   const { readFileSync } = await import('node:fs');
   assert.match(m.PHONE_HELP_CSS, /body:has\(#loading-screen:not\(\.hidden\),#locale-picker\.is-open,/);
   assert.match(m.PHONE_HELP_CSS, /html\[dir=rtl\] body\.mobile-shell #ga-privacy/);
-  assert.match(m.SIDEWAYS_FIXES, /--mobile-sheet-max-height:60dvh/);
   assert.match(readFileSync(new URL('../../site/src/layouts/Base.astro', import.meta.url), 'utf8'), /class="open-map" href="\/"/);
+});
+
+// checker 12-23: CI went red because the built-map list still named a string we had changed. Catch that here.
+test('every CSS string the built-map check requires is one we still write', async () => {
+  const m = await import('../../ops/deploy/rebrand-dist.mjs');
+  const { readFileSync } = await import('node:fs');
+  const must = readFileSync(new URL('../../ops/deploy/check-built-map.mjs', import.meta.url), 'utf8');
+  const height = /--mobile-sheet-max-height:calc\(100dvh - (\d+)px\)/.exec(m.SIDEWAYS_FIXES);
+  assert.ok(height && must.replaceAll('\\', '').includes(`--mobile-sheet-max-height:calc(100dvh - ${height[1]}px)`));
+  assert.match(m.PHONE_HELP_CSS, /\}html\[dir=rtl\] body\.mobile-shell #ga-privacy\{left:auto;right:72px\}@media/);
 });

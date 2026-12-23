@@ -40,7 +40,7 @@ body > header:not(#x) .dock { display: flex; align-items: center; gap: 12px; fle
 body > header:not(#x) a.brand { display: inline-flex; align-items: center; gap: 10px; font: 500 1.05rem var(--font-mono); letter-spacing: 0.32em; text-transform: uppercase; color: var(--fg); }
 body > header:not(#x) a.brand::before { content: ''; width: 46px; height: 32px; background: url(/logo.svg) center / contain no-repeat; }
 body > header:not(#x) a.brand b { color: var(--cta); font-weight: 500; }
-body > header:not(#x) .dock a.open-map { margin-left: auto; flex: none; padding: 10px 14px; border: 1px solid var(--cta); border-radius: 12px; color: var(--cta); font-weight: 600; text-decoration: none; }
+body > header:not(#x) .dock a.open-map { margin-left: auto; flex: none; display: inline-flex; align-items: center; padding: 0 14px; border: 1px solid var(--cta); border-radius: 12px; color: var(--cta); font-weight: 600; text-decoration: none; }
 /* search field = omnibar field: no box of its own inside the dock (search-field.css:12-16), placeholder #dde2ea (omnibar-dock.css:195) */
 /* solid engine menu surface (foundation.css:45): glass inside the glass bar cannot blur, the page showed through the results (12-20) */
 
