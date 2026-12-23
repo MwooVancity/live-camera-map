@@ -496,3 +496,13 @@ test('a missing file answered with the app page is never cached', async () => {
   assert.ok(rules.some((r) => r.test('0 200 /models/fleet/a.glb')));
   for (const r of rules) assert.ok(!r.test('1 200 /models/zz-missing.glb') && !r.test('1 200 /assets/index-AbCdEf12.js'));
 });
+
+// 12-23 lost visitor (menus): our pill over loading and menus, Arabic collisions, sideways list over the whole map, no way back from text pages.
+test('phone pills hide over menus, mirror in Arabic, sideways list leaves the map, text pages open the map', async () => {
+  const m = await import('../../ops/deploy/rebrand-dist.mjs');
+  const { readFileSync } = await import('node:fs');
+  assert.match(m.PHONE_HELP_CSS, /body:has\(#loading-screen:not\(\.hidden\),#locale-picker\.is-open,/);
+  assert.match(m.PHONE_HELP_CSS, /html\[dir=rtl\] body\.mobile-shell #ga-privacy/);
+  assert.match(m.SIDEWAYS_FIXES, /--mobile-sheet-max-height:60dvh/);
+  assert.match(readFileSync(new URL('../../site/src/layouts/Base.astro', import.meta.url), 'utf8'), /class="open-map" href="\/"/);
+});
