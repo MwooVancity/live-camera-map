@@ -7,7 +7,6 @@ Host the engine. Check: side-by-side with the local engine (`node ops/reports/si
 Order: deadlines, then what blocks go-live, then the rest. Put a new item in its place, not at the bottom.
 Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, and the five phone steps pass after a deploy: (1) first visit shows the layer list; (2) a layer on, tap a thing, off; (3) search a place and get there; (4) sideways, steps 1-3; (5) back to the start view. Other finds go to Later unless legal or security.
 1. OWNER before 2026-12-24: turn on GitHub two-factor (github.com/settings/security) or the account is restricted.
-3. WAITING 2026-12-22 on: adsb.lol key (they replied yes; form and verify email sent 12-22). Then OWNER pastes it as GitHub secret ADSBLOL_API_KEY; CLAUDE adds the x-api-key header on our side. Unproven that a key lifts the name block.
 5. WAITING 2026-12-23 on: a day of server logs to exist. CLAUDE then reads them.
 6. OWNER say yes or no: a privacy link on the map.
 7. OWNER paste the "Gods Atlas" Mapillary token into GitHub secret MAPILLARY_CLIENT_TOKEN, or leave street photos on KartaView.
@@ -16,6 +15,7 @@ Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, 
 4. WAITING 2026-12-22 on: Lyft reply about the "Bluebikes" name (asked bike-data@lyft.com). Boston is live as "Boston bike share" (599 stations, one station card checked on a phone view 12-22).
 
 ## Later (does not block go-live)
+- 12-23 military flights back with our adsb.lol key (live /api/military 200, 137 aircraft, run 51204560828). Free key: 1,000 a day; answers shared 3 minutes.
 - 12-23 docked camera view shows "Frame unavailable", not the licence reason (engine keeps only live frame kinds); calling the drawing live would be false.
 - 12-22 tap test of 35 layers: camera cards give no reason for a missing picture and re-ask a refused frame; ship bridge view unusable on phone; search lands very low; LOAD FAILED banner stays (military).
 - Dams blank over Hoover: engine data has no Hoover Dam. Radar 503 and terrain 502 not reproduced (single tries 200): read the server log before any fix. .gev-cache has no volume.
