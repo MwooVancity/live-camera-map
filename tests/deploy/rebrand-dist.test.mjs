@@ -515,3 +515,9 @@ test('every CSS string the built-map check requires is one we still write', asyn
   assert.ok(height && must.replaceAll('\\', '').includes(`--mobile-sheet-max-height:calc(100dvh - ${height[1]}px)`));
   assert.match(m.PHONE_HELP_CSS, /\}html\[dir=rtl\] body\.mobile-shell #ga-privacy\{left:auto;right:72px\}@media/);
 });
+
+test('the tagline replaces a translated value written in backticks, in both cases', async () => {
+  const { rebrand } = await import('../../ops/deploy/rebrand-dist.mjs');
+  assert.equal(rebrand('"Your window to the world":`Das Fenster zur Welt`,x:1'), '"Live planes, ships and cameras":`Live planes, ships and cameras`,x:1');
+  assert.equal(rebrand('"YOUR WINDOW TO THE WORLD":`DAS FENSTER ZUR WELT`'), '"LIVE PLANES, SHIPS AND CAMERAS":`LIVE PLANES, SHIPS AND CAMERAS`');
+});

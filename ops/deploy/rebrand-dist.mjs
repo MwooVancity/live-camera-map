@@ -17,7 +17,6 @@ export const BRAND = [
   [/God('|&#39;|&#x27;|’|\\')s Eye(?: View)?(?![\w-])/g, (_, q) => `God${q}s Atlas`], // keeps the original apostrophe form, so quoting in HTML/JS stays valid
   [/NO PLACE LEFT BEHIND/g, 'LIVE PLANES, SHIPS AND CAMERAS'],
   // translations are keyed by the English text: after the key above is renamed, its translated value ("KEIN ORT BLEIBT ZURÜCK"...) still showed (audit 12-13)
-  [/("LIVE PLANES, SHIPS AND CAMERAS"\s*:\s*)"[^"]*"/g, '$1"LIVE PLANES, SHIPS AND CAMERAS"'],
   [/ENTER GOD MODE/g, 'EXPLORE THE MAP'],
   [/Live spatial intelligence in the browser\./g, 'Official traffic cameras and live world data on one map.'],
   // ships come from Open Waters since 12-13 (AISSTREAM_URL in compose); their permission asks for this exact credit (data/source-permissions.json openwaters-ais)
@@ -41,7 +40,6 @@ export const BRAND = [
   [/(class:`title-accent`\},)`VIEW`/g, '$1`ATLAS`'],
   // new engine tagline (seen in the 12-16 browser-run screenshot, SPEC S28)
   [/YOUR WINDOW TO THE WORLD/g, 'LIVE PLANES, SHIPS AND CAMERAS'], [/Your window to the world/g, 'Live planes, ships and cameras'],
-  [/("Live planes, ships and cameras"\s*:\s*)"[^"]*"/g, '$1"Live planes, ships and cameras"'],
   [/("title-accent"\},")VIEW"/g, '$1ATLAS"'], [/(<span class="title-accent">)VIEW(<\/span>)/g, '$1ATLAS$2'],
   [/(\("b",null,")VIEW"/g, '$1ATLAS"'], [/<b>VIEW<\/b>/g, '<b>ATLAS</b>'],
   // 12-22 lost-visitor pass: the news source label is in backticks in the built script, so the old quoted rule missed it
@@ -91,6 +89,8 @@ BRAND.push([/(kind:(["'`])xyz\2,url:[\w$]+\.urlTemplate,)/g, (_, spec) => `${spe
 BRAND.push([/&&String\(([\w$]+)\)\.startsWith\((?:[\w$]+|(["'`])news:\2)\)/g, (claim, id) => `${claim}&&!/^news:(country|hotspot|developing):/.test(${id})`]);
 // News: a country with no exact spot was a numbered badge; tapping it opened no story (empty card, then a key notice, 12-23).
 // Draw those reports as ordinary story markers instead: the engine's own marker tap opens the story.
+// checker 12-23: built language files write their values in backticks, so the tagline stayed old in 13 languages. Any quote, either case.
+BRAND.push([/((["'`])(Live planes, ships and cameras|LIVE PLANES, SHIPS AND CAMERAS)\2\s*:\s*)(["'`])(?:\\[\s\S]|(?!\4)[^\\])*\4/g, '$1$4$3$4']);
 // 12-23 (rival check): the loading screen promised Google 3D tiles, which this map never loads. Values first, then the key.
 BRAND.push([/("Loading Google 3D Tiles\.\.\.":)"(?:[^"\\]|\\.)*"/g, '$1"Loading the map..."']);
 BRAND.push([/Loading Google 3D Tiles\.\.\./g, 'Loading the map...']);
