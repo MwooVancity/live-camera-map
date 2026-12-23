@@ -169,6 +169,8 @@ export const OUR_MARK = 'svg.eye>*{visibility:hidden}svg.eye{background:url(/log
 // 12-22 (rule 6): on a phone the engine squeezes the Data Layers box, so its rows spill out under Tools and Authoring. Let the box be as tall as its list.
 // 12-22: the full-height box left the inner list a scroll box with nothing to scroll that still held every swipe (overscroll contain).
 export const PHONE_LAYER_LIST = 'body.mobile-shell #left-panel-stack>.ui-panel:not(.collapsed){flex:0 0 auto!important;height:auto!important;max-height:none!important}body.mobile-shell #data-toggles{overflow:visible!important;overscroll-behavior:auto!important}';
+// 12-22 lost-visitor touch test: controls 16-22px high were changed by accident. Finger size on phones, in the layer list only.
+export const PHONE_TAP_SIZE = 'body.mobile-shell :is(.data-toggle-chip,.data-auto-chip){min-height:32px;padding-left:10px;padding-right:10px}body.mobile-shell .data-toggle-btn{min-height:36px;min-width:56px}body.mobile-shell :is(.layer-finder__btn,.panel-collapse-btn){min-height:40px;min-width:40px}';
 // owner 12-22: the Layers tab at the bottom left in bold green, so a new visitor finds the layer list
 export const GREEN_LAYERS_TAB = 'body.mobile-shell [data-mobile-sheet="layers"],body.mobile-shell [data-mobile-sheet="layers"] *{color:#2bff88!important;font-weight:800!important}body.mobile-shell [data-mobile-sheet="layers"]{box-shadow:inset 0 0 0 2px #2bff88;border-radius:12px}';
 // owner 12-22 ("do what's best"): phone help. No welcome card (the map and layer list come first); a Close button that presses
@@ -264,7 +266,7 @@ export function rebrandDist(dir) {
   const index = join(dir, 'index.html');
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
-    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${PHONE_HELP_CSS}${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_CARD}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${OUR_MARK}${PRIVACY_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
+    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${PHONE_HELP_CSS}${PHONE_TAP_SIZE}${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_CARD}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${OUR_MARK}${PRIVACY_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
     else if (!html.includes('id="ga-no-voice"')) console.warn('rebrand-dist: index.html has no </head>; the AI buttons are NOT hidden');
   }
   if (existsSync(index)) {

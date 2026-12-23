@@ -440,3 +440,10 @@ test('phone help buttons hide in every full-screen mode of the engine and in emb
   const hide = /:is\(([^)]+)\) :is\(#ga-close,#ga-streets\)\{display:none!important\}/.exec(PHONE_HELP_CSS)[1];
   for (const n of names) assert.ok(hide.split(',').includes(`.${n}`), n);
 });
+
+test('layer list controls are finger sized on phones; the engine still uses those class names', async () => {
+  const { PHONE_TAP_SIZE } = await import('../../ops/deploy/rebrand-dist.mjs');
+  const dir = new URL('../../gev/src/', import.meta.url);
+  const all = readdirSync(dir, { recursive: true }).filter((f) => /\.(js|vue)$/.test(f)).map((f) => readFileSync(new URL(String(f).replaceAll('\\', '/'), dir), 'utf8')).join('');
+  for (const [, name] of PHONE_TAP_SIZE.matchAll(/\.((?:data|layer|panel)-[a-z_-]+)/g)) assert.ok(all.includes(name), name);
+});
