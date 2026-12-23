@@ -204,3 +204,9 @@ test('gev keeps .gev-cache and .gev-logs on named volumes, and the map image mak
   }
   assert.doesNotMatch(image, /^USER /m); // inherits USER node from the engine image, so mkdir is node-owned
 });
+
+// 12-23: our own camera file silently switched off ~7,350 cameras.
+test('a camera file never replaces the live camera packs', () => {
+  const env = read('ops/deploy/gev-exclusion.env');
+  if (/^CCTV_SOURCES_FILE=./m.test(env)) assert.match(env, /^CCTV_FORCE_AUSTIN=1\r?$/m);
+});
