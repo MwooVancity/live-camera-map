@@ -49,6 +49,7 @@ function configDifferences() {
   if (rebrand('((t=e.pins)==null?void 0:t.length)>0&&e.pins.every(n=>n.precision==="country")').includes('ga-news-pins')) out.push('fix:news-country-badges');
   if (rebrand('basin:nt("Basin"),value:nt("Index")').includes('ga-reading')) out.push('fix:reading-label');
   if (read('ops/deploy/rebrand-dist.mjs').includes('ga-alpr-empty')) out.push('fix:alpr-empty-tiles');
+  if (rebrand('t("Loading Google 3D Tiles...")').includes('Loading the map')) out.push('fix:loading-text');
   if (rebrand('??`dam`,x:e.globeDotsLimit??0,').includes('??1000')) out.push('style:dam-dots');
   return out;
 }
@@ -98,4 +99,8 @@ test('the gauge label fix is listed with its reason', () => {
 
 test('the plate-reader fix is listed with its reason', () => {
   assert.equal(JSON.parse(readFileSync(new URL('../../data/engine-differences.json', import.meta.url), 'utf8')).differences['fix:alpr-empty-tiles']?.reason, 'broken');
+});
+
+test('the loading text fix is listed with its reason', () => {
+  assert.equal(JSON.parse(readFileSync(new URL('../../data/engine-differences.json', import.meta.url), 'utf8')).differences['fix:loading-text']?.reason, 'broken');
 });

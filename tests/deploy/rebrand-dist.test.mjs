@@ -474,3 +474,15 @@ test('the engine still reads plate-reader tiles from that host with a late globa
   assert.match(source, /https:\/\/tiles\.dontgetflocked\.com\/cameras-/);
   assert.match(source, /tileFetchImpl = \(\.\.\.args\) => globalThis\.fetch\(\.\.\.args\)/);
 });
+
+// 12-23 rival check: false Google text, a refused robots.txt, and models fetched again on every visit.
+test('loading text, robots file and model caching', async () => {
+  const m = await import('../../ops/deploy/rebrand-dist.mjs');
+  const { readFileSync } = await import('node:fs');
+  const out = m.rebrand('{"Loading Google 3D Tiles...":"Chargement de Google 3D Tiles"};t("Loading Google 3D Tiles...")');
+  assert.equal(out, '{"Loading the map...":"Loading the map..."};t("Loading the map...")');
+  assert.equal(m.ROBOTS_TXT, 'User-agent: *\nAllow: /\n');
+  const nginx = readFileSync(new URL('../../ops/proxy/nginx.allowlist.conf', import.meta.url), 'utf8');
+  assert.match(nginx, /\/robots\[\.\]txt/);
+  assert.match(nginx, /"~\^200 \/\(models\|sprites\)\/" "public, max-age=86400";/);
+});

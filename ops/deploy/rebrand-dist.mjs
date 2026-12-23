@@ -91,6 +91,9 @@ BRAND.push([/(kind:(["'`])xyz\2,url:[\w$]+\.urlTemplate,)/g, (_, spec) => `${spe
 BRAND.push([/&&String\(([\w$]+)\)\.startsWith\((?:[\w$]+|(["'`])news:\2)\)/g, (claim, id) => `${claim}&&!/^news:(country|hotspot|developing):/.test(${id})`]);
 // News: a country with no exact spot was a numbered badge; tapping it opened no story (empty card, then a key notice, 12-23).
 // Draw those reports as ordinary story markers instead: the engine's own marker tap opens the story.
+// 12-23 (rival check): the loading screen promised Google 3D tiles, which this map never loads. Values first, then the key.
+BRAND.push([/("Loading Google 3D Tiles\.\.\.":)"(?:[^"\\]|\\.)*"/g, '$1"Loading the map..."']);
+BRAND.push([/Loading Google 3D Tiles\.\.\./g, 'Loading the map...']);
 // 12-23 (finger test): the card calls every `value` "Index" (an air-quality word), so a river level read "INDEX 4.46".
 BRAND.push([/(basin:([\w$]+)\((["'`])Basin\3\),value:\2\()(["'`])Index\4\)/g, '$1"Reading"/*ga-reading*/)']);
 BRAND.push([/\(\(([\w$]+)=([\w$]+)\.pins\)==null\?void 0:\1\.length\)>0&&\2\.pins\.every\(\(?([\w$]+)\)?=>\3\.precision===(["'`])country\4\)/g, '!1/*ga-news-pins*/']);
@@ -178,6 +181,8 @@ export const GREEN_LAYERS_TAB = 'body.mobile-shell [data-mobile-sheet="layers"],
 // owner 12-22 ("do what's best"): phone help. No welcome card (the map and layer list come first); a Close button that presses
 // the open panel's own tab; one button swaps the satellite picture for the engine's own street map (names and roads).
 // Back-button handling was tried and removed: it broke share links.
+// Crawlers must be able to read the noindex header, so nothing is disallowed; the header keeps the map out of search.
+export const ROBOTS_TXT = 'User-agent: *\nAllow: /\n';
 export const PHONE_HELP_FILE = 'ga-phone-help.js';
 export const PHONE_HELP_JS = `(() => {
   // ga-alpr-empty (12-23, all screen sizes): the plate-reader host answers 404 for a tile with no cameras, and the engine then drops the whole view (Boston). Read it as empty.
@@ -282,6 +287,7 @@ export function rebrandDist(dir) {
     const html = readFileSync(index, 'utf8');
     writeFileSync(join(dir, FIRST_VISIT_FILE), FIRST_VISIT_JS);
     writeFileSync(join(dir, PHONE_HELP_FILE), PHONE_HELP_JS);
+    writeFileSync(join(dir, 'robots.txt'), ROBOTS_TXT);
     if (!html.includes(FIRST_VISIT_FILE)) writeFileSync(index, html.replace('</head>', `<script src="/${PHONE_HELP_FILE}" defer></script><script src="/${FIRST_VISIT_FILE}" defer></script></head>`));
   }
   if (existsSync(index)) {
