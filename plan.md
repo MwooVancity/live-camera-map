@@ -3,7 +3,7 @@
 Host the engine. Check: side-by-side with the local engine (`node ops/reports/side-by-side.mjs`). Rules: CLAUDE.md. History: git.
 
 ## Next
-0. WAITING 2026-12-23 on: Mike's phone test (item 8); no deploy while he tests. Then: use the newly opened layers on live (library imagery, ALPR/roads, flight trails, bike share) and look at the 12-23 weak-layer rules and sideways/pinch layout by picture.
+0. WAITING 2026-12-23 on: Mike's phone test (item 8), deploy 51249634114 (swipe fix, Close, Streets, no welcome card). Then: street names after a search, small tap targets, sideways layout, newcomer words, the newly opened layers on live.
 Order: deadlines, then what blocks go-live, then the rest. Put a new item in its place, not at the bottom.
 Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, and the five phone steps pass after a deploy: (1) first visit shows the layer list; (2) a layer on, tap a thing, off; (3) search a place and get there; (4) sideways, steps 1-3; (5) back to the start view. Other finds go to Later unless legal or security.
 5. WAITING 2026-12-23 on: a day of server logs to exist. CLAUDE then reads them.
