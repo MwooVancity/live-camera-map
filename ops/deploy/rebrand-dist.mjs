@@ -89,9 +89,9 @@ BRAND.push([/(=(["'`])strong\2,[\w$]+=)100(?=[,;])/g, (_, start) => `${start}50`
 BRAND.push([/(kind:(["'`])xyz\2,url:[\w$]+\.urlTemplate,)/g, (_, spec) => `${spec}tileSize:128,`]);
 // News: a tap on a country badge or hotspot also opened an empty card, because the layer claimed those ids for Context. Only news ids start so.
 BRAND.push([/&&String\(([\w$]+)\)\.startsWith\((?:[\w$]+|(["'`])news:\2)\)/g, (claim, id) => `${claim}&&!/^news:(country|hotspot|developing):/.test(${id})`]);
-// News: a country badge tap switched to the Local list, which needs a paid-plan key: "NEWS 0 ... add it in Provider Settings" (12-23).
-// It now stays on the list that holds the badge's reports, and on a phone opens the closed Context sheet with the engine's own tab.
-BRAND.push([/\.setParams\(\{filters:\{section:(["'`])local\1\}\}\)/g, '.setParams({filters:{section:$1conflicts$1}}),document.body.classList.contains("mobile-shell")&&!document.body.hasAttribute("data-mobile-sheet")&&document.querySelector(\'button[data-mobile-sheet="context"]\')?.click()']);
+// News: a country with no exact spot was a numbered badge; tapping it opened no story (empty card, then a key notice, 12-23).
+// Draw those reports as ordinary story markers instead: the engine's own marker tap opens the story.
+BRAND.push([/([\w$]+)\.pins\?\.length>0&&\1\.pins\.every\(\(?([\w$]+)\)?=>\2\.precision===(["'`])country\3\)/g, '!1/*ga-news-pins*/']);
 // Dams (706 worldwide) showed nothing from far out: draw them all as dots there. Anchored on the dam glyph, so data centres stay as they are.
 BRAND.push([/(\?\?(["'`])dam\2,[\s\S]{0,700}?\.globeDotsLimit\?\?)0(?![\d.])/g, (_, dams) => `${dams}1000`]);
 // the engine stops pinch zoom, so small text cannot be enlarged

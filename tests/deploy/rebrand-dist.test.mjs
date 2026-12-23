@@ -337,7 +337,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` o=`strong`,i=50, urlTemplate,tileSize:128, &&!/^news:(country|hotspot|developing):/.test(e) .globeDotsLimit??1000 section:`conflicts`}}),document.body.classList.contains("mobile-shell") .news-readout__sections{display:none';
+const LANDED = 'class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` o=`strong`,i=50, urlTemplate,tileSize:128, &&!/^news:(country|hotspot|developing):/.test(e) .globeDotsLimit??1000 /*ga-news-pins*/ .news-readout__sections{display:none';
 
 test('weak layers: cloud default, sharp overlay tiles, no empty news card, dam dots; the engine still has each', () => {
   const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
@@ -355,14 +355,13 @@ test('weak layers: cloud default, sharp overlay tiles, no empty news card, dam d
   assert.match(gev('data/infrastructure.js'), /\?\? 'dam',[\s\S]{0,700}globeDotsLimit: damStyle\.globeDotsLimit \?\? 0/);
 });
 
-test('a news country tap stays on the list with stories and opens it on a phone; the engine still has that tap', () => {
-  const run = (s) => BRAND.reduce((t, [re, to]) => t.replace(re, to), s);
-  const tap = new Function('layer', 'focus', 'document', run('layer.setParams({filters:{section:`local`}}),focus()'));
-  const taps = (classes, sheet) => { let n = 0; tap({ setParams() {} }, () => {}, { body: { classList: { contains: (c) => classes.includes(c) }, hasAttribute: () => sheet }, querySelector: () => ({ click: () => n++ }) }); return n; };
-  assert.match(run('layer.setParams({filters:{section:`local`}})'), /section:`conflicts`/);
-  assert.deepEqual([taps(['mobile-shell'], false), taps(['mobile-shell'], true), taps([], false)], [1, 0, 0]);
-  assert.match(readFileSync(new URL('../../gev/src/layers/news/index.js', import.meta.url), 'utf8'), /layer\.setParams\(\{ filters: \{ section: 'local' \} \}\);\s+focusAround\(group\.lon, group\.lat\);/);
-  assert.match(readFileSync(new URL('../../gev/src/ui/news/NewsFeed.vue', import.meta.url), 'utf8'), /class="news-readout__sections"/);
+test('country-level news draws as story markers, not badges; the engine still has that rule', () => {
+  const run = (t) => BRAND.reduce((x, [re, to]) => x.replace(re, to), t);
+  const countryOnly = new Function(`return ${run('e=>e.pins?.length>0&&e.pins.every(e=>e.precision===`country`)')}`)();
+  assert.equal(countryOnly({ pins: [{ precision: 'country' }] }), false);
+  const gev = (p) => readFileSync(new URL(`../../gev/src/${p}`, import.meta.url), 'utf8');
+  assert.match(gev('layers/news/model.js'), /report\.pins\?\.length > 0 &&\s+report\.pins\.every\(\(pin\) => pin\.precision === 'country'\);/);
+  assert.match(gev('ui/news/NewsFeed.vue'), /class="news-readout__sections"/);
 });
 
 test('the built-map check fails when the ATLAS wordmark, our logo or the green Layers tab did not land', async () => {

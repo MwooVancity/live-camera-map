@@ -13,7 +13,7 @@ export const MUST_MATCH = [
   /urlTemplate,tileSize:128,/, // sharp sea marks and ski pistes
   /&&!\/\^news:\(country\|hotspot\|developing\):\/\.test\(/, // no empty card on a news badge
   /\.globeDotsLimit\?\?1000/, // dam dots from far out
-  /section:["'`]conflicts["'`]\}\}\),document\.body\.classList\.contains\("mobile-shell"\)/, // news country tap stays on the list that has stories, and opens it on a phone
+  /\/\*ga-news-pins\*\//, // country-level news draws as tappable story markers
   /\.news-readout__sections\{display:none/,
 ];
 // the old name with any apostrophe (plain, escaped, curly, HTML entity), as written or in capitals; ids such as gods-eye-view stay
