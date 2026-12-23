@@ -3,14 +3,11 @@
 Host the engine. Check: side-by-side with the local engine (`node ops/reports/side-by-side.mjs`). Rules: CLAUDE.md. History: git.
 
 ## Next
-0. WAITING 2026-12-23 on: the running workflow agents (checker, deploy, lost-user pass).
-   - CLAUDE then: owner 12-23 "turn everything on" is built (data/owner-approvals.json decisions). Use each newly opened layer on live, phone first (camera pictures and video, library imagery, ALPR/roads, place search, flight trails, bike share); read the server log for 403/429. Not yet used on live.
-   - Built 12-23, not deployed: pinch zoom, sideways list and search, phone bridge view, ARIA and heading, stronger built-map check (first real build is CI), engine cache and log volumes (no Docker run). After the deploy check these, London camera dots and the TfL link.
+0. WAITING 2026-12-23 on: Mike's phone test (item 8); no deploy while he tests. Then: use the newly opened layers on live (library imagery, ALPR/roads, flight trails, bike share) and look at the 12-23 weak-layer rules and sideways/pinch layout by picture.
 Order: deadlines, then what blocks go-live, then the rest. Put a new item in its place, not at the bottom.
 Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, and the five phone steps pass after a deploy: (1) first visit shows the layer list; (2) a layer on, tap a thing, off; (3) search a place and get there; (4) sideways, steps 1-3; (5) back to the start view. Other finds go to Later unless legal or security.
 1. OWNER before 2026-12-24: turn on GitHub two-factor (github.com/settings/security) or the account is restricted.
 5. WAITING 2026-12-23 on: a day of server logs to exist. CLAUDE then reads them.
-6. OWNER say yes or no: a privacy link on the map.
 7. OWNER paste the "Gods Atlas" Mapillary token into GitHub secret MAPILLARY_CLIENT_TOKEN, or leave street photos on KartaView.
 8. OWNER real phone test (the five phone steps, a camera, a news icon), then decide on "go live". ChatGPT round 3 12-23: NO-GO for the map (78 unclear sources on), GO for godsatlas.com pages (docs/chatgpt-prompts/2026-12-23-go-live-3-answer.md). Noindex until then.
 
