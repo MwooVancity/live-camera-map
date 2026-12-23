@@ -13,6 +13,7 @@ Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, 
 4. WAITING 2026-12-22 on: Lyft reply about the "Bluebikes" name (asked bike-data@lyft.com). Boston is live as "Boston bike share" (599 stations, one station card checked on a phone view 12-22).
 
 ## Later (does not block go-live; none can be fixed now)
+- 12-23 menu finds still open (ours): sideways the list covers the map; Arabic sideways the Streets pill covers Stories; 4 small tap targets; Sources links by colour only; map blocks our visit counter.
 - 12-23 rivals the owner means: godseyeview.ai (globe via its /santa page) and argosatlas.com. godsviewai.com is another site, NOT meant. Santa: countdown, replay, ride-along, share. Argos: nearby-camera list; cheap idea: hide camera pins whose picture keeps failing.
 - 12-23 REA captures (CLI 7.2.0): our first 20 s fetch 130+ 3D model files before any tap, and 4 blocked calls (403). Argos map did not render headless, so no load comparison; godsview.ai does not resolve.
 - 12-23 rival check (argosatlas.com, godseyeview.ai; their maps need sign-in, not compared inside): loading screen says "Loading Google 3D Tiles" (false), live robots.txt 403, sprites/models not cached, first visit 14.2 MB. No search pages: noindex and owner choice.
