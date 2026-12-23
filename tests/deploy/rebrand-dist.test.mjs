@@ -1,7 +1,7 @@
 // A rebranded asset must get a new name, or Cloudflare keeps serving the old copy for a year (12-13 ships credit).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync, existsSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync, existsSync, copyFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -330,8 +330,48 @@ test('no language offers the chat we do not have in the search box, and nothing 
 test('the built-map check catches the old name in every written form, not ids or our name', async () => {
   const { problems, MUST } = await import('../../ops/deploy/check-built-map.mjs');
   const d = mkdtempSync(join(tmpdir(), 'cbm-'));
-  const found = (s) => { writeFileSync(join(d, 'a.js'), `${MUST.join('\n')}\n${s}`); return problems(d).length; };
+  copyFileSync(new URL('../../site/public/logo.svg', import.meta.url), join(d, 'logo.svg'));
+  const found = (s) => { writeFileSync(join(d, 'a.js'), `${MUST.join('\n')}\n${LANDED}\n${s}`); return problems(d).length; };
   for (const s of ["God's Eye", "God\\'s Eye", 'God’s Eye', 'God&#39;s Eye', 'God&#x27;s Eye', 'God&apos;s Eye', 'God&rsquo;s Eye', "GOD'S EYE", 'GOD’S EYE']) assert.equal(found(s), 1, s);
   assert.equal(found("God's Atlas gods-eye-view GodsEye"), 0);
+  rmSync(d, { recursive: true, force: true });
+});
+
+const LANDED = 'class:`title-accent`},`ATLAS` role:`group` "aria-level":`2`';
+
+test('the built-map check fails when the ATLAS wordmark, our logo or the green Layers tab did not land', async () => {
+  const { problems, MUST } = await import('../../ops/deploy/check-built-map.mjs');
+  const d = mkdtempSync(join(tmpdir(), 'cbm2-'));
+  const run = (must, landed, logo) => {
+    writeFileSync(join(d, 'index.html'), '<span class="title-accent">ATLAS</span>');
+    writeFileSync(join(d, 'a.js'), `${must.join('\n')}\n${landed}`);
+    if (logo) copyFileSync(new URL('../../site/public/logo.svg', import.meta.url), join(d, 'logo.svg'));
+    else writeFileSync(join(d, 'logo.svg'), '<svg>engine eye</svg>');
+    return problems(d).join('\n');
+  };
+  assert.equal(run(MUST, LANDED, true), '');
+  assert.match(run(MUST, LANDED.replace('`ATLAS`', '`VIEW`'), true), /title-accent/);
+  assert.match(run(MUST, LANDED, false), /logo\.svg/);
+  assert.match(run(MUST.filter((m) => !m.includes('#2bff88')), LANDED, true), /2bff88/);
+  rmSync(d, { recursive: true, force: true });
+});
+
+test('phone finds: pinch zoom allowed, sideways list and search, bridge view, ARIA role and heading level', async () => {
+  const { rebrandDist, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE } = await import('../../ops/deploy/rebrand-dist.mjs');
+  const gev = (p) => readFileSync(new URL('../../gev/' + p, import.meta.url), 'utf8');
+  const d = mkdtempSync(join(tmpdir(), 'phone-'));
+  writeFileSync(join(d, 'index.html'), gev('index.html'));
+  rebrandDist(d);
+  const html = readFileSync(join(d, 'index.html'), 'utf8');
+  assert.match(html, /content="width=device-width, initial-scale=1\.0"/);
+  assert.ok(html.includes(SIDEWAYS_FIXES) && html.includes(PHONE_BRIDGE));
+  // the engine still has what the CSS points at
+  const css = gev('src/ui/styles/mobile-shell.css'), bridge = gev('src/ui/views/CockpitView.vue');
+  assert.ok(css.includes('--mobile-sheet-max-height'));
+  for (const part of ['cockpit-help', 'cockpit-compass-tape', 'cockpit-horizon-guide']) assert.ok(bridge.includes(part), part);
+  assert.equal(rebrand('{id:`command-dock`,class:`ui-scroll`,"aria-label":x}'), '{id:`command-dock`,class:`ui-scroll`,role:`group`,"aria-label":x}');
+  assert.equal(rebrand('k={class:"view-context__title"}'), 'k={class:"view-context__title","aria-level":"2"}');
+  assert.match(gev('src/ui/views/CommandDockView.vue'), /<div id="command-dock" class="ui-scroll" :aria-label=/);
+  assert.match(gev('src/ui/views/panels/ViewContext.vue'), /<h3 class="view-context__title">/);
   rmSync(d, { recursive: true, force: true });
 });

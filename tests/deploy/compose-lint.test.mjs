@@ -193,3 +193,14 @@ test('the map serves the engine camera layer as it is: no camera file of ours', 
   const y = readFileSync(new URL('../../ops/deploy/docker-compose.preview.yml', import.meta.url), 'utf8') + readFileSync(new URL('../../ops/deploy/docker-compose.yml', import.meta.url), 'utf8');
   assert.doesNotMatch(y, /CCTV_SOURCES_FILE|CCTV_FORCE_AUSTIN|ga-cameras/);
 });
+
+// The engine writes its disk caches and server logs under /app: without volumes every recreate starts cold and loses the log.
+test('gev keeps .gev-cache and .gev-logs on named volumes, and the map image makes both folders as node', () => {
+  const c = parse(read('ops/deploy/docker-compose.yml')), image = read('ops/deploy/map.Dockerfile');
+  for (const n of ['gev-cache', 'gev-logs']) {
+    assert.ok(c.services.gev.volumes?.includes(`${n}:/app/.${n}`), `${n} not mounted`);
+    assert.ok(n in (c.volumes || {}), `${n} not declared`);
+    assert.match(image, new RegExp(`^RUN mkdir -p .*/app/\\.${n}`, 'm'));
+  }
+  assert.doesNotMatch(image, /^USER /m); // inherits USER node from the engine image, so mkdir is node-owned
+});

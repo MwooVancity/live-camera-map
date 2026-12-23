@@ -3,7 +3,9 @@
 Host the engine. Check: side-by-side with the local engine (`node ops/reports/side-by-side.mjs`). Rules: CLAUDE.md. History: git.
 
 ## Next
-0. CLAUDE after deploy: owner 12-23 "turn everything on" is built (data/owner-approvals.json decisions). Use each newly opened layer on live, phone first (camera pictures and video, library imagery, ALPR/roads, place search, flight trails, bike share); read the server log for 403/429. Not yet used on live.
+0. WAITING 2026-12-23 on: the running workflow agents (checker, deploy, lost-user pass).
+   - CLAUDE then: owner 12-23 "turn everything on" is built (data/owner-approvals.json decisions). Use each newly opened layer on live, phone first (camera pictures and video, library imagery, ALPR/roads, place search, flight trails, bike share); read the server log for 403/429. Not yet used on live.
+   - Built 12-23, not deployed: pinch zoom, sideways list and search, phone bridge view, ARIA and heading, stronger built-map check (first real build is CI), engine cache and log volumes (no Docker run). After the deploy check these, London camera dots and the TfL link.
 Order: deadlines, then what blocks go-live, then the rest. Put a new item in its place, not at the bottom.
 Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, and the five phone steps pass after a deploy: (1) first visit shows the layer list; (2) a layer on, tap a thing, off; (3) search a place and get there; (4) sideways, steps 1-3; (5) back to the start view. Other finds go to Later unless legal or security.
 1. OWNER before 2026-12-24: turn on GitHub two-factor (github.com/settings/security) or the account is restricted.
@@ -14,24 +16,14 @@ Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, 
 
 4. WAITING 2026-12-22 on: Lyft reply about the "Bluebikes" name (asked bike-data@lyft.com). Boston is live as "Boston bike share" (599 stations, one station card checked on a phone view 12-22).
 
-## Later (does not block go-live)
-- 12-23 still off: paid (Google, TomTom, Liveuamap, World News, AI chat); forbidden (FL511, NYC DOT, Houston, DriveBC pictures, 511WI, 511 Alaska, adsbdb routes, Google News, Grand Forks/Lee/New Orleans imagery, Google 3D-Tiles camera heights).
-- 12-23 not switchable: air-quality model field (no grid files; the engine ships no script to bake them), Shinjuku pack (file not in engine).
-- Do NOT run ops/audit/build-inventory.mjs: hand rows (Wisconsin, Alaska 511 and maybe others) exist only in source-permissions.json and would be dropped.
-- 12-23 military flights back with our adsb.lol key (live /api/military 200, 137 aircraft, run 51204560828). Free key: 1,000 a day; answers shared 3 minutes.
-- 12-23 docked camera view shows "Frame unavailable", not the licence reason (engine keeps only live frame kinds); calling the drawing live would be false.
-- 12-22 tap test of 35 layers: camera cards give no reason for a missing picture and re-ask a refused frame; ship bridge view unusable on phone; search lands very low; LOAD FAILED banner stays (military).
-- Dams blank over Hoover: engine data has no Hoover Dam. Radar 503 and terrain 502 not reproduced (single tries 200): read the server log before any fix. .gev-cache has no volume.
-- 12-22 five steps on live: pass (sideways re-run after the card fix). Step 2: tapping a thing never tested. A welcome-card tap during the first seconds of loading did nothing once. Sideways the layer list shows about one row.
-- 12-22 audits (emulated): Lighthouse desktop accessibility 89, best practices 92, SEO 66 (noindex, wanted). Slow phone (4x CPU, Fast 4G): map ready in 13 s, 36 files, 5.4 MB. Desktop first visit looks right.
-- Engine page blocks pinch zoom of text (user-scalable=no), one bad ARIA label, heading order.
-- Server: the proxy rate limit covers only news, air quality, Mapillary; other routes rely on engine caches. No load test (owner). CSP allows unsafe-eval (engine).
-- http:// is not redirected to https (Cloudflare "Always Use HTTPS").
-- Typing a place name plus Enter can fly elsewhere (engine does the same).
-- Sideways: buttons sit over search suggestions.
-- No reminder to run pictures after a layer fix.
-- London dots: no picture on tap, no link to TfL; ground-heights licence row is off though owner-approved.
-- Built-map check misses some looks (logo, wordmark, green tab).
+## Later (does not block go-live; none can be fixed now)
+- Still off by the owner rule: paid (Google, TomTom, Liveuamap, World News, AI chat); forbidden (FL511, NYC DOT, Houston, DriveBC pictures, 511WI, 511 Alaska, adsbdb, Google News, three US imagery, 3D-Tiles camera heights).
+- Ground-heights row stays off: the heights come from Google 3D Tiles (forbidden).
+- Air-quality model field and Shinjuku pack: the engine ships no grid script and no pack file.
+- Docked camera says "Frame unavailable", not the licence reason: the engine keeps only live frame kinds.
+- Dams blank over Hoover: the engine data has no Hoover Dam.
+- Engine: search lands very low; name plus Enter can fly elsewhere; an early welcome-card tap can do nothing; CSP needs unsafe-eval.
+- Sideways, the Stories button sits over the Smart layers switch: a test requires Stories to stay visible.
 
 ## Facts to keep
 - Before any ads: switch off the non-commercial sources (data/owner-approvals.json, data/source-permissions.json); Open Waters is ad-free only.
@@ -51,10 +43,6 @@ Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, 
 - Open engine-update work (backlog): ops/engine-needs.md.
 - 12-22 full phone pass (emulated; agent scratchpad/visitor): 429 flights; chat 403; Tools boxes over list; name+Enter flies to wrong place (engine too); London cameras empty; landscape layout broken; military+GNSS 502; traffic "SIMULATED".
 - 12-22 camera pictures: only rows with image allowed are served (USGS, Iceland, Hong Kong); Luxembourg, Illinois, Spain, Singapore stay closed (image unverified, no owner approval). USGS pictures pass (deploy 51154673410; usgs-hivis-AK_Klehini answered 200 image/jpeg). Gap check red: 429 /api/flights; identity and journey skipped.
-- 12-22 flights work with the OpenSky client (deploy 51159332317, 0 unexplained; live 11.3K). Phone layer-list overlap: fix built, check on live after its deploy.
 - Owner 12-22, many-visitors audit: NO load test. Never fire traffic at the live map or any data provider (bans). Work it out from code, proxy limits, cache times, provider terms and logs already recorded.
-- 12-22 phone layer list fixed, proven live (deploy 51166787857, panel as tall as its list, nothing drawn over). Keyboard fix 0861f148 failed its checker (engine handles the keyboard itself) and is reverted; next try must hide time bar and corner buttons while typing.
-- 12-22 green Layers tab deploying (51173491318). Layer list opens once on a first phone visit: built (owner: easiest and most helpful); welcome card text still says Press / and Click.
-- 12-22 first-visit list deployed (51177604315). Six more fixes built (sideways, keyboard tabs, Ask the map rows, news label, welcome text, traffic note); military and GNSS 502 needs the server engine log, adsb.lol proxy lines.
 - 12-22 ENGINE FAULT, no good fix on our side: typing a place name and pressing Enter can fly somewhere else (engine does the same). "Back to start" exists: the top-left logo. London cameras: our env switch removed; dots only, pictures stay closed (unverified).
-- 12-22 security first look (headers and config only): no open port but loopback, engine publishes none, CSP, nosniff and frame DENY present. Gaps to judge in the audit: no HSTS header on live; CSP allows unsafe-eval; the proxy rate limit covers only news, air quality and Mapillary.
+- Open: military and GNSS 502 seen 12-22 needs the server engine log (item 5); desktop language button label mismatch (axe), not patched.

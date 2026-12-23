@@ -76,6 +76,15 @@ BRAND.push([/(["'`])LOAD FAILED\1/g, '$1TEMPORARILY UNAVAILABLE$1']);
 // 12-23: the map had no way to the privacy page. Top bar gap on a phone; left of the language button on a desktop; the credits stay clear.
 export const PRIVACY_CSS = '#ga-privacy{position:fixed;right:104px;bottom:14px;z-index:20;padding:4px 6px;border-radius:6px;background:#000a;color:#fff;font:12px/16px sans-serif}body.mobile-shell #ga-privacy{left:72px;top:calc(env(safe-area-inset-top) + 22px);right:auto;bottom:auto}';
 export const PRIVACY_LINK = '<a id="ga-privacy" href="https://godsatlas.com/privacy/" target="_blank" rel="noopener">Privacy</a>';
+// 12-23 phone finds. Sideways the layer sheet showed about one row, and the top buttons sat over the search suggestions.
+export const SIDEWAYS_FIXES = '@media (max-height:500px) and (pointer:coarse){body.mobile-shell{--mobile-sheet-max-height:calc(100dvh - 72px)!important}body.mobile-shell:has(#gev-omnibar.has-results,.omnibar-has-results) :is(#top-center-actions,#corner-actions,#locale-picker,#gev-stories){visibility:hidden!important}}';
+// Ship bridge view on a phone: instruments, panels and credits printed over each other. Name, vision, speed, heading, course, radar and exit stay.
+export const PHONE_BRIDGE = '@media (max-width:720px),(max-height:500px) and (pointer:coarse){body.cockpit-bridge :is(.cockpit-help,#cockpit-utility-controls,#cockpit-speed-rim,#cockpit-signal-stream,.cockpit-horizon-guide,#cockpit-compass-tape,.cockpit-compass-marker,.cockpit-position-readout,.cockpit-visor-status){display:none!important}body.cockpit-bridge #gev-credits{top:84px!important;bottom:auto!important}}@media (max-width:720px){body.cockpit-bridge .cockpit-compass{translate:0 -40px}}';
+// Screen readers: the dock had a label but no role, and the Context title skipped a heading level (attribute only, so its style stays).
+BRAND.push([/\{id:(["'`])command-dock\1,class:(["'`])ui-scroll\2,/g, '$&role:$1group$1,']);
+BRAND.push([/\{class:(["'`])view-context__title(?: view-context__title--place)?\1(?=\})/g, '$&,"aria-level":$12$1']);
+// the engine stops pinch zoom, so small text cannot be enlarged
+export const allowPinchZoom = (html) => html.replace(/(<meta name="viewport" content="[^"]*?),\s*maximum-scale=1(?![\d.])/, '$1');
 export function rebrand(text) { return BRAND.reduce((s, [re, to]) => s.replace(re, to), text); }
 // 12-21: translated text still said GEV. Only in the language files, and only inside a translated value ("english":"value"):
 // keys must keep matching the code, and an all-caps setting name such as GEV_PREFER_CODEX_OAUTH is not the brand.
@@ -220,7 +229,7 @@ export function rebrandDist(dir) {
   const index = join(dir, 'index.html');
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
-    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_CARD}${GREEN_LAYERS_TAB}${OUR_MARK}${PRIVACY_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
+    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_CARD}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${OUR_MARK}${PRIVACY_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
     else if (!html.includes('id="ga-no-voice"')) console.warn('rebrand-dist: index.html has no </head>; the AI buttons are NOT hidden');
   }
   if (existsSync(index)) {
@@ -232,6 +241,7 @@ export function rebrandDist(dir) {
     const html = readFileSync(index, 'utf8');
     if (!html.includes('id="ga-privacy"')) writeFileSync(index, html.replace('</body>', `${PRIVACY_LINK}</body>`));
   }
+  if (existsSync(index)) writeFileSync(index, allowPinchZoom(readFileSync(index, 'utf8')));
   // owner 12-16: our logo, never the engine's eye (SPEC S28)
   const OUR_LOGO = new URL('../../site/public/logo.svg', import.meta.url);
   for (const f of ['logo.svg', 'favicon.svg']) if (existsSync(join(dir, f))) copyFileSync(OUR_LOGO, join(dir, f));

@@ -37,6 +37,10 @@ services:
     # OpenSky (worldwide flights) is reachable since 2026-12-14: owner approval while the site is free with no ads (data/owner-approvals.json).
     # Before any ads or paid feature: put these back to block it again (tests/exclusion checks the approval):
     #   extra_hosts: ["opensky-network.org:127.0.0.1", "auth.opensky-network.org:127.0.0.1"]
+    # Engine disk caches and server logs outlive a recreate. map.Dockerfile makes both folders owned by node.
+    volumes:
+      - gev-cache:/app/.gev-cache
+      - gev-logs:/app/.gev-logs
     # NO ports: only the proxy container can reach gev:4173 over the private network.
     expose:
       - "4173"
@@ -98,6 +102,10 @@ services:
       - proxy
     networks:
       - private
+
+volumes:
+  gev-cache:
+  gev-logs:
 
 # Ordinary bridge, not `internal`: GEV must reach the public weather/data APIs. It still has no published port.
 networks:

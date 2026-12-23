@@ -1,5 +1,5 @@
 {
-  "note": "Hand-read licence rows for sources that are NOT in gev/DATA_SOURCES.md. ops/audit/build-inventory.mjs appends these to data/source-permissions.json (and sets `enabled` with tests/licensing/gate.mjs), so regenerating never drops them. Every row needs the licence text quoted and a URL.",
+  "note": "Hand-read licence rows for sources that are NOT in gev/DATA_SOURCES.md. data/source-permissions.json is the hand-edited source (nothing regenerates it): add or change a row there; tests/licensing/gate.mjs decides `enabled`. Every row needs the licence text quoted and a URL.",
   "sources": [
     {
       "id": "caltrans-lcs",

@@ -9,6 +9,8 @@ FROM ${BASE}
 # without them the built map has no Mapillary layer and no framing rule. All public by design (gev/SECURITY.md); no secrets here.
 ARG MAPILLARY_CLIENT_TOKEN=
 ARG GEV_EMBED_FRAME_ANCESTORS=
+# Mount points of the named volumes (docker-compose.yml): a new volume copies their owner, so node can write.
+RUN mkdir -p /app/.gev-cache /app/.gev-logs
 COPY --chown=node:node ops/deploy /ga/ops/deploy
 COPY --chown=node:node site/public/logo.svg /ga/site/public/logo.svg
 # rebrand-dist renames to God's Atlas, removes

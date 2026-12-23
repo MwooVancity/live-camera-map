@@ -2,7 +2,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 export const MAX_REVIEW_AGE_DAYS = 180;
-// Licence wording that restricts commercial use. Shared by ops/audit/build-inventory.mjs (classifier) and the owner-approval check below (B6/B7).
+// Licence wording that restricts commercial use. Used by the owner-approval check below (B6/B7).
 export const RESTRICT_RE = /non-?commercial|cc by-nc|by-nc|personal use|written agreement|needs an agreement|research use only|not licensed|written permission|proprietary|subscription|your own (api )?key|bring your own/i;
 const APPROVALS = fileURLToPath(new URL('../../data/owner-approvals.json', import.meta.url));
 // Recorded owner approval; null when the file is gone (then every allowed_per_owner row closes).
@@ -20,7 +20,7 @@ export function isEnabled(s, today = new Date(), approvals = loadApprovals()) {
     if (s.ownerApprovedAt !== approvals.approvedAt && !own) return false;
   }
   else if (s.commercialStatus !== 'allowed_per_doc') return false; // unknown, restricted, anything else: closed
-  if (!s.attribution || !String(s.attribution).trim() || /^[-—n/a\s]*$/i.test(String(s.attribution))) return false; // a dash or n/a is no attribution (same rule as build-inventory)
+  if (!s.attribution || !String(s.attribution).trim() || /^[-—n/a\s]*$/i.test(String(s.attribution))) return false; // a dash or n/a is no attribution
   if (!s.provenance || !String(s.provenance).trim()) return false;
   if (!s.licence || !String(s.licence).trim()) return false;
   const t = Date.parse(s.reviewedAt);

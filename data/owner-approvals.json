@@ -2,7 +2,7 @@
   "approvedAt": "2026-11-24",
   "by": "Mike (owner), in chat 2026-11-24: \"Everything is confirmed approved. I want everything in gev\"",
   "scope": "Every row whose commercialStatus is unknown (licence unclear in the doc). NEVER a restricted row and never a mustNotShip row: ads make the site commercial, so non-commercial and agreement-only data stays closed until the licensor allows it. Exception: a sources[] entry of kind noncommercial (owner 2026-12-21), only while the site has no ads or revenue.",
-  "doc": "Read by ops/audit/build-inventory.mjs. An approved row becomes commercialStatus allowed_per_owner and is enabled only if it also has attribution, provenance, licence text and a review date. Roll back by deleting this file and regenerating. Per-source approvals (sources[]): a row whose ownerApprovedAt differs from approvedAt is open only when an entry here has the same id AND the same date (tests/licensing/gate.mjs); an entry never opens another source.",
+  "doc": "Read by tests/licensing/gate.mjs. An approved row becomes commercialStatus allowed_per_owner and is enabled only if it also has attribution, provenance, licence text and a review date. Roll back by deleting this file and setting enabled to false on the allowed_per_owner rows in data/source-permissions.json. Per-source approvals (sources[]): a row whose ownerApprovedAt differs from approvedAt is open only when an entry here has the same id AND the same date (tests/licensing/gate.mjs); an entry never opens another source.",
   "sources": [
     {
       "id": "telegeography-submarine-cable-map-712-cables-1-917-landing-points",
