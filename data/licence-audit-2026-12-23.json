@@ -1,0 +1,1349 @@
+{
+ "note": "Terms read 12-23 for every live source that rested only on owner approval. Verdicts are not yet applied to source-permissions.json. Quotes mostly via a summarising fetch tool: re-check wording before copying into a row.",
+ "results": [
+  {
+   "id": "opensky-network",
+   "verdict": "unclear",
+   "quote": "The API lets you retrieve live airspace information for research and non-commerical purposes.",
+   "url": "https://openskynetwork.github.io/opensky-api/",
+   "condition": "Terms page returned 403, not re-read. A search summary says live products need a written licence even if non-profit (not verified on the page), so likely prohibited.",
+   "what_breaks_if_off": "Flights layer loses OpenSky positions; adsb.lol or other flight source remains if configured."
+  },
+  {
+   "id": "adsbdb-api-adsbdb-com",
+   "verdict": "prohibited",
+   "quote": "The flight route data is the work of David Taylor, Edinburgh and Jim Mason, Glasgow, and may not be copied, published, or incorporated into other databases without the explicit permission of David J Taylor, Edinburgh.",
+   "url": "https://raw.githubusercontent.com/mrjackwills/adsbdb/main/README.md",
+   "condition": "Applies to route data; no terms found for the aircraft data either way.",
+   "what_breaks_if_off": "Aircraft cards lose route (origin/destination) and adsbdb aircraft details."
+  },
+  {
+   "id": "planespotters-net-api-planespotters-net-pub-photos-hex-hex",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://www.planespotters.net/photo/api",
+   "condition": "API page and terms page returned 403. Search summaries suggest hotlink with photographer credit and link; not verified.",
+   "what_breaks_if_off": "Aircraft cards lose photos."
+  },
+  {
+   "id": "aisstream-io",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://aisstream.io/documentation",
+   "condition": "No terms found.",
+   "what_breaks_if_off": "Live ship positions from AISStream disappear."
+  },
+  {
+   "id": "the-space-devs-launch-library-2-v2-3",
+   "verdict": "permitted",
+   "quote": "You are free to use the data in any way, shape, or form, and share what you create with it.",
+   "url": "https://raw.githubusercontent.com/TheSpaceDevs/Tutorials/main/faqs/faq_TSD.md",
+   "condition": "Do not forward without adding value; attribution encouraged; 15 keyless calls/hour.",
+   "what_breaks_if_off": "Launches layer."
+  },
+  {
+   "id": "esri-world-imagery-arcgis-online-tile-service",
+   "verdict": "unclear",
+   "quote": "This work is licensed under the Esri Master License Agreement.",
+   "url": "https://www.arcgis.com/sharing/rest/content/items/10df2279f9684e4a9f6a7f08febac2a9?f=json",
+   "condition": "MLA not read for keyless public use. Esri website terms allow 'your own noncommercial external purposes unless otherwise specified' with attribution (https://www.esri.com/en-us/legal/terms/web-site-service), but the item names a different agreement. No offline tile export.",
+   "what_breaks_if_off": "Satellite imagery basemap."
+  },
+  {
+   "id": "environment-and-climate-change-canada-msc-geomet-ogc-api",
+   "verdict": "permitted",
+   "quote": "The Information Provider grants you a worldwide, royalty-free, perpetual, non-exclusive licence to use the Information, including for commercial purposes, subject to the terms below.",
+   "url": "https://raw.githubusercontent.com/ECCC-MSC/open-data/master/docs/licence/readme_en.md",
+   "condition": "Credit 'Data Source: Environment and Climate Change Canada' or the licence statement; link licence.",
+   "what_breaks_if_off": "Canadian weather data."
+  },
+  {
+   "id": "s2-underground-ghostmaps-github-com-s2underground-ghostmaps",
+   "verdict": "permitted",
+   "quote": "S2 Underground © 2025 by S2A1 is licensed under CC BY-NC-SA 4.0",
+   "url": "https://github.com/s2underground/GhostMaps",
+   "condition": "Non-commercial, attribution, share-alike. Off before any ads.",
+   "what_breaks_if_off": "GhostMaps layers."
+  },
+  {
+   "id": "news-server-gev-news-origin-optional-none-by-default",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "gev/DATA_SOURCES.md:48",
+   "condition": "No provider: publisher content, no terms. Already off (data/engine-differences.json env:GEV_NEWS_ORIGIN).",
+   "what_breaks_if_off": "Nothing; already off."
+  },
+  {
+   "id": "gdelt-2-0-events-and-gkg-data-gdeltproject-org-gdeltv2-no-key-used-only-without-",
+   "verdict": "permitted",
+   "quote": "any use or redistribution of the data must include a citation to the GDELT Project and a link to this website",
+   "url": "https://www.gdeltproject.org/about.html",
+   "condition": "Datasets free for any use; cite and link GDELT; linked articles keep publishers' terms.",
+   "what_breaks_if_off": "News/events layer."
+  },
+  {
+   "id": "inaturalist-api-api-inaturalist-org-v2-observations-v1-grid-z-x-y-grid-json",
+   "verdict": "permitted",
+   "quote": "as long as they properly attribute it to you and use it for non-commercial purposes.",
+   "url": "https://help.inaturalist.org/en/support/solutions/articles/151000175695-what-are-licenses-how-can-i-update-the-licenses-on-my-content-",
+   "condition": "Per-record CC licence; non-commercial, credit each; all-rights-reserved items link only. Site terms page returned 403, not read.",
+   "what_breaks_if_off": "Wildlife layer."
+  },
+  {
+   "id": "open-meteo",
+   "verdict": "permitted",
+   "quote": "The data obtained through the API is provided under the terms of the CC-BY 4.0 licence",
+   "url": "https://open-meteo.com/en/terms",
+   "condition": "Free API non-commercial only (no ads/subscriptions), <10,000 calls/day; linked attribution.",
+   "what_breaks_if_off": "Air quality and weather effects."
+  },
+  {
+   "id": "gdelt-project-doc-2-0",
+   "verdict": "permitted",
+   "quote": "any use or redistribution of the data must include a citation to the GDELT Project and a link to this website",
+   "url": "https://www.gdeltproject.org/about.html",
+   "condition": "Cite and link GDELT; article content stays publishers'.",
+   "what_breaks_if_off": "GDELT DOC article search."
+  },
+  {
+   "id": "city-of-austin-open-data",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://data.austintexas.gov/stories/s/ranj-cccq",
+   "condition": "Terms page text did not load (script page).",
+   "what_breaks_if_off": "Austin traffic cameras."
+  },
+  {
+   "id": "txdot-its-its-txdot-gov",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://www.txdot.gov/about/disclaimer.html",
+   "condition": "No reuse grant found.",
+   "what_breaks_if_off": "Texas traffic cameras."
+  },
+  {
+   "id": "city-of-tallinn-ristmikud-tallinn-ee",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://ristmikud.tallinn.ee/",
+   "condition": "Site timed out; no terms found.",
+   "what_breaks_if_off": "Tallinn cameras."
+  },
+  {
+   "id": "transpordiamet-tarktee",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://tarktee.transpordiamet.ee/",
+   "condition": "No licence found for camera images.",
+   "what_breaks_if_off": "Estonian road cameras."
+  },
+  {
+   "id": "stadt-warendorf-webcam",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://webcam.warendorf.de/",
+   "condition": "Site failed certificate check; no terms found.",
+   "what_breaks_if_off": "Warendorf webcam."
+  },
+  {
+   "id": "caltrans-cwwp2-dot-ca-gov",
+   "verdict": "permitted",
+   "quote": "In general, information presented on this website, unless otherwise indicated, is considered in the public domain.",
+   "url": "https://dot.ca.gov/conditions-of-use",
+   "condition": "Some photos may be separately copyrighted.",
+   "what_breaks_if_off": "California cameras."
+  },
+  {
+   "id": "deldot-video-deldot-gov",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://deldot.gov/",
+   "condition": "No terms found.",
+   "what_breaks_if_off": "Delaware camera streams."
+  },
+  {
+   "id": "tfl-open-data-jamcams",
+   "verdict": "permitted",
+   "quote": "TfL grants You a worldwide, royalty-free, perpetual, non-exclusive Licence to use the Information subject to the conditions below",
+   "url": "https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service",
+   "condition": "Show 'Powered by TfL Open Data' and the OS data statement.",
+   "what_breaks_if_off": "London JamCams."
+  },
+  {
+   "id": "servei-catal-de-tr-nsit-ajuntament-de-barcelona-ajuntament-de-terrassa",
+   "verdict": "permitted",
+   "quote": "per a tot el món i sense cap limitació temporal",
+   "url": "https://web.gencat.cat/ca/generalitat/dades-indicadors/dades-obertes/llicencies",
+   "condition": "Licence allows reuse, distribution, derivatives; cite 'Generalitat de Catalunya'. Barcelona/Terrassa-supplied cameras not separately checked.",
+   "what_breaks_if_off": "Catalonia cameras."
+  },
+  {
+   "id": "king-county-road-services-services-arcgis-com-king-county-gis",
+   "verdict": "permitted",
+   "quote": "you are hereby permitted by King County to copy, distribute, and otherwise use the information with one exception",
+   "url": "https://kingcounty.gov/en/dept/kcit/data-information-services/gis-center/about/terms-conditions-copyrights",
+   "condition": "Exception: no selling. Partner-city cameras not separately checked.",
+   "what_breaks_if_off": "King County cameras."
+  },
+  {
+   "id": "wsdot-data-wsdot-wa-gov",
+   "verdict": "permitted",
+   "quote": "The data or images are displayed for informational purposes.",
+   "url": "https://wsdot.wa.gov/about/policies/use-travel-information",
+   "condition": "Page allows third-party display without separate approval: informational, unaltered, 'Camera image provided by WSDOT', no endorsement; Traveler Information Policy applies.",
+   "what_breaks_if_off": "Washington cameras."
+  },
+  {
+   "id": "hong-kong-transport-department-data-gov-hk",
+   "verdict": "permitted",
+   "quote": "for both commercial and non-commercial purposes on a free-of-charge basis",
+   "url": "https://data.gov.hk/en/terms-and-conditions",
+   "condition": "Identify source and ownership; credit Government and DATA.GOV.HK; indemnity.",
+   "what_breaks_if_off": "Hong Kong cameras."
+  },
+  {
+   "id": "webcam-romania-giroc-webcamromania-ro-w4-webcamromania-ro",
+   "verdict": "unclear",
+   "quote": "Fluxurile video aparțin proprietarilor originali.",
+   "url": "https://webcamromania.ro/termeni-si-conditii/",
+   "condition": "Streams belong to original owners; no redistribution grant; text copying needs written consent.",
+   "what_breaks_if_off": "Giroc webcam."
+  },
+  {
+   "id": "statens-vegvesen-catalog-ogckart-sn1-atlas-vegvesen-no-frames-kamera-atlas-vegve",
+   "verdict": "permitted",
+   "quote": "Contains data under the Norwegian licence for Open Government data (NLOD) distributed by [name of licensor].",
+   "url": "https://spdx.org/licenses/NLOD-2.0.html",
+   "condition": "Vegvesen dataset lists NLOD (https://dataut.vegvesen.no/en/dataset/webkamera); licence is free, any purpose; attribute Statens vegvesen.",
+   "what_breaks_if_off": "Norwegian cameras."
+  },
+  {
+   "id": "gbfs-lyft-bcycle-social-bicycles-pbsc",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://www.bcycle.com/gbfs",
+   "condition": "Per-feed licences not read (would need the feed's system_information). Lyft/BCycle/PBSC licence pages 404/503.",
+   "what_breaks_if_off": "Bike-share station layer."
+  },
+  {
+   "id": "bike-share-toronto-toronto-publicbikesystem-net",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://open.toronto.ca/dataset/bike-share-toronto/",
+   "condition": "City dataset page names OGL-Toronto but is marked Retired; nothing read ties that licence to the operator GBFS feed.",
+   "what_breaks_if_off": "Toronto bike stations"
+  },
+  {
+   "id": "bike-ita-tembici-publicbikesystem-net-seven-brazilian-cities-santiago-and-bogot",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "",
+   "condition": "No Tembici terms for the GBFS feeds found (search only).",
+   "what_breaks_if_off": "Bike stations in 7 Brazilian cities, Santiago, Bogota"
+  },
+  {
+   "id": "oslo-bergen-trondheim-bysykkel-urban-sharing-gbfs-urbansharing-com",
+   "verdict": "permitted",
+   "quote": "The data is published under the Norwegian Licence for Open Government Data (NLOD) 2.0",
+   "url": "https://oslobysykkel.no/en/open-data/realtime (same sentence read on bergenbysykkel.no and trondheimbysykkel.no)",
+   "condition": "NLOD attribution; send Client-Identifier header.",
+   "what_breaks_if_off": "Oslo, Bergen, Trondheim bikes"
+  },
+  {
+   "id": "kolumbus-farte-bysykkel-entur-mobility-api-entur-io-mobility-v2-gbfs",
+   "verdict": "permitted",
+   "quote": "Data provided by Entur AS from API or published data files can be used under the Norwegian Licence for Open Government Data (NLOD)",
+   "url": "https://developer.entur.org/pages-intro-setup-and-access",
+   "condition": "Credit Entur; send ET-Client-Name. Old portal page.",
+   "what_breaks_if_off": "Kolumbus and Farte bikes"
+  },
+  {
+   "id": "jcdecaux-cyclocity-api-cyclocity-fr",
+   "verdict": "permitted",
+   "quote": "To disseminate and redistribute the \"Information\"",
+   "url": "https://developer.jcdecaux.com/files/Open-Licence-en.pdf",
+   "condition": "Name producer and last-update date. That each feed points to this licence rests on MobilityData catalogue and repo note.",
+   "what_breaks_if_off": "Lillestrom, Valencia, Seville bikes"
+  },
+  {
+   "id": "mbta-massdot-cdn-mbta-com",
+   "verdict": "permitted",
+   "quote": "hereby grants You (Licensee) non-exclusive, limited, and revocable rights",
+   "url": "https://www.mass.gov/doc/developers-license-agreement-11132009/download",
+   "condition": "Quote is from a search excerpt (direct fetch of mass.gov returned 403); \"use, reproduce, and redistribute\" wording also in repo row. Acknowledge MassDOT; no logos.",
+   "what_breaks_if_off": "Boston transit vehicles"
+  },
+  {
+   "id": "capmetro-data-texas-gov",
+   "verdict": "permitted",
+   "quote": "to use, reproduce, and redistribute CMTA Data (Data)",
+   "url": "https://capmetro.org/metrolabs",
+   "condition": "No CMTA trademarks; revocable.",
+   "what_breaks_if_off": "Austin transit"
+  },
+  {
+   "id": "metro-transit-metropolitan-council",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://svc.metrotransit.org/",
+   "condition": "No terms for realtime feeds found; static dataset record on gisdata.mn.gov does not cover them.",
+   "what_breaks_if_off": "Twin Cities transit"
+  },
+  {
+   "id": "ovapi-stichting-opengeo",
+   "verdict": "permitted",
+   "quote": "You are free to use this data, but there is no service level agreement (best-effort)",
+   "url": "https://gtfs.ovapi.nl/README",
+   "condition": "Identify in User-Agent, conditional requests, gzip; do not claim to represent agencies.",
+   "what_breaks_if_off": "Netherlands transit"
+  },
+  {
+   "id": "entur-api-entur-io",
+   "verdict": "permitted",
+   "quote": "Data provided by Entur AS from API or published data files can be used under the Norwegian Licence for Open Government Data (NLOD)",
+   "url": "https://developer.entur.org/pages-intro-setup-and-access",
+   "condition": "Credit Entur; ET-Client-Name header.",
+   "what_breaks_if_off": "Norway transit vehicles"
+  },
+  {
+   "id": "translink-queensland-government",
+   "verdict": "permitted",
+   "quote": "Our data is licensed under a Creative Commons Attribution 4.0 International License.",
+   "url": "https://translink.com.au/about-translink/open-data/gtfs-rt",
+   "condition": "CC BY 4.0 attribution.",
+   "what_breaks_if_off": "South East Queensland transit"
+  },
+  {
+   "id": "hsl-realtime-hsl-fi",
+   "verdict": "permitted",
+   "quote": "All data sets and APIs (with the exception of the Journey Planner OSM data listed below) are licensed under Creative Commons BY 4.0",
+   "url": "https://www.hsl.fi/en/opendata",
+   "condition": "Search excerpt only (direct fetch 403). Credit HSL with date.",
+   "what_breaks_if_off": "Helsinki transit"
+  },
+  {
+   "id": "ttc-bustime-ttc-ca",
+   "verdict": "permitted",
+   "quote": "a worldwide, royalty-free, perpetual, non-exclusive licence to use the Information",
+   "url": "https://www.toronto.ca/city-government/data-research-maps/open-data/open-data-licence/",
+   "condition": "open.toronto.ca NVAS and GTFS-RT dataset pages name OGL-Toronto (GTFS-RT page marked Retired). Attribution statement required.",
+   "what_breaks_if_off": "Toronto transit vehicles"
+  },
+  {
+   "id": "miway-miapp-ca",
+   "verdict": "permitted",
+   "quote": "licence to use, modify, and distribute the Datasets in all current and future media and formats for any",
+   "url": "https://mississauga.ca/file/COM/CityOfMississaugaTermsOfUse.pdf",
+   "condition": "Revocable; must include the Terms of Use URL. The PDF names \"The City of Toronto\" as grantor (drafting error on Mississauga document).",
+   "what_breaks_if_off": "Mississauga transit"
+  },
+  {
+   "id": "durham-region-transit-drtonline-durhamregiontransit-com",
+   "verdict": "permitted",
+   "quote": "Durham Region grants you a worldwide, royalty-free, perpetual, non-exclusive licence",
+   "url": "https://durham.ca/en/regional-government/open-data.aspx",
+   "condition": "Licence covers data published by the Region; that the DRT realtime feed is included is inferred (a search excerpt lists GTFS among Region datasets).",
+   "what_breaks_if_off": "Durham transit"
+  },
+  {
+   "id": "guelph-transit-glphtrpcloud-com",
+   "verdict": "permitted",
+   "quote": "Copy, modify, publish, translate, adapt, distribute, or otherwise use the Information in any medium,",
+   "url": "https://gismaps.guelph.ca/Images/OpenDataLicenceVersion2.pdf",
+   "condition": "Use prescribed attribution and link licence.",
+   "what_breaks_if_off": "Guelph transit"
+  },
+  {
+   "id": "kingston-transit-api-cityofkingston-ca",
+   "verdict": "permitted",
+   "quote": "Copy, modify, publish, translate, adapt, distribute or otherwise use the information in",
+   "url": "https://cityofkingston.ca/media/wtpgpkb0/gis_license_opendata.pdf",
+   "condition": "Use prescribed attribution and link licence.",
+   "what_breaks_if_off": "Kingston transit"
+  },
+  {
+   "id": "barrie-transit-myridebarrie-ca",
+   "verdict": "permitted",
+   "quote": "non-exclusive, limited and revocable rights to use, reproduce, and redistribute",
+   "url": "https://www.barrie.ca/node/965",
+   "condition": "No Barrie trademarks; revocable.",
+   "what_breaks_if_off": "Barrie transit"
+  },
+  {
+   "id": "yrt-viva-rtu-york-ca",
+   "verdict": "permitted",
+   "quote": "YRT grants You a worldwide, royalty-free, perpetual, non-exclusive licence",
+   "url": "https://www.yrt.ca/en/about-us/open-data-licence-agreement.aspx",
+   "condition": "v2.0. Page also says to complete the YRT GTFS Data online form to receive the data (owner step if not done). No implied endorsement.",
+   "what_breaks_if_off": "York Region transit"
+  },
+  {
+   "id": "burlington-transit-opendata-burlington-ca",
+   "verdict": "permitted",
+   "quote": "licence to use, reproduce, modify, and distribute the datasets in all current and future media and formats for any lawful purpose",
+   "url": "https://opendata.burlington.ca/3D/2020/termsofuse.pdf",
+   "condition": "Include the Terms of Use URL; 2011 version read, a newer one may exist.",
+   "what_breaks_if_off": "Burlington transit"
+  },
+  {
+   "id": "metro-north-api-endpoint-mta-info-rrgtfsfeeds-s3-amazonaws-com",
+   "verdict": "permitted",
+   "quote": "This agreement authorizes you to download and host the data on a non-MTA server",
+   "url": "https://www.mta.info/developers/terms-and-conditions",
+   "condition": "Serve from our server only; do not imply MTA licence.",
+   "what_breaks_if_off": "Metro-North trains"
+  },
+  {
+   "id": "lirr-api-endpoint-mta-info-rrgtfsfeeds-s3-amazonaws-com",
+   "verdict": "permitted",
+   "quote": "This agreement authorizes you to download and host the data on a non-MTA server",
+   "url": "https://www.mta.info/developers/terms-and-conditions",
+   "condition": "Serve from our server only; do not imply MTA licence.",
+   "what_breaks_if_off": "LIRR trains"
+  },
+  {
+   "id": "mbta-rail-cdn-mbta-com",
+   "verdict": "permitted",
+   "quote": "hereby grants You (Licensee) non-exclusive, limited, and revocable rights",
+   "url": "https://www.mass.gov/doc/developers-license-agreement-11132009/download",
+   "condition": "Quote is from a search excerpt (direct fetch of mass.gov returned 403); \"use, reproduce, and redistribute\" wording also in repo row. Acknowledge MassDOT; no logos.",
+   "what_breaks_if_off": "MBTA trains"
+  },
+  {
+   "id": "septa-regional-rail-www3-septa-org-github-com",
+   "verdict": "unclear",
+   "quote": "SEPTA hereby grants to Licensee a non-exclusive, limited and revocable right to use, reproduce and redistribute",
+   "url": "http://www3.septa.org/developer/",
+   "condition": "Grant covers only scheduled Trip Planning Data; page does not cover realtime.",
+   "what_breaks_if_off": "SEPTA Regional Rail live positions"
+  },
+  {
+   "id": "septa-trolleys-www3-septa-org-github-com",
+   "verdict": "unclear",
+   "quote": "SEPTA hereby grants to Licensee a non-exclusive, limited and revocable right to use, reproduce and redistribute",
+   "url": "http://www3.septa.org/developer/",
+   "condition": "Grant covers only scheduled Trip Planning Data; page does not cover realtime.",
+   "what_breaks_if_off": "Philadelphia trolleys and Norristown line"
+  },
+  {
+   "id": "marc-mdotmta-gtfs-rt-s3-amazonaws-com-feeds-mta-maryland-gov",
+   "verdict": "unclear",
+   "quote": "MTA does not guarantee the accuracy of the data nor does it warrant or endorse any application that uses this data.",
+   "url": "https://www.mta.maryland.gov/developer-resources",
+   "condition": "Disclaimer only, no grant of rights; linked Terms & Conditions not read.",
+   "what_breaks_if_off": "MARC trains"
+  },
+  {
+   "id": "tri-rail-gtfsr-tri-rail-com-gtfs-tri-rail-com",
+   "verdict": "unclear",
+   "quote": "Download Realtime Feeds Below:",
+   "url": "https://gtfsr.tri-rail.com/",
+   "condition": "No licence or terms on page.",
+   "what_breaks_if_off": "Tri-Rail trains"
+  },
+  {
+   "id": "rtd-open-data-rtd-denver-com-www-rtd-denver-com",
+   "verdict": "permitted",
+   "quote": "RTD hereby grants you non-exclusive, limited and revocable rights to use, reproduce, and redistribute the Data",
+   "url": "https://www.rtd-denver.com/business-center/open-spatial-data/gtfs-realtime-license-agreement",
+   "condition": "No RTD trademarks; revocable.",
+   "what_breaks_if_off": "Denver trains"
+  },
+  {
+   "id": "capmetro-metrorail-data-texas-gov",
+   "verdict": "permitted",
+   "quote": "hereby grants you (Licensee) non-exclusive, limited and revocable rights to use, reproduce, and redistribute CMTA Data",
+   "url": "https://capmetro.org/metrolabs",
+   "condition": "No CMTA trademarks; revocable; terms may change",
+   "what_breaks_if_off": "CapMetro MetroRail vehicles disappear from the map"
+  },
+  {
+   "id": "metro-light-rail-svc-metrotransit-org",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://svc.metrotransit.org/",
+   "condition": "No licence text on the feed page; Minnesota geodata metadata not reachable",
+   "what_breaks_if_off": "METRO light rail vehicles disappear from the map"
+  },
+  {
+   "id": "lynx-gtfsrealtime-ridetransit-org",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://www.charlottenc.gov/CATS/Terms-and-conditions",
+   "condition": "No open-data terms found; only CATS app terms surfaced in search",
+   "what_breaks_if_off": "LYNX vehicles disappear from the map"
+  },
+  {
+   "id": "grt-ion-webapps-regionofwaterloo-ca",
+   "verdict": "permitted",
+   "quote": "Copy, publish, distribute and transmit the Information",
+   "url": "https://regionofwaterloo-018-ca.govstack.com/government-and-council/transparency-and-accountability/open-data/",
+   "condition": "Open Data Licence v2.0; no endorsement or official status; credit optional. Read on the vendor-hosted copy of the Region site; regionofwaterloo.ca URL gave 404",
+   "what_breaks_if_off": "GRT ION vehicles disappear from the map"
+  },
+  {
+   "id": "vy-api-entur-io-storage-googleapis-com",
+   "verdict": "permitted",
+   "quote": "Data provided by Entur AS from API or published data files can be used under the Norwegian Licence for Open Government Data (NLOD). You are allowed to copy and make available, change and/or merge with other datasets, and to use them for commercial purposes.",
+   "url": "https://developer.entur.org/pages-intro-setup-and-access",
+   "condition": "Credit: 'Data made available by Entur' (page asks for logo too); do not misrepresent; API clients send ET-Client-Name (per repo row, not re-read)",
+   "what_breaks_if_off": "Vy vehicles disappear from the map"
+  },
+  {
+   "id": "go-ahead-api-entur-io-storage-googleapis-com",
+   "verdict": "permitted",
+   "quote": "Data provided by Entur AS from API or published data files can be used under the Norwegian Licence for Open Government Data (NLOD). You are allowed to copy and make available, change and/or merge with other datasets, and to use them for commercial purposes.",
+   "url": "https://developer.entur.org/pages-intro-setup-and-access",
+   "condition": "Credit: 'Data made available by Entur' (page asks for logo too); do not misrepresent; API clients send ET-Client-Name (per repo row, not re-read)",
+   "what_breaks_if_off": "Go-Ahead vehicles disappear from the map"
+  },
+  {
+   "id": "flytoget-api-entur-io-storage-googleapis-com",
+   "verdict": "permitted",
+   "quote": "Data provided by Entur AS from API or published data files can be used under the Norwegian Licence for Open Government Data (NLOD). You are allowed to copy and make available, change and/or merge with other datasets, and to use them for commercial purposes.",
+   "url": "https://developer.entur.org/pages-intro-setup-and-access",
+   "condition": "Credit: 'Data made available by Entur' (page asks for logo too); do not misrepresent; API clients send ET-Client-Name (per repo row, not re-read)",
+   "what_breaks_if_off": "Flytoget vehicles disappear from the map"
+  },
+  {
+   "id": "sj-nord-api-entur-io-storage-googleapis-com",
+   "verdict": "permitted",
+   "quote": "Data provided by Entur AS from API or published data files can be used under the Norwegian Licence for Open Government Data (NLOD). You are allowed to copy and make available, change and/or merge with other datasets, and to use them for commercial purposes.",
+   "url": "https://developer.entur.org/pages-intro-setup-and-access",
+   "condition": "Credit: 'Data made available by Entur' (page asks for logo too); do not misrepresent; API clients send ET-Client-Name (per repo row, not re-read)",
+   "what_breaks_if_off": "SJ Nord vehicles disappear from the map"
+  },
+  {
+   "id": "seattle-streetcar-s3-amazonaws-com-metro-kingcounty-gov",
+   "verdict": "permitted",
+   "quote": "King County grants you a limited, revocable license to use, reproduce, and redistribute the Data in accordance with these Terms.",
+   "url": "https://kingcounty.gov/en/dept/metro/rider-tools/mobile-and-web-apps",
+   "condition": "Show 'Transit scheduling, geographic, and real-time data provided by permission of King County'; no logos",
+   "what_breaks_if_off": "Seattle Streetcar vehicles disappear from the map"
+  },
+  {
+   "id": "connector-streetcar-tmgtfsprd-sorttrpcloud-com-www-go-metro-com",
+   "verdict": "permitted",
+   "quote": "non-exclusive, limited and revocable rights to use, reproduce, and redistribute",
+   "url": "https://www.go-metro.com/about-metro/developer-data/",
+   "condition": "No SORTA/Metro trademarks; revocable",
+   "what_breaks_if_off": "Connector streetcar vehicles disappear from the map"
+  },
+  {
+   "id": "bordeaux-tram-bdx-mecatran-com",
+   "verdict": "permitted",
+   "quote": "un droit non exclusif et gratuit de libre « Réutilisation » de l'« Information »",
+   "url": "https://www.data.gouv.fr/pages/legal/licences/etalab-2.0",
+   "condition": "Dataset page (transport.data.gouv.fr) says Licence Ouverte 1.0; quoted grant is from the 2.0 text. Credit source and last update date",
+   "what_breaks_if_off": "Bordeaux tram vehicles disappear from the map"
+  },
+  {
+   "id": "prague-pid-api-golemio-cz",
+   "verdict": "unclear",
+   "quote": "Data, která lze stáhnout z jiných zdrojů zde odkazovaných, se řídí licencí daného zdroje.",
+   "url": "https://pid.cz/o-systemu/opendata/",
+   "condition": "CC BY covers files downloaded from pid.cz; the Golemio realtime feed follows its own licence, which was not found on an official page",
+   "what_breaks_if_off": "Prague PID vehicles disappear from the map"
+  },
+  {
+   "id": "warsaw-buses-and-trams-mkuran-pl",
+   "verdict": "unclear",
+   "quote": "The City Hall asks for credit to \"Miasto Stołeczne Warszawa,\" the data download date",
+   "url": "https://mkuran.pl/gtfs/",
+   "condition": "Third-party repackager states credit terms; City Hall terms at api.um.warszawa.pl timed out",
+   "what_breaks_if_off": "Warsaw buses and trams vehicles disappear from the map"
+  },
+  {
+   "id": "bordeaux-tbm-bdx-mecatran-com",
+   "verdict": "permitted",
+   "quote": "un droit non exclusif et gratuit de libre « Réutilisation » de l'« Information »",
+   "url": "https://www.data.gouv.fr/pages/legal/licences/etalab-2.0",
+   "condition": "Dataset page says Licence Ouverte 1.0, not 2.0 as the repo row says. Credit source and last update date",
+   "what_breaks_if_off": "Bordeaux TBM vehicles disappear from the map"
+  },
+  {
+   "id": "pozna-buses-and-trams-ztm-poznan-pl",
+   "verdict": "permitted",
+   "quote": "Treści udostępniane są bezwnioskowo i bezpłatnie",
+   "url": "https://www.ztm.poznan.pl/otwarte-dane/dla-deweloperow/",
+   "condition": "Name source, give last-update date, say processed; no ZTM/city logos",
+   "what_breaks_if_off": "Poznań buses and trams vehicles disappear from the map"
+  },
+  {
+   "id": "edmonton-transit-service-gtfs-edmonton-ca",
+   "verdict": "permitted",
+   "quote": "The City of Edmonton (the City) grants you a worldwide, royalty-free, non-exclusive licence to use, modify, and distribute the datasets in all current and future media and formats for any lawful purpose, including for commercial purposes.",
+   "url": "https://www.edmonton.ca/sites/default/files/public-files/assets/Web-version2.1-OpenDataAgreement.pdf",
+   "condition": "Terms of Use v2.1; follow its distribution conditions",
+   "what_breaks_if_off": "Edmonton Transit Service vehicles disappear from the map"
+  },
+  {
+   "id": "victoria-regional-transit-bct-tmix-se",
+   "verdict": "permitted",
+   "quote": "limited, revocable and non-exclusive license to use, reproduce, and redistribute the Data",
+   "url": "https://www.bctransit.com/open-data/terms-of-use",
+   "condition": "Credit BC Transit; no BC Transit marks; indemnity",
+   "what_breaks_if_off": "Victoria Regional Transit vehicles disappear from the map"
+  },
+  {
+   "id": "krak-w-buses-gtfs-ztp-krakow-pl",
+   "verdict": "permitted",
+   "quote": "Licencja: Creative Commons (CC BY 4.0)",
+   "url": "https://gtfs.ztp.krakow.pl/",
+   "condition": "Credit 'ZTP w Krakowie - www.ztp.krakow.pl' (CC BY 4.0). Repo row wrongly says no licence",
+   "what_breaks_if_off": "Kraków buses vehicles disappear from the map"
+  },
+  {
+   "id": "krak-w-trams-gtfs-ztp-krakow-pl",
+   "verdict": "permitted",
+   "quote": "Licencja: Creative Commons (CC BY 4.0)",
+   "url": "https://gtfs.ztp.krakow.pl/",
+   "condition": "Credit 'ZTP w Krakowie - www.ztp.krakow.pl' (CC BY 4.0). Repo row wrongly says no licence",
+   "what_breaks_if_off": "Kraków trams vehicles disappear from the map"
+  },
+  {
+   "id": "vilnius-public-transport-stops-lt",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://mobilitydatabase.org/feeds/gtfs_rt/mdb-2383",
+   "condition": "No licence found",
+   "what_breaks_if_off": "Vilnius public transport vehicles disappear from the map"
+  },
+  {
+   "id": "bucharest-public-transport-gtfs-tpbi-ro",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://maps.mo-bi.ro/",
+   "condition": "No licence found; operator map site answered 403",
+   "what_breaks_if_off": "Bucharest public transport vehicles disappear from the map"
+  },
+  {
+   "id": "rome-public-transport-romamobilita-it",
+   "verdict": "permitted",
+   "quote": "Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0)",
+   "url": "https://www.dati.gov.it/dataset/dati-del-trasporto-pubblico-gtfs-del-comune-di-roma",
+   "condition": "Credit Roma Servizi per la Mobilità (covers static, trip updates, vehicle positions). A search snippet of dati.comune.roma.it says CC BY-SA; not read",
+   "what_breaks_if_off": "Rome public transport vehicles disappear from the map"
+  },
+  {
+   "id": "turin-gtt-percorsieorari-gtt-to-it",
+   "verdict": "unclear",
+   "quote": "Il modello di licenza per l'utilizzo dei dataset prodotti da GTT S.p.A. è quello riportato al seguente link",
+   "url": "https://www.dati.gov.it/dataset/feed-gtfs-trasporti-gtt",
+   "condition": "GTT licence page unreachable (timeout). Search snippets say non-commercial only with credit (likely fine with no ads), and CC BY on aperTO; neither read",
+   "what_breaks_if_off": "Turin GTT vehicles disappear from the map"
+  },
+  {
+   "id": "venice-actv-buses-tpl-actv-it",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://actv.avmspa.it/it/content/catalogo-dei-dati-metadati-e-banche-dati-actv",
+   "condition": "ACTV page states no licence; the Comune open-data regulation allows reuse of Comune portal data but the dati.venezia.it GTFS page came back empty and realtime is not shown covered",
+   "what_breaks_if_off": "Venice ACTV buses vehicles disappear from the map"
+  },
+  {
+   "id": "venice-actv-waterbuses-tpl-actv-it",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://actv.avmspa.it/it/content/catalogo-dei-dati-metadati-e-banche-dati-actv",
+   "condition": "ACTV page states no licence; the Comune open-data regulation allows reuse of Comune portal data but the dati.venezia.it GTFS page came back empty and realtime is not shown covered",
+   "what_breaks_if_off": "Venice ACTV waterbuses vehicles disappear from the map"
+  },
+  {
+   "id": "adelaide-metro-gtfs-adelaidemetro-com-au-2",
+   "verdict": "permitted",
+   "quote": "Creative Commons Attribution",
+   "url": "https://data.sa.gov.au/data/dataset/adelaide-metro-real-time-passenger-information",
+   "condition": "CC BY 4.0 link; credit Adelaide Metro",
+   "what_breaks_if_off": "Adelaide Metro vehicles disappear from the map"
+  },
+  {
+   "id": "marta-buses-gtfs-rt-itsmarta-com",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://www.itsmarta.com/app-developer-resources.aspx",
+   "condition": "Developer page gives no data licence. Site terms reportedly forbid copying site content without written permission (seen only as a tool summary); no MARTA marks",
+   "what_breaks_if_off": "MARTA buses vehicles disappear from the map"
+  },
+  {
+   "id": "denver-rtd-open-data-rtd-denver-com",
+   "verdict": "permitted",
+   "quote": "RTD hereby grants you non-exclusive, limited and revocable rights to use, reproduce, and redistribute the Data",
+   "url": "https://www.rtd-denver.com/business-center/open-spatial-data/gtfs-realtime-license-agreement",
+   "condition": "No RTD trademarks; indemnity; may require 'unofficial' notice",
+   "what_breaks_if_off": "Denver RTD vehicles disappear from the map"
+  },
+  {
+   "id": "cluj-napoca-ctp-cluj-rt-feed-gtfs-ro",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "",
+   "condition": "No licence on mobilitydatabase mdb-2614; no gtfs.ro or operator terms found",
+   "what_breaks_if_off": "Cluj-Napoca live buses/trams disappears; rest of map unaffected"
+  },
+  {
+   "id": "ia-i-ctp-iasi-rt-feed-gtfs-ro",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "",
+   "condition": "No licence on mobilitydatabase mdb-2118; no gtfs.ro or operator terms found",
+   "what_breaks_if_off": "Iasi live vehicles disappears; rest of map unaffected"
+  },
+  {
+   "id": "rzesz-w-city-transport-mpkrzeszow-pl",
+   "verdict": "permitted",
+   "quote": "udostępniane tutaj dane są objęte licencją Creative Commons Uznanie autorstwa 4.0 (CC BY 4.0).",
+   "url": "https://kmrzeszow.live/otwartedane/",
+   "condition": "CC BY 4.0 attribution. mpkrzeszow.pl/otwartedane redirects to this page",
+   "what_breaks_if_off": "Rzeszow live vehicles disappears; rest of map unaffected"
+  },
+  {
+   "id": "m-laga-emt-gtfs-emtmalaga-es",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "",
+   "condition": "City CSV bus-position datasets are reported CC BY 4.0 (search snippet only; portal returned 503); nothing found covering the gtfs.emtmalaga.es GTFS-RT feed",
+   "what_breaks_if_off": "Malaga live buses disappears; rest of map unaffected"
+  },
+  {
+   "id": "carris-lisbon-city-gateway-carris-pt",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "",
+   "condition": "No official licence for gateway.carris.pt found. Press reports (not read directly) say Carris calls its data public but not free and gates API access by key; check dados@carris.pt / dadosabertos.cm-lisboa.pt",
+   "what_breaks_if_off": "Lisbon Carris live vehicles disappears; rest of map unaffected"
+  },
+  {
+   "id": "rouen-astuce-api-mrn-cityway-fr",
+   "verdict": "permitted",
+   "quote": "Le « Concédant » concède au « Réutilisateur » un droit non exclusif et gratuit de libre « Réutilisation » de l’ « Information » objet de la présente licence, à des fins commerciales ou non",
+   "url": "https://static.data.gouv.fr/resources/licence-ouverte-2-0/20260909-072646/etalab-licence-ouverte-v2.0.pdf",
+   "condition": "Credit source (at least licensor name) and last-update date; no implied endorsement. Dataset licence field: 'Licence Ouverte — version 2.0' (https://transport.data.gouv.fr/datasets/donnees-statiques-et-temps-reel-du-reseau-astuce-metropole-rouen-normandie)",
+   "what_breaks_if_off": "Rouen live vehicles disappears; rest of map unaffected"
+  },
+  {
+   "id": "toulon-mistral-feed-rdtpm-toulon-ratpdev-com",
+   "verdict": "permitted",
+   "quote": "Le « Concédant » concède au « Réutilisateur » un droit non exclusif et gratuit de libre « Réutilisation » de l’ « Information » objet de la présente licence, à des fins commerciales ou non",
+   "url": "https://static.data.gouv.fr/resources/licence-ouverte-2-0/20260909-072646/etalab-licence-ouverte-v2.0.pdf",
+   "condition": "Credit source (at least licensor name) and last-update date; no implied endorsement. Dataset licence field: 'Licence Ouverte — version 2.0' (https://transport.data.gouv.fr/datasets/reseau-de-transport-urbain-de-la-metropole-toulon-provence-mediterranee)",
+   "what_breaks_if_off": "Toulon live vehicles disappears; rest of map unaffected"
+  },
+  {
+   "id": "tours-fil-bleu-data-filbleu-fr",
+   "verdict": "permitted",
+   "quote": "Le « Concédant » concède au « Réutilisateur » un droit non exclusif et gratuit de libre « Réutilisation » de l’ « Information » objet de la présente licence, à des fins commerciales ou non",
+   "url": "https://static.data.gouv.fr/resources/licence-ouverte-2-0/20260909-072646/etalab-licence-ouverte-v2.0.pdf",
+   "condition": "Credit source (at least licensor name) and last-update date; no implied endorsement. Dataset licence field: 'Licence Ouverte — version 2.0' (https://transport.data.gouv.fr/datasets/fil-bleu-syndicat-des-mobilites-gtfs-gtfs-rt)",
+   "what_breaks_if_off": "Tours live vehicles disappears; rest of map unaffected"
+  },
+  {
+   "id": "radio-browser",
+   "verdict": "permitted",
+   "quote": "The collected data (station names, tags, links to streams and homepages, language, country, state) is public domain.",
+   "url": "https://api.radio-browser.info/",
+   "condition": "Directory data only; broadcaster streams have their own terms",
+   "what_breaks_if_off": "radio station layer disappears; rest of map unaffected"
+  },
+  {
+   "id": "amsterdam-traffic-and-anpr-camera-positions-amsterdam-traffic-cameras-api-data-a",
+   "verdict": "unclear",
+   "quote": "openbaar, tenzij anders aangegeven / behoudens uitzonderingen",
+   "url": "https://schemas.data.amsterdam.nl/datasets/verkeersinformatiesystemen/dataset",
+   "condition": "Only a metadata licence line with no reuse grant: 'openbaar, tenzij anders aangegeven / behoudens uitzonderingen' (public unless stated otherwise)",
+   "what_breaks_if_off": "Amsterdam camera positions entry disappears; rest of map unaffected"
+  },
+  {
+   "id": "arizona-statewide-imagery-2017-az-statewide-imagery-azgeo-az-gov",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "",
+   "condition": "NAIP2017 service shows only copyrightText 'AZGEO'; no terms found",
+   "what_breaks_if_off": "Arizona Statewide Imagery imagery overlay (Data Library) disappears; rest of map unaffected"
+  },
+  {
+   "id": "bismarck-mandan-north-dakota-aerial-photography-bismarck-mandan-nd-ndgishub-nd-g",
+   "verdict": "permitted",
+   "quote": "None. However, users should be aware that temporal changes may have occurred since this dataset was collected",
+   "url": "https://ndgishub.nd.gov/arcgis/rest/services/Imagery/AerialImage_BisMan_2023/ImageServer/info/iteminfo?f=pjson",
+   "condition": "Item licenseInfo (use constraints none); acknowledge provider (95West) appreciated",
+   "what_breaks_if_off": "Bismarck–Mandan, North Dakota Aerial Photography imagery overlay (Data Library) disappears; rest of map unaffected"
+  },
+  {
+   "id": "topplusopen-basemap-bkg-bkg-topplus-open-sgx-geodatenzentrum-de",
+   "verdict": "permitted",
+   "quote": "Die Daten werden geldleistungsfrei gemäß der Datenlizenz Deutschland Namensnennung 2.0 zur Verfügung gestellt.",
+   "url": "https://sg.geodatenzentrum.de/public/gdz/lizenz/deu/nutzungsbedingungen_topplusopen.pdf",
+   "condition": "Visible '© BKG (year) dl-de/by-2-0, Datenquellen: <url>' with links to bkg.bund.de and govdata.de/dl-de/by-2-0",
+   "what_breaks_if_off": "BKG TopPlusOpen basemap disappears; rest of map unaffected"
+  },
+  {
+   "id": "lithuania-road-cameras-via-lietuva-cctv-lithuania-eismoinfo-lt",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "",
+   "condition": "Engine entry says camera photo coverage unconfirmed. Via Lietuva CC BY 4.0 page read covers EV charging data only; eismoinfo terms returned 500",
+   "what_breaks_if_off": "Lithuania road cameras disappears; rest of map unaffected"
+  },
+  {
+   "id": "connecticut-statewide-imagery-2019-ct-statewide-imagery-cteco-uconn-edu",
+   "verdict": "permitted",
+   "quote": "No restrictions apply to these data.",
+   "url": "https://cteco.uconn.edu/metadata/dep/document/ORTHO_2019_FGDC_Plus.htm",
+   "condition": "Acknowledgement of provider appreciated",
+   "what_breaks_if_off": "Connecticut Statewide Imagery imagery overlay (Data Library) disappears; rest of map unaffected"
+  },
+  {
+   "id": "dakota-county-minnesota-air-photo-dakota-county-mn-gisimg-co-dakota-mn-us",
+   "verdict": "permitted",
+   "quote": "It may be used for any purpose, excluding commercial purpose.",
+   "url": "https://www.arcgis.com/sharing/rest/content/items/273decab74d04e6998b7db3142980767/info/metadata/metadata.xml?format=default&output=html",
+   "condition": "NON-COMMERCIAL (switch off before ads); Nearmap-owned imagery; use in ordinary course of business, no resale; pass on disclaimer/metadata. Same page: 'must not be resold or distributed for the purpose of direct commercial benefit or gain.' Owner may want to treat as borderline",
+   "what_breaks_if_off": "Dakota County, Minnesota Air Photo imagery overlay (Data Library) disappears; rest of map unaffected"
+  },
+  {
+   "id": "delaware-statewide-imagery-2024-de-statewide-imagery-imagery-firstmap-delaware-g",
+   "verdict": "permitted",
+   "quote": "None. However, users should be aware that temporal changes may have occurred since this data set was collected",
+   "url": "https://imagery.firstmap.delaware.gov/imagery/rest/services/DE_Imagery_SP/DE_Imagery_2024/ImageServer/info/iteminfo?f=pjson",
+   "condition": "Credit 'State of Delaware, Sanborn Map Company, Inc.'. Engine's 'cannot be used without express consent' credit string is not on the production item read today (a test host reportedly shows it); fix the credit",
+   "what_breaks_if_off": "Delaware Statewide Imagery imagery overlay (Data Library) disappears; rest of map unaffected"
+  },
+  {
+   "id": "eesti-ortofoto-maa-amet-ee-maa-amet-ortofoto-tiles-maaamet-ee",
+   "verdict": "permitted",
+   "quote": "The licensee may produce derivatives of data, adapt and combine data with its own (or other) data, products or services, use the data for commercial or non-commercial purposes and redistribute data.",
+   "url": "https://geoportaal.maaruum.ee/docs/Avaandmed/ETAK_open_data_licence.pdf",
+   "condition": "Credit licensor, data title and date, e.g. 'Orthophoto <date>, Republic of Estonia Land and Spatial Development Board'; pass licence link when redistributing",
+   "what_breaks_if_off": "Eesti ortofoto imagery overlay (Data Library) disappears; rest of map unaffected"
+  },
+  {
+   "id": "biodiversity-records-gbif-gbif-occurrence-density-api-gbif-org",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "",
+   "condition": "gbif.org/terms returned 403 (not retried). Repo row gbif-maps-api holds a citation quote from gbif.org/developer/maps (not re-read here); records include CC BY-NC",
+   "what_breaks_if_off": "GBIF biodiversity density overlay disappears; rest of map unaffected"
+  },
+  {
+   "id": "grand-forks-north-dakota-aerial-photography-grand-forks-nd-ndgishub-nd-gov",
+   "verdict": "prohibited",
+   "quote": "Not to be used for purposes other than those strictly outlined in the 2025 Grand Forks - East Grand Forks MPO",
+   "url": "https://ndgishub.nd.gov/arcgis/rest/services/Imagery/AerialImage_GrandForks_2025/ImageServer/info/iteminfo?f=pjson",
+   "condition": "Quote continues 'Orthophotography Initiative.' Applies to the 2025 service the engine uses",
+   "what_breaks_if_off": "Grand Forks, North Dakota Aerial Photography imagery overlay (Data Library) disappears; rest of map unaffected"
+  },
+  {
+   "id": "japan-standard-map-gsi-gsi-japan-map-cyberjapandata-gsi-go-jp",
+   "verdict": "permitted",
+   "quote": "地理院タイルをウェブサイトやソフトウェア、アプリケーション上でリアルタイムに読み込んで利用する場合、地理院タイルは出典の明示のみで申請不要でご利用いただけます。",
+   "url": "https://maps.gsi.go.jp/development/ichiran.html",
+   "condition": "Real-time loading; credit 国土地理院/地理院タイル with link to tile list. Page read only to char 100000 of 189417",
+   "what_breaks_if_off": "Japan standard basemap disappears; rest of map unaffected"
+  },
+  {
+   "id": "japan-aerial-photos-gsi-gsi-japan-photo-cyberjapandata-gsi-go-jp",
+   "verdict": "permitted",
+   "quote": "基本測量成果以外で出典の記載のみで利用可能なものは、出典を記載いただくことで、申請なくご利用いただけます。",
+   "url": "https://maps.gsi.go.jp/development/ichiran.html",
+   "condition": "Credit GSI with tile-list link; add 'GRUS画像（© Axelspace）' where GRUS imagery is included; real-time loading",
+   "what_breaks_if_off": "Japan aerial photos imagery overlay (Data Library) disappears; rest of map unaffected"
+  },
+  {
+   "id": "iowa-statewide-imagery-2023-ia-statewide-imagery-ortho-gis-iastate-edu",
+   "verdict": "unclear",
+   "quote": "This site provides free access to Iowa geographic map data through online map viewers and web map services.",
+   "url": "https://ortho.gis.iastate.edu/index.html",
+   "condition": "Site offers free access and asks for attribution but states no reuse licence",
+   "what_breaks_if_off": "Iowa Statewide Imagery imagery overlay (Data Library) disappears; rest of map unaffected"
+  },
+  {
+   "id": "france-aerial-photos-ign-ign-orthophotos-france-data-geopf-fr",
+   "verdict": "permitted",
+   "quote": "A défaut, la Licence Ouverte / Open Licence – Etalab s'applique sur ce jeu de données.",
+   "url": "https://cartes.gouv.fr/cgu/",
+   "condition": "Licence Ouverte 2.0 (BD ORTHO dataset licence field 'lov2', https://www.data.gouv.fr/api/1/datasets/bd-ortho-r/); credit IGN and date",
+   "what_breaks_if_off": "France aerial photos imagery overlay (Data Library) disappears; rest of map unaffected"
+  },
+  {
+   "id": "illinois-statewide-imagery-il-statewide-imagery-data-isgs-illinois-edu",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "",
+   "condition": "IDOT_2017 item has empty licenseInfo. ISGS site terms (isgs.illinois.edu/terms-of-use) restrict reproduction beyond fair use and bar commercial use; unclear whether they cover this IDOT imagery - treat as likely not allowed",
+   "what_breaks_if_off": "Illinois Statewide Imagery imagery overlay (Data Library) disappears; rest of map unaffected"
+  },
+  {
+   "id": "surface-water-occurrence-jrc-jrc-surface-water-storage-googleapis-com",
+   "verdict": "permitted",
+   "quote": "All data here is produced under the Copernicus Programme and is provided free of charge, without restriction of use.",
+   "url": "https://global-surface-water.appspot.com/download",
+   "condition": "Credit 'Source: EC JRC/Google' and cite Pekel et al. 2016",
+   "what_breaks_if_off": "surface water overlay disappears; rest of map unaffected"
+  },
+  {
+   "id": "kansas-statewide-imagery-2021-ks-statewide-imagery-services-kgs-ku-edu",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "",
+   "condition": "FSA_NAIP_2021_Color item has no licence or access text",
+   "what_breaks_if_off": "Kansas Statewide Imagery imagery overlay (Data Library) disappears; rest of map unaffected"
+  },
+  {
+   "id": "lake-county-indiana-aerial-imagery-lake-county-in-tiles-arcgis-com",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "",
+   "condition": "Imagery terms not found. County data agreement (personal, nontransferable licence; search snippet, page 403) may apply. Tile service URL also answered 'Requested Service not available' today",
+   "what_breaks_if_off": "Lake County, Indiana Aerial Imagery imagery overlay (Data Library) disappears; rest of map unaffected"
+  },
+  {
+   "id": "lawrence-kansas-aerial-photos-lawrence-ks-tiles-arcgis-com",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://www.arcgis.com/sharing/rest/content/items/d6db2c992c884221914782c0dd048ad6?f=json",
+   "condition": "Item terms are a warranty disclaimer plus a ban on selling or passing on information for others to sell; no grant of reuse.",
+   "what_breaks_if_off": "Lawrence, Kansas Aerial Photos: that area loses this high-resolution aerial layer; the base map still shows."
+  },
+  {
+   "id": "lee-county-florida-aerial-imagery-lee-county-fl-gisimageserver-leegov-com",
+   "verdict": "prohibited",
+   "quote": "Any other use including, but not limited to, commercial resale or redistribution in any form is expressly forbidden.",
+   "url": "https://gisimageserver.leegov.com/imageserver/rest/services/Aerials/Aerials2025/ImageServer/info/iteminfo?f=pjson",
+   "condition": "Public allowed only \"personal, non-business use\". Read on the 2025 service; check which year the engine layer uses.",
+   "what_breaks_if_off": "Lee County, Florida Aerial Imagery: that area loses this high-resolution aerial layer; the base map still shows."
+  },
+  {
+   "id": "loudoun-county-virginia-imagery-loudoun-county-va-logis-loudoun-gov",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://logis.loudoun.gov/loudoun/disclaimer.html",
+   "condition": "Disclaimer only; no reuse grant.",
+   "what_breaks_if_off": "Loudoun County, Virginia Imagery: that area loses this high-resolution aerial layer; the base map still shows."
+  },
+  {
+   "id": "louisville-lojic-kentucky-imagery-louisville-lojic-ky-services-lojic-org",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://services.lojic.org/arcgis/rest/services/Lojic/Imagery/MapServer/info/iteminfo?f=pjson",
+   "condition": "licenseInfo empty; terms page not found.",
+   "what_breaks_if_off": "Louisville / LOJIC, Kentucky Imagery: that area loses this high-resolution aerial layer; the base map still shows."
+  },
+  {
+   "id": "massachusetts-statewide-imagery-ma-statewide-imagery-tiles-arcgis-com",
+   "verdict": "permitted",
+   "quote": "No restrictions apply to these data.",
+   "url": "https://www.arcgis.com/sharing/rest/content/items/bd1ea555a71649508cb215edcc73feaa?f=json",
+   "condition": "Acknowledge MassGIS (appreciated). Item of the served orthos2021 layer.",
+   "what_breaks_if_off": "Massachusetts Statewide Imagery: that area loses this high-resolution aerial layer; the base map still shows."
+  },
+  {
+   "id": "maris-imagery-mississippi-maris-ms-tiles-arcgis-com",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://www.arcgis.com/sharing/rest/content/items/e5c1b2d2385740bb99626fcf3765c0cd?f=json",
+   "condition": "Item has no licence; MARIS legal page is a warranty disclaimer only.",
+   "what_breaks_if_off": "MARIS Imagery, Mississippi: that area loses this high-resolution aerial layer; the base map still shows."
+  },
+  {
+   "id": "maryland-statewide-imagery-md-statewide-imagery-mdgeodata-md-gov",
+   "verdict": "permitted",
+   "quote": "Public domain information may be freely distributed or copied,",
+   "url": "https://developers.google.com/earth-engine/datasets/catalog/USDA_NAIP_DOQQ",
+   "condition": "Served layer is NAIP 2023 (per service description). Credit USDA FPAC-BC GEO. USDA/FSA wording as reproduced on Google catalog; no Maryland-specific licence found.",
+   "what_breaks_if_off": "Maryland Statewide Imagery: that area loses this high-resolution aerial layer; the base map still shows."
+  },
+  {
+   "id": "maine-statewide-imagery-me-statewide-imagery-gis-maine-gov",
+   "verdict": "unclear",
+   "quote": "Access: Public Use: User assumes risk.",
+   "url": "https://gis.maine.gov/image/rest/services/Municipal/orthoMunicipal/ImageServer/info/iteminfo?f=pjson",
+   "condition": "Says public use, no redistribution grant; read on the municipal service.",
+   "what_breaks_if_off": "Maine Statewide Imagery: that area loses this high-resolution aerial layer; the base map still shows."
+  },
+  {
+   "id": "michigan-statewide-imagery-2024-mi-statewide-imagery-imagery-michigan-gov",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://imagery.michigan.gov/server/rest/services/Michigan_imagery_2024/ImageServer/info/iteminfo?f=pjson",
+   "condition": "Info page answered 403 \"does not have permissions\"; check the layer still loads at all.",
+   "what_breaks_if_off": "Michigan Statewide Imagery: that area loses this high-resolution aerial layer; the base map still shows."
+  },
+  {
+   "id": "mountain-village-colorado-orthoimagery-mountain-village-co-tiles-arcgis-com",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://www.arcgis.com/sharing/rest/content/items/684f8df74e8647a9bbde5049c03baaaf?f=json",
+   "condition": "licenseInfo blank.",
+   "what_breaks_if_off": "Mountain Village, Colorado Orthoimagery: that area loses this high-resolution aerial layer; the base map still shows."
+  },
+  {
+   "id": "mississippi-statewide-imagery-ms-statewide-imagery-tiles-arcgis-com",
+   "verdict": "unclear",
+   "quote": "This map(or data) is for coverage/informational purposes only",
+   "url": "https://www.arcgis.com/sharing/rest/content/items/66d876b7a5ee470dae5ac89e82fbcc93?f=json",
+   "condition": "USDA-FSA-APFO NAPP (1987-2007) scans; no explicit reuse grant for this item. USDA public-domain statement read covers NAIP, not NAPP.",
+   "what_breaks_if_off": "Mississippi Statewide Imagery: that area loses this high-resolution aerial layer; the base map still shows."
+  },
+  {
+   "id": "north-central-texas-nctcog-ortho-nctcog-tx-mapitimage-tarrantcounty-com",
+   "verdict": "unclear",
+   "quote": "These products are not public domain and are not to be distributed as such.",
+   "url": "https://www.nctcog.org/getmedia/1377502e-dee0-4248-b964-9aff902de478/metadata.0e9605.pdf?lang=en-US",
+   "condition": "Quote is from the 2005 product metadata; served 2007 item has empty licenseInfo. Leans prohibited: switch off.",
+   "what_breaks_if_off": "North Central Texas: that area loses this high-resolution aerial layer; the base map still shows."
+  },
+  {
+   "id": "north-dakota-statewide-imagery-2013-nd-statewide-imagery-ndgishub-nd-gov",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://ndgishub.nd.gov/arcgis/rest/services/Imagery/AerialImage_DES_BaseMap_Cached/MapServer/info/iteminfo?f=pjson",
+   "condition": "licenseInfo blank; state disclaimer page answered 403.",
+   "what_breaks_if_off": "North Dakota Statewide Imagery: that area loses this high-resolution aerial layer; the base map still shows."
+  },
+  {
+   "id": "new-orleans-regional-planning-commission-imagery-new-orleans-rpc-la-tiles-arcgis",
+   "verdict": "prohibited",
+   "quote": "Reproduction and distribution of the data is prohibited.",
+   "url": "https://www.arcgis.com/sharing/rest/content/items/df33a2452c284489988a72565e0316c0?f=json",
+   "condition": "Item of the served RPC2022imagery layer.",
+   "what_breaks_if_off": "New Orleans Regional Planning Commission Imagery: that area loses this high-resolution aerial layer; the base map still shows."
+  },
+  {
+   "id": "new-hampshire-statewide-imagery-2022-nh-statewide-imagery-nhgeodata-unh-edu",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://nhgeodata.unh.edu/image/rest/services/ImageServices/NH_2021_2022_6in_RGB/ImageServer/info/iteminfo?f=pjson",
+   "condition": "All licence fields empty; \"Please cite NH GRANIT\" seen only in a search summary.",
+   "what_breaks_if_off": "New Hampshire Statewide Imagery: that area loses this high-resolution aerial layer; the base map still shows."
+  },
+  {
+   "id": "new-jersey-statewide-imagery-2015-nj-statewide-imagery-maps-nj-gov",
+   "verdict": "permitted",
+   "quote": "You may redistribute the data, including in paid products and services.",
+   "url": "https://nj.gov/njgin/edata/imagery/index.shtml",
+   "condition": "\"Credit to the NJ Office of Information Technology, Office of GIS is requested.\"",
+   "what_breaks_if_off": "New Jersey Statewide Imagery: that area loses this high-resolution aerial layer; the base map still shows."
+  },
+  {
+   "id": "digitale-orthophotos-nrw-dop-10-cm-nrw-dop-www-wms-nrw-de",
+   "verdict": "permitted",
+   "quote": "Jede Nutzung ist ohne Einschränkungen oder Bedingungen zulässig.",
+   "url": "https://www.bezreg-koeln.nrw.de/geobasis-nrw/open-data",
+   "condition": "Datenlizenz Deutschland Zero 2.0.",
+   "what_breaks_if_off": "Digitale Orthophotos NRW: that area loses this high-resolution aerial layer; the base map still shows."
+  },
+  {
+   "id": "northwest-arkansas-benton-washington-county-imagery-nwa-benton-washington-ar-til",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://www.arcgis.com/sharing/rest/content/items/a8ed610848984084877f07f5946e3ad0?f=json",
+   "condition": "licenseInfo null.",
+   "what_breaks_if_off": "Northwest Arkansas: that area loses this high-resolution aerial layer; the base map still shows."
+  },
+  {
+   "id": "oakland-county-michigan-ortho-imagery-oakland-county-mi-gisservices-oakgov-com",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://gisservices.oakgov.com/arcgis/rest/services/ImageServices/EnterpriseOrthoTC2025ImageService/ImageServer/info/iteminfo?f=pjson",
+   "condition": "Fields empty; Access Oakland terms text not read.",
+   "what_breaks_if_off": "Oakland County, Michigan Ortho Imagery: that area loses this high-resolution aerial layer; the base map still shows."
+  },
+  {
+   "id": "ortofotomapa-polski-gugik-pl-ortofotomapa-mapy-geoportal-gov-pl",
+   "verdict": "unclear",
+   "quote": "Nie pobiera się opłaty za: [...] ortofotomapy,",
+   "url": "https://arslege.pl/prawo-geodezyjne-i-kartograficzne/k103/a12924/",
+   "condition": "Art. 40a(2)(1)(e) waives the fee (unofficial law copy) but states no reuse right. Geoportal page answered 403; a search snippet of it says free for any use. Likely permitted once that page or the statute is read.",
+   "what_breaks_if_off": "Ortofotomapa Polski: that area loses this high-resolution aerial layer; the base map still shows."
+  },
+  {
+   "id": "portland-metro-rlis-oregon-aerial-photos-portland-metro-or-utility-arcgis-com",
+   "verdict": "unclear",
+   "quote": "This database and GIS data are made available under the RLIS Limited-Use License.",
+   "url": "https://www.arcgis.com/sharing/rest/content/items/41cd821260944a668ef228f671b3ff46?f=json",
+   "condition": "Licence text not read (PDF 404, terms page empty). Limited-use licence: switch off until read.",
+   "what_breaks_if_off": "Portland Metro: that area loses this high-resolution aerial layer; the base map still shows."
+  },
+  {
+   "id": "rhode-island-statewide-imagery-2019-ri-statewide-imagery-tiles-arcgis-com",
+   "verdict": "permitted",
+   "quote": "is licensed under a <a href='http://creativecommons.org/licenses/by/4.0/'>Creative Commons Attribution",
+   "url": "https://www.arcgis.com/sharing/rest/content/items/7066534dc84a412693431678ba6c1800?f=json",
+   "condition": "CC BY 4.0: credit \"URI EDC, RIGIS\" and link the licence.",
+   "what_breaks_if_off": "Rhode Island Statewide Imagery: that area loses this high-resolution aerial layer; the base map still shows."
+  },
+  {
+   "id": "switzerland-aerial-photos-swissimage-10-cm-swisstopo-swissimage-wmts-geo-admin-c",
+   "verdict": "permitted",
+   "quote": "The free geodata and geoservices of swisstopo may be used, distributed and made accessible.",
+   "url": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices",
+   "condition": "Source reference mandatory; excessive use may be restricted.",
+   "what_breaks_if_off": "Switzerland aerial photos: that area loses this high-resolution aerial layer; the base map still shows."
+  },
+  {
+   "id": "union-county-ohio-aerial-imagery-union-county-oh-www7-co-union-oh-us",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://www7.co.union.oh.us/unioncountyohio/rest/services/AerialPhoto2023/MapServer/info/iteminfo?f=pjson",
+   "condition": "Fields empty.",
+   "what_breaks_if_off": "Union County, Ohio Aerial Imagery: that area loses this high-resolution aerial layer; the base map still shows."
+  },
+  {
+   "id": "virginia-statewide-imagery-va-statewide-imagery-vginmaps-vdem-virginia-gov",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://vginmaps.vdem.virginia.gov/arcgis/rest/services/VBMP_Imagery/MostRecentImagery_WGS/MapServer?f=pjson",
+   "condition": "Service gives credit and design-use warning only; VGIN data usage page renders no text to the fetcher.",
+   "what_breaks_if_off": "Virginia Statewide Imagery: that area loses this high-resolution aerial layer; the base map still shows."
+  },
+  {
+   "id": "orthophotos-de-wallonie-wallonie-ortho-geoservices-wallonie-be",
+   "verdict": "unclear",
+   "quote": "Les réutilisations sont autorisées moyennant citation de la source",
+   "url": "https://metawal.wallonie.be/geonetwork/srv/api/records/b73f0c68-817c-4b05-abcc-4716f4660d3b/formatters/xml",
+   "condition": "CC BY 4.0, but the record read is the 2021 orthophoto, not the served ORTHO_LAST. Very likely permitted once the matching record is read.",
+   "what_breaks_if_off": "Orthophotos de Wallonie: that area loses this high-resolution aerial layer; the base map still shows."
+  },
+  {
+   "id": "wisconsin-statewide-imagery-2020-wi-statewide-imagery-di-wisdot-img-arcgis-com",
+   "verdict": "permitted",
+   "quote": "Public domain information may be freely distributed or copied,",
+   "url": "https://developers.google.com/earth-engine/datasets/catalog/USDA_NAIP_DOQQ",
+   "condition": "Served layer is WisconsinNAIP20. Credit USDA / WisDOT. USDA wording as reproduced on Google catalog; WisDOT item fields empty.",
+   "what_breaks_if_off": "Wisconsin Statewide Imagery: that area loses this high-resolution aerial layer; the base map still shows."
+  },
+  {
+   "id": "west-virginia-statewide-imagery-wv-statewide-imagery-services-wvgis-wvu-edu",
+   "verdict": "permitted",
+   "quote": "Public domain information may be freely distributed or copied,",
+   "url": "https://developers.google.com/earth-engine/datasets/catalog/USDA_NAIP_DOQQ",
+   "condition": "Served layer is NAIP 2018. Credit USDA / WVGISTC. USDA wording as reproduced on Google catalog; WVGISTC licenseInfo empty.",
+   "what_breaks_if_off": "West Virginia Statewide Imagery: that area loses this high-resolution aerial layer; the base map still shows."
+  },
+  {
+   "id": "telegeography-submarine-cable-map-712-cables-1-917-landing-points",
+   "verdict": "unclear",
+   "quote": "Any reference to a TeleGeography map, URL, or any related screen capture is made available under the Creative Commons License: Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).",
+   "url": "https://www2.telegeography.com/license-telegeography-map",
+   "condition": "Quote covers map references/screenshots, not the underlying data, which TeleGeography sells by annual licence (/license-geocoded-map-data). The engine's claimed CC BY-NC-SA 3.0 was not found.",
+   "what_breaks_if_off": "Submarine cable and landing-point layer"
+  },
+  {
+   "id": "ucs-satellite-database-ucs-satellite-database-5-1-2023-3-564-records-operator-ow",
+   "verdict": "permitted",
+   "quote": "The Database is free and its use is unrestricted. We request that its use be acknowledged and referenced in written materials.",
+   "url": "https://s3.amazonaws.com/ucs-documents/nuclear-weapons/sat-database/4-11-17-update/User+Guide+1-1-17+wAppendix.pdf",
+   "condition": "Acknowledge, with database version and link www.ucsusa.org/satellite_database. Quote is from the 1-1-17 manual linked on the current UCS page.",
+   "what_breaks_if_off": "Satellite operator/owner/purpose details"
+  },
+  {
+   "id": "imaging-sensor-pack-46-earth-observation-platforms-swath-resolution",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "",
+   "condition": "No single provider; per-entry specification facts, per-agency terms not checked.",
+   "what_breaks_if_off": "Imaging sensor swaths"
+  },
+  {
+   "id": "bhote-koshi-event-pack-vantor-imagery-crops-geopera-river-centerline",
+   "verdict": "permitted",
+   "quote": "Derived data products inherit CC BY-NC 4.0 from the source imagery (© Planet Labs PBC, © Vantor — open data programs).",
+   "url": "https://raw.githubusercontent.com/geo-pera/bhotekoshi-2026-reconstruction/main/README.md",
+   "condition": "Non-commercial only; attribute Vantor and GeoPera, link CC BY-NC 4.0, note changes. Vantor licence also read at https://registry.opendata.aws/vantor-open-data/ (\"Creative Commons Attribution Non Commercial 4.0\"). Switch off before ads or paid features.",
+   "what_breaks_if_off": "Bhote Koshi flood scene"
+  },
+  {
+   "id": "georgia-511-cameras",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://511ga.org/developers/doc",
+   "condition": "No terms for 511GA data found. GDOT app/website EULA restricts copying but does not name 511.",
+   "what_breaks_if_off": "Georgia camera listing"
+  },
+  {
+   "id": "idaho-511-cameras",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://511.idaho.gov/developers/doc",
+   "condition": "No terms or licence on the developer page.",
+   "what_breaks_if_off": "Idaho camera listing"
+  },
+  {
+   "id": "udot-cameras",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://udottraffic.utah.gov/about/disclaimer",
+   "condition": "Disclaimer covers accuracy and liability only.",
+   "what_breaks_if_off": "Utah camera listing"
+  },
+  {
+   "id": "ohgo-cameras",
+   "verdict": "unclear",
+   "quote": "The OHGO API is provided as a free service with some stipulations to prevent abuse.",
+   "url": "https://publicapi.ohgo.com/docs/terms-of-use",
+   "condition": "Terms give no reuse or redistribution grant; ODOT may revoke.",
+   "what_breaks_if_off": "Ohio camera listing"
+  },
+  {
+   "id": "maryland-chart-cameras",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://www.maryland.gov/terms-use",
+   "condition": "No data reuse clause; footer says All rights reserved.",
+   "what_breaks_if_off": "Maryland camera listing"
+  },
+  {
+   "id": "joint-typhoon-warning-center-jtwc-warnings-www-metoc-navy-mil-jtwc-rss-jtwc-rss-",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://www.metoc.navy.mil/jtwc/jtwc.html?notices=",
+   "condition": "LEAD: search result text of this page says the information is public unless annotated and may be freely distributed or copied, but the page answered 403 so it was not read (not retried). Confirm in a browser.",
+   "what_breaks_if_off": "JTWC storm warnings"
+  },
+  {
+   "id": "esri-world-boundaries-and-places-arcgis-online-reference-tile-service-services-a",
+   "verdict": "unclear",
+   "quote": "This work is licensed under the Esri Master License Agreement.",
+   "url": "https://www.arcgis.com/sharing/rest/content/items/a842e359856a4365b1ddf8cc34fde079?f=json",
+   "condition": "No clause read that grants keyless use in a non-Esri public app.",
+   "what_breaks_if_off": "Place names and borders over satellite imagery"
+  },
+  {
+   "id": "openaq-api-openaq-org-v3",
+   "verdict": "permitted",
+   "quote": "OpenAQ users must therefore review and comply with any terms published by data providers.",
+   "url": "https://docs.openaq.org/about/terms",
+   "condition": "Attribute OpenAQ (\"Attribution to OpenAQ as the source data is also required\") and each provider; each station's own licence governs, drop stations whose licence forbids redistribution.",
+   "what_breaks_if_off": "Air quality stations"
+  },
+  {
+   "id": "local-air-quality-field-folder-air-quality-field-dir",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "",
+   "condition": "Not a provider; licence is whatever the folder holds. Unused unless AIR_QUALITY_FIELD_DIR is set.",
+   "what_breaks_if_off": "Optional local air-quality field"
+  },
+  {
+   "id": "az-511-cameras",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://az511.com/about/disclaimer",
+   "condition": "No reuse clause on az511. LEAD: search text of azdot.gov/disclaimer says Arizona retains rights including distribution; that page answered 403, not read.",
+   "what_breaks_if_off": "Arizona camera listing"
+  },
+  {
+   "id": "wi-511-cameras",
+   "verdict": "prohibited",
+   "quote": "Any commercial or public use of the data or video available on the 511WI website by a third-party requires explicit written consent from WisDOT prior to its use.",
+   "url": "https://511wi.gov/Cms/GetFile?id=60dc61b7-2bf0-ed11-abd6-06b534637530.133282862079100000",
+   "condition": "Developers Access Agreement (11-07-2022). Only with WisDOT written consent.",
+   "what_breaks_if_off": "Wisconsin camera listing"
+  },
+  {
+   "id": "ak-511-cameras",
+   "verdict": "prohibited",
+   "quote": "Copying, downloading, or republishing requires prior written authorization from DOT&PF.",
+   "url": "http://dot.alaska.gov/copyright.shtml",
+   "condition": "511 Alaska disclaimer points here for reproduction of DOT&PF information or data. Quote is as returned by the page fetch tool and may be condensed; verify wording in a browser.",
+   "what_breaks_if_off": "Alaska camera listing"
+  },
+  {
+   "id": "mb-511-cameras",
+   "verdict": "permitted",
+   "quote": "You are free to: Copy, modify, publish, translate, adapt, distribute or otherwise use the Information in any medium, mode or format for any lawful purpose.",
+   "url": "https://manitoba.ca/asset_library/en/legal/OpenMB-Information-Data-Use-Licence.pdf",
+   "condition": "OpenMB licence, named on https://www.manitoba511.ca/developers/doc. Attribution: Contains information from the Government of Manitoba, licensed under the OpenMB Information and Data Use License (Manitoba.ca/OpenMB). Third-party rights excluded.",
+   "what_breaks_if_off": "Manitoba camera listing"
+  },
+  {
+   "id": "nb-511-cameras",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://511.gnb.ca/developers/doc",
+   "condition": "No terms; the NB Open Government Licence is not tied to 511 data.",
+   "what_breaks_if_off": "New Brunswick camera listing"
+  },
+  {
+   "id": "land-transport-authority-data-gov-sg-api-data-gov-sg-frames-images-data-gov-sg",
+   "verdict": "permitted",
+   "quote": "worldwide, perpetual, royalty-free, non-exclusive licence to Use the datasets.",
+   "url": "https://data.gov.sg/open-data-licence",
+   "condition": "Conspicuous source notice with link to the licence; no implied endorsement.",
+   "what_breaks_if_off": "Singapore traffic cameras"
+  },
+  {
+   "id": "direcci-n-general-de-tr-fico-dgt-catalog-nap-dgt-es-frames-etraffic-dgt-es-camar",
+   "verdict": "unclear",
+   "quote": "La reproducción, distribución, comercialización o transformación no autorizadas de dichas obras,",
+   "url": "https://www.dgt.es/contenido/aviso-legal/",
+   "condition": "That clause is about the portal's works. LEAD: search results say the NAP camera dataset on nap.dgt.es is CC BY, but the dataset pages answered 404/403 and were not read. Confirm in a browser.",
+   "what_breaks_if_off": "Spain traffic cameras"
+  },
+  {
+   "id": "ba-ecobici-buenosaires-publicbikesystem-net-buenos-aires",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://buenosaires.gob.ar/terminos-y-condiciones",
+   "condition": "Operator feed carries no licence; City CC BY 2.5 AR applies to the City's own copies; terms page answered 403.",
+   "what_breaks_if_off": "Buenos Aires bike stations"
+  },
+  {
+   "id": "gamma-dose-rate-germany-bfs-odl-network-bfs-gamma-dose-rate-www-imis-bfs-de",
+   "verdict": "permitted",
+   "quote": "Sämtliche im Geoportal verfügbaren Daten des BfS werden dementsprechend unter freien Datenlizenzen veröffentlicht.",
+   "url": "https://www.imis.bfs.de/geoportal/resources/sitepolicy.html",
+   "condition": "Page names DL-DE BY 2.0 and GeoNutzV; per-dataset metadata decides. Attribute BfS, dl-de/by-2-0, mark changes.",
+   "what_breaks_if_off": "Germany gamma dose rate"
+  },
+  {
+   "id": "digitale-orthophotos-brandenburg-mit-berlin-dop-20-cm-brandenburg-berlin-dop20-i",
+   "verdict": "permitted",
+   "quote": "Die Daten können gemäß der „Datenlizenz Deutschland - Namensnennung - Version 2.0“ genutzt werden.",
+   "url": "https://geobroker.geobasis-bb.de/gbss.php?MODE=GetProductInformation&PRODUCTID=253b7d3d-6b42-47dc-b127-682de078b7ae",
+   "condition": "Attribute GeoBasis-DE/LGB; Berlin part Geoportal Berlin (page says dl-de/zero-2-0).",
+   "what_breaks_if_off": "Brandenburg/Berlin orthophotos"
+  },
+  {
+   "id": "hamburg-traffic-camera-positions-hamburg-traffic-cameras-geodienste-hamburg-de",
+   "verdict": "unclear",
+   "quote": "",
+   "url": "https://suche.transparenz.hamburg.de/dataset/verkehrskameras-hamburg28",
+   "condition": "LEAD: search results show this dataset as Datenlizenz Deutschland Namensnennung 2.0; page and mirrors timed out or 429, not read. Confirm in a browser.",
+   "what_breaks_if_off": "Hamburg camera positions"
+  },
+  {
+   "id": "norway-registered-dams-nve-nve-norway-dams-kart-nve-no",
+   "verdict": "permitted",
+   "quote": "Norsk lisens for offentlige data (NLOD)",
+   "url": "https://kartkatalog.geonorge.no/metadata/nve-atlas/b3aa1f1e-0fc2-484d-8e35-73721f999181",
+   "condition": "NLOD, attribute NVE. Dam dataset NLOD also shown at https://data.norge.no/en/datasets/1ebaf264-2a0e-4605-8b96-a69cd277ab53/dam ; NLOD 2.0 \"grants you the right to copy, use and distribute information\" (https://spdx.org/licenses/NLOD-2.0.html).",
+   "what_breaks_if_off": "Norway dams"
+  },
+  {
+   "id": "german-waterway-gauges-water-levels-pegelonline-pegelonline-water-levels-www-peg",
+   "verdict": "permitted",
+   "quote": "Informationen, Produkte oder Dienste, die Sie von dieser Website erhalten, dürfen übernommen werden.",
+   "url": "https://www.pegelonline.wsv.de/gast/nutzungsbedingungen",
+   "condition": "DL-DE Zero 2.0.",
+   "what_breaks_if_off": "German water levels"
+  },
+  {
+   "id": "ortofotomapa-polski-hd-gugik-pl-ortofotomapa-hd-mapy-geoportal-gov-pl",
+   "verdict": "permitted",
+   "quote": "Nie pobiera się opłaty za: [...] e) ortofotomapy,",
+   "url": "https://eli.gov.pl/api/acts/DU/2023/1752/text.html",
+   "condition": "Art. 40a(2)(1)(e) makes orthophotos free; art. 40c requires naming the source. Geoportal page saying any use answered 403.",
+   "what_breaks_if_off": "Poland HD orthophoto"
+  },
+  {
+   "id": "tectonic-plate-boundaries-pb2002-tectonic-plate-boundaries-raw-githubusercontent",
+   "verdict": "permitted",
+   "quote": "This collection of data is made available under the Open Data Commons Attribution License:",
+   "url": "https://github.com/fraxen/tectonicplates/blob/master/LICENSE.md",
+   "condition": "Attribute Bird (2003) and Ahlenius/Nordpil.",
+   "what_breaks_if_off": "Tectonic plates"
+  }
+ ]
+}
