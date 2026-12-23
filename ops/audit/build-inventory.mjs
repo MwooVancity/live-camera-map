@@ -26,6 +26,10 @@ const FORCED_RESTRICTED = [
   [/inaturalist/i, 'iNaturalist: non-commercial by default', false],
   [/portwatch|imf-portwatch/i, 'IMF PortWatch: "For any potential commercial reuse of IMF Data, email copyright@imf.org to request permission." (imf.org/en/About/copyright-and-terms, read 2026-12-06); ad-supported = commercial; needs written IMF permission', false],
   [/open-?meteo/i, 'Open-Meteo free API: "You may only use the free API services for non-commercial purposes"; ad-supported sites count as commercial (open-meteo.com/en/terms, read 2026-11-24); a paid commercial plan or written permission is needed', false],
+  // licence audit 2026-12-23: the publisher says no, each sentence re-read on the page named
+  [/^Grand Forks, North Dakota Aerial/, 'licence audit 2026-12-23: "Not to be used for purposes other than those strictly outlined in the 2025 Grand Forks - East Grand Forks MPO Orthophotography Initiative." (ndgishub.nd.gov/arcgis/rest/services/Imagery/AerialImage_GrandForks_2025/ImageServer/info/iteminfo)', false],
+  [/^Lee County, Florida Aerial/, 'licence audit 2026-12-23: "Any other use including, but not limited to, commercial resale or redistribution in any form is expressly forbidden." (allowed: "personal, non-business use"; gisimageserver.leegov.com/imageserver/rest/services/Aerials/Aerials2025/ImageServer/info/iteminfo)', false],
+  [/^New Orleans Regional Planning/, 'licence audit 2026-12-23: "Reproduction and distribution of the data is prohibited." (arcgis.com/sharing/rest/content/items/df33a2452c284489988a72565e0316c0)', false],
 ];
 
 const PERMISSIVE_RE = /public domain|\bcc0\b|cc by 4\.0|cc by-sa|\bodbl\b|\bmit\b|apache|open government licen|\bogl\b|u\.s\. government|nasa|noaa|usgs|natural earth/i;
@@ -118,6 +122,8 @@ const out = rows.map((r) => {
   if (cls.status === 'unknown' && OWNER) { cls.status = 'allowed_per_owner'; cls.why = `owner approval ${OWNER.approvedAt} (data/owner-approvals.json); licence was unclear in the doc`; ownerApprovedAt = OWNER.approvedAt; }
   // Fail closed: enabled only when permissive per doc (or owner-approved) AND attribution AND provenance AND review date are all present.
   const enabled = (cls.status === 'allowed_per_doc' || cls.status === 'allowed_per_owner') && attributionOk && Boolean(REVIEWED_AT);
+  // adsbdb stays on for aircraft type only; its route data is refused and stays blocked (/api/adsbdb/route, data/engine-differences.json)
+  if (id === 'adsbdb-api-adsbdb-com') cls.why += '; licence audit 2026-12-23: route data "may not be copied, published, or incorporated into other databases without the explicit permission of David J Taylor, Edinburgh" (github.com/mrjackwills/adsbdb README), so the route lookup is blocked';
   return {
     id,
     name: r.name,

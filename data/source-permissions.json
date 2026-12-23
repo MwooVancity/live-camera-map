@@ -380,10 +380,10 @@
       "folder": "",
       "licence": "No licence or rate limit is published for the service. Its own credits: aircraft data from PlaneBase, ICAO-to-N-number conversion by Guillaume Michel, and flight route data that \"is the work of David Taylor, Edinburgh and Jim Mason, Glasgow, and may not be copied, published, or incorporated into other databases without the explicit permission of David J Taylor, Edinburgh\"",
       "commercialStatus": "allowed_per_owner",
-      "statusReason": "owner approval 2026-11-24 (data/owner-approvals.json); licence was unclear in the doc",
+      "statusReason": "owner approval 2026-11-24 (data/owner-approvals.json); licence was unclear in the doc; licence audit 2026-12-23: route data \"may not be copied, published, or incorporated into other databases without the explicit permission of David J Taylor, Edinburgh\" (https://github.com/mrjackwills/adsbdb README), so the route lookup is blocked",
       "attribution": "\"adsbdb — api.adsbdb.com\" (courtesy); route data credited to David Taylor, Edinburgh, and Jim Mason, Glasgow",
       "provenance": "gev/DATA_SOURCES.md:32",
-      "reviewedAt": "2026-11-24",
+      "reviewedAt": "2026-12-23",
       "reviewedBy": "claude-doc-parse",
       "needsHumanReview": true,
       "ownerApprovedAt": "2026-11-24",
@@ -5425,28 +5425,24 @@
       "section": "Data Library entries (fetched at runtime — not stored in this repo)",
       "folder": "",
       "licence": "Local government open data — see publisher terms",
-      "commercialStatus": "allowed_per_owner",
-      "statusReason": "owner approval 2026-11-24 (data/owner-approvals.json); licence was unclear in the doc",
+      "commercialStatus": "restricted",
+      "statusReason": "licence audit 2026-12-23: \"Not to be used for purposes other than those strictly outlined in the 2025 Grand Forks - East Grand Forks MPO Orthophotography Initiative.\" (ndgishub.nd.gov/arcgis/rest/services/Imagery/AerialImage_GrandForks_2025/ImageServer/info/iteminfo)",
       "attribution": "\"Grand Forks/East Grand Forks Metropolitan Planning Organization (MPO)\"",
       "provenance": "gev/DATA_SOURCES.md:332",
-      "reviewedAt": "2026-11-24",
+      "reviewedAt": "2026-12-23",
       "reviewedBy": "claude-doc-parse",
       "needsHumanReview": true,
-      "ownerApprovedAt": "2026-11-24",
       "mustNotShip": false,
-      "enabled": true,
+      "enabled": false,
       "metadataPermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": "gev/DATA_SOURCES.md:332"
+        "status": "restricted",
+        "quote": "Not to be used for purposes other than those strictly outlined in the 2025 Grand Forks - East Grand Forks MPO Orthophotography Initiative.",
+        "url": "https://ndgishub.nd.gov/arcgis/rest/services/Imagery/AerialImage_GrandForks_2025/ImageServer/info/iteminfo"
       },
       "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
-      },
-      "metadataGrandfather": {
-        "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear, so no sentence permits publishing names and coordinates"
+        "status": "restricted",
+        "quote": "Not to be used for purposes other than those strictly outlined in the 2025 Grand Forks - East Grand Forks MPO Orthophotography Initiative.",
+        "url": "https://ndgishub.nd.gov/arcgis/rest/services/Imagery/AerialImage_GrandForks_2025/ImageServer/info/iteminfo"
       }
     },
     {
@@ -6123,28 +6119,24 @@
       "section": "Data Library entries (fetched at runtime — not stored in this repo)",
       "folder": "",
       "licence": "Local government open data — see publisher terms",
-      "commercialStatus": "allowed_per_owner",
-      "statusReason": "owner approval 2026-11-24 (data/owner-approvals.json); licence was unclear in the doc",
+      "commercialStatus": "restricted",
+      "statusReason": "licence audit 2026-12-23: \"Any other use including, but not limited to, commercial resale or redistribution in any form is expressly forbidden.\" (allowed: \"personal, non-business use\"; gisimageserver.leegov.com/imageserver/rest/services/Aerials/Aerials2025/ImageServer/info/iteminfo)",
       "attribution": "\"Eagle View, Lee County Property Appraiser, Lee County GIS\"",
       "provenance": "gev/DATA_SOURCES.md:357",
-      "reviewedAt": "2026-11-24",
+      "reviewedAt": "2026-12-23",
       "reviewedBy": "claude-doc-parse",
       "needsHumanReview": true,
-      "ownerApprovedAt": "2026-11-24",
       "mustNotShip": false,
-      "enabled": true,
+      "enabled": false,
       "metadataPermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": "gev/DATA_SOURCES.md:357"
+        "status": "restricted",
+        "quote": "Any other use including, but not limited to, commercial resale or redistribution in any form is expressly forbidden.",
+        "url": "https://gisimageserver.leegov.com/imageserver/rest/services/Aerials/Aerials2025/ImageServer/info/iteminfo"
       },
       "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
-      },
-      "metadataGrandfather": {
-        "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear, so no sentence permits publishing names and coordinates"
+        "status": "restricted",
+        "quote": "Any other use including, but not limited to, commercial resale or redistribution in any form is expressly forbidden.",
+        "url": "https://gisimageserver.leegov.com/imageserver/rest/services/Aerials/Aerials2025/ImageServer/info/iteminfo"
       }
     },
     {
@@ -6666,28 +6658,24 @@
       "section": "Data Library entries (fetched at runtime — not stored in this repo)",
       "folder": "",
       "licence": "Local government open data — see publisher terms",
-      "commercialStatus": "allowed_per_owner",
-      "statusReason": "owner approval 2026-11-24 (data/owner-approvals.json); licence was unclear in the doc",
+      "commercialStatus": "restricted",
+      "statusReason": "licence audit 2026-12-23: \"Reproduction and distribution of the data is prohibited.\" (arcgis.com/sharing/rest/content/items/df33a2452c284489988a72565e0316c0)",
       "attribution": "\"Regional Planning Commission for Jefferson, Orleans, Plaquemines, St. Bernard, St. Charles, St. John the Baptist, St. Tammany, and Tangipahoa Parishes (RPC)\"",
       "provenance": "gev/DATA_SOURCES.md:376",
-      "reviewedAt": "2026-11-24",
+      "reviewedAt": "2026-12-23",
       "reviewedBy": "claude-doc-parse",
       "needsHumanReview": true,
-      "ownerApprovedAt": "2026-11-24",
       "mustNotShip": false,
-      "enabled": true,
+      "enabled": false,
       "metadataPermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": "gev/DATA_SOURCES.md:376"
+        "status": "restricted",
+        "quote": "Reproduction and distribution of the data is prohibited.",
+        "url": "https://arcgis.com/sharing/rest/content/items/df33a2452c284489988a72565e0316c0"
       },
       "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
-      },
-      "metadataGrandfather": {
-        "reason": "owner approval 2026-11-24 (data/owner-approvals.json): the doc licence text is unclear, so no sentence permits publishing names and coordinates"
+        "status": "restricted",
+        "quote": "Reproduction and distribution of the data is prohibited.",
+        "url": "https://arcgis.com/sharing/rest/content/items/df33a2452c284489988a72565e0316c0"
       }
     },
     {
@@ -9678,62 +9666,54 @@
       "name": "Wisconsin 511 traffic cameras, Wisconsin Department of Transportation (511WI) (511wi.gov developer API /api/v2/get/cameras)",
       "section": "Camera registry sources (read by ops/importers/ibi511.mjs)",
       "folder": "",
-      "licence": "No terms of use page was found for the Wisconsin 511 developer API (read by Claude 2026-12-08): https://511wi.gov/developers/doc states only that a key is required and \"Throttling is enabled.\" Feed: https://511wi.gov/api/v2/get/cameras (developer key on the owner account, kept in the WISCONSIN511_KEY secret, never written). OWNER APPROVAL: shown only under the owner decision of 2026-12-08 recorded in data/owner-approvals.json (sources[] entry wi-511-cameras, this source only): link-only. Only Enabled views whose Url is the agency map Cctv/<view Id> with the same Id are kept.",
-      "commercialStatus": "allowed_per_owner",
-      "statusReason": "owner approval 2026-12-08 for this source only (data/owner-approvals.json sources[] wi-511-cameras, \"just add everything\"): no terms of use were found, so nothing permits or forbids reuse; link-only (names, coordinates and the agency camera link), no pictures; remove the same day if the agency objects",
-      "ownerApprovedAt": "2026-12-08",
+      "licence": "511WI Developers Access Agreement, 11-07-2022: \"Any commercial or public use of the data or video available on the 511WI website by a third-party requires explicit written consent from WisDOT prior to its use.\" (https://511wi.gov/Cms/GetFile?id=60dc61b7-2bf0-ed11-abd6-06b534637530.133282862079100000, read 2026-12-23). Before that: no terms page was found on 2026-12-08.",
+      "commercialStatus": "restricted",
+      "statusReason": "licence audit 2026-12-23: \"Any commercial or public use of the data or video available on the 511WI website by a third-party requires explicit written consent from WisDOT prior to its use.\" (https://511wi.gov/Cms/GetFile?id=60dc61b7-2bf0-ed11-abd6-06b534637530.133282862079100000). Off until the agency gives written permission.",
       "attribution": "Wisconsin Department of Transportation (511WI)",
-      "provenance": "https://511wi.gov/developers/doc, read 2026-12-08",
-      "imageStatus": "unverified: no licence or terms found for the picture files; link-out only, no picture is fetched, stored or shown",
-      "reviewedAt": "2026-12-08",
+      "provenance": "https://511wi.gov/developers/doc, read 2026-12-08; https://511wi.gov/Cms/GetFile?id=60dc61b7-2bf0-ed11-abd6-06b534637530.133282862079100000, read 2026-12-23",
+      "imageStatus": "restricted: no licence or terms found for the picture files; link-out only, no picture is fetched, stored or shown",
+      "reviewedAt": "2026-12-23",
       "reviewedBy": "claude-doc-read",
       "needsHumanReview": true,
       "mustNotShip": false,
       "metadataPermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": "https://511wi.gov/developers/doc"
-      },
-      "metadataGrandfather": {
-        "reason": "owner approval 2026-12-06 (data/owner-approvals.json sources[] idaho-511-cameras): no terms of use were found, so nothing permits or forbids reuse; shown link-only under that approval for this source only"
+        "status": "restricted",
+        "quote": "Any commercial or public use of the data or video available on the 511WI website by a third-party requires explicit written consent from WisDOT prior to its use.",
+        "url": "https://511wi.gov/Cms/GetFile?id=60dc61b7-2bf0-ed11-abd6-06b534637530.133282862079100000"
       },
       "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
+        "status": "restricted",
+        "quote": "Any commercial or public use of the data or video available on the 511WI website by a third-party requires explicit written consent from WisDOT prior to its use.",
+        "url": "https://511wi.gov/Cms/GetFile?id=60dc61b7-2bf0-ed11-abd6-06b534637530.133282862079100000"
       },
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "ak-511-cameras",
       "name": "Alaska 511 traffic cameras, Alaska Department of Transportation and Public Facilities (511 Alaska) (511.alaska.gov developer API /api/v2/get/cameras)",
       "section": "Camera registry sources (read by ops/importers/ibi511.mjs)",
       "folder": "",
-      "licence": "No terms of use page was found for the Alaska 511 developer API (read by Claude 2026-12-08): https://511.alaska.gov/developers/doc states only that a key is required and \"Throttling is enabled.\" Feed: https://511.alaska.gov/api/v2/get/cameras (developer key on the owner account, kept in the ALASKA511_KEY secret, never written). OWNER APPROVAL: shown only under the owner decision of 2026-12-08 recorded in data/owner-approvals.json (sources[] entry ak-511-cameras, this source only): link-only. Only Enabled views whose Url is the agency map Cctv/<view Id> with the same Id are kept.",
-      "commercialStatus": "allowed_per_owner",
-      "statusReason": "owner approval 2026-12-08 for this source only (data/owner-approvals.json sources[] ak-511-cameras, \"just add everything\"): no terms of use were found, so nothing permits or forbids reuse; link-only (names, coordinates and the agency camera link), no pictures; remove the same day if the agency objects",
-      "ownerApprovedAt": "2026-12-08",
+      "licence": "DOT&PF copyright notice: \"any unauthorized copying, downloading, republication, or other use of the above-referenced material, without the prior written authorization of DOT&PF, is strictly prohibited.\" (http://dot.alaska.gov/copyright.shtml, read 2026-12-23). Before that: no terms page was found on 2026-12-08.",
+      "commercialStatus": "restricted",
+      "statusReason": "licence audit 2026-12-23: \"any unauthorized copying, downloading, republication, or other use of the above-referenced material, without the prior written authorization of DOT&PF, is strictly prohibited.\" (http://dot.alaska.gov/copyright.shtml). Off until the agency gives written permission.",
       "attribution": "Alaska Department of Transportation and Public Facilities (511 Alaska)",
-      "provenance": "https://511.alaska.gov/developers/doc, read 2026-12-08",
-      "imageStatus": "unverified: no licence or terms found for the picture files; link-out only, no picture is fetched, stored or shown",
-      "reviewedAt": "2026-12-08",
+      "provenance": "https://511.alaska.gov/developers/doc, read 2026-12-08; http://dot.alaska.gov/copyright.shtml, read 2026-12-23",
+      "imageStatus": "restricted: no licence or terms found for the picture files; link-out only, no picture is fetched, stored or shown",
+      "reviewedAt": "2026-12-23",
       "reviewedBy": "claude-doc-read",
       "needsHumanReview": true,
       "mustNotShip": false,
       "metadataPermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": "https://511.alaska.gov/developers/doc"
-      },
-      "metadataGrandfather": {
-        "reason": "owner approval 2026-12-06 (data/owner-approvals.json sources[] idaho-511-cameras): no terms of use were found, so nothing permits or forbids reuse; shown link-only under that approval for this source only"
+        "status": "restricted",
+        "quote": "any unauthorized copying, downloading, republication, or other use of the above-referenced material, without the prior written authorization of DOT&PF, is strictly prohibited.",
+        "url": "http://dot.alaska.gov/copyright.shtml"
       },
       "imagePermission": {
-        "status": "unverified",
-        "quote": "",
-        "url": ""
+        "status": "restricted",
+        "quote": "any unauthorized copying, downloading, republication, or other use of the above-referenced material, without the prior written authorization of DOT&PF, is strictly prohibited.",
+        "url": "http://dot.alaska.gov/copyright.shtml"
       },
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "mb-511-cameras",

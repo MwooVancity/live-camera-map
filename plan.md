@@ -15,6 +15,7 @@ Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, 
 4. WAITING 2026-12-22 on: Lyft reply about the "Bluebikes" name (asked bike-data@lyft.com). Boston is live as "Boston bike share" (599 stations, one station card checked on a phone view 12-22).
 
 ## Later (does not block go-live)
+- Do NOT run ops/audit/build-inventory.mjs: hand rows (Wisconsin, Alaska 511 and maybe others) exist only in source-permissions.json and would be dropped.
 - 12-23 military flights back with our adsb.lol key (live /api/military 200, 137 aircraft, run 51204560828). Free key: 1,000 a day; answers shared 3 minutes.
 - 12-23 docked camera view shows "Frame unavailable", not the licence reason (engine keeps only live frame kinds); calling the drawing live would be false.
 - 12-22 tap test of 35 layers: camera cards give no reason for a missing picture and re-ask a refused frame; ship bridge view unusable on phone; search lands very low; LOAD FAILED banner stays (military).

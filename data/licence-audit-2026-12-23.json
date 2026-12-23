@@ -267,10 +267,10 @@
   },
   {
    "id": "mbta-massdot-cdn-mbta-com",
-   "verdict": "permitted",
+   "verdict": "unclear",
    "quote": "hereby grants You (Licensee) non-exclusive, limited, and revocable rights",
    "url": "https://www.mass.gov/doc/developers-license-agreement-11132009/download",
-   "condition": "Quote is from a search excerpt (direct fetch of mass.gov returned 403); \"use, reproduce, and redistribute\" wording also in repo row. Acknowledge MassDOT; no logos.",
+   "condition": "quote came from search excerpts after a 403 (9b25b585 check)",
    "what_breaks_if_off": "Boston transit vehicles"
   },
   {
@@ -315,10 +315,10 @@
   },
   {
    "id": "hsl-realtime-hsl-fi",
-   "verdict": "permitted",
+   "verdict": "unclear",
    "quote": "All data sets and APIs (with the exception of the Journey Planner OSM data listed below) are licensed under Creative Commons BY 4.0",
    "url": "https://www.hsl.fi/en/opendata",
-   "condition": "Search excerpt only (direct fetch 403). Credit HSL with date.",
+   "condition": "quote came from search excerpts after a 403 (9b25b585 check)",
    "what_breaks_if_off": "Helsinki transit"
   },
   {
@@ -403,10 +403,10 @@
   },
   {
    "id": "mbta-rail-cdn-mbta-com",
-   "verdict": "permitted",
+   "verdict": "unclear",
    "quote": "hereby grants You (Licensee) non-exclusive, limited, and revocable rights",
    "url": "https://www.mass.gov/doc/developers-license-agreement-11132009/download",
-   "condition": "Quote is from a search excerpt (direct fetch of mass.gov returned 403); \"use, reproduce, and redistribute\" wording also in repo row. Acknowledge MassDOT; no logos.",
+   "condition": "quote came from search excerpts after a 403 (9b25b585 check)",
    "what_breaks_if_off": "MBTA trains"
   },
   {

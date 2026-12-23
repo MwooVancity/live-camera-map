@@ -1,6 +1,6 @@
 {
-  "note": "ids enabled by the gate before plan item 36 P0-4 (2026-11-24); the evidence fields must not close any of them; 2026-11-25 B7 DELIBERATE: closed 5 owner-approved rows whose licence text says proprietary, subscription or your own key: google-map-tiles-api-photorealistic-3d-tiles-places-geocoding, google-street-view-maps-javascript-api, liveuamap-a-liveuamap-com-api-liveuamap-api-key-optional-paid-used-only-without-, tomtom-traffic-api-flow-vector-tiles, world-news-api-api-worldnewsapi-com-search-news-worldnewsapi-key-optional-used-o",
-  "count": 287,
+  "note": "ids enabled by the gate before plan item 36 P0-4 (2026-11-24); the evidence fields must not close any of them; 2026-11-25 B7 DELIBERATE: closed 5 owner-approved rows whose licence text says proprietary, subscription or your own key: google-map-tiles-api-photorealistic-3d-tiles-places-geocoding, google-street-view-maps-javascript-api, liveuamap-a-liveuamap-com-api-liveuamap-api-key-optional-paid-used-only-without-, tomtom-traffic-api-flow-vector-tiles, world-news-api-api-worldnewsapi-com-search-news-worldnewsapi-key-optional-used-o; 2026-12-23 DELIBERATE: closed 3 Data Library imagery rows whose publisher forbids this use (licence audit, quoted in data/source-permissions.json): grand-forks-nd, lee-county-fl, new-orleans-rpc-la",
+  "count": 284,
   "ids": [
     "a22-brennero-cameras",
     "acartia-acartia-io-api-v1-sightings-current",
@@ -85,7 +85,6 @@
     "global-power-plants-wri-wri-global-power-plants-raw-githubusercontent-com",
     "global-terrain-shaded-relief-mapterhorn-mapterhorn-terrain-tiles-mapterhorn-com",
     "go-ahead-api-entur-io-storage-googleapis-com",
-    "grand-forks-north-dakota-aerial-photography-grand-forks-nd-ndgishub-nd-gov",
     "grt-ion-webapps-regionofwaterloo-ca",
     "guelph-transit-glphtrpcloud-com",
     "halifax-transit-gtfs-halifax-ca",
@@ -120,7 +119,6 @@
     "lake-county-indiana-aerial-imagery-lake-county-in-tiles-arcgis-com",
     "lawrence-kansas-aerial-photos-lawrence-ks-tiles-arcgis-com",
     "le-havre-lia-opendata-transports-lia-fr",
-    "lee-county-florida-aerial-imagery-lee-county-fl-gisimageserver-leegov-com",
     "lirr-api-endpoint-mta-info-rrgtfsfeeds-s3-amazonaws-com",
     "lithuania-road-cameras-via-lietuva-cctv-lithuania-eismoinfo-lt",
     "live-traffic-nsw-transport-for-nsw",
@@ -162,7 +160,6 @@
     "natural-earth-populated-places-7-342-points-name-position-rank",
     "new-hampshire-statewide-imagery-2022-nh-statewide-imagery-nhgeodata-unh-edu",
     "new-jersey-statewide-imagery-2015-nj-statewide-imagery-maps-nj-gov",
-    "new-orleans-regional-planning-commission-imagery-new-orleans-rpc-la-tiles-arcgis",
     "new-york-statewide-imagery-2019-ny-statewide-imagery-orthos-its-ny-gov",
     "news-server-gev-news-origin-optional-none-by-default",
     "nifc-wfigs-wildland-fire-interagency-geospatial-services-arcgis-feature-service",

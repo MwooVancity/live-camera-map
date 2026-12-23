@@ -25,6 +25,7 @@
     }
   },
   "groups": [
+    {"id":"licence-audit-2026-12-23","title":"Sources whose publisher forbids this use (licence audit 2026-12-23)","mechanism":"library tiles switched off by GEV_LIBRARY_DISABLE; 511WI and 511 Alaska are not in any served camera catalog","routes":[{"route":"/api/library/tile/<id>/z/x/y","evidence":"gev/src/library/proxy.js:515-530 (403 when GEV_LIBRARY_DISABLE lists the id)"}],"probePaths":["/api/library/tile/grand-forks-nd/1/1/1","/api/library/tile/lee-county-fl/1/1/1","/api/library/tile/new-orleans-rpc-la/1/1/1"],"proxyEnforced":true,"envEnforced":["GEV_LIBRARY_DISABLE"],"permissionIds":["grand-forks-north-dakota-aerial-photography-grand-forks-nd-ndgishub-nd-gov","lee-county-florida-aerial-imagery-lee-county-fl-gisimageserver-leegov-com","new-orleans-regional-planning-commission-imagery-new-orleans-rpc-la-tiles-arcgis","wi-511-cameras","ak-511-cameras"]},
     {
       "id": "google-news",
       "title": "Google News RSS (personal, non-commercial ToS)",
@@ -861,7 +862,10 @@
     "cctv-lithuania",
     "cctv-nyc-dot",
     "imf-portwatch-chokepoints",
-    "imf-portwatch-disruptions"
+    "imf-portwatch-disruptions",
+    "grand-forks-nd",
+    "lee-county-fl",
+    "new-orleans-rpc-la"
   ],
   "restrictedCctvProviders": [
     "NYC DOT Traffic Management Center",
@@ -1014,7 +1018,6 @@
         "dakota-county-minnesota-air-photo-dakota-county-mn-gisimg-co-dakota-mn-us",
         "delaware-statewide-imagery-2024-de-statewide-imagery-imagery-firstmap-delaware-g",
         "eesti-ortofoto-maa-amet-ee-maa-amet-ortofoto-tiles-maaamet-ee",
-        "grand-forks-north-dakota-aerial-photography-grand-forks-nd-ndgishub-nd-gov",
         "japan-standard-map-gsi-gsi-japan-map-cyberjapandata-gsi-go-jp",
         "japan-aerial-photos-gsi-gsi-japan-photo-cyberjapandata-gsi-go-jp",
         "iowa-statewide-imagery-2023-ia-statewide-imagery-ortho-gis-iastate-edu",
@@ -1024,7 +1027,6 @@
         "kansas-statewide-imagery-2021-ks-statewide-imagery-services-kgs-ku-edu",
         "lake-county-indiana-aerial-imagery-lake-county-in-tiles-arcgis-com",
         "lawrence-kansas-aerial-photos-lawrence-ks-tiles-arcgis-com",
-        "lee-county-florida-aerial-imagery-lee-county-fl-gisimageserver-leegov-com",
         "loudoun-county-virginia-imagery-loudoun-county-va-logis-loudoun-gov",
         "louisville-lojic-kentucky-imagery-louisville-lojic-ky-services-lojic-org",
         "massachusetts-statewide-imagery-ma-statewide-imagery-tiles-arcgis-com",
@@ -1036,7 +1038,6 @@
         "mississippi-statewide-imagery-ms-statewide-imagery-tiles-arcgis-com",
         "north-central-texas-nctcog-ortho-nctcog-tx-mapitimage-tarrantcounty-com",
         "north-dakota-statewide-imagery-2013-nd-statewide-imagery-ndgishub-nd-gov",
-        "new-orleans-regional-planning-commission-imagery-new-orleans-rpc-la-tiles-arcgis",
         "new-hampshire-statewide-imagery-2022-nh-statewide-imagery-nhgeodata-unh-edu",
         "new-jersey-statewide-imagery-2015-nj-statewide-imagery-maps-nj-gov",
         "digitale-orthophotos-nrw-dop-10-cm-nrw-dop-www-wms-nrw-de",
