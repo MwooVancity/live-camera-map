@@ -11,14 +11,15 @@ We host the God's Eye View engine (`gev/`, never edited), free. Start with `plan
    (`node ops/reports/side-by-side.mjs <id>`; engine: `npm --prefix gev run dev`, port 5173, `.env` keys in its environment,
    never written into `gev/`). Say when a test was not done.
 3. Noindex until a fresh ChatGPT GO and Mike says "go live". Claude never flips it.
-4. Every source has a row in data/source-permissions.json quoting its terms. Read the newest row before calling a licence closed or unknown. Before any ads or paid feature, switch non-commercial ones off (data/owner-approvals.json).
+4. Every source has a row in data/source-permissions.json quoting its terms. Read the newest row before calling a licence closed or unknown.
+   A row quoting the provider's own page is SETTLED: never re-read it unless the engine changes that source or the provider writes. Write every result back into the row, the same day. Before any ads or paid feature, switch non-commercial ones off (data/owner-approvals.json).
 5. Never commit secrets. Never retry a 429/403. Never replace good data with empty or partial. Never show "God's Eye".
 6. Engine fault: one line in plan.md, tell Mike, fix it on our side (owner 12-22: "fix everything that doesn't work"), never by editing gev/; each fix is listed in data/engine-differences.json
    and has a check, so an engine update shows when it stops working. Never block an engine update; red CI is fixed the same day.
 7. plan.md is yours to run: add, delete, trim, edit, re-order so Next is in the order you judge smartest (deadlines, go-live blockers, the rest).
    Do it at session start and after every batch, without asking. Never drop an OWNER item or an open engine fault. Deleted text stays in git history.
 
-8. Factory line (owner 12-22: "what would Elon Musk do"): question, delete, simplify, speed up, automate, in that order. Batch changes; one checker and one deploy per batch.
+8. Factory line (owner 12-22: "what would Elon Musk do"): question, delete, simplify, speed up, automate, in that order. Batch changes; finish and test the whole batch before one commit, one checker, one deploy (owner 12-23: stop redoing work).
    Catch faults on push (tests build the map), never first on the live site. Before adding a slow step, delete one. Say how long each step really took.
 
 Delete any other rule or check unless it protects one of these.
