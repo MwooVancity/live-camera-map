@@ -337,7 +337,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` o=`strong`,i=50, urlTemplate,tileSize:128, &&!/^news:(country|hotspot|developing):/.test(e) .globeDotsLimit??1000 /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` o=`strong`,i=50, urlTemplate,tileSize:128, &&!/^news:(country|hotspot|developing):/.test(e) .globeDotsLimit??1000 /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/';
 
 test('weak layers: cloud default, sharp overlay tiles, no empty news card, dam dots; the engine still has each', () => {
   const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
@@ -454,4 +454,13 @@ test('a gauge card says Reading, and the News Sources heading is hidden with its
   const out = m.BRAND.reduce((s, [re, to]) => s.replace(re, to), built);
   assert.equal(out, 'basin:nt("Basin"),value:nt("Reading"/*ga-reading*/),band:nt("Level")');
   assert.match(m.HIDE_NEWS_SECTIONS, /^\.news-readout__field:has\(>\.news-readout__sections\)/);
+});
+
+test('an empty plate-reader tile is read as empty; every other 404 stays a 404', async () => {
+  const { PHONE_HELP_JS } = await import('../../ops/deploy/rebrand-dist.mjs');
+  const scope = { fetch: async () => new Response('', { status: 404 }) };
+  new Function('globalThis', 'location', 'document', 'sessionStorage', 'addEventListener', 'Response', PHONE_HELP_JS)(scope, { search: '' }, { body: null }, { setItem() {} }, () => {}, Response);
+  assert.equal((await scope.fetch('https://tiles.dontgetflocked.com/cameras-ca-hourly/12/1239/1514.mvt')).status, 200);
+  assert.equal((await scope.fetch('https://tiles.dontgetflocked.com/cameras-us-hourly.json')).status, 404);
+  assert.equal((await scope.fetch('https://example.com/a.mvt')).status, 404);
 });

@@ -180,6 +180,13 @@ export const GREEN_LAYERS_TAB = 'body.mobile-shell [data-mobile-sheet="layers"],
 // Back-button handling was tried and removed: it broke share links.
 export const PHONE_HELP_FILE = 'ga-phone-help.js';
 export const PHONE_HELP_JS = `(() => {
+  // ga-alpr-empty (12-23, all screen sizes): the plate-reader host answers 404 for a tile with no cameras, and the engine then drops the whole view (Boston). Read it as empty.
+  const realFetch = globalThis.fetch;
+  if (realFetch) globalThis.fetch = async (...args) => {
+    const res = await realFetch.apply(globalThis, args);
+    const url = String(args[0]?.url ?? args[0]);
+    return res.status === 404 && url.startsWith('https://tiles.dontgetflocked.com/cameras-') && url.split('?')[0].endsWith('.mvt') ? new Response(new Uint8Array(), { status: 200 }) : res;
+  };
   try { if (!/[?&]welcome=1/.test(location.search)) sessionStorage.setItem('gev:first-run-mission-session:v1', 'dismissed'); } catch {}
   const start = () => {
     const make = (id, text, act) => { const b = document.createElement('button'); b.id = id; b.type = 'button'; b.textContent = text; b.addEventListener('click', act); document.body.appendChild(b); return b; };

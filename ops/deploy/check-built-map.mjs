@@ -15,6 +15,7 @@ export const MUST_MATCH = [
   /\.globeDotsLimit\?\?1000/, // dam dots from far out
   /\/\*ga-news-pins\*\//, // country-level news draws as tappable story markers
   /\.news-readout__field:has\(>\.news-readout__sections\)\{display:none/,
+  /ga-alpr-empty/, // an empty plate-reader tile (404) must not drop the whole view
   /\/\*ga-reading\*\//, // a gauge card says Reading, not Index
 ];
 // the old name with any apostrophe (plain, escaped, curly, HTML entity), as written or in capitals; ids such as gods-eye-view stay
