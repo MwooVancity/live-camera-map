@@ -1,5 +1,6 @@
 *
 !ops/deploy
 !site/public/logo.svg
+!site/public/ga-consent.js
 ops/deploy/.env
 ops/deploy/.env.*

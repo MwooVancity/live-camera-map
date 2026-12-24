@@ -3,15 +3,23 @@ import Base from '../../layouts/Base.astro';
 import { SITE_NAME, CONTACT_EMAIL } from '../../config.mjs';
 import { MAP_BROWSER_HOSTS, MAP_LAYER_HOSTS } from '../../lib/privacy-facts.mjs';
 ---
-<Base title={`Privacy: what ${SITE_NAME} stores and loads`} description={`What this site sets in your browser, which outside hosts its pages contact, and what the map page adds. Checked 2026-12-21.`} route="/privacy/" crumbs={[{ name: 'Privacy', route: '/privacy/' }]}>
+<Base title={`Privacy: what ${SITE_NAME} stores and loads`} description={`What this site sets in your browser, which outside hosts its pages contact, and what the map page adds. Checked 2026-12-23.`} route="/privacy/" crumbs={[{ name: 'Privacy', route: '/privacy/' }]}>
   <h1>Privacy</h1>
-  <p class="meta">Checked against the site's code and built pages on 2026-12-21. Automatic tests check some of these facts.</p>
+  <p class="meta">Checked against the site's code and built pages on 2026-12-23. Automatic tests check some of these facts.</p>
 
   <h2>Our own pages</h2>
   <ul>
     <li>Our pages are text and load no globe. The front page of this site forwards you to the map at <code>live.godsatlas.com</code> (the map engine, described below).</li>
-    <li>We set no cookies and show no cookie banner. Visits are counted only by Cloudflare Web Analytics (static.cloudflareinsights.com), which our host adds to every page; Cloudflare's documentation says it "does not collect or use your visitors' personal data" (developers.cloudflare.com/web-analytics/about, read 2026-12-03). Every other script, font and style comes from this site only. Other web addresses inside our pages are links you choose to click, and standard format identifiers (schema.org, w3.org, sitemaps.org), which are labels, not requests.</li>
+    <li>A small bar asks whether we may count your visit with Google Analytics. Until you press Accept, nothing is sent to Google and we set no cookie. Visits are also counted by Cloudflare Web Analytics (static.cloudflareinsights.com), which our host adds to every page and which uses no cookie; Cloudflare's documentation says it "does not collect or use your visitors' personal data" (developers.cloudflare.com/web-analytics/about, read 2026-12-03). Unless you accept Google Analytics, every other script, font and style comes from this site only. Other web addresses inside our pages are links you choose to click, and standard format identifiers (schema.org, w3.org, sitemaps.org), which are labels, not requests.</li>
     <li>We run no advertising. Cloudflare Web Analytics counts page views by page address, referring site, country, browser, device type and operating system, without the query string; we see totals, not people.</li>
+  </ul>
+
+  <h2 id="analytics">Google Analytics, only if you accept</h2>
+  <ul>
+    <li>After Accept, your browser loads Google's script from <code>www.googletagmanager.com</code>, which sends visit data to Google Analytics (<code>google-analytics.com</code> and <code>analytics.google.com</code> addresses). Google receives your IP address and browser details, and sets cookies named <code>_ga</code> and <code>_ga_…</code> on godsatlas.com to tell one browser from another.</li>
+    <li>We pass the page address without its search words, query or map position, and switch off Google's advertising signals. See <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</li>
+    <li>Your answer is remembered in your browser's local storage, separately for these pages and for the map.</li>
+    <li>To change or withdraw it: <a href="#analytics" data-ga-choice>change the choice for these pages</a>, or <a href="https://live.godsatlas.com/?analytics=ask">change it on the map</a>. No thanks stops the counting and deletes the Google Analytics cookies.</li>
   </ul>
 
   <h2>The map</h2>
@@ -25,13 +33,13 @@ import { MAP_BROWSER_HOSTS, MAP_LAYER_HOSTS } from '../../lib/privacy-facts.mjs'
     {MAP_LAYER_HOSTS.map((h) => <li><code>{h.host}</code>: {h.what}</li>)}
   </ul>
   <p>If you play a radio station, the sound comes straight from that broadcaster, which sees your IP address.</p>
-  <p>Each of those hosts sees your IP address and your browser's details, as any web server does. Other map layers you switch on inside the engine load tiles or data from that layer's own public provider; we have not audited every such host, so this list is not complete for layers you turn on. The map engine keeps its own settings in your browser's local storage; we found no code in it that writes cookies. Most layers (weather, hurricanes, fires, flights, ships, trains, buses, news, cameras, satellites, launches, shipwrecks, airspace and air quality) are fetched by our map server, so your browser does not contact those providers. If you ask for directions, our map server sends your two points to FOSSGIS, the OpenStreetMap routing service in Germany.</p>
+  <p>Each of those hosts sees your IP address and your browser's details, as any web server does. Other map layers you switch on inside the engine load tiles or data from that layer's own public provider; we have not audited every such host, so this list is not complete for layers you turn on. The map engine keeps its own settings in your browser's local storage; we found no code in it that writes cookies. The only cookies on the map are Google Analytics', and only after Accept (see above). Most layers (weather, hurricanes, fires, flights, ships, trains, buses, news, cameras, satellites, launches, shipwrecks, airspace and air quality) are fetched by our map server, so your browser does not contact those providers. If you ask for directions, our map server sends your two points to FOSSGIS, the OpenStreetMap routing service in Germany.</p>
 
   <h2>Hosting and logs</h2>
   <p>The site is hosted on Cloudflare Pages. Like any web host, it receives your IP address and the page you request, and keeps server logs under its own policies, which we do not control. On 2026-11-29 we read the response headers of three pages of this site: the host set no cookie.</p>
 
   <h2>If this changes</h2>
-  <p>If we add advertising or other analytics later, this page will name them before they go live. Until then, the statements above are the whole of what we know.</p>
+  <p>If we add advertising or more analytics later, this page will name them before they go live. Until then, the statements above are the whole of what we know.</p>
 
   <h2>Contact</h2>
   <p>Write to <!--email_off--><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><!--/email_off-->. See also <a href="/about/">About and removal requests</a>.</p>

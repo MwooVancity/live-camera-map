@@ -185,6 +185,8 @@ export const GREEN_LAYERS_TAB = 'body.mobile-shell [data-mobile-sheet="layers"],
 // Back-button handling was tried and removed: it broke share links.
 // Crawlers must be able to read the noindex header, so nothing is disallowed; the header keeps the map out of search.
 export const ROBOTS_TXT = 'User-agent: *\nAllow: /\n';
+// Mike 12-23: Google Analytics, only after Accept. The same file the text pages load; map.Dockerfile copies it in.
+export const CONSENT_FILE = 'ga-consent.js';
 export const PHONE_HELP_FILE = 'ga-phone-help.js';
 export const PHONE_HELP_JS = `(() => {
   // ga-alpr-empty (12-23, all screen sizes): the plate-reader host answers 404 for a tile with no cameras, and the engine then drops the whole view (Boston). Read it as empty.
@@ -232,7 +234,7 @@ export const FIRST_VISIT_JS = `(() => {
     try { localStorage.setItem(KEY, '1'); } catch {}
   }, 1000);
   // a visitor who is already doing something is never interrupted; taps and keys on the welcome card itself do not count
-  const stop = (e) => { const card = document.getElementById('first-run-launcher'); if (e.key === 'Escape' || (card && card.contains(e.target))) return; clearInterval(timer); };
+  const stop = (e) => { const card = document.getElementById('first-run-launcher'); if (e.key === 'Escape' || (card && card.contains(e.target)) || e.target?.closest?.('#ga-consent')) return; clearInterval(timer); };
   for (const type of ['pointerdown', 'keydown']) document.addEventListener(type, stop, true);
 })();
 `;
@@ -290,7 +292,8 @@ export function rebrandDist(dir) {
     writeFileSync(join(dir, FIRST_VISIT_FILE), FIRST_VISIT_JS);
     writeFileSync(join(dir, PHONE_HELP_FILE), PHONE_HELP_JS);
     writeFileSync(join(dir, 'robots.txt'), ROBOTS_TXT);
-    if (!html.includes(FIRST_VISIT_FILE)) writeFileSync(index, html.replace('</head>', `<script src="/${PHONE_HELP_FILE}" defer></script><script src="/${FIRST_VISIT_FILE}" defer></script></head>`));
+    copyFileSync(new URL(`../../site/public/${CONSENT_FILE}`, import.meta.url), join(dir, CONSENT_FILE));
+    if (!html.includes(FIRST_VISIT_FILE)) writeFileSync(index, html.replace('</head>', `<script src="/${CONSENT_FILE}"></script><script src="/${PHONE_HELP_FILE}" defer></script><script src="/${FIRST_VISIT_FILE}" defer></script></head>`));
   }
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');

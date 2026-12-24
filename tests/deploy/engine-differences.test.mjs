@@ -39,6 +39,7 @@ function configDifferences() {
   if (read('ops/deploy/rebrand-dist.mjs').includes('writeFileSync(join(dir, PHONE_HELP_FILE), PHONE_HELP_JS)')) out.push('owner:phone-help');
   if (BRAND.some(([, to]) => typeof to === 'function' && to('', 'u', 'e').includes(NO_PICTURE))) out.push('fix:no-picture-reason');
   if (rebrand('"LOAD FAILED"') !== '"LOAD FAILED"') out.push('fix:unavailable-wording');
+  if (read('ops/deploy/rebrand-dist.mjs').includes('src="/${CONSENT_FILE}"') && read('ops/proxy/nginx.allowlist.conf').includes('https://www.googletagmanager.com')) out.push('owner:analytics-consent');
   if (BRAND.length) out.push('rebrand:names-and-logo');
   out.push('strip:' + /const RESTRICTED_NAME = \/(.*)\/;/.exec(read('ops/deploy/rebrand-dist.mjs'))[1]);
   if (!allow.routes.some((r) => r.methods.includes('POST'))) out.push('proxy:no-POST');
@@ -108,4 +109,9 @@ test('the loading text fix is listed with its reason', () => {
 
 test('the sideways menu fix is still in the build', () => {
   assert.ok(configDifferences().includes('fix:sideways-menus'));
+});
+
+test('the analytics consent bar is found in the build and listed as asked by Mike', () => {
+  assert.ok(configDifferences().includes('owner:analytics-consent'));
+  assert.equal(listed['owner:analytics-consent']?.reason, 'owner');
 });

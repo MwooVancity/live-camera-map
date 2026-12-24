@@ -28,9 +28,9 @@ export function externalHosts(dist) {
   return found;
 }
 
-test('no cookie is written by any built page or script', () => {
+test('no cookie is written by any built page or script (ga-consent.js only deletes Google\'s on withdrawal)', () => {
   for (const f of walk(DIST)) {
-    if (!/\.(html|js|mjs)$/i.test(f)) continue;
+    if (!/\.(html|js|mjs)$/i.test(f) || f.endsWith('ga-consent.js')) continue;
     const t = readFileSync(f, 'utf8');
     assert.ok(!/document\s*\.\s*cookie\s*=/.test(t) && !/set-cookie/i.test(t), `${f}: writes a cookie`);
   }
@@ -51,7 +51,7 @@ test('every external host found anywhere in the built site is named on the priva
   const hosts = externalHosts(DIST);
   const missing = [...hosts].filter(([h]) => !privacy.includes(h));
   assert.deepEqual(missing.map(([h, f]) => `${h} in ${f}`), []);
-  assert.ok(privacy.includes('We set no cookies'), 'cookies: none'); // owner 12-13 removed Google Analytics
+  assert.ok(privacy.includes('we set no cookie'), 'cookies: none before Accept');
 });
 
 test('no page frames the map: the pages are text (12-21)', () => {
@@ -95,17 +95,15 @@ test('no ad network code in the built site; the check catches a planted tag', ()
   assert.ok(AD_CODE.test('<ins class="adsbygoogle" data-ad-slot="1">'));
 });
 
-// Owner 12-13: no analytics popup; Google Analytics removed, Cloudflare Web Analytics (cookie-free) only.
-test("no Google Analytics, no cookie banner: layout loads no Google script, privacy page says no cookies", () => {
-  const base = readFileSync(resolve("src/layouts/Base.astro"), "utf8");
-  assert.ok(!/googletagmanager|gtag|ga-consent|ga-ask/.test(base), "Google Analytics or its banner is back in the layout");
-  assert.ok(privacy.includes("We set no cookies and show no cookie banner") && !/Google Analytics/.test(privacy));
+// Mike 12-23: Google Analytics is back, only after Accept. What the script really does is run in tests/deploy/consent.test.mjs.
+test('Google Analytics: every page asks through our own script, and the privacy page says what happens and how to withdraw', () => {
+  for (const f of walk(DIST).filter((x) => x.endsWith('.html'))) {
+    const t = readFileSync(f, 'utf8');
+    assert.ok(/<script src="[^"]*\/ga-consent\.js">/.test(t) && /data-ga-choice/.test(t), `${f}: no consent script or withdraw link`);
+    assert.ok(!/no cookies/i.test(t) && !/<script[^>]+googletagmanager/.test(t), f);
+  }
+  for (const s of ['Until you press Accept', 'www.googletagmanager.com', 'withdraw', '?analytics=ask']) assert.ok(privacy.includes(s), s);
 });
-
-test('no analytics events are sent (owner 12-13: Google Analytics removed)', () => {
-  for (const f of walk(DIST).filter((x) => x.endsWith('.html'))) assert.ok(!/gtag|site_search'|globe_failed/.test(readFileSync(f, 'utf8')), f);
-});
-
 
 // owner 12-21: non-commercial sources are on only while the site has no ads or revenue
 test('no ad or payment code while a non-commercial approval exists (data/owner-approvals.json)', () => {

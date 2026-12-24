@@ -68,6 +68,7 @@ export function headerProblems(text) {
   const cc = (p) => val(rules.find((r) => r.path === p), 'cache-control') || '';
   for (const p of ['/_astro/*', '/fonts/*']) if (!(/immutable/.test(cc(p)) && Number((/max-age=(\d+)/.exec(cc(p)) || [])[1]) >= 31536000)) out.push(`${p}: needs a one-year immutable cache`);
   const csp = val(all, 'content-security-policy') || '';
+  if (!/(^|;)\s*script-src [^;]*https:\/\/www\.googletagmanager\.com/.test(csp)) out.push('/* CSP must allow https://www.googletagmanager.com (Google Analytics after consent, 12-23)');
   if (!/(^|;)\s*frame-src [^;]*https:\/\/live\.godsatlas\.com/.test(csp)) out.push('/* CSP needs frame-src https://live.godsatlas.com (allowlist, 12-16)');
   if (!/(^|;)\s*script-src /.test(csp)) out.push('/* CSP needs a script-src allowlist (12-16)');
   if (!(/max-age=0/.test(cc('/*')) && /must-revalidate/.test(cc('/*')))) out.push('/* (HTML) needs max-age=0, must-revalidate');

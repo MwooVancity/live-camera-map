@@ -4,6 +4,7 @@
 "fix:cloud-default": {"reason":"broken","why":"the engine starts the cloud filter at 100, which leaves almost no cloud visible; ours starts at 50 (the slider still works)"},
 "fix:sharp-sea-marks-pistes": {"reason":"broken","why":"sea mark and ski piste symbols were stretched and blurry on a phone; tiles are asked for one level deeper (about 4 times the requests)"},
 "style:phone-tap-size": {"reason":"owner","why":"owner 12-22 (do what is best): layer list controls 16 to 22px high were changed by accidental taps on a phone"},
+  "owner:analytics-consent": {"reason": "owner", "note": "Mike 12-23 asked for Google Analytics with consent: a small Accept / No thanks bar (/ga-consent.js); nothing goes to Google and no cookie is set before Accept; the proxy adds www.googletagmanager.com to the engine page policy's script hosts."},
   "owner:phone-help": {"reason":"owner","why":"owner 12-22 (do what is best): no welcome card, a Close button for phone panels, a Streets button for the engine's street map"},
   "fix:reading-label": { "reason": "broken", "why": "a river or lake gauge card labelled its water level INDEX (an air-quality word); it now says Reading" },
     "fix:alpr-empty-tiles": {"reason":"broken","why":"the plate-reader host answers 404 for a tile with no cameras and the engine then drops every camera in view (Boston)"},
