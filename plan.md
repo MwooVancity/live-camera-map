@@ -5,6 +5,7 @@ Host the engine. Check: side-by-side with the local engine (`node ops/reports/si
 ## Next
 - OWNER Ottawa said yes (commercial, credit, 60 s): apply for the camera access key ("Certificate Request Form", traffic.ottawa.ca), secret OTTAWA_CAMERA_CERTIFICATE.
   Before the key is used, Claude: pass the secret through the deploy, show "Contains information licensed under the Open Government Licence – City of Ottawa.", note MTO cameras and that the engine relays pictures.
+- OWNER 12-23: host World Monitor (koala73/worldmonitor, AGPL-3.0, 96,106 stars) under our own name, like the map; index it (Claude: only once it works on a phone). Not started.
 - OWNER decision 12-23: unclear-licence sources stay on unless the provider says paid; sources that forbid use stay off (Claude advised: no price stated is not permission).
 0. WAITING 2026-12-23 on: Mike's phone test (item 8); deploy 51253378293 is live with bigger list buttons. Then: street names after a search, sideways layout, newcomer words, newly opened layers by finger; next batch: status button width (we narrow 82px to 56px), collapse size hits all panels, tap-size test reads engine tests.
 Order: deadlines, then what blocks go-live, then the rest. Put a new item in its place, not at the bottom.
