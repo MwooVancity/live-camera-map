@@ -5,7 +5,7 @@ Host the engine. Check: side-by-side with the local engine (`node ops/reports/si
 ## Next
 - OWNER Ottawa said yes (commercial, credit, 60 s): apply for the camera access key ("Certificate Request Form", traffic.ottawa.ca), secret OTTAWA_CAMERA_CERTIFICATE.
   Before the key is used, Claude: pass the secret through the deploy, show "Contains information licensed under the Open Government Licence – City of Ottawa.", note MTO cameras and that the engine relays pictures.
-- OWNER 12-23: host World Monitor (koala73/worldmonitor, AGPL-3.0, 96,106 stars) under our own name, like the map; owner then: block search engines, exactly like theirs. Work and plan: ../atlas-monitor/PLAN.md.
+- OWNER 12-24: Atlas Monitor (hosted World Monitor) removed; only the God's Eye View map is hosted. Never installed fully. Code copy (MwooVancity/atlas-monitor, ../atlas-monitor) kept.
 - OWNER decision 12-23: unclear-licence sources stay on unless the provider says paid; sources that forbid use stay off (Claude advised: no price stated is not permission).
 0. WAITING 2026-12-23 on: Mike's phone test (item 8); deploy 51253378293 is live with bigger list buttons. Then: street names after a search, sideways layout, newcomer words, newly opened layers by finger; next batch: status button width (we narrow 82px to 56px), collapse size hits all panels, tap-size test reads engine tests.
 0a. WAITING 2026-12-24 on: Google showing data (up to 48 h for a new property). Analytics LIVE (runs 51531592761, 51531596686): no hit before Accept, hit accepted 204 after, Realtime still 0. OWNER: check the bar on a real phone. Journey checks not run.
