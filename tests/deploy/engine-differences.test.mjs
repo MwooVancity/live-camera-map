@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, KEYBOARD_TABS, sidewaysPhone, BRAND, PRIVACY_LINK, NO_PICTURE, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE, allowPinchZoom } from '../../ops/deploy/rebrand-dist.mjs';
+import { HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, KEYBOARD_TABS, sidewaysPhone, BRAND, PRIVACY_LINK, NO_PICTURE, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE, allowPinchZoom, PHONE_CUTS } from '../../ops/deploy/rebrand-dist.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8').replace(/\r\n/g, '\n');
@@ -34,6 +34,8 @@ function configDifferences() {
   if (allowPinchZoom('<meta name="viewport" content="a, maximum-scale=1" />').includes('content="a"')) out.push('fix:pinch-zoom');
   if (rebrand('{id:"command-dock",class:"ui-scroll",').includes('role:')) out.push('fix:aria-and-headings');
   if (PRIVACY_LINK) out.push('style:privacy-link');
+  if (PHONE_CUTS.includes('.visual-presets__chip.unavailable{display:none')) out.push('owner:dead-map-choices');
+  if (PHONE_CUTS.includes('[data-layer-id="local-adsb"]{display:none')) out.push('owner:phone-no-usb-radio');
   if (read('ops/proxy/nginx.allowlist.conf').includes('https://static.cloudflareinsights.com')) out.push('owner:visit-counter');
   if (read('ops/deploy/rebrand-dist.mjs').includes('shareTags(readFileSync(index')) out.push('owner:share-preview');
   if (read('ops/deploy/rebrand-dist.mjs').includes('${PHONE_TAP_SIZE}')) out.push('style:phone-tap-size');

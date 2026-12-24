@@ -216,6 +216,8 @@ export const sidewaysPhone = (s) => s.replace(/(@media ?)\(max-width: ?720px\)(?
 // 12-22: Android lays the keyboard over the page and the engine lifts only the search box, so the bottom tabs were under the keys. Lift the tabs too.
 export const KEYBOARD_TABS = '@media (min-height:501px){body.mobile-shell.mobile-keyboard-open #mobile-tab-bar{bottom:var(--mobile-keyboard-inset)}body.mobile-shell.mobile-keyboard-open:not(#_){--omnibar-dock-raised:calc(var(--mobile-keyboard-inset) + var(--mobile-tab-space) + 8px)!important}}';
 export const HIDE_STORIES_POPUP = '#gev-stories #hPop{display:none!important}';
+// owner 12-24 (ponytail cuts): map choices nobody can tap; on a phone, the USB-radio layer and a Privacy label where a name should be (it shows with any open panel).
+export const PHONE_CUTS = '.visual-presets__chip.unavailable{display:none!important}body.mobile-shell [data-layer-id="local-adsb"]{display:none!important}body.mobile-shell:not([data-mobile-sheet]) #ga-privacy{display:none!important}body.mobile-shell[data-mobile-sheet] #ga-privacy{left:150px;top:100px}@media (max-height:500px){body.mobile-shell[data-mobile-sheet] #ga-privacy{left:12px;top:40px}}html[dir=rtl] body.mobile-shell[data-mobile-sheet] #ga-privacy{left:auto;right:150px}';
 // What a search engine reads at go-live (invisible to visitors; noindex is set elsewhere and untouched): the map is the only page worth listing.
 export const SEARCH_META = '<meta name="description" content="Free live 3D globe: flights, ships, satellites, wildfires, earthquakes, weather and public cameras. No account."><link rel="canonical" href="https://live.godsatlas.com/">';
 
@@ -263,7 +265,7 @@ export function rebrandDist(dir) {
   const index = join(dir, 'index.html');
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
-    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${PHONE_HELP_CSS}${PHONE_TAP_SIZE}${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_CARD}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${OUR_MARK}${PRIVACY_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
+    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${PHONE_HELP_CSS}${PHONE_TAP_SIZE}${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_CARD}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${OUR_MARK}${PRIVACY_CSS}${PHONE_CUTS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
     else if (!html.includes('id="ga-no-voice"')) console.warn('rebrand-dist: index.html has no </head>; the AI buttons are NOT hidden');
   }
   if (existsSync(index)) {

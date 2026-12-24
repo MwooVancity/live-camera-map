@@ -1,3 +1,0 @@
-#!/bin/sh
-# gev-first commit check removed 2026-12-13 (owner: delete rules made after old mistakes). Kept as a no-op hook.
-exit 0

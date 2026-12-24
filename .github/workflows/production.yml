@@ -97,39 +97,12 @@ jobs:
         env:
           LAUNCH: ${{ vars.LAUNCH }}
         run: node ops/harness/deploy-noindex.mjs site/dist-deploy "$LAUNCH"
-      - name: Create the Cloudflare Pages project if it does not exist yet (harmless when it does)
-        continue-on-error: true
-        uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages project create worldtrafficcameras --production-branch=main
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy site/dist-deploy --project-name=worldtrafficcameras --branch=main
-      - name: Attach the custom domain (idempotent; this does NOT create DNS records, they were added by hand 2026-11-26, the last step checks them)
-        continue-on-error: true
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          A="Authorization: Bearer $CLOUDFLARE_API_TOKEN"; CF=https://api.cloudflare.com/client/v4
-          # 2026-12-06: godsatlas.com (Cloudflare Registrar, same account): add the two CNAMEs if missing, then attach both names to the Pages project
-          ZONE=$(curl -s "$CF/zones?name=godsatlas.com" -H "$A" | jq -r '.result[0].id // empty'); echo "zone: ${ZONE:-none}"
-          # attach to the Pages project FIRST (Cloudflare docs: an unassociated CNAME can answer 522), then add the CNAME only if Cloudflare did not;
-          # an existing record pointing elsewhere is reported, never overwritten
-          for D in godsatlas.com www.godsatlas.com; do
-            curl -s -X POST "$CF/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/worldtrafficcameras/domains" -H "$A" -H "Content-Type: application/json" --data "{\"name\":\"$D\"}" | head -c 300; echo
-            [ -n "$ZONE" ] || continue
-            # only web records count: the apex also has MX/TXT (email), which made the first fix skip it (2026-12-06)
-            cur=$(curl -s "$CF/zones/$ZONE/dns_records?name=$D" -H "$A" | jq -r '[.result[] | select(.type=="CNAME" or .type=="A" or .type=="AAAA")][0].content // empty')
-            if [ -z "$cur" ]; then
-              curl -s -X POST "$CF/zones/$ZONE/dns_records" -H "$A" -H "Content-Type: application/json" --data "{\"type\":\"CNAME\",\"name\":\"$D\",\"content\":\"worldtrafficcameras.pages.dev\",\"proxied\":true}" | jq -c '{success,errors}'
-            elif [ "$cur" != "worldtrafficcameras.pages.dev" ]; then echo "::warning::$D already points at $cur; left unchanged"; fi
-          done
       - name: The live domain must load (runs after the deploy, so it blocks nothing; a red run means visitors cannot reach the site)
         run: |
           for U in https://godsatlas.com/ https://www.godsatlas.com/; do
