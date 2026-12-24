@@ -564,3 +564,15 @@ test('the Stories header says our name in the built form, and Stories never cove
   // outside every media block, so portrait gets it too
   assert.ok(SIDEWAYS_FIXES.endsWith('}}body:has(.locale-picker.is-open) #hStories{visibility:hidden}'));
 });
+
+test('a shared map link shows a title, a line and a picture; the picture file exists', async () => {
+  const m = await import('../../ops/deploy/rebrand-dist.mjs');
+  const html = m.shareTags("<html><head><title>God's Atlas</title></head><body></body></html>");
+  assert.match(html, /<title>God's Atlas: live 3D globe[^<]*<\/title>/);
+  assert.match(html, /property="og:image" content="https:\/\/godsatlas\.com\/share\.png"/);
+  assert.match(html, /name="twitter:card" content="summary_large_image"/);
+  assert.equal(m.shareTags(html), html, 'twice must add nothing');
+  const { readFileSync } = await import('node:fs');
+  const png = readFileSync(new URL('../../site/public/share.png', import.meta.url));
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
+});
