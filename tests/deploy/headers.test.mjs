@@ -156,3 +156,7 @@ test('the healthcheck step itself is told whether the site is live', () => {
   const step = y.split('- name: ').find((s) => s.includes('healthcheck.mjs'));
   assert.match(step, /LAUNCH: \$\{\{ vars\.LAUNCH \}\}/);
 });
+
+test('the Bing ownership file stays on the text site', () => {
+  assert.match(readFileSync(new URL('../../site/public/BingSiteAuth.xml', import.meta.url), 'utf8'), /<user>EA35D6182814AEF761C92C244F68419C<\/user>/);
+});
