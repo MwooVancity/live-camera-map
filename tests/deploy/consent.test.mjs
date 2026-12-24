@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { rebrandDist, FIRST_VISIT_JS } from '../../ops/deploy/rebrand-dist.mjs';
+import { rebrandDist } from '../../ops/deploy/rebrand-dist.mjs';
 
 const read = (p) => readFileSync(new URL('../../' + p, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 
@@ -68,9 +68,6 @@ test('the built map carries the same file, before the engine runs', () => {
   assert.match(read('ops/proxy/nginx.allowlist.conf'), /ga-consent\[\.\]js/);
 });
 
-test('answering the bar does not stop the first-visit layer list from opening', () => {
-  assert.match(FIRST_VISIT_JS, /closest\?\.\('#ga-consent'\)\) return/);
-});
 
 test('the proxy adds the Google script host to the engine page policy and leaves the /api/ policy alone', () => {
   const m = /map \$upstream_http_content_security_policy \$page_csp \{[\s\S]*?"~(\^[^"]+)" "([^"]+)";/.exec(read('ops/proxy/nginx.allowlist.conf'));

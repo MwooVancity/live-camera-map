@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, FIRST_VISIT_JS, KEYBOARD_TABS, sidewaysPhone, BRAND, PRIVACY_LINK, NO_PICTURE, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE, allowPinchZoom } from '../../ops/deploy/rebrand-dist.mjs';
+import { HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, KEYBOARD_TABS, sidewaysPhone, BRAND, PRIVACY_LINK, NO_PICTURE, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE, allowPinchZoom } from '../../ops/deploy/rebrand-dist.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8').replace(/\r\n/g, '\n');
@@ -25,7 +25,6 @@ function configDifferences() {
     out.push(...selector.split(',').map((s) => 'hide:' + s.trim()));
   if (PHONE_LAYER_LIST) out.push('fix:phone-layer-list');
   if (GREEN_LAYERS_TAB) out.push('style:green-layers-tab');
-  if (FIRST_VISIT_JS) out.push('style:first-visit-layer-list');
   if (KEYBOARD_TABS) out.push('fix:phone-keyboard-tabs');
   if (sidewaysPhone('@media (max-width: 720px){') !== '@media (max-width: 720px){') out.push('fix:sideways-phone');
   if (SIDEWAYS_FIXES.includes('--mobile-sheet-max-height')) out.push('fix:sideways-layer-list');

@@ -56,7 +56,6 @@
 "fix:aria-and-headings": {"reason":"broken","why":"a screen-reader label on a box with no role, and a heading that skipped a level"},
 "fix:phone-layer-list": {"reason":"broken","why":"owner 12-22: on a phone the layer rows spill out under Tools and Authoring"},
 "style:green-layers-tab": {"reason":"owner","why":"owner 12-22: make the Layers tab bold green so people find it"},
-"style:first-visit-layer-list": {"reason":"owner","why":"owner 12-22: show the list of layers on a first visit, easiest and most helpful"},
 "fix:phone-keyboard-tabs": {"reason":"broken","why":"owner 12-22: the Android keyboard covered the bottom tabs"},
 "fix:sideways-phone": {"reason":"broken","why":"owner 12-22: a phone turned sideways got the desktop screen, piled on top of itself"},
 "hide:#gev-voice-button": {"reason":"no-key","why":"paid AI key not set"},

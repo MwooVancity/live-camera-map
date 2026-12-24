@@ -212,32 +212,6 @@ export const PHONE_HELP_JS = `(() => {
 })();
 `;
 export const PHONE_HELP_CSS = '#ga-close,#ga-streets{display:none;position:fixed;z-index:2000;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #fff6;background:#000d;color:#fff;font:600 15px/20px sans-serif}body.mobile-shell #ga-streets:not([hidden]){display:block;left:12px;top:140px}body.mobile-shell[data-mobile-sheet] #ga-close{display:block;left:12px;top:88px}body.mobile-shell[data-mobile-sheet] #ga-streets{display:none}@media (max-height:500px){body.mobile-shell[data-mobile-sheet] #ga-close{left:50%;top:30px;transform:translateX(-50%)}body.mobile-shell #ga-streets:not([hidden]){top:88px}html[dir=rtl] body.mobile-shell #ga-streets{left:auto;right:12px}}:is(.ui-embed,.cockpit-mode,.scene-playback-mode,.recording-mode,.ui-clean-view,.stories-mode) :is(#ga-close,#ga-streets){display:none!important}body:has(#loading-screen:not(.hidden),#locale-picker.is-open,#gev-omnibar.has-results,.omnibar-has-results) :is(#ga-close,#ga-streets){display:none!important}html[dir=rtl] body.mobile-shell #ga-privacy{left:auto;right:72px}@media (min-height:501px){html[dir=rtl] body.mobile-shell :is(#ga-streets,#ga-close){left:auto;right:12px}}';
-// owner 12-22: on a phone's first visit the layer list opens by itself, once. It presses the engine's own Layers tab, so new layers show up by themselves.
-// A separate file because the page's security header allows no inline script. Shared links and ?welcome=0 are left alone.
-export const FIRST_VISIT_FILE = 'ga-first-visit.js';
-export const FIRST_VISIT_JS = `(() => {
-  const KEY = 'ga:layers-shown';
-  if (location.hash || /[?&]welcome=0/.test(location.search)) return;
-  try { if (localStorage.getItem(KEY)) return; } catch { return; }
-  const seen = (el) => !!el && el.getClientRects().length > 0;
-  let ready = 0, tries = 0;
-  const timer = setInterval(() => {
-    if (++tries > 600) return clearInterval(timer);
-    const tab = document.querySelector('button[data-mobile-sheet="layers"]'); // the body carries the same attribute while the sheet is open
-    // the engine fades the loading screen out with the class 'hidden' and leaves it in the page
-    const loading = document.getElementById('loading-screen');
-    const busy = (loading && !loading.classList.contains('hidden')) || seen(document.getElementById('first-run-launcher'));
-    ready = document.body.classList.contains('mobile-shell') && seen(tab) && !busy ? ready + 1 : 0;
-    if (ready < 3) return;
-    clearInterval(timer);
-    if (!document.body.getAttribute('data-mobile-sheet')) tab.click(); // a sheet the visitor opened stays
-    try { localStorage.setItem(KEY, '1'); } catch {}
-  }, 1000);
-  // a visitor who is already doing something is never interrupted; taps and keys on the welcome card itself do not count
-  const stop = (e) => { const card = document.getElementById('first-run-launcher'); if (e.key === 'Escape' || (card && card.contains(e.target)) || e.target?.closest?.('#ga-consent')) return; clearInterval(timer); };
-  for (const type of ['pointerdown', 'keydown']) document.addEventListener(type, stop, true);
-})();
-`;
 // 12-22: a phone turned sideways is wider than 720px, so it got the desktop screen squeezed into 390px of height. Short touch screens get the phone layout.
 const SHORT_TOUCH = '(max-width: 720px), (max-height: 500px) and (pointer: coarse)';
 export const sidewaysPhone = (s) => s.replace(/(@media ?)\(max-width: ?720px\)(?=\s*\{)/g, `$1${SHORT_TOUCH}`).replace(/(["'`])\(max-width: ?720px\)\1/g, `$1${SHORT_TOUCH}$1`);
@@ -296,11 +270,10 @@ export function rebrandDist(dir) {
   }
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
-    writeFileSync(join(dir, FIRST_VISIT_FILE), FIRST_VISIT_JS);
     writeFileSync(join(dir, PHONE_HELP_FILE), PHONE_HELP_JS);
     writeFileSync(join(dir, 'robots.txt'), ROBOTS_TXT);
     copyFileSync(new URL(`../../site/public/${CONSENT_FILE}`, import.meta.url), join(dir, CONSENT_FILE));
-    if (!html.includes(FIRST_VISIT_FILE)) writeFileSync(index, html.replace('</head>', `<script src="/${CONSENT_FILE}"></script><script src="/${PHONE_HELP_FILE}" defer></script><script src="/${FIRST_VISIT_FILE}" defer></script></head>`));
+    if (!html.includes(PHONE_HELP_FILE)) writeFileSync(index, html.replace('</head>', `<script src="/${CONSENT_FILE}"></script><script src="/${PHONE_HELP_FILE}" defer></script></head>`));
   }
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
