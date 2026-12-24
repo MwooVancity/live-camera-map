@@ -4,6 +4,7 @@ Host the engine. Check: side-by-side with the local engine (`node ops/reports/si
 
 ## Next
 - OWNER Ottawa said yes (commercial, credit, 60 s): apply for the camera access key ("Certificate Request Form", traffic.ottawa.ca), secret OTTAWA_CAMERA_CERTIFICATE.
+  Before the key is used, Claude: pass the secret through the deploy, show "Contains information licensed under the Open Government Licence – City of Ottawa.", note MTO cameras and that the engine relays pictures.
 - OWNER decision 12-23: unclear-licence sources stay on unless the provider says paid; sources that forbid use stay off (Claude advised: no price stated is not permission). "Go live" sentence not given.
 1. WAITING 2026-12-23 on: the running finger-test agent (News, 4 USGS datasets; engine d5230ff2). Then redeploy: run 51385288018 is green but its gap check FAILED (502 /api/drone-airspace), so journey check did not run.
 0. WAITING 2026-12-23 on: Mike's phone test (item 8); deploy 51253378293 is live with bigger list buttons. Then: street names after a search, sideways layout, newcomer words, newly opened layers by finger; next batch: status button width (we narrow 82px to 56px), collapse size hits all panels, tap-size test reads engine tests.
