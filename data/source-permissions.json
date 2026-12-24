@@ -11258,6 +11258,32 @@
         "reason": "owner 2026-12-23: no official term found that forbids use"
       },
       "ownerApprovedAt": "2026-12-23"
+    },
+    {
+      "id": "ottawa-traffic-cameras",
+      "name": "City of Ottawa traffic cameras (traffic.ottawa.ca)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "City of Ottawa by email, 2026-12-23: \"The traffic camera feed is provided under the City of Ottawa’s OpenData Terms of Use, which does allow commercial use and requests attribution. To access the images users will be required to have an access key, and to limit image requests to intervals of 60 seconds or greater.\"",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "written answer from the city; no access key held yet, so nothing is shown",
+      "attribution": "\"City of Ottawa\"",
+      "provenance": "https://ottawa.ca/en/city-hall/get-know-your-city/open-data ; email from opendata@ottawa.ca 2026-12-23",
+      "reviewedAt": "2026-12-23",
+      "reviewedBy": "claude",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "The traffic camera feed is provided under the City of Ottawa’s OpenData Terms of Use, which does allow commercial use and requests attribution. To access the images users will be required to have an access key, and to limit image requests to intervals of 60 seconds or greater.",
+        "url": "https://ottawa.ca/en/city-hall/get-know-your-city/open-data"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }
