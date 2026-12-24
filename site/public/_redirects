@@ -1,5 +1,5 @@
 # godsatlas.com is the engine's front door (owner 12-21): "/" and every removed address forward to the live map.
-/ https://live.godsatlas.com/ 302
+/ https://live.godsatlas.com/ 301
 /map https://live.godsatlas.com/ 302
 /map/* https://live.godsatlas.com/ 302
 /globe https://live.godsatlas.com/ 302

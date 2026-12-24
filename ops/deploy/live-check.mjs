@@ -17,7 +17,7 @@ export function pageProblems(path, status, html, launch) {
   if (launch !== 'live' && status === 200 && !hidden) p.push(`${path}: no noindex meta while hidden`);
   return p;
 }
-export const frontDoorProblems = (status, location) => (status === 302 && location === FRONT_DOOR ? [] : [`/: expected 302 to ${FRONT_DOOR}, got ${status} ${location}`]);
+export const frontDoorProblems = (status, location) => (status === 301 && location === FRONT_DOOR ? [] : [`/: expected 301 to ${FRONT_DOOR}, got ${status} ${location}`]);
 export function siteProblems(robots, sitemap, missingStatus, launch) {
   const p = [];
   if (missingStatus !== 404) p.push(`${MISSING}: expected 404, got ${missingStatus}`);

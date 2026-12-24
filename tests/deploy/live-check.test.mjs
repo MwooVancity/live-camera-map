@@ -24,7 +24,7 @@ test('site state: live', () => {
   assert.ok(siteProblems('', empty, 404, 'live').length);
 });
 test('the front door must forward to the engine', () => {
-  assert.deepEqual(frontDoorProblems(302, FRONT_DOOR), []);
+  assert.deepEqual(frontDoorProblems(301, FRONT_DOOR), []);
   assert.ok(frontDoorProblems(200, null).length);
-  assert.ok(frontDoorProblems(302, 'https://example.org/').length);
+  assert.ok(frontDoorProblems(301, 'https://example.org/').length);
 });

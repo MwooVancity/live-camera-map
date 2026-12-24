@@ -12,8 +12,8 @@ const pages = readPages(), KEPT = ['/404/', '/about/', '/privacy/', '/sources/']
 const redirects = readFileSync('public/_redirects', 'utf8').split(/\r?\n/).filter((x) => x.startsWith('/')).map((x) => x.split(/\s+/));
 
 test('only the kept pages are built', () => assert.deepEqual([...pages.keys()].sort(), KEPT));
-test('"/" and every removed address forward (302) to the engine; other redirects reach a built page; none shadows a page', () => {
-  for (const from of ['/', '/map/*', '/layers/*', '/globe/*', '/argos-atlas-alternative/*']) assert.deepEqual(redirects.find((r) => r[0] === from), [from, 'https://live.godsatlas.com/', '302'], from);
+test('"/" and every removed address forward to the engine ("/" for good); other redirects reach a built page; none shadows a page', () => {
+  for (const from of ['/', '/map/*', '/layers/*', '/globe/*', '/argos-atlas-alternative/*']) assert.deepEqual(redirects.find((r) => r[0] === from), [from, 'https://live.godsatlas.com/', from === '/' ? '301' : '302'], from);
   for (const [from, to] of redirects) {
     assert.ok(to === 'https://live.godsatlas.com/' || pages.has(to), `${from} goes to ${to}`);
     const re = new RegExp('^' + from.replace(/\*/g, '.*') + '$');
@@ -32,7 +32,9 @@ test('each page: one h1, unique title and description, canonical (not on 404), i
   assert.ok(fitDesc('a long sentence '.repeat(20)).length <= 160);
 });
 test('sitemap and robots: indexable pages only; a noindex page never reaches the sitemap', () => {
-  assert.deepEqual(sitemapViolations(), []);
+  assert.deepEqual(sitemapViolations(), ['sitemap lists https://live.godsatlas.com/ which was not built']); // the map, built by the engine
+  assert.doesNotMatch(readFileSync(join(DIST, 'sources', 'index.html'), 'utf8'), /Mixed: ODOT/);
+  assert.doesNotMatch(readFileSync(join(DIST, 'privacy', 'index.html'), 'utf8'), /2026-12-21/);
   assert.match(readFileSync(join(DIST, 'robots.txt'), 'utf8'), new RegExp(`Sitemap: ${SITE_URL}/sitemap.xml`));
   assert.ok(!buildSitemap([{ route: '/b/', indexable: false }], 'https://x.test').includes('/b/'));
   assert.deepEqual(pageList().map((p) => p.route).sort(), KEPT.slice(1));
