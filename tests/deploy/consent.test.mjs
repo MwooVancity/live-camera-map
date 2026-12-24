@@ -80,3 +80,9 @@ test('the proxy adds the Google script host to the engine page policy and leaves
   assert.match(apply(`default-src 'self'; ${engine}; connect-src 'self' https:`), /^default-src 'self'; script-src 'self' https:\/\/www\.googletagmanager\.com 'unsafe-eval' [^;]+; connect-src 'self' https:$/);
   assert.equal(apply("default-src 'none'; sandbox"), "default-src 'none'; sandbox");
 });
+
+test('the previous address is cut to its site, and the privacy page names every Google host seen', () => {
+  const src = (f) => readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
+  assert.match(src('site/public/ga-consent.js'), /page_referrer: from/);
+  assert.match(src('site/src/pages/privacy/index.astro'), /<code>www\.google\.com<\/code>/);
+});

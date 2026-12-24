@@ -14,7 +14,10 @@
     window.dataLayer = window.dataLayer || [];
     function gtag() { window.dataLayer.push(arguments); }
     // the address is sent without its query or #: a map link carries the place being looked at
-    gtag('set', { page_location: location.origin + location.pathname });
+    // the previous page's address too: cut to its site, or a map link's place would leak through it
+    let from = '';
+    try { if (document.referrer) from = new URL(document.referrer).origin + '/'; } catch {}
+    gtag('set', { page_location: location.origin + location.pathname, page_referrer: from });
     gtag('js', new Date());
     gtag('config', ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
     const s = document.createElement('script');
