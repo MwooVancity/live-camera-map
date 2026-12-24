@@ -555,7 +555,7 @@
       "status": "answered",
       "sentAt": "2026-12-06",
       "answer": "yes",
-      "answerQuote": "City of Ottawa (12-23): \"provided under the City of Ottawa’s OpenData Terms of Use, which does allow commercial use and requests attribution. To access the images users will be required to have an access key, and to limit image requests to intervals of 60 seconds or greater.\" The engine has no Ottawa source and we hold no key, so nothing is shown yet.",
+      "answerQuote": "City of Ottawa (12-23): \"provided under the City of Ottawa’s OpenData Terms of Use, which does allow commercial use and requests attribution. To access the images users will be required to have an access key, and to limit image requests to intervals of 60 seconds or greater.\" The engine has an Ottawa source; we hold no access key (certificate request form, owner sign-up), so no Ottawa pictures are shown yet.",
       "answeredAt": "2026-12-23"
     },
     {
