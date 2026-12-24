@@ -150,3 +150,9 @@ test('every workflow that runs the healthcheck tells it whether the site is live
   for (const f of ['server-deploy.yml', 'health.yml']) assert.match(readFileSync(new URL('../../.github/workflows/' + f, import.meta.url), 'utf8'), /LAUNCH: \$\{\{ vars\.LAUNCH \}\}/, f);
   assert.match(readFileSync(new URL('../../ops/monitoring/healthcheck.mjs', import.meta.url), 'utf8'), /\['listed', '\/'/);
 });
+
+test('the healthcheck step itself is told whether the site is live', () => {
+  const y = readFileSync(new URL('../../.github/workflows/health.yml', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+  const step = y.split('- name: ').find((s) => s.includes('healthcheck.mjs'));
+  assert.match(step, /LAUNCH: \$\{\{ vars\.LAUNCH \}\}/);
+});

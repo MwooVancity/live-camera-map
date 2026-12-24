@@ -25,4 +25,5 @@ jobs:
         if: ${{ !cancelled() }} # a fault on the site must not hide one on the map server
         env:
           HEALTH_BASE_URL: ${{ vars.HEALTH_BASE_URL }}
+          LAUNCH: ${{ vars.LAUNCH }}
         run: node ops/monitoring/healthcheck.mjs "${HEALTH_BASE_URL:-https://live.godsatlas.com}"
