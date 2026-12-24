@@ -530,3 +530,9 @@ test('Streets does not appear where Close was, and Privacy stays off the cockpit
   assert.ok(streets - close >= 48, 'a 44px button plus a gap');
   assert.match(m.PRIVACY_CSS, /\.cockpit-mode #ga-privacy\{display:none!important\}/);
 });
+
+test('sideways, Streets stays above the search bar', async () => {
+  const m = await import('../../ops/deploy/rebrand-dist.mjs');
+  const low = m.PHONE_HELP_CSS.slice(m.PHONE_HELP_CSS.indexOf('@media (max-height:500px)'));
+  assert.match(low, /^@media \(max-height:500px\)\{[^@]*body\.mobile-shell #ga-streets:not\(\[hidden\]\)\{top:88px\}\}/);
+});
