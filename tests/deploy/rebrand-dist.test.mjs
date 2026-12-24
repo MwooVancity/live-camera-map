@@ -536,3 +536,11 @@ test('sideways, Streets stays above the search bar', async () => {
   const low = m.PHONE_HELP_CSS.slice(m.PHONE_HELP_CSS.indexOf('@media (max-height:500px)'));
   assert.match(low, /^@media \(max-height:500px\)\{[^@]*body\.mobile-shell #ga-streets:not\(\[hidden\]\)\{top:88px\}html\[dir=rtl\] body\.mobile-shell #ga-streets\{left:auto;right:12px\}\}/);
 });
+
+// Lighthouse and the browser sweep, 12-23: Sources links told apart by colour only; the language button was 33x32 on a phone.
+test('Sources links are underlined and the language button is finger size', async () => {
+  const m = await import('../../ops/deploy/rebrand-dist.mjs');
+  const { readFileSync } = await import('node:fs');
+  assert.match(readFileSync(new URL('../../site/src/styles/terminal.css', import.meta.url), 'utf8'), /main td a, main dd a \{ text-decoration: underline/);
+  assert.match(m.PHONE_TAP_SIZE, /\.locale-picker-button\{min-height:44px;min-width:44px\}/);
+});

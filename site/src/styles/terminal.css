@@ -107,7 +107,7 @@ nav.crumbs:not(#x) a { display: inline-flex; align-items: center; min-height: 44
 
 /* links: no underline in lists, chips, nav; a faint line inside sentences (accessibility) */
 main a { text-decoration: none; }
-main p a, main li > p a, main td a { text-decoration: underline; text-decoration-color: rgba(0, 212, 255, 0.35); text-underline-offset: 3px; }
+main p a, main li > p a, main td a, main dd a { text-decoration: underline; text-decoration-color: rgba(0, 212, 255, 0.35); text-underline-offset: 3px; }
 
 /* task first: pick a road, folded lists */
 .pick { display: grid; gap: 14px; margin: 8px 0 18px; }
