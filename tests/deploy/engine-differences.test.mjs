@@ -36,6 +36,7 @@ function configDifferences() {
   if (PRIVACY_LINK) out.push('style:privacy-link');
   if (PHONE_CUTS.includes('.visual-presets__chip.unavailable{display:none')) out.push('owner:dead-map-choices');
   if (PHONE_CUTS.includes('[data-layer-id="local-adsb"]{display:none')) out.push('owner:phone-no-usb-radio');
+  assert.match(PHONE_CUTS, /\[data-mobile-sheet\] #ga-privacy\{[^}]*z-index:160\}/); // the engine's sheet backdrop is 155: below it a tap only closes the panel
   if (read('ops/proxy/nginx.allowlist.conf').includes('https://static.cloudflareinsights.com')) out.push('owner:visit-counter');
   if (read('ops/deploy/rebrand-dist.mjs').includes('shareTags(readFileSync(index')) out.push('owner:share-preview');
   if (read('ops/deploy/rebrand-dist.mjs').includes('${PHONE_TAP_SIZE}')) out.push('style:phone-tap-size');
