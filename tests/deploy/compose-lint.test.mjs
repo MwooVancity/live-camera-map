@@ -151,7 +151,7 @@ test('brand: rebrand() covers every old sub_filter string, and the proxy no long
   for (const [from, to] of OLD_SUB_FILTER) assert.equal(rebrand(` x ${from} x `), ` x ${to} x `, from);
   const conf = read('ops/proxy/nginx.allowlist.conf');
   for (const s of ['sub_filter', 'Accept-Encoding ""', 'If-None-Match ""', 'If-Modified-Since ""']) assert.ok(!conf.includes(s), `still in nginx: ${s}`);
-  assert.match(conf, /add_header X-Robots-Tag "noindex, nofollow" always;/);
+  assert.match(conf, /add_header X-Robots-Tag \$robots always;/);
 });
 
 // Audit 12-17 #6: the unused test stand-in nginx.conf is deleted; #5 (part): no dev-server cache rule (preview serves only dist).

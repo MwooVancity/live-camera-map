@@ -135,5 +135,10 @@ test('the proxy sets https-only and noindex at server level too, so its own refu
   const conf = readFileSync(new URL('../../ops/proxy/nginx.allowlist.conf', import.meta.url), 'utf8');
   const server = conf.slice(conf.indexOf('server {'), conf.indexOf('location / {'));
   assert.match(server, /add_header Strict-Transport-Security "max-age=\d{7,}" always;/);
-  assert.match(server, /add_header X-Robots-Tag "noindex, nofollow" always;/);
+  assert.match(server, /add_header X-Robots-Tag \$robots always;/);
+});
+
+test('go live (owner 12-23): only the map address is listed, every other host name stays hidden', () => {
+  const conf = readFileSync(new URL('../../ops/proxy/nginx.allowlist.conf', import.meta.url), 'utf8');
+  assert.match(conf, /map \$host \$robots \{ default "noindex, nofollow"; live\.godsatlas\.com ""; \}/);
 });

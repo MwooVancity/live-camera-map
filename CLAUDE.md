@@ -12,7 +12,7 @@ We host the God's Eye View engine (`gev/`, never edited), free. Start with `plan
    `lost-visitor-test` skill on what changed, and run Lighthouse on phone. No layer is ready without a looked-at phone and desktop picture beside the engine
    (`node ops/reports/side-by-side.mjs <id>`; engine: `npm --prefix gev run dev`, port 5173, `.env` keys in its environment,
    never written into `gev/`). Say when a test was not done.
-3. Noindex until a fresh ChatGPT GO and Mike says "go live". Claude never flips it.
+3. LIVE since 12-23 (Mike: "go do live, index all the pages"): the map and Sources/About/Privacy are listed; spare hosts stay noindex. Never un-list without Mike.
 4. Owner 12-23: an unclear licence stays ON; for licence reasons, off only if the provider says paid or forbids the use (non-commercial: on only while no ads).
    Every source has a row in data/source-permissions.json quoting its terms. Read the newest row before calling a licence closed or unknown.
    A row quoting the provider's own page is SETTLED: never re-read it unless the engine changes that source or the provider writes. Write every result back into the row, the same day. Before any ads or paid feature, switch non-commercial ones off (data/owner-approvals.json).
