@@ -5,13 +5,12 @@ Host the engine. Check: side-by-side with the local engine (`node ops/reports/si
 ## Next
 - OWNER Ottawa said yes (commercial, credit, 60 s): apply for the camera access key ("Certificate Request Form", traffic.ottawa.ca), secret OTTAWA_CAMERA_CERTIFICATE.
   Before the key is used, Claude: pass the secret through the deploy, show "Contains information licensed under the Open Government Licence – City of Ottawa.", note MTO cameras and that the engine relays pictures.
-- OWNER decision 12-23: unclear-licence sources stay on unless the provider says paid; sources that forbid use stay off (Claude advised: no price stated is not permission). "Go live" sentence not given.
-1. WAITING 2026-12-23 on: the running finger-test agent (News, 4 USGS datasets; engine d5230ff2). Then redeploy: run 51385288018 is green but its gap check FAILED (502 /api/drone-airspace), so journey check did not run.
+- OWNER decision 12-23: unclear-licence sources stay on unless the provider says paid; sources that forbid use stay off (Claude advised: no price stated is not permission).
 0. WAITING 2026-12-23 on: Mike's phone test (item 8); deploy 51253378293 is live with bigger list buttons. Then: street names after a search, sideways layout, newcomer words, newly opened layers by finger; next batch: status button width (we narrow 82px to 56px), collapse size hits all panels, tap-size test reads engine tests.
 Order: deadlines, then what blocks go-live, then the rest. Put a new item in its place, not at the bottom.
 Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, and the five phone steps pass after a deploy: (1) first visit shows the layer list; (2) a layer on, tap a thing, off; (3) search a place and get there; (4) sideways, steps 1-3; (5) back to the start view. Other finds go to Later unless legal or security.
 7. OWNER paste the "Gods Atlas" Mapillary token into GitHub secret MAPILLARY_CLIENT_TOKEN, or leave street photos on KartaView.
-8. OWNER 12-23 "go do live, index all the pages" (ChatGPT and layer-test gates dropped). OWNER: try it on a real phone; email contact@godsatlas.com and see it arrive. Remove a source the day its owner asks. Old domain live.godseyeview.ca answers 403.
+8. OWNER 12-23 "go do live, index all the pages" (done: LIVE, sitemap sent, indexing requested for 4 pages; deploy 51491481684, gap and journey checks not run). Check Search Console after 12-26. OWNER: try it on a real phone; email contact@godsatlas.com and see it arrive. Remove a source the day its owner asks. Old domain live.godseyeview.ca answers 403.
 
 4. WAITING 2026-12-22 on: Lyft reply about the "Bluebikes" name (asked bike-data@lyft.com). Boston is live as "Boston bike share" (599 stations, one station card checked on a phone view 12-22).
 
