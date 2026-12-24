@@ -6,6 +6,7 @@ Host the engine. Check: side-by-side with the local engine (`node ops/reports/si
 - OWNER Ottawa said yes (commercial, credit, 60 s): apply for the camera access key ("Certificate Request Form", traffic.ottawa.ca), secret OTTAWA_CAMERA_CERTIFICATE.
   Before the key is used, Claude: pass the secret through the deploy, show "Contains information licensed under the Open Government Licence – City of Ottawa.", note MTO cameras and that the engine relays pictures.
 - OWNER 12-24: Atlas Monitor (hosted World Monitor) removed and deleted (server, address, GitHub copy, PC folder, Analytics property). Only the God's Eye View map is hosted.
+- WAITING 2026-12-25 on: OpenSky. 12-24 18:2x UTC flights answered 429 (retry after 21 min) after 4 map deploys and all-layer tests in one day. No flight test or deploy before then; never -f pictures=true for a small change.
 - OWNER decision 12-23: unclear-licence sources stay on unless the provider says paid; sources that forbid use stay off (Claude advised: no price stated is not permission).
 0. WAITING 2026-12-23 on: Mike's phone test (item 8); deploy 51253378293 is live with bigger list buttons. Then: street names after a search, sideways layout, newcomer words, newly opened layers by finger; next batch: status button width (we narrow 82px to 56px), collapse size hits all panels, tap-size test reads engine tests.
 Order: deadlines, then what blocks go-live, then the rest. Put a new item in its place, not at the bottom.
