@@ -26,3 +26,7 @@ We host the God's Eye View engine (`gev/`, never edited), free. Start with `plan
    Catch faults on push (tests build the map), never first on the live site. Before adding a slow step, delete one. Say how long each step really took.
 
 Delete any other rule or check unless it protects one of these.
+
+Status page (owner 12-24; private, only Mike can open it): https://claude.ai/artifact/VTPVvWCQnbCsVTVxgqnppp, slug
+e66f15f6-91d4-4210-b322-368a2780db99. Every open problem and each layer's state; update it after every deploy or fix.
+A daily scheduled task (gods-atlas-status-refresh) refreshes it.
