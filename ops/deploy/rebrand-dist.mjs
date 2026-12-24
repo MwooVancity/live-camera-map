@@ -249,7 +249,7 @@ export const SEARCH_META = '<meta name="description" content="Free live 3D globe
 
 // What a shared link shows (owner 12-24, "make it go viral"): the engine page has no preview tags and its title is only the name.
 export const SHARE_TITLE = "God's Atlas: live 3D globe of flights, ships, satellites and fires";
-export const SHARE_TEXT = 'Watch thousands of planes, ships and satellites move on a free live 3D globe. No account.';
+export const SHARE_TEXT = 'Watch thousands of planes and satellites move on a free live 3D globe, plus ships and wildfires. No account.';
 export const SHARE_META = `<meta property="og:type" content="website"><meta property="og:site_name" content="God's Atlas"><meta property="og:url" content="https://live.godsatlas.com/"><meta property="og:title" content="${SHARE_TITLE}"><meta property="og:description" content="${SHARE_TEXT}"><meta property="og:image" content="https://godsatlas.com/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">`;
 export const shareTags = (html) => html.includes('property="og:title"') || !html.includes('</head>') ? html
   : html.replace(/<title>[^<]*<\/title>/, `<title>${SHARE_TITLE}</title>`).replace('</head>', `${SHARE_META}</head>`);
