@@ -557,3 +557,10 @@ test('sideways: language menu opens downward, Stories moves off the layer list, 
   const all = readdirSync(new URL('../../gev/src/', import.meta.url), { recursive: true }).filter((f) => /\.(js|vue)$/.test(f) && !f.includes('test')).map((f) => gev('src/' + f.replaceAll('\\', '/'))).join('\n');
   for (const name of ['locale-picker-popup', 'locale-picker-list', 'hStories', 'gev-stories']) assert.ok(all.includes(name), name);
 });
+
+test('the Stories header says our name in the built form, and Stories never covers the language menu', async () => {
+  const { rebrand, SIDEWAYS_FIXES } = await import('../../ops/deploy/rebrand-dist.mjs');
+  assert.equal(rebrand('[p(`GOD\'S EYE `),f(`b`,null,`VIEW`)],-1)'), '[p(`GOD\'S `),f(`b`,null,`ATLAS`)],-1)');
+  // outside every media block, so portrait gets it too
+  assert.ok(SIDEWAYS_FIXES.endsWith('}}body:has(.locale-picker.is-open) #hStories{visibility:hidden}'));
+});
