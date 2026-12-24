@@ -216,5 +216,8 @@ test('server setup caps the build cache and drops unused images before every bui
   const sh = readFileSync('ops/deploy/server-setup.sh', 'utf8').replace(/^\s*#.*$/gm, '');
   const cap = sh.indexOf('docker builder prune -af --keep-storage 5GB');
   assert.ok(cap >= 0 && cap < sh.indexOf('build gev'), 'no build cache cap before the build');
-  assert.match(sh, /docker image prune -f >/);
+  assert.match(sh, /docker image prune -f \| tail -1 \|\| true/);
+  const run = readFileSync('.github/workflows/server-deploy.yml', 'utf8');
+  const clean = run.indexOf('docker builder prune -af --keep-storage 5GB');
+  assert.ok(clean >= 0 && clean < run.indexOf('free_kb='), 'the deploy measures free space before it cleans');
 });

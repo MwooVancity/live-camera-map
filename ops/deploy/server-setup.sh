@@ -39,8 +39,8 @@ fi
 # Every deploy, before it builds: old build files may never pile up (12-24: 15 GB of them, disk 81% full).
 # Unused untagged images go too; the running map and its rollback copy are tagged and stay.
 if [ "$(id -u)" = 0 ] && [ -z "${CI:-}" ]; then
-  docker builder prune -af --keep-storage 5GB >/dev/null 2>&1 || true
-  docker image prune -f >/dev/null 2>&1 || true
+  docker builder prune -af --keep-storage 5GB | tail -1 || true
+  docker image prune -f | tail -1 || true
 fi
 
 base="$(cut -d' ' -f1 ops/upstream-base.txt)"
