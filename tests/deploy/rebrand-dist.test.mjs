@@ -561,3 +561,12 @@ test('the built-map check and the phone check no longer expect the list to open 
   const tap = smoke.indexOf(`tap('button[data-mobile-sheet="layers"]')`);
   assert.ok(tap > 0 && tap < smoke.indexOf(`waitForSelector('body[data-mobile-sheet="layers"]`), 'the phone check must tap Layers before it waits for the list');
 });
+
+test('visits are counted without cookies: the map allows Cloudflare and nothing of Google, and shows no cookie bar', async () => {
+  const { readFileSync, existsSync } = await import('node:fs');
+  const read = (f) => readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
+  const conf = read('ops/proxy/nginx.allowlist.conf');
+  assert.match(conf, /script-src 'self'\)[^\n]*https:\/\/static\.cloudflareinsights\.com/);
+  for (const f of ['ops/proxy/nginx.allowlist.conf', 'ops/deploy/rebrand-dist.mjs', 'site/src/layouts/Base.astro']) assert.doesNotMatch(read(f), /googletagmanager|ga-consent/, f);
+  assert.equal(existsSync(new URL('../../site/public/ga-consent.js', import.meta.url)), false);
+});

@@ -34,12 +34,12 @@ function configDifferences() {
   if (allowPinchZoom('<meta name="viewport" content="a, maximum-scale=1" />').includes('content="a"')) out.push('fix:pinch-zoom');
   if (rebrand('{id:"command-dock",class:"ui-scroll",').includes('role:')) out.push('fix:aria-and-headings');
   if (PRIVACY_LINK) out.push('style:privacy-link');
+  if (read('ops/proxy/nginx.allowlist.conf').includes('https://static.cloudflareinsights.com')) out.push('owner:visit-counter');
   if (read('ops/deploy/rebrand-dist.mjs').includes('shareTags(readFileSync(index')) out.push('owner:share-preview');
   if (read('ops/deploy/rebrand-dist.mjs').includes('${PHONE_TAP_SIZE}')) out.push('style:phone-tap-size');
   if (read('ops/deploy/rebrand-dist.mjs').includes('writeFileSync(join(dir, PHONE_HELP_FILE), PHONE_HELP_JS)')) out.push('owner:phone-help');
   if (BRAND.some(([, to]) => typeof to === 'function' && to('', 'u', 'e').includes(NO_PICTURE))) out.push('fix:no-picture-reason');
   if (rebrand('"LOAD FAILED"') !== '"LOAD FAILED"') out.push('fix:unavailable-wording');
-  if (read('ops/deploy/rebrand-dist.mjs').includes('src="/${CONSENT_FILE}"') && read('ops/proxy/nginx.allowlist.conf').includes('https://www.googletagmanager.com')) out.push('owner:analytics-consent');
   if (BRAND.length) out.push('rebrand:names-and-logo');
   out.push('strip:' + /const RESTRICTED_NAME = \/(.*)\/;/.exec(read('ops/deploy/rebrand-dist.mjs'))[1]);
   if (!allow.routes.some((r) => r.methods.includes('POST'))) out.push('proxy:no-POST');
@@ -109,9 +109,4 @@ test('the loading text fix is listed with its reason', () => {
 
 test('the sideways menu fix is still in the build', () => {
   assert.ok(configDifferences().includes('fix:sideways-menus'));
-});
-
-test('the analytics consent bar is found in the build and listed as asked by Mike', () => {
-  assert.ok(configDifferences().includes('owner:analytics-consent'));
-  assert.equal(listed['owner:analytics-consent']?.reason, 'owner');
 });

@@ -185,8 +185,6 @@ export const GREEN_LAYERS_TAB = 'body.mobile-shell [data-mobile-sheet="layers"],
 // Back-button handling was tried and removed: it broke share links.
 // Crawlers must be able to read the noindex header, so nothing is disallowed; the header keeps the map out of search.
 export const ROBOTS_TXT = 'User-agent: *\nAllow: /\n';
-// Mike 12-23: Google Analytics, only after Accept. The same file the text pages load; map.Dockerfile copies it in.
-export const CONSENT_FILE = 'ga-consent.js';
 export const PHONE_HELP_FILE = 'ga-phone-help.js';
 export const PHONE_HELP_JS = `(() => {
   // ga-alpr-empty (12-23, all screen sizes): the plate-reader host answers 404 for a tile with no cameras, and the engine then drops the whole view (Boston). Read it as empty.
@@ -272,8 +270,7 @@ export function rebrandDist(dir) {
     const html = readFileSync(index, 'utf8');
     writeFileSync(join(dir, PHONE_HELP_FILE), PHONE_HELP_JS);
     writeFileSync(join(dir, 'robots.txt'), ROBOTS_TXT);
-    copyFileSync(new URL(`../../site/public/${CONSENT_FILE}`, import.meta.url), join(dir, CONSENT_FILE));
-    if (!html.includes(PHONE_HELP_FILE)) writeFileSync(index, html.replace('</head>', `<script src="/${CONSENT_FILE}"></script><script src="/${PHONE_HELP_FILE}" defer></script></head>`));
+    if (!html.includes(PHONE_HELP_FILE)) writeFileSync(index, html.replace('</head>', `<script src="/${PHONE_HELP_FILE}" defer></script></head>`));
   }
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');

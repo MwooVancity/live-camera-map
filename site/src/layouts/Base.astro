@@ -66,8 +66,7 @@ const ld = JSON.stringify({
     :global(section[data-block]) { margin-top:1.5rem; }
     footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; padding-bottom:2rem; font-size:.9rem; color:var(--mut); }
   </style>
-  {/* Mike 12-23: Google Analytics, only after Accept (public/ga-consent.js). Cloudflare Web Analytics (cookie-free) is added by the host. */}
-  <script is:inline src={`${base}/ga-consent.js`}></script>
+  {/* Owner 12-13: no analytics popup; visits counted only by Cloudflare Web Analytics (cookie-free, added by the host). */}
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -83,9 +82,9 @@ const ld = JSON.stringify({
     <slot />
   </main>
   <footer>
-    <p>Public data on an open-source 3D globe, with its sources credited; no ads. Visits are counted by cookie-free Cloudflare analytics, and by Google Analytics (cookies) only if you accept; no other third-party scripts or fonts on these pages. The map also loads Google Fonts and data from other hosts (see Privacy).</p>
+    <p>Public data on an open-source 3D globe, with its sources credited; no ads, no cookies, only cookie-free Cloudflare visit counting and no other third-party scripts or fonts on these pages. The map also loads Google Fonts and data from other hosts (see Privacy).</p>
     <details class="credits"><summary>Data credits and licences</summary><p>Camera data on the globe comes from these networks, through the map engine: {sources.map((s, i) => <>{i ? '; ' : ''}{s.attribution}{s.licenseUrl && <> (<a href={s.licenseUrl}>licence</a>)</>}</>)}. California licence terms are not yet confirmed. Changes by the engine: positions and names are read from the agency lists, and large lists are shortened.</p></details>
-    <nav class="foot" aria-label="Site"><a href="/sources/">Sources &amp; licences</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/privacy/#analytics" data-ga-choice>Analytics choice</a></nav>
+    <nav class="foot" aria-label="Site"><a href="/sources/">Sources &amp; licences</a><a href="/about/">About</a><a href="/privacy/">Privacy</a></nav>
   </footer>
 </body>
 </html>

@@ -14,7 +14,6 @@ Control names were read from the live page 12-23; hidden-until-used ones were ad
 | 6 | Our Streets/Satellite button |  |  |  |
 | 7 | Our Close button on each sheet |  |  |  |
 | 8 | Our Privacy link (position on every screen) |  |  |  |
-| 8b | Our Analytics bar: Accept, No thanks, ?analytics=ask |  |  |  |
 | 9 | Turn phone while a panel / card / menu is open |  |  |  |
 | 10 | Pinch zoom, drag globe, double tap, long press |  |  |  |
 | 11 | Keyboard: Tab order, Esc, Ctrl+K, hold Space |  |  |  |

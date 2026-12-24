@@ -13,7 +13,6 @@ ARG GEV_EMBED_FRAME_ANCESTORS=
 RUN mkdir -p /app/.gev-cache /app/.gev-logs
 COPY --chown=node:node ops/deploy /ga/ops/deploy
 COPY --chown=node:node site/public/logo.svg /ga/site/public/logo.svg
-COPY --chown=node:node site/public/ga-consent.js /ga/site/public/ga-consent.js
 # rebrand-dist renames to God's Atlas, removes
 # restricted files and exits 1 if restricted data is still in the output, which fails this image build.
 RUN MAPILLARY_CLIENT_TOKEN="$MAPILLARY_CLIENT_TOKEN" GEV_EMBED_FRAME_ANCESTORS="$GEV_EMBED_FRAME_ANCESTORS" GEV_DIR=/app NODE_OPTIONS=--max-old-space-size=1536 ./node_modules/.bin/vite build --configLoader native --config /ga/ops/deploy/gev-static.vite.config.mjs \
