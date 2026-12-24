@@ -30,6 +30,7 @@ function configDifferences() {
   if (sidewaysPhone('@media (max-width: 720px){') !== '@media (max-width: 720px){') out.push('fix:sideways-phone');
   if (SIDEWAYS_FIXES.includes('--mobile-sheet-max-height')) out.push('fix:sideways-layer-list');
   if (SIDEWAYS_FIXES.includes('has-results')) out.push('fix:sideways-search');
+  if (SIDEWAYS_FIXES.includes('.locale-picker-popup{') && SIDEWAYS_FIXES.includes('#hStories{')) out.push('fix:sideways-menus');
   if (PHONE_BRIDGE) out.push('fix:phone-bridge-view');
   if (allowPinchZoom('<meta name="viewport" content="a, maximum-scale=1" />').includes('content="a"')) out.push('fix:pinch-zoom');
   if (rebrand('{id:"command-dock",class:"ui-scroll",').includes('role:')) out.push('fix:aria-and-headings');
@@ -103,4 +104,8 @@ test('the plate-reader fix is listed with its reason', () => {
 
 test('the loading text fix is listed with its reason', () => {
   assert.equal(JSON.parse(readFileSync(new URL('../../data/engine-differences.json', import.meta.url), 'utf8')).differences['fix:loading-text']?.reason, 'broken');
+});
+
+test('the sideways menu fix is still in the build', () => {
+  assert.ok(configDifferences().includes('fix:sideways-menus'));
 });

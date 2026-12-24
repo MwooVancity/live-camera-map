@@ -544,3 +544,13 @@ test('Sources links are underlined and the language button is finger size', asyn
   assert.match(readFileSync(new URL('../../site/src/styles/terminal.css', import.meta.url), 'utf8'), /main td a, main dd a \{ text-decoration: underline/);
   assert.match(m.PHONE_TAP_SIZE, /\.locale-picker-button\{min-height:44px;min-width:44px\}/);
 });
+
+test('sideways: language menu opens downward, Stories moves off the layer list, and the engine still has what the CSS points at', async () => {
+  const { SIDEWAYS_FIXES } = await import('../../ops/deploy/rebrand-dist.mjs');
+  const gev = (p) => readFileSync(new URL('../../gev/' + p, import.meta.url), 'utf8');
+  assert.match(SIDEWAYS_FIXES, /\.locale-picker-popup\{top:[^}]*bottom:auto!important/);
+  assert.match(SIDEWAYS_FIXES, /\[data-mobile-sheet\] #hStories\{position:fixed/);
+  assert.match(gev('src/ui/mobileShell.js'), /dataset\.mobileSheet/);
+  const all = readdirSync(new URL('../../gev/src/', import.meta.url), { recursive: true }).filter((f) => /\.(js|vue)$/.test(f) && !f.includes('test')).map((f) => gev('src/' + f.replaceAll('\\', '/'))).join('\n');
+  for (const name of ['locale-picker-popup', 'locale-picker-list', 'hStories', 'gev-stories']) assert.ok(all.includes(name), name);
+});

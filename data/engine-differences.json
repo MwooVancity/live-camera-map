@@ -49,6 +49,7 @@
 "fix:pinch-zoom": {"reason":"broken","why":"the engine page blocked pinch zoom, so small text could not be enlarged"},
 "fix:sideways-layer-list": {"reason":"broken","why":"on a sideways phone the layer sheet showed about one row"},
 "fix:sideways-search": {"reason":"broken","why":"on a sideways phone the top buttons sat over the search suggestions"},
+"fix:sideways-menus": {"reason":"broken","why":"on a sideways phone the language menu opened off the top of the screen and the Stories button sat on the layer list"},
 "fix:phone-bridge-view": {"reason":"broken","why":"on a phone the ship bridge view printed instruments, panels and credits over each other; the extras (display, radio, compass tape, local info, key hints) are hidden"},
 "fix:aria-and-headings": {"reason":"broken","why":"a screen-reader label on a box with no role, and a heading that skipped a level"},
 "fix:phone-layer-list": {"reason":"broken","why":"owner 12-22: on a phone the layer rows spill out under Tools and Authoring"},
