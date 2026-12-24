@@ -549,6 +549,9 @@ test('sideways: language menu opens downward, Stories moves off the layer list, 
   const { SIDEWAYS_FIXES } = await import('../../ops/deploy/rebrand-dist.mjs');
   const gev = (p) => readFileSync(new URL('../../gev/' + p, import.meta.url), 'utf8');
   assert.match(SIDEWAYS_FIXES, /\.locale-picker-popup\{top:[^}]*bottom:auto!important/);
+  // below 768px the engine's menu is a fixed bottom sheet: "top:100%" there put it under the screen; above, it must end over the tab bar
+  assert.match(SIDEWAYS_FIXES, /@media \(max-width:767\.98px\)\{\.locale-picker-popup\{bottom:64px!important/);
+  assert.match(SIDEWAYS_FIXES, /@media \(min-width:768px\)\{\.locale-picker-popup\{[^}]*max-height:calc\(100dvh - 168px\)/);
   assert.match(SIDEWAYS_FIXES, /\[data-mobile-sheet\] #hStories\{position:fixed/);
   assert.match(gev('src/ui/mobileShell.js'), /dataset\.mobileSheet/);
   const all = readdirSync(new URL('../../gev/src/', import.meta.url), { recursive: true }).filter((f) => /\.(js|vue)$/.test(f) && !f.includes('test')).map((f) => gev('src/' + f.replaceAll('\\', '/'))).join('\n');
