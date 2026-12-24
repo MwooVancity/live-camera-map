@@ -37,7 +37,7 @@ function configDifferences() {
   if (PHONE_CUTS.includes('.visual-presets__chip.unavailable{display:none')) out.push('owner:dead-map-choices');
   if (PHONE_CUTS.includes('[data-layer-id="local-adsb"]{display:none')) out.push('owner:phone-no-usb-radio');
   assert.match(PHONE_CUTS, /\[data-mobile-sheet\] #ga-privacy\{[^}]*z-index:160\}/); // the engine's sheet backdrop is 155: below it a tap only closes the panel
-  assert.match(SIDEWAYS_FIXES, /--mobile-sheet-max-height:calc\(100dvh - 140px\)/); // sideways: the top row stays free of the open panel
+  assert.match(PHONE_CUTS, /#ga-privacy\{left:calc\(50% \+ 56px\);top:40px\}/); // sideways: Privacy sits beside Close, never on the panel's title
   assert.match(read('ops/proxy/nginx.allowlist.conf'), /gzip_types [^;]*model\/gltf-binary/); // 3D models travel compressed
   if (read('ops/proxy/nginx.allowlist.conf').includes('https://static.cloudflareinsights.com')) out.push('owner:visit-counter');
   if (read('ops/deploy/rebrand-dist.mjs').includes('shareTags(readFileSync(index')) out.push('owner:share-preview');
