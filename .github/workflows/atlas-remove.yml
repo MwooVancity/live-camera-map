@@ -1,0 +1,53 @@
+# One-time removal of Atlas Monitor (owner 12-24): its containers, data, cron, images, tunnel and address.
+# Only things named atlas. Deleted again right after it has run.
+name: atlas-remove
+on: workflow_dispatch
+permissions: {}
+concurrency: atlas-deploy
+jobs:
+  remove:
+    continue-on-error: true # no failure email; ops/harness/ci-state.mjs reports it at the next prompt
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Server
+        env:
+          HOST_IP: ${{ secrets.SERVER_HOST }}
+          SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id && chmod 600 ~/.ssh/id
+          ssh-keyscan -T 20 "$HOST_IP" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh -i ~/.ssh/id -o BatchMode=yes -o StrictHostKeyChecking=yes "root@$HOST_IP" bash -s <<'REMOTE'
+          set -euo pipefail
+          rm -f /etc/cron.d/atlas
+          docker ps -aq --filter label=com.docker.compose.project=atlas | xargs -r docker rm -f
+          docker ps -aq --filter name=atlas-seed- | xargs -r docker rm -f
+          docker volume ls -q --filter label=com.docker.compose.project=atlas | xargs -r docker volume rm
+          docker volume ls -q --filter name=^atlas_ | xargs -r docker volume rm
+          docker network ls -q --filter name=^atlas_default$ | xargs -r docker network rm
+          docker image ls -q 'atlas-monitor/*' | sort -u | xargs -r docker rmi -f
+          rm -rf /opt/atlas /var/log/atlas-*.log /tmp/atlas-seed-*.lock
+          echo "left: $(docker ps -a --format '{{.Names}}' | grep -ciE 'atlas|worldmonitor' || true) containers, $(ls -d /opt/atlas 2>/dev/null | wc -l) folders"
+          docker ps --format '{{.Names}} {{.Status}}'
+          df -h / | tail -1
+          REMOTE
+      - name: Address and tunnel (Cloudflare API)
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          api() { curl -fsS -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" "$@"; }
+          zone=$(api "https://api.cloudflare.com/client/v4/zones?name=godsatlas.com" | jq -r '.result[0].id // empty')
+          [ -n "$zone" ]
+          rec=$(api "https://api.cloudflare.com/client/v4/zones/$zone/dns_records?name=monitor.godsatlas.com" | jq -r '.result[0].id // empty')
+          [ -z "$rec" ] || api -X DELETE "https://api.cloudflare.com/client/v4/zones/$zone/dns_records/$rec" >/dev/null
+          base="https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/cfd_tunnel"
+          id=$(api "$base?name=atlas-monitor&is_deleted=false" | jq -r '.result[0].id // empty')
+          if [ -n "$id" ]; then
+            api -X DELETE "$base/$id/connections" >/dev/null || true
+            api -X DELETE "$base/$id" >/dev/null
+          fi
+          echo "address record: ${rec:+removed}${rec:-none}; tunnel: ${id:+removed}${id:-none}"
