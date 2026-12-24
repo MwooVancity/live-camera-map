@@ -30,7 +30,12 @@ if (!/^https?:\/\//.test(process.argv[2] || '')) { console.error('give the map a
     const step = {};
     try {
       await q.goto(process.argv[2]);
-      await q.waitForSelector('body[data-mobile-sheet="layers"] #data-toggles', { timeout: 150000 });
+      // The list no longer opens by itself (owner 12-24): wait for the map, then tap Layers as a visitor does.
+      await q.waitForFunction(() => document.body.classList.contains('mobile-shell') && (document.getElementById('loading-screen')?.classList.contains('hidden') ?? true)
+        && document.querySelector('button[data-mobile-sheet="layers"]')?.getClientRects().length, null, { timeout: 150000 });
+      await q.waitForTimeout(3000);
+      await tap('button[data-mobile-sheet="layers"]');
+      await q.waitForSelector('body[data-mobile-sheet="layers"] #data-toggles', { timeout: 15000 });
       await q.waitForTimeout(3000);
       step.startsAtTop = (await scrolled()) === 0;
       for (let n = 0; n < 2; n++) {

@@ -552,3 +552,12 @@ test('a shared map link shows a title, a line and a picture; the picture file ex
   const png = readFileSync(new URL('../../site/public/share.png', import.meta.url));
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
 });
+
+test('the built-map check and the phone check no longer expect the list to open by itself', async () => {
+  const { readFileSync } = await import('node:fs');
+  const read = (f) => readFileSync(new URL('../../ops/deploy/' + f, import.meta.url), 'utf8');
+  assert.doesNotMatch(read('check-built-map.mjs'), /ga-first-visit/);
+  const smoke = read('map-smoke.mjs');
+  const tap = smoke.indexOf(`tap('button[data-mobile-sheet="layers"]')`);
+  assert.ok(tap > 0 && tap < smoke.indexOf(`waitForSelector('body[data-mobile-sheet="layers"]`), 'the phone check must tap Layers before it waits for the list');
+});

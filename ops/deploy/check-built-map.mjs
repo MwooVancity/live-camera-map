@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const MUST = ['Geomni UK Map data', 'Map news', 'Use search to find places, live flights and ships.', 'Tap or click anything for details.', 'SIMULATED — no live traffic data', '(sel-|view-)?ask', 'Open Waters AIS', 'Boston bike share', 'ga-no-voice', 'ga-first-visit.js', 'src="/ga-consent.js"', '(max-height: 500px) and (pointer: coarse)', '#first-run-launcher{top:8px', 'id="ga-privacy"', 'Picture%20not%20shown', 'url.startsWith("data:")?"synthetic"', 'TEMPORARILY UNAVAILABLE', '[data-mobile-sheet="layers"]{box-shadow:inset 0 0 0 2px #2bff88', '--mobile-sheet-max-height:calc(100dvh - 72px)', ':has(#gev-omnibar.has-results', 'body.cockpit-bridge #gev-credits'];
+export const MUST = ['Geomni UK Map data', 'Map news', 'Use search to find places, live flights and ships.', 'Tap or click anything for details.', 'SIMULATED — no live traffic data', '(sel-|view-)?ask', 'Open Waters AIS', 'Boston bike share', 'ga-no-voice', 'src="/ga-consent.js"', '(max-height: 500px) and (pointer: coarse)', '#first-run-launcher{top:8px', 'id="ga-privacy"', 'Picture%20not%20shown', 'url.startsWith("data:")?"synthetic"', 'TEMPORARILY UNAVAILABLE', '[data-mobile-sheet="layers"]{box-shadow:inset 0 0 0 2px #2bff88', '--mobile-sheet-max-height:calc(100dvh - 72px)', ':has(#gev-omnibar.has-results', 'body.cockpit-bridge #gev-credits'];
 // rules whose built form varies with the minifier's quotes
 export const MUST_MATCH = [
   /title-accent["'`]\},\s*["'`]ATLAS["'`]|\("b",null,"ATLAS"/, // header wordmark, in the script (the loading screen's copy in index.html does not count)

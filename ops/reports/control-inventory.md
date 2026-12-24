@@ -7,7 +7,7 @@ Control names were read from the live page 12-23; hidden-until-used ones were ad
 | # | What | Phone | Side | Desk |
 |--|--|--|--|--|
 | 1 | Loading screen text and progress |  |  |  |
-| 2 | First visit: layer list opens, no welcome card |  |  |  |
+| 2 | First visit: globe shows, Layers opens the list, no welcome card |  |  |  |
 | 3 | Return visit / reload |  |  |  |
 | 4 | Welcome card (?welcome=1): every button, dismiss |  |  |  |
 | 5 | Phone tabs: Layers, Context, More (open, close, swipe, Close button) |  |  |  |
