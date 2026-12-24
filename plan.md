@@ -17,7 +17,7 @@ Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, 
 
 ## Later (does not block go-live; none can be fixed now)
 - 12-23 layer results (emulated, engine pin d5230ff2): FAIL traffic, local-adsb, military-awareness, osm-places (engine; no key, radio or switch); air quality weak, fires and lightning partly; the rest PASS. Camera picture seen (Austin).
-- 12-23 checker: sideways the language menu opens off screen (most languages unreachable); Stories button draws over the open language menu; at 320px Privacy sits under a top button.
+- 12-23 checker: sideways language menu, Stories overlap and Stories name fixed, seen live (run 51507111884). Open: at 320px Privacy sits under a top button.
 - 12-23 fixes live (runs 51467664517, 51469010273). Layers 1-21 finds, ours: camera view draws 429 height lookups (engine limit, no picture failure shown); (Close/Streets and cockpit Privacy fixed, run 51471448522); blocked visit counter; refused calls.
 - 12-23 layer finds, rows 22-35 (mostly engine): fires invisible from globe; Undo popup covers fire card; GhostMaps pile and git text; raw IDs on cards; wildlife tap flies to street; no legends; cyclones no go-to. Ours: blocked visit counter, 4 refused calls.
 - 12-23 menu finds still open (ours): sideways the list covers the map; Arabic sideways the Streets pill covers Stories; 4 small tap targets; Sources links by colour only; map blocks our visit counter.
