@@ -1,0 +1,32 @@
+# One-time server disk cleanup (owner 12-24). Only things that rebuild themselves. Keeps every tagged image
+# (the running map and its rollback copy), every volume and every file of ours. Deleted again after it has run.
+name: disk-clean
+on: workflow_dispatch
+permissions: {}
+concurrency: server-deploy
+jobs:
+  clean:
+    continue-on-error: true # no failure email; ops/harness/ci-state.mjs reports it at the next prompt
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Server
+        env:
+          HOST_IP: ${{ secrets.SERVER_HOST }}
+          SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id && chmod 600 ~/.ssh/id
+          ssh-keyscan -T 20 "$HOST_IP" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh -i ~/.ssh/id -o BatchMode=yes -o StrictHostKeyChecking=yes "root@$HOST_IP" bash -s <<'REMOTE'
+          set -euo pipefail
+          echo BEFORE; df -h / | tail -1; docker system df
+          docker builder prune -af | tail -1
+          docker image prune -f | tail -1
+          journalctl --vacuum-size=100M 2>&1 | tail -1
+          apt-get clean
+          echo AFTER; df -h / | tail -1; docker system df
+          docker images --format '{{.Repository}}:{{.Tag}} {{.Size}}'
+          docker ps --format '{{.Names}} {{.Status}}'
+          REMOTE
