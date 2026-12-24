@@ -521,3 +521,12 @@ test('the tagline replaces a translated value written in backticks, in both case
   assert.equal(rebrand('"Your window to the world":`Das Fenster zur Welt`,x:1'), '"Live planes, ships and cameras":`Live planes, ships and cameras`,x:1');
   assert.equal(rebrand('"YOUR WINDOW TO THE WORLD":`DAS FENSTER ZUR WELT`'), '"LIVE PLANES, SHIPS AND CAMERAS":`LIVE PLANES, SHIPS AND CAMERAS`');
 });
+
+test('Streets does not appear where Close was, and Privacy stays off the cockpit', async () => {
+  const m = await import('../../ops/deploy/rebrand-dist.mjs');
+  const top = (re) => Number(re.exec(m.PHONE_HELP_CSS)[1]);
+  const close = top(/#ga-close\{display:block;left:12px;top:(\d+)px\}/);
+  const streets = top(/#ga-streets:not\(\[hidden\]\)\{display:block;left:12px;top:(\d+)px\}/);
+  assert.ok(streets - close >= 48, 'a 44px button plus a gap');
+  assert.match(m.PRIVACY_CSS, /\.cockpit-mode #ga-privacy\{display:none!important\}/);
+});
