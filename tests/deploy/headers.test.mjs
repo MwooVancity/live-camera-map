@@ -141,7 +141,7 @@ test('the proxy sets https-only and noindex at server level too, so its own refu
 test('go live (owner 12-23): only the map address is listed, every other host name stays hidden', () => {
   const conf = readFileSync(new URL('../../ops/proxy/nginx.allowlist.conf', import.meta.url), 'utf8');
   assert.match(conf, /map "\$host\$request_uri" \$robots \{/);
-  const re = new RegExp(/"~(\^live[^"]+)" ""; \}/.exec(conf)[1]);
+  const re = new RegExp(/"~(\^live[^"]+)" "all"; \}/.exec(conf)[1]);
   assert.ok(re.test('live.godsatlas.com/') && re.test('live.godsatlas.com/?v=2'));
   assert.ok(!re.test('live.godsatlas.com/api/cctv/frame/x') && !re.test('live.godseyeview.ca/'));
 });
