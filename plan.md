@@ -11,7 +11,7 @@ Host the engine. Check: side-by-side with the local engine (`node ops/reports/si
 Order: deadlines, then what blocks go-live, then the rest. Put a new item in its place, not at the bottom.
 Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, and the five phone steps pass after a deploy: (1) first visit shows the layer list; (2) a layer on, tap a thing, off; (3) search a place and get there; (4) sideways, steps 1-3; (5) back to the start view. Other finds go to Later unless legal or security.
 7. OWNER paste the "Gods Atlas" Mapillary token into GitHub secret MAPILLARY_CLIENT_TOKEN, or leave street photos on KartaView.
-8. OWNER real phone test (the five phone steps, a camera, a news icon), then decide on "go live". ChatGPT round 3 12-23: NO-GO for the map (78 unclear sources on), GO for godsatlas.com pages (docs/chatgpt-prompts/2026-12-23-go-live-3-answer.md). Noindex until then.
+8. OWNER 12-23 "go do live, index all the pages" (ChatGPT and layer-test gates dropped). OWNER: try it on a real phone; email contact@godsatlas.com and see it arrive. Remove a source the day its owner asks. Old domain live.godseyeview.ca answers 403.
 
 4. WAITING 2026-12-22 on: Lyft reply about the "Bluebikes" name (asked bike-data@lyft.com). Boston is live as "Boston bike share" (599 stations, one station card checked on a phone view 12-22).
 

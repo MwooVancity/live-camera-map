@@ -33,6 +33,7 @@ jobs:
       # served on the tunnel too until the owner retires the old domain (plan.md item 2); set to '' then
       OLD_MAP_HOST: live.godseyeview.ca
       SITE_ORIGIN: https://godsatlas.com
+      LAUNCH: ${{ vars.LAUNCH }}
       CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
