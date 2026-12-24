@@ -7,7 +7,9 @@ We host the God's Eye View engine (`gev/`, never edited), free. Start with `plan
 2. TEST BY USING each layer on the live map, phone first then desktop: on from its row, go where it has data, tap a thing, press
    every button, tab, filter and slider, off. Not used = "could not test". "Test the layers" means exactly this, as a LOST first-time visitor: a screenshot at each step,
    taps only on what is visible, never knowing where buttons are (owner 12-22). Judge each step on helpfulness: did the visitor get something useful? "It loaded" is not a pass. All layers before go-live; new, changed or differing
-   layers after an engine update. No layer is ready without a looked-at phone and desktop picture beside the engine
+   layers after an engine update.
+   After an engine update also: tick the changed rows of `ops/reports/control-inventory.md` (add new controls to it), use the
+   `lost-visitor-test` skill on what changed, run `ops/reports/press-all.mjs` once it exists, and Lighthouse on phone. No layer is ready without a looked-at phone and desktop picture beside the engine
    (`node ops/reports/side-by-side.mjs <id>`; engine: `npm --prefix gev run dev`, port 5173, `.env` keys in its environment,
    never written into `gev/`). Say when a test was not done.
 3. Noindex until a fresh ChatGPT GO and Mike says "go live". Claude never flips it.
