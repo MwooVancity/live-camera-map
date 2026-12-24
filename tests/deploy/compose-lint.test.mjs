@@ -210,3 +210,11 @@ test('a camera file never replaces the live camera packs', () => {
   const env = read('ops/deploy/gev-exclusion.env');
   if (/^CCTV_SOURCES_FILE=./m.test(env)) assert.match(env, /^CCTV_FORCE_AUSTIN=1\r?$/m);
 });
+
+// Old build files filled the server disk to 81% (12-24): every deploy trims them to a cap before it builds.
+test('server setup caps the build cache and drops unused images before every build', () => {
+  const sh = readFileSync('ops/deploy/server-setup.sh', 'utf8').replace(/^\s*#.*$/gm, '');
+  const cap = sh.indexOf('docker builder prune -af --keep-storage 5GB');
+  assert.ok(cap >= 0 && cap < sh.indexOf('build gev'), 'no build cache cap before the build');
+  assert.match(sh, /docker image prune -f >/);
+});

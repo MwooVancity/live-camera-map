@@ -24,7 +24,7 @@ if [ ! -f /etc/docker/daemon.json ] && [ -d /etc/docker ]; then
   systemctl restart docker || true
 fi
 if [ -d /etc/cron.weekly ] && [ ! -f /etc/cron.weekly/wtc-docker-prune ]; then
-  printf '#!/bin/sh\ndocker image prune -f --filter until=168h >/dev/null 2>&1\ndocker builder prune -af --filter until=168h >/dev/null 2>&1\n' > /etc/cron.weekly/wtc-docker-prune
+  printf '#!/bin/sh\ndocker image prune -f --filter until=168h >/dev/null 2>&1\n' > /etc/cron.weekly/wtc-docker-prune
   chmod +x /etc/cron.weekly/wtc-docker-prune
 fi
 # Firewall: only SSH comes in (the tunnel dials out; 8080 is loopback-only). Docker's loopback publish is not affected.
@@ -34,6 +34,13 @@ fi
 if [ ! -f /swapfile ] && [ -z "${CI:-}" ]; then
   fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile && echo '/swapfile none swap sw 0 0' >> /etc/fstab
 fi
+fi
+
+# Every deploy, before it builds: old build files may never pile up (12-24: 15 GB of them, disk 81% full).
+# Unused untagged images go too; the running map and its rollback copy are tagged and stay.
+if [ "$(id -u)" = 0 ] && [ -z "${CI:-}" ]; then
+  docker builder prune -af --keep-storage 5GB >/dev/null 2>&1 || true
+  docker image prune -f >/dev/null 2>&1 || true
 fi
 
 base="$(cut -d' ' -f1 ops/upstream-base.txt)"
