@@ -86,3 +86,14 @@ test('the previous address is cut to its site, and the privacy page names every 
   assert.match(src('site/public/ga-consent.js'), /page_referrer: from/);
   assert.match(src('site/src/pages/privacy/index.astro'), /<code>www\.google\.com<\/code>/);
 });
+
+test('run for real: a share link and a map referrer give Google no position', async () => {
+  const { runInNewContext } = await import('node:vm');
+  const js = readFileSync(new URL('../../site/public/ga-consent.js', import.meta.url), 'utf8');
+  const window = {};
+  window.top = window;
+  const document = { readyState: 'complete', referrer: 'https://live.godsatlas.com/?lat=49.28&q=me', cookie: '', head: { appendChild() {} }, createElement: () => ({}), addEventListener() {}, getElementById: () => null };
+  runInNewContext(js, { window, document, URL, location: { search: '', origin: 'https://live.godsatlas.com', pathname: '/share/Abc123lat49', hostname: 'live.godsatlas.com' }, localStorage: { getItem: () => 'yes' } });
+  const set = window.dataLayer.map((a) => [...a]).find((a) => a[0] === 'set')[1];
+  assert.deepEqual({ ...set }, { page_location: 'https://live.godsatlas.com/share', page_referrer: 'https://live.godsatlas.com/' });
+});

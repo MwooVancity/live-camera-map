@@ -17,7 +17,9 @@
     // the previous page's address too: cut to its site, or a map link's place would leak through it
     let from = '';
     try { if (document.referrer) from = new URL(document.referrer).origin + '/'; } catch {}
-    gtag('set', { page_location: location.origin + location.pathname, page_referrer: from });
+    // a share link's code is the view itself (latitude and longitude): send only "/share"
+    const path = location.pathname.startsWith('/share/') ? '/share' : location.pathname;
+    gtag('set', { page_location: location.origin + path, page_referrer: from });
     gtag('js', new Date());
     gtag('config', ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
     const s = document.createElement('script');
