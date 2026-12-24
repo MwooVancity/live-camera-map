@@ -13,7 +13,8 @@ We host the God's Eye View engine (`gev/`, never edited), free. Start with `plan
    (`node ops/reports/side-by-side.mjs <id>`; engine: `npm --prefix gev run dev`, port 5173, `.env` keys in its environment,
    never written into `gev/`). Say when a test was not done.
 3. Noindex until a fresh ChatGPT GO and Mike says "go live". Claude never flips it.
-4. Every source has a row in data/source-permissions.json quoting its terms. Read the newest row before calling a licence closed or unknown.
+4. Owner 12-23: an unclear licence stays ON; off only if the provider says paid or forbids the use (non-commercial: on only while no ads).
+   Every source has a row in data/source-permissions.json quoting its terms. Read the newest row before calling a licence closed or unknown.
    A row quoting the provider's own page is SETTLED: never re-read it unless the engine changes that source or the provider writes. Write every result back into the row, the same day. Before any ads or paid feature, switch non-commercial ones off (data/owner-approvals.json).
 5. Never commit secrets. Never retry a 429/403. Never replace good data with empty or partial. Never show "God's Eye".
 6. Engine fault: one line in plan.md, tell Mike, fix it on our side (owner 12-22: "fix everything that doesn't work"), never by editing gev/; each fix is listed in data/engine-differences.json
