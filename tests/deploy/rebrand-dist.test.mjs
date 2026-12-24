@@ -569,4 +569,6 @@ test('visits are counted without cookies: the map allows Cloudflare and nothing 
   assert.match(conf, /script-src 'self'\)[^\n]*https:\/\/static\.cloudflareinsights\.com/);
   for (const f of ['ops/proxy/nginx.allowlist.conf', 'ops/deploy/rebrand-dist.mjs', 'site/src/layouts/Base.astro']) assert.doesNotMatch(read(f), /googletagmanager|ga-consent/, f);
   assert.equal(existsSync(new URL('../../site/public/ga-consent.js', import.meta.url)), false);
+  const privacy = read('site/src/pages/privacy/index.astro');
+  assert.ok(privacy.indexOf('static.cloudflareinsights.com</code>') > privacy.indexOf('<h2>The map</h2>'), 'the map section must name the counter');
 });

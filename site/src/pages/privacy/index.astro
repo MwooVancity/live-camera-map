@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { SITE_NAME, CONTACT_EMAIL } from '../../config.mjs';
 import { MAP_BROWSER_HOSTS, MAP_LAYER_HOSTS } from '../../lib/privacy-facts.mjs';
 ---
-<Base title={`Privacy: what ${SITE_NAME} stores and loads`} description={`What this site sets in your browser, which outside hosts its pages contact, and what the map page adds. Checked 2026-12-21.`} route="/privacy/" crumbs={[{ name: 'Privacy', route: '/privacy/' }]}>
+<Base title={`Privacy: what ${SITE_NAME} stores and loads`} description={`What this site sets in your browser, which outside hosts its pages contact, and what the map page adds. Checked 2026-12-24.`} route="/privacy/" crumbs={[{ name: 'Privacy', route: '/privacy/' }]}>
   <h1>Privacy</h1>
   <p class="meta">Checked against the site's code and built pages on 2026-12-21. Automatic tests check some of these facts.</p>
 
@@ -19,6 +19,7 @@ import { MAP_BROWSER_HOSTS, MAP_LAYER_HOSTS } from '../../lib/privacy-facts.mjs'
   <p>When you open the map, your browser contacts these outside hosts directly, verified in the engine's own files and by a measurement in a real browser:</p>
   <ul>
     {MAP_BROWSER_HOSTS.map((h) => <li><code>{h.host}</code>: {h.what}</li>)}
+    <li><code>static.cloudflareinsights.com</code>: Cloudflare's visit counter (page views, referring site, country, device type). It sets no cookie.</li>
   </ul>
   <p>These are contacted only if you turn the matching layer on, or pick the item named:</p>
   <ul>
