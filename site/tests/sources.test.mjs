@@ -20,3 +20,9 @@ test('/sources/ thanks OpenSky with a link, above the layer table', () => {
   const thanks = html.slice(html.indexOf('id="thanks"'), html.indexOf('id="layers"'));
   assert.match(thanks, /href="https:\/\/opensky-network\.org"[^>]*>The OpenSky Network</);
 });
+
+test('/sources/ keeps the change notice CC BY camera lists require, with their licence links', () => {
+  const html = read('sources', 'index.html'), cameras = html.slice(html.indexOf('id="cameras"'));
+  assert.match(cameras, /Changes by the engine: positions and names are read from the agency lists, and large lists are shortened\./);
+  assert.match(cameras, />licence<\/a>/);
+});

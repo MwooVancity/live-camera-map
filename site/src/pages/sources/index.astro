@@ -6,11 +6,11 @@ import { LAYERS } from '../../lib/layers.mjs';
 // 12-17: map data whose licence asks for a linked credit on this page (Open Waters email, data/permission-requests.json)
 const mapCredits = ['openwaters-ais'].map((id) => creditOf(id)).filter(Boolean);
 ---
-<Base title={`Sources and licences: who provides the data | ${SITE_NAME}`} description="Who provides each layer on the globe, and where the map lists every credit and licence." route="/sources/" crumbs={[{ name: 'Sources', route: '/sources/' }]}>
+<Base title={`Sources and licences: who provides the data | ${SITE_NAME}`} description="Who provides each layer on the globe, and where the map lists every credit." route="/sources/" crumbs={[{ name: 'Sources', route: '/sources/' }]}>
   <h1>Sources and licences</h1>
   <p>Tap "Data attribution" at the bottom left of the globe to see every credit.</p>
-  <section id="thanks"><h2>Thank you</h2><p>Flights: <a href="https://opensky-network.org" rel="noopener">The OpenSky Network</a> (Schäfer et al., &ldquo;Bringing Up OpenSky&rdquo;, IPSN 2014), with adsb.lol. Thank you, and every provider below.</p></section>
+  <section id="thanks"><h2>Thank you</h2><p>Flights: <a href="https://opensky-network.org" rel="noopener">The OpenSky Network</a> (Schäfer et al., &ldquo;Bringing Up OpenSky&rdquo;, IPSN 2014), with adsb.lol. Thank you to them and to every provider below.</p></section>
   <section id="layers"><h2>Who provides each layer</h2><table><thead><tr><th>Layer</th><th>Provider</th></tr></thead><tbody>{LAYERS.map((l) => <tr><td>{l.name}</td><td>{l.source}</td></tr>)}</tbody></table></section>
-  <details id="cameras"><summary>Some camera credits and licences</summary><ul>{sources.map((s) => <li>{s.attribution}{s.licenseUrl && <> (<a href={s.licenseUrl} rel="nofollow noopener">licence</a>)</>}</li>)}</ul></details>
+  <details id="cameras"><summary>Some camera credits and licences</summary><ul>{sources.map((s) => <li>{s.attribution}{s.licenseUrl && <> (<a href={s.licenseUrl} rel="nofollow noopener">licence</a>)</>}</li>)}</ul><p>Changes by the engine: positions and names are read from the agency lists, and large lists are shortened.</p></details>
   {mapCredits.length > 0 && <section id="map-data"><h2>Map data</h2><ul>{mapCredits.map((c) => <li><a href={c.url} rel="noopener">{c.text}</a></li>)}</ul></section>}
 </Base>
