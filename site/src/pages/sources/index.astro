@@ -14,11 +14,15 @@ const map = JSON.parse(readFileSync(resolve(root, 'data/source-cards.json'), 'ut
 const cards = sources.map((s) => ({ s, row: rowsById.get(map[s.id]) }));
 const readOn = cards.map((c) => c.row.reviewedAt).sort().at(-1);
 const noUrl = (q) => q.replace(/\s*\(https?:\/\/[^\s)]+\)/g, '').replace(/https?:\/\/\S+/g, '[link]'); // a web address in brackets is dropped, any other shows as [link]; the source link beside it carries the address
+// every provider's credit line, once each; rows whose credit field is a note to ourselves stay out (the map's Data attribution carries those)
+const note = /God.s Eye|owner|shown|while the provider|credit|\bcard\b|\{|per report|manifest|["\u201c]/i;
+const credits = [...new Set([...rowsById.values()].filter((r) => r.enabled && !r.mustNotShip && r.attribution && r.id !== 'opensky-network').map((r) => r.attribution.replace(/^"([^"]*)"$/, '$1')).map((a) => a.replace(/^Attribution to |\s*\([^()]*(courtesy|contributed|legally|licence requires|not required)[^()]*\)/gi, '')).filter((a) => !note.test(a)).map(noUrl))].sort((a, b) => a.localeCompare(b));
 const isUrl = (u) => /^https?:\/\//.test(u || '');
 ---
 <Base title={`Sources and licences: who provides the data | ${SITE_NAME}`} description={`The ${cards.length} camera networks on the globe with the licence sentence we rely on, and who provides each map layer.`} route="/sources/" crumbs={[{ name: 'Sources', route: '/sources/' }]}>
   <h1>Sources and licences</h1>
   <p>The globe gets its data from the providers below. Most of it is fetched live; some lists, such as data centers, dams and part of the cameras, come with the engine and change when it is updated. Inside the globe, "Data attribution" at the bottom left lists every credit.</p>
+  <section id="thanks"><h2>Thank you</h2><p>Live flights come from <a href="https://opensky-network.org" rel="noopener">The OpenSky Network</a> (opensky-network.org), a non-profit research network. Their paper: Schäfer et al., &ldquo;Bringing Up OpenSky&rdquo;, IPSN 2014.</p><p>Thank you to every provider here. <a href="#credits">All credit lines</a></p></section>
   <section id="layers"><h2>Who provides each layer</h2><table><thead><tr><th>Layer</th><th>Provider</th></tr></thead><tbody>{LAYERS.map((l) => <tr><td>{l.name}</td><td>{l.id === 'cctv' ? <a href="#cameras">the camera networks listed below</a> : l.source}</td></tr>)}</tbody></table></section>
   <h2 id="cameras">Camera networks</h2>
   <p>The {cards.length} camera networks the globe can show, with the licence sentence for each. A network can be empty when its own feed is down. The Quebec set also includes a few webcams from other operators.</p>
@@ -40,5 +44,6 @@ const isUrl = (u) => /^https?:\/\//.test(u || '');
   })}
   </div>
   <p class="meta">"allowed" and "unverified" are our own records of what the cited sentence permits, not legal advice.</p>
+  <section id="credits"><h2>All credit lines</h2><ul>{credits.map((c) => <li>{c}</li>)}</ul></section>
   {mapCredits.length > 0 && <section id="map-data"><h2>Map data</h2><ul>{mapCredits.map((c) => <li><a href={c.url} rel="noopener">{c.text}</a></li>)}</ul></section>}
 </Base>

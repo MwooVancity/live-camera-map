@@ -73,3 +73,4 @@ Order when promoting: desktop readers first (the phone load is 14 MB), then clip
 5. TikTok/Shorts/Bluesky accounts when a clip exists (Mike creates them).
 Judge at 30 days on visits from other sites (Cloudflare): 1,000 or more = continue; 150-999 = fix load speed and hook; under 150 with no newsletter pickup = park. (Research heuristics, not benchmarks.)
 UNKNOWN: subreddit rules, creator audience figures (mostly self-reported), how Argos's creator videos turned into visits.
+Posting rules: no paid posts, never ask for votes, no monetizing (flight terms), credit the engine where its rules ask, never its name on our pages. Flight posts add load: we have had 429 refusals.
