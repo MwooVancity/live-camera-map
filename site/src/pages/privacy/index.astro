@@ -5,7 +5,13 @@ import { MAP_BROWSER_HOSTS, MAP_LAYER_HOSTS } from '../../lib/privacy-facts.mjs'
 ---
 <Base title={`Privacy: what ${SITE_NAME} stores and loads`} description={`What this site sets in your browser, which outside hosts its pages contact, and what the map page adds. Checked 2026-12-24.`} route="/privacy/" crumbs={[{ name: 'Privacy', route: '/privacy/' }]}>
   <h1>Privacy</h1>
-  <p class="meta">Checked against the site's code and built pages on 2026-12-24. Automatic tests check some of these facts.</p>
+  <ul>
+    <li>We set no cookies and run no ads.</li>
+    <li>Cloudflare counts visits; we see totals, not people.</li>
+    <li>The map contacts other hosts for pictures and data; they see your IP address.</li>
+  </ul>
+  <p class="meta">Checked against the site on 2026-12-24.</p>
+  <details><summary>The full detail</summary>
 
   <h2>Our own pages</h2>
   <ul>
@@ -31,8 +37,10 @@ import { MAP_BROWSER_HOSTS, MAP_LAYER_HOSTS } from '../../lib/privacy-facts.mjs'
   <h2>Hosting and logs</h2>
   <p>The site is hosted on Cloudflare Pages. Like any web host, it receives your IP address and the page you request, and keeps server logs under its own policies, which we do not control. On 2026-11-29 we read the response headers of three pages of this site: the host set no cookie.</p>
 
+  </details>
+
   <h2>If this changes</h2>
-  <p>If we add advertising or other analytics later, this page will name them before they go live. Until then, the statements above are the whole of what we know.</p>
+  <p>Ads or other analytics would be named here before they go live.</p>
 
   <h2>Contact</h2>
   <p>Write to <!--email_off--><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><!--/email_off-->. See also <a href="/about/">About and removal requests</a>.</p>

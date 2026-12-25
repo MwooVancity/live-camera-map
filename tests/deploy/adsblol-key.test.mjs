@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { withKey, withBrake, keyFrom } from '../../ops/deploy/adsblol-key.mjs';
+import { withKey, withBrake, keyFrom, withIdentity } from '../../ops/deploy/adsblol-key.mjs';
 
 const read = (p) => readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8');
 
@@ -67,4 +67,20 @@ test('the whole pasted key page works as the secret', () => {
   assert.equal(keyFrom(' sk-lol-Ab-C_9\n'), 'sk-lol-Ab-C_9');
   assert.equal(keyFrom(' other '), 'other');
   assert.equal(keyFrom(undefined), '');
+});
+
+test('a request that names the engine or its author is sent under our name; other headers and addresses stay', async () => {
+  const seen = [];
+  const f = withIdentity(async (u, init) => { seen.push([String(u), Object.fromEntries(new Headers(init?.headers))]); });
+  await f('https://nominatim.openstreetmap.org/search', { headers: { 'User-Agent': 'gods-eye-view/0.1 (+https://github.com/bilawalsidhu/gods-eye-view)', Referer: 'https://github.com/bilawalsidhu/gods-eye-view', Accept: 'application/json' } });
+  await f('https://valhalla1.openstreetmap.de/route', { headers: { 'User-Agent': 'gods-eye-view/dev (local)' } });
+  await f('https://x.example/', { headers: { 'User-Agent': 'GodsEyeView/0.1', 'Digitraffic-User': 'gods-eye-view' } });
+  await f('https://x.example/', { headers: { 'User-Agent': "God's Eye View shipwrecks layer" } });
+  await f('https://x.example/', { headers: { 'User-Agent': 'Mozilla/5.0' } });
+  const ours = 'godsatlas/1.0 (+https://godsatlas.com/about/)';
+  assert.deepEqual(seen[0][1], { 'user-agent': ours, referer: 'https://godsatlas.com/', accept: 'application/json' });
+  assert.equal(seen[1][1]['user-agent'], ours);
+  assert.deepEqual(seen[2][1], { 'user-agent': ours, 'digitraffic-user': 'godsatlas' });
+  assert.equal(seen[3][1]['user-agent'], ours);
+  assert.equal(seen[4][1]['user-agent'], 'Mozilla/5.0');
 });

@@ -313,7 +313,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` o=`strong`,i=50, urlTemplate,tileSize:128, &&!/^news:(country|hotspot|developing):/.test(e) .globeDotsLimit??1000 /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` o=`strong`,i=50, urlTemplate,tileSize:128, &&!/^news:(country|hotspot|developing):/.test(e) .globeDotsLimit??1000 /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ inline:!0}/*ga-osm-inline*/';
 
 test('weak layers: cloud default, sharp overlay tiles, no empty news card, dam dots; the engine still has each', () => {
   const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
@@ -571,4 +571,19 @@ test('visits are counted without cookies: the map allows Cloudflare and nothing 
   assert.equal(existsSync(new URL('../../site/public/ga-consent.js', import.meta.url)), false);
   const privacy = read('site/src/pages/privacy/index.astro');
   assert.ok(privacy.indexOf('static.cloudflareinsights.com</code>') > privacy.indexOf('<h2>The map</h2>'), 'the map section must name the counter');
+});
+
+test('inbox audit 12-24: each provider credit is worded as its row asks, and the map has a contact link', async () => {
+  const { rebrand, ABOUT_CSS } = await import('../../ops/deploy/rebrand-dist.mjs');
+  assert.match(rebrand('{kind:`xyz`,url:a,tiling:`webMercator`,maxLevel:b,credit:Gne(Hne)}'), /credit:\{text:Hne,href:`https:\/\/www\.openstreetmap\.org\/copyright`,inline:!0\}/);
+  assert.match(rebrand('(Iceland): road camera images, fetched live, from the '), /road camera list and images, accessed on \$\{new Date\(\)/);
+  assert.equal(rebrand('Air-quality observations: <a href="https://openaq.org/" rel="noopener">OpenAQ</a>'), 'Air quality data: <a href="https://openaq.org/" rel="noopener">OpenAQ (openaq.org)</a>');
+  assert.match(rebrand('>digitraffic.fi</a>, license CC BY 4.0'), /license <a href="https:\/\/creativecommons\.org\/licenses\/by\/4\.0\/"/);
+  assert.equal(rebrand('Satellites (TLEs and SATCAT): CelesTrak ('), 'Orbital data from CelesTrak (');
+  assert.match(rebrand('City of Austin, TX — <a href="https://data.austintexas.gov"'), /Austin Transportation &amp; Public Works — <a/);
+  const d = mkdtempSync(join(tmpdir(), 'about-'));
+  writeFileSync(join(d, 'index.html'), '<head></head><body></body>'); rebrandDist(d); rebrandDist(d);
+  assert.equal(readFileSync(join(d, 'index.html'), 'utf8').split('<a id="ga-about" href="https://godsatlas.com/about/"').length, 2);
+  assert.doesNotMatch(ABOUT_CSS, /body\.mobile-shell:not\(\[data-mobile-sheet\]\)/, 'it must show with no panel open');
+  rmSync(d, { recursive: true, force: true });
 });

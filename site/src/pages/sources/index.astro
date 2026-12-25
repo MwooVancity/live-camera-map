@@ -1,45 +1,16 @@
 ---
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import Base from '../../layouts/Base.astro';
 import { SITE_NAME } from '../../config.mjs';
 import { sources, creditOf } from '../../lib/data.mjs';
 import { LAYERS } from '../../lib/layers.mjs';
 // 12-17: map data whose licence asks for a linked credit on this page (Open Waters email, data/permission-requests.json)
 const mapCredits = ['openwaters-ais'].map((id) => creditOf(id)).filter(Boolean);
-
-const root = resolve(process.cwd(), '..');
-const rowsById = new Map(JSON.parse(readFileSync(resolve(root, 'data/source-permissions.json'), 'utf8')).sources.map((r) => [r.id, r]));
-const map = JSON.parse(readFileSync(resolve(root, 'data/source-cards.json'), 'utf8')).map;
-const cards = sources.map((s) => ({ s, row: rowsById.get(map[s.id]) }));
-const readOn = cards.map((c) => c.row.reviewedAt).sort().at(-1);
-const noUrl = (q) => q.replace(/\s*\(https?:\/\/[^\s)]+\)/g, '').replace(/https?:\/\/\S+/g, '[link]'); // a web address in brackets is dropped, any other shows as [link]; the source link beside it carries the address
-const isUrl = (u) => /^https?:\/\//.test(u || '');
 ---
-<Base title={`Sources and licences: who provides the data | ${SITE_NAME}`} description={`The ${cards.length} camera networks on the globe with the licence sentence we rely on, and who provides each map layer.`} route="/sources/" crumbs={[{ name: 'Sources', route: '/sources/' }]}>
+<Base title={`Sources and licences: who provides the data | ${SITE_NAME}`} description="Who provides each layer on the globe, and where the map lists every credit and licence." route="/sources/" crumbs={[{ name: 'Sources', route: '/sources/' }]}>
   <h1>Sources and licences</h1>
-  <p>The globe gets its data from the providers below. Most of it is fetched live; some lists, such as data centers, dams and part of the cameras, come with the engine and change when it is updated. Inside the globe, "Data attribution" at the bottom left lists every credit.</p>
-  <section id="thanks"><h2>Thank you</h2><p>Live flights come from <a href="https://opensky-network.org" rel="noopener">The OpenSky Network</a> (opensky-network.org), a non-profit research network, with adsb.lol alongside it. Their paper: Schäfer et al., &ldquo;Bringing Up OpenSky&rdquo;, IPSN 2014. Thank you, and thank you to every provider below.</p></section>
-  <section id="layers"><h2>Who provides each layer</h2><table><thead><tr><th>Layer</th><th>Provider</th></tr></thead><tbody>{LAYERS.map((l) => <tr><td>{l.name}</td><td>{l.id === 'cctv' ? <a href="#cameras">the camera networks listed below</a> : l.source}</td></tr>)}</tbody></table></section>
-  <h2 id="cameras">Camera networks</h2>
-  <p>The {cards.length} camera networks the globe can show, with the licence sentence for each. A network can be empty when its own feed is down. The Quebec set also includes a few webcams from other operators.</p>
-  <div data-block="sources" data-basis="registry" data-source="data/source-permissions.json and data/camera-registry" data-asof={readOn} data-count={cards.length}>
-  {cards.map(({ s, row }) => {
-    const mp = row?.metadataPermission;
-    return (
-      <section id={s.id} data-source-id={s.id}>
-        <h3>{s.name}</h3>
-        <dl>
-          <dt>Official documentation</dt><dd>{isUrl(s.api?.docsUrl) ? <a href={s.api.docsUrl} rel="nofollow noopener">open the publisher page</a> : 'not recorded'}</dd>
-          {!s.license?.startsWith('Mixed:') && <><dt>Licence</dt><dd>{s.license && s.license !== 'unverified' ? s.license : row?.enabled ? 'no licence stated by the source; no pictures are shown, by the site owner\'s recorded decision' : 'unverified'}</dd></>}
-          <dt>Licence sentence</dt>
-          <dd>{!row ? 'licence evidence not recorded' : mp?.quote ? <>&ldquo;{noUrl(mp.quote)}&rdquo;{isUrl(mp.url) && <> (<a href={mp.url} rel="nofollow noopener">source</a>)</>}</> : 'no licence sentence recorded'}. {mp?.status === 'unverified' || !mp?.status ? `We found no sentence in the source's terms that grants reuse${row?.enabled ? `; the site owner decided on ${row.ownerApprovedAt || row.reviewedAt} to show where these cameras are, without their pictures` : ''}` : `Our record of it: ${mp.status}`}{row ? ` (terms read ${row.reviewedAt})` : ''}.</dd>
-          <dt>Credit line</dt><dd>{noUrl(row?.attribution || (s.attribution !== 'unverified' ? s.attribution : null) || 'not recorded')}</dd>
-        </dl>
-      </section>
-    );
-  })}
-  </div>
-  <p class="meta">"allowed" and "unverified" are our own records of what the cited sentence permits, not legal advice.</p>
+  <p>Tap "Data attribution" at the bottom left of the globe to see every credit.</p>
+  <section id="thanks"><h2>Thank you</h2><p>Flights: <a href="https://opensky-network.org" rel="noopener">The OpenSky Network</a> (Schäfer et al., &ldquo;Bringing Up OpenSky&rdquo;, IPSN 2014), with adsb.lol. Thank you, and every provider below.</p></section>
+  <section id="layers"><h2>Who provides each layer</h2><table><thead><tr><th>Layer</th><th>Provider</th></tr></thead><tbody>{LAYERS.map((l) => <tr><td>{l.name}</td><td>{l.source}</td></tr>)}</tbody></table></section>
+  <details id="cameras"><summary>Some camera credits and licences</summary><ul>{sources.map((s) => <li>{s.attribution}{s.licenseUrl && <> (<a href={s.licenseUrl} rel="nofollow noopener">licence</a>)</>}</li>)}</ul></details>
   {mapCredits.length > 0 && <section id="map-data"><h2>Map data</h2><ul>{mapCredits.map((c) => <li><a href={c.url} rel="noopener">{c.text}</a></li>)}</ul></section>}
 </Base>

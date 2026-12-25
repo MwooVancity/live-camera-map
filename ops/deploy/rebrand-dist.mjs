@@ -76,6 +76,9 @@ BRAND.push([/(["'`])LOAD FAILED\1/g, '$1TEMPORARILY UNAVAILABLE$1']);
 // 12-23: the map had no way to the privacy page. Top bar gap on a phone; left of the language button on a desktop; the credits stay clear.
 export const PRIVACY_CSS = '#ga-privacy{position:fixed;right:104px;bottom:14px;z-index:20;padding:4px 6px;border-radius:6px;background:#000a;color:#fff;font:12px/16px sans-serif}body.mobile-shell #ga-privacy{left:72px;top:calc(env(safe-area-inset-top) + 22px);right:auto;bottom:auto}.cockpit-mode #ga-privacy{display:none!important}';
 export const PRIVACY_LINK = '<a id="ga-privacy" href="https://godsatlas.com/privacy/" target="_blank" rel="noopener">Privacy</a>';
+// Inbox audit 12-24: a provider had no way to reach us from the map. On a phone it sits under the Streets button, with no panel to open.
+export const ABOUT_CSS = '#ga-about{position:fixed;right:170px;bottom:14px;z-index:20;padding:4px 6px;border-radius:6px;background:#000a;color:#fff;font:12px/16px sans-serif}body.mobile-shell #ga-about{left:12px;top:192px;right:auto;bottom:auto;padding:8px 12px}html[dir=rtl] body.mobile-shell #ga-about{left:auto;right:12px}@media (max-height:500px){body.mobile-shell #ga-about{top:140px}}body.mobile-shell[data-mobile-sheet] #ga-about,:is(.ui-embed,.cockpit-mode,.scene-playback-mode,.recording-mode,.ui-clean-view,.stories-mode) #ga-about,body:has(#loading-screen:not(.hidden),#locale-picker.is-open,#gev-omnibar.has-results,.omnibar-has-results) #ga-about{display:none!important}';
+export const ABOUT_LINK = '<a id="ga-about" href="https://godsatlas.com/about/" target="_blank" rel="noopener">Contact</a>';
 // 12-23 phone finds. Sideways the layer sheet showed about one row, and the top buttons sat over the search suggestions.
 export const SIDEWAYS_FIXES = '@media (max-height:500px) and (pointer:coarse){body.mobile-shell{--mobile-sheet-max-height:calc(100dvh - 72px)!important}body.mobile-shell:has(#gev-omnibar.has-results,.omnibar-has-results) :is(#top-center-actions,#corner-actions,#locale-picker,#gev-stories){visibility:hidden!important}@media (max-width:767.98px){.locale-picker-popup{bottom:64px!important;max-height:calc(100dvh - 72px)!important}}@media (min-width:768px){.locale-picker-popup{top:calc(100% + 4px)!important;bottom:auto!important;max-height:calc(100dvh - 168px)!important;display:flex;flex-direction:column;overflow:hidden}.locale-picker.is-open .locale-picker-list{max-height:none!important;min-height:0;flex:1 1 auto}}body.mobile-shell[data-mobile-sheet] #hStories{position:fixed!important;left:160px!important;right:auto!important;top:30px!important;width:44px!important;height:44px!important;z-index:2000}html[dir=rtl] body.mobile-shell[data-mobile-sheet] #hStories{left:auto!important;right:160px!important}}body:has(.locale-picker.is-open) #hStories{visibility:hidden}';
 // Ship bridge view on a phone: instruments, panels and credits printed over each other. Name, vision, speed, heading, course, radar and exit stay.
@@ -101,6 +104,17 @@ BRAND.push([/(basin:([\w$]+)\((["'`])Basin\3\),value:\2\()(["'`])Index\4\)/g, '$
 BRAND.push([/\(\(([\w$]+)=([\w$]+)\.pins\)==null\?void 0:\1\.length\)>0&&\2\.pins\.every\(\(?([\w$]+)\)?=>\3\.precision===(["'`])country\4\)/g, '!1/*ga-news-pins*/']);
 // Dams (706 worldwide) showed nothing from far out: draw them all as dots there. Anchored on the dam glyph, so data centres stay as they are.
 BRAND.push([/(\?\?(["'`])dam\2,[\s\S]{0,700}?\.globeDotsLimit\?\?)0(?![\d.])/g, (_, dams) => `${dams}1000`]);
+// Credits worded as each provider's row in data/source-permissions.json asks (inbox audit 12-24). The credit text is in backticks in the built script.
+BRAND.push(
+  // OpenStreetMap: on the Streets view its credit sat only in the closed drawer; put it on the map line, as Esri's is
+  [/(kind:`xyz`,url:[\w$]+,tiling:`webMercator`,maxLevel:[\w$]+,credit:)[\w$]+\(([\w$]+)\)\}/g, '$1{text:$2,href:`https://www.openstreetmap.org/copyright`,inline:!0}/*ga-osm-inline*/}'],
+  // Iceland (CC BY 4.0, IRCA terms): name the data and the date it was obtained
+  [/(\(Iceland\): )road camera images, fetched live, /g, '$1road camera list and images, accessed on ${new Date().toISOString().slice(0,10)}, '],
+  [/Air-quality observations: (<a href="https:\/\/openaq\.org\/"[^>]*>)OpenAQ<\/a>/g, 'Air quality data: $1OpenAQ (openaq.org)</a>'],
+  [/(>digitraffic\.fi<\/a>, )license CC BY 4\.0/g, '$1license <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>'],
+  [/Satellites \(TLEs and SATCAT\): CelesTrak \(/g, 'Orbital data from CelesTrak ('],
+  [/City of Austin, TX — (?=<a href="https:\/\/data\.austintexas)/g, 'City of Austin, TX, Austin Transportation &amp; Public Works — '],
+);
 // the engine stops pinch zoom, so small text cannot be enlarged
 export const allowPinchZoom = (html) => html.replace(/(<meta name="viewport" content="[^"]*?),\s*maximum-scale=1(?![\d.])/, '$1');
 export function rebrand(text) { return BRAND.reduce((s, [re, to]) => s.replace(re, to), text); }
@@ -265,7 +279,7 @@ export function rebrandDist(dir) {
   const index = join(dir, 'index.html');
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
-    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${PHONE_HELP_CSS}${PHONE_TAP_SIZE}${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_CARD}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${OUR_MARK}${PRIVACY_CSS}${PHONE_CUTS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
+    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${PHONE_HELP_CSS}${PHONE_TAP_SIZE}${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_CARD}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${OUR_MARK}${PRIVACY_CSS}${ABOUT_CSS}${PHONE_CUTS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
     else if (!html.includes('id="ga-no-voice"')) console.warn('rebrand-dist: index.html has no </head>; the AI buttons are NOT hidden');
   }
   if (existsSync(index)) {
@@ -276,7 +290,7 @@ export function rebrandDist(dir) {
   }
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
-    if (!html.includes('id="ga-privacy"')) writeFileSync(index, html.replace('</body>', `${PRIVACY_LINK}</body>`));
+    if (!html.includes('id="ga-privacy"')) writeFileSync(index, html.replace('</body>', `${PRIVACY_LINK}${ABOUT_LINK}</body>`));
   }
   if (existsSync(index)) writeFileSync(index, allowPinchZoom(readFileSync(index, 'utf8')));
   if (existsSync(index)) writeFileSync(index, shareTags(readFileSync(index, 'utf8')));

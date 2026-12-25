@@ -46,13 +46,8 @@ test('launch switch: PUBLIC_NOINDEX=1 hides every page and offers no URL', async
   assert.doesNotMatch(out.get('/robots.txt'), /Disallow|Sitemap:/);
   assert.doesNotMatch(out.get('/sitemap.xml'), /<loc>/);
 });
-test('footer carries the camera credits, licence links and the change note; About keeps removal requests', () => {
-  const srcs = JSON.parse(readFileSync('../data/camera-registry/sources.json', 'utf8'));
-  for (const [route, h] of pages) {
-    const f = h.match(/<footer[^>]*>[\s\S]*<\/footer>/)[0].replace(/&#39;/g, "'");
-    for (const id of ['digitraffic', 'quebec-mtmd']) { const s = srcs.find((x) => x.id === id); assert.ok(f.includes(s.attribution) && f.includes(`href="${s.licenseUrl}"`), `${route}: ${id}`); }
-    assert.match(f, /Changes by the engine:/); assert.match(f, /href="\/about\/"/);
-  }
+test('footer links Sources and About; About keeps removal requests', () => {
+  for (const [route, h] of pages) { const f = h.match(/<footer[^>]*>[\s\S]*<\/footer>/)[0]; assert.match(f, /href="\/sources\/"/, route); assert.match(f, /href="\/about\/"/, route); }
   assert.match(pages.get('/about/'), /In an emergency, follow official warnings[\s\S]*Removal requests/);
 });
 test('HARD RULE (owner 12-16): no built page or public file shows "God\'s Eye"', () => {

@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, KEYBOARD_TABS, sidewaysPhone, BRAND, PRIVACY_LINK, NO_PICTURE, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE, allowPinchZoom, PHONE_CUTS } from '../../ops/deploy/rebrand-dist.mjs';
+import { HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, KEYBOARD_TABS, sidewaysPhone, BRAND, PRIVACY_LINK, ABOUT_LINK, NO_PICTURE, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE, allowPinchZoom, PHONE_CUTS } from '../../ops/deploy/rebrand-dist.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8').replace(/\r\n/g, '\n');
@@ -34,6 +34,9 @@ function configDifferences() {
   if (allowPinchZoom('<meta name="viewport" content="a, maximum-scale=1" />').includes('content="a"')) out.push('fix:pinch-zoom');
   if (rebrand('{id:"command-dock",class:"ui-scroll",').includes('role:')) out.push('fix:aria-and-headings');
   if (PRIVACY_LINK) out.push('style:privacy-link');
+  if (ABOUT_LINK) out.push('style:contact-link');
+  if (rebrand('Satellites (TLEs and SATCAT): CelesTrak (').startsWith('Orbital data')) out.push('fix:provider-credits');
+  if (read('ops/deploy/adsblol-key.mjs').includes('globalThis.fetch = withIdentity(')) out.push('brand:server-identity');
   if (PHONE_CUTS.includes('.visual-presets__chip.unavailable{display:none')) out.push('owner:dead-map-choices');
   if (PHONE_CUTS.includes('[data-layer-id="local-adsb"]{display:none')) out.push('owner:phone-no-usb-radio');
   assert.match(PHONE_CUTS, /\[data-mobile-sheet\] #ga-privacy\{[^}]*z-index:160\}/); // the engine's sheet backdrop is 155: below it a tap only closes the panel

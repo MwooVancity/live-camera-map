@@ -14,7 +14,7 @@ export const LAYERS = [
   { id: 'rail', slug: 'trains', token: '02', name: 'Live train map', source: 'the railways’ own open feeds', at: [60.5, 25, 900000] },
   { id: 'transit', slug: 'buses-and-trams', token: 'j', name: 'Live bus and tram map', source: 'the transit agencies’ own open feeds', at: [50.08, 14.43, 25000] },
   { id: 'bikeshare', slug: 'bike-share', token: 'b', name: 'Bike share map', source: 'the bike-share operators’ own open feeds', at: [40.72, -73.99, 15000] },
-  { id: 'cctv', slug: 'traffic-cameras', token: 'c', name: 'Traffic cameras', source: 'public camera networks; the Sources page names each one', at: [22.32, 114.17, 60000] },
+  { id: 'cctv', slug: 'traffic-cameras', token: 'c', name: 'Traffic cameras', source: 'public camera networks, credited in the map’s Data attribution list', at: [22.32, 114.17, 60000] },
   { id: 'satellites', slug: 'satellites', token: 's', name: 'Satellite tracker', source: 'CelesTrak' },
   { id: 'rocket-launches', slug: 'rocket-launches', token: 'x', name: 'Rocket launches', source: 'Launch Library 2, The Space Devs' },
   { id: 'wildlife-sightings', slug: 'whales', token: '9', name: 'Whale sightings', source: 'Acartia', at: [48.5, -123.5, 600000] },

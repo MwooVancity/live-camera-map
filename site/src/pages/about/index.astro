@@ -5,10 +5,15 @@ const mail = `mailto:${CONTACT_EMAIL}`;
 ---
 <Base title={`About ${SITE_NAME}: contact and removal requests`} description="What this site is, how to report a wrong or broken camera, and how an agency can ask for a camera or a whole source to be removed." route="/about/" crumbs={[{ name: 'About', route: '/about/' }]}>
   <h1>About {SITE_NAME}</h1>
-  <p>A free 3D globe of live public data: earthquakes, wildfires, weather, flights, ships, satellites, traffic cameras and more. It runs on an open-source 3D engine. The globe credits its sources; we keep no archive of camera pictures or video. The site is built and run by one independent person, not a company, with no ads and no paid placements. We are not a government agency and are not affiliated with or endorsed by the agencies whose data it shows. <a href="/sources/">Sources and licences</a> lists who provides what.</p>
+  <p>A free 3D globe of live public data: flights, ships, satellites, cameras, weather, quakes, fires and more.</p>
+  <ul>
+    <li>Built by one independent person. No ads.</li>
+    <li>Not a government agency, and not affiliated with or endorsed by any data provider.</li>
+    <li>Runs on an open-source 3D engine. <a href="/sources/">Who provides the data</a>.</li>
+  </ul>
 
   <h2>Using this site</h2>
-  <p>Everything here is shown for information, as each source publishes it, with no guarantee that it is complete, current or correct. In an emergency, follow official warnings and the emergency services, not this site. Data and camera pictures belong to their sources and their terms apply; <a href="/sources/">Sources and licences</a> names them.</p>
+  <p>For information only; it can be incomplete or wrong. In an emergency, follow official warnings and the emergency services, not this site. Data and pictures belong to their sources.</p>
   <h2>Contact</h2>
   <p><!--email_off--><a href={mail}>{CONTACT_EMAIL}</a><!--/email_off--></p>
 
@@ -16,7 +21,7 @@ const mail = `mailto:${CONTACT_EMAIL}`;
   <p>Send the camera's name, the place, and what is wrong.</p>
 
   <h2>Removal requests</h2>
-  <p>If you run or own a source listed here and want a camera, or the whole source, removed or corrected, write to the address above. Say who you are, which cameras or source you mean (map links help), and what you want changed.</p>
+  <p>Own a source and want it corrected or removed? Write to the address above: who you are, what you mean, what to change.</p>
 
   <h2>Security reports</h2>
   <p>Report a security problem to the same address. Machine-readable details are in <code>/.well-known/security.txt</code>.</p>

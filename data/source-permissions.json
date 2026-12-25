@@ -9668,7 +9668,7 @@
       "folder": "",
       "licence": "511WI Developers Access Agreement, 11-07-2022: \"Any commercial or public use of the data or video available on the 511WI website by a third-party requires explicit written consent from WisDOT prior to its use.\" (https://511wi.gov/Cms/GetFile?id=60dc61b7-2bf0-ed11-abd6-06b534637530.133282862079100000, read 2026-12-23). Before that: no terms page was found on 2026-12-08.",
       "commercialStatus": "restricted",
-      "statusReason": "licence audit 2026-12-23: \"Any commercial or public use of the data or video available on the 511WI website by a third-party requires explicit written consent from WisDOT prior to its use.\" (https://511wi.gov/Cms/GetFile?id=60dc61b7-2bf0-ed11-abd6-06b534637530.133282862079100000). Off until the agency gives written permission.",
+      "statusReason": "licence audit 2026-12-23: \"Any commercial or public use of the data or video available on the 511WI website by a third-party requires explicit written consent from WisDOT prior to its use.\" (https://511wi.gov/Cms/GetFile?id=60dc61b7-2bf0-ed11-abd6-06b534637530.133282862079100000). Off until the agency gives written permission. 12-24: found in the owner's mail: 511WI approved a developer API key on 2026-12-07. Owner 12-24: an issued key counts as yes; the engine carries no Wisconsin camera feed, so nothing is shown.",
       "attribution": "Wisconsin Department of Transportation (511WI)",
       "provenance": "https://511wi.gov/developers/doc, read 2026-12-08; https://511wi.gov/Cms/GetFile?id=60dc61b7-2bf0-ed11-abd6-06b534637530.133282862079100000, read 2026-12-23",
       "imageStatus": "restricted: no licence or terms found for the picture files; link-out only, no picture is fetched, stored or shown",

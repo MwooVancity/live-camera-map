@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const MUST = ['Geomni UK Map data', 'Map news', 'Use search to find places, live flights and ships.', 'Tap or click anything for details.', 'SIMULATED — no live traffic data', '(sel-|view-)?ask', 'Open Waters AIS', 'Boston bike share', 'ga-no-voice', '(max-height: 500px) and (pointer: coarse)', '#first-run-launcher{top:8px', 'id="ga-privacy"', 'Picture%20not%20shown', 'url.startsWith("data:")?"synthetic"', 'TEMPORARILY UNAVAILABLE', '[data-mobile-sheet="layers"]{box-shadow:inset 0 0 0 2px #2bff88', '--mobile-sheet-max-height:calc(100dvh - 72px)', ':has(#gev-omnibar.has-results', 'body.cockpit-bridge #gev-credits'];
+export const MUST = ['Geomni UK Map data', 'Map news', 'Use search to find places, live flights and ships.', 'Tap or click anything for details.', 'SIMULATED — no live traffic data', '(sel-|view-)?ask', 'Open Waters AIS', 'Boston bike share', 'ga-no-voice', '(max-height: 500px) and (pointer: coarse)', '#first-run-launcher{top:8px', 'id="ga-privacy"', 'Picture%20not%20shown', 'url.startsWith("data:")?"synthetic"', 'TEMPORARILY UNAVAILABLE', '[data-mobile-sheet="layers"]{box-shadow:inset 0 0 0 2px #2bff88', '--mobile-sheet-max-height:calc(100dvh - 72px)', ':has(#gev-omnibar.has-results', 'body.cockpit-bridge #gev-credits', 'id="ga-about"', '(Iceland): road camera list and images, accessed on ${new Date()', 'Air quality data: <a href="https://openaq.org/"', '>CC BY 4.0</a>`', 'Orbital data from CelesTrak (', 'Austin Transportation &amp; Public Works'];
 // rules whose built form varies with the minifier's quotes
 export const MUST_MATCH = [
   /title-accent["'`]\},\s*["'`]ATLAS["'`]|\("b",null,"ATLAS"/, // header wordmark, in the script (the loading screen's copy in index.html does not count)
@@ -17,6 +17,7 @@ export const MUST_MATCH = [
   /\.news-readout__field:has\(>\.news-readout__sections\)\{display:none/,
   /ga-alpr-empty/, // an empty plate-reader tile (404) must not drop the whole view
   /\/\*ga-reading\*\//, // a gauge card says Reading, not Index
+  /inline:!0\}\/\*ga-osm-inline\*\//, // the OpenStreetMap credit is on the map line in the Streets view
 ];
 // the old name with any apostrophe (plain, escaped, curly, HTML entity), as written or in capitals; ids such as gods-eye-view stay
 const OLD_NAME = /(?:God|GOD)(?:'|\\'|’|\\u2019|&(?:#39|#x27|#8217|#x2019|apos|rsquo);)[sS] (?:Eye|EYE)/;

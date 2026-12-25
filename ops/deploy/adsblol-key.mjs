@@ -59,4 +59,17 @@ export function withBrake(fetchFn, { ttl = 180_000, perHour = 250, perDay = 700,
 
 // The secret may hold just the key or the whole key page as pasted (owner 12-22: the page is confusing); the key starts sk-lol-.
 export const keyFrom = (secret = '') => /sk-lol-[\w-]+/.exec(secret)?.[0] ?? secret.trim();
-globalThis.fetch = withBrake(withKey(globalThis.fetch, keyFrom(process.env.ADSBLOL_API_KEY)));
+// The engine signs its requests to Nominatim, FOSSGIS, Overpass and others with its own name and project link, so a complaint about our
+// traffic would go to its author. Any header that names it is rewritten to ours. fetch only: the node:https callers (FIRMS, radio) are not covered.
+const ENGINE_NAME = /gods[- ]?eye|god's eye|bilawalsidhu/i;
+const OURS = { 'user-agent': 'godsatlas/1.0 (+https://godsatlas.com/about/)', referer: 'https://godsatlas.com/' };
+export function withIdentity(fetchFn) {
+  return (input, init) => {
+    const headers = new Headers(init?.headers ?? (input instanceof Request ? input.headers : undefined));
+    const theirs = [...headers].filter(([, v]) => ENGINE_NAME.test(v));
+    if (!theirs.length) return fetchFn(input, init);
+    for (const [k] of theirs) headers.set(k, OURS[k] ?? 'godsatlas');
+    return fetchFn(input, { ...init, headers });
+  };
+}
+globalThis.fetch = withIdentity(withBrake(withKey(globalThis.fetch, keyFrom(process.env.ADSBLOL_API_KEY))));
