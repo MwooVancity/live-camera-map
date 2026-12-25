@@ -78,3 +78,7 @@ Goal is visitors, not one viral hit. Order: borrowed audiences, then one-off lau
 3. Shorts: the 6 ideas above, one a day on TikTok, once step 1-2 show which layer people mention.
 4. Each post: a specific true fact in the first line. Count visits per post (Cloudflare counter); repeat what brought people.
 Before 1: check the 14 MB load on a real phone; say the engine is open source (God's Eye credit rules apply, never the name on our pages).
+Short rules (read 12-24 from sergebulaev/tiktok-skills, rediumvex/viral-hooks-skill, marcosmodly/marketing-skill; not installed; platform weights are community reports):
+- Result in the first second, no intro, big text (many watch muted), shortest length that is watched to the end, ending loops to the start.
+- 2-3 openings per topic with different words and pictures; no near-copies; no other app's watermark; up to 5 hashtags.
+- Before each community post read that community's rules and say the site is ours; never ask for votes.
