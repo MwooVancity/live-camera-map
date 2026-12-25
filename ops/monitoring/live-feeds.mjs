@@ -1,11 +1,12 @@
 // 12-14: say when a live feed stops answering. Kept apart from healthcheck.mjs, because that one picks which map copy visitors
 // get and a feed outage must not switch it. Usage: node live-feeds.mjs <baseUrl> [--repair]
-// Exit 1 with one "FEED FAIL" line per empty feed. --repair (12-25, feed-watch.yml): an empty feed starts server-deploy.yml,
-// which restarts the server, unless decide() says no.
+// Exit 1 with one "FEED FAIL" line per empty feed. --repair (12-25, feed-watch.yml): empty flights, military or ships sets the
+// step output restart=true (the workflow then restarts the engine container), unless decide() says no.
 // RATE-OK: one request per address to our own server; a second try only when the first got no answer at all, never after a refusal.
 // Not checked: satellites (CelesTrak blocks repeat fetchers, a restart refetches), launches and OpenAQ (provider quota),
-// cyclones and whale sightings (empty can be true), and every layer that needs a viewport, a city or a feed id.
+// cyclones, fire perimeters and whale sightings (empty can be true), and every layer that needs a viewport, a city or a feed id.
 import { execFileSync } from 'node:child_process';
+import { appendFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const len = (v) => (Array.isArray(v) ? v.length : 0);
@@ -18,13 +19,20 @@ export const FEEDS = {
   military: feed('military', 1, (j) => len(j?.ac)),
   cameras: counted('cctv', 5000),
   fires: counted('local-firms', 1),
-  perimeters: feed('fire-perimeters', 1, (j) => len(j?.rows)),
   airspace: feed('drone-airspace', 1, (j) => len(j?.rows)),
   shipwrecks: feed('shipwrecks', 1, (j) => len(j?.records)),
   radio: feed('radio/stations', 1, (j) => len(j?.stations)),
 };
+// Only these may restart the engine; every other feed is only logged.
+export const REPAIR = ['flights', 'vessels', 'military'];
 const REFUSED = /rate.?limit|too many requests|forbidden|unauthori[sz]ed|cooling down|(bad|invalid|no)[ _-]?(api[ _-]?|map[ _-]?)?key|HTTP (401|403|429)/i;
 const isRefusal = (s) => s === 401 || s === 403 || s === 429;
+// flights: the engine names OpenSky's refusal in a header, also on a 200 with an old or empty snapshot (opensky.js).
+const OPENSKY_REFUSED = /rate_limited|429|401|403|oauth_invalid|missing_oauth|auth_required|cooldown/;
+// ships: the feed's refusal arrives as 200 + status/error, in the provider's own words ("Bounding Box Not Allowed For This Key").
+// So the list is of harmless errors; any other text holds the restart.
+const SHIP_FAULT = /delivered no data|websocket (closed|error)|upgrade failed \(HTTP 5\d\d\)|ECONN|ETIMEDOUT|ENOTFOUND|EAI_AGAIN|socket hang up|handshake has timed out/i;
+const shipRefused = (j) => j?.status === 'auth-failed' || (!!j?.error && !SHIP_FAULT.test(j.error));
 
 /** res = {status, body, upstream} or {error} when there was no answer. -> {state: ok|warming|empty|refused|unreachable, why} */
 export function judge(name, res) {
@@ -35,23 +43,26 @@ export function judge(name, res) {
   const n = res.status === 200 && j !== undefined ? f.count(j) : 0;
   if (n >= f.min) return { state: 'ok', why: `${n}` };
   const why = res.status !== 200 ? `HTTP ${res.status}` : j === undefined ? 'not JSON' : `${n} rows (need ${f.min})`;
-  if (isRefusal(res.status) || isRefusal(Number(res.upstream)) || REFUSED.test(res.body.slice(0, 2000))) return { state: 'refused', why };
+  if (isRefusal(res.status) || isRefusal(Number(res.upstream)) || OPENSKY_REFUSED.test(res.reason || '')
+    || (name === 'vessels' && shipRefused(j)) || REFUSED.test(res.body.slice(0, 2000))) return { state: 'refused', why };
   if (j !== undefined && f.warming?.(j)) return { state: 'warming', why };
   return { state: 'empty', why };
 }
 
-export const COOLDOWN_MS = 6 * 3600_000;
-/** results = {name: judge()}; lastDeploy = ISO time of the newest server-deploy run, '' for none, null when GitHub did not say. */
-export function decide(results, lastDeploy, now = Date.now()) {
+export const DEPLOY_HOLD_MS = 6 * 3600_000, RESTART_HOLD_MS = 24 * 3600_000;
+/** results = {name: judge()}; lastDeploy / lastRestart = ISO time of the newest one, '' for none, null when GitHub did not say. */
+export function decide(results, lastDeploy, lastRestart, now = Date.now()) {
   const all = Object.entries(results);
   const names = (s) => all.filter(([, r]) => r.state === s).map(([n]) => n);
-  if (!names('empty').length) return { deploy: false, why: 'no feed to repair' };
+  const no = (why) => ({ restart: false, why });
+  if (!names('empty').some((n) => REPAIR.includes(n))) return no('no flights, military or ships to repair');
   // one restart re-asks every provider, so one refusal anywhere holds it (CLAUDE.md 5: never retry a 429/403)
-  if (names('refused').length) return { deploy: false, why: `a provider refused (${names('refused')}): no retry` };
-  if (names('unreachable').length) return { deploy: false, why: `no answer twice (${names('unreachable')}): not a feed fault` };
-  if (lastDeploy === null) return { deploy: false, why: 'could not read the last deploy time' };
-  if (lastDeploy && now - Date.parse(lastDeploy) < COOLDOWN_MS) return { deploy: false, why: `server deployed ${lastDeploy}, under 6 h ago` };
-  return { deploy: true, why: 'restarting the server' };
+  if (names('refused').length) return no(`a provider refused (${names('refused')}): no retry`);
+  if (names('unreachable').length) return no(`no answer twice (${names('unreachable')}): not a feed fault`);
+  if (lastDeploy === null || lastRestart === null) return no('could not read the run history');
+  if (lastDeploy && now - Date.parse(lastDeploy) < DEPLOY_HOLD_MS) return no(`server deployed ${lastDeploy}, under 6 h ago`);
+  if (lastRestart && now - Date.parse(lastRestart) < RESTART_HOLD_MS) return no(`restarted ${lastRestart}, under 24 h ago`);
+  return { restart: true, why: 'restarting the engine' };
 }
 
 async function ask(url) {
@@ -59,13 +70,15 @@ async function ask(url) {
   for (let i = 0; i < 2; i++) {
     try {
       const r = await fetch(url, { signal: AbortSignal.timeout(45000) });
-      return { status: r.status, upstream: r.headers.get('x-ads-b-upstream-status'), body: await r.text() };
+      return { status: r.status, upstream: r.headers.get('x-ads-b-upstream-status'), reason: r.headers.get('x-opensky-auth-reason'), body: await r.text() };
     } catch (e) { error = e.message; }
   }
   return { error };
 }
 
-const gh = (...args) => execFileSync('gh', args, { encoding: 'utf8' }).trim();
+const gh = (...args) => {
+  try { return execFileSync('gh', args, { encoding: 'utf8', timeout: 30000 }).trim(); } catch (e) { console.log(e.message); return null; }
+};
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const base = (process.argv[2] || 'https://live.godsatlas.com').replace(/\/$/, '');
@@ -77,11 +90,11 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   }
   const bad = Object.entries(results).filter(([, r]) => r.state !== 'ok' && r.state !== 'warming');
   if (process.argv.includes('--repair') && bad.length) {
-    let last = null;
-    try { last = gh('run', 'list', '--workflow', 'server-deploy.yml', '--limit', '1', '--json', 'createdAt', '-q', '.[0].createdAt // ""'); } catch (e) { console.log(e.message); }
-    const d = decide(results, last);
-    if (d.deploy) gh('workflow', 'run', 'server-deploy.yml', '--ref', 'main', '-f', 'restart=true');
-    console.log(`::warning::FEED WATCH not ok: ${bad.map(([n, r]) => `${n} (${r.state}, ${r.why})`).join('; ')}. Action: ${d.deploy ? 'started server-deploy' : 'none'}, ${d.why}.`);
+    const d = decide(results,
+      gh('run', 'list', '--workflow', 'server-deploy.yml', '--limit', '1', '--json', 'updatedAt', '-q', '.[0].updatedAt // ""'),
+      gh('api', 'repos/{owner}/{repo}/actions/artifacts?name=feed-restart&per_page=100', '-q', '[.artifacts[].created_at] | max // ""'));
+    if (d.restart) appendFileSync(process.env.GITHUB_OUTPUT, 'restart=true\n');
+    console.log(`::warning::FEED WATCH not ok: ${bad.map(([n, r]) => `${n} (${r.state}, ${r.why})`).join('; ')}. Action: ${d.restart ? 'restart' : 'none'}, ${d.why}.`);
   }
   process.exit(bad.length ? 1 : 0);
 }

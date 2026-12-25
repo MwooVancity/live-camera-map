@@ -1,13 +1,14 @@
 name: feed-watch
-# Owner 12-25: an empty live layer is noticed and repaired without him. Hourly; an empty feed restarts the server through
-# server-deploy.yml, at most once per 6 h, never after a provider refusal (ops/monitoring/live-feeds.mjs decides). No email.
+# Owner 12-25: an empty live layer is noticed and repaired without him. Hourly. Empty flights, military or ships RESTARTS the
+# running engine container over SSH: no code update, no build, no deploy. ops/monitoring/live-feeds.mjs decides: never after a
+# provider refusal, never within 6 h of a deploy or 24 h of the last restart. Other feeds are only logged. No email.
 on:
   schedule:
     - cron: '23 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
-  actions: write # starts server-deploy.yml
+  actions: read # the last deploy and the last restart
 concurrency:
   group: feed-watch
   cancel-in-progress: false
@@ -15,12 +16,34 @@ jobs:
   watch:
     continue-on-error: true # no failure email (owner 2026-11-29); ci-state.mjs reports a red job at the next prompt
     runs-on: ubuntu-latest
-    timeout-minutes: 12 # worst case 8 addresses x 2 tries x 45 s
+    timeout-minutes: 20 # worst case: 7 addresses x 2 tries x 45 s = 11 min, restart 5 min
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { sparse-checkout: ops/monitoring }
-      - name: Check the live feeds, restart the server if one is empty
+      - name: Check the live feeds
+        id: check
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: node ops/monitoring/live-feeds.mjs "https://${{ vars.MAP_HOST || 'live.godsatlas.com' }}" --repair
+      # The marker is written BEFORE the restart: no marker, no restart, so the 24 h hold can never be skipped.
+      - name: Mark the restart
+        if: ${{ !cancelled() && steps.check.outputs.restart == 'true' }}
+        id: mark
+        run: date -u > feed-restart.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: ${{ !cancelled() && steps.mark.outcome == 'success' }}
+        id: marker
+        with: { name: feed-restart, path: feed-restart.txt, retention-days: 3 }
+      - name: Restart the engine
+        if: ${{ !cancelled() && steps.marker.outcome == 'success' }}
+        env:
+          HOST_IP: ${{ secrets.SERVER_HOST }}
+          SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id && chmod 600 ~/.ssh/id
+          ssh-keyscan -T 20 "$HOST_IP" >> ~/.ssh/known_hosts 2>/dev/null
+          timeout 300 ssh -i ~/.ssh/id -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=20 "root@$HOST_IP" \
+            'cd /opt/live-camera-map && docker compose -f ops/deploy/docker-compose.yml -f ops/deploy/docker-compose.preview.yml restart gev'

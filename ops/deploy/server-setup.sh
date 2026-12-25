@@ -65,8 +65,6 @@ files="-f ops/deploy/docker-compose.yml -f ops/deploy/docker-compose.preview.yml
 # before any container is replaced, so the running map keeps serving (set -e above ends the script).
 docker compose -f ops/deploy/docker-compose.yml build gev
 docker compose $files build gev
-# 12-25: the same commit leaves gev running, so feed-watch.yml asks for a restart (a dead ship socket only comes back so).
-[ "${GA_RESTART:-}" != true ] || docker compose $files restart gev
 docker compose $files $profile up -d --wait --wait-timeout 900
 # The proxy rules are a mounted file: a running nginx keeps the old ones (and gev's old address) until it is recreated.
 docker compose $files $profile up -d --no-deps --force-recreate --wait --wait-timeout 120 proxy
