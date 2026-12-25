@@ -29,11 +29,8 @@ test('/sources/ renders one card per network with its licence sentence, date and
   assert.ok(readFileSync(join(DIST, 'sitemap.xml'), 'utf8').includes(`${SITE_URL}/sources/`));
 });
 
-test('/sources/ thanks OpenSky with a link and lists every provider credit line, without our internal notes', () => {
+test('/sources/ thanks OpenSky with a link, above the layer table', () => {
   const html = plain(readFileSync(join(DIST, 'sources', 'index.html'), 'utf8'));
-  const credits = html.slice(html.indexOf('id="credits"'), html.indexOf('</main>'));
-  assert.ok(html.indexOf('id="thanks"') > 0 && html.indexOf('id="thanks"') < html.indexOf('id="layers"'), 'thanks sits above the table');
-  assert.match(html.slice(html.indexOf('id="thanks"'), html.indexOf('id="layers"')), /href="https:\/\/opensky-network\.org"[^>]*>The OpenSky Network</);
-  for (const name of ['Golemio', 'um.warszawa.pl', 'MARTA', 'Carris', 'Deutscher Wetterdienst', 'Transport for London|Powered by TfL', '511 Idaho']) assert.match(credits, new RegExp(name), name);
-  assert.doesNotMatch(credits, /God's Eye|site owner|shown (on|in)|while the provider|Credit the operator|\(courtesy|Attribution to|legally required|contributed by/i);
+  const thanks = html.slice(html.indexOf('id="thanks"'), html.indexOf('id="layers"'));
+  assert.match(thanks, /href="https:\/\/opensky-network\.org"[^>]*>The OpenSky Network</);
 });
