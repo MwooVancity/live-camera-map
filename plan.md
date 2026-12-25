@@ -63,8 +63,9 @@ Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, 
 - Military 502 (12-22): not seen 12-23 (live /api/military 200, 105 aircraft; no adsb.lol error lines, run 51310865071; a keyless server curl timed out, cause not checked). GNSS 502 not re-checked. Desktop language button label mismatch (axe), not patched.
 
 ## Social media plan (12-24, from Gemini Deep Research + ChatGPT; nothing posted, no accounts yet)
-FIRST (blocker, OWNER): OpenSky's terms say putting its live API into a product needs a written licence, non-profits too (opensky-network.org/about/terms-of-use, seen by web search 12-24). Ask before any promotion that drives traffic.
-Order: desktop readers first (the phone load is 14 MB), then clips, then phone creators.
+Risk, accepted by the owner: OpenSky's terms ask a written licence to put its live API into a product, non-profits too.
+OWNER 12-24 "whatever is laziest": no load rework and no video batch now; he shares the plain link first.
+Order when promoting: desktop readers first (the phone load is 14 MB), then clips, then phone creators. OWNER 12-24 "Just use it": OpenSky flights stay on and may be shown in posts; no written permission yet (ticket 838418). Say so if OpenSky writes.
 1. Challenge post: "Find the plane over your house" (screenshot, pass it on). One fitting community at a time; read its rules; say the site is ours.
 2. Newsletters/curators, short personal notes Mike sends: Google Maps Mania, Recomendo, Dense Discovery, The OSINT Newsletter, Kottke.org, Bellingcat toolkit.
 3. Show HN: Mike writes it himself (HN bans generated text); unsure a hosted copy of another project qualifies - read the Show HN rules first.
