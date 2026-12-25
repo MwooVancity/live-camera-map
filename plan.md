@@ -81,3 +81,4 @@ Layer check 12-24 (simulated phone + desktop): 20 pass, 15 fail of 35. Seen: Str
 12-25 engine compare: weather faint, Hoover Dam missing, GhostMaps pile, GNSS faint, flight photo CORS all happen in the unchanged engine. Drafts (not posted): research-private/2026-12-24-engine-issue-drafts.txt. Camera view got 429 on /api/terrain/heights, not compared.
 12-25 FAULT: ships went empty 39 min, no reconnect (engine watch off for chosen areas); fixed with AISSTREAM_SILENCE_TIMEOUT_MS in compose.
 12-25 live: hourly feed-watch on GitHub checks 8 feeds, restarts the map server only for empty flights/military/ships, max once a day, never after a refusal. Unproven: no real restart yet; satellites/weather/transit unchecked.
+12-25 engine pin 5ee1ea5ac (12-22) shipped; egm96 height grid got its licence row. NOT tested on live: vessel/flight heights (sea-level fix), Import shapefile, named straits.
