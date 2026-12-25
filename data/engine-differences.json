@@ -33,6 +33,7 @@
 "env:GEV_ALLOWED_HOSTS": {"reason":"safety","why":"public server behind our proxy"},
 "env:GEV_TRUSTED_PROXY_IPS": {"reason":"safety","why":"public server behind our proxy"},
 "env:GEV_EMBED_FRAME_ANCESTORS": {"reason":"safety","why":"public server behind our proxy"},
+"env:AISSTREAM_SILENCE_TIMEOUT_MS": {"reason":"broken","why":"ships stayed empty after the feed went silent; the engine watch is off for chosen areas unless set"},
 "env:GEV_DIR": {"reason":"safety","why":"how the built copy is served (path, memory cap, version)"},
 "env:NODE_OPTIONS": {"reason":"safety","why":"how the built copy is served (path, memory cap, version)"},
 "env:GA_BUILD": {"reason":"safety","why":"how the built copy is served (path, memory cap, version)"},
