@@ -82,3 +82,7 @@ Layer check 12-24 (simulated phone + desktop): 20 pass, 15 fail of 35. Seen: Str
 12-25 FAULT: ships went empty 39 min, no reconnect (engine watch off for chosen areas); fixed with AISSTREAM_SILENCE_TIMEOUT_MS in compose.
 12-25 live: hourly feed-watch on GitHub checks 8 feeds, restarts the map server only for empty flights/military/ships, max once a day, never after a refusal. Unproven: no real restart yet; satellites/weather/transit unchecked.
 12-25 engine pin 5ee1ea5ac (12-22) shipped; egm96 height grid got its licence row. NOT tested on live: vessel/flight heights (sea-level fix), Import shapefile, named straits.
+12-25 FAULT (ours, open): phones show flat icons; proxy blocks `/sprites/*-views-half.webp` (nginx.allowlist.conf line 96, proxy-allowlist.json `view-sprites`). Fix: allow `(-half)?`, add check. Pictures: qa-bug-hunt/visitor-12-25/.
+12-25 visitor test: desktop 32 of 39 layers not tested (terrain.reearth.land 429); phone 6 not tested.
+12-25 scans (zizmor, gitleaks, osv, Lighthouse): Sources/About/Privacy 100 in all scores. Gitleaks: our 2 local .env keys never committed. Open: site 9 and engine 19 known package flaws (engine one not ours to edit); production.yml restores a cache before deploy (zizmor high). Back-end behaviour not covered.
+12-25 FAULT (ours, open): feed-watch cron is hourly but GitHub ran it once on schedule 07:53-19:59 UTC. Needs a timer that fires.
