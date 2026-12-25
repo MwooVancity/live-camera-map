@@ -53,6 +53,26 @@ test('429, 403, rate limit and bad key are refusals; no answer is unreachable', 
   assert.equal(state('radio', 'tunnel error', 530), 'unreachable');
 });
 
+test('a refusal behind full or stale rows holds the restart; a military 502 is not empty', () => {
+  const planes = { states: Array(5000).fill([]) };
+  const results = {
+    flights: judge('flights', res(planes, 200, null, 'rate_limited_serving_stale')),
+    military: judge('military', res({ error: 'ADS-B proxy error' }, 502, '429')),
+    vessels: judge('vessels', res(ship('down', null))),
+  };
+  assert.equal(results.flights.state, 'refused');
+  assert.equal(results.flights.full, true);
+  assert.equal(decide(results, '', '').restart, false);
+  assert.equal(state('flights', planes, 200, null, 'opensky_snapshot_stale_regional_fallback'), 'refused');
+  assert.equal(state('flights', planes, 200, null, 'oauth_ok'), 'ok');
+  assert.equal(state('military', { ac: [{}] }, 200, '429'), 'refused');
+  assert.equal(state('vessels', { rows: Array(500).fill({}), status: 'auth-failed' }), 'refused');
+  assert.equal(state('airspace', { rows: [{}], stale: true }), 'refused');
+  const down = judge('military', res({ error: 'ADS-B proxy error' }, 502));
+  assert.equal(down.state, 'error');
+  assert.equal(decide({ military: down }, '', '').restart, false);
+});
+
 test('restart only for empty flights, military or ships; 6 h after a deploy, 24 h after a restart, never blind', () => {
   const now = Date.parse('2026-12-25T12:00:00Z');
   const ok = { state: 'ok' }, empty = { state: 'empty' };
