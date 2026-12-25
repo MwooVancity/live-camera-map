@@ -56,8 +56,8 @@ test('breadcrumb links are 44 px tall on a phone', { skip: !process.env.CI && (!
   assert.deepEqual(problems, []);
 });
 
-// 12-21: at 320 px the licence value column on /sources/ was 52 px wide and cut words (checker 12-20); labels now stack over values.
-test('sources page: every licence value is at least 200 px wide on a 320 px screen', { skip: !process.env.CI && (!chromium || !existsSync(dist)) && 'no playwright or no site/dist', timeout: 120000 }, async () => {
+// 12-24: the licence cards are gone; the page (with the credit list opened) must still fit a 320 px screen.
+test('sources page: fits a 320 px screen with the camera credits open', { skip: !process.env.CI && (!chromium || !existsSync(dist)) && 'no playwright or no site/dist', timeout: 120000 }, async () => {
   assert.ok(chromium && existsSync(dist), 'no playwright or no site/dist');
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 320, height: 700 } });
   await p.route('https://godsatlas.com/**', (x) => {
@@ -66,8 +66,8 @@ test('sources page: every licence value is at least 200 px wide on a 320 px scre
     return existsSync(f) ? x.fulfill({ status: 200, contentType: T[extname(f)] || 'application/octet-stream', body: readFileSync(f) }) : x.fulfill({ status: 404, body: '' });
   });
   await p.goto('https://godsatlas.com/sources/', { waitUntil: 'load' });
-  const w = await p.evaluate(() => [...document.querySelectorAll('main dl dd')].map((d) => Math.round(d.getBoundingClientRect().width)));
+  const r = await p.evaluate(() => { document.querySelectorAll('details').forEach((d) => { d.open = true; }); return { items: document.querySelectorAll('#cameras li').length, width: document.documentElement.scrollWidth }; });
   await b.close();
-  assert.ok(w.length > 10, `found ${w.length} licence values`);
-  assert.ok(Math.min(...w) >= 200, `narrowest value column ${Math.min(...w)} px`);
+  assert.ok(r.items > 10, 'found ' + r.items + ' camera credits');
+  assert.ok(r.width <= 320, 'page is ' + r.width + ' px wide');
 });
