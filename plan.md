@@ -70,3 +70,11 @@ Second opinion: Gemini guest chat (ChatGPT showed a robot check). Old 12-03 plan
 - TikTok + Reels (YouTube Shorts optional), 3-5 a week, the owner posts. No monetizing: flight terms; Esri video terms unchecked.
 - Stop or continue: 3-second hold. Gemini's 20% / 25-35% are its guesses (UNKNOWN); set ours after the first 10 posts, with visits.
 - UNKNOWN: which files make the 14 MB, cellular load time, how Argos's creator videos turned into visits.
+
+## Launch plan (12-24; method: coreyhaines31/marketingskills launch + social, 68,306 stars, MIT, read 12-24, not installed)
+Goal is visitors, not one viral hit. Order: borrowed audiences, then one-off launches, then our own shorts.
+1. Creators: list 10 small map, space and OSINT creators; a short personal note each with a link. Mike sends. No paid posts.
+2. One-off posts: Show HN, one fitting subreddit (read its rules, say it is ours), Product Hunt, free directories. One a day; answer comments.
+3. Shorts: the 6 ideas above, one a day on TikTok, once step 1-2 show which layer people mention.
+4. Each post: a specific true fact in the first line. Count visits per post (Cloudflare counter); repeat what brought people.
+Before 1: check the 14 MB load on a real phone; say the engine is open source (God's Eye credit rules apply, never the name on our pages).
