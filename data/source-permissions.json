@@ -298,7 +298,7 @@
       "folder": "",
       "licence": "Non-commercial research/education license",
       "commercialStatus": "allowed_per_owner",
-      "statusReason": "owner approval 2026-12-14 (data/owner-approvals.json) while the site is free, with no ads and no paid features: OpenSky terms allow non-commercial use; \"Any use by a for-profit or commercial entity\" needs a written agreement (https://opensky-network.org/about/terms-of-use, read 2026-12-07). Block again before any ads.",
+      "statusReason": "owner approval 2026-12-14 (data/owner-approvals.json) while the site is free, with no ads and no paid features: OpenSky terms allow non-commercial use; \"Any use by a for-profit or commercial entity\" needs a written agreement (https://opensky-network.org/about/terms-of-use, read 2026-12-07). Block again before any ads. 12-24 (web search of the same terms page): the terms also say integrating the live REST API into a product, service or automated system needs a written licence, non-profits included; Mike told, nothing switched off.",
       "attribution": "Schäfer et al., _\"Bringing Up OpenSky\"_, IPSN 2014 + opensky-network.org",
       "provenance": "gev/DATA_SOURCES.md:29",
       "reviewedAt": "2026-11-22",

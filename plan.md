@@ -62,23 +62,13 @@ Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, 
 - 12-22 ENGINE FAULT, no good fix on our side: typing a place name and pressing Enter can fly somewhere else (engine does the same). "Back to start" exists: the top-left logo. London cameras: our env switch removed; dots only, pictures stay closed (unverified).
 - Military 502 (12-22): not seen 12-23 (live /api/military 200, 105 aircraft; no adsb.lol error lines, run 51310865071; a keyless server curl timed out, cause not checked). GNSS 502 not re-checked. Desktop language button label mismatch (axe), not patched.
 
-## Social video plan (12-24; not approved yet, no accounts, nothing posted)
-Second opinion: Gemini guest chat (ChatGPT showed a robot check). Old 12-03 plan: git show a95eeed1~1:docs/archive/2026-12-03-social-blitz.md
-- OWNER 12-24 "whatever is laziest": no load rework and no video batch now. He shares the plain link first; fix load or make shorts only if visits show why.
-- If videos: 6 shorts, how-to videos as a separate help page. No video per layer.
-- Shorts: earthquakes, fires, satellites, ships, weather, Austin cameras. 2-3 openings each. No flight-led short (non-commercial feed, throttles).
-- TikTok + Reels (YouTube Shorts optional), 3-5 a week, the owner posts. No monetizing: flight terms; Esri video terms unchecked.
-- Stop or continue: 3-second hold. Gemini's 20% / 25-35% are its guesses (UNKNOWN); set ours after the first 10 posts, with visits.
-- UNKNOWN: which files make the 14 MB, cellular load time, how Argos's creator videos turned into visits.
-
-## Launch plan (12-24; method: coreyhaines31/marketingskills launch + social, 68,306 stars, MIT, read 12-24, not installed)
-Goal is visitors, not one viral hit. Order: borrowed audiences, then one-off launches, then our own shorts.
-1. Creators: list 10 small map, space and OSINT creators; a short personal note each with a link. Mike sends. No paid posts.
-2. One-off posts: Show HN, one fitting subreddit (read its rules, say it is ours), Product Hunt, free directories. One a day; answer comments.
-3. Shorts: the 6 ideas above, one a day on TikTok, once step 1-2 show which layer people mention.
-4. Each post: a specific true fact in the first line. Count visits per post (Cloudflare counter); repeat what brought people.
-Before 1: check the 14 MB load on a real phone; say the engine is open source (God's Eye credit rules apply, never the name on our pages).
-Short rules (read 12-24 from sergebulaev/tiktok-skills, rediumvex/viral-hooks-skill, marcosmodly/marketing-skill; not installed; platform weights are community reports):
-- Result in the first second, no intro, big text (many watch muted), shortest length that is watched to the end, ending loops to the start.
-- 2-3 openings per topic with different words and pictures; no near-copies; no other app's watermark; up to 5 hashtags.
-- Before each community post read that community's rules and say the site is ours; never ask for votes.
+## Social media plan (12-24, from Gemini Deep Research + ChatGPT; nothing posted, no accounts yet)
+FIRST (blocker, OWNER): OpenSky's terms say putting its live API into a product needs a written licence, non-profits too (opensky-network.org/about/terms-of-use, seen by web search 12-24). Ask before any promotion that drives traffic.
+Order: desktop readers first (the phone load is 14 MB), then clips, then phone creators.
+1. Challenge post: "Find the plane over your house" (screenshot, pass it on). One fitting community at a time; read its rules; say the site is ours.
+2. Newsletters/curators, short personal notes Mike sends: Google Maps Mania, Recomendo, Dense Discovery, The OSINT Newsletter, Kottke.org, Bellingcat toolkit.
+3. Show HN: Mike writes it himself (HN bans generated text); unsure a hosted copy of another project qualifies - read the Show HN rules first.
+4. Clips (3, one event or place each, straight into the cockpit view): only ones that pass a harsh review. Cockpit is 3D, never call it footage. No DriveBC pictures.
+5. TikTok/Shorts/Bluesky accounts when a clip exists (Mike creates them).
+Judge at 30 days on visits from other sites (Cloudflare): 1,000 or more = continue; 150-999 = fix load speed and hook; under 150 with no newsletter pickup = park. (Research heuristics, not benchmarks.)
+UNKNOWN: subreddit rules, creator audience figures (mostly self-reported), how Argos's creator videos turned into visits.
