@@ -11284,6 +11284,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "egm96-geoid-grid",
+      "name": "EGM96 geoid grid (sea-level heights)",
+      "section": "Bundled snapshots",
+      "folder": "egm96/",
+      "licence": "EGM96 is a US Government (NGA/NASA) work in the public domain; egm96-universal is MIT",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Read 2026-12-25 gev/src/data/local_data/egm96/README.md: \"EGM96 is a US Government (NGA/NASA) work in the public domain\"",
+      "attribution": "\"NGA EGM96\" (courtesy credit, not legally required)",
+      "provenance": "gev/src/data/local_data/egm96/README.md",
+      "reviewedAt": "2026-12-25",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "EGM96 is a US Government (NGA/NASA) work in the public domain",
+        "url": "gev/src/data/local_data/egm96/README.md"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }

@@ -6,19 +6,21 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const CACHE = resolve(dirname(fileURLToPath(import.meta.url)), '../logs/ci-state.json');
-// The last 10 commits, 100 suites each: a deploy takes an hour while main moves on, and about 88 scheduled suites a day pile up on the newest commit.
-const QUERY = 'query={repository(owner:"MwooVancity",name:"live-camera-map"){ref(qualifiedName:"refs/heads/main"){target{... on Commit{history(first:10){nodes{checkSuites(last:100){nodes{createdAt status workflowRun{workflow{name}} checkRuns(last:6){nodes{name conclusion startedAt completedAt}}}}}}}}}}}';
+// The last 10 commits, newest and oldest 100 suites each: a deploy takes an hour while main moves on, and about 88 scheduled suites a day pile up on the newest commit.
+const QUERY = 'query={repository(owner:"MwooVancity",name:"live-camera-map"){ref(qualifiedName:"refs/heads/main"){target{... on Commit{history(first:10){nodes{checkSuites(last:100){nodes{createdAt status workflowRun{workflow{name}} checkRuns(last:6){nodes{name conclusion startedAt completedAt}}}} old:checkSuites(first:100){nodes{createdAt status workflowRun{workflow{name}} checkRuns(last:6){nodes{name conclusion startedAt completedAt}}}}}}}}}}}';
 
 const MINUTE = 60000;
 const ranFor = (c) => Date.parse(c.completedAt) - Date.parse(c.startedAt);
 // Cancelled after more than a minute of work = the time limit (or a person); a queued run that was replaced never started.
 const bad = (c) => ['FAILURE', 'TIMED_OUT', 'STARTUP_FAILURE'].includes(c.conclusion) || (c.conclusion === 'CANCELLED' && ranFor(c) > MINUTE);
+// newest 100 and oldest 100 of a commit: the push runs are the oldest, and hourly runs pile up after them
+const suites = (answer) => answer.data.repository.ref.target.history.nodes.flatMap((n) => [...n.checkSuites.nodes, ...(n.old?.nodes ?? [])]);
 const ran = (s) => s.checkRuns.nodes.some((c) => ['SUCCESS', 'NEUTRAL'].includes(c.conclusion) || bad(c));
 
 // The newest finished run of each WORKFLOW decides (three workflows have a job called "deploy").
 export function failedJobs(answer) {
   const last = new Map();
-  for (const s of answer.data.repository.ref.target.history.nodes.flatMap((n) => n.checkSuites.nodes)) {
+  for (const s of suites(answer)) {
     const w = s.workflowRun?.workflow?.name;
     if (!w || s.status !== 'COMPLETED' || !ran(s)) continue;
     if (!last.has(w) || s.createdAt > last.get(w).createdAt) last.set(w, s);
@@ -30,7 +32,7 @@ export function failedJobs(answer) {
 export const BUDGET_MIN = { production: 25, 'server-deploy': 12 };
 export function slowJobs(answer, budget = BUDGET_MIN) {
   const last = new Map();
-  for (const s of answer.data.repository.ref.target.history.nodes.flatMap((n) => n.checkSuites.nodes)) {
+  for (const s of suites(answer)) {
     const w = s.workflowRun?.workflow?.name;
     if (!w || !(w in budget) || s.status !== 'COMPLETED' || !s.checkRuns.nodes.some((c) => c.conclusion === 'SUCCESS')) continue;
     if (!last.has(w) || s.createdAt > last.get(w).createdAt) last.set(w, s);

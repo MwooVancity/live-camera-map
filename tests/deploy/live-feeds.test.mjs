@@ -27,10 +27,10 @@ const ship = (status, error) => ({ rows: [], source: 'AISStream', status, error,
 test('ship refusals on a 200 hold the restart; a silent or dropped feed does not', () => {
   assert.equal(state('vessels', ship('auth-failed', 'AISStream rejected the API key (HTTP 403)')), 'refused');
   assert.equal(state('vessels', ship('auth-failed', null)), 'refused');
-  for (const e of ['Api Key Is Not Valid', 'Bounding Box Not Allowed For This Key', 'AISStream rate-limited this key (HTTP 429)', 'some new refusal'])
+  for (const e of ['Api Key Is Not Valid', 'Bounding Box Not Allowed For This Key', 'AISStream rate-limited this key (HTTP 429)', 'some new refusal', 'AISStream websocket closed'])
     assert.equal(state('vessels', ship('reconnecting', e)), 'refused', e);
   assert.equal(state('vessels', ship('missing-key', 'AISSTREAM_API_KEY is not set'), 503), 'refused');
-  for (const e of [null, 'AISStream delivered no data for 2340s', 'AISStream websocket closed', 'read ECONNRESET'])
+  for (const e of [null, 'AISStream delivered no data for 2340s', 'AISStream websocket error', 'read ECONNRESET'])
     assert.equal(state('vessels', ship('down', e)), 'empty', String(e));
 });
 
@@ -95,5 +95,9 @@ test('the repair only restarts the running engine: no code update, build or depl
   assert.equal(run.match(/"root@\$HOST_IP" \\\n\s*'([^']*)'\n$/)?.[1],
     'cd /opt/live-camera-map && docker compose -f ops/deploy/docker-compose.yml -f ops/deploy/docker-compose.preview.yml restart gev');
   assert.equal(y.match(/\bssh -i/g).length, 1);
+  // no marker, no restart: the marker is uploaded first and the restart waits for it
+  assert.ok(y.indexOf('name: feed-restart,') < y.indexOf('- name: Restart the engine'));
+  assert.match(run, /if: \$\{\{ !cancelled\(\) && steps\.marker\.outcome == 'success' \}\}/);
+  assert.match(y, /if: \$\{\{ !cancelled\(\) && steps\.check\.outputs\.restart == 'true' \}\}/);
   assert.doesNotMatch(y.replace(/^\s*#.*$/gm, ''), /git |gh workflow|server-setup|compose [^\n]*\b(up|build|pull)\b|actions: write/);
 });

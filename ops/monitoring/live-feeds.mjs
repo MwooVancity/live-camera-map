@@ -31,7 +31,7 @@ const isRefusal = (s) => s === 401 || s === 403 || s === 429;
 const OPENSKY_REFUSED = /rate_limited|429|401|403|oauth_invalid|missing_oauth|auth_required|cooldown|stale|fallback/;
 // ships: the feed's refusal arrives as 200 + status/error, in the provider's own words ("Bounding Box Not Allowed For This Key").
 // So the list is of harmless errors; any other text holds the restart.
-const SHIP_FAULT = /delivered no data|websocket (closed|error)|upgrade failed \(HTTP 5\d\d\)|ECONN|ETIMEDOUT|ENOTFOUND|EAI_AGAIN|socket hang up|handshake has timed out/i;
+const SHIP_FAULT = /delivered no data|websocket error|upgrade failed \(HTTP 5\d\d\)|ECONN|ETIMEDOUT|ENOTFOUND|EAI_AGAIN|socket hang up|handshake has timed out/i;
 const shipRefused = (j) => j?.status === 'auth-failed' || (!!j?.error && !SHIP_FAULT.test(j.error));
 
 /** res = {status, body, upstream} or {error} when there was no answer. -> {state: ok|warming|empty|error|refused|unreachable, why, full?} */
