@@ -61,3 +61,12 @@ Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, 
 - Owner 12-22, many-visitors audit: NO load test. Never fire traffic at the live map or any data provider (bans). Work it out from code, proxy limits, cache times, provider terms and logs already recorded.
 - 12-22 ENGINE FAULT, no good fix on our side: typing a place name and pressing Enter can fly somewhere else (engine does the same). "Back to start" exists: the top-left logo. London cameras: our env switch removed; dots only, pictures stay closed (unverified).
 - Military 502 (12-22): not seen 12-23 (live /api/military 200, 105 aircraft; no adsb.lol error lines, run 51310865071; a keyless server curl timed out, cause not checked). GNSS 502 not re-checked. Desktop language button label mismatch (axe), not patched.
+
+## Social video plan (12-24; not approved yet, no accounts, nothing posted)
+Second opinion: Gemini guest chat (ChatGPT showed a robot check). Old 12-03 plan: git show a95eeed1~1:docs/archive/2026-12-03-social-blitz.md
+- OWNER 12-24 "whatever is laziest": no load rework and no video batch now. He shares the plain link first; fix load or make shorts only if visits show why.
+- If videos: 6 shorts, how-to videos as a separate help page. No video per layer.
+- Shorts: earthquakes, fires, satellites, ships, weather, Austin cameras. 2-3 openings each. No flight-led short (non-commercial feed, throttles).
+- TikTok + Reels (YouTube Shorts optional), 3-5 a week, the owner posts. No monetizing: flight terms; Esri video terms unchecked.
+- Stop or continue: 3-second hold. Gemini's 20% / 25-35% are its guesses (UNKNOWN); set ours after the first 10 posts, with visits.
+- UNKNOWN: which files make the 14 MB, cellular load time, how Argos's creator videos turned into visits.
