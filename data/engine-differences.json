@@ -1,6 +1,10 @@
 {
 "doc": "Every way the hosted map differs from the engine. Reasons: licence, safety, brand, no-key, broken (engine screen does not work, CLAUDE.md 6), owner (Mike asked for it, quoted). Checked by tests/deploy/engine-differences.test.mjs.",
 "differences": {
+"fix:label-under-credit": {"reason":"broken","why":"layer check 12-24: on a phone the selected item label printed through the credit line; the credit line has a solid backing while a panel is open"},
+"fix:camera-expand-logo": {"reason":"broken","why":"layer check 12-24: the expand button covered the Transport for London logo; it sits bottom right"},
+"fix:card-map-credit": {"reason":"licence","why":"layer check 12-24: the small card map cut off its credit on a phone; the map takes the full card width"},
+"fix:ghostmaps-status-line": {"reason":"broken","why":"layer check 12-24: the S2 GhostMaps row showed a commit number and poll interval; the S2 credit and licence stay"},
 "fix:cloud-default": {"reason":"broken","why":"the engine starts the cloud filter at 100, which leaves almost no cloud visible; ours starts at 50 (the slider still works)"},
 "fix:sharp-sea-marks-pistes": {"reason":"broken","why":"sea mark and ski piste symbols were stretched and blurry on a phone; tiles are asked for one level deeper (about 4 times the requests)"},
 "style:phone-tap-size": {"reason":"owner","why":"owner 12-22 (do what is best): layer list controls 16 to 22px high were changed by accidental taps on a phone"},

@@ -76,3 +76,5 @@ UNKNOWN: subreddit rules, creator audience figures (mostly self-reported), how A
 Posting rules: no paid posts, never ask for votes, no monetizing (flight terms), credit the engine where its rules ask, never its name on our pages. Flight posts add load: we have had 429 refusals.
 OWNER 12-24: do NOT ask OpenSky for permission yet (ticket 838418); no $99/month before profit. If they say stop: switch Live Flights off (or adsb.lol near the view), the project stays up.
 OWNER 12-24 GOAL: hundreds of thousands of views a month, THEN ads and paid licences. Before ads: switch off non-commercial sources (rule 4) or pay.
+Layer check 12-24 (simulated phone + desktop): 20 pass, 15 fail of 35. Seen: Street Traffic says "add TomTom key for live" (our text rule misses it); London camera expand button covers the TfL logo; map label hides behind the phone panel.
+12-24 fixed in code, NOT deployed: those three, card map credit, GhostMaps developer line. Flight photo CORS: not our code. Unproven until live: the real cards (only a mock-up was looked at).

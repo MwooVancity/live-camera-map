@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, KEYBOARD_TABS, sidewaysPhone, BRAND, PRIVACY_LINK, ABOUT_LINK, NO_PICTURE, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE, allowPinchZoom, PHONE_CUTS } from '../../ops/deploy/rebrand-dist.mjs';
+import { HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, KEYBOARD_TABS, sidewaysPhone, BRAND, PRIVACY_LINK, ABOUT_LINK, NO_PICTURE, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE, allowPinchZoom, PHONE_CUTS, LAYER_CHECK_CSS } from '../../ops/deploy/rebrand-dist.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8').replace(/\r\n/g, '\n');
@@ -61,6 +61,10 @@ function configDifferences() {
   if (read('ops/deploy/rebrand-dist.mjs').includes('ga-alpr-empty')) out.push('fix:alpr-empty-tiles');
   if (rebrand('t("Loading Google 3D Tiles...")').includes('Loading the map')) out.push('fix:loading-text');
   if (rebrand('??`dam`,x:e.globeDotsLimit??0,').includes('??1000')) out.push('style:dam-dots');
+  if (LAYER_CHECK_CSS.includes('#gev-credits{')) out.push('fix:label-under-credit');
+  if (LAYER_CHECK_CSS.includes('.cctv-preview__expand{')) out.push('fix:camera-expand-logo');
+  if (LAYER_CHECK_CSS.includes('.close-up-map__credit--imagery')) out.push('fix:card-map-credit');
+  if (rebrand('t(`LIVE · GitHub {commit} · {message} · checked every {seconds}s`)') === 't(`LIVE · S2 Underground`)') out.push('fix:ghostmaps-status-line');
   return out;
 }
 

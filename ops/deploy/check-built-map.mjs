@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const MUST = ['Geomni UK Map data', 'Map news', 'Use search to find places, live flights and ships.', 'Tap or click anything for details.', 'SIMULATED — no live traffic data', '(sel-|view-)?ask', 'Open Waters AIS', 'Boston bike share', 'ga-no-voice', '(max-height: 500px) and (pointer: coarse)', '#first-run-launcher{top:8px', 'id="ga-privacy"', 'Picture%20not%20shown', 'url.startsWith("data:")?"synthetic"', 'TEMPORARILY UNAVAILABLE', '[data-mobile-sheet="layers"]{box-shadow:inset 0 0 0 2px #2bff88', '--mobile-sheet-max-height:calc(100dvh - 72px)', ':has(#gev-omnibar.has-results', 'body.cockpit-bridge #gev-credits', 'id="ga-about"', '(Iceland): road camera list and images, accessed on ${new Date()', 'Air quality data: <a href="https://openaq.org/"', '>CC BY 4.0</a>`', 'Orbital data from CelesTrak (', 'Austin Transportation &amp; Public Works'];
+export const MUST = ['Geomni UK Map data', 'Map news', 'Use search to find places, live flights and ships.', 'Tap or click anything for details.', 'SIMULATED — no live traffic data', '(sel-|view-)?ask', 'Open Waters AIS', 'Boston bike share', 'ga-no-voice', '(max-height: 500px) and (pointer: coarse)', '#first-run-launcher{top:8px', 'id="ga-privacy"', 'Picture%20not%20shown', 'url.startsWith("data:")?"synthetic"', 'TEMPORARILY UNAVAILABLE', '[data-mobile-sheet="layers"]{box-shadow:inset 0 0 0 2px #2bff88', '--mobile-sheet-max-height:calc(100dvh - 72px)', ':has(#gev-omnibar.has-results', 'body.cockpit-bridge #gev-credits', 'id="ga-about"', '(Iceland): road camera list and images, accessed on ${new Date()', 'Air quality data: <a href="https://openaq.org/"', '>CC BY 4.0</a>`', 'Orbital data from CelesTrak (', 'Austin Transportation &amp; Public Works', 'Simulated (no live traffic data)', 'LIVE · S2 Underground', 'Reconnecting for live updates', '.cctv-preview__expand{top:auto'];
 // rules whose built form varies with the minifier's quotes
 export const MUST_MATCH = [
   /title-accent["'`]\},\s*["'`]ATLAS["'`]|\("b",null,"ATLAS"/, // header wordmark, in the script (the loading screen's copy in index.html does not count)
@@ -21,7 +21,15 @@ export const MUST_MATCH = [
 ];
 // the old name with any apostrophe (plain, escaped, curly, HTML entity), as written or in capitals; ids such as gods-eye-view stay
 const OLD_NAME = /(?:God|GOD)(?:'|\\'|’|\\u2019|&(?:#39|#x27|#8217|#x2019|apos|rsquo);)[sS] (?:Eye|EYE)/;
-export const MUST_NOT = [OLD_NAME, 'GEV news', 'Press / to search', 'or ask the map', 'Blue Bikes', 'maximum-scale=1"', /["'`]LOAD FAILED["'`]/];
+export const MUST_NOT = [OLD_NAME, 'GEV news', 'Press / to search', 'or ask the map', 'Blue Bikes', 'maximum-scale=1"', 'add TomTom key for live")', 'add TomTom key for live`)', 'checked every {seconds}s`', /["'`]LOAD FAILED["'`]/];
+
+// What our style rules point at, looked for in the engine's own built files (our <style> in index.html would always match).
+export const TARGETS = ['gev-credits', 'cctv-preview__expand', 'close-up-map__credit--imagery', 'close-up-map', 'entity-card__head', 'entity-hero'];
+
+export function missingTargets(dir) {
+  const engine = readdirSync(dir, { recursive: true }).map(String).filter((f) => /^assets.*\.(js|css)$/.test(f)).map((f) => readFileSync(join(dir, f), 'utf8')).join('\n');
+  return TARGETS.filter((s) => !engine.includes(s)).map((s) => `style target gone from the engine: ${s}`);
+}
 
 export function problems(dir) {
   const all = readdirSync(dir, { recursive: true }).map(String).filter((f) => /\.(html|js|css|json|webmanifest)$/.test(f) && !/^cesium|LICENSE/i.test(f)).map((f) => readFileSync(join(dir, f), 'utf8')).join('\n');
@@ -31,7 +39,7 @@ export function problems(dir) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const bad = problems(process.argv[2]);
+  const bad = [...problems(process.argv[2]), ...missingTargets(process.argv[2])];
   console.log(bad.join('\n') || `built map: all ${MUST.length + MUST_MATCH.length + MUST_NOT.length + 1} checks pass`);
   process.exitCode = bad.length ? 1 : 0;
 }
