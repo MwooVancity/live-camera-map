@@ -78,3 +78,4 @@ OWNER 12-24: do NOT ask OpenSky for permission yet (ticket 838418); no $99/month
 OWNER 12-24 GOAL: hundreds of thousands of views a month, THEN ads and paid licences. Before ads: switch off non-commercial sources (rule 4) or pay.
 Layer check 12-24 (simulated phone + desktop): 20 pass, 15 fail of 35. Seen: Street Traffic says "add TomTom key for live" (our text rule misses it); London camera expand button covers the TfL logo; map label hides behind the phone panel.
 12-24 fixed in code, NOT deployed: those three, card map credit, GhostMaps developer line. Flight photo CORS: not our code. Unproven until live: the real cards (only a mock-up was looked at).
+12-25 engine compare: weather faint, Hoover Dam missing, GhostMaps pile, GNSS faint, flight photo CORS all happen in the unchanged engine. Drafts (not posted): research-private/2026-12-24-engine-issue-drafts.txt. Camera view got 429 on /api/terrain/heights, not compared.
