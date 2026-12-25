@@ -463,6 +463,22 @@ test('loading text, robots file and model caching', async () => {
   assert.match(nginx, /"~\^0 200 \/\(models\|sprites\)\/" "public, max-age=86400";/);
 });
 
+// 12-25: phones load the half-size icon sheets; blocked, every icon fell back to a flat one.
+test('proxy serves every icon sheet, full and half size', async () => {
+  const { readFileSync } = await import('node:fs');
+  const nginx = readFileSync(new URL('../../ops/proxy/nginx.allowlist.conf', import.meta.url), 'utf8');
+  const line = nginx.split('\n').find((l) => l.includes('/sprites/(aircraft'));
+  const rule = new RegExp(line.slice(line.indexOf('^'), line.lastIndexOf('"')));
+  const listed = JSON.parse(readFileSync(new URL('../../data/proxy-allowlist.json', import.meta.url), 'utf8'));
+  const pattern = new RegExp(listed.routes.find((r) => r.id === 'view-sprites').pattern);
+  for (const kind of ['aircraft', 'satellite', 'transit', 'vessel']) {
+    for (const size of ['', '-half']) {
+      assert.match(`GET /sprites/${kind}-views${size}.webp`, rule);
+      assert.match(`/sprites/${kind}-views${size}.webp`, pattern);
+    }
+  }
+});
+
 test('a missing file answered with the app page is never cached', async () => {
   const { readFileSync } = await import('node:fs');
   const nginx = readFileSync(new URL('../../ops/proxy/nginx.allowlist.conf', import.meta.url), 'utf8');

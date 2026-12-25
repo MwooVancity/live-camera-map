@@ -226,8 +226,8 @@
     },
     {
       "id": "view-sprites",
-      "pattern": "^/sprites/(aircraft|satellite|transit|vessel)-views[.]webp(\\?.*)?$",
-      "probe": "/sprites/aircraft-views.webp",
+      "pattern": "^/sprites/(aircraft|satellite|transit|vessel)-views(-half)?[.]webp(\\?.*)?$",
+      "probe": "/sprites/aircraft-views-half.webp",
       "expect": [
         200
       ],
