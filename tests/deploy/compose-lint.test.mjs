@@ -221,3 +221,11 @@ test('server setup caps the build cache and drops unused images before every bui
   const clean = run.indexOf('docker builder prune -af --keep-storage 5GB');
   assert.ok(clean >= 0 && clean < run.indexOf('free_kb='), 'the deploy measures free space before it cleans');
 });
+
+// 12-25: chosen-areas ship subscriptions never reconnect after silence unless the engine's timeout is set; the engine must still read it.
+test('the ship feed reconnects after silence: timeout set in compose and still read by the engine', () => {
+  const compose = readFileSync(resolve(root, 'ops/deploy/docker-compose.yml'), 'utf8');
+  assert.match(compose, /AISSTREAM_SILENCE_TIMEOUT_MS: "[1-9]\d{4,}"/);
+  const engine = resolve(root, 'gev/server/providers/vessels/ais-live.js');
+  if (existsSync(engine)) assert.match(readFileSync(engine, 'utf8'), /AISSTREAM_SILENCE_TIMEOUT_MS/);
+});
