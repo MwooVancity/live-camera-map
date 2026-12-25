@@ -1,0 +1,26 @@
+name: feed-watch
+# Owner 12-25: an empty live layer is noticed and repaired without him. Hourly; an empty feed restarts the server through
+# server-deploy.yml, at most once per 6 h, never after a provider refusal (ops/monitoring/live-feeds.mjs decides). No email.
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write # starts server-deploy.yml
+concurrency:
+  group: feed-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    continue-on-error: true # no failure email (owner 2026-11-29); ci-state.mjs reports a red job at the next prompt
+    runs-on: ubuntu-latest
+    timeout-minutes: 12 # worst case 8 addresses x 2 tries x 45 s
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { sparse-checkout: ops/monitoring }
+      - name: Check the live feeds, restart the server if one is empty
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: node ops/monitoring/live-feeds.mjs "https://${{ vars.MAP_HOST || 'live.godsatlas.com' }}" --repair

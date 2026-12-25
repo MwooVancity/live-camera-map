@@ -15,6 +15,10 @@ on:
         description: engine update - also check every layer and take the side-by-side pictures (5 extra minutes)
         type: boolean
         default: false
+      restart:
+        description: restart the engine even when the commit is unchanged (feed-watch.yml, an empty feed)
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -92,6 +96,7 @@ jobs:
           OPENSKY_CLIENT_ID: ${{ secrets.OPENSKY_CLIENT_ID }}
           OPENSKY_CLIENT_SECRET: ${{ secrets.OPENSKY_CLIENT_SECRET }}
           ADSBLOL_API_KEY: ${{ secrets.ADSBLOL_API_KEY }}
+          GA_RESTART: ${{ inputs.restart }}
         run: |
           set -euo pipefail
           install -m 700 -d ~/.ssh
@@ -99,8 +104,8 @@ jobs:
           ssh-keyscan -T 20 "$HOST_IP" >> ~/.ssh/known_hosts 2>/dev/null
           # Values travel on stdin (not the command line), so they never show in the server's process list.
           {
-            printf 'export AISSTREAM_API_KEY=%q FIRMS_MAP_KEY=%q MAPILLARY_CLIENT_TOKEN=%q OPENAQ_API_KEY=%q OPENSKY_CLIENT_ID=%q OPENSKY_CLIENT_SECRET=%q ADSBLOL_API_KEY=%q TUNNEL_TOKEN=%q\n' \
-              "$AISSTREAM_API_KEY" "$FIRMS_MAP_KEY" "$MAPILLARY_CLIENT_TOKEN" "$OPENAQ_API_KEY" "$OPENSKY_CLIENT_ID" "$OPENSKY_CLIENT_SECRET" "$ADSBLOL_API_KEY" "$TUNNEL_TOKEN"
+            printf 'export AISSTREAM_API_KEY=%q FIRMS_MAP_KEY=%q MAPILLARY_CLIENT_TOKEN=%q OPENAQ_API_KEY=%q OPENSKY_CLIENT_ID=%q OPENSKY_CLIENT_SECRET=%q ADSBLOL_API_KEY=%q TUNNEL_TOKEN=%q GA_RESTART=%q\n' \
+              "$AISSTREAM_API_KEY" "$FIRMS_MAP_KEY" "$MAPILLARY_CLIENT_TOKEN" "$OPENAQ_API_KEY" "$OPENSKY_CLIENT_ID" "$OPENSKY_CLIENT_SECRET" "$ADSBLOL_API_KEY" "$TUNNEL_TOKEN" "$GA_RESTART"
             cat <<EOF
           set -euo pipefail
           # Clean before measuring: a nearly full disk must not stop the run that would empty it.
