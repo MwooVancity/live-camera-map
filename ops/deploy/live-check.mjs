@@ -15,6 +15,7 @@ export function pageProblems(path, status, html, launch) {
   const hidden = NOINDEX.test(html);
   if (launch === 'live' && hidden) p.push(`${path}: noindex meta while LAUNCH is live`);
   if (launch !== 'live' && status === 200 && !hidden) p.push(`${path}: no noindex meta while hidden`);
+  if (path === '/iceland-ring-road/' && !/Checked \d/.test(html)) p.push(`${path}: no live readings (the function did not run, or the road agency's feeds are down)`);
   return p;
 }
 export const frontDoorProblems = (status, location) => (status === 301 && location === FRONT_DOOR ? [] : [`/: expected 301 to ${FRONT_DOOR}, got ${status} ${location}`]);

@@ -38,15 +38,16 @@ const recent = (t, now, hours) => now - t < hours * HOUR && t - now < HOUR / 2; 
 // The agency's state codes (all that its feed used on 2026-12-26). A code not listed here is never called open.
 const LEVEL = { GREIDFAERT: 'ok', HALKUBLETTIR: 'icy', HALKA: 'icy', FLUGHALT: 'icy', SNJOTHEKJA: 'icy', LOKAD: 'closed', OFAERT_VEDUR: 'closed', OFAERT_ANNAD: 'closed', OTHEKKT: 'none', EKKI_I_THJONUSTU: 'none' };
 const EXTRA = [null, undefined, '', 'SKAFRENNINGUR', 'THOKA', 'ELJAGANGUR', 'OTHEKKT']; // blowing snow, fog, snow showers, unknown
-const WORST = ['closed', 'odd', 'icy', 'ok', 'none'];
+const WORST = ['closed', 'odd', 'icy', 'none', 'ok']; // unknown beats fine: one good direction never speaks for the other
 function sectionLevel(r, now) {
   if (!r || !recent(Date.parse(r.DagsKeyrtUt), now, 3)) return 'none';
   if (r.AstandVidbotaruppl === 'ALLUR_AKSTUR_BANN' || LEVEL[r.AstandYfirbord] === 'closed') return 'closed'; // stays closed however long ago it was reported
   if (!recent(Date.parse(r.DagsSkrad), now, 24)) return 'none';
   return Object.hasOwn(LEVEL, r.AstandYfirbord) && EXTRA.includes(r.AstandVidbotaruppl) ? LEVEL[r.AstandYfirbord] : 'odd';
 }
-// Ring Road sections the agency names without "Hringvegur": the Hvalfjordur tunnel (both ways), Ljosavatnsskard, Myvatnsheidi, Vik
-const ALSO = [904690037, 814700037, 909060037, 910020037, 801100037];
+// Ring Road sections the agency names without "Hringvegur": the Hvalfjordur tunnel (both ways), Ljosavatnsskard, Myvatnsheidi, Vik,
+// Egilsstadir town (by its name and place in the list; not checked on a map, and one closure too many is the safe side)
+const ALSO = [904690037, 814700037, 909060037, 910020037, 801100037, 911040037];
 const onRingRoad = (r) => /^Hringvegur(?!\s+-)/.test(r?.FulltNafnButs) || ALSO.includes(r?.IdButur) || STOPS.some((s) => s.road.includes(r?.IdButur)); // "Hringvegur - Hvítá" is a side road
 const sectionName = (r) => r.FulltNafnButs.replace(/^Hringvegur\s*[.:]*\s*(um\s+)?/, '');
 
@@ -69,14 +70,14 @@ export function readings(weather, roads, now) {
   // open or that nothing is closed: two reviews (12-26) found ways such a sentence goes wrong. Do not add one.
   const sections = (roads ?? []).filter(onRingRoad).map((r) => ({ name: sectionName(r), level: sectionLevel(r, now) }));
   const of = (l) => sections.filter((x) => x.level === l), names = (l) => [...new Set(of(l).map((x) => x.name))].join('; ');
-  const known = sections.length - of('none').length;
+  const icy = of('icy').length, known = icy + of('ok').length;
   const top = (k, sign) => stops.filter((s) => s[k] !== null).sort((a, b) => sign * (a[k] - b[k]))[0];
   const windiest = top('gust', -1), coldest = top('surface', 1);
   const summary = [
     names('closed') && `Marked closed or impassable: ${names('closed')}.`,
     names('odd') && `Unusual report, see the official map: ${names('odd')}.`,
-    known && `Ice, snow or slippery road on ${of('icy').length} of the ${known} Ring Road sections with a report today.`,
-    !known && windiest && 'Road reports are not loading: check the official map for closures.',
+    known && `Ice, snow or slippery road on ${icy} of ${known} Ring Road sections reported in the last 24 hours.`,
+    !sections.some((x) => x.level !== 'none') && (windiest || coldest) && 'Road reports are not loading: check the official map for closures.',
     windiest && `Strongest gusts at our stops: ${windiest.name}, ${wind(windiest.gust)}.`,
     coldest && `Coldest road surface: ${coldest.name}, ${degrees(coldest.surface)}.`,
   ].filter(Boolean).join(' ') || null;
