@@ -66,7 +66,7 @@ Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, 
 - 12-25 video: research-private/video/godsatlas-gap.mp4 (rebuild gap.py). OWNER: "get them addicted". Not harsh-reviewed; test: watching at 3 s.
 - 12-25 layer video ideas: research-private/2026-12-24-video-social-prompt.txt (end of file).
 - 12-25 debate winner (untested): "Your city is about to get a visitor" (live ship, send to a local): research-private/2026-12-25-debate-result.txt.
-- VIDEOS (owner 12-26): one faceless 20-30 s video per layer (41). Recipe + order: research-private/VIDEO-RECIPE.txt. Done: flights (video/006/006.mp4). Next: satellites. Nothing posted.
+- VIDEOS (owner 12-26): one faceless 20-30 s video per layer (41). Recipe + order: research-private/VIDEO-RECIPE.txt. Done: flights (video/006/006.mp4). 14-day TikTok+IG blitz in the recipe; first: cables. Nothing posted.
 - 12-25 ChatGPT: series "The World Has a Secret" (research-private/2026-12-25-chatgpt-social-ideas.txt). 60-idea bank + checklist: research-private/2026-12-25-video-idea-bank.txt ("Earth, Right Now").
 Risk, accepted by the owner: OpenSky's terms ask a written licence to put its live API into a product, non-profits too.
 OWNER 12-24 "whatever is laziest": no load rework and no video batch now; he shares the plain link first.
