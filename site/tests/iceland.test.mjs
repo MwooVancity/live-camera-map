@@ -6,31 +6,44 @@ import { STOPS, readings, NO_ROAD, NO_WX } from '../src/lib/iceland.mjs';
 
 const now = Date.UTC(2026, 11, 26, 18, 0);
 const wx = (o = {}) => STOPS.map((s) => ({ Nr: s.wx, Dags: '26.12.2026 17:50:00', Hiti: -0.2, Veghiti: -3.4, Vindhradi: 9.1, Vindhvida: 13, ...o }));
-const roads = (o = {}) => STOPS.map((s) => ({ IdButur: s.road, AstandLysingEn: 'Slippery', DagsSkrad: '2026-12-26T10:41:00Z', DagsKeyrtUt: '2026-12-26T17:52:00Z', ...o }));
+const road = (id, name, o = {}) => ({ IdButur: id, FulltNafnButs: name, AstandYfirbord: 'HALKA', AstandLysingEn: 'Slippery', DagsSkrad: '2026-12-26T10:41:00Z', DagsKeyrtUt: '2026-12-26T17:52:00Z', ...o });
+const ids = [...new Set(STOPS.flatMap((s) => s.road))];
+const roads = (o = {}) => ids.map((id) => road(id, `Hringvegur: S${id}`, o));
 
 test('fresh feeds become plain words', () => {
   const { stops, summary } = readings(wx(), roads(), now);
   assert.equal(stops[0].road, 'Slippery (reported 26 Dec, 10:41)');
   assert.equal(stops[0].weather, 'Air 0°C, road surface -3°C, wind 9 m/s, gusts 13 m/s (29 mph) at 17:50');
-  assert.match(summary, /None of the 21 stops with a report is marked closed\. Ice, snow or slippery road at 21 of 21\./);
+  assert.match(summary, /^None of the 22 Ring Road sections with a report today is marked closed\. Ice, snow or slippery road on 22 of 22\. Strongest/);
 });
-test('a closed road is named first and marked', () => {
-  const r = roads();
-  r.find((x) => x.IdButur === STOPS[0].road).AstandLysingEn = 'Closed';
-  r.find((x) => x.IdButur === STOPS[3].road).AstandLysingEn = 'Impassable';
-  const out = readings(wx(), r, now);
-  assert.match(out.summary, /^Closed or impassable at: Hellisheiði, Reynisfjall\./);
-  assert.equal(out.stops[0].level, 'closed');
+test('a closure anywhere on the Ring Road leads, even between stops; side roads do not count', () => {
+  const between = readings(wx(), [...roads(), road(1, 'Hringvegur: Biskupsháls', { AstandYfirbord: 'LOKAD', AstandLysingEn: 'Fine words' })], now).summary;
+  assert.match(between, /^Closed or impassable: Biskupsháls\./);
+  assert.doesNotMatch(between, /None of/);
+  for (const side of ['Hringvegur - Hvítá', 'Mjóafjarðarvegur: Hringvegur - Brekka']) assert.match(readings(wx(), [...roads(), road(1, side, { AstandYfirbord: 'OFAERT_VEDUR' })], now).summary, /^None of the 22/, side);
 });
-test('old, null, unknown or missing data is never shown as a reading', () => {
-  const empty = { Hiti: null, Veghiti: null, Vindhradi: null, Vindhvida: null };
-  const cases = [[null, null], [[], []], [[null], [null]], [wx({ Dags: '25.12.2026 17:50:00' }), roads({ DagsKeyrtUt: '2026-12-25T17:00:00Z' })], [wx({ Dags: 'x' }), roads({ DagsKeyrtUt: null })], [wx(empty), roads({ AstandLysingEn: 'Not known' })]];
+test('the worse of two directions is shown; a driving ban is a closure', () => {
+  const r = roads(); Object.assign(r.find((x) => x.IdButur === STOPS[0].road[0]), { AstandVidbotaruppl: 'ALLUR_AKSTUR_BANN', AstandLysingEn: 'Closed' });
+  const s = readings(wx(), r, now).stops[0];
+  assert.deepEqual([s.level, s.road.slice(0, 6)], ['closed', 'Closed']);
+});
+test('a state code we do not know is never called open', () => {
+  for (const code of ['FLOD', null, 5, 'constructor']) {
+    const out = readings(wx(), roads({ AstandYfirbord: code, AstandLysingEn: 'Flooded' }), now);
+    assert.equal(out.stops[0].level, 'odd'); assert.match(out.stops[0].road, /^Flooded/); assert.match(out.summary, /^Unusual report, see the official map/); assert.doesNotMatch(out.summary, /None of/);
+  }
+});
+test('old, future, null, unknown, broken or missing data is never shown as a reading', () => {
+  const bad = { Hiti: -999, Veghiti: null, Vindhradi: -1, Vindhvida: '9' };
+  const cases = [[null, null], [[], []], [[null], [null]], [wx({ Dags: '25.12.2026 17:50:00' }), roads({ DagsKeyrtUt: '2026-12-25T17:00:00Z' })], [wx({ Dags: '27.12.2026 17:50:00' }), roads({ DagsSkrad: '2025-08-01T10:00:00Z' })], [wx({ Dags: 'x' }), roads({ DagsSkrad: null })], [wx({ Dags: 'x' }), roads({ DagsSkrad: '2026-12-28T10:00:00Z' })], [wx(bad), roads({ AstandYfirbord: 'OTHEKKT' })]];
   for (const [w, r] of cases) {
     const out = readings(w, r, now);
-    assert.equal(out.summary, null);
+    assert.doesNotMatch(out.summary ?? '', /None of|gusts|surface:/);
     for (const s of out.stops) assert.deepEqual([s.road, s.weather, s.level], [NO_ROAD, NO_WX, 'none']);
   }
-  assert.doesNotMatch(readings(wx(), null, now).summary, /closed/i, 'weather alone says nothing about closures');
+  assert.match(readings(wx(), null, now).summary, /^Road reports are not loading: check the official map/);
+  const one = readings(wx(), roads().map((r, i) => (i ? { ...r, AstandYfirbord: 'OTHEKKT' } : r)), now).summary;
+  assert.match(one, /None of the 1 Ring Road sections .* 21 more have no report\./);
 });
 test('the picture route serves listed cameras only', async () => {
   // .js outside a package with "type": read as a module from its text, with the shared file's real address
