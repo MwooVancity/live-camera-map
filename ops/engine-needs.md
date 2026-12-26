@@ -1,5 +1,5 @@
 # Engine changes waiting on us (auto, ops/deploy/gev-needs.mjs)
-From 5cd23fccb to 5ee1ea5ac. Rewritten by gev-update on every pin move; open items carry over until our files show them done; plan.md links here.
+From 5ee1ea5ac to 70f06a255. Rewritten by gev-update on every pin move; open items carry over until our files show them done; plan.md links here.
 
 ## Owner (0)
 - nothing
@@ -7,14 +7,17 @@ From 5cd23fccb to 5ee1ea5ac. Rewritten by gev-update on every pin move; open ite
 ## Claude (1)
 - Claude: new engine source Natural Earth place names (country and sea names in each UI language, from `NAME_<LANG>`; [details](src/data/local_data/natural_earth/README.md#place-names-nameslocalejson)): licence row in data/source-permissions.json, then show it
 
-## Engine change notes (10)
-- 2189-shapefile-import: Import ESRI Shapefiles. UTILITIES ▸ Import now reads a zipped Shapefile, a
-- 2491-named-straits: Named straits resolve to an area for counts and `resolve_area`. Strait
-- 2596-voice-tool-answers: Voice answers say "still loading" instead of a count of 0 for a layer that
-- 2600-answer-hooks: An application can give Ask GEV answers its own result cards, card bodies
-- 2601-card-3d-route-no-ghost: Switching a context card's preview to 3D or Route no longer shows the
-- 2610-run-workflow-satellite: Ask for a pass by satellite: run_workflow takes an optional `satellite`, so
-- 2613-imagery-view-area-day: The view and link that come with a recent satellite image in a conversation
-- 2614-count-selected-shape: Counts and other questions about "the drawn area", "my area" or "the
-- 2616-recent-imagery-colour-key: Recent Imagery: a display preset an app registers can carry a short colour
-- 2617-chat-attach-hook: An application can put its own button at the head of the items an opened
+## Engine change notes (13)
+- 2535-cockpit-receiver-status: With Contacts already on, entering an aircraft Cockpit makes the ridden
+- 2540-vessels-cap-hint: When a vessel feed reaches its row limit and reports its total, Data Layers shows how many of those ships are loaded and shown after filters, and keeps that cou
+- 2598-chat-turn-ends: Typed chat answers from what it already did when a turn reaches its call or
+- 2602-aircraft-in-area-counted-over: `aircraft_in_area` says what area its count covers: a place name is counted
+- 2603-cleared-start-layers-stay-off: With Smart Layers switched off, start layers you clear stay off the next time
+- 2611-voice-live-feed-box-wording: Voice's live feed count for a named area says it covers "a box around
+- 2612-chat-list-rows-fit: A list over typed chat's 12,000-byte result limit reaches the model with the
+- 2619-installation-name-after-select: A military site selected before the bundled names have loaded takes its name,
+- 2628-phone-tap-sheet-weather: On a phone, a sheet opened by a tap on the map stays open, and a place's
+- 2629-phone-touch-layout: On a phone, open Tools no longer runs under Authoring in the Layers sheet, the
+- 2630-card-head-identity: Name what an aircraft or a vessel is at the top of its card. An aircraft
+- 2632-follow-above-sheet: On a phone, what Follow tracks stays in the middle of the map above the open
+- 2639-context-card-head-section: An application can place its own section of an item's Context card under the
