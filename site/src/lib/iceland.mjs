@@ -41,7 +41,7 @@ const reported = (t, now) => (recent(t, now, 24) ? (whenOld(t) === whenOld(now) 
 function report(r, now) {
   if (!r || !recent(Date.parse(r.DagsKeyrtUt), now, 3)) return { level: 'none' };
   const words = r.AstandLysingEn || r.AstandLysing || 'See the official map', notes = [r.FrkvLysingEn || r.FrkvLysing, r.AsthungiLysingEn || r.AsthungiLysing].filter(Boolean);
-  const shut = /closed|impassable|loka[ðr]|lokuð|ófær/i;
+  const shut = /closed|closure|impassable|loka[ðr]|lokuð|lokun|ófær/i;
   const closed = /^(LOKAD|OFAERT)/.test(r.AstandYfirbord) || r.AstandVidbotaruppl === 'ALLUR_AKSTUR_BANN' || shut.test([r.AstandLysing, r.AstandLysingEn, r.FrkvLysing, r.FrkvLysingEn, r.AsthungiLysing, r.AsthungiLysingEn].join(' '));
   const warned = notes.length > 0 || !!r.FrkvAudkenni || !!r.AsthungiAudkenni;
   if (!closed && !recent(Date.parse(r.DagsSkrad), now, 24)) return { level: 'none' }; // an old closure stays, with its date
@@ -49,7 +49,7 @@ function report(r, now) {
   if (unknown && !closed && !warned) return { level: 'none' };
   const plain = r.AstandYfirbord === 'GREIDFAERT' && !r.AstandVidbotaruppl && words === 'Easily passable' && !warned;
   const said = closed ? (unknown || words === 'Easily passable' ? 'Marked closed' : words)
-    : unknown ? `${NO_ROAD}, with a warning on the official map` : words !== 'Easily passable' || plain ? words : `${words}, with a warning on the official map`;
+    : unknown ? `${NO_ROAD}, with a warning on the official map` : plain || (words !== 'Easily passable' && (notes.length || !warned)) ? words : `${words}, with a warning on the official map`;
   return { level: closed ? 'closed' : plain ? 'ok' : 'care', words: said, text: `${[closed && !shut.test([said, ...notes].join(' ')) && 'Marked closed', said, ...notes].filter(Boolean).join('. ')} (${reported(Date.parse(r.DagsSkrad), now)})` };
 }
 const unique = (list) => [...new Set(list)];
@@ -62,7 +62,7 @@ export function readings(weather, roads, now) {
     const got = s.road.flatMap((id) => { const rows = (roads ?? []).filter((x) => x?.IdButur === id); return (rows.length ? rows : [null]).map((r) => report(r, now)); });
     const level = ['closed', 'care', 'none', 'ok'].find((l) => got.some((g) => g.level === l)), silent = got.every((g) => g.level === 'none');
     const [air, surface, speed, gust] = [num(w?.Hiti, -60, 40), num(w?.Veghiti, -60, 70), num(w?.Vindhradi, 0, 100), num(w?.Vindhvida, 0, 100)].map((v) => (fresh ? v : null));
-    const parts = [air !== null && `Air ${degrees(air)}`, speed !== null && `wind ${Math.round(speed)} m/s`, gust !== null && `gusts ${Math.round(gust * 2.237)} mph`].filter(Boolean);
+    const parts = [air !== null && `Air ${degrees(air)}`, speed !== null && `wind ${Math.round(speed)} m/s`, gust !== null && `gusts ${Math.round(gust)} m/s (${Math.round(gust * 2.237)} mph)`].filter(Boolean);
     return { ...s, level,
       words: silent ? null : unique(got.map((g) => g.words ?? NO_ROAD)).join(' / '), road: silent ? NO_ROAD : unique(got.map((g) => g.text ?? NO_ROAD)).join(' / other direction: '),
       surface: surface === null ? '–' : degrees(surface), gust: gust === null ? '–' : `${Math.round(gust)} m/s`,
