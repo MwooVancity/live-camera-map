@@ -34,3 +34,5 @@ A daily scheduled task (gods-atlas-status-refresh) refreshes it.
 Videos and social posts: follow "Social media plan" in plan.md; change the plan there first.
 Marketing skills (coreyhaines31/marketingskills, installed for this project 12-24): use marketing-skills:launch, :social and :video for that work.
 Rules 1-5 above and plan.md win over them.
+
+"Make the video" / "next video": follow research-private/VIDEO-RECIPE.txt exactly (laptop only).
