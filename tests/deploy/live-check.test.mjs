@@ -28,7 +28,7 @@ test('the front door must forward to the engine', () => {
   assert.ok(frontDoorProblems(200, null).length);
   assert.ok(frontDoorProblems(301, 'https://example.org/').length);
 });
-test('the Iceland page without live readings is a problem', () => {
-  assert.equal(pageProblems('/iceland-ring-road/', 200, 'Live readings are not loading', 'live').length, 1);
-  assert.deepEqual(pageProblems('/iceland-ring-road/', 200, 'Checked 26 Dec, 18:02 Iceland time.', 'live'), []);
+test('the Iceland page is a problem when its function did not run, not when the road agency is down', () => {
+  assert.equal(pageProblems('/iceland-ring-road/', 200, '<div id="board">', 'live').length, 1);
+  for (const v of ['yes', 'no']) assert.deepEqual(pageProblems('/iceland-ring-road/', 200, `<div id="board" data-live="${v}">`, 'live'), []);
 });

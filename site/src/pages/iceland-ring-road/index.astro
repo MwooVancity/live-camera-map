@@ -3,35 +3,67 @@
 import Base from '../../layouts/Base.astro';
 import { STOPS, NO_ROAD, NO_WX } from '../../lib/iceland.mjs';
 const terms = 'https://www.vegagerdin.is/vegagerdin/gagnasafn/vefthjonustur/terms-and-conditions';
+// Flat map: at 65° north a degree of longitude is 0.42 of a degree of latitude.
+const xy = ([lat, lon]) => [Math.round((lon + 23.1) * 0.42 * 100), Math.round((66 - lat) * 100)];
+const TOWNS = [['Reykjavík', [64.13, -21.9], 'end', -10, 6], ['Vík', [63.42, -19.0], 'middle', 0, 20], ['Höfn', [64.25, -15.2], 'start', 12, 12], ['Egilsstaðir', [65.26, -14.39], 'end', -18, 26], ['Akureyri', [65.68, -18.09], 'middle', 0, -12]];
+const line = [TOWNS[0][1], ...STOPS.map((s) => s.at)].map((p) => xy(p).join(',')).join(' ');
 ---
 <Base title="Iceland Ring Road conditions today: ice, wind and cameras in driving order" description={`Road state, wind gusts and road temperature at ${STOPS.length} stops around Iceland's Route 1, in the order you drive them, with a road camera at each.`} route="/iceland-ring-road/" crumbs={[{ name: 'Iceland Ring Road', route: '/iceland-ring-road/' }]}>
   <h1>Iceland Ring Road conditions today</h1>
-  <p id="summary" class="now">Live readings are not loading right now. Check the official map before you drive.</p>
+  <p id="summary" class="now">No current readings: the Icelandic road agency's data is not reaching us.</p>
   <p><strong>We read {STOPS.length} stops, not the road between them.</strong> For closures, check <a href="https://umferdin.is/en" rel="noopener">the official road map</a> or phone 1777 in Iceland before you set off. <span id="checked"></span></p>
-  <h2>{STOPS.length} stops in driving order</h2>
-  <p>From Reykjavík along the south coast, around the east and north, and back. Going the other way? Read it from the bottom.</p>
-  <ol class="stops">
-    {STOPS.map((s, i) => <li>
-      <h3>{s.name} <span class="where">{s.where}</span></h3>
-      <p id={`road-${i}`} class="road" data-level="none">{NO_ROAD}</p>
-      <p id={`wx-${i}`}>{NO_WX}</p>
-      <details><summary>See the camera</summary><img loading="lazy" width="640" height="480" src={`/iceland-ring-road/cam/${s.cam}.jpg`} alt={`Road camera picture at ${s.name}, ${s.where}`} /></details>
-    </li>)}
-  </ol>
-  <p>A black picture usually means it is dark there. In midwinter that is most of the day.</p>
+  <div id="board">
+    <div class="map">
+      <svg viewBox="-34 0 436 278" role="img" aria-label="Sketch of the stops around Iceland, coloured by road report. The list has the same reports in words.">
+        <polygon points={line} />
+        {TOWNS.map(([name, at, anchor, dx, dy]) => <text x={xy(at)[0] + dx} y={xy(at)[1] + dy} text-anchor={anchor}>{name}</text>)}
+        {STOPS.map((s, i) => <circle id={`dot-${i}`} data-level="none" cx={xy(s.at)[0]} cy={xy(s.at)[1]} r="6" />)}
+      </svg>
+      <ul class="key"><li data-level="closed">Closed</li><li data-level="care">Ice, snow or a warning</li><li data-level="ok">Easily passable</li><li data-level="none">No report</li></ul>
+    </div>
+    <div class="list">
+      <h2>{STOPS.length} stops in driving order</h2>
+      <p>From Reykjavík along the south coast, then east, north and back. Tap a stop for its camera.</p>
+      <p class="cols" aria-hidden="true"><span class="first">Road report</span><span>Road temp</span><span>Gusts</span></p>
+      <ol class="stops">
+        {STOPS.map((s, i) => <li id={`stop-${i}`} data-level="none"><details>
+          <summary>
+            <span class="what"><b>{s.name}</b><span id={`road-${i}`}>{NO_ROAD}</span></span>
+            <span class="num"><span class="sr">Road temperature </span><span id={`surface-${i}`}>–</span></span>
+            <span class="num"><span class="sr">Gusts </span><span id={`gust-${i}`}>–</span></span>
+          </summary>
+          <p>{s.where[0].toUpperCase() + s.where.slice(1)}. <span id={`wx-${i}`}>{NO_WX}</span>.</p>
+          <img loading="lazy" width="640" height="480" src={`/iceland-ring-road/cam/${s.cam}.jpg`} alt={`Road camera picture at ${s.name}, ${s.where}`} />
+        </details></li>)}
+      </ol>
+      <p>A black picture usually means it is dark there. In midwinter that is most of the day.</p>
+    </div>
+  </div>
   <h2>Where this comes from</h2>
-  <p>Road state, weather and pictures: Icelandic Road and Coastal Administration (Vegagerðin), obtained at the time shown, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> (<a href={terms} rel="noopener">terms</a>). We chose the stops, matched each to a nearby weather station and its road section, and rounded the numbers. Road states are the agency's own words, with a note where it attached a warning or a closure. Reports older than a day are left out, except closures; if its whole feed is more than three hours old, we show none of it. The agency does not endorse this page.</p>
+  <p>Road state, weather and pictures: Icelandic Road and Coastal Administration (Vegagerðin), obtained at the time shown, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> (<a href={terms} rel="noopener">terms</a>). We chose the stops, matched each to a nearby weather station and its road section, drew the sketch and rounded the numbers. Road states are the agency's own words, with a note where it attached a warning or a closure. Reports older than a day are left out, except closures; if its whole feed is more than three hours old, we show none of it. The agency does not endorse this page.</p>
 </Base>
 <style>
   .now { font-size:1.15rem; font-weight:600; }
-  .stops { list-style:none; padding:0; display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr)); align-items:start; }
-  .stops li { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px 16px; }
-  .stops h3 { margin:0 0 6px; }
-  .where { display:block; font-size:.9rem; font-weight:400; opacity:.75; }
-  .stops p { margin:4px 0; }
-  .road { font-weight:600; border-left:4px solid var(--field); padding-left:10px; }
-  .road[data-level="ok"] { border-color:var(--link); }
-  .road[data-level="care"] { border-color:var(--warn); }
-  .road[data-level="closed"] { border-color:var(--bad); }
-  .stops img { width:100%; height:auto; display:block; border-radius:6px; background:#000; }
+  #board:not([data-live="yes"]) { display:none; } /* nothing to show: the sentence above says so, instead of 21 empty rows */
+  [data-level="none"] { --state:var(--field); } [data-level="ok"] { --state:var(--ok); } [data-level="care"] { --state:var(--warn); } [data-level="closed"] { --state:var(--bad); }
+  .map { max-width:36rem; }
+  svg { display:block; width:100%; height:auto; }
+  polygon { fill:var(--well); stroke:var(--field); stroke-width:2; stroke-linejoin:round; }
+  circle { fill:var(--state); stroke:var(--bg); stroke-width:2; }
+  text { fill:var(--label); font:500 13px var(--font-body); }
+  .key { list-style:none; margin:8px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:4px 16px; font-size:.875rem; }
+  .key li::before { content:''; display:inline-block; width:10px; height:10px; margin-right:6px; border-radius:50%; background:var(--state); }
+  .cols { display:flex; justify-content:flex-end; margin:0; font-size:.8125rem; color:var(--label); }
+  .cols span, .num { flex:none; width:4.75rem; text-align:right; }
+  .cols .first { flex:1; text-align:left; padding-left:16px; }
+  .stops { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+  .stops li { border-bottom:1px solid var(--line); border-left:4px solid var(--state); padding-left:12px; }
+  .stops summary { gap:0; min-height:56px; padding:8px 0; border-radius:0; }
+  .stops summary::before { display:none; }
+  .what { flex:1; min-width:0; } .what b { display:block; font-weight:600; } .what span { font-size:.875rem; color:var(--label); }
+  .num { font:700 1.0625rem var(--font-mono); }
+  .stops p { margin:0 0 10px; }
+  .stops img { width:100%; max-width:40rem; height:auto; display:block; margin-bottom:12px; border-radius:6px; background:#000; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  @media (min-width:900px) { #board { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; align-items:start; } .map { position:sticky; top:16px; } }
 </style>

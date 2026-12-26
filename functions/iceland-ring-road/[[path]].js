@@ -5,7 +5,7 @@
 import { STOPS, readings } from '../../site/src/lib/iceland.mjs';
 
 const FEEDS = 'https://gagnaveita.vegagerdin.is/api/', PICTURES = 'https://www.vegagerdin.is/vgdata/vefmyndavelar/';
-const ask = (url) => fetch(url, { signal: AbortSignal.timeout(5000), cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': 300, '300-599': 60 } } });
+const ask = (url) => fetch(url, { signal: AbortSignal.timeout(3000), cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': 300, '300-599': 60 } } });
 const feed = async (name) => { try { const r = await ask(FEEDS + name), d = r.ok ? await r.json() : null; return Array.isArray(d) ? d : null; } catch { return null; } };
 const text = (value) => ({ element: (e) => { e.setInnerContent(value); } });
 
@@ -21,9 +21,10 @@ export async function onRequest({ request, env, next }) {
   const [page, weather, roads] = await Promise.all([env.ASSETS.fetch(new Request(url)), feed('vedur2014_1'), feed('faerd2017_1')]);
   let live;
   try { live = readings(weather, roads, Date.now()); } catch { live = readings(null, null, Date.now()); } // a feed that changed shape: the honest fallback, not an error page
-  const out = new HTMLRewriter();
+  const out = new HTMLRewriter().on('#board', { element: (e) => { e.setAttribute('data-live', live.live ? 'yes' : 'no'); } }); // 'no' hides the empty rows and tells live-check.mjs that this code ran
   if (live.summary) out.on('#summary', text(live.summary)).on('#checked', text(live.checked));
-  live.stops.forEach((s, i) => out.on(`#road-${i}`, { element: (e) => { e.setInnerContent(s.road); e.setAttribute('data-level', s.level); } }).on(`#wx-${i}`, text(s.weather)));
+  const level = (value) => ({ element: (e) => { e.setAttribute('data-level', value); } });
+  live.stops.forEach((s, i) => out.on(`#dot-${i}`, level(s.level)).on(`#stop-${i}`, level(s.level)).on(`#road-${i}`, text(s.road)).on(`#surface-${i}`, text(s.surface)).on(`#gust-${i}`, text(s.gust)).on(`#wx-${i}`, text(s.weather)));
   const res = new Response(page.body, page);
   res.headers.delete('ETag');
   return out.transform(res);

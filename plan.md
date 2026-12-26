@@ -5,7 +5,7 @@ Host the engine. Check: side-by-side with the local engine (`node ops/reports/si
 ## Next
 - SEARCH TEST 12-26 (owner "do all"): ONE page, godsatlas.com/iceland-ring-road/ (live road state, wind, cameras; functions/). Aim: "iceland road conditions" long tail; the official site ranks first.
   Judge in Search Console 2027-01-23: real clicks = plan 5 more; none = fix or delete. Build no other search page before that. Baseline 12-26: 3 impressions, 0 clicks. Rejected: cables plus ships (rivals exist, data non-commercial).
-  Open from review 7 (none blocks; next edit of site/src/lib/iceland.mjs): say "Marked closed" on a closed stop's own row; closed check on both languages plus "lokuð"; keep warnings on unknown roads.
+  12-26 19:37 UTC the whole road agency went down (feeds, site, cameras): page now says so in one line. Not kept: last good readings (add if outages repeat). Redesigned same day: ring sketch plus one-line rows.
 - OWNER: Cesium account "godsatlas" waits for the emailed 6-digit code (sign in at ion.cesium.com). Laptop test only until their terms allow a public site.
 - OWNER Ottawa said yes (commercial, credit, 60 s): apply for the camera access key ("Certificate Request Form", traffic.ottawa.ca), secret OTTAWA_CAMERA_CERTIFICATE.
   Before the key is used, Claude: pass the secret through the deploy, show "Contains information licensed under the Open Government Licence – City of Ottawa.", note MTO cameras and that the engine relays pictures.

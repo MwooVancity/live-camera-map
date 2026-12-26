@@ -15,7 +15,8 @@ export function pageProblems(path, status, html, launch) {
   const hidden = NOINDEX.test(html);
   if (launch === 'live' && hidden) p.push(`${path}: noindex meta while LAUNCH is live`);
   if (launch !== 'live' && status === 200 && !hidden) p.push(`${path}: no noindex meta while hidden`);
-  if (path === '/iceland-ring-road/' && !/Checked \d/.test(html)) p.push(`${path}: no live readings (the function did not run, or the road agency's feeds are down)`);
+  // the page's own code writes data-live (yes, or no when the road agency is down, as on 12-26): an outage there is not our fault
+  if (path === '/iceland-ring-road/' && !/data-live="(yes|no)"/.test(html)) p.push(`${path}: the function that adds live readings did not run`);
   return p;
 }
 export const frontDoorProblems = (status, location) => (status === 301 && location === FRONT_DOOR ? [] : [`/: expected 301 to ${FRONT_DOOR}, got ${status} ${location}`]);
