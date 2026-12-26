@@ -6,7 +6,7 @@ Host the engine. Check: side-by-side with the local engine (`node ops/reports/si
 - SEARCH TEST 12-26 (owner "do all"): ONE page, godsatlas.com/iceland-ring-road/ (live road state, wind, cameras; functions/). Aim: "iceland road conditions" long tail; the official site ranks first.
   Judge in Search Console 2027-01-23: real clicks = plan 5 more; none = fix or delete. Build no other search page before that. Baseline 12-26: 3 impressions, 0 clicks. Rejected: cables plus ships (rivals exist, data non-commercial).
   12-26 19:37 UTC the whole road agency went down (feeds, site, cameras): page now says so in one line. Not kept: last good readings (add if outages repeat). Wording nits left: review of 395523cf.
-- 12-26 flights 429 from 18:26 UTC: daily OpenSky quota spent, and our engine deploy wiped the saved planes. Fix (Mike ok): one shared copy per 95 s in our proxy, kept on a volume. After the quota resets: see planes on live, and still there after a deploy.
+- 12-26 flights refused 18:26 to 19:50+ UTC; one shared copy per 95 s live (run 52007047719; 11,195 planes, same copy for two places). Watch: does it last a day; an empty answer can replace the good copy; stand-in answers are not shared.
 - OWNER: Cesium account "godsatlas" waits for the emailed 6-digit code (sign in at ion.cesium.com). Laptop test only until their terms allow a public site.
 - OWNER Ottawa said yes (commercial, credit, 60 s): apply for the camera access key ("Certificate Request Form", traffic.ottawa.ca), secret OTTAWA_CAMERA_CERTIFICATE.
   Before the key is used, Claude: pass the secret through the deploy, show "Contains information licensed under the Open Government Licence – City of Ottawa.", note MTO cameras and that the engine relays pictures.
