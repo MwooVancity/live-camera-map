@@ -63,6 +63,7 @@ Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, 
 - Military 502 (12-22): not seen 12-23 (live /api/military 200, 105 aircraft; no adsb.lol error lines, run 51310865071; a keyless server curl timed out, cause not checked). GNSS 502 not re-checked. Desktop language button label mismatch (axe), not patched.
 
 ## Social media plan (12-24, from Gemini Deep Research + ChatGPT; nothing posted, no accounts yet)
+- 12-25 clip (research-private/video/, not for posting): harsh review rejected it twice (slow start, still cockpit, engine "unavailable" text, night). Next try: daylight flight over mountains, cockpit first.
 Risk, accepted by the owner: OpenSky's terms ask a written licence to put its live API into a product, non-profits too.
 OWNER 12-24 "whatever is laziest": no load rework and no video batch now; he shares the plain link first.
 Order when promoting: desktop readers first (the phone load is 14 MB), then clips, then phone creators. OWNER 12-24 "Just use it": OpenSky flights stay on and may be shown in posts; no written permission yet (ticket 838418). Say so if OpenSky writes.
