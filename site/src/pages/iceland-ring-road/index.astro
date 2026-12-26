@@ -7,7 +7,7 @@ const terms = 'https://www.vegagerdin.is/vegagerdin/gagnasafn/vefthjonustur/term
 <Base title="Iceland Ring Road conditions today: ice, wind and cameras in driving order" description={`Road state, wind gusts and road temperature at ${STOPS.length} stops around Iceland's Route 1, in the order you drive them, with a road camera at each.`} route="/iceland-ring-road/" crumbs={[{ name: 'Iceland Ring Road', route: '/iceland-ring-road/' }]}>
   <h1>Iceland Ring Road conditions today</h1>
   <p id="summary" class="now">Live readings are not loading right now. Check the official map before you drive.</p>
-  <p><span id="checked"></span> This page can miss a closure. Before you set off, check <a href="https://umferdin.is/en" rel="noopener">the official road map</a> or phone 1777 in Iceland.</p>
+  <p><strong>We read {STOPS.length} stops, not the road between them.</strong> For closures, check <a href="https://umferdin.is/en" rel="noopener">the official road map</a> or phone 1777 in Iceland before you set off. <span id="checked"></span></p>
   <h2>{STOPS.length} stops in driving order</h2>
   <p>From Reykjavík along the south coast, around the east and north, and back. Going the other way? Read it from the bottom.</p>
   <ol class="stops">

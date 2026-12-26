@@ -19,7 +19,9 @@ export async function onRequest({ request, env, next }) {
   if (url.pathname !== '/iceland-ring-road/') return next();
   // a fresh request: the visitor's If-None-Match would answer 304 and keep yesterday's road state on their screen
   const [page, weather, roads] = await Promise.all([env.ASSETS.fetch(new Request(url)), feed('vedur2014_1'), feed('faerd2017_1')]);
-  const live = readings(weather, roads, Date.now()), out = new HTMLRewriter();
+  let live;
+  try { live = readings(weather, roads, Date.now()); } catch { live = readings(null, null, Date.now()); } // a feed that changed shape: the honest fallback, not an error page
+  const out = new HTMLRewriter();
   if (live.summary) out.on('#summary', text(live.summary)).on('#checked', text(live.checked));
   live.stops.forEach((s, i) => out.on(`#road-${i}`, { element: (e) => { e.setInnerContent(s.road); e.setAttribute('data-level', s.level); } }).on(`#wx-${i}`, text(s.weather)));
   const res = new Response(page.body, page);

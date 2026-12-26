@@ -14,14 +14,14 @@ test('fresh feeds become plain words', () => {
   const { stops, summary } = readings(wx(), roads(), now);
   assert.equal(stops[0].road, 'Slippery (reported 26 Dec, 10:41)');
   assert.equal(stops[0].weather, 'Air 0°C, road surface -3°C, wind 9 m/s, gusts 13 m/s (29 mph) at 17:50');
-  assert.match(summary, /^Ice, snow or slippery road on 22 of 22 Ring Road sections reported in the last 24 hours\. Strongest/);
+  assert.match(summary, /^Ice, snow or slippery road at 21 of our 21 stops\. Strongest/);
 });
-test('a closure anywhere on the Ring Road leads, even between stops; side roads do not count', () => {
-  const between = readings(wx(), [...roads(), road(1, 'Hringvegur: Biskupsháls', { AstandYfirbord: 'LOKAD', AstandLysingEn: 'Fine words' })], now).summary;
-  assert.match(between, /^Marked closed or impassable: Biskupsháls\./);
-  for (const [id, name] of [[904690037, 'Hvalfjarðargöng'], [814700037, 'Hvalfjarðargöng til suðurs'], [909060037, 'Ljósavatnsskarð'], [910020037, 'Mývatnsheiði'], [801100037, 'Vík'], [911040037, 'Egilsstaðir']])
-    assert.ok(readings(wx(), [...roads(), road(id, name, { AstandYfirbord: 'LOKAD' })], now).summary.startsWith(`Marked closed or impassable: ${name}.`), name);
-  for (const side of ['Hringvegur - Hvítá', 'Mjóafjarðarvegur: Hringvegur - Brekka']) assert.match(readings(wx(), [...roads(), road(1, side, { AstandYfirbord: 'OFAERT_VEDUR' })], now).summary, /^Ice, snow or slippery road on 22 of 22/, side);
+test('a closed stop leads; the words cover the stops only, and the page says so', () => {
+  const r = roads(); r.find((x) => x.IdButur === STOPS[3].road[0]).AstandYfirbord = 'LOKAD';
+  assert.match(readings(wx(), [...r, road(1, 'Hringvegur: X')], now).summary, /^Marked closed or impassable: Reynisfjall\. Ice, snow or slippery road at 20 of our 21 stops\./);
+  assert.match(readFileSync('dist/iceland-ring-road/index.html', 'utf8'), /We read 21 stops, not the road between them\.<\/strong> For closures, check <a/);
+  assert.match(readings(wx(), roads().slice(0, 2), now).summary, /at 1 of our 21 stops; 20 with no report\./, 'silent stops are counted');
+  assert.equal(readings(wx(), roads(), now).checked, 'Checked 26 Dec, 18:00 Iceland time (road reports published 17:52).');
 });
 test('the page never claims that nothing is closed or that the road is open', () => {
   for (const o of [{}, { AstandYfirbord: 'GREIDFAERT', AstandLysingEn: 'Easily passable' }]) assert.doesNotMatch(readings(wx(), roads(o), now).summary, /none|open|clos|clear/i);
@@ -55,7 +55,7 @@ test('old, future, null, unknown, broken or missing data is never shown as a rea
     assert.doesNotMatch(out.summary ?? '', /slippery|gusts|surface:/);
     for (const s of out.stops) assert.deepEqual([s.road, s.weather, s.level], [NO_ROAD, NO_WX, 'none']);
   }
-  assert.match(readings(wx(), null, now).summary, /^Road reports are not loading: check the official map/);
+  assert.match(readings(wx(), null, now).summary, /^Road reports are not loading\./);
   assert.match(readings(wx({ Vindhvida: null }), null, now).summary, /^Road reports are not loading/);
 });
 test('the function serves listed cameras only and fills every slot the built page has', async () => {

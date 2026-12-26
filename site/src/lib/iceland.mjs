@@ -45,12 +45,6 @@ function sectionLevel(r, now) {
   if (!recent(Date.parse(r.DagsSkrad), now, 24)) return 'none';
   return Object.hasOwn(LEVEL, r.AstandYfirbord) && EXTRA.includes(r.AstandVidbotaruppl) ? LEVEL[r.AstandYfirbord] : 'odd';
 }
-// Ring Road sections the agency names without "Hringvegur": the Hvalfjordur tunnel (both ways), Ljosavatnsskard, Myvatnsheidi, Vik,
-// Egilsstadir town (by its name and place in the list; not checked on a map, and one closure too many is the safe side)
-const ALSO = [904690037, 814700037, 909060037, 910020037, 801100037, 911040037];
-const onRingRoad = (r) => /^Hringvegur(?!\s+-)/.test(r?.FulltNafnButs) || ALSO.includes(r?.IdButur) || STOPS.some((s) => s.road.includes(r?.IdButur)); // "Hringvegur - Hvítá" is a side road
-const sectionName = (r) => r.FulltNafnButs.replace(/^Hringvegur\s*[.:]*\s*(um\s+)?/, '');
-
 const reported = (t, now) => (recent(t, now, 24) ? when(t) : Number.isNaN(t) ? 'date unknown' : whenOld(t));
 
 // weather, roads: the feeds as parsed, or null when one did not answer. Old readings are dropped, never shown as today's.
@@ -66,20 +60,20 @@ export function readings(weather, roads, now) {
       road: level === 'none' ? NO_ROAD : `${r.AstandLysingEn || r.AstandLysing || 'See the official map'} (reported ${reported(Date.parse(r.DagsSkrad), now)})${r.FrkvLysingEn ? `. Roadworks: ${r.FrkvLysingEn}` : ''}`,
       weather: parts.length ? `${parts.join(', ')} at ${when(at).slice(-5)}` : NO_WX };
   });
-  // Closures are looked for on every section we know, not only at the stops. The page names what it finds and never says the road is
-  // open or that nothing is closed: two reviews (12-26) found ways such a sentence goes wrong. Do not add one.
-  const sections = (roads ?? []).filter(onRingRoad).map((r) => ({ name: sectionName(r), level: sectionLevel(r, now) }));
-  const of = (l) => sections.filter((x) => x.level === l), names = (l) => [...new Set(of(l).map((x) => x.name))].join('; ');
-  const icy = of('icy').length, known = icy + of('ok').length;
+  // The words cover these stops only, and never say the road is open or that nothing is closed. Four reviews (12-26) broke every try at
+  // more: any list of the whole Ring Road made from section names had holes. Do not add one.
+  const of = (l) => stops.filter((s) => s.level === l), names = (l) => of(l).map((s) => s.name).join(', ');
+  const icy = of('icy').length, silent = of('none').length;
   const top = (k, sign) => stops.filter((s) => s[k] !== null).sort((a, b) => sign * (a[k] - b[k]))[0];
   const windiest = top('gust', -1), coldest = top('surface', 1);
   const summary = [
     names('closed') && `Marked closed or impassable: ${names('closed')}.`,
     names('odd') && `Unusual report, see the official map: ${names('odd')}.`,
-    known && `Ice, snow or slippery road on ${icy} of ${known} Ring Road sections reported in the last 24 hours.`,
-    !sections.some((x) => x.level !== 'none') && (windiest || coldest) && 'Road reports are not loading: check the official map for closures.',
-    windiest && `Strongest gusts at our stops: ${windiest.name}, ${wind(windiest.gust)}.`,
+    silent < stops.length && `Ice, snow or slippery road at ${icy} of our ${stops.length} stops${silent ? `; ${silent} with no report` : ''}.`,
+    silent === stops.length && (windiest || coldest) && 'Road reports are not loading.',
+    windiest && `Strongest gusts: ${windiest.name}, ${wind(windiest.gust)}.`,
     coldest && `Coldest road surface: ${coldest.name}, ${degrees(coldest.surface)}.`,
   ].filter(Boolean).join(' ') || null;
-  return { stops, summary, checked: `Checked ${when(now)} Iceland time.` };
+  const published = Math.max(...(roads ?? []).map((r) => Date.parse(r?.DagsKeyrtUt)).filter((t) => recent(t, now, 3)));
+  return { stops, summary, checked: `Checked ${when(now)} Iceland time${Number.isFinite(published) ? ` (road reports published ${when(published).slice(-5)})` : ''}.` };
 }
