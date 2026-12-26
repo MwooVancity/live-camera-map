@@ -42,10 +42,10 @@ const reported = (t, now) => (recent(t, now, 24) ? when(t) : Number.isNaN(t) ? '
 function report(r, now) {
   if (!r || !recent(Date.parse(r.DagsKeyrtUt), now, 3)) return { level: 'none' };
   const words = r.AstandLysingEn || r.AstandLysing || 'See the official map', notes = [r.FrkvLysingEn || r.FrkvLysing, r.AsthungiLysingEn || r.AsthungiLysing].filter(Boolean);
-  const closed = /^(LOKAD|OFAERT)/.test(r.AstandYfirbord) || r.AstandVidbotaruppl === 'ALLUR_AKSTUR_BANN' || /closed|impassable/i.test([words, ...notes].join(' '));
+  const closed = /^(LOKAD|OFAERT)/.test(r.AstandYfirbord) || r.AstandVidbotaruppl === 'ALLUR_AKSTUR_BANN' || /closed|impassable|lokað|ófær/i.test([words, ...notes].join(' '));
   if (!closed && (!recent(Date.parse(r.DagsSkrad), now, 24) || ['OTHEKKT', 'EKKI_I_THJONUSTU'].includes(r.AstandYfirbord))) return { level: 'none' }; // an old closure stays, with its date
-  const plain = r.AstandYfirbord === 'GREIDFAERT' && !r.AstandVidbotaruppl && words === 'Easily passable' && !notes.length;
-  const said = words === 'Easily passable' && !plain ? `${words}, with a warning on the official map` : words;
+  const plain = r.AstandYfirbord === 'GREIDFAERT' && !r.AstandVidbotaruppl && words === 'Easily passable' && !notes.length && !r.FrkvAudkenni && !r.AsthungiAudkenni;
+  const said = words !== 'Easily passable' || plain ? words : closed ? 'Marked closed' : `${words}, with a warning on the official map`;
   return { level: closed ? 'closed' : plain ? 'ok' : 'care', words: said, text: `${[said, ...notes].join('. ')} (reported ${reported(Date.parse(r.DagsSkrad), now)})` };
 }
 const unique = (list) => [...new Set(list)];
@@ -59,21 +59,17 @@ export function readings(weather, roads, now) {
     const level = ['closed', 'care', 'none', 'ok'].find((l) => got.some((g) => g.level === l)), silent = got.every((g) => g.level === 'none');
     const [air, surface, speed, gust] = [num(w?.Hiti, -60, 40), num(w?.Veghiti, -60, 70), num(w?.Vindhradi, 0, 100), num(w?.Vindhvida, 0, 100)].map((v) => (fresh ? v : null));
     const parts = [air !== null && `Air ${degrees(air)}`, surface !== null && `road surface ${degrees(surface)}`, speed !== null && `wind ${Math.round(speed)} m/s`, gust !== null && `gusts ${wind(gust)}`].filter(Boolean);
-    return { ...s, gust, surface, level,
+    return { ...s, level,
       words: silent ? null : unique(got.map((g) => g.words ?? NO_ROAD)).join(' / '), road: silent ? NO_ROAD : unique(got.map((g) => g.text ?? NO_ROAD)).join(' / other direction: '),
       weather: parts.length ? `${parts.join(', ')} at ${when(at).slice(-5)}` : NO_WX };
   });
-  // These stops only, and never that the road is open or that nothing is closed: any list of the whole Ring Road had holes. Do not add one.
+  // No "strongest" or "coldest": a silent station could be the worst one (sixth review). These stops only, and never that the road is open or that nothing is closed: any list of the whole Ring Road had holes. Do not add one.
   const said = stops.filter((s) => s.words), closed = stops.filter((s) => s.level === 'closed'), silent = stops.length - said.length;
   const counts = unique(said.map((s) => s.words)).map((w) => ({ w, n: said.filter((s) => s.words === w).length })).sort((x, y) => y.n - x.n);
-  const top = (k, sign) => stops.filter((s) => s[k] !== null).sort((a, b) => sign * (a[k] - b[k]))[0];
-  const windiest = top('gust', -1), coldest = top('surface', 1);
   const summary = [
     closed.length && `Marked closed or impassable: ${closed.map((s) => s.name).join(', ')}.`,
     said.length && `Road agency reports at our ${stops.length} stops: ${counts.map((c) => `${c.w} (${c.n})`).join(', ')}${silent ? `, no report (${silent})` : ''}.`,
-    !said.length && (windiest || coldest) && 'Road reports are not loading.',
-    windiest && `Strongest gusts: ${windiest.name}, ${wind(windiest.gust)}.`,
-    coldest && `Coldest road surface: ${coldest.name}, ${degrees(coldest.surface)}.`,
+    !said.length && stops.some((s) => s.weather !== NO_WX) && 'Road reports are not loading.',
   ].filter(Boolean).join(' ') || null;
   const published = Math.max(...(roads ?? []).map((r) => Date.parse(r?.DagsKeyrtUt)).filter((t) => recent(t, now, 3)));
   return { stops, summary, checked: `Checked ${when(now)} Iceland time${Number.isFinite(published) ? ` (road reports published ${when(published).slice(-5)})` : ''}.` };

@@ -14,7 +14,7 @@ test('fresh feeds become plain words', () => {
   const { stops, summary } = readings(wx(), roads(), now);
   assert.equal(stops[0].road, 'Slippery (reported 26 Dec, 10:41)');
   assert.equal(stops[0].weather, 'Air 0°C, road surface -3°C, wind 9 m/s, gusts 13 m/s (29 mph) at 17:50');
-  assert.match(summary, /^Road agency reports at our 21 stops: Slippery \(21\)\. Strongest/);
+  assert.match(summary, /^Road agency reports at our 21 stops: Slippery \(21\)\.$/);
 });
 test('a closed stop leads; the words cover the stops only, and the page says so', () => {
   const r = roads(); r.find((x) => x.IdButur === STOPS[3].road[0]).AstandYfirbord = 'LOKAD'; r.find((x) => x.IdButur === STOPS[4].road[0]).AstandLysingEn = 'Snow';
@@ -46,24 +46,26 @@ test('two directions: both are shown when they differ, and a good one never spea
 test('the agency is quoted; only a plain "Easily passable" with nothing attached gets the good colour', () => {
   const fine = { AstandYfirbord: 'GREIDFAERT', AstandLysingEn: 'Easily passable' };
   const cases = [[{ AstandLysingEn: 'Easily passable/blowing snow', AstandVidbotaruppl: 'SKAFRENNINGUR' }, 'care'], [{ AstandVidbotaruppl: 'THOKA' }, 'care'], [{ AstandVidbotaruppl: 'NEW' }, 'care'], [{ AstandYfirbord: 'FLOD', AstandLysingEn: 'Flooded' }, 'care'], [{ AstandYfirbord: null }, 'care'],
-    [{ AstandLysingEn: 'Closed' }, 'closed'], [{ FrkvLysingEn: 'Road closed, bridge out' }, 'closed'], [{ FrkvLysing: 'Vegavinna' }, 'care'], [{ AsthungiLysingEn: 'Axle weight limit 7 tons' }, 'care']];
+    [{ AstandLysingEn: 'Closed' }, 'closed'], [{ FrkvLysingEn: 'Road closed, bridge out' }, 'closed'], [{ FrkvLysing: 'Vegurinn er lokaður' }, 'closed'], [{ FrkvLysing: 'Vegavinna' }, 'care'], [{ FrkvAudkenni: 'X' }, 'care'], [{ AstandYfirbord: 'LOKAD' }, 'closed'], [{ AsthungiLysingEn: 'Axle weight limit 7 tons' }, 'care']];
   for (const [o, level] of cases) {
     const out = readings(wx(), roads({ ...fine, ...o }), now);
     assert.equal(out.stops[3].level, level, JSON.stringify(o));
     for (const k of ['AstandLysingEn', 'FrkvLysingEn', 'FrkvLysing', 'AsthungiLysingEn']) if (o[k]) assert.ok(out.stops[3].road.includes(o[k]), o[k]);
+    if (level === 'closed') assert.match(out.summary, /^Marked closed or impassable: Hellisheiði/);
     assert.doesNotMatch(out.summary, /Easily passable \(/, 'the headline never counts a road with a warning as plain');
     if (o.AstandLysingEn) assert.ok(out.summary.includes(`${o.AstandLysingEn} (21)`));
   }
 });
 test('old, future, null, unknown, broken or missing data is never shown as a reading', () => {
   const bad = { Hiti: -999, Veghiti: null, Vindhradi: -1, Vindhvida: '9' };
+  assert.doesNotMatch(readings(wx(), roads(), now).summary, /strongest|gust|cold|wind/i, 'a silent station could be the worst: no superlatives');
   const cases = [[null, null], [[], []], [[null], [null]], [wx({ Dags: '25.12.2026 17:50:00' }), roads({ DagsKeyrtUt: '2026-12-25T17:00:00Z' })], [wx({ Dags: '27.12.2026 17:50:00' }), roads({ DagsSkrad: '2025-08-01T10:00:00Z' })], [wx({ Dags: 'x' }), roads({ DagsSkrad: null })], [wx({ Dags: 'x' }), roads({ DagsSkrad: '2026-12-28T10:00:00Z' })], [wx(bad), roads({ AstandYfirbord: 'OTHEKKT' })]];
   for (const [w, r] of cases) {
     const out = readings(w, r, now);
-    assert.doesNotMatch(out.summary ?? '', /reports at|gusts|surface:/);
+    assert.doesNotMatch(out.summary ?? '', /reports at/);
     for (const s of out.stops) assert.deepEqual([s.road, s.weather, s.level], [NO_ROAD, NO_WX, 'none']);
   }
-  assert.match(readings(wx(), null, now).summary, /^Road reports are not loading\./);
+  assert.match(readings(wx(), null, now).summary, /^Road reports are not loading\.$/);
   assert.match(readings(wx({ Vindhvida: null }), null, now).summary, /^Road reports are not loading/);
 });
 test('the function serves listed cameras only and fills every slot the built page has', async () => {
