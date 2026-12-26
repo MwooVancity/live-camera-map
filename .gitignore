@@ -38,3 +38,4 @@ ops/reports/layer-walk/
 !.env.example
 ops/reports/side-by-side/
 ops/reports/*.log
+.wrangler/

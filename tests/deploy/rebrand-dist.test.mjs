@@ -457,6 +457,7 @@ test('loading text, robots file and model caching', async () => {
   const { readFileSync } = await import('node:fs');
   const out = m.rebrand('{"Loading Google 3D Tiles...":"Chargement de Google 3D Tiles"};t("Loading Google 3D Tiles...")');
   assert.equal(out, '{"Loading the map...":"Loading the map..."};t("Loading the map...")');
+  assert.doesNotMatch(m.rebrand('{`Initializing photorealistic world...`:`Fotorealistische Welt wird initialisiert...`,`a`:`b`};<p>Initializing photorealistic world...</p>'), /otoreal/);
   assert.equal(m.ROBOTS_TXT, 'User-agent: *\nAllow: /\n');
   const nginx = readFileSync(new URL('../../ops/proxy/nginx.allowlist.conf', import.meta.url), 'utf8');
   assert.match(nginx, /\/robots\[\.\]txt/);

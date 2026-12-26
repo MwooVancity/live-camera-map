@@ -2,7 +2,7 @@
 // Fetches a few real pages ONE AT A TIME, no retries. Usage: node ops/deploy/live-check.mjs [base] (env LAUNCH: "live" or not)
 import { fileURLToPath } from 'node:url';
 
-export const PAGES = ['/sources/', '/about/', '/privacy/'];
+export const PAGES = ['/sources/', '/about/', '/privacy/', '/iceland-ring-road/'];
 export const FRONT_DOOR = 'https://live.godsatlas.com/'; // "/" forwards to the engine (site/public/_redirects)
 export const MISSING = '/live-check-no-such-page-404/';
 const BRAND = /god.?s\s*eye/i; // covers text, attributes and iframe title="..."

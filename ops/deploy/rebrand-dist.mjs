@@ -101,8 +101,11 @@ BRAND.push([/&&String\(([\w$]+)\)\.startsWith\((?:[\w$]+|(["'`])news:\2)\)/g, (c
 // checker 12-23: built language files write their values in backticks, so the tagline stayed old in 13 languages. Any quote, either case.
 BRAND.push([/((["'`])(Live planes, ships and cameras|LIVE PLANES, SHIPS AND CAMERAS|SIMULATED — no live traffic data|Simulated \(no live traffic data\)|LIVE · S2 Underground|Reconnecting for live updates)\2\s*:\s*)(["'`])(?:\\[\s\S]|(?!\4)[^\\])*\4/g, '$1$4$3$4']);
 // 12-23 (rival check): the loading screen promised Google 3D tiles, which this map never loads. Values first, then the key.
-BRAND.push([/("Loading Google 3D Tiles\.\.\.":)"(?:[^"\\]|\\.)*"/g, '$1"Loading the map..."']);
-BRAND.push([/Loading Google 3D Tiles\.\.\./g, 'Loading the map...']);
+// 12-26: the first line promised a photorealistic world too, and the old value rule read double quotes only.
+for (const [old, now] of [['Loading Google 3D Tiles', 'Loading the map...'], ['Initializing photorealistic world', 'Live flights, ships, satellites, cameras and weather on one 3D globe. Loading...']]) BRAND.push(
+  [new RegExp(`((["'\`])${old}\\.\\.\\.\\2\\s*:\\s*)(["'\`])(?:\\\\[\\s\\S]|(?!\\3)[^\\\\])*\\3`, 'g'), `$1$3${now}$3`],
+  [new RegExp(`${old}\\.\\.\\.`, 'g'), now],
+);
 // 12-23 (finger test): the card calls every `value` "Index" (an air-quality word), so a river level read "INDEX 4.46".
 BRAND.push([/(basin:([\w$]+)\((["'`])Basin\3\),value:\2\()(["'`])Index\4\)/g, '$1"Reading"/*ga-reading*/)']);
 BRAND.push([/\(\(([\w$]+)=([\w$]+)\.pins\)==null\?void 0:\1\.length\)>0&&\2\.pins\.every\(\(?([\w$]+)\)?=>\3\.precision===(["'`])country\4\)/g, '!1/*ga-news-pins*/']);

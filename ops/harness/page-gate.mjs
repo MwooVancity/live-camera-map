@@ -1,5 +1,5 @@
 // Page gate over the BUILT site. Usage: node ops/harness/page-gate.mjs [distDir]
-// Checks: no agency camera picture or video on a page, block proof (data-block needs data-source + data-asof).
+// Checks: no picture or video from another host on a page (the Iceland page passes on CC BY 4.0 pictures through our own host: functions/iceland-ring-road), block proof (data-block needs data-source + data-asof).
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';

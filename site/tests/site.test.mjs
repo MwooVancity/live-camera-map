@@ -1,4 +1,4 @@
-// The kept site: three text pages, a 404, and redirects to the engine. Run `npm run build` first.
+// The kept site: three text pages, one search page (iceland.test.mjs), a 404, and redirects to the engine. Run `npm run build` first.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -8,7 +8,7 @@ import { DIST, SITE_URL, readPages, titleOf, sitemapViolations } from './helpers
 import { pageList, buildSitemap } from '../src/lib/pages.mjs';
 import { fitDesc } from '../src/lib/meta.mjs';
 
-const pages = readPages(), KEPT = ['/404/', '/about/', '/privacy/', '/sources/'];
+const pages = readPages(), KEPT = ['/404/', '/about/', '/iceland-ring-road/', '/privacy/', '/sources/'];
 const redirects = readFileSync('public/_redirects', 'utf8').split(/\r?\n/).filter((x) => x.startsWith('/')).map((x) => x.split(/\s+/));
 
 test('only the kept pages are built', () => assert.deepEqual([...pages.keys()].sort(), KEPT));

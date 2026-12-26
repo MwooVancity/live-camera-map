@@ -1,0 +1,37 @@
+---
+// One search page (owner 12-26, "do all"): a test of search traffic. Judge it in Search Console before building another.
+import Base from '../../layouts/Base.astro';
+import { STOPS, NO_ROAD, NO_WX } from '../../lib/iceland.mjs';
+const terms = 'https://www.vegagerdin.is/vegagerdin/gagnasafn/vefthjonustur/terms-and-conditions';
+---
+<Base title="Iceland Ring Road conditions today: ice, wind and cameras in driving order" description={`Road state, wind gusts and road temperature at ${STOPS.length} stops around Iceland's Route 1, in the order you drive them, with a road camera at each.`} route="/iceland-ring-road/" crumbs={[{ name: 'Iceland Ring Road', route: '/iceland-ring-road/' }]}>
+  <h1>Iceland Ring Road conditions today</h1>
+  <p id="summary" class="now">Live readings are not loading right now. Check the official map before you drive.</p>
+  <p><span id="checked"></span> Before you set off, check <a href="https://umferdin.is/en" rel="noopener">the official road map</a> or phone 1777 in Iceland: roads change faster than any page.</p>
+  <h2>{STOPS.length} stops in driving order</h2>
+  <p>From Reykjavík along the south coast, around the east and north, and back. Going the other way? Read it from the bottom.</p>
+  <ol class="stops">
+    {STOPS.map((s, i) => <li>
+      <h3>{s.name} <span class="where">{s.where}</span></h3>
+      <p id={`road-${i}`} class="road" data-level="none">{NO_ROAD}</p>
+      <p id={`wx-${i}`}>{NO_WX}</p>
+      <details><summary>See the camera</summary><img loading="lazy" width="640" height="480" src={`/iceland-ring-road/cam/${s.cam}.jpg`} alt={`Latest road camera picture at ${s.name}, ${s.where}`} /></details>
+    </li>)}
+  </ol>
+  <p>A black picture usually means it is dark there. In midwinter that is most of the day.</p>
+  <h2>Where this comes from</h2>
+  <p>Road state, weather and pictures: Icelandic Road and Coastal Administration (Vegagerðin), obtained at the time shown, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> (<a href={terms} rel="noopener">terms</a>). We chose the stops, matched each to a nearby weather station and its road section, and rounded the numbers. The agency does not endorse this page.</p>
+</Base>
+<style>
+  .now { font-size:1.15rem; font-weight:600; }
+  .stops { list-style:none; padding:0; display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr)); align-items:start; }
+  .stops li { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px 16px; }
+  .stops h3 { margin:0 0 6px; }
+  .where { display:block; font-size:.9rem; font-weight:400; opacity:.75; }
+  .stops p { margin:4px 0; }
+  .road { font-weight:600; border-left:4px solid var(--field); padding-left:10px; }
+  .road[data-level="ok"] { border-color:var(--link); }
+  .road[data-level="icy"] { border-color:var(--warn); }
+  .road[data-level="closed"] { border-color:var(--bad); }
+  .stops img { width:100%; height:auto; display:block; border-radius:6px; background:#000; }
+</style>

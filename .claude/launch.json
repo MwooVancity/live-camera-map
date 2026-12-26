@@ -16,8 +16,8 @@
     },
     {
       "name": "site-dist",
-      "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "4321", "--directory", "site/dist"],
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["--yes", "wrangler", "pages", "dev", "site/dist", "--port", "4321", "--compatibility-date", "2026-12-01"],
       "port": 4321
     }
   ]

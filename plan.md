@@ -3,6 +3,8 @@
 Host the engine. Check: side-by-side with the local engine (`node ops/reports/side-by-side.mjs`). Rules: CLAUDE.md. History: git.
 
 ## Next
+- SEARCH TEST 12-26 (owner "do all"): ONE page, godsatlas.com/iceland-ring-road/ (live road state, wind, cameras; functions/). Aim: "iceland road conditions" long tail; the official site ranks first.
+  Judge in Search Console 2027-01-23: real clicks = plan 5 more; none = fix or delete. Build no other search page before that. Baseline 12-26: 3 impressions, 0 clicks. Rejected: cables plus ships (rivals exist, data non-commercial).
 - OWNER Ottawa said yes (commercial, credit, 60 s): apply for the camera access key ("Certificate Request Form", traffic.ottawa.ca), secret OTTAWA_CAMERA_CERTIFICATE.
   Before the key is used, Claude: pass the secret through the deploy, show "Contains information licensed under the Open Government Licence – City of Ottawa.", note MTO cameras and that the engine relays pictures.
 - OWNER 12-24: Atlas Monitor (hosted World Monitor) removed and deleted (server, address, GitHub copy, PC folder, Analytics property). Only the God's Eye View map is hosted.
@@ -54,7 +56,6 @@ Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, 
 - 12-22 38 licence rows added for engine 12-18 (4 with owner-page quotes, the rest engine notes: read owners' pages before ads; DGT Spain non-commercial). Deploy 51116103179: 429 /api/flights, identity and visitor journey skipped.
 - 12-22 live, phone size: Spain, Illinois, Singapore camera pins show (7,350 total). Illinois picture answered 403 by our proxy though its row allows use; /api/terrain/heights answered 502 and 429. Not tapped, not compared with the engine.
 - 12-22 NOT caught by my tests: on a phone the search box's keyboard hides the Layers tab and it shows no full layer list (owner got stuck); Tools/Authoring panels draw over the layer list (not compared with engine); flights once said "Updated 4 h ago". Fix per rule 6 as changed 12-22.
-- 12-22 first lost-visitor test (emulated phone): camera picture takes 12+ taps; Tools/Authoring boxes show layer rows through them (engine boxes are solid); globe button is not "back to start"; random "LOAD FAILED"; "GEV news" label shows (brand).
 - Open engine-update work (backlog): ops/engine-needs.md.
 - 12-22 full phone pass (emulated; agent scratchpad/visitor): 429 flights; chat 403; Tools boxes over list; name+Enter flies to wrong place (engine too); London cameras empty; landscape layout broken; military+GNSS 502; traffic "SIMULATED".
 - 12-22 camera pictures: only rows with image allowed are served (USGS, Iceland, Hong Kong); Luxembourg, Illinois, Spain, Singapore stay closed (image unverified, no owner approval). USGS pictures pass (deploy 51154673410; usgs-hivis-AK_Klehini answered 200 image/jpeg). Gap check red: 429 /api/flights; identity and journey skipped.
@@ -63,7 +64,7 @@ Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, 
 - Military 502 (12-22): not seen 12-23 (live /api/military 200, 105 aircraft; no adsb.lol error lines, run 51310865071; a keyless server curl timed out, cause not checked). GNSS 502 not re-checked. Desktop language button label mismatch (axe), not patched.
 
 ## Social media plan (nothing posted, no accounts yet)
-- VIDEOS (12-26): plan, rules and steps live only in research-private/VIDEO-RECIPE.txt. Owner rejected every video so far ("globe videos look like shit"). Next: recording tool, then 3 test videos.
+- VIDEOS (12-26): plan, rules and steps live only in research-private/VIDEO-RECIPE.txt. Owner rejected every video so far ("globe videos look like shit"). Next: owner films his own phone, no recording tool.
 Risk, accepted by the owner: OpenSky's terms ask a written licence to put its live API into a product, non-profits too.
 OWNER 12-24 "whatever is laziest": no load rework and no video batch now; he shares the plain link first.
 Order when promoting: desktop readers first (the phone load is 14 MB), then clips, then phone creators. OWNER 12-24 "Just use it": OpenSky flights stay on and may be shown in posts; no written permission yet (ticket 838418). Say so if OpenSky writes.
