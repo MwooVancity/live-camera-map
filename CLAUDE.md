@@ -31,8 +31,5 @@ Status page (owner 12-24; private, only Mike can open it): https://claude.ai/art
 e66f15f6-91d4-4210-b322-368a2780db99. Every open problem and each layer's state; update it after every deploy or fix.
 A daily scheduled task (gods-atlas-status-refresh) refreshes it.
 
-Videos and social posts: follow "Social media plan" in plan.md; change the plan there first.
-Marketing skills (coreyhaines31/marketingskills, installed for this project 12-24): use marketing-skills:launch, :social and :video for that work.
-Rules 1-5 above and plan.md win over them.
-
-"Make the video" / "next video": follow research-private/VIDEO-RECIPE.txt exactly (laptop only).
+Videos ("make the video", "next video", "video N"): skill gods-atlas-video; the one video document is research-private/VIDEO-RECIPE.txt (laptop only).
+Other social posts: "Social media plan" in plan.md, with marketing-skills:launch and :social. Rules 1-5 above and plan.md win over skills.

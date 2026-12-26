@@ -62,12 +62,8 @@ Done for launch = every layer used as a lost visitor (CLAUDE.md 2) and helpful, 
 - 12-22 ENGINE FAULT, no good fix on our side: typing a place name and pressing Enter can fly somewhere else (engine does the same). "Back to start" exists: the top-left logo. London cameras: our env switch removed; dots only, pictures stay closed (unverified).
 - Military 502 (12-22): not seen 12-23 (live /api/military 200, 105 aircraft; no adsb.lol error lines, run 51310865071; a keyless server curl timed out, cause not checked). GNSS 502 not re-checked. Desktop language button label mismatch (axe), not patched.
 
-## Social media plan (12-24, from Gemini Deep Research + ChatGPT; nothing posted, no accounts yet)
-- 12-25 video: research-private/video/godsatlas-gap.mp4 (rebuild gap.py). OWNER: "get them addicted". Not harsh-reviewed; test: watching at 3 s.
-- 12-25 layer video ideas: research-private/2026-12-24-video-social-prompt.txt (end of file).
-- 12-25 debate winner (untested): "Your city is about to get a visitor" (live ship, send to a local): research-private/2026-12-25-debate-result.txt.
-- VIDEOS (owner 12-26): one faceless 20-30 s video per layer (41). Recipe + order: research-private/VIDEO-RECIPE.txt. Done: flights (video/006/006.mp4). 14-day TikTok+IG blitz in the recipe; first: cables. Nothing posted.
-- 12-25 ChatGPT: series "The World Has a Secret" (research-private/2026-12-25-chatgpt-social-ideas.txt). 60-idea bank + checklist: research-private/2026-12-25-video-idea-bank.txt ("Earth, Right Now").
+## Social media plan (nothing posted, no accounts yet)
+- VIDEOS (12-26): plan, rules and steps live only in research-private/VIDEO-RECIPE.txt. Owner rejected every video so far ("globe videos look like shit"). Next: recording tool, then 3 test videos.
 Risk, accepted by the owner: OpenSky's terms ask a written licence to put its live API into a product, non-profits too.
 OWNER 12-24 "whatever is laziest": no load rework and no video batch now; he shares the plain link first.
 Order when promoting: desktop readers first (the phone load is 14 MB), then clips, then phone creators. OWNER 12-24 "Just use it": OpenSky flights stay on and may be shown in posts; no written permission yet (ticket 838418). Say so if OpenSky writes.
