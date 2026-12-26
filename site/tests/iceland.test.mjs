@@ -48,13 +48,13 @@ test('two directions: both are shown when they differ, and a good one never spea
 test('the agency is quoted; only a plain "Easily passable" with nothing attached gets the good colour', () => {
   const fine = { AstandYfirbord: 'GREIDFAERT', AstandLysingEn: 'Easily passable' };
   const cases = [[{ AstandLysingEn: 'Easily passable/blowing snow', AstandVidbotaruppl: 'SKAFRENNINGUR' }, 'care'], [{ AstandVidbotaruppl: 'THOKA' }, 'care'], [{ AstandVidbotaruppl: 'NEW' }, 'care'], [{ AstandYfirbord: 'FLOD', AstandLysingEn: 'Flooded' }, 'care'], [{ AstandYfirbord: null }, 'care'],
-    [{ AstandLysingEn: 'Closed' }, 'closed'], [{ FrkvLysingEn: 'Road closed, bridge out' }, 'closed'], [{ FrkvLysing: 'Vegurinn er lokaður' }, 'closed'], [{ FrkvLysingEn: 'Road closure until further notice' }, 'closed'], [{ FrkvLysing: 'Lokun vegna veðurs' }, 'closed'], [{ FrkvLysing: 'Vegavinna' }, 'care'], [{ FrkvAudkenni: 'X' }, 'care'], [{ AstandYfirbord: 'LOKAD' }, 'closed'], [{ FrkvLysingEn: 'See map', FrkvLysing: 'Brúin er lokuð' }, 'closed'], [{ AstandYfirbord: 'OTHEKKT', AstandLysingEn: null, FrkvLysingEn: 'Danger of avalanche' }, 'care'], [{ AsthungiLysingEn: 'Axle weight limit 7 tons' }, 'care']];
+    [{ AstandLysingEn: 'Closed' }, 'closed'], [{ FrkvLysingEn: 'Road closed, bridge out' }, 'closed'], [{ FrkvLysing: 'Vegurinn er lokaður' }, 'closed'], [{ FrkvLysingEn: 'Road closure until further notice' }, 'closed'], [{ FrkvLysing: 'Lokun vegna veðurs' }, 'closed'], [{ FrkvLysing: 'Lokanir vegna veðurs' }, 'closed'], [{ FrkvLysingEn: 'Road is shut' }, 'care'], [{ FrkvLysingEn: 'No traffic allowed' }, 'care'], [{ FrkvLysing: 'Vegavinna' }, 'care'], [{ FrkvAudkenni: 'X' }, 'care'], [{ AstandYfirbord: 'LOKAD' }, 'closed'], [{ FrkvLysingEn: 'See map', FrkvLysing: 'Brúin er lokuð' }, 'closed'], [{ AstandYfirbord: 'OTHEKKT', AstandLysingEn: null, FrkvLysingEn: 'Danger of avalanche' }, 'care'], [{ AsthungiLysingEn: 'Axle weight limit 7 tons' }, 'care']];
   for (const [o, level] of cases) {
     const out = readings(wx(), roads({ ...fine, ...o }), now);
     assert.equal(out.stops[3].level, level, JSON.stringify(o));
     for (const k of ['AstandLysingEn', 'FrkvLysingEn', 'FrkvLysing', 'AsthungiLysingEn']) if (o[k] && !(k === 'FrkvLysing' && o.FrkvLysingEn)) assert.ok(out.stops[3].road.includes(o[k]), o[k]);
     if (level === 'closed') { assert.match(out.summary, /^Marked closed or impassable: Hellisheiði/); assert.match(out.stops[3].road, /closed|closure|lokað|lokun/i, 'the stop itself says it'); }
-    assert.doesNotMatch(out.summary, /Easily passable \(/, 'the headline never counts a road with a warning as plain');
+    if (!o.AstandLysingEn) assert.doesNotMatch(out.summary + out.stops[3].road, /passable(?! or|:)/, 'never passable beside a warning');
     if (o.AstandLysingEn) assert.ok(out.summary.includes(`${o.AstandLysingEn} (21)`));
   }
 });

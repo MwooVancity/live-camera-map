@@ -41,7 +41,7 @@ const reported = (t, now) => (recent(t, now, 24) ? (whenOld(t) === whenOld(now) 
 function report(r, now) {
   if (!r || !recent(Date.parse(r.DagsKeyrtUt), now, 3)) return { level: 'none' };
   const words = r.AstandLysingEn || r.AstandLysing || 'See the official map', notes = [r.FrkvLysingEn || r.FrkvLysing, r.AsthungiLysingEn || r.AsthungiLysing].filter(Boolean);
-  const shut = /closed|closure|impassable|loka[ðr]|lokuð|lokun|ófær/i;
+  const shut = /closed|closure|impassable|loka[ðnr]|lokuð|lokun|ófær/i;
   const closed = /^(LOKAD|OFAERT)/.test(r.AstandYfirbord) || r.AstandVidbotaruppl === 'ALLUR_AKSTUR_BANN' || shut.test([r.AstandLysing, r.AstandLysingEn, r.FrkvLysing, r.FrkvLysingEn, r.AsthungiLysing, r.AsthungiLysingEn].join(' '));
   const warned = notes.length > 0 || !!r.FrkvAudkenni || !!r.AsthungiAudkenni;
   if (!closed && !recent(Date.parse(r.DagsSkrad), now, 24)) return { level: 'none' }; // an old closure stays, with its date
@@ -49,7 +49,8 @@ function report(r, now) {
   if (unknown && !closed && !warned) return { level: 'none' };
   const plain = r.AstandYfirbord === 'GREIDFAERT' && !r.AstandVidbotaruppl && words === 'Easily passable' && !warned;
   const said = closed ? (unknown || words === 'Easily passable' ? 'Marked closed' : words)
-    : unknown ? `${NO_ROAD}, with a warning on the official map` : plain || (words !== 'Easily passable' && (notes.length || !warned)) ? words : `${words}, with a warning on the official map`;
+    : unknown ? `${NO_ROAD}, with a warning on the official map` : plain ? words : words === 'Easily passable' ? 'Warning attached, see the official map' // never "passable" beside a warning: the note may say shut in words we do not know
+    : warned && !notes.length ? `${words}, with a warning on the official map` : words;
   return { level: closed ? 'closed' : plain ? 'ok' : 'care', words: said, text: `${[closed && !shut.test([said, ...notes].join(' ')) && 'Marked closed', said, ...notes].filter(Boolean).join('. ')} (${reported(Date.parse(r.DagsSkrad), now)})` };
 }
 const unique = (list) => [...new Set(list)];
