@@ -6,6 +6,7 @@ on:
       - 'site/**'
       - 'data/**'
       - 'ops/**'
+      - 'functions/**'
       - '!ops/harness/failures.jsonl'
       - '!data/secret-scanning-check.json'
       - '!ops/engine-needs.md'
