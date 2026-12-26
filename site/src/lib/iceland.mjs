@@ -35,42 +35,43 @@ const stationTime = (s) => { const m = /^(\d\d)\.(\d\d)\.(\d{4}) (\d\d):(\d\d)/.
 const whenOld = (t) => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const recent = (t, now, hours) => now - t < hours * HOUR && t - now < HOUR / 2; // false for a missing, old or future time
 
-// The agency's state codes (all that its feed used on 2026-12-26). A code not listed here is never called open.
-const LEVEL = { GREIDFAERT: 'ok', HALKUBLETTIR: 'icy', HALKA: 'icy', FLUGHALT: 'icy', SNJOTHEKJA: 'icy', LOKAD: 'closed', OFAERT_VEDUR: 'closed', OFAERT_ANNAD: 'closed', OTHEKKT: 'none', EKKI_I_THJONUSTU: 'none' };
-const EXTRA = [null, undefined, '', 'SKAFRENNINGUR', 'THOKA', 'ELJAGANGUR', 'OTHEKKT']; // blowing snow, fog, snow showers, unknown
-const WORST = ['closed', 'odd', 'icy', 'none', 'ok']; // unknown beats fine: one good direction never speaks for the other
-function sectionLevel(r, now) {
-  if (!r || !recent(Date.parse(r.DagsKeyrtUt), now, 3)) return 'none';
-  if (r.AstandVidbotaruppl === 'ALLUR_AKSTUR_BANN' || LEVEL[r.AstandYfirbord] === 'closed') return 'closed'; // stays closed however long ago it was reported
-  if (!recent(Date.parse(r.DagsSkrad), now, 24)) return 'none';
-  return Object.hasOwn(LEVEL, r.AstandYfirbord) && EXTRA.includes(r.AstandVidbotaruppl) ? LEVEL[r.AstandYfirbord] : 'odd';
-}
 const reported = (t, now) => (recent(t, now, 24) ? when(t) : Number.isNaN(t) ? 'date unknown' : whenOld(t));
+
+// One row of the road feed. The agency's own words are quoted, never translated or ranked: five reviews (12-26) broke every try at that.
+// Only the colour is ours: 'closed' if the code, the ban or the words say so, 'ok' only for a plain "Easily passable" with nothing attached.
+function report(r, now) {
+  if (!r || !recent(Date.parse(r.DagsKeyrtUt), now, 3)) return { level: 'none' };
+  const words = r.AstandLysingEn || r.AstandLysing || 'See the official map', notes = [r.FrkvLysingEn || r.FrkvLysing, r.AsthungiLysingEn || r.AsthungiLysing].filter(Boolean);
+  const closed = /^(LOKAD|OFAERT)/.test(r.AstandYfirbord) || r.AstandVidbotaruppl === 'ALLUR_AKSTUR_BANN' || /closed|impassable/i.test([words, ...notes].join(' '));
+  if (!closed && (!recent(Date.parse(r.DagsSkrad), now, 24) || ['OTHEKKT', 'EKKI_I_THJONUSTU'].includes(r.AstandYfirbord))) return { level: 'none' }; // an old closure stays, with its date
+  const plain = r.AstandYfirbord === 'GREIDFAERT' && !r.AstandVidbotaruppl && words === 'Easily passable' && !notes.length;
+  const said = words === 'Easily passable' && !plain ? `${words}, with a warning on the official map` : words;
+  return { level: closed ? 'closed' : plain ? 'ok' : 'care', words: said, text: `${[said, ...notes].join('. ')} (reported ${reported(Date.parse(r.DagsSkrad), now)})` };
+}
+const unique = (list) => [...new Set(list)];
 
 // weather, roads: the feeds as parsed, or null when one did not answer. Old readings are dropped, never shown as today's.
 export function readings(weather, roads, now) {
   const stops = STOPS.map((s) => {
     const w = weather?.find((x) => x?.Nr === s.wx), at = stationTime(w?.Dags), fresh = recent(at, now, 3);
-    const got = s.road.map((id) => { const r = roads?.find((x) => x?.IdButur === id); return { r, level: sectionLevel(r, now) }; });
-    // where the two directions are split, the worse one is shown
-    const { r, level } = got.sort((a, b) => WORST.indexOf(a.level) - WORST.indexOf(b.level))[0];
+    // every row of every direction; a direction with no report is said, not hidden
+    const got = s.road.flatMap((id) => { const rows = (roads ?? []).filter((x) => x?.IdButur === id); return (rows.length ? rows : [null]).map((r) => report(r, now)); });
+    const level = ['closed', 'care', 'none', 'ok'].find((l) => got.some((g) => g.level === l)), silent = got.every((g) => g.level === 'none');
     const [air, surface, speed, gust] = [num(w?.Hiti, -60, 40), num(w?.Veghiti, -60, 70), num(w?.Vindhradi, 0, 100), num(w?.Vindhvida, 0, 100)].map((v) => (fresh ? v : null));
     const parts = [air !== null && `Air ${degrees(air)}`, surface !== null && `road surface ${degrees(surface)}`, speed !== null && `wind ${Math.round(speed)} m/s`, gust !== null && `gusts ${wind(gust)}`].filter(Boolean);
     return { ...s, gust, surface, level,
-      road: level === 'none' ? NO_ROAD : `${r.AstandLysingEn || r.AstandLysing || 'See the official map'} (reported ${reported(Date.parse(r.DagsSkrad), now)})${r.FrkvLysingEn ? `. Roadworks: ${r.FrkvLysingEn}` : ''}`,
+      words: silent ? null : unique(got.map((g) => g.words ?? NO_ROAD)).join(' / '), road: silent ? NO_ROAD : unique(got.map((g) => g.text ?? NO_ROAD)).join(' / other direction: '),
       weather: parts.length ? `${parts.join(', ')} at ${when(at).slice(-5)}` : NO_WX };
   });
-  // The words cover these stops only, and never say the road is open or that nothing is closed. Four reviews (12-26) broke every try at
-  // more: any list of the whole Ring Road made from section names had holes. Do not add one.
-  const of = (l) => stops.filter((s) => s.level === l), names = (l) => of(l).map((s) => s.name).join(', ');
-  const icy = of('icy').length, silent = of('none').length;
+  // These stops only, and never that the road is open or that nothing is closed: any list of the whole Ring Road had holes. Do not add one.
+  const said = stops.filter((s) => s.words), closed = stops.filter((s) => s.level === 'closed'), silent = stops.length - said.length;
+  const counts = unique(said.map((s) => s.words)).map((w) => ({ w, n: said.filter((s) => s.words === w).length })).sort((x, y) => y.n - x.n);
   const top = (k, sign) => stops.filter((s) => s[k] !== null).sort((a, b) => sign * (a[k] - b[k]))[0];
   const windiest = top('gust', -1), coldest = top('surface', 1);
   const summary = [
-    names('closed') && `Marked closed or impassable: ${names('closed')}.`,
-    names('odd') && `Unusual report, see the official map: ${names('odd')}.`,
-    silent < stops.length && `Ice, snow or slippery road at ${icy} of our ${stops.length} stops${silent ? `; ${silent} with no report` : ''}.`,
-    silent === stops.length && (windiest || coldest) && 'Road reports are not loading.',
+    closed.length && `Marked closed or impassable: ${closed.map((s) => s.name).join(', ')}.`,
+    said.length && `Road agency reports at our ${stops.length} stops: ${counts.map((c) => `${c.w} (${c.n})`).join(', ')}${silent ? `, no report (${silent})` : ''}.`,
+    !said.length && (windiest || coldest) && 'Road reports are not loading.',
     windiest && `Strongest gusts: ${windiest.name}, ${wind(windiest.gust)}.`,
     coldest && `Coldest road surface: ${coldest.name}, ${degrees(coldest.surface)}.`,
   ].filter(Boolean).join(' ') || null;
