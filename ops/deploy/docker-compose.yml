@@ -72,6 +72,7 @@ services:
         condition: service_healthy
     volumes:
       - ../proxy/nginx.allowlist.conf:/etc/nginx/nginx.conf:ro
+      - flights-cache:/var/cache/flights # last good planes outlive a deploy (12-26)
     ports:
       # The only published port, loopback only. A tunnel or host proxy connects here.
       - "127.0.0.1:8080:8080"
@@ -108,6 +109,7 @@ services:
 volumes:
   gev-cache:
   gev-logs:
+  flights-cache:
 
 # Ordinary bridge, not `internal`: GEV must reach the public weather/data APIs. It still has no published port.
 networks:

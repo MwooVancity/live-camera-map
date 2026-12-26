@@ -43,6 +43,7 @@ function configDifferences() {
   assert.match(PHONE_CUTS, /#ga-privacy\{left:calc\(50% \+ 56px\);top:40px\}/); // sideways: Privacy sits beside Close, never on the panel's title
   assert.match(read('ops/proxy/nginx.allowlist.conf'), /gzip_types [^;]*model\/gltf-binary/); // 3D models travel compressed
   if (read('ops/proxy/nginx.allowlist.conf').includes('https://static.cloudflareinsights.com')) out.push('owner:visit-counter');
+  if (read('ops/proxy/nginx.allowlist.conf').includes('proxy_cache flights;')) out.push('owner:shared-planes');
   if (read('ops/deploy/rebrand-dist.mjs').includes('shareTags(readFileSync(index')) out.push('owner:share-preview');
   if (read('ops/deploy/rebrand-dist.mjs').includes('${PHONE_TAP_SIZE}')) out.push('style:phone-tap-size');
   if (read('ops/deploy/rebrand-dist.mjs').includes('writeFileSync(join(dir, PHONE_HELP_FILE), PHONE_HELP_JS)')) out.push('owner:phone-help');

@@ -1,4 +1,4 @@
-// The REAL nginx running the repo's ops/proxy/nginx.allowlist.conf (three lines changed: port, upstream, log path) in front of a stub
+// The REAL nginx running the repo's ops/proxy/nginx.allowlist.conf (a few lines changed: port, upstream, paths) in front of a stub
 // that echoes the raw request line it receives. Needs an nginx binary: NGINX_BIN, else `nginx` on PATH. A missing binary FAILS (never a silent pass).
 // CI: tests.yml installs nginx with apt. Laptop: set NGINX_BIN to an nginx.exe. Run: node --test tests/security/real-nginx.test.mjs
 import test, { before, after } from 'node:test';
@@ -12,7 +12,7 @@ import net from 'node:net';
 
 const NGX = process.env.NGINX_BIN || 'nginx', PORT = 18480, UP = 18481;
 const dir = mkdtempSync(join(tmpdir(), 'nginx-allow-'));
-let proc, stub, hits = 0;
+let proc, stub, hits = 0, planes = null;
 const raw = (text) => new Promise((res) => { const s = net.connect(PORT, '127.0.0.1'); let d = ''; s.on('data', (c) => (d += c)); s.on('close', () => res(d)); s.on('error', () => res(d)); s.write(text); setTimeout(() => s.destroy(), 1500); });
 const get = async (path, method = 'GET') => { const d = await raw(`${method} ${path} HTTP/1.1\r\nHost: t\r\nConnection: close\r\n\r\n`); return { st: /^HTTP\/1\.1 (\d+)/.exec(d)?.[1], d }; };
 const enc = (u) => '/api/gbfs/' + encodeURIComponent(u); // exactly what the engine's bike share layer sends
@@ -21,9 +21,9 @@ before(async () => {
   for (const port of [PORT, UP]) await new Promise((ok, no) => { const c = net.connect(port, '127.0.0.1'); c.on('connect', () => { c.destroy(); no(new Error('port ' + port + ' is already in use: a leftover server would answer instead of this config')); }); c.on('error', ok); });
   for (const d of ['conf', 'logs', 'temp']) mkdirSync(join(dir, d), { recursive: true });
   let conf = readFileSync(new URL('../../ops/proxy/nginx.allowlist.conf', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
-  for (const [a, b] of [['listen 8080;', `listen ${PORT};`], ['proxy_pass http://172.31.250.2:4173;', `proxy_pass http://127.0.0.1:${UP};`], ['access_log /dev/stdout;', 'access_log logs/access.log;'], ['proxy_cache_path /var/cache/nginx/frames', 'proxy_temp_path temp/proxy; proxy_cache_path temp/frames']]) { assert.ok(conf.includes(a), 'conf line moved: ' + a); conf = conf.replace(a, b); }
+  for (const [a, b] of [['listen 8080;', `listen ${PORT};`], ['proxy_pass http://172.31.250.2:4173;', `proxy_pass http://127.0.0.1:${UP};`], ['access_log /dev/stdout;', 'access_log logs/access.log;'], ['proxy_cache_path /var/cache/nginx/frames', 'proxy_temp_path temp/proxy; proxy_cache_path temp/frames'], ['proxy_cache_path /var/cache/flights', 'proxy_cache_path temp/flights'], ['proxy_cache_valid 200 95s;', 'proxy_cache_valid 200 1s;']]) { assert.ok(conf.includes(a), 'conf line moved: ' + a); conf = conf.replaceAll(a, b); }
   writeFileSync(join(dir, 'conf/nginx.conf'), 'pid logs/nginx.pid;\nerror_log logs/error.log;\n' + conf);
-  stub = http.createServer((q, r) => { hits++; r.setHeader('x-raw-url', q.url); r.end('UPSTREAM'); }).listen(UP);
+  stub = http.createServer((q, r) => { hits++; r.setHeader('x-raw-url', q.url); if (planes && q.url.startsWith('/api/flights')) return planes(q, r); r.end('UPSTREAM'); }).listen(UP);
   execFileSync(NGX, ['-p', dir, '-c', 'conf/nginx.conf', '-t'], { stdio: 'pipe' }); // throws when the binary is missing or the config is bad
   proc = spawn(NGX, ['-p', dir, '-c', 'conf/nginx.conf', '-g', 'daemon off;'], { stdio: 'ignore' });
   await new Promise((r) => setTimeout(r, 1500));
@@ -59,6 +59,34 @@ test('real nginx: one camera picture is fetched once for two viewers, cache-bust
   const before = hits;
   for (const t of [1, 2]) assert.equal((await get('/api/cctv/frame/hk-cache?t=' + t)).st, '200');
   assert.equal(hits - before, 1);
+});
+test('real nginx: planes are asked for once for everyone, a refusal shows the last good copy, a regional stand-in is never kept', async () => {
+  const answer = (status, reason, body) => (q, r) => { r.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', Vary: 'Accept-Encoding', 'X-OpenSky-Auth-Reason': reason, 'x-asked-encoding': q.headers['accept-encoding'] ?? 'none' }); r.end(body); };
+  const ask = (q, enc = '') => raw(`GET /api/flights${q} HTTP/1.1\r\nHost: t\r\n${enc && `Accept-Encoding: ${enc}\r\n`}Connection: close\r\n\r\n`);
+  const expire = () => new Promise((r) => setTimeout(r, 2100));
+  try {
+    planes = answer(200, 'opensky_cooldown_regional_fallback', 'REGION'); // cold start into a refusal: nothing good to keep yet
+    assert.match(await ask('?lat=1&lon=1'), /REGION/);
+    planes = answer(200, 'oauth_ok', 'WORLD');
+    const before = hits;
+    for (const d of [await ask('?lat=1&lon=2'), await ask('?lat=50&lon=9'), await ask('')]) assert.match(d, /^HTTP\/1\.1 200 [\s\S]*x-asked-encoding: none[\s\S]*WORLD/);
+    assert.match(await ask('', 'gzip, br'), /^HTTP\/1\.1 200 /);
+    assert.equal(hits - before, 1, 'one request for four visitors, whatever they look at or accept');
+    await expire();
+    planes = answer(429, 'rate_limited', 'REFUSED');
+    assert.match(await ask('?lat=1&lon=2'), /^HTTP\/1\.1 200 [\s\S]*WORLD/);
+    planes = answer(200, 'opensky_cooldown_regional_fallback', 'REGION');
+    assert.match(await ask('?lat=1&lon=2'), /REGION/);
+    planes = answer(502, 'proxy_error', 'DOWN');
+    assert.match(await ask('?lat=70&lon=70'), /WORLD/, 'the stand-in did not replace the worldwide copy');
+    planes = answer(200, 'oauth_ok', 'NEWER');
+    assert.match(await ask(''), /NEWER/);
+    assert.match(await raw('POST /api/flights HTTP/1.1\r\nHost: t\r\nContent-Length: 0\r\nConnection: close\r\n\r\n'), /^HTTP\/1\.1 403 /);
+    planes = answer(200, 'oauth_ok', 'TRACK');
+    assert.match(await raw('GET /api/flights/track?icao24=abc123 HTTP/1.1\r\nHost: t\r\nConnection: close\r\n\r\n'), /TRACK/, 'one plane\'s track is not the shared copy');
+    const head = await ask('');
+    for (const h of [/^strict-transport-security:/gim, /^x-robots-tag:/gim, /^content-security-policy:/gim]) assert.equal((head.match(h) || []).length, (await raw('GET / HTTP/1.1\r\nHost: t\r\nConnection: close\r\n\r\n')).match(h)?.length ?? 0, String(h));
+  } finally { planes = null; }
 });
 test('real nginx denies a dot feed before an encoded trail id', async () => { assert.equal((await get('/api/transit/trail/../a%3Ab')).st, '403'); });
 test('real nginx: a raw newline cannot smuggle a second path past the allowlist', async () => {

@@ -65,6 +65,8 @@ test('a refusal behind full or stale rows holds the restart; a military 502 is n
   assert.equal(decide(results, '', '').restart, false);
   assert.equal(state('flights', planes, 200, null, 'opensky_snapshot_stale_regional_fallback'), 'refused');
   assert.equal(state('flights', planes, 200, null, 'oauth_ok'), 'ok');
+  const at = (minutes) => ({ ...planes, time: Date.now() / 1000 - minutes * 60 });
+  assert.deepEqual([state('flights', at(2), 200, null, 'oauth_ok'), state('flights', at(11), 200, null, 'oauth_ok')], ['ok', 'refused'], 'old planes from our own copy are not healthy');
   assert.equal(state('military', { ac: [{}] }, 200, '429'), 'refused');
   assert.equal(state('vessels', { rows: Array(500).fill({}), status: 'auth-failed' }), 'refused');
   assert.equal(state('airspace', { rows: [{}], stale: true }), 'refused');

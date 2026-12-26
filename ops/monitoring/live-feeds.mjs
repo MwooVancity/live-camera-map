@@ -46,6 +46,8 @@ export function judge(name, res) {
   // Refusals first: old or fallback rows can arrive while the provider refuses. full = rows are fine, only the restart is held.
   // stale: airspace, shipwrecks and radio serve the last good copy without saying why the refresh failed. Body words: not-ok only.
   if (isRefusal(res.status) || isRefusal(Number(res.upstream)) || OPENSKY_REFUSED.test(res.reason || '') || j?.stale === true
+    // our proxy shows the last good planes while OpenSky refuses (12-26): full, but over 10 minutes old
+    || (name === 'flights' && full && Date.now() / 1000 - j.time > 600)
     || (name === 'vessels' && shipRefused(j)) || (!full && REFUSED.test(res.body.slice(0, 2000)))) return { state: 'refused', why, full };
   if (full) return { state: 'ok', why: `${n}` };
   // the military proxy answers 502/5xx when adsb.lol times out or fails: asking again is not ours to force

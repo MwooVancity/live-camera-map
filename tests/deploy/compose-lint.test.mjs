@@ -202,6 +202,8 @@ test('gev keeps .gev-cache and .gev-logs on named volumes, and the map image mak
     assert.ok(n in (c.volumes || {}), `${n} not declared`);
     assert.match(image, new RegExp(`^RUN mkdir -p .*/app/\\.${n}`, 'm'));
   }
+  assert.ok(c.services.proxy.volumes.some((v) => v.startsWith('flights-cache:/var/cache/flights')) && 'flights-cache' in c.volumes, 'a deploy would wipe the last good planes');
+  assert.match(read('ops/proxy/nginx.allowlist.conf'), /proxy_cache_path \/var\/cache\/flights /);
   assert.doesNotMatch(image, /^USER /m); // inherits USER node from the engine image, so mkdir is node-owned
 });
 
