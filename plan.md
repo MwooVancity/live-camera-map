@@ -73,7 +73,7 @@ OWNER 12-24 "whatever is laziest": no load rework and no video batch now; he sha
 Order when promoting: desktop readers first (the phone load is 14 MB), then clips, then phone creators. OWNER 12-24 "Just use it": OpenSky flights stay on and may be shown in posts; no written permission yet (ticket 838418). Say so if OpenSky writes.
 1. Challenge post: "Find the plane over your house" (screenshot, pass it on). One fitting community at a time; read its rules; say the site is ours.
 2. Newsletters/curators, short personal notes Mike sends: Google Maps Mania, Recomendo, Dense Discovery, The OSINT Newsletter, Kottke.org, Bellingcat toolkit.
-3. Clips, PROPOSED 12-27 (owner has not said yes; would replace "no video batch" and go first): one phone clip a day for 14 days, schedule in VIDEO-RECIPE.txt; only ones that pass a harsh review. Cockpit is 3D, never call it footage. No DriveBC pictures.
+3. Clips go FIRST (owner 12-27 "make me viral"; replaces "no video batch"): warm up 3-7 days, then one a day for 14 days, VIDEO-RECIPE.txt; only ones that pass a harsh review. Cockpit is 3D, never call it footage. No DriveBC pictures.
 4. No Show HN: it must be your own work (news.ycombinator.com/showhn.html). Five plain links to the engine got 2-12 points (item 49446839 best).
 5. TikTok/Shorts/Bluesky accounts when a clip exists (Mike creates them).
 Judge at 30 days on visits from other sites (Cloudflare): 1,000 or more = continue; 150-999 = fix load speed and hook; under 150 with no newsletter pickup = park. (Research heuristics, not benchmarks.)
