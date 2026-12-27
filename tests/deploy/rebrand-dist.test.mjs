@@ -604,3 +604,13 @@ test('inbox audit 12-24: each provider credit is worded as its row asks, and the
   assert.doesNotMatch(ABOUT_CSS, /body\.mobile-shell:not\(\[data-mobile-sheet\]\)/, 'it must show with no panel open');
   rmSync(d, { recursive: true, force: true });
 });
+
+test('the engine script waits behind the loading screen and still runs before the app', () => {
+  const d = mkdtempSync(join(tmpdir(), 'defer-'));
+  writeFileSync(join(d, 'index.html'), '<head><script src="/cesium/Cesium.js"></script><script type="module" src="/app.js"></script></head><body></body>');
+  rebrandDist(d); rebrandDist(d);
+  const html = readFileSync(join(d, 'index.html'), 'utf8');
+  assert.equal(html.split('<script defer src="/cesium/Cesium.js"></script>').length, 2);
+  assert.ok(html.indexOf('Cesium.js') < html.indexOf('type="module"'));
+  rmSync(d, { recursive: true, force: true });
+});

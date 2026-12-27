@@ -206,6 +206,9 @@ export const GREEN_LAYERS_TAB = 'body.mobile-shell [data-mobile-sheet="layers"],
 // Back-button handling was tried and removed: it broke share links.
 // Crawlers must be able to read the noindex header, so nothing is disallowed; the header keeps the map out of search.
 export const ROBOTS_TXT = 'User-agent: *\nAllow: /\n';
+// 12-27: the 1.7 MB engine script in <head> held back the loading screen (first picture 5.6 s on a slow phone, 1.3 s with defer).
+// Deferred and module scripts run in page order, so it still runs before the app.
+export const deferEngine = (html) => html.replace('<script src="/cesium/Cesium.js">', '<script defer src="/cesium/Cesium.js">');
 export const PHONE_HELP_FILE = 'ga-phone-help.js';
 export const PHONE_HELP_JS = `(() => {
   // ga-alpr-empty (12-23, all screen sizes): the plate-reader host answers 404 for a tile with no cameras, and the engine then drops the whole view (Boston). Read it as empty.
@@ -304,7 +307,7 @@ export function rebrandDist(dir) {
     if (!html.includes('id="ga-privacy"')) writeFileSync(index, html.replace('</body>', `${PRIVACY_LINK}${ABOUT_LINK}</body>`));
   }
   if (existsSync(index)) writeFileSync(index, allowPinchZoom(readFileSync(index, 'utf8')));
-  if (existsSync(index)) writeFileSync(index, shareTags(readFileSync(index, 'utf8')));
+  if (existsSync(index)) writeFileSync(index, deferEngine(shareTags(readFileSync(index, 'utf8'))));
   // owner 12-16: our logo, never the engine's eye (SPEC S28)
   const OUR_LOGO = new URL('../../site/public/logo.svg', import.meta.url);
   for (const f of ['logo.svg', 'favicon.svg']) if (existsSync(join(dir, f))) copyFileSync(OUR_LOGO, join(dir, f));

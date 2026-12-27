@@ -4,19 +4,20 @@ PHASE: MARKETING since 2026-12-27 (Mike: "our infinite last step"). Rules: CLAUD
 
 ## Next
 GOAL: strangers open the map. PITCH (Mike yes 12-27): "opens right now, no account". True 12-27: phone-size globe at 5 s, planes by 10 s. The official hosted app is invite-only (seen 12-27); the day it opens to all, rewrite the pitch.
-BUILD FREEZE: no new layers, pages or features. Only broken, legal or security fixes, and engine updates.
+BUILD FREEZE: no new layers, pages or features. Only broken, legal or security fixes, and engine updates. One exception: item 7, if the search test wins.
 1. OWNER now: create TikTok and Instagram as "God's Atlas"; 15 minutes a day of watching, liking and commenting on map and "cool website" videos for 3-7 days; no posts yet.
 2. OWNER this week: film clip 1, "I tapped a random plane over Europe" (steps in research-private/VIDEO-RECIPE.txt). Claude cuts it, adds words and caption; a fresh harsh viewer must pass it; Mike posts. Unreadable card = no post.
-3. Claude before the first post: write down the baseline visits a day from Cloudflare Web Analytics (not read yet). The counter works: test visit accepted 12-27. A typed address counts as direct, so compare totals. Show godsatlas.com in clips; it forwards to the map.
-4. THE LOOP, repeats for good: one clip a day, same idea, new place -> 48 h numbers into the VIDEO-RECIPE log -> repeat the best, drop the worst. One clip in five tries something new.
-5. GATE after 5 clips: a clip over 1,000 views or visits clearly above baseline = go on to 14. All under a few hundred views = pause 2-3 days, new idea. After 14 with no visits = stop clips, use item 6. (Rules of thumb, not platform rules.)
-6. Beside the clips, one a week: Mike sends a short personal note to a curator (Google Maps Mania, Recomendo, Dense Discovery, The OSINT Newsletter, Kottke.org, Bellingcat toolkit). Claude drafts. One fitting community at a time, its rules read first, say the site is ours.
-7. SEARCH TEST: only page godsatlas.com/iceland-ring-road/. Judge in Search Console 2027-01-23: real clicks = plan 5 more; none = fix or delete. No other search page before that. Baseline 12-26: 3 impressions, 0 clicks.
-8. MONEY, later: at hundreds of thousands of views a month (owner 12-24), ads and paid licences. First switch off non-commercial sources (CLAUDE.md 4).
-9. WATCH: planes run on one shared copy per 95 s since 12-26; feed checks green 12-26 to 12-27. A full day at clip traffic is unproven; an empty answer can replace the good copy; stand-in answers are not shared. Flights going empty while a clip runs = first priority.
+3. WAITING 2026-12-27 on: the first post. Baseline read 12-27 in Cloudflare Web Analytics: 44 visits in 7 days (about 6 a day, 43 direct, some are ours; 32 desktop, 12 phone). A typed address counts as direct, so compare totals. Clips show godsatlas.com; it forwards to the map. Recheck the rival's sign-in page before each post.
+4. WAITING 2026-12-27 on: Mike's first raw clip. THE LOOP, repeats for good: one clip a day, same idea, new place (Mike's yes on each before it is posted) -> 48 h numbers into the VIDEO-RECIPE log -> repeat the best, drop the worst. One clip in five tries something new.
+5. WAITING 2026-12-27 on: 5 posted clips. GATE: a clip over 1,000 views or visits clearly above baseline = go on to 14. All under a few hundred views = pause 2-3 days, new idea. After 14 with no visits = stop clips, use item 6. (Rules of thumb, not platform rules.)
+6. WAITING 2027-01-04 on: warm-up over. Beside the clips, one a week: Mike sends a short personal note to a curator (Google Maps Mania, Recomendo, Dense Discovery, The OSINT Newsletter, Kottke.org, Bellingcat toolkit). Claude drafts. One fitting community at a time, its rules read first, say the site is ours.
+7. WAITING 2027-01-23 on: Google. SEARCH TEST: only page godsatlas.com/iceland-ring-road/. Judge in Search Console 2027-01-23: real clicks = plan 5 more; none = fix or delete. No other search page before that. Baseline 12-26: 3 impressions, 0 clicks. Read the 4 pages sent for indexing on 12-23 at the same time.
+8. WAITING 2027-01-27 on: traffic. MONEY, later: at hundreds of thousands of views a month (owner 12-24), ads and paid licences. First switch off non-commercial sources (CLAUDE.md 4) and ask Open Waters (ships) again: their yes is only for a free, ad-free site (data/permission-requests.json, data/owner-approvals.json).
+   Traffic check 30 days after the first post: 1,000+ visits = go on; 150-999 = fix speed and hook; under 150 and no newsletter = park.
+9. WAITING 2026-12-28 on: a full day of feed checks. WATCH: planes run on one shared copy per 95 s since 12-26; feed checks green 12-26 to 12-27. A full day at clip traffic is unproven; an empty answer can replace the good copy; stand-in answers are not shared. Flights going empty while a clip runs = first priority.
 
 Marketing rules: no paid posts, never ask for votes, no money from flights, credit the engine where its rules ask, never its name on our pages. Cockpit is 3D, never call it footage. No DriveBC pictures. No Show HN: it must be your own work.
-Flight risk, accepted by the owner 12-24: OpenSky's terms ask a written licence; may be shown in posts; do NOT ask them yet (ticket 838418); no $99/month before profit. If they say stop: switch Live Flights off (or adsb.lol near the view), take flight clips down.
+Flight risk, accepted by the owner 12-24: OpenSky's terms ask a written licence; may be shown in posts; do NOT ask them yet (ticket 838418); no $99/month before profit. If they say stop: switch Live Flights off (or adsb.lol near the view), take flight clips down. Tell Mike the day they write.
 Rejected, do not retry: rendered globe videos, cockpit ride, green filter, flat city close-ups, ships, 14 different subjects.
 
 ## Owner, not urgent
@@ -28,6 +29,7 @@ Rejected, do not retry: rendered globe videos, cockpit ride, green filter, flat 
 - OWNER decision 12-23: unclear-licence sources stay on unless the provider says paid; sources that forbid use stay off (Claude advised: no price stated is not permission).
 - OWNER 12-24: Atlas Monitor stays deleted; only this map is hosted.
 - WAITING 2026-12-22 on: Lyft reply about the "Bluebikes" name (bike-data@lyft.com). Live as "Boston bike share".
+- Kept ideas: challenge post "Find the plane over your house". Iceland page: last good readings if outages repeat.
 - Phone leftovers after a real-phone test: street names after a search, sideways layout, newcomer words, status button width, tap-size test reads engine tests.
 
 ## Later (frozen: only if broken, legal or security)
@@ -38,7 +40,7 @@ Rejected, do not retry: rendered globe videos, cockpit ride, green filter, flat 
 - 12-23 menu finds still open (ours): sideways the list covers the map; Arabic sideways the Streets pill covers Stories; 4 small tap targets; Sources links by colour only.
 - 12-23 rivals the owner means: godseyeview.ai (globe via its /santa page) and argosatlas.com. godsviewai.com is another site, NOT meant. Santa: countdown, replay, ride-along, share. Argos: nearby-camera list; cheap idea: hide camera pins whose picture keeps failing.
 - 12-23 captures: our first 20 s fetch 130+ 3D model files before any tap, and 4 blocked calls (403).
-- 12-23 rival check (argosatlas.com, godseyeview.ai; their maps need sign-in, not compared inside): loading screen says "Loading Google 3D Tiles" (false), live robots.txt 403, sprites/models not cached, first visit 14.2 MB. No search pages: noindex and owner choice.
+- 12-23 rival check (argosatlas.com, godseyeview.ai; their maps need sign-in, not compared inside): loading screen says "Loading Google 3D Tiles" (false), live robots.txt 403, sprites/models not cached, first visit 14.2 MB.
 - 12-23: ALPR near Boston fixed, seen live (run 51448864312: 87 cameras, phone and desktop). Traffic is engine behavior (simulated without a key); GNSS works (faint). No "coming soon" labels unless owner insists. Test gap: not asserted that the engine still passes fetchImpl: tileFetchImpl.
 
 - Still off by the owner rule: paid (Google, TomTom, Liveuamap, World News, AI chat); forbidden (FL511, NYC DOT, Houston, DriveBC pictures, 511WI, 511 Alaska, adsbdb, Google News, three US imagery, 3D-Tiles camera heights).
@@ -56,7 +58,6 @@ Rejected, do not retry: rendered globe videos, cockpit ride, green filter, flat 
 - Sideways, the Stories button sits over the Smart layers switch: a test requires Stories to stay visible.
 
 ## Facts to keep
-- 12-22 practice update (run 50940488778): builds and starts. Upstream is 461 commits ahead; it adds src/data/local_data/egm96 with no licence row, so the licence and test alarms turn red when it lands. Add the row (quote its README) then.
 - 12-21 picture check of a1ac280a (run 50939410985, all 78; then local retakes of 13 layers). Unexplained: desktop rocket rings; Hong Kong cameras 1012 vs 411.
 - 12-21 Open Waters: said yes to the link, told them the Ships page is gone, asked them to check our usage. Waiting for reply.
 - 12-21 owner: side-by-side is judged once per engine version (pictures run after an engine update; start them by hand after a layer fix). Judge again only after an engine update or a fix to a named layer.

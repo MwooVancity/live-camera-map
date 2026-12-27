@@ -2,6 +2,7 @@
 "doc": "Every way the hosted map differs from the engine. Reasons: licence, safety, brand, no-key, broken (engine screen does not work, CLAUDE.md 6), owner (Mike asked for it, quoted). Checked by tests/deploy/engine-differences.test.mjs.",
 "differences": {
 "owner:shared-planes": {"reason":"owner","why":"Mike 12-26 (ok to slower planes so they last all day): worldwide planes are asked for once per 95 s for all visitors and the last good copy is kept on disk; checked in tests/security/real-nginx.test.mjs"},
+"fix:fast-first-picture": {"reason":"broken","why":"12-27: the page stayed blank until the 1.7 MB engine script arrived (5.6 s on a slow phone); it now loads behind the loading screen; checked in ops/deploy/check-built-map.mjs"},
 "fix:label-under-credit": {"reason":"broken","why":"layer check 12-24: on a phone the selected item label printed through the credit line; the credit line has a solid backing while a panel is open"},
 "fix:camera-expand-logo": {"reason":"broken","why":"layer check 12-24: the expand button covered the Transport for London logo; it sits bottom right"},
 "fix:card-map-credit": {"reason":"licence","why":"layer check 12-24: the small card map cut off its credit on a phone; the map takes the full card width"},
