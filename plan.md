@@ -73,7 +73,7 @@ OWNER 12-24 "whatever is laziest": no load rework and no video batch now; he sha
 Order when promoting: desktop readers first (the phone load is 14 MB), then clips, then phone creators. OWNER 12-24 "Just use it": OpenSky flights stay on and may be shown in posts; no written permission yet (ticket 838418). Say so if OpenSky writes.
 1. Challenge post: "Find the plane over your house" (screenshot, pass it on). One fitting community at a time; read its rules; say the site is ours.
 2. Newsletters/curators, short personal notes Mike sends: Google Maps Mania, Recomendo, Dense Discovery, The OSINT Newsletter, Kottke.org, Bellingcat toolkit.
-3. Show HN: Mike writes it himself (HN bans generated text); unsure a hosted copy of another project qualifies - read the Show HN rules first.
+3. Show HN: DROPPED 12-27. Its rules want your own work, and the engine itself got only 3-4 points there. Proposed first instead: 14 phone clips, one a day.
 4. Clips (3, one event or place each, straight into the cockpit view): only ones that pass a harsh review. Cockpit is 3D, never call it footage. No DriveBC pictures.
 5. TikTok/Shorts/Bluesky accounts when a clip exists (Mike creates them).
 Judge at 30 days on visits from other sites (Cloudflare): 1,000 or more = continue; 150-999 = fix load speed and hook; under 150 with no newsletter pickup = park. (Research heuristics, not benchmarks.)
