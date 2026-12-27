@@ -6,13 +6,13 @@ PHASE: MARKETING since 2026-12-27 (Mike: "our infinite last step"). Rules: CLAUD
 GOAL: strangers open the map. PITCH (Mike yes 12-27): "opens right now, no account". True 12-27: phone-size globe at 5 s, planes by 10 s. The official hosted app is invite-only (seen 12-27); the day it opens to all, rewrite the pitch.
 BUILD FREEZE: no new layers, pages or features. Only broken, legal or security fixes, and engine updates. One exception: item 7, if the search test wins.
 1. OWNER now: create TikTok and Instagram as "God's Atlas"; 15 minutes a day of watching, liking and commenting on map and "cool website" videos for 3-7 days; no posts yet.
-2. OWNER this week: film clip 1, "I tapped a random plane over Europe" (steps in research-private/VIDEO-RECIPE.txt). Claude cuts it, adds words and caption; a fresh harsh viewer must pass it; Mike posts. Unreadable card = no post.
+2. OWNER this week: film clip 1, "I tapped a random plane over Europe" (steps in research-private/VIDEO-RECIPE.txt). Posted only after the warm-up in item 1. Claude cuts it, adds words and caption; a fresh harsh viewer must pass it; Mike posts. Unreadable card = no post.
 3. WAITING 2026-12-27 on: the first post. Baseline read 12-27 in Cloudflare Web Analytics: 44 visits in 7 days (about 6 a day, 43 direct, some are ours; 32 desktop, 12 phone). A typed address counts as direct, so compare totals. Clips show godsatlas.com; it forwards to the map. Recheck the rival's sign-in page before each post.
 4. WAITING 2026-12-27 on: Mike's first raw clip. THE LOOP, repeats for good: one clip a day, same idea, new place (Mike's yes on each before it is posted) -> 48 h numbers into the VIDEO-RECIPE log -> repeat the best, drop the worst. One clip in five tries something new.
 5. WAITING 2026-12-27 on: 5 posted clips. GATE: a clip over 1,000 views or visits clearly above baseline = go on to 14. All under a few hundred views = pause 2-3 days, new idea. After 14 with no visits = stop clips, use item 6. (Rules of thumb, not platform rules.)
 6. WAITING 2027-01-04 on: warm-up over. Beside the clips, one a week: Mike sends a short personal note to a curator (Google Maps Mania, Recomendo, Dense Discovery, The OSINT Newsletter, Kottke.org, Bellingcat toolkit). Claude drafts. One fitting community at a time, its rules read first, say the site is ours.
 7. WAITING 2027-01-23 on: Google. SEARCH TEST: only page godsatlas.com/iceland-ring-road/. Judge in Search Console 2027-01-23: real clicks = plan 5 more; none = fix or delete. No other search page before that. Baseline 12-26: 3 impressions, 0 clicks. Read the 4 pages sent for indexing on 12-23 at the same time.
-8. WAITING 2027-01-27 on: traffic. MONEY, later: at hundreds of thousands of views a month (owner 12-24), ads and paid licences. First switch off non-commercial sources (CLAUDE.md 4) and ask Open Waters (ships) again: their yes is only for a free, ad-free site (data/permission-requests.json, data/owner-approvals.json).
+8. WAITING 2027-02-05 on: traffic. MONEY, later: at hundreds of thousands of views a month (owner 12-24), ads and paid licences. First switch off non-commercial sources (CLAUDE.md 4) and ask Open Waters (ships) again: their yes is only for a free, ad-free site (data/permission-requests.json, data/owner-approvals.json).
    Traffic check 30 days after the first post: 1,000+ visits = go on; 150-999 = fix speed and hook; under 150 and no newsletter = park.
 9. WAITING 2026-12-28 on: a full day of feed checks. WATCH: planes run on one shared copy per 95 s since 12-26; feed checks green 12-26 to 12-27. A full day at clip traffic is unproven; an empty answer can replace the good copy; stand-in answers are not shared. Flights going empty while a clip runs = first priority.
 
@@ -30,6 +30,7 @@ Rejected, do not retry: rendered globe videos, cockpit ride, green filter, flat 
 - OWNER 12-24: Atlas Monitor stays deleted; only this map is hosted.
 - WAITING 2026-12-22 on: Lyft reply about the "Bluebikes" name (bike-data@lyft.com). Live as "Boston bike share".
 - Kept ideas: challenge post "Find the plane over your house". Iceland page: last good readings if outages repeat.
+- After every map deploy, five phone steps: globe shows and Layers opens; a layer on, tap a thing, off; search a place; sideways; back to start.
 - Phone leftovers after a real-phone test: street names after a search, sideways layout, newcomer words, status button width, tap-size test reads engine tests.
 
 ## Later (frozen: only if broken, legal or security)
@@ -74,7 +75,7 @@ Rejected, do not retry: rendered globe videos, cockpit ride, green filter, flat 
 - Military 502 (12-22): not seen 12-23 (live /api/military 200, 105 aircraft; no adsb.lol error lines, run 51310865071; a keyless server curl timed out, cause not checked). GNSS 502 not re-checked. Desktop language button label mismatch (axe), not patched.
 ## Engine and layer notes
 Layer check 12-24 (simulated phone + desktop): 20 pass, 15 fail of 35. Seen: Street Traffic says "add TomTom key for live" (our text rule misses it); London camera expand button covers the TfL logo; map label hides behind the phone panel.
-12-24 fixed in code, NOT deployed: those three, card map credit, GhostMaps developer line. Flight photo CORS: not our code. Unproven until live: the real cards (only a mock-up was looked at).
+12-24 fixed in code: those three, card map credit, GhostMaps developer line. Flight photo CORS: not our code. Unproven until live: the real cards (only a mock-up was looked at).
 12-25 engine compare: weather faint, Hoover Dam missing, GhostMaps pile, GNSS faint, flight photo CORS all happen in the unchanged engine. Drafts (not posted): research-private/2026-12-24-engine-issue-drafts.txt. Camera view got 429 on /api/terrain/heights, not compared.
 12-25 FAULT: ships went empty 39 min, no reconnect (engine watch off for chosen areas); fixed with AISSTREAM_SILENCE_TIMEOUT_MS in compose.
 12-25 live: feed-watch on GitHub (set hourly, but GitHub ran it once on schedule 07:53-19:59 UTC 12-25; owner chose 12-25 to leave it, add a server timer only if layers go empty again) checks 8 feeds, restarts the map server only for empty flights/military/ships, max once a day, never after a refusal. Unproven: no real restart yet; satellites/weather/transit unchecked.
