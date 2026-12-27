@@ -204,13 +204,20 @@ export const GREEN_LAYERS_TAB = 'body.mobile-shell [data-mobile-sheet="layers"],
 // owner 12-22 ("do what's best"): phone help. No welcome card (the map and layer list come first); a Close button that presses
 // the open panel's own tab; one button swaps the satellite picture for the engine's own street map (names and roads).
 // Back-button handling was tried and removed: it broke share links.
-// Crawlers must be able to read the noindex header, so nothing is disallowed; the header keeps the map out of search.
 export const ROBOTS_TXT = 'User-agent: *\nAllow: /\n';
 // 12-27: the 1.7 MB engine script in <head> held back the loading screen (first picture 5.6 s on a slow phone, 1.3 s with defer).
 // Deferred and module scripts run in page order, so it still runs before the app.
 export const deferEngine = (html) => html.replace('<script src="/cesium/Cesium.js">', '<script defer src="/cesium/Cesium.js">');
 export const PHONE_HELP_FILE = 'ga-phone-help.js';
+// 12-27: Google reads only the first 2 MB of a file (developers.google.com/search/docs/crawling-indexing/googlebot) and the engine script is 5.7 MB,
+// so its result for us read "Error: Cesium is not defined". Anyone whose browser cannot load the engine now gets this instead.
+export const NO_MAP_TEXT = `<h1 style="font:600 24px/1.3 sans-serif">God's Atlas: live 3D map of planes, ships and satellites</h1><p>See live flights, ships, satellites, public cameras, weather, earthquakes and wildfires on one 3D globe. Free, in your browser, no account.</p><p>Tap a plane for its height, speed and heading, or search a place to fly there.</p><p>The 3D map did not load here. Reload the page or try another browser.</p><p><a style="color:#4fe3ff" href="https://godsatlas.com/sources/">Where the data comes from</a> &middot; <a style="color:#4fe3ff" href="https://godsatlas.com/about/">About and contact</a></p>`;
 export const PHONE_HELP_JS = `(() => {
+  if (typeof Cesium === 'undefined') {
+    const box = document.getElementById('loading-screen');
+    if (box) { const say = document.createElement('main'); say.id = 'ga-no-map'; say.style.cssText = 'max-width:34rem;padding:24px;color:#fff;font:16px/1.5 sans-serif;text-align:left'; say.innerHTML = ${JSON.stringify(NO_MAP_TEXT)}; box.replaceChildren(say); document.querySelectorAll('.gev-view').forEach((v) => v.remove()); document.querySelectorAll('#ga-no-map p').forEach((x) => { x.style.margin = '12px 0'; }); }
+    return;
+  }
   // ga-alpr-empty (12-23, all screen sizes): the plate-reader host answers 404 for a tile with no cameras, and the engine then drops the whole view (Boston). Read it as empty.
   const realFetch = globalThis.fetch;
   if (realFetch) globalThis.fetch = async (...args) => {
@@ -252,7 +259,7 @@ export const SEARCH_META = '<meta name="description" content="Free live 3D globe
 // What a shared link shows (owner 12-24, "make it go viral"): the engine page has no preview tags and its title is only the name.
 export const SHARE_TITLE = "God's Atlas: live 3D globe of flights, ships, satellites and fires";
 export const SHARE_TEXT = 'Watch thousands of planes and satellites move on a free live 3D globe, plus ships and wildfires. No account.';
-export const SHARE_META = `<meta property="og:type" content="website"><meta property="og:site_name" content="God's Atlas"><meta property="og:url" content="https://live.godsatlas.com/"><meta property="og:title" content="${SHARE_TITLE}"><meta property="og:description" content="${SHARE_TEXT}"><meta property="og:image" content="https://godsatlas.com/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">`;
+export const SHARE_META = `<meta property="og:type" content="website"><meta property="og:site_name" content="God's Atlas"><meta property="og:url" content="https://live.godsatlas.com/"><meta property="og:title" content="${SHARE_TITLE}"><meta property="og:description" content="${SHARE_TEXT}"><meta property="og:image" content="https://godsatlas.com/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"God's Atlas","alternateName":["Gods Atlas","godsatlas.com"],"url":"https://live.godsatlas.com/"}</script>`;
 export const shareTags = (html) => html.includes('property="og:title"') || !html.includes('</head>') ? html
   : html.replace(/<title>[^<]*<\/title>/, `<title>${SHARE_TITLE}</title>`).replace('</head>', `${SHARE_META}</head>`);
 

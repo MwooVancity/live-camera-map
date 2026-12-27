@@ -1,7 +1,7 @@
 # CLAUDE.md: God's Atlas (godsatlas.com)
 
 We host the God's Eye View engine (`gev/`, never edited), free. Start with `plan.md`. Since 12-27 the phase is MARKETING and it never ends: no new features,
-layers or pages (plan.md item 7 is the one exception); only broken, legal or security fixes and engine updates.
+layers or pages (plan.md item 7b is the one exception); only broken, legal or security fixes and engine updates.
 
 1. THE LOCAL ENGINE IS THE TRUTH: where our map differs, we are wrong. It may differ only for safety, brand, no-key, or a licence that
    forbids it even with no ads or income, or the engine's own screen is broken (rule 6), or Mike asked for it, each listed in data/engine-differences.json. Every engine /api route is open in the proxy or listed there. Never edit a test to pass it.
@@ -33,4 +33,6 @@ e66f15f6-91d4-4210-b322-368a2780db99. Every open problem and each layer's state;
 A daily scheduled task (gods-atlas-status-refresh) refreshes it.
 
 Videos ("make the video", "next video", "video N"): skill gods-atlas-video; the one video document is research-private/VIDEO-RECIPE.txt (laptop only).
+Marketing guides: the marketing-skills plugin (github.com/coreyhaines31/marketingskills). Read .agents/product-marketing.md first (laptop only), then the ONE guide the task needs:
+clips = :social and :video, Google = :seo-audit then :link-building, a claim on our page = :copywriting. Never all of them; skip their paid tools and partners.
 Other social posts: "Next" in plan.md (goal, loop, gate, posting rules), with marketing-skills:launch and :social. Rules 1-5 above and plan.md win over skills.

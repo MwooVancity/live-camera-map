@@ -386,7 +386,7 @@ test('phone help: no welcome card, Close presses the open panel tab, history is 
   const { PHONE_HELP_JS } = await import('../../ops/deploy/rebrand-dist.mjs');
   const stored = {}, made = {}, clicked = [];
   const document = { body: { getAttribute: () => 'layers', appendChild() {} }, createElement: () => ({ addEventListener(t, f) { made[this.id] = f; } }), querySelector: (q) => ({ click: () => clicked.push(q), getAttribute: () => 'false' }) };
-  new Function('location', 'document', 'sessionStorage', 'setInterval', PHONE_HELP_JS)({ search: '' }, document, { setItem: (k, v) => { stored[k] = v; } }, () => {});
+  new Function('location', 'document', 'sessionStorage', 'setInterval', 'Cesium', PHONE_HELP_JS)({ search: '' }, document, { setItem: (k, v) => { stored[k] = v; } }, () => {}, {});
   const gev = readFileSync(new URL('../../gev/src/firstRunExperience.js', import.meta.url), 'utf8');
   assert.ok(Object.keys(stored).length === 1 && Object.keys(stored).every((k) => gev.includes(`'${k}'`)), 'the engine still reads that key');
   made['ga-close'](); made['ga-streets']();
@@ -435,7 +435,7 @@ test('a gauge card says Reading, and the News Sources heading is hidden with its
 test('an empty plate-reader tile is read as empty; every other 404 stays a 404', async () => {
   const { PHONE_HELP_JS } = await import('../../ops/deploy/rebrand-dist.mjs');
   const scope = { fetch: async () => new Response('', { status: 404 }) };
-  new Function('globalThis', 'location', 'document', 'sessionStorage', 'addEventListener', 'Response', PHONE_HELP_JS)(scope, { search: '' }, { body: null }, { setItem() {} }, () => {}, Response);
+  new Function('globalThis', 'location', 'document', 'sessionStorage', 'addEventListener', 'Response', 'Cesium', PHONE_HELP_JS)(scope, { search: '' }, { body: null }, { setItem() {} }, () => {}, Response, {});
   assert.equal((await scope.fetch('https://tiles.dontgetflocked.com/cameras-ca-hourly/12/1239/1514.mvt')).status, 200);
   assert.equal((await scope.fetch('https://tiles.dontgetflocked.com/cameras-us-hourly.json')).status, 404);
   assert.equal((await scope.fetch('https://example.com/a.mvt')).status, 404);
@@ -613,4 +613,16 @@ test('the engine script waits behind the loading screen and still runs before th
   assert.equal(html.split('<script defer src="/cesium/Cesium.js"></script>').length, 2);
   assert.ok(html.indexOf('Cesium.js') < html.indexOf('type="module"'));
   rmSync(d, { recursive: true, force: true });
+});
+
+test('no engine: the page says what the map is, never a code error; with the engine nothing is replaced', async () => {
+  const { PHONE_HELP_JS } = await import('../../ops/deploy/rebrand-dist.mjs');
+  const run = (Cesium) => {
+    let shown = null; const box = { replaceChildren: (n) => { shown = n; } };
+    const document = { getElementById: (id) => (id === 'loading-screen' ? box : null), createElement: () => ({ style: {} }), querySelectorAll: () => [], body: null };
+    new Function('document', 'Cesium', 'location', 'sessionStorage', 'addEventListener', 'globalThis', PHONE_HELP_JS)(document, Cesium, { search: '' }, { setItem() {} }, () => {}, {});
+    return shown;
+  };
+  assert.match(run(undefined).innerHTML, /<h1[^>]*>God's Atlas: live 3D map/);
+  assert.equal(run({}), null);
 });
