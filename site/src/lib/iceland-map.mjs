@@ -70,7 +70,11 @@ const PATHS = [
   'M53.8,176.7 55.4,178.5M53.4,175.7 53.0,172.6M59.8,182.4 58.2,179.2 56.2,179.2M59.8,182.4 58.3,179.2 56.2,179.2M59.8,182.4 58.3,179.3 56.2,179.2',
   'M55.2,187.5 56.4,186.1M57.2,184.6 56.3,186.1M56.4,186.1 57.2,184.7M56.3,186.1 55.2,187.5',
 ];
-export const LINES = PATHS.map((d) => d.split(/[M ]/).filter(Boolean).map((p) => { const [x, y] = p.split(',').map(Number); return [66 - y / 100, x / 42 - 23.1]; }));
+// every 2 km along the road, so a small warning area between two bends is not missed
+export const LINES = PATHS.map((d) => d.split('M').filter(Boolean).flatMap((l) => {
+  const pts = l.split(' ').map((p) => { const [x, y] = p.split(',').map(Number); return [66 - y / 100, x / 42 - 23.1]; });
+  return pts.flatMap((p, i) => { const q = pts[i + 1] ?? p, n = Math.max(1, Math.ceil(Math.hypot((q[0] - p[0]) * 111, (q[1] - p[1]) * 48) / 2)); return Array.from({ length: n }, (_, k) => [p[0] + ((q[0] - p[0]) * k) / n, p[1] + ((q[1] - p[1]) * k) / n]); });
+}));
 const LABEL = { 0: ['end', -8, 4], 3: ['middle', 0, 18], 5: ['middle', 0, -10], 7: ['start', 9, 8], 9: ['end', -9, 14], 11: ['middle', 0, -10], 15: ['end', -8, 4] }; // the others show only when picked
 export const map = (sections) => `<svg viewBox="-42 0 442 285" role="img" aria-label="Map of the Ring Road coloured by road report. The list has the same reports in words.">${PATHS.map((d, i) => `<path data-i="${i}" data-level="${sections[i].level}" d="${d}"/>`).join('')}${TOWNS.map((t, i) => {
   const x = ((AT[i][1] + 23.1) * 42).toFixed(1), y = ((66 - AT[i][0]) * 100).toFixed(1), [anchor, dx, dy] = LABEL[i] ?? ['middle', 0, -9];

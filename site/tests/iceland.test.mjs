@@ -63,7 +63,14 @@ test('worst first: a common good state never stands over a rare bad one', () => 
   assert.equal(red.level, 'closed'); assert.match(red.head, /^Red warning: Hurricane\./); assert.doesNotMatch(words(red), /NaN|undefined/);
   const note = (LysingEn) => drive('Vík', 'Höfn', { ...calm, notices: [{ IdButur: 912090037, Astand: 'NEW', LysingEn, DagsKeyrtUt: '2026-12-28T19:10:00Z' }] });
   assert.equal(note('Road blocked by avalanche').level, 'closed'); assert.equal(note('Something new').level, 'care', 'an unknown notice takes the good colour away');
-  assert.equal(drive('Vík', 'Höfn', { ...calm, weather: wind(null, 17) }).level, 'care');
+  assert.equal(drive('Vík', 'Höfn', { ...calm, weather: wind(null, 17) }).level, 'care'); assert.match(drive('Vík', 'Höfn', { ...calm, weather: wind(null, 17) }).head, /^Gusts of 17 m\/s at/);
+  for (const LysingEn of ['Road washed out', 'No traffic allowed']) assert.equal(note(LysingEn).level, 'closed');
+  const flood = drive('Vík', 'Höfn', { ...calm, notices: [{ IdButur: 912090037, Astand: 'ADRAR', LysingEn: 'Other information', AthsEn: 'Water is flowing over the road', DagsKeyrtUt: '2026-12-28T19:10:00Z' }] });
+  assert.match(flood.head, /^Hazard notice: Skeiðarársandur sands\./); assert.deepEqual(flood.watch[0].slice(0, 2), ['bad', 'Notice: Other information: Water is flowing over the road']);
+  // reassuring words, tile and colours only when every source answered (four reviews, 2026-12-28)
+  const deaf = drive('Vík', 'Höfn', { ...calm, notices: null }); assert.equal(deaf.facts[0][1], 'Unknown'); assert.equal(deaf.head, 'Closure notices not loading.');
+  assert.ok(ring(wind('S', 3), good, null, now).every((x) => x.level === 'none'), 'no green section or map line without the closure notices');
+  for (const o of [{ weather: null }, { notices: null }, { alerts: null }, { roads: good.slice(5) }]) assert.doesNotMatch(drive('Akureyri', 'Akureyri', { ...calm, ...o }).head, /No ice/);
   for (const o of [{ weather: null }, { notices: null }, { alerts: null }]) { const a = drive('Vík', 'Höfn', { ...calm, ...o }); assert.equal(a.level, 'none', words(Object.keys(o))); assert.match(a.fine.join(' '), /Not loading right now/); }
   assert.equal(report({ ...real.roads[0], AstandYfirbord: 'HALKA', AstandLysingEn: 'Spots of ice/snowshowers', DagsSkrad: '2026-12-28T10:00:00Z', DagsKeyrtUt: '2026-12-28T19:10:00Z' }, now).words, 'Slippery/snowshowers', 'the Icelandic code wins over milder English');
   assert.equal(flip('Vaðlaheiði tunnel to Akureyri'), 'Akureyri to Vaðlaheiði tunnel'); assert.equal(flip('Vík'), 'Vík');
@@ -72,7 +79,7 @@ test('worst first: a common good state never stands over a rare bad one', () => 
 test('what did not answer is said, never counted as good', () => {
   const none = drive('Vík', 'Höfn', { weather: null, roads: null, notices: null, alerts: null });
   assert.equal(none.head, 'No road reports are reaching us.'); assert.equal(none.facts.filter((f) => f[1] === 'Unknown').length, 3); assert.equal(none.level, 'none');
-  assert.match(none.fine.join(' '), /Not loading right now: wind, official warnings, roadworks notices/);
+  assert.match(none.fine.join(' '), /Not loading right now: wind, official warnings, closure notices/);
   const gap = drive('Vík', 'Höfn', { roads: real.roads.filter((r) => r.IdButur !== 912090037) });
   assert.equal(gap.facts[0][1], '1 silent'); assert.match(gap.head, /10 of 11 sections\. No report from 1\./);
   for (const weather of [every(real.weather, { Dags: '27.12.2026 19:00:00' }), every(real.weather, { Dags: '29.12.2026 19:00:00' }), every(real.weather, { Vindhvida: -999 }), [null]]) assert.equal(drive('Vík', 'Höfn', { weather }).facts[1][1], 'Unknown');
@@ -96,7 +103,7 @@ test('weather warnings: on the drives they cover, dropped when over, never dropp
   assert.deepEqual(names({ polygon: ['65.81,-24.11 66.06,-23.86 66.3,-23.27 66.56,-23.1 65.7,-22 65.81,-24.11'] }), [], 'the Westfjords are not on road 1');
   assert.equal(names({ polygon: null }).length, SECTIONS.length); assert.equal(warnings([w, { ...w, expires: '2026-12-28T12:00:00Z' }], LINES, now).length, 1);
   assert.equal(warnings(null, LINES, now), null);
-  const later = { ...w, event_en: 'Weather Warning: Later', onset: '2026-12-30T19:00:00-00:00', expires: '2026-12-31T19:00:00-00:00' }, active = { ...w, onset: '2026-12-28T17:00:00-00:00' };
+  assert.ok(names({ polygon: ['65.63,-16.42 65.63,-16.30 65.67,-16.30 65.67,-16.42'] }).length >= 1, 'a small area between two bends'); const later = { ...w, event_en: 'Weather Warning: Later', onset: '2026-12-30T19:00:00-00:00', expires: '2026-12-31T19:00:00-00:00' }, active = { ...w, onset: '2026-12-28T17:00:00-00:00' };
   const two = drive('Vík', 'Höfn', { roads: every(real.roads, fine), weather: wind('S', 3), notices: [], alerts: warnings([later, active], LINES, now) });
   assert.equal(two.facts[3][2], 'since Mon 28 Dec 17:00', 'the one in force dates the tile, whatever the order'); assert.match(two.head, /^Yellow warning: Snow Storm, Yellow warning: Later\./); assert.doesNotMatch(two.head, /Easily passable/);
   assert.deepEqual(warnings([{ ...w, msgtype: 'Cancel' }], LINES, now), []); assert.equal(warnings([{ ...w, category: ['Geo'], event_en: 'Eruption' }], LINES, now).length, 1);
@@ -108,7 +115,7 @@ test('age: the page says when it was read, and takes old readings down', () => {
   assert.equal(age(now, now).text, 'Read at 19:15 Iceland time, Mon 28 Dec'); assert.match(age(now + 25 * 6e4, now).text, /25 min ago$/); assert.match(age(now + 36e6, now).text, /10 hours ago$/);
   assert.deepEqual([14, 15, 59, 60].map((m) => [age(now + m * 6e4, now).late, age(now + m * 6e4, now).dead]), [[false, false], [true, false], [true, false], [true, true]]);
   const shut = [{ IdButur: 912090037, Astand: 'ALLUR_AKSTUR_BANN', LysingEn: 'Closed', DagsKeyrtUt: '2026-12-28T14:10:00Z' }], calm = { roads: every(real.roads, fine), weather: wind('S', 3) };
-  const a = drive('Vík', 'Höfn', { ...calm, notices: shut }); assert.equal(a.level, 'none', 'a notices feed stuck for 5 hours has not answered'); assert.match(a.fine.join(' '), /Not loading right now: roadworks notices/);
+  const a = drive('Vík', 'Höfn', { ...calm, notices: shut }); assert.equal(a.level, 'none', 'a notices feed stuck for 5 hours has not answered'); assert.match(a.fine.join(' '), /Not loading right now: closure notices/);
   assert.doesNotMatch(words(drive('Vík', 'Höfn', { ...calm, notices: [] })), /Not loading/, 'an empty list is an answer'); assert.match(drive('Vík', 'Höfn').fine.join(' '), /of 11 sections have no wind reading/);
   assert.equal(drive('Vík', 'Höfn', { weather: every(real.weather, { Dags: '28.12.2026 17:50:00' }) }).facts[1][1], 'Unknown', 'wind from 85 minutes ago is not now');
 });
@@ -150,7 +157,7 @@ test('the function fills the built page, passes on listed pictures only, and kee
     assert.deepEqual([res.status, res.headers.get('ETag'), live], [200, null, 'yes']);
     assert.deepEqual(Object.keys(filled).sort(), ['#asof', '#card', '#data', '#legs', '#map', '#watch']);
     for (const id of Object.keys(filled)) assert.ok(html.includes(`id="${id.slice(1)}"`), id);
-    assert.ok(!filled['#data'].includes('<')); assert.ok(JSON.parse(filled['#data']).sections.some((s) => s.notes.includes('</script>x')), 'the notices feed is used'); assert.equal(res.headers.get('Cache-Control'), 'no-store'); assert.equal(JSON.parse(filled['#data']).sections.length, SECTIONS.length); assert.match(filled['#card'], /sections/);
+    assert.ok(!filled['#data'].includes('<')); assert.ok(JSON.parse(filled['#data']).sections.some((s) => s.notes.some((n) => n[0].startsWith('</script>x'))), 'the notices feed is used'); assert.equal(res.headers.get('Cache-Control'), 'no-store'); assert.equal(JSON.parse(filled['#data']).sections.length, SECTIONS.length); assert.match(filled['#card'], /sections/);
     for (const down of [async () => { throw new Error('down'); }, async () => Response.json({ changed: 'shape' }), async () => Response.json([{ IdButur: 1 }, 5, null])]) { filled = {}; globalThis.fetch = down; await go(''); assert.deepEqual([filled, live], [{}, 'no']); }
     filled = {}; globalThis.fetch = async (u) => { if (!/vedur\.is/.test(u)) throw new Error('down'); return Response.json([{ msgtype: 'Alert', category: ['Met'], event_en: 'Weather Warning: Hurricane', expires: new Date(Date.now() + 36e5).toISOString(), parameter: { Color: ['Red'] } }]); };
     await go(''); assert.equal(live, 'yes'); assert.match(filled['#card'], /No road reports are reaching us\. Red warning: Hurricane/);
