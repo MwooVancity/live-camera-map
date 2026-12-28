@@ -125,7 +125,7 @@ export function ring(weather, roads, feedNotices, now) {
     const rows = s.ids.flatMap((id) => byId.get(id) ?? [null]), got = rows.map((r) => report(r, now));
     const notes = !notices ? null : notices.filter((p) => p && s.ids.includes(p.IdButur) && (!p.DagsKeyrtUt || recent(Date.parse(p.DagsKeyrtUt), now, FROZEN))).map((p) => ({
       shut: /BANN|LOKAD|OFAERT/.test(p.Astand) || SHUT.test([p.Lysing, p.LysingEn, p.Aths, p.AthsEn].join(' ')), text: p.LysingEn || p.Lysing || 'See the official map', more: (p.AthsEn || p.Aths || '').replace(/\s+/g, ' ').trim(), lang: p.AthsEn ? 'en' : 'is', mild: /^(VEGAVINNA|HOLUR_I_VEGI|OSLETTUR_VEGUR|TONN_ALLS)$/.test(p.Astand) }));
-    if (notes) for (const text of unique(got.flatMap((g) => g.notes ?? []))) notes.push({ shut: false, text, more: '', lang: 'en', mild: /axle|weight/i.test(text) }); // "No travel weather" on a road row belongs at the top too
+    if (notes) for (const text of unique(got.flatMap((g) => g.notes ?? []))) notes.push({ shut: false, text, more: '', lang: 'en', mild: /^axle weight limit [\d.,]+ tons$/i.test(text.trim()) }); // "No travel weather" on a road row belongs at the top too
     const worst = ['closed', 'care', 'none', 'ok'].find((l) => got.some((g) => g.level === l)), level = notes?.some((n) => n.shut) ? 'closed' : worst !== 'ok' ? worst : !notes ? 'none' : notes.length ? 'care' : 'ok'; // a closure can exist as a notice alone: without them no section is good, and any notice takes the good colour away
     const times = rows.map((r) => Date.parse(r?.DagsSkrad)).filter(Number.isFinite);
     const said = unique(got.map((g) => g.text ?? NO_ROAD));
@@ -134,7 +134,8 @@ export function ring(weather, roads, feedNotices, now) {
       for (const x of placed) { const d = km(p.at, x.at); if (d <= 6 && !(w?.km <= d)) w = { ...x, km: d }; }
       return { ...p, w, now: !!w && w.gust >= STRONG && (!w.dir || near(p.dirs, w.dir)) };
     });
-    return { ...s, level, mute: worst === 'none', notes, word: unique(got.map((g) => g.words).filter(Boolean)).join(' / ') || null, age: level === 'none' || !times.length ? null : Math.max(0, Math.floor((now - Math.min(...times)) / HOUR)),
+    return { ...s, level, mute: worst === 'none' || (level !== 'closed' && rows.some((r) => now - Date.parse(r?.DagsSkrad) >= 24 * HOUR)), notes, // an old bad report keeps its words but is no report of today
+      word: unique(got.map((g) => g.words).filter(Boolean)).join(' / ') || null, age: level === 'none' || !times.length ? null : Math.max(0, Math.floor((now - Math.min(...times)) / HOUR)),
       said: unique(said.map((t) => t.replace(/ \([^()]*\)$/, ''))).length === 1 ? said.slice(0, 1) : said,
       wx: stations.filter((w) => w.ids.some((i) => s.ids.includes(i)) || spots.some((p) => p.w?.nr === w.nr)) // a spot's own meter counts here too: 45 m/s beside the road once left the card calm (review, 2026-12-28)
        .sort((a, b) => b.gust - a.gust),
@@ -176,7 +177,7 @@ const KINDS = ['bad', 'warn', 'note'];
 const hours = (h) => (h >= 48 ? `${Math.floor(h / 24)} days` : `${h} hours`);
 // The answer for one drive. sections: slim ones, in driving order. Every count names what did not answer, and nothing here says a road is safe.
 export function answer(sections, alerts, end, now) {
-  const n = sections.length, by = (l) => sections.filter((s) => s.level === l), closed = by('closed'), deaf = sections.some((s) => s.notes === null), silent = sections.filter((s) => s.mute).length;
+  const n = sections.length, by = (l) => sections.filter((s) => s.level === l), closed = by('closed'), deaf = sections.some((s) => s.notes === null), silent = sections.filter((s) => s.mute).length, mute = sections.every((s) => s.level === 'none' && s.mute);
   const gusts = sections.flatMap((s) => s.gusts).sort((x, y) => y[1] - x[1]), top = gusts[0], storm = gusts.filter((g) => g[1] >= STORM), quiet = sections.filter((s) => !s.gusts.length).length;
   const spots = sections.flatMap((s) => s.spots), bad = spots.filter((p) => p[1] === 1).map((p) => p[0]), blind = spots.filter((p) => p[1] === -1).length;
   const words = unique(sections.map((s) => s.word).filter(Boolean)).map((w) => [w, sections.filter((s) => s.word === w).length]).sort((x, y) => y[1] - x[1]), old = sections.filter((s) => s.age >= 6), oldest = Math.max(...old.map((s) => s.age)), oldestAll = Math.max(0, ...sections.map((s) => s.age ?? 0));
@@ -184,20 +185,20 @@ export function answer(sections, alerts, end, now) {
   const unread = [!top && 'wind', !alerts && 'official warnings', deaf && 'closure notices'].filter(Boolean);
   // Worst first, never the most common: "Easily passable on 9 of 11" once stood over two extremely slippery sections (review, 2026-12-28).
   const head = [
-    silent === n && 'No road reports are reaching us.', closed.length > 0 && `Closed or impassable: ${list(closed.map((s) => s.name))}.`,
+    mute && 'No road reports are reaching us.', closed.length > 0 && `Closed or impassable: ${list(closed.map((s) => s.name))}.`,
     alerts?.length > 0 && `${unique([...severe, ...alerts].map((a) => `${a.color ? `${a.color} warning` : 'Warning'}: ${a.title}`)).join(', ')}.`, ...unique(sheet.map((s) => s.word)).map((w) => `${w}: ${list(sheet.filter((s) => s.word === w).map((s) => s.name))}.`),
     storm.length ? `Very strong wind at ${list(unique(storm.map((g) => g[0])))}.` : bad.length > 0 && `Strong gusts at ${list(bad)}.`,
     ...sections.filter((s) => s.level !== 'closed' && s.notes?.some((x) => x[1])).slice(0, 3).map((s) => `Hazard notice: ${s.name}.`),
     !storm.length && !bad.length && top?.[1] >= STRONG && `Gusts of ${top[1]} m/s at ${top[0]}.`,
-    care > 0 && `Ice, snow or a warning on ${care} of ${n} sections.`, silent > 0 && silent < n && `No report from ${silent}.`,
-    unread.length > 0 && silent < n && `${unread.join(' and ').replace(/^./, (c) => c.toUpperCase())} not loading.`,
+    care > 0 && `Ice, snow or a warning on ${care} of ${n} sections.`, silent > 0 && !mute && `No report in the last day from ${silent}.`,
+    unread.length > 0 && !mute && `${unread.join(' and ').replace(/^./, (c) => c.toUpperCase())} not loading.`,
     // No good news in our words: five reviews each broke a "nothing reported" sentence (2026-12-28). A good day is the agency's own words and their age.
     sections.every((s) => s.level === 'ok') && `The road agency says "Easily passable", oldest report ${oldestAll < 1 ? 'under an hour' : hours(oldestAll).replace(/^1 hours/, '1 hour')} old. Check the official map before you go.`,
   ].filter(Boolean).join(' ');
   const [rise, set] = sun(end.at, now) ?? [], next = sun(end.at, now + 24 * HOUR)?.[0], mins = (t) => t.slice(0, 2) * 60 + +t.slice(3), m = mins(new Date(now).toISOString().slice(11, 16));
   const down = rise && (mins(set) < mins(rise) ? mins(set) + 1440 : mins(set)), late = rise && down > 1440 && m < down - 1440, left = late ? down - 1440 - m : down - m;
   const facts = [
-    ['Closures', closed.length ? `${closed.length} closed` : silent === n || deaf ? 'Unknown' : silent ? `${silent} silent` : 'None listed', silent === n ? 'use the official map' : !closed.length && unread.includes('closure notices') ? 'closure notices not loading' : silent ? `${silent} of ${n} sections did not report` : `all ${n} sections reported`],
+    ['Closures', closed.length ? `${closed.length} closed` : silent === n || deaf ? 'Unknown' : silent ? `${silent} silent` : 'None listed', silent === n ? 'use the official map' : !closed.length && unread.includes('closure notices') ? 'closure notices not loading' : silent ? `${silent} of ${n} sections did not report in the last day` : `all ${n} sections reported`],
     ['Strongest gust', top ? `${Math.round(top[1])} m/s` : 'Unknown', top ? `${Math.round(top[1] * 2.237)} mph at ${top[0]}, ${top[2]}${quiet * 2 > n ? `. Only ${n - quiet} of ${n} sections measured` : ''}` : 'no wind reading'],
     ['Daylight', !rise ? 'Check locally' : m < mins(rise) && !late ? `Sun up ${rise}` : left > 0 ? `${Math.floor(left / 60)} h ${left % 60} min left` : 'Sun has set', !rise ? '' : m < mins(rise) && !late ? `down ${set} at ${end.name}` : left > 0 ? `sunset ${set} at ${end.name}` : `up ${next} tomorrow at ${end.name}`],
     ['Official warnings', !alerts ? 'Unknown' : alerts.length ? `${alerts.length} on this drive` : 'None', !alerts ? 'not loading, see vedur.is' : alerts.length ? (alerts[0].from ? `${alerts[0].from > now ? 'from' : 'since'} ${day(alerts[0].from)}` : 'see below') : 'on this drive now'],
@@ -214,7 +215,7 @@ export function answer(sections, alerts, end, now) {
     unread.length > 0 && `Not loading right now: ${unread.join(', ')}.`,
     top && 'Gusts of 15 m/s are about 34 mph. Tall vehicles, campers and trailers feel wind first.',
   ].filter(Boolean);
-  return { level: closed.length || storm.length || severe.length ? 'closed' : silent === n ? 'none' : bad.length || care || alerts?.length || notes.length || top?.[1] >= STRONG ? 'care' : 'none', head, facts, watch, fine };
+  return { level: closed.length || storm.length || severe.length ? 'closed' : mute ? 'none' : bad.length || care || alerts?.length || notes.length || top?.[1] >= STRONG ? 'care' : 'none', head, facts, watch, fine };
 }
 export const card = (a) => `<p class="head" data-level="${a.level}">${esc(a.head)}</p><ul class="facts">${a.facts.map((f) => `<li><small>${esc(f[0])}</small><b>${esc(f[1])}</b><span>${esc(f[2])}</span></li>`).join('')}</ul>`;
 // How old the page itself is. Over an hour, or with a clock that makes no sense, the readings are taken down: a phone without signal kept "None marked" for 10 hours (review, 2026-12-28).
