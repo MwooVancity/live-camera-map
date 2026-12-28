@@ -4,9 +4,9 @@ PHASE: MARKETING since 2026-12-27 (Mike: "our infinite last step"). Rules: CLAUD
 
 ## Next
 GOAL: strangers open the map. PITCH (Mike yes 12-27): "opens right now, no account". True 12-27: phone-size globe at 5 s, planes by 10 s. The official hosted app is invite-only (seen 12-27); the day it opens to all, rewrite the pitch.
-BUILD FREEZE: no new layers, pages or features. Only broken, legal or security fixes, and engine updates. One exception: item 7b, if the search test wins.
+BUILD FREEZE: no new layers, pages or features. Only broken, legal or security fixes, and engine updates. Exceptions: 7b if the search test wins, and 7c.
 1. OWNER now: create TikTok and Instagram as "God's Atlas" with contact@godsatlas.com, never a personal login (Mike 12-27); 15 minutes a day of watching, liking and commenting on map and "cool website" videos for 3-7 days; no posts yet. Name, bio, picture and caption are ready (ACCOUNT KIT in VIDEO-RECIPE.txt).
-2. OWNER this week: film clip 1, "I tapped a random plane over Europe" (steps in research-private/VIDEO-RECIPE.txt). Posted only after the warm-up in item 1. Claude cuts it, adds words and caption; a fresh harsh viewer must pass it; Mike posts. Unreadable card = no post. Or use the finished one: research-private/video/godsatlas-clip-1.mp4 (made 12-27 with video-shotcraft), if Mike says yes.
+2. OWNER this week: film clip 1, "I tapped a random plane over Europe" (steps in research-private/VIDEO-RECIPE.txt). Posted only after the warm-up in item 1; Mike posts. Or the finished one Mike chose: research-private/video/godsatlas-clip-1-voice.mp4.
 3. WAITING 2026-12-27 on: the first post. Baseline read 12-27 in Cloudflare Web Analytics: 44 visits in 7 days (about 6 a day, 43 direct, some are ours; 32 desktop, 12 phone). A typed address counts as direct, so compare totals. Clips show godsatlas.com; it forwards to the map. Recheck the rival's sign-in page before each post.
 4. WAITING 2026-12-27 on: Mike's first raw clip. THE LOOP, repeats for good: one clip a day, same idea, new place (Mike's yes on each before it is posted) -> 48 h numbers into the VIDEO-RECIPE log -> repeat the best, drop the worst. One clip in five tries something new.
 5. WAITING 2026-12-27 on: 5 posted clips. GATE: a clip over 1,000 views or visits clearly above baseline = go on to 14. All under a few hundred views = pause 2-3 days, new idea. After 14 with no visits = stop clips, use item 6. (Rules of thumb, not platform rules.)
@@ -14,7 +14,8 @@ BUILD FREEZE: no new layers, pages or features. Only broken, legal or security f
 7. WAITING 2027-01-03 on: Google re-reading the page (deploy 52094773598). GOOGLE, words in order. A: our name. Read 12-27: "god's atlas live map" 1st, "gods atlas map" 3rd, "gods atlas" not on page one (Greek myth). A new TikTok account likely cannot make our address clickable, so people will search for it: clips say "God's Atlas live map" and show godsatlas.com.
    Google reads 2 MB of our 5.7 MB engine script, so it showed "Error: Cesium is not defined" as our text. Live 12-27: a cut engine file now shows our description. Then check the result text again.
    B: links from real sites (item 6). Kottke emailed 12-27, no follow-up; if a link appears, visits show it. Next, from 2027-01-03: Dense Discovery (research-private/CURATOR-NOTES.txt). C: big words ("live flight tracker", "satellite map"): not now, Flightradar24 and Google own them.
-7b. WAITING 2027-01-23 on: Google. SEARCH TEST: only page godsatlas.com/iceland-ring-road/. Judge in Search Console 2027-01-23: real clicks = plan 5 more; none = fix or delete. No other search page before that. 12-28: indexed, 0 views. Owner 12-28: make it the best page: town-to-town legs, one draft first.
+7b. WAITING 2027-01-23 on: Google. SEARCH TEST: only page godsatlas.com/iceland-ring-road/. Judge in Search Console 2027-01-23: real clicks = plan 5 more; none = fix or delete. No other search page before that. Baseline 12-26: 3 impressions, 0 clicks, whole site. Page indexed 12-28. Also read the 4 pages sent for indexing 12-23.
+7c. Iceland rebuild (owner 12-28): draft in research-private/iceland-draft, private link sent. Then: OWNER yes on look and on MET Norway's terms (forecast); port to site, save the feeds as tests; closure log. Note the go-live date in 7b.
 8. WAITING 2027-02-05 on: traffic. MONEY, later: at hundreds of thousands of views a month (owner 12-24), ads and paid licences. First switch off non-commercial sources (CLAUDE.md 4) and ask Open Waters (ships) again: their yes is only for a free, ad-free site (data/permission-requests.json, data/owner-approvals.json).
    Traffic check 30 days after the first post: 1,000+ visits = go on; 150-999 = fix speed and hook; under 150 and no newsletter = park.
 9. WAITING 2026-12-28 on: a full day of feed checks. WATCH: planes run on one shared copy per 95 s since 12-26; feed checks green 12-26 to 12-27. A full day at clip traffic is unproven; an empty answer can replace the good copy; stand-in answers are not shared. Flights going empty while a clip runs = first priority.
@@ -31,8 +32,8 @@ Rejected, do not retry: rendered globe videos, cockpit ride, green filter, flat 
 - OWNER: try the map on a real phone; email contact@godsatlas.com and see it arrive. Remove a source the day its owner asks.
 - OWNER decision 12-23: unclear-licence sources stay on unless the provider says paid; sources that forbid use stay off (Claude advised: no price stated is not permission).
 - OWNER 12-24: Atlas Monitor stays deleted; only this map is hosted.
-- WAITING 2026-12-22 on: Lyft reply about the "Bluebikes" name (bike-data@lyft.com). Live as "Boston bike share".
-- Kept ideas: challenge post "Find the plane over your house". Iceland page: last good readings if outages repeat.
+- WAITING 2026-12-22 on: Lyft reply ("Bluebikes" name).
+- Kept ideas: challenge post "Find the plane over your house". Iceland: keep last good readings.
 - After every map deploy, five phone steps: globe shows and Layers opens; a layer on, tap a thing, off; search a place; sideways; back to start.
 - Phone leftovers after a real-phone test: street names after a search, sideways layout, newcomer words, status button width, tap-size test reads engine tests.
 
