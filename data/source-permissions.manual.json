@@ -981,6 +981,32 @@
         "reason": "owner 2026-12-23: no official term found that forbids use"
       },
       "ownerApprovedAt": "2026-12-23"
+    },
+    {
+      "id": "imo-iceland-warnings",
+      "name": "Weather warnings, Icelandic Meteorological Office (CAP feed, api.vedur.is/cap)",
+      "section": "Site page sources (read by functions/iceland-ring-road)",
+      "folder": "",
+      "licence": "The service's own description names its licence: \"Attribution 4.0 International (CC BY 4.0)\", https://creativecommons.org/licenses/by/4.0/, with terms at https://en.vedur.is/about-imo/the-web/conditions (settled in row imo-iceland-webcams: no restrictions, private or commercial)",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Read https://api.vedur.is/cap/openapi.json: license \"Attribution 4.0 International (CC BY 4.0)\"",
+      "attribution": "Weather warnings: Icelandic Meteorological Office (Veðurstofa Íslands), CC BY 4.0.",
+      "provenance": "https://api.vedur.is/cap/openapi.json",
+      "reviewedAt": "2026-12-28",
+      "reviewedBy": "claude-doc-read",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Attribution 4.0 International (CC BY 4.0)",
+        "url": "https://api.vedur.is/cap/openapi.json"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }

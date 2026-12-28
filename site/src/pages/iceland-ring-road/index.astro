@@ -1,70 +1,105 @@
 ---
-// One search page (owner 12-26, "do all"): a test of search traffic. Judge it in Search Console before building another.
+// One search page (owner 12-26, rebuilt 12-28 as a trip checker): a test of search traffic. Judge it in Search Console before building another.
 import Base from '../../layouts/Base.astro';
-import { STOPS, NO_ROAD, NO_WX } from '../../lib/iceland.mjs';
-const terms = 'https://www.vegagerdin.is/vegagerdin/gagnasafn/vefthjonustur/terms-and-conditions';
-// Flat map: at 65° north a degree of longitude is 0.42 of a degree of latitude.
-const xy = ([lat, lon]) => [Math.round((lon + 23.1) * 0.42 * 100), Math.round((66 - lat) * 100)];
-const TOWNS = [['Reykjavík', [64.13, -21.9], 'end', -10, 6], ['Vík', [63.42, -19.0], 'middle', 0, 20], ['Höfn', [64.25, -15.2], 'start', 12, 12], ['Egilsstaðir', [65.26, -14.39], 'end', -18, 26], ['Akureyri', [65.68, -18.09], 'middle', 0, -12]];
-const line = [TOWNS[0][1], ...STOPS.map((s) => s.at)].map((p) => xy(p).join(',')).join(' ');
+import { SPOTS, TOWNS } from '../../lib/iceland.mjs';
+const terms = 'https://www.vegagerdin.is/vegagerdin/gagnasafn/vefthjonustur/terms-and-conditions', by = 'https://creativecommons.org/licenses/by/4.0/';
 ---
-<Base title="Iceland Ring Road conditions today: ice, wind and cameras in driving order" description={`Road state, wind gusts and road temperature at ${STOPS.length} stops around Iceland's Route 1, in the order you drive them, with a road camera at each.`} route="/iceland-ring-road/" crumbs={[{ name: 'Iceland Ring Road', route: '/iceland-ring-road/' }]}>
+<Base title="Iceland Ring Road conditions today: pick your drive, see every section" description="Pick two towns on Iceland's Route 1: road reports, wind, known gust spots, storm warnings, daylight and road cameras for every section between them." route="/iceland-ring-road/" crumbs={[{ name: 'Iceland Ring Road', route: '/iceland-ring-road/' }]}>
   <h1>Iceland Ring Road conditions today</h1>
-  <p id="summary" class="now">No current readings: the Icelandic road agency's data is not reaching us.</p>
-  <p><strong>We read {STOPS.length} stops, not the road between them.</strong> For closures, check <a href="https://umferdin.is/en" rel="noopener">the official road map</a> or phone 1777 in Iceland before you set off. <span id="checked"></span></p>
   <div id="board">
-    <div class="map">
-      <svg viewBox="-34 0 436 278" role="img" aria-label="Sketch of the stops around Iceland, coloured by road report. The list has the same reports in words.">
-        <polygon points={line} />
-        {TOWNS.map(([name, at, anchor, dx, dy]) => <text x={xy(at)[0] + dx} y={xy(at)[1] + dy} text-anchor={anchor}>{name}</text>)}
-        {STOPS.map((s, i) => <circle id={`dot-${i}`} data-level="none" cx={xy(s.at)[0]} cy={xy(s.at)[1]} r="6" />)}
-      </svg>
-      <ul class="key"><li data-level="closed">Closed</li><li data-level="care">Ice, snow or a warning</li><li data-level="ok">Easily passable</li><li data-level="none">No report</li></ul>
+    <p class="ask" hidden>Where are you driving today?</p>
+    <form id="pick" hidden>
+      <label>From<select id="from">{TOWNS.map((t, i) => <option value={i}>{t}</option>)}</select></label>
+      <button id="swap" type="button" aria-label="Swap from and to">⇄</button>
+      <label>To<select id="to"><option value="">The whole ring</option>{TOWNS.map((t, i) => <option value={i}>{t}</option>)}</select></label>
+    </form>
+    <div class="cols">
+      <section class="top">
+        <p id="trip"><b>The whole ring</b> <span>pick two towns for one drive</span></p>
+        <div id="card" aria-live="polite"><p>No current readings: the Icelandic road agency's data is not reaching us.</p></div>
+        <p class="check"><b>This is not a green light.</b> Check <a href="https://umferdin.is/en" rel="noopener">the official road map</a> or phone 1777 in Iceland before you set off, and <a href="https://en.vedur.is/weather/forecasts/areas/" rel="noopener">the forecast</a>.</p>
+        <div id="watch"></div>
+      </section>
+      <div class="map"><div id="map"></div><p><a id="globe" class="cta" href="https://live.godsatlas.com/#v=2&lat=62.3&lon=-18.6&alt=420000&heading=0&pitch=-58&roll=0&l=c">See this drive on our live 3D globe</a></p><ul class="key"><li data-level="closed">Closed</li><li data-level="care">Ice, snow or a warning</li><li data-level="ok">Easily passable</li><li data-level="none">No report</li></ul></div>
     </div>
-    <div class="list">
-      <h2>{STOPS.length} stops in driving order</h2>
-      <p>From Reykjavík along the south coast, then east, north and back. Tap a stop for its camera.</p>
-      <p class="cols" aria-hidden="true"><span class="first">Road report</span><span>Road temp</span><span>Gusts</span></p>
-      <ol class="stops">
-        {STOPS.map((s, i) => <li id={`stop-${i}`} data-level="none"><details>
-          <summary>
-            <span class="what"><b>{s.name}</b><span id={`road-${i}`}>{NO_ROAD}</span></span>
-            <span class="num"><span class="sr">Road temperature </span><span id={`surface-${i}`}>–</span></span>
-            <span class="num"><span class="sr">Gusts </span><span id={`gust-${i}`}>–</span></span>
-          </summary>
-          <p>{s.where[0].toUpperCase() + s.where.slice(1)}. <span id={`wx-${i}`}>{NO_WX}</span>.</p>
-          <img loading="lazy" width="640" height="480" src={`/iceland-ring-road/cam/${s.cam}.jpg`} alt={`Road camera picture at ${s.name}, ${s.where}`} />
-        </details></li>)}
-      </ol>
+    <div class="drive">
+      <h2>Section by section</h2>
+      <p>In driving order, with the strongest gust on each. Tap one for wind, gust spots and its camera.</p>
+      <ol id="legs"></ol>
       <p>A black picture usually means it is dark there. In midwinter that is most of the day.</p>
     </div>
   </div>
+  <h2>Why gusts get their own warning</h2>
+  <p>In parts of Iceland, wind falls off a mountain and hits the road sideways. The road agency lists {SPOTS.length} such places on the Ring Road, with the wind directions that make each one bad. We compare that list with the nearest wind meter within 6 km. A spot is flagged when gusts reach 15 m/s from about that direction. Gusts of 20 m/s are flagged from any direction. Both limits are our choice, not official ones.</p>
+  <h2>How fresh this is</h2>
+  <p>We read the agencies' feeds when you open the page, at most about 5 minutes old. Wind meters report about every 10 minutes. Road reports are written by people, so one can be hours old: every report shows its time, and any over 6 hours old is marked. Reports older than a day are left out, except closures.</p>
   <h2>Where this comes from</h2>
-  <p>Road state, weather and pictures: Icelandic Road and Coastal Administration (Vegagerðin), obtained at the time shown, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> (<a href={terms} rel="noopener">terms</a>). We chose the stops, matched each to a nearby weather station and its road section, drew the sketch and rounded the numbers. Road states are the agency's own words, with a note where it attached a warning or a closure. Reports older than a day are left out, except closures; if its whole feed is more than three hours old, we show none of it. The agency does not endorse this page.</p>
+  <p>Road reports, notices, wind, gust spots, road shape and pictures: Icelandic Road and Coastal Administration (Vegagerðin), <a href={by} rel="noopener">CC BY 4.0</a> (<a href={terms} rel="noopener">terms</a>). Weather warnings: Icelandic Meteorological Office (Veðurstofa Íslands), <a href={by} rel="noopener">CC BY 4.0</a>. Both obtained when you opened the page. Road reports are in the agency's own words; where its English is milder than its Icelandic, we follow the Icelandic. The sections, distances, sun times and English gust notes are ours, and we rounded the numbers. Neither agency endorses this page.</p>
+  <script type="application/json" id="data" is:inline></script>
 </Base>
-<style>
-  .now { font-size:1.15rem; font-weight:600; }
-  #board:not([data-live="yes"]) { display:none; } /* nothing to show: the sentence above says so, instead of 21 empty rows */
+<script>
+  import { AT, KM, TOWNS, answer, card, flip, globe, route, watch } from '../../lib/iceland.mjs';
+  const $ = (id) => document.getElementById(id), text = $('data')?.textContent;
+  if (text) {
+    const { now, sections, alerts } = JSON.parse(text), from = $('from'), to = $('to'), legs = [...document.querySelectorAll('.leg')];
+    const slug = (t) => t.toLowerCase().replace(/ð/g, 'd').replace(/æ/g, 'ae').normalize('NFD').replace(/[^a-z]/g, '');
+    const show = () => {
+      const a = +from.value, b = to.value === '' ? a : +to.value, { legs: way, reverse } = route(a, b, KM);
+      const index = way.flatMap((l) => sections.map((s, i) => (s.leg === l ? i : -1)).filter((i) => i >= 0).sort((x, y) => (reverse ? y - x : x - y)));
+      $('trip').firstElementChild.textContent = a === b ? `The whole ring, from ${TOWNS[a]}` : `${TOWNS[a]} to ${TOWNS[b]}`;
+      $('trip').lastElementChild.textContent = `about ${way.reduce((t, l) => t + KM[l], 0)} km, ${index.length} sections`;
+      const said = answer(index.map((i) => (reverse ? { ...sections[i], name: flip(sections[i].name) } : sections[i])), alerts && alerts.filter((w) => w.on.some((i) => index.includes(i))), { at: AT[b], name: TOWNS[b] }, now);
+      $('card').innerHTML = card(said); $('watch').innerHTML = watch(said);
+      legs.forEach((r, l) => { r.hidden = !way.includes(l); });
+      for (const l of way) {
+        const r = legs[l], list = r.querySelector('ol'), next = (l + 1) % KM.length;
+        list.append(...[...list.children].sort((x, y) => (x.dataset.i - y.dataset.i) * (reverse ? -1 : 1)));
+        for (const row of list.children) row.querySelector('b').textContent = reverse ? flip(sections[row.dataset.i].name) : sections[row.dataset.i].name;
+        r.querySelector('.a').textContent = TOWNS[reverse ? next : l];
+        r.querySelector('.b').textContent = TOWNS[reverse ? l : next];
+        $('legs').append(r);
+      }
+      // the globe, far enough up to hold the whole drive
+      const at = way.flatMap((l) => [AT[l], AT[(l + 1) % KM.length]]), lats = at.map((p) => p[0]), lons = at.map((p) => p[1]), mid = (v) => (Math.min(...v) + Math.max(...v)) / 2, wide = Math.max(Math.max(...lons) - Math.min(...lons), 2.4 * (Math.max(...lats) - Math.min(...lats)), 1);
+      $('globe').href = globe(mid(lats) - wide * 0.24, mid(lons), wide * 48000, -58).replaceAll('&amp;', '&');
+      document.querySelectorAll('#map path').forEach((p) => p.classList.toggle('off', !way.includes(sections[p.dataset.i].leg)));
+      document.querySelectorAll('#map [data-t]').forEach((c) => c.classList.toggle('end', a !== b && [a, b].includes(+c.dataset.t)));
+    };
+    const picked = () => { show(); history.replaceState(null, '', to.value === '' || from.value === to.value ? location.pathname : `#${slug(TOWNS[from.value])}-${slug(TOWNS[to.value])}`); };
+    const read = () => { const [a, b] = location.hash.slice(1).split('-').map((t) => TOWNS.findIndex((x) => slug(x) === t)); if (a >= 0 && b >= 0) { from.value = a; to.value = b; } show(); };
+    from.onchange = to.onchange = picked;
+    $('swap').onclick = () => { if (to.value !== '') { [from.value, to.value] = [to.value, from.value]; picked(); } };
+    addEventListener('hashchange', read);
+    $('pick').hidden = document.querySelector('.ask').hidden = false;
+    read();
+    // left open, or brought back from a phone's memory: old readings must not pass for new ones
+    const stale = () => { if (!document.hidden && navigator.onLine && Date.now() - now > 15 * 60000) location.reload(); };
+    document.addEventListener('visibilitychange', stale); addEventListener('pageshow', (e) => { if (e.persisted) stale(); });
+  }
+</script>
+<style is:global>
   [data-level="none"] { --state:var(--field); } [data-level="ok"] { --state:var(--ok); } [data-level="care"] { --state:var(--warn); } [data-level="closed"] { --state:var(--bad); }
-  .map { max-width:36rem; }
-  svg { display:block; width:100%; height:auto; }
-  polygon { fill:var(--well); stroke:var(--field); stroke-width:2; stroke-linejoin:round; }
-  circle { fill:var(--state); stroke:var(--bg); stroke-width:2; }
-  text { fill:var(--label); font:500 13px var(--font-body); }
-  .key { list-style:none; margin:8px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:4px 16px; font-size:.875rem; }
-  .key li::before { content:''; display:inline-block; width:10px; height:10px; margin-right:6px; border-radius:50%; background:var(--state); }
-  .cols { display:flex; justify-content:flex-end; margin:0; padding-right:1.25rem; font-size:.8125rem; color:var(--label); }
-  .cols span, .num { flex:none; width:4.5rem; text-align:right; }
-  .cols .first { flex:1; text-align:left; padding-left:16px; }
-  .stops { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
-  .stops li { border-bottom:1px solid var(--line); border-left:4px solid var(--state); padding-left:12px; }
-  .stops summary { gap:0; min-height:56px; padding:8px 0; border-radius:0; }
-  .stops summary::before { display:none; }
-  .stops summary::after { content:'›'; flex:none; width:1.25rem; text-align:right; color:var(--mut); } .stops details[open] summary::after { content:'⌄'; }
-  .what { flex:1; min-width:0; } .what b { display:block; font-weight:600; } .what span { font-size:.875rem; color:var(--label); }
-  .num { font:700 1.0625rem var(--font-mono); }
-  .stops p { margin:0 0 10px; }
-  .stops img { width:100%; max-width:40rem; height:auto; display:block; margin-bottom:12px; border-radius:6px; background:#000; }
-  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-  @media (min-width:900px) { #board { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; align-items:start; } .map { position:sticky; top:16px; } }
+  #board:not([data-live="yes"]) :is(.drive, .map) { display:none; }
+  #pick { display:grid; grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr); gap:8px; align-items:end; max-width:34rem; margin:12px 0; }
+  .ask { margin:0; font-size:1.125rem; font-weight:600; }
+  #pick label { font-size:.875rem; color:var(--label); } #pick select { display:block; width:100%; margin-top:4px; } #pick button { padding:0; }
+  #pick :focus-visible, .sec summary:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+  #trip { margin:16px 0 8px; } #trip b { font-size:1.25rem; } #trip span { color:var(--label); }
+  #card .head { margin:0; padding:16px; border-radius:8px 8px 0 0; background:var(--state); color:var(--bg); font-size:1.375rem; line-height:1.25; font-weight:600; } #card .head[data-level="none"] { color:var(--fg); }
+  .facts { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:1px; margin:0; padding:0; background:var(--line); border:1px solid var(--line); border-radius:0 0 8px 8px; overflow:hidden; }
+  .facts li { padding:8px 12px; background:var(--bg); } .facts :is(small, b, span) { display:block; } .facts small { font-size:.8125rem; color:var(--label); } .facts b { font-size:1.125rem; } .facts span { font-size:.875rem; color:var(--label); }
+  #watch h2 { margin:18px 0 6px; font-size:1.125rem; }
+  .watch { list-style:none; margin:0; padding:0; } .watch li { padding:4px 0 4px 14px; border-left:4px solid var(--field); margin-bottom:8px; } .watch [data-kind="bad"] { border-color:var(--bad); } .watch [data-kind="warn"] { border-color:var(--warn); } .watch span { display:block; font-size:.9375rem; color:var(--label); }
+  .fine, .check { font-size:.9375rem; color:var(--label); } .check { margin:10px 0; } .check b { color:var(--fg); }
+  #map svg { display:block; width:100%; height:auto; } #map path { fill:none; stroke:var(--state); stroke-width:5; stroke-linecap:round; stroke-linejoin:round; } #map path.off { stroke:var(--field); stroke-width:1.5; }
+  #map circle { fill:var(--bg); stroke:var(--label); stroke-width:1.5; } #map circle.end { fill:var(--fg); stroke:var(--fg); } #map text { fill:var(--label); font:500 13px var(--font-body); } #map text.opt { display:none; } #map text.end { display:block; fill:var(--fg); font-weight:600; font-size:15px; }
+  .key { list-style:none; margin:8px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:4px 16px; font-size:.875rem; } .key li::before { content:''; display:inline-block; width:14px; height:5px; margin-right:6px; border-radius:3px; background:var(--state); vertical-align:middle; }
+  #legs, #legs ol { list-style:none; margin:0; padding:0; } .leg h3 { margin:20px 0 6px; font-size:1.0625rem; } .leg h3 small { font-weight:400; color:var(--label); }
+  .sec { border-left:6px solid var(--state); border-bottom:1px solid var(--line); padding-left:12px; }
+  .sec summary { display:flex; gap:10px; align-items:center; min-height:56px; padding:8px 0; list-style:none; border-radius:0; } .sec summary::before, .sec summary::-webkit-details-marker { display:none; } .sec summary::after { content:'›'; color:var(--label); } .sec details[open] summary::after { content:'⌄'; }
+  .what { flex:1; min-width:0; } .what b { display:block; font-weight:600; } .what span { display:block; font-size:.9rem; color:var(--label); } .what em { font-style:normal; color:var(--warn); } .what .hot { color:var(--bad); font-weight:600; } .what .gs { color:var(--link); } .what .nt { color:var(--fg); }
+  .num { font:700 1.125rem var(--font-mono); text-align:right; white-space:nowrap; } .num small { font:400 .8125rem var(--font-body); color:var(--label); }
+  .more { padding-bottom:12px; font-size:.9375rem; } .wx { list-style:none; margin:0; padding:0; } .spot { border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:10px 0; } .spot p { margin:4px 0 0; }
+  .more img { width:100%; max-width:40rem; height:auto; display:block; margin-top:10px; border-radius:6px; background:#000; }
+  @media (min-width:900px) { .cols { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; align-items:start; } .drive { max-width:46rem; } }
 </style>
