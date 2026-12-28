@@ -100,14 +100,14 @@ export function report(r, now) {
   const words = english || harder || r.AstandLysing || 'See the official map', notes = [r.FrkvLysingEn || r.FrkvLysing, r.AsthungiLysingEn || r.AsthungiLysing].filter(Boolean);
   const closed = /^(LOKAD|OFAERT)/.test(r.AstandYfirbord) || r.AstandVidbotaruppl === 'ALLUR_AKSTUR_BANN' || SHUT.test([r.AstandLysing, r.AstandLysingEn, r.FrkvLysing, r.FrkvLysingEn, r.AsthungiLysing, r.AsthungiLysingEn].join(' '));
   const warned = notes.length > 0 || !!r.FrkvAudkenni || !!r.AsthungiAudkenni;
-  if (!closed && !recent(Date.parse(r.DagsSkrad), now, 24)) return { level: 'none' }; // an old closure stays, with its date
   const unknown = ['OTHEKKT', 'EKKI_I_THJONUSTU'].includes(r.AstandYfirbord);
   if (unknown && !closed && !warned) return { level: 'none' };
   const plain = r.AstandYfirbord === 'GREIDFAERT' && !r.AstandVidbotaruppl && words === 'Easily passable' && !warned;
+  if (!closed && !recent(Date.parse(r.DagsSkrad), now, plain ? 24 : 72)) return { level: 'none' }; // good news expires in a day, bad news in three, a closure never: each shows its age
   const said = closed ? (unknown || words === 'Easily passable' ? 'Marked closed' : words)
     : unknown ? `${NO_ROAD}, with a warning on the official map` : plain ? words : words === 'Easily passable' ? 'Warning attached, see the official map' // never "passable" beside a warning: the note may say shut in words we do not know
     : warned && !notes.length ? `${words}, with a warning on the official map` : words;
-  return { level: closed ? 'closed' : plain ? 'ok' : 'care', words: said, text: `${[closed && !SHUT.test([said, ...notes].join(' ')) && 'Marked closed', said, ...notes].filter(Boolean).join('. ')} (${reported(Date.parse(r.DagsSkrad), now)})` };
+  return { level: closed ? 'closed' : plain ? 'ok' : 'care', words: said, notes, text: `${[closed && !SHUT.test([said, ...notes].join(' ')) && 'Marked closed', said, ...notes].filter(Boolean).join('. ')} (${reported(Date.parse(r.DagsSkrad), now)})` };
 }
 
 // weather, roads, notices: the feeds as parsed, or null when one did not answer. Old readings are dropped, never shown as today's.
@@ -125,6 +125,7 @@ export function ring(weather, roads, feedNotices, now) {
     const rows = s.ids.flatMap((id) => byId.get(id) ?? [null]), got = rows.map((r) => report(r, now));
     const notes = !notices ? null : notices.filter((p) => p && s.ids.includes(p.IdButur) && (!p.DagsKeyrtUt || recent(Date.parse(p.DagsKeyrtUt), now, FROZEN))).map((p) => ({
       shut: /BANN|LOKAD|OFAERT/.test(p.Astand) || SHUT.test([p.Lysing, p.LysingEn, p.Aths, p.AthsEn].join(' ')), text: p.LysingEn || p.Lysing || 'See the official map', more: (p.AthsEn || p.Aths || '').replace(/\s+/g, ' ').trim(), lang: p.AthsEn ? 'en' : 'is', mild: /^(VEGAVINNA|HOLUR_I_VEGI|OSLETTUR_VEGUR|TONN_ALLS)$/.test(p.Astand) }));
+    if (notes) for (const text of unique(got.flatMap((g) => g.notes ?? []))) notes.push({ shut: false, text, more: '', lang: 'en', mild: /axle|weight/i.test(text) }); // "No travel weather" on a road row belongs at the top too
     const worst = ['closed', 'care', 'none', 'ok'].find((l) => got.some((g) => g.level === l)), level = notes?.some((n) => n.shut) ? 'closed' : worst !== 'ok' ? worst : !notes ? 'none' : notes.length ? 'care' : 'ok'; // a closure can exist as a notice alone: without them no section is good, and any notice takes the good colour away
     const times = rows.map((r) => Date.parse(r?.DagsSkrad)).filter(Number.isFinite);
     const said = unique(got.map((g) => g.text ?? NO_ROAD));
@@ -147,7 +148,7 @@ export function warnings(feed, lines, now) {
   // every kind, not weather alone: an eruption or an avalanche warning closes roads too. In force longest first, whatever order the feed has
   return feed.filter((w) => w && w.msgtype !== 'Cancel' && !(Date.parse(w.expires) < now)).map((w) => {
     const polys = [w.polygon ?? []].flat().map((p) => String(p).trim().split(/\s+/).map((q) => q.split(',').map(Number))).filter((p) => p.length > 2 && p.every(([y, x]) => y > 60 && y < 70 && x > -30 && x < -8));
-    return { title: String(w.event_en ?? 'Weather warning').replace(/^Weather Warning: /, ''), color: w.parameter?.Color?.[0] ?? '', text: w.description_en ?? '', from: Date.parse(w.onset) || null, to: Date.parse(w.expires) || null,
+    return { title: String(w.event_en ?? 'Weather warning').replace(/^Weather Warning: /, ''), color: w.parameter?.Color?.[0] ?? (/extreme|severe/i.test(w.severity) ? 'Red' : ''), text: w.description_en ?? '', from: Date.parse(w.onset) || null, to: Date.parse(w.expires) || null,
       on: lines.flatMap((l, i) => (!polys.length || l.some((p) => polys.some((q) => inside(p, q))) ? [i] : [])) }; // no usable outline: shown on every drive, never dropped
   }).sort((a, b) => (a.from ?? 0) - (b.from ?? 0));
 }

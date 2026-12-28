@@ -84,7 +84,7 @@ test('what did not answer is said, never counted as good', () => {
   const gap = drive('Vík', 'Höfn', { roads: real.roads.filter((r) => r.IdButur !== 912090037) });
   assert.equal(gap.facts[0][1], '1 silent'); assert.match(gap.head, /10 of 11 sections\. No report from 1\./);
   for (const weather of [every(real.weather, { Dags: '27.12.2026 19:00:00' }), every(real.weather, { Dags: '29.12.2026 19:00:00' }), every(real.weather, { Vindhvida: -999 }), [null]]) assert.equal(drive('Vík', 'Höfn', { weather }).facts[1][1], 'Unknown');
-  for (const roads of [every(real.roads, { DagsKeyrtUt: '2026-12-28T10:00:00Z' }), every(real.roads, { DagsSkrad: '2026-12-27T10:00:00Z' }), every(real.roads, { DagsSkrad: null }), [null]]) assert.equal(drive('Vík', 'Höfn', { roads }).facts[0][1], 'Unknown');
+  for (const roads of [every(real.roads, { DagsKeyrtUt: '2026-12-28T10:00:00Z' }), every(real.roads, { ...fine, DagsSkrad: '2026-12-27T10:00:00Z' }), every(real.roads, { DagsSkrad: null }), [null]]) assert.equal(drive('Vík', 'Höfn', { roads }).facts[0][1], 'Unknown');
 });
 test('only a plain "Easily passable" with nothing attached gets the good colour', () => {
   const row = { ...real.roads[0], ...fine, DagsSkrad: '2026-12-28T10:00:00Z', DagsKeyrtUt: '2026-12-28T19:10:00Z' };
@@ -107,7 +107,7 @@ test('weather warnings: on the drives they cover, dropped when over, never dropp
   assert.ok(names({ polygon: ['65.63,-16.42 65.63,-16.30 65.67,-16.30 65.67,-16.42'] }).length >= 1, 'a small area between two bends'); const later = { ...w, event_en: 'Weather Warning: Later', onset: '2026-12-30T19:00:00-00:00', expires: '2026-12-31T19:00:00-00:00' }, active = { ...w, onset: '2026-12-28T17:00:00-00:00' };
   const two = drive('Vík', 'Höfn', { roads: every(real.roads, fine), weather: wind('S', 3), notices: [], alerts: warnings([later, active], LINES, now) });
   assert.equal(two.facts[3][2], 'since Mon 28 Dec 17:00', 'the one in force dates the tile, whatever the order'); assert.match(two.head, /^Yellow warning: Snow Storm, Yellow warning: Later\./); assert.match(two.head, /Later\./);
-  assert.deepEqual(warnings([{ ...w, msgtype: 'Cancel' }], LINES, now), []); assert.equal(warnings([{ ...w, category: ['Geo'], event_en: 'Eruption' }], LINES, now).length, 1);
+  assert.equal(warnings([{ ...w, parameter: null, severity: 'Extreme' }], LINES, now)[0].color, 'Red'); assert.deepEqual(warnings([{ ...w, msgtype: 'Cancel' }], LINES, now), []); assert.equal(warnings([{ ...w, category: ['Geo'], event_en: 'Eruption' }], LINES, now).length, 1);
   assert.equal(warnings([{ changed: 'format' }], LINES, now), null); assert.deepEqual(warnings([], LINES, now), []); assert.equal(warnings([{ ...w, expires: '2026-12-28T12:00:00Z' }], LINES, now), null, 'only ended warnings: a stuck feed'); assert.equal(names({ polygon: ['-19.3,63.2 -19.3,63.7 -18.7,63.7'] }).length, SECTIONS.length, 'swapped coordinates are no outline');
   const a = drive('Vík', 'Höfn', { alerts: warnings([w], LINES, now) });
   assert.equal(a.facts[3][1], '1 on this drive'); assert.match(a.watch[1][1], /^Yellow warning: Snow Storm, Mon 28 Dec 23:00 to Tue 29 Dec 17:00$/);
@@ -131,6 +131,9 @@ test('a feed an hour behind has stopped, and reports over a day old are gone', (
   for (const [min, fact] of [[50, 'None listed'], [70, 'Unknown']]) assert.equal(drive('Vík', 'Höfn', { ...calm, roads: every(calm.roads, { DagsKeyrtUt: at(min) }) }).facts[0][1], fact, `roads ${min}`);
   for (const [min, level] of [[50, 'closed'], [70, 'none']]) assert.equal(drive('Vík', 'Höfn', { ...calm, notices: [{ IdButur: 912090037, LysingEn: 'Closed', DagsKeyrtUt: at(min) }] }).level, level, `notices ${min}`);
   for (const [h, fact] of [[23, 'None listed'], [25, 'Unknown']]) assert.equal(drive('Vík', 'Höfn', { ...calm, roads: every(calm.roads, { DagsSkrad: at(h * 60) }) }).facts[0][1], fact, `report ${h} h`);
+  const icy = (h) => drive('Vík', 'Höfn', { ...calm, roads: every(calm.roads, { AstandYfirbord: 'FLUGHALT', AstandLysingEn: 'Extremely slippery', DagsSkrad: at(h * 60) }) });
+  assert.match(icy(25).head, /^Extremely slippery/, 'bad news outlives a day'); assert.match(icy(60).fine.join(' '), /the oldest 2 days/); assert.equal(icy(80).facts[0][1], 'Unknown');
+  assert.match(drive('Vík', 'Höfn', { ...calm, roads: every(calm.roads, { FrkvLysingEn: 'No travel weather' }) }).head, /^Hazard notice/); assert.match(drive('Vík', 'Höfn', { ...calm, weather: wind('S', 20) }).head, /^Very strong wind/); assert.doesNotMatch(drive('Vík', 'Höfn', { ...calm, weather: wind('S', 19) }).head, /Very strong/);
   assert.equal(drive('Vík', 'Höfn', { ...calm, weather: every(real.weather, { Vindhvida: 0, Vindhradi: 28 }) }).facts[1][1], '28 m/s', 'the mean wind counts when the gust is empty');
   const lost = wind('S', 3).map((w) => (w.Nafn === 'Skaftafellsá' ? { ...w, Vindhvida: 45, VindattAscEng: null } : w)); assert.match(drive('Skaftafell', 'Höfn', { ...calm, weather: lost }).head, /^Very strong wind/);
   assert.equal(report({ ...real.roads[0], AstandYfirbord: 'HALKA', AstandLysingEn: 'Extremely slippery', DagsSkrad: at(9), DagsKeyrtUt: at(1) }, now).words, 'Extremely slippery');

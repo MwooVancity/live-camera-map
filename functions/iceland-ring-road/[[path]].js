@@ -5,7 +5,7 @@
 import { AT, CAMS, TOWNS, age, answer, card, ring, rows, slim, warnings, watch } from '../../site/src/lib/iceland.mjs';
 import { LINES, map } from '../../site/src/lib/iceland-map.mjs';
 
-const ROADS = 'https://gagnaveita.vegagerdin.is/api/', WARNINGS = 'https://api.vedur.is/cap/v1/capbroker/active/detailed/all/', PICTURES = 'https://www.vegagerdin.is/vgdata/vefmyndavelar/';
+const ROADS = 'https://gagnaveita.vegagerdin.is/api/', WARNINGS = 'https://api.vedur.is/cap/capbroker/active/detailed/all', PICTURES = 'https://www.vegagerdin.is/vgdata/vefmyndavelar/';
 const ask = (url) => fetch(url, { signal: AbortSignal.timeout(3000), cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': 300, '300-599': 60 } } });
 const feed = async (url) => { try { const r = await ask(url), d = r.ok ? await r.json() : null; return Array.isArray(d) ? d : null; } catch { return null; } };
 const fill = (value) => ({ element: (e) => { e.setInnerContent(value, { html: true }); } }); // every feed word in these strings is escaped in iceland.mjs
