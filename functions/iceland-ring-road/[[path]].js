@@ -2,11 +2,13 @@
 // and passes on the listed camera pictures (CC BY 4.0, data/source-permissions.json iceland-road-cameras). The agencies' feeds allow no
 // browser calls from other sites. Each answer is kept 5 minutes at Cloudflare, so many visitors cost the agencies one request.
 // ponytail: the free plan has a daily limit on function calls; pictures load only on a tap to stay under it.
-import { AT, CAMS, TOWNS, age, answer, card, ring, rows, slim, warnings, watch } from '../../site/src/lib/iceland.mjs';
+import { AHEAD, AT, CAMS, TOWNS, age, answer, card, forecast, ring, rows, slim, warnings, watch } from '../../site/src/lib/iceland.mjs';
 import { LINES, map } from '../../site/src/lib/iceland-map.mjs';
 
 const ROADS = 'https://gagnaveita.vegagerdin.is/api/', WARNINGS = 'https://api.vedur.is/cap/capbroker/active/detailed/all', PICTURES = 'https://www.vegagerdin.is/vgdata/vefmyndavelar/';
-const ask = (url) => fetch(url, { signal: AbortSignal.timeout(3000), cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': 300, '300-599': 60 } } });
+const AHEAD_URL = `https://xmlweather.vedur.is/?op_w=xml&type=forec&lang=en&view=xml&params=F;D&time=3h&ids=${AHEAD.map((p) => p.id).join(';')}`;
+const ask = (url, keep = 300) => fetch(url, { signal: AbortSignal.timeout(3000), cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': keep, '300-599': 60 } } });
+const xml = async (url) => { try { const r = await ask(url, 1800); return r.ok ? await r.text() : null; } catch { return null; } }; // its issue time is on the page
 const feed = async (url) => { try { const r = await ask(url), d = r.ok ? await r.json() : null; return Array.isArray(d) ? d : null; } catch { return null; } };
 const fill = (value) => ({ element: (e) => { e.setInnerContent(value, { html: true }); } }); // every feed word in these strings is escaped in iceland.mjs
 
@@ -19,12 +21,12 @@ export async function onRequest({ request, env, next }) {
   }
   if (url.pathname !== '/iceland-ring-road/') return next();
   // a fresh request: the visitor's If-None-Match would answer 304 and keep yesterday's road state on their screen
-  const [page, weather, roads, notices, cap] = await Promise.all([env.ASSETS.fetch(new Request(url)), feed(`${ROADS}vedur2014_1`), feed(`${ROADS}faerd2017_1`), feed(`${ROADS}faerdpunktar2017_1`), feed(WARNINGS)]);
+  const [page, weather, roads, notices, cap, later] = await Promise.all([env.ASSETS.fetch(new Request(url)), feed(`${ROADS}vedur2014_1`), feed(`${ROADS}faerd2017_1`), feed(`${ROADS}faerdpunktar2017_1`), feed(WARNINGS), xml(AHEAD_URL)]);
   const now = Date.now(), out = new HTMLRewriter();
   let live = false, parts = {};
   try {
-    const sections = ring(weather, roads, notices, now), alerts = warnings(cap, LINES, now), data = { now, sections: sections.map(slim), alerts };
-    const said = answer(data.sections, alerts && alerts.filter((a) => a.on.length), { at: AT[0], name: TOWNS[0] }, now);
+    const sections = ring(weather, roads, notices, now), alerts = warnings(cap, LINES, now), data = { now, sections: sections.map(slim), alerts, ahead: forecast(later, now) };
+    const said = answer(data.sections, alerts && alerts.filter((a) => a.on.length), { at: AT[0], name: TOWNS[0] }, now, data.ahead);
     parts = { '#asof': age(now, now).text, '#card': card(said), '#watch': watch(said), '#map': map(sections), '#legs': rows(sections), '#data': JSON.stringify(data).replace(/</g, '\\u003c') };
     live = sections.some((s) => s.level !== 'none' || s.wx.length) || !!alerts?.some((a) => a.on.length); // a red warning still shows when the road agency is down
   } catch { live = false; } // a feed that changed shape: the honest fallback, not an error page

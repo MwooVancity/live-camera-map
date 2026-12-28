@@ -11336,6 +11336,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "imo-iceland-forecast",
+      "name": "Station wind forecast, Icelandic Meteorological Office (xmlweather.vedur.is, type=forec)",
+      "section": "Site page sources (read by functions/iceland-ring-road)",
+      "folder": "",
+      "licence": "IMO conditions read 2026-12-08 (row imo-iceland-webcams): \"Unless stated otherwise, there are no restrictions on the use of IMO data, neither for private nor commercial use.\" Credit the source and the time read.",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "Read https://en.vedur.is/about-imo/the-web/conditions: \"Unless stated otherwise, there are no restrictions on the use of IMO data, neither for private nor commercial use.\"",
+      "attribution": "Wind forecast: Icelandic Meteorological Office (Veðurstofa Íslands).",
+      "provenance": "https://en.vedur.is/about-imo/the-web/conditions ; data: https://xmlweather.vedur.is/",
+      "reviewedAt": "2026-12-28",
+      "reviewedBy": "claude-doc-read",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Unless stated otherwise, there are no restrictions on the use of IMO data, neither for private nor commercial use.",
+        "url": "https://en.vedur.is/about-imo/the-web/conditions"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }
