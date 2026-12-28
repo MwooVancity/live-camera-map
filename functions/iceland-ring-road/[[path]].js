@@ -26,7 +26,7 @@ export async function onRequest({ request, env, next }) {
     const sections = ring(weather, roads, notices, now), alerts = warnings(cap, LINES, now), data = { now, sections: sections.map(slim), alerts };
     const said = answer(data.sections, alerts && alerts.filter((a) => a.on.length), { at: AT[0], name: TOWNS[0] }, now);
     parts = { '#asof': age(now, now).text, '#card': card(said), '#watch': watch(said), '#map': map(sections), '#legs': rows(sections), '#data': JSON.stringify(data).replace(/</g, '\\u003c') };
-    live = sections.some((s) => s.level !== 'none' || s.wx.length);
+    live = sections.some((s) => s.level !== 'none' || s.wx.length) || !!alerts?.some((a) => a.on.length); // a red warning still shows when the road agency is down
   } catch { live = false; } // a feed that changed shape: the honest fallback, not an error page
   if (live) for (const [id, html] of Object.entries(parts)) out.on(id, fill(html));
   out.on('#board', { element: (e) => { e.setAttribute('data-live', live ? 'yes' : 'no'); } }); // 'no' keeps the built fallback and tells live-check.mjs that this code ran
