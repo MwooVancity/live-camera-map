@@ -3,7 +3,7 @@
 // The whole of road 1: every VEGNR 1 line in the agency's faerdferlar2017_1, checked 2026-12-28: each section touches the next, no gap.
 export const TOWNS = ['Reykjavík', 'Selfoss', 'Hvolsvöllur', 'Vík', 'Kirkjubæjarklaustur', 'Skaftafell', 'Jökulsárlón', 'Höfn', 'Djúpivogur', 'Egilsstaðir', 'Mývatn', 'Akureyri', 'Varmahlíð', 'Blönduós', 'Staðarskáli', 'Borgarnes'];
 export const AT = [[64.14, -21.9], [63.94, -21], [63.75, -20.23], [63.42, -19.01], [63.79, -18.05], [64.02, -16.97], [64.05, -16.18], [64.25, -15.2], [64.66, -14.28], [65.26, -14.4], [65.64, -16.91], [65.68, -18.09], [65.55, -19.45], [65.66, -20.28], [65.15, -21.08], [64.54, -21.92]];
-export const KM = [50, 50, 80, 70, 70, 50, 60, 100, 145, 160, 80, 95, 50, 80, 85, 60]; // measured on the agency's lines, rounded
+export const KM = [55, 50, 80, 75, 70, 55, 65, 105, 150, 165, 85, 95, 50, 80, 95, 75]; // by road 1, to 5 km: the agency's lines, checked against OSRM 2026-12-28 (which takes the Öxi pass from Djúpivogur; road 1 does not)
 // [leg, name, ids]. 902340037 (Þrengsli) is left out: 3 km of road 1, but its report speaks for road 39.
 export const SECTIONS = [
   [0, 'Reykjavík to Geirland', [914020037, 1410010037, 903010037]], [0, 'Sandskeið', [253020037, 902010037]], [0, 'Hellisheiði pass', [252090037, 902020037]], [0, 'Hveragerði to Selfoss', [902030037]],
@@ -111,7 +111,7 @@ export function report(r, now) {
 export function ring(weather, roads, feedNotices, now) {
   // a feed that stopped hours ago has not answered: its old closure must not vanish into "no notices"
   const notices = feedNotices?.length && !feedNotices.some((p) => recent(Date.parse(p?.DagsKeyrtUt), now, 3)) ? null : feedNotices;
-  const stations = (weather ?? []).filter((w) => w && recent(stationTime(w.Dags), now, 1)).map((w) => ({ name: w.Nafn, at: [w.Breidd, w.Lengd], ids: [w.IdButur1, w.IdButur2, STATION[w.Nr]],
+  const stations = (weather ?? []).filter((w) => w && recent(stationTime(w.Dags), now, 1)).map((w) => ({ nr: w.Nr, name: w.Nafn, at: [w.Breidd, w.Lengd], ids: [w.IdButur1, w.IdButur2, STATION[w.Nr]],
     dir: POINTS.find((d) => d === String(w.VindattAscEng).trim()) ?? null, // the feed pads: "NW "
     gust: num(w.Vindhvida, 0, 100) === null ? null : Math.round(w.Vindhvida), // rounded once, here: the limits judge the number the reader sees
     speed: num(w.Vindhradi, 0, 100), air: num(w.Hiti, -60, 40), surface: num(w.Veghiti, -60, 70), time: stationTime(w.Dags) })).filter((w) => w.gust !== null);
@@ -120,28 +120,30 @@ export function ring(weather, roads, feedNotices, now) {
   return SECTIONS.map((s) => {
     // every row of every direction; a direction with no report is said, not hidden
     const rows = s.ids.flatMap((id) => byId.get(id) ?? [null]), got = rows.map((r) => report(r, now));
-    const notes = !notices ? null : notices.filter((p) => p && s.ids.includes(p.IdButur) && recent(Date.parse(p.DagsKeyrtUt), now, 3) && !(Date.parse(p.GildirTil) < now)).map((p) => ({
+    const notes = !notices ? null : notices.filter((p) => p && s.ids.includes(p.IdButur) && (!p.DagsKeyrtUt || recent(Date.parse(p.DagsKeyrtUt), now, 3))).map((p) => ({
       shut: /BANN|LOKAD|OFAERT/.test(p.Astand) || SHUT.test([p.Lysing, p.LysingEn, p.Aths, p.AthsEn].join(' ')), text: p.LysingEn || p.Lysing || 'See the official map', more: (p.AthsEn || p.Aths || '').replace(/\s+/g, ' ').trim(), lang: p.AthsEn ? 'en' : 'is' }));
     const worst = ['closed', 'care', 'none', 'ok'].find((l) => got.some((g) => g.level === l)), level = notes?.some((n) => n.shut) ? 'closed' : worst === 'ok' && notes?.length ? 'care' : worst; // any notice, known or not, takes the good colour away
     const times = rows.map((r) => Date.parse(r?.DagsSkrad)).filter(Number.isFinite);
     const said = unique(got.map((g) => g.text ?? NO_ROAD));
+    const spots = SPOTS.filter((p) => s.ids.includes(p.id)).map((p) => {
+      let w = null;
+      for (const x of placed) { const d = km(p.at, x.at); if (d <= 6 && !(w?.km <= d)) w = { ...x, km: d }; }
+      return { ...p, w, now: !!w && w.gust >= STRONG && near(p.dirs, w.dir) };
+    });
     return { ...s, level, notes, word: unique(got.map((g) => g.words).filter(Boolean)).join(' / ') || null, age: level === 'none' || !times.length ? null : Math.max(0, Math.floor((now - Math.min(...times)) / HOUR)),
       said: unique(said.map((t) => t.replace(/ \([^()]*\)$/, ''))).length === 1 ? said.slice(0, 1) : said,
-      wx: stations.filter((w) => w.ids.some((i) => s.ids.includes(i))).sort((a, b) => b.gust - a.gust),
-      spots: SPOTS.filter((p) => s.ids.includes(p.id)).map((p) => {
-let w = null;
-        for (const x of placed) { const d = km(p.at, x.at); if (d <= 6 && !(w?.km <= d)) w = { ...x, km: d }; }
-        return { ...p, w, now: !!w && w.gust >= STRONG && near(p.dirs, w.dir) };
-      }) };
+      wx: stations.filter((w) => w.ids.some((i) => s.ids.includes(i)) || spots.some((p) => p.w?.nr === w.nr)) // a spot's own meter counts here too: 45 m/s beside the road once left the card calm (review, 2026-12-28)
+       .sort((a, b) => b.gust - a.gust),
+      spots };
   });
 }
 // The weather office's own warnings (CAP feed), with the sections each one covers. lines: per section, its points as [lat, lon]. null = the feed did not answer.
 const inside = ([y, x], poly) => poly.reduce((c, [y1, x1], i) => { const [y2, x2] = poly[(i + 1) % poly.length]; return (y1 > y) !== (y2 > y) && x < ((x2 - x1) * (y - y1)) / (y2 - y1) + x1 ? !c : c; }, false);
 export function warnings(feed, lines, now) {
-  if (!Array.isArray(feed) || (feed.length && !feed.some((w) => w?.event_en && Date.parse(w.expires)))) return null; // a format we do not know is no answer, not "None"
+  if (!Array.isArray(feed) || (feed.length && !feed.some((w) => w?.event_en && Date.parse(w.expires) > now))) return null; // a format we do not know is no answer, not "None"
   // every kind, not weather alone: an eruption or an avalanche warning closes roads too. In force longest first, whatever order the feed has
   return feed.filter((w) => w && w.msgtype !== 'Cancel' && !(Date.parse(w.expires) < now)).map((w) => {
-    const polys = [w.polygon ?? []].flat().map((p) => String(p).trim().split(/\s+/).map((q) => q.split(',').map(Number))).filter((p) => p.length > 2 && p.flat().every(Number.isFinite));
+    const polys = [w.polygon ?? []].flat().map((p) => String(p).trim().split(/\s+/).map((q) => q.split(',').map(Number))).filter((p) => p.length > 2 && p.every(([y, x]) => y > 60 && y < 70 && x > -30 && x < -8));
     return { title: String(w.event_en ?? 'Weather warning').replace(/^Weather Warning: /, ''), color: w.parameter?.Color?.[0] ?? '', text: w.description_en ?? '', from: Date.parse(w.onset) || null, to: Date.parse(w.expires) || null,
       on: lines.flatMap((l, i) => (!polys.length || l.some((p) => polys.some((q) => inside(p, q))) ? [i] : [])) }; // no usable outline: shown on every drive, never dropped
   }).sort((a, b) => (a.from ?? 0) - (b.from ?? 0));
@@ -165,6 +167,7 @@ const day = (t) => `${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date
 export const flip = (name) => name.split(' to ').reverse().join(' to ');
 // Our live globe over a place, camera layer on. The engine's own share-link format, version 2.
 export const globe = (lat, lon, alt, pitch) => `https://live.godsatlas.com/#v=2&amp;lat=${lat.toFixed(3)}&amp;lon=${lon.toFixed(3)}&amp;alt=${Math.round(alt)}&amp;heading=0&amp;pitch=${pitch}&amp;roll=0&amp;l=c`;
+const HARSH = /extremely|heavy|difficult|blizzard|storm|flood|visibility|drift|blowing/i; // named in the headline, never folded into a count
 const KINDS = ['bad', 'warn', 'note'];
 const hours = (h) => (h >= 48 ? `${Math.floor(h / 24)} days` : `${h} hours`);
 // The answer for one drive. sections: slim ones, in driving order. Every count names what did not answer, and nothing here says a road is safe.
@@ -173,27 +176,27 @@ export function answer(sections, alerts, end, now) {
   const gusts = sections.flatMap((s) => s.gusts).sort((x, y) => y[1] - x[1]), top = gusts[0], storm = gusts.filter((g) => g[1] >= STORM), quiet = sections.filter((s) => !s.gusts.length).length;
   const spots = sections.flatMap((s) => s.spots), bad = spots.filter((p) => p[1] === 1).map((p) => p[0]), blind = spots.filter((p) => p[1] === -1).length;
   const words = unique(sections.map((s) => s.word).filter(Boolean)).map((w) => [w, sections.filter((s) => s.word === w).length]).sort((x, y) => y[1] - x[1]), old = sections.filter((s) => s.age >= 6), oldest = Math.max(...old.map((s) => s.age));
-  const care = by('care').length, sheet = sections.filter((s) => /extremely slippery/i.test(s.word ?? '')), severe = (alerts ?? []).filter((a) => /red|orange/i.test(a.color)), notes = sections.flatMap((s) => s.notes ?? []);
+  const care = by('care').length, sheet = sections.filter((s) => s.level !== 'closed' && HARSH.test(s.word ?? '')), severe = (alerts ?? []).filter((a) => /red|orange/i.test(a.color)), notes = sections.flatMap((s) => s.notes ?? []); // the card has no good colour: every review found a way for it to be wrong
   const unread = [!top && 'wind', !alerts && 'official warnings', sections.some((s) => s.notes === null) && 'roadworks notices'].filter(Boolean);
   // Worst first, never the most common: "Easily passable on 9 of 11" once stood over two extremely slippery sections (review, 2026-12-28).
   const head = [
     silent === n && 'No road reports are reaching us.', closed.length > 0 && `Closed or impassable: ${list(closed.map((s) => s.name))}.`,
-    alerts?.length > 0 && `${unique([...severe, ...alerts].map((a) => `${a.color ? `${a.color} warning` : 'Warning'}: ${a.title}`)).join(', ')}.`, sheet.length > 0 && `Extremely slippery: ${list(sheet.map((s) => s.name))}.`,
+    alerts?.length > 0 && `${unique([...severe, ...alerts].map((a) => `${a.color ? `${a.color} warning` : 'Warning'}: ${a.title}`)).join(', ')}.`, ...unique(sheet.map((s) => s.word)).map((w) => `${w}: ${list(sheet.filter((s) => s.word === w).map((s) => s.name))}.`),
     storm.length ? `Very strong wind at ${list(unique(storm.map((g) => g[0])))}.` : bad.length > 0 && `Strong gusts at ${list(bad)}.`,
     care > 0 && `Ice, snow or a warning on ${care} of ${n} sections.`, silent > 0 && silent < n && `No report from ${silent}.`,
-    !care && !closed.length && !silent && !alerts?.length && `All ${n} sections report "Easily passable".`,
+    !care && !closed.length && !silent && !alerts?.length && `No ice, snow or closure reported on these ${n} sections.`,
   ].filter(Boolean).join(' ');
   const [rise, set] = sun(end.at, now) ?? [], next = sun(end.at, now + 24 * HOUR)?.[0], mins = (t) => t.slice(0, 2) * 60 + +t.slice(3), m = mins(new Date(now).toISOString().slice(11, 16));
   const down = rise && (mins(set) < mins(rise) ? mins(set) + 1440 : mins(set)), late = rise && down > 1440 && m < down - 1440, left = late ? down - 1440 - m : down - m;
   const facts = [
     ['Closures', silent === n ? 'Unknown' : closed.length ? `${closed.length} closed` : silent ? `${silent} silent` : 'None marked', silent === n ? 'use the official map' : !closed.length && unread.includes('roadworks notices') ? 'closure notices not loading' : silent ? `${silent} of ${n} sections did not report` : `all ${n} sections reported`],
-    ['Strongest gust', top ? `${Math.round(top[1])} m/s` : 'Unknown', top ? `${Math.round(top[1] * 2.237)} mph at ${top[0]}, ${top[2]}` : 'no wind reading'],
+    ['Strongest gust', top ? `${Math.round(top[1])} m/s` : 'Unknown', top ? `${Math.round(top[1] * 2.237)} mph at ${top[0]}, ${top[2]}${quiet * 2 > n ? `. Only ${n - quiet} of ${n} sections measured` : ''}` : 'no wind reading'],
     ['Daylight', !rise ? 'Check locally' : m < mins(rise) && !late ? `Sun up ${rise}` : left > 0 ? `${Math.floor(left / 60)} h ${left % 60} min left` : 'Sun has set', !rise ? '' : m < mins(rise) && !late ? `down ${set} at ${end.name}` : left > 0 ? `sunset ${set} at ${end.name}` : `up ${next} tomorrow at ${end.name}`],
     ['Official warnings', !alerts ? 'Unknown' : alerts.length ? `${alerts.length} on this drive` : 'None', !alerts ? 'not loading, see vedur.is' : alerts.length ? (alerts[0].from ? `${alerts[0].from > now ? 'from' : 'since'} ${day(alerts[0].from)}` : 'see below') : 'on this drive now'],
   ];
   const watch = [
     ...(alerts ?? []).map((a) => [severe.includes(a) ? 'bad' : 'warn', `${a.color ? `${a.color} warning: ` : ''}${a.title}${a.from ? `, ${day(a.from)}` : ''}${a.to ? ` to ${day(a.to)}` : ''}`, a.text]),
-    ...sections.flatMap((s) => [...(s.level === 'closed' ? [['bad', `Closed: ${s.name}`, s.word ?? '']] : []), ...(sheet.includes(s) ? [['bad', `Extremely slippery: ${s.name}`, '']] : []), ...s.spots.filter((p) => p[1] === 1).map((p) => ['bad', `Gusts from the bad direction: ${p[0]}`, s.name]), ...(s.gusts[0]?.[1] >= STRONG && !s.spots.some((p) => p[1] === 1) ? [['warn', `Gusts of ${s.gusts[0][1]} m/s at ${s.gusts[0][0]}`, s.name]] : []), ...unique(s.notes ?? []).map((t) => ['note', t, s.name])]),
+    ...sections.flatMap((s) => [...(s.level === 'closed' ? [['bad', `Closed: ${s.name}`, s.word ?? '']] : []), ...(sheet.includes(s) ? [['bad', `${s.word}: ${s.name}`, '']] : []), ...s.spots.filter((p) => p[1] === 1).map((p) => ['bad', `Gusts from the bad direction: ${p[0]}`, s.name]), ...(s.gusts[0]?.[1] >= STRONG && !s.spots.some((p) => p[1] === 1) ? [['warn', `Gusts of ${s.gusts[0][1]} m/s at ${s.gusts[0][0]}`, s.name]] : []), ...unique(s.notes ?? []).map((t) => ['note', t, s.name])]),
   ].sort((x, y) => KINDS.indexOf(x[0]) - KINDS.indexOf(y[0]));
   const fine = [
     words.length > 1 && `${words.map(([w, c]) => `${w} ${c}`).join(', ')}.`,
@@ -203,7 +206,7 @@ export function answer(sections, alerts, end, now) {
     unread.length > 0 && `Not loading right now: ${unread.join(', ')}.`,
     top && 'Gusts of 15 m/s are about 34 mph. Tall vehicles, campers and trailers feel wind first.',
   ].filter(Boolean);
-  return { level: closed.length || storm.length || severe.length ? 'closed' : silent === n ? 'none' : bad.length || care || alerts?.length || notes.length || top?.[1] >= STRONG ? 'care' : silent || unread.length ? 'none' : 'ok', head, facts, watch, fine };
+  return { level: closed.length || storm.length || severe.length ? 'closed' : silent === n ? 'none' : bad.length || care || alerts?.length || notes.length || top?.[1] >= STRONG ? 'care' : 'none', head, facts, watch, fine };
 }
 export const card = (a) => `<p class="head" data-level="${a.level}">${esc(a.head)}</p><ul class="facts">${a.facts.map((f) => `<li><small>${esc(f[0])}</small><b>${esc(f[1])}</b><span>${esc(f[2])}</span></li>`).join('')}</ul>`;
 // How old the page itself is. Over an hour, or with a clock that makes no sense, the readings are taken down: a phone without signal kept "None marked" for 10 hours (review, 2026-12-28).
