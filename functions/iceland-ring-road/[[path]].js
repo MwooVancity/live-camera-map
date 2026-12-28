@@ -2,7 +2,7 @@
 // and passes on the listed camera pictures (CC BY 4.0, data/source-permissions.json iceland-road-cameras). The agencies' feeds allow no
 // browser calls from other sites. Each answer is kept 5 minutes at Cloudflare, so many visitors cost the agencies one request.
 // ponytail: the free plan has a daily limit on function calls; pictures load only on a tap to stay under it.
-import { AT, CAMS, TOWNS, answer, card, ring, rows, slim, warnings, watch } from '../../site/src/lib/iceland.mjs';
+import { AT, CAMS, TOWNS, age, answer, card, ring, rows, slim, warnings, watch } from '../../site/src/lib/iceland.mjs';
 import { LINES, map } from '../../site/src/lib/iceland-map.mjs';
 
 const ROADS = 'https://gagnaveita.vegagerdin.is/api/', WARNINGS = 'https://api.vedur.is/cap/v1/capbroker/active/detailed/all/', PICTURES = 'https://www.vegagerdin.is/vgdata/vefmyndavelar/';
@@ -25,12 +25,13 @@ export async function onRequest({ request, env, next }) {
   try {
     const sections = ring(weather, roads, notices, now), alerts = warnings(cap, LINES, now), data = { now, sections: sections.map(slim), alerts };
     const said = answer(data.sections, alerts && alerts.filter((a) => a.on.length), { at: AT[0], name: TOWNS[0] }, now);
-    parts = { '#card': card(said), '#watch': watch(said), '#map': map(sections), '#legs': rows(sections), '#data': JSON.stringify(data).replace(/</g, '\\u003c') };
+    parts = { '#asof': age(now, now).text, '#card': card(said), '#watch': watch(said), '#map': map(sections), '#legs': rows(sections), '#data': JSON.stringify(data).replace(/</g, '\\u003c') };
     live = sections.some((s) => s.level !== 'none' || s.wx.length);
   } catch { live = false; } // a feed that changed shape: the honest fallback, not an error page
   if (live) for (const [id, html] of Object.entries(parts)) out.on(id, fill(html));
   out.on('#board', { element: (e) => { e.setAttribute('data-live', live ? 'yes' : 'no'); } }); // 'no' keeps the built fallback and tells live-check.mjs that this code ran
   const res = new Response(page.body, page);
   res.headers.delete('ETag');
+  res.headers.set('Cache-Control', 'no-store'); // Back must fetch again, not show the copy from an hour ago
   return out.transform(res);
 }

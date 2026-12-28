@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { AT, CAMS, KM, SECTIONS, SPOTS, TOWNS, answer, card, flip, report, ring, route, rows, slim, sun, warnings, watch } from '../src/lib/iceland.mjs';
+import { AT, CAMS, KM, SECTIONS, SPOTS, TOWNS, age, answer, card, flip, report, ring, route, rows, slim, sun, warnings, watch } from '../src/lib/iceland.mjs';
 import { LINES, map } from '../src/lib/iceland-map.mjs';
 
 const now = Date.UTC(2026, 11, 28, 19, 15), real = JSON.parse(readFileSync('tests/fixtures/iceland-2026-12-28.json', 'utf8'));
@@ -51,6 +51,9 @@ test('worst first: a common good state never stands over a rare bad one', () => 
   const sheet = drive('Vík', 'Höfn', { ...calm, roads: swap({ AstandYfirbord: 'FLUGHALT', AstandLysingEn: 'Extremely slippery' }) });
   assert.match(sheet.head, /^Extremely slippery: Skeiðarársandur sands\. Ice, snow or a warning on 1 of 11/); assert.match(sheet.watch[0][1], /^Extremely slippery/);
   assert.match(drive('Vík', 'Höfn', { ...calm, weather: wind('S', 40) }).head, /^Very strong wind/);
+  assert.match(drive('Vík', 'Höfn', { ...calm, roads: swap({ AstandYfirbord: 'FLUGHALT', AstandLysingEn: null, AstandLysing: 'Flughált' }) }).head, /^Extremely slippery/);
+  const four = drive('Vík', 'Höfn', { ...calm, weather: wind('S', 40), roads: swap({ AstandYfirbord: 'LOKAD' }), alerts: ['A', 'B', 'C', 'D'].map((title) => ({ title, color: 'Orange', from: null, to: null, on: [0] })) });
+  assert.match(four.head, /Closed.*Orange warning: D.*Very strong wind/, 'nothing pushes the wind out');
   const red = drive('Vík', 'Höfn', { ...calm, alerts: [{ title: 'Hurricane', color: 'Red', text: 'x', from: null, to: null, on: [0] }] });
   assert.equal(red.level, 'closed'); assert.match(red.head, /^Red warning: Hurricane\./); assert.doesNotMatch(words(red), /NaN|undefined/);
   const note = (LysingEn) => drive('Vík', 'Höfn', { ...calm, notices: [{ IdButur: 912090037, Astand: 'NEW', LysingEn, DagsKeyrtUt: '2026-12-28T19:10:00Z' }] });
@@ -91,6 +94,20 @@ test('weather warnings: on the drives they cover, dropped when over, never dropp
   const a = drive('Vík', 'Höfn', { alerts: warnings([w], LINES, now) });
   assert.equal(a.facts[3][1], '1 on this drive'); assert.match(a.watch[1][1], /^Yellow warning: Snow Storm, Mon 28 Dec 23:00 to Tue 29 Dec 17:00$/);
 });
+test('age: the page says when it was read, and takes old readings down', () => {
+  assert.equal(age(now, now).text, 'Read at 19:15 Iceland time, Mon 28 Dec'); assert.match(age(now + 25 * 6e4, now).text, /25 min ago$/); assert.match(age(now + 36e6, now).text, /10 hours ago$/);
+  assert.deepEqual([14, 15, 59, 60].map((m) => [age(now + m * 6e4, now).late, age(now + m * 6e4, now).dead]), [[false, false], [true, false], [true, false], [true, true]]);
+  const shut = [{ IdButur: 912090037, Astand: 'ALLUR_AKSTUR_BANN', LysingEn: 'Closed', DagsKeyrtUt: '2026-12-28T14:10:00Z' }], calm = { roads: every(real.roads, fine), weather: wind('S', 3) };
+  const a = drive('Vík', 'Höfn', { ...calm, notices: shut }); assert.notEqual(a.level, 'ok', 'a notices feed stuck for 5 hours has not answered'); assert.match(a.fine.join(' '), /Not loading right now: roadworks notices/);
+  assert.equal(drive('Vík', 'Höfn', { ...calm, notices: [] }).level, 'ok', 'an empty list is an answer');
+  assert.equal(drive('Vík', 'Höfn', { weather: every(real.weather, { Dags: '28.12.2026 17:50:00' }) }).facts[1][1], 'Unknown', 'wind from 85 minutes ago is not now');
+});
+test('the list and the map show what the feeds say', () => {
+  const s = ring(real.weather, one({ AstandYfirbord: 'LOKAD', AstandLysingEn: 'Closed' }), real.notices, now), html = rows(s), i = s.findIndex((x) => x.name === 'Skeiðarársandur sands');
+  assert.ok(html.includes(`data-i="${i}" data-level="closed"`)); assert.ok(map(s).includes(`data-i="${i}" data-level="closed"`)); assert.match(html, /<em>10 hours old<\/em>/); assert.match(html, /Notice: Road repairs/); assert.match(html, /Animals on the road/);
+  assert.deepEqual(s.map((x) => x.level).filter((l) => l === 'ok').length, (html.match(/class="sec" data-i="\d+" data-level="ok"/g) ?? []).length);
+  assert.deepEqual(SECTIONS[2].ids, [252090037, 902020037], 'Hellisheiði has two directions'); assert.ok(s.find((x) => x.name === 'Hafnarfjall').wx.some((w) => w.name === 'Hafnarfjall'), 'the station we matched ourselves');
+});
 test('sun times and the light left, against the almanac', () => {
   assert.deepEqual(sun(AT[0], now), ['11:23', '15:36']); // Reykjavík, 28 Dec
   const light = (h, m) => drive('Vík', 'Höfn', { at: Date.UTC(2026, 11, 28, h, m), roads: null, weather: null }).facts[2][1];
@@ -118,12 +135,12 @@ test('the function fills the built page, passes on listed pictures only, and kee
     for (const p of ['cam/other_1.jpg', 'cam/..%2fx.jpg', 'x/cam/hellisheidi_1.jpg', 'cam/hellisheidi_1.jpg/x']) assert.equal(await (await go(p)).text(), 'next', p);
     assert.deepEqual(asked, ['https://www.vegagerdin.is/vgdata/vefmyndavelar/hellisheidi_1.jpg']);
     const t = new Date().toISOString(), dags = `${t.slice(8, 10)}.${t.slice(5, 7)}.${t.slice(0, 4)} ${t.slice(11, 19)}`;
-    globalThis.fetch = async (u) => Response.json(/faerd2017/.test(u) ? every(real.roads, { DagsSkrad: t, DagsKeyrtUt: t }) : /punktar/.test(u) ? every(real.notices, { DagsKeyrtUt: t }) : /vedur2014/.test(u) ? every(real.weather, { Dags: dags }) : []);
+    globalThis.fetch = async (u) => Response.json(/faerd2017/.test(u) ? every(real.roads, { DagsSkrad: t, DagsKeyrtUt: t }) : /punktar/.test(u) ? every(real.notices, { DagsKeyrtUt: t, GildirTil: null, LysingEn: '</script>x' }) : /vedur2014/.test(u) ? every(real.weather, { Dags: dags }) : []);
     const res = await go('', { 'If-None-Match': 'x' });
     assert.deepEqual([res.status, res.headers.get('ETag'), live], [200, null, 'yes']);
-    assert.deepEqual(Object.keys(filled).sort(), ['#card', '#data', '#legs', '#map', '#watch']);
+    assert.deepEqual(Object.keys(filled).sort(), ['#asof', '#card', '#data', '#legs', '#map', '#watch']);
     for (const id of Object.keys(filled)) assert.ok(html.includes(`id="${id.slice(1)}"`), id);
-    assert.ok(!filled['#data'].includes('<')); assert.equal(JSON.parse(filled['#data']).sections.length, SECTIONS.length); assert.match(filled['#card'], /sections/);
+    assert.ok(!filled['#data'].includes('<')); assert.ok(JSON.parse(filled['#data']).sections.some((s) => s.notes.includes('</script>x')), 'the notices feed is used'); assert.equal(res.headers.get('Cache-Control'), 'no-store'); assert.equal(JSON.parse(filled['#data']).sections.length, SECTIONS.length); assert.match(filled['#card'], /sections/);
     for (const down of [async () => { throw new Error('down'); }, async () => Response.json({ changed: 'shape' }), async () => Response.json([{ IdButur: 1 }, 5, null])]) { filled = {}; globalThis.fetch = down; await go(''); assert.deepEqual([filled, live], [{}, 'no']); }
   } finally { globalThis.fetch = saved; delete globalThis.HTMLRewriter; }
   assert.match(html, /No current readings: the Icelandic road agency(&#39;|')s data is not reaching us/); assert.match(html, /This is not a green light/);
