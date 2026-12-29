@@ -68,7 +68,7 @@ export function politeness(tool, input) {
 
 // Owner 2026-12-28: "next time we make a video, I want to make sure we read the README from the GitHub". Opening a guide with Read
 // is noted in ops/logs/video-guides.json; no video is rendered unless every guide was opened in the last 24 hours.
-export const VIDEO_GUIDES = ['video-shotcraft/README.md', 'video-shotcraft/SKILL.md', 'marketing-skills/README.md', 'social/references/short-form-video.md'];
+export const VIDEO_GUIDES = ['video-shotcraft/README.md', 'video-shotcraft/SKILL.md', 'marketing-skills/README.md', 'social/references/short-form-video.md', 'gods-atlas-video/STORY.md'];
 const GUIDES = resolve(ROOT, 'ops/logs/video-guides.json');
 const guideLog = (f) => { try { return JSON.parse(readFileSync(f, 'utf8')) || {}; } catch { return {}; } };
 // Is a video render started here, by any runner (npx, npm run render, node_modules/.bin, time, VAR=x ...)? Text that only mentions one is not.
@@ -86,7 +86,7 @@ export function videoGuides(tool, input, now = Date.now(), file = GUIDES) {
   }
   if (!['Bash', 'PowerShell'].includes(tool) || !isRender(String(input.command || ''))) return null;
   const log = guideLog(file), missing = VIDEO_GUIDES.filter((g) => !(now - log[g] < 864e5));
-  return missing.length ? `read the video repos first (owner 12-28). Not opened with Read in the last 24 h: ${missing.join(', ')} (video-shotcraft is in ~/.claude/skills, the other in the marketing-skills plugin).` : null;
+  return missing.length ? `read the video repos first (owner 12-28). Not opened with Read in the last 24 h: ${missing.join(', ')} (video-shotcraft and gods-atlas-video are in ~/.claude/skills, the others in the marketing-skills plugin).` : null;
 }
 
 // Owner 2026-12-28: "actually do it without cheating, and that needs to be enforced". A video goes to the owner only with a fresh

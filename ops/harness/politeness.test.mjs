@@ -25,7 +25,7 @@ test('single requests and local loops pass', () => {
 test('no video render before both video repos were opened today (owner 12-28)', async () => {
   const { VIDEO_GUIDES, videoGuides } = await import('./hook-pretool.mjs'), { mkdtempSync } = await import('node:fs'), { join } = await import('node:path'), { tmpdir } = await import('node:os');
   const f = join(mkdtempSync(join(tmpdir(), 'vg-')), 'g.json'), now = Date.now(), run = (at = now, command = 'cd x && npx remotion render src/index.ts X out.mp4') => videoGuides('Bash', { command }, at, f), open = (g) => videoGuides('Read', { file_path: `C:\\x\\${g.replaceAll('/', '\\')}` }, now, f);
-  assert.ok(run(), 'nothing opened yet'); assert.equal(run(now, 'echo "npx remotion render"'), null, 'text about a render is not one'); VIDEO_GUIDES.slice(1).forEach(open); assert.match(run(), /24 h: video-shotcraft\/README\.md \(/);
+  assert.ok(run(), 'nothing opened yet'); assert.match(run(), /gods-atlas-video\/STORY\.md/, 'the story guide is one of them'); assert.equal(run(now, 'echo "npx remotion render"'), null, 'text about a render is not one'); VIDEO_GUIDES.slice(1).forEach(open); assert.match(run(), /24 h: video-shotcraft\/README\.md \(/);
   open(VIDEO_GUIDES[0]); assert.equal(run(), null); videoGuides('Read', { file_path: 'C:/p/marketing-skills/2.14.65/README.md' }, now + 25 * 36e5, f); assert.doesNotMatch(run(now + 25 * 36e5), /marketing-skills\/README/, 'the version folder is ignored'); assert.ok(run(now + 25 * 36e5), 'yesterday does not count');
 });
 test('no video reaches the owner without a reviewer\'s PASS on that exact file (owner 12-28)', async () => {
