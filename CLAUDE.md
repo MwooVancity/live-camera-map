@@ -32,7 +32,7 @@ Status page (owner 12-24; private, only Mike can open it): https://claude.ai/art
 e66f15f6-91d4-4210-b322-368a2780db99. Every open problem and each layer's state; update it after every deploy or fix.
 No daily job (Mike dropped both 12-27): refresh it by hand when he asks, and test each engine update by hand (rule 2).
 
-Videos ("make the video", "next video", "video N"): skill gods-atlas-video. Its STORY.md comes first and decides the story (a blank in its section 2 = no video); then research-private/VIDEO-RECIPE.txt builds it (both laptop only).
+Videos ("make the video", "next video", "video N"): skill gods-atlas-video. Its STORY.md comes first and decides the idea (a fail in its section 1 gate = no video); then research-private/VIDEO-RECIPE.txt builds it (both laptop only).
 Built with github.com/Vincentwei1021/video-shotcraft. Read first, every time: both repos' READMEs, its SKILL, social/references/short-form-video.md. hook-pretool.mjs blocks a render without them and STORY.md, and blocks sending a video without a fresh reviewer's PASS on that exact file (<video>.review.txt; only the reviewer writes it) (owner 12-28).
 Marketing guides: the marketing-skills plugin (github.com/coreyhaines31/marketingskills). Read .agents/product-marketing.md first (laptop only), then the ONE guide the task needs:
 clips = :social and :video, Google = :seo-audit then :link-building, a claim on our page = :copywriting. Never all of them; skip their paid tools and partners.
