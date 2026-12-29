@@ -735,3 +735,11 @@ Control names were read from the live page 12-23; hidden-until-used ones were ad
 | 647 | Leave tab 30 min, return |  |  |  |
 | 648 | Second visit after a deploy (cache) |  |  |  |
 | 649 | Text pages /privacy /sources /about /404 |  |  |  |
+| 650 | layer `us-tfr`: on |  |  |  |
+| 651 | layer `us-tfr`: data appears where it says (go there) |  |  |  |
+| 652 | layer `us-tfr`: row count/age/credit true and readable |  |  |  |
+| 653 | layer `us-tfr`: every chip/filter/slider in row |  |  |  |
+| 654 | layer `us-tfr`: tap a thing: card opens, readable, fits |  |  |  |
+| 655 | layer `us-tfr`: every card button and link |  |  |  |
+| 656 | layer `us-tfr`: card close / Back |  |  |  |
+| 657 | layer `us-tfr`: off: everything disappears |  |  |  |

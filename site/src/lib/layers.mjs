@@ -24,6 +24,7 @@ export const LAYERS = [
   { id: 'news', slug: 'news', token: '00', name: 'World news map', source: 'GDELT Project' },
   { id: 'radio', slug: 'radio', token: 'r', name: 'World radio map', source: 'Radio Browser' },
   { id: 'drone-airspace', slug: 'restricted-airspace', token: '8', name: 'Restricted airspace', source: 'Federal Aviation Administration', at: [36, -115, 900000] },
+  { id: 'us-tfr', slug: 'flight-restrictions', token: '03', name: 'Temporary flight restrictions, US', source: 'Federal Aviation Administration', at: [38, -97, 6000000] },
   { id: 'military-installations', slug: 'military-bases', token: 'i', name: 'Military bases', source: 'OpenStreetMap contributors', at: [36, -115, 900000] },
   { id: 'local-datacenters', slug: 'data-centers', token: 'd', name: 'Data center map', source: 'OpenStreetMap contributors' },
   { id: 'local-dams', slug: 'dams', token: 'q', name: 'Dam map', source: 'OpenStreetMap contributors' },
