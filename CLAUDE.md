@@ -33,6 +33,8 @@ e66f15f6-91d4-4210-b322-368a2780db99. Every open problem and each layer's state;
 No daily job (Mike dropped both 12-27): refresh it by hand when he asks, and test each engine update by hand (rule 2).
 
 Videos and posts (owner 12-29, after refusing eight videos): skill gods-atlas-video, STORY.md first (the brain: five research jobs, laptop only), research-private/VIDEO-RECIPE.txt builds it.
+HARD RULE (Mike 12-29: "Show the real layer. Make that a hard rule"): every video shows a real layer of ours working, as the site draws it with its read-outs, on screen by second 2.
+Never switch layers off for a clean picture: a bare satellite photo is any map. hook-pretool.mjs blocks a render or a send without it.
 Its six questions come before any work, one "no" kills the idea: who gets it and what do they type; does the story die without OUR LAYER; who could lose what; one open question, answered;
 is the viewer inside it (real footage, real voices, POV, never an icon on a line); true and sourced. Order: idea in one line, rough first 5 s to Mike, then the rest. Real voices before computer voices.
 A reviewer's PASS means no mistakes, never "it will work". Only watch time at 5 s and sends per view decide. News posts: research-private/posts/HOW.txt. Built with video-shotcraft (README and SKILL first).

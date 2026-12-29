@@ -98,15 +98,22 @@ export function videoReview(tool, input) {
   for (const f of Array.isArray(input.files) ? input.files.map(String) : []) {
     if (!/\.(mp4|mov|webm|mkv|avi|m4v)$/i.test(f)) continue;
     if (!passed(resolve(ROOT, f))) return `${f} has no fresh reviewer's PASS for this exact file (owner 12-28). A new agent checks it against video-shotcraft references/final-review.md and writes "PASS <sha256>" and its findings to ${f}.review.txt.`;
+    if (!layerNamed(readFileSync(`${resolve(ROOT, f)}.review.txt`, 'utf8'), /^LAYER SEEN: ([\w-]+)/m)) return `${f}: the reviewer did not write a line "LAYER SEEN: <layer id>" (owner 12-29, hard rule: every video shows a real layer of ours working). Ask the reviewer; no layer visible = not sent.`;
   }
   return null;
 }
+// Owner 2026-12-29: "Show the real layer. Make that a hard rule." The plan names a real layer, on screen by second 2; the reviewer of
+// the finished file writes that they saw it. A bare satellite picture with the layers switched off is not our site.
+const layerNamed = (text, re) => { const m = re.exec(text); return !!m && !(+m[2] > 2) && [...readFileSync(resolve(ROOT, 'site/src/lib/layers.mjs'), 'utf8').matchAll(/\bid: '([\w-]+)'/g)].some((x) => x[1] === m[1]); };
 
 // Owner 2026-12-28: "why aren't you building the infrastructure" for a fresh brain on the idea too. No video is rendered until a fresh
 // agent passed this exact plan (idea + script); one changed word needs a new pass.
 export const PLAN = resolve(homedir(), 'godsatlas-promo/VIDEO-PLAN.md');
 export function videoPlan(tool, input, plan = PLAN) {
-  if (!['Bash', 'PowerShell'].includes(tool) || !isRender(String(input.command || '')) || passed(plan)) return null;
+  if (!['Bash', 'PowerShell'].includes(tool) || !isRender(String(input.command || ''))) return null;
+  let text = ''; try { text = readFileSync(plan, 'utf8'); } catch { /* no plan: refused on the next line */ }
+  if (!layerNamed(text, /^LAYER ON SCREEN: ([\w-]+) from second (\d+(?:\.\d+)?)\s*$/m)) return `no real layer of ours is on screen (owner 12-29, hard rule). ${plan} needs the line "LAYER ON SCREEN: <layer id from site/src/lib/layers.mjs> from second <0 to 2>", and the footage must show that layer as the site draws it.`;
+  if (passed(plan)) return null;
   return `no fresh brain has passed this exact plan (owner 12-28). A new agent grades ${plan} against STORY.md sections 1 and 6 and, only if every gate passes, writes "PASS <sha256 of the plan>" and its reasons to ${plan}.review.txt.`;
 }
 // The maker never signs its own work: a review note is written only from inside a sub-agent (the hook input then carries agent_id).

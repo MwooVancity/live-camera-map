@@ -32,14 +32,18 @@ test('no video reaches the owner without a reviewer\'s PASS on that exact file (
   const { videoReview } = await import('./hook-pretool.mjs'), { mkdtempSync, writeFileSync } = await import('node:fs'), { join } = await import('node:path'), { tmpdir } = await import('node:os'), { createHash } = await import('node:crypto');
   const v = join(mkdtempSync(join(tmpdir(), 'vr-')), 'clip.mp4'), send = (files) => videoReview('SendUserFile', { files });
   writeFileSync(v, 'one'); assert.match(send([v]), /no fresh reviewer/);
-  writeFileSync(`${v}.review.txt`, `PASS ${createHash('sha256').update('one').digest('hex')}\nok`); assert.equal(send([v]), null);
+  const note = (extra) => { writeFileSync(`${v}.review.txt`, `PASS ${createHash('sha256').update('one').digest('hex')}\n${extra}`); return send([v]); };
+  for (const bad of ['ok', 'LAYER SEEN: none', 'no LAYER SEEN: flights']) assert.match(note(bad), /LAYER SEEN/, `owner 12-29, no real layer seen: ${bad}`);
+  assert.equal(note('LAYER SEEN: flights, cockpit read-outs\nok'), null);
   writeFileSync(v, 'two'); assert.ok(send(['a.png', v]), 'a changed video needs a new review'); writeFileSync(`${v}.review.txt`, 'BLOCK'); assert.ok(send([v])); assert.equal(send(['a.png']), null);
 });
 test('no render before a fresh brain passed this exact plan, and the maker cannot sign it (owner 12-28)', async () => {
   const { videoPlan, reviewWriter } = await import('./hook-pretool.mjs'), { mkdtempSync, writeFileSync } = await import('node:fs'), { join } = await import('node:path'), { tmpdir } = await import('node:os'), { createHash } = await import('node:crypto');
   const p = join(mkdtempSync(join(tmpdir(), 'vp-')), 'VIDEO-PLAN.md'), go = (command = 'npx remotion render src/index.ts X o.mp4') => videoPlan('Bash', { command }, p);
-  assert.match(go(), /no fresh brain/, 'no plan'); writeFileSync(p, 'idea'); assert.ok(go(), 'no note'); writeFileSync(`${p}.review.txt`, 'REJECT'); assert.ok(go());
-  writeFileSync(`${p}.review.txt`, `PASS ${createHash('sha256').update('idea').digest('hex')}`); assert.equal(go(), null); writeFileSync(p, 'idea 2'); assert.ok(go(), 'a changed plan needs a new pass'); assert.equal(go('npx remotion still a'), null);
+  const L = 'LAYER ON SCREEN: flights from second 0\n', sign = (t) => { writeFileSync(p, t); writeFileSync(`${p}.review.txt`, `PASS ${createHash('sha256').update(t).digest('hex')}`); return go(); };
+  assert.match(go(), /no real layer/, 'no plan'); writeFileSync(p, L); assert.match(go(), /no fresh brain/, 'no note'); writeFileSync(`${p}.review.txt`, 'REJECT'); assert.match(go(), /no fresh brain/);
+  for (const bad of ['idea', 'LAYER ON SCREEN: esri from second 0', 'LAYER ON SCREEN: flights from second 3', 'LAYER ON SCREEN: flights']) assert.match(sign(bad), /no real layer/, `owner 12-29, even with a PASS: ${bad}`);
+  assert.equal(sign(L), null); writeFileSync(p, `${L}idea 2`); assert.ok(go(), 'a changed plan needs a new pass'); assert.equal(go('npx remotion still a'), null);
   const w = (tool, input, id) => reviewWriter(tool, input, id);
   for (const [t, i] of [['Write', { file_path: 'C:/a/x.mp4.review.txt' }], ['Bash', { command: 'echo PASS > x.mp4.review.txt' }], ['Bash', { command: 'cp a x.md.review.txt' }], ['PowerShell', { command: 'Set-Content x.review.txt PASS' }]]) { assert.match(w(t, i), /sign your own/); assert.equal(w(t, i, 'agent1'), null); }
   for (const c of ['cat x.review.txt', 'head -1 x.mp4.review.txt 2>/dev/null', 'ls']) assert.equal(w('Bash', { command: c }), null, c); assert.equal(w('Write', { file_path: 'a.txt' }), null);
