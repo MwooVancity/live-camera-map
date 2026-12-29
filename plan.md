@@ -7,6 +7,7 @@ GOAL: strangers open the map. PITCH (Mike yes 12-27): "opens right now, no accou
 BUILD FREEZE: no new layers, pages or features. Only broken, legal or security fixes, and engine updates. One exception: 7b, if the search test wins.
 1. OWNER now: TikTok exists (Mike 12-28, signed up by phone number). Set name, bio, picture (ACCOUNT KIT in VIDEO-RECIPE.txt), then 15 minutes a day of watching, liking and commenting on map and "cool website" videos to about 01-01; no posts before that. Instagram later.
 2. OWNER this week: film clip 1, "I tapped a random plane over Europe" (steps in research-private/VIDEO-RECIPE.txt). Posted only after the warm-up in item 1; Mike posts. Or the finished one Mike chose: research-private/video/godsatlas-clip-1-voice.mp4.
+2b. CLIP 2 idea: "This satellite photo was taken today" (Recent imagery, before/after swipe). OWNER choice: Google 3D for close-ups, 32 opens a day cap, needs his card; Google must allow that cap.
 3. WAITING 2026-12-27 on: the first post. Baseline read 12-27 in Cloudflare Web Analytics: 44 visits in 7 days (about 6 a day, 43 direct, some are ours; 32 desktop, 12 phone). A typed address counts as direct, so compare totals. Clips show godsatlas.com; it forwards to the map. Recheck the rival's sign-in page before each post.
 4. WAITING 2026-12-27 on: Mike's first raw clip. THE LOOP, repeats for good: one clip a day, same idea, new place (Mike's yes on each before it is posted) -> 48 h numbers into the VIDEO-RECIPE log -> repeat the best, drop the worst. One clip in five tries something new.
 5. WAITING 2026-12-27 on: 5 posted clips. GATE: a clip over 1,000 views or visits clearly above baseline = go on to 14. All under a few hundred views = pause 2-3 days, new idea. After 14 with no visits = stop clips, use item 6. (Rules of thumb, not platform rules.)
@@ -22,7 +23,7 @@ BUILD FREEZE: no new layers, pages or features. Only broken, legal or security f
 
 Marketing rules: no paid posts, never ask for votes, no money from flights, credit the engine where its rules ask, never its name on our pages. Cockpit is 3D, never call it footage. No DriveBC pictures. No Show HN: it must be your own work.
 Flight risk, accepted by the owner 12-24: OpenSky's terms ask a written licence; may be shown in posts; do NOT ask them yet (ticket 838418); no $99/month before profit. If they say stop: switch Live Flights off (or adsb.lol near the view), take flight clips down. Tell Mike the day they write.
-Rejected, do not retry: rendered globe videos, cockpit ride, green filter, flat city close-ups, ships, 14 different subjects.
+Rejected, do not retry: rendered globe videos, green filter, flat city close-ups, ships, 14 different subjects.
 
 ## Owner, not urgent
 - OWNER: Cesium account "godsatlas" waits for the emailed 6-digit code (ion.cesium.com). Laptop test only until their terms allow a public site.
@@ -43,8 +44,7 @@ Rejected, do not retry: rendered globe videos, cockpit ride, green filter, flat 
 - 12-23 fixes live (runs 51467664517, 51469010273). Layers 1-21 finds, ours: camera view draws 429 height lookups (engine limit, no picture failure shown); (Close/Streets and cockpit Privacy fixed, run 51471448522); refused calls.
 - 12-23 layer finds, rows 22-35 (mostly engine): fires invisible from globe; Undo popup covers fire card; GhostMaps pile and git text; raw IDs on cards; wildlife tap flies to street; no legends; cyclones no go-to. Ours: 4 refused calls.
 - 12-23 menu finds still open (ours): sideways the list covers the map; Arabic sideways the Streets pill covers Stories; 4 small tap targets; Sources links by colour only.
-- 12-23 rivals the owner means: godseyeview.ai (globe via its /santa page) and argosatlas.com. godsviewai.com is another site, NOT meant. Santa: countdown, replay, ride-along, share. Argos: nearby-camera list; cheap idea: hide camera pins whose picture keeps failing.
-- 12-23 rival check (argosatlas.com, godseyeview.ai; their maps need sign-in, not compared inside): loading screen says "Loading Google 3D Tiles" (false), live robots.txt 403, sprites/models not cached, first visit 14.2 MB.
+- Rivals (owner 12-23): godseyeview.ai, argosatlas.com; 12-28 also GodsView (godsviewai.com). All use Esri; first two add 3D cities. NASA + Sentinel-2 photos: WE HAVE THEM free (Tools > Recent imagery; seen live 12-28, Dubai same day); GodsView charges $99.99 a year. Gaps + feeds: docs/research/2026-12-28-godsview-gaps.md.
 - 12-23: ALPR near Boston fixed, seen live (run 51448864312: 87 cameras, phone and desktop). Traffic is engine behavior (simulated without a key); GNSS works (faint). No "coming soon" labels unless owner insists. Test gap: not asserted that the engine still passes fetchImpl: tileFetchImpl.
 
 - Still off by the owner rule: paid (Google, TomTom, Liveuamap, World News, AI chat); forbidden (FL511, NYC DOT, Houston, DriveBC pictures, 511WI, 511 Alaska, adsbdb, Google News, three US imagery, 3D-Tiles camera heights).
