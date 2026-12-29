@@ -601,6 +601,13 @@
       ],
       "reason": "gev/server/providers/droneAirspace.js fetches only services6.arcgis.com FAA special use airspace (US public domain)."
     },
+    "us-tfr-live": {
+      "basis": "enabled-source",
+      "sourceIds": [
+        "faa-temporary-flight-restrictions-tfr-faa-gov"
+      ],
+      "reason": "gev/server/providers/usTfr.js fetches only tfr.faa.gov: the list, the areas and one file per notice (US government work, keyless)."
+    },
     "iss-telemetry": {
       "basis": "enabled-source",
       "sourceIds": [

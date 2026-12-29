@@ -381,6 +381,22 @@
       "note": "2026-12-06 fresh GEV audit: gev/server/providers/droneAirspace.js fetches only services6.arcgis.com FAA special use airspace (US public domain)."
     },
     {
+      "id": "us-tfr-live",
+      "pattern": "^/api/us-tfr(\\?.*)?$",
+      "probe": "/api/us-tfr",
+      "expect": [
+        200,
+        429,
+        502,
+        503,
+        403
+      ],
+      "methods": [
+        "GET"
+      ],
+      "note": "2026-12-29 engine update: gev/server/providers/usTfr.js fetches only tfr.faa.gov: the list, the areas and one file per notice (US government work, keyless)."
+    },
+    {
       "id": "gnss-integrity",
       "pattern": "^/api/gnss-integrity(\\?.*)?$",
       "probe": "/api/gnss-integrity?lat=60&lon=25",

@@ -997,6 +997,15 @@
       "fileCount": 1
     },
     {
+      "route": "/api/us-tfr",
+      "class": "public-candidate",
+      "files": [
+        "server/providers/usTfr.js",
+        "src/layers/usTfr/source.js"
+      ],
+      "fileCount": 2
+    },
+    {
       "route": "/api/vessels",
       "class": "public-candidate",
       "files": [

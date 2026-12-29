@@ -11362,6 +11362,58 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "faa-temporary-flight-restrictions-tfr-faa-gov",
+      "name": "FAA Temporary Flight Restrictions (tfr.faa.gov)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "U.S. government work (FAA). The site states no reuse terms; it warns that the depicted data may not be a complete listing. Fetched keyless through /api/us-tfr (5-minute server cache). Informational only, not for flight planning",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "US government work, no copyright in the US (17 USC 105). Read 12-29: tfr.faa.gov shows no terms in its page text; www.faa.gov/web_policies refused our reader (403, not retried)",
+      "attribution": "\"Temporary flight restrictions (US): FAA\"",
+      "provenance": "gev/DATA_SOURCES.md:65",
+      "reviewedAt": "2026-12-29",
+      "reviewedBy": "claude-doc-read",
+      "needsHumanReview": false,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "U.S. government work (FAA). The site states no reuse terms; it warns that the depicted data may not be a complete listing.",
+        "url": "gev/DATA_SOURCES.md:65"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
+    },
+    {
+      "id": "natural-earth-place-names",
+      "name": "Natural Earth place names (country and sea names in each UI language, from NAME_<LANG>)",
+      "section": "Bundled snapshots",
+      "folder": "natural_earth/",
+      "licence": "Public domain",
+      "commercialStatus": "allowed_per_doc",
+      "statusReason": "doc names a permissive licence",
+      "attribution": "\"Made with Natural Earth\" (courtesy credit — not legally required)",
+      "provenance": "gev/DATA_SOURCES.md:495",
+      "reviewedAt": "2026-12-29",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": true,
+      "metadataPermission": {
+        "status": "allowed",
+        "quote": "Public domain",
+        "url": "gev/DATA_SOURCES.md:495"
+      },
+      "imagePermission": {
+        "status": "unverified",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }
