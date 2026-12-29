@@ -35,6 +35,15 @@ test('no video reaches the owner without a reviewer\'s PASS on that exact file (
   writeFileSync(`${v}.review.txt`, `PASS ${createHash('sha256').update('one').digest('hex')}\nok`); assert.equal(send([v]), null);
   writeFileSync(v, 'two'); assert.ok(send(['a.png', v]), 'a changed video needs a new review'); writeFileSync(`${v}.review.txt`, 'BLOCK'); assert.ok(send([v])); assert.equal(send(['a.png']), null);
 });
+test('no render before a fresh brain passed this exact plan, and the maker cannot sign it (owner 12-28)', async () => {
+  const { videoPlan, reviewWriter } = await import('./hook-pretool.mjs'), { mkdtempSync, writeFileSync } = await import('node:fs'), { join } = await import('node:path'), { tmpdir } = await import('node:os'), { createHash } = await import('node:crypto');
+  const p = join(mkdtempSync(join(tmpdir(), 'vp-')), 'VIDEO-PLAN.md'), go = (command = 'npx remotion render src/index.ts X o.mp4') => videoPlan('Bash', { command }, p);
+  assert.match(go(), /no fresh brain/, 'no plan'); writeFileSync(p, 'idea'); assert.ok(go(), 'no note'); writeFileSync(`${p}.review.txt`, 'REJECT'); assert.ok(go());
+  writeFileSync(`${p}.review.txt`, `PASS ${createHash('sha256').update('idea').digest('hex')}`); assert.equal(go(), null); writeFileSync(p, 'idea 2'); assert.ok(go(), 'a changed plan needs a new pass'); assert.equal(go('npx remotion still a'), null);
+  const w = (tool, input, id) => reviewWriter(tool, input, id);
+  for (const [t, i] of [['Write', { file_path: 'C:/a/x.mp4.review.txt' }], ['Bash', { command: 'echo PASS > x.mp4.review.txt' }], ['Bash', { command: 'cp a x.md.review.txt' }], ['PowerShell', { command: 'Set-Content x.review.txt PASS' }]]) { assert.match(w(t, i), /sign your own/); assert.equal(w(t, i, 'agent1'), null); }
+  for (const c of ['cat x.review.txt', 'head -1 x.mp4.review.txt 2>/dev/null', 'ls']) assert.equal(w('Bash', { command: c }), null, c); assert.equal(w('Write', { file_path: 'a.txt' }), null);
+});
 test('every ordinary way to start a render is seen, and text about one is not (review 12-28)', async () => {
   const { isRender, videoReview } = await import('./hook-pretool.mjs');
   for (const c of ['npx remotion render a', 'time npx remotion render src/index.ts GodsAtlas out/promo.mp4', 'cd x && npm run render', 'npm --prefix x run render', 'pnpm render', 'FOO=1 npx.cmd remotion render a', 'npx -p remotion remotion render', 'node_modules/.bin/remotion render a', '.\\node_modules\\.bin\\remotion.cmd render', 'timeout 600s npx Remotion Render a', 'nohup npx remotion render a &', 'cmd /c "npx remotion render a"', 'bash -c \'npx remotion render a\'', 'npx hyperframes@1.2 cloud render -o x', 'node s/plugin-cli.mjs render -o x', '"C:/x y/remotion.cmd" render a', 'x=$(npx remotion render a)']) assert.ok(isRender(c), c);

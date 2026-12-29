@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { homedir } from 'node:os';
 import { dirname, isAbsolute, relative, resolve } from 'node:path';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === resolve(process.argv[1]).toLowerCase()) {
@@ -13,7 +14,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === resolve(
     let j = {};
     try { j = JSON.parse(raw) || {}; } catch { process.exit(0); }
     const msg = decide(j.tool_name, j.tool_input || {}) || overBudget(j.tool_name, j.tool_input || {}, slowNow())
-      || videoGuides(j.tool_name, j.tool_input || {}) || videoReview(j.tool_name, j.tool_input || {})
+      || videoGuides(j.tool_name, j.tool_input || {}) || videoPlan(j.tool_name, j.tool_input || {}) || videoReview(j.tool_name, j.tool_input || {}) || reviewWriter(j.tool_name, j.tool_input || {}, j.agent_id)
       || (j.tool_input?.run_in_background ? oneBackground(j.tool_input, lastBg(), procs()) : null);
     if (!msg && j.tool_input?.run_in_background) { mkdirSync(dirname(BG), { recursive: true }); writeFileSync(BG, JSON.stringify({ command: j.tool_input.command, started: new Date().toISOString() })); }
     if (msg) { console.error(`BLOCKED by ops/harness/hook-pretool.mjs: ${msg}`); process.exit(2); }
@@ -91,16 +92,29 @@ export function videoGuides(tool, input, now = Date.now(), file = GUIDES) {
 
 // Owner 2026-12-28: "actually do it without cheating, and that needs to be enforced". A video goes to the owner only with a fresh
 // reviewer's note beside it: <video>.review.txt, first line "PASS <sha256 of that exact file>". A changed video needs a new review.
-// ponytail: a hook cannot tell who wrote the note; the rule is that only the reviewer agent writes it.
+const passed = (f) => { try { return readFileSync(`${f}.review.txt`, 'utf8').replace(/^\uFEFF/, '').toLowerCase().startsWith(`pass ${createHash('sha256').update(readFileSync(f)).digest('hex')}`); } catch { return false; } };
 export function videoReview(tool, input) {
   if (tool !== 'SendUserFile') return null;
   for (const f of Array.isArray(input.files) ? input.files.map(String) : []) {
     if (!/\.(mp4|mov|webm|mkv|avi|m4v)$/i.test(f)) continue;
-    let note = '', sum = '';
-    try { sum = createHash('sha256').update(readFileSync(resolve(ROOT, f))).digest('hex'); note = readFileSync(`${resolve(ROOT, f)}.review.txt`, 'utf8'); } catch { /* no video or no note */ }
-    if (!sum || !note.replace(/^\uFEFF/, '').toLowerCase().startsWith(`pass ${sum}`)) return `${f} has no fresh reviewer's PASS for this exact file (owner 12-28). A new agent checks it against video-shotcraft references/final-review.md and writes "PASS <sha256>" and its findings to ${f}.review.txt.`;
+    if (!passed(resolve(ROOT, f))) return `${f} has no fresh reviewer's PASS for this exact file (owner 12-28). A new agent checks it against video-shotcraft references/final-review.md and writes "PASS <sha256>" and its findings to ${f}.review.txt.`;
   }
   return null;
+}
+
+// Owner 2026-12-28: "why aren't you building the infrastructure" for a fresh brain on the idea too. No video is rendered until a fresh
+// agent passed this exact plan (idea + script); one changed word needs a new pass.
+export const PLAN = resolve(homedir(), 'godsatlas-promo/VIDEO-PLAN.md');
+export function videoPlan(tool, input, plan = PLAN) {
+  if (!['Bash', 'PowerShell'].includes(tool) || !isRender(String(input.command || '')) || passed(plan)) return null;
+  return `no fresh brain has passed this exact plan (owner 12-28). A new agent grades ${plan} against STORY.md sections 1 and 6 and, only if every gate passes, writes "PASS <sha256 of the plan>" and its reasons to ${plan}.review.txt.`;
+}
+// The maker never signs its own work: a review note is written only from inside a sub-agent (the hook input then carries agent_id).
+// ponytail: catches the ordinary ways to write a file, not a script built to hide it.
+export function reviewWriter(tool, input, agent) {
+  const c = String(input.command || '').replace(/\d>(&\d|\s*\/dev\/null)/g, '');
+  const writes = ['Write', 'Edit'].includes(tool) ? /\.review\.txt$/i.test(String(input.file_path)) : ['Bash', 'PowerShell'].includes(tool) && /\.review\.txt/i.test(c) && />|\b(tee|cp|mv|copy|move)\b|write|open\(|(Set|Add)-Content|Out-File|(Copy|Move|New)-Item/i.test(c);
+  return writes && !agent ? 'you cannot sign your own work: only a fresh reviewer agent writes a .review.txt note (owner 12-28).' : null;
 }
 
 export function decide(tool, input) {
