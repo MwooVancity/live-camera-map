@@ -14,8 +14,11 @@ const redirects = readFileSync('public/_redirects', 'utf8').split(/\r?\n/).filte
 test('only the kept pages are built', () => assert.deepEqual([...pages.keys()].sort(), KEPT));
 test('"/" and every removed address forward to the engine ("/" for good); other redirects reach a built page; none shadows a page', () => {
   for (const from of ['/', '/map/*', '/layers/*', '/globe/*', '/argos-atlas-alternative/*']) assert.deepEqual(redirects.find((r) => r[0] === from), [from, 'https://live.godsatlas.com/', from === '/' ? '301' : '302'], from);
+  // the address in clip 3: the map over the US with the mapped plate cameras on (l=p)
+  const plates = 'https://live.godsatlas.com/#v=2&lat=38.5&lon=-96&alt=7000000&heading=360&pitch=-90&l=p&lo=f.e.1_k.o.n';
+  for (const from of ['/plates', '/plates/']) assert.deepEqual(redirects.find((r) => r[0] === from), [from, plates, '302'], from);
   for (const [from, to] of redirects) {
-    assert.ok(to === 'https://live.godsatlas.com/' || pages.has(to), `${from} goes to ${to}`);
+    assert.ok(to === 'https://live.godsatlas.com/' || (from.startsWith('/plates') && to === plates) || pages.has(to), `${from} goes to ${to}`);
     const re = new RegExp('^' + from.replace(/\*/g, '.*') + '$');
     for (const p of pages.keys()) assert.ok(!re.test(p), `${from} shadows ${p}`);
   }
