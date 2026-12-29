@@ -1,5 +1,6 @@
 // Claude Code PreToolUse hook: refuse any write under gev/. Reads the hook JSON on stdin. Exit 2 = blocked.
 // Reads of gev/ are fine. Set GEV_BASELINE=1 to allow the baseline script's npm install inside gev/.
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -10,8 +11,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === resolve(
   process.stdin.on('data', (c) => (raw += c));
   process.stdin.on('end', () => {
     let j = {};
-    try { j = JSON.parse(raw); } catch { process.exit(0); }
+    try { j = JSON.parse(raw) || {}; } catch { process.exit(0); }
     const msg = decide(j.tool_name, j.tool_input || {}) || overBudget(j.tool_name, j.tool_input || {}, slowNow())
+      || videoGuides(j.tool_name, j.tool_input || {}) || videoReview(j.tool_name, j.tool_input || {})
       || (j.tool_input?.run_in_background ? oneBackground(j.tool_input, lastBg(), procs()) : null);
     if (!msg && j.tool_input?.run_in_background) { mkdirSync(dirname(BG), { recursive: true }); writeFileSync(BG, JSON.stringify({ command: j.tool_input.command, started: new Date().toISOString() })); }
     if (msg) { console.error(`BLOCKED by ops/harness/hook-pretool.mjs: ${msg}`); process.exit(2); }
@@ -61,6 +63,43 @@ export function politeness(tool, input) {
   if (OVERPASS_ALLOWED.test(text) && ['Bash', 'PowerShell'].includes(tool) && !/RATE-OK:\s*\S+/.test(text)) return 'Overpass is allowed only gently: put "RATE-OK: <its published limit + URL>" in the command, one query at a time, stop on any 429/403.';
   const loop = /(\bfor\s+\S+\s+in\b|\bwhile\s*[[(:]|\bwhile\s+(true|read)\b|\bforeach\b|ForEach-Object|\bfor\s*\()[\s\S]*\b(curl|wget|Invoke-WebRequest|iwr|fetch)\b/i.test(text) && /https?:\/\/(?!localhost|127\.0\.0\.1)/i.test(text);
   if (['Bash', 'PowerShell'].includes(tool) && loop && !/RATE-OK:\s*\S+/.test(text)) return 'looped downloads from another server need "RATE-OK: <the source\'s published rate limit + URL>" in the command, read this session. No limit published = one request at a time, one try, stop on any 429/403/ban text.';
+  return null;
+}
+
+// Owner 2026-12-28: "next time we make a video, I want to make sure we read the README from the GitHub". Opening a guide with Read
+// is noted in ops/logs/video-guides.json; no video is rendered unless every guide was opened in the last 24 hours.
+export const VIDEO_GUIDES = ['video-shotcraft/README.md', 'video-shotcraft/SKILL.md', 'marketing-skills/README.md', 'social/references/short-form-video.md'];
+const GUIDES = resolve(ROOT, 'ops/logs/video-guides.json');
+const guideLog = (f) => { try { return JSON.parse(readFileSync(f, 'utf8')) || {}; } catch { return {}; } };
+// Is a video render started here, by any runner (npx, npm run render, node_modules/.bin, time, VAR=x ...)? Text that only mentions one is not.
+export function isRender(command) {
+  const c = command.replace(/<<-?\s*['"]?(\w+)['"]?[^\n]*\n[\s\S]*?\n\s*\1\b/g, '')
+    .replace(/(\s(?:-l?c|\/c)\s+)(["'])([\s\S]*?)\2/gi, '$1\n$3\n').replace(/"[^"]*"|'[^']*'/g, (q) => (/remotion|hyperframes/i.test(q) && !/\srender\b/i.test(q) ? q.slice(1, -1) : 'Q'));
+  return c.split(/[;&|\n(){}]+/).some((part) => !/^\s*(echo|printf|git|grep|rg|cat|sed|Write-\w+|Select-String)\b/i.test(part) && !/\s--?h(elp)?\b/i.test(part)
+    && /(^|[\s\\/])(remotion|hyperframes|plugin-cli)(@\S+)?(\.(cmd|mjs|js|ps1))?\s+(cloud\s+)?render\b|\b(npm|pnpm|yarn|bun)(\.cmd)?\s+(-\S+\s+(?!run\b)\S+\s+)?(run\s+|run-script\s+)?render\b/i.test(part));
+}
+export function videoGuides(tool, input, now = Date.now(), file = GUIDES) {
+  if (tool === 'Read') {
+    const g = VIDEO_GUIDES.find((x) => String(input.file_path).replaceAll('\\', '/').replace(/\/\d+(\.\d+)+(?=\/)/, '').endsWith(x)); // the plugin folder carries its version
+    if (g) { mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, JSON.stringify({ ...guideLog(file), [g]: now })); }
+    return null;
+  }
+  if (!['Bash', 'PowerShell'].includes(tool) || !isRender(String(input.command || ''))) return null;
+  const log = guideLog(file), missing = VIDEO_GUIDES.filter((g) => !(now - log[g] < 864e5));
+  return missing.length ? `read the video repos first (owner 12-28). Not opened with Read in the last 24 h: ${missing.join(', ')} (video-shotcraft is in ~/.claude/skills, the other in the marketing-skills plugin).` : null;
+}
+
+// Owner 2026-12-28: "actually do it without cheating, and that needs to be enforced". A video goes to the owner only with a fresh
+// reviewer's note beside it: <video>.review.txt, first line "PASS <sha256 of that exact file>". A changed video needs a new review.
+// ponytail: a hook cannot tell who wrote the note; the rule is that only the reviewer agent writes it.
+export function videoReview(tool, input) {
+  if (tool !== 'SendUserFile') return null;
+  for (const f of Array.isArray(input.files) ? input.files.map(String) : []) {
+    if (!/\.(mp4|mov|webm|mkv|avi|m4v)$/i.test(f)) continue;
+    let note = '', sum = '';
+    try { sum = createHash('sha256').update(readFileSync(resolve(ROOT, f))).digest('hex'); note = readFileSync(`${resolve(ROOT, f)}.review.txt`, 'utf8'); } catch { /* no video or no note */ }
+    if (!sum || !note.replace(/^\uFEFF/, '').toLowerCase().startsWith(`pass ${sum}`)) return `${f} has no fresh reviewer's PASS for this exact file (owner 12-28). A new agent checks it against video-shotcraft references/final-review.md and writes "PASS <sha256>" and its findings to ${f}.review.txt.`;
+  }
   return null;
 }
 

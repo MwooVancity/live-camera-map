@@ -21,3 +21,23 @@ test('single requests and local loops pass', () => {
   assert.equal(decide('Bash', { command: 'curl -s https://query.wikidata.org/sparql' }), null);
   assert.equal(decide('Bash', { command: 'for f in *.json; do node x.mjs $f; done' }), null);
 });
+
+test('no video render before both video repos were opened today (owner 12-28)', async () => {
+  const { VIDEO_GUIDES, videoGuides } = await import('./hook-pretool.mjs'), { mkdtempSync } = await import('node:fs'), { join } = await import('node:path'), { tmpdir } = await import('node:os');
+  const f = join(mkdtempSync(join(tmpdir(), 'vg-')), 'g.json'), now = Date.now(), run = (at = now, command = 'cd x && npx remotion render src/index.ts X out.mp4') => videoGuides('Bash', { command }, at, f), open = (g) => videoGuides('Read', { file_path: `C:\\x\\${g.replaceAll('/', '\\')}` }, now, f);
+  assert.ok(run(), 'nothing opened yet'); assert.equal(run(now, 'echo "npx remotion render"'), null, 'text about a render is not one'); VIDEO_GUIDES.slice(1).forEach(open); assert.match(run(), /24 h: video-shotcraft\/README\.md \(/);
+  open(VIDEO_GUIDES[0]); assert.equal(run(), null); videoGuides('Read', { file_path: 'C:/p/marketing-skills/2.14.65/README.md' }, now + 25 * 36e5, f); assert.doesNotMatch(run(now + 25 * 36e5), /marketing-skills\/README/, 'the version folder is ignored'); assert.ok(run(now + 25 * 36e5), 'yesterday does not count');
+});
+test('no video reaches the owner without a reviewer\'s PASS on that exact file (owner 12-28)', async () => {
+  const { videoReview } = await import('./hook-pretool.mjs'), { mkdtempSync, writeFileSync } = await import('node:fs'), { join } = await import('node:path'), { tmpdir } = await import('node:os'), { createHash } = await import('node:crypto');
+  const v = join(mkdtempSync(join(tmpdir(), 'vr-')), 'clip.mp4'), send = (files) => videoReview('SendUserFile', { files });
+  writeFileSync(v, 'one'); assert.match(send([v]), /no fresh reviewer/);
+  writeFileSync(`${v}.review.txt`, `PASS ${createHash('sha256').update('one').digest('hex')}\nok`); assert.equal(send([v]), null);
+  writeFileSync(v, 'two'); assert.ok(send(['a.png', v]), 'a changed video needs a new review'); writeFileSync(`${v}.review.txt`, 'BLOCK'); assert.ok(send([v])); assert.equal(send(['a.png']), null);
+});
+test('every ordinary way to start a render is seen, and text about one is not (review 12-28)', async () => {
+  const { isRender, videoReview } = await import('./hook-pretool.mjs');
+  for (const c of ['npx remotion render a', 'time npx remotion render src/index.ts GodsAtlas out/promo.mp4', 'cd x && npm run render', 'npm --prefix x run render', 'pnpm render', 'FOO=1 npx.cmd remotion render a', 'npx -p remotion remotion render', 'node_modules/.bin/remotion render a', '.\\node_modules\\.bin\\remotion.cmd render', 'timeout 600s npx Remotion Render a', 'nohup npx remotion render a &', 'cmd /c "npx remotion render a"', 'bash -c \'npx remotion render a\'', 'npx hyperframes@1.2 cloud render -o x', 'node s/plugin-cli.mjs render -o x', '"C:/x y/remotion.cmd" render a', 'x=$(npx remotion render a)']) assert.ok(isRender(c), c);
+  for (const c of ['echo "a && npx remotion render b"', 'git commit -m "fix (remotion render)"', 'rg "x|remotion render" src', 'npx hyperframes render --help', 'npx remotion still a', 'npm run build', 'cat > a.md <<\'E\'\nnpx remotion render\nE', 'grep -n remotion render.mjs', 'node render.mjs']) assert.ok(!isRender(c), c);
+  assert.equal(videoReview('SendUserFile', { files: {} }), null);
+});
