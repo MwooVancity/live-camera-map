@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { TOUR_JS, HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, KEYBOARD_TABS, sidewaysPhone, BRAND, PRIVACY_LINK, ABOUT_LINK, NO_PICTURE, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE, allowPinchZoom, PHONE_HELP_JS, deferEngine, PHONE_CUTS, LAYER_CHECK_CSS } from '../../ops/deploy/rebrand-dist.mjs';
+import { TOUR_JS, HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, KEYBOARD_TABS, sidewaysPhone, BRAND, PRIVACY_LINK, ABOUT_LINK, NO_PICTURE, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE, allowPinchZoom, PHONE_HELP_JS, deferEngine, PHONE_CUTS, LAYER_CHECK_CSS, sharpGlobe } from '../../ops/deploy/rebrand-dist.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8').replace(/\r\n/g, '\n');
@@ -52,6 +52,7 @@ function configDifferences() {
   if (TOUR_JS.includes('Show me something') && read('ops/deploy/rebrand-dist.mjs').includes('appendFileSync(join(dir, PHONE_HELP_FILE), TOUR_JS)')) out.push('owner:show-me-button');
   if (BRAND.some(([, to]) => typeof to === 'function' && to('', 'u', 'e').includes(NO_PICTURE))) out.push('fix:no-picture-reason');
   if (rebrand('"LOAD FAILED"') !== '"LOAD FAILED"') out.push('fix:unavailable-wording');
+  if (sharpGlobe('terrainDetail:.6,') === 'terrainDetail:1,' && read('ops/deploy/rebrand-dist.mjs').includes('sharpGlobe(sidewaysPhone(named))')) out.push('owner:sharp-globe');
   if (BRAND.length) out.push('rebrand:names-and-logo');
   out.push('strip:' + /const RESTRICTED_NAME = \/(.*)\/;/.exec(read('ops/deploy/rebrand-dist.mjs'))[1]);
   if (!allow.routes.some((r) => r.methods.includes('POST'))) out.push('proxy:no-POST');

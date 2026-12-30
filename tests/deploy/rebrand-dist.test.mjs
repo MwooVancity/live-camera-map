@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { rebrandDist, shipLicence, BRAND, sidewaysPhone } from '../../ops/deploy/rebrand-dist.mjs';
+import { rebrandDist, shipLicence, BRAND, sidewaysPhone, sharpGlobe } from '../../ops/deploy/rebrand-dist.mjs';
 
 test('changed assets and every file pointing at them get new names; untouched files keep theirs', () => {
   const d = mkdtempSync(join(tmpdir(), 'rb-'));
@@ -625,4 +625,10 @@ test('no engine: the page says what the map is, never a code error; with the eng
   };
   assert.match(run(undefined).innerHTML, /<h1[^>]*>God's Atlas: live 3D map/);
   assert.equal(run({}), null);
+});
+
+test('the globe is sharp: Balanced and High load full-detail tiles, Low is left alone, and the engine still writes the setting this way (owner 12-30)', () => {
+  assert.equal(sharpGlobe('{low:{terrainDetail:.4,p:1},balanced:{terrainDetail:.6,p:1},high:{terrainDetail:.85,p:1},ultra:{terrainDetail:1,p:1}}'), '{low:{terrainDetail:.4,p:1},balanced:{terrainDetail:1,p:1},high:{terrainDetail:1,p:1},ultra:{terrainDetail:1,p:1}}');
+  const src = readFileSync(new URL('../../gev/src/viewQuality.js', import.meta.url), 'utf8');
+  assert.deepEqual([...sharpGlobe(src).matchAll(/terrainDetail: ([\d.]+),/g)].map((m) => m[1]), ['0.4', '1', '1', '1']);
 });

@@ -5,10 +5,10 @@ PHASE: MARKETING since 2026-12-27 (Mike: "our infinite last step"). Rules: CLAUD
 ## Next
 GOAL: strangers open the map. PITCH (Mike yes 12-27): "opens right now, no account". True 12-27: phone-size globe at 5 s, planes by 10 s. The official hosted app is invite-only (seen 12-27); the day it opens to all, rewrite the pitch.
 BUILD FREEZE: no new layers, pages or features. Only broken, legal or security fixes, and engine updates. One exception: 7b, if the search test wins.
-1. OWNER now: TikTok exists (Mike 12-28, signed up by phone number). Set name, bio, picture (ACCOUNT KIT in VIDEO-RECIPE.txt), then 15 minutes a day of watching, liking and commenting on map and "cool website" videos.
+1. OWNER now: TikTok exists (Mike 12-28, signed up by phone number). Set name, bio, picture (ACCOUNT KIT in VIDEO-RECIPE.txt), then 15 minutes a day of watching, liking and commenting on map and "cool website" videos; no posts before 01-01.
 2. OWNER: a YouTube channel for Shorts (contact@godsatlas.com), our proof is all from there.
 2b. OWNER: post research-private/posts/launch.png + launch.txt once on his new X account (made 12-30; laptop is signed out). Look at the green button on his real phone. After it: one picture per big news event (HOW.txt). Open: a cockpit plane stood still 15 s (CHH7923, 12-30), cause unknown.
-   Engine 4c9cf330 live 12-30: 40 of 42 layers on, 0 red; radar playback seen at phone and desktop size. Phone tap test: wildlife pin selects nothing; other layers next.
+   Engine 4c9cf330 live 12-30: 40 of 42 layers on, 0 red; radar playback seen at phone and desktop size. Phone tap test: 20 layers open.
 3. WAITING 2026-12-27 on: the first post. Baseline read 12-27 in Cloudflare Web Analytics: 44 visits in 7 days (about 6 a day, 43 direct, some are ours; 32 desktop, 12 phone). A typed address counts as direct, so compare totals. Clips show godsatlas.com; it forwards to the map. Recheck the rival's sign-in page before each post.
 4. WAITING 2026-12-29 on: the first real post. No opinion replaces it. THE LOOP: Mike posts -> share watching at 5 s and sends per view after 48 h into the VIDEO-RECIPE log -> repeat a winner once, drop losers. Try two openings on one body.
 5. WAITING 2026-12-27 on: 5 posted clips. GATE: a clip over 1,000 views or visits clearly above baseline = go on to 14. All under a few hundred views = pause 2-3 days, new idea. After 14 with no visits = stop clips, use item 6. (Rules of thumb, not platform rules.)
