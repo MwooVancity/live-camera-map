@@ -13,18 +13,18 @@
     ['Wind right now', link(38, -38, 9000000, 'k')],
     ['Shipwrecks in the English Channel', link(50.3, -0.5, 420000, '01')],
     ['Street cameras in London', link(51.507, -0.12, 9000, 'c')],
-    ['Wildlife people just spotted', link(-28, 135, 5000000, '9')],
+    ['Wildlife spotted in the last few days', link(-28, 135, 5000000, '9')],
   ];
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const until = async (find, ms, mine) => { for (let t = 0; t < ms && mine(); t += 200) { const x = find(); if (x) return x; await wait(200); } return null; };
   const shown = (e) => e.getClientRects().length > 0;
   let at = -1, run = 0, riding = false;
 
-  // An airline flight in daylight, low enough to see the ground. Never a private plane: an airline callsign is three letters, then a number.
+  // An airline flight in daylight, low enough to see the ground. Never a private plane: an airline callsign is three letters, then a number. Faster than 90 m/s: a helicopter can have such a callsign too and just hangs there (seen live 12-29, 19 knots).
   async function plane() {
-    const { states = [], time } = await (await fetch('/api/flights')).json();
+    const { states = [], time } = await (await fetch('/api/flights', { signal: AbortSignal.timeout(8000) })).json();
     const now = Date.now() / 1000, hour = (lon) => (((now / 3600) % 24) + lon / 15 + 24) % 24;
-    const ok = states.filter((s) => s[5] != null && s[6] != null && !s[8] && /^[A-Z]{3}\d+[A-Z]?$/.test((s[1] || '').trim()) && s[7] > 900 && s[7] < 4500 && (time || now) - s[4] < 90 && // the shared list can be minutes old: a plane's age is counted from when the list was made
+    const ok = states.filter((s) => s[5] != null && s[6] != null && !s[8] && /^[A-Z]{3}\d+[A-Z]?$/.test((s[1] || '').trim()) && s[7] > 900 && s[7] < 4500 && s[9] > 90 && (time || now) - s[4] < 90 && // the shared list can be minutes old: a plane's age is counted from when the list was made
        hour(s[5]) > 8.5 && hour(s[5]) < 15.5);
     const s = ok[Math.floor(Math.random() * ok.length)];
     return s ? { name: s[1].trim(), hash: link(s[6].toFixed(3), s[5].toFixed(3), 60000, 'f') } : null;

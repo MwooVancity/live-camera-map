@@ -11,12 +11,12 @@ function page(states, { fetchFails = false, rows = [], time } = {}) {
   const el = () => ({ classList: { contains: (c) => body.has(c) }, setAttribute() {}, append() {}, addEventListener(t, f) { this[t] = f; } });
   const document = { body: el(), createElement: () => { const e = el(); setTimeout(() => { made[e.id] = e; }); return e; }, querySelector: (s) => (rows.length && s === '#gev-omnibar input' ? box : null), querySelectorAll: (s) => (s.includes('option') ? (box.value ? rows.map(row) : []) : s.includes('cockpit-entry') && clicked.length ? [{ ...row('ENTER'), click: () => { clicked.push('ride'); body.add('cockpit-mode'); } }] : []), getElementById: () => null };
   const box = { value: '', focus() {}, blur() {}, dispatchEvent() {} }, row = (text) => ({ innerText: text, textContent: text, disabled: false, getClientRects: () => [1], click: () => clicked.push(text) });
-  const fetch = async (u) => { asked.push(u); if (fetchFails) throw new Error('down'); return { json: async () => ({ states, time }) }; };
+  const fetch = async (u, o) => { asked.push(u); if (!(o?.signal instanceof AbortSignal)) throw new Error('a flight list that never answers must not hold the visitor'); if (fetchFails) throw new Error('down'); return { json: async () => ({ states, time }) }; };
   new Function('document', 'location', 'fetch', 'setTimeout', 'Cesium', 'addEventListener', 'Event', 'MutationObserver', TOUR_JS)(document, location, fetch, (f) => setTimeout(f), {}, (k, f) => { on[k] = f; }, class {}, class { constructor(f) { on.classes = f; } observe() {} });
   return { made, location, asked, on, clicked, box, body, tick: () => new Promise((r) => setTimeout(r, 30)) };
 }
 const noonLon = () => { const l = (12 - ((Date.now() / 3600000) % 24)) * 15; return ((l + 540) % 360) - 180; };
-const flight = (callsign, extra = {}) => Object.assign(['id', callsign, '', 0, Date.now() / 1000, noonLon(), 10, 2000, false], extra);
+const flight = (callsign, extra = {}) => Object.assign(['id', callsign, '', 0, Date.now() / 1000, noonLon(), 10, 2000, false, 130], extra);
 
 test('every stop opens a layer the site has, and the tour comes back round', async () => {
   const tokens = new Set([...read('site/src/lib/layers.mjs').matchAll(/token: ?'([^']+)'/g)].map((m) => m[1]));
@@ -25,6 +25,7 @@ test('every stop opens a layer the site has, and the tour comes back round', asy
   for (let i = 0; i < 10; i++) { p.made['ga-tour'].click(); await p.tick(); seen.push(p.location.hash); assert.ok(p.made['ga-tour-say'].textContent); }
   for (const h of seen) assert.ok(tokens.has(new URLSearchParams(h).get('l')), h);
   assert.equal(new Set(seen).size, 9);
+  assert.doesNotMatch(TOUR_JS, /people just spotted/, 'sightings can be days old');
   assert.equal(seen[9], seen[0]);
   assert.equal(p.asked.length, 1, 'the flight list is asked for once per ride, never in a loop');
 });
@@ -32,7 +33,7 @@ test('every stop opens a layer the site has, and the tour comes back round', asy
 test('only an airline flight in daylight is ridden; with none, or no answer, the next stop opens', async () => {
   const third = async (states, o) => { const p = page(states, o); await p.tick(); for (let i = 0; i < 3; i++) { p.made['ga-tour'].click(); await p.tick(); } return new URLSearchParams(p.location.hash).get('l'); };
   assert.equal(await third([flight('ANZ123 ')]), 'f');
-  for (const bad of [flight('N280KX'), flight('GABCD'), flight(''), flight(null), flight('ANZ123', { 8: true }), flight('ANZ123', { 7: 11000 }), flight('ANZ123', { 5: noonLon() > 0 ? noonLon() - 180 : noonLon() + 180 })]) assert.equal(await third([bad]), 'a', JSON.stringify(bad));
+  for (const bad of [flight('N280KX'), flight('GABCD'), flight(''), flight(null), flight('ANZ123', { 8: true }), flight('ANZ123', { 7: 11000 }), flight('GRA31', { 9: 10 }), flight('ANZ123', { 9: null }), flight('ANZ123', { 5: noonLon() > 0 ? noonLon() - 180 : noonLon() + 180 })]) assert.equal(await third([bad]), 'a', JSON.stringify(bad));
   assert.equal(await third([], { fetchFails: true }), 'a');
   const old = Date.now() / 1000 - 280; // the shared list may be 5 minutes old
   assert.equal(await third([flight('ANZ123', { 4: old - 10 })], { time: old }), 'f');
