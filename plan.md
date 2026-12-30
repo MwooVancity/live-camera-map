@@ -8,7 +8,7 @@ BUILD FREEZE: no new layers, pages or features. Only broken, legal or security f
 1. OWNER now: TikTok exists (Mike 12-28, signed up by phone number). Set name, bio, picture (ACCOUNT KIT in VIDEO-RECIPE.txt), then 15 minutes a day of watching, liking and commenting on map and "cool website" videos; no posts before 01-01.
 2. OWNER: a YouTube channel for Shorts (contact@godsatlas.com), our proof is all from there.
 2b. OWNER: post research-private/posts/launch.png + launch.txt once on his new X account (made 12-30; laptop is signed out). Look at the green button on his real phone. After it: one picture per big news event (HOW.txt). Open: a cockpit plane stood still 15 s (CHH7923, 12-30), cause unknown.
-   Engine 4c9cf330 live 12-30: 40 of 42 layers on, 0 red; radar playback seen at phone and desktop size. Phone tap test: 20 layers open.
+   Engine 4c9cf330 live 12-30: 40 of 42 layers on, 0 red; radar playback seen at phone and desktop size. Phone tap test: 18 of 20 open a card. Sharp globe live 12-30 (3-5x Esri tiles, Low up to 12x: watch for refusals).
 3. WAITING 2026-12-27 on: the first post. Baseline read 12-27 in Cloudflare Web Analytics: 44 visits in 7 days (about 6 a day, 43 direct, some are ours; 32 desktop, 12 phone). A typed address counts as direct, so compare totals. Clips show godsatlas.com; it forwards to the map. Recheck the rival's sign-in page before each post.
 4. WAITING 2026-12-29 on: the first real post. No opinion replaces it. THE LOOP: Mike posts -> share watching at 5 s and sends per view after 48 h into the VIDEO-RECIPE log -> repeat a winner once, drop losers. Try two openings on one body.
 5. WAITING 2026-12-27 on: 5 posted clips. GATE: a clip over 1,000 views or visits clearly above baseline = go on to 14. All under a few hundred views = pause 2-3 days, new idea. After 14 with no visits = stop clips, use item 6. (Rules of thumb, not platform rules.)
@@ -54,7 +54,7 @@ Rejected, do not retry: rendered globe videos, green filter, flat city close-ups
 - Docked camera says "Frame unavailable", not the licence reason: the engine keeps only live frame kinds.
 - Dams blank over Hoover: the engine data has no Hoover Dam.
 - 12-23 lost-visitor finds: Austin cameras fixed and seen (ENGINE FAULT: its city feed answers 410). ENGINE FAULT: news country badges opened nothing; now plain story icons (deploy 51234754241). Open: red unnamed 'Temporarily unavailable' banner; 'Clear layers' leaves cameras on; camera clusters cover news.
-- Not fixable on our side: Hamburg (no live cameras in the engine; Data Library has 22 positions only), aerial and 15 km blur (engine draws one pixel per screen point; sharper tiles = 4x provider requests), faint GNSS hexes (engine; legend is in the layer row).
+- Not fixable on our side: Hamburg (no live cameras in the engine; Data Library has 22 positions only), faint GNSS hexes (engine; legend is in the layer row).
 - Welcome-card headline wording: not changed, needs a wording choice.
 - 12-22 finger test of new layers: ALPR, flight trail, bike share useful; traffic (simulated specks, nothing to tap) and Alaska imagery not; Swiss and Arizona imagery partly. A reported pinch jump to Alaska did not reproduce (likely the Alaska card's own ZOOM). Also 502 inciweb list, 404 MTA rail paths.
 - 12-22 finger pass, all 39 (emulated): 35 useful; broken ALPR near Boston (tile host 404); empty traffic (simulated), GNSS (hexes not seen); Nepal event has no visible switch. /api/terrain/heights 502 (62x) in busy views, 429 once.
