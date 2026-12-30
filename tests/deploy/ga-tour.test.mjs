@@ -12,8 +12,8 @@ function page(states, { fetchFails = false, rows = [], time } = {}) {
   const document = { body: el(), createElement: () => { const e = el(); setTimeout(() => { made[e.id] = e; }); return e; }, querySelector: (s) => (rows.length && s === '#gev-omnibar input' ? box : null), querySelectorAll: (s) => (s.includes('option') ? (box.value ? rows.map(row) : []) : s.includes('cockpit-entry') && clicked.length ? [{ ...row('ENTER'), click: () => { clicked.push('ride'); body.add('cockpit-mode'); } }] : []), getElementById: () => null };
   const box = { value: '', focus() {}, blur() {}, dispatchEvent() {} }, row = (text) => ({ innerText: text, textContent: text, disabled: false, getClientRects: () => [1], click: () => clicked.push(text) });
   const fetch = async (u) => { asked.push(u); if (fetchFails) throw new Error('down'); return { json: async () => ({ states, time }) }; };
-  new Function('document', 'location', 'fetch', 'setTimeout', 'Cesium', 'addEventListener', 'Event', TOUR_JS)(document, location, fetch, (f) => setTimeout(f), {}, (k, f) => { on[k] = f; }, class {});
-  return { made, location, asked, on, clicked, box, tick: () => new Promise((r) => setTimeout(r, 30)) };
+  new Function('document', 'location', 'fetch', 'setTimeout', 'Cesium', 'addEventListener', 'Event', 'MutationObserver', TOUR_JS)(document, location, fetch, (f) => setTimeout(f), {}, (k, f) => { on[k] = f; }, class {}, class { constructor(f) { on.classes = f; } observe() {} });
+  return { made, location, asked, on, clicked, box, body, tick: () => new Promise((r) => setTimeout(r, 30)) };
 }
 const noonLon = () => { const l = (12 - ((Date.now() / 3600000) % 24)) * 15; return ((l + 540) % 360) - 180; };
 const flight = (callsign, extra = {}) => Object.assign(['id', callsign, '', 0, Date.now() / 1000, noonLon(), 10, 2000, false], extra);
@@ -77,10 +77,20 @@ test('a visitor who moves on is left alone: their search is not wiped and no rid
 test('a visitor who taps the map mid-search does not find our words in the search box', async () => {
   const p = page([], { rows: ['location_on Go to ISS (ZARYA) street'] }); await p.tick();
   p.made['ga-tour'].click();
-  await new Promise((r) => setTimeout(r, 100));
-  assert.equal(p.box.value, 'ISS (ZARYA)');
-  p.on.pointerdown(elsewhere);
+  let tapped = false; // tap the moment our words are typed, however slow or fast the machine is
+  for (let i = 0; i < 5000 && !tapped; i++) { if (p.box.value === 'ISS (ZARYA)') { p.on.pointerdown(elsewhere); tapped = true; } else await new Promise((r) => setImmediate(r)); }
+  assert.ok(tapped);
   await new Promise((r) => setTimeout(r, 100));
   assert.equal(p.box.value, '');
   assert.deepEqual(p.clicked, []);
+});
+
+test('the words never outlive the place: leaving, or a ride that ends by itself, clears them', async () => {
+  const inside = async () => { const p = page([], { rows: ['satellite_alt ISS (ZARYA) SATELLITES'] }); await p.tick(); p.made['ga-tour'].click(); await new Promise((r) => setTimeout(r, 300)); p.on.classes(); assert.equal(p.made['ga-tour-say'].textContent, 'You are on the Space Station'); return p; };
+  const a = await inside(); a.on.pointerdown(elsewhere);
+  assert.equal(a.made['ga-tour-say'].textContent, '');
+  const b = await inside(); b.body.delete('cockpit-mode'); b.on.classes();
+  assert.equal(b.made['ga-tour-say'].textContent, '');
+  const c = await inside(); c.made['ga-tour'].click(); c.body.delete('cockpit-mode'); c.on.classes();
+  assert.equal(c.made['ga-tour-say'].textContent, 'Fires seen from space today', 'the next stop keeps its own words');
 });

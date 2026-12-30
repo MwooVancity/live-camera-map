@@ -7,7 +7,7 @@
   const STOPS = [
     ['You are on the Space Station', link(14, 48, 13500000, 's'), () => ({ name: 'ISS (ZARYA)' }), 'Taking you to the Space Station...'],
     ['Fires seen from space today', link(6, 22, 9000000, 'w')],
-    ['You are in the cockpit of a real flight', null, plane, 'Finding a flight...'],
+    ['You are on a real flight', null, plane, 'Finding a flight...'],
     ['Ships off Singapore', link(1.22, 103.85, 60000, 'a')],
     ['Earthquakes in the last 24 hours', link(15, 160, 13500000, 'e')],
     ['Wind right now', link(38, -38, 9000000, 'k')],
@@ -73,9 +73,12 @@
     say.id = 'ga-tour-say'; say.setAttribute('role', 'status');
     button.id = 'ga-tour'; button.type = 'button'; button.textContent = '\u25B6 Show me something'; button.addEventListener('click', next);
     const dock = document.createElement('div'); dock.id = 'ga-tour-dock'; dock.dir = 'ltr'; dock.lang = 'en'; dock.append(say, button); document.body.append(dock);
+    // a ride can also end by itself (the flight lands): then its words are no longer true
+    let inside = false;
+    new MutationObserver(() => { const now = document.body.classList.contains('cockpit-mode'); if (inside && !now && !riding && STOPS[at]?.[2]) say.textContent = ''; inside = now; }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   }
-  // A visitor who touches or types anything else while a ride is being found has moved on: let go, never take over their search or card.
-  const letGo = (e) => { if (riding && e.isTrusted && !e.target?.closest?.('#ga-tour-dock')) { run++; riding = false; say.textContent = ''; } };
+  // A visitor who touches or types anywhere else has moved on: drop the words, and never take over their search or card.
+  const letGo = (e) => { if (e.isTrusted && !e.target?.closest?.('#ga-tour-dock')) { if (riding) { run++; riding = false; } say.textContent = ''; } };
   for (const kind of ['pointerdown', 'keydown']) addEventListener(kind, letGo, true);
   if (document.body) start(); else addEventListener('DOMContentLoaded', start);
 })();
