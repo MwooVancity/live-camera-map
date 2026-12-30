@@ -78,7 +78,7 @@
     new MutationObserver(() => { const now = document.body.classList.contains('cockpit-mode'); if (inside && !now && !riding && STOPS[at]?.[2]) say.textContent = ''; inside = now; }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   }
   // A visitor who touches or types anywhere else has moved on: drop the words, shrink an unused button to its icon (owner 12-30: distracting), and never take over their search or card.
-  const letGo = (e) => { if (e.isTrusted && !e.target?.closest?.('#ga-tour-dock')) { if (riding) { run++; riding = false; } say.textContent = ''; if (at < 0) button.textContent = '\u25B6'; } };
+  const letGo = (e) => { if (e.isTrusted && !e.target?.closest?.('#ga-tour-dock')) { if (riding) { run++; riding = false; } say.textContent = ''; if (at < 0 && shown(button)) button.textContent = '\u25B6'; } };
   for (const kind of ['pointerdown', 'keydown']) addEventListener(kind, letGo, true);
   if (document.body) start(); else addEventListener('DOMContentLoaded', start);
 })();

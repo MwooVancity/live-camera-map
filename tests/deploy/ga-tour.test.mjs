@@ -8,7 +8,7 @@ const read = (p) => readFileSync(new URL('../../' + p, import.meta.url), 'utf8')
 
 function page(states, { fetchFails = false, rows = [], time } = {}) {
   const made = {}, on = {}, clicked = [], body = new Set(), location = { hash: '' }, asked = [];
-  const el = () => ({ classList: { contains: (c) => body.has(c) }, setAttribute() {}, append() {}, addEventListener(t, f) { this[t] = f; } });
+  const el = () => ({ getClientRects: () => (body.has('loading') ? [] : [1]), classList: { contains: (c) => body.has(c) }, setAttribute() {}, append() {}, addEventListener(t, f) { this[t] = f; } });
   const document = { body: el(), createElement: () => { const e = el(); setTimeout(() => { made[e.id] = e; }); return e; }, querySelector: (s) => (rows.length && s === '#gev-omnibar input' ? box : null), querySelectorAll: (s) => (s.includes('option') ? (box.value ? rows.map(row) : []) : s.includes('cockpit-entry') && clicked.length ? [{ ...row('ENTER'), click: () => { clicked.push('ride'); body.add('cockpit-mode'); } }] : []), getElementById: () => null };
   const box = { value: '', focus() {}, blur() {}, dispatchEvent() {} }, row = (text) => ({ innerText: text, textContent: text, disabled: false, getClientRects: () => [1], click: () => clicked.push(text) });
   const fetch = async (u, o) => { asked.push(u); if (!(o?.signal instanceof AbortSignal)) throw new Error('a flight list that never answers must not hold the visitor'); if (fetchFails) throw new Error('down'); return { json: async () => ({ states, time }) }; };
@@ -99,7 +99,8 @@ test('the words never outlive the place: leaving, or a ride that ends by itself,
 
 test('an unused button shrinks to its icon once the visitor touches the map; one in use keeps Next', async () => {
   const p = page([]); await p.tick();
-  assert.match(p.made['ga-tour'].textContent, /Show me something/);
+  p.body.add('loading'); p.on.pointerdown(elsewhere); p.body.delete('loading');
+  assert.match(p.made['ga-tour'].textContent, /Show me something/, 'a tap on the loading screen must not shrink a button nobody has seen');
   p.on.pointerdown(elsewhere);
   assert.equal(p.made['ga-tour'].textContent, '\u25B6');
   p.made['ga-tour'].click(); p.on.pointerdown(elsewhere);
