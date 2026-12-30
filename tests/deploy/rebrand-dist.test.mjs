@@ -627,8 +627,9 @@ test('no engine: the page says what the map is, never a code error; with the eng
   assert.equal(run({}), null);
 });
 
-test('the globe is sharp: Balanced and High load full-detail tiles, Low is left alone, and the engine still writes the setting this way (owner 12-30)', () => {
-  assert.equal(sharpGlobe('{low:{terrainDetail:.4,p:1},balanced:{terrainDetail:.6,p:1},high:{terrainDetail:.85,p:1},ultra:{terrainDetail:1,p:1}}'), '{low:{terrainDetail:.4,p:1},balanced:{terrainDetail:1,p:1},high:{terrainDetail:1,p:1},ultra:{terrainDetail:1,p:1}}');
-  const src = readFileSync(new URL('../../gev/src/viewQuality.js', import.meta.url), 'utf8');
-  assert.deepEqual([...sharpGlobe(src).matchAll(/terrainDetail: ([\d.]+),/g)].map((m) => m[1]), ['0.4', '1', '1', '1']);
+test('the globe is sharp on every quality setting, weak phones included, and the engine still writes the settings this way (owner 12-30)', () => {
+  assert.equal(sharpGlobe('{low:{dprCap:1,msaa:0,terrainDetail:.4,p:1},balanced:{dprCap:1.5,msaa:2,terrainDetail:.6,p:1},high:{dprCap:2,msaa:4,terrainDetail:.85,p:1}}'), '{low:{dprCap:1.5,msaa:0,terrainDetail:1,p:1},balanced:{dprCap:1.5,msaa:2,terrainDetail:1,p:1},high:{dprCap:2,msaa:4,terrainDetail:1,p:1}}');
+  const src = sharpGlobe(readFileSync(new URL('../../gev/src/viewQuality.js', import.meta.url), 'utf8')), all = (re) => [...src.matchAll(re)].map((m) => m[1]);
+  assert.deepEqual(all(/terrainDetail: ([\d.]+),/g), ['1', '1', '1', '1']);
+  assert.deepEqual(all(/dprCap: ([\w.]+),/g), ['1.5', '1.5', '2', 'Infinity']);
 });

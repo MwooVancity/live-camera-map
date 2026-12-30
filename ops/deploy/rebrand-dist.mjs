@@ -247,8 +247,8 @@ export const TOUR_CSS = '#ga-tour-dock{position:fixed;z-index:2001;left:0;right:
 // 12-22: a phone turned sideways is wider than 720px, so it got the desktop screen squeezed into 390px of height. Short touch screens get the phone layout.
 const SHORT_TOUCH = '(max-width: 720px), (max-height: 500px) and (pointer: coarse)';
 export const sidewaysPhone = (s) => s.replace(/(@media ?)\(max-width: ?720px\)(?=\s*\{)/g, `$1${SHORT_TOUCH}`).replace(/(["'`])\(max-width: ?720px\)\1/g, `$1${SHORT_TOUCH}$1`);
-// Owner 12-30 ("wish the globe wasn't so fuzzy"): Auto picks the engine's Balanced quality on every phone, which loads satellite tiles over a zoom level too coarse. Full detail for Balanced and High; Low stays, for weak devices.
-export const sharpGlobe = (s) => s.replace(/(\bterrainDetail: ?)0?\.(?:6|85)(?=,)/g, (_, key) => `${key}1`);
+// Owner 12-30 ("wish the globe wasn't so fuzzy"): the engine loads satellite tiles over a zoom level too coarse on phones, and a phone that reports 4 cores or fewer (or nothing) gets Low: coarser still, drawn at 1 pixel in 3. Full tile detail everywhere; Low is drawn at Balanced's 1.5.
+export const sharpGlobe = (s) => s.replace(/(\bterrainDetail: ?)0?\.(?:4|6|85)(?=,)/g, (_, key) => `${key}1`).replace(/(\bdprCap: ?)1(?=,\s*msaa: ?0\b)/g, (_, key) => `${key}1.5`);
 // 12-22: Android lays the keyboard over the page and the engine lifts only the search box, so the bottom tabs were under the keys. Lift the tabs too.
 export const KEYBOARD_TABS = '@media (min-height:501px){body.mobile-shell.mobile-keyboard-open #mobile-tab-bar{bottom:var(--mobile-keyboard-inset)}body.mobile-shell.mobile-keyboard-open:not(#_){--omnibar-dock-raised:calc(var(--mobile-keyboard-inset) + var(--mobile-tab-space) + 8px)!important}}';
 export const HIDE_STORIES_POPUP = '#gev-stories #hPop{display:none!important}';
