@@ -1,0 +1,69 @@
+// owner 12-29: "build a button for all the layers maybe". One button: each tap drops the visitor into the next layer where it looks best.
+// It only uses doors the engine already has: share links (#v=2...&l=<layer codes>), the search box and the card's own ride button.
+(() => {
+  if (typeof Cesium === 'undefined') return;
+  const link = (lat, lon, alt, layers) => `v=2&lat=${lat}&lon=${lon}&alt=${alt}&heading=360&pitch=-90&roll=0&style=normal&map=esri-imagery&l=${layers}&sc=0`;
+  // [what the visitor is told, link, what to find in the search box and ride]
+  const STOPS = [
+    ['You are on the Space Station', link(14, 48, 13500000, 's'), () => ({ name: 'ISS (ZARYA)' })],
+    ['Fires seen from space today', link(6, 22, 9000000, 'w')],
+    ['You are in the cockpit of a real flight', null, plane],
+    ['Ships off Singapore', link(1.22, 103.85, 60000, 'a')],
+    ['Earthquakes in the last 24 hours', link(15, 160, 13500000, 'e')],
+    ['Wind right now', link(38, -38, 9000000, 'k')],
+    ['Shipwrecks in the English Channel', link(50.3, -0.5, 420000, '01')],
+    ['Street cameras in London', link(51.507, -0.12, 9000, 'c')],
+    ['Wildlife people just spotted', link(-28, 135, 5000000, '9')],
+  ];
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const until = async (find, ms, mine) => { for (let t = 0; t < ms && mine(); t += 200) { const x = find(); if (x) return x; await wait(200); } return null; };
+  const shown = (e) => e.getClientRects().length > 0;
+  let at = -1, run = 0;
+
+  // An airline flight in daylight, low enough to see the ground. Never a private plane: an airline callsign is three letters, then a number.
+  async function plane() {
+    const { states = [] } = await (await fetch('/api/flights')).json();
+    const now = Date.now() / 1000, hour = (lon) => (((now / 3600) % 24) + lon / 15 + 24) % 24;
+    const ok = states.filter((s) => s[5] != null && s[6] != null && !s[8] && /^[A-Z]{3}\d+[A-Z]?$/.test((s[1] || '').trim()) && s[7] > 900 && s[7] < 4500 && now - s[4] < 90 && hour(s[5]) > 8.5 && hour(s[5]) < 15.5);
+    const s = ok[Math.floor(Math.random() * ok.length)];
+    return s ? { name: s[1].trim(), hash: link(s[6].toFixed(3), s[5].toFixed(3), 60000, 'f') } : null;
+  }
+
+  async function ride(name, mine) {
+    const box = document.querySelector('#gev-omnibar input');
+    if (!box) return;
+    box.focus(); box.value = name; box.dispatchEvent(new Event('input', { bubbles: true }));
+    const row = await until(() => [...document.querySelectorAll('#gev-omnibar [role=option]')].find((e) => shown(e) && e.innerText.toUpperCase().includes(name) && !/location_on/.test(e.textContent)), 6000, mine); // a place row carries this icon name in every language: never open a town instead
+    if (!row) return;
+    row.click(); box.blur();
+    const enter = await until(() => [...document.querySelectorAll('[data-entity-cockpit-entry]')].find((e) => shown(e) && !e.disabled), 12000, mine);
+    enter?.click();
+    if (!enter) return;
+    // the station's data panel covers the window on a phone: fold it (the visitor can open it again)
+    (await until(() => document.querySelector('[aria-controls="cockpit-orbital-details"][aria-expanded="true"]'), name.startsWith('ISS') ? 6000 : 0, mine))?.click();
+  }
+
+  const say = document.createElement('div'), button = document.createElement('button');
+  async function next() {
+    const me = ++run, mine = () => me === run;
+    at = (at + 1) % STOPS.length;
+    const [words, hash, find] = STOPS[at];
+    say.textContent = words; button.textContent = 'Next \u25B6';
+    if (document.body.classList.contains('cockpit-mode')) { document.getElementById('map-view-switch')?.click(); await wait(600); }
+    let target = null;
+    if (find) { try { target = await find(); } catch { /* no flights just now */ } }
+    if (!mine()) return;
+    if (find && !target) { next(); return; }
+    location.hash = hash || target.hash;
+    if (!target) return;
+    await wait(2500);
+    if (mine()) await ride(target.name, mine);
+  }
+
+  function start() {
+    say.id = 'ga-tour-say'; say.setAttribute('role', 'status');
+    button.id = 'ga-tour'; button.type = 'button'; button.textContent = '\u25B6 Show me something'; button.addEventListener('click', next);
+    const dock = document.createElement('div'); dock.id = 'ga-tour-dock'; dock.dir = 'ltr'; dock.lang = 'en'; dock.append(say, button); document.body.append(dock);
+  }
+  if (document.body) start(); else addEventListener('DOMContentLoaded', start);
+})();

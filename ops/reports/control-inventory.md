@@ -743,3 +743,4 @@ Control names were read from the live page 12-23; hidden-until-used ones were ad
 | 655 | layer `us-tfr`: every card button and link |  |  |  |
 | 656 | layer `us-tfr`: card close / Back |  |  |  |
 | 657 | layer `us-tfr`: off: everything disappears |  |  |  |
+| 658 | Show me something button: nine stops, each shows its layer |  |  |  |

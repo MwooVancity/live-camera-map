@@ -4,7 +4,7 @@
 // the old name never reached visitors (ships credit stayed "AISStream.io" at the edge). Files that point at a renamed file change
 // too, so they are renamed in turn until nothing changes. index.html is served no-cache, so it picks up the new names at once.
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync, renameSync, statSync, writeFileSync, existsSync, copyFileSync, rmSync } from 'node:fs';
+import { readdirSync, readFileSync, renameSync, statSync, writeFileSync, existsSync, copyFileSync, rmSync, appendFileSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -241,6 +241,9 @@ export const PHONE_HELP_JS = `(() => {
 })();
 `;
 export const PHONE_HELP_CSS = '#ga-close,#ga-streets{display:none;position:fixed;z-index:2000;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #fff6;background:#000d;color:#fff;font:600 15px/20px sans-serif}body.mobile-shell #ga-streets:not([hidden]){display:block;left:12px;top:140px}body.mobile-shell[data-mobile-sheet] #ga-close{display:block;left:12px;top:88px}body.mobile-shell[data-mobile-sheet] #ga-streets{display:none}@media (max-height:500px){body.mobile-shell[data-mobile-sheet] #ga-close{left:50%;top:30px;transform:translateX(-50%)}body.mobile-shell #ga-streets:not([hidden]){top:88px}html[dir=rtl] body.mobile-shell #ga-streets{left:auto;right:12px}}:is(.ui-embed,.cockpit-mode,.scene-playback-mode,.recording-mode,.ui-clean-view,.stories-mode) :is(#ga-close,#ga-streets){display:none!important}body:has(#loading-screen:not(.hidden),#locale-picker.is-open,#gev-omnibar.has-results,.omnibar-has-results) :is(#ga-close,#ga-streets){display:none!important}html[dir=rtl] body.mobile-shell #ga-privacy{left:auto;right:72px}@media (min-height:501px){html[dir=rtl] body.mobile-shell :is(#ga-streets,#ga-close){left:auto;right:12px}}';
+// owner 12-29 ("build a button for all the layers maybe"): one button on the map; each tap opens the next layer where it looks best.
+export const TOUR_JS = readFileSync(new URL('./ga-tour.js', import.meta.url), 'utf8');
+export const TOUR_CSS = '#ga-tour-dock{position:fixed;z-index:2001;left:0;right:0;bottom:252px;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;font:600 16px/20px sans-serif}#ga-tour{pointer-events:auto;min-height:48px;padding:0 22px;border-radius:24px;border:0;background:#2bff88;color:#04140b;font:700 17px/20px sans-serif;box-shadow:0 4px 18px #000a;cursor:pointer}#ga-tour-say{max-width:calc(100% - 32px);box-sizing:border-box;padding:6px 14px;border-radius:14px;background:#000c;color:#fff;text-align:center}#ga-tour-say:empty{display:none}body.cockpit-mode #ga-tour-dock{bottom:auto;top:132px}body[data-mobile-sheet]:not(.cockpit-mode) #ga-tour-dock,:is(.ui-embed,.scene-playback-mode,.recording-mode,.ui-clean-view,.stories-mode) #ga-tour-dock,body:has(#loading-screen:not(.hidden),#locale-picker.is-open) #ga-tour-dock{display:none}@media (max-height:500px){#ga-tour-dock,body.cockpit-mode #ga-tour-dock{bottom:auto;top:60px}body.cockpit-mode #ga-tour-dock{top:92px}}';
 // 12-22: a phone turned sideways is wider than 720px, so it got the desktop screen squeezed into 390px of height. Short touch screens get the phone layout.
 const SHORT_TOUCH = '(max-width: 720px), (max-height: 500px) and (pointer: coarse)';
 export const sidewaysPhone = (s) => s.replace(/(@media ?)\(max-width: ?720px\)(?=\s*\{)/g, `$1${SHORT_TOUCH}`).replace(/(["'`])\(max-width: ?720px\)\1/g, `$1${SHORT_TOUCH}$1`);
@@ -300,12 +303,13 @@ export function rebrandDist(dir) {
   const index = join(dir, 'index.html');
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
-    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${PHONE_HELP_CSS}${PHONE_TAP_SIZE}${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_CARD}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${OUR_MARK}${PRIVACY_CSS}${ABOUT_CSS}${PHONE_CUTS}${LAYER_CHECK_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
+    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${PHONE_HELP_CSS}${PHONE_TAP_SIZE}${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_CARD}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${OUR_MARK}${PRIVACY_CSS}${ABOUT_CSS}${PHONE_CUTS}${LAYER_CHECK_CSS}${TOUR_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
     else if (!html.includes('id="ga-no-voice"')) console.warn('rebrand-dist: index.html has no </head>; the AI buttons are NOT hidden');
   }
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
     writeFileSync(join(dir, PHONE_HELP_FILE), PHONE_HELP_JS);
+    appendFileSync(join(dir, PHONE_HELP_FILE), TOUR_JS);
     writeFileSync(join(dir, 'robots.txt'), ROBOTS_TXT);
     if (!html.includes(PHONE_HELP_FILE)) writeFileSync(index, html.replace('</head>', `<script src="/${PHONE_HELP_FILE}" defer></script></head>`));
   }

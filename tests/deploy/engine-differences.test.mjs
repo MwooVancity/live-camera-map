@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, KEYBOARD_TABS, sidewaysPhone, BRAND, PRIVACY_LINK, ABOUT_LINK, NO_PICTURE, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE, allowPinchZoom, PHONE_HELP_JS, deferEngine, PHONE_CUTS, LAYER_CHECK_CSS } from '../../ops/deploy/rebrand-dist.mjs';
+import { TOUR_JS, HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, KEYBOARD_TABS, sidewaysPhone, BRAND, PRIVACY_LINK, ABOUT_LINK, NO_PICTURE, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE, allowPinchZoom, PHONE_HELP_JS, deferEngine, PHONE_CUTS, LAYER_CHECK_CSS } from '../../ops/deploy/rebrand-dist.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8').replace(/\r\n/g, '\n');
@@ -49,6 +49,7 @@ function configDifferences() {
   if (read('ops/deploy/rebrand-dist.mjs').includes('shareTags(readFileSync(index')) out.push('owner:share-preview');
   if (read('ops/deploy/rebrand-dist.mjs').includes('${PHONE_TAP_SIZE}')) out.push('style:phone-tap-size');
   if (read('ops/deploy/rebrand-dist.mjs').includes('writeFileSync(join(dir, PHONE_HELP_FILE), PHONE_HELP_JS)')) out.push('owner:phone-help');
+  if (TOUR_JS.includes('Show me something') && read('ops/deploy/rebrand-dist.mjs').includes('appendFileSync(join(dir, PHONE_HELP_FILE), TOUR_JS)')) out.push('owner:show-me-button');
   if (BRAND.some(([, to]) => typeof to === 'function' && to('', 'u', 'e').includes(NO_PICTURE))) out.push('fix:no-picture-reason');
   if (rebrand('"LOAD FAILED"') !== '"LOAD FAILED"') out.push('fix:unavailable-wording');
   if (BRAND.length) out.push('rebrand:names-and-logo');
