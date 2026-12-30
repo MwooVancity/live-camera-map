@@ -72,6 +72,7 @@ test('a visitor who moves on is left alone: their search is not wiped and no rid
   assert.equal(p.box.value, 'paris');
   assert.deepEqual(p.clicked, []);
   assert.equal(p.made['ga-tour-say'].textContent, '');
+  assert.match(TOUR_CSS, /body:not\(\.cockpit-mode\):has\(#toast\.visible\) #ga-tour-dock\{bottom:330px\}/); // the map's own message, with its Undo button, sits where ours floats (seen live 12-30)
   assert.match(TOUR_CSS, /#gev-omnibar\.has-results,\.omnibar-has-results\) #ga-tour-dock\{display:none\}/);
 });
 
