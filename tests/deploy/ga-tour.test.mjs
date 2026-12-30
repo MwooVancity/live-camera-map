@@ -6,12 +6,12 @@ import { TOUR_JS, TOUR_CSS } from '../../ops/deploy/rebrand-dist.mjs';
 
 const read = (p) => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
 
-function page(states, { fetchFails = false, rows = [] } = {}) {
+function page(states, { fetchFails = false, rows = [], time } = {}) {
   const made = {}, on = {}, clicked = [], body = new Set(), location = { hash: '' }, asked = [];
   const el = () => ({ classList: { contains: (c) => body.has(c) }, setAttribute() {}, append() {}, addEventListener(t, f) { this[t] = f; } });
   const document = { body: el(), createElement: () => { const e = el(); setTimeout(() => { made[e.id] = e; }); return e; }, querySelector: (s) => (rows.length && s === '#gev-omnibar input' ? box : null), querySelectorAll: (s) => (s.includes('option') ? (box.value ? rows.map(row) : []) : s.includes('cockpit-entry') && clicked.length ? [{ ...row('ENTER'), click: () => { clicked.push('ride'); body.add('cockpit-mode'); } }] : []), getElementById: () => null };
   const box = { value: '', focus() {}, blur() {}, dispatchEvent() {} }, row = (text) => ({ innerText: text, textContent: text, disabled: false, getClientRects: () => [1], click: () => clicked.push(text) });
-  const fetch = async (u) => { asked.push(u); if (fetchFails) throw new Error('down'); return { json: async () => ({ states }) }; };
+  const fetch = async (u) => { asked.push(u); if (fetchFails) throw new Error('down'); return { json: async () => ({ states, time }) }; };
   new Function('document', 'location', 'fetch', 'setTimeout', 'Cesium', 'addEventListener', 'Event', TOUR_JS)(document, location, fetch, (f) => setTimeout(f), {}, (k, f) => { on[k] = f; }, class {});
   return { made, location, asked, on, clicked, box, tick: () => new Promise((r) => setTimeout(r, 30)) };
 }
@@ -34,6 +34,9 @@ test('only an airline flight in daylight is ridden; with none, or no answer, the
   assert.equal(await third([flight('ANZ123 ')]), 'f');
   for (const bad of [flight('N280KX'), flight('GABCD'), flight(''), flight(null), flight('ANZ123', { 8: true }), flight('ANZ123', { 7: 11000 }), flight('ANZ123', { 5: noonLon() > 0 ? noonLon() - 180 : noonLon() + 180 })]) assert.equal(await third([bad]), 'a', JSON.stringify(bad));
   assert.equal(await third([], { fetchFails: true }), 'a');
+  const old = Date.now() / 1000 - 280; // the shared list may be 5 minutes old
+  assert.equal(await third([flight('ANZ123', { 4: old - 10 })], { time: old }), 'f');
+  assert.equal(await third([flight('ANZ123', { 4: old - 200 })], { time: old }), 'a');
 });
 
 test('the button hides where the engine runs full screen, except inside a ride, where Next must stay', () => {
@@ -56,6 +59,7 @@ test('the ride opens the exact name, never a town or a longer flight number, and
   await new Promise((r) => setTimeout(r, 1500));
   assert.deepEqual(f.clicked, []);
   assert.match(f.made['ga-tour-say'].textContent, /not free just now/);
+  assert.equal(f.box.value, '', 'our words left in the search box keep its list open, which hides the button');
 });
 
 test('a visitor who moves on is left alone: their search is not wiped and no ride starts', async () => {
@@ -68,4 +72,15 @@ test('a visitor who moves on is left alone: their search is not wiped and no rid
   assert.deepEqual(p.clicked, []);
   assert.equal(p.made['ga-tour-say'].textContent, '');
   assert.match(TOUR_CSS, /#gev-omnibar\.has-results,\.omnibar-has-results\) #ga-tour-dock\{display:none\}/);
+});
+
+test('a visitor who taps the map mid-search does not find our words in the search box', async () => {
+  const p = page([], { rows: ['location_on Go to ISS (ZARYA) street'] }); await p.tick();
+  p.made['ga-tour'].click();
+  await new Promise((r) => setTimeout(r, 100));
+  assert.equal(p.box.value, 'ISS (ZARYA)');
+  p.on.pointerdown(elsewhere);
+  await new Promise((r) => setTimeout(r, 100));
+  assert.equal(p.box.value, '');
+  assert.deepEqual(p.clicked, []);
 });

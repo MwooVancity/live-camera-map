@@ -22,9 +22,10 @@
 
   // An airline flight in daylight, low enough to see the ground. Never a private plane: an airline callsign is three letters, then a number.
   async function plane() {
-    const { states = [] } = await (await fetch('/api/flights')).json();
+    const { states = [], time } = await (await fetch('/api/flights')).json();
     const now = Date.now() / 1000, hour = (lon) => (((now / 3600) % 24) + lon / 15 + 24) % 24;
-    const ok = states.filter((s) => s[5] != null && s[6] != null && !s[8] && /^[A-Z]{3}\d+[A-Z]?$/.test((s[1] || '').trim()) && s[7] > 900 && s[7] < 4500 && now - s[4] < 90 && hour(s[5]) > 8.5 && hour(s[5]) < 15.5);
+    const ok = states.filter((s) => s[5] != null && s[6] != null && !s[8] && /^[A-Z]{3}\d+[A-Z]?$/.test((s[1] || '').trim()) && s[7] > 900 && s[7] < 4500 && (time || now) - s[4] < 90 && // the shared list can be minutes old: a plane's age is counted from when the list was made
+       hour(s[5]) > 8.5 && hour(s[5]) < 15.5);
     const s = ok[Math.floor(Math.random() * ok.length)];
     return s ? { name: s[1].trim(), hash: link(s[6].toFixed(3), s[5].toFixed(3), 60000, 'f') } : null;
   }
@@ -32,12 +33,15 @@
   async function ride(name, mine) {
     const box = document.querySelector('#gev-omnibar input');
     if (!box) return false;
-    box.focus(); box.value = name; box.dispatchEvent(new Event('input', { bubbles: true }));
+    const type = (text) => { box.value = text; box.dispatchEvent(new Event('input', { bubbles: true })); };
+    // Our own words must not stay in the search box: its open list hides this button. What the visitor typed is never touched.
+    const tidy = () => { if (box.value === name) { type(''); if (mine()) box.blur(); } return false; };
+    box.focus(); type(name);
     const row = await until(() => [...document.querySelectorAll('#gev-omnibar [role=option]')].find((e) => shown(e) && ` ${e.innerText.toUpperCase().replace(/\s+/g, ' ')} `.includes(` ${name} `) && !/location_on/.test(e.textContent)), 6000, mine); // a place row carries this icon name in every language: never open a town instead
-    if (!row) return false;
+    if (!row) return tidy();
     row.click(); box.blur();
     const enter = await until(() => [...document.querySelectorAll('[data-entity-cockpit-entry]')].find((e) => shown(e) && !e.disabled), 12000, mine);
-    if (!enter) return false;
+    if (!enter) return tidy();
     enter.click();
     if (!await until(() => document.body.classList.contains('cockpit-mode'), 10000, mine)) return false;
     // the station's data panel covers the window on a phone: fold it (the visitor can open it again)
