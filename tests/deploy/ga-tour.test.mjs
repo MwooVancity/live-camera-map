@@ -6,13 +6,14 @@ import { TOUR_JS, TOUR_CSS } from '../../ops/deploy/rebrand-dist.mjs';
 
 const read = (p) => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
 
-function page(states, { fetchFails = false } = {}) {
-  const made = {}, location = { hash: '' }, asked = [];
-  const el = () => ({ classList: { contains: () => false }, setAttribute() {}, append() {}, addEventListener(t, f) { this[t] = f; } });
-  const document = { body: el(), createElement: () => { const e = el(); setTimeout(() => { made[e.id] = e; }); return e; }, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null };
+function page(states, { fetchFails = false, rows = [] } = {}) {
+  const made = {}, on = {}, clicked = [], body = new Set(), location = { hash: '' }, asked = [];
+  const el = () => ({ classList: { contains: (c) => body.has(c) }, setAttribute() {}, append() {}, addEventListener(t, f) { this[t] = f; } });
+  const document = { body: el(), createElement: () => { const e = el(); setTimeout(() => { made[e.id] = e; }); return e; }, querySelector: (s) => (rows.length && s === '#gev-omnibar input' ? box : null), querySelectorAll: (s) => (s.includes('option') ? (box.value ? rows.map(row) : []) : s.includes('cockpit-entry') && clicked.length ? [{ ...row('ENTER'), click: () => { clicked.push('ride'); body.add('cockpit-mode'); } }] : []), getElementById: () => null };
+  const box = { value: '', focus() {}, blur() {}, dispatchEvent() {} }, row = (text) => ({ innerText: text, textContent: text, disabled: false, getClientRects: () => [1], click: () => clicked.push(text) });
   const fetch = async (u) => { asked.push(u); if (fetchFails) throw new Error('down'); return { json: async () => ({ states }) }; };
-  new Function('document', 'location', 'fetch', 'setTimeout', 'Cesium', TOUR_JS)(document, location, fetch, (f) => setTimeout(f), {});
-  return { made, location, asked, tick: () => new Promise((r) => setTimeout(r, 30)) };
+  new Function('document', 'location', 'fetch', 'setTimeout', 'Cesium', 'addEventListener', 'Event', TOUR_JS)(document, location, fetch, (f) => setTimeout(f), {}, (k, f) => { on[k] = f; }, class {});
+  return { made, location, asked, on, clicked, box, tick: () => new Promise((r) => setTimeout(r, 30)) };
 }
 const noonLon = () => { const l = (12 - ((Date.now() / 3600000) % 24)) * 15; return ((l + 540) % 360) - 180; };
 const flight = (callsign, extra = {}) => Object.assign(['id', callsign, '', 0, Date.now() / 1000, noonLon(), 10, 2000, false], extra);
@@ -39,4 +40,32 @@ test('the button hides where the engine runs full screen, except inside a ride, 
   const list = /EXCLUSIVE_SURFACE_CLASSES = Object\.freeze\(\[([^\]]+)\]/.exec(read('gev/src/exclusiveSurfaces.js'))[1];
   for (const [, n] of list.matchAll(/'([a-z-]+)'/g)) if (n !== 'cockpit-mode') assert.ok(TOUR_CSS.includes(`.${n}`), n);
   assert.match(TOUR_CSS, /body\.cockpit-mode #ga-tour-dock\{/);
+});
+
+const elsewhere = { isTrusted: true, target: { closest: () => null } };
+
+test('the ride opens the exact name, never a town or a longer flight number, and says so only once inside', async () => {
+  const p = page([], { rows: ['location_on Go to ISS (ZARYA) street', 'satellite_alt ISS (ZARYA) SATELLITES'] }); await p.tick();
+  p.made['ga-tour'].click();
+  assert.match(p.made['ga-tour-say'].textContent, /^Taking you/);
+  await new Promise((r) => setTimeout(r, 300));
+  assert.deepEqual(p.clicked, ['satellite_alt ISS (ZARYA) SATELLITES', 'ride']);
+  assert.equal(p.made['ga-tour-say'].textContent, 'You are on the Space Station');
+  const f = page([flight('UAL12')], { rows: ['flight UAL123 LIVE FLIGHTS'] }); await f.tick();
+  for (let i = 0; i < 3; i++) f.made['ga-tour'].click();
+  await new Promise((r) => setTimeout(r, 1500));
+  assert.deepEqual(f.clicked, []);
+  assert.match(f.made['ga-tour-say'].textContent, /not free just now/);
+});
+
+test('a visitor who moves on is left alone: their search is not wiped and no ride starts', async () => {
+  const p = page([], { rows: ['satellite_alt ISS (ZARYA) SATELLITES'] }); await p.tick();
+  p.made['ga-tour'].click();
+  p.box.value = 'paris';
+  p.on.keydown(elsewhere);
+  await new Promise((r) => setTimeout(r, 300));
+  assert.equal(p.box.value, 'paris');
+  assert.deepEqual(p.clicked, []);
+  assert.equal(p.made['ga-tour-say'].textContent, '');
+  assert.match(TOUR_CSS, /#gev-omnibar\.has-results,\.omnibar-has-results\) #ga-tour-dock\{display:none\}/);
 });
