@@ -735,12 +735,12 @@ Control names were read from the live page 12-23; hidden-until-used ones were ad
 | 647 | Leave tab 30 min, return |  |  |  |
 | 648 | Second visit after a deploy (cache) |  |  |  |
 | 649 | Text pages /privacy /sources /about /404 |  |  |  |
-| 650 | layer `us-tfr`: on |  |  |  |
-| 651 | layer `us-tfr`: data appears where it says (go there) |  |  |  |
-| 652 | layer `us-tfr`: row count/age/credit true and readable |  |  |  |
-| 653 | layer `us-tfr`: every chip/filter/slider in row |  |  |  |
-| 654 | layer `us-tfr`: tap a thing: card opens, readable, fits |  |  |  |
+| 650 | layer `us-tfr`: on | PASS |  | PASS (by link) |
+| 651 | layer `us-tfr`: data appears where it says (go there) | PASS |  | PASS |
+| 652 | layer `us-tfr`: row count/age/credit true and readable | PASS |  |  |
+| 653 | layer `us-tfr`: every chip/filter/slider in row | N/A (none, legend only) |  | N/A |
+| 654 | layer `us-tfr`: tap a thing: card opens, readable, fits | PASS |  | PASS |
 | 655 | layer `us-tfr`: every card button and link |  |  |  |
-| 656 | layer `us-tfr`: card close / Back |  |  |  |
-| 657 | layer `us-tfr`: off: everything disappears |  |  |  |
-| 658 | Show me something button: nine stops, each shows its layer |  |  |  |
+| 656 | layer `us-tfr`: card close / Back | PASS |  |  |
+| 657 | layer `us-tfr`: off: everything disappears | PASS |  |  |
+| 658 | Show me something button: nine stops, each shows its layer | PASS |  | PASS (first three stops) |
