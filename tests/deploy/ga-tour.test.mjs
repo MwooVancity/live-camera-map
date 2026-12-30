@@ -22,11 +22,11 @@ test('every stop opens a layer the site has, and the tour comes back round', asy
   const tokens = new Set([...read('site/src/lib/layers.mjs').matchAll(/token: ?'([^']+)'/g)].map((m) => m[1]));
   const p = page([flight('ANZ123')]); await p.tick();
   const seen = [];
-  for (let i = 0; i < 10; i++) { p.made['ga-tour'].click(); await p.tick(); seen.push(p.location.hash); assert.ok(p.made['ga-tour-say'].textContent); }
+  for (let i = 0; i < 9; i++) { p.made['ga-tour'].click(); await p.tick(); seen.push(p.location.hash); assert.ok(p.made['ga-tour-say'].textContent); }
   for (const h of seen) assert.ok(tokens.has(new URLSearchParams(h).get('l')), h);
-  assert.equal(new Set(seen).size, 9);
-  assert.doesNotMatch(TOUR_JS, /people just spotted/, 'sightings can be days old');
-  assert.equal(seen[9], seen[0]);
+  assert.equal(new Set(seen).size, 8);
+  assert.equal(seen[8], seen[0]);
+  assert.ok(+new URLSearchParams(seen[1]).get('alt') < +/HANDOFF_FADE = Object\.freeze\(\{ from: ([\d_]+)/.exec(read('gev/src/layers/firms/policy.js'))[1].replaceAll('_', ''), 'fires can only be tapped below the height where the map fades them into a heat picture');
   assert.equal(p.asked.length, 1, 'the flight list is asked for once per ride, never in a loop');
 });
 

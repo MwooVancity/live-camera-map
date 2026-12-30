@@ -6,14 +6,13 @@
   // [what the visitor is told, link, what to find in the search box and ride, what is said until the ride has really begun]
   const STOPS = [
     ['You are on the Space Station', link(14, 48, 13500000, 's'), () => ({ name: 'ISS (ZARYA)' }), 'Taking you to the Space Station...'],
-    ['Fires seen from space today', link(6, 22, 9000000, 'w')],
+    ['Fires seen from space today', link(7, 22, 2000000, 'w')], // above 2,500 km the map fades fires into a heat picture nobody can tap (owner 12-30)
     ['You are on a real flight', null, plane, 'Finding a flight...'],
     ['Ships off Singapore', link(1.22, 103.85, 60000, 'a')],
     ['Earthquakes in the last 24 hours', link(15, 160, 13500000, 'e')],
     ['Wind right now', link(38, -38, 9000000, 'k')],
     ['Shipwrecks in the English Channel', link(50.3, -0.5, 420000, '01')],
     ['Street cameras in London', link(51.507, -0.12, 9000, 'c')],
-    ['Wildlife spotted in the last few days', link(-28, 135, 5000000, '9')],
   ];
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const until = async (find, ms, mine) => { for (let t = 0; t < ms && mine(); t += 200) { const x = find(); if (x) return x; await wait(200); } return null; };
