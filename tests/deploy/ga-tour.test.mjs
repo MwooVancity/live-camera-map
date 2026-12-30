@@ -96,3 +96,12 @@ test('the words never outlive the place: leaving, or a ride that ends by itself,
   const c = await inside(); c.made['ga-tour'].click(); c.body.delete('cockpit-mode'); c.on.classes();
   assert.equal(c.made['ga-tour-say'].textContent, 'Fires seen from space today', 'the next stop keeps its own words');
 });
+
+test('an unused button shrinks to its icon once the visitor touches the map; one in use keeps Next', async () => {
+  const p = page([]); await p.tick();
+  assert.match(p.made['ga-tour'].textContent, /Show me something/);
+  p.on.pointerdown(elsewhere);
+  assert.equal(p.made['ga-tour'].textContent, '\u25B6');
+  p.made['ga-tour'].click(); p.on.pointerdown(elsewhere);
+  assert.match(p.made['ga-tour'].textContent, /^Next/);
+});

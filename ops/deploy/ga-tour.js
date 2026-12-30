@@ -54,7 +54,7 @@
     const me = ++run, mine = () => me === run;
     at = (at + 1) % STOPS.length;
     const [words, hash, find, meanwhile] = STOPS[at];
-    riding = !!find; say.textContent = meanwhile || words; button.textContent = 'Next \u25B6';
+    riding = !!find; say.textContent = meanwhile || words; button.textContent = 'Next \u25B6'; button.setAttribute('aria-label', 'Next');
     if (document.body.classList.contains('cockpit-mode')) { document.getElementById('map-view-switch')?.click(); await wait(600); }
     let target = null;
     if (find) { try { target = await find(); } catch { /* no flights just now */ } }
@@ -71,14 +71,14 @@
 
   function start() {
     say.id = 'ga-tour-say'; say.setAttribute('role', 'status');
-    button.id = 'ga-tour'; button.type = 'button'; button.textContent = '\u25B6 Show me something'; button.addEventListener('click', next);
+    button.id = 'ga-tour'; button.type = 'button'; button.setAttribute('aria-label', 'Show me something'); button.textContent = '\u25B6 Show me something'; button.addEventListener('click', next);
     const dock = document.createElement('div'); dock.id = 'ga-tour-dock'; dock.dir = 'ltr'; dock.lang = 'en'; dock.append(say, button); document.body.append(dock);
     // a ride can also end by itself (the flight lands): then its words are no longer true
     let inside = false;
     new MutationObserver(() => { const now = document.body.classList.contains('cockpit-mode'); if (inside && !now && !riding && STOPS[at]?.[2]) say.textContent = ''; inside = now; }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   }
-  // A visitor who touches or types anywhere else has moved on: drop the words, and never take over their search or card.
-  const letGo = (e) => { if (e.isTrusted && !e.target?.closest?.('#ga-tour-dock')) { if (riding) { run++; riding = false; } say.textContent = ''; } };
+  // A visitor who touches or types anywhere else has moved on: drop the words, shrink an unused button to its icon (owner 12-30: distracting), and never take over their search or card.
+  const letGo = (e) => { if (e.isTrusted && !e.target?.closest?.('#ga-tour-dock')) { if (riding) { run++; riding = false; } say.textContent = ''; if (at < 0) button.textContent = '\u25B6'; } };
   for (const kind of ['pointerdown', 'keydown']) addEventListener(kind, letGo, true);
   if (document.body) start(); else addEventListener('DOMContentLoaded', start);
 })();

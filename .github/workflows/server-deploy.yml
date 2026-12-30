@@ -166,7 +166,7 @@ jobs:
         run: node "$GITHUB_WORKSPACE/ops/deploy/identity.mjs" "https://$MAP_HOST"
       # What a visitor would call broken (a visible AI button, a layer that errors), read from the engine's own layer list. Machine check only: it cannot judge looks (SPEC S43).
       - name: Visitor journey check (every layer the engine lists)
-        if: inputs.pictures && steps.gate.outputs.go == '1' # every layer only after an engine update (owner 12-22); health and browser checks run always
+        if: inputs.pictures && steps.gate.outputs.go == '1' && !cancelled() # only after an engine update; runs even when the gap check is red (12-30: one 522 skipped it)
         run: |
           cd "$RUNNER_TEMP/pw"
           node "$GITHUB_WORKSPACE/ops/deploy/journey.mjs" "https://$MAP_HOST"
