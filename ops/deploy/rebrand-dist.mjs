@@ -279,6 +279,9 @@ BRAND.push(
   [/([\w$]+\.setParams\(\{station:([\w$]+\.(?:station|reading))\.id\}\))/g, '($1,globalThis.gaCard?.({layerId:"air-quality",id:$2.id})/*ga-air-card*/)'],
   [/function ([\w$]+)(?=\([\w$]+\)\{(?:(?!function)[^\n]){0,220}\[contextCard\] the card could not open)/g, 'globalThis.gaCard=$1;$&'],
 );
+// 12-31: the Satellites card counts only what is within the Overhead range (250 km) of the middle of the map. With none there it said "100, None in view" under a sky full of satellites
+// (repo: gev/src/ui/views/panels/ViewContext.vue:741). It now says "Beyond 250 km", the engine's own translated words for those 100, as on the divider inside the card. Other cards stay.
+BRAND.push([/(scopeText:[^{}]*?\?)([\w$]+\((["'`])None in view\3\))(:[^{}]*?divider:)([\w$]+\.scope===(["'`])overhead\6)\?([\w$]+\((["'`])Beyond \{n\} km\8,\{n:[^{}]*\}\)):/g, '$1$5?$7/*ga-sat-range*/:$2$4$5?$7:']);
 // 12-31: a file that could not be read was only told in 8 px grey under Import, inside the Tools panel, which is closed by default: a dropped file seemed to do nothing.
 // The same words now also show in the engine's own notice, for 6 seconds. It is asked from outside the reading function, where the short name of the page's own controls means something else.
 BRAND.push([/\|\|([\w$]+)\(([\w$]+\(([\w$]+)\))\),\3\}(?=function [\w$]+\([\w$]+\)\{return [\w$]+\(\)\?new Promise\([\w$]+=>\{[\w$]+=\{overLimit:[^{}]*\}[^{}]*\}\):[^{}]*\}function [\w$]+\(\)\{var [\w$,]+;([\w$]+)==null\|\|\([\w$]+=\4\.setPanelCollapsed\))/g,
