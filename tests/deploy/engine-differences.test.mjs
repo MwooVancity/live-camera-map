@@ -69,7 +69,7 @@ function configDifferences() {
   if (LAYER_CHECK_CSS.includes('#gev-credits{')) out.push('fix:label-under-credit');
   if (LAYER_CHECK_CSS.includes('.cctv-preview__expand{')) out.push('fix:camera-expand-logo');
   if (LAYER_CHECK_CSS.includes('.close-up-map__credit--imagery')) out.push('fix:card-map-credit');
-  if (rebrand('t(`LIVE · GitHub {commit} · {message} · checked every {seconds}s`)') === 't(`LIVE · S2 Underground`)') out.push('fix:ghostmaps-status-line');
+  if (LAYER_CHECK_CSS.includes('#cesiumContainer{') || rebrand('{return e>0&&e<=A?e/2:0}').includes('ga-map')) out.push('fix:map-above-sheet');
   return out;
 }
 

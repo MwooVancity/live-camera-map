@@ -80,7 +80,7 @@ Rejected, do not retry: rendered globe videos, green filter, flat city close-ups
 ## Engine and layer notes
 12-28 engine 8d0bf97d: all 35 rows used, phone+desktop (simulated): pass but traffic, local-adsb. Untried: status page 36.
 Layer check 12-24 (simulated phone + desktop): 20 pass, 15 fail of 35. Seen: Street Traffic says "add TomTom key for live" (our text rule misses it); London camera expand button covers the TfL logo; map label hides behind the phone panel.
-12-24 fixed in code: those three, card map credit, GhostMaps developer line. Flight photo CORS: not our code. Unproven until live: the real cards (only a mock-up was looked at).
+12-24 fixed in code: those three, card map credit.. Flight photo CORS: not our code. Unproven until live: the real cards (only a mock-up was looked at).
 12-25 engine compare: weather faint, Hoover Dam missing, GhostMaps pile, GNSS faint, flight photo CORS all happen in the unchanged engine. Drafts (not posted): research-private/2026-12-24-engine-issue-drafts.txt. Camera view got 429 on /api/terrain/heights, not compared.
 12-25 FAULT: ships went empty 39 min, no reconnect (engine watch off for chosen areas); fixed with AISSTREAM_SILENCE_TIMEOUT_MS in compose.
 12-25 live: feed-watch on GitHub (set hourly, but GitHub ran it once on schedule 07:53-19:59 UTC 12-25; owner chose 12-25 to leave it, add a server timer only if layers go empty again) checks 8 feeds, restarts the map server only for empty flights/military/ships, max once a day, never after a refusal. Unproven: no real restart yet; satellites/weather/transit unchecked.

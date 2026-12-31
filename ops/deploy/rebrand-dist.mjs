@@ -52,9 +52,6 @@ export const BRAND = [
   // we have no TomTom key, so say what the visitor sees, not that a service failed
   [/SIMULATED — (traffic service unreachable|add TomTom key for live)/g, 'SIMULATED — no live traffic data'],
   [/Simulated \(no TomTom key\)/g, 'Simulated (no live traffic data)'],
-  // layer check 12-24: the S2 GhostMaps row showed a developer line (commit, poll interval); the S2 credit and licence are elsewhere and stay
-  [/LIVE · GitHub \{commit\} · \{message\} · checked every \{seconds\}s/g, 'LIVE · S2 Underground'],
-  [/GitHub \{commit\} · \{message\} · reconnecting for live updates/g, 'Reconnecting for live updates'],
   // search offered "Ask the map", which needs a paid AI key and only ever failed. The rows are taken out of the engine's own list
   // (hiding them with CSS left them selectable with the keyboard).
   [/return\{rows:([\w$]+),placeQuery:/g, 'return{rows:(...a)=>{const r=$1(...a),k=r.rows.filter((x)=>!/^(sel-|view-)?ask$/.test(x.kind));return{...r,rows:k,defaultIndex:k.indexOf(r.rows[r.defaultIndex])}},placeQuery:'],
@@ -97,7 +94,7 @@ BRAND.push([/&&String\(([\w$]+)\)\.startsWith\((?:[\w$]+|(["'`])news:\2)\)/g, (c
 // News: a country with no exact spot was a numbered badge; tapping it opened no story (empty card, then a key notice, 12-23).
 // Draw those reports as ordinary story markers instead: the engine's own marker tap opens the story.
 // checker 12-23: built language files write their values in backticks, so the tagline stayed old in 13 languages. Any quote, either case.
-BRAND.push([/((["'`])(Live planes, ships and cameras|LIVE PLANES, SHIPS AND CAMERAS|SIMULATED — no live traffic data|Simulated \(no live traffic data\)|LIVE · S2 Underground|Reconnecting for live updates)\2\s*:\s*)(["'`])(?:\\[\s\S]|(?!\4)[^\\])*\4/g, '$1$4$3$4']);
+BRAND.push([/((["'`])(Live planes, ships and cameras|LIVE PLANES, SHIPS AND CAMERAS|SIMULATED — no live traffic data|Simulated \(no live traffic data\))\2\s*:\s*)(["'`])(?:\\[\s\S]|(?!\4)[^\\])*\4/g, '$1$4$3$4']);
 // 12-23 (rival check): the loading screen promised Google 3D tiles, which this map never loads. Values first, then the key.
 // 12-26: the first line promised a photorealistic world too, and the old value rule read double quotes only.
 for (const [old, now] of [['Loading Google 3D Tiles', 'Loading the map...'], ['Initializing photorealistic world', 'Live flights, ships, satellites, cameras and weather on one 3D globe. Loading...']]) BRAND.push(
@@ -106,6 +103,7 @@ for (const [old, now] of [['Loading Google 3D Tiles', 'Loading the map...'], ['I
 );
 // 12-23 (finger test): the card calls every `value` "Index" (an air-quality word), so a river level read "INDEX 4.46".
 BRAND.push([/(basin:([\w$]+)\((["'`])Basin\3\),value:\2\()(["'`])Index\4\)/g, '$1"Reading"/*ga-reading*/)']);
+BRAND.push([/\b([\w$]+)>0&&\1<=[\w$.]+\?\1\/2:0(?=\})/g, '0/*ga-map-above-sheet*/']); // LAYER_CHECK_CSS moves the whole map instead
 BRAND.push([/\(\(([\w$]+)=([\w$]+)\.pins\)==null\?void 0:\1\.length\)>0&&\2\.pins\.every\(\(?([\w$]+)\)?=>\3\.precision===(["'`])country\4\)/g, '!1/*ga-news-pins*/']);
 // Credits worded as each provider's row in data/source-permissions.json asks (inbox audit 12-24). The credit text is in backticks in the built script.
 BRAND.push(
@@ -244,10 +242,12 @@ export const KEYBOARD_TABS = '@media (min-height:501px){body.mobile-shell.mobile
 export const HIDE_STORIES_POPUP = '#gev-stories #hPop{display:none!important}';
 // owner 12-24 (ponytail cuts): map choices nobody can tap; on a phone, the USB-radio layer and a Privacy label where a name should be (it shows with any open panel).
 export const PHONE_CUTS = '.visual-presets__chip.unavailable{display:none!important}body.mobile-shell [data-layer-id="local-adsb"]{display:none!important}body.mobile-shell:not([data-mobile-sheet]) #ga-privacy{display:none!important}body.mobile-shell[data-mobile-sheet] #ga-privacy{left:150px;top:100px;z-index:160}html[dir=rtl] body.mobile-shell[data-mobile-sheet] #ga-privacy{left:auto;right:150px}@media (max-height:500px){body.mobile-shell[data-mobile-sheet] #ga-privacy{left:calc(50% + 56px);top:40px}html[dir=rtl] body.mobile-shell[data-mobile-sheet] #ga-privacy{left:auto;right:calc(50% + 56px)}}';
+// 12-30: the engine flies a tapped thing to the middle of the screen, where a phone's card then covers it. While a sheet is open the map slides up by half
+// of what the sheet covers, so its middle is the middle of what still shows; the engine's own lift while following would then count twice (ga-map-above-sheet turns it off).
 // Layer check 12-24. The selected item's label is drawn on the map canvas and cannot be moved: on a phone with a panel open the
 // credit line gets a solid backing, so the label passes behind it instead of through it. The camera's expand button covered the
 // TfL logo (top right). The small card map cut off or crowded its credit: it gets the full card width.
-export const LAYER_CHECK_CSS = 'body.mobile-shell[data-mobile-sheet] #gev-credits{background:#000e;box-shadow:0 0 0 6px #000e}.cctv-preview__expand{top:auto!important;bottom:6px!important}body.mobile-shell #entity-card>.entity-hero:has(>.close-up-map){grid-column:1/-1!important;height:6.5rem!important}body.mobile-shell #entity-card:has(>.entity-hero>.close-up-map)>.entity-card__head{grid-column:1/-1!important}body.mobile-shell #entity-card .close-up-map__credit--imagery{white-space:normal!important}';
+export const LAYER_CHECK_CSS = 'body.mobile-shell[data-mobile-sheet] #cesiumContainer{translate:0 calc(var(--mobile-sheet-cover,0px)/-2)}body.mobile-shell[data-mobile-sheet] #gev-credits{background:#000e;box-shadow:0 0 0 6px #000e}.cctv-preview__expand{top:auto!important;bottom:6px!important}body.mobile-shell #entity-card>.entity-hero:has(>.close-up-map){grid-column:1/-1!important;height:6.5rem!important}body.mobile-shell #entity-card:has(>.entity-hero>.close-up-map)>.entity-card__head{grid-column:1/-1!important}body.mobile-shell #entity-card .close-up-map__credit--imagery{white-space:normal!important}';
 // What a search engine reads at go-live (invisible to visitors; noindex is set elsewhere and untouched): the map is the only page worth listing.
 export const SEARCH_META = '<meta name="description" content="Free live 3D globe: flights, ships, satellites, wildfires, earthquakes, weather and public cameras. No account."><link rel="canonical" href="https://live.godsatlas.com/">';
 

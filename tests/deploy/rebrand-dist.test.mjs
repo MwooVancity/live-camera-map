@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { rebrandDist, shipLicence, BRAND, sidewaysPhone, sharpGlobe } from '../../ops/deploy/rebrand-dist.mjs';
+import { rebrandDist, shipLicence, BRAND, sidewaysPhone, sharpGlobe, rebrand, LAYER_CHECK_CSS } from '../../ops/deploy/rebrand-dist.mjs';
 
 test('changed assets and every file pointing at them get new names; untouched files keep theirs', () => {
   const d = mkdtempSync(join(tmpdir(), 'rb-'));
@@ -315,7 +315,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` urlTemplate,tileSize:128, k(e)?2:Math.min(t,Math.max(1,Number( &&!/^news:(country|hotspot|developing):/.test(e) /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ inline:!0}/*ga-osm-inline*/';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` urlTemplate,tileSize:128, k(e)?2:Math.min(t,Math.max(1,Number( &&!/^news:(country|hotspot|developing):/.test(e) /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/';
 
 test('weak layers: sharp overlay tiles, no empty news card; the engine still has each', () => {
   const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
@@ -633,4 +633,14 @@ test('the globe is sharp on every quality setting, weak phones included, and the
   const ratio = new Function('Kc', sharpGlobe('return function(e,t=1/0){return Kc(e)?1:Math.min(t,Math.max(1,Number(e==null?void 0:e.devicePixelRatio)||1))}'));
   assert.equal(ratio(() => true)({ devicePixelRatio: 3 }), 2);
   assert.equal(ratio(() => false)({ devicePixelRatio: 1 }), 1);
+});
+
+test('on a phone a tapped thing is not hidden behind its own card: the map slides up by half of what the sheet covers, and only that lifts it', () => {
+  assert.match(LAYER_CHECK_CSS, /body\.mobile-shell\[data-mobile-sheet\] #cesiumContainer\{translate:0 calc\(var\(--mobile-sheet-cover,0px\)\/-2\)\}/);
+  // the engine's own lift of a followed thing, as built, must be off for every sheet height, or it is lifted twice
+  const lift = new Function('A', 'e', rebrand('{return e>0&&e<=A?e/2:0}').slice(1, -1));
+  for (const cover of [0, 0.3, 0.55, 0.75, 0.9]) assert.equal(lift(0.75, cover), 0);
+  const gev = (p) => readFileSync(new URL('../../gev/' + p, import.meta.url), 'utf8');
+  assert.match(gev('src/ui/followAboveSheet.js'), /return cover > 0 && cover <= MAX_COVER \? cover \/ 2 : 0;/);
+  assert.match(gev('src/ui/mobileShell.js'), /writeVar\('--mobile-sheet-cover', `\$\{Math\.round\(cover\)\}px`\)/);
 });
