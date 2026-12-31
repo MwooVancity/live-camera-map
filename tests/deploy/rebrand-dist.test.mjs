@@ -1028,6 +1028,22 @@ test('on a phone Privacy and Contact show in the More panel only, side by side, 
   for (const name of ['ABOUT_CSS', 'PHONE_CUTS', 'PHONE_HELP_CSS', 'LAYER_CHECK_CSS']) assert.doesNotMatch(m[name], /mobile-shell[^{}]*#ga-(privacy|about)/, name);
 });
 
+test('every style of ours is in the page, and Contact stands clear of Privacy upright and sideways', async () => {
+  const m = await import('../../ops/deploy/rebrand-dist.mjs');
+  const d = mkdtempSync(join(tmpdir(), 'css-'));
+  try {
+    writeFileSync(join(d, 'index.html'), '<html><head></head><body></body></html>');
+    rebrandDist(d);
+    const style = /<style id="ga-no-voice">([\s\S]*?)<\/style>/.exec(readFileSync(join(d, 'index.html'), 'utf8'))[1];
+    const ours = Object.entries(m).filter(([name, v]) => typeof v === 'string' && !name.endsWith('_JS') && !v.includes('<') && /\{[^{}]*:[^{}]*\}/.test(v));
+    for (const name of ['PRIVACY_CSS', 'ABOUT_CSS', 'PHONE_HELP_CSS', 'PHONE_CUTS', 'OUR_MARK', 'TOUR_CSS']) assert.ok(ours.some(([n]) => n === name), name);
+    for (const [name, css] of ours) assert.ok(style.includes(css), `${name} is not in the page`);
+  } finally { rmSync(d, { recursive: true, force: true }); }
+  // Privacy is 58 px wide on a phone (measured in Chrome 12-31); Contact's own place comes after the one both share, or it would not count
+  const [, both, contact, privacySide, contactSide] = /inset-inline:(\d+)px auto;[^}]*\}body\.mobile-shell #ga-about\{inset-inline-start:(\d+)px\}@media \(max-height:500px\)\{body\.mobile-shell #ga-privacy\{top:4px;left:auto;right:(\d+)px\}body\.mobile-shell #ga-about\{top:4px;left:auto;right:(\d+)px\}\}/.exec(m.PRIVACY_CSS).map(Number);
+  assert.ok(contact - both >= 58 && contactSide - privacySide >= 58);
+});
+
 test('the ship bridge view keeps the map credit on the bottom edge, off the ship name and details', async () => {
   const { PHONE_BRIDGE } = await import('../../ops/deploy/rebrand-dist.mjs');
   assert.equal(/cockpit-bridge #gev-credits\{([^}]*)\}/.exec(PHONE_BRIDGE)[1], 'bottom:max(6px,env(safe-area-inset-bottom))!important');
