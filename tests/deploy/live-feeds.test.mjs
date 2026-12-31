@@ -1,6 +1,11 @@
 // Edge cases: empty feed, error page, thin feed, cold cache, provider refusal, no answer.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { readFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { fileURLToPath } from 'node:url';
 import { judge } from '../../ops/monitoring/live-feeds.mjs';
 
 const res = (body, status = 200, upstream = null, reason = null) => ({ status, upstream, reason, body: typeof body === 'string' ? body : JSON.stringify(body) });
@@ -66,4 +71,34 @@ test('a refusal behind full or stale rows is still named; a military 502 is not 
   assert.equal(state('vessels', { rows: Array(500).fill({}), status: 'auth-failed' }), 'refused');
   assert.equal(state('airspace', { rows: [{}], stale: true }), 'refused');
   assert.equal(state('military', { error: 'ADS-B proxy error' }, 502), 'error');
+});
+
+// 12-31: the only watch on empty layers since the hourly feed-watch went. Run as production.yml runs it, against a small server of our own.
+test('the script asks all eight feeds and goes red for one empty feed', async () => {
+  const rows = (n) => Array(n).fill({});
+  const full = { flights: { time: Date.now() / 1000, states: rows(500) }, vessels: { rows: rows(500) }, military: { ac: rows(1) }, 'drone-airspace': { rows: rows(1) }, shipwrecks: { records: rows(1) }, 'radio/stations': { stations: rows(1) },
+    'layer-counts': { counts: [{ layerId: 'cctv', count: 9000 }, { layerId: 'local-firms', count: 1 }], warming: [] } };
+  let bodies;
+  const server = createServer((q, r) => { const b = bodies[q.url.replace('/api/', '')]; r.statusCode = b ? 200 : 404; r.end(JSON.stringify(b ?? {})); }).listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const run = async (over) => {
+    bodies = { ...full, ...over };
+    const child = spawn(process.execPath, [fileURLToPath(new URL('../../ops/monitoring/live-feeds.mjs', import.meta.url)), `http://127.0.0.1:${server.address().port}`]);
+    let out = ''; child.stdout.on('data', (d) => { out += d; });
+    const [code] = await once(child, 'close');
+    return { code, lines: [...out.matchAll(/FEED (\w+) (\w+):/g)].map((m) => `${m[2]} ${m[1]}`).sort() };
+  };
+  const all = (bad) => ['airspace', 'cameras', 'fires', 'flights', 'military', 'radio', 'shipwrecks', 'vessels'].map((n) => `${n} ${n === bad ? 'FAIL' : 'OK'}`);
+  try {
+    assert.deepEqual(await run({}), { code: 0, lines: all() });
+    assert.deepEqual(await run({ 'radio/stations': { stations: [] } }), { code: 1, lines: all('radio') });
+  } finally { server.close(); }
+});
+
+test('production.yml runs the script every day, for all feeds, also after a failed deploy', () => {
+  const yml = readFileSync(new URL('../../.github/workflows/production.yml', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+  assert.match(yml, /^  schedule:\n(?: *#.*\n)*    - cron: /m);
+  const job = yml.match(/^  feeds:\n(?:(?: {4}.*)?\n)+/m)?.[0] ?? '';
+  assert.match(job, /^    if: always\(\)$/m);
+  assert.match(job, /^        run: node ops\/monitoring\/live-feeds\.mjs "https:\/\/[^"\n]+"$/m); // nothing after the address: no filter, no "|| true"
 });
