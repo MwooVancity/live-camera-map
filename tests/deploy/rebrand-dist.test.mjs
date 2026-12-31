@@ -951,3 +951,17 @@ test('on a phone the layer search does not count the hidden USB-radio row as a m
   assert.equal(search(true, '').filtered.has('local-adsb'), true);
   assert.deepEqual([search(true, 'flights').shown, search(false, 'ads-b').shown], [1, 1]);
 });
+
+test('GNSS Integrity says in its row what red means and where to look; translations still find their line', () => {
+  const old = 'Regional sample · 250 nm radius · cells from visited views over {minutes} min';
+  const line = new Function('t', 'return ' + rebrand('t(`' + old + '`,{minutes:`30`})'))((s, v) => s.replace('{minutes}', v.minutes));
+  for (const says of [/^Red: .*poor GPS, possible jamming/, /Baltic Sea/, /open Context for its score/, /250 nautical miles .*last 30 min\.$/]) assert.match(line, says);
+  const german = new Function('return ' + rebrand('{"' + old + '":`Regionale Stichprobe {minutes}`}'))();
+  assert.equal(german[rebrand(old)], 'Regionale Stichprobe {minutes}');
+});
+test('the engine still has the GNSS line, its 10% red band, and patches nobody can tap', () => {
+  const gev = readFileSync(new URL('../../gev/src/layers/gnss/index.js', import.meta.url), 'utf8');
+  assert.ok(gev.includes('Regional sample · 250 nm radius · cells from visited views over {minutes} min'));
+  assert.match(gev, /high: msg\('Low-accuracy score > 10%'\)/);
+  assert.match(gev, /pickable: false/); // tappable patches upstream = take our line out
+});

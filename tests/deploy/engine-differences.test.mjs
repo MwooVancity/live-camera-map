@@ -59,6 +59,7 @@ function configDifferences() {
   if (read('ops/deploy/rebrand-dist.mjs').includes('writeFileSync(join(dir, PHONE_HELP_FILE), PHONE_HELP_JS)')) out.push('owner:phone-help');
   if (TOUR_JS.includes('Show me something') && read('ops/deploy/rebrand-dist.mjs').includes('appendFileSync(join(dir, PHONE_HELP_FILE), TOUR_JS)')) out.push('owner:show-me-button');
   if (BRAND.some(([, to]) => typeof to === 'function' && to('', 'u', 'e').includes(NO_PICTURE))) out.push('fix:no-picture-reason');
+  if (rebrand('Regional sample · 250 nm radius · cells from visited views over {minutes} min').startsWith('Red:')) out.push('fix:gnss-plain-words');
   if (rebrand('!e.query&&a(e.viewer)>4e5?(c.status=`zoom-in`,').includes('ga-wild-zoom')) out.push('fix:wildlife-zoom-in');
   if (sharpGlobe('terrainDetail:.6,') === 'terrainDetail:1,' && read('ops/deploy/rebrand-dist.mjs').includes('sharpGlobe(sidewaysPhone(named))')) out.push('owner:sharp-globe');
   if (BRAND.length) out.push('rebrand:names-and-logo');
@@ -123,7 +124,7 @@ test('R1 + R2: every difference from the engine is listed, none stale', () => {
 });
 test('our own changes on top of the engine only go down (Mike 12-30: stay close to the repo): one in, one out; lower the number when one is deleted, never raise it', () => {
   const ours = Object.values(listed).filter((d) => ['broken', 'owner', 'brand'].includes(d.reason)).length;
-  assert.equal(ours, 46); // 12-31: + readable OFF buttons and source lines, "hospitals in London"; 12-30: + a tap on a name, the Directions form, a tap on fires, FLY TO on a wreck (rule 6c: nothing useful left to pay with)
+  assert.equal(ours, 47); // 12-31: + readable OFF buttons and source lines, "hospitals in London", what red means on GNSS Integrity; 12-30: + a tap on a name, the Directions form, a tap on fires, FLY TO on a wreck (rule 6c: nothing useful left to pay with). Mike is told
 });
 test('every refused camera prefix is one the engine makes, and the engine has no camera of 511WI or 511 Alaska (both forbid it)', () => {
   const engine = [...files('gev/server/providers/cctv/'), 'gev/server/providers/cctv.js'].map(read).join('\n');

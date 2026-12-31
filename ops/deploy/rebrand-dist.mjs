@@ -132,6 +132,9 @@ BRAND.push([/(traffic:Object\.freeze\(\{costMb:[\d.]+,dwell:(["'`])short\2,const
 // 12-30: the engine calls a plane "Airliner" when its feed sends no type (6,134 of 6,306 planes), also a Eurocopter EC135 at 93 knots. The card then says the engine's own word for a type it does not know, "Aircraft".
 // Only the card: icons, counts and filters keep the engine's class. Categories 3 to 5, A3 and A4 are the feed itself saying airliner.
 BRAND.push([/=([\w$]+\.kind===(["'`])aircraft\2&&[\w$]+\(([\w$]+)==null\?void 0:\3\.aircraftClass\)\|\|null)/g, '=(gaClass=>gaClass==="airliner"&&!$3.typeCode&&!$3.type&&!/^([345]|A[34])$/i.test($3.category)?"unknown"/*ga-no-type*/:gaClass)($1)']);
+// 12-30: GNSS Integrity never said what red means, a tapped patch says nothing, and from the start screen the patches are too small to see. The row's own line now says it (the patches stay as the engine draws them).
+export const GNSS_LINE = 'Red: over 1 in 10 planes here report poor GPS, possible jamming. Green: almost none. Zoom in to see patches; try the Baltic Sea. Centre one and open Context for its score. Shows 250 nautical miles around mid-map, last {minutes} min.';
+BRAND.push([/Regional sample · 250 nm radius · cells from visited views over \{minutes\} min/g, GNSS_LINE]);
 BRAND.push([/\(\(([\w$]+)=([\w$]+)\.pins\)==null\?void 0:\1\.length\)>0&&\2\.pins\.every\(\(?([\w$]+)\)?=>\3\.precision===(["'`])country\4\)/g, '!1/*ga-news-pins*/']);
 // 12-30: many fires lie on top of each other and a tap took whichever was drawn last (tap the 105 MW fire, read 14 MW). Now the strongest one centred under the finger (12 px), the one whose number is on the map.
 // By arithmetic, as the engine places its labels: asking the renderer for all fires at one spot froze a phone view for 3 s.
