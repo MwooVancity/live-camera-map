@@ -525,12 +525,12 @@ test('every CSS string the built-map check requires is one we still write', asyn
 });
 
 // 12-30: the sideways list pushed the required map credit off the top. Measured live: tab bar 58px, then the sheet, 6px gap, 16px credit line.
-test('sideways, the map credit fits between the top of the screen and the Close and Stories buttons', async () => {
+test('sideways, the map credit fits between the top of the screen and the Close button', async () => {
   const m = await import('../../ops/deploy/rebrand-dist.mjs');
   const sheetTop = Number(/--mobile-sheet-max-height:calc\(100dvh - (\d+)px\)/.exec(m.SIDEWAYS_FIXES)[1]) - 58;
-  const buttons = [/#ga-close\{left:50%;top:(\d+)px/.exec(m.PHONE_HELP_CSS), /#hStories\{position:fixed!important;[^}]*top:(\d+)px/.exec(m.SIDEWAYS_FIXES)].map((x) => Number(x[1]));
+  const close = Number(/#ga-close\{left:50%;top:(\d+)px/.exec(m.PHONE_HELP_CSS)[1]);
   assert.ok(sheetTop - 22 >= 0, 'credit cut off at the top');
-  for (const top of buttons) assert.ok(sheetTop - 6 <= top, 'a button covers the credit');
+  assert.ok(sheetTop - 6 <= close, 'the button covers the credit');
 });
 
 test('the tagline replaces a translated value written in backticks, in both cases', async () => {
@@ -549,17 +549,18 @@ test('Sources links are underlined and the language button is finger size', asyn
   const m = await import('../../ops/deploy/rebrand-dist.mjs');
   const { readFileSync } = await import('node:fs');
   assert.match(readFileSync(new URL('../../site/src/styles/terminal.css', import.meta.url), 'utf8'), /main td a, main dd a \{ text-decoration: underline/);
-  assert.match(m.PHONE_TAP_SIZE, /\.locale-picker-button\{min-height:44px;min-width:44px\}/);
+  assert.match(m.PHONE_TAP_SIZE, /\.locale-picker-button\{min-height:44px;min-width:44px;justify-content:center\}/);
 });
 
-test('sideways: language menu opens downward, Stories moves off the layer list, and the engine still has what the CSS points at', async () => {
+test('sideways: language menu opens downward, Stories is away while a panel is open, and the engine still has what the CSS points at', async () => {
   const { SIDEWAYS_FIXES } = await import('../../ops/deploy/rebrand-dist.mjs');
   const gev = (p) => readFileSync(new URL('../../gev/' + p, import.meta.url), 'utf8');
   assert.match(SIDEWAYS_FIXES, /\.locale-picker-popup\{top:[^}]*bottom:auto!important/);
   // below 768px the engine's menu is a fixed bottom sheet: "top:100%" there put it under the screen; above, it must end over the tab bar
   assert.match(SIDEWAYS_FIXES, /@media \(max-width:767\.98px\)\{\.locale-picker-popup\{bottom:64px!important/);
   assert.match(SIDEWAYS_FIXES, /@media \(min-width:768px\)\{\.locale-picker-popup\{[^}]*max-height:calc\(100dvh - 168px\)/);
-  assert.match(SIDEWAYS_FIXES, /\[data-mobile-sheet\] #hStories\{position:fixed/);
+  assert.match(SIDEWAYS_FIXES, /body\.mobile-shell\[data-mobile-sheet\] #hStories\{visibility:hidden\}/);
+  assert.doesNotMatch(SIDEWAYS_FIXES, /#hStories\{position/);
   assert.match(gev('src/ui/mobileShell.js'), /dataset\.mobileSheet/);
   const all = readdirSync(new URL('../../gev/src/', import.meta.url), { recursive: true }).filter((f) => /\.(js|vue)$/.test(f) && !f.includes('test')).map((f) => gev('src/' + f.replaceAll('\\', '/'))).join('\n');
   for (const name of ['locale-picker-popup', 'locale-picker-list', 'hStories', 'gev-stories']) assert.ok(all.includes(name), name);
@@ -570,6 +571,26 @@ test('the Stories header says our name in the built form, and Stories never cove
   assert.equal(rebrand('[p(`GOD\'S EYE `),f(`b`,null,`VIEW`)],-1)'), '[p(`GOD\'S `),f(`b`,null,`ATLAS`)],-1)');
   // outside every media block, so portrait gets it too
   assert.ok(SIDEWAYS_FIXES.endsWith('}}body:has(.locale-picker.is-open) #hStories{visibility:hidden}'));
+});
+
+// 12-30, all seen on the live phone page. Each line fails with its bug put back.
+test('search box fills the bar, one tab is chosen, OFF can be read, the source list is not cut off', async () => {
+  const m = await import('../../ops/deploy/rebrand-dist.mjs');
+  assert.match(m.HIDE_AI_BUTTONS, /body #gev-omnibar\{width:calc\(var\(--omnibar-dock-width\) - 12px\)!important\}/);
+  assert.match(m.HIDE_AI_BUTTONS, /\.omnibar-results\{left:-6px!important;right:-6px!important\}/);
+  // every green rule stops while Context or More is open, and starts below <body>: body carries the same attribute, so one that can match body paints the whole page green
+  const rules = m.GREEN_LAYERS_TAB.match(/[^{}]+(?=\{)/)[0].split(',body').map((x, i) => (i ? 'body' : '') + x).concat(m.GREEN_LAYERS_TAB.match(/\}([^{}]+)\{/)[1]);
+  assert.equal(rules.length, 3);
+  for (const r of rules) assert.match(r, /^body\.mobile-shell:not\(\[data-mobile-sheet="context"\],\[data-mobile-sheet="more"\]\) \[data-mobile-sheet="layers"\]( \*)?$/);
+  // contrast of the quiet text on the panel's near black (11,15,24): 4.5 to 1 is the reading minimum
+  const [, r, g, b, a] = /--text-dim:rgba\((\d+),(\d+),(\d+),([\d.]+)\)/.exec(m.READABLE_DIM).map(Number);
+  const back = [11, 15, 24], lum = (c) => c.map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const ratio = (lum([r, g, b].map((v, i) => v * a + back[i] * (1 - a))) + 0.05) / (lum(back) + 0.05);
+  assert.ok(ratio >= 4.5, String(ratio));
+  assert.match(m.CREDITS_PANEL, /\(max-width:575px\)\{\.gev-credits-panel\{inset:0!important\}\}/);
+  const { readFileSync } = await import('node:fs');
+  const built = readFileSync(new URL('../../ops/deploy/rebrand-dist.mjs', import.meta.url), 'utf8');
+  assert.ok(built.includes('${READABLE_DIM}${CREDITS_PANEL}'), 'both reach the page');
 });
 
 test('a shared map link shows a title, a line and a picture; the picture file exists', async () => {
