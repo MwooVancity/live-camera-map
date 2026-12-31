@@ -57,6 +57,8 @@ export const MUST_MATCH = [
   /:not\(#gev-stories,#render-failure\)/, // Stories does not hide the engine's own Reload message
   /material-symbols-outlined notranslate/, /data-toggle-btn notranslate/, /data-auto-chip notranslate/, /data-count notranslate/, // a browser that translates the page leaves icons and ON/OFF alone
   /\/\*ga-no-minus-zero\*\//, // never "-0 °C"
+  /\/\*ga-link-place\*\//, // a Space Missions link opened in an open map keeps its place
+  /\/\*ga-import-error\*\//, // a file that cannot be read says so on the map
   /\/\*ga-reading\*\//, // a gauge card says Latest observation, not Index
   /\/\*ga-no-welcome\*\//, // nobody gets the welcome card
   /inline:!0\}\/\*ga-osm-inline\*\//, // the OpenStreetMap credit is on the map line in the Streets view

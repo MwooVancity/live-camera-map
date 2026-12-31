@@ -254,6 +254,13 @@ export const bowedView = (r) => {
   return { ...r, north: Math.max(r.north, bow(r.north)), south: Math.min(r.south, bow(r.south)) };
 };
 BRAND.push([/([\w$]+)(?=\?\?\{west:-180,south:-90,east:180,north:90\})/g, (_, r) => `(${r}&&(${bowedView})(${r})/*ga-view-top*/)`]);
+// 12-31: a Space Missions link opened in a map that is already open (pasted, or the Back button) went to its place for a moment, then the layer's own flight to the whole globe took the camera.
+// The engine can hold that flight while a card is open; it now also holds it while a link is being opened.
+BRAND.push([/(\|\|)(\(([\w$]+)=([\w$]+)\._holdEntryFlight\)!=null&&\3\.call\(\4\)\|\|)/g, '$1globalThis.__godsEyeView?.styleManager?.shareLinkManager?._initialRestorePending/*ga-link-place*/||$2']);
+// 12-31: a file that could not be read was only told in 8 px grey under Import, inside the Tools panel, which is closed by default: a dropped file seemed to do nothing.
+// The same words now also show in the engine's own notice, for 6 seconds. It is asked from outside the reading function, where the short name of the page's own controls means something else.
+BRAND.push([/\|\|([\w$]+)\(([\w$]+\(([\w$]+)\))\),\3\}(?=function [\w$]+\([\w$]+\)\{return [\w$]+\(\)\?new Promise\([\w$]+=>\{[\w$]+=\{overLimit:[^{}]*\}[^{}]*\}\):[^{}]*\}function [\w$]+\(\)\{var [\w$,]+;([\w$]+)==null\|\|\([\w$]+=\4\.setPanelCollapsed\))/g,
+  '||($1($2),gaTold($3,$2)),$3}function gaTold(gaFiles,gaText){gaFiles.some(gaFile=>!gaFile.ok&&!gaFile.cancelled)&&$4?._feedback?._toast?.show(gaText,{durationMs:6e3})/*ga-import-error*/}']);
 // Credits worded as each provider's row in data/source-permissions.json asks (inbox audit 12-24). The credit text is in backticks in the built script.
 BRAND.push(
   // OpenStreetMap: on the Streets view its credit sat only in the closed drawer; put it on the map line, as Esri's is
