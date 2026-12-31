@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { TOUR_JS, HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, KEYBOARD_TABS, sidewaysPhone, BRAND, PRIVACY_LINK, PRIVACY_CSS, ABOUT_LINK, NO_PICTURE, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE, PHONE_HELP_JS, deferEngine, PHONE_CUTS, LAYER_CHECK_CSS, READABLE_DIM, sharpGlobe, OPEN_PICTURES, LABEL_TAPS, EMPTY_BRIEF, STORIES_PHONE, SCALE_FITS, RIDE_CORNER } from '../../ops/deploy/rebrand-dist.mjs';
+import { TOUR_JS, HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, KEYBOARD_TABS, sidewaysPhone, BRAND, PRIVACY_LINK, PRIVACY_CSS, ABOUT_LINK, NO_PICTURE, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE, PHONE_HELP_JS, deferEngine, PHONE_CUTS, LAYER_CHECK_CSS, READABLE_DIM, sharpGlobe, OPEN_PICTURES, LABEL_TAPS, EMPTY_BRIEF, STORIES_PHONE, RIDE_CORNER } from '../../ops/deploy/rebrand-dist.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8').replace(/\r\n/g, '\n');
@@ -68,7 +68,6 @@ function configDifferences() {
   if (rebrand('e.features.forEach((e,n)=>{let a=d(e.description),o=(a==null?void 0:a.atMs)??null;').includes('ga-ghost-undated')) out.push('fix:ghostmaps-undated');
   if (rebrand('size:y.get(i)??B,scale:Math.min(1.5,Math.max(.35,').includes('ga-ghost-size')) out.push('fix:ghostmaps-sign-size');
   if (rebrand('{class:`ui-icon material-symbols-outlined`,').includes('notranslate') || rebrand('class:Ef([`data-toggle-btn`,').includes('notranslate')) out.push('fix:browser-translation');
-  if (SCALE_FITS || rebrand('function di(e,t){return ui(`number`,Intl.NumberFormat,t).format(e)}').includes('ga-no-minus')) out.push('fix:weather-card-figures');
   if (RIDE_CORNER) out.push('fix:ride-corner');
   if (BRAND.length) out.push('rebrand:names-and-logo');
   out.push('strip:' + /const RESTRICTED_NAME = \/(.*)\/;/.exec(read('ops/deploy/rebrand-dist.mjs'))[1]);
@@ -84,16 +83,14 @@ function configDifferences() {
   if (rebrand('traffic:Object.freeze({costMb:10.5,dwell:`short`,constrained:!0,roles:Object.freeze([null,null,null,null,null,null,`on`])})').includes('ga-no-fake-cars')) out.push('fix:no-fake-cars');
   if (rebrand('else w.select({layerId:e.layerId,id:o,lon:e.longitude})}').includes('ga-news-link')) out.push('fix:news-pin-link');
   if (rebrand('place:H(e.place,80),precision:H(e.precision,16)').includes('ga-news-place')) out.push('fix:news-place-guess');
-  if (rebrand('category:typeof e.category=="string"&&C.test(e.category)?e.category:"other",publishedAt:i').includes('ga-news-kind')) out.push('fix:news-war-label');
   if (rebrand('((t=e.pins)==null?void 0:t.length)>0&&e.pins.every(n=>n.precision==="country")').includes('ga-news-pins')) out.push('fix:news-country-badges');
-  if (/ga-radar/.test(rebrand('"alpr-cameras":W(`Mapped ALPR Cameras`), l?C(re(),{manualFloor:t}):f===`lightning`?'))) out.push('fix:rain-radar-us');
+  if (/ga-radar/.test(rebrand('"alpr-cameras":W(`Mapped ALPR Cameras`)'))) out.push('fix:rain-radar-us');
   if (/ga-radar-past/.test(rebrand('timeCapable:p=e=>e===`satellites`,')) || BRAND.some(([, to]) => String(to).includes('/*ga-play*/'))) out.push('fix:time-bar-play');
   if (rebrand('basin:nt("Basin"),value:nt("Index")').includes('ga-reading')) out.push('fix:reading-label');
   if (read('ops/deploy/rebrand-dist.mjs').includes('ga-alpr-empty')) out.push('fix:alpr-empty-tiles');
   if (rebrand('t("Loading Google 3D Tiles...")').includes('Loading the map')) out.push('fix:loading-text');
   if (rebrand('??`dam`,x:e.globeDotsLimit??0,').includes('??1000')) out.push('style:dam-dots');
   if (rebrand('.liveRun(`directions`)&&(h().catch(()=>{}),e.origin===`voice`&&o())').includes('ga-directions-form') || LAYER_CHECK_CSS.includes('[data-place-picking]')) out.push('fix:directions-form');
-  if (rebrand('async suggest(a,{signal:o}={}){').includes('ga-coordinates')) out.push('fix:directions-coordinates');
   if (rebrand('o=Math.max((r.north-r.south)*K,e*K*t)}else{').includes('ga-route-in-view')) out.push('fix:route-in-view');
   if (LAYER_CHECK_CSS.includes('#gev-credits{')) out.push('fix:label-under-credit');
   if (LAYER_CHECK_CSS.includes('.cctv-preview__expand{')) out.push('fix:camera-expand-logo');
@@ -101,7 +98,6 @@ function configDifferences() {
   if (LAYER_CHECK_CSS.includes('#cesiumContainer') || rebrand('{return e>0&&e<=A?e/2:0}').includes('ga-map')) out.push('fix:map-above-sheet');
   if (/ga-fire/.test(rebrand('e._standIn?null:v(t.drawHit);c?_(c):i||T(); c({kind:`fire`,id:x});'))) out.push('fix:fire-tap');
   if (rebrand('L.setParams({station:a.reading.id})').includes('ga-air-card')) out.push('fix:air-station-card');
-  if (rebrand('c=t??{west:-180,south:-90,east:180,north:90};').includes('ga-view-top')) out.push('fix:view-top-counted');
   if (rebrand('return{features:r,positions:i.positions,over:a}').includes('ga-ghost-safe')) out.push('fix:ghostmaps-allow-list');
   if (rebrand('return!a||n&&(!/^\\d+$/.test(n)||x.some(').includes('ga-no-code-title')) out.push('fix:codes-as-names');
   if (rebrand('{id:c.label||c.id||s.key,label:c.label||null,').includes('ga-vehicle-number')) out.push('fix:transit-card');
@@ -109,9 +105,7 @@ function configDifferences() {
   if (rebrand('e.value===t&&g===t?n(t,x.currentTarget.querySelector(`.pin-thumb`)):0').includes('ga-play-first-tap')) out.push('fix:story-play-first-tap');
   if (STORIES_PHONE) out.push('fix:stories-phone-overlaps');
   if (rebrand('camera:{lat:n.lat,lon:n.lon,alt:n.alt,heading:n.heading||0,pitch:n.pitch||-40,').includes('ga-story-down')) out.push('fix:story-shows-its-place');
-  if (rebrand('{class:`pos`}').includes('ga-live-words')) out.push('fix:story-words-translated');
   if (rebrand('.gev-view>:not(#cesiumContainer):not(#gev-stories)').includes('#render-failure')) out.push('fix:story-reload-message');
-  if (rebrand('(i||(t=e._holdEntryFlight)!=null&&t.call(e)||!n())').includes('ga-link-place')) out.push('fix:missions-link-place');
   if (rebrand('return v||E(F(o)),o}function me(e){return he()?new Promise(t=>{S={overLimit:e},F()}):0}function he(){var e,t;i==null||(e=i.setPanelCollapsed)').includes('ga-import-error')) out.push('fix:import-error-seen');
   return out;
 }
@@ -152,7 +146,7 @@ test('R1 + R2: every difference from the engine is listed, none stale', () => {
 });
 test('our own changes on top of the engine only go down (Mike 12-30: stay close to the repo): one in, one out; lower the number when one is deleted, never raise it', () => {
   const ours = Object.values(listed).filter((d) => ['broken', 'owner', 'brand'].includes(d.reason)).length;
-  assert.equal(ours, 75); // -1 on 12-31: one safety allow-list for all S2 lists took in fix:ghostmaps-unverified; +2 on 12-31: a Space Missions link keeps its place, a file that cannot be read says so on the map (nothing useful left to pay with); +3 on 12-31: icons and ON/OFF in a page the browser translates, -0 °C and the lightning scale, the corner of a ride (nothing useful left to pay with); +2 on 12-31: codes shown as names, the transit card that contradicted itself (two bugs a visitor reads as wrong; nothing dead left to pay with; the S2 accusations are a safety row, not counted); +2 on 12-31: a tap on an air quality dot, things counted in the far north (nothing useful left to pay with); +3 on 12-31: a story shows the place it names, its words in a translated page, its Reload message; +2 on 12-31, fix:directions-coordinates and fix:route-in-view: nothing dead left to pay with, Mike is told (rule 6c); 12-31: + readable OFF buttons and source lines, "hospitals in London", what red means on GNSS Integrity, Radio and Space Missions in sight, rain radar says US and shows, Play on the time bar, the cloud picture, the lightning view, a news pin opens its link, "Somewhere in" for guessed news places, war labels need a war word, S2 reports: dated, sized (2), the red banner names the layer, Stories: PLAY on the first tap, no overlaps (2), air quality says zoom in; 12-30: + a tap on a name, the Directions form, a tap on fires, FLY TO on a wreck (rule 6c: nothing useful left to pay with). Mike is told
+  assert.equal(ours, 69); // -7 on 12-31: six repairs nobody would notice within ten seconds (news war labels, -0 °C and the lightning scale, the far-north count, a pasted Space Missions link, coordinates typed in Directions, two story words in a translated page) and fix:ghostmaps-unverified, taken into one safety list for S2; 12-31 before that: +1 on 12-31: a file that cannot be read says so on the map (nothing useful left to pay with); +2 on 12-31: icons and ON/OFF in a page the browser translates, the corner of a ride (nothing useful left to pay with); +2 on 12-31: codes shown as names, the transit card that contradicted itself (two bugs a visitor reads as wrong; nothing dead left to pay with; the S2 accusations are a safety row, not counted); +1 on 12-31: a tap on an air quality dot (nothing useful left to pay with); +2 on 12-31: a story shows the place it names, its Reload message; +1 on 12-31, fix:route-in-view: nothing dead left to pay with, Mike is told (rule 6c); 12-31: + readable OFF buttons and source lines, "hospitals in London", what red means on GNSS Integrity, Radio and Space Missions in sight, rain radar says US, Play on the time bar, the cloud picture, the lightning view, a news pin opens its link, "Somewhere in" for guessed news places, S2 reports: dated, sized (2), the red banner names the layer, Stories: PLAY on the first tap, no overlaps (2), air quality says zoom in; 12-30: + a tap on a name, the Directions form, a tap on fires, FLY TO on a wreck (rule 6c: nothing useful left to pay with). Mike is told
 });
 test('every refused camera prefix is one the engine makes, and the engine has no camera of 511WI or 511 Alaska (both forbid it)', () => {
   const engine = [...files('gev/server/providers/cctv/'), 'gev/server/providers/cctv.js'].map(read).join('\n');

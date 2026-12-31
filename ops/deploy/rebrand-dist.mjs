@@ -111,8 +111,7 @@ BRAND.push([/(\.liveRun\((["'\x60])directions\2\)&&\([\w$]+\(\)\.catch\(\(\)=>\{
 // 12-30: on a phone, switching Radio or Space Missions on in the Layers list threw the visitor out to Context. The list stays open, as for every other layer; a launch tapped on the globe still opens its card.
 BRAND.push([/(\(([\w$]+)=\(([\w$]+)=this\.actions\)\.revealPanel\)==null)(\|\|\2\.call\(\3,(["'`])global-context-panel\5\),)(?=[^;]{0,90}gev:radio-show-stations)/g, '$1||document.body.dataset.mobileSheet==="layers"/*ga-list-stays-radio*/$4']);
 BRAND.push([/(showMissions:([\w$]+)=>\{[^}]{0,120}\}\),)(this\.revealPanel\((["'`])global-context-panel\4\),)/g, '$1$2?.keepFollow!==!1&&document.body.dataset.mobileSheet==="layers"/*ga-list-stays-missions*/||$3']);
-// 12-31: "51.12, 1.31" typed in the Directions form went to the place service as an address: Dover to Calais drew 200 km of Taiwan. The engine reads coordinates everywhere else (search box, runs), so the form now asks that same reader first.
-// The second rule: a run's place was framed as if the whole window were free, so a route's end lay behind the Context panel, and on an upright phone past both edges. Its width is now measured against the free part of the map.
+// 12-31: a run's place was framed as if the whole window were free, so a route's end lay behind the Context panel, and on an upright phone past both edges. Its width is now measured against the free part of the map.
 export const placeInView = (high, wide) => { try {
   const phone = document.body.classList.contains('mobile-shell'), box = (s) => (phone ? null : document.querySelector(s)?.getBoundingClientRect());
   const left = box('#left-panel-stack>.ui-panel:not(.collapsed)')?.right || 0, right = box('#global-context-panel:not(.collapsed)')?.left || innerWidth;
@@ -121,8 +120,6 @@ export const placeInView = (high, wide) => { try {
   return Math.max(high, wide, wide * fit + 0.26 * high); // the view is tilted 35 degrees, so the near end of a tall place is drawn wider
 } catch { return Math.max(high, wide); } };
 export const DIRECTIONS_RULES = [
-  [/function ([\w$]+)\(([\w$]+)\)\{(?=(?:(?:var|let) [\w$]+;)?if\(typeof \2!=(["'`])string\3\)return null;(?:let|const) ([\w$]+)=\2\.trim\(\),[\w$]+=\/\^geo:\/i\.test\(\4\))/g, 'globalThis.gaPoint=$1;$&'],
-  [/async suggest\(([\w$]+),\{signal:[\w$]+\}=\{\}\)\{/g, '$&let gaAt=globalThis.gaPoint?.(String($1??""));if(gaAt)return[{name:gaAt.label,detail:"",latitude:gaAt.lat,longitude:gaAt.lon,types:[]}]/*ga-coordinates*/;'],
   [/Math\.max(\(\(([\w$]+)\.north-\2\.south\)\*([\w$]+),[\w$]+\*\3\*[\w$]+\))(?=\}else)/g, (_, size) => `(${placeInView})/*ga-route-in-view*/${size}`],
 ];
 BRAND.push(...DIRECTIONS_RULES);
@@ -170,8 +167,6 @@ BRAND.push([/Regional sample · 250 nm radius · cells from visited views over \
 BRAND.push([/((["'`])alpr-cameras\2:)([\w$]+\()?(["'`])Mapped ALPR Cameras\4(\)?)/g, '"weather-radar":$3$4Rain radar · US$4$5/*ga-radar-us*/,$&']);
 // The radar has a past (its last hour), but the engine's automatic layers let only satellites stay on there: going back or playing took the radar away, and with it the time bar itself.
 BRAND.push([/(timeCapable:[^,;]*?([\w$]+)===(["'`])satellites\3)(?=,)/g, '$1||$2===$3weather-radar$3/*ga-radar-past*/']);
-// The engine draws a radar switched on by hand at 55% above 2,400 km, and "View US radar" stops far above that on a phone: nothing to see. Switched on by hand it now keeps its full strength up there.
-BRAND.push([/([\w$]+\(([\w$]+)\(\),\{manualFloor:)([\w$]+)(\}\):[\w$]+===(["'`])lightning\5)/g, '$1$3&&$2()>24e5?1/*ga-radar-far*/:$3$4']);
 // 12-30: Play on the time bar did nothing while live, and in the past it ran at Real-time, so nothing on the map moved. From live it now replays the last 6 hours (with the radar on its last hour, all it has) and returns to live;
 // play starts at 1 h/s unless the visitor chose a speed.
 BRAND.push([/(if\([\w$]+\)return ([\w$]+)\.pause\(\);)if\(([\w$]+)\)return;((?:let|const) [\w$]+=([\w$]+)\(\);[^{}]*?\2\.play\(\{continuous:!0\}\)\},speed:[\w$]+,setSpeed\([\w$]+\)\{)/g,
@@ -245,11 +240,6 @@ BRAND.push([/(\(([\w$]+),\{source:[\w$]+\([\w$]+,(["'`])Military aircraft\3\),ob
 BRAND.push([/(else [\w$]+\.select\(\{layerId:([\w$]+)\.layerId,id:[\w$]+,[^;]{0,200}?lon:\2\.longitude\}\))(?=\})/g, '$1,$2.layerId==="news"&&setTimeout(()=>globalThis.dispatchEvent(new CustomEvent("gev:context-show-view",{detail:{list:"news"}})))/*ga-news-link*/']);
 // 12-31: news known only to a state or country stands on a random spot near its middle (a Kansas City story near Emporia) and nothing said so. The card now does.
 BRAND.push([/place:([\w$]+\(([\w$]+)\.place,80\))(?=,precision:[\w$]+\(\2\.precision,16\))/g, 'place:(at=>at&&/^(region|country)$/.test($2.precision)?"Somewhere in "+at:at)($1)/*ga-news-place*/']);
-// 12-31: GDELT's machine sorting called a lawsuit over a fireworks accident a Strike, with a bomb star. Its three war labels now need a war word in the headline; without one the story gets the engine's own neutral dot and "Other".
-// A bomb, an attack or a battle counts, but not in the peaceful phrases, which are taken out of the headline first (no lookbehind: older iPhones cannot read one). A Cyrillic, Arabic or Hebrew headline keeps the engine's label.
-export const PEACE_PHRASES = '\\b((cyber|ransomware|hacking|heart|panic|asthma|shark|dog|bear|knife|stabbing|sex(ual)?|acid|arson)[ -]?attacks?|fireworks?\\b.*?\\b(blasts?|explosions?)|(blasts?|explosions?)\\b.*?\\bfireworks?|(gas|boiler) (blasts?|explosions?)|bomb cyclones?|(fire ?fighters?|crews?)\\b.*?\\b(battl(e[sd]?|ing)|fighting)|(battl(e[sd]?|ing)|fighting) ([\\w-]+ ){0,3}(wildfires?|bushfires?|blazes?|flames|floods?|cancer|disease|crime|corruption|poverty)|(legal|court|custody|election|political|cancer) (battles?|fighting)|offensive (\\w+ )?(remarks?|comments?|posts?|tweets?|jokes?|language|messages?))\\b';
-export const WAR_WORDS = '\\b(air[ -]?strikes?|strikes?|missiles?|rockets?|drones?|shell(ing|ed)|artillery|air[ -]?raids?|war|army|military|troops|soldiers?|forces|militants?|militias?|rebels?|insurgents?|jihad\\w*|terror\\w*|ceasefire|truce|houthis?|hezbollah|hamas|gunmen|ambush\\w*|bomb(s|ed|ers?|ings?)?|bombard\\w*|invasion|front ?lines?|clash(es)?|attack(s|ed|ers?|ing)?|explosions?|blasts?|grenades?|landmines?|warplanes?|fighting|battles? (for|in|near|around|rag(e[sd]?|ing))|(heavy|fierce|pitched|gun) battles?|paramilitar(y|ies)|invad(e[sd]?|ing)|(counter-?)?offensives?|air[ -]?defen[cs]es?|anti-?aircraft|(shot|shoots?|shooting) down|ataques?|attaques?|attacchi|attacco|angriffe?|misil(es)?|missili?|explosi[oó]n|combates?|combats|guerra|guerre)\\b|[\\u0400-\\u06ff]';
-BRAND.push([/category:(typeof ([\w$]+)\.category==(["'`])string\3&&[\w$]+\.test\(\2\.category\)\?\2\.category:(["'`])other\4)(?=,publishedAt:)/g, (_, was, e) => `category:${e}.kind==="gdelt"&&/^(strike|ground|air-defence)$/.test(${e}.category)&&!/${WAR_WORDS}/i.test(String(${e}.title).replace(/${PEACE_PHRASES}/gi," "))?"other":(${was})/*ga-news-kind*/`]);
 // 12-31: Stories, a story picked from the list shows a PLAY button on the map, but the engine lets a map pin play only on its own second tap, so the first tap on PLAY did nothing. A tap on the picked story's pin now plays it.
 BRAND.push([/(\b[\w$]+\.value===([\w$]+))&&[\w$]+===\2(?=\?[\w$]+\(\2,[\w$]+\.currentTarget\.querySelector\((["'`])\.pin-thumb\3\)\))/g, '$1/*ga-play-first-tap*/']);
 // 12-31: a tap on an air quality dot only drew a ring round it; its card opened from the Context list alone. The tap now opens that same card, through the engine's own openContextCard.
@@ -257,17 +247,6 @@ BRAND.push(
   [/([\w$]+\.setParams\(\{station:([\w$]+\.(?:station|reading))\.id\}\))/g, '($1,globalThis.gaCard?.({layerId:"air-quality",id:$2.id})/*ga-air-card*/)'],
   [/function ([\w$]+)(?=\([\w$]+\)\{(?:(?!function)[^\n]){0,220}\[contextCard\] the card could not open)/g, 'globalThis.gaCard=$1;$&'],
 );
-// 12-31: over Alaska the Context panel said "None in view" under 18 visible earthquakes. The engine boxes a view by its four corners, but far north (or south) a wide view reaches
-// further poleward in the middle than at the corners. The box now reaches the highest point of a great circle through them; what is on screen is still decided by the engine's own screen edges.
-export const bowedView = (r) => {
-  const half = (r.east - r.west + 360) % 360 / 2, rad = Math.PI / 180;
-  const bow = (lat) => half < 90 ? Math.atan(Math.tan(lat * rad) / Math.cos(half * rad)) / rad : 90 * Math.sign(lat);
-  return { ...r, north: Math.max(r.north, bow(r.north)), south: Math.min(r.south, bow(r.south)) };
-};
-BRAND.push([/([\w$]+)(?=\?\?\{west:-180,south:-90,east:180,north:90\})/g, (_, r) => `(${r}&&(${bowedView})(${r})/*ga-view-top*/)`]);
-// 12-31: a Space Missions link opened in a map that is already open (pasted, or the Back button) went to its place for a moment, then the layer's own flight to the whole globe took the camera.
-// The engine can hold that flight while a card is open; it now also holds it while a link is being opened.
-BRAND.push([/(\|\|)(\(([\w$]+)=([\w$]+)\._holdEntryFlight\)!=null&&\3\.call\(\4\)\|\|)/g, '$1globalThis.__godsEyeView?.styleManager?.shareLinkManager?._initialRestorePending/*ga-link-place*/||$2']);
 // 12-31: a file that could not be read was only told in 8 px grey under Import, inside the Tools panel, which is closed by default: a dropped file seemed to do nothing.
 // The same words now also show in the engine's own notice, for 6 seconds. It is asked from outside the reading function, where the short name of the page's own controls means something else.
 BRAND.push([/\|\|([\w$]+)\(([\w$]+\(([\w$]+)\))\),\3\}(?=function [\w$]+\([\w$]+\)\{return [\w$]+\(\)\?new Promise\([\w$]+=>\{[\w$]+=\{overLimit:[^{}]*\}[^{}]*\}\):[^{}]*\}function [\w$]+\(\)\{var [\w$,]+;([\w$]+)==null\|\|\([\w$]+=\4\.setPanelCollapsed\))/g,
@@ -295,17 +274,11 @@ BRAND.push(
   [/heading:(Number\(([\w$]+)\.heading\)\|\|0),pitch:(Number\.isFinite\(Number\(\2\.pitch\)\)\?Number\(\2\.pitch\):-35)(?=,roll:Number\(\2\.roll\)\|\|0,\.\.\.\2\.altitudeReference\|\|([\w$]+)!=null&&)/g,
     '...$4!=null&&$4.sourcePackId&&$2.alt>1e6&&$2.alt%1e5===0?{heading:0,pitch:-90/*ga-story-down-saved*/}:{heading:$1,pitch:$3}'],
 );
-// When a browser translates the page it swaps the text for its own copy, and the engine then updates the old one: a story over Japan still read 28.05N 84.19E and "The Atlantic". The engine marks such words translate="no"; these two were forgotten.
-BRAND.push([/(\{(?:class:(["'`])pos\2|id:(["'`])tlHeadCh\3))\}/g, '$1,translate:"no"/*ga-live-words*/}']);
 // Stories hid the engine's own message "The globe stopped drawing" with its Reload button: a lost graphics card left a white map and a story playing on.
 BRAND.push([/(\.gev-view ?> ?:not\(#cesiumContainer\):not\(#gev-stories)(?=\))/g, '$1,#render-failure']);
 // 12-31: a page translated by the browser (a visitor whose language the map does not have) also translated the icons, which are written as words: VIDEO CAMERA lay in big letters over the menu.
 // And the browser swaps the text for its own copy, so the ON/OFF, AUTO and count of a layer row stayed at what they said before the tap: a layer that was on read OFF. The browser now leaves all of these alone.
 BRAND.push([/(\bclass:(["'`])(?:[\w-]+ )*material-symbols-outlined)(?=\2)/g, '$1 notranslate'], [/(\bclass:(?:[\w$]+\(\[)?(["'`])data-(?:toggle-btn|auto-chip|count))(?=\2)/g, '$1 notranslate']);
-// 12-31: just below freezing the weather card read "-0 °C": rounding gives a minus zero, and the engine's one number writer prints its minus.
-BRAND.push([/(function [\w$]+\(([\w$]+),([\w$]+)\)\{return [\w$]+\((["'`])number\4,Intl\.NumberFormat,\3\)\.format\()\2\)/g, '$1$2===0?0:$2/*ga-no-minus-zero*/)']);
-// 12-31: the lightning scale ("0.1 — 300+ strikes/km²/min ×10³") ran out of its box and lost its unit; it now wraps.
-export const SCALE_FITS = '.view-context__weather-scale-foot small{white-space:normal!important;text-align:end}';
 // 12-31: in a plane or ship ride on a window 1200 px or wider the engine moved its clock and position up, onto its own VIEW and ALT lines. Those now stand above them.
 export const RIDE_CORNER = '@media (min-width:1200px){body.cockpit-mode:has(.cockpit-position-readout) #intel-hud .hud-bottom-right{bottom:max(94px,min(11vh,118px) - 20px)!important}}';
 export function rebrand(text) { return BRAND.reduce((s, [re, to]) => s.replace(re, to), text); }
@@ -512,7 +485,7 @@ export function rebrandDist(dir) {
   const index = join(dir, 'index.html');
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
-    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${PHONE_HELP_CSS}${PHONE_TAP_SIZE}${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${STORIES_PHONE}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${READABLE_DIM}${CREDITS_PANEL}${OUR_MARK}${PRIVACY_CSS}${ABOUT_CSS}${PHONE_CUTS}${LAYER_CHECK_CSS}${EMPTY_BRIEF}${FAILED_NAMES_CSS}${SCALE_FITS}${RIDE_CORNER}${TOUR_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
+    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${PHONE_HELP_CSS}${PHONE_TAP_SIZE}${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${STORIES_PHONE}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${READABLE_DIM}${CREDITS_PANEL}${OUR_MARK}${PRIVACY_CSS}${ABOUT_CSS}${PHONE_CUTS}${LAYER_CHECK_CSS}${EMPTY_BRIEF}${FAILED_NAMES_CSS}${RIDE_CORNER}${TOUR_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
     else if (!html.includes('id="ga-no-voice"')) console.warn('rebrand-dist: index.html has no </head>; the AI buttons are NOT hidden');
   }
   if (existsSync(index)) {

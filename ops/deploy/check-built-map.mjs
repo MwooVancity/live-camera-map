@@ -16,7 +16,6 @@ export const MUST_MATCH = [
   /\)\?2:Math\.min\(\w+,\s*Math\.max\(2,\s*Number\(/, // sharp map labels, phone and laptop (a 0 read as an 8)
   /\/\*ga-news-link\*\//, // a tapped news pin opens where its link is
   /\/\*ga-news-place\*\//, // news known only to a state or country says so
-  /\/\*ga-news-kind\*\//, // a fireworks lawsuit is not a Strike
   /\/\*ga-news-pins\*\//, // country-level news draws as tappable story markers
   /\.news-readout__field:has\(>\.news-readout__sections\)\{display:none/,
   /ga-alpr-empty/, // an empty plate-reader tile (404) must not drop the whole view
@@ -24,14 +23,12 @@ export const MUST_MATCH = [
   /\/\*ga-map-above-sheet\*\//, // on a phone the map slides up with the card; without this the engine lifts a followed thing twice
   /\/\*ga-fire-spot\*\//, /\/\*ga-fire-strongest\*\//, /\/\*ga-fire-view\*\//, // a tap takes the strongest fire under the finger and keeps the height
   /\/\*ga-air-card\*\//, /globalThis\.gaCard=/, // a tap on an air quality dot opens its card
-  /\/\*ga-view-top\*\//, // the Context panel counts what is on screen in the far north too
   /\/\*ga-ghost-safe\*\//, /\/\*ga-ghost-no-file\*\//, // S2 reports: type, date, counts, unverified and source link only; no name of a person, home or charity
   /\/\*ga-no-code-title\*\//, // names, not codes, as titles
   /===(["'`])NO FIX\1\?[^:]*\/\*ga-one-report\*\//, /\/\*ga-whole-lines\*\//, /\/\*ga-vehicle-number\*\//, // a bus card that does not contradict itself, whole lines, vehicles told apart
   /\/\*ga-wreck-coast\*\//, // FLY TO on a wreck keeps the coast in the picture
   /\/\*ga-animal-kept\*\//, // on a phone a tapped animal keeps its card
   /\/\*ga-directions-form\*\//, // picking Directions in the search opens its From and To form
-  /globalThis\.gaPoint=/, /\/\*ga-coordinates\*\//, // coordinates typed in the Directions form are a point, not an address
   /\/\*ga-route-in-view\*\//, // both ends of a route lie between the panels
   /\/\*ga-no-fake-cars\*\//, // simulated street traffic never switches itself on
   /\/\*ga-no-type\*\//, // a plane of unknown type is not called an airliner
@@ -43,7 +40,7 @@ export const MUST_MATCH = [
   /\/\*ga-no-empty-brief\*\//, // a ride opens on Live Signals, not on the Local page our proxy keeps empty
   /\.minDt=-300\/\*ga-no-standstill\*\//, // a plane first seen flies in the cockpit instead of standing still
   /\.now>1e12\?[\w$]+\.now:\/\*ga-mil-time\*\//, // military planes are dated by the feed, not by when our shared copy arrived
-  /\/\*ga-radar-us\*\//, /\/\*ga-radar-far\*\//, // the rain radar says it is US only, and a hand-switched one is not faint from far up
+  /\/\*ga-radar-us\*\//, // the rain radar says it is US only
   /\/\*ga-radar-past\*\//, /\/\*ga-play\*\//, // Play on the time bar moves the map, and the radar stays on in the past
   /\/\*ga-cloud-cut\*\//, /\/\*ga-cloud-veil\*\//, // Satellite clouds: Clouds only shows clouds, Full is not a grey veil
   /\/\*ga-lightning-view\*\//, // the lightning button shows the Americas, not open ocean
@@ -52,11 +49,8 @@ export const MUST_MATCH = [
   /\/\*ga-failed-names\*\//, // a red banner names the layer that failed
   /\/\*ga-play-first-tap\*\//, // Stories: the first tap on PLAY plays
   /\/\*ga-story-down\*\//, /\/\*ga-story-down-saved\*\//, // a story chapter shows the place it names, also in a returning visitor's saved copy
-  /translate:"no"\/\*ga-live-words\*\/[^]*translate:"no"\/\*ga-live-words\*\//, // a story's coordinates and chapter keep up in a translated page
   /:not\(#gev-stories,#render-failure\)/, // Stories does not hide the engine's own Reload message
   /material-symbols-outlined notranslate/, /data-toggle-btn notranslate/, /data-auto-chip notranslate/, /data-count notranslate/, // a browser that translates the page leaves icons and ON/OFF alone
-  /\/\*ga-no-minus-zero\*\//, // never "-0 °C"
-  /\/\*ga-link-place\*\//, // a Space Missions link opened in an open map keeps its place
   /\/\*ga-import-error\*\//, // a file that cannot be read says so on the map
   /\/\*ga-reading\*\//, // a gauge card says Latest observation, not Index
   /\/\*ga-no-welcome\*\//, // nobody gets the welcome card
@@ -67,7 +61,7 @@ const OLD_NAME = /(?:God|GOD)(?:'|\\'|’|\\u2019|&(?:#39|#x27|#8217|#x2019|apos
 export const MUST_NOT = [OLD_NAME, 'GEV news', 'Regional sample · 250 nm radius', 'or ask the map', 'Blue Bikes', 'maximum-scale=1"', 'add TomTom key for live")', 'add TomTom key for live`)', /["'`]LOAD FAILED["'`]/, 'GitHub {commit} · {message}'];
 
 // What our style rules point at, looked for in the engine's own built files (our <style> in index.html would always match).
-export const TARGETS = ['view-context__weather-scale-foot', 'cockpit-position-readout', 'hud-bottom-right', 'sl-provider-', 'chip-error', 'ovClock', 'bhote-embedded-callout', 'stories-mode', 'data-cockpit-brief-index', 'cockpit-brief-auto', 'mobile-sheet-backdrop', 'data-place-picking', 'view-switcher', 'cockpit-help', 'mission-replay-overlay-callout', 'map-view-switch', 'cockpit-orbital-details', 'data-entity-cockpit-entry', 'gev-credits', 'cctv-preview__expand', 'close-up-map__credit--imagery', '--mobile-sheet-cover', 'cesiumContainer', 'world-overlay-root', 'close-up-map', 'entity-card__head', 'entity-hero'];
+export const TARGETS = ['cockpit-position-readout', 'hud-bottom-right', 'sl-provider-', 'chip-error', 'ovClock', 'bhote-embedded-callout', 'stories-mode', 'data-cockpit-brief-index', 'cockpit-brief-auto', 'mobile-sheet-backdrop', 'data-place-picking', 'view-switcher', 'cockpit-help', 'mission-replay-overlay-callout', 'map-view-switch', 'cockpit-orbital-details', 'data-entity-cockpit-entry', 'gev-credits', 'cctv-preview__expand', 'close-up-map__credit--imagery', '--mobile-sheet-cover', 'cesiumContainer', 'world-overlay-root', 'close-up-map', 'entity-card__head', 'entity-hero'];
 
 export function missingTargets(dir) {
   const engine = readdirSync(dir, { recursive: true }).map(String).filter((f) => /^assets.*\.(js|css)$/.test(f)).map((f) => readFileSync(join(dir, f), 'utf8')).join('\n');

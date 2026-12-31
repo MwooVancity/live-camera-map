@@ -7,7 +7,6 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { rebrandDist, shipLicence, BRAND, sidewaysPhone, sharpGlobe, rebrand, LAYER_CHECK_CSS, PHONE_HELP_JS, HIDE_NEWS_SECTIONS } from '../../ops/deploy/rebrand-dist.mjs';
-import { categorizeText } from '../../gev/server/providers/news/categorize.js';
 
 test('changed assets and every file pointing at them get new names; untouched files keep theirs', () => {
   const d = mkdtempSync(join(tmpdir(), 'rb-'));
@@ -41,21 +40,6 @@ test('a tap on an air quality dot opens its card, also through a group whose sta
   assert.deepEqual(run(group, null, { station: { id: card.id } }), { cards: [card], set: [card.id] });
   assert.deepEqual(run(tap, { group: {} }).cards, [], 'a group that comes apart only flies');
   assert.deepEqual(run(tap, null), { cards: [], set: [null] }, 'open map lets go, opens nothing');
-});
-
-test('a wide view far north counts what is above its corners; near views and whole-globe views stay as the engine reads them', () => {
-  const read = (t) => new Function('t', rebrand('let c=t??{west:-180,south:-90,east:180,north:90};return c'))(t);
-  const wide = read({ west: 101.52, east: -105.52, south: 18.39, north: 49.79 }); // 5,000 km over the Aleutians, live 12-31
-  assert.ok(wide.north > 60 && wide.north < 90, String(wide.north));
-  assert.deepEqual([wide.west, wide.east, wide.south], [101.52, -105.52, 18.39]);
-  const south = read({ west: -150, east: 3, south: -49.79, north: -18.39 });
-  assert.ok(south.south < -60 && south.north === -18.39);
-  const city = read({ west: -0.2, east: 0, south: 51.4, north: 51.6 });
-  assert.ok(city.north >= 51.6 && city.north - 51.6 < 1e-3 && city.south === 51.4);
-  const globe = { west: -180, south: -90, east: 180, north: 90 };
-  assert.deepEqual(read(null), globe);
-  const whole = read(globe);
-  assert.ok(Math.abs(whole.north - 90) < 1e-9 && Math.abs(whole.south + 90) < 1e-9 && whole.west === -180 && whole.east === 180);
 });
 
 test('a street photo source without its key has no button', () => {
@@ -351,7 +335,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-news-kind*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ translate:"no"/*ga-live-words*/ translate:"no"/*ga-live-words*/ :not(#gev-stories,#render-failure) /*ga-air-card*/ globalThis.gaCard= /*ga-view-top*/ /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-no-minus-zero*/ /*ga-link-place*/ /*ga-import-error*/';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-air-card*/ globalThis.gaCard= /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
 
 test('S2 GhostMaps: no undated event under 7D, signs shrink far out', () => {
   const load = new Function('d', 'e', 'out', rebrand('e.features.forEach((e,n)=>{let a=d(e.description),o=(a==null?void 0:a.atMs)??null;out.push(o)})'));
@@ -1257,7 +1241,7 @@ test('Play on the time bar replays the last hours from live and comes back to li
   assert.deepEqual(picked.world.log, [['play', 1]]);
 });
 
-test('the rain radar says US, stays on in the past, and is not faint from far up when switched on by hand', () => {
+test('the rain radar says US and stays on in the past', () => {
   const names = new Function('W', 'return ' + rebrand('{"local-firms":W(`Active Fires`),"alpr-cameras":W(`Mapped ALPR Cameras`)}'))((s) => s);
   assert.deepEqual(names, { 'local-firms': 'Active Fires', 'weather-radar': 'Rain radar · US', 'alpr-cameras': 'Mapped ALPR Cameras' });
   assert.equal(new Function('return ' + rebrand('{"alpr-cameras":"Mapped ALPR Cameras"}'))()['weather-radar'], 'Rain radar · US'); // the other built form
@@ -1266,10 +1250,6 @@ test('the rain radar says US, stays on in the past, and is not faint from far up
     assert.deepEqual(stays(built), [true, false, false, false]); // the engine's fault
     assert.deepEqual(stays(rebrand(built)), [true, true, false, false]);
   }
-  const floor = (code, km, auto) => new Function('re', 't', 'C', 'l', 'f', 'S', 'return ' + code)(() => km * 1000, auto ? 0 : 0.55, (_, o) => o.manualFloor, true, 'radar');
-  const built = 'l?C(re(),{manualFloor:t}):f===`lightning`?S(re(),{manualFloor:t}):1';
-  assert.equal(floor(built, 11736, false), 0.55); // the engine's fault
-  assert.deepEqual([[11736, false], [11736, true], [2000, false], [20, false]].map(([km, auto]) => floor(rebrand(built), km, auto)), [1, 0, 0.55, 0.55]);
 });
 
 test('the engine still has the time bar and radar rules those two repairs replace', () => {
@@ -1278,7 +1258,6 @@ test('the engine still has the time bar and radar rules those two repairs replac
   assert.match(gev('smartLayers/policy.js'), /timeCapable = \(id\) => id === 'satellites'/);
   assert.match(gev('smartLayers/controller.js'), /: id === 'satellites',/);
   assert.match(gev('ui/layerNames.js'), /'weather-radar': msg\('Rain radar'\)/);
-  assert.match(gev('layers/weather/index.js'), /RADAR_MANUAL_ALTITUDE_FLOOR = 0\.55;/);
 });
 
 test('satellite clouds: Clouds only shows ordinary cloud and no ground, Full lets the Earth show through', () => {
@@ -1330,30 +1309,6 @@ test('news known only to a state or country says "Somewhere in"; a town keeps it
   assert.equal(geo({ precision: 'country' }).place, null);
 });
 
-test('GDELT war labels need a war word in the headline; other sources and other categories are left alone', () => {
-  const kind = (category, title, from = 'gdelt') => new Function('e', 'C', 'return {' + rebrand('category:typeof e.category==`string`&&C.test(e.category)?e.category:`other`,publishedAt:1') + '}')({ category, title, kind: from }, /^[a-z][a-z-]{1,31}$/).category;
-  for (const [c, t] of [['strike', 'All seven Esparto victims families have now sued over deadly fireworks blast'], ['strike', 'Woolworths: Australian supermarket giant announces losses after cyber-attack'], ['ground', 'Two women charged with assaulting police'], ['ground', 'Firefighters battle New Zealand wildfire as strong winds loom'], ['air-defence', 'Patriot museum opens to visitors']]) assert.equal(kind(c, t), 'other', t);
-  for (const [c, t] of [['strike', 'Al Jazeera cameraman killed in drone strike on hotel in eastern Sudan'], ['ground', 'Troops kill five terrorists in borno'], ['strike', 'Yemens houthis say saudi airstrikes kill 26'], ['casualties', 'Man killed in crash'], ['political', 'Leaders meet']]) assert.equal(kind(c, t), c, t);
-  // 12-31: real attacks our first list turned into Other; the label is the engine's own reading of the headline
-  for (const [c, t] of [['strike', 'Suicide bomber kills 12 in Peshawar mosque'], ['strike', 'Car bomb kills five in Mogadishu'], ['strike', 'Russian attack on Odesa kills three'], ['strike', 'Kyiv bombed overnight, four dead'], ['strike', 'Israel bombs Beirut suburb'], ['strike', 'Grenade attack kills four in Goma'], ['strike', 'Explosion rocks Damascus'], ['ground', 'Fighting erupts in eastern Congo city'], ['ground', 'Battle for Pokrovsk rages'], ['ground', 'Sudan: Ukraine helped genocidal paramilitaries capture el-Fasher, report reveals'], ['ground', 'Russia opens new offensive near Kharkiv'], ['air-defence', 'Air defences shoot down targets over Moscow'], ['strike', 'Ataque ruso con misiles mata a tres en Kiev'], ['strike', 'Взрыв в Белгороде'], ['strike', 'انفجار في دمشق']]) {
-    assert.equal(categorizeText({ title: t }).category, c, t);
-    assert.equal(kind(c, t), c, t);
-  }
-  // peaceful, though the engine or GDELT may call them war
-  for (const t of ['Fireworks factory explosion kills nine', 'Explosion at fireworks warehouse', 'Ransomware attack shuts hospital', 'Swimmer survives shark attack', 'Man dies of heart attack at match', 'Crews battle blaze at warehouse', 'Bomb cyclone nears California', 'Bombshell report on mayor', 'Court battle over will ends', "New 'mog battle' advertised in Birmingham after TikTok video shows teens face off in city", "UK police issue warning as viral 'mog battles' descend on Britain's high streets"]) assert.equal(kind('strike', t), 'other', t);
-  // 12-31: one headline per word, that word the only war word in it, so no word can be lost unseen
-  const WAR = 'airstrike,airstrikes,air-strike,strike,strikes,missile,missiles,rocket,rockets,drone,drones,shelling,shelled,artillery,air raid,air raids,airraid,air-raid,war,army,military,troops,soldier,soldiers,forces,militant,militants,militia,militias,rebel,rebels,insurgent,insurgents,jihad,jihadists,terror,terrorists,terrorism,ceasefire,truce,houthi,houthis,hezbollah,hamas,gunmen,ambush,ambushed,bomb,bombs,bombed,bomber,bombers,bombing,bombings,bombard,bombardment,invasion,frontline,front line,front lines,clash,clashes,attack,attacks,attacked,attacker,attackers,attacking,explosion,explosions,blast,blasts,grenade,grenades,landmine,landmines,warplane,warplanes,fighting,battle for,battle in,battle near,battles around,battle rages,battle raged,battle raging,battle rage,heavy battle,fierce battles,pitched battle,gun battle,paramilitary,paramilitaries,invade,invades,invaded,invading,offensive,offensives,counteroffensive,counter-offensive,air defence,air defense,air defences,air-defence,airdefence,antiaircraft,anti-aircraft,shot down,shoot down,shoots down,shooting down,ataque,ataques,attaque,attaques,attacchi,attacco,angriff,angriffe,misil,misiles,missil,missili,explosion,explosión,combate,combates,combats,guerra,guerre,חיפה'.split(',');
-  for (const w of WAR) assert.equal(kind('strike', `Capital: ${w} overnight`), 'strike', w);
-  assert.equal(kind('strike', 'Capital: overnight'), 'other');
-  assert.equal(kind('strike', 'Trump Weighs Fresh Round of Iran Strikes'), 'strike');
-  // and one per peaceful phrase, each with a war word that only the phrase takes away
-  const PEACE = 'cyber attack,cyberattacks,ransomware attack,hacking attack,heart attack,panic attack,asthma attack,shark attack,dog attack,bear attack,knife attack,stabbing attack,sex attack,sexual attack,acid attack,arson attack,fireworks blast,firework shop explosions,blast at fireworks shop,explosions near firework shop,gas blast,gas explosions,boiler explosion,bomb cyclone,bomb cyclones,firefighters fighting smoke,fire fighter fighting smoke,crew fighting smoke,crews battle for hours,crews hear blasts and battled smoke,crews hear blasts and battles go on,crews hear blasts while battling smoke,fighting wildfires,fighting a bushfire,fighting the big blaze,fighting flames,fighting floods,fighting cancer,fighting disease,fighting crime,fighting corruption,fighting poverty,battle in cancer ward,battles war-linked cancer,battled war-linked cancer,battling war-linked cancer,legal battle for estate,court battles for estate,custody battle for son,election battle for mayor,political battle for votes,cancer battle in public,court fighting,offensive remark,offensive online comments,offensive post,offensive tweets,offensive joke,offensive language,offensive message'.split(',');
-  for (const p of PEACE) assert.equal(kind('strike', `Capital: ${p} overnight`), 'other', p);
-  assert.equal(kind('strike', 'Missile attack after cyber-attack on Kyiv'), 'strike'); // the peaceful phrase goes, the war word stays
-  assert.equal(kind('strike', 'Leaders meet', 'rss'), 'strike'); // no war word: only GDELT's labels are doubted
-  assert.equal(kind(7, 'x'), 'other');
-});
-
 test('Sea Marks, Ski Pistes and Cyclones say in their row why nothing shows, in the words the engine already translates (12-31)', () => {
   const row = (viewer, on) => new Function('globalThis', 'on', `const Z=()=>null,R=6e4,mk=(e)=>{let a=!1,o='globe';return ${rebrand('{zoomHint:e.zoomHint,zoomHintAboveM:R,updateInterval:0,enable(){a=!0},getStats(){return{count:+!!a,error:Z(a,o)}}}')}};const l=mk({zoomHint:'zoom in',what:'buoys'});if(on)l.enable();return l.getStats()`)({ __godsEyeView: { viewer } }, on);
   const at = (height) => ({ camera: { positionCartographic: { height } } });
@@ -1385,22 +1340,6 @@ test('Stories on a phone: no loose credit shade over the map, and the shot read-
     assert.ok(html.includes('body.stories-mode #gev-credits::before{content:none!important}'));
     assert.ok(html.includes('body.mobile-shell:has(.bhote-embedded-callout:not([hidden])) #ovClock{visibility:hidden}'));
   } finally { rmSync(root, { recursive: true, force: true }); }
-});
-
-test('coordinates typed in the Directions form are a point, never an address in another country; a name still goes to the place service', async () => {
-  // the engine's coordinate reader (its first lines) and its place service, as built on 12-31
-  const built = 'function S(e){return e}function C(e){var t;if(typeof e!=`string`)return null;let n=e.trim(),r=/^geo:/i.test(n)?0:n.split(`,`).map(Number);return r.length===2&&r.every(Number.isFinite)?{lat:r[0],lon:r[1],label:`${r[0]}° N, ${r[1]}° E`}:null}'
-    + 'let made={async suggest(a,{signal:o}={}){var s;asked.push(a);return[{name:`Taipei`,latitude:25,longitude:121}]}};return made.suggest(q,{})';
-  const ask = async (code, q) => { const asked = []; const found = await new Function('q', 'asked', code)(q, asked); return [found[0].latitude, found[0].longitude, asked.length]; };
-  try {
-    assert.deepEqual(await ask(built, '51.12, 1.31'), [25, 121, 1]); // the engine's fault
-    assert.deepEqual(await ask(rebrand(built), '51.12, 1.31'), [51.12, 1.31, 0]);
-    assert.deepEqual(await ask(rebrand(built), 'Dover, UK'), [25, 121, 1]);
-  } finally { delete globalThis.gaPoint; }
-  const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
-  assert.match(gev('search/coordinateParser.js'), /export function parseCoordinateQuery\(query\) \{\s+if \(typeof query !== 'string'\) return null;\s+const text = query\.trim\(\);\s+const parts = \/\^geo:\/i\.test\(text\)/);
-  assert.match(gev('ui/views/panels/RunSetup.vue'), /const found = \(await suggester\.suggest\(text\)/);
-  assert.doesNotMatch(gev('ui/views/panels/SetupPlace.vue') + gev('search/placeSuggestions.js'), /parseCoordinateQuery/, 'the engine reads coordinates here itself now: delete ours');
 });
 
 test('a route is framed so that both ends lie between the panels, and between the edges of an upright phone', () => {
@@ -1446,9 +1385,8 @@ test('a shipped story looks straight down from above 1,000 km, also from the cop
   for (const own of [{ camera: europe }, { camera: city, sourcePackId: 'x' }, { camera: { ...europe, alt: 8012345.6 }, sourcePackId: 'x' }]) assert.deepEqual(look(saved(own)), [40, -52]);
 });
 
-test('Stories: coordinates and chapter are left alone by page translation, and the Reload message is not hidden', async () => {
+test('Stories: the Reload message is not hidden', async () => {
   const { rebrand } = await import('../../ops/deploy/rebrand-dist.mjs');
-  for (const props of ['{class:`pos`}', '{id:`tlHeadCh`}']) assert.equal(new Function('return ' + rebrand(props))().translate, 'no');
   assert.equal(rebrand('body.stories-mode .gev-view>:not(#cesiumContainer):not(#gev-stories) *{}'), 'body.stories-mode .gev-view>:not(#cesiumContainer):not(#gev-stories,#render-failure) *{}');
 });
 
@@ -1464,37 +1402,12 @@ test('a page translated by the browser keeps its icons and the ON/OFF, AUTO and 
   for (const lookup of ['d.querySelector(`.data-toggle-btn`)', 'e.closest(`.material-symbols-outlined`)', '{class:`data-count-line`}']) assert.equal(rebrand(lookup), lookup);
 });
 
-test('a temperature just below freezing reads 0, not -0; every other number stays', () => {
-  const di = new Function('ui', rebrand('function di(e,t){return ui(`number`,Intl.NumberFormat,t).format(e)}') + 'return di')((_, F, o) => new F('en', o));
-  assert.equal(di(Math.round(-0.3)), '0');
-  for (const [n, text] of [[-1, '-1'], [0, '0'], [1234.5, '1,234.5']]) assert.equal(di(n), text);
-});
-
-test('the scale of a weather layer wraps inside its box, and a ride\'s VIEW lines stand above its clock', async () => {
-  const { SCALE_FITS, RIDE_CORNER } = await import('../../ops/deploy/rebrand-dist.mjs');
-  assert.match(SCALE_FITS, /-foot small\{white-space:normal!important/); // the engine: nowrap
+test('a ride\'s VIEW lines stand above its clock', async () => {
+  const { RIDE_CORNER } = await import('../../ops/deploy/rebrand-dist.mjs');
   assert.match(RIDE_CORNER, /min-width:1200px\)\{body\.cockpit-mode:has\(\.cockpit-position-readout\) #intel-hud \.hud-bottom-right\{bottom:max\((\d+)px/);
   assert.ok(Number(/max\((\d+)px/.exec(RIDE_CORNER)[1]) >= 56 + 30, 'the clock and position end 86 px above the bottom');
   const src = readFileSync(new URL('../../ops/deploy/rebrand-dist.mjs', import.meta.url), 'utf8');
-  assert.ok(src.includes('${SCALE_FITS}${RIDE_CORNER}${TOUR_CSS}</style>'), 'both are in the page');
-});
-
-test('a Space Missions link opened in an open map keeps its place; switched on by hand the layer still shows the whole globe', () => {
-  // the engine as it is built (live site 12-31)
-  const built = '(i||(t=e._holdEntryFlight)!=null&&t.call(e)||!n.selection.focusFullGlobe(e._viewer,{}))&&(e._entryCameraView=null)';
-  const flies = (code, opening, { following = false, card = false } = {}) => {
-    let flown = false;
-    globalThis.__godsEyeView = { styleManager: { shareLinkManager: { _initialRestorePending: opening } } };
-    try { new Function('i', 'e', 'n', `var t;${code}`)(following, { _holdEntryFlight: () => card }, { selection: { focusFullGlobe: () => (flown = true) } }); } finally { delete globalThis.__godsEyeView; }
-    return flown;
-  };
-  const ours = rebrand(built);
-  assert.equal(flies(built, true), true); // the engine's fault: the layer takes the camera from the link
-  assert.equal(flies(ours, true), false);
-  assert.equal(flies(ours, false), true);
-  assert.equal(flies(ours, false, { following: true }), false);
-  assert.equal(flies(ours, false, { card: true }), false);
-  assert.doesNotThrow(() => new Function('i', 'e', 'n', `var t;${ours}`)(false, {}, { selection: { focusFullGlobe: () => true } }), 'before the map is ready');
+  assert.ok(src.includes('${RIDE_CORNER}${TOUR_CSS}</style>'), 'it is in the page');
 });
 
 test('a file that cannot be read says so on the map; a good or cancelled one does not', () => {
