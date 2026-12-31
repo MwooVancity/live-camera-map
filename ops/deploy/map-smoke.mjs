@@ -47,11 +47,9 @@ if (!/^https?:\/\//.test(process.argv[2] || '')) { console.error('give the map a
       step.swiped = (await scrolled()) > 100;
       await tap('#ga-close');
       step.closed = await q.evaluate(() => !document.body.getAttribute('data-mobile-sheet'));
-      await tap('#ga-streets');
-      step.streets = await q.evaluate(() => document.querySelector('button[title="OSM"]')?.getAttribute('aria-pressed') === 'true');
     } catch (e) { step.error = e.message.slice(0, 200); }
     console.log(JSON.stringify({ phone: step }));
-    phoneOk = step.startsAtTop && step.swiped && step.closed && step.streets;
+    phoneOk = step.startsAtTop && step.swiped && step.closed;
   }
   console.log(JSON.stringify({ fresh, returning, errs, brand }));
   await b.close();

@@ -44,7 +44,7 @@ Rejected, do not retry: rendered globe videos, green filter, flat city close-ups
 - 12-23 checker: sideways language menu, Stories overlap and Stories name fixed, seen live (run 51507111884). Open: at 320px Privacy sits under a top button.
 - 12-23 fixes live (runs 51467664517, 51469010273). Layers 1-21 finds, ours: camera view draws 429 height lookups (engine limit, no picture failure shown); (Close/Streets and cockpit Privacy fixed, run 51471448522); refused calls.
 - 12-23 layer finds, rows 22-35 (mostly engine): fires invisible from globe; Undo popup covers fire card; GhostMaps pile and git text; raw IDs on cards; wildlife tap flies to street; no legends; cyclones no go-to. Ours: 4 refused calls.
-- 12-23 menu finds still open (ours): sideways the list covers the map; Arabic sideways the Streets pill covers Stories; 4 small tap targets; Sources links by colour only.
+- 12-23 menu finds still open (ours): sideways the list covers the map; 4 small tap targets; Sources links by colour only.
 - Rivals (owner 12-23): godseyeview.ai, argosatlas.com; 12-28 also GodsView (godsviewai.com). All use Esri; first two add 3D cities. NASA + Sentinel-2 photos: WE HAVE THEM free (Tools > Recent imagery; seen live 12-28, Dubai same day); GodsView charges $99.99 a year. Gaps + feeds: docs/research/2026-12-28-godsview-gaps.md.
 - 12-23: ALPR near Boston fixed, seen live (run 51448864312: 87 cameras, phone and desktop). Traffic is engine behavior (simulated without a key); GNSS works (faint). No "coming soon" labels unless owner insists. Test gap: not asserted that the engine still passes fetchImpl: tileFetchImpl.
 

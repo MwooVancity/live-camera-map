@@ -376,15 +376,17 @@ test('phone layer list swipes: the inner list must not hold the swipe', async ()
   assert.match(PHONE_LAYER_LIST, /#data-toggles\{overflow:visible!important;overscroll-behavior:auto!important\}/);
 });
 
-test('phone help: no welcome card, Close presses the open panel tab, history is left alone', async () => {
+test('phone help: no welcome card, Close is our only button on the map and presses the open panel tab, history is left alone', async () => {
   const { PHONE_HELP_JS } = await import('../../ops/deploy/rebrand-dist.mjs');
   const stored = {}, made = {}, clicked = [];
   const document = { body: { getAttribute: () => 'layers', appendChild() {} }, createElement: () => ({ addEventListener(t, f) { made[this.id] = f; } }), querySelector: (q) => ({ click: () => clicked.push(q), getAttribute: () => 'false' }) };
   new Function('location', 'document', 'sessionStorage', 'setInterval', 'Cesium', PHONE_HELP_JS)({ search: '' }, document, { setItem: (k, v) => { stored[k] = v; } }, () => {}, {});
   const gev = readFileSync(new URL('../../gev/src/firstRunExperience.js', import.meta.url), 'utf8');
   assert.ok(Object.keys(stored).length === 1 && Object.keys(stored).every((k) => gev.includes(`'${k}'`)), 'the engine still reads that key');
-  made['ga-close'](); made['ga-streets']();
-  assert.deepEqual(clicked, ['button[data-mobile-sheet="layers"]', 'button[title="OSM"]']);
+  // 12-30: a Streets pill lay on the camera pins, so a tap on a pin switched the map; More > Map source has that choice
+  assert.deepEqual(Object.keys(made), ['ga-close']);
+  made['ga-close']();
+  assert.deepEqual(clicked, ['button[data-mobile-sheet="layers"]']);
   assert.doesNotMatch(PHONE_HELP_JS, /popstate|pushState|replaceState|history/);
 });
 
@@ -407,7 +409,7 @@ test('phone help buttons hide in every full-screen mode of the engine and in emb
   const list = /EXCLUSIVE_SURFACE_CLASSES = Object\.freeze\(\[([^\]]+)\]/.exec(readFileSync(new URL('../../gev/src/exclusiveSurfaces.js', import.meta.url), 'utf8'))[1];
   const names = [...list.matchAll(/'([a-z-]+)'/g)].map((m) => m[1]).concat('ui-embed');
   assert.ok(names.length >= 5);
-  const hide = /:is\(([^)]+)\) :is\(#ga-close,#ga-streets\)\{display:none!important\}/.exec(PHONE_HELP_CSS)[1];
+  const hide = /:is\(([^)]+)\) #ga-close\{display:none!important\}/.exec(PHONE_HELP_CSS)[1];
   for (const n of names) assert.ok(hide.split(',').includes(`.${n}`), n);
 });
 
@@ -509,19 +511,9 @@ test('the tagline replaces a translated value written in backticks, in both case
   assert.equal(rebrand('"YOUR WINDOW TO THE WORLD":`DAS FENSTER ZUR WELT`'), '"LIVE PLANES, SHIPS AND CAMERAS":`LIVE PLANES, SHIPS AND CAMERAS`');
 });
 
-test('Streets does not appear where Close was, and Privacy stays off the cockpit', async () => {
+test('Privacy stays off the cockpit', async () => {
   const m = await import('../../ops/deploy/rebrand-dist.mjs');
-  const top = (re) => Number(re.exec(m.PHONE_HELP_CSS)[1]);
-  const close = top(/#ga-close\{display:block;left:12px;top:(\d+)px\}/);
-  const streets = top(/#ga-streets:not\(\[hidden\]\)\{display:block;left:12px;top:(\d+)px\}/);
-  assert.ok(streets - close >= 48, 'a 44px button plus a gap');
   assert.match(m.PRIVACY_CSS, /\.cockpit-mode #ga-privacy\{display:none!important\}/);
-});
-
-test('sideways, Streets stays above the search bar', async () => {
-  const m = await import('../../ops/deploy/rebrand-dist.mjs');
-  const low = m.PHONE_HELP_CSS.slice(m.PHONE_HELP_CSS.indexOf('@media (max-height:500px)'));
-  assert.match(low, /^@media \(max-height:500px\)\{[^@]*body\.mobile-shell #ga-streets:not\(\[hidden\]\)\{top:88px\}html\[dir=rtl\] body\.mobile-shell #ga-streets\{left:auto;right:12px\}\}/);
 });
 
 // Lighthouse and the browser sweep, 12-23: Sources links told apart by colour only; the language button was 33x32 on a phone.

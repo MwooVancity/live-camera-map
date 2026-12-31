@@ -11,7 +11,6 @@ Control names were read from the live page 12-23; hidden-until-used ones were ad
 | 3 | Return visit / reload |  |  |  |
 | 4 | Welcome card (?welcome=1): every button, dismiss |  |  |  |
 | 5 | Phone tabs: Layers, Context, More (open, close, swipe, Close button) |  |  |  |
-| 6 | Our Streets/Satellite button |  |  |  |
 | 7 | Our Close button on each sheet |  |  |  |
 | 8 | Our Privacy link (position on every screen) |  |  |  |
 | 9 | Turn phone while a panel / card / menu is open |  |  |  |
