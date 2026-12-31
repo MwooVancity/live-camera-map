@@ -18,8 +18,14 @@ layers or pages (plan.md item 7b is the one exception); only broken, legal or se
    Every source has a row in data/source-permissions.json quoting its terms. Read the newest row before calling a licence closed or unknown.
    A row quoting the provider's own page is SETTLED: never re-read it unless the engine changes that source or the provider writes. Write every result back into the row, the same day. Before any ads or paid feature, switch non-commercial ones off (data/owner-approvals.json).
 5. Never commit secrets. Never retry a 429/403. Never replace good data with empty or partial. Never show "God's Eye".
-6. Engine fault: one line in plan.md, tell Mike, fix it on our side (owner 12-22: "fix everything that doesn't work"), never by editing gev/; each fix is listed in data/engine-differences.json
-   and has a check, so an engine update shows when it stops working. Never block an engine update; red CI is fixed the same day.
+6. STAY CLOSE TO THE REPO (HARD, Mike 12-30: "I don't want to deviate too much from the GitHub repo"; replaces 12-22 "fix everything"). Our own additions caused many of our bugs. So:
+   a. Every bug: say first "ours" or "repo", with the file and line or a picture of the untouched engine. Ours: delete or shrink OUR change first; never patch a patch twice, take it out.
+   b. A fault of the repo stays as it is and is listed for Mike, unless a visitor is stuck or misled. Only then we fix it on our side (never in gev/), in data/engine-differences.json, with a check.
+   c. One in, one out: the count of our own changes (42 on 12-30) may only go down; a test holds the number from the first deletion on. A new idea of mine is not a reason; Mike asking is, and he is told what it moves away from.
+   d. After every engine update, look at each of our fixes beside the untouched engine: fixed upstream or matching nothing = deleted the same day.
+   e. Found bugs are worked one by one, worst first, in a written list. Done = a picture of it right on the live site. None is skipped or dropped without a reason Mike can read. "Tested" names the layer and the picture.
+   f. Audits use Anthropic's own skills only: webapp-testing, design-critique, accessibility-review, ux-copy, debug (github.com/anthropics).
+   Never block an engine update; red CI is fixed the same day.
 7. plan.md is yours to run: add, delete, trim, edit, re-order so Next is in the order you judge smartest (deadlines, go-live blockers, the rest).
    Do it at session start and after every batch, without asking. Never drop an OWNER item or an open engine fault. Deleted text stays in git history.
 
