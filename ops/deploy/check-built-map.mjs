@@ -29,6 +29,7 @@ export const MUST_MATCH = [
   /\/\*ga-wreck-coast\*\//, // FLY TO on a wreck keeps the coast in the picture
   /\/\*ga-animal-kept\*\//, // on a phone a tapped animal keeps its card
   /\/\*ga-directions-form\*\//, // picking Directions in the search opens its From and To form
+  /globalThis\.gaPoint=/, /\/\*ga-coordinates\*\//, // coordinates typed in the Directions form are a point, not an address
   /\/\*ga-route-in-view\*\//, // both ends of a route lie between the panels
   /\/\*ga-no-fake-cars\*\//, // simulated street traffic never switches itself on
   /\/\*ga-no-type\*\//, // a plane of unknown type is not called an airliner

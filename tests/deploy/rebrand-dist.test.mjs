@@ -338,7 +338,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = '&&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-air-card*/ globalThis.gaCard= /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
+const LANDED = '&&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-air-card*/ globalThis.gaCard= /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
 
 test('a train drawn far under the ground is put on it at once; an ordinary slope is still climbed slowly', () => {
   const built = 'let c=a;if(s&&Number.isFinite(s.h)){let e=O(s,{lat:n,lon:r}),t=s.q===0&&o>0||s.q<=1&&o>=2;if(e<=2e3&&!t){let t=Math.max(0,(i-s.at)/1e3),n=j*e+M*t;c=s.h+Math.max(-n,Math.min(n,a-s.h))}}return c';
@@ -1438,6 +1438,22 @@ test('Stories on a phone: no loose credit shade over the map, and the shot read-
     assert.ok(html.includes('body.stories-mode #gev-credits::before{content:none!important}'));
     assert.ok(html.includes('body.mobile-shell:has(.bhote-embedded-callout:not([hidden])) #ovClock{visibility:hidden}'));
   } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test('coordinates typed in the Directions form are a point, never an address in another country; a name still goes to the place service', async () => {
+  // the engine's coordinate reader (its first lines) and its place service, as built on 12-31
+  const built = 'function S(e){return e}function C(e){var t;if(typeof e!=`string`)return null;let n=e.trim(),r=/^geo:/i.test(n)?0:n.split(`,`).map(Number);return r.length===2&&r.every(Number.isFinite)?{lat:r[0],lon:r[1],label:`${r[0]}° N, ${r[1]}° E`}:null}'
+    + 'let made={async suggest(a,{signal:o}={}){var s;asked.push(a);return[{name:`Taipei`,latitude:25,longitude:121}]}};return made.suggest(q,{})';
+  const ask = async (code, q) => { const asked = []; const found = await new Function('q', 'asked', code)(q, asked); return [found[0].latitude, found[0].longitude, asked.length]; };
+  try {
+    assert.deepEqual(await ask(built, '51.12, 1.31'), [25, 121, 1]); // the engine's fault
+    assert.deepEqual(await ask(rebrand(built), '51.12, 1.31'), [51.12, 1.31, 0]);
+    assert.deepEqual(await ask(rebrand(built), 'Dover, UK'), [25, 121, 1]);
+  } finally { delete globalThis.gaPoint; }
+  const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
+  assert.match(gev('search/coordinateParser.js'), /export function parseCoordinateQuery\(query\) \{\s+if \(typeof query !== 'string'\) return null;\s+const text = query\.trim\(\);\s+const parts = \/\^geo:\/i\.test\(text\)/);
+  assert.match(gev('ui/views/panels/RunSetup.vue'), /const found = \(await suggester\.suggest\(text\)/);
+  assert.doesNotMatch(gev('ui/views/panels/SetupPlace.vue') + gev('search/placeSuggestions.js'), /parseCoordinateQuery/, 'the engine reads coordinates here itself now: delete ours');
 });
 
 test('a route is framed so that both ends lie between the panels, and between the edges of an upright phone', () => {
