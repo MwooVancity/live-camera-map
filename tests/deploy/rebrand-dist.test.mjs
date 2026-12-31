@@ -315,7 +315,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` urlTemplate,tileSize:128, &&!/^news:(country|hotspot|developing):/.test(e) /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ inline:!0}/*ga-osm-inline*/';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` urlTemplate,tileSize:128, k(e)?2:Math.min(t,Math.max(1,Number( &&!/^news:(country|hotspot|developing):/.test(e) /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ inline:!0}/*ga-osm-inline*/';
 
 test('weak layers: sharp overlay tiles, no empty news card; the engine still has each', () => {
   const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
@@ -629,4 +629,8 @@ test('the globe is sharp on every quality setting, weak phones included, and the
   const src = sharpGlobe(readFileSync(new URL('../../gev/src/viewQuality.js', import.meta.url), 'utf8')), all = (re) => [...src.matchAll(re)].map((m) => m[1]);
   assert.deepEqual(all(/terrainDetail: ([\d.]+),/g), ['1', '1', '1', '1']);
   assert.deepEqual(all(/dprCap: ([\w.]+),/g), ['1.5', '1.5', '2', 'Infinity']);
+  // map labels on touch screens: at 1 pixel every 0 read as an 8; run the built function as a phone and as a laptop
+  const ratio = new Function('Kc', sharpGlobe('return function(e,t=1/0){return Kc(e)?1:Math.min(t,Math.max(1,Number(e==null?void 0:e.devicePixelRatio)||1))}'));
+  assert.equal(ratio(() => true)({ devicePixelRatio: 3 }), 2);
+  assert.equal(ratio(() => false)({ devicePixelRatio: 1 }), 1);
 });
