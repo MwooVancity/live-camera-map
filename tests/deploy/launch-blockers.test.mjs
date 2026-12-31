@@ -52,6 +52,25 @@ test('the red banner names the layer with nothing to show, and stays away from a
   assert.equal(banner(ours, 'complete', [ok]).label, 'LOAD COMPLETE');
   assert.equal(banner(ours, 'key-required', [{ ...gnss, keyRequired: true }]).label, 'KEY REQUIRED');
   assert.equal(rebrand('{"LOAD FAILED":`LOAD FAILED`}'), '{"UNAVAILABLE":`UNAVAILABLE`}'); // key and value alike, so translations still match
-  const css = read('ops/deploy/rebrand-dist.mjs');
-  assert.match(css, /\$\{FAILED_NAMES_CSS\}/); // the engine hides the name line for errors
+  // Cyclones with no storm is healthy: 0 items and no error is never named
+  const storms = { id: 'cyclones', label: 'Cyclones', count: 0 };
+  assert.equal(banner(ours, 'error', [storms, gnss]).detail, 'GNSS Integrity');
+  assert.equal(banner(ours, 'error', [storms]), null);
+  // unavailable without an error text is a failure too
+  assert.equal(banner(ours, 'error', [{ id: 'buoys', label: 'Buoys', count: 0, unavailable: true }]).detail, 'Buoys');
+  // a layer that only lacks its key is not the one that failed
+  assert.equal(banner(ours, 'error', [{ id: 'fires', label: 'Fires', count: 0, error: 'no key', keyRequired: true }, gnss], ['fires']).detail, 'GNSS Integrity');
+});
+
+test('the built page shows the failed name, which the engine hides, and keeps the banner off Close and Privacy on a phone', () => {
+  const engine = read('gev/src/ui/styles/status.css');
+  assert.match(engine, /\[data-state='error'\]\s*\)\s*#global-loading-detail \{\s*display: none;/); // no longer hidden there = delete our rule
+  const d = mkdtempSync(join(tmpdir(), 'lb-'));
+  try {
+    writeFileSync(join(d, 'index.html'), '<html><head></head><body></body></html>');
+    rebrandDist(d);
+    const html = readFileSync(join(d, 'index.html'), 'utf8');
+    assert.ok(html.includes('#global-loading-status[data-state=error] #global-loading-detail:not(:empty){display:inline!important}'));
+    assert.ok(html.includes('@media (min-height:501px){body.mobile-shell #global-loading-status[data-state=error]{top:58px;max-width:264px}}'));
+  } finally { rmSync(d, { recursive: true, force: true }); }
 });
