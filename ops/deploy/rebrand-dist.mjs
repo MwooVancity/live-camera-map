@@ -244,6 +244,17 @@ BRAND.push(
 // nothing to turn to, so no arrows. They must stay when there is one: on a phone held sideways the small LIVE tab lies under the DISPLAY button.
 BRAND.push([/(\.briefPageIndex=)(\(Number\([\w$]+\)%([\w$]+)\+\3\)%\3)(?=[;,])/g, '$1[0,$3>3?3:0,0,3][$2]/*ga-no-empty-brief*/']);
 export const EMPTY_BRIEF = '#cockpit-signal-stream :is(#cockpit-brief-position,#cockpit-brief-auto,[data-cockpit-brief-index="1"],[data-cockpit-brief-index="2"]),#cockpit-signal-stream:has([data-cockpit-brief-index="3"][hidden]) :is(#cockpit-brief-previous,#cockpit-brief-next){display:none!important}';
+// 12-31, Stories. Every shipped story names a chapter after the place under the camera, but looks far past it: "Western Europe" was black sky over Russia. From above 1,000 km it now looks straight down, north up,
+// as the engine does in its own flood story and story list. Lower shots keep their tilt. The second rule is the copy the engine keeps in a returning visitor's browser: only heights as shipped (whole 100 km), never a view he saved himself.
+BRAND.push(
+  [/(camera:\{lat:([\w$]+)\.lat,lon:\2\.lon,alt:\2\.alt,heading:)(\2\.heading\|\|0),pitch:(\2\.pitch\|\|-40)(?=,)/g, '$1$2.alt>1e6?0:$3,pitch:$2.alt>1e6?-90/*ga-story-down*/:$4'],
+  [/heading:(Number\(([\w$]+)\.heading\)\|\|0),pitch:(Number\.isFinite\(Number\(\2\.pitch\)\)\?Number\(\2\.pitch\):-35)(?=,roll:Number\(\2\.roll\)\|\|0,\.\.\.\2\.altitudeReference\|\|([\w$]+)!=null&&)/g,
+    '...$4!=null&&$4.sourcePackId&&$2.alt>1e6&&$2.alt%1e5===0?{heading:0,pitch:-90/*ga-story-down-saved*/}:{heading:$1,pitch:$3}'],
+);
+// When a browser translates the page it swaps the text for its own copy, and the engine then updates the old one: a story over Japan still read 28.05N 84.19E and "The Atlantic". The engine marks such words translate="no"; these two were forgotten.
+BRAND.push([/(\{(?:class:(["'`])pos\2|id:(["'`])tlHeadCh\3))\}/g, '$1,translate:"no"/*ga-live-words*/}']);
+// Stories hid the engine's own message "The globe stopped drawing" with its Reload button: a lost graphics card left a white map and a story playing on.
+BRAND.push([/(\.gev-view ?> ?:not\(#cesiumContainer\):not\(#gev-stories)(?=\))/g, '$1,#render-failure']);
 export function rebrand(text) { return BRAND.reduce((s, [re, to]) => s.replace(re, to), text); }
 // 12-21: translated text still said GEV. Only in the language files, and only inside a translated value ("english":"value"):
 // keys must keep matching the code, and an all-caps setting name such as GEV_PREFER_CODEX_OAUTH is not the brand.

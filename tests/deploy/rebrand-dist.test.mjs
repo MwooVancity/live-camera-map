@@ -314,7 +314,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-news-kind*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-unverified*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-news-kind*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-unverified*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ translate:"no"/*ga-live-words*/ translate:"no"/*ga-live-words*/ :not(#gev-stories,#render-failure)';
 
 test('S2 GhostMaps: unverified said, no property owner named, no undated event under 7D, signs shrink far out', () => {
   const lines = new Function('c', `${rebrand('function L(e,t){return t.filter(({value:t})=>t!==e).map(({label:e,value:t})=>({label:e?c(e):\`\`,value:t}))}')};return L`)((s) => s);
@@ -1298,4 +1298,22 @@ test('a route is framed so that both ends lie between the panels, and between th
   const view = (f) => readFileSync(new URL('../../gev/src/ui/views/' + f, import.meta.url), 'utf8'); // the two panels it measures
   assert.ok(view('ContextView.vue').includes('id="global-context-panel"') && view('LayerPanelsView.vue').includes('id="left-panel-stack"'));
   assert.match(gev, /rangeM = Math\.max\(PLACE_MIN_RANGE_M, spanKm \* 1_600\)/);
+});
+
+// 12-31, Stories (built text as on the live site)
+test('a shipped story looks straight down from above 1,000 km, also from the copy saved in a browser; low shots and a visitor\'s own views keep their tilt', async () => {
+  const { rebrand } = await import('../../ops/deploy/rebrand-dist.mjs');
+  const shipped = new Function('n', 'return ' + rebrand('{camera:{lat:n.lat,lon:n.lon,alt:n.alt,heading:n.heading||0,pitch:n.pitch||-40,roll:n.roll||0},visual:1}').replace(/^\{camera:/, '').replace(/,visual:1\}$/, ''));
+  const saved = new Function('e', 'let r=e.camera;return ' + rebrand('{lat:Number(r.lat)||0,alt:Number(r.alt),heading:Number(r.heading)||0,pitch:Number.isFinite(Number(r.pitch))?Number(r.pitch):-35,roll:Number(r.roll)||0,...r.altitudeReference||e!=null&&e.move?{altitudeReference:1}:{}}'));
+  const look = ({ heading, pitch }) => [heading, pitch], europe = { lat: 46, lon: 2, alt: 8e6, heading: 40, pitch: -52 }, city = { ...europe, alt: 55e4 };
+  assert.deepEqual(look(shipped(europe)), [0, -90]);
+  assert.deepEqual(look(shipped(city)), [40, -52]);
+  assert.deepEqual(look(saved({ camera: europe, sourcePackId: 'flights-radar' })), [0, -90]);
+  for (const own of [{ camera: europe }, { camera: city, sourcePackId: 'x' }, { camera: { ...europe, alt: 8012345.6 }, sourcePackId: 'x' }]) assert.deepEqual(look(saved(own)), [40, -52]);
+});
+
+test('Stories: coordinates and chapter are left alone by page translation, and the Reload message is not hidden', async () => {
+  const { rebrand } = await import('../../ops/deploy/rebrand-dist.mjs');
+  for (const props of ['{class:`pos`}', '{id:`tlHeadCh`}']) assert.equal(new Function('return ' + rebrand(props))().translate, 'no');
+  assert.equal(rebrand('body.stories-mode .gev-view>:not(#cesiumContainer):not(#gev-stories) *{}'), 'body.stories-mode .gev-view>:not(#cesiumContainer):not(#gev-stories,#render-failure) *{}');
 });

@@ -47,6 +47,9 @@ export const MUST_MATCH = [
   /\/\*ga-ghost-size\*\//, // S2 signs shrink with distance
   /\/\*ga-failed-names\*\//, // a red banner names the layer that failed
   /\/\*ga-play-first-tap\*\//, // Stories: the first tap on PLAY plays
+  /\/\*ga-story-down\*\//, /\/\*ga-story-down-saved\*\//, // a story chapter shows the place it names, also in a returning visitor's saved copy
+  /translate:"no"\/\*ga-live-words\*\/[^]*translate:"no"\/\*ga-live-words\*\//, // a story's coordinates and chapter keep up in a translated page
+  /:not\(#gev-stories,#render-failure\)/, // Stories does not hide the engine's own Reload message
   /\/\*ga-reading\*\//, // a gauge card says Reading, not Index
   /inline:!0\}\/\*ga-osm-inline\*\//, // the OpenStreetMap credit is on the map line in the Streets view
 ];
