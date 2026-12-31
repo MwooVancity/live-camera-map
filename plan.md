@@ -5,10 +5,11 @@ PHASE: MARKETING since 2026-12-27 (Mike: "our infinite last step"). Rules: CLAUD
 ## Next
 GOAL: strangers open the map. PITCH (Mike yes 12-27): "opens right now, no account". True 12-27: phone-size globe at 5 s, planes by 10 s. The official hosted app is invite-only (seen 12-27); the day it opens to all, rewrite the pitch.
 BUILD FREEZE: no new layers, pages or features. Only broken, legal or security fixes, and engine updates. One exception: 7b, if the search test wins.
-0. NOW, bug fixing (Mike 12-30; files in research-private/layer-audit, laptop only): batch 1 live 12-30, 9 of 11 seen gone. Batch 2 (25 items): refused twice for tests that could not fail, third review 12-31, NOT live. Then batch 3: run ship-3.js (37 repairs + cleanup, refitted in PATCH/b3).
+0. NOW, bug fixing (Mike 12-30; files in research-private/layer-audit, laptop only): batch 1 live 12-30, 9 of 11 seen gone. Batch 2 (25 items): refused twice for tests that could not fail, third review 12-31, NOT live. Batch 3 (37 repairs + cleanup): on main 12-31, NOT live.
+   Left by batch 3: Contact and Privacy stay English in other languages; imaging satellites 500 in the list, 364 in Context; a military plane tapped in Live Flights turns out of feed within a minute and Enter Cockpit then does nothing (before batch 3 too).
    Next batch 4: PATCH/t1 to t10 (makers2.js, running). Then makers3.js (21 more, OPEN3.json; needs 3 GB free). Finder skill-loop/loop.js paused 12-31 08:30: its two testers shared one page and could not save files; restart after batch 3 is live, ONE tester, with write access.
    Safety, 12-31: drop the S2 list that names shops, churches and a home as "safehouses" (OPEN2.json s2-accuses-named-person). Not done yet. After the batches: research-private/plan-run/APPLY-AFTER-LOOP.txt.
-   Google Analytics G-JHTDLK1698 comes with batch 2; unproven until one real visit shows in Realtime. Bing: map index request accepted 12-30, look again 2027-01-02. gev-update is off on GitHub until it only reports.
+   Google Analytics G-JHTDLK1698 comes with batch 2; unproven until one real visit shows in Realtime. Bing: map index request accepted 12-30, look again 2027-01-02. gev-update only reports since 12-31; still off on GitHub until reviewed.
 1. OWNER now: TikTok exists (Mike 12-28, signed up by phone number). Set name, bio, picture (ACCOUNT KIT in VIDEO-RECIPE.txt), then 15 minutes a day of watching, liking and commenting on map and "cool website" videos; no posts before 01-01.
 2. OWNER: a YouTube channel for Shorts (contact@godsatlas.com), our proof is all from there.
 2b. OWNER: launch post is on X (Mike 12-30, words only, his word; not seen by Claude, username needed). Reply under it with launch.png. Look at the green button on his real phone. After it: one picture per big news event (HOW.txt).
@@ -68,6 +69,6 @@ Rejected, do not retry: rendered globe videos, green filter, flat city close-ups
 - Desktop language button label mismatch (axe, 12-22), not patched.
 ## Engine and layer notes
 Drafts for the repo, not posted: research-private/2026-12-24-engine-issue-drafts.txt (GhostMaps pile, flight photo blocked by CORS).
-feed-watch on GitHub (set hourly, really runs 3 or 4 times a day; owner 12-25: leave it, add a server timer only if layers go empty again) checks 8 feeds, restarts the map server only for empty flights/military/ships, max once a day, never after a refusal. 20 scheduled runs and 2 by hand to 12-30, none needed a restart, so that is unproven; satellites/weather/transit unchecked.
+Feed check: once a day in production.yml, all 8 feeds, looks only, never restarts (hourly feed-watch deleted 12-31: 14 of 100 turns ran, no restart ever needed). A server timer only if layers go empty again (owner 12-25). Satellites, weather, transit unchecked.
 Never tested on live: vessel/flight heights (sea-level fix, 12-25), Import shapefile, named straits.
-Open: site 5 known package flaws (npm audit 12-30, 2 of them high; astro, svgo and helpers), engine 19 (12-25, not ours to edit); production.yml restores a cache before deploy (zizmor high). Back-end behaviour not covered.
+Open: site 5 known package flaws (npm audit 12-30, 2 of them high; astro, svgo and helpers), engine 19 (12-25, not ours to edit). Back-end behaviour not covered.

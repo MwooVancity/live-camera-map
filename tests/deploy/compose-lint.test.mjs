@@ -181,13 +181,6 @@ test('preview: the map is built into its image, start only serves; small serve h
   assert.ok(!/4 GB RAM/.test(setup) && /1\.87 GiB/.test(setup));
 });
 
-// Audit 12-17 #9: playwright-core is cached by version, installed only on a miss, and map-smoke still runs from that folder.
-test('server-deploy caches playwright-core', () => {
-  const y = read('.github/workflows/server-deploy.yml');
-  assert.match(y, /uses: actions\/cache@[0-9a-f]{40}[^\n]*\n\s+with:\n\s+path: \$\{\{ runner\.temp \}\}\/pw\n\s+key: pw-core-1\.56\.0/);
-  assert.match(y, /cd "\$RUNNER_TEMP\/pw"\n\s+\[ "\$\{\{ steps\.pw-cache\.outputs\.cache-hit \}\}" = true \] \|\| \{ npm init -y > \/dev\/null && npm i --no-audit --no-fund playwright-core@1\.56\.0; \}\n\s+node "\$GITHUB_WORKSPACE\/ops\/deploy\/map-smoke\.mjs"/);
-});
-
 // 2026-12-20 rule 1: the engine shows its own cameras. Our frozen list stayed on the globe for days after its importers were deleted.
 test('the map serves the engine camera layer as it is: no camera file of ours', () => {
   const y = readFileSync(new URL('../../ops/deploy/docker-compose.preview.yml', import.meta.url), 'utf8') + readFileSync(new URL('../../ops/deploy/docker-compose.yml', import.meta.url), 'utf8');

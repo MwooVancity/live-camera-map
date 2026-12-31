@@ -1,5 +1,5 @@
 #!/bin/sh
-# gev-update moves the pin on GitHub: after a pull, the local gev/ follows it.
+# After a pull that moved the pin, the local gev/ follows it.
 # Inside a hook git exports GIT_DIR and GIT_INDEX_FILE (always in a worktree); they would aim the commands below at this repo (12-15: "unable to read tree").
 unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE
 P=$(cut -d" " -f1 ops/upstream-base.txt)

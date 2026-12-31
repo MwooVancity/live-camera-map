@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 
 const read = (f) => readFileSync(new URL(`../../.github/workflows/${f}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 
-export function hiddenJobs(yml, names) {
+function hiddenJobs(yml, names) {
   const jobs = yml.slice(yml.indexOf('jobs:'));
   return names.filter((n) => { const m = new RegExp(`^  ${n}:\\n([\\s\\S]*?)(?=^  [\\w-]+:\\s*$|(?![\\s\\S]))`, 'm').exec(jobs); return !m || /^    continue-on-error:/m.test(m[1]); });
 }
@@ -21,8 +21,9 @@ test('missing Cloudflare secrets fail production instead of skipping it', () => 
   assert.match(cfg, /ok=false[^\n]*exit 1/);
 });
 
-test('guard catches a job-level continue-on-error', () => {
-  assert.deepEqual(hiddenJobs('jobs:\n  site:\n    continue-on-error: true\n    runs-on: x\n', ['site']), ['site']);
-  assert.deepEqual(hiddenJobs('jobs:\n  a:\n    runs-on: x\n  b:\n    continue-on-error: true\n', ['a']), []);
+// from gate-steps.test.mjs (12-12): licence, noindex and brand gates stand before or right after a deploy; none may be dropped or fail quietly
+test('every deploy gate is in production, and no step of the deploy job hides a failure', () => {
+  const deploy = /\n  deploy:\n[\s\S]*?(?=\n  [\w-]+:\n)/.exec(read('production.yml'))[0].replace(/^\s*#.*$/gm, '');
+  for (const g of ['tests/immutability/check.mjs', 'tests/licensing/licensing.test.mjs', 'ops/lint/preflight.mjs', 'ops/harness/page-gate.mjs site/dist', 'ops/harness/deploy-noindex.mjs', 'https://www.godsatlas.com/', 'ops/deploy/live-check.mjs https://godsatlas.com']) assert.ok(deploy.includes(g), g);
+  assert.doesNotMatch(deploy, /continue-on-error/);
 });
-

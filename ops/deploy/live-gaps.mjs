@@ -15,9 +15,10 @@ const allow = JSON.parse(readFileSync(new URL('../../data/proxy-allowlist.json',
 const b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const p = await b.newPage({ viewport: { width: 1200, height: 800 } }), seen = new Map(), crash = [];
 p.on('pageerror', (e) => crash.push(e.message.slice(0, 160)));
-const lost = new Set();
-p.on('requestfailed', (r) => { const u = new URL(r.url()); if (u.host === host && !/ERR_ABORTED/.test(r.failure()?.errorText || '')) lost.add(`${r.failure()?.errorText} ${u.pathname}`); });
-p.on('response', (r) => { const u = new URL(r.url()); if (u.host === host && r.status() >= 400) seen.set(`${r.status()} ${u.pathname}`, [r.status(), u.pathname]); });
+const lost = new Set(), esri = {}; // satellite tiles go straight to Esri: say how many it refused (sharp globe asks for 3-5x more, 12-30); a count only, never red
+const tile = (r, answer) => { if (new URL(r.url()).host.endsWith('.arcgisonline.com')) esri[answer] = (esri[answer] || 0) + 1; };
+p.on('requestfailed', (r) => { tile(r, r.failure()?.errorText); const u = new URL(r.url()); if (u.host === host && !/ERR_ABORTED/.test(r.failure()?.errorText || '')) lost.add(`${r.failure()?.errorText} ${u.pathname}`); });
+p.on('response', (r) => { tile(r, r.status()); const u = new URL(r.url()); if (u.host === host && r.status() >= 400) seen.set(`${r.status()} ${u.pathname}`, [r.status(), u.pathname]); });
 await p.goto(base + '/?welcome=0');
 await p.waitForFunction(() => document.getElementById('loading-screen')?.classList.contains('hidden'), null, { timeout: 150000 }).catch(() => {});
 await p.waitForTimeout(15000);
@@ -27,6 +28,7 @@ const on = await p.evaluate(() => { const d = window.__godsEyeView.dataManager; 
 await b.close();
 const surprise = [...seen.values()].filter(([s, u]) => isSurprise(s, u, allow));
 console.log(`layers on ${on} of ${total}; refused or lost: ${seen.size}; unexplained: ${surprise.length}; lost: ${lost.size}; page errors: ${crash.length}`);
+console.log(`Esri tile answers (anything but 200 or ERR_ABORTED = refused or lost): ${JSON.stringify(esri)}`);
 for (const [s, u] of surprise) console.log(`::error::unexplained ${s} ${u}`);
 for (const l of lost) console.log(`::error::lost on the network ${l}`);
 process.exit(surprise.length || lost.size || !on ? 1 : 0);

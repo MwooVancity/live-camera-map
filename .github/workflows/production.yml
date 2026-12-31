@@ -1,6 +1,6 @@
 name: production
 # Builds the site (godsatlas.com) and deploys it to Cloudflare Pages. The pages hold no live data: the engine fetches it.
-# The daily run keeps our saved engine copy alive and re-checks the live site. Nothing else starts it but a hand start.
+# The daily run re-checks the live site. Nothing else starts it but a hand start.
 # The site stays HIDDEN from search (noindex on every page, robots.txt allows crawling on purpose so Google can read the noindex, empty sitemap) until the owner sets the repository
 # variable LAUNCH to the value live (Settings > Secrets and variables > Actions > Variables).
 on:
@@ -41,16 +41,10 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
-      - id: gevcopy
-        name: Our saved copy of the pinned upstream (used when GitHub no longer has it; kept alive by the daily run)
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        continue-on-error: true
-        with:
-          path: gev
-          key: gev-clone-${{ hashFiles('ops/upstream-base.txt') }}
+      # no cache here: a poisoned one would run its own git hooks in the job that holds the Cloudflare token (zizmor, 12-30)
       - name: Fetch the pinned upstream folder (the licensing and immutability checks read it)
         run: |
-          [ -d gev/.git ] || git clone https://github.com/bilawalsidhu/gods-eye-view gev
+          git clone https://github.com/bilawalsidhu/gods-eye-view gev
           git -C gev checkout "$(cut -d' ' -f1 ops/upstream-base.txt)"
           git -C gev clean -ffdxq
       - name: Gates that must pass before anything deploys (B3, the same checks immutability.yml runs)
@@ -118,9 +112,9 @@ jobs:
     needs: deploy
     if: always()
     runs-on: ubuntu-latest
-    timeout-minutes: 5 # worst case: 2 addresses x 2 tries x 45 s = 3 min
+    timeout-minutes: 12 # worst case: 7 addresses x 2 tries x 45 s = 11 min
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { sparse-checkout: ops/monitoring }
-      - name: Live flights and ships answer with rows
+      - name: Live feeds answer with rows (all eight since 12-31, when the hourly feed-watch was deleted)
         run: node ops/monitoring/live-feeds.mjs "https://${{ vars.MAP_HOST || 'live.godsatlas.com' }}"

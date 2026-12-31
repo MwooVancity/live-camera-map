@@ -1,4 +1,4 @@
-// Decides whether a newer GEV commit may become our pin (gev-update.yml). Usage: node ops/deploy/gev-update-gate.mjs <old gev dir> <new gev dir>
+// Says whether a newer GEV commit changed its terms (gev-update.yml reports it). Usage: node ops/deploy/gev-update-gate.mjs <old gev dir> <new gev dir>
 // Holds the update, with the reason, when a licence changed: a machine must not accept new terms.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';

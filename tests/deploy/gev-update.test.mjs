@@ -28,33 +28,16 @@ test('each change of terms or of what runs at install holds the update', () => {
   assert.match(hold({ 'src/data/local_data/new/a.json': '1' }), /no licence row: new/);
   assert.match(hold({ 'package.json': '{"scripts":{"postinstall":"x"}}' }), /install script/);
 });
-test('the job that runs GEV code has no write token, and the deploy runs GEV only in the sandbox', () => {
-  const y = readFileSync('.github/workflows/gev-update.yml', 'utf8'), at = y.search(/^  pin:/m), check = y.slice(y.search(/^  check:/m), at), pin = y.slice(at);
-  assert.ok(at > 0);
-  assert.ok(!/contents: write|secrets\./.test(check));
-  assert.ok(!/git clone|npm |docker/.test(pin));
-  // the static map build is deleted (12-17): no workflow builds the engine outside the server stack
+
+// Mike 12-30: an engine update reaches visitors only after Claude has used it on the map. This workflow runs unknown engine code, so it holds nothing.
+test('gev-update only reports: no write right, no secret, no push, no workflow start', () => {
+  const y = readFileSync('.github/workflows/gev-update.yml', 'utf8').replaceAll('\r\n', '\n').replace(/^\s*#.*$/gm, '');
+  assert.deepEqual(y.match(/^ *permissions:.*(\n +[\w-]+: (read|write|none).*)*/gm), ['permissions:\n  contents: read']);
+  assert.match(y, /persist-credentials: false/);
+  assert.doesNotMatch(y, /secrets\.|github\.token|GITHUB_TOKEN|GH_TOKEN|git (push|commit)|gh (workflow|api)|\/dispatches|\bssh\b|wrangler/);
+  assert.deepEqual([...y.slice(y.indexOf('\njobs:')).matchAll(/^  ([\w-]+):$/gm)].map((m) => m[1]), ['check']);
+});
+// the static map build is deleted (12-17): no workflow builds the engine outside the server stack
+test('no static map build is left', () => {
   for (const f of ['production.yml', 'gev-update.yml']) assert.ok(!/npx vite build|build-static-map|build-map-sandboxed/.test(readFileSync('.github/workflows/' + f, 'utf8')), f);
-});
-
-// owner 12-16 rule 10: only "won't build or start" holds an engine update; the live map is the server stack, not the old static build (12-17)
-test('only the real server stack holds an engine update; no static build step is left', () => {
-  const y = readFileSync('.github/workflows/gev-update.yml', 'utf8');
-  const ok = y.slice(y.indexOf('- id: ok'), y.indexOf('run:', y.indexOf('- id: ok')));
-  assert.match(ok, /steps\.server\.outcome == 'success'/);
-  assert.doesNotMatch(y, /steps\.(build|look)\.|static-map\.test|map-sw\.test/);
-});
-
-// 12-21 bug hunt P4-3: the pin commit is pushed with the workflow token, which starts no workflow; so the update starts the tests itself
-test('gev-update starts tests and immutability after moving the pin, and both can be started by hand', () => {
-  const wf = (n) => readFileSync(new URL(`../../.github/workflows/${n}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
-  const upd = wf('gev-update.yml');
-  assert.match(upd, /gh workflow run tests\.yml --ref main/); assert.match(upd, /gh workflow run immutability\.yml --ref main/);
-  for (const n of ['tests.yml', 'immutability.yml']) assert.match(wf(n), /\non:\n  workflow_dispatch:/, n + ' needs workflow_dispatch');
-});
-
-
-test('the pin step rebases before it pushes, so a push to main during the run cannot kill the pin (12-21 19:08 UTC)', () => {
-  const upd = readFileSync(new URL('../../.github/workflows/gev-update.yml', import.meta.url), 'utf8');
-  assert.match(upd, /git pull --rebase -q origin main; git push/);
 });

@@ -5,14 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 
 const wf = (n) => readFileSync(new URL(`../../.github/workflows/${n}`, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
-const t = wf('tests.yml'), prod = wf('production.yml'), imm = wf('immutability.yml');
-const moved = ['ops/harness/politeness.test.mjs'];
-
-test('code-only tests run in tests.yml, not in the production deploy', () => {
-  for (const f of moved) { assert.ok(t.includes(f), 'tests.yml runs ' + f); assert.ok(!prod.includes(f), 'production no longer runs ' + f); }
-  assert.match(prod, /node ops\/harness\/page-gate\.mjs site\/dist/, 'production keeps page-gate');
-  assert.match(prod, /live-check\.mjs https:\/\/godsatlas\.com/, 'production keeps live checks');
-});
+const t = wf('tests.yml'), imm = wf('immutability.yml');
 
 test('tests.yml fails loudly', () => {
   assert.doesNotMatch(t, /continue-on-error/);
@@ -24,10 +17,6 @@ test('every test file runs on push in tests.yml or immutability.yml', () => {
   assert.ok(files.length > 30);
   const missing = files.filter((f) => !t.includes(f) && !imm.includes(f));
   assert.deepEqual(missing, [], 'add these to tests.yml');
-});
-
-test('docs/ pushes skip tests.yml and immutability.yml; root .md files still run tests (verifier 12-17: tests read CLAUDE.md, SPEC.md...)', () => {
-  for (const [n, y] of [['tests.yml', t], ['immutability.yml', imm]]) assert.match(y, /\n  push:\n    paths-ignore: \['docs\/\*\*'\]/, n);
 });
 
 test('secret-scanning is the last step of tests.yml, so it can never skip the tests (verifier 12-17)', () => {

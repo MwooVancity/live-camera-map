@@ -48,7 +48,7 @@ export function merge(n, prevMd, ours) {
 }
 
 export function toMarkdown(n, from, to) {
-  return [`# Engine changes waiting on us (auto, ops/deploy/gev-needs.mjs)`, `From ${from} to ${to}. Rewritten by gev-update on every pin move; open items carry over until our files show them done; plan.md links here.`, '',
+  return [`# Engine changes waiting on us (auto, ops/deploy/gev-needs.mjs)`, `From ${from} to ${to}. Rewritten on every pin move; open items carry over until our files show them done; plan.md links here.`, '',
     `## Owner (${n.owner.length})`, ...(n.owner.length ? n.owner.map((x) => `- ${x}`) : ['- nothing']), '',
     `## Claude (${n.claude.length})`, ...(n.claude.length ? n.claude.map((x) => `- ${x}`) : ['- nothing']), '',
     `## Engine change notes (${n.changes.length})`, ...n.changes.slice(0, 300).map((x) => `- ${x}`), ...(n.changes.length > 300 ? [`- ...and ${n.changes.length - 300} more`] : []), ''].join('\n');
