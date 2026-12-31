@@ -203,8 +203,6 @@ BRAND.push([/\{west:110,south:-25,east:0,north:80\}/g, '{west:-135,south:-45,eas
 BRAND.push([/(\.features\.forEach\(\(([\w$]+),([\w$]+))(\)=>\{let ([\w$]+)=)(([\w$]+)\(\2\.description\))(,[\w$]+=\(\5==null\?void 0:\5\.atMs\)\?\?null)/g,
   '$1,ga$4$6??((ga.dated??=new Set(ga.filter((f)=>$7(f.description)).map((f)=>f.folder))).has($2.folder)?{atMs:0,dateOnly:!0}:null)/*ga-ghost-undated*/$8']);
 BRAND.push([/undated kept/g, 'undated places kept'], [/undated markers are kept/g, 'undated places are kept']);
-// Its signs were one size at any distance and buried the United States from the start view: they shrink with distance, as the engine's own KML pins do.
-BRAND.push([/(size:[\w$]+\.get\([\w$]+\)\?\?[\w$]+,)(scale:Math\.min\(1\.5,Math\.max\(\.35,)/g, '$1scaleByDistance:{near:2414016,nearValue:1,far:16093e3,farValue:.35}/*ga-ghost-size*/,$2']);
 BRAND.push([/\(\(([\w$]+)=([\w$]+)\.pins\)==null\?void 0:\1\.length\)>0&&\2\.pins\.every\(\(?([\w$]+)\)?=>\3\.precision===(["'`])country\4\)/g, '!1/*ga-news-pins*/']);
 // 12-30: many fires lie on top of each other and a tap took whichever was drawn last (tap the 105 MW fire, read 14 MW). Now the strongest one centred under the finger (12 px), the one whose number is on the map.
 // By arithmetic, as the engine places its labels: asking the renderer for all fires at one spot froze a phone view for 3 s.
@@ -217,7 +215,7 @@ BRAND.push(
 BRAND.push([/(\(\{kind:(["'`])fire\2,)(?=id:)/g, '$1keepView:!0/*ga-fire-view*/,']);
 // 12-31 S2 GhostMaps (repo, kml.js readGhostMapsKml): volunteers type these reports in, and they name private people, homes, shops, churches and charities. No pattern finds every name, so nothing is searched:
 // each list, the optional ones too, is written anew from an allow-list before the engine reads it for the card, label, title and panel. A report is drawn only when its type is made of the words below; the type is
-// its title, and it keeps its date, casualty counts and source link. Bases, dams and ports keep their names. Everything else stays out by itself: a new list, a new line, a type we do not know
+// its title, called unverified there (the panel folds the rest away), and it keeps its date, casualty counts and source link. Bases, dams and ports keep their names. Everything else stays out by itself: a new list, a new line, a type we do not know
 // (so also the lists of "safehouses", biolabs and support sites, which accuse real addresses). A new S2 type: add its words, never one that accuses whoever lives there.
 export const ghostSafe = (list) => {
   const words = 'abuse accident active aircraft american animal apiaries area arms arson assault atgm attack aviation ballistic bees biological blast body building cartel chemical civilian commercial corpse crash crossing cyberattack damaged defilement demonstration deomonstration derailment disease downed drone dump election electrical engagement event false fight fire firefight first flag found fpv grave hazmat high historic home hostile human ied immolation incident incindiary industrial interdiction invasion iran iranian isolated killing kinetic looting maritime mass merchant minelaying missile mob mutilation outage outbreak personnel petroleum piracy plane point police power prison break profile projection protest ramming recon remains responder riot roadblock sabotage shooter shooting site skirmish small smarms smuggling spill stabbing staging street strike struck sunk surface swatting takeover targeting telecom to air trafficking train uas ukraine usa usausv vandalism vehicle vessel virus war warship weapons ansar allah forces houthi pro saudi'.split(' ');
@@ -230,8 +228,8 @@ export const ghostSafe = (list) => {
     const title = (kind?.value || '').replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/([A-Z])([A-Z][a-z])/g, '$1 $2');
     if (!title || !(place ? places.includes(kind.value) : title.toLowerCase().split(/[^\p{L}\p{M}]+/u).every((w) => !w || words.includes(w)) && !/\d/.test(title))) return [];
     const dated = (r) => /^(date|eventdate|dateofevent)$/.test(r.key);
-    const kept = rows.filter((r) => (dated(r) || /^(dateofreport|timeofevent)$/.test(r.key) ? /^\d[\d/:. -]*(T[\d:.]+Z?)?([AP]M)?$/i : /^(enemy|friendly|civilian|neutral|unknown)(killed|wounded)$/.test(r.key) ? /^\d+$/ : /$^/).test(r.value));
-    return [{ ...f, name: place && !/^(null)?$/i.test(f.name) ? f.name : title, folder: '', description: `<table>${[row('Status', 'Unverified S2 Underground report'), ...(place || kind.key === 'control' || kept.some(dated) ? [] : [row('Date', 'not given')]),
+    const kept = rows.filter((r) => (dated(r) || /^(dateofreport|timeofevent)$/.test(r.key) ? /^\d[\d/:. -]*(T[\d:.]+Z?)?([AP]M)?$/i : /^(enemy|friendly|civilian|neutral|unknown)(killed|wounded)$/.test(r.key) ? /^\d+$/ : /(?!)/).test(r.value));
+    return [{ ...f, name: place && !/^(null)?$/i.test(f.name) ? f.name : `Unverified: ${title}`, folder: '', description: `<table>${[row('Status', 'Unverified S2 Underground report'), ...(place || kind.key === 'control' || kept.some(dated) ? [] : [row('Date', 'not given')]),
       ...kept.map((r) => row(r.label, r.value)), ...rows.filter((r) => /^research\d*$/.test(r.key) && r.url).map((r) => row(r.label, `<a href="${r.url}">${r.url}</a>`))].join('')}</table>` }];
   });
 };

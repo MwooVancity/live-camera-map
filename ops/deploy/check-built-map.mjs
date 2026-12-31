@@ -25,7 +25,7 @@ export const MUST_MATCH = [
   /\/\*ga-fire-spot\*\//, /\/\*ga-fire-strongest\*\//, /\/\*ga-fire-view\*\//, // a tap takes the strongest fire under the finger and keeps the height
   /\/\*ga-air-card\*\//, /globalThis\.gaCard=/, // a tap on an air quality dot opens its card
   /\/\*ga-sat-range\*\//, // with no satellite near the middle the card says Beyond 250 km, not None in view
-  /\/\*ga-ghost-safe\*\//, /\/\*ga-ghost-no-file\*\//, // S2 reports: type, date, counts, unverified and source link only; no name of a person, home or charity
+  /\/\*ga-ghost-safe\*\//, /\/\*ga-ghost-no-file\*\//, // S2 reports: type (called unverified in the title), date, counts and source link only; no name of a person, home or charity
   /\/\*ga-no-code-title\*\//, // names, not codes, as titles
   /===(["'`])NO FIX\1\?[^:]*\/\*ga-one-report\*\//, /\/\*ga-whole-lines\*\//, /\/\*ga-vehicle-number\*\//, // a bus card that does not contradict itself, whole lines, vehicles told apart
   /\/\*ga-wreck-coast\*\//, // FLY TO on a wreck keeps the coast in the picture
@@ -52,7 +52,6 @@ export const MUST_MATCH = [
   /body\.scene-playback-mode:not\([^)]*\) #scene-stop-btn\{visibility:visible/, // STOP stays in sight while a scene plays
   /\/\*ga-lightning-view\*\//, // the lightning button shows the Americas, not open ocean
   /\/\*ga-ghost-undated\*\//, // an undated S2 event is not shown as this week's
-  /\/\*ga-ghost-size\*\//, // S2 signs shrink with distance
   /\/\*ga-failed-names\*\//, // a red banner names the layer that failed
   /\/\*ga-play-first-tap\*\//, // Stories: the first tap on PLAY plays
   /\/\*ga-story-down\*\//, /\/\*ga-story-down-saved\*\//, // a story chapter shows the place it names, also in a returning visitor's saved copy

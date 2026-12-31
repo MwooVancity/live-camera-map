@@ -350,7 +350,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = '&&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
+const LANDED = '&&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
 
 // the three pieces below are the engine's own, copied from the built script of 12-31
 test('a tapped launch: the whole orbit just fits, so the Earth stays big', () => {
@@ -425,12 +425,11 @@ test('while a scene plays the STOP button stays in sight, alone and finger sized
   assert.match(readFileSync(new URL('../../gev/src/ui/views/LayerPanelsView.vue', import.meta.url), 'utf8'), /id="scene-stop-btn"/);
 });
 
-test('S2 GhostMaps: no undated event under 7D, signs shrink far out', () => {
+test('S2 GhostMaps: no undated event under 7D', () => {
   const load = new Function('d', 'e', 'out', rebrand('e.features.forEach((e,n)=>{let a=d(e.description),o=(a==null?void 0:a.atMs)??null;out.push(o)})'));
   const out = [];
   load((s) => (s ? { atMs: s } : null), { features: [{ folder: 'events', description: 5 }, { folder: 'events' }, { folder: 'airbases' }] }, out);
   assert.deepEqual(out, [5, 0, null]); // 0 is older than every age button; null is a place, always kept
-  assert.match(rebrand('size:y.get(i)??B,scale:Math.min(1.5,Math.max(.35,(c.iconScale??1)*.7)),'), /scaleByDistance:\{near:2414016,nearValue:1,far:16093e3,farValue:\.35\}/);
   assert.equal(rebrand('`Event age: {days}d · undated kept`'), '`Event age: {days}d · undated places kept`');
   assert.equal(rebrand('undated markers are kept'), 'undated places are kept');
 });
@@ -445,23 +444,23 @@ test('S2 GhostMaps: every report shows only type, date, counts, unverified and t
   const names = ['Max Muster', 'MAX MUSTER', 'max van muster', 'Muster', 'Suspect named Muster', '1/2/2026 Muster', '3 (Max Muster)', 'IED at Example Parish'];
   for (const type of ['AttackType', 'CrimeType', 'Event Type', 'IncidentType', 'Supply Type']) for (const name of names) {
     const lines = ['Notes', 'Description', 'AttackMotive', 'GeolocationNotes', 'IncidentName', 'Facility Name', 'FullStreetAddress', 'ReportCredit', 'Suspect Name', 'Suspect Image', 'Affiliation', 'Industry', 'Date', 'Date Of Report', 'Time Of Event', 'Civilian Killed', 'Research 1', 'A New Line', name];
-    assert.deepEqual(ghosts([ghost(name, [type, 'Arson'], ...lines.map((l) => [l, name]))]).map(shown), [['Arson', UNVERIFIED, 'Date: not given']], `${type}: ${name}`);
+    assert.deepEqual(ghosts([ghost(name, [type, 'Arson'], ...lines.map((l) => [l, name]))]).map(shown), [['Unverified: Arson', UNVERIFIED, 'Date: not given']], `${type}: ${name}`);
     assert.deepEqual(ghosts([ghost(name, [type, name]), ghost('Arson', [type, `Killing of ${name}`])]), [], name); // a name typed in as the type
   }
   const all = [['Date', '1/2/2026 3:04:00 PM'], ['Date Of Report', '1/3/2026'], ['Time of Event', '1/2/2026 3:04:00 AM'], ['Enemy Killed', '1'], ['CivilianWounded', '2']];
   const url = 'https://x.test/a?b=1&amp;c=2', [f] = ghosts([ghost('x', ['IncidentType', 'USAKineticStrike'], ...all, ['Research1', `<a href="${url}">${url}</a>`], ['Research 2', 'https://x.test/b'], ['Research', 'Max Muster'])]);
-  assert.deepEqual(shown(f), ['USA Kinetic Strike', UNVERIFIED, ...all.map((c) => c.join(': ')), `Research1: <a href="${url}">${url}</a>`, 'Research 2: <a href="https://x.test/b">https://x.test/b</a>']);
+  assert.deepEqual(shown(f), ['Unverified: USA Kinetic Strike', UNVERIFIED, ...all.map((c) => c.join(': ')), `Research1: <a href="${url}">${url}</a>`, 'Research 2: <a href="https://x.test/b">https://x.test/b</a>']);
   assert.deepEqual([f.folder, f.style, f.geometries], ['', 1, [2]]); // the list's own name is free text too; the sign and its place stay
 });
 test('S2 GhostMaps: a link shows only from a Research line, as its bare address, never the words around or in it', () => {
   const [f] = ghosts([ghost('x', ['AttackType', 'Arson'], ['Suspect Image', '<a href="https://x.test/max-muster">Max Muster</a>'], ['Research', '<a href="https://x.test/a">Max Muster arrested</a> Max Muster'])]);
-  assert.deepEqual(shown(f), ['Arson', UNVERIFIED, 'Date: not given', 'Research: <a href="https://x.test/a">https://x.test/a</a>']);
+  assert.deepEqual(shown(f), ['Unverified: Arson', UNVERIFIED, 'Date: not given', 'Research: <a href="https://x.test/a">https://x.test/a</a>']);
   assert.doesNotMatch(JSON.stringify(f), /muster/i);
   for (const gap of [' ', '\n', '\u00a0', '<br>', '"', "'", '>']) assert.deepEqual(ghosts([ghost('x', ['AttackType', 'Arson'], ['Research', `Max Muster https://x.test/b${gap}Max Muster`])]).map(shown),
-    [['Arson', UNVERIFIED, 'Date: not given', 'Research: <a href="https://x.test/b">https://x.test/b</a>']], `a name after a bare link and ${JSON.stringify(gap)}`);
+    [['Unverified: Arson', UNVERIFIED, 'Date: not given', 'Research: <a href="https://x.test/b">https://x.test/b</a>']], `a name after a bare link and ${JSON.stringify(gap)}`);
 });
 test('S2 GhostMaps: a name before or after a date or a count, in any label, or in another alphabet is not shown', () => {
-  const nothing = [['Arson', UNVERIFIED, 'Date: not given']], card = (...cell) => ghosts([ghost('x', ['AttackType', 'Arson'], cell)]).map(shown), around = (s) => [`Max Muster ${s}`, `${s} Max Muster`];
+  const nothing = [['Unverified: Arson', UNVERIFIED, 'Date: not given']], card = (...cell) => ghosts([ghost('x', ['AttackType', 'Arson'], cell)]).map(shown), around = (s) => [`Max Muster ${s}`, `${s} Max Muster`];
   const sides = ['Enemy', 'Friendly', 'Civilian', 'Neutral', 'Unknown'];
   const lines = [...['Date', 'Event Date', 'Date Of Event', 'Date Of Report', 'Time Of Event'].map((l) => [l, '1/2/2026']), ...sides.flatMap((s) => [[`${s} Killed`, '1'], [`${s} Wounded`, '1']]), ...['Research', 'Research 1'].map((l) => [l, 'https://x.test/b'])];
   for (const [label, value] of lines) {
@@ -470,6 +469,7 @@ test('S2 GhostMaps: a name before or after a date or a count, in any label, or i
     if (!label.startsWith('Research')) for (const v of around(value)) assert.deepEqual(card(label, v), nothing, `${label} = ${v}`);
   }
   for (const [label, value] of [['Max Muster Killed', '1'], ['Killed Max Muster', '1'], ['Wounded Max Muster', '1'], ['Research on Max Muster', 'https://x.test/b']]) assert.deepEqual(card(label, value), nothing, label);
+  assert.deepEqual(card('Max Muster', ''), nothing, 'a label with nothing behind it');
   for (const type of ['AttackType', 'CrimeType', 'EventType', 'IncidentType', 'SupplyType', 'InstallationType', 'control']) {
     const value = type === 'InstallationType' ? 'Airbase' : 'Arson';
     assert.equal(ghosts([ghost('x', [type, value])]).length, 1, type);
@@ -483,7 +483,7 @@ test('S2 GhostMaps: a list that accuses places, a new list and free text are not
     ghost('x', ['IncidentType', 'CartelSafehouse']), ghost('x', ['AttackType', 'IEDFactory']), ghost('x', ['AttackType', 'ChineseBiolab']), ghost('x', ['AttackType', 'Arson 12']), ghost('x', ['A New Type', 'Arson']), ghost('x', ['AttackType', '']), ghost('x'), { name: 'Arson', folder: '', description: 'Max Muster' }, { name: 'Max Muster', folder: '', description: '' },
   ]), []);
   assert.deepEqual(ghosts([ghost('Example Air Base', ['InstallationType', 'Airbase'], ['Description', 'Max Muster']), ghost('NULL', ['InstallationType', 'HydroDam']), ghost('NULL', ['control', 'Houthi (Ansar Allah)'], ['area_label', 'x'])]).map(shown),
-    [['Example Air Base', UNVERIFIED], ['Hydro Dam', UNVERIFIED], ['Houthi (Ansar Allah)', UNVERIFIED]]);
+    [['Example Air Base', UNVERIFIED], ['Unverified: Hydro Dam', UNVERIFIED], ['Unverified: Houthi (Ansar Allah)', UNVERIFIED]]);
 });
 test('S2 GhostMaps: the row shows no file name and no upload note of S2, in no language', () => {
   assert.equal(rebrand('title:[e.fileTitle,n?1:0]'), 'title:[/*ga-ghost-no-file*/n?1:0]');
