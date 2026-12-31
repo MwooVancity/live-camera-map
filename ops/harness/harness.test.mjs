@@ -1,7 +1,7 @@
 // Proves each harness gate can FAIL (and that the good fixture passes). Run: node --test ops/harness/harness.test.mjs
 import test from 'node:test';
 import assert from 'node:assert';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs';
+import { mkdtempSync as makeTemp, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -194,6 +194,9 @@ test('tracked .md files outside packets and archive never grow past 84 (files ma
 // Owner 2026-11-29: 138 failure emails in 2.5 days. No workflow may end "failed"; failures are read by the prompt hook instead.
 import { failedJobs, slowJobs, ciLine } from './ci-state.mjs';
 import { readdirSync as lsDir } from 'node:fs';
+// every folder goes when the run ends: 18,640 of them had piled up by 12-31
+const mkdtempSync = (at) => { const d = makeTemp(at); process.on('exit', () => rmSync(d, { recursive: true, force: true })); return d; };
+process.setMaxListeners(0);
 test('no failure emails: every workflow job has continue-on-error, deploys are not skipped past a failed gate, and the prompt hook reports red jobs', () => {
   const dir = new URL('../../.github/workflows/', import.meta.url);
   for (const f of lsDir(dir)) {

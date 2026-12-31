@@ -1,12 +1,15 @@
 // A rebranded asset must get a new name, or Cloudflare keeps serving the old copy for a year (12-13 ships credit).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync, existsSync, copyFileSync } from 'node:fs';
+import { mkdtempSync as makeTemp, mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync, existsSync, copyFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { rebrandDist, shipLicence, BRAND, sidewaysPhone, sharpGlobe, rebrand, LAYER_CHECK_CSS, PHONE_HELP_JS, HIDE_NEWS_SECTIONS } from '../../ops/deploy/rebrand-dist.mjs';
+// every folder goes when the run ends: 18,640 of them had piled up by 12-31
+const mkdtempSync = (at) => { const d = makeTemp(at); process.on('exit', () => rmSync(d, { recursive: true, force: true })); return d; };
+process.setMaxListeners(0);
 
 test('changed assets and every file pointing at them get new names; untouched files keep theirs', () => {
   const d = mkdtempSync(join(tmpdir(), 'rb-'));

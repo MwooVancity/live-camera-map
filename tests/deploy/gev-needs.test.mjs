@@ -1,10 +1,13 @@
 // Run: node --test tests/deploy/gev-needs.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdtempSync as makeTemp, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { needs, toMarkdown, merge, carried, stillOpen } from '../../ops/deploy/gev-needs.mjs';
+// every folder goes when the run ends: 18,640 of them had piled up by 12-31
+const mkdtempSync = (at) => { const d = makeTemp(at); process.on('exit', () => rmSync(d, { recursive: true, force: true })); return d; };
+process.setMaxListeners(0);
 
 const tree = (files) => {
   const d = mkdtempSync(join(tmpdir(), 'gevn-'));

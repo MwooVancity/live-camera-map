@@ -2,10 +2,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync as makeTemp, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { holdReasons } from '../../ops/deploy/gev-update-gate.mjs';
+// every folder goes when the run ends: 18,640 of them had piled up by 12-31
+const mkdtempSync = (at) => { const d = makeTemp(at); process.on('exit', () => rmSync(d, { recursive: true, force: true })); return d; };
+process.setMaxListeners(0);
 
 const tree = (over = {}) => {
   const d = mkdtempSync(join(tmpdir(), 'gevu-'));
