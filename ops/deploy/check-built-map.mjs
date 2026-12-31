@@ -43,6 +43,9 @@ export const MUST_MATCH = [
   /\/\*ga-radar-us\*\//, // the rain radar says it is US only
   /\/\*ga-radar-past\*\//, /\/\*ga-play\*\//, // Play on the time bar moves the map, and the radar stays on in the past
   /\/\*ga-cloud-cut\*\//, /\/\*ga-cloud-veil\*\//, // Satellite clouds: Clouds only shows clouds, Full is not a grey veil
+  /&&Math\.abs\([\w$]+-[\w$]+\.h\)<40\/\*ga-train-ground\*\//, // a train placed kilometres down is put on the ground at once, so FOLLOW never shows a black map
+  /\/\*ga-docked-still\*\/[\s\S]{0,1000}\.value==="live"&&![\w$]+\.value\?"still"/, // a docked still picture is not called live
+  /body\.scene-playback-mode:not\([^)]*\) #scene-stop-btn\{visibility:visible/, // STOP stays in sight while a scene plays
   /\/\*ga-lightning-view\*\//, // the lightning button shows the Americas, not open ocean
   /\/\*ga-ghost-undated\*\//, // an undated S2 event is not shown as this week's
   /\/\*ga-ghost-size\*\//, // S2 signs shrink with distance
@@ -61,7 +64,7 @@ const OLD_NAME = /(?:God|GOD)(?:'|\\'|’|\\u2019|&(?:#39|#x27|#8217|#x2019|apos
 export const MUST_NOT = [OLD_NAME, 'GEV news', 'Regional sample · 250 nm radius', 'or ask the map', 'Blue Bikes', 'maximum-scale=1"', 'add TomTom key for live")', 'add TomTom key for live`)', /["'`]LOAD FAILED["'`]/, 'GitHub {commit} · {message}'];
 
 // What our style rules point at, looked for in the engine's own built files (our <style> in index.html would always match).
-export const TARGETS = ['cockpit-position-readout', 'hud-bottom-right', 'sl-provider-', 'chip-error', 'ovClock', 'bhote-embedded-callout', 'stories-mode', 'data-cockpit-brief-index', 'cockpit-brief-auto', 'mobile-sheet-backdrop', 'data-place-picking', 'view-switcher', 'cockpit-help', 'mission-replay-overlay-callout', 'map-view-switch', 'cockpit-orbital-details', 'data-entity-cockpit-entry', 'gev-credits', 'cctv-preview__expand', 'close-up-map__credit--imagery', '--mobile-sheet-cover', 'cesiumContainer', 'world-overlay-root', 'close-up-map', 'entity-card__head', 'entity-hero'];
+export const TARGETS = ['scene-stop-btn', 'scene-controls', 'scene-panel-inner', 'scene-playback-mode', 'cockpit-position-readout', 'hud-bottom-right', 'sl-provider-', 'chip-error', 'ovClock', 'bhote-embedded-callout', 'stories-mode', 'data-cockpit-brief-index', 'cockpit-brief-auto', 'mobile-sheet-backdrop', 'data-place-picking', 'view-switcher', 'cockpit-help', 'mission-replay-overlay-callout', 'map-view-switch', 'cockpit-orbital-details', 'data-entity-cockpit-entry', 'gev-credits', 'cctv-preview__expand', 'close-up-map__credit--imagery', '--mobile-sheet-cover', 'cesiumContainer', 'world-overlay-root', 'close-up-map', 'entity-card__head', 'entity-hero'];
 
 MUST.push('/*ga-camera-let-go*/', '/*ga-video-in-view*/', '/*ga-compass*/'); TARGETS.push('docked-view'); // a closed or left camera gives its video place back; the compass points north
 

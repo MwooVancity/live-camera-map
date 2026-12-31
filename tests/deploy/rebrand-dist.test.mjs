@@ -335,7 +335,34 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = '#ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-air-card*/ globalThis.gaCard= /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
+const LANDED = '&&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-air-card*/ globalThis.gaCard= /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
+
+test('a train drawn far under the ground is put on it at once; an ordinary slope is still climbed slowly', () => {
+  const built = 'let c=a;if(s&&Number.isFinite(s.h)){let e=O(s,{lat:n,lon:r}),t=s.q===0&&o>0||s.q<=1&&o>=2;if(e<=2e3&&!t){let t=Math.max(0,(i-s.at)/1e3),n=j*e+M*t;c=s.h+Math.max(-n,Math.min(n,a-s.h))}}return c';
+  const drawn = (code, was, ground) => new Function('s', 'a', 'o', 'i', 'O', 'n', 'r', 'j', 'M', code)({ h: was, q: 3, at: 0 }, ground, 3, 15000, () => 0, 0, 0, 0.05, 0.5);
+  assert.equal(drawn(built, -1650, 38), -1642.5, 'the engine: 15 seconds later still 1.6 km down');
+  assert.equal(drawn(rebrand(built), -1650, 38), 38);
+  assert.equal(drawn(rebrand(built), 900, 38), 38);
+  assert.equal(drawn(rebrand(built), 38, 60), 45.5, 'a bridge or a roof is still a ramp, not a jump');
+});
+
+test('a docked still picture says Snapshot, a playing video says live, footage of the past says replay', () => {
+  const built = 'xe={live:{dot:`live`,tag:W(`Docked · live`)},replay:{dot:`replay`,tag:W(`Docked · replay`)}},Se=$(()=>{var e;return O.value===`live`&&C.value&&(e=x.value)!=null&&e.showingPast?`replay`:O.value}),we=$(()=>ye?U(`Layer off`):``);return U(xe[Se()].tag)';
+  const says = (code, feed, video, past) => new Function('W', '$', 'O', 'C', 'x', 'ye', 'U', `let xe,Se,we;${code}`)((s) => s, (f) => f, { value: feed }, { value: video }, { value: { showingPast: past } }, 0, (s) => ({ Docked: 'Angedockt', Snapshot: 'Standbild' })[s] ?? s);
+  assert.equal(says(built, 'live', false, false), 'Docked · live', 'the engine');
+  assert.equal(says(rebrand(built), 'live', false, false), 'Angedockt · Standbild');
+  assert.equal(says(rebrand(built), 'live', true, false), 'Docked · live');
+  assert.equal(says(rebrand(built), 'live', true, true), 'Docked · replay');
+});
+
+test('while a scene plays the STOP button stays in sight, alone and finger sized, never in embeds or Stories', async () => {
+  const { SCENE_STOP } = await import('../../ops/deploy/rebrand-dist.mjs');
+  for (const rule of SCENE_STOP.split('}').filter(Boolean)) assert.ok(rule.startsWith('body.scene-playback-mode:not(.ui-embed,.stories-mode) '), rule);
+  assert.match(SCENE_STOP, /#scene-stop-btn\{visibility:visible!important;pointer-events:auto!important;position:fixed;[^}]*min-height:44px/);
+  assert.match(SCENE_STOP, /\.scene-controls>:not\(#scene-stop-btn\)\)\{display:none!important\}/);
+  assert.ok(readFileSync(new URL('../../ops/deploy/rebrand-dist.mjs', import.meta.url), 'utf8').includes('${SCENE_STOP}'), 'the page gets it');
+  assert.match(readFileSync(new URL('../../gev/src/ui/views/LayerPanelsView.vue', import.meta.url), 'utf8'), /id="scene-stop-btn"/);
+});
 
 test('S2 GhostMaps: no undated event under 7D, signs shrink far out', () => {
   const load = new Function('d', 'e', 'out', rebrand('e.features.forEach((e,n)=>{let a=d(e.description),o=(a==null?void 0:a.atMs)??null;out.push(o)})'));
