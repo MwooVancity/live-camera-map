@@ -13,13 +13,14 @@ export const MUST_MATCH = [
   /\/\*ga-no-usb-row\*\//, // a phone's layer search says No layers match, not an empty heading
   /urlTemplate,tileSize:128,/, // sharp sea marks and ski pistes
   /gaCards\|\|=/, /gaCallouts\|\|=/, /\/\*ga-label-tap\*\//, // a tap on a name opens the thing with that name
-  /\)\?2:Math\.min\(\w+,\s*Math\.max\(1,\s*Number\(/, // sharp map labels on touch screens (a 0 read as an 8)
+  /\)\?2:Math\.min\(\w+,\s*Math\.max\(2,\s*Number\(/, // sharp map labels, phone and laptop (a 0 read as an 8)
   /\/\*ga-news-link\*\//, // a tapped news pin opens where its link is
   /\/\*ga-news-place\*\//, // news known only to a state or country says so
   /\/\*ga-news-kind\*\//, // a fireworks lawsuit is not a Strike
   /\/\*ga-news-pins\*\//, // country-level news draws as tappable story markers
   /\.news-readout__field:has\(>\.news-readout__sections\)\{display:none/,
   /ga-alpr-empty/, // an empty plate-reader tile (404) must not drop the whole view
+  /\/\*ga-label-beside\*\//, // sideways, with a card open, a label goes beside its thing: above it the screen ends
   /\/\*ga-map-above-sheet\*\//, // on a phone the map slides up with the card; without this the engine lifts a followed thing twice
   /\/\*ga-fire-spot\*\//, /\/\*ga-fire-strongest\*\//, /\/\*ga-fire-view\*\//, // a tap takes the strongest fire under the finger and keeps the height
   /\/\*ga-wreck-coast\*\//, // FLY TO on a wreck keeps the coast in the picture

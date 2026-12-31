@@ -314,7 +314,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-news-kind*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-unverified*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-news-kind*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-unverified*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/';
 
 test('S2 GhostMaps: unverified said, no property owner named, no undated event under 7D, signs shrink far out', () => {
   const lines = new Function('c', `${rebrand('function L(e,t){return t.filter(({value:t})=>t!==e).map(({label:e,value:t})=>({label:e?c(e):\`\`,value:t}))}')};return L`)((s) => s);
@@ -413,7 +413,7 @@ test('phone layer list swipes: the inner list must not hold the swipe', async ()
 test('phone help: no welcome card, Close is our only button on the map and presses the open panel tab, history is left alone', async () => {
   const { PHONE_HELP_JS } = await import('../../ops/deploy/rebrand-dist.mjs');
   const stored = {}, made = {}, clicked = [];
-  const document = { addEventListener() {}, body: { getAttribute: () => 'layers', appendChild() {} }, createElement: () => ({ addEventListener(t, f) { made[this.id] = f; } }), querySelector: (q) => ({ click: () => clicked.push(q), getAttribute: () => 'false' }) };
+  const document = { addEventListener() {}, body: { getAttribute: () => 'layers', appendChild() {} }, createElement: () => ({ dataset: {}, addEventListener(t, f) { made[this.id] = f; } }), querySelector: (q) => ({ click: () => clicked.push(q), getAttribute: () => 'false' }) };
   new Function('location', 'document', 'sessionStorage', 'setInterval', 'Cesium', PHONE_HELP_JS)({ search: '' }, document, { setItem: (k, v) => { stored[k] = v; } }, () => {}, {});
   const gev = readFileSync(new URL('../../gev/src/firstRunExperience.js', import.meta.url), 'utf8');
   assert.ok(Object.keys(stored).length === 1 && Object.keys(stored).every((k) => gev.includes(`'${k}'`)), 'the engine still reads that key');
@@ -723,10 +723,11 @@ test('the globe is sharp on every quality setting, weak phones included, and the
   const src = sharpGlobe(readFileSync(new URL('../../gev/src/viewQuality.js', import.meta.url), 'utf8')), all = (re) => [...src.matchAll(re)].map((m) => m[1]);
   assert.deepEqual(all(/terrainDetail: ([\d.]+),/g), ['1', '1', '1', '1']);
   assert.deepEqual(all(/dprCap: ([\w.]+),/g), ['1.5', '1.5', '2', 'Infinity']);
-  // map labels on touch screens: at 1 pixel every 0 read as an 8; run the built function as a phone and as a laptop
+  // map labels: at 1 pixel every 0 read as an 8; run the built function as a phone and as a laptop
   const ratio = new Function('Kc', sharpGlobe('return function(e,t=1/0){return Kc(e)?1:Math.min(t,Math.max(1,Number(e==null?void 0:e.devicePixelRatio)||1))}'));
   assert.equal(ratio(() => true)({ devicePixelRatio: 3 }), 2);
-  assert.equal(ratio(() => false)({ devicePixelRatio: 1 }), 1);
+  assert.equal(ratio(() => false)({ devicePixelRatio: 1 }), 2);
+  assert.equal(ratio(() => false)({ devicePixelRatio: 3 }), 3);
 });
 
 test('on a phone a tapped thing is not hidden behind its own card: the map slides up by half of what the sheet covers, and only that lifts it', () => {
@@ -745,6 +746,23 @@ test('on a phone a tapped thing is not hidden behind its own card: the map slide
   assert.deepEqual(moved.split(',').sort(), ['#' + map, '#' + labels].sort());
   assert.match(gev('src/ui/followAboveSheet.js'), /return cover > 0 && cover <= MAX_COVER \? cover \/ 2 : 0;/);
   assert.match(gev('src/ui/mobileShell.js'), /writeVar\('--mobile-sheet-cover', `\$\{Math\.round\(cover\)\}px`\)/);
+});
+
+test('with a card open no label is lost: never under Close or Privacy, and on a sideways phone beside its thing, not off the top', async () => {
+  const { PHONE_HELP_JS, PRIVACY_LINK } = await import('../../ops/deploy/rebrand-dist.mjs');
+  const gev = (p) => readFileSync(new URL('../../gev/' + p, import.meta.url), 'utf8');
+  // the engine keeps labels off anything with this mark
+  const made = [], document = { addEventListener() {}, body: { appendChild: (e) => made.push(e) }, createElement: () => ({ dataset: {}, addEventListener() {} }) };
+  new Function('location', 'document', 'sessionStorage', 'Cesium', PHONE_HELP_JS)({ search: '' }, document, { setItem() {} }, {});
+  assert.ok('worldOverlayOccluder' in made.find((e) => e.id === 'ga-close').dataset);
+  assert.match(PRIVACY_LINK, / data-world-overlay-occluder /);
+  // the engine's choice of sides, as built
+  const sides = new Function('t', 'c', 'r', 'l', 'p', 'a', 'document', rebrand('return (function({anchorX:e,viewportHeight:a,gap:o=12,verticalOnly:p=!1},h=[]){let g=t-c-r>=4?`above`:`below`,_=p?V:Q,v=_[l]||_[g],y=1;return v})({viewportHeight:a,verticalOnly:p})').replace('_=p?V:Q', '_=p?{above:["above","below"]}:{}'));
+  const at = (height, mobileSheet) => sides(300, 10, 100, 'auto', true, height, { body: { dataset: { mobileSheet } } });
+  assert.deepEqual(at(390, 'context'), ['right', 'left']);
+  assert.deepEqual([at(390, undefined), at(390, 'layers'), at(844, 'context')], Array(3).fill(['above', 'below']), 'everywhere else the engine decides');
+  assert.match(LAYER_CHECK_CSS, /@media \(max-height:500px\)\{body\.mobile-shell\[data-mobile-sheet="context"\] #ga-close\{left:12px;top:64px;/, 'Close leaves the middle, where the tapped thing is');
+  assert.ok(gev('src/overlays/worldOverlayChrome.js').includes("HOST_OCCLUDER_SELECTOR = '[data-world-overlay-occluder]'"), 'the engine still knows that mark');
 });
 
 test('a tapped animal keeps its card: the click that ends the tap, or one in the panel, a tab or the layer list, does not close it; the X and any other click do', () => {
@@ -794,7 +812,7 @@ test('on a phone Radio and Space Missions leave the Layers list open; from the s
 
 test('on a phone the panel opens at the playing station or the missions, not at flight counts above them', () => {
   const heard = {}, asked = [], scrolled = [];
-  const document = { addEventListener: (type, f) => { heard[type] = f; }, body: { appendChild() {} }, createElement: () => ({ addEventListener() {} }), querySelector: (q) => { asked.push(q); return { scrollIntoView: (o) => scrolled.push(o.block) }; } };
+  const document = { addEventListener: (type, f) => { heard[type] = f; }, body: { appendChild() {} }, createElement: () => ({ dataset: {}, addEventListener() {} }), querySelector: (q) => { asked.push(q); return { scrollIntoView: (o) => scrolled.push(o.block) }; } };
   new Function('location', 'document', 'sessionStorage', 'setTimeout', 'globalThis', 'Cesium', PHONE_HELP_JS)({ search: '' }, document, { setItem() {} }, (f) => f(), {}, {});
   for (const event of ['gev:radio-selected', 'gev:radio-show-stations', 'gev:context-missions']) heard[event]();
   assert.deepEqual(scrolled, ['start', 'start', 'start']);
