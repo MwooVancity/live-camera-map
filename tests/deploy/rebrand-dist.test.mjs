@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { rebrandDist, shipLicence, BRAND, sidewaysPhone, sharpGlobe, rebrand, LAYER_CHECK_CSS, PHONE_HELP_JS } from '../../ops/deploy/rebrand-dist.mjs';
+import { rebrandDist, shipLicence, BRAND, sidewaysPhone, sharpGlobe, rebrand, LAYER_CHECK_CSS, PHONE_HELP_JS, HIDE_NEWS_SECTIONS } from '../../ops/deploy/rebrand-dist.mjs';
 import { categorizeText } from '../../gev/server/providers/news/categorize.js';
 
 test('changed assets and every file pointing at them get new names; untouched files keep theirs', () => {
@@ -28,6 +28,42 @@ test('changed assets and every file pointing at them get new names; untouched fi
     assert.ok(readFileSync(join(d, 'index.html'), 'utf8').includes('/assets/' + main));
     assert.equal(rebrandDist(d).renamed, 0, 'a second run changes nothing');
   } finally { rmSync(d, { recursive: true, force: true }); }
+});
+
+test('a tap on an air quality dot opens its card, also through a group whose stations never come apart', () => {
+  // the built script, as on live 12-31
+  const open = rebrand('var bk={select:e=>(cards.push(e),!0)};function i2t(e){let t=(e==null?void 0:e.id)==null?``:String(e.id);if(!bk||!(e!=null&&e.layerId)||!t)return!1;try{return bk.select({...e,id:t})===!0}catch(e){return console.warn(`[contextCard] the card could not open`,e),!1}}');
+  const tap = rebrand('a!=null&&a.group?Kt(a.group):a!=null&&a.reading?Gn.setParams({station:a.reading.id}):e.surface&&Gn.setParams({station:null})');
+  const group = rebrand('if(t.rect)fly();else Gn.setParams({station:t.station.id})');
+  const run = (code, a, t) => { const cards = [], set = []; try { new Function('cards', 'Gn', 'a', 't', 'e', 'fly', 'Kt', `${open};${code}`)(cards, { setParams: (p) => set.push(p.station) }, a, t, { surface: true }, () => {}, () => {}); } finally { delete globalThis.gaCard; } return { cards, set }; };
+  const card = { layerId: 'air-quality', id: 'openaq:151:aqi' };
+  assert.deepEqual(run(tap, { reading: { id: card.id } }), { cards: [card], set: [card.id] });
+  assert.deepEqual(run(group, null, { station: { id: card.id } }), { cards: [card], set: [card.id] });
+  assert.deepEqual(run(tap, { group: {} }).cards, [], 'a group that comes apart only flies');
+  assert.deepEqual(run(tap, null), { cards: [], set: [null] }, 'open map lets go, opens nothing');
+});
+
+test('a wide view far north counts what is above its corners; near views and whole-globe views stay as the engine reads them', () => {
+  const read = (t) => new Function('t', rebrand('let c=t??{west:-180,south:-90,east:180,north:90};return c'))(t);
+  const wide = read({ west: 101.52, east: -105.52, south: 18.39, north: 49.79 }); // 5,000 km over the Aleutians, live 12-31
+  assert.ok(wide.north > 60 && wide.north < 90, String(wide.north));
+  assert.deepEqual([wide.west, wide.east, wide.south], [101.52, -105.52, 18.39]);
+  const south = read({ west: -150, east: 3, south: -49.79, north: -18.39 });
+  assert.ok(south.south < -60 && south.north === -18.39);
+  const city = read({ west: -0.2, east: 0, south: 51.4, north: 51.6 });
+  assert.ok(city.north >= 51.6 && city.north - 51.6 < 1e-3 && city.south === 51.4);
+  const globe = { west: -180, south: -90, east: 180, north: 90 };
+  assert.deepEqual(read(null), globe);
+  const whole = read(globe);
+  assert.ok(Math.abs(whole.north - 90) < 1e-9 && Math.abs(whole.south + 90) < 1e-9 && whole.west === -180 && whole.east === 180);
+});
+
+test('a street photo source without its key has no button', () => {
+  assert.ok(HIDE_NEWS_SECTIONS.includes('[data-chip-id^="sl-provider-"].chip-error{display:none!important}'));
+  assert.ok(readFileSync(new URL('../../ops/deploy/rebrand-dist.mjs', import.meta.url), 'utf8').includes('${HIDE_NEWS_SECTIONS}'));
+});
+test('the engine marks a street photo source as an error only while its key is missing or refused', () => {
+  assert.match(readFileSync(new URL('../../gev/src/ui/streetLevelPresentation.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n'), /state: keyRequired\n\s+\? 'error'/);
 });
 
 test('engine 12-16 header (backtick strings) and new tagline are renamed', async () => {
@@ -314,7 +350,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-news-kind*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-unverified*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ translate:"no"/*ga-live-words*/ translate:"no"/*ga-live-words*/ :not(#gev-stories,#render-failure)';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-news-kind*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-unverified*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ translate:"no"/*ga-live-words*/ translate:"no"/*ga-live-words*/ :not(#gev-stories,#render-failure) /*ga-air-card*/ globalThis.gaCard= /*ga-view-top*/';
 
 test('S2 GhostMaps: unverified said, no property owner named, no undated event under 7D, signs shrink far out', () => {
   const lines = new Function('c', `${rebrand('function L(e,t){return t.filter(({value:t})=>t!==e).map(({label:e,value:t})=>({label:e?c(e):\`\`,value:t}))}')};return L`)((s) => s);

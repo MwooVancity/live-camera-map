@@ -23,6 +23,8 @@ export const MUST_MATCH = [
   /\/\*ga-label-beside\*\//, // sideways, with a card open, a label goes beside its thing: above it the screen ends
   /\/\*ga-map-above-sheet\*\//, // on a phone the map slides up with the card; without this the engine lifts a followed thing twice
   /\/\*ga-fire-spot\*\//, /\/\*ga-fire-strongest\*\//, /\/\*ga-fire-view\*\//, // a tap takes the strongest fire under the finger and keeps the height
+  /\/\*ga-air-card\*\//, /globalThis\.gaCard=/, // a tap on an air quality dot opens its card
+  /\/\*ga-view-top\*\//, // the Context panel counts what is on screen in the far north too
   /\/\*ga-wreck-coast\*\//, // FLY TO on a wreck keeps the coast in the picture
   /\/\*ga-animal-kept\*\//, // on a phone a tapped animal keeps its card
   /\/\*ga-directions-form\*\//, // picking Directions in the search opens its From and To form
@@ -58,7 +60,7 @@ const OLD_NAME = /(?:God|GOD)(?:'|\\'|’|\\u2019|&(?:#39|#x27|#8217|#x2019|apos
 export const MUST_NOT = [OLD_NAME, 'GEV news', 'Press / to search', 'Regional sample · 250 nm radius', 'or ask the map', 'Blue Bikes', 'maximum-scale=1"', 'add TomTom key for live")', 'add TomTom key for live`)', /["'`]LOAD FAILED["'`]/];
 
 // What our style rules point at, looked for in the engine's own built files (our <style> in index.html would always match).
-export const TARGETS = ['ovClock', 'bhote-embedded-callout', 'stories-mode', 'data-cockpit-brief-index', 'cockpit-brief-auto', 'mobile-sheet-backdrop', 'data-place-picking', 'view-switcher', 'cockpit-help', 'mission-replay-overlay-callout', 'map-view-switch', 'cockpit-orbital-details', 'data-entity-cockpit-entry', 'gev-credits', 'cctv-preview__expand', 'close-up-map__credit--imagery', '--mobile-sheet-cover', 'cesiumContainer', 'world-overlay-root', 'close-up-map', 'entity-card__head', 'entity-hero'];
+export const TARGETS = ['sl-provider-', 'chip-error', 'ovClock', 'bhote-embedded-callout', 'stories-mode', 'data-cockpit-brief-index', 'cockpit-brief-auto', 'mobile-sheet-backdrop', 'data-place-picking', 'view-switcher', 'cockpit-help', 'mission-replay-overlay-callout', 'map-view-switch', 'cockpit-orbital-details', 'data-entity-cockpit-entry', 'gev-credits', 'cctv-preview__expand', 'close-up-map__credit--imagery', '--mobile-sheet-cover', 'cesiumContainer', 'world-overlay-root', 'close-up-map', 'entity-card__head', 'entity-hero'];
 
 export function missingTargets(dir) {
   const engine = readdirSync(dir, { recursive: true }).map(String).filter((f) => /^assets.*\.(js|css)$/.test(f)).map((f) => readFileSync(join(dir, f), 'utf8')).join('\n');

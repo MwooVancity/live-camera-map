@@ -228,6 +228,19 @@ export const WAR_WORDS = '\\b(air[ -]?strikes?|strikes?|missiles?|rockets?|drone
 BRAND.push([/category:(typeof ([\w$]+)\.category==(["'`])string\3&&[\w$]+\.test\(\2\.category\)\?\2\.category:(["'`])other\4)(?=,publishedAt:)/g, (_, was, e) => `category:${e}.kind==="gdelt"&&/^(strike|ground|air-defence)$/.test(${e}.category)&&!/${WAR_WORDS}/i.test(String(${e}.title).replace(/${PEACE_PHRASES}/gi," "))?"other":(${was})/*ga-news-kind*/`]);
 // 12-31: Stories, a story picked from the list shows a PLAY button on the map, but the engine lets a map pin play only on its own second tap, so the first tap on PLAY did nothing. A tap on the picked story's pin now plays it.
 BRAND.push([/(\b[\w$]+\.value===([\w$]+))&&[\w$]+===\2(?=\?[\w$]+\(\2,[\w$]+\.currentTarget\.querySelector\((["'`])\.pin-thumb\3\)\))/g, '$1/*ga-play-first-tap*/']);
+// 12-31: a tap on an air quality dot only drew a ring round it; its card opened from the Context list alone. The tap now opens that same card, through the engine's own openContextCard.
+BRAND.push(
+  [/([\w$]+\.setParams\(\{station:([\w$]+\.(?:station|reading))\.id\}\))/g, '($1,globalThis.gaCard?.({layerId:"air-quality",id:$2.id})/*ga-air-card*/)'],
+  [/function ([\w$]+)(?=\([\w$]+\)\{(?:(?!function)[^\n]){0,220}\[contextCard\] the card could not open)/g, 'globalThis.gaCard=$1;$&'],
+);
+// 12-31: over Alaska the Context panel said "None in view" under 18 visible earthquakes. The engine boxes a view by its four corners, but far north (or south) a wide view reaches
+// further poleward in the middle than at the corners. The box now reaches the highest point of a great circle through them; what is on screen is still decided by the engine's own screen edges.
+export const bowedView = (r) => {
+  const half = (r.east - r.west + 360) % 360 / 2, rad = Math.PI / 180;
+  const bow = (lat) => half < 90 ? Math.atan(Math.tan(lat * rad) / Math.cos(half * rad)) / rad : 90 * Math.sign(lat);
+  return { ...r, north: Math.max(r.north, bow(r.north)), south: Math.min(r.south, bow(r.south)) };
+};
+BRAND.push([/([\w$]+)(?=\?\?\{west:-180,south:-90,east:180,north:90\})/g, (_, r) => `(${r}&&(${bowedView})(${r})/*ga-view-top*/)`]);
 // Credits worded as each provider's row in data/source-permissions.json asks (inbox audit 12-24). The credit text is in backticks in the built script.
 BRAND.push(
   // OpenStreetMap: on the Streets view its credit sat only in the closed drawer; put it on the map line, as Esri's is
@@ -324,7 +337,8 @@ export const HIDE_AI_BUTTONS = '#gev-voice-button,#gev-chat-button,.entity-card_
 // owner 12-20: the engine's first-load Stories promo (#hPop, inside #gev-stories) covers the layer panel title; on a phone about 40% of the screen. The Stories button stays.
 // the Stories screens draw the engine's eye inline (svg.eye), not from a file: hide its shapes and show our logo in its place
 // 12-23: without that key the Local news section is only a key notice; with one section left, hide the switch.
-export const HIDE_NEWS_SECTIONS = '.news-readout__field:has(>.news-readout__sections){display:none!important}';
+// 12-31: without a Mapillary token its button was red, did nothing, and told visitors to add a key. The engine marks a photo source so only while its key is missing or refused, so it is back with a token.
+export const HIDE_NEWS_SECTIONS = '.news-readout__field:has(>.news-readout__sections){display:none!important}[data-chip-id^="sl-provider-"].chip-error{display:none!important}';
 export const OUR_MARK = 'svg.eye>*{visibility:hidden}svg.eye{background:url(/logo.svg) center/contain no-repeat}';
 // 12-22 (rule 6): on a phone the engine squeezes the Data Layers box, so its rows spill out under Tools and Authoring. Let the box be as tall as its list.
 // 12-22: the full-height box left the inner list a scroll box with nothing to scroll that still held every swipe (overscroll contain).

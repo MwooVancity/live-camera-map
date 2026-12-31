@@ -98,6 +98,8 @@ function configDifferences() {
   if (LAYER_CHECK_CSS.includes('.close-up-map__credit--imagery')) out.push('fix:card-map-credit');
   if (LAYER_CHECK_CSS.includes('#cesiumContainer') || rebrand('{return e>0&&e<=A?e/2:0}').includes('ga-map')) out.push('fix:map-above-sheet');
   if (/ga-fire/.test(rebrand('e._standIn?null:v(t.drawHit);c?_(c):i||T(); c({kind:`fire`,id:x});'))) out.push('fix:fire-tap');
+  if (rebrand('L.setParams({station:a.reading.id})').includes('ga-air-card')) out.push('fix:air-station-card');
+  if (rebrand('c=t??{west:-180,south:-90,east:180,north:90};').includes('ga-view-top')) out.push('fix:view-top-counted');
   if (rebrand('{sighting:5e3,shipwreck:4e3,}').includes('ga-wreck')) out.push('fix:wreck-fly-to');
   if (rebrand('e.value===t&&g===t?n(t,x.currentTarget.querySelector(`.pin-thumb`)):0').includes('ga-play-first-tap')) out.push('fix:story-play-first-tap');
   if (STORIES_PHONE) out.push('fix:stories-phone-overlaps');
@@ -143,7 +145,7 @@ test('R1 + R2: every difference from the engine is listed, none stale', () => {
 });
 test('our own changes on top of the engine only go down (Mike 12-30: stay close to the repo): one in, one out; lower the number when one is deleted, never raise it', () => {
   const ours = Object.values(listed).filter((d) => ['broken', 'owner', 'brand'].includes(d.reason)).length;
-  assert.equal(ours, 67); // +3 on 12-31: a story shows the place it names, its words in a translated page, its Reload message; +2 on 12-31, fix:directions-coordinates and fix:route-in-view: nothing dead left to pay with, Mike is told (rule 6c); 12-31: + readable OFF buttons and source lines, "hospitals in London", what red means on GNSS Integrity, Radio and Space Missions in sight, rain radar says US and shows, Play on the time bar, the cloud picture, the lightning view, a news pin opens its link, "Somewhere in" for guessed news places, war labels need a war word, S2 reports: unverified, dated, sized (3), the red banner names the layer, Stories: PLAY on the first tap, no overlaps (2), air quality says zoom in; 12-30: + a tap on a name, the Directions form, a tap on fires, FLY TO on a wreck (rule 6c: nothing useful left to pay with). Mike is told
+  assert.equal(ours, 69); // +2 on 12-31: a tap on an air quality dot, things counted in the far north (nothing useful left to pay with); +3 on 12-31: a story shows the place it names, its words in a translated page, its Reload message; +2 on 12-31, fix:directions-coordinates and fix:route-in-view: nothing dead left to pay with, Mike is told (rule 6c); 12-31: + readable OFF buttons and source lines, "hospitals in London", what red means on GNSS Integrity, Radio and Space Missions in sight, rain radar says US and shows, Play on the time bar, the cloud picture, the lightning view, a news pin opens its link, "Somewhere in" for guessed news places, war labels need a war word, S2 reports: unverified, dated, sized (3), the red banner names the layer, Stories: PLAY on the first tap, no overlaps (2), air quality says zoom in; 12-30: + a tap on a name, the Directions form, a tap on fires, FLY TO on a wreck (rule 6c: nothing useful left to pay with). Mike is told
 });
 test('every refused camera prefix is one the engine makes, and the engine has no camera of 511WI or 511 Alaska (both forbid it)', () => {
   const engine = [...files('gev/server/providers/cctv/'), 'gev/server/providers/cctv.js'].map(read).join('\n');
