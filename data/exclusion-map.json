@@ -177,14 +177,15 @@
     {
       "id": "bundled-unknown",
       "title": "Bundled snapshots with unknown permission (UCS satellites, imaging sensors, CCTV ground heights)",
-      "mechanism": "bundled data files under /src/",
+      "mechanism": "bundled data files, served by the finished build under /assets/ (/src/ is closed since 12-30)",
       "routes": [
         {
-          "route": "/src/data/local_data/{ucs_satellites,imaging_sensors,cctv_ground_heights}/*.json",
+          "route": "/assets/{ucs_satellites,imaging_sensors,cctv_ground_heights}-<hash>.json",
           "evidence": "gev/src/data/ucsSatellites.js:17, imagingSensors.js:17 (runtime fetch); gev/server/providers/cctv/groundHeights.js:7 (disk read only)"
         }
       ],
       "probePaths": [
+        "/assets/cctv_ground_heights-AAAAAAAA.json",
         "/src/data/local_data/cctv_ground_heights/cctv_ground_heights.json"
       ],
       "proxyEnforced": true,

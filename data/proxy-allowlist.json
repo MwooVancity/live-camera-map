@@ -1,5 +1,5 @@
 {
-  "doc": "Everything not listed is denied by ops/proxy/nginx.allowlist.conf. `pattern` is matched (JS RegExp, anchored) against the raw request path + query. Keep in sync with the nginx map; tests/exclusion/exclusion.test.mjs checks both and tests/security/real-nginx.test.mjs sends every probe through the real nginx. `deny` is checked FIRST and beats every route (Session 4: restricted bundled assets that the open /src/ prefix would otherwise serve).",
+  "doc": "Everything not listed is denied by ops/proxy/nginx.allowlist.conf. `pattern` is matched (JS RegExp, anchored) against the raw request path + query. Keep in sync with the nginx map; tests/exclusion/exclusion.test.mjs checks both and tests/security/real-nginx.test.mjs sends every probe through the real nginx. `deny` is checked FIRST and beats every route (restricted data files that the open /assets/ route would otherwise serve; /src/ is closed since 12-30).",
   "defaultMethods": [
     "GET",
     "HEAD"

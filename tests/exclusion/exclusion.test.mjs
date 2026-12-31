@@ -285,6 +285,10 @@ test('addresses that only a dev server has, and files the build does not have, a
     assert.equal(jsonAllows(real.allow, 'GET', p), false, 'JSON allows ' + p);
   }
   assert.doesNotMatch(read('ops/monitoring/healthcheck.mjs'), /'\/(src|@id|@vite)\//, 'a health check asks for a file the build does not have');
+  // 12-31: two descriptions still called /src/ open and the bundled files served from there
+  assert.doesNotMatch(real.allow.doc, /open \/src\//);
+  const packs = real.map.groups.find((g) => g.id === 'bundled-unknown');
+  assert.ok(packs.routes.every((x) => x.route.startsWith('/assets/')) && packs.probePaths.includes('/assets/cctv_ground_heights-AAAAAAAA.json'), 'the bundled packs are served from /assets/, so that is where the refusal is tried');
 });
 // B15: GEV's own test fixtures (a proprietary TomTom/OpenFreeMap tile capture) are not needed over HTTP and stay closed.
 test('B15 /src/data/fixtures/ is denied by nginx and by the JSON mirror', () => {
