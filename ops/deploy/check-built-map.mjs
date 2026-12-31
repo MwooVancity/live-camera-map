@@ -16,6 +16,7 @@ export const MUST_MATCH = [
   /\.news-readout__field:has\(>\.news-readout__sections\)\{display:none/,
   /ga-alpr-empty/, // an empty plate-reader tile (404) must not drop the whole view
   /\/\*ga-map-above-sheet\*\//, // on a phone the map slides up with the sheet; without this the engine lifts a followed thing twice
+  /\/\*ga-animal-kept\*\//, // on a phone a tapped animal keeps its card
   /\/\*ga-reading\*\//, // a gauge card says Reading, not Index
   /inline:!0\}\/\*ga-osm-inline\*\//, // the OpenStreetMap credit is on the map line in the Streets view
 ];

@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { TOUR_JS, HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, KEYBOARD_TABS, sidewaysPhone, BRAND, PRIVACY_LINK, ABOUT_LINK, NO_PICTURE, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE, allowPinchZoom, PHONE_HELP_JS, deferEngine, PHONE_CUTS, LAYER_CHECK_CSS, sharpGlobe } from '../../ops/deploy/rebrand-dist.mjs';
+import { TOUR_JS, HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, KEYBOARD_TABS, sidewaysPhone, BRAND, PRIVACY_LINK, ABOUT_LINK, NO_PICTURE, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE, PHONE_HELP_JS, deferEngine, PHONE_CUTS, LAYER_CHECK_CSS, sharpGlobe } from '../../ops/deploy/rebrand-dist.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8').replace(/\r\n/g, '\n');
@@ -31,7 +31,7 @@ function configDifferences() {
   if (SIDEWAYS_FIXES.includes('has-results')) out.push('fix:sideways-search');
   if (SIDEWAYS_FIXES.includes('.locale-picker-popup{') && SIDEWAYS_FIXES.includes('#hStories{')) out.push('fix:sideways-menus');
   if (PHONE_BRIDGE) out.push('fix:phone-bridge-view');
-  if (allowPinchZoom('<meta name="viewport" content="a, maximum-scale=1" />').includes('content="a"')) out.push('fix:pinch-zoom');
+  if (rebrand('if(!l.value||c.contains(P.target))return;e.clearSightingSelection()}').includes('ga-animal-kept')) out.push('fix:animal-card-kept');
   if (rebrand('{id:"command-dock",class:"ui-scroll",').includes('role:')) out.push('fix:aria-and-headings');
   if (deferEngine('<script src="/cesium/Cesium.js">').includes('defer')) out.push('fix:fast-first-picture');
   if (PHONE_HELP_JS.includes('ga-no-map')) out.push('fix:no-map-message');

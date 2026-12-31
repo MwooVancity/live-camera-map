@@ -104,6 +104,9 @@ for (const [old, now] of [['Loading Google 3D Tiles', 'Loading the map...'], ['I
 // 12-23 (finger test): the card calls every `value` "Index" (an air-quality word), so a river level read "INDEX 4.46".
 BRAND.push([/(basin:([\w$]+)\((["'`])Basin\3\),value:\2\()(["'`])Index\4\)/g, '$1"Reading"/*ga-reading*/)']);
 BRAND.push([/\b([\w$]+)>0&&\1<=[\w$.]+\?\1\/2:0(?=\})/g, '0/*ga-map-above-sheet*/']); // LAYER_CHECK_CSS moves the whole map instead
+// 12-30: on a phone, tapping an animal opens the Context sheet under the finger; the tap's own click then lands on the sheet's backdrop, and the engine's
+// animal card took any click off the map as "close", so the panel said Nothing selected. A click on the backdrop or in the panel now keeps the animal; the card's X (no id) still closes it.
+BRAND.push([/if\(!([\w$]+)\.value\|\|([\w$]+)\.contains\(([\w$]+)\.target\)\)return;(?=[^}]{0,160}\.clearSightingSelection\(\)\})/g, 'if(!$1.value||$2.contains($3.target)||$3.target.closest?.(".entity-card__close,#mobile-sheet-backdrop,#right-context-rail")?.id/*ga-animal-kept*/)return;']);
 BRAND.push([/\(\(([\w$]+)=([\w$]+)\.pins\)==null\?void 0:\1\.length\)>0&&\2\.pins\.every\(\(?([\w$]+)\)?=>\3\.precision===(["'`])country\4\)/g, '!1/*ga-news-pins*/']);
 // Credits worded as each provider's row in data/source-permissions.json asks (inbox audit 12-24). The credit text is in backticks in the built script.
 BRAND.push(
@@ -116,8 +119,6 @@ BRAND.push(
   [/Satellites \(TLEs and SATCAT\): CelesTrak \(/g, 'Orbital data from CelesTrak ('],
   [/City of Austin, TX — (?=<a href="https:\/\/data\.austintexas)/g, 'City of Austin, TX, Austin Transportation &amp; Public Works — '],
 );
-// the engine stops pinch zoom, so small text cannot be enlarged
-export const allowPinchZoom = (html) => html.replace(/(<meta name="viewport" content="[^"]*?),\s*maximum-scale=1(?![\d.])/, '$1');
 export function rebrand(text) { return BRAND.reduce((s, [re, to]) => s.replace(re, to), text); }
 // 12-21: translated text still said GEV. Only in the language files, and only inside a translated value ("english":"value"):
 // keys must keep matching the code, and an all-caps setting name such as GEV_PREFER_CODEX_OAUTH is not the brand.
@@ -309,7 +310,6 @@ export function rebrandDist(dir) {
     const html = readFileSync(index, 'utf8');
     if (!html.includes('id="ga-privacy"')) writeFileSync(index, html.replace('</body>', `${PRIVACY_LINK}${ABOUT_LINK}</body>`));
   }
-  if (existsSync(index)) writeFileSync(index, allowPinchZoom(readFileSync(index, 'utf8')));
   if (existsSync(index)) writeFileSync(index, deferEngine(shareTags(readFileSync(index, 'utf8'))));
   // owner 12-16: our logo, never the engine's eye (SPEC S28)
   const OUR_LOGO = new URL('../../site/public/logo.svg', import.meta.url);

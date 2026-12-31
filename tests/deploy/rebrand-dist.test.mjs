@@ -315,7 +315,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` urlTemplate,tileSize:128, k(e)?2:Math.min(t,Math.max(1,Number( &&!/^news:(country|hotspot|developing):/.test(e) /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` urlTemplate,tileSize:128, k(e)?2:Math.min(t,Math.max(1,Number( &&!/^news:(country|hotspot|developing):/.test(e) /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-animal-kept*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/';
 
 test('weak layers: sharp overlay tiles, no empty news card; the engine still has each', () => {
   const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
@@ -643,4 +643,25 @@ test('on a phone a tapped thing is not hidden behind its own card: the map slide
   const gev = (p) => readFileSync(new URL('../../gev/' + p, import.meta.url), 'utf8');
   assert.match(gev('src/ui/followAboveSheet.js'), /return cover > 0 && cover <= MAX_COVER \? cover \/ 2 : 0;/);
   assert.match(gev('src/ui/mobileShell.js'), /writeVar\('--mobile-sheet-cover', `\$\{Math\.round\(cover\)\}px`\)/);
+});
+
+test('a tapped animal keeps its card: the click that ends the tap, or one in the panel, does not close it; the X and any other click do', () => {
+  // the engine's outside-click rule, as built
+  const built = '(P=>{var q;if(!l.value||c.contains(P.target))return;const B=In(n);B&&(P.target===B||(q=B.contains)!=null&&q.call(B,P.target))||e.clearSightingSelection()})';
+  const run = (code, nearest) => {
+    let closed = false;
+    const target = { closest: (sel) => (nearest && sel.split(',').includes(nearest) ? { id: nearest[0] === '#' ? nearest.slice(1) : '' } : null) };
+    new Function('l', 'c', 'In', 'n', 'e', 'return ' + code)({ value: {} }, { contains: () => false }, () => null, null, { clearSightingSelection: () => { closed = true; } })({ target });
+    return closed;
+  };
+  assert.equal(run(built, '#mobile-sheet-backdrop'), true); // the engine's fault
+  const ours = rebrand(built);
+  assert.equal(run(ours, '#mobile-sheet-backdrop'), false);
+  assert.equal(run(ours, '#right-context-rail'), false);
+  assert.equal(run(ours, '.entity-card__close'), true);
+  assert.equal(run(ours, null), true);
+  const gev = (p) => readFileSync(new URL('../../gev/' + p, import.meta.url), 'utf8');
+  assert.match(gev('src/ui/wildlifeSightingCard.js'), /if \(!selected\.value \|\| host\.contains\(event\.target\)\) return;/);
+  assert.match(gev('src/ui/mobileShell.js'), /target\?\.id === 'mobile-sheet-backdrop'/);
+  assert.match(gev('src/ui/views/panels/EntityCard.vue'), /class="entity-card__close"/);
 });

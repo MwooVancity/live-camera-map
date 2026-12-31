@@ -60,7 +60,7 @@
 "env:LIVEUAMAP_API_KEY=": {"reason":"licence","why":"keyed news source, no agreement: GDELT only"},
 "env:WORLDNEWSAPI_KEY=": {"reason":"licence","why":"keyed news source, no agreement: GDELT only"},
 "env:GEV_NEWS_ORIGIN=": {"reason":"licence","why":"keyed news source, no agreement: GDELT only"},
-"fix:pinch-zoom": {"reason":"broken","why":"the engine page blocked pinch zoom, so small text could not be enlarged"},
+"fix:animal-card-kept": {"reason":"broken","why":"12-30: on a phone the click that ends a tap on an animal landed on the sheet it had just opened, and the engine took that as closing the animal: the panel said Nothing selected, with no name, date or link; a click on the backdrop or in the panel now keeps it"},
 "fix:sideways-layer-list": {"reason":"broken","why":"on a sideways phone the layer sheet showed about one row"},
 "fix:sideways-search": {"reason":"broken","why":"on a sideways phone the top buttons sat over the search suggestions"},
 "fix:sideways-menus": {"reason":"broken","why":"on a sideways phone the language menu opened off the top of the screen and the Stories button sat on the layer list"},
