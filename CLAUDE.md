@@ -5,14 +5,13 @@ layers or pages (plan.md item 7b is the one exception); only broken, legal or se
 
 1. THE LOCAL ENGINE IS THE TRUTH: where our map differs, we are wrong. It may differ only for safety, brand, no-key, or a licence that
    forbids it even with no ads or income, or the engine's own screen is broken (rule 6), or Mike asked for it, each listed in data/engine-differences.json. Never edit a test to pass it.
-2. TEST BY USING each layer on the live map, phone first then desktop: on from its row, go where it has data, tap a thing, press
-   every button, tab, filter and slider, off. Not used = "could not test". "Test the layers" means exactly this, as a LOST first-time visitor: a screenshot at each step,
-   taps only on what is visible, never knowing where buttons are (owner 12-22). Judge each step on helpfulness: did the visitor get something useful? "It loaded" is not a pass. All layers before go-live; new, changed or differing
-   layers after an engine update.
-   After an engine update also: use the
-   `lost-visitor-test` skill on what changed. No layer is ready without a looked-at phone and desktop picture beside the engine
-   (`node ops/reports/side-by-side.mjs <id>`; engine: `npm --prefix gev run dev`, port 5173, `.env` keys in its environment,
-   never written into `gev/`). Say when a test was not done.
+2. TEST BY USING each layer on the live map, as a LOST first-time visitor, phone first then desktop: on from its row, go where it has data, tap a thing, press
+   every button, tab, filter and slider, off. Taps only on what is visible; a screenshot at each step, looked at. Not used = "could not test", said by name.
+   THE QUESTION (Mike 12-30: "check for bugs where I would give you shit"): would he, impatient, on his phone, call this broken, ugly or wrong within ten seconds? Yes = a bug,
+   ours or the repo's. "It loaded" is not a pass. Method and the traps that got past us: skill `lost-visitor-test`. A bug Mike finds himself becomes a trap there the same day.
+   A fix is passed by a fresh person looking at before and after pictures, asking what got worse; never by whoever made it.
+   Which layers: all before go-live; the new or changed ones after an engine update, beside the engine (`node ops/reports/side-by-side.mjs <id>`;
+   engine: `npm --prefix gev run dev`, port 5173, `.env` keys in its environment, never written into `gev/`).
 3. LIVE since 12-23 (Mike: "go do live, index all the pages"): the map and Sources/About/Privacy are listed. Never un-list without Mike.
 4. Owner 12-24: a provider that issues us an API key has said yes, even if its general terms ask for written consent (paid stays off). Owner 12-23: an unclear licence stays ON; for licence reasons, off only if the provider says paid or forbids the use (non-commercial: on only while no ads).
    Every source has a row in data/source-permissions.json quoting its terms. Read the newest row before calling a licence closed or unknown.
@@ -20,7 +19,7 @@ layers or pages (plan.md item 7b is the one exception); only broken, legal or se
 5. Never commit secrets. Never retry a 429/403. Never replace good data with empty or partial. Never show "God's Eye".
 6. STAY CLOSE TO THE REPO (HARD, Mike 12-30: "I don't want to deviate too much from the GitHub repo"; replaces 12-22 "fix everything"). Our own additions caused many of our bugs. So:
    a. Every bug: say first "ours" or "repo", with the file and line or a picture of the untouched engine. Ours: delete or shrink OUR change first; never patch a patch twice, take it out.
-   b. A fault of the repo stays as it is and is listed for Mike, unless a visitor is stuck or misled. Only then we fix it on our side (never in gev/), in data/engine-differences.json, with a check.
+   b. A fault of the repo stays as it is and is listed for Mike, unless a visitor is stuck or misled, or rule 2's question says yes. Only then we fix it on our side (never in gev/), in data/engine-differences.json, with a check.
    c. One in, one out: the count of our own changes (42 on 12-30) may only go down; a test holds the number from the first deletion on. A new idea of mine is not a reason; Mike asking is, and he is told what it moves away from.
    d. After every engine update, look at each of our fixes beside the untouched engine: fixed upstream or matching nothing = deleted the same day.
    e. Found bugs are worked one by one, worst first, in a written list. Done = a picture of it right on the live site. None is skipped or dropped without a reason Mike can read. "Tested" names the layer and the picture.
