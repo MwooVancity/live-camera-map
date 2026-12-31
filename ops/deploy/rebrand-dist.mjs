@@ -124,6 +124,9 @@ BRAND.push(
     '$10/*ga-overlay-row*/,...$4&&(globalThis.__godsEyeView?.viewer?.camera?.positionCartographic?.height>$3?{status:"zoom-in",statusMessage:$2.zoomHint}:{loadingLabel:$2.what})'],
   [/(\bempty:(!\(!([\w$]+)\|\|\3\.unavailable\|\|\3\.storms\.length\)))(?=\})/g, '$1,loadingLabel:$2?"No active tropical cyclone warnings":""/*ga-no-storms*/'],
 );
+// 12-31: air quality said "Worldwide" over a globe with one green dot, or none over India: from far out the engine loads the stations nearest the middle of the map first, on a small hourly budget.
+// Above 3,000 km the row now says the engine's own "Coverage limited — zoom in" (it has it in every language); closer it is as before.
+BRAND.push([/(\.map\(([\w$]+)=>)\2\.sourceLabel\|\|\2\.network\)/g, '$1$2.worldwide&&globalThis.__godsEyeView?.viewer?.camera?.positionCartographic?.height>3e6?$2.network+" · Coverage limited — zoom in"/*ga-aq-near*/:$2.sourceLabel||$2.network)']);
 // 12-30: a tap on a painted name went to whatever was drawn behind it: the red ASA384 opened ASA745, a dam's name nothing. The engine lets a label take the tap only for bases.
 // Now the label on top opens its own thing, wherever that is drawn; when that thing cannot be found, or a card on top has its own click, the tap stays the engine's.
 export const labelTap = (at, lens, query) => { try {

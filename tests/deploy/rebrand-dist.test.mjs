@@ -313,7 +313,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-news-kind*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-unverified*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-news-kind*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-unverified*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/';
 
 test('S2 GhostMaps: unverified said, no property owner named, no undated event under 7D, signs shrink far out', () => {
   const lines = new Function('c', `${rebrand('function L(e,t){return t.filter(({value:t})=>t!==e).map(({label:e,value:t})=>({label:e?c(e):\`\`,value:t}))}')};return L`)((s) => s);
@@ -818,6 +818,23 @@ test('wildlife from far out says zoom in, not "84,923 sightings in view" over a 
   const gev = (p) => readFileSync(new URL('../../gev/' + p, import.meta.url), 'utf8');
   assert.match(gev('src/layers/wildlifeSightings/controls.js'), /!state\.query &&\s+wildlifeEyeHeight\(state\.viewer\) > WILDLIFE_GRID_HEIGHT_METERS/);
   assert.match(gev('src/layers/wildlifeSightings/lifecycle.js'), /state\.band === 'global' \|\|/);
+});
+
+test('air quality from far out says zoom in, not Worldwide over a globe with one dot; closer the row is the engine\'s', () => {
+  const built = 'z.map(e=>e.sourceLabel||e.network).join(` · `)'; // as built in the map of 12-31
+  const aq = [{ network: 'OpenAQ', sourceLabel: 'OpenAQ · Worldwide', worldwide: true }];
+  const row = (code, km, z = aq) => { globalThis.__godsEyeView = km && { viewer: { camera: { positionCartographic: { height: km * 1000 } } } }; try { return new Function('z', 'return ' + code)(z); } finally { delete globalThis.__godsEyeView; } };
+  assert.equal(row(built, 23000), 'OpenAQ · Worldwide'); // the engine's fault
+  assert.equal(row(rebrand(built), 23000), 'OpenAQ · Coverage limited — zoom in');
+  assert.equal(row(rebrand(built), 300), 'OpenAQ · Worldwide');
+  assert.equal(row(rebrand(built), null), 'OpenAQ · Worldwide'); // before the map is up
+  assert.equal(row(rebrand(built), 23000, [{ network: 'National' }]), 'National');
+});
+test('the engine still names air quality Worldwide, and has the words we show instead in every language', () => {
+  const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
+  assert.match(gev('layers/airQuality/providers.js'), /sourceLabel: 'OpenAQ · Worldwide'/);
+  assert.match(gev('layers/airQuality/index.js'), /\.map\(\(entry\) => entry\.sourceLabel \|\| entry\.network\)/);
+  for (const lang of ['ar', 'de', 'es', 'fr', 'he', 'it', 'ja', 'pt', 'ru', 'sv', 'uk', 'zh-CN', 'zh-Hant']) assert.ok(JSON.parse(gev(`i18n/locales/${lang}.json`))['Coverage limited — zoom in'], lang);
 });
 
 test('a tap on a name on the map opens the thing with that name, not whatever is drawn behind the name', () => {

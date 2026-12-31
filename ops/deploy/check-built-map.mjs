@@ -31,6 +31,7 @@ export const MUST_MATCH = [
   /ga-in-sight/, // the panel opens at the playing station, not at flight counts
   /\/\*ga-wild-zoom\*\//, // far out the wildlife row says zoom in, not "84,923 in view" over one pin
   /\/\*ga-overlay-row\*\//, /\/\*ga-no-storms\*\//, // Sea Marks, Ski Pistes and Cyclones say why nothing shows
+  /\/\*ga-aq-near\*\//, // far out the air quality row says zoom in, not Worldwide over one dot
   /\/\*ga-no-empty-brief\*\//, // a ride opens on Live Signals, not on the Local page our proxy keeps empty
   /\.minDt=-300\/\*ga-no-standstill\*\//, // a plane first seen flies in the cockpit instead of standing still
   /\.now>1e12\?[\w$]+\.now:\/\*ga-mil-time\*\//, // military planes are dated by the feed, not by when our shared copy arrived
