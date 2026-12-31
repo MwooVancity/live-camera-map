@@ -67,6 +67,7 @@ export const MUST_NOT = [OLD_NAME, 'GEV news', 'Regional sample · 250 nm radius
 // What our style rules point at, looked for in the engine's own built files (our <style> in index.html would always match).
 export const TARGETS = ['scene-stop-btn', 'scene-controls', 'scene-panel-inner', 'scene-playback-mode', 'cockpit-position-readout', 'hud-bottom-right', 'sl-provider-', 'chip-error', 'ovClock', 'bhote-embedded-callout', 'stories-mode', 'data-cockpit-brief-index', 'cockpit-brief-auto', 'mobile-sheet-backdrop', 'data-place-picking', 'view-switcher', 'cockpit-help', 'mission-replay-overlay-callout', 'map-view-switch', 'cockpit-orbital-details', 'data-entity-cockpit-entry', 'gev-credits', 'cctv-preview__expand', 'close-up-map__credit--imagery', '--mobile-sheet-cover', 'cesiumContainer', 'world-overlay-root', 'close-up-map', 'entity-card__head', 'entity-hero'];
 
+MUST.push('/*ga-launch-near*/', '/*ga-launch-sites-stay*/', '/*ga-launch-dots*/'); // a tapped launch keeps the Earth big and the other launch dots
 MUST.push('/*ga-camera-let-go*/', '/*ga-video-in-view*/', '/*ga-compass*/'); TARGETS.push('docked-view'); // a closed or left camera gives its video place back; the compass points north
 
 TARGETS.push('gev-drawing', '__gevDrawTool', 'gev-screen-whiteboard', 'draw-hint'); // Draw on a phone

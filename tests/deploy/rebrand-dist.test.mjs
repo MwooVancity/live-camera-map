@@ -340,6 +340,27 @@ test('the built-map check catches the old name in every written form, not ids or
 
 const LANDED = '&&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-air-card*/ globalThis.gaCard= /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
 
+// the three pieces below are the engine's own, copied from the built script of 12-31
+test('a tapped launch: the whole orbit just fits, so the Earth stays big', () => {
+  const range = new Function('i', 'a', 'c', `const B=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y,p.z-q.z);let l=18e6;${rebrand('u=i.reduce((e,t)=>Math.max(e,B(a,t)),0);l=Math.max(u/Math.max(Math.sin(c),.1),18e6)').replace('u=', 'let u=')};return l`);
+  const pad = { x: 6378e3, y: 0, z: 0 }, ring = (r) => Array.from({ length: 361 }, (_, d) => ({ x: r * Math.cos(d * Math.PI / 180), y: r * Math.sin(d * Math.PI / 180), z: 0 }));
+  for (const [half, most] of [[11.2, 31e6], [9.3, 38e6]]) for (const orbit of [6928e3, 26560e3]) { // desktop and phone; 550 km up, and as high as GPS
+    const angle = half * Math.PI / 180, far = range(ring(orbit), pad, angle);
+    if (orbit < 7e6) assert.ok(far < most, `${half}: ${Math.round(far / 1e3)} km`);
+    const widest = Math.max(...ring(orbit).map((p) => Math.atan2(Math.abs(p.y), far + pad.x - p.x)));
+    assert.ok(widest <= angle + 1e-9 && widest > angle * 0.95, 'every point of the orbit is in view, and it fills the view');
+  }
+});
+test('with one launch open the dots of the others stay and can be tapped; their paths stay hidden', () => {
+  const items = [['a', 'rocket-launch:a'], ['b', 'rocket-launch:b'], ['a', 'rocket-orbit:a'], ['b', 'rocket-orbit:b']].map(([launchId, id]) => ({ launchId, id }));
+  const shown = (t) => { new Function('l', 't', rebrand('for(let e of l)e.isolated=t?e.launchId===t:e.id.startsWith(`rocket-launch:`)'))(items, t); return items.filter((e) => e.isolated).map((e) => e.id); };
+  assert.deepEqual(shown('a'), ['rocket-launch:a', 'rocket-launch:b', 'rocket-orbit:a']);
+  assert.deepEqual(shown(null), ['rocket-launch:a', 'rocket-launch:b']);
+  const seen = new Function('n', 'r', 's', 't', 'e', `return ${rebrand('n.overlays.missionAnchorVisible(r,s,t.launchId,e._selectedLaunchId)')}`);
+  const overlays = { missionAnchorVisible: (_eye, _at, id, selected = null) => !(selected && id !== selected) };
+  assert.equal(seen({ overlays }, 0, 0, { launchId: 'b' }, { _selectedLaunchId: 'a' }), true);
+});
+
 test('a train drawn far under the ground is put on it at once; an ordinary slope is still climbed slowly', () => {
   const built = 'let c=a;if(s&&Number.isFinite(s.h)){let e=O(s,{lat:n,lon:r}),t=s.q===0&&o>0||s.q<=1&&o>=2;if(e<=2e3&&!t){let t=Math.max(0,(i-s.at)/1e3),n=j*e+M*t;c=s.h+Math.max(-n,Math.min(n,a-s.h))}}return c';
   const drawn = (code, was, ground) => new Function('s', 'a', 'o', 'i', 'O', 'n', 'r', 'j', 'M', code)({ h: was, q: 3, at: 0 }, ground, 3, 15000, () => 0, 0, 0, 0.05, 0.5);

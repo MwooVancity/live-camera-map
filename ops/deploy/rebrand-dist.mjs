@@ -251,6 +251,15 @@ BRAND.push(
 );
 // FLY TO on a shipwreck stopped 4 km from it: nothing but blue. From 120 km (the engine's own distance for an earthquake) the coast is in the picture.
 BRAND.push([/(sighting:5e3,shipwreck:)4e3(?=,)/g, '$112e4/*ga-wreck-coast*/']);
+// 12-31 Space Missions (repo: gev/src/layers/launches). A tapped launch threw the map 69,000 to 84,000 km out: focusMission took the far end of the orbit, behind the Earth, as if it stood beside the launch site.
+// It now measures how far each point is off to the side and how far behind, so the same whole orbit fills the screen. And with one launch open the dots of all others were hidden and dead (isolateMission,
+// missionAnchorVisible): they stay and open; paths and names of the others stay hidden as before.
+BRAND.push(
+  [/(\.reduce\(\(([\w$]+),([\w$]+)\)=>Math\.max\(\2,)([\w$]+)\(([\w$]+),\3\)\),0\);([\w$]+)=Math\.max\(([\w$]+)\/Math\.max\(Math\.sin\(([\w$]+)\),0?\.1\),/g,
+    (_, head, _m, point, dist, pad, range, reach, half) => `${head}(gaFar=>{let gaUp=Math.hypot(${pad}.x,${pad}.y,${pad}.z),gaDown=gaUp-(${point}.x*${pad}.x+${point}.y*${pad}.y+${point}.z*${pad}.z)/gaUp;return Math.sqrt(Math.max(0,gaFar*gaFar-gaDown*gaDown))/Math.tan(${half})-gaDown})(${dist}(${pad},${point}))),0);${range}=Math.max(${reach}/*ga-launch-near*/,`],
+  [/(\.isolated=([\w$]+)\?([\w$]+)\.launchId===\2)(?=:\3\.id\.startsWith\((["'`])rocket-launch:\4\))/g, '$1||$3.id.startsWith($4rocket-launch:$4)/*ga-launch-sites-stay*/'],
+  [/(\.missionAnchorVisible\([\w$]+,[\w$]+,[\w$]+\.launchId),[\w$]+\._selectedLaunchId\)/g, '$1)/*ga-launch-dots*/'],
+);
 // 12-30: a plane first seen is drawn up to 300 s behind its report, but the engine flew it back only 60 s: until the clock caught up it stood still in the cockpit under LIVE TRACK, all visit long with our shared list. Both limits are 300 now.
 BRAND.push([/(\.minDt=-)60(?=,)/g, '$1300/*ga-no-standstill*/']);
 // 12-30: ours. The military list is one copy for 3 minutes (adsblol-key.mjs), and the engine dated it by when it arrived: the same spot looked new every 15 s, so a plane stood at 0 knots and then dashed.
