@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { TOUR_JS, HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, KEYBOARD_TABS, sidewaysPhone, BRAND, PRIVACY_LINK, ABOUT_LINK, NO_PICTURE, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE, PHONE_HELP_JS, deferEngine, PHONE_CUTS, LAYER_CHECK_CSS, READABLE_DIM, sharpGlobe, OPEN_PICTURES, LABEL_TAPS, EMPTY_BRIEF, STORIES_PHONE } from '../../ops/deploy/rebrand-dist.mjs';
+import { TOUR_JS, HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, KEYBOARD_TABS, sidewaysPhone, BRAND, PRIVACY_LINK, PRIVACY_CSS, ABOUT_LINK, NO_PICTURE, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE, PHONE_HELP_JS, deferEngine, PHONE_CUTS, LAYER_CHECK_CSS, READABLE_DIM, sharpGlobe, OPEN_PICTURES, LABEL_TAPS, EMPTY_BRIEF, STORIES_PHONE } from '../../ops/deploy/rebrand-dist.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8').replace(/\r\n/g, '\n');
@@ -44,8 +44,8 @@ function configDifferences() {
   if (read('ops/deploy/adsblol-key.mjs').includes('globalThis.fetch = withIdentity(')) out.push('brand:server-identity');
   if (PHONE_CUTS.includes('.visual-presets__chip.unavailable{display:none')) out.push('owner:dead-map-choices');
   if (PHONE_CUTS.includes('local-adsb') || rebrand(':r&&r!==c||i.length&&!i.includes(t.id)||').includes('ga-no-usb-row')) out.push('owner:phone-no-usb-radio');
-  assert.match(PHONE_CUTS, /\[data-mobile-sheet\] #ga-privacy\{[^}]*z-index:160\}/); // the engine's sheet backdrop is 155: below it a tap only closes the panel
-  assert.match(PHONE_CUTS, /#ga-privacy\{left:calc\(50% \+ 56px\);top:40px\}/); // sideways: Privacy sits beside Close, never on the panel's title
+  assert.match(PRIVACY_CSS, /:is\(#ga-privacy,#ga-about\)\{[^}]*z-index:160\}/); // the engine's sheet backdrop is 155: below it a tap only closes the panel
+  assert.match(PRIVACY_CSS, /#ga-privacy\{top:30px;inset-inline-start:calc\(50% \+ 56px\)\}/); // sideways: Privacy sits beside Close, never on the panel's title
   assert.match(read('ops/proxy/nginx.allowlist.conf'), /gzip_types [^;]*model\/gltf-binary/); // 3D models travel compressed
   if (read('ops/proxy/nginx.allowlist.conf').includes('https://static.cloudflareinsights.com')) out.push('owner:visit-counter');
   if (read('ops/proxy/nginx.allowlist.conf').includes('proxy_cache flights;')) out.push('owner:shared-planes');

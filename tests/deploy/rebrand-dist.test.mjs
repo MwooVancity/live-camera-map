@@ -525,7 +525,8 @@ test('phone pills hide over menus, mirror in Arabic, sideways list leaves the ma
   const m = await import('../../ops/deploy/rebrand-dist.mjs');
   const { readFileSync } = await import('node:fs');
   assert.match(m.PHONE_HELP_CSS, /body:has\(#loading-screen:not\(\.hidden\),#locale-picker\.is-open,/);
-  assert.match(m.PHONE_HELP_CSS, /html\[dir=rtl\] body\.mobile-shell #ga-privacy/);
+  assert.match(m.PHONE_HELP_CSS, /html\[dir=rtl\] body\.mobile-shell #ga-close\{left:auto;right:12px\}/);
+  assert.match(m.PRIVACY_CSS, /:is\(#ga-privacy,#ga-about\)\{inset:88px auto auto;inset-inline:112px auto;/); // mirrors by itself
   assert.match(readFileSync(new URL('../../site/src/layouts/Base.astro', import.meta.url), 'utf8'), /class="open-map" href="\/"/);
 });
 
@@ -536,7 +537,6 @@ test('every CSS string the built-map check requires is one we still write', asyn
   const must = readFileSync(new URL('../../ops/deploy/check-built-map.mjs', import.meta.url), 'utf8');
   const height = /--mobile-sheet-max-height:calc\(100dvh - (\d+)px\)/.exec(m.SIDEWAYS_FIXES);
   assert.ok(height && must.replaceAll('\\', '').includes(`--mobile-sheet-max-height:calc(100dvh - ${height[1]}px)`));
-  assert.match(m.PHONE_HELP_CSS, /\}html\[dir=rtl\] body\.mobile-shell #ga-privacy\{left:auto;right:72px\}@media/);
 });
 
 // 12-30: the sideways list pushed the required map credit off the top. Measured live: tab bar 58px, then the sheet, 6px gap, 16px credit line.
@@ -682,7 +682,7 @@ test('Google Analytics: late, no cookie in the EEA, UK and Switzerland, no ads, 
 });
 
 test('inbox audit 12-24: each provider credit is worded as its row asks, and the map has a contact link', async () => {
-  const { rebrand, ABOUT_CSS } = await import('../../ops/deploy/rebrand-dist.mjs');
+  const { rebrand } = await import('../../ops/deploy/rebrand-dist.mjs');
   assert.match(rebrand('{kind:`xyz`,url:a,tiling:`webMercator`,maxLevel:b,credit:Gne(Hne)}'), /credit:\{text:Hne,href:`https:\/\/www\.openstreetmap\.org\/copyright`,inline:!0\}/);
   assert.match(rebrand('(Iceland): road camera images, fetched live, from the '), /road camera list and images, accessed on \$\{new Date\(\)/);
   assert.equal(rebrand('Air-quality observations: <a href="https://openaq.org/" rel="noopener">OpenAQ</a>'), 'Air quality data: <a href="https://openaq.org/" rel="noopener">OpenAQ (openaq.org)</a>');
@@ -692,7 +692,6 @@ test('inbox audit 12-24: each provider credit is worded as its row asks, and the
   const d = mkdtempSync(join(tmpdir(), 'about-'));
   writeFileSync(join(d, 'index.html'), '<head></head><body></body>'); rebrandDist(d); rebrandDist(d);
   assert.equal(readFileSync(join(d, 'index.html'), 'utf8').split('<a id="ga-about" href="https://godsatlas.com/about/"').length, 2);
-  assert.doesNotMatch(ABOUT_CSS, /body\.mobile-shell:not\(\[data-mobile-sheet\]\)/, 'it must show with no panel open');
   rmSync(d, { recursive: true, force: true });
 });
 
@@ -895,12 +894,37 @@ test('a tap on a name on the map opens the thing with that name, not whatever is
   assert.match(gev('data/detection.js'), /row\.anchorX = candidate\.screenX;/);
 });
 
-test('Privacy and Close appear a moment after a phone card opens, so the tap that opened it cannot press them', async () => {
+test('on a phone Privacy and Contact show in the More panel only, side by side, never over the map or a card', async () => {
+  const m = await import('../../ops/deploy/rebrand-dist.mjs');
+  assert.match(m.PRIVACY_CSS, /body\.mobile-shell:not\(\[data-mobile-sheet="more"\]\) :is\(#ga-privacy,#ga-about\)\{display:none!important\}/);
+  // one place for both: no other phone rule of ours may put one of them back on the map
+  for (const name of ['ABOUT_CSS', 'PHONE_CUTS', 'PHONE_HELP_CSS', 'LAYER_CHECK_CSS']) assert.doesNotMatch(m[name], /mobile-shell[^{}]*#ga-(privacy|about)/, name);
+});
+
+test('the ship bridge view keeps the map credit on the bottom edge, off the ship name and details', async () => {
+  const { PHONE_BRIDGE } = await import('../../ops/deploy/rebrand-dist.mjs');
+  assert.equal(/cockpit-bridge #gev-credits\{([^}]*)\}/.exec(PHONE_BRIDGE)[1], 'bottom:max(6px,env(safe-area-inset-bottom))!important');
+});
+
+test('a card map keeps the engine height; only a satellite one, whose credit the engine cuts off, takes the full width', () => {
+  assert.doesNotMatch(LAYER_CHECK_CSS, /(entity-hero|close-up-map)[^{}]*\{[^}]*height:/);
+  assert.doesNotMatch(LAYER_CHECK_CSS, /:has\([^)]*\.close-up-map\)/);
+  assert.match(LAYER_CHECK_CSS, /#entity-card:has\(\.close-up-map__credit--imagery\)>:is\(\.entity-hero,\.entity-card__head\)\{grid-column:1\/-1!important\}/);
+  assert.match(LAYER_CHECK_CSS, /\.close-up-map__credit--imagery\{white-space:normal!important\}/);
+});
+
+test('the engine still names the More panel and still cuts off the satellite credit; gone upstream = delete or fix ours the same day', () => {
+  const engine = (p) => readFileSync(new URL('../../gev/src/ui/' + p, import.meta.url), 'utf8');
+  assert.match(engine('mobileShell.js'), /sheet: 'more', label: msg\('More'\)/);
+  assert.match(engine('views/panels/CloseUpMap.vue'), /\.close-up-map__credit--imagery \{[^}]*white-space: nowrap;/);
+});
+
+test('Close appears a moment after a phone card opens, so the tap that opened it cannot press it', async () => {
   const { PHONE_HELP_CSS } = await import('../../ops/deploy/rebrand-dist.mjs');
-  assert.match(PHONE_HELP_CSS, /@keyframes ga-late\{from,to\{visibility:hidden\}\}body\.mobile-shell\[data-mobile-sheet\] :is\(#ga-close,#ga-privacy\)\{animation:ga-late \.4s\}/);
+  assert.match(PHONE_HELP_CSS, /@keyframes ga-late\{from,to\{visibility:hidden\}\}body\.mobile-shell\[data-mobile-sheet\] #ga-close\{animation:ga-late \.4s\}/);
   // nothing later in our own styles may switch that animation off again
   const css = readFileSync(new URL('../../ops/deploy/rebrand-dist.mjs', import.meta.url), 'utf8');
-  assert.doesNotMatch(css, /#ga-(close|privacy)[^{}]*\{[^{}]*animation:(?!ga-late)/);
+  assert.doesNotMatch(css, /#ga-close[^{}]*\{[^{}]*animation:(?!ga-late)/);
 });
 
 test('Directions from the search opens its form, and on a phone the tap on the map sets the point instead of closing the form', () => {
