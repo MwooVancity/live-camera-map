@@ -472,6 +472,45 @@ test('phone finds: pinch zoom allowed, sideways list and search, bridge view, AR
   rmSync(d, { recursive: true, force: true });
 });
 
+// the three pieces below are the engine's own, copied from the built script of 12-31
+test('the X on a camera card lets that camera go, and only that one', () => {
+  const close = (now, card, enabled = true, docked = null) => { let gone = 0; const layers = new Map([['cctv', { module: { getUIState: () => ({ enabled, activeCameraId: now }), deactivateActiveCamera: () => { gone++; } } }]]);
+    new Function('t', 're', 'fe', 'n', 'document', `${rebrand('function me(n){var r,i;if(!re(n)&&!fe(n))return;let a=(r=t())==null||(r=r.layers)==null||(i=r.get)==null?void 0:i.call(r,n.layerId);try{let t=a==null?void 0:a.module;if(typeof(t==null?void 0:t.stopTracking)==\`function\`)t.stopTracking({})}catch{}}')};me(n)`)(() => ({ layers }), () => false, () => false, card, { querySelector: () => docked }); return gone; };
+  assert.equal(close('cam-1', { layerId: 'cctv', identity: { id: 'cam-1' } }), 1);
+  assert.equal(close('cam-2', { layerId: 'cctv', identity: { id: 'cam-1' } }), 0, 'another camera was picked meanwhile');
+  assert.equal(close('cam-1', { layerId: 'flights', identity: { id: 'cam-1' } }), 0);
+  assert.equal(close('cam-1', { layerId: 'cctv', identity: { id: 'cam-1' } }, false), 0, 'layer off');
+  assert.equal(close('cam-1', { layerId: 'cctv', identity: { id: 'cam-1' } }, true, {}), 0, 'docked: the dock plays the same video');
+});
+test('with no card open a camera video plays only while its picture is in view, and an open card or dock always keeps it', () => {
+  const plane = { cameraId: 'cam-1', mediaKey: 'url', video: true }, record = { camera: { id: 'cam-1' }, projection: plane }, state = { _enabled: true, _showProjection: true, _viewRecords: [record], _projectionEntities: [plane], _recordById: new Map([['cam-1', record]]) }; let low = true, released = false;
+  const stop = (r) => { r.video = null; }, start = (_, r, url) => { r.video = true; r.mediaKey = url; };
+  const layer = new Function('e', 'n', 'I', 'L', 'ne', 'xe', rebrand('let a={card:null,dock:null},o=e=>{var t,r,i,o;return!!((t=(r=n.model).isExplicitActiveCamera)!=null&&t.call(r,e))||a.card===e||a.dock===e||((i=(o=n.model).isPrefetchAltitudeAllowed)==null?void 0:i.call(o))!==!1},s=t=>e._showProjection&&o(t)||a.card===t||a.dock===t;function R(){for(let r of e._projectionEntities){var t;if(r.disposed||!(\`mediaKey\`in r))continue;let i=(t=e._recordById)==null?void 0:t.get(r.cameraId);if(!i||i.projection!==r)continue;if(!o(i.camera.id)){(r.video||r.mediaKey)&&(I(r),r.mediaKey=null);continue}let a=\`url\`;a!==r.mediaKey&&(I(r),L(i,r,a))}}function Se(t,r){var i;if(a[t]===r)return;a[t]=r;let o=n.selection.getActiveRecord();o&&e._enabled&&n.model.isVideoFeedCamera(o.camera)&&(s(o.camera.id)?ne(o):(i=o.projection)!=null&&i.video&&xe(o))}return{createCctvProjectionOverlayEntry:0,setVideoConsumer:Se,syncMediaSources:R}'))(state, { model: { isExplicitActiveCamera: () => true, isPrefetchAltitudeAllowed: () => low, isVideoFeedCamera: () => true }, selection: { getActiveRecord: () => record } }, stop, start, () => { if (released) start(null, plane, 'url'); released = false; }, () => { stop(plane); released = true; }); // the engine makes a released picture anew, one only stopped it leaves alone
+  const plays = (view, height = true) => { state._viewRecords = view; low = height; layer.syncMediaSources(); return Boolean(plane.video); };
+  assert.equal(plays([record]), true, 'the picture on the map is in view');
+  assert.equal(plays([]), false, 'moved away');
+  assert.equal(plays([record]), true, 'back again');
+  assert.equal(plays([record], false), false, 'zoomed out');
+  for (const surface of ['card', 'dock']) {
+    layer.setVideoConsumer(surface, 'cam-1');
+    assert.equal(Boolean(plane.video), true, `${surface} opened while the camera is out of view`);
+    assert.equal(plays([], false), true, surface);
+    layer.setVideoConsumer(surface, null);
+    assert.equal(Boolean(plane.video), false, `${surface} closed, nothing to see`);
+  }
+});
+test('the compass shows which way the top of the screen points, also after the slide to a tapped plane', () => {
+  const R = Math.PI / 180, needle = new Function('pose', `const pe=(r)=>r*180/Math.PI,fJ=(r)=>((r%(2*Math.PI))+2*Math.PI)%(2*Math.PI),pJ=(p)=>p,bt=(p)=>p;${rebrand('function V5r(e){var t;return pe(fJ((t=pJ(bt(e)))==null?void 0:t.heading))}')};return V5r(pose)`);
+  const pose = (lat, lon, heading, pitch, roll) => { const [a, b, h, p, r] = [lon, lat, heading, pitch, roll].map((d) => d * R), east = [-Math.sin(a), Math.cos(a), 0], north = [-Math.sin(b) * Math.cos(a), -Math.sin(b) * Math.sin(a), Math.cos(b)], sky = [Math.cos(b) * Math.cos(a), Math.cos(b) * Math.sin(a), Math.sin(b)];
+    const world = ([x, y, z]) => { const v = [0, 1, 2].map((i) => east[i] * x + north[i] * y + sky[i] * z); return { x: v[0], y: v[1], z: v[2] }; }, right = [Math.cos(h), -Math.sin(h), 0], up = [-Math.sin(p) * Math.sin(h), -Math.sin(p) * Math.cos(h), Math.cos(p)];
+    return { lat, lon, heading: h, direction: world([Math.cos(p) * Math.sin(h), Math.cos(p) * Math.cos(h), Math.sin(p)]), up: world(up.map((u, i) => u * Math.cos(r) + right[i] * Math.sin(r))) }; };
+  const off = (got, want) => Math.abs(((got - want + 540) % 360) - 180);
+  for (const heading of [0, 90, 200, 359]) for (const pitch of [-90, -85, -45, -10, 0, 30, 80]) assert.ok(off(needle(pose(37, -93, heading, pitch, 0)), heading) < 1e-6, `level camera ${heading} ${pitch}`);
+  // read on the live map after a tap on a plane: the engine's needle said 77
+  assert.ok(off(needle(pose(37.2, -93.29, 77, -85.3, 286.4)), 3.4) < 0.5);
+  assert.equal(needle({ heading: 1 }), 180 / Math.PI, 'a pose without its vectors keeps its heading');
+});
+
 test('phone layer list swipes: the inner list must not hold the swipe', async () => {
   const { PHONE_LAYER_LIST } = await import('../../ops/deploy/rebrand-dist.mjs');
   assert.match(PHONE_LAYER_LIST, /#data-toggles\{overflow:visible!important;overscroll-behavior:auto!important\}/);

@@ -75,6 +75,23 @@ export const PRIVACY_LINK = '<a id="ga-privacy" data-world-overlay-occluder href
 // Inbox audit 12-24: a provider had no way to reach us from the map. Its phone place is in PRIVACY_CSS.
 export const ABOUT_CSS = '#ga-about{position:fixed;right:170px;bottom:14px;z-index:20;padding:4px 6px;border-radius:6px;background:#000a;color:#fff;font:12px/16px sans-serif}:is(.ui-embed,.cockpit-mode,.scene-playback-mode,.recording-mode,.ui-clean-view,.stories-mode) #ga-about,body:has(#loading-screen:not(.hidden),#locale-picker.is-open,#gev-omnibar.has-results,.omnibar-has-results) #ga-about{display:none!important}';
 export const ABOUT_LINK = '<a id="ga-about" href="https://godsatlas.com/about/" data-world-overlay-occluder target="_blank" rel="noopener">Contact</a>';
+// 12-31 (engine: src/ui/entityContextBridge.js letGo, src/layers/cctv/projection.js videoNeeded): the X on a camera card hid the card and left its video running, and so did moving away. The engine plays two
+// videos at once for all visitors together, so that blocked the next one. The X now lets the camera go, as a tap on the empty map does; with no card open a video plays only while its picture is in view. A docked camera shares that video, so the X then leaves it alone.
+// all three places or none: who needs a video, the check at every change of view, and a card opened on a camera out of view
+export const videoInView = (code) => { const need = /([\w$]+)=([\w$]+)=>([\w$]+)\._showProjection&&([\w$]+)\(\2\)(?=\|\|)/.exec(code), sync = /function ([\w$]+)\(\)\{for\(let [\w$]+ of [\w$]+\._projectionEntities\)/.exec(code); if (!need || !sync) return code;
+  const [whole, needs, id, state, allowed] = need, model = /([\w$]+)\.model\)\.isPrefetchAltitudeAllowed/.exec(code)[1], stop = new RegExp(`if\\(!${allowed.replace('$', '\\$')}(?=\\([\\w$]+\\.camera\\.id\\)\\)\\{\\()`), open = new RegExp(`(${needs.replace('$', '\\$')}\\(([\\w$]+)\\.camera\\.id\\)\\?)([\\w$]+\\(\\2\\))(?=:)`);
+  return stop.test(code) && open.test(code) ? code.replace(whole, `${needs}=${id}=>${state}._showProjection&&${model}.model.isPrefetchAltitudeAllowed()&&${state}._viewRecords.some(gaCam=>gaCam.camera.id===${id})/*ga-video-in-view*/`).replace(stop, () => `if(!${needs}`).replace(open, (_, ask, _record, ensure) => `${ask}(${ensure},${sync[1]}())`) : code; };
+BRAND.push(
+  [/(function [\w$]+\(([\w$]+)\)\{var [\w$,]+;)(?=if\(![\w$]+\(\2\)&&![\w$]+\(\2\)\)return;let [\w$]+=\([\w$]+=([\w$]+)\(\)\)==null[^{}]{0,160};try\{let [^{}]{0,120}\.stopTracking\)==)/g, '$1if($2.layerId==="cctv"&&!document.querySelector(\'.docked-view[data-kind="camera"]\')){let gaCams=$3()?.layers?.get?.("cctv")?.module,gaNow=gaCams?.getUIState?.();gaNow?.enabled&&gaNow.activeCameraId===$2.identity?.id&&gaCams.deactivateActiveCamera()/*ga-camera-let-go*/}'],
+  [/\{card:null,dock:null\}[\s\S]{0,16000}?return\{createCctvProjectionOverlayEntry:/g, videoInView],
+);
+// 12-31 (engine: src/ui/cameraOrientationControls.js headingDegrees): a tap on a plane slides the map without turning it; looking almost straight down, the engine's compass then showed which way the view leans
+// (75 degrees on a north-up map). It now shows which way the top of the screen points; on a level camera the two are the same.
+export const screenHeading = (p) => { if (!p?.direction || !p.up || !Number.isFinite(p.lon + p.lat)) return p?.heading;
+  const a = p.lon * Math.PI / 180, b = p.lat * Math.PI / 180, { direction: d, up: u } = p, dot = (v, w) => v.x * w[0] + v.y * w[1] + v.z * w[2];
+  const e = [-Math.sin(a), Math.cos(a), 0], n = [-Math.sin(b) * Math.cos(a), -Math.sin(b) * Math.sin(a), Math.cos(b)], k = dot(d, [Math.cos(b) * Math.cos(a), Math.cos(b) * Math.sin(a), Math.sin(b)]), s = 1 - k * k;
+  return Math.atan2(s * dot(d, e) - k * dot(u, e), s * dot(d, n) - k * dot(u, n)); };
+BRAND.push([/(function [\w$]+\([\w$]+\)\{)var ([\w$]+);return ([\w$]+)\(([\w$]+)\(\(\2=([\w$]+\([\w$]+\([\w$]+\)\))\)==null\?void 0:\2\.heading\)\)\}/g, (_, head, _t, deg, norm, pose) => `${head}return ${deg}(${norm}((${screenHeading})(${pose})))/*ga-compass*/}`]);
 // 12-23 phone finds. Sideways the layer sheet showed about one row, and the top buttons sat over the search suggestions.
 // 12-31: Close, Privacy and Stories lay across the open list. The sheet now ends below one 52px strip, credit left, Close right; the engine's buttons there,
 // dead under its sheet backdrop anyway, and Stories are away until the panel closes.
