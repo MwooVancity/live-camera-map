@@ -148,6 +148,12 @@ BRAND.push([/([\w$]+\(([\w$]+)\(\),\{manualFloor:)([\w$]+)(\}\):[\w$]+===(["'`])
 // play starts at 1 h/s unless the visitor chose a speed.
 BRAND.push([/(if\([\w$]+\)return ([\w$]+)\.pause\(\);)if\(([\w$]+)\)return;((?:let|const) [\w$]+=([\w$]+)\(\);[^{}]*?\2\.play\(\{continuous:!0\}\)\},speed:[\w$]+,setSpeed\([\w$]+\)\{)/g,
   '$1let gaSpeed=()=>{$2.gaPicked||$2.getRate()!==1||$2.setRate(3600)};if($3){let gaSpan=$5(),gaNow=$2.wallNow();if(!gaSpan)return;let gaFrom=Math.max(gaSpan.start,gaNow-($2.follows("weather-radar")?36e5:216e5));gaSpeed();$2.seek(gaFrom);$2.play({continuous:!0});if(gaFrom<gaNow-6e4){let gaEnd=$2.subscribe(gaAt=>{(!gaAt.playing||gaAt.timeMs>=$2.wallNow())&&(gaEnd(),gaAt.playing&&$2.goLive())})}return}gaSpeed();$4$2.gaPicked=!0;/*ga-play*/']);
+// 12-30: Satellite clouds. "Clouds only" kept just the very brightest tops, so Global looked like no clouds at all; "Full" laid a flat 70% grey over the Earth, with a round hole
+// at the pole. The cut now sits where cloud starts in NOAA's pictures (brightness 160 to 191 of 255, was 168 to 217), and at Full what is not cloud is drawn at a fifth of the cloud's strength.
+BRAND.push([/-[\w$]+\)\/0?\.29999999999999993\)/g, '-.36)/.17/*ga-cloud-cut*/)']);
+BRAND.push([/(Number\.isFinite\(([\w$]+)\)\?)(Math\.max\(0,Math\.min\(100,\2\)\)\/100):1(?=[;}])/g, '$1.8+.2*$3/*ga-cloud-veil*/:1']);
+// 12-30: "View Americas & Pacific" aimed at the middle of the whole lightning area, which is open ocean off Mexico, with South America out of sight. It now shows both Americas.
+BRAND.push([/\{west:110,south:-25,east:0,north:80\}/g, '{west:-135,south:-45,east:-15,north:60}/*ga-lightning-view*/']);
 BRAND.push([/\(\(([\w$]+)=([\w$]+)\.pins\)==null\?void 0:\1\.length\)>0&&\2\.pins\.every\(\(?([\w$]+)\)?=>\3\.precision===(["'`])country\4\)/g, '!1/*ga-news-pins*/']);
 // 12-30: many fires lie on top of each other and a tap took whichever was drawn last (tap the 105 MW fire, read 14 MW). Now the strongest one centred under the finger (12 px), the one whose number is on the map.
 // By arithmetic, as the engine places its labels: asking the renderer for all fires at one spot froze a phone view for 3 s.

@@ -313,7 +313,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-no-empty-brief*/';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-no-empty-brief*/';
 
 test('weak layers: sharp overlay tiles; the engine still has them', () => {
   const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
@@ -1067,4 +1067,32 @@ test('the engine still has the time bar and radar rules those two repairs replac
   assert.match(gev('smartLayers/controller.js'), /: id === 'satellites',/);
   assert.match(gev('ui/layerNames.js'), /'weather-radar': msg\('Rain radar'\)/);
   assert.match(gev('layers/weather/index.js'), /RADAR_MANUAL_ALTITUDE_FLOOR = 0\.55;/);
+});
+
+test('satellite clouds: Clouds only shows ordinary cloud and no ground, Full lets the Earth show through', () => {
+  // the engine's cloud key, as built
+  const built = 'var o=.4,s=new Float64Array(256);for(let e=0;e<256;e++){let t=(e/255)**2.2,n=Math.max(0,Math.min(1,(t-o)/.29999999999999993));s[e]=n*n*(3-2*n)}function d(e){return Number.isFinite(e)?Math.max(0,Math.min(100,e))/100:1}';
+  const drawn = (code) => new Function(code + ';return(light,filter)=>1-d(filter)+s[light]*d(filter)')();
+  const cloud = 186, ground = 117; // NOAA global picture, 12-31 06:00 UTC: brightest 5% and the middle value
+  const theirs = drawn(built), ours = drawn(rebrand(built));
+  assert.ok(theirs(cloud, 100) < 0.3 && theirs(ground, 0) === 1); // the engine's two faults
+  assert.ok(ours(cloud, 100) > 0.8);
+  assert.equal(ours(ground, 100), 0);
+  assert.ok(ours(ground, 0) > 0.1 && ours(ground, 0) < 0.3);
+  assert.ok(ours(cloud, 0) > 0.8);
+  assert.ok(ours(ground, 0) > ours(ground, 50) && ours(ground, 50) > ours(ground, 100), 'the filter slider still works');
+  const gev = (p) => readFileSync(new URL('../../gev/' + p, import.meta.url), 'utf8');
+  const key = gev('src/layers/weather/infraredAlpha.js');
+  assert.match(key, /INFRARED_ALPHA_T0 = 0\.4;\s+export const INFRARED_ALPHA_T1 = 0\.7;/);
+  assert.match(key, /\? Math\.max\(0, Math\.min\(100, strength\)\) \/ 100\s+: 1;/);
+});
+
+test('the lightning button shows both Americas, not the open ocean', () => {
+  const view = (code) => new Function('return ' + code)(), middle = ({ west, east }) => (west + (east < west ? east + 360 : east)) / 2;
+  const built = '{west:110,south:-25,east:0,north:80}';
+  assert.equal(middle(view(built)) - 360, -125); // the engine's fault: off Mexico
+  const ours = view(rebrand(built));
+  assert.equal(middle(ours), -75);
+  assert.ok(ours.south <= -40 && ours.north >= 50);
+  assert.match(readFileSync(new URL('../../gev/src/layers/weather/index.js', import.meta.url), 'utf8'), /\? \{ west: 110, south: -25, east: 0, north: 80 \}/);
 });

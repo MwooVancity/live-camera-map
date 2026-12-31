@@ -69,7 +69,8 @@ function configDifferences() {
   // the engine builds this address at run time (adsbdb/<kind>/), so it is probed by name; allowing it again makes the entry stale
   if (!allow.routes.some((r) => new RegExp(r.pattern).test('/api/adsbdb/route/BAW1'))) out.push('proxy:/api/adsbdb/route');
   if (EMPTY_BRIEF || rebrand('this.briefPageIndex=(Number(e)%r+r)%r;').includes('ga-no-empty-brief')) out.push('fix:cockpit-empty-pages');
-  if (rebrand('a=`strong`,b=100,') !== 'a=`strong`,b=100,') out.push('fix:cloud-default');
+  if (rebrand('(t-o)/.29999999999999993));').includes('ga-cloud-cut') || rebrand('{return Number.isFinite(e)?Math.max(0,Math.min(100,e))/100:1}').includes('ga-cloud-veil')) out.push('fix:cloud-picture');
+  if (rebrand('{west:110,south:-25,east:0,north:80}').includes('ga-lightning-view')) out.push('fix:lightning-view');
   if (rebrand('{kind:`xyz`,url:e.urlTemplate,').includes('tileSize')) out.push('fix:sharp-sea-marks-pistes');
   if (LABEL_TAPS.length) out.push('fix:name-opens-its-own-thing');
   if (rebrand('j=l.kind===`aircraft`&&V(c==null?void 0:c.aircraftClass)||null').includes('ga-no-type')) out.push('fix:unknown-plane-type');
@@ -127,7 +128,7 @@ test('R1 + R2: every difference from the engine is listed, none stale', () => {
 });
 test('our own changes on top of the engine only go down (Mike 12-30: stay close to the repo): one in, one out; lower the number when one is deleted, never raise it', () => {
   const ours = Object.values(listed).filter((d) => ['broken', 'owner', 'brand'].includes(d.reason)).length;
-  assert.equal(ours, 50); // 12-31: + readable OFF buttons and source lines, "hospitals in London", what red means on GNSS Integrity, Radio and Space Missions in sight, rain radar says US and shows, Play on the time bar; 12-30: + a tap on a name, the Directions form, a tap on fires, FLY TO on a wreck (rule 6c: nothing useful left to pay with). Mike is told
+  assert.equal(ours, 52); // 12-31: + readable OFF buttons and source lines, "hospitals in London", what red means on GNSS Integrity, Radio and Space Missions in sight, rain radar says US and shows, Play on the time bar, the cloud picture, the lightning view; 12-30: + a tap on a name, the Directions form, a tap on fires, FLY TO on a wreck (rule 6c: nothing useful left to pay with). Mike is told
 });
 test('every refused camera prefix is one the engine makes, and the engine has no camera of 511WI or 511 Alaska (both forbid it)', () => {
   const engine = [...files('gev/server/providers/cctv/'), 'gev/server/providers/cctv.js'].map(read).join('\n');

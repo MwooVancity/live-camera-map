@@ -32,6 +32,8 @@ export const MUST_MATCH = [
   /\.now>1e12\?[\w$]+\.now:\/\*ga-mil-time\*\//, // military planes are dated by the feed, not by when our shared copy arrived
   /\/\*ga-radar-us\*\//, /\/\*ga-radar-far\*\//, // the rain radar says it is US only, and a hand-switched one is not faint from far up
   /\/\*ga-radar-past\*\//, /\/\*ga-play\*\//, // Play on the time bar moves the map, and the radar stays on in the past
+  /\/\*ga-cloud-cut\*\//, /\/\*ga-cloud-veil\*\//, // Satellite clouds: Clouds only shows clouds, Full is not a grey veil
+  /\/\*ga-lightning-view\*\//, // the lightning button shows the Americas, not open ocean
   /\/\*ga-reading\*\//, // a gauge card says Reading, not Index
   /inline:!0\}\/\*ga-osm-inline\*\//, // the OpenStreetMap credit is on the map line in the Streets view
 ];
