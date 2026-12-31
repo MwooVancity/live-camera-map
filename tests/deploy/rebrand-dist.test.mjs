@@ -1504,14 +1504,18 @@ test('a file that cannot be read says so on the map; a good or cancelled one doe
 
 test('Draw on a phone: the bar tells the next step, and Undo, Finish and Cancel do it; the map beside the sheet takes the taps', async () => {
   const { PHONE_DRAW_JS, PHONE_DRAW_CSS } = await import('../../ops/deploy/rebrand-dist.mjs');
-  let changed, tick, stopped = 0; const keys = [], classes = new Set(), made = [];
+  let changed, tick, started = 0, stopped = 0, finished = 0, shape = null, loaded; const keys = [], added = [], watched = [], classes = new Set(), made = [];
   const element = () => { const e = { children: [], dataset: {}, on: {}, append(c) { this.children.push(c); }, setAttribute() {}, addEventListener(t, f) { this.on[t] = f; } }; made.push(e); return e; };
-  const body = { classList: { contains: (c) => classes.has(c) }, append() {}, dispatchEvent: (e) => keys.push(e.key) };
-  const tool = { active: true, shape: 'area', session: { vertices: [] }, finish: async () => null, setActive(on) { this.active = on; } };
-  new Function('Cesium', 'window', 'document', 'KeyboardEvent', 'MutationObserver', 'setInterval', 'clearInterval', PHONE_DRAW_JS)({}, { __gevDrawTool: tool }, { body, createElement: element },
-    class { constructor(type, init) { this.key = init.key; } }, class { constructor(f) { changed = f; } observe() {} }, (f) => { tick = f; return 1; }, () => { stopped++; });
+  const body = { classList: { contains: (c) => classes.has(c) }, append: (e) => added.push(e), dispatchEvent: (e) => { keys.push([e.type, e.key, e.bubbles]); tool.session.vertices.pop(); } };
+  const tool = { active: true, shape: 'area', session: { vertices: [] }, finish: async () => { finished++; return shape; }, setActive(on) { this.active = on; } };
+  const run = (document) => new Function('Cesium', 'window', 'document', 'KeyboardEvent', 'MutationObserver', 'setInterval', 'clearInterval', 'addEventListener', PHONE_DRAW_JS)({}, { __gevDrawTool: tool }, document,
+    class { constructor(type, init) { Object.assign(this, init, { type }); } }, class { constructor(f) { changed = f; } observe(...to) { watched.push(to); } }, (f) => { tick = f; return ++started; }, (id) => { stopped = id; }, (type, f) => { loaded = [type, f]; });
+  const early = { body: null, createElement: element }, watch = [body, { attributes: true, attributeFilter: ['class'] }];
+  run(early); assert.deepEqual([watched, loaded[0]], [[], 'DOMContentLoaded'], 'read before the page has a body: it waits');
+  early.body = body; loaded[1](); assert.deepEqual(watched, [watch]);
+  run({ body, createElement: element }); assert.deepEqual(watched, [watch, watch], 'it notices Draw going on and off');
   changed(); assert.equal(made.length, 0, 'nothing on the map until Draw is on');
-  classes.add('gev-drawing'); changed();
+  classes.add('gev-drawing'); changed(); assert.deepEqual(added, [made[0]], 'the bar is on the page'); assert.equal(made[0].id, 'ga-draw');
   const [line, undo, finish, cancel] = made[0].children;
   const at = (shape, n) => { tool.shape = shape; tool.session.vertices = Array(n).fill(0); tick(); return [line.textContent, !undo.hidden, !finish.hidden]; };
   assert.deepEqual(at('area', 0), ['Tap 3 points on the map', false, false]);
@@ -1522,13 +1526,26 @@ test('Draw on a phone: the bar tells the next step, and Undo, Finish and Cancel 
   assert.deepEqual(at('rect', 1), ['Tap the opposite corner', false, false]);
   assert.deepEqual(at('free', 9), ['Lift your finger to finish', false, false]);
   line.textContent = 'translated'; tick(); assert.equal(line.textContent, 'translated', 'a page translated by the browser is not written over five times a second');
-  at('area', 3); undo.on.click(); assert.deepEqual(keys, ['Backspace']);
-  finish.on.click(); await new Promise((r) => setTimeout(r)); assert.match(line.textContent, /^No shape yet/, 'a shape the engine refuses is not silent');
+  at('area', 3); undo.on.click(); assert.deepEqual(keys, [['keydown', 'Backspace', true]], 'the engine listens higher up, so the key must bubble');
+  assert.equal(line.textContent, 'Tap 1 more point', 'the words follow the tap at once'); at('area', 3);
+  shape = {}; finish.on.click(); await new Promise((r) => setTimeout(r)); assert.equal(finished, 1); assert.equal(line.textContent, 'Tap Finish, or add more points', 'a finished shape is not called missing');
+  shape = null; finish.on.click(); await new Promise((r) => setTimeout(r)); assert.equal(finished, 2); assert.match(line.textContent, /^No shape yet/, 'a shape the engine refuses is not silent');
   assert.equal(at('area', 4)[0], 'Tap Finish, or add more points');
+  finish.on.click(); await new Promise((r) => setTimeout(r)); assert.match(line.textContent, /^No shape yet/);
   cancel.on.click(); assert.equal(tool.active, false);
-  classes.clear(); changed(); assert.equal(stopped, 1, 'no timer left running');
+  classes.clear(); changed(); assert.deepEqual([started, stopped], [1, 1], 'no timer left running');
+  classes.add('gev-drawing'); changed(); assert.equal(started, 2, 'the second drawing is followed too'); assert.equal(added.length, 1, 'with the same bar');
+  assert.equal(line.textContent, 'Tap Finish, or add more points', 'the last refusal is forgotten');
+  classes.clear(); changed(); assert.equal(stopped, 2);
   assert.ok(readFileSync(new URL('../../ops/deploy/rebrand-dist.mjs', import.meta.url), 'utf8').includes('${PHONE_DRAW_CSS}'), 'the page gets it');
   assert.match(PHONE_DRAW_CSS, /^#ga-draw\{display:none\}body\.mobile-shell\.gev-drawing #ga-draw\{/, 'never on a desktop');
+  const rules = PHONE_DRAW_CSS.split('}');
+  for (const rule of [
+    'body.mobile-shell.gev-drawing #ga-draw{position:fixed;z-index:158;left:50%;bottom:156px;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;padding:10px 12px;border-radius:16px;background:#000d;color:#fff;font:15px/20px sans-serif',
+    'body.mobile-shell.gev-drawing[data-mobile-sheet] #ga-draw{bottom:calc(var(--mobile-sheet-cover,0px) + 44px)', // above the open sheet, not under it
+    '#ga-draw button[hidden]{display:none', // no Finish before there is a shape
+    'body.mobile-shell #draw-hint{display:none', // the engine's hint speaks of keys a phone has not got
+  ]) assert.ok(rules.includes(rule), rule);
   assert.match(PHONE_DRAW_CSS, /body\.mobile-shell\.gev-drawing\[data-mobile-sheet="context"\] #mobile-sheet-backdrop\{visibility:hidden;transition:none\}/);
   assert.match(PHONE_DRAW_CSS, /body\.mobile-shell\[data-mobile-sheet="context"\] \.gev-screen-whiteboard\{translate:0 calc\(var\(--mobile-sheet-cover,0px\)\/-2\)\}/, 'a shape and its name slide together');
   assert.ok(PHONE_DRAW_CSS.endsWith('body.mobile-shell:is([data-mobile-sheet="layers"],[data-mobile-sheet="more"]) #ga-draw{display:none}'), 'never on Close, Privacy and Contact; last, so it wins');
