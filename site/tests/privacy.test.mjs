@@ -47,11 +47,10 @@ test('no external script, stylesheet, font, image, frame or media request', () =
   }
 });
 
-test('every external host found anywhere in the built site is named on the privacy page (today: none but Cloudflare, named there)', () => {
+test('every external host found anywhere in the built site is named on the privacy page (today: Cloudflare and Google Analytics, named there)', () => {
   const hosts = externalHosts(DIST);
   const missing = [...hosts].filter(([h]) => !privacy.includes(h));
   assert.deepEqual(missing.map(([h, f]) => `${h} in ${f}`), []);
-  assert.ok(privacy.includes('We set no cookies'), 'cookies: none'); // owner 12-13 removed Google Analytics
 });
 
 test('no page frames the map: the pages are text (12-21)', () => {
@@ -95,15 +94,16 @@ test('no ad network code in the built site; the check catches a planted tag', ()
   assert.ok(AD_CODE.test('<ins class="adsbygoogle" data-ad-slot="1">'));
 });
 
-// Owner 12-13: no analytics popup; Google Analytics removed, Cloudflare Web Analytics (cookie-free) only.
-test("no Google Analytics, no cookie banner: layout loads no Google script, privacy page says no cookies", () => {
-  const base = readFileSync(resolve("src/layouts/Base.astro"), "utf8");
-  assert.ok(!/googletagmanager|gtag|ga-consent|ga-ask/.test(base), "Google Analytics or its banner is back in the layout");
-  assert.ok(privacy.includes("We set no cookies and show no cookie banner") && !/Google Analytics/.test(privacy));
-});
-
-test('no analytics events are sent (owner 12-13: Google Analytics removed)', () => {
-  for (const f of walk(DIST).filter((x) => x.endsWith('.html'))) assert.ok(!/gtag|site_search'|globe_failed/.test(readFileSync(f, 'utf8')), f);
+// Mike 12-30: Google Analytics is back beside Cloudflare, still with no popup. What the file does is run in tests/deploy/rebrand-dist.test.mjs.
+test('every page carries our Google Analytics file once and no other Google code; no banner; the privacy page names it, its cookies and how to refuse', () => {
+  const visits = readFileSync(resolve('../ops/deploy/google-visits.js'), 'utf8').replaceAll('\r\n', '\n');
+  for (const f of walk(DIST).filter((x) => x.endsWith('.html') && readFileSync(x, 'utf8').includes('id="main"'))) {
+    const page = readFileSync(f, 'utf8').replaceAll('\r\n', '\n');
+    assert.equal(page.split(visits).length, 2, f);
+    assert.ok(!/gtag|googletagmanager\.com\/|ga-consent|ga-ask|site_search'|globe_failed/.test(page.replace(visits, '')), f);
+    assert.ok(!/no cookies/i.test(page), `${f}: says no cookies`);
+  }
+  for (const words of ['Google Analytics', '<code>_ga</code>', 'www.googletagmanager.com', 'google-analytics.com', 'Do Not Track', 'Global Privacy Control', 'tools.google.com/dlpage/gaoptout']) assert.ok(privacy.includes(words), words);
 });
 
 

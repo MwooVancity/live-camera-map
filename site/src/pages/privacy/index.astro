@@ -3,21 +3,25 @@ import Base from '../../layouts/Base.astro';
 import { SITE_NAME, CONTACT_EMAIL } from '../../config.mjs';
 import { MAP_BROWSER_HOSTS, MAP_LAYER_HOSTS } from '../../lib/privacy-facts.mjs';
 ---
-<Base title={`Privacy: what ${SITE_NAME} stores and loads`} description={`What this site sets in your browser, which outside hosts its pages contact, and what the map page adds. Checked 2026-12-24.`} route="/privacy/" crumbs={[{ name: 'Privacy', route: '/privacy/' }]}>
+<Base title={`Privacy: what ${SITE_NAME} stores and loads`} description={`What this site sets in your browser, which outside hosts its pages contact, and what the map page adds. Checked 2026-12-30.`} route="/privacy/" crumbs={[{ name: 'Privacy', route: '/privacy/' }]}>
   <h1>Privacy</h1>
   <ul>
-    <li>We set no cookies and run no ads.</li>
-    <li>Cloudflare counts visits; we see totals, not people.</li>
+    <li>We run no ads.</li>
+    <li>Cloudflare and Google Analytics count visits; we see totals, not names. Google sets a cookie, except in Europe (EEA, UK, Switzerland).</li>
+    <li>To refuse Google Analytics, turn on "Do Not Track" or Global Privacy Control in your browser.</li>
     <li>The map contacts other hosts for pictures and data; they see your IP address.</li>
   </ul>
-  <p class="meta">Checked against the site on 2026-12-24.</p>
+  <p class="meta">Checked against the site on 2026-12-30.</p>
   <details><summary>The full detail</summary>
 
   <h2>Our own pages</h2>
   <ul>
     <li>Our pages are text and load no globe. Road readings and camera pictures on the Iceland page come through our own host, so the road agency does not see you. The front page of this site forwards you to the map at <code>live.godsatlas.com</code> (the map engine, described below).</li>
-    <li>We set no cookies and show no cookie banner. Visits are counted only by Cloudflare Web Analytics (static.cloudflareinsights.com), which our host adds to every page; Cloudflare's documentation says it "does not collect or use your visitors' personal data" (developers.cloudflare.com/web-analytics/about, read 2026-12-03). Every other script, font and style comes from this site only. Other web addresses inside our pages are links you choose to click, and standard format identifiers (schema.org, w3.org, sitemaps.org), which are labels, not requests.</li>
-    <li>We run no advertising. Cloudflare Web Analytics counts page views by page address, referring site, country, browser, device type and operating system, without the query string; we see totals, not people.</li>
+    <li>Two services count visits, here and on the map. Cloudflare Web Analytics (static.cloudflareinsights.com), which our host adds to every page, sets no cookie and counts page views by page address, referring site, country, browser, device type and operating system.</li>
+    <li>Google Analytics (<code>www.googletagmanager.com</code>, <code>google-analytics.com</code>) gets one page view each time you open a page: the page's address and title, the address of the page that sent you (both cut before any "?" or "#", so never your place on the map; a campaign tag in a link may be kept), your browser, language and screen size, and a random visitor number. Like any host it sees your IP address, and works out your country and rough area from it.</li>
+    <li>Cookies: in the EU, Iceland, Liechtenstein, Norway, the UK and Switzerland, Google Analytics is told to set none, so the number is new at every page. Elsewhere it sets two, <code>_ga</code> and <code>_ga_JHTDLK1698</code>, kept for up to two years, so a returning browser is recognised. Google works out where you are. Its advertising features are switched off everywhere.</li>
+    <li>To refuse Google Analytics: turn on "Do Not Track" or Global Privacy Control in your browser and we never load it, or use a content blocker or <a href="https://tools.google.com/dlpage/gaoptout">Google's opt-out add-on</a>. Deleting this site's cookies removes the number. Everything works the same without it.</li>
+    <li>We run no advertising. Every other script, font and style comes from this site only. Other web addresses inside our pages are links you choose to click, and standard format identifiers (schema.org, w3.org, sitemaps.org), which are labels, not requests.</li>
   </ul>
 
   <h2>The map</h2>
@@ -26,21 +30,22 @@ import { MAP_BROWSER_HOSTS, MAP_LAYER_HOSTS } from '../../lib/privacy-facts.mjs'
   <ul>
     {MAP_BROWSER_HOSTS.map((h) => <li><code>{h.host}</code>: {h.what}</li>)}
     <li><code>static.cloudflareinsights.com</code>: Cloudflare's visit counter (page views, referring site, country, device type). It sets no cookie.</li>
+    <li><code>www.googletagmanager.com</code> and <code>google-analytics.com</code>: Google Analytics, loaded after the globe, as described above.</li>
   </ul>
   <p>These are contacted only if you turn the matching layer on, or pick the item named:</p>
   <ul>
     {MAP_LAYER_HOSTS.map((h) => <li><code>{h.host}</code>: {h.what}</li>)}
   </ul>
   <p>If you play a radio station, the sound comes straight from that broadcaster, which sees your IP address.</p>
-  <p>Each of those hosts sees your IP address and your browser's details, as any web server does. Other map layers you switch on inside the engine load tiles or data from that layer's own public provider; we have not audited every such host, so this list is not complete for layers you turn on. The map engine keeps its own settings in your browser's local storage; we found no code in it that writes cookies. Most layers (weather, hurricanes, fires, flights, ships, trains, buses, news, cameras, satellites, launches, shipwrecks, airspace and air quality) are fetched by our map server, so your browser does not contact those providers. If you ask for directions, our map server sends your two points to FOSSGIS, the OpenStreetMap routing service in Germany.</p>
+  <p>Each of those hosts sees your IP address and your browser's details, as any web server does. Other map layers you switch on inside the engine load tiles or data from that layer's own public provider; we have not audited every such host, so this list is not complete for layers you turn on. The map engine keeps its own settings in your browser's local storage; we found no code in the engine itself that writes cookies (Google Analytics is ours, not the engine's). Most layers (weather, hurricanes, fires, flights, ships, trains, buses, news, cameras, satellites, launches, shipwrecks, airspace and air quality) are fetched by our map server, so your browser does not contact those providers. If you ask for directions, our map server sends your two points to FOSSGIS, the OpenStreetMap routing service in Germany.</p>
 
   <h2>Hosting and logs</h2>
-  <p>The site is hosted on Cloudflare Pages. Like any web host, it receives your IP address and the page you request, and keeps server logs under its own policies, which we do not control. On 2026-11-29 we read the response headers of three pages of this site: the host set no cookie.</p>
+  <p>The site is hosted on Cloudflare Pages. Like any web host, it receives your IP address and the page you request, and keeps server logs under its own policies, which we do not control. On 2026-11-29 we read the response headers of three pages of this site: the host itself set no cookie.</p>
 
   </details>
 
   <h2>If this changes</h2>
-  <p>Ads or other analytics would be named here before they go live.</p>
+  <p>Ads or any other visit counter would be named here before they go live.</p>
 
   <h2>Contact</h2>
   <p>Write to <!--email_off--><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><!--/email_off-->. See also <a href="/about/">About and removal requests</a>.</p>

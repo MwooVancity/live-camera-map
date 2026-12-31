@@ -593,15 +593,56 @@ test('the built-map check and the phone check no longer expect the list to open 
   assert.ok(tap > 0 && tap < smoke.indexOf(`waitForSelector('body[data-mobile-sheet="layers"]`), 'the phone check must tap Layers before it waits for the list');
 });
 
-test('visits are counted without cookies: the map allows Cloudflare and nothing of Google, and shows no cookie bar', async () => {
-  const { readFileSync, existsSync } = await import('node:fs');
+// Mike 12-30: Google Analytics beside Cloudflare (it was Cloudflare only since 12-24). Only these two script hosts, and no cookie bar.
+test('visits: the map allows the two counters and nothing wider, and shows no cookie bar', async () => {
   const read = (f) => readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
-  const conf = read('ops/proxy/nginx.allowlist.conf');
-  assert.match(conf, /script-src 'self'\)[^\n]*https:\/\/static\.cloudflareinsights\.com/);
-  for (const f of ['ops/proxy/nginx.allowlist.conf', 'ops/deploy/rebrand-dist.mjs', 'site/src/layouts/Base.astro']) assert.doesNotMatch(read(f), /googletagmanager|ga-consent/, f);
+  const [, re, to] = /"~(\^\(\?<csp_head>[^"]+)" "(\$csp_head [^"]+)"/.exec(read('ops/proxy/nginx.allowlist.conf'));
+  const engine = "default-src 'self'; script-src 'self' blob:; img-src 'self'", { csp_head, csp_tail } = new RegExp(re).exec(engine).groups;
+  assert.equal(to.replace('$csp_head', csp_head).replace('$csp_tail', csp_tail), "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://www.googletagmanager.com blob:; img-src 'self'");
+  for (const f of ['ops/deploy/rebrand-dist.mjs', 'site/src/layouts/Base.astro']) assert.doesNotMatch(read(f), /googletagmanager|gtag|ga-consent/, `${f}: Google code lives in google-visits.js only`);
   assert.equal(existsSync(new URL('../../site/public/ga-consent.js', import.meta.url)), false);
-  const privacy = read('site/src/pages/privacy/index.astro');
-  assert.ok(privacy.indexOf('static.cloudflareinsights.com</code>') > privacy.indexOf('<h2>The map</h2>'), 'the map section must name the counter');
+  const map = read('site/src/pages/privacy/index.astro').split('<h2>The map</h2>')[1];
+  for (const host of ['static.cloudflareinsights.com', 'www.googletagmanager.com', 'google-analytics.com']) assert.ok(map.includes(`<code>${host}</code>`), `the map section must name ${host}`);
+  const d = mkdtempSync(join(tmpdir(), 'visits-'));
+  writeFileSync(join(d, 'index.html'), '<head></head><body></body>'); rebrandDist(d); rebrandDist(d);
+  assert.equal(readFileSync(join(d, 'ga-phone-help.js'), 'utf8').split('G-JHTDLK1698').length, 2, 'on the map, once');
+  rmSync(d, { recursive: true, force: true });
+});
+
+test('Google Analytics: late, no cookie in the EEA, UK and Switzerland, no ads, no position, one page view, never for robots or embeds', async () => {
+  const { VISITS_JS } = await import('../../ops/deploy/rebrand-dist.mjs');
+  const open = ({ href = 'https://live.godsatlas.com/?q=home#v=2&lat=51.5&lon=-0.1', nav = {}, framed = false, seconds = 0 } = {}) => {
+    const added = [], timers = [], onLoad = [], window = {};
+    window.top = framed ? {} : window;
+    const globe = { on: false }, loading = { classList: { contains: () => globe.on } };
+    const document = { readyState: 'loading', referrer: 'https://news.example/a?who=me#x', getElementById: () => loading, createElement: () => ({}), head: { appendChild: (s) => added.push(s) } };
+    new Function('window', 'document', 'navigator', 'location', 'addEventListener', 'setTimeout', VISITS_JS)(window, document, nav, new URL(href), (_, f) => onLoad.push(f), (f) => timers.push(f));
+    assert.equal(added.length, 0, 'nothing before the page has loaded');
+    onLoad.forEach((f) => f());
+    for (let i = 0; i < seconds; i++) timers.shift()?.();
+    const early = added.length; globe.on = true; timers.shift()?.();
+    return { added, early, window, calls: (window.dataLayer || []).map((a) => [...a]) };
+  };
+  const { added, early, window, calls } = open({ seconds: 5 });
+  assert.equal(early, 0, 'it waits for the globe');
+  assert.deepEqual(added.map((s) => [s.src, s.async]), [['https://www.googletagmanager.com/gtag/js?id=G-JHTDLK1698', true]]);
+  assert.equal(open({ seconds: 31 }).early, 1, 'a globe that never comes is still a visit');
+  assert.deepEqual(calls.map((c) => c.slice(0, 2).map(String)).map((c, i) => (i === 2 || i === 3 ? c[0] : c.join(' '))), ['consent default', 'consent default', 'set', 'js', 'config G-JHTDLK1698', 'event page_view'], 'consent first, then the settings, then one page view');
+  const [europe, world] = [calls[0][2], calls[1][2]], ads = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
+  const { region, ...denied } = europe;
+  assert.deepEqual(denied, { ...ads, analytics_storage: 'denied' });
+  assert.deepEqual(world, { ...ads, analytics_storage: 'granted' });
+  for (const c of 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH'.split(' ')) assert.ok(region.includes(c), c);
+  assert.deepEqual(calls[2][1], { send_page_view: false, page_location: 'https://live.godsatlas.com/', page_referrer: 'https://news.example/a', allow_google_signals: false, allow_ad_personalization_signals: false });
+  assert.doesNotMatch(JSON.stringify(calls), /lat=|q=home|who=me/);
+  assert.equal(calls[4].length, 2);
+  assert.deepEqual(Object.keys(calls[5][2]), ['send_to', 'event_callback']);
+  calls[5][2].event_callback();
+  assert.equal(window['ga-disable-G-JHTDLK1698'], true, 'off after the one page view, so nothing Google adds by itself is sent');
+  const none = [{ framed: true }, { href: 'https://live.godsatlas.com/?embed=1' }, { nav: { webdriver: true } }, { nav: { globalPrivacyControl: true } }, { nav: { doNotTrack: '1' } },
+    ...['http://localhost:5173/', 'http://127.0.0.1:8080/', 'https://worldtrafficcameras.pages.dev/'].map((href) => ({ href }))];
+  for (const visit of none) assert.equal(open({ ...visit, seconds: 31 }).window.dataLayer, undefined, JSON.stringify(visit));
+  assert.equal(open({ href: 'https://godsatlas.com/privacy/' }).added.length, 1, 'the text pages count too');
 });
 
 test('inbox audit 12-24: each provider credit is worded as its row asks, and the map has a contact link', async () => {

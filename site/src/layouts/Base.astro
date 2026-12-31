@@ -2,6 +2,7 @@
 import '../styles/terminal.css';
 import { SITE_NAME, SITE_URL, NOINDEX_ALL } from '../config.mjs';
 import { fitTitle, fitDesc } from '../lib/meta.mjs';
+import visits from '../../../ops/deploy/google-visits.js?raw';
 const { route, crumbs = [], noindex = false } = Astro.props;
 const title = fitTitle(Astro.props.title, SITE_NAME), description = fitDesc(Astro.props.description);
 const canonical = SITE_URL + route;
@@ -65,7 +66,8 @@ const ld = JSON.stringify({
     :global(section[data-block]) { margin-top:1.5rem; }
     footer { border-top:1px solid var(--line); margin-top:3rem; padding-top:1rem; padding-bottom:2rem; font-size:.9rem; color:var(--mut); }
   </style>
-  {/* Owner 12-13: no analytics popup; visits counted only by Cloudflare Web Analytics (cookie-free, added by the host). */}
+  {/* Owner 12-13: no analytics popup. Visits are counted by Cloudflare Web Analytics (added by the host) and, since 12-30, Google Analytics. */}
+  <script is:inline set:html={visits}></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -81,7 +83,7 @@ const ld = JSON.stringify({
     <slot />
   </main>
   <footer>
-    <p>Free. No ads, no cookies.</p>
+    <p>Free. No ads.</p>
     <nav class="foot" aria-label="Site"><a href="/iceland-ring-road/">Iceland Ring Road today</a><a href="/sources/">Sources &amp; licences</a><a href="/about/">About</a><a href="/privacy/">Privacy</a></nav>
   </footer>
 </body>

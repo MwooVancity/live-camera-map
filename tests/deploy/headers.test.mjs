@@ -76,6 +76,7 @@ export function headerProblems(text) {
 
 test('site/public/_headers is well formed and has the required headers', () => {
   assert.deepEqual(headerProblems(readFileSync(FILE, 'utf8')), []);
+  assert.match(readFileSync(FILE, 'utf8'), /; script-src 'self' 'unsafe-inline' https:\/\/static\.cloudflareinsights\.com https:\/\/www\.googletagmanager\.com\r?\n/); // exactly these, nothing wider
 });
 
 test('failing fixtures: each defect is caught', () => {
