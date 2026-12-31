@@ -1136,7 +1136,7 @@ test('the lightning button shows both Americas, not the open ocean', () => {
 
 test('a tapped news pin opens on the News tab, where its link is; every other tapped thing stays on Inspect', async () => {
   const built = 'const Un=(e)=>{let o=e.id,i,a;if(w.card===e.id)i=1;else w.select({layerId:e.layerId,id:o,...a?{vesselId:String(a)}:{},label:e.label||((i=e.properties)==null?void 0:i.name),lat:e.latitude,lon:e.longitude})};return Un';
-  const seen = [], tabs = [], hear = (e) => tabs.push(e.detail.list), settle = () => new Promise((r) => setTimeout(r, 5));
+  const seen = [], tabs = [], hear = (e) => { if (e.type === 'gev:context-show-view') tabs.push(e.detail.list); }, settle = () => new Promise((r) => setTimeout(r, 5));
   const tap = new Function('w', rebrand(built))({ async select(x) { seen.push(x.layerId); for (let i = 0; i < 5; i++) await null; tabs.push('inspect'); } }); // the engine opens Inspect a few microtasks after a pick (ContextView.vue)
   globalThis.addEventListener ??= () => {};
   const real = globalThis.dispatchEvent; globalThis.dispatchEvent = hear;
@@ -1144,6 +1144,7 @@ test('a tapped news pin opens on the News tab, where its link is; every other ta
     tap({ layerId: 'news', id: 2 }); assert.deepEqual(tabs, ['inspect'], 'nothing in the same breath as the tap'); await settle(); } finally { if (real) globalThis.dispatchEvent = real; else delete globalThis.dispatchEvent; }
   assert.deepEqual(seen, ['flights', 'news']); // the card itself still opens, one tab away
   assert.deepEqual(tabs, ['inspect', 'inspect', 'news']); // News has the last word, or Inspect would take the tab back
+  assert.match(readFileSync(new URL('../../gev/src/ui/contextEvents.js', import.meta.url), 'utf8'), /CONTEXT_SHOW_VIEW_EVENT = 'gev:context-show-view'/); // the engine still listens for this name
 });
 
 test('news known only to a state or country says "Somewhere in"; a town keeps its name', () => {
@@ -1165,6 +1166,14 @@ test('GDELT war labels need a war word in the headline; other sources and other 
   }
   // peaceful, though the engine or GDELT may call them war
   for (const t of ['Fireworks factory explosion kills nine', 'Explosion at fireworks warehouse', 'Ransomware attack shuts hospital', 'Swimmer survives shark attack', 'Man dies of heart attack at match', 'Crews battle blaze at warehouse', 'Bomb cyclone nears California', 'Bombshell report on mayor', 'Court battle over will ends', "New 'mog battle' advertised in Birmingham after TikTok video shows teens face off in city", "UK police issue warning as viral 'mog battles' descend on Britain's high streets"]) assert.equal(kind('strike', t), 'other', t);
+  // 12-31: one headline per word, that word the only war word in it, so no word can be lost unseen
+  const WAR = 'airstrike,airstrikes,air-strike,strike,strikes,missile,missiles,rocket,rockets,drone,drones,shelling,shelled,artillery,air raid,air raids,airraid,air-raid,war,army,military,troops,soldier,soldiers,forces,militant,militants,militia,militias,rebel,rebels,insurgent,insurgents,jihad,jihadists,terror,terrorists,terrorism,ceasefire,truce,houthi,houthis,hezbollah,hamas,gunmen,ambush,ambushed,bomb,bombs,bombed,bomber,bombers,bombing,bombings,bombard,bombardment,invasion,frontline,front line,front lines,clash,clashes,attack,attacks,attacked,attacker,attackers,attacking,explosion,explosions,blast,blasts,grenade,grenades,landmine,landmines,warplane,warplanes,fighting,battle for,battle in,battle near,battles around,battle rages,battle raged,battle raging,battle rage,heavy battle,fierce battles,pitched battle,gun battle,paramilitary,paramilitaries,invade,invades,invaded,invading,offensive,offensives,counteroffensive,counter-offensive,air defence,air defense,air defences,air-defence,airdefence,antiaircraft,anti-aircraft,shot down,shoot down,shoots down,shooting down,ataque,ataques,attaque,attaques,attacchi,attacco,angriff,angriffe,misil,misiles,missil,missili,explosion,explosión,combate,combates,combats,guerra,guerre,חיפה'.split(',');
+  for (const w of WAR) assert.equal(kind('strike', `Capital: ${w} overnight`), 'strike', w);
+  assert.equal(kind('strike', 'Capital: overnight'), 'other');
+  assert.equal(kind('strike', 'Trump Weighs Fresh Round of Iran Strikes'), 'strike');
+  // and one per peaceful phrase, each with a war word that only the phrase takes away
+  const PEACE = 'cyber attack,cyberattacks,ransomware attack,hacking attack,heart attack,panic attack,asthma attack,shark attack,dog attack,bear attack,knife attack,stabbing attack,sex attack,sexual attack,acid attack,arson attack,fireworks blast,firework shop explosions,blast at fireworks shop,explosions near firework shop,gas blast,gas explosions,boiler explosion,bomb cyclone,bomb cyclones,firefighters fighting smoke,fire fighter fighting smoke,crew fighting smoke,crews battle for hours,crews hear blasts and battled smoke,crews hear blasts and battles go on,crews hear blasts while battling smoke,fighting wildfires,fighting a bushfire,fighting the big blaze,fighting flames,fighting floods,fighting cancer,fighting disease,fighting crime,fighting corruption,fighting poverty,battle in cancer ward,battles war-linked cancer,battled war-linked cancer,battling war-linked cancer,legal battle for estate,court battles for estate,custody battle for son,election battle for mayor,political battle for votes,cancer battle in public,court fighting,offensive remark,offensive online comments,offensive post,offensive tweets,offensive joke,offensive language,offensive message'.split(',');
+  for (const p of PEACE) assert.equal(kind('strike', `Capital: ${p} overnight`), 'other', p);
   assert.equal(kind('strike', 'Missile attack after cyber-attack on Kyiv'), 'strike'); // the peaceful phrase goes, the war word stays
   assert.equal(kind('strike', 'Leaders meet', 'rss'), 'strike'); // no war word: only GDELT's labels are doubted
   assert.equal(kind(7, 'x'), 'other');
