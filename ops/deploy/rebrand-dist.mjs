@@ -80,6 +80,11 @@ export const PHONE_BRIDGE = 'body.mobile-shell #cesiumContainer{overflow:clip}@m
 // Screen readers: the dock had a label but no role, and the Context title skipped a heading level (attribute only, so its style stays).
 BRAND.push([/\{id:(["'`])command-dock\1,class:(["'`])ui-scroll\2,/g, '$&role:$1group$1,']);
 BRAND.push([/\{class:(["'`])view-context__title(?: view-context__title--place)?\1(?=\})/g, '$&,"aria-level":$12$1']);
+// 12-30: "hospitals in London" flew to a hospital in Kollam, India: the place service (Photon) matches the plural and the "in" against names. Asked for "hospital London" it
+// answers five hospitals in London. Only this word: hotels, museums and schools in a city are answered well as typed (asked 12-30).
+BRAND.push([/(\.searchParams\.set\((["'`])q\2,\s*String\([\w$]+\?\?(["'`])\3\))\)/g, '$1.replace(/^hospitals in (?=\\S)/i,"hospital ")/*ga-hospitals-in*/)']);
+// owner 12-24: a phone list does not show the USB-radio layer. Left out by the list's own filter (12-30): hidden with CSS, a search for it still counted a match and showed an empty heading.
+BRAND.push([/:(([\w$]+)&&\2!==[\w$]+\|\|([\w$]+)\.length&&!\3\.includes\(([\w$]+)\.id\)\|\|)/g, ':$4.id==="local-adsb"&&document.body.classList.contains("mobile-shell")/*ga-no-usb-row*/||$1']);
 // Sea Marks and Ski Pistes: symbols are drawn into 256 px tiles and were stretched over a phone screen. Asking one level deeper halves them.
 BRAND.push([/(kind:(["'`])xyz\2,url:[\w$]+\.urlTemplate,)/g, (_, spec) => `${spec}tileSize:128,`]);
 // News: a country with no exact spot was a numbered badge; tapping it opened no story (empty card, then a key notice, 12-23).
@@ -292,8 +297,8 @@ export const sharpGlobe = (s) => s.replace(/(\bterrainDetail: ?)0?\.(?:4|6|85)(?
 // 12-22: Android lays the keyboard over the page and the engine lifts only the search box, so the bottom tabs were under the keys. Lift the tabs too.
 export const KEYBOARD_TABS = '@media (min-height:501px){body.mobile-shell.mobile-keyboard-open #mobile-tab-bar{bottom:var(--mobile-keyboard-inset)}body.mobile-shell.mobile-keyboard-open:not(#_){--omnibar-dock-raised:calc(var(--mobile-keyboard-inset) + var(--mobile-tab-space) + 8px)!important}}';
 export const HIDE_STORIES_POPUP = '#gev-stories #hPop{display:none!important}';
-// owner 12-24 (ponytail cuts): map choices nobody can tap; on a phone, the USB-radio layer and a Privacy label where a name should be (it shows with any open panel).
-export const PHONE_CUTS = '.visual-presets__chip.unavailable{display:none!important}body.mobile-shell [data-layer-id="local-adsb"]{display:none!important}body.mobile-shell:not([data-mobile-sheet]) #ga-privacy{display:none!important}body.mobile-shell[data-mobile-sheet] #ga-privacy{left:150px;top:100px;z-index:160}html[dir=rtl] body.mobile-shell[data-mobile-sheet] #ga-privacy{left:auto;right:150px}@media (max-height:500px){body.mobile-shell[data-mobile-sheet] #ga-privacy{left:calc(50% + 56px);top:40px}html[dir=rtl] body.mobile-shell[data-mobile-sheet] #ga-privacy{left:auto;right:calc(50% + 56px)}}';
+// owner 12-24 (ponytail cuts): map choices nobody can tap; on a phone, a Privacy label where a name should be (it shows with any open panel).
+export const PHONE_CUTS = '.visual-presets__chip.unavailable{display:none!important}body.mobile-shell:not([data-mobile-sheet]) #ga-privacy{display:none!important}body.mobile-shell[data-mobile-sheet] #ga-privacy{left:150px;top:100px;z-index:160}html[dir=rtl] body.mobile-shell[data-mobile-sheet] #ga-privacy{left:auto;right:150px}@media (max-height:500px){body.mobile-shell[data-mobile-sheet] #ga-privacy{left:calc(50% + 56px);top:40px}html[dir=rtl] body.mobile-shell[data-mobile-sheet] #ga-privacy{left:auto;right:calc(50% + 56px)}}';
 // 12-30: the engine flies a tapped thing to the middle of the screen, where a phone's card then covers it. While the card sheet (Context) is open the map and its labels slide up by half
 // of what the sheet covers, so its middle is the middle of what still shows; the engine's own lift while following would then count twice (ga-map-above-sheet turns it off).
 // 12-30: the Directions form says to pick a point on the globe, but on a phone the tap hit the invisible sheet cover and only closed the form. While a pick is waiting the cover is gone,

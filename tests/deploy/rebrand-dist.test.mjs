@@ -313,7 +313,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-animal-kept*/ /*ga-wild-zoom*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-no-empty-brief*/';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-animal-kept*/ /*ga-wild-zoom*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-no-empty-brief*/';
 
 test('weak layers: sharp overlay tiles; the engine still has them', () => {
   const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
@@ -931,4 +931,23 @@ test('the engine still has the cockpit and replay faults we work around; gone up
   assert.match(gev('data/displayDelay.js'), /DISPLAY_DELAY_CAP_MS = 300_000;/); // ours equals the engine's longest delay
   assert.match(gev('sources/live/standalone.js'), /source: feedSource\(response, 'Military aircraft'\),\s+observedAtMs: now\(\) - /);
   assert.match(gev('ui/styles/layers.css'), /\.mission-replay-overlay-callout \{[^}]*white-space: nowrap;/);
+});
+
+// 12-30. Both strings below are copied from the built script on the live site.
+test('"hospitals in London" asks the place service for London\'s own; every other search goes as typed', () => {
+  const asked = (q) => new Function('e', 'u', `let i=new URL(u);${rebrand('i.searchParams.set(`q`,String(e??``))')};return i.searchParams.get('q')`)(q, 'https://photon.example/api/');
+  assert.equal(asked('hospitals in London'), 'hospital London');
+  assert.equal(asked('Hospitals in Paris, Texas'), 'hospital Paris, Texas');
+  for (const q of ['Paris in Texas', 'hotels in Paris', 'St Martin in the Fields', 'London', 'hospitals in ', 'hospitals', 'Royal hospitals in London']) assert.equal(asked(q), q);
+});
+
+test('on a phone the layer search does not count the hidden USB-radio row as a match; on a desktop the row stays', () => {
+  const body = 'let a=t.trim().toLocaleLowerCase(),o=new Set,s=[],c=``,l=0;for(let t of e)t.heading?(c=t.key,s.push({key:c,label:t.heading}),o.add(c)):r&&r!==c||i.length&&!i.includes(t.id)||n!==`all`&&n===`on`!==t.toggle.classes.active||a&&![t.name,t.englishName].join(` `).toLocaleLowerCase().includes(a)?o.add(t.key):(o.delete(c),l++);return{filtered:o,groups:s,shown:l}';
+  const search = (phone, query) => new Function('document', 'e', '{query:t,show:n,category:r,picked:i}', rebrand(body))(
+    { body: { classList: { contains: (c) => phone && c === 'mobile-shell' } } },
+    [{ heading: 'Movement', key: 'g' }, ...[['flights', 'Live Flights'], ['local-adsb', 'Local ADS-B']].map(([id, name]) => ({ id, key: id, name, englishName: name, toggle: { classes: {} } }))],
+    { query, show: 'all', category: '', picked: [] });
+  assert.deepEqual([search(true, 'ads-b').shown, search(true, 'ads-b').filtered.has('g')], [0, true], 'no match, no heading');
+  assert.equal(search(true, '').filtered.has('local-adsb'), true);
+  assert.deepEqual([search(true, 'flights').shown, search(false, 'ads-b').shown], [1, 1]);
 });

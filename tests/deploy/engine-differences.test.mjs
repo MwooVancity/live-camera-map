@@ -33,6 +33,7 @@ function configDifferences() {
   if (PHONE_BRIDGE) out.push('fix:phone-bridge-view');
   if (rebrand('if(!l.value||c.contains(P.target))return;e.clearSightingSelection()}').includes('ga-animal-kept')) out.push('fix:animal-card-kept');
   if (rebrand('{id:"command-dock",class:"ui-scroll",').includes('role:')) out.push('fix:aria-and-headings');
+  if (rebrand('r.searchParams.set("q",String(e??""))').includes('ga-hospitals-in')) out.push('fix:hospitals-in-a-city');
   if (READABLE_DIM.includes('--text-dim:')) out.push('fix:readable-dim-text');
   if (deferEngine('<script src="/cesium/Cesium.js">').includes('defer')) out.push('fix:fast-first-picture');
   if (PHONE_HELP_JS.includes('ga-no-map')) out.push('fix:no-map-message');
@@ -41,7 +42,7 @@ function configDifferences() {
   if (rebrand('Satellites (TLEs and SATCAT): CelesTrak (').startsWith('Orbital data')) out.push('fix:provider-credits');
   if (read('ops/deploy/adsblol-key.mjs').includes('globalThis.fetch = withIdentity(')) out.push('brand:server-identity');
   if (PHONE_CUTS.includes('.visual-presets__chip.unavailable{display:none')) out.push('owner:dead-map-choices');
-  if (PHONE_CUTS.includes('[data-layer-id="local-adsb"]{display:none')) out.push('owner:phone-no-usb-radio');
+  if (PHONE_CUTS.includes('local-adsb') || rebrand(':r&&r!==c||i.length&&!i.includes(t.id)||').includes('ga-no-usb-row')) out.push('owner:phone-no-usb-radio');
   assert.match(PHONE_CUTS, /\[data-mobile-sheet\] #ga-privacy\{[^}]*z-index:160\}/); // the engine's sheet backdrop is 155: below it a tap only closes the panel
   assert.match(PHONE_CUTS, /#ga-privacy\{left:calc\(50% \+ 56px\);top:40px\}/); // sideways: Privacy sits beside Close, never on the panel's title
   assert.match(read('ops/proxy/nginx.allowlist.conf'), /gzip_types [^;]*model\/gltf-binary/); // 3D models travel compressed
@@ -122,7 +123,7 @@ test('R1 + R2: every difference from the engine is listed, none stale', () => {
 });
 test('our own changes on top of the engine only go down (Mike 12-30: stay close to the repo): one in, one out; lower the number when one is deleted, never raise it', () => {
   const ours = Object.values(listed).filter((d) => ['broken', 'owner', 'brand'].includes(d.reason)).length;
-  assert.equal(ours, 45); // 12-31: + readable OFF buttons and source lines (fix:readable-dim-text); 12-30: + a tap on a name, the Directions form, a tap on fires, FLY TO on a wreck (rule 6c: nothing useful left to pay with)
+  assert.equal(ours, 46); // 12-31: + readable OFF buttons and source lines, "hospitals in London"; 12-30: + a tap on a name, the Directions form, a tap on fires, FLY TO on a wreck (rule 6c: nothing useful left to pay with)
 });
 test('every refused camera prefix is one the engine makes, and the engine has no camera of 511WI or 511 Alaska (both forbid it)', () => {
   const engine = [...files('gev/server/providers/cctv/'), 'gev/server/providers/cctv.js'].map(read).join('\n');
