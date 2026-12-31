@@ -540,12 +540,17 @@ test('every CSS string the built-map check requires is one we still write', asyn
 });
 
 // 12-30: the sideways list pushed the required map credit off the top. Measured live: tab bar 58px, then the sheet, 6px gap, 16px credit line.
-test('sideways, the map credit fits between the top of the screen and the Close button', async () => {
+// 12-31: Close, Privacy and Stories lay across the open list. Measured live: Close is 44px high, Privacy too.
+test('sideways, the map credit, Close and Privacy all fit above the open panel, and Stories is away', async () => {
   const m = await import('../../ops/deploy/rebrand-dist.mjs');
   const sheetTop = Number(/--mobile-sheet-max-height:calc\(100dvh - (\d+)px\)/.exec(m.SIDEWAYS_FIXES)[1]) - 58;
-  const close = Number(/#ga-close\{left:50%;top:(\d+)px/.exec(m.PHONE_HELP_CSS)[1]);
+  const sideways = (css, id) => /@media \(max-height:500px\)\{(.*)/.exec(css)[1].split(id + '{')[1].split('}')[0];
+  const close = sideways(m.PHONE_HELP_CSS, '#ga-close'), privacy = sideways(m.PRIVACY_CSS, '#ga-privacy'), px = (rule, side) => Number(new RegExp(side + ':(\\d+)px').exec(rule)[1]);
   assert.ok(sheetTop - 22 >= 0, 'credit cut off at the top');
-  assert.ok(sheetTop - 6 <= close, 'the button covers the credit');
+  assert.ok(px(close, 'top') + 44 <= sheetTop, 'Close lies on the panel');
+  assert.ok(px(privacy, 'top') + 44 <= sheetTop, 'Privacy lies on the panel');
+  assert.ok(px(privacy, 'right') >= px(close, 'right') + 91 && /left:auto/.test(close) && /left:auto/.test(privacy), 'both at the right, side by side: the credit is at the left');
+  assert.match(m.SIDEWAYS_FIXES, /body\.mobile-shell:is\(\[data-mobile-sheet\],:has\([^)]*\)\) :is\(#top-center-actions,#corner-actions,#locale-picker,#gev-stories\)\{visibility:hidden!important\}/);
 });
 
 test('the tagline key follows our English one and its translation stays in its own language, in both cases (12-31: Spanish read LIVE PLANES, SHIPS AND CAMERAS)', async () => {
@@ -567,14 +572,13 @@ test('Sources links are underlined and the language button is finger size', asyn
   assert.match(m.PHONE_TAP_SIZE, /\.locale-picker-button\{min-height:44px;min-width:44px;justify-content:center\}/);
 });
 
-test('sideways: language menu opens downward, Stories is away while a panel is open, and the engine still has what the CSS points at', async () => {
+test('sideways: language menu opens downward, and the engine still has what the CSS points at', async () => {
   const { SIDEWAYS_FIXES } = await import('../../ops/deploy/rebrand-dist.mjs');
   const gev = (p) => readFileSync(new URL('../../gev/' + p, import.meta.url), 'utf8');
   assert.match(SIDEWAYS_FIXES, /\.locale-picker-popup\{top:[^}]*bottom:auto!important/);
   // below 768px the engine's menu is a fixed bottom sheet: "top:100%" there put it under the screen; above, it must end over the tab bar
   assert.match(SIDEWAYS_FIXES, /@media \(max-width:767\.98px\)\{\.locale-picker-popup\{bottom:64px!important/);
   assert.match(SIDEWAYS_FIXES, /@media \(min-width:768px\)\{\.locale-picker-popup\{[^}]*max-height:calc\(100dvh - 168px\)/);
-  assert.match(SIDEWAYS_FIXES, /body\.mobile-shell\[data-mobile-sheet\] #hStories\{visibility:hidden\}/);
   assert.doesNotMatch(SIDEWAYS_FIXES, /#hStories\{position/);
   assert.match(gev('src/ui/mobileShell.js'), /dataset\.mobileSheet/);
   const all = readdirSync(new URL('../../gev/src/', import.meta.url), { recursive: true }).filter((f) => /\.(js|vue)$/.test(f) && !f.includes('test')).map((f) => gev('src/' + f.replaceAll('\\', '/'))).join('\n');
@@ -760,7 +764,9 @@ test('with a card open no label is lost: never under Close or Privacy, and on a 
   const at = (height, mobileSheet) => sides(300, 10, 100, 'auto', true, height, { body: { dataset: { mobileSheet } } });
   assert.deepEqual(at(390, 'context'), ['right', 'left']);
   assert.deepEqual([at(390, undefined), at(390, 'layers'), at(844, 'context')], Array(3).fill(['above', 'below']), 'everywhere else the engine decides');
-  assert.match(LAYER_CHECK_CSS, /@media \(max-height:500px\)\{body\.mobile-shell\[data-mobile-sheet="context"\] #ga-close\{left:12px;top:64px;/, 'Close leaves the middle, where the tapped thing is');
+  const m = await import('../../ops/deploy/rebrand-dist.mjs');
+  assert.match(m.PHONE_HELP_CSS, /@media \(max-height:500px\)\{body\.mobile-shell\[data-mobile-sheet\] #ga-close\{left:auto;right:12px;top:4px\}\}/, 'Close leaves the middle, where the tapped thing is');
+  for (const [name, css] of Object.entries(m)) if (typeof css === 'string' && name.endsWith('_CSS') && name !== 'PHONE_HELP_CSS') assert.doesNotMatch(css, /#ga-close[^{}]*\{[^}]*(left|right|top):/, name + ' places Close a second time');
   assert.ok(gev('src/overlays/worldOverlayChrome.js').includes("HOST_OCCLUDER_SELECTOR = '[data-world-overlay-occluder]'"), 'the engine still knows that mark');
 });
 
