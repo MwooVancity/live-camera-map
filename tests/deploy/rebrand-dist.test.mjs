@@ -350,7 +350,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-news-kind*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-unverified*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ translate:"no"/*ga-live-words*/ translate:"no"/*ga-live-words*/ :not(#gev-stories,#render-failure) /*ga-air-card*/ globalThis.gaCard= /*ga-view-top*/';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-news-kind*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-unverified*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ translate:"no"/*ga-live-words*/ translate:"no"/*ga-live-words*/ :not(#gev-stories,#render-failure) /*ga-air-card*/ globalThis.gaCard= /*ga-view-top*/ /*ga-ghost-accused*/ /*ga-ghost-names*/ /*ga-ghost-no-raw*/ /*ga-ghost-words*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/';
 
 test('S2 GhostMaps: unverified said, no property owner named, no undated event under 7D, signs shrink far out', () => {
   const lines = new Function('c', `${rebrand('function L(e,t){return t.filter(({value:t})=>t!==e).map(({label:e,value:t})=>({label:e?c(e):\`\`,value:t}))}')};return L`)((s) => s);
@@ -364,6 +364,54 @@ test('S2 GhostMaps: unverified said, no property owner named, no undated event u
   assert.match(rebrand('size:y.get(i)??B,scale:Math.min(1.5,Math.max(.35,(c.iconScale??1)*.7)),'), /scaleByDistance:\{near:2414016,nearValue:1,far:16093e3,farValue:\.35\}/);
   assert.equal(rebrand('`Event age: {days}d · undated kept`'), '`Event age: {days}d · undated places kept`');
   assert.equal(rebrand('undated markers are kept'), 'undated places are kept');
+});
+
+test('S2 GhostMaps: a report whose lines are all left out shows nothing, never its raw text', () => {
+  // the engine's report reader, as built in the map of 12-31
+  const built = 'function a6t(e){let t=String(e??``),n=[],r=[],i=e=>{for(let t of e.matchAll(/href="([^"]+)"/gi))r.push(t[1])};for(let{label:e,value:r,markup:a}of e6t(t))e&&!X3t.has(e.toLowerCase())&&(Y3t.has(r.toLowerCase())||(i(a),/^https?:\\/\\/\\S+$/i.test(r)||n.length<Z3t&&n.push({label:e,value:r.slice(0,Q3t)})));if(!n.length&&!r.length){let e=J3t(t);e&&n.push({label:``,value:e.slice(0,Q3t)}),i(t)}return{fields:n,links:r}}';
+  const plain = (h) => h.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  const rows = (h) => [...h.matchAll(/<tr><td>(.*?)<\/td><td>(.*?)<\/td><\/tr>/g)].map((m) => ({ label: m[1], value: plain(m[2]), markup: m[2] }));
+  const read = (code, html) => new Function('e6t', 'J3t', 'X3t', 'Y3t', 'Z3t', 'Q3t', code + ';return a6t')(rows, plain, new Set(['fid']), new Set(['']), 24, 600)(html);
+  const ours = rebrand(built), row = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`; // made-up names
+  const only = [`<table>${row('Suspect', 'Max Muster')}</table>`, `<table>${row('CrimeType', '')}${row('Notes', 'Anna B. Example attacks a shop')}</table>`, `<table>${row('Suspect Image', '<a href="https://x.test/max">photo</a>')}</table>`];
+  for (const html of only) assert.deepEqual(read(ours, html), { fields: [], links: [] }, html);
+  const onlyNames = built.replace('of e6t(t))', 'of e6t(t).filter((x)=>!/^suspect/i.test(x.label)))');
+  assert.match(read(onlyNames, only[0]).fields[0].value, /Max Muster/); // why: leaving the line out was not enough
+  assert.deepEqual(read(ours, 'Road closed <a href="https://x.test/a">more</a>'), { fields: [{ label: '', value: 'Road closed more' }], links: ['https://x.test/a'] });
+  assert.deepEqual(read(ours, `<table>${row('Type', 'Arson')}</table>`).fields, [{ label: 'Type', value: 'Arson' }]);
+});
+
+test('S2 GhostMaps: the list of accused places is not drawn, no note names a person, a note about a place stays', () => {
+  const read = new Function('els', `let r=[],T=(x)=>x,X=(o,k)=>o[k],v=(o)=>o.folder;${rebrand('for(let o of els){if(T(X(o,`visibility`))===`0`)continue;let q=1;r.push({folder:v(o).slice(0,120)})}')}return r`);
+  assert.deepEqual(read([{ folder: 'DomesticTerroristOrganizationTracker' }, { folder: 'KineticActivityTracker' }, { folder: 'x', visibility: '0' }]), [{ folder: 'KineticActivityTracker' }]);
+  const rows = new Function('t', 'S', 'E', 'e6', `let n=[];${rebrand('for(let{label:e,value:r,markup:a}of e6(t))e&&!S.has(e.toLowerCase())&&(E.has(r.toLowerCase())||n.push(r));')}return n`);
+  const show = (kind, ...cells) => rows(kind, new Set(['fid']), new Set(['null']), () => cells.map(([label, value]) => ({ label, value, markup: '' })));
+  // made-up names
+  for (const v of ['Anna B. Example attacks a shop', 'Suspect identified as Max Muster', 'Killed by Omar al-Example.']) assert.deepEqual(show('<td>AttackMotive</td>', ['Notes', v], ['AttackType', 'Arson']), ['Arson'], v);
+  assert.deepEqual(show('<td>CrimeType</td>', ['Suspect Name', 'x'], ['Suspect Image', 'y'], ['fid', '1'], ['Date', '1/2/2026']), ['1/2/2026']);
+  for (const v of ['IED found in city park.', 'Shooting at the Example High School', 'Riot near Example Street']) assert.deepEqual(show('<td>AttackMotive</td>', ['Notes', v]), [v]);
+  assert.deepEqual(show('<td>InstallationType</td>', ['Notes', '15th Army Aviation Brigade']), ['15th Army Aviation Brigade']); // a list of bases keeps its notes
+  // both sets of S2 rules on one card: what is left after the names are gone still says it is unverified and has no date
+  const card = new Function('c', `${rebrand('function L(e,t){return t.filter(({value:t})=>t!==e).map(({label:e,value:t})=>({label:e?c(e):\`\`,value:t}))}')};return L`)((s) => s);
+  assert.deepEqual(card('IED', show('<td>AttackMotive</td>', ['AttackType', 'Arson'], ['Notes', 'Suspect identified as Max Muster']).map((value) => ({ label: 'x', value }))).map((l) => l.value), ['Unverified S2 Underground report', 'not given', 'Arson']);
+});
+
+test('names instead of codes: S2 titles in words, an unnamed wreck or animal goes by what it is', () => {
+  const rec = new Function('n', 'c6', 'o', `return ${rebrand('[{name:n.name,folder:n.folder,...n.dateOnly?{}:{t:1}},n.folder&&o.push(c6(n.folder))][0]')}`);
+  assert.deepEqual(rec({ name: 'UkraineWarStrike', folder: 'KineticActivity', dateOnly: true }, (s) => s.replace(/([a-z])([A-Z])/g, '$1 $2'), []), { name: 'Ukraine War Strike', folder: 'Kinetic Activity' });
+  const keep = new Function('n', 'named', `let a=1,x=[0];return ${rebrand('!a||n&&(!/^\\d+$/.test(n)||x.some(()=>named))')}?n:'its kind'`);
+  assert.deepEqual([keep('emodnet:heritageshipwrecks.194', false), keep('inat:42', false), keep('123', false), keep('HMS B2', true), keep('news: a title', true)], ['its kind', 'its kind', 'its kind', 'HMS B2', 'news: a title']);
+});
+
+test('a transit card says one thing about its last report, keeps its lines whole, and a vehicle has its own name', () => {
+  const said = rebrand('n(r===`NO FIX`?`No recent fix`:r) "no-fix":H(`No recent fix`) "no-fix":{icon:`location_off`,label:()=>U(`No recent fix`)}');
+  assert.equal(said.includes('No recent fix'), false);
+  assert.equal(said.split('`Waiting for update`').length, 4);
+  const card = new Function('e', 't', 'n', 'r', `return ${rebrand('{id:String(e),position:t,variant:`selected`,title:n.title,details:n.details,accent:r,interactive:!1,anchorRadiusPx:9}')}`);
+  assert.deepEqual(card(1, 0, { title: 'a', details: ['Bus · MBTA · Boston, MA', 'Reported 10 min ago · shown 600 s behind', 'Last report: stopped at stop 74611 · many seats available', 'Shown at street level · depth not in the feed', 'One line without any place to break it in two'] }).details,
+    ['Bus · MBTA · Boston, MA', 'Reported 10 min ago · 600 s behind', 'Last report: stopped at stop 74611', 'many seats available', 'Shown at street level', 'One line without any place to break it in two']);
+  const name = new Function('c', 's', `return ${rebrand('{id:c.label||c.id||s.key,label:c.label||null}')}`);
+  assert.deepEqual([name({ id: '22/1200' }, {}).label, name({ id: 'y1', label: '1813' }, {}).label, name({}, { key: 'k' }).label], ['22/1200', '1813', null]);
 });
 
 test('weak layers: sharp overlay tiles; the engine still has them', () => {

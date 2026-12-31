@@ -25,6 +25,9 @@ export const MUST_MATCH = [
   /\/\*ga-fire-spot\*\//, /\/\*ga-fire-strongest\*\//, /\/\*ga-fire-view\*\//, // a tap takes the strongest fire under the finger and keeps the height
   /\/\*ga-air-card\*\//, /globalThis\.gaCard=/, // a tap on an air quality dot opens its card
   /\/\*ga-view-top\*\//, // the Context panel counts what is on screen in the far north too
+  /\/\*ga-ghost-accused\*\//, /\/\*ga-ghost-names\*\//, /\/\*ga-ghost-no-raw\*\//, // no S2 list of "terrorist" shops and homes, no named suspects
+  /\/\*ga-ghost-words\*\//, /\/\*ga-no-code-title\*\//, // names, not codes, as titles
+  /===(["'`])NO FIX\1\?[^:]*\/\*ga-one-report\*\//, /\/\*ga-whole-lines\*\//, /\/\*ga-vehicle-number\*\//, // a bus card that does not contradict itself, whole lines, vehicles told apart
   /\/\*ga-wreck-coast\*\//, // FLY TO on a wreck keeps the coast in the picture
   /\/\*ga-animal-kept\*\//, // on a phone a tapped animal keeps its card
   /\/\*ga-directions-form\*\//, // picking Directions in the search opens its From and To form

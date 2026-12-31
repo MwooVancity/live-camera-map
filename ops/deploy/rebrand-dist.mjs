@@ -210,6 +210,27 @@ BRAND.push(
 );
 // The same tap dropped the camera to 2 km over a bare field. It now keeps its height, as the engine does for a tapped ship or train (keepView); FLY TO still goes down.
 BRAND.push([/(\(\{kind:(["'`])fire\2,)(?=id:)/g, '$1keepView:!0/*ga-fire-view*/,']);
+// 12-31 S2 GhostMaps (repo): its "terrorist organization" list calls named shops, libraries, churches and a home, with addresses, safehouses. That list is not drawn at all.
+// In its lists of attacks and crimes a note that may name a person (two capitalised words that are not "at" or "near" a place) and the suspect's name and picture stay out; type, date and source stay.
+export const ghostNames = (label, value, report) => /^suspect/i.test(label) || (/AttackMotive|CrimeType|Event Type/.test(report) && /^notes$/i.test(label)
+  && /\p{Lu}[\p{L}'’-]*\p{Ll}[\p{L}'’-]* (?:\p{Lu}\. )?(?:al-)?\p{Lu}[\p{L}'’-]*\p{Ll}/u.test(value.replace(/\b(?:at|in|near|on|outside|inside|the) (?:the )?(?:\p{Lu}[\p{L}'’.-]* ?)+/gu, '')));
+BRAND.push(
+  [/(\)===(["'`])0\2)(\)continue;let [\s\S]{0,400}?folder:([\w$]+)\(([\w$]+)\)\.slice\(0,120\))/g, '$1||/terrorist ?organi/i.test($4($5))/*ga-ghost-accused*/$3'],
+  [/(\{label:([\w$]+),value:([\w$]+),markup:[\w$]+\}of [\w$]+\(([\w$]+)\)\))(?=\2&&![\w$]+\.has\(\2\.toLowerCase\(\)\)&&)/g, (_, loop, label, value, report) => `${loop}!(${ghostNames})(${label},${value},${report})/*ga-ghost-names*/&&`],
+  // a table with no line left to show printed its whole raw text instead, the names we had just left out included; free text (no table) still shows
+  [/if\((!([\w$]+)\.length&&!([\w$]+)\.length)\)\{(?=let ([\w$]+)=[\w$]+\(([\w$]+)\);\4&&\2\.push\(\{label:)/g, 'if($1&&!/<t[dh]\\b/i.test($5)/*ga-ghost-no-raw*/){'],
+);
+// 12-31: codes stood where names belong (repo): S2 titles as UkraineWarStrike (its own map card already spells them out), and an unnamed wreck or animal as emodnet:heritageshipwrecks.5439 (now Shipwreck, Sighting).
+BRAND.push(
+  [/name:([\w$]+)\.name,folder:\1\.folder,(?=\.\.\.\1\.dateOnly[\s\S]{0,900}?\1\.folder&&[\w$]+\.push\(([\w$]+)\(\1\.folder\)\))/g, 'name:$2($1.name),folder:$2($1.folder)/*ga-ghost-words*/,'],
+  [/(\|\|([\w$]+)&&\(!\/\^\\d\+\$)(\/\.test\(\2\))(\|\|[\w$]+\.some\()/g, '$1|^[a-z]+:$3/*ga-no-code-title*/$4'],
+);
+// 12-31 transit cards (repo): "No recent fix" stood over "Reported 1 min ago" (the engine means over 90 s), long lines were cut off, and vehicles without a fleet number were all called by their city.
+BRAND.push(
+  [/(===(["'`])NO FIX\2\?(?:[\w$]+\()?|"no-fix":(?:[\w$]+\(|\{icon:(["'`])location_off\3,label:\(\)=>[\w$]+\())(["'`])No recent fix\4/g, '$1$4Waiting for update$4/*ga-one-report*/'],
+  [/(id:String\([\w$]+\),position:[^{}]*?title:([\w$]+)\.title,details:\2\.details)(?=,accent:[\w$]+,interactive:!1,anchorRadiusPx:9)/g, '$1.flatMap((l)=>[...l.replace(" · shown "," · ").replace(" · depth not in the feed","").matchAll(/(.{1,36}|.+?)(?: · |$)/g)].map((m)=>m[1]))/*ga-whole-lines*/'],
+  [/(id:([\w$]+)\.label\|\|\2\.id\|\|[\w$]+\.key,label:\2\.label)\|\|null/g, '$1||$2.id||null/*ga-vehicle-number*/'],
+);
 // FLY TO on a shipwreck stopped 4 km from it: nothing but blue. From 120 km (the engine's own distance for an earthquake) the coast is in the picture.
 BRAND.push([/(sighting:5e3,shipwreck:)4e3(?=,)/g, '$112e4/*ga-wreck-coast*/']);
 // 12-30: a plane first seen is drawn up to 300 s behind its report, but the engine flew it back only 60 s: until the clock caught up it stood still in the cockpit under LIVE TRACK, all visit long with our shared list. Both limits are 300 now.
