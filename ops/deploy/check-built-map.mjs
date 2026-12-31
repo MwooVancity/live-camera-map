@@ -37,6 +37,9 @@ export const MUST_MATCH = [
   /\/\*ga-radar-past\*\//, /\/\*ga-play\*\//, // Play on the time bar moves the map, and the radar stays on in the past
   /\/\*ga-cloud-cut\*\//, /\/\*ga-cloud-veil\*\//, // Satellite clouds: Clouds only shows clouds, Full is not a grey veil
   /\/\*ga-lightning-view\*\//, // the lightning button shows the Americas, not open ocean
+  /\/\*ga-ghost-unverified\*\//, // S2 reports say they are unverified and name no property owner
+  /\/\*ga-ghost-undated\*\//, // an undated S2 event is not shown as this week's
+  /\/\*ga-ghost-size\*\//, // S2 signs shrink with distance
   /\/\*ga-reading\*\//, // a gauge card says Reading, not Index
   /inline:!0\}\/\*ga-osm-inline\*\//, // the OpenStreetMap credit is on the map line in the Streets view
 ];

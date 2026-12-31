@@ -313,7 +313,20 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-news-kind*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-no-empty-brief*/';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-news-kind*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-unverified*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-no-empty-brief*/';
+
+test('S2 GhostMaps: unverified said, no property owner named, no undated event under 7D, signs shrink far out', () => {
+  const lines = new Function('c', `${rebrand('function L(e,t){return t.filter(({value:t})=>t!==e).map(({label:e,value:t})=>({label:e?c(e):\`\`,value:t}))}')};return L`)((s) => s);
+  const home = lines('Site', [{ label: 'Type', value: 'Site' }, { label: 'Description', value: 'Raided' }, { label: 'Notes', value: 'Ownerwhip records indicate property is registered to: A, B' }, { label: 'Notes', value: 'Fire reported' }]);
+  assert.deepEqual(home.map((l) => l.value), ['Unverified S2 Underground report', 'not given', 'Raided', 'Fire reported']);
+  assert.deepEqual(lines('IED', [{ label: 'Date', value: '1/3/2026' }]).map((l) => l.value), ['Unverified S2 Underground report', '1/3/2026']);
+  const load = new Function('d', 'e', 'out', rebrand('e.features.forEach((e,n)=>{let a=d(e.description),o=(a==null?void 0:a.atMs)??null;out.push(o)})'));
+  const out = [];
+  load((s) => (s ? { atMs: s } : null), { features: [{ folder: 'events', description: 5 }, { folder: 'events' }, { folder: 'airbases' }] }, out);
+  assert.deepEqual(out, [5, 0, null]); // 0 is older than every age button; null is a place, always kept
+  assert.match(rebrand('size:y.get(i)??B,scale:Math.min(1.5,Math.max(.35,(c.iconScale??1)*.7)),'), /scaleByDistance:\{near:2414016,nearValue:1,far:16093e3,farValue:\.35\}/);
+  assert.equal(rebrand('`Event age: {days}d · undated kept`'), '`Event age: {days}d · undated places kept`');
+});
 
 test('weak layers: sharp overlay tiles; the engine still has them', () => {
   const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');

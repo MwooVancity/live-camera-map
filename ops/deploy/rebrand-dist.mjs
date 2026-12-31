@@ -154,6 +154,16 @@ BRAND.push([/-[\w$]+\)\/0?\.29999999999999993\)/g, '-.36)/.17/*ga-cloud-cut*/)']
 BRAND.push([/(Number\.isFinite\(([\w$]+)\)\?)(Math\.max\(0,Math\.min\(100,\2\)\)\/100):1(?=[;}])/g, '$1.8+.2*$3/*ga-cloud-veil*/:1']);
 // 12-30: "View Americas & Pacific" aimed at the middle of the whole lightning area, which is open ocean off Mexico, with South America out of sight. It now shows both Americas.
 BRAND.push([/\{west:110,south:-25,east:0,north:80\}/g, '{west:-135,south:-45,east:-15,north:60}/*ga-lightning-view*/']);
+// 12-31 S2 GhostMaps (repo faults, gev/src/layers/ghostMaps/index.js). Its reports read as fact ("Chinese Chemical Weapons Facility") and one named the owners of a property:
+// every report now says it is unverified, says so when it has no date, and leaves out a line of ownership records.
+BRAND.push([/(function [\w$]+\(([\w$]+),([\w$]+)\)\{return )(\3\.filter\(\(\{value:([\w$]+)\}\)=>\5!==\2)(\)\.map\(\(\{label:([\w$]+),value:([\w$]+)\}\)=>\(\{label:\7\?[\w$]+\(\7\):(["'`])\9,value:\8\}\)\))/g,
+  '$1[{label:"",value:"Unverified S2 Underground report"},...$3.some((f)=>/date/i.test(f.label))?[]:[{label:"Date",value:"not given"}],...$4&&!/registered to:|ownership records/i.test($5)$6]/*ga-ghost-unverified*/']);
+// An undated bomb sign showed under "7D". In a list that dates its events, one without a date now counts as old (All still shows it); lists of places, which have no dates, stay.
+BRAND.push([/(\.features\.forEach\(\(([\w$]+),([\w$]+))(\)=>\{let ([\w$]+)=)(([\w$]+)\(\2\.description\))(,[\w$]+=\(\5==null\?void 0:\5\.atMs\)\?\?null)/g,
+  '$1,ga$4$6??((ga.dated??=new Set(ga.filter((f)=>$7(f.description)).map((f)=>f.folder))).has($2.folder)?{atMs:0,dateOnly:!0}:null)/*ga-ghost-undated*/$8']);
+BRAND.push([/undated kept/g, 'undated places kept'], [/undated markers are kept/g, 'undated places are kept']);
+// Its signs were one size at any distance and buried the United States from the start view: they shrink with distance, as the engine's own KML pins do.
+BRAND.push([/(size:[\w$]+\.get\([\w$]+\)\?\?[\w$]+,)(scale:Math\.min\(1\.5,Math\.max\(\.35,)/g, '$1scaleByDistance:{near:2414016,nearValue:1,far:16093e3,farValue:.35}/*ga-ghost-size*/,$2']);
 BRAND.push([/\(\(([\w$]+)=([\w$]+)\.pins\)==null\?void 0:\1\.length\)>0&&\2\.pins\.every\(\(?([\w$]+)\)?=>\3\.precision===(["'`])country\4\)/g, '!1/*ga-news-pins*/']);
 // 12-30: many fires lie on top of each other and a tap took whichever was drawn last (tap the 105 MW fire, read 14 MW). Now the strongest one centred under the finger (12 px), the one whose number is on the map.
 // By arithmetic, as the engine places its labels: asking the renderer for all fires at one spot froze a phone view for 3 s.
