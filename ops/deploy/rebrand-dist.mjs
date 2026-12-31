@@ -15,12 +15,8 @@ const walk = (d) => readdirSync(d).flatMap((e) => { const p = join(d, e); return
 // is edited, licence ships as /LICENSE-engine.txt (shipLicence below; that file is never rebranded).
 export const BRAND = [
   [/God('|&#39;|&#x27;|’|\\')s Eye(?: View)?(?![\w-])/g, (_, q) => `God${q}s Atlas`], // keeps the original apostrophe form, so quoting in HTML/JS stays valid
-  [/NO PLACE LEFT BEHIND/g, 'LIVE PLANES, SHIPS AND CAMERAS'],
-  // translations are keyed by the English text: after the key above is renamed, its translated value ("KEIN ORT BLEIBT ZURÜCK"...) still showed (audit 12-13)
-  [/ENTER GOD MODE/g, 'EXPLORE THE MAP'],
   [/Live spatial intelligence in the browser\./g, 'Official traffic cameras and live world data on one map.'],
   // ships come from Open Waters since 12-13 (AISSTREAM_URL in compose); their permission asks for this exact credit (data/source-permissions.json openwaters-ais)
-  [/Live vessels \(AIS\): ' \+\s*'<a href="https:\/\/aisstream\.io" target="_blank" rel="noopener">AISStream\.io<\/a>'/g, "Vessel positions: ' + '<a href=\"https://openwaters.io/ais/\" target=\"_blank\" rel=\"noopener\">Open Waters AIS</a>'"],
   [/Live vessels \(AIS\): <a href="https:\/\/aisstream\.io" target="_blank" rel="noopener">AISStream\.io<\/a>/g, 'Vessel positions: <a href="https://openwaters.io/ais/" target="_blank" rel="noopener">Open Waters AIS</a>'],
   // 12-21 phone try: the ship card and layer row still named AISStream as the source of Open Waters data (exact quoted word only)
   [/(["'`])AISStream\1/g, '$1Open Waters AIS$1'],
@@ -32,18 +28,15 @@ export const BRAND = [
   [/\bAsk GEV\b/g, 'Ask the map'],
   [/\bMessage GEV\b/g, 'Message the map'], [/\bOpen(ed)? in GEV\b/g, 'Open$1 in the map'], [/\bOpen this moment in GEV\b/g, 'Open this moment in the map'],
   // 12-21 bug hunt P5-3: short-form brand in English labels a visitor can read (exact phrases only: a bare GEV is also a code name and must stay)
-  [/The studio behind GEV\b/g, 'The studio behind the map'], [/\bA GEV scene\b/g, 'A map scene'], [/\bGEV scene\b/g, 'Map scene'], [/\bA scene you made in GEV\b/g, 'A scene you made in the map'],
-  [/computed by GEV\b/g, 'computed by the map'], [/adapted by GEV\b/g, 'adapted by the map'], [/"GEV news"/g, '"Map news"'],
+  [/\bA GEV scene\b/g, 'A map scene'], [/\bGEV scene\b/g, 'Map scene'], [/\bA scene you made in GEV\b/g, 'A scene you made in the map'],
+  [/computed by GEV\b/g, 'computed by the map'], [/adapted by GEV\b/g, 'adapted by the map'],
   [/\bBack to GEV\b/g, 'Back to the map'], [/\bGEV CHAT\b/g, 'MAP CHAT'], [/\bGEV Story\b/g, 'Map Story'],
   // the header wordmark is split in two pieces ("GOD'S EYE " + accent "VIEW"), which the rule above misses (seen live 2026-12-11, SPEC S28)
   [/GOD('|\\')S EYE (?=["<`])/g, (_, q) => `GOD${q}S `], // engine 12-16 (Vite 8) writes text in backticks
-  [/(class:`title-accent`\},)`VIEW`/g, '$1`ATLAS`'],
+  // two forms only: the built script (header and Stories, whatever quote the build writes) and the loading screen in index.html
+  [/((?:(["'`])title-accent\2\}|\((["'`])b\3,null),(["'`]))VIEW\4/g, '$1ATLAS$4'], [/(<span class="title-accent">)VIEW(?=<\/span>)/g, '$1ATLAS'],
   // new engine tagline (seen in the 12-16 browser-run screenshot, SPEC S28)
   [/YOUR WINDOW TO THE WORLD/g, 'LIVE PLANES, SHIPS AND CAMERAS'], [/Your window to the world/g, 'Live planes, ships and cameras'],
-  [/("title-accent"\},")VIEW"/g, '$1ATLAS"'], [/(<span class="title-accent">)VIEW(<\/span>)/g, '$1ATLAS$2'],
-  [/(\("b",null,")VIEW"/g, '$1ATLAS"'], [/<b>VIEW<\/b>/g, '<b>ATLAS</b>'],
-  // 12-23: the built Stories header writes it in backticks, so it still read "GOD'S VIEW" on live.
-  [/(\(`b`,null,`)VIEW`/g, '$1ATLAS`'],
   // 12-22 lost-visitor pass: the news source label is in backticks in the built script, so the old quoted rule missed it
   [/(["'`])GEV news\1/g, '$1Map news$1'],
   // the welcome card told phone visitors to press keys they do not have
@@ -88,7 +81,8 @@ BRAND.push([/\{class:(["'`])view-context__title(?: view-context__title--place)?\
 // Sea Marks and Ski Pistes: symbols are drawn into 256 px tiles and were stretched over a phone screen. Asking one level deeper halves them.
 BRAND.push([/(kind:(["'`])xyz\2,url:[\w$]+\.urlTemplate,)/g, (_, spec) => `${spec}tileSize:128,`]);
 // News: a tap on a country badge or hotspot also opened an empty card, because the layer claimed those ids for Context. Only news ids start so.
-BRAND.push([/&&String\(([\w$]+)\)\.startsWith\((?:[\w$]+|(["'`])news:\2)\)/g, (claim, id) => `${claim}&&!/^news:(country|hotspot|developing):/.test(${id})`]);
+// Tied to the news layer's own one-line test (id => on && ...): the Local ADS-B trail test reads almost the same and was edited too.
+BRAND.push([/\(?([\w$]+)\)?=>[\w$]+&&String\(\1\)\.startsWith\((?:[\w$]+|(["'`])news:\2)\)/g, (claim, id) => `${claim}&&!/^news:(country|hotspot|developing):/.test(${id})`]);
 // News: a country with no exact spot was a numbered badge; tapping it opened no story (empty card, then a key notice, 12-23).
 // Draw those reports as ordinary story markers instead: the engine's own marker tap opens the story.
 // checker 12-23: built language files write their values in backticks, so the tagline stayed old in 13 languages. Any quote, either case.

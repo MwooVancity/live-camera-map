@@ -68,12 +68,10 @@ test('the built map carries our name and the Open Waters ships credit their perm
   const { rebrand } = await import('../../ops/deploy/rebrand-dist.mjs');
   // owner 2026-12-06: "We're not God's eye view, we're God's atlas. Change it all."
   assert.equal(rebrand(`<title>God's Eye View</title>`), `<title>God's Atlas</title>`);
-  assert.equal(rebrand('{"NO PLACE LEFT BEHIND":"KEIN ORT BLEIBT ZURÜCK"}'), '{"LIVE PLANES, SHIPS AND CAMERAS":"LIVE PLANES, SHIPS AND CAMERAS"}');
   assert.equal(rebrand(`[te("GOD'S EYE "),X("span",{class:"title-accent"},"VIEW")]`), `[te("GOD'S "),X("span",{class:"title-accent"},"ATLAS")]`);
   assert.equal(rebrand(`a='God\\'s Eye View'`), `a='God\\'s Atlas'`, 'escaped JS apostrophe kept');
   assert.equal(rebrand('God&#39;s Eye View'), 'God&#39;s Atlas', 'HTML entity kept');
   // 12-21 bug hunt P5-3: English short-form labels are renamed; a bare GEV in code stays
-  assert.equal(rebrand('e("The studio behind GEV")'), 'e("The studio behind the map")');
   assert.equal(rebrand('e("A GEV scene, played on the live globe.")'), 'e("A map scene, played on the live globe.")');
   assert.equal(rebrand('"GEV scene":"GEV-Szene"'), '"Map scene":"GEV-Szene"');
   assert.equal(rebrand('e("A scene you made in GEV, played")'), 'e("A scene you made in the map, played")');
@@ -325,6 +323,32 @@ test('weak layers: sharp overlay tiles, no empty news card; the engine still has
   assert.deepEqual(['news:report:1', 'news:country:Iceland', 'news:hotspot:x', 'news:developing:x:y', 'cam-1'].map(owns), [true, false, false, false, false]);
   assert.match(gev('data/osmOverlays.js'), /kind: 'xyz',\s+url: overlay\.urlTemplate,/);
   assert.match(gev('layers/news/index.js'), /enabled && String\(id\)\.startsWith\(NEWS_PICK_PREFIX\)/);
+});
+
+test('the news badge rule edits the news layer only, not the Local ADS-B trail test beside it', () => {
+  const trail = 'let a=!!i&&String(i).startsWith(AQe);if(Pe(i)&&!a)return`other`'; // as built 12-30
+  assert.equal(rebrand(trail), trail);
+  assert.match(rebrand('so(gi,e=>O&&String(e).startsWith(`news:`)),Et()'), /startsWith\(`news:`\)&&!\/\^news:\(country\|hotspot\|developing\):\/\.test\(e\)\),Et\(\)/);
+});
+
+test('the wordmark takes one rule for the built script and one for the loading screen, any quote', () => {
+  for (const q of ['"', "'", '`']) {
+    assert.equal(rebrand(`Y(${q}span${q},{class:${q}title-accent${q}},${q}VIEW${q})`), `Y(${q}span${q},{class:${q}title-accent${q}},${q}ATLAS${q})`);
+    assert.equal(rebrand(`f(${q}b${q},null,${q}VIEW${q})`), `f(${q}b${q},null,${q}ATLAS${q})`);
+  }
+  assert.equal(rebrand('GOD\'S EYE <span class="title-accent">VIEW</span>'), 'GOD\'S <span class="title-accent">ATLAS</span>');
+  assert.equal(BRAND.filter(([re]) => re.source.includes('VIEW')).length, 2);
+});
+
+test('no rename rule for words the engine no longer has, and one rule for the news label', () => {
+  const rules = BRAND.map(([re]) => re.source);
+  for (const gone of ['NO PLACE LEFT BEHIND', 'ENTER GOD MODE', 'The studio behind GEV']) assert.ok(!rules.some((r) => r.includes(gone)), gone);
+  assert.equal(rules.filter((r) => r.includes('GEV news')).length, 1);
+  assert.equal(rules.filter((r) => r.includes('Live vessels')).length, 1);
+  // if the engine brings one back, this is red and the rename returns with it
+  const src = new URL('../../gev/src/', import.meta.url);
+  const all = readdirSync(src, { recursive: true }).filter((f) => /\.(js|vue|json)$/.test(f)).map((f) => readFileSync(new URL(String(f).replaceAll('\\', '/'), src), 'utf8')).join('\n') + readFileSync(new URL('../../gev/index.html', import.meta.url), 'utf8');
+  assert.doesNotMatch(all, /NO PLACE LEFT BEHIND|ENTER GOD MODE|The studio behind GEV/);
 });
 
 test('country-level news draws as story markers, not badges; the engine still has that rule', () => {
