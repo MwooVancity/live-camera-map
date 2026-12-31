@@ -139,6 +139,8 @@ test('the image build runs the check: vite build, then rebrand-dist, in one RUN 
   assert.ok(pv.includes('\n        GEV_EMBED_FRAME_ANCESTORS: '));
   // 12-21: the Mapillary token is NOT built into the page. With it the engine starts on Mapillary, whose photo search returns an empty list for our token (4 requests in 3 cities, and the docs' own sample box), so no photo opens. Without it the engine starts on keyless KartaView, as the local engine did, and a photo opens.
   assert.ok(!/MAPILLARY_CLIENT_TOKEN/.test(pv));
+  // 12-30: nor given to the server alone. Then the engine drew green Mapillary lines whose photos the page could not open (raw "Invalid OAuth 2.0 Access Token"). Both or neither.
+  assert.ok(!/^\s*MAPILLARY_CLIENT_TOKEN:/m.test(readFileSync(new URL('../../ops/deploy/docker-compose.yml', import.meta.url), 'utf8')));
 });
 
 test('the build deletes only data that is switched off: an approved pack the engine asks for stays', async () => {

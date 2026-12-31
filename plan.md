@@ -30,7 +30,7 @@ Rejected, do not retry: rendered globe videos, green filter, flat city close-ups
 - OWNER: Cesium account "godsatlas" waits for the emailed 6-digit code (ion.cesium.com). Laptop test only until their terms allow a public site.
 - OWNER: Ottawa said yes (commercial, credit, 60 s): apply for the camera key ("Certificate Request Form", traffic.ottawa.ca), secret OTTAWA_CAMERA_CERTIFICATE.
   Before the key is used, Claude: pass the secret through the deploy, show "Contains information licensed under the Open Government Licence – City of Ottawa.", note MTO cameras and that the engine relays pictures.
-- OWNER: paste the "Gods Atlas" Mapillary token into GitHub secret MAPILLARY_CLIENT_TOKEN, or leave street photos on KartaView.
+- OWNER: paste the "Gods Atlas" Mapillary token into GitHub secret MAPILLARY_CLIENT_TOKEN, or leave street photos on KartaView. If it returns photos, give it to BOTH compose files, never one.
 - OWNER: try the map on a real phone; email contact@godsatlas.com and see it arrive. Remove a source the day its owner asks.
 - OWNER decision 12-23: unclear-licence sources stay on unless the provider says paid; sources that forbid use stay off (Claude advised: no price stated is not permission).
 - OWNER 12-24: Atlas Monitor stays deleted; only this map is hosted.

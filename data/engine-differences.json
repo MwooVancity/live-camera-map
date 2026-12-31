@@ -45,7 +45,6 @@
 "env:AISSTREAM_BOUNDING_BOXES": {"reason":"no-key","why":"free token refuses a world box"},
 "env:AISSTREAM_API_KEY": {"reason":"no-key","why":"our free key, empty = layer off"},
 "env:FIRMS_MAP_KEY": {"reason":"no-key","why":"our free key, empty = layer off"},
-"env:MAPILLARY_CLIENT_TOKEN": {"reason":"no-key","why":"our free key, empty = layer off"},
 "env:OPENSKY_CLIENT_ID": {"reason":"no-key","why":"our free client, empty = anonymous"},
 "env:OPENSKY_CLIENT_SECRET": {"reason":"no-key","why":"our free client, empty = anonymous"},
 "env:OPENAQ_API_KEY": {"reason":"no-key","why":"our free key, empty = layer off"},
