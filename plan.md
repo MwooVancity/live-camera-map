@@ -5,9 +5,12 @@ PHASE: MARKETING since 2026-12-27 (Mike: "our infinite last step"). Rules: CLAUD
 ## Next
 GOAL: strangers open the map. PITCH (Mike yes 12-27): "opens right now, no account". True 12-27: phone-size globe at 5 s, planes by 10 s. The official hosted app is invite-only (seen 12-27); the day it opens to all, rewrite the pitch.
 BUILD FREEZE: no new layers, pages or features. Only broken, legal or security fixes, and engine updates. One exception: 7b, if the search test wins.
+0. NOW, bug fixing (Mike 12-30; files in research-private/layer-audit, laptop only): batch 1 live 12-30, 9 of 11 seen gone. Batch 2 (BATCH2.json, 25 items) saved, in review, NOT live. Batch 3 (BATCH3.json, 37 repairs) waits for it: run ship-3.js. Fixers on 31 more (OPEN2.json, makers2.js). Finder: skill-loop/loop.js.
+   Safety, 12-31: drop the S2 list that names shops, churches and a home as "safehouses" (OPEN2.json s2-accuses-named-person). Not done yet. After the batches: research-private/plan-run/APPLY-AFTER-LOOP.txt.
+   Google Analytics G-JHTDLK1698 comes with batch 2; unproven until one real visit shows in Realtime. Bing: map index request accepted 12-30, look again 2027-01-02. gev-update is off on GitHub until it only reports.
 1. OWNER now: TikTok exists (Mike 12-28, signed up by phone number). Set name, bio, picture (ACCOUNT KIT in VIDEO-RECIPE.txt), then 15 minutes a day of watching, liking and commenting on map and "cool website" videos; no posts before 01-01.
 2. OWNER: a YouTube channel for Shorts (contact@godsatlas.com), our proof is all from there.
-2b. OWNER: launch post is on X (Mike 12-30, words only, his word; not seen by Claude, username needed). Reply under it with launch.png. Look at the green button on his real phone. After it: one picture per big news event (HOW.txt). Open: a cockpit plane stood still 15 s (CHH7923, 12-30), cause unknown.
+2b. OWNER: launch post is on X (Mike 12-30, words only, his word; not seen by Claude, username needed). Reply under it with launch.png. Look at the green button on his real phone. After it: one picture per big news event (HOW.txt).
    Engine 4c9cf330 live 12-30: 40 of 42 layers on, 0 red; radar playback seen at phone and desktop size. Phone tap test: 18 of 20 open a card. Sharp globe live 12-30 (3-5x Esri tiles, Low up to 12x: watch for refusals).
 3. WAITING 2027-01-01 on: 48 h of visits after the first post (12-30). Baseline read 12-27 in Cloudflare Web Analytics: 44 visits in 7 days (about 6 a day, 43 direct, some are ours; 32 desktop, 12 phone). A typed address counts as direct, so compare totals. Clips show godsatlas.com; it forwards to the map. Recheck the rival's sign-in page before each post.
 4. WAITING 2026-12-29 on: the first real post. No opinion replaces it. THE LOOP: Mike posts -> share watching at 5 s and sends per view after 48 h into the VIDEO-RECIPE log -> repeat a winner once, drop losers. Try two openings on one body.
@@ -40,51 +43,30 @@ Rejected, do not retry: rendered globe videos, green filter, flat city close-ups
 - Phone leftovers after a real-phone test: street names after a search, sideways layout, newcomer words, status button width, tap-size test reads engine tests.
 
 ## Later (frozen: only if broken, legal or security)
-- 12-23 layer results (emulated, engine pin d5230ff2): FAIL traffic, local-adsb, military-awareness, osm-places (engine; no key, radio or switch); air quality weak, fires and lightning partly; the rest PASS. Camera picture seen (Austin).
-- 12-23 checker: sideways language menu, Stories overlap and Stories name fixed, seen live (run 51507111884). Open: at 320px Privacy sits under a top button.
-- 12-23 fixes live (runs 51467664517, 51469010273). Layers 1-21 finds, ours: camera view draws 429 height lookups (engine limit, no picture failure shown); (Close/Streets and cockpit Privacy fixed, run 51471448522); refused calls.
-- 12-23 layer finds, rows 22-35 (mostly engine): fires invisible from globe; Undo popup covers fire card; GhostMaps pile and git text; raw IDs on cards; wildlife tap flies to street; no legends; cyclones no go-to. Ours: 4 refused calls.
-- 12-23 menu finds still open (ours): sideways the list covers the map; 4 small tap targets; Sources links by colour only.
+- Open faults, ours and the repo's: research-private/layer-audit/TRIAGE.txt and WALK-gap-*.txt (laptop only). Seen 12-22/23 and not in TRIAGE: a place name plus Enter can fly somewhere else (engine too, WALK-gap-2-0); search lands very low; Undo popup covers the fire card; Clear layers leaves cameras on; camera clusters cover news.
+- 12-23 menu finds still open (ours): sideways the list covers the map; 4 small tap targets.
 - Rivals (owner 12-23): godseyeview.ai, argosatlas.com; 12-28 also GodsView (godsviewai.com). All use Esri; first two add 3D cities. NASA + Sentinel-2 photos: WE HAVE THEM free (Tools > Recent imagery; seen live 12-28, Dubai same day); GodsView charges $99.99 a year. Gaps + feeds: docs/research/2026-12-28-godsview-gaps.md.
-- 12-23: ALPR near Boston fixed, seen live (run 51448864312: 87 cameras, phone and desktop). Traffic is engine behavior (simulated without a key); GNSS works (faint). No "coming soon" labels unless owner insists. Test gap: not asserted that the engine still passes fetchImpl: tileFetchImpl.
+- No "coming soon" labels unless owner insists.
 
 - Still off by the owner rule: paid (Google, TomTom, Liveuamap, World News, AI chat); forbidden (FL511, NYC DOT, Houston, DriveBC pictures, 511WI, 511 Alaska, adsbdb, Google News, three US imagery, 3D-Tiles camera heights).
 - Ground-heights row stays off: the heights come from Google 3D Tiles (forbidden).
-- Air-quality model field and Shinjuku pack: the engine ships no grid script and no pack file.
 - Docked camera says "Frame unavailable", not the licence reason: the engine keeps only live frame kinds.
-- Dams blank over Hoover: the engine data has no Hoover Dam.
-- 12-23 lost-visitor finds: Austin cameras fixed and seen (ENGINE FAULT: its city feed answers 410). ENGINE FAULT: news country badges opened nothing; now plain story icons (deploy 51234754241). Open: red unnamed 'Temporarily unavailable' banner; 'Clear layers' leaves cameras on; camera clusters cover news.
-- Not fixable on our side: Hamburg (no live cameras in the engine; Data Library has 22 positions only), faint GNSS hexes (engine; legend is in the layer row).
-- Welcome-card headline wording: not changed, needs a wording choice.
-- 12-22 finger test of new layers: ALPR, flight trail, bike share useful; traffic (simulated specks, nothing to tap) and Alaska imagery not; Swiss and Arizona imagery partly. A reported pinch jump to Alaska did not reproduce (likely the Alaska card's own ZOOM). Also 502 inciweb list, 404 MTA rail paths.
-- 12-22 finger pass, all 39 (emulated): 35 useful; broken ALPR near Boston (tile host 404); empty traffic (simulated), GNSS (hexes not seen); Nepal event has no visible switch. /api/terrain/heights 502 (62x) in busy views, 429 once.
-- 12-23 weak layers: build rules for sharp sea marks and pistes, no empty news card, plus a camera count in deploy. NOT looked at: check each by picture after deploy.
-- Engine: search lands very low; name plus Enter can fly elsewhere; an early welcome-card tap can do nothing; CSP needs unsafe-eval.
-- Sideways, the Stories button sits over the Smart layers switch: a test requires Stories to stay visible.
+- Not fixable on our side: Hamburg (no live cameras in the engine; Data Library has 22 positions only).
+- Seen 12-22, not looked at since: Alaska imagery not useful, Swiss and Arizona imagery partly; 502 inciweb list, 404 MTA rail paths (rail 404 seen again 12-30).
+- Security: the engine needs unsafe-eval in its page policy (gev/build/vite.js:50); not ours to drop.
 
 ## Facts to keep
 - 12-21 picture check of a1ac280a (run 50939410985, all 78; then local retakes of 13 layers). Unexplained: desktop rocket rings; Hong Kong cameras 1012 vs 411.
 - 12-21 Open Waters: said yes to the link, told them the Ships page is gone, asked them to check our usage. Waiting for reply.
 - 12-21 owner: side-by-side is judged once per engine version (pictures run after an engine update; start them by hand after a layer fix). Judge again only after an engine update or a fix to a named layer.
-- ChatGPT's NO-GO points: licensing (Caltrans pins without a licence sentence stay by owner decision 11-24); privacy page says its outside-host list is not complete (full per-layer visit not run: harness rate guard); its camera/layer count mismatch is false (live Sources says 14 networks, home redirects). noindex read on live 12-21.
-- 12-21 every-layer run (qa-bug-hunt/every-layer.txt). ENGINE FAULTS (to fix, rule 6 as changed 12-22): rocket Replay label widens the phone page (engine CSS, .mission-replay-overlay-callout); "Ask the map" chat cannot connect without a key (hiding its rows broke keyboard use). Air quality was not broken: a tapped station is listed in its layer card.
-- 12-22 38 licence rows added for engine 12-18 (4 with owner-page quotes, the rest engine notes: read owners' pages before ads; DGT Spain non-commercial). Deploy 51116103179: 429 /api/flights, identity and visitor journey skipped.
-- 12-22 live, phone size: Spain, Illinois, Singapore camera pins show (7,350 total). Illinois picture answered 403 by our proxy though its row allows use; /api/terrain/heights answered 502 and 429. Not tapped, not compared with the engine.
-- 12-22 NOT caught by my tests: on a phone the search box's keyboard hides the Layers tab and it shows no full layer list (owner got stuck); Tools/Authoring panels draw over the layer list (not compared with engine); flights once said "Updated 4 h ago". Fix per rule 6 as changed 12-22.
+- Privacy page says its outside-host list is not complete: still true, no full per-layer visit was run (harness rate guard). Caltrans pins have no licence sentence: they stay by owner decision 11-24.
+- Before any ads: read the owners' own pages for the 12-22 licence rows that rest on engine notes only; DGT Spain is non-commercial.
+- Unproven on a real Android phone: the bottom tabs stay above the search keyboard (fix:phone-keyboard-tabs).
 - Open engine-update work (backlog): ops/engine-needs.md.
-- 12-22 full phone pass (emulated; agent scratchpad/visitor): 429 flights; chat 403; Tools boxes over list; name+Enter flies to wrong place (engine too); London cameras empty; landscape layout broken; military+GNSS 502; traffic "SIMULATED".
-- 12-22 camera pictures: only rows with image allowed are served (USGS, Iceland, Hong Kong); Luxembourg, Illinois, Spain, Singapore stay closed (image unverified, no owner approval). USGS pictures pass (deploy 51154673410; usgs-hivis-AK_Klehini answered 200 image/jpeg). Gap check red: 429 /api/flights; identity and journey skipped.
 - Owner 12-22, many-visitors audit: NO load test. Never fire traffic at the live map or any data provider (bans). Work it out from code, proxy limits, cache times, provider terms and logs already recorded.
-- 12-22 ENGINE FAULT, no good fix on our side: typing a place name and pressing Enter can fly somewhere else (engine does the same). "Back to start" exists: the top-left logo. London cameras: our env switch removed; dots only, pictures stay closed (unverified).
-- Military 502 (12-22): not seen 12-23 (live /api/military 200, 105 aircraft; no adsb.lol error lines, run 51310865071; a keyless server curl timed out, cause not checked). GNSS 502 not re-checked. Desktop language button label mismatch (axe), not patched.
+- Desktop language button label mismatch (axe, 12-22), not patched.
 ## Engine and layer notes
-12-28 engine 8d0bf97d: all 35 rows used, phone+desktop (simulated): pass but traffic, local-adsb. Untried: status page 36.
-Layer check 12-24 (simulated phone + desktop): 20 pass, 15 fail of 35. Seen: Street Traffic says "add TomTom key for live" (our text rule misses it); London camera expand button covers the TfL logo; map label hides behind the phone panel.
-12-24 fixed in code: those three, card map credit.. Flight photo CORS: not our code. Unproven until live: the real cards (only a mock-up was looked at).
-12-25 engine compare: weather faint, Hoover Dam missing, GhostMaps pile, GNSS faint, flight photo CORS all happen in the unchanged engine. Drafts (not posted): research-private/2026-12-24-engine-issue-drafts.txt. Camera view got 429 on /api/terrain/heights, not compared.
-12-25 FAULT: ships went empty 39 min, no reconnect (engine watch off for chosen areas); fixed with AISSTREAM_SILENCE_TIMEOUT_MS in compose.
-12-25 live: feed-watch on GitHub (set hourly, but GitHub ran it once on schedule 07:53-19:59 UTC 12-25; owner chose 12-25 to leave it, add a server timer only if layers go empty again) checks 8 feeds, restarts the map server only for empty flights/military/ships, max once a day, never after a refusal. Unproven: no real restart yet; satellites/weather/transit unchecked.
-12-25 engine pin 5ee1ea5ac (12-22) shipped; egm96 height grid got its licence row. NOT tested on live: vessel/flight heights (sea-level fix), Import shapefile, named straits.
-12-25 phones showed flat icons (proxy blocked the half-size sheets): fixed with a check; live in deploy 51842138021, plane shapes seen on a simulated phone 12-25. Owed: side-by-side with the engine; no real phone. Pictures of the fault: qa-bug-hunt/visitor-12-25/.
-12-25 visitor test: desktop 32 of 39 layers not tested (terrain.reearth.land 429); phone 6 not tested.
-12-25 scans (zizmor, gitleaks, osv, Lighthouse): Sources/About/Privacy 100 in all scores. Gitleaks: our 2 local .env keys never committed. Open: site 9 and engine 19 known package flaws (engine one not ours to edit); production.yml restores a cache before deploy (zizmor high). Back-end behaviour not covered.
+Drafts for the repo, not posted: research-private/2026-12-24-engine-issue-drafts.txt (GhostMaps pile, flight photo blocked by CORS).
+feed-watch on GitHub (set hourly, really runs 3 or 4 times a day; owner 12-25: leave it, add a server timer only if layers go empty again) checks 8 feeds, restarts the map server only for empty flights/military/ships, max once a day, never after a refusal. 20 scheduled runs and 2 by hand to 12-30, none needed a restart, so that is unproven; satellites/weather/transit unchecked.
+Never tested on live: vessel/flight heights (sea-level fix, 12-25), Import shapefile, named straits.
+Open: site 5 known package flaws (npm audit 12-30, 2 of them high; astro, svgo and helpers), engine 19 (12-25, not ours to edit); production.yml restores a cache before deploy (zizmor high). Back-end behaviour not covered.
