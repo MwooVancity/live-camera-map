@@ -350,6 +350,11 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
+test('no line of the built-map check goes away unnoticed: change a number here only together with the entry', async () => {
+  const m = await import('../../ops/deploy/check-built-map.mjs');
+  assert.deepEqual([m.MUST, m.MUST_MATCH, m.MUST_NOT, m.TARGETS].map((list) => list.length), [37, 78, 10, 35]);
+});
+
 const LANDED = '&&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= Math.max(.05/*ga-air-group*/ /*ga-air-closer*/ ga-map-tap /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
 
 // the three pieces below are the engine's own, copied from the built script of 12-31
@@ -432,6 +437,10 @@ test('S2 GhostMaps: no undated event under 7D', () => {
   assert.deepEqual(out, [5, 0, null]); // 0 is older than every age button; null is a place, always kept
   assert.equal(rebrand('`Event age: {days}d · undated kept`'), '`Event age: {days}d · undated places kept`');
   assert.equal(rebrand('undated markers are kept'), 'undated places are kept');
+});
+test('S2 GhostMaps: a sign keeps the size the engine gives it', () => {
+  const sign = 'let a={id:r,pos:t,image:i,size:y.get(i)??B6t,scale:Math.min(1.5,Math.max(.35,(c.iconScale??1)*.7)),...c.icon&&c.iconColor?{color:c.iconColor}:{},height:`clampGround`,anchor:`center`,disableDepthTest:1/0}'; // as built
+  assert.equal(rebrand(sign), sign);
 });
 
 const ghosts = (list) => new Function('r', `let i={positions:0},a=!1;${rebrand('return{features:r,positions:i.positions,over:a}')}`)(list).features;
@@ -1550,11 +1559,11 @@ test('coordinates typed in the Directions form are a point, never an address in 
   // the engine's coordinate reader (its first lines) and its place service, as built on 12-31
   const built = 'function S(e){return e}function C(e){var t;if(typeof e!=`string`)return null;let n=e.trim(),r=/^geo:/i.test(n)?0:n.split(`,`).map(Number);return r.length===2&&r.every(Number.isFinite)?{lat:r[0],lon:r[1],label:`${r[0]}° N, ${r[1]}° E`}:null}'
     + 'let made={async suggest(a,{signal:o}={}){var s;asked.push(a);return[{name:`Taipei`,latitude:25,longitude:121}]}};return made.suggest(q,{})';
-  const ask = async (code, q) => { const asked = []; const found = await new Function('q', 'asked', code)(q, asked); return [found[0].latitude, found[0].longitude, asked.length]; };
+  const ask = async (code, q) => { const asked = []; const found = await new Function('q', 'asked', code)(q, asked); return [found[0].name, found[0].latitude, found[0].longitude, asked.length]; };
   try {
-    assert.deepEqual(await ask(built, '51.12, 1.31'), [25, 121, 1]); // the engine's fault
-    assert.deepEqual(await ask(rebrand(built), '51.12, 1.31'), [51.12, 1.31, 0]);
-    assert.deepEqual(await ask(rebrand(built), 'Dover, UK'), [25, 121, 1]);
+    assert.deepEqual(await ask(built, '51.12, 1.31'), ['Taipei', 25, 121, 1]); // the engine's fault
+    assert.deepEqual(await ask(rebrand(built), '51.12, 1.31'), ['51.12° N, 1.31° E', 51.12, 1.31, 0]);
+    assert.deepEqual(await ask(rebrand(built), 'Dover, UK'), ['Taipei', 25, 121, 1]);
   } finally { delete globalThis.gaPoint; }
   const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
   assert.match(gev('search/coordinateParser.js'), /export function parseCoordinateQuery\(query\) \{\s+if \(typeof query !== 'string'\) return null;\s+const text = query\.trim\(\);\s+const parts = \/\^geo:\/i\.test\(text\)/);
