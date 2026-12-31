@@ -3,23 +3,24 @@ import Base from '../../layouts/Base.astro';
 import { SITE_NAME, CONTACT_EMAIL } from '../../config.mjs';
 import { MAP_BROWSER_HOSTS, MAP_LAYER_HOSTS } from '../../lib/privacy-facts.mjs';
 ---
-<Base title={`Privacy: what ${SITE_NAME} stores and loads`} description={`What this site sets in your browser, which outside hosts its pages contact, and what the map page adds. Checked 2026-12-30.`} route="/privacy/" crumbs={[{ name: 'Privacy', route: '/privacy/' }]}>
+<Base title={`Privacy: what ${SITE_NAME} stores and loads`} description={`What this site sets in your browser, which outside hosts its pages contact, and what the map page adds. Checked 2026-12-31.`} route="/privacy/" crumbs={[{ name: 'Privacy', route: '/privacy/' }]}>
   <h1>Privacy</h1>
   <ul>
     <li>We run no ads.</li>
-    <li>Cloudflare and Google Analytics count visits; we see totals, not names. Google sets a cookie, except in Europe (EEA, UK, Switzerland).</li>
+    <li>Cloudflare counts visits; we see totals, not names. Outside Europe, Google Analytics counts them too and sets a cookie. If your browser's time zone is in Europe, or we cannot tell, we do not load Google Analytics at all.</li>
     <li>To refuse Google Analytics, turn on "Do Not Track" or Global Privacy Control in your browser.</li>
-    <li>The map contacts other hosts for pictures and data; they see your IP address.</li>
+    <li>The map contacts other hosts for pictures, fonts and data, everywhere; they see your IP address. Its fonts come from Google.</li>
   </ul>
-  <p class="meta">Checked against the site on 2026-12-30.</p>
+  <p class="meta">Checked against the site on 2026-12-31.</p>
   <details><summary>The full detail</summary>
 
   <h2>Our own pages</h2>
   <ul>
     <li>Our pages are text and load no globe. Road readings and camera pictures on the Iceland page come through our own host, so the road agency does not see you. The front page of this site forwards you to the map at <code>live.godsatlas.com</code> (the map engine, described below).</li>
-    <li>Two services count visits, here and on the map. Cloudflare Web Analytics (static.cloudflareinsights.com), which our host adds to every page, sets no cookie and counts page views by page address, referring site, country, browser, device type and operating system.</li>
-    <li>Google Analytics (<code>www.googletagmanager.com</code>, <code>google-analytics.com</code>) gets one page view each time you open a page: the page's address and title, the address of the page that sent you (both cut before any "?" or "#", so never your place on the map; a campaign tag in a link may be kept), your browser, language and screen size, and a random visitor number. Like any host it sees your IP address, and works out your country and rough area from it.</li>
-    <li>Cookies: in the EU, Iceland, Liechtenstein, Norway, the UK and Switzerland, Google Analytics is told to set none, so the number is new at every page. Elsewhere it sets two, <code>_ga</code> and <code>_ga_JHTDLK1698</code>, kept for up to two years, so a returning browser is recognised. Google works out where you are. Its advertising features are switched off everywhere.</li>
+    <li>Visits are counted here and on the map. Cloudflare Web Analytics (static.cloudflareinsights.com), which our host adds to every page, sets no cookie and counts page views by page address, referring site, country, browser, device type and operating system.</li>
+    <li>Google Analytics (<code>www.googletagmanager.com</code>, <code>google-analytics.com</code>) is loaded only if your browser's time zone is clearly outside Europe. If it is a time zone of the EU (its overseas regions too), Iceland, Liechtenstein, Norway, the UK or Switzerland, any other zone named Europe, or if it is missing or unclear, we do not load it and it gets nothing from your visit. (The map's fonts are a separate Google service, loaded everywhere: see "The map" below.) For this we read the time zone in your browser; it is not sent to anyone for it.</li>
+    <li>Outside Europe, Google Analytics gets one page view each time you open a page: the page's address and title, the address of the page that sent you (both cut before any "?" or "#", so never your place on the map; a campaign tag in a link may be kept), your browser, language and screen size, and a random visitor number. Like any host it sees your IP address, and works out your country and rough area from it.</li>
+    <li>Cookies: where Google Analytics is loaded it sets two, <code>_ga</code> and <code>_ga_JHTDLK1698</code>, kept for up to two years, so a returning browser is recognised. If you are in the EU, Iceland, Liechtenstein, Norway, the UK or Switzerland with your browser on another region's time zone, Google Analytics is loaded but told to set no cookie; Google works out where you are. Its advertising features are switched off everywhere.</li>
     <li>To refuse Google Analytics: turn on "Do Not Track" or Global Privacy Control in your browser and we never load it, or use a content blocker or <a href="https://tools.google.com/dlpage/gaoptout">Google's opt-out add-on</a>. Deleting this site's cookies removes the number. Everything works the same without it.</li>
     <li>We run no advertising. Every other script, font and style comes from this site only. Other web addresses inside our pages are links you choose to click, and standard format identifiers (schema.org, w3.org, sitemaps.org), which are labels, not requests.</li>
   </ul>
@@ -30,7 +31,7 @@ import { MAP_BROWSER_HOSTS, MAP_LAYER_HOSTS } from '../../lib/privacy-facts.mjs'
   <ul>
     {MAP_BROWSER_HOSTS.map((h) => <li><code>{h.host}</code>: {h.what}</li>)}
     <li><code>static.cloudflareinsights.com</code>: Cloudflare's visit counter (page views, referring site, country, device type). It sets no cookie.</li>
-    <li><code>www.googletagmanager.com</code> and <code>google-analytics.com</code>: Google Analytics, loaded after the globe, as described above.</li>
+    <li><code>www.googletagmanager.com</code> and <code>google-analytics.com</code>: Google Analytics, loaded after the globe and only outside Europe, as described above.</li>
   </ul>
   <p>These are contacted only if you turn the matching layer on, or pick the item named:</p>
   <ul>

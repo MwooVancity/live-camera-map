@@ -896,17 +896,18 @@ test('visits: the map allows the two counters and nothing wider, and shows no co
 
 test('Google Analytics: late, no cookie in the EEA, UK and Switzerland, no ads, no position, one page view, never for robots or embeds', async () => {
   const { VISITS_JS } = await import('../../ops/deploy/rebrand-dist.mjs');
-  const open = ({ href = 'https://live.godsatlas.com/?q=home#v=2&lat=51.5&lon=-0.1', nav = {}, framed = false, seconds = 0 } = {}) => {
+  const open = ({ href = 'https://live.godsatlas.com/?q=home#v=2&lat=51.5&lon=-0.1', nav = {}, framed = false, seconds = 0, zone = 'America/New_York' } = {}) => {
     const added = [], timers = [], onLoad = [], window = {};
     window.top = framed ? {} : window;
     const globe = { on: false }, loading = { classList: { contains: () => globe.on } };
     const document = { readyState: 'loading', referrer: 'https://news.example/a?who=me#x', getElementById: () => loading, createElement: () => ({}), head: { appendChild: (s) => added.push(s) } };
-    new Function('window', 'document', 'navigator', 'location', 'addEventListener', 'setTimeout', VISITS_JS)(window, document, nav, new URL(href), (_, f) => onLoad.push(f), (f) => timers.push(f));
+    const Intl = { DateTimeFormat: () => { if (zone === 'broken') throw new Error('no time zones'); return { resolvedOptions: () => ({ timeZone: zone }) }; } };
+    new Function('window', 'document', 'navigator', 'location', 'addEventListener', 'setTimeout', 'Intl', VISITS_JS)(window, document, nav, new URL(href), (_, f) => onLoad.push(f), (f) => timers.push(f), Intl);
     assert.equal(added.length, 0, 'nothing before the page has loaded');
     onLoad.forEach((f) => f());
     for (let i = 0; i < seconds; i++) timers.shift()?.();
     const early = added.length; globe.on = true; timers.shift()?.();
-    return { added, early, window, calls: (window.dataLayer || []).map((a) => [...a]) };
+    return { added, early, window, timers, calls: (window.dataLayer || []).map((a) => [...a]) };
   };
   const { added, early, window, calls } = open({ seconds: 5 });
   assert.equal(early, 0, 'it waits for the globe');
@@ -928,6 +929,15 @@ test('Google Analytics: late, no cookie in the EEA, UK and Switzerland, no ads, 
     ...['http://localhost:5173/', 'http://127.0.0.1:8080/', 'https://worldtrafficcameras.pages.dev/'].map((href) => ({ href }))];
   for (const visit of none) assert.equal(open({ ...visit, seconds: 31 }).window.dataLayer, undefined, JSON.stringify(visit));
   assert.equal(open({ href: 'https://godsatlas.com/privacy/' }).added.length, 1, 'the text pages count too');
+  // 12-31: in Europe, or when unsure, nothing at all is loaded from Google, on the map and on the text pages
+  for (const zone of ['Europe/London', 'Europe/Paris', 'Europe/Zurich', 'Europe/Oslo', 'Atlantic/Reykjavik', 'Atlantic/Canary', 'Atlantic/Azores', 'Atlantic/Madeira', 'Arctic/Longyearbyen', 'Asia/Nicosia', 'Asia/Famagusta', 'Africa/Ceuta',
+    'America/Cayenne', 'America/Guadeloupe', 'America/Martinique', 'America/Marigot', 'Indian/Reunion', 'Indian/Mayotte', 'GB', 'CET', 'UTC', 'Etc/UTC', 'Etc/GMT-1', '', null, 'broken'])
+    for (const href of ['https://live.godsatlas.com/', 'https://godsatlas.com/privacy/']) { const visit = open({ href, zone, seconds: 31 }); assert.deepEqual([visit.added.length, visit.window.dataLayer], [0, undefined], `${zone} ${href}`); }
+  for (const zone of ['America/Los_Angeles', 'America/Sao_Paulo', 'Asia/Tokyo', 'Asia/Kolkata', 'Asia/Calcutta', 'Africa/Cairo', 'Australia/Sydney', 'Pacific/Auckland', 'Indian/Maldives']) assert.equal(open({ zone }).added.length, 1, zone);
+  // Google that never calls back is switched off by our own timer, counted from when its script is there
+  const silent = open(); assert.equal(silent.timers.length, 0);
+  silent.added[0].onload(); assert.equal(silent.window['ga-disable-G-JHTDLK1698'], undefined, 'time for the one count');
+  silent.timers.shift()(); assert.equal(silent.window['ga-disable-G-JHTDLK1698'], true);
 });
 
 test('inbox audit 12-24: each provider credit is worded as its row asks, and the map has a contact link', async () => {

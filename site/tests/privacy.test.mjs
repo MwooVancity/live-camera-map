@@ -104,8 +104,9 @@ test('every page carries our Google Analytics file once and no other Google code
     assert.ok(!/no cookies/i.test(page), `${f}: says no cookies`);
   }
   for (const words of ['Google Analytics', '<code>_ga</code>', 'www.googletagmanager.com', 'google-analytics.com', 'Do Not Track', 'Global Privacy Control', 'tools.google.com/dlpage/gaoptout']) assert.ok(privacy.includes(words), words);
+  // 12-31: said on top and in the detail, as google-visits.js does it (run in tests/deploy/rebrand-dist.test.mjs)
+  for (const words of ['is in Europe, or we cannot tell, we do not load Google Analytics at all', 'loaded only if your browser\'s time zone is clearly outside Europe', 'we do not load it and it gets nothing from your visit', 'Its fonts come from Google', 'told to set no cookie']) assert.ok(privacy.replaceAll('&#39;', "'").includes(words), words);
 });
-
 
 // owner 12-21: non-commercial sources are on only while the site has no ads or revenue
 test('no ad or payment code while a non-commercial approval exists (data/owner-approvals.json)', () => {
