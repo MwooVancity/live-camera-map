@@ -315,7 +315,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` urlTemplate,tileSize:128, k(e)?2:Math.min(t,Math.max(1,Number( &&!/^news:(country|hotspot|developing):/.test(e) /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-animal-kept*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` urlTemplate,tileSize:128, k(e)?2:Math.min(t,Math.max(1,Number( &&!/^news:(country|hotspot|developing):/.test(e) /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-animal-kept*/ /*ga-wild-zoom*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/';
 
 test('weak layers: sharp overlay tiles, no empty news card; the engine still has each', () => {
   const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
@@ -664,4 +664,18 @@ test('a tapped animal keeps its card: the click that ends the tap, or one in the
   assert.match(gev('src/ui/wildlifeSightingCard.js'), /if \(!selected\.value \|\| host\.contains\(event\.target\)\) return;/);
   assert.match(gev('src/ui/mobileShell.js'), /target\?\.id === 'mobile-sheet-backdrop'/);
   assert.match(gev('src/ui/views/panels/EntityCard.vue'), /class="entity-card__close"/);
+});
+
+test('wildlife from far out says zoom in, not "84,923 sightings in view" over a globe with one pin; closer the count stays', () => {
+  // the engine's far-out rule, as built
+  const built = 'return!e.error&&!e.query&&aj(e.viewer)>4e5?(c.status=`zoom-in`,c.statusMessage=H(`Zoom in for local sightings`)):0,c';
+  const row = (code, band, km, query = {}) => new Function('e', 'aj', 'H', 'c', code)({ error: null, query, band, viewer: km * 1000 }, (m) => m, (s) => s, { countLabel: '84,923 sightings in view' });
+  assert.equal(row(built, 'global', 23000).status, undefined); // the engine's fault
+  assert.deepEqual(row(rebrand(built), 'global', 23000), { countLabel: '', status: 'zoom-in', statusMessage: 'Zoom in for local sightings' });
+  assert.equal(row(rebrand(built), 'cells', 2000).countLabel, '84,923 sightings in view');
+  assert.equal(row(rebrand(built), 'cards', 9).status, undefined);
+  assert.equal(row(rebrand(built), 'cells', 2000, null).status, 'zoom-in'); // the engine's own case
+  const gev = (p) => readFileSync(new URL('../../gev/' + p, import.meta.url), 'utf8');
+  assert.match(gev('src/layers/wildlifeSightings/controls.js'), /!state\.query &&\s+wildlifeEyeHeight\(state\.viewer\) > WILDLIFE_GRID_HEIGHT_METERS/);
+  assert.match(gev('src/layers/wildlifeSightings/lifecycle.js'), /state\.band === 'global' \|\|/);
 });

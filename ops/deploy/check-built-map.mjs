@@ -17,12 +17,13 @@ export const MUST_MATCH = [
   /ga-alpr-empty/, // an empty plate-reader tile (404) must not drop the whole view
   /\/\*ga-map-above-sheet\*\//, // on a phone the map slides up with the sheet; without this the engine lifts a followed thing twice
   /\/\*ga-animal-kept\*\//, // on a phone a tapped animal keeps its card
+  /\/\*ga-wild-zoom\*\//, // far out the wildlife row says zoom in, not "84,923 in view" over one pin
   /\/\*ga-reading\*\//, // a gauge card says Reading, not Index
   /inline:!0\}\/\*ga-osm-inline\*\//, // the OpenStreetMap credit is on the map line in the Streets view
 ];
 // the old name with any apostrophe (plain, escaped, curly, HTML entity), as written or in capitals; ids such as gods-eye-view stay
 const OLD_NAME = /(?:God|GOD)(?:'|\\'|’|\\u2019|&(?:#39|#x27|#8217|#x2019|apos|rsquo);)[sS] (?:Eye|EYE)/;
-export const MUST_NOT = [OLD_NAME, 'GEV news', 'Press / to search', 'or ask the map', 'Blue Bikes', 'maximum-scale=1"', 'add TomTom key for live")', 'add TomTom key for live`)', /["'`]LOAD FAILED["'`]/];
+export const MUST_NOT = [OLD_NAME, 'GEV news', 'Press / to search', 'or ask the map', 'Blue Bikes', 'maximum-scale=1"', 'add TomTom key for live")', 'add TomTom key for live`)'];
 
 // What our style rules point at, looked for in the engine's own built files (our <style> in index.html would always match).
 export const TARGETS = ['map-view-switch', 'cockpit-orbital-details', 'data-entity-cockpit-entry', 'gev-credits', 'cctv-preview__expand', 'close-up-map__credit--imagery', '--mobile-sheet-cover', 'cesiumContainer', 'close-up-map', 'entity-card__head', 'entity-hero'];

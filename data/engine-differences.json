@@ -27,7 +27,7 @@
 "style:contact-link": {"reason":"safety","why":"inbox audit 12-24: the map had no way to reach us; a Contact link to /about/ that needs no panel opened"},
 "style:privacy-link":{"reason":"safety","why":"the map had no link to our privacy page"},
 "fix:no-picture-reason": {"reason":"licence","why":"cameras whose publisher forbids pictures (DriveBC and the other refused ids) say 'Picture not shown: not licensed' and request nothing"},
-"fix:unavailable-wording": {"reason":"broken","why":"'LOAD FAILED' for a provider that does not answer now reads 'TEMPORARILY UNAVAILABLE'"},
+"fix:wildlife-zoom-in": {"reason":"broken","why":"12-30: from the start screen the wildlife row said 84,923 sightings in view over a globe with one pin; the engine's own words, Zoom in for local sightings, could never show there and now do"},
 "library-off:grand-forks-nd": {"reason":"licence","why":"the publisher forbids this use (licence audit 2026-12-23, quoted in data/source-permissions.json)"},
 "library-off:lee-county-fl": {"reason":"licence","why":"the publisher forbids this use (licence audit 2026-12-23, quoted in data/source-permissions.json)"},
 "library-off:new-orleans-rpc-la": {"reason":"licence","why":"the publisher forbids this use (licence audit 2026-12-23, quoted in data/source-permissions.json)"},

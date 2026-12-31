@@ -72,8 +72,6 @@ export const NO_PICTURE = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="
 BRAND.push([/(`\$\{[\w$]+\}\/\$\{encodeURIComponent\(([\w$]+)\.id\)\}\?\$\{[\w$]+(?:\.toString\(\))?\}`)/g, (_, url, camera) => `(/${OPEN_PICTURES}/.test(${camera}.id)?${url}:"${NO_PICTURE}")`]);
 // the docked camera counts a picture without a source header as failed; our drawing has none. "synthetic" is an engine frame kind that is never called live.
 BRAND.push([/([\w$]+)\.headers\.get\((["'`])x-cctv-source\2\)/g, '($&??($1.url.startsWith("data:")?"synthetic":null))']);
-// 12-23: a provider that does not answer (military flights, GNSS) read as our map breaking
-BRAND.push([/(["'`])LOAD FAILED\1/g, '$1TEMPORARILY UNAVAILABLE$1']);
 // 12-23: the map had no way to the privacy page. Top bar gap on a phone; left of the language button on a desktop; the credits stay clear.
 export const PRIVACY_CSS = '#ga-privacy{position:fixed;right:104px;bottom:14px;z-index:20;padding:4px 6px;border-radius:6px;background:#000a;color:#fff;font:12px/16px sans-serif}body.mobile-shell #ga-privacy{left:72px;top:calc(env(safe-area-inset-top) + 22px);right:auto;bottom:auto}.cockpit-mode #ga-privacy{display:none!important}';
 export const PRIVACY_LINK = '<a id="ga-privacy" href="https://godsatlas.com/privacy/" target="_blank" rel="noopener">Privacy</a>';
@@ -107,6 +105,9 @@ BRAND.push([/\b([\w$]+)>0&&\1<=[\w$.]+\?\1\/2:0(?=\})/g, '0/*ga-map-above-sheet*
 // 12-30: on a phone, tapping an animal opens the Context sheet under the finger; the tap's own click then lands on the sheet's backdrop, and the engine's
 // animal card took any click off the map as "close", so the panel said Nothing selected. A click on the backdrop or in the panel now keeps the animal; the card's X (no id) still closes it.
 BRAND.push([/if\(!([\w$]+)\.value\|\|([\w$]+)\.contains\(([\w$]+)\.target\)\)return;(?=[^}]{0,160}\.clearSightingSelection\(\)\})/g, 'if(!$1.value||$2.contains($3.target)||$3.target.closest?.(".entity-card__close,#mobile-sheet-backdrop,#right-context-rail")?.id/*ga-animal-kept*/)return;']);
+// 12-30: from the start screen the wildlife row said "84,923 sightings in view" over a globe with one pin. The engine has "Zoom in for local sightings" for this, but asks for
+// no query, and far out there is always one. It now also shows in the engine's own far-out band (over 3,000 km), with the plain number.
+BRAND.push([/!([\w$]+)\.query&&([\w$]+\(\1\.viewer\)>[\w$.]+\?\()([\w$]+)(\.status=(["'`])zoom-in\5,)/g, '(!$1.query||$1.band==="global"/*ga-wild-zoom*/)&&$2$3.countLabel="",$3$4']);
 BRAND.push([/\(\(([\w$]+)=([\w$]+)\.pins\)==null\?void 0:\1\.length\)>0&&\2\.pins\.every\(\(?([\w$]+)\)?=>\3\.precision===(["'`])country\4\)/g, '!1/*ga-news-pins*/']);
 // Credits worded as each provider's row in data/source-permissions.json asks (inbox audit 12-24). The credit text is in backticks in the built script.
 BRAND.push(

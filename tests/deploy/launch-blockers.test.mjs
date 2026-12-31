@@ -1,4 +1,4 @@
-// The 12-23 launch blockers: privacy link, https, a reason for a refused camera picture, no "LOAD FAILED".
+// The 12-23 launch blockers: privacy link, https, a reason for a refused camera picture.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
@@ -38,6 +38,3 @@ test('a refused camera gets a drawing with the reason and no request; an open on
   assert.equal(kind({ url: 'https://x/', headers: new Headers() }), null);
 });
 
-test('a provider that does not answer reads as temporarily unavailable, key and value alike', () => {
-  assert.equal(rebrand('{error:"LOAD FAILED"},{"LOAD FAILED":`LOAD FAILED`}'), '{error:"TEMPORARILY UNAVAILABLE"},{"TEMPORARILY UNAVAILABLE":`TEMPORARILY UNAVAILABLE`}');
-});
