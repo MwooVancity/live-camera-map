@@ -126,6 +126,17 @@ BRAND.push([/(traffic:Object\.freeze\(\{costMb:[\d.]+,dwell:(["'`])short\2,const
 // Only the card: icons, counts and filters keep the engine's class. Categories 3 to 5, A3 and A4 are the feed itself saying airliner.
 BRAND.push([/=([\w$]+\.kind===(["'`])aircraft\2&&[\w$]+\(([\w$]+)==null\?void 0:\3\.aircraftClass\)\|\|null)/g, '=(gaClass=>gaClass==="airliner"&&!$3.typeCode&&!$3.type&&!/^([345]|A[34])$/i.test($3.category)?"unknown"/*ga-no-type*/:gaClass)($1)']);
 BRAND.push([/\(\(([\w$]+)=([\w$]+)\.pins\)==null\?void 0:\1\.length\)>0&&\2\.pins\.every\(\(?([\w$]+)\)?=>\3\.precision===(["'`])country\4\)/g, '!1/*ga-news-pins*/']);
+// 12-30: many fires lie on top of each other and a tap took whichever was drawn last (tap the 105 MW fire, read 14 MW). Now the strongest one centred under the finger (12 px), the one whose number is on the map.
+// By arithmetic, as the engine places its labels: asking the renderer for all fires at one spot froze a phone view for 3 s.
+BRAND.push(
+  [/(:([\w$]+)\(([\w$]+)\.drawHit)\)(?=;([\w$]+)\?[\w$]+\(\4\):[\w$]+\|\|[\w$]+\(\))/g, '$1,$3.position/*ga-fire-spot*/)'],
+  [/\b([\w$]+)(\.model\.firePosition\([\w$]+\),\.\.\.[^{}]*\{rangeM:[\w$]+\}:\{\}\}\)\}function [\w$]+\()([\w$]+)\)\{return ?(!\3\|\|!([\w$]+)\._icons\|\|\3\.set!==\5\._icons\.id\?null:\5\._pickIndexById\.get\(\3\.id\)\?\?null)\}/g,
+    '$1$2$3,gaAt){let b=$4;if(b&&gaAt){const q=$1.rendering.scenePorts().query;for(const f of $5._pickIndexById.values())if(f.frp>b.frp){const s=q?.project($1.model.firePosition(f));s&&Math.hypot(s.x-gaAt.x,s.y-gaAt.y)<12&&!q.isOccluded($1.model.fireCullPosition(f))&&(b=f)}}return b/*ga-fire-strongest*/}'],
+);
+// The same tap dropped the camera to 2 km over a bare field. It now keeps its height, as the engine does for a tapped ship or train (keepView); FLY TO still goes down.
+BRAND.push([/(\(\{kind:(["'`])fire\2,)(?=id:)/g, '$1keepView:!0/*ga-fire-view*/,']);
+// FLY TO on a shipwreck stopped 4 km from it: nothing but blue. From 120 km (the engine's own distance for an earthquake) the coast is in the picture.
+BRAND.push([/(sighting:5e3,shipwreck:)4e3(?=,)/g, '$112e4/*ga-wreck-coast*/']);
 // Credits worded as each provider's row in data/source-permissions.json asks (inbox audit 12-24). The credit text is in backticks in the built script.
 BRAND.push(
   // OpenStreetMap: on the Streets view its credit sat only in the closed drawer; put it on the map line, as Esri's is

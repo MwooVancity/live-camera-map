@@ -79,6 +79,8 @@ function configDifferences() {
   if (LAYER_CHECK_CSS.includes('.cctv-preview__expand{')) out.push('fix:camera-expand-logo');
   if (LAYER_CHECK_CSS.includes('.close-up-map__credit--imagery')) out.push('fix:card-map-credit');
   if (LAYER_CHECK_CSS.includes('#cesiumContainer') || rebrand('{return e>0&&e<=A?e/2:0}').includes('ga-map')) out.push('fix:map-above-sheet');
+  if (/ga-fire/.test(rebrand('e._standIn?null:v(t.drawHit);c?_(c):i||T(); c({kind:`fire`,id:x});'))) out.push('fix:fire-tap');
+  if (rebrand('{sighting:5e3,shipwreck:4e3,}').includes('ga-wreck')) out.push('fix:wreck-fly-to');
   return out;
 }
 
@@ -118,7 +120,7 @@ test('R1 + R2: every difference from the engine is listed, none stale', () => {
 });
 test('our own changes on top of the engine only go down (Mike 12-30: stay close to the repo): one in, one out; lower the number when one is deleted, never raise it', () => {
   const ours = Object.values(listed).filter((d) => ['broken', 'owner', 'brand'].includes(d.reason)).length;
-  assert.equal(ours, 42); // 12-30: + a tap on a name, the Directions form (rule 6c: nothing useful left to pay with)
+  assert.equal(ours, 44); // 12-30: + a tap on a name, the Directions form, a tap on fires, FLY TO on a wreck (rule 6c: nothing useful left to pay with)
 });
 test('every refused camera prefix is one the engine makes, and the engine has no camera of 511WI or 511 Alaska (both forbid it)', () => {
   const engine = [...files('gev/server/providers/cctv/'), 'gev/server/providers/cctv.js'].map(read).join('\n');

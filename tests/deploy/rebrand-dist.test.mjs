@@ -313,7 +313,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-animal-kept*/ /*ga-wild-zoom*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-no-fake-cars*/ /*ga-no-type*/';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-animal-kept*/ /*ga-wild-zoom*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/';
 
 test('weak layers: sharp overlay tiles; the engine still has them', () => {
   const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
@@ -777,4 +777,33 @@ test('a plane with no known type is called Aircraft on its card, not Airliner; a
   const gev = (p) => readFileSync(new URL('../../gev/' + p, import.meta.url), 'utf8');
   assert.match(gev('src/data/aircraftClass.js'), /return fromCategory \|\| 'airliner';/);
   assert.match(gev('src/ui/views/panels/EntityCard.vue'), /cls === 'unknown'\s+\? t\('Aircraft', \{ context: 'aircraft class' \}\)/);
+});
+
+test('a tap on several fires takes the strongest, keeps the height, and FLY TO on a wreck stops where the coast is in view', () => {
+  // the engine's click rule, as built: the hit drawn on top decides
+  const built = 'function _(t){let a;c({kind:`fire`,id:t.id,position:n.model.firePosition(t),...Number.isFinite(a)&&a>0?{rangeM:a}:{}})}function v(t){return!t||!e._icons||t.set!==e._icons.id?null:e._pickIndexById.get(t.id)??null}let click=(t=>{let i=other,c=e._standIn?null:v(t.drawHit);c?_(c):i||T()});return click';
+  const tap = (code, fires, hit, other = false) => {
+    let got = 'untouched';
+    const e = { _icons: { id: 'glow' }, _pickIndexById: new Map(fires.map((f) => [f.id, f])) };
+    const n = { model: { firePosition: (f) => f, fireCullPosition: (f) => f }, rendering: { scenePorts: () => ({ query: { project: (f) => (f.behind ? null : { x: f.x, y: 0 }), isOccluded: (f) => !!f.far } }) } };
+    new Function('e', 'n', 'c', 'T', 'other', code)(e, n, (x) => { got = x.id; }, () => { got = 'cleared'; }, other)({ position: { x: 0, y: 0 }, drawHit: hit && { set: 'glow', id: hit } });
+    return got;
+  };
+  const ours = rebrand(built), pile = [{ id: 'small', frp: 14, x: 1 }, { id: 'big', frp: 105, x: 6 }, { id: 'neighbour', frp: 700, x: 20 }, { id: 'other side of the globe', frp: 900, x: 0, far: true }, { id: 'behind the camera', frp: 900, behind: true }, { id: 'no reading', frp: null, x: 0 }];
+  assert.equal(tap(built, pile, 'small'), 'small'); // the engine's fault
+  assert.equal(tap(ours, pile, 'small'), 'big');
+  assert.equal(tap(ours, pile, 'no reading'), 'big');
+  assert.equal(tap(ours, [pile[5]], 'no reading'), 'no reading', 'a fire with no power reading can still be tapped');
+  assert.equal(tap(ours, pile, null), 'cleared');
+  assert.equal(tap(ours, pile, null, true), 'untouched', 'a plane on top keeps its own tap');
+  assert.match(rebrand('c({kind:`fire`,id:vD(t)})'), /^c\(\{kind:`fire`,keepView:!0/);
+  const range = (code) => new Function('return ' + code)().shipwreck;
+  assert.equal(range('{sighting:5e3,shipwreck:4e3,x:1}'), 4000);
+  assert.equal(range(rebrand('{sighting:5e3,shipwreck:4e3,x:1}')), 120000);
+  const gev = (p) => readFileSync(new URL('../../gev/' + p, import.meta.url), 'utf8');
+  assert.match(gev('src/layers/firms/selection.js'), /: pickedFire\(event\.drawHit\);\s+if \(fire\)/);
+  assert.match(gev('src/layers/firms/cards.js'), /components\.rendering\.scenePorts\(\)[\s\S]*query\.isOccluded\(position\)[\s\S]*components\.model\.fireCullPosition\(/);
+  assert.match(gev('src/layers/firms/selection.js'), /requestWorldFocus\(\{\s+kind: 'fire',\s+id:/);
+  assert.match(gev('src/worldFocus.js'), /target\.keepView &&\s+flyKeepingView\(/);
+  assert.match(gev('src/ui/entityContextBridge.js'), /sighting: 5_000,\s+shipwreck: 4_000,/);
 });
