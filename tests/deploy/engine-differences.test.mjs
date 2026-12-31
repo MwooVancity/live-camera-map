@@ -107,6 +107,10 @@ test('R1 + R2: every difference from the engine is listed, none stale', () => {
   assert.ok(server.length > 40, 'engine server routes not found: is gev/ cloned?');
   assert.deepEqual(problems(derived(), listed), []);
 });
+test('our own changes on top of the engine only go down (Mike 12-30: stay close to the repo): one in, one out; lower the number when one is deleted, never raise it', () => {
+  const ours = Object.values(listed).filter((d) => ['broken', 'owner', 'brand'].includes(d.reason)).length;
+  assert.equal(ours, 41);
+});
 test('FIXTURE: a new engine route fails with its name', () => {
   const v = problems([...configDifferences(), ...deniedRoutes([...server, '/api/brand-new'], client)], listed);
   assert.deepEqual(v, ['unlisted difference from the engine: proxy:/api/brand-new']);

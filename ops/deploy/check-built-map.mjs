@@ -9,7 +9,6 @@ export const MUST = ['ga-no-map', 'Show me something', '#ga-tour-dock{', 'map-vi
 export const MUST_MATCH = [
   /title-accent["'`]\},\s*["'`]ATLAS["'`]|\("b",null,"ATLAS"/, // header wordmark, in the script (the loading screen's copy in index.html does not count)
   /role:["'`]group["'`]/, /["'`]aria-level["'`]:["'`]2["'`]/,
-  /=["'`]strong["'`],[\w$]+=50[,;]/, // cloud filter default
   /urlTemplate,tileSize:128,/, // sharp sea marks and ski pistes
   /&&!\/\^news:\(country\|hotspot\|developing\):\/\.test\(/, // no empty card on a news badge
   /\.globeDotsLimit\?\?1000/, // dam dots from far out

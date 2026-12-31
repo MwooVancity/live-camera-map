@@ -90,8 +90,6 @@ export const PHONE_BRIDGE = '@media (max-width:720px),(max-height:500px) and (po
 // Screen readers: the dock had a label but no role, and the Context title skipped a heading level (attribute only, so its style stays).
 BRAND.push([/\{id:(["'`])command-dock\1,class:(["'`])ui-scroll\2,/g, '$&role:$1group$1,']);
 BRAND.push([/\{class:(["'`])view-context__title(?: view-context__title--place)?\1(?=\})/g, '$&,"aria-level":$12$1']);
-// 12-23 weak layers. Clouds: the engine starts its infrared filter at 100, which leaves almost no cloud to see; start at 50.
-BRAND.push([/(=(["'`])strong\2,[\w$]+=)100(?=[,;])/g, (_, start) => `${start}50`]);
 // Sea Marks and Ski Pistes: symbols are drawn into 256 px tiles and were stretched over a phone screen. Asking one level deeper halves them.
 BRAND.push([/(kind:(["'`])xyz\2,url:[\w$]+\.urlTemplate,)/g, (_, spec) => `${spec}tileSize:128,`]);
 // News: a tap on a country badge or hotspot also opened an empty card, because the layer claimed those ids for Context. Only news ids start so.
