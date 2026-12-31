@@ -107,8 +107,6 @@ for (const [old, now] of [['Loading Google 3D Tiles', 'Loading the map...'], ['I
 // 12-23 (finger test): the card calls every `value` "Index" (an air-quality word), so a river level read "INDEX 4.46".
 BRAND.push([/(basin:([\w$]+)\((["'`])Basin\3\),value:\2\()(["'`])Index\4\)/g, '$1"Reading"/*ga-reading*/)']);
 BRAND.push([/\(\(([\w$]+)=([\w$]+)\.pins\)==null\?void 0:\1\.length\)>0&&\2\.pins\.every\(\(?([\w$]+)\)?=>\3\.precision===(["'`])country\4\)/g, '!1/*ga-news-pins*/']);
-// Dams (706 worldwide) showed nothing from far out: draw them all as dots there. Anchored on the dam glyph, so data centres stay as they are.
-BRAND.push([/(\?\?(["'`])dam\2,[\s\S]{0,700}?\.globeDotsLimit\?\?)0(?![\d.])/g, (_, dams) => `${dams}1000`]);
 // Credits worded as each provider's row in data/source-permissions.json asks (inbox audit 12-24). The credit text is in backticks in the built script.
 BRAND.push(
   // OpenStreetMap: on the Streets view its credit sat only in the closed drawer; put it on the map line, as Esri's is

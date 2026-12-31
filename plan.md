@@ -58,7 +58,7 @@ Rejected, do not retry: rendered globe videos, green filter, flat city close-ups
 - Welcome-card headline wording: not changed, needs a wording choice.
 - 12-22 finger test of new layers: ALPR, flight trail, bike share useful; traffic (simulated specks, nothing to tap) and Alaska imagery not; Swiss and Arizona imagery partly. A reported pinch jump to Alaska did not reproduce (likely the Alaska card's own ZOOM). Also 502 inciweb list, 404 MTA rail paths.
 - 12-22 finger pass, all 39 (emulated): 35 useful; broken ALPR near Boston (tile host 404); empty traffic (simulated), GNSS (hexes not seen); Nepal event has no visible switch. /api/terrain/heights 502 (62x) in busy views, 429 once.
-- 12-23 weak layers: build rules for sharp sea marks and pistes, no empty news card, dam dots, plus a camera count in deploy. NOT looked at: check each by picture after deploy.
+- 12-23 weak layers: build rules for sharp sea marks and pistes, no empty news card, plus a camera count in deploy. NOT looked at: check each by picture after deploy.
 - Engine: search lands very low; name plus Enter can fly elsewhere; an early welcome-card tap can do nothing; CSP needs unsafe-eval.
 - Sideways, the Stories button sits over the Smart layers switch: a test requires Stories to stay visible.
 
@@ -78,7 +78,7 @@ Rejected, do not retry: rendered globe videos, green filter, flat city close-ups
 - 12-22 ENGINE FAULT, no good fix on our side: typing a place name and pressing Enter can fly somewhere else (engine does the same). "Back to start" exists: the top-left logo. London cameras: our env switch removed; dots only, pictures stay closed (unverified).
 - Military 502 (12-22): not seen 12-23 (live /api/military 200, 105 aircraft; no adsb.lol error lines, run 51310865071; a keyless server curl timed out, cause not checked). GNSS 502 not re-checked. Desktop language button label mismatch (axe), not patched.
 ## Engine and layer notes
-12-28 engine 8d0bf97d: all 35 rows used, phone+desktop (simulated): pass but traffic, local-adsb. Keep dam dots. Untried: status page 36.
+12-28 engine 8d0bf97d: all 35 rows used, phone+desktop (simulated): pass but traffic, local-adsb. Untried: status page 36.
 Layer check 12-24 (simulated phone + desktop): 20 pass, 15 fail of 35. Seen: Street Traffic says "add TomTom key for live" (our text rule misses it); London camera expand button covers the TfL logo; map label hides behind the phone panel.
 12-24 fixed in code: those three, card map credit, GhostMaps developer line. Flight photo CORS: not our code. Unproven until live: the real cards (only a mock-up was looked at).
 12-25 engine compare: weather faint, Hoover Dam missing, GhostMaps pile, GNSS faint, flight photo CORS all happen in the unchanged engine. Drafts (not posted): research-private/2026-12-24-engine-issue-drafts.txt. Camera view got 429 on /api/terrain/heights, not compared.

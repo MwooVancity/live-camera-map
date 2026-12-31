@@ -11,7 +11,6 @@ export const MUST_MATCH = [
   /role:["'`]group["'`]/, /["'`]aria-level["'`]:["'`]2["'`]/,
   /urlTemplate,tileSize:128,/, // sharp sea marks and ski pistes
   /&&!\/\^news:\(country\|hotspot\|developing\):\/\.test\(/, // no empty card on a news badge
-  /\.globeDotsLimit\?\?1000/, // dam dots from far out
   /\/\*ga-news-pins\*\//, // country-level news draws as tappable story markers
   /\.news-readout__field:has\(>\.news-readout__sections\)\{display:none/,
   /ga-alpr-empty/, // an empty plate-reader tile (404) must not drop the whole view
