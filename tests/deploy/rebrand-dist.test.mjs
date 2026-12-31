@@ -1400,18 +1400,25 @@ test('coordinates typed in the Directions form are a point, never an address in 
 test('a route is framed so that both ends lie between the panels, and between the edges of an upright phone', () => {
   const built = 'let o=0,K=111.32;if(r){o=Math.max((r.north-r.south)*K,e*K*t)}else{o=1}return o';
   // the camera stands 1,600 m off per km, tilted 35 degrees, 60 degrees wide on the longer side: where do the ends of the near edge land?
-  const far = (code, [w, h], panels, [wide, high]) => {
+  // a panel is [its inner edge, collapsed]; the page answers a selector as a browser does
+  const far = (code, [w, h], panels, [wide, high], phone = !panels) => {
     globalThis.innerWidth = w; globalThis.innerHeight = h;
-    globalThis.document = { body: { classList: { contains: () => !panels } }, querySelector: (s) => { const x = panels?.[s.includes('left') ? 0 : 1]; return x == null ? null : { getBoundingClientRect: () => ({ left: x, right: x }) }; } };
+    globalThis.document = { body: { classList: { contains: (c) => c === 'mobile-shell' && phone } }, querySelector: (s) => { const [x, shut] = panels?.[s.includes('#left-panel-stack') ? 0 : s.includes('#global-context-panel') ? 1 : 2] ?? []; return x == null || (shut && s.includes(':not(.collapsed)')) ? null : { getBoundingClientRect: () => ({ left: x, right: x }) }; } };
     try { const range = 1.6 * new Function('r', 'e', 't', code)({ north: high / 111.32, south: 0 }, wide / 111.32, 1); return { range, half: (wide / 2) / (range - 0.41 * high) / Math.tan(Math.PI / 6) * Math.max(w, h) / 2 }; }
     finally { delete globalThis.document; delete globalThis.innerWidth; delete globalThis.innerHeight; }
   };
-  const ours = rebrand(built), desk = [[1366, 768], [395, 984]], phone = [[390, 844], null], calais = [38.5, 19.2];
+  const ours = rebrand(built), desk = [[1366, 768], [[395], [984]]], phone = [[390, 844], null], calais = [38.5, 19.2];
   assert.ok(far(built, ...desk, calais).half > 288 && far(built, ...phone, calais).half > 195); // the engine's fault: behind the panel, past the edge
   for (const place of [calais, [100, 1], [106, 115], [20, 100]]) {
     assert.ok(far(ours, ...desk, place).half < 275, `desk ${place}`);
     assert.ok(far(ours, ...phone, place).half < 185, `phone ${place}`);
+    assert.ok(far(ours, desk[0], [null, [984]], place).half < 275, `only Context open ${place}`);
+    assert.ok(far(ours, desk[0], [[395], null], place).half < 275, `only the layers open ${place}`);
+    assert.equal(far(ours, phone[0], [[390], [0]], place, true).range, far(ours, ...phone, place).range, `on a phone the panels are sheets, not sides ${place}`);
   }
+  const free = far(ours, desk[0], [null, null], calais).range;
+  assert.ok(far(ours, ...desk, calais).range > free);
+  for (const [name, panels] of [['Context', [null, [984, true]]], ['layers', [[395, true], null]]]) assert.equal(far(ours, desk[0], panels, calais).range, free, `${name} folded away takes no room`);
   assert.equal(far(ours, [1920, 1080], [null, null], [100, 1]).range, far(built, [1920, 1080], [null, null], [100, 1]).range, 'no panel open: as the engine frames it');
   assert.equal(new Function('r', 'e', 't', ours)({ north: 1, south: 0 }, 1, 1), 111.32, 'without a page it is the engine again');
   const gev = readFileSync(new URL('../../gev/src/app/workflows.js', import.meta.url), 'utf8');
