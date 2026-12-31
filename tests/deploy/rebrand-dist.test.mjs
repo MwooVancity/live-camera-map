@@ -313,7 +313,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( &&!/^news:(country|hotspot|developing):/.test(e) /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-animal-kept*/ /*ga-wild-zoom*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( &&!/^news:(country|hotspot|developing):/.test(e) /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-animal-kept*/ /*ga-wild-zoom*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/';
 
 test('weak layers: sharp overlay tiles, no empty news card; the engine still has each', () => {
   const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
@@ -743,4 +743,19 @@ test('a tap on a name on the map opens the thing with that name, not whatever is
   assert.match(gev('input/dispatcher.js'), /: sensorPickPosition\(viewer, at, canvas\);\s+const \{ x, y \} = position;\s+const memo = new Map\(\);/);
   assert.match(gev('overlays/worldOverlay.js'), /rect\.anchorX = placement\.anchorX;/);
   assert.match(gev('data/detection.js'), /row\.anchorX = candidate\.screenX;/);
+});
+
+test('Directions from the search opens its form, and on a phone the tap on the map sets the point instead of closing the form', () => {
+  // the engine's rule for the layer switched on with no route to hold it, as built
+  const built = 'e.enabled&&!f.liveRun(`directions`)&&(h().catch(()=>{}),e.origin===`voice`&&(o==null||o()))';
+  const opens = (code, origin, run = null) => { let n = 0; new Function('e', 'f', 'h', 'o', code)({ enabled: true, origin }, { liveRun: () => run }, async () => {}, () => { n++; }); return n; };
+  assert.equal(opens(built, 'user'), 0); // the engine's fault
+  assert.deepEqual(['user', 'voice', 'share-restore', 'programmatic', undefined].map((origin) => opens(rebrand(built), origin)), [1, 1, 0, 0, 0]);
+  assert.equal(opens(rebrand(built), 'user', {}), 0, 'a route being made must not reopen the form');
+  // only while a pick waits, only over the form's own sheet, and the cover returns late: the click that ends the last tap must not close the route
+  assert.match(LAYER_CHECK_CSS, /body\.mobile-shell #mobile-sheet-backdrop\{transition:visibility 0s \.4s\}body\.mobile-shell\[data-mobile-sheet="context"\]:has\(\[data-place-picking\]\) #mobile-sheet-backdrop\{visibility:hidden;transition:none\}/);
+  const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
+  assert.match(gev('app/directionsWorkflow.js'), /if \(change\.origin === 'voice'\) openSetup\?\.\(\);/);
+  assert.match(gev('ui/views/panels/SetupPlace.vue'), /<p v-if="picking"[^>]* data-place-picking>/);
+  assert.match(gev('ui/mobileShell.js'), /target\?\.id === 'mobile-sheet-backdrop'/);
 });
