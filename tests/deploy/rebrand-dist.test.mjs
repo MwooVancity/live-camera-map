@@ -1130,14 +1130,14 @@ test('the lightning button shows both Americas, not the open ocean', () => {
 
 test('a tapped news pin opens on the News tab, where its link is; every other tapped thing stays on Inspect', async () => {
   const built = 'const Un=(e)=>{let o=e.id,i,a;if(w.card===e.id)i=1;else w.select({layerId:e.layerId,id:o,...a?{vesselId:String(a)}:{},label:e.label||((i=e.properties)==null?void 0:i.name),lat:e.latitude,lon:e.longitude})};return Un';
-  const seen = [], heard = [], hear = (e) => heard.push([e.detail.list, seen.length]);
-  const tap = new Function('w', rebrand(built))({ select: (x) => seen.push(x.layerId) });
+  const seen = [], tabs = [], hear = (e) => tabs.push(e.detail.list), settle = () => new Promise((r) => setTimeout(r, 5));
+  const tap = new Function('w', rebrand(built))({ async select(x) { seen.push(x.layerId); for (let i = 0; i < 5; i++) await null; tabs.push('inspect'); } }); // the engine opens Inspect a few microtasks after a pick (ContextView.vue)
   globalThis.addEventListener ??= () => {};
   const real = globalThis.dispatchEvent; globalThis.dispatchEvent = hear;
-  try { tap({ layerId: 'flights', id: 1 }); await new Promise((r) => setTimeout(r, 5)); assert.deepEqual(heard, []);
-    tap({ layerId: 'news', id: 2 }); await new Promise((r) => setTimeout(r, 5)); } finally { if (real) globalThis.dispatchEvent = real; else delete globalThis.dispatchEvent; }
+  try { tap({ layerId: 'flights', id: 1 }); await settle(); assert.deepEqual(tabs, ['inspect']);
+    tap({ layerId: 'news', id: 2 }); assert.deepEqual(tabs, ['inspect'], 'nothing in the same breath as the tap'); await settle(); } finally { if (real) globalThis.dispatchEvent = real; else delete globalThis.dispatchEvent; }
   assert.deepEqual(seen, ['flights', 'news']); // the card itself still opens, one tab away
-  assert.deepEqual(heard, [['news', 2]]); // after the card, or the card would take the tab back
+  assert.deepEqual(tabs, ['inspect', 'inspect', 'news']); // News has the last word, or Inspect would take the tab back
 });
 
 test('news known only to a state or country says "Somewhere in"; a town keeps its name', () => {
@@ -1150,7 +1150,7 @@ test('news known only to a state or country says "Somewhere in"; a town keeps it
 
 test('GDELT war labels need a war word in the headline; other sources and other categories are left alone', () => {
   const kind = (category, title, from = 'gdelt') => new Function('e', 'C', 'return {' + rebrand('category:typeof e.category==`string`&&C.test(e.category)?e.category:`other`,publishedAt:1') + '}')({ category, title, kind: from }, /^[a-z][a-z-]{1,31}$/).category;
-  for (const [c, t] of [['strike', 'All seven Esparto victims families have now sued over deadly fireworks blast'], ['strike', 'Woolworths: Australian supermarket giant announces losses after cyber-attack'], ['ground', 'Two women charged with assaulting police'], ['ground', 'Firefighters battle New Zealand wildfire as strong winds loom']]) assert.equal(kind(c, t), 'other', t);
+  for (const [c, t] of [['strike', 'All seven Esparto victims families have now sued over deadly fireworks blast'], ['strike', 'Woolworths: Australian supermarket giant announces losses after cyber-attack'], ['ground', 'Two women charged with assaulting police'], ['ground', 'Firefighters battle New Zealand wildfire as strong winds loom'], ['air-defence', 'Patriot museum opens to visitors']]) assert.equal(kind(c, t), 'other', t);
   for (const [c, t] of [['strike', 'Al Jazeera cameraman killed in drone strike on hotel in eastern Sudan'], ['ground', 'Troops kill five terrorists in borno'], ['strike', 'Yemens houthis say saudi airstrikes kill 26'], ['casualties', 'Man killed in crash'], ['political', 'Leaders meet']]) assert.equal(kind(c, t), c, t);
   // 12-31: real attacks our first list turned into Other; the label is the engine's own reading of the headline
   for (const [c, t] of [['strike', 'Suicide bomber kills 12 in Peshawar mosque'], ['strike', 'Car bomb kills five in Mogadishu'], ['strike', 'Russian attack on Odesa kills three'], ['strike', 'Kyiv bombed overnight, four dead'], ['strike', 'Israel bombs Beirut suburb'], ['strike', 'Grenade attack kills four in Goma'], ['strike', 'Explosion rocks Damascus'], ['ground', 'Fighting erupts in eastern Congo city'], ['ground', 'Battle for Pokrovsk rages'], ['ground', 'Sudan: Ukraine helped genocidal paramilitaries capture el-Fasher, report reveals'], ['ground', 'Russia opens new offensive near Kharkiv'], ['air-defence', 'Air defences shoot down targets over Moscow'], ['strike', 'Ataque ruso con misiles mata a tres en Kiev'], ['strike', 'Взрыв в Белгороде'], ['strike', 'انفجار في دمشق']]) {
@@ -1160,7 +1160,7 @@ test('GDELT war labels need a war word in the headline; other sources and other 
   // peaceful, though the engine or GDELT may call them war
   for (const t of ['Fireworks factory explosion kills nine', 'Explosion at fireworks warehouse', 'Ransomware attack shuts hospital', 'Swimmer survives shark attack', 'Man dies of heart attack at match', 'Crews battle blaze at warehouse', 'Bomb cyclone nears California', 'Bombshell report on mayor', 'Court battle over will ends', "New 'mog battle' advertised in Birmingham after TikTok video shows teens face off in city", "UK police issue warning as viral 'mog battles' descend on Britain's high streets"]) assert.equal(kind('strike', t), 'other', t);
   assert.equal(kind('strike', 'Missile attack after cyber-attack on Kyiv'), 'strike'); // the peaceful phrase goes, the war word stays
-  assert.equal(kind('strike', 'Вибух у місті', 'rss'), 'strike');
+  assert.equal(kind('strike', 'Leaders meet', 'rss'), 'strike'); // no war word: only GDELT's labels are doubted
   assert.equal(kind(7, 'x'), 'other');
 });
 
