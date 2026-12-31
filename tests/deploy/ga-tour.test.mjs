@@ -6,8 +6,8 @@ import { TOUR_JS, TOUR_CSS } from '../../ops/deploy/rebrand-dist.mjs';
 
 const read = (p) => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
 
-function page(states, { fetchFails = false, rows = [], time } = {}) {
-  const made = {}, on = {}, clicked = [], body = new Set(), location = { hash: '' }, asked = [];
+function page(states, { fetchFails = false, rows = [], time, hash = '' } = {}) {
+  const made = {}, on = {}, clicked = [], body = new Set(), location = { hash }, asked = [];
   const el = () => ({ getClientRects: () => (body.has('loading') ? [] : [1]), classList: { contains: (c) => body.has(c) }, setAttribute() {}, append() {}, addEventListener(t, f) { this[t] = f; } });
   const document = { body: el(), createElement: () => { const e = el(); setTimeout(() => { made[e.id] = e; }); return e; }, querySelector: (s) => (rows.length && s === '#gev-omnibar input' ? box : null), querySelectorAll: (s) => (s.includes('option') ? (box.value ? rows.map(row) : []) : s.includes('cockpit-entry') && clicked.length ? [{ ...row('ENTER'), click: () => { clicked.push('ride'); body.add('cockpit-mode'); } }] : []), getElementById: () => null };
   const box = { value: '', focus() {}, blur() {}, dispatchEvent() {} }, row = (text) => ({ innerText: text, textContent: text, disabled: false, getClientRects: () => [1], click: () => clicked.push(text) });
@@ -43,7 +43,7 @@ test('only an airline flight in daylight is ridden; with none, or no answer, the
 test('the button hides where the engine runs full screen, except inside a ride, where Next must stay', () => {
   const list = /EXCLUSIVE_SURFACE_CLASSES = Object\.freeze\(\[([^\]]+)\]/.exec(read('gev/src/exclusiveSurfaces.js'))[1];
   for (const [, n] of list.matchAll(/'([a-z-]+)'/g)) if (n !== 'cockpit-mode') assert.ok(TOUR_CSS.includes(`.${n}`), n);
-  assert.match(TOUR_CSS, /body\.cockpit-mode #ga-tour-dock\{/);
+  assert.doesNotMatch(TOUR_CSS, /(?<!:not\()\.cockpit-mode[^{}]*\{display:none/);
 });
 
 const elsewhere = { isTrusted: true, target: { closest: () => null } };
@@ -72,7 +72,6 @@ test('a visitor who moves on is left alone: their search is not wiped and no rid
   assert.equal(p.box.value, 'paris');
   assert.deepEqual(p.clicked, []);
   assert.equal(p.made['ga-tour-say'].textContent, '');
-  assert.match(TOUR_CSS, /body:not\(\.cockpit-mode\):has\(#toast\.visible\) #ga-tour-dock\{bottom:330px\}/); // the map's own message, with its Undo button, sits where ours floats (seen live 12-30)
   assert.match(TOUR_CSS, /#gev-omnibar\.has-results,\.omnibar-has-results\) #ga-tour-dock\{display:none\}/);
 });
 
@@ -104,5 +103,15 @@ test('an unused button shrinks to its icon once the visitor touches the map; one
   p.on.pointerdown(elsewhere);
   assert.equal(p.made['ga-tour'].textContent, '\u25B6');
   p.made['ga-tour'].click(); p.on.pointerdown(elsewhere);
+  assert.match(p.made['ga-tour'].textContent, /^Next/);
+});
+
+test('the button stays on the top edge, never on the map middle, its pins or the radio player; a link that opens a place gets only the small dot', async () => {
+  assert.match(TOUR_CSS, /^#ga-tour-dock\{[^}]*top:28px;left:calc\(50% \+ 120px\)/); // beside the top buttons
+  assert.match(TOUR_CSS, /body\.mobile-shell #ga-tour-dock\{top:156px;left:100px;right:12px;align-items:flex-end\}/); // under the phone's right-hand buttons
+  assert.doesNotMatch(TOUR_CSS, /bottom:/, 'the lower half belongs to the pins, the radio player, the search box and the messages');
+  const p = page([], { hash: '#v=2&lat=51.5&lon=-0.1&alt=9000&l=c' }); await p.tick();
+  assert.equal(p.made['ga-tour'].textContent, '\u25B6');
+  p.made['ga-tour'].click();
   assert.match(p.made['ga-tour'].textContent, /^Next/);
 });

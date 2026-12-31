@@ -70,8 +70,8 @@
 
   function start() {
     say.id = 'ga-tour-say'; say.setAttribute('role', 'status');
-    button.id = 'ga-tour'; button.type = 'button'; button.setAttribute('aria-label', 'Show me something'); button.textContent = '\u25B6 Show me something'; button.addEventListener('click', next);
-    const dock = document.createElement('div'); dock.id = 'ga-tour-dock'; dock.dir = 'ltr'; dock.lang = 'en'; dock.append(say, button); document.body.append(dock);
+    button.id = 'ga-tour'; button.type = 'button'; button.setAttribute('aria-label', 'Show me something'); button.textContent = location.hash ? '\u25B6' : '\u25B6 Show me something'; /* a link opened its own place: only the small dot there */ button.addEventListener('click', next);
+    const dock = document.createElement('div'); dock.id = 'ga-tour-dock'; dock.dir = 'ltr'; dock.lang = 'en'; dock.append(button, say); document.body.append(dock);
     // a ride can also end by itself (the flight lands): then its words are no longer true
     let inside = false;
     new MutationObserver(() => { const now = document.body.classList.contains('cockpit-mode'); if (inside && !now && !riding && STOPS[at]?.[2]) say.textContent = ''; inside = now; }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
