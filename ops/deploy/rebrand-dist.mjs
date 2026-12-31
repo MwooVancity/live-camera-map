@@ -138,6 +138,16 @@ BRAND.push([/=([\w$]+\.kind===(["'`])aircraft\2&&[\w$]+\(([\w$]+)==null\?void 0:
 // 12-30: GNSS Integrity never said what red means, a tapped patch says nothing, and from the start screen the patches are too small to see. The row's own line now says it (the patches stay as the engine draws them).
 export const GNSS_LINE = 'Red: over 1 in 10 planes here report poor GPS, possible jamming. Green: almost none. Zoom in to see patches; try the Baltic Sea. Centre one and open Context for its score. Shows 250 nautical miles around mid-map, last {minutes} min.';
 BRAND.push([/Regional sample · 250 nm radius · cells from visited views over \{minutes\} min/g, GNSS_LINE]);
+// 12-30: the rain radar covers the US only and its row did not say so: on over Europe is a bare map. "Rain radar · US" is the engine's own wording (translated in every language); this is its own table of panel names.
+BRAND.push([/((["'`])alpr-cameras\2:)([\w$]+\()?(["'`])Mapped ALPR Cameras\4(\)?)/g, '"weather-radar":$3$4Rain radar · US$4$5/*ga-radar-us*/,$&']);
+// The radar has a past (its last hour), but the engine's automatic layers let only satellites stay on there: going back or playing took the radar away, and with it the time bar itself.
+BRAND.push([/(timeCapable:[^,;]*?([\w$]+)===(["'`])satellites\3)(?=,)/g, '$1||$2===$3weather-radar$3/*ga-radar-past*/']);
+// The engine draws a radar switched on by hand at 55% above 2,400 km, and "View US radar" stops far above that on a phone: nothing to see. Switched on by hand it now keeps its full strength up there.
+BRAND.push([/([\w$]+\(([\w$]+)\(\),\{manualFloor:)([\w$]+)(\}\):[\w$]+===(["'`])lightning\5)/g, '$1$3&&$2()>24e5?1/*ga-radar-far*/:$3$4']);
+// 12-30: Play on the time bar did nothing while live, and in the past it ran at Real-time, so nothing on the map moved. From live it now replays the last 6 hours (with the radar on its last hour, all it has) and returns to live;
+// play starts at 1 h/s unless the visitor chose a speed.
+BRAND.push([/(if\([\w$]+\)return ([\w$]+)\.pause\(\);)if\(([\w$]+)\)return;((?:let|const) [\w$]+=([\w$]+)\(\);[^{}]*?\2\.play\(\{continuous:!0\}\)\},speed:[\w$]+,setSpeed\([\w$]+\)\{)/g,
+  '$1let gaSpeed=()=>{$2.gaPicked||$2.getRate()!==1||$2.setRate(3600)};if($3){let gaSpan=$5(),gaNow=$2.wallNow();if(!gaSpan)return;let gaFrom=Math.max(gaSpan.start,gaNow-($2.follows("weather-radar")?36e5:216e5));gaSpeed();$2.seek(gaFrom);$2.play({continuous:!0});if(gaFrom<gaNow-6e4){let gaEnd=$2.subscribe(gaAt=>{(!gaAt.playing||gaAt.timeMs>=$2.wallNow())&&(gaEnd(),gaAt.playing&&$2.goLive())})}return}gaSpeed();$4$2.gaPicked=!0;/*ga-play*/']);
 BRAND.push([/\(\(([\w$]+)=([\w$]+)\.pins\)==null\?void 0:\1\.length\)>0&&\2\.pins\.every\(\(?([\w$]+)\)?=>\3\.precision===(["'`])country\4\)/g, '!1/*ga-news-pins*/']);
 // 12-30: many fires lie on top of each other and a tap took whichever was drawn last (tap the 105 MW fire, read 14 MW). Now the strongest one centred under the finger (12 px), the one whose number is on the map.
 // By arithmetic, as the engine places its labels: asking the renderer for all fires at one spot froze a phone view for 3 s.

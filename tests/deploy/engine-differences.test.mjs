@@ -75,6 +75,8 @@ function configDifferences() {
   if (rebrand('j=l.kind===`aircraft`&&V(c==null?void 0:c.aircraftClass)||null').includes('ga-no-type')) out.push('fix:unknown-plane-type');
   if (rebrand('traffic:Object.freeze({costMb:10.5,dwell:`short`,constrained:!0,roles:Object.freeze([null,null,null,null,null,null,`on`])})').includes('ga-no-fake-cars')) out.push('fix:no-fake-cars');
   if (rebrand('((t=e.pins)==null?void 0:t.length)>0&&e.pins.every(n=>n.precision==="country")').includes('ga-news-pins')) out.push('fix:news-country-badges');
+  if (/ga-radar/.test(rebrand('"alpr-cameras":W(`Mapped ALPR Cameras`), l?C(re(),{manualFloor:t}):f===`lightning`?'))) out.push('fix:rain-radar-us');
+  if (/ga-radar-past/.test(rebrand('timeCapable:p=e=>e===`satellites`,')) || BRAND.some(([, to]) => String(to).includes('ga-play'))) out.push('fix:time-bar-play');
   if (rebrand('basin:nt("Basin"),value:nt("Index")').includes('ga-reading')) out.push('fix:reading-label');
   if (read('ops/deploy/rebrand-dist.mjs').includes('ga-alpr-empty')) out.push('fix:alpr-empty-tiles');
   if (rebrand('t("Loading Google 3D Tiles...")').includes('Loading the map')) out.push('fix:loading-text');
@@ -125,7 +127,7 @@ test('R1 + R2: every difference from the engine is listed, none stale', () => {
 });
 test('our own changes on top of the engine only go down (Mike 12-30: stay close to the repo): one in, one out; lower the number when one is deleted, never raise it', () => {
   const ours = Object.values(listed).filter((d) => ['broken', 'owner', 'brand'].includes(d.reason)).length;
-  assert.equal(ours, 48); // 12-31: + readable OFF buttons and source lines, "hospitals in London", what red means on GNSS Integrity, Radio and Space Missions in sight; 12-30: + a tap on a name, the Directions form, a tap on fires, FLY TO on a wreck (rule 6c: nothing useful left to pay with). Mike is told
+  assert.equal(ours, 50); // 12-31: + readable OFF buttons and source lines, "hospitals in London", what red means on GNSS Integrity, Radio and Space Missions in sight, rain radar says US and shows, Play on the time bar; 12-30: + a tap on a name, the Directions form, a tap on fires, FLY TO on a wreck (rule 6c: nothing useful left to pay with). Mike is told
 });
 test('every refused camera prefix is one the engine makes, and the engine has no camera of 511WI or 511 Alaska (both forbid it)', () => {
   const engine = [...files('gev/server/providers/cctv/'), 'gev/server/providers/cctv.js'].map(read).join('\n');

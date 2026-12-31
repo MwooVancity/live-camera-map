@@ -313,7 +313,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-no-empty-brief*/';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-no-empty-brief*/';
 
 test('weak layers: sharp overlay tiles; the engine still has them', () => {
   const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
@@ -1004,4 +1004,67 @@ test('the engine still has the GNSS line, its 10% red band, and patches nobody c
   assert.ok(gev.includes('Regional sample · 250 nm radius · cells from visited views over {minutes} min'));
   assert.match(gev, /high: msg\('Low-accuracy score > 10%'\)/);
   assert.match(gev, /pickable: false/); // tappable patches upstream = take our line out
+});
+
+// the engine's time bar store, as built in the map of 12-31
+const TIME_BAR = '({time:s,togglePlay(){let{playing:t,live:n,timeMs:r,span:i}=s.value;if(t)return br.pause();if(n)return;let a=e();i&&a&&r>=a.end&&br.seek(i.start),br.play({continuous:!0})},speed:l,setSpeed(e){if(!Object.hasOwn(sB,e))return;l.value=e,br.setRate(sB[e])}})';
+const HOUR = 36e5, NOW = 1000 * HOUR;
+function timeBar(code, { live, timeMs, start = NOW - 18 * HOUR, end = NOW, radar = false }) {
+  const world = { log: [], rate: 1, listeners: new Set(), wallNow: () => NOW, getRate: () => world.rate, setRate: (r) => { world.rate = r; }, follows: (id) => radar && id === 'weather-radar',
+    seek: (ms) => world.log.push(['seek', (ms - NOW) / HOUR]), play: () => world.log.push(['play', world.rate]), pause: () => world.log.push(['pause']), goLive: () => world.log.push(['live']),
+    subscribe: (f) => { world.listeners.add(f); return () => world.listeners.delete(f); }, tell: (state) => [...world.listeners].forEach((f) => f(state)) };
+  const store = new Function('br', 's', 'e', 'l', 'sB', 'return ' + code)(world, { value: { playing: false, live, timeMs, span: { start, end } } }, () => ({ start, end }), {}, { real: 1, minute: 60, hour: 3600 });
+  return { world, store };
+}
+
+test('Play on the time bar replays the last hours from live and comes back to live; in the past it runs at a speed that shows', () => {
+  const play = (code, at) => { const t = timeBar(code, at); t.store.togglePlay(); return t; };
+  assert.deepEqual(play(TIME_BAR, { live: true, timeMs: NOW }).world.log, []); // the engine's fault: a dead button
+  assert.deepEqual(play(TIME_BAR, { live: false, timeMs: NOW - HOUR }).world.log, [['play', 1]]); // and one second a second
+  const ours = rebrand(TIME_BAR);
+  const { world } = play(ours, { live: true, timeMs: NOW });
+  assert.deepEqual(world.log, [['seek', -6], ['play', 3600]]);
+  world.tell({ playing: true, timeMs: NOW - 1 });
+  assert.equal(world.log.length, 2);
+  world.tell({ playing: true, timeMs: NOW });
+  world.tell({ playing: true, timeMs: NOW + 1 });
+  assert.deepEqual(world.log.slice(2), [['live']]); // once
+  assert.deepEqual(play(ours, { live: true, timeMs: NOW, radar: true }).world.log[0], ['seek', -1]); // the radar has one hour
+  assert.deepEqual(play(ours, { live: true, timeMs: NOW, start: NOW - 0.5 * HOUR }).world.log[0], ['seek', -0.5]);
+  const stopped = play(ours, { live: true, timeMs: NOW }).world; // the visitor pauses or drags: never pulled back to live
+  stopped.tell({ playing: false, timeMs: NOW - HOUR });
+  stopped.tell({ playing: true, timeMs: NOW + HOUR });
+  assert.equal(stopped.log.length, 2);
+  const future = play(ours, { live: true, timeMs: NOW, start: NOW, end: NOW + 9 * HOUR }).world; // only time ahead to show: play on into it
+  future.tell({ playing: true, timeMs: NOW + 1 });
+  assert.deepEqual(future.log, [['seek', 0], ['play', 3600]]);
+  assert.deepEqual(play(ours, { live: false, timeMs: NOW - HOUR }).world.log, [['play', 3600]]);
+  assert.deepEqual(play(ours, { live: false, timeMs: NOW }).world.log, [['seek', -18], ['play', 3600]]); // the engine's own: from the top at the end
+  const picked = timeBar(ours, { live: false, timeMs: NOW - HOUR }); // a speed the visitor chose wins, Real-time too
+  picked.store.setSpeed('real'); picked.store.togglePlay();
+  assert.deepEqual(picked.world.log, [['play', 1]]);
+});
+
+test('the rain radar says US, stays on in the past, and is not faint from far up when switched on by hand', () => {
+  const names = new Function('W', 'return ' + rebrand('{"local-firms":W(`Active Fires`),"alpr-cameras":W(`Mapped ALPR Cameras`)}'))((s) => s);
+  assert.deepEqual(names, { 'local-firms': 'Active Fires', 'weather-radar': 'Rain radar · US', 'alpr-cameras': 'Mapped ALPR Cameras' });
+  assert.equal(new Function('return ' + rebrand('{"alpr-cameras":"Mapped ALPR Cameras"}'))()['weather-radar'], 'Rain radar · US'); // the other built form
+  for (const built of ['(({timeCapable:p=e=>e===`satellites`,x:h}={})=>p)', '((u)=>({timeCapable:e=>typeof(u==null?void 0:u.timeCapable)==`function`?!!u.timeCapable(e):e===`satellites`,c:1}).timeCapable)']) {
+    const stays = (code) => ['satellites', 'weather-radar', 'flights', 'weather-lightning'].map((id) => new Function('return ' + code)()(undefined)(id));
+    assert.deepEqual(stays(built), [true, false, false, false]); // the engine's fault
+    assert.deepEqual(stays(rebrand(built)), [true, true, false, false]);
+  }
+  const floor = (code, km, auto) => new Function('re', 't', 'C', 'l', 'f', 'S', 'return ' + code)(() => km * 1000, auto ? 0 : 0.55, (_, o) => o.manualFloor, true, 'radar');
+  const built = 'l?C(re(),{manualFloor:t}):f===`lightning`?S(re(),{manualFloor:t}):1';
+  assert.equal(floor(built, 11736, false), 0.55); // the engine's fault
+  assert.deepEqual([[11736, false], [11736, true], [2000, false], [20, false]].map(([km, auto]) => floor(rebrand(built), km, auto)), [1, 0, 0.55, 0.55]);
+});
+
+test('the engine still has the time bar and radar rules those two repairs replace', () => {
+  const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
+  assert.match(gev('ui/stores/worldTime.js'), /if \(playing\) return worldClock\.pause\(\);\s+if \(live\) return;/);
+  assert.match(gev('smartLayers/policy.js'), /timeCapable = \(id\) => id === 'satellites'/);
+  assert.match(gev('smartLayers/controller.js'), /: id === 'satellites',/);
+  assert.match(gev('ui/layerNames.js'), /'weather-radar': msg\('Rain radar'\)/);
+  assert.match(gev('layers/weather/index.js'), /RADAR_MANUAL_ALTITUDE_FLOOR = 0\.55;/);
 });

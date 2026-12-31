@@ -30,6 +30,8 @@ export const MUST_MATCH = [
   /\/\*ga-no-empty-brief\*\//, // a ride opens on Live Signals, not on the Local page our proxy keeps empty
   /\.minDt=-300\/\*ga-no-standstill\*\//, // a plane first seen flies in the cockpit instead of standing still
   /\.now>1e12\?[\w$]+\.now:\/\*ga-mil-time\*\//, // military planes are dated by the feed, not by when our shared copy arrived
+  /\/\*ga-radar-us\*\//, /\/\*ga-radar-far\*\//, // the rain radar says it is US only, and a hand-switched one is not faint from far up
+  /\/\*ga-radar-past\*\//, /\/\*ga-play\*\//, // Play on the time bar moves the map, and the radar stays on in the past
   /\/\*ga-reading\*\//, // a gauge card says Reading, not Index
   /inline:!0\}\/\*ga-osm-inline\*\//, // the OpenStreetMap credit is on the map line in the Streets view
 ];
