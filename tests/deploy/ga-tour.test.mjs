@@ -96,6 +96,20 @@ test('the words never outlive the place: leaving, or a ride that ends by itself,
   assert.equal(c.made['ga-tour-say'].textContent, 'Fires seen from space today', 'the next stop keeps its own words');
 });
 
+test('a visitor who had layers on is told how to get them back, once; Back clears our words and stops a ride on its way', async () => {
+  const rows = ['satellite_alt ISS (ZARYA) SATELLITES'], said = (p) => p.made['ga-tour-say'].textContent, ride = () => new Promise((r) => setTimeout(r, 300)), placed = () => new Promise((r) => setImmediate(r));
+  const own = page([], { rows, hash: '#v=2&map=esri-imagery&l=e&lo=f.e.1' }); await own.tick(); own.made['ga-tour'].click(); await placed(); own.on.hashchange(); await ride();
+  assert.equal(said(own), "You are on the Space Station. Your browser's Back button brings your layers back", 'our own step to the next place is not a Back');
+  own.made['ga-tour'].click(); await own.tick(); own.on.hashchange();
+  assert.equal(said(own), 'Fires seen from space today');
+  own.on.hashchange(); // the visitor presses Back: the last place opens
+  assert.equal(said(own), '');
+  const none = page([], { rows, hash: '#v=2&map=esri-imagery&l=&lo=f.e.1' }); await none.tick(); none.made['ga-tour'].click(); await ride();
+  assert.equal(said(none), 'You are on the Space Station', 'planes and satellites that come by themselves are not the visitor\'s layers');
+  const away = page([], { rows }); await away.tick(); away.made['ga-tour'].click(); await placed(); away.on.hashchange(); away.on.hashchange(); await ride();
+  assert.deepEqual(away.clicked, []);
+});
+
 test('an unused button shrinks to its icon once the visitor touches the map; one in use keeps Next', async () => {
   const p = page([]); await p.tick();
   p.body.add('loading'); p.on.pointerdown(elsewhere); p.body.delete('loading');

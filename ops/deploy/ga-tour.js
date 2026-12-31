@@ -17,7 +17,7 @@
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const until = async (find, ms, mine) => { for (let t = 0; t < ms && mine(); t += 200) { const x = find(); if (x) return x; await wait(200); } return null; };
   const shown = (e) => e.getClientRects().length > 0;
-  let at = -1, run = 0, riding = false;
+  let at = -1, run = 0, riding = false, ours = false;
 
   // An airline flight in daylight, low enough to see the ground. Never a private plane: an airline callsign is three letters, then a number. Faster than 90 m/s: a helicopter can have such a callsign too and just hangs there (seen live 12-29, 19 knots).
   async function plane() {
@@ -53,19 +53,20 @@
     const me = ++run, mine = () => me === run;
     at = (at + 1) % STOPS.length;
     const [words, hash, find, meanwhile] = STOPS[at];
+    const back = me === 1 && /[#&]l=[^&]/.test(location.hash) ? ". Your browser's Back button brings your layers back" : ''; // 12-31: a stop shows only its own layer, and the first tap switched off the ones the visitor had on (the l= of the address) without a word
     riding = !!find; say.textContent = meanwhile || words; button.textContent = 'Next \u25B6'; button.setAttribute('aria-label', 'Next');
     if (document.body.classList.contains('cockpit-mode')) { document.getElementById('map-view-switch')?.click(); await wait(600); }
     let target = null;
     if (find) { try { target = await find(); } catch { /* no flights just now */ } }
     if (!mine()) return;
     if (find && !target) { next(); return; }
-    location.hash = hash || target.hash;
+    ours = true; location.hash = hash || target.hash;
     if (!target) return;
     await wait(2500);
     const rode = mine() && await ride(target.name, mine);
     if (!mine()) return;
     riding = false;
-    say.textContent = rode ? words : 'That ride is not free just now. Tap Next.';
+    say.textContent = rode ? words + back : 'That ride is not free just now. Tap Next.';
   }
 
   function start() {
@@ -79,5 +80,7 @@
   // A visitor who touches or types anywhere else has moved on: drop the words, shrink an unused button to its icon (owner 12-30: distracting), and never take over their search or card.
   const letGo = (e) => { if (e.isTrusted && !e.target?.closest?.('#ga-tour-dock')) { if (riding) { run++; riding = false; } say.textContent = ''; if (at < 0 && shown(button)) button.textContent = '\u25B6'; } };
   for (const kind of ['pointerdown', 'keydown']) addEventListener(kind, letGo, true);
+  // The browser's Back button brings the last place and its layers back: our words are about another one then, and no ride may start there.
+  addEventListener('hashchange', () => { if (!ours) letGo({ isTrusted: true }); ours = false; });
   if (document.body) start(); else addEventListener('DOMContentLoaded', start);
 })();

@@ -39,9 +39,8 @@ export const BRAND = [
   [/YOUR WINDOW TO THE WORLD/g, 'LIVE PLANES, SHIPS AND CAMERAS'], [/Your window to the world/g, 'Live planes, ships and cameras'],
   // 12-22 lost-visitor pass: the news source label is in backticks in the built script, so the old quoted rule missed it
   [/(["'`])GEV news\1/g, '$1Map news$1'],
-  // the welcome card told phone visitors to press keys they do not have
-  [/Press \/ to search places, live flights, ships or (>|&gt;) commands\./g, 'Use search to find places, live flights and ships.'],
-  [/Click anything for details, or press 1–6 for CRT, NVG and FLIR looks\./g, 'Tap or click anything for details.'],
+  // owner 12-22: no welcome card. Its own off switch (?welcome=0) is always on, so nobody gets it, also not where the browser blocks site storage.
+  [/([\w$]+)\.get\((["'`])welcome\2\)===(["'`])0\3/g, '!0/*ga-no-welcome*/'],
   // we have no TomTom key, so say what the visitor sees, not that a service failed
   [/SIMULATED — (traffic service unreachable|add TomTom key for live)/g, 'SIMULATED — no live traffic data'],
   [/Simulated \(no TomTom key\)/g, 'Simulated (no live traffic data)'],
@@ -51,8 +50,6 @@ export const BRAND = [
 ];
 // TfL's terms ask for these exact statements (data/source-permissions.json tfl-jamcam-cameras); the engine shows a short form.
 BRAND.push([/Contains OS data (©|\\xA9|\\u00A9) Crown copyright and database rights\./gi, (_, c) => `Contains OS data ${c} Crown copyright and database rights 2016 and Geomni UK Map data ${c} and database rights 2019.`]);
-// 12-22 five phone steps: sideways, the welcome card was squeezed under the search bar and its button was unreachable (proven on live with this CSS).
-export const SIDEWAYS_CARD = '@media (max-height:500px) and (pointer:coarse){#first-run-launcher{top:8px!important;bottom:auto!important;transform:translateX(-50%)!important;height:auto!important;max-height:calc(100dvh - 16px)!important;overflow-y:auto!important}#first-run-launcher>*{flex:0 0 auto!important}#first-run-launcher .first-run-choices,#first-run-launcher .first-run-hero,#first-run-launcher .first-run-tips{display:none!important}}';
 // The chat those words promise needs a paid key we do not have, so the search box must not offer it.
 BRAND.push([/,? or ask the map(?![\w-])/g, '']);
 // Bluebikes' licence allows the data in our product but not the name without written permission (asked 12-22; data/source-permissions.json gbfs-bluebikes).
@@ -98,16 +95,11 @@ BRAND.push([/:(([\w$]+)&&\2!==[\w$]+\|\|([\w$]+)\.length&&!\3\.includes\(([\w$]+
 BRAND.push([/(kind:(["'`])xyz\2,url:[\w$]+\.urlTemplate,)/g, (_, spec) => `${spec}tileSize:128,`]);
 // News: a country with no exact spot was a numbered badge; tapping it opened no story (empty card, then a key notice, 12-23).
 // Draw those reports as ordinary story markers instead: the engine's own marker tap opens the story.
-// checker 12-23: built language files write their values in backticks. Any quote. 12-31: the tagline is no longer forced to English in the 13 languages; each keeps the engine's own line.
-BRAND.push([/((["'`])(SIMULATED — no live traffic data|Simulated \(no live traffic data\))\2\s*:\s*)(["'`])(?:\\[\s\S]|(?!\4)[^\\])*\4/g, '$1$4$3$4']);
-// 12-23 (rival check): the loading screen promised Google 3D tiles, which this map never loads. Values first, then the key.
-// 12-26: the first line promised a photorealistic world too, and the old value rule read double quotes only.
-for (const [old, now] of [['Loading Google 3D Tiles', 'Loading the map...'], ['Initializing photorealistic world', 'Live flights, ships, satellites, cameras and weather on one 3D globe. Loading...']]) BRAND.push(
-  [new RegExp(`((["'\`])${old}\\.\\.\\.\\2\\s*:\\s*)(["'\`])(?:\\\\[\\s\\S]|(?!\\3)[^\\\\])*\\3`, 'g'), `$1$3${now}$3`],
-  [new RegExp(`${old}\\.\\.\\.`, 'g'), now],
-);
-// 12-23 (finger test): the card calls every `value` "Index" (an air-quality word), so a river level read "INDEX 4.46".
-BRAND.push([/(basin:([\w$]+)\((["'`])Basin\3\),value:\2\()(["'`])Index\4\)/g, '$1"Reading"/*ga-reading*/)']);
+// 12-31: the tagline is no longer forced to English in the 13 languages; each keeps the engine's own line. The traffic note: OWN_WORDS below.
+// 12-23 (rival check): the loading screen promised Google 3D tiles and (12-26) a photorealistic world, which this map never loads, or spoke of a "keyless globe". The other languages: OWN_WORDS below.
+for (const [old, now] of [['Loading Google 3D Tiles', 'Loading the map...'], ['Loading the keyless globe', 'Loading the map...'], ['Initializing photorealistic world', 'Live flights, ships, satellites, cameras and weather on one 3D globe. Loading...']]) BRAND.push([new RegExp(`${old}\\.\\.\\.`, 'g'), now]);
+// 12-23 (finger test): the card calls every `value` "Index" (an air-quality word), so a river level read "INDEX 4.46". 12-31: "Latest observation" is a line the engine has in all 13 languages; our "Reading" stayed English.
+BRAND.push([/(basin:([\w$]+)\((["'`])Basin\3\),value:\2\()(["'`])Index\4\)/g, '$1"Latest observation"/*ga-reading*/)']);
 BRAND.push([/\b([\w$]+)>0&&\1<=([\w$.]+)\?\1\/2:0(?=\})/g, 'document.body.dataset.mobileSheet!=="context"&&$1>0&&$1<=$2?$1/2:0/*ga-map-above-sheet*/']); // with a card open LAYER_CHECK_CSS moves the whole map instead
 // 12-31: sideways the map above an open card is 145 px high, and the engine writes a label only above or below its thing: the bus label ran off the top. There it now goes beside it.
 BRAND.push([/(viewportHeight:([\w$]+),gap:[^{}]*\}[^{};]*\)\{(?:let|const) [\w$]+=[^;{}]*,[\w$]+=)([\w$]+\[[\w$]+\]\|\|[\w$]+\[[\w$]+\])/g, '$1($2<500&&document.body.dataset.mobileSheet==="context"?["right","left"]/*ga-label-beside*/:$3)']);
@@ -296,8 +288,16 @@ export const LANGUAGE_FILE = /^assets\/(?:ar|de|es|fr|he|it|ja|pt|ru|sv|uk|zh-CN
 // The two search-box values also offer the chat we do not have; the clause as each language writes it, cut from those two values only.
 const CHAT_CLAUSE = /،? أو اسأل GEV| oder GEV fragen|,? o pregunta a GEV|,? ou interrogez GEV|, או שאל את GEV| או שאלה ל-GEV| oppure chiedi a GEV|するか、GEVに質問| またはGEVに質問| ou pergunte ao GEV| или спросите GEV| eller fråga GEV| або запитайте GEV|，或向 GEV 提问| 或问 GEV|，或向 GEV 提問| 或問 GEV/g;
 const SEARCH_VALUE = /((["'`])Search places, layers(?:(?!\2)[^\\\n])*\2\s*:\s*)(["'`])((?:\\[\s\S]|(?!\3)[^\\])*)\3/g;
+// 12-31: English lines of our own stayed English in all 13 languages. Each takes that language's words for the engine line beside it; if the engine drops that line, ours stays English.
+const OWN_WORDS = [
+  ['Live flights, ships, satellites, cameras and weather on one 3D globe. Loading...', 'LOADING LIVE DATA'], ['Loading the map...', 'LOADING LIVE DATA'],
+  ['SIMULATED — no live traffic data', 'Simulated'], ['Simulated (no live traffic data)', 'Simulated (no live flow on this road)'],
+];
+// "key": and its value, as the build writes them: any quote, a one-word key without quotes, a value used twice as a variable
+const entry = (key) => new RegExp(`((?:(?<k>["'\`])${key.replace(/[.()]/g, '\\$&')}\\k<k>${/^\w+$/.test(key) ? `|(?<=[{,])${key}` : ''})\\s*:\\s*)((?<q>["'\`])(?:\\\\[^]|(?!\\k<q>)[^\\\\])*\\k<q>|[\\w$]+)`, 'g');
 export function rebrandTranslations(source) {
-  const text = source.replace(SEARCH_VALUE, (m, key, _, q, value) => `${key}${q}${value.replace(CHAT_CLAUSE, '')}${q}`);
+  let text = source.replace(SEARCH_VALUE, (m, key, _, q, value) => `${key}${q}${value.replace(CHAT_CLAUSE, '')}${q}`);
+  for (const [ours, theirs] of OWN_WORDS) { const words = entry(theirs).exec(text)?.[3] ?? JSON.stringify(ours); text = text.replace(entry(ours), (_, key) => key + words); }
   // every string literal is consumed in turn, so a colon inside a key can never shift the pairing; only one after a colon is a value
   return text.replace(/(:\s*)?(["'`])((?:\\[\s\S]|(?!\2)[^\\])*)\2/g, (m, colon, q, value) => (colon ? `${colon}${q}${value.replace(/GEV(?![A-Z0-9_])/g, 'Atlas')}${q}` : m));
 }
@@ -397,7 +397,6 @@ export const PHONE_HELP_JS = `(() => {
     const url = String(args[0]?.url ?? args[0]);
     return res.status === 404 && url.startsWith('https://tiles.dontgetflocked.com/cameras-') && url.split('?')[0].endsWith('.mvt') ? new Response(new Uint8Array(), { status: 200 }) : res;
   };
-  try { if (!/[?&]welcome=1/.test(location.search)) sessionStorage.setItem('gev:first-run-mission-session:v1', 'dismissed'); } catch {}
   const start = () => {
     // ga-in-sight (12-30): on a phone the panel opened at its top, flight counts, with the playing station or the missions far below. Once it has drawn, bring them up.
     for (const [event, part] of [['gev:radio-selected', '.radio-stations'], ['gev:radio-show-stations', '.radio-stations'], ['gev:context-missions', '.nearby-missions']])
@@ -486,7 +485,7 @@ export function rebrandDist(dir) {
   const index = join(dir, 'index.html');
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
-    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${PHONE_HELP_CSS}${PHONE_TAP_SIZE}${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${STORIES_PHONE}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_CARD}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${READABLE_DIM}${CREDITS_PANEL}${OUR_MARK}${PRIVACY_CSS}${ABOUT_CSS}${PHONE_CUTS}${LAYER_CHECK_CSS}${EMPTY_BRIEF}${FAILED_NAMES_CSS}${TOUR_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
+    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${PHONE_HELP_CSS}${PHONE_TAP_SIZE}${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${STORIES_PHONE}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${READABLE_DIM}${CREDITS_PANEL}${OUR_MARK}${PRIVACY_CSS}${ABOUT_CSS}${PHONE_CUTS}${LAYER_CHECK_CSS}${EMPTY_BRIEF}${FAILED_NAMES_CSS}${TOUR_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
     else if (!html.includes('id="ga-no-voice"')) console.warn('rebrand-dist: index.html has no </head>; the AI buttons are NOT hidden');
   }
   if (existsSync(index)) {

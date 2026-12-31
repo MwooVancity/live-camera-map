@@ -276,7 +276,7 @@ test('a first visit shows the globe: nothing of ours opens the layer list by its
   assert.doesNotMatch(html, /ga-first-visit/);
   assert.equal(html.split('src="/ga-phone-help.js"').length - 1, 1, 'the other scripts are still added once');
 });
-test('dead "Ask the map" rows, the old name on news and the desktop-only welcome words are gone, and the engine still has each one', () => {
+test('dead "Ask the map" rows and the old name on news are gone, and the engine still has each one', () => {
   const apply = (s) => BRAND.reduce((out, [from, to]) => out.replace(from, to), s);
   assert.equal(apply('source:`GEV news`'), 'source:`Map news`');
   const out = apply('return{rows:h,placeQuery:v,lookupQuery:g}');
@@ -287,8 +287,6 @@ test('dead "Ask the map" rows, the old name on news and the desktop-only welcome
   const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   assert.match(gev('ui/omnibarRows.js'), /return \{\n    rows,\n    placeQuery,/);
   assert.match(gev('ui/omnibarRows.js'), /kind: 'sel-ask'/);
-  assert.match(gev('ui/views/WelcomeView.vue'), /Press \/ to search places, live flights, ships or > commands\./);
-  assert.match(gev('ui/views/WelcomeView.vue'), /Click anything for details, or press 1–6 for CRT, NVG and FLIR looks\./);
   assert.match(gev('layers/traffic/model.js'), /SIMULATED — traffic service unreachable/);
 });
 test('sideways phone gets the phone layout and the Android keyboard lifts the tabs; the engine still has what both rely on', () => {
@@ -336,7 +334,10 @@ test('no language offers the chat we do not have in the search box, and nothing 
     const keys = Object.keys(before).filter((k) => k.startsWith('Search places, layers'));
     assert.equal(keys.length, 2, f);
     for (const k of keys) { assert.doesNotMatch(after[k], /GEV|Atlas/, `${f}: ${after[k]}`); assert.ok(after[k].length > 5 && after[k].length < before[k].length, f); }
-    for (const [k, v] of Object.entries(before)) if (!keys.includes(k)) assert.deepEqual(after[k], JSON.parse(rebrandTranslations(JSON.stringify({ x: v }))).x, `${f}: ${k}`);
+    // 12-31: our own English lines take that language's words for these engine lines
+    const own = { 'Live flights, ships, satellites, cameras and weather on one 3D globe. Loading...': 'LOADING LIVE DATA', 'Loading the map...': 'LOADING LIVE DATA', 'SIMULATED — no live traffic data': 'Simulated', 'Simulated (no live traffic data)': 'Simulated (no live flow on this road)' };
+    for (const [k, theirs] of Object.entries(own)) { assert.ok(before[k] && before[theirs], `${f}: ${k}`); assert.equal(after[k], before[theirs], f); }
+    for (const [k, v] of Object.entries(before)) if (!keys.includes(k) && !own[k]) assert.deepEqual(after[k], JSON.parse(rebrandTranslations(JSON.stringify({ x: v }))).x, `${f}: ${k}`);
   }
 });
 
@@ -350,7 +351,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-news-kind*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-unverified*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ translate:"no"/*ga-live-words*/ translate:"no"/*ga-live-words*/ :not(#gev-stories,#render-failure) /*ga-air-card*/ globalThis.gaCard= /*ga-view-top*/ /*ga-ghost-accused*/ /*ga-ghost-names*/ /*ga-ghost-no-raw*/ /*ga-ghost-words*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-news-kind*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-unverified*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ translate:"no"/*ga-live-words*/ translate:"no"/*ga-live-words*/ :not(#gev-stories,#render-failure) /*ga-air-card*/ globalThis.gaCard= /*ga-view-top*/ /*ga-ghost-accused*/ /*ga-ghost-names*/ /*ga-ghost-no-raw*/ /*ga-ghost-words*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/';
 
 test('S2 GhostMaps: unverified said, no property owner named, no undated event under 7D, signs shrink far out', () => {
   const lines = new Function('c', `${rebrand('function L(e,t){return t.filter(({value:t})=>t!==e).map(({label:e,value:t})=>({label:e?c(e):\`\`,value:t}))}')};return L`)((s) => s);
@@ -496,11 +497,9 @@ test('phone layer list swipes: the inner list must not hold the swipe', async ()
 
 test('phone help: no welcome card, Close is our only button on the map and presses the open panel tab, history is left alone', async () => {
   const { PHONE_HELP_JS } = await import('../../ops/deploy/rebrand-dist.mjs');
-  const stored = {}, made = {}, clicked = [];
+  const made = {}, clicked = [];
   const document = { addEventListener() {}, body: { getAttribute: () => 'layers', appendChild() {} }, createElement: () => ({ dataset: {}, addEventListener(t, f) { made[this.id] = f; } }), querySelector: (q) => ({ click: () => clicked.push(q), getAttribute: () => 'false' }) };
-  new Function('location', 'document', 'sessionStorage', 'setInterval', 'Cesium', PHONE_HELP_JS)({ search: '' }, document, { setItem: (k, v) => { stored[k] = v; } }, () => {}, {});
-  const gev = readFileSync(new URL('../../gev/src/firstRunExperience.js', import.meta.url), 'utf8');
-  assert.ok(Object.keys(stored).length === 1 && Object.keys(stored).every((k) => gev.includes(`'${k}'`)), 'the engine still reads that key');
+  new Function('location', 'document', 'setInterval', 'Cesium', PHONE_HELP_JS)({ search: '' }, document, () => {}, {});
   // 12-30: a Streets pill lay on the camera pins, so a tap on a pin switched the map; More > Map source has that choice
   assert.deepEqual(Object.keys(made), ['ga-close']);
   made['ga-close']();
@@ -538,11 +537,11 @@ test('layer list controls are finger sized on phones; the engine still uses thos
   for (const [, name] of PHONE_TAP_SIZE.matchAll(/\.((?:data|layer|panel)-[a-z_-]+)/g)) assert.ok(all.includes(name), name);
 });
 
-test('a gauge card says Reading, and the News Sources heading is hidden with its switch', async () => {
+test('a gauge card says Latest observation, and the News Sources heading is hidden with its switch', async () => {
   const m = await import('../../ops/deploy/rebrand-dist.mjs');
   const built = 'basin:nt("Basin"),value:nt("Index"),band:nt("Level")';
   const out = m.BRAND.reduce((s, [re, to]) => s.replace(re, to), built);
-  assert.equal(out, 'basin:nt("Basin"),value:nt("Reading"/*ga-reading*/),band:nt("Level")');
+  assert.equal(out, 'basin:nt("Basin"),value:nt("Latest observation"/*ga-reading*/),band:nt("Level")');
   assert.match(m.HIDE_NEWS_SECTIONS, /^\.news-readout__field:has\(>\.news-readout__sections\)/);
 });
 
@@ -569,9 +568,10 @@ test('the engine still reads plate-reader tiles from that host with a late globa
 test('loading text, robots file and model caching', async () => {
   const m = await import('../../ops/deploy/rebrand-dist.mjs');
   const { readFileSync } = await import('node:fs');
-  const out = m.rebrand('{"Loading Google 3D Tiles...":"Chargement de Google 3D Tiles"};t("Loading Google 3D Tiles...")');
-  assert.equal(out, '{"Loading the map...":"Loading the map..."};t("Loading the map...")');
-  assert.doesNotMatch(m.rebrand('{`Initializing photorealistic world...`:`Fotorealistische Welt wird initialisiert...`,`a`:`b`};<p>Initializing photorealistic world...</p>'), /otoreal/);
+  // as built: both lines of the engine's choice, "x?a:b", say the same honest thing
+  assert.equal(m.rebrand('t(k?`Loading Google 3D Tiles...`:`Loading the keyless globe...`)'), 't(k?`Loading the map...`:`Loading the map...`)');
+  const file = (s) => m.rebrandTranslations(m.rebrand(s));
+  assert.doesNotMatch(file('{`Initializing photorealistic world...`:`Fotorealistische Welt wird initialisiert...`,`a`:`b`};<p>Initializing photorealistic world...</p>'), /otoreal/);
   assert.equal(m.ROBOTS_TXT, 'User-agent: *\nAllow: /\n');
   const nginx = readFileSync(new URL('../../ops/proxy/nginx.allowlist.conf', import.meta.url), 'utf8');
   assert.match(nginx, /\/robots\[\.\]txt/);
@@ -641,6 +641,34 @@ test('the tagline key follows our English one and its translation stays in its o
   const { rebrand } = await import('../../ops/deploy/rebrand-dist.mjs');
   assert.equal(rebrand('"Your window to the world":`Das Fenster zur Welt`,x:1'), '"Live planes, ships and cameras":`Das Fenster zur Welt`,x:1');
   assert.equal(rebrand('"YOUR WINDOW TO THE WORLD":`DAS FENSTER ZUR WELT`'), '"LIVE PLANES, SHIPS AND CAMERAS":`DAS FENSTER ZUR WELT`');
+});
+
+// 12-31: a Spanish visitor read "Loading the map..." and "SIMULATED — no live traffic data" between Spanish lines
+test('our own English lines take each language\'s words for the engine line beside them, never a false promise', async () => {
+  const { rebrand, rebrandTranslations } = await import('../../ops/deploy/rebrand-dist.mjs');
+  // as built: any quote, one-word keys without quotes, a value used twice as a variable
+  const file = rebrandTranslations(rebrand('let wd=`Simulado`,o={"Loading Google 3D Tiles...":`Cargando Google 3D Tiles...`,"Initializing photorealistic world...":`Mundo fotorrealista...`,"LOADING LIVE DATA":"CARGANDO DATOS EN VIVO","Loading the keyless globe...":`Cargando el globo sin clave...`,"NOT Simulated":`x`,Simulated:wd,"SIMULATED — add TomTom key for live":`SIMULADO — clave de TomTom`,"Simulated (no live flow on this road)":`Simulado (sin flujo en vivo)`,"Simulated (no TomTom key)":`Simulado (sin clave de TomTom)`};'));
+  const o = new Function(file + 'return o')();
+  assert.equal(o['Loading the map...'], 'CARGANDO DATOS EN VIVO');
+  assert.equal(o['Live flights, ships, satellites, cameras and weather on one 3D globe. Loading...'], 'CARGANDO DATOS EN VIVO');
+  assert.equal(o['SIMULATED — no live traffic data'], 'Simulado');
+  assert.equal(o['Simulated (no live traffic data)'], 'Simulado (sin flujo en vivo)');
+  assert.doesNotMatch(file, /TomTom|Google|fotorreal|sin clave/);
+});
+
+test('every engine line we borrow words from is translated in all 13 languages', async () => {
+  const dir = new URL('../../gev/src/i18n/locales/', import.meta.url), files = readdirSync(dir).filter((f) => f.endsWith('.json'));
+  assert.equal(files.length, 13);
+  for (const f of files) { const words = JSON.parse(readFileSync(new URL(f, dir), 'utf8')); for (const k of ['LOADING LIVE DATA', 'Simulated', 'Simulated (no live flow on this road)', 'Latest observation']) assert.ok(words[k] && words[k] !== k, `${f}: ${k}`); }
+});
+
+test('nobody gets the welcome card, also not where the browser cannot store that it was closed (12-31: it hid an empty map)', async () => {
+  const { rebrand } = await import('../../ops/deploy/rebrand-dist.mjs');
+  const built = 'let i=new URLSearchParams(r);return i.get(`welcome`)===`0`||i.get(`embed`)===`1`||globalThis.GEV_EMBED_INLINE===!0?!1:i.get(`welcome`)===`1`||x!==`suppressed`';
+  const shows = (code, r) => new Function('r', 'x', code)(r, null);
+  assert.equal(shows(built, ''), true);
+  for (const q of ['', '?welcome=1']) assert.equal(shows(rebrand(built), q), false);
+  assert.match(readFileSync(new URL('../../gev/src/firstRunExperience.js', import.meta.url), 'utf8'), /params\.get\('welcome'\) === '0'\) return false/);
 });
 
 test('Privacy stays off the cockpit', async () => {
