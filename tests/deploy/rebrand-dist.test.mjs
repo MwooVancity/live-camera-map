@@ -768,6 +768,11 @@ test('sideways, the map credit, Close and Privacy all fit above the open panel, 
   assert.ok(px(privacy, 'top') + 44 <= sheetTop, 'Privacy lies on the panel');
   assert.ok(px(privacy, 'right') >= px(close, 'right') + 91 && /left:auto/.test(close) && /left:auto/.test(privacy), 'both at the right, side by side: the credit is at the left');
   assert.match(m.SIDEWAYS_FIXES, /body\.mobile-shell:is\(\[data-mobile-sheet\],:has\([^)]*\)\) :is\(#top-center-actions,#corner-actions,#locale-picker,#gev-stories\)\{visibility:hidden!important\}/);
+  // 12-31: with Layers or More open the notice stood at -50 to 16 px, its Undo button out of reach. Its button is 44px high and the frame 2px.
+  const [, top, right, pad] = /\[data-mobile-sheet\] #toast\{inset:(\d+)px (\d+)px auto auto!important;transform:none!important;[^}]*padding-block:(\d+)px!important/.exec(m.SIDEWAYS_FIXES).map(Number);
+  assert.ok(top >= 0 && top + 44 + 2 * pad + 2 <= sheetTop, 'the notice is cut off or lies on the panel');
+  assert.ok(right >= px(close, 'right') + 91, 'the notice lies under Close');
+  assert.match(m.SIDEWAYS_FIXES, /#toast\{[^}]*background:#0a0e14!important/, 'Contact and Privacy shine through the notice');
 });
 
 test('the tagline key follows our English one and its translation stays in its own language, in both cases (12-31: Spanish read LIVE PLANES, SHIPS AND CAMERAS)', async () => {
