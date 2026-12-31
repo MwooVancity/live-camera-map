@@ -62,7 +62,7 @@ function configDifferences() {
   if (BRAND.some(([, to]) => typeof to === 'function' && to('', 'u', 'e').includes(NO_PICTURE))) out.push('fix:no-picture-reason');
   if (rebrand('Regional sample · 250 nm radius · cells from visited views over {minutes} min').startsWith('Red:')) out.push('fix:gnss-plain-words');
   if (rebrand('"LOAD FAILED"') !== '"LOAD FAILED"') out.push('fix:unavailable-wording');
-  if (rebrand('!e.query&&a(e.viewer)>4e5?(c.status=`zoom-in`,').includes('ga-wild-zoom')) out.push('fix:wildlife-zoom-in');
+  if (/ga-(wild-zoom|no-storms|overlay-row)/.test(rebrand('!e.query&&a(e.viewer)>4e5?(c.status=`zoom-in`, {empty:!(!l||l.unavailable||l.storms.length)} zoomHint:e.zoomHint,zoomHintAboveM:R,updateInterval:0,init(e){n=e}{count:+!!a,error:'))) out.push('fix:rows-say-why-empty');
   if (sharpGlobe('terrainDetail:.6,') === 'terrainDetail:1,' && read('ops/deploy/rebrand-dist.mjs').includes('sharpGlobe(sidewaysPhone(named))')) out.push('owner:sharp-globe');
   if (rebrand('function L(e,t){return t.filter(({value:t})=>t!==e).map(({label:e,value:t})=>({label:e?c(e):``,value:t}))}').includes('ga-ghost-unverified')) out.push('fix:ghostmaps-unverified');
   if (rebrand('e.features.forEach((e,n)=>{let a=d(e.description),o=(a==null?void 0:a.atMs)??null;').includes('ga-ghost-undated')) out.push('fix:ghostmaps-undated');

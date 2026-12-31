@@ -95,8 +95,8 @@ BRAND.push([/:(([\w$]+)&&\2!==[\w$]+\|\|([\w$]+)\.length&&!\3\.includes\(([\w$]+
 BRAND.push([/(kind:(["'`])xyz\2,url:[\w$]+\.urlTemplate,)/g, (_, spec) => `${spec}tileSize:128,`]);
 // News: a country with no exact spot was a numbered badge; tapping it opened no story (empty card, then a key notice, 12-23).
 // Draw those reports as ordinary story markers instead: the engine's own marker tap opens the story.
-// checker 12-23: built language files write their values in backticks, so the tagline stayed old in 13 languages. Any quote, either case.
-BRAND.push([/((["'`])(Live planes, ships and cameras|LIVE PLANES, SHIPS AND CAMERAS|SIMULATED — no live traffic data|Simulated \(no live traffic data\))\2\s*:\s*)(["'`])(?:\\[\s\S]|(?!\4)[^\\])*\4/g, '$1$4$3$4']);
+// checker 12-23: built language files write their values in backticks. Any quote. 12-31: the tagline is no longer forced to English in the 13 languages; each keeps the engine's own line.
+BRAND.push([/((["'`])(SIMULATED — no live traffic data|Simulated \(no live traffic data\))\2\s*:\s*)(["'`])(?:\\[\s\S]|(?!\4)[^\\])*\4/g, '$1$4$3$4']);
 // 12-23 (rival check): the loading screen promised Google 3D tiles, which this map never loads. Values first, then the key.
 // 12-26: the first line promised a photorealistic world too, and the old value rule read double quotes only.
 for (const [old, now] of [['Loading Google 3D Tiles', 'Loading the map...'], ['Initializing photorealistic world', 'Live flights, ships, satellites, cameras and weather on one 3D globe. Loading...']]) BRAND.push(
@@ -117,6 +117,13 @@ BRAND.push([/(showMissions:([\w$]+)=>\{[^}]{0,120}\}\),)(this\.revealPanel\((["'
 // 12-30: from the start screen the wildlife row said "84,923 sightings in view" over a globe with one pin. The engine has "Zoom in for local sightings" for this, but asks for
 // no query, and far out there is always one. It now also shows in the engine's own far-out band (over 3,000 km), with the plain number.
 BRAND.push([/!([\w$]+)\.query&&([\w$]+\(\1\.viewer\)>[\w$.]+\?\()([\w$]+)(\.status=(["'`])zoom-in\5,)/g, '(!$1.query||$1.band==="global"/*ga-wild-zoom*/)&&$2$3.countLabel="",$3$4']);
+// 12-31: three more rows that said nothing. Sea Marks and Ski Pistes draw nothing above 60 km and read "1" and "never"; the engine shows its "zoom in to see them" in the Context panel only. The row says it too,
+// and closer in what is drawn. With no storm anywhere the cyclone row says so, in the engine's own words. All of it is already translated.
+BRAND.push(
+  [/(zoomHint:([\w$]+)\.zoomHint,zoomHintAboveM:([\w$]+),updateInterval:0,[\s\S]{0,1200}?\{count:)\+!!([\w$]+)(?=,error:)/g,
+    '$10/*ga-overlay-row*/,...$4&&(globalThis.__godsEyeView?.viewer?.camera?.positionCartographic?.height>$3?{status:"zoom-in",statusMessage:$2.zoomHint}:{loadingLabel:$2.what})'],
+  [/(\bempty:(!\(!([\w$]+)\|\|\3\.unavailable\|\|\3\.storms\.length\)))(?=\})/g, '$1,loadingLabel:$2?"No active tropical cyclone warnings":""/*ga-no-storms*/'],
+);
 // 12-30: a tap on a painted name went to whatever was drawn behind it: the red ASA384 opened ASA745, a dam's name nothing. The engine lets a label take the tap only for bases.
 // Now the label on top opens its own thing, wherever that is drawn; when that thing cannot be found, or a card on top has its own click, the tap stays the engine's.
 export const labelTap = (at, lens, query) => { try {

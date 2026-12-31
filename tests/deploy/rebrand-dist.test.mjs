@@ -35,7 +35,7 @@ test('engine 12-16 header (backtick strings) and new tagline are renamed', async
   const out = rebrand(live);
   assert.ok(out.includes("Z(`GOD'S `)") && out.includes('`title-accent`},`ATLAS`') && out.includes('LIVE PLANES, SHIPS AND CAMERAS'), out);
   assert.ok(!/EYE|VIEW|WINDOW/.test(out), out);
-  assert.equal(rebrand('"Your window to the world": "Dein Fenster zur Welt"'), '"Live planes, ships and cameras": "Live planes, ships and cameras"');
+  assert.equal(rebrand('"Your window to the world": "Dein Fenster zur Welt"'), '"Live planes, ships and cameras": "Dein Fenster zur Welt"');
 });
 
 test('the engine notes (.md) are left out of the built map: /models/README.md showed the old brand (checker 12-20)', () => {
@@ -313,7 +313,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-news-kind*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-unverified*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-no-empty-brief*/';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-news-kind*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-unverified*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/';
 
 test('S2 GhostMaps: unverified said, no property owner named, no undated event under 7D, signs shrink far out', () => {
   const lines = new Function('c', `${rebrand('function L(e,t){return t.filter(({value:t})=>t!==e).map(({label:e,value:t})=>({label:e?c(e):\`\`,value:t}))}')};return L`)((s) => s);
@@ -546,10 +546,10 @@ test('sideways, the map credit fits between the top of the screen and the Close 
   assert.ok(sheetTop - 6 <= close, 'the button covers the credit');
 });
 
-test('the tagline replaces a translated value written in backticks, in both cases', async () => {
+test('the tagline key follows our English one and its translation stays in its own language, in both cases (12-31: Spanish read LIVE PLANES, SHIPS AND CAMERAS)', async () => {
   const { rebrand } = await import('../../ops/deploy/rebrand-dist.mjs');
-  assert.equal(rebrand('"Your window to the world":`Das Fenster zur Welt`,x:1'), '"Live planes, ships and cameras":`Live planes, ships and cameras`,x:1');
-  assert.equal(rebrand('"YOUR WINDOW TO THE WORLD":`DAS FENSTER ZUR WELT`'), '"LIVE PLANES, SHIPS AND CAMERAS":`LIVE PLANES, SHIPS AND CAMERAS`');
+  assert.equal(rebrand('"Your window to the world":`Das Fenster zur Welt`,x:1'), '"Live planes, ships and cameras":`Das Fenster zur Welt`,x:1');
+  assert.equal(rebrand('"YOUR WINDOW TO THE WORLD":`DAS FENSTER ZUR WELT`'), '"LIVE PLANES, SHIPS AND CAMERAS":`DAS FENSTER ZUR WELT`');
 });
 
 test('Privacy stays off the cockpit', async () => {
@@ -1136,4 +1136,15 @@ test('GDELT war labels need a war word in the headline; other sources and other 
   for (const [c, t] of [['strike', 'Al Jazeera cameraman killed in drone strike on hotel in eastern Sudan'], ['ground', 'Troops kill five terrorists in borno'], ['strike', 'Yemens houthis say saudi airstrikes kill 26'], ['casualties', 'Man killed in crash'], ['political', 'Leaders meet']]) assert.equal(kind(c, t), c, t);
   assert.equal(kind('strike', 'Вибух у місті', 'rss'), 'strike');
   assert.equal(kind(7, 'x'), 'other');
+});
+
+test('Sea Marks, Ski Pistes and Cyclones say in their row why nothing shows, in the words the engine already translates (12-31)', () => {
+  const row = (viewer, on) => new Function('globalThis', 'on', `const Z=()=>null,R=6e4,mk=(e)=>{let a=!1,o='globe';return ${rebrand('{zoomHint:e.zoomHint,zoomHintAboveM:R,updateInterval:0,enable(){a=!0},getStats(){return{count:+!!a,error:Z(a,o)}}}')}};const l=mk({zoomHint:'zoom in',what:'buoys'});if(on)l.enable();return l.getStats()`)({ __godsEyeView: { viewer } }, on);
+  const at = (height) => ({ camera: { positionCartographic: { height } } });
+  assert.deepEqual(row(at(2e7), true), { count: 0, status: 'zoom-in', statusMessage: 'zoom in', error: null });
+  assert.deepEqual(row(at(9e3), true), { count: 0, loadingLabel: 'buoys', error: null });
+  assert.deepEqual(row(null, false), { count: 0, error: null });
+  const storms = (l) => new Function('l', `return ${rebrand('{empty:!(!l||l.unavailable||l.storms.length)}')}`)(l).loadingLabel;
+  assert.equal(storms({ storms: [] }), 'No active tropical cyclone warnings');
+  for (const l of [null, { unavailable: true, storms: [] }, { storms: [{}] }]) assert.equal(storms(l), '');
 });

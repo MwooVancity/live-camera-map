@@ -30,6 +30,7 @@ export const MUST_MATCH = [
   /\/\*ga-list-stays-radio\*\//, /\/\*ga-list-stays-missions\*\//, // on a phone switching Radio or Space Missions on keeps the Layers list open
   /ga-in-sight/, // the panel opens at the playing station, not at flight counts
   /\/\*ga-wild-zoom\*\//, // far out the wildlife row says zoom in, not "84,923 in view" over one pin
+  /\/\*ga-overlay-row\*\//, /\/\*ga-no-storms\*\//, // Sea Marks, Ski Pistes and Cyclones say why nothing shows
   /\/\*ga-no-empty-brief\*\//, // a ride opens on Live Signals, not on the Local page our proxy keeps empty
   /\.minDt=-300\/\*ga-no-standstill\*\//, // a plane first seen flies in the cockpit instead of standing still
   /\.now>1e12\?[\w$]+\.now:\/\*ga-mil-time\*\//, // military planes are dated by the feed, not by when our shared copy arrived
