@@ -404,6 +404,25 @@ test('S2 GhostMaps: a link shows only from a Research line, as its bare address,
   const [f] = ghosts([ghost('x', ['AttackType', 'Arson'], ['Suspect Image', '<a href="https://x.test/max-muster">Max Muster</a>'], ['Research', '<a href="https://x.test/a">Max Muster arrested</a> Max Muster'])]);
   assert.deepEqual(shown(f), ['Arson', UNVERIFIED, 'Date: not given', 'Research: <a href="https://x.test/a">https://x.test/a</a>']);
   assert.doesNotMatch(JSON.stringify(f), /muster/i);
+  for (const gap of [' ', '\n', '\u00a0', '<br>', '"', "'", '>']) assert.deepEqual(ghosts([ghost('x', ['AttackType', 'Arson'], ['Research', `Max Muster https://x.test/b${gap}Max Muster`])]).map(shown),
+    [['Arson', UNVERIFIED, 'Date: not given', 'Research: <a href="https://x.test/b">https://x.test/b</a>']], `a name after a bare link and ${JSON.stringify(gap)}`);
+});
+test('S2 GhostMaps: a name before or after a date or a count, in any label, or in another alphabet is not shown', () => {
+  const nothing = [['Arson', UNVERIFIED, 'Date: not given']], card = (...cell) => ghosts([ghost('x', ['AttackType', 'Arson'], cell)]).map(shown), around = (s) => [`Max Muster ${s}`, `${s} Max Muster`];
+  const sides = ['Enemy', 'Friendly', 'Civilian', 'Neutral', 'Unknown'];
+  const lines = [...['Date', 'Event Date', 'Date Of Event', 'Date Of Report', 'Time Of Event'].map((l) => [l, '1/2/2026']), ...sides.flatMap((s) => [[`${s} Killed`, '1'], [`${s} Wounded`, '1']]), ...['Research', 'Research 1'].map((l) => [l, 'https://x.test/b'])];
+  for (const [label, value] of lines) {
+    assert.ok(card(label, value)[0].some((s) => s.startsWith(`${label}: `)), `${label} itself is shown`);
+    for (const l of around(label)) assert.deepEqual(card(l, value), nothing, l);
+    if (!label.startsWith('Research')) for (const v of around(value)) assert.deepEqual(card(label, v), nothing, `${label} = ${v}`);
+  }
+  for (const [label, value] of [['Max Muster Killed', '1'], ['Killed Max Muster', '1'], ['Wounded Max Muster', '1'], ['Research on Max Muster', 'https://x.test/b']]) assert.deepEqual(card(label, value), nothing, label);
+  for (const type of ['AttackType', 'CrimeType', 'EventType', 'IncidentType', 'SupplyType', 'InstallationType', 'control']) {
+    const value = type === 'InstallationType' ? 'Airbase' : 'Arson';
+    assert.equal(ghosts([ghost('x', [type, value])]).length, 1, type);
+    for (const l of around(type)) assert.deepEqual(ghosts([ghost('x', [l, value])]), [], l);
+    for (const name of ['Макс Мустер', 'ماكس موستر', '穆斯特', 'मैक्स', 'Arson Макс Мустер', 'Макс Мустер Arson']) assert.deepEqual(ghosts([ghost('x', [type, name])]), [], `${type} = ${name}`);
+  }
 });
 test('S2 GhostMaps: a list that accuses places, a new list and free text are not drawn; bases and areas keep their names', () => {
   assert.deepEqual(ghosts([
