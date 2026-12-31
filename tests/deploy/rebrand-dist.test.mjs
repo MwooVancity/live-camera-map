@@ -771,6 +771,9 @@ test('a tap on a name on the map opens the thing with that name, not whatever is
   assert.equal(ours.tap(84, 84), '7', 'between two frames the name is still on the screen');
   ours.frame();
   ours.put(label('other', 0, 0));
+  ours.put(label('7', 80, 80)); // in the second place, so the next frame's one label does not overwrite it
+  ours.frame();
+  ours.put(label('other', 0, 0));
   assert.equal(ours.tap(84, 84), undefined, 'a name no longer painted takes no tap');
   delete globalThis.gaCards; delete globalThis.gaCallouts;
   const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
