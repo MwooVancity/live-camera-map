@@ -80,9 +80,6 @@ BRAND.push([/\{id:(["'`])command-dock\1,class:(["'`])ui-scroll\2,/g, '$&role:$1g
 BRAND.push([/\{class:(["'`])view-context__title(?: view-context__title--place)?\1(?=\})/g, '$&,"aria-level":$12$1']);
 // Sea Marks and Ski Pistes: symbols are drawn into 256 px tiles and were stretched over a phone screen. Asking one level deeper halves them.
 BRAND.push([/(kind:(["'`])xyz\2,url:[\w$]+\.urlTemplate,)/g, (_, spec) => `${spec}tileSize:128,`]);
-// News: a tap on a country badge or hotspot also opened an empty card, because the layer claimed those ids for Context. Only news ids start so.
-// Tied to the news layer's own one-line test (id => on && ...): the Local ADS-B trail test reads almost the same and was edited too.
-BRAND.push([/\(?([\w$]+)\)?=>[\w$]+&&String\(\1\)\.startsWith\((?:[\w$]+|(["'`])news:\2)\)/g, (claim, id) => `${claim}&&!/^news:(country|hotspot|developing):/.test(${id})`]);
 // News: a country with no exact spot was a numbered badge; tapping it opened no story (empty card, then a key notice, 12-23).
 // Draw those reports as ordinary story markers instead: the engine's own marker tap opens the story.
 // checker 12-23: built language files write their values in backticks, so the tagline stayed old in 13 languages. Any quote, either case.
@@ -123,6 +120,11 @@ export const LABEL_TAPS = [
     (_, head, viewer, query, at, canvas, masked, spot, lens, rest) => `${head}gaTap=${masked}?null:(${labelTap})(${at},gaAt=>${lens}(${viewer},gaAt,${canvas}),${query})/*ga-label-tap*/,${spot}=${masked}?{x:${at}.x,y:${at}.y}:gaTap?gaTap.spot:${lens}(${viewer},${at},${canvas}),${rest}(gaTap?[["top",gaTap.hit]]:[])`],
 ];
 BRAND.push(...LABEL_TAPS);
+// 12-30: at street level the engine switches Street Traffic on by itself. We have no traffic key, so it drew made-up cars over the real ones in the photo. It now starts only from its own row.
+BRAND.push([/(traffic:Object\.freeze\(\{costMb:[\d.]+,dwell:(["'`])short\2,constrained:(?:!0|true),roles:Object\.freeze\(\[(?:null,){6})(["'`])on\3\]/g, '$1null/*ga-no-fake-cars*/]']);
+// 12-30: the engine calls a plane "Airliner" when its feed sends no type (6,134 of 6,306 planes), also a Eurocopter EC135 at 93 knots. The card then says the engine's own word for a type it does not know, "Aircraft".
+// Only the card: icons, counts and filters keep the engine's class. Categories 3 to 5, A3 and A4 are the feed itself saying airliner.
+BRAND.push([/=([\w$]+\.kind===(["'`])aircraft\2&&[\w$]+\(([\w$]+)==null\?void 0:\3\.aircraftClass\)\|\|null)/g, '=(gaClass=>gaClass==="airliner"&&!$3.typeCode&&!$3.type&&!/^([345]|A[34])$/i.test($3.category)?"unknown"/*ga-no-type*/:gaClass)($1)']);
 BRAND.push([/\(\(([\w$]+)=([\w$]+)\.pins\)==null\?void 0:\1\.length\)>0&&\2\.pins\.every\(\(?([\w$]+)\)?=>\3\.precision===(["'`])country\4\)/g, '!1/*ga-news-pins*/']);
 // Credits worded as each provider's row in data/source-permissions.json asks (inbox audit 12-24). The credit text is in backticks in the built script.
 BRAND.push(

@@ -313,22 +313,15 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( &&!/^news:(country|hotspot|developing):/.test(e) /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-animal-kept*/ /*ga-wild-zoom*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-animal-kept*/ /*ga-wild-zoom*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-no-fake-cars*/ /*ga-no-type*/';
 
-test('weak layers: sharp overlay tiles, no empty news card; the engine still has each', () => {
+test('weak layers: sharp overlay tiles; the engine still has them', () => {
   const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
   const run = (s) => BRAND.reduce((t, [re, to]) => t.replace(re, to), s);
   assert.equal(run('{kind:`xyz`,url:e.urlTemplate,maxLevel:18}'), '{kind:`xyz`,url:e.urlTemplate,tileSize:128,maxLevel:18}');
-  const owns = new Function('on', 'P', `return ${run('e=>on&&String(e).startsWith(P)')}`)(true, 'news:');
-  assert.deepEqual(['news:report:1', 'news:country:Iceland', 'news:hotspot:x', 'news:developing:x:y', 'cam-1'].map(owns), [true, false, false, false, false]);
   assert.match(gev('data/osmOverlays.js'), /kind: 'xyz',\s+url: overlay\.urlTemplate,/);
-  assert.match(gev('layers/news/index.js'), /enabled && String\(id\)\.startsWith\(NEWS_PICK_PREFIX\)/);
-});
-
-test('the news badge rule edits the news layer only, not the Local ADS-B trail test beside it', () => {
-  const trail = 'let a=!!i&&String(i).startsWith(AQe);if(Pe(i)&&!a)return`other`'; // as built 12-30
-  assert.equal(rebrand(trail), trail);
-  assert.match(rebrand('so(gi,e=>O&&String(e).startsWith(`news:`)),Et()'), /startsWith\(`news:`\)&&!\/\^news:\(country\|hotspot\|developing\):\/\.test\(e\)\),Et\(\)/);
+  // 12-30: the rule against an empty card on a news hotspot went, because the server sends one worldwide group and no developing places; when that changes, bring it back
+  assert.match(gev('../server/providers/news/keyed.js'), /catchAll: true,[\s\S]{0,200}developing: \[\],/);
 });
 
 test('the wordmark takes one rule for the built script and one for the loading screen, any quote', () => {
@@ -758,4 +751,30 @@ test('Directions from the search opens its form, and on a phone the tap on the m
   assert.match(gev('app/directionsWorkflow.js'), /if \(change\.origin === 'voice'\) openSetup\?\.\(\);/);
   assert.match(gev('ui/views/panels/SetupPlace.vue'), /<p v-if="picking"[^>]* data-place-picking>/);
   assert.match(gev('ui/mobileShell.js'), /target\?\.id === 'mobile-sheet-backdrop'/);
+});
+
+test('made-up street traffic never switches itself on; its own row still does, and every other layer keeps the engine rule', () => {
+  const built = 'x={rail:Object.freeze({costMb:8,dwell:`short`,constrained:!0,roles:Object.freeze([null,null,null,`on`,`on`,`on`,`on`])}),traffic:Object.freeze({costMb:10.5,dwell:`short`,constrained:!0,roles:Object.freeze([null,null,null,null,null,null,`on`])})}';
+  const roles = (code) => { const x = new Function('let ' + code + ';return x')(); return [x.traffic.roles.includes('on'), x.traffic.roles.length, x.rail.roles[6]]; };
+  assert.deepEqual(roles(built), [true, 7, 'on']); // the engine's rule
+  assert.deepEqual(roles(rebrand(built)), [false, 7, 'on']);
+  const gev = (p) => readFileSync(new URL('../../gev/' + p, import.meta.url), 'utf8');
+  assert.match(gev('src/smartLayers/policy.js'), /traffic: Object\.freeze\(\{\s+costMb: 10\.5,\s+dwell: 'short',\s+constrained: true,\s+roles: Object\.freeze\(\[null, null, null, null, null, null, 'on'\]\)/);
+});
+
+test('a plane with no known type is called Aircraft on its card, not Airliner; a known type, or a feed that says airliner, stays', () => {
+  const built = 'let l={kind:`aircraft`},V=(s)=>s?String(s):"",j=l.kind===`aircraft`&&V(c==null?void 0:c.aircraftClass)||null;return j';
+  const card = (code, c) => new Function('c', code)(c);
+  const untyped = { aircraftClass: 'airliner', typeCode: null, category: 0 };
+  assert.equal(card(built, untyped), 'airliner'); // the engine's fault
+  const ours = rebrand(built);
+  assert.equal(card(ours, untyped), 'unknown');
+  assert.equal(card(ours, { aircraftClass: 'airliner' }), 'unknown');
+  assert.equal(card(ours, { ...untyped, typeCode: 'A320' }), 'airliner');
+  for (const category of [3, 4, 5, 'A3', 'A4']) assert.equal(card(ours, { ...untyped, category }), 'airliner');
+  assert.equal(card(ours, { aircraftClass: 'helicopter', category: 8 }), 'helicopter');
+  assert.equal(card(ours, null), null);
+  const gev = (p) => readFileSync(new URL('../../gev/' + p, import.meta.url), 'utf8');
+  assert.match(gev('src/data/aircraftClass.js'), /return fromCategory \|\| 'airliner';/);
+  assert.match(gev('src/ui/views/panels/EntityCard.vue'), /cls === 'unknown'\s+\? t\('Aircraft', \{ context: 'aircraft class' \}\)/);
 });

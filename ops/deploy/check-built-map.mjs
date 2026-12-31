@@ -12,13 +12,14 @@ export const MUST_MATCH = [
   /urlTemplate,tileSize:128,/, // sharp sea marks and ski pistes
   /gaCards\|\|=/, /gaCallouts\|\|=/, /\/\*ga-label-tap\*\//, // a tap on a name opens the thing with that name
   /\)\?2:Math\.min\(\w+,\s*Math\.max\(1,\s*Number\(/, // sharp map labels on touch screens (a 0 read as an 8)
-  /&&!\/\^news:\(country\|hotspot\|developing\):\/\.test\(/, // no empty card on a news badge
   /\/\*ga-news-pins\*\//, // country-level news draws as tappable story markers
   /\.news-readout__field:has\(>\.news-readout__sections\)\{display:none/,
   /ga-alpr-empty/, // an empty plate-reader tile (404) must not drop the whole view
   /\/\*ga-map-above-sheet\*\//, // on a phone the map slides up with the card; without this the engine lifts a followed thing twice
   /\/\*ga-animal-kept\*\//, // on a phone a tapped animal keeps its card
   /\/\*ga-directions-form\*\//, // picking Directions in the search opens its From and To form
+  /\/\*ga-no-fake-cars\*\//, // simulated street traffic never switches itself on
+  /\/\*ga-no-type\*\//, // a plane of unknown type is not called an airliner
   /\/\*ga-wild-zoom\*\//, // far out the wildlife row says zoom in, not "84,923 in view" over one pin
   /\/\*ga-reading\*\//, // a gauge card says Reading, not Index
   /inline:!0\}\/\*ga-osm-inline\*\//, // the OpenStreetMap credit is on the map line in the Streets view

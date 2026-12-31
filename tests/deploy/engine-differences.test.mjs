@@ -67,7 +67,8 @@ function configDifferences() {
   if (rebrand('a=`strong`,b=100,') !== 'a=`strong`,b=100,') out.push('fix:cloud-default');
   if (rebrand('{kind:`xyz`,url:e.urlTemplate,').includes('tileSize')) out.push('fix:sharp-sea-marks-pistes');
   if (LABEL_TAPS.length) out.push('fix:name-opens-its-own-thing');
-  if (rebrand('e=>a&&String(e).startsWith(b)').includes('news:')) out.push('fix:news-badge-empty-card');
+  if (rebrand('j=l.kind===`aircraft`&&V(c==null?void 0:c.aircraftClass)||null').includes('ga-no-type')) out.push('fix:unknown-plane-type');
+  if (rebrand('traffic:Object.freeze({costMb:10.5,dwell:`short`,constrained:!0,roles:Object.freeze([null,null,null,null,null,null,`on`])})').includes('ga-no-fake-cars')) out.push('fix:no-fake-cars');
   if (rebrand('((t=e.pins)==null?void 0:t.length)>0&&e.pins.every(n=>n.precision==="country")').includes('ga-news-pins')) out.push('fix:news-country-badges');
   if (rebrand('basin:nt("Basin"),value:nt("Index")').includes('ga-reading')) out.push('fix:reading-label');
   if (read('ops/deploy/rebrand-dist.mjs').includes('ga-alpr-empty')) out.push('fix:alpr-empty-tiles');
