@@ -1,7 +1,7 @@
 {
 "doc": "Every way the hosted map differs from the engine. Reasons: licence, safety, brand, no-key, broken (engine screen does not work, CLAUDE.md 6), owner (Mike asked for it, quoted). Checked by tests/deploy/engine-differences.test.mjs.",
 "differences": {
-"owner:shared-planes": {"reason":"owner","why":"Mike 12-26 (ok to slower planes so they last all day): worldwide planes are asked for once per 95 s for all visitors and the last good copy is kept on disk; checked in tests/security/real-nginx.test.mjs"},
+"owner:shared-planes": {"reason":"owner","why":"Mike 12-26 (ok to slower planes so they last all day): worldwide planes are asked for once per 95 s for all visitors and the last good copy is kept on disk; checked in tests/security/real-nginx.test.mjs. 12-30: with a shared list the engine draws planes later than it can fly a new one back (60 s), so one in three newly seen planes stood still in the cockpit under LIVE TRACK for most of a minute, all visit long; that limit is now 300 s, the same as the engine's own longest delay (delete when the engine does it); checked in tests/deploy/rebrand-dist.test.mjs"},
 "fix:no-map-message": {"reason":"broken","why":"12-27: where the engine script cannot load (Google reads only 2 MB of its 5.7 MB) the page said Error: Cesium is not defined; it now says what the map is and how to retry"},
 "fix:fast-first-picture": {"reason":"broken","why":"12-27: the page stayed blank until the 1.7 MB engine script arrived (5.6 s on a slow phone); it now loads behind the loading screen; checked in ops/deploy/check-built-map.mjs"},
 "fix:label-under-credit": {"reason":"broken","why":"layer check 12-24: on a phone the selected item label printed through the credit line; the credit line has a solid backing while a panel is open"},
@@ -45,7 +45,7 @@
 "env:GEV_DIR": {"reason":"safety","why":"how the built copy is served (path, memory cap, version)"},
 "env:NODE_OPTIONS": {"reason":"safety","why":"how the built copy is served (path, memory cap, version)"},
 "env:GA_BUILD": {"reason":"safety","why":"how the built copy is served (path, memory cap, version)"},
-"env:ADSBLOL_API_KEY": {"reason":"broken","why":"adsb.lol stopped answering the engine; its operator gave us a free key (owner asked 12-22), added by ops/deploy/adsblol-key.mjs, which also shares each answer for 3 minutes to stay inside the key limits"},
+"env:ADSBLOL_API_KEY": {"reason":"broken","why":"adsb.lol stopped answering the engine; its operator gave us a free key (owner asked 12-22), added by ops/deploy/adsblol-key.mjs, which also shares each answer for 3 minutes to stay inside the key limits; since 12-30 the map dates that list by its own clock, as it does civil flights, not by when it arrived: military planes stood at 0 knots and then dashed"},
 "env:AISSTREAM_URL": {"reason":"licence","why":"Open Waters, permission 12-13; AISStream closes 12-31"},
 "env:AISSTREAM_BOUNDING_BOXES": {"reason":"no-key","why":"free token refuses a world box"},
 "env:AISSTREAM_API_KEY": {"reason":"no-key","why":"our free key, empty = layer off"},
@@ -69,7 +69,7 @@
 "fix:sideways-layer-list": {"reason":"broken","why":"on a sideways phone the layer sheet showed about one row"},
 "fix:sideways-search": {"reason":"broken","why":"on a sideways phone the top buttons sat over the search suggestions"},
 "fix:sideways-menus": {"reason":"broken","why":"on a sideways phone the language menu opened off the top of the screen and the Stories button sat on the layer list; Stories is away while a panel is open and back when it closes"},
-"fix:phone-bridge-view": {"reason":"broken","why":"on a phone the ship bridge view printed instruments, panels and credits over each other; the extras (display, radio, compass tape, local info, key hints) are hidden"},
+"fix:phone-bridge-view": {"reason":"broken","why":"on a phone the full-screen views did not fit: the ship bridge view printed instruments, panels and credits over each other (display, radio, compass tape, local info and key hints are hidden there); since 12-30 also the plane and Space Station views (keyboard help hidden, RESET and EXIT in its place, the map credit on the bottom edge, so nothing is printed over the credit or the compass) and the launch replay (its caption made the page wider than the phone and is cut at the map edge)"},
 "fix:aria-and-headings": {"reason":"broken","why":"a screen-reader label on a box with no role, and a heading that skipped a level"},
 "fix:readable-dim-text": {"reason":"broken","why":"12-30: OFF buttons, unchosen options and source lines in the layer list were 30% white on near black, about 2.4 to 1, nearly invisible on a phone; they are now 60% white, about 6 to 1."},
 "fix:phone-layer-list": {"reason":"broken","why":"owner 12-22: on a phone the layer rows spill out under Tools and Authoring"},

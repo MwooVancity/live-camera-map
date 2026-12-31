@@ -24,6 +24,8 @@ export const MUST_MATCH = [
   /\/\*ga-no-type\*\//, // a plane of unknown type is not called an airliner
   /\/\*ga-wild-zoom\*\//, // far out the wildlife row says zoom in, not "84,923 in view" over one pin
   /\/\*ga-no-empty-brief\*\//, // a ride opens on Live Signals, not on the Local page our proxy keeps empty
+  /\.minDt=-300\/\*ga-no-standstill\*\//, // a plane first seen flies in the cockpit instead of standing still
+  /\.now>1e12\?[\w$]+\.now:\/\*ga-mil-time\*\//, // military planes are dated by the feed, not by when our shared copy arrived
   /\/\*ga-reading\*\//, // a gauge card says Reading, not Index
   /inline:!0\}\/\*ga-osm-inline\*\//, // the OpenStreetMap credit is on the map line in the Streets view
 ];
@@ -32,7 +34,7 @@ const OLD_NAME = /(?:God|GOD)(?:'|\\'|’|\\u2019|&(?:#39|#x27|#8217|#x2019|apos
 export const MUST_NOT = [OLD_NAME, 'GEV news', 'Press / to search', 'or ask the map', 'Blue Bikes', 'maximum-scale=1"', 'add TomTom key for live")', 'add TomTom key for live`)'];
 
 // What our style rules point at, looked for in the engine's own built files (our <style> in index.html would always match).
-export const TARGETS = ['data-cockpit-brief-index', 'cockpit-brief-auto', 'mobile-sheet-backdrop', 'data-place-picking', 'map-view-switch', 'cockpit-orbital-details', 'data-entity-cockpit-entry', 'gev-credits', 'cctv-preview__expand', 'close-up-map__credit--imagery', '--mobile-sheet-cover', 'cesiumContainer', 'world-overlay-root', 'close-up-map', 'entity-card__head', 'entity-hero'];
+export const TARGETS = ['data-cockpit-brief-index', 'cockpit-brief-auto', 'mobile-sheet-backdrop', 'data-place-picking', 'view-switcher', 'cockpit-help', 'mission-replay-overlay-callout', 'map-view-switch', 'cockpit-orbital-details', 'data-entity-cockpit-entry', 'gev-credits', 'cctv-preview__expand', 'close-up-map__credit--imagery', '--mobile-sheet-cover', 'cesiumContainer', 'world-overlay-root', 'close-up-map', 'entity-card__head', 'entity-hero'];
 
 export function missingTargets(dir) {
   const engine = readdirSync(dir, { recursive: true }).map(String).filter((f) => /^assets.*\.(js|css)$/.test(f)).map((f) => readFileSync(join(dir, f), 'utf8')).join('\n');

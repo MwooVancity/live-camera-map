@@ -313,7 +313,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-animal-kept*/ /*ga-wild-zoom*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-no-empty-brief*/';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-animal-kept*/ /*ga-wild-zoom*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-no-empty-brief*/';
 
 test('weak layers: sharp overlay tiles; the engine still has them', () => {
   const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
@@ -898,4 +898,37 @@ test('a ride opens on Live Signals, never on the empty News or Local page, and t
   assert.match(noVideo, /^ :is\(#cockpit-brief-previous,#cockpit-brief-next\)\{display:none!important\}$/);
   assert.ok(readFileSync(new URL('../../ops/deploy/rebrand-dist.mjs', import.meta.url), 'utf8').includes('${EMPTY_BRIEF}'));
   assert.match(readFileSync(new URL('../../gev/src/ui/views/panels/CockpitBriefing.vue', import.meta.url), 'utf8'), /data-cockpit-brief-index="3" :hidden="!live"/);
+});
+
+test('a plane first seen flies from its first moment, and a military plane is dated by its report, not by when our shared copy arrived', () => {
+  // the engine's limit, as built: drawn 116 s behind a fresh report (a delay measured live), 60 s back is not far enough
+  const limit = (code) => new Function('i', code + ';return i')({}).minDt, back = (min) => Math.max(min, -116);
+  const built = 'i.turnRateDps=0,i.minDt=-60,i.maxDt=1';
+  assert.equal(back(limit(built)), -60); // the engine's fault: it waits there until the clock catches up
+  assert.equal(back(limit(rebrand(built))), -116);
+  // one copy of the military list read twice, 15 s apart: the same report must keep its time, or the plane stands at 0 knots and then dashes
+  const list = 'return{...G0n(a,{source:uvn(i,`Military aircraft`),observedAtMs:t()-(o!=null&&o>0?o:0),now:t(),stale:!1}),status:200}';
+  const read = (code, at, a) => new Function('G0n', 'uvn', 'a', 'i', 't', 'o', code)((p, x) => x, () => 'adsb.lol', a, {}, () => at, 7000).observedAtMs;
+  const copy = { now: 1798697025500 }, at = 1798697100000;
+  assert.equal(read(list, at + 15000, copy) - read(list, at, copy), 15000);
+  assert.equal(read(rebrand(list), at, copy), copy.now);
+  assert.equal(read(rebrand(list), at + 15000, copy), copy.now);
+  assert.equal(read(rebrand(list), at, {}), at - 7000); // no clock in the feed: the engine's own way
+});
+
+test('phone full-screen views: no keyboard help, the exit buttons and the credit clear of each other, the replay caption cannot widen the page', async () => {
+  const { PHONE_BRIDGE } = await import('../../ops/deploy/rebrand-dist.mjs');
+  assert.match(PHONE_BRIDGE, /body\.mobile-shell #cesiumContainer\{overflow:clip\}/);
+  assert.match(PHONE_BRIDGE, /body\.cockpit-mode \.cockpit-help\{display:none!important\}/);
+  // the buttons end 34 px above the bottom, the one-line credit starts at 6: they cannot meet
+  assert.match(PHONE_BRIDGE, /body\.cockpit-mode:not\(\.cockpit-bridge\) #view-switcher\{left:12px;bottom:34px;transform:none\}/);
+  assert.match(PHONE_BRIDGE, /body\.cockpit-mode:not\(\.cockpit-bridge\) #gev-credits\{bottom:max\(6px,env\(safe-area-inset-bottom\)\)!important\}/);
+});
+
+test('the engine still has the cockpit and replay faults we work around; gone upstream = delete ours the same day', () => {
+  const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
+  assert.match(gev('data/aircraftMotionRegime.js'), /result\.minDt = -60;/);
+  assert.match(gev('data/displayDelay.js'), /DISPLAY_DELAY_CAP_MS = 300_000;/); // ours equals the engine's longest delay
+  assert.match(gev('sources/live/standalone.js'), /source: feedSource\(response, 'Military aircraft'\),\s+observedAtMs: now\(\) - /);
+  assert.match(gev('ui/styles/layers.css'), /\.mission-replay-overlay-callout \{[^}]*white-space: nowrap;/);
 });
