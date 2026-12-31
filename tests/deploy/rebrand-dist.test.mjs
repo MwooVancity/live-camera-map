@@ -313,7 +313,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-animal-kept*/ /*ga-wild-zoom*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-animal-kept*/ /*ga-wild-zoom*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-no-empty-brief*/';
 
 test('weak layers: sharp overlay tiles; the engine still has them', () => {
   const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
@@ -806,4 +806,14 @@ test('a tap on several fires takes the strongest, keeps the height, and FLY TO o
   assert.match(gev('src/layers/firms/selection.js'), /requestWorldFocus\(\{\s+kind: 'fire',\s+id:/);
   assert.match(gev('src/worldFocus.js'), /target\.keepView &&\s+flyKeepingView\(/);
   assert.match(gev('src/ui/entityContextBridge.js'), /sighting: 5_000,\s+shipwreck: 4_000,/);
+});
+
+test('a ride opens on Live Signals, never on the Local page our proxy keeps empty; no control leads to the News or Local page', async () => {
+  const { EMPTY_BRIEF } = await import('../../ops/deploy/rebrand-dist.mjs');
+  const pages = [{ id: 'signals' }, { id: 'news' }, { id: 'local' }];
+  // the engine's line as it is built (live site 12-30)
+  assert.equal(new Function('Mor', `return ${rebrand('Mor(!1).findIndex(({id:e})=>e===`local`)')}`)(() => pages), 0);
+  for (const s of ['#cockpit-brief-previous', '#cockpit-brief-next', '#cockpit-brief-auto', '[data-cockpit-brief-index="1"]', '[data-cockpit-brief-index="2"]']) assert.ok(EMPTY_BRIEF.includes(s), s);
+  assert.doesNotMatch(EMPTY_BRIEF, /index="[03]"/); // Live Signals and Live Video work and stay
+  assert.ok(readFileSync(new URL('../../ops/deploy/rebrand-dist.mjs', import.meta.url), 'utf8').includes('${EMPTY_BRIEF}'));
 });

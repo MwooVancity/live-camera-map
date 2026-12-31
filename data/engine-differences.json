@@ -84,6 +84,7 @@
 "proxy:/api/setup/status": {"reason":"safety","why":"key setup"},
 "proxy:/api/setup/keys": {"reason":"safety","why":"key setup"},
 "proxy:/api/local-receivers/aircraft": {"reason":"safety","why":"reads the operator's own receiver hardware"},
+"fix:cockpit-empty-pages": {"reason":"licence","why":"12-30: with /api/regional-brief shut (Google News), every cockpit and the Space Station opened on a Local Info page of dashes and REGION UNAVAILABLE; the box opens on Live Signals and its News and Local pages are not offered; delete this when that route opens"},
 "proxy:/api/regional-brief": {"reason":"licence","why":"Google News RSS: personal, non-commercial terms"},
 "proxy:/api/cctv/frame": {"reason":"licence","why":"ids whose publisher forbids this use are refused (DriveBC, NYC, FL511, Houston)"},
 "proxy:/api/cctv/media": {"reason":"licence","why":"ids whose publisher forbids this use are refused (DriveBC, NYC, FL511, Houston)"},

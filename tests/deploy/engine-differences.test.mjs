@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { TOUR_JS, HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, KEYBOARD_TABS, sidewaysPhone, BRAND, PRIVACY_LINK, ABOUT_LINK, NO_PICTURE, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE, PHONE_HELP_JS, deferEngine, PHONE_CUTS, LAYER_CHECK_CSS, sharpGlobe, OPEN_PICTURES, LABEL_TAPS } from '../../ops/deploy/rebrand-dist.mjs';
+import { TOUR_JS, HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, KEYBOARD_TABS, sidewaysPhone, BRAND, PRIVACY_LINK, ABOUT_LINK, NO_PICTURE, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE, PHONE_HELP_JS, deferEngine, PHONE_CUTS, LAYER_CHECK_CSS, sharpGlobe, OPEN_PICTURES, LABEL_TAPS, EMPTY_BRIEF } from '../../ops/deploy/rebrand-dist.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8').replace(/\r\n/g, '\n');
@@ -64,6 +64,7 @@ function configDifferences() {
   if (!allow.routes.some((r) => r.methods.includes('POST'))) out.push('proxy:no-POST');
   // the engine builds this address at run time (adsbdb/<kind>/), so it is probed by name; allowing it again makes the entry stale
   if (!allow.routes.some((r) => new RegExp(r.pattern).test('/api/adsbdb/route/BAW1'))) out.push('proxy:/api/adsbdb/route');
+  if (EMPTY_BRIEF || rebrand('findIndex(({id:e})=>e===`local`)').includes('signals')) out.push('fix:cockpit-empty-pages');
   if (rebrand('a=`strong`,b=100,') !== 'a=`strong`,b=100,') out.push('fix:cloud-default');
   if (rebrand('{kind:`xyz`,url:e.urlTemplate,').includes('tileSize')) out.push('fix:sharp-sea-marks-pistes');
   if (LABEL_TAPS.length) out.push('fix:name-opens-its-own-thing');

@@ -115,3 +115,10 @@ test('the button stays on the top edge, never on the map middle, its pins or the
   p.made['ga-tour'].click();
   assert.match(p.made['ga-tour'].textContent, /^Next/);
 });
+
+test('Next stays in one place from stop to stop: inside a ride it sits where it sits on the map', () => {
+  // only a desktop window under 1024px still moves it: there the ride's own top buttons cover the map's place
+  const moved = [...TOUR_CSS.matchAll(/([^{}]*cockpit-mode[^{}]*#ga-tour-dock[^{}]*)\{([^{}]*)\}/g)].filter(([, , r]) => /left|right|top/.test(r));
+  assert.deepEqual(moved.map(([, s]) => s), ['body.cockpit-mode:not(.mobile-shell) #ga-tour-dock']);
+  assert.ok(TOUR_CSS.includes('@media (max-width:1023px){body.cockpit-mode:not(.mobile-shell) #ga-tour-dock{'));
+});
