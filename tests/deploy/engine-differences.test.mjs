@@ -91,6 +91,8 @@ function configDifferences() {
   if (rebrand('t("Loading Google 3D Tiles...")').includes('Loading the map')) out.push('fix:loading-text');
   if (rebrand('??`dam`,x:e.globeDotsLimit??0,').includes('??1000')) out.push('style:dam-dots');
   if (rebrand('.liveRun(`directions`)&&(h().catch(()=>{}),e.origin===`voice`&&o())').includes('ga-directions-form') || LAYER_CHECK_CSS.includes('[data-place-picking]')) out.push('fix:directions-form');
+  if (rebrand('async suggest(a,{signal:o}={}){').includes('ga-coordinates')) out.push('fix:directions-coordinates');
+  if (rebrand('o=Math.max((r.north-r.south)*K,e*K*t)}else{').includes('ga-route-in-view')) out.push('fix:route-in-view');
   if (LAYER_CHECK_CSS.includes('#gev-credits{')) out.push('fix:label-under-credit');
   if (LAYER_CHECK_CSS.includes('.cctv-preview__expand{')) out.push('fix:camera-expand-logo');
   if (LAYER_CHECK_CSS.includes('.close-up-map__credit--imagery')) out.push('fix:card-map-credit');
@@ -138,7 +140,7 @@ test('R1 + R2: every difference from the engine is listed, none stale', () => {
 });
 test('our own changes on top of the engine only go down (Mike 12-30: stay close to the repo): one in, one out; lower the number when one is deleted, never raise it', () => {
   const ours = Object.values(listed).filter((d) => ['broken', 'owner', 'brand'].includes(d.reason)).length;
-  assert.equal(ours, 62); // 12-31: + readable OFF buttons and source lines, "hospitals in London", what red means on GNSS Integrity, Radio and Space Missions in sight, rain radar says US and shows, Play on the time bar, the cloud picture, the lightning view, a news pin opens its link, "Somewhere in" for guessed news places, war labels need a war word, S2 reports: unverified, dated, sized (3), the red banner names the layer, Stories: PLAY on the first tap, no overlaps (2), air quality says zoom in; 12-30: + a tap on a name, the Directions form, a tap on fires, FLY TO on a wreck (rule 6c: nothing useful left to pay with). Mike is told
+  assert.equal(ours, 64); // +2 on 12-31, fix:directions-coordinates and fix:route-in-view: nothing dead left to pay with, Mike is told (rule 6c); 12-31: + readable OFF buttons and source lines, "hospitals in London", what red means on GNSS Integrity, Radio and Space Missions in sight, rain radar says US and shows, Play on the time bar, the cloud picture, the lightning view, a news pin opens its link, "Somewhere in" for guessed news places, war labels need a war word, S2 reports: unverified, dated, sized (3), the red banner names the layer, Stories: PLAY on the first tap, no overlaps (2), air quality says zoom in; 12-30: + a tap on a name, the Directions form, a tap on fires, FLY TO on a wreck (rule 6c: nothing useful left to pay with). Mike is told
 });
 test('every refused camera prefix is one the engine makes, and the engine has no camera of 511WI or 511 Alaska (both forbid it)', () => {
   const engine = [...files('gev/server/providers/cctv/'), 'gev/server/providers/cctv.js'].map(read).join('\n');

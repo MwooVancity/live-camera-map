@@ -314,7 +314,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-news-kind*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-unverified*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-news-kind*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-unverified*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/';
 
 test('S2 GhostMaps: unverified said, no property owner named, no undated event under 7D, signs shrink far out', () => {
   const lines = new Function('c', `${rebrand('function L(e,t){return t.filter(({value:t})=>t!==e).map(({label:e,value:t})=>({label:e?c(e):\`\`,value:t}))}')};return L`)((s) => s);
@@ -1228,4 +1228,44 @@ test('Stories on a phone: no loose credit shade over the map, and the shot read-
     assert.ok(html.includes('body.stories-mode #gev-credits::before{content:none!important}'));
     assert.ok(html.includes('body.mobile-shell:has(.bhote-embedded-callout:not([hidden])) #ovClock{visibility:hidden}'));
   } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test('coordinates typed in the Directions form are a point, never an address in another country; a name still goes to the place service', async () => {
+  // the engine's coordinate reader (its first lines) and its place service, as built on 12-31
+  const built = 'function S(e){return e}function C(e){var t;if(typeof e!=`string`)return null;let n=e.trim(),r=/^geo:/i.test(n)?0:n.split(`,`).map(Number);return r.length===2&&r.every(Number.isFinite)?{lat:r[0],lon:r[1],label:`${r[0]}° N, ${r[1]}° E`}:null}'
+    + 'let made={async suggest(a,{signal:o}={}){var s;asked.push(a);return[{name:`Taipei`,latitude:25,longitude:121}]}};return made.suggest(q,{})';
+  const ask = async (code, q) => { const asked = []; const found = await new Function('q', 'asked', code)(q, asked); return [found[0].latitude, found[0].longitude, asked.length]; };
+  try {
+    assert.deepEqual(await ask(built, '51.12, 1.31'), [25, 121, 1]); // the engine's fault
+    assert.deepEqual(await ask(rebrand(built), '51.12, 1.31'), [51.12, 1.31, 0]);
+    assert.deepEqual(await ask(rebrand(built), 'Dover, UK'), [25, 121, 1]);
+  } finally { delete globalThis.gaPoint; }
+  const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
+  assert.match(gev('search/coordinateParser.js'), /export function parseCoordinateQuery\(query\) \{\s+if \(typeof query !== 'string'\) return null;\s+const text = query\.trim\(\);\s+const parts = \/\^geo:\/i\.test\(text\)/);
+  assert.match(gev('ui/views/panels/RunSetup.vue'), /const found = \(await suggester\.suggest\(text\)/);
+  assert.doesNotMatch(gev('ui/views/panels/SetupPlace.vue') + gev('search/placeSuggestions.js'), /parseCoordinateQuery/, 'the engine reads coordinates here itself now: delete ours');
+});
+
+test('a route is framed so that both ends lie between the panels, and between the edges of an upright phone', () => {
+  const built = 'let o=0,K=111.32;if(r){o=Math.max((r.north-r.south)*K,e*K*t)}else{o=1}return o';
+  // the camera stands 1,600 m off per km, tilted 35 degrees, 60 degrees wide on the longer side: where do the ends of the near edge land?
+  const far = (code, [w, h], panels, [wide, high]) => {
+    globalThis.innerWidth = w; globalThis.innerHeight = h;
+    globalThis.document = { body: { classList: { contains: () => !panels } }, querySelector: (s) => { const x = panels?.[s.includes('left') ? 0 : 1]; return x == null ? null : { getBoundingClientRect: () => ({ left: x, right: x }) }; } };
+    try { const range = 1.6 * new Function('r', 'e', 't', code)({ north: high / 111.32, south: 0 }, wide / 111.32, 1); return { range, half: (wide / 2) / (range - 0.41 * high) / Math.tan(Math.PI / 6) * Math.max(w, h) / 2 }; }
+    finally { delete globalThis.document; delete globalThis.innerWidth; delete globalThis.innerHeight; }
+  };
+  const ours = rebrand(built), desk = [[1366, 768], [395, 984]], phone = [[390, 844], null], calais = [38.5, 19.2];
+  assert.ok(far(built, ...desk, calais).half > 288 && far(built, ...phone, calais).half > 195); // the engine's fault: behind the panel, past the edge
+  for (const place of [calais, [100, 1], [106, 115], [20, 100]]) {
+    assert.ok(far(ours, ...desk, place).half < 275, `desk ${place}`);
+    assert.ok(far(ours, ...phone, place).half < 185, `phone ${place}`);
+  }
+  assert.equal(far(ours, [1920, 1080], [null, null], [100, 1]).range, far(built, [1920, 1080], [null, null], [100, 1]).range, 'no panel open: as the engine frames it');
+  assert.equal(new Function('r', 'e', 't', ours)({ north: 1, south: 0 }, 1, 1), 111.32, 'without a page it is the engine again');
+  const gev = readFileSync(new URL('../../gev/src/app/workflows.js', import.meta.url), 'utf8');
+  assert.match(gev, /spanKm = Math\.max\(\s+\(box\.north - box\.south\) \* KM_PER_DEG,\s+width \* KM_PER_DEG \* cos,\s+\);/);
+  const view = (f) => readFileSync(new URL('../../gev/src/ui/views/' + f, import.meta.url), 'utf8'); // the two panels it measures
+  assert.ok(view('ContextView.vue').includes('id="global-context-panel"') && view('LayerPanelsView.vue').includes('id="left-panel-stack"'));
+  assert.match(gev, /rangeM = Math\.max\(PLACE_MIN_RANGE_M, spanKm \* 1_600\)/);
 });

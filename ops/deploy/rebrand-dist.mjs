@@ -116,6 +116,21 @@ BRAND.push([/(\.liveRun\((["'\x60])directions\2\)&&\([\w$]+\(\)\.catch\(\(\)=>\{
 // 12-30: on a phone, switching Radio or Space Missions on in the Layers list threw the visitor out to Context. The list stays open, as for every other layer; a launch tapped on the globe still opens its card.
 BRAND.push([/(\(([\w$]+)=\(([\w$]+)=this\.actions\)\.revealPanel\)==null)(\|\|\2\.call\(\3,(["'`])global-context-panel\5\),)(?=[^;]{0,90}gev:radio-show-stations)/g, '$1||document.body.dataset.mobileSheet==="layers"/*ga-list-stays-radio*/$4']);
 BRAND.push([/(showMissions:([\w$]+)=>\{[^}]{0,120}\}\),)(this\.revealPanel\((["'`])global-context-panel\4\),)/g, '$1$2?.keepFollow!==!1&&document.body.dataset.mobileSheet==="layers"/*ga-list-stays-missions*/||$3']);
+// 12-31: "51.12, 1.31" typed in the Directions form went to the place service as an address: Dover to Calais drew 200 km of Taiwan. The engine reads coordinates everywhere else (search box, runs), so the form now asks that same reader first.
+// The second rule: a run's place was framed as if the whole window were free, so a route's end lay behind the Context panel, and on an upright phone past both edges. Its width is now measured against the free part of the map.
+export const placeInView = (high, wide) => { try {
+  const phone = document.body.classList.contains('mobile-shell'), box = (s) => (phone ? null : document.querySelector(s)?.getBoundingClientRect());
+  const left = box('#left-panel-stack>.ui-panel:not(.collapsed)')?.right || 0, right = box('#global-context-panel:not(.collapsed)')?.left || innerWidth;
+  const free = 2 * Math.min(innerWidth / 2 - left, right - innerWidth / 2); // the place stays in the middle, so the narrower side counts
+  const fit = Math.min(3, Math.max(innerWidth, innerHeight) / (1.6 * Math.max(1, free))); // at the engine's own 1.6 a place takes 0.54 of the longer side: this leaves 13% of the free part for the letters
+  return Math.max(high, wide, wide * fit + 0.26 * high); // the view is tilted 35 degrees, so the near end of a tall place is drawn wider
+} catch { return Math.max(high, wide); } };
+export const DIRECTIONS_RULES = [
+  [/function ([\w$]+)\(([\w$]+)\)\{(?=(?:(?:var|let) [\w$]+;)?if\(typeof \2!=(["'`])string\3\)return null;(?:let|const) ([\w$]+)=\2\.trim\(\),[\w$]+=\/\^geo:\/i\.test\(\4\))/g, 'globalThis.gaPoint=$1;$&'],
+  [/async suggest\(([\w$]+),\{signal:[\w$]+\}=\{\}\)\{/g, '$&let gaAt=globalThis.gaPoint?.(String($1??""));if(gaAt)return[{name:gaAt.label,detail:"",latitude:gaAt.lat,longitude:gaAt.lon,types:[]}]/*ga-coordinates*/;'],
+  [/Math\.max(\(\(([\w$]+)\.north-\2\.south\)\*([\w$]+),[\w$]+\*\3\*[\w$]+\))(?=\}else)/g, (_, size) => `(${placeInView})/*ga-route-in-view*/${size}`],
+];
+BRAND.push(...DIRECTIONS_RULES);
 // 12-30: from the start screen the wildlife row said "84,923 sightings in view" over a globe with one pin. The engine has "Zoom in for local sightings" for this, but asks for
 // no query, and far out there is always one. It now also shows in the engine's own far-out band (over 3,000 km), with the plain number.
 BRAND.push([/!([\w$]+)\.query&&([\w$]+\(\1\.viewer\)>[\w$.]+\?\()([\w$]+)(\.status=(["'`])zoom-in\5,)/g, '(!$1.query||$1.band==="global"/*ga-wild-zoom*/)&&$2$3.countLabel="",$3$4']);
