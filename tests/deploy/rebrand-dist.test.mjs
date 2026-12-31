@@ -857,12 +857,21 @@ test('a tap on several fires takes the strongest, keeps the height, and FLY TO o
   assert.match(gev('src/ui/entityContextBridge.js'), /sighting: 5_000,\s+shipwreck: 4_000,/);
 });
 
-test('a ride opens on Live Signals, never on the Local page our proxy keeps empty; no control leads to the News or Local page', async () => {
+test('a ride opens on Live Signals, never on the empty News or Local page, and the arrows still reach Live Video', async () => {
   const { EMPTY_BRIEF } = await import('../../ops/deploy/rebrand-dist.mjs');
-  const pages = [{ id: 'signals' }, { id: 'news' }, { id: 'local' }];
-  // the engine's line as it is built (live site 12-30)
-  assert.equal(new Function('Mor', `return ${rebrand('Mor(!1).findIndex(({id:e})=>e===`local`)')}`)(() => pages), 0);
-  for (const s of ['#cockpit-brief-previous', '#cockpit-brief-next', '#cockpit-brief-auto', '[data-cockpit-brief-index="1"]', '[data-cockpit-brief-index="2"]']) assert.ok(EMPTY_BRIEF.includes(s), s);
-  assert.doesNotMatch(EMPTY_BRIEF, /index="[03]"/); // Live Signals and Live Video work and stay
+  // the engine's page turner as it is built (live site 12-31): r pages, three or, with a video, four
+  const built = 'this.briefPageIndex=(Number(e)%r+r)%r;';
+  const turn = (code, to, count) => new Function('e', 'r', `${code}return this.briefPageIndex`).call({}, to, count);
+  assert.equal(turn(built, 2, 3), 2); // the engine opens every ride on Local, page 2
+  const ours = rebrand(built);
+  for (const count of [3, 4]) assert.equal(turn(ours, 2, count), 0, 'a ride opens on Live Signals');
+  assert.deepEqual([0 + 1, 0 - 1, 3 + 1, 3 - 1, 3].map((to) => turn(ours, to, 4)), [3, 3, 0, 0, 3], 'next and previous from Live Signals, then from Live Video, then its tab');
+  assert.deepEqual([0, 1, -1].map((to) => turn(ours, to, 3)), [0, 0, 0], 'without a video there is one page');
+  // the arrows are hidden only while there is no video: on a phone held sideways DISPLAY covers the LIVE tab, so they are the way in
+  const [always, noVideo] = EMPTY_BRIEF.split(',#cockpit-signal-stream:has([data-cockpit-brief-index="3"][hidden])');
+  for (const s of ['#cockpit-brief-auto', '[data-cockpit-brief-index="1"]', '[data-cockpit-brief-index="2"]']) assert.ok(always.includes(s), s);
+  assert.doesNotMatch(always, /previous|next|index="[03]"/);
+  assert.match(noVideo, /^ :is\(#cockpit-brief-previous,#cockpit-brief-next\)\{display:none!important\}$/);
   assert.ok(readFileSync(new URL('../../ops/deploy/rebrand-dist.mjs', import.meta.url), 'utf8').includes('${EMPTY_BRIEF}'));
+  assert.match(readFileSync(new URL('../../gev/src/ui/views/panels/CockpitBriefing.vue', import.meta.url), 'utf8'), /data-cockpit-brief-index="3" :hidden="!live"/);
 });

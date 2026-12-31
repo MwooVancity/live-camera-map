@@ -64,7 +64,7 @@ function configDifferences() {
   if (!allow.routes.some((r) => r.methods.includes('POST'))) out.push('proxy:no-POST');
   // the engine builds this address at run time (adsbdb/<kind>/), so it is probed by name; allowing it again makes the entry stale
   if (!allow.routes.some((r) => new RegExp(r.pattern).test('/api/adsbdb/route/BAW1'))) out.push('proxy:/api/adsbdb/route');
-  if (EMPTY_BRIEF || rebrand('findIndex(({id:e})=>e===`local`)').includes('signals')) out.push('fix:cockpit-empty-pages');
+  if (EMPTY_BRIEF || rebrand('this.briefPageIndex=(Number(e)%r+r)%r;').includes('ga-no-empty-brief')) out.push('fix:cockpit-empty-pages');
   if (rebrand('a=`strong`,b=100,') !== 'a=`strong`,b=100,') out.push('fix:cloud-default');
   if (rebrand('{kind:`xyz`,url:e.urlTemplate,').includes('tileSize')) out.push('fix:sharp-sea-marks-pistes');
   if (LABEL_TAPS.length) out.push('fix:name-opens-its-own-thing');

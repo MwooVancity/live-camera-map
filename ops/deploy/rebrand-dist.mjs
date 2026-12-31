@@ -149,9 +149,10 @@ BRAND.push(
   [/City of Austin, TX — (?=<a href="https:\/\/data\.austintexas)/g, 'City of Austin, TX, Austin Transportation &amp; Public Works — '],
 );
 // 12-30: every ride opened on Local Info, which is only dashes and REGION UNAVAILABLE here: its answer also carries Google News, so our proxy keeps it shut.
-// The box opens on Live Signals; the News and Local pages, and the controls that turn to them, are gone. Live Signals and Live Video stay.
-BRAND.push([/(findIndex\(\(\{id:([\w$]+)\}\)=>\2===)(["'`])local\3\)/g, '$1$3signals$3/*ga-no-empty-brief*/)']);
-export const EMPTY_BRIEF = '#cockpit-signal-stream :is(#cockpit-brief-previous,#cockpit-brief-position,#cockpit-brief-next,#cockpit-brief-auto,[data-cockpit-brief-index="1"],[data-cockpit-brief-index="2"]){display:none!important}';
+// The News and Local pages are gone: asking for Local shows Live Signals, and the arrows go straight between Live Signals and Live Video. With no video there is
+// nothing to turn to, so no arrows. They must stay when there is one: on a phone held sideways the small LIVE tab lies under the DISPLAY button.
+BRAND.push([/(\.briefPageIndex=)(\(Number\([\w$]+\)%([\w$]+)\+\3\)%\3)(?=[;,])/g, '$1[0,$3>3?3:0,0,3][$2]/*ga-no-empty-brief*/']);
+export const EMPTY_BRIEF = '#cockpit-signal-stream :is(#cockpit-brief-position,#cockpit-brief-auto,[data-cockpit-brief-index="1"],[data-cockpit-brief-index="2"]),#cockpit-signal-stream:has([data-cockpit-brief-index="3"][hidden]) :is(#cockpit-brief-previous,#cockpit-brief-next){display:none!important}';
 export function rebrand(text) { return BRAND.reduce((s, [re, to]) => s.replace(re, to), text); }
 // 12-21: translated text still said GEV. Only in the language files, and only inside a translated value ("english":"value"):
 // keys must keep matching the code, and an all-caps setting name such as GEV_PREFER_CODEX_OAUTH is not the brand.
