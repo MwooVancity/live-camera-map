@@ -395,6 +395,11 @@ test('S2 GhostMaps: every report shows only type, date, counts, unverified and t
   assert.deepEqual(shown(f), ['USA Kinetic Strike', UNVERIFIED, ...all.map((c) => c.join(': ')), `Research1: <a href="${url}">${url}</a>`, 'Research 2: <a href="https://x.test/b">https://x.test/b</a>']);
   assert.deepEqual([f.folder, f.style, f.geometries], ['', 1, [2]]); // the list's own name is free text too; the sign and its place stay
 });
+test('S2 GhostMaps: a link shows only from a Research line, as its bare address, never the words around or in it', () => {
+  const [f] = ghosts([ghost('x', ['AttackType', 'Arson'], ['Suspect Image', '<a href="https://x.test/max-muster">Max Muster</a>'], ['Research', '<a href="https://x.test/a">Max Muster arrested</a> Max Muster'])]);
+  assert.deepEqual(shown(f), ['Arson', UNVERIFIED, 'Date: not given', 'Research: <a href="https://x.test/a">https://x.test/a</a>']);
+  assert.doesNotMatch(JSON.stringify(f), /muster/i);
+});
 test('S2 GhostMaps: a list that accuses places, a new list and free text are not drawn; bases and areas keep their names', () => {
   assert.deepEqual(ghosts([
     ghost('Example Parish', ['Support Site Type', 'Safehouse - Example'], ['Date', '1/2/2026']), ghost('x', ['Support Site Type', 'Arson']), ghost('x', ['InstallationType', 'HistoricProtestSite']), ghost('x', ['InstallationType', 'LeadershipSafehouse']),
