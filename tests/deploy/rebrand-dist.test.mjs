@@ -754,7 +754,7 @@ test('a tap on a name on the map opens the thing with that name, not whatever is
   const world = (code) => new Function('icons', `delete globalThis.gaCards; delete globalThis.gaCallouts; let $u=[],sd=0,Yl=1,S9=1,x9=[{x:50,y:50,w:9,h:9,anchorX:10,anchorY:10,sourceId:'a1',cardEntryId:'',paintAlpha:1}];
     const J=Object,ed=()=>{},elt=()=>{},yt=()=>0,Lo=(e,p)=>p,near=(x,y,d)=>icons.filter((i)=>Math.abs(i.x-x)<=d&&Math.abs(i.y-y)<=d),q=()=>({pick:(x,y)=>near(x,y,2)[0]??null,drillPick:(x,y,o)=>near(x,y,o.width/2)});let Q=()=>false;
     ${code};return{put,plates,tap:(x,y,masked=false)=>{Q=()=>masked;return click({},q,{x,y},{}).top()?.id},invalidate:()=>{sd=0},frame:()=>{Yl++;sd=0}}`);
-  const icons = [{ set: 'air', id: 'zz', x: 54, y: 54 }, { set: 'air', id: 'b2', x: 10, y: 10 }, { set: 'air', id: 'a1', x: 11, y: 10 }, { set: 'dams', id: '7', x: 30, y: 30 }];
+  const icons = [{ set: 'air', id: 'zz', x: 54, y: 54 }, { set: 'air', id: 'b2', x: 10, y: 10 }, { set: 'air', id: 'a1', x: 11, y: 10 }, { set: 'dams', id: '7', x: 30, y: 30 }, { set: 'fires', id: 'card', x: 31, y: 31 }];
   const label = (id, x, y, interactive = false) => ({ record: { key: id, entry: { id, interactive } }, placement: { anchorX: 30, anchorY: 30, x, y } });
   const show = (code) => { const w = world(code)(icons); w.put(label('7', 80, 80)); w.put(label('card', 120, 120, true)); w.put(label('gone', 50, 200)); w.plates(); return w; };
   const engine = show(built);
