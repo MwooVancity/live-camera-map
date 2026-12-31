@@ -505,6 +505,15 @@ test('every CSS string the built-map check requires is one we still write', asyn
   assert.match(m.PHONE_HELP_CSS, /\}html\[dir=rtl\] body\.mobile-shell #ga-privacy\{left:auto;right:72px\}@media/);
 });
 
+// 12-30: the sideways list pushed the required map credit off the top. Measured live: tab bar 58px, then the sheet, 6px gap, 16px credit line.
+test('sideways, the map credit fits between the top of the screen and the Close and Stories buttons', async () => {
+  const m = await import('../../ops/deploy/rebrand-dist.mjs');
+  const sheetTop = Number(/--mobile-sheet-max-height:calc\(100dvh - (\d+)px\)/.exec(m.SIDEWAYS_FIXES)[1]) - 58;
+  const buttons = [/#ga-close\{left:50%;top:(\d+)px/.exec(m.PHONE_HELP_CSS), /#hStories\{position:fixed!important;[^}]*top:(\d+)px/.exec(m.SIDEWAYS_FIXES)].map((x) => Number(x[1]));
+  assert.ok(sheetTop - 22 >= 0, 'credit cut off at the top');
+  for (const top of buttons) assert.ok(sheetTop - 6 <= top, 'a button covers the credit');
+});
+
 test('the tagline replaces a translated value written in backticks, in both cases', async () => {
   const { rebrand } = await import('../../ops/deploy/rebrand-dist.mjs');
   assert.equal(rebrand('"Your window to the world":`Das Fenster zur Welt`,x:1'), '"Live planes, ships and cameras":`Live planes, ships and cameras`,x:1');
