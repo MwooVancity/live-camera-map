@@ -281,6 +281,15 @@ BRAND.push(
 BRAND.push([/(\{(?:class:(["'`])pos\2|id:(["'`])tlHeadCh\3))\}/g, '$1,translate:"no"/*ga-live-words*/}']);
 // Stories hid the engine's own message "The globe stopped drawing" with its Reload button: a lost graphics card left a white map and a story playing on.
 BRAND.push([/(\.gev-view ?> ?:not\(#cesiumContainer\):not\(#gev-stories)(?=\))/g, '$1,#render-failure']);
+// 12-31: a page translated by the browser (a visitor whose language the map does not have) also translated the icons, which are written as words: VIDEO CAMERA lay in big letters over the menu.
+// And the browser swaps the text for its own copy, so the ON/OFF, AUTO and count of a layer row stayed at what they said before the tap: a layer that was on read OFF. The browser now leaves all of these alone.
+BRAND.push([/(\bclass:(["'`])(?:[\w-]+ )*material-symbols-outlined)(?=\2)/g, '$1 notranslate'], [/(\bclass:(?:[\w$]+\(\[)?(["'`])data-(?:toggle-btn|auto-chip|count))(?=\2)/g, '$1 notranslate']);
+// 12-31: just below freezing the weather card read "-0 °C": rounding gives a minus zero, and the engine's one number writer prints its minus.
+BRAND.push([/(function [\w$]+\(([\w$]+),([\w$]+)\)\{return [\w$]+\((["'`])number\4,Intl\.NumberFormat,\3\)\.format\()\2\)/g, '$1$2===0?0:$2/*ga-no-minus-zero*/)']);
+// 12-31: the lightning scale ("0.1 — 300+ strikes/km²/min ×10³") ran out of its box and lost its unit; it now wraps.
+export const SCALE_FITS = '.view-context__weather-scale-foot small{white-space:normal!important;text-align:end}';
+// 12-31: in a plane or ship ride on a window 1200 px or wider the engine moved its clock and position up, onto its own VIEW and ALT lines. Those now stand above them.
+export const RIDE_CORNER = '@media (min-width:1200px){body.cockpit-mode:has(.cockpit-position-readout) #intel-hud .hud-bottom-right{bottom:max(94px,min(11vh,118px) - 20px)!important}}';
 export function rebrand(text) { return BRAND.reduce((s, [re, to]) => s.replace(re, to), text); }
 // 12-21: translated text still said GEV. Only in the language files, and only inside a translated value ("english":"value"):
 // keys must keep matching the code, and an all-caps setting name such as GEV_PREFER_CODEX_OAUTH is not the brand.
@@ -485,7 +494,7 @@ export function rebrandDist(dir) {
   const index = join(dir, 'index.html');
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
-    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${PHONE_HELP_CSS}${PHONE_TAP_SIZE}${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${STORIES_PHONE}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${READABLE_DIM}${CREDITS_PANEL}${OUR_MARK}${PRIVACY_CSS}${ABOUT_CSS}${PHONE_CUTS}${LAYER_CHECK_CSS}${EMPTY_BRIEF}${FAILED_NAMES_CSS}${TOUR_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
+    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${PHONE_HELP_CSS}${PHONE_TAP_SIZE}${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${STORIES_PHONE}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${READABLE_DIM}${CREDITS_PANEL}${OUR_MARK}${PRIVACY_CSS}${ABOUT_CSS}${PHONE_CUTS}${LAYER_CHECK_CSS}${EMPTY_BRIEF}${FAILED_NAMES_CSS}${SCALE_FITS}${RIDE_CORNER}${TOUR_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
     else if (!html.includes('id="ga-no-voice"')) console.warn('rebrand-dist: index.html has no </head>; the AI buttons are NOT hidden');
   }
   if (existsSync(index)) {

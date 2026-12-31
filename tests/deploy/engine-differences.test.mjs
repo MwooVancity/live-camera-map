@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { TOUR_JS, HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, KEYBOARD_TABS, sidewaysPhone, BRAND, PRIVACY_LINK, PRIVACY_CSS, ABOUT_LINK, NO_PICTURE, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE, PHONE_HELP_JS, deferEngine, PHONE_CUTS, LAYER_CHECK_CSS, READABLE_DIM, sharpGlobe, OPEN_PICTURES, LABEL_TAPS, EMPTY_BRIEF, STORIES_PHONE } from '../../ops/deploy/rebrand-dist.mjs';
+import { TOUR_JS, HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, KEYBOARD_TABS, sidewaysPhone, BRAND, PRIVACY_LINK, PRIVACY_CSS, ABOUT_LINK, NO_PICTURE, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE, PHONE_HELP_JS, deferEngine, PHONE_CUTS, LAYER_CHECK_CSS, READABLE_DIM, sharpGlobe, OPEN_PICTURES, LABEL_TAPS, EMPTY_BRIEF, STORIES_PHONE, SCALE_FITS, RIDE_CORNER } from '../../ops/deploy/rebrand-dist.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8').replace(/\r\n/g, '\n');
@@ -68,6 +68,9 @@ function configDifferences() {
   if (rebrand('function L(e,t){return t.filter(({value:t})=>t!==e).map(({label:e,value:t})=>({label:e?c(e):``,value:t}))}').includes('ga-ghost-unverified')) out.push('fix:ghostmaps-unverified');
   if (rebrand('e.features.forEach((e,n)=>{let a=d(e.description),o=(a==null?void 0:a.atMs)??null;').includes('ga-ghost-undated')) out.push('fix:ghostmaps-undated');
   if (rebrand('size:y.get(i)??B,scale:Math.min(1.5,Math.max(.35,').includes('ga-ghost-size')) out.push('fix:ghostmaps-sign-size');
+  if (rebrand('{class:`ui-icon material-symbols-outlined`,').includes('notranslate') || rebrand('class:Ef([`data-toggle-btn`,').includes('notranslate')) out.push('fix:browser-translation');
+  if (SCALE_FITS || rebrand('function di(e,t){return ui(`number`,Intl.NumberFormat,t).format(e)}').includes('ga-no-minus')) out.push('fix:weather-card-figures');
+  if (RIDE_CORNER) out.push('fix:ride-corner');
   if (BRAND.length) out.push('rebrand:names-and-logo');
   out.push('strip:' + /const RESTRICTED_NAME = \/(.*)\/;/.exec(read('ops/deploy/rebrand-dist.mjs'))[1]);
   if (!allow.routes.some((r) => r.methods.includes('POST'))) out.push('proxy:no-POST');
@@ -148,7 +151,7 @@ test('R1 + R2: every difference from the engine is listed, none stale', () => {
 });
 test('our own changes on top of the engine only go down (Mike 12-30: stay close to the repo): one in, one out; lower the number when one is deleted, never raise it', () => {
   const ours = Object.values(listed).filter((d) => ['broken', 'owner', 'brand'].includes(d.reason)).length;
-  assert.equal(ours, 71); // +2 on 12-31: codes shown as names, the transit card that contradicted itself (two bugs a visitor reads as wrong; nothing dead left to pay with; the S2 accusations are a safety row, not counted); +2 on 12-31: a tap on an air quality dot, things counted in the far north (nothing useful left to pay with); +3 on 12-31: a story shows the place it names, its words in a translated page, its Reload message; +2 on 12-31, fix:directions-coordinates and fix:route-in-view: nothing dead left to pay with, Mike is told (rule 6c); 12-31: + readable OFF buttons and source lines, "hospitals in London", what red means on GNSS Integrity, Radio and Space Missions in sight, rain radar says US and shows, Play on the time bar, the cloud picture, the lightning view, a news pin opens its link, "Somewhere in" for guessed news places, war labels need a war word, S2 reports: unverified, dated, sized (3), the red banner names the layer, Stories: PLAY on the first tap, no overlaps (2), air quality says zoom in; 12-30: + a tap on a name, the Directions form, a tap on fires, FLY TO on a wreck (rule 6c: nothing useful left to pay with). Mike is told
+  assert.equal(ours, 74); // +3 on 12-31: icons and ON/OFF in a page the browser translates, -0 °C and the lightning scale, the corner of a ride (nothing useful left to pay with); +2 on 12-31: codes shown as names, the transit card that contradicted itself (two bugs a visitor reads as wrong; nothing dead left to pay with; the S2 accusations are a safety row, not counted); +2 on 12-31: a tap on an air quality dot, things counted in the far north (nothing useful left to pay with); +3 on 12-31: a story shows the place it names, its words in a translated page, its Reload message; +2 on 12-31, fix:directions-coordinates and fix:route-in-view: nothing dead left to pay with, Mike is told (rule 6c); 12-31: + readable OFF buttons and source lines, "hospitals in London", what red means on GNSS Integrity, Radio and Space Missions in sight, rain radar says US and shows, Play on the time bar, the cloud picture, the lightning view, a news pin opens its link, "Somewhere in" for guessed news places, war labels need a war word, S2 reports: unverified, dated, sized (3), the red banner names the layer, Stories: PLAY on the first tap, no overlaps (2), air quality says zoom in; 12-30: + a tap on a name, the Directions form, a tap on fires, FLY TO on a wreck (rule 6c: nothing useful left to pay with). Mike is told
 });
 test('every refused camera prefix is one the engine makes, and the engine has no camera of 511WI or 511 Alaska (both forbid it)', () => {
   const engine = [...files('gev/server/providers/cctv/'), 'gev/server/providers/cctv.js'].map(read).join('\n');

@@ -351,7 +351,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-news-kind*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-unverified*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ translate:"no"/*ga-live-words*/ translate:"no"/*ga-live-words*/ :not(#gev-stories,#render-failure) /*ga-air-card*/ globalThis.gaCard= /*ga-view-top*/ /*ga-ghost-accused*/ /*ga-ghost-names*/ /*ga-ghost-no-raw*/ /*ga-ghost-words*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-news-kind*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-unverified*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ translate:"no"/*ga-live-words*/ translate:"no"/*ga-live-words*/ :not(#gev-stories,#render-failure) /*ga-air-card*/ globalThis.gaCard= /*ga-view-top*/ /*ga-ghost-accused*/ /*ga-ghost-names*/ /*ga-ghost-no-raw*/ /*ga-ghost-words*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-no-minus-zero*/';
 
 test('S2 GhostMaps: unverified said, no property owner named, no undated event under 7D, signs shrink far out', () => {
   const lines = new Function('c', `${rebrand('function L(e,t){return t.filter(({value:t})=>t!==e).map(({label:e,value:t})=>({label:e?c(e):\`\`,value:t}))}')};return L`)((s) => s);
@@ -1428,4 +1428,31 @@ test('Stories: coordinates and chapter are left alone by page translation, and t
   const { rebrand } = await import('../../ops/deploy/rebrand-dist.mjs');
   for (const props of ['{class:`pos`}', '{id:`tlHeadCh`}']) assert.equal(new Function('return ' + rebrand(props))().translate, 'no');
   assert.equal(rebrand('body.stories-mode .gev-view>:not(#cesiumContainer):not(#gev-stories) *{}'), 'body.stories-mode .gev-view>:not(#cesiumContainer):not(#gev-stories,#render-failure) *{}');
+});
+
+// 12-31. As Vite 8 built them; seen on the live site translated into Turkish by Google.
+test('a page translated by the browser keeps its icons and the ON/OFF, AUTO and count of a layer row', () => {
+  for (const [built, out] of [
+    ['Y(`span`,{class:`material-symbols-outlined`,"aria-hidden":`true`},`search`)', '{class:`material-symbols-outlined notranslate`,'],
+    ['J(`span`,{class:`ui-icon material-symbols-outlined`,style:', '{class:`ui-icon material-symbols-outlined notranslate`,'],
+    ['X(wM,{class:Ef([`data-toggle-btn`,t.toggle.classes])', 'Ef([`data-toggle-btn notranslate`,t.toggle.classes])'],
+    ['{key:0,class:`data-auto-chip`,title:', 'class:`data-auto-chip notranslate`,'],
+    ['{key:1,class:Ef([`data-count`,{"data-count-empty":', 'Ef([`data-count notranslate`,{"data-count-empty":'],
+  ]) assert.ok(rebrand(built).includes(out), built);
+  for (const lookup of ['d.querySelector(`.data-toggle-btn`)', 'e.closest(`.material-symbols-outlined`)', '{class:`data-count-line`}']) assert.equal(rebrand(lookup), lookup);
+});
+
+test('a temperature just below freezing reads 0, not -0; every other number stays', () => {
+  const di = new Function('ui', rebrand('function di(e,t){return ui(`number`,Intl.NumberFormat,t).format(e)}') + 'return di')((_, F, o) => new F('en', o));
+  assert.equal(di(Math.round(-0.3)), '0');
+  for (const [n, text] of [[-1, '-1'], [0, '0'], [1234.5, '1,234.5']]) assert.equal(di(n), text);
+});
+
+test('the scale of a weather layer wraps inside its box, and a ride\'s VIEW lines stand above its clock', async () => {
+  const { SCALE_FITS, RIDE_CORNER } = await import('../../ops/deploy/rebrand-dist.mjs');
+  assert.match(SCALE_FITS, /-foot small\{white-space:normal!important/); // the engine: nowrap
+  assert.match(RIDE_CORNER, /min-width:1200px\)\{body\.cockpit-mode:has\(\.cockpit-position-readout\) #intel-hud \.hud-bottom-right\{bottom:max\((\d+)px/);
+  assert.ok(Number(/max\((\d+)px/.exec(RIDE_CORNER)[1]) >= 56 + 30, 'the clock and position end 86 px above the bottom');
+  const src = readFileSync(new URL('../../ops/deploy/rebrand-dist.mjs', import.meta.url), 'utf8');
+  assert.ok(src.includes('${SCALE_FITS}${RIDE_CORNER}${TOUR_CSS}</style>'), 'both are in the page');
 });
