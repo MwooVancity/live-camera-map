@@ -182,11 +182,7 @@ BRAND.push([/-[\w$]+\)\/0?\.29999999999999993\)/g, '-.36)/.17/*ga-cloud-cut*/)']
 BRAND.push([/(Number\.isFinite\(([\w$]+)\)\?)(Math\.max\(0,Math\.min\(100,\2\)\)\/100):1(?=[;}])/g, '$1.8+.2*$3/*ga-cloud-veil*/:1']);
 // 12-30: "View Americas & Pacific" aimed at the middle of the whole lightning area, which is open ocean off Mexico, with South America out of sight. It now shows both Americas.
 BRAND.push([/\{west:110,south:-25,east:0,north:80\}/g, '{west:-135,south:-45,east:-15,north:60}/*ga-lightning-view*/']);
-// 12-31 S2 GhostMaps (repo faults, gev/src/layers/ghostMaps/index.js). Its reports read as fact ("Chinese Chemical Weapons Facility") and one named the owners of a property:
-// every report now says it is unverified, says so when it has no date, and leaves out a line of ownership records.
-BRAND.push([/(function [\w$]+\(([\w$]+),([\w$]+)\)\{return )(\3\.filter\(\(\{value:([\w$]+)\}\)=>\5!==\2)(\)\.map\(\(\{label:([\w$]+),value:([\w$]+)\}\)=>\(\{label:\7\?[\w$]+\(\7\):(["'`])\9,value:\8\}\)\))/g,
-  '$1[{label:"",value:"Unverified S2 Underground report"},...$3.some((f)=>/date/i.test(f.label))?[]:[{label:"Date",value:"not given"}],...$4&&!/registered to:|ownership records/i.test($5)$6]/*ga-ghost-unverified*/']);
-// An undated bomb sign showed under "7D". In a list that dates its events, one without a date now counts as old (All still shows it); lists of places, which have no dates, stay.
+// 12-31 S2 GhostMaps (repo): an undated bomb sign showed under "7D". In a list that dates its events, one without a date now counts as old (All still shows it); lists of places, which have no dates, stay.
 BRAND.push([/(\.features\.forEach\(\(([\w$]+),([\w$]+))(\)=>\{let ([\w$]+)=)(([\w$]+)\(\2\.description\))(,[\w$]+=\(\5==null\?void 0:\5\.atMs\)\?\?null)/g,
   '$1,ga$4$6??((ga.dated??=new Set(ga.filter((f)=>$7(f.description)).map((f)=>f.folder))).has($2.folder)?{atMs:0,dateOnly:!0}:null)/*ga-ghost-undated*/$8']);
 BRAND.push([/undated kept/g, 'undated places kept'], [/undated markers are kept/g, 'undated places are kept']);
@@ -202,24 +198,33 @@ BRAND.push(
 );
 // The same tap dropped the camera to 2 km over a bare field. It now keeps its height, as the engine does for a tapped ship or train (keepView); FLY TO still goes down.
 BRAND.push([/(\(\{kind:(["'`])fire\2,)(?=id:)/g, '$1keepView:!0/*ga-fire-view*/,']);
-// 12-31 S2 GhostMaps (repo): its "terrorist organization" list calls named shops, libraries, churches and a home, with addresses, safehouses. That list is not drawn at all.
-// Its lists of attacks, crimes and tips are typed in by volunteers, and no pattern finds every name ("van der", all capitals, a surname alone). So nothing is searched for names there: only these lines are shown
-// (type, date, counts, source link), and a motive or a remark on the spot only when every word of it is in the list of ordinary words below. A new kind of line stays out by itself.
-export const PLAIN_WORDS = 'a an and as at by for from in is no not of on or the to with n unknown uknown unkown possible possibly likely suspected alleged attempt attempted cause related involved other random routine direct action directaction deliberate active armed mass small arms drone missile missle rocket air vehicle ramming car ied explosive explosion bomb bombing blast fire arson wildfire shooting shooter shot stabbing knife attack attacks assault ambush killing murder revenge rape sexual abuse child infant animal kidnapping abduction robbery theft heist looting burglary home invasion vandalism sabotage fraud smuggling trafficking human drug weapons gang cartel mob clan brawl fight flash spree street takeover crime criminal violence violent war strike strikes struck engagement conflict counterattack terror terrorism terrorist counterterrorism insurgent islamic isis political ideological cultural social racial ethnic religious persecution climate personal grievance domestic dispute argument financial disgruntled employee patient staff mental illness health incident accident accidental immolation assassination civil unrest riot riots protest protests demonstration polling prison inmate police security school church mosque migrant migrants immigrant immigration ice anti counter pro hoax investigation historic site staging area crisis outbreak chemical biolab leak outage power gas fuel oil refinery pipeline depot plant factory substation telecom infrastructure industrial shipping vessel aviation flight crash mishap collapse logistics operation operations targeting ukraine ukrainian russia russian iran iranian israeli settler chinese somali mali malian cuba usa african grid approximate exact precise location needs refinement geolocation confirmed unconfirmed near city town tesla teslaattack la africom absolute resolve world wolrd cup middle east body dump building private residence residential hostages electrical evil individual medical center hotel subway station market found discovered warning settlement local fugitive flag false activists supreme court office statue shopping'.split(' ');
-export const ghostNames = (label, value, report) => /^(suspect|victim)/i.test(label) || (/Attack ?(Motive|Type)|Crime ?Type|Event ?Type/i.test(report) && !(
-  /^(attack|crime|event) ?type$/i.test(label)
-  || (/^(date( of (event|report))?|time of event|(enemy|friendly|civilian|neutral|unknown) ?(killed|wounded))$/i.test(label) && !/\p{L}{3}/u.test(value))
-  || (/^research ?\d*$/i.test(label) && /^https?:\/\/\S+$/i.test(value))
-  || (/^(attack ?motive|geolocation ?notes)$/i.test(label) && value.toLowerCase().split(/[^\p{L}\p{M}]+/u).every((w) => !w || PLAIN_WORDS.includes(w)))));
+// 12-31 S2 GhostMaps (repo, kml.js readGhostMapsKml): volunteers type these reports in, and they name private people, homes, shops, churches and charities. No pattern finds every name, so nothing is searched:
+// each list, the optional ones too, is written anew from an allow-list before the engine reads it for the card, label, title and panel. A report is drawn only when its type is made of the words below; the type is
+// its title, and it keeps its date, casualty counts and source link. Bases, dams and ports keep their names. Everything else stays out by itself: a new list, a new line, a type we do not know
+// (so also the lists of "safehouses", biolabs and support sites, which accuse real addresses). A new S2 type: add its words, never one that accuses whoever lives there.
+export const ghostSafe = (list) => {
+  const words = 'abuse accident active aircraft american animal apiaries area arms arson assault atgm attack aviation ballistic bees biological blast body building cartel chemical civilian commercial corpse crash crossing cyberattack damaged defilement demonstration deomonstration derailment disease downed drone dump election electrical engagement event false fight fire firefight first flag found fpv grave hazmat high historic home hostile human ied immolation incident incindiary industrial interdiction invasion iran iranian isolated killing kinetic looting maritime mass merchant minelaying missile mob mutilation outage outbreak personnel petroleum piracy plane point police power prison break profile projection protest ramming recon remains responder riot roadblock sabotage shooter shooting site skirmish small smarms smuggling spill stabbing staging street strike struck sunk surface swatting takeover targeting telecom to air trafficking train uas ukraine usa usausv vandalism vehicle vessel virus war warship weapons ansar allah forces houthi pro saudi'.split(' ');
+  const places = 'Airbase NavalBase NuclearFacility RADARSite SAMSite HydroDam Port/Harbor PetroluemFacility MainOperatingBase ForwardOperatingBase HardenedBunkerEntrance AAAGun AircraftHangar AmmoDump TelecomsFacility AmphibiousLandingZone DirectFireGun FieldArtillery Minefield'.split(' ');
+  const plain = (html) => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(), row = (label, value) => `<tr><td>${label}</td><td>${value}</td></tr>`;
+  return list.flatMap((f) => {
+    const cells = [...f.description.matchAll(/<tr\b[^>]*>((?:(?!<tr\b)[\s\S])*?)<\/tr\s*>/gi)].map((r) => [...r[1].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]\s*>/gi)].map((c) => c[1])).filter((c) => c.length === 2);
+    const rows = cells.map(([label, value]) => ({ label: plain(label), key: plain(label).replace(/[\s_]/g, '').toLowerCase(), value: plain(value), url: /https?:\/\/[^\s"'<>]+/i.exec(value)?.[0] }));
+    const kind = rows.find((r) => /^((attack|crime|event|incident|supply|installation)type|control)$/.test(r.key)), place = kind?.key === 'installationtype';
+    const title = (kind?.value || '').replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/([A-Z])([A-Z][a-z])/g, '$1 $2');
+    if (!title || !(place ? places.includes(kind.value) : title.toLowerCase().split(/[^\p{L}\p{M}]+/u).every((w) => !w || words.includes(w)) && !/\d/.test(title))) return [];
+    const dated = (r) => /^(date|eventdate|dateofevent)$/.test(r.key);
+    const kept = rows.filter((r) => (dated(r) || /^(dateofreport|timeofevent)$/.test(r.key) ? /^\d[\d/:. -]*(T[\d:.]+Z?)?([AP]M)?$/i : /^(enemy|friendly|civilian|neutral|unknown)(killed|wounded)$/.test(r.key) ? /^\d+$/ : /$^/).test(r.value));
+    return [{ ...f, name: place && !/^(null)?$/i.test(f.name) ? f.name : title, folder: '', description: `<table>${[row('Status', 'Unverified S2 Underground report'), ...(place || kind.key === 'control' || kept.some(dated) ? [] : [row('Date', 'not given')]),
+      ...kept.map((r) => row(r.label, r.value)), ...rows.filter((r) => /^research\d*$/.test(r.key) && r.url).map((r) => row(r.label, `<a href="${r.url}">${r.url}</a>`))].join('')}</table>` }];
+  });
+};
 BRAND.push(
-  [/(\)===(["'`])0\2)(\)continue;let [\s\S]{0,400}?folder:([\w$]+)\(([\w$]+)\)\.slice\(0,120\))/g, '$1||/terrorist ?organi/i.test($4($5))/*ga-ghost-accused*/$3'],
-  [/(\{label:([\w$]+),value:([\w$]+),markup:[\w$]+\}of [\w$]+\(([\w$]+)\)\))(?=\2&&![\w$]+\.has\(\2\.toLowerCase\(\)\)&&)/g, (_, loop, label, value, report) => `${loop}!((PLAIN_WORDS)=>${ghostNames})(${JSON.stringify(PLAIN_WORDS)})(${label},${value},${report})/*ga-ghost-names*/&&`],
-  // a table with no line left to show printed its whole raw text instead, the names we had just left out included; free text (no table) still shows
-  [/if\((!([\w$]+)\.length&&!([\w$]+)\.length)\)\{(?=let ([\w$]+)=[\w$]+\(([\w$]+)\);\4&&\2\.push\(\{label:)/g, 'if($1&&!/<t[dh]\\b/i.test($5)/*ga-ghost-no-raw*/){'],
+  [/(return\{features:)([\w$]+)(?=,positions:[\w$]+\.positions,over:)/g, (_, head, list) => `${head}(${ghostSafe})(${list})/*ga-ghost-safe*/`],
+  // S2's file names and upload notes are free text too: they stood in the layer's row and its tooltips
+  [/(title:\[)[\w$]+\.fileTitle,/g, '$1/*ga-ghost-no-file*/'], [/(GitHub \{commit\}) · \{message\}/g, '$1'],
 );
-// 12-31: codes stood where names belong (repo): S2 titles as UkraineWarStrike (its own map card already spells them out), and an unnamed wreck or animal as emodnet:heritageshipwrecks.5439 (now Shipwreck, Sighting).
+// 12-31: codes stood where names belong (repo): an unnamed wreck or animal as emodnet:heritageshipwrecks.5439 (now Shipwreck, Sighting).
 BRAND.push(
-  [/name:([\w$]+)\.name,folder:\1\.folder,(?=\.\.\.\1\.dateOnly[\s\S]{0,900}?\1\.folder&&[\w$]+\.push\(([\w$]+)\(\1\.folder\)\))/g, 'name:$2($1.name),folder:$2($1.folder)/*ga-ghost-words*/,'],
   [/(\|\|([\w$]+)&&\(!\/\^\\d\+\$)(\/\.test\(\2\))(\|\|[\w$]+\.some\()/g, '$1|^[a-z]+:$3/*ga-no-code-title*/$4'],
 );
 // 12-31 transit cards (repo): "No recent fix" stood over "Reported 1 min ago" (the engine means over 90 s), long lines were cut off, and vehicles without a fleet number were all called by their city.

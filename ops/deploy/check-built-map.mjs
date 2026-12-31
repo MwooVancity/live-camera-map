@@ -25,8 +25,8 @@ export const MUST_MATCH = [
   /\/\*ga-fire-spot\*\//, /\/\*ga-fire-strongest\*\//, /\/\*ga-fire-view\*\//, // a tap takes the strongest fire under the finger and keeps the height
   /\/\*ga-air-card\*\//, /globalThis\.gaCard=/, // a tap on an air quality dot opens its card
   /\/\*ga-view-top\*\//, // the Context panel counts what is on screen in the far north too
-  /\/\*ga-ghost-accused\*\//, /\/\*ga-ghost-names\*\//, /\/\*ga-ghost-no-raw\*\//, // no S2 list of "terrorist" shops and homes, no named suspects
-  /\/\*ga-ghost-words\*\//, /\/\*ga-no-code-title\*\//, // names, not codes, as titles
+  /\/\*ga-ghost-safe\*\//, /\/\*ga-ghost-no-file\*\//, // S2 reports: type, date, counts, unverified and source link only; no name of a person, home or charity
+  /\/\*ga-no-code-title\*\//, // names, not codes, as titles
   /===(["'`])NO FIX\1\?[^:]*\/\*ga-one-report\*\//, /\/\*ga-whole-lines\*\//, /\/\*ga-vehicle-number\*\//, // a bus card that does not contradict itself, whole lines, vehicles told apart
   /\/\*ga-wreck-coast\*\//, // FLY TO on a wreck keeps the coast in the picture
   /\/\*ga-animal-kept\*\//, // on a phone a tapped animal keeps its card
@@ -47,7 +47,6 @@ export const MUST_MATCH = [
   /\/\*ga-radar-past\*\//, /\/\*ga-play\*\//, // Play on the time bar moves the map, and the radar stays on in the past
   /\/\*ga-cloud-cut\*\//, /\/\*ga-cloud-veil\*\//, // Satellite clouds: Clouds only shows clouds, Full is not a grey veil
   /\/\*ga-lightning-view\*\//, // the lightning button shows the Americas, not open ocean
-  /\/\*ga-ghost-unverified\*\//, // S2 reports say they are unverified and name no property owner
   /\/\*ga-ghost-undated\*\//, // an undated S2 event is not shown as this week's
   /\/\*ga-ghost-size\*\//, // S2 signs shrink with distance
   /\/\*ga-failed-names\*\//, // a red banner names the layer that failed
@@ -65,7 +64,7 @@ export const MUST_MATCH = [
 ];
 // the old name with any apostrophe (plain, escaped, curly, HTML entity), as written or in capitals; ids such as gods-eye-view stay
 const OLD_NAME = /(?:God|GOD)(?:'|\\'|’|\\u2019|&(?:#39|#x27|#8217|#x2019|apos|rsquo);)[sS] (?:Eye|EYE)/;
-export const MUST_NOT = [OLD_NAME, 'GEV news', 'Regional sample · 250 nm radius', 'or ask the map', 'Blue Bikes', 'maximum-scale=1"', 'add TomTom key for live")', 'add TomTom key for live`)', /["'`]LOAD FAILED["'`]/];
+export const MUST_NOT = [OLD_NAME, 'GEV news', 'Regional sample · 250 nm radius', 'or ask the map', 'Blue Bikes', 'maximum-scale=1"', 'add TomTom key for live")', 'add TomTom key for live`)', /["'`]LOAD FAILED["'`]/, 'GitHub {commit} · {message}'];
 
 // What our style rules point at, looked for in the engine's own built files (our <style> in index.html would always match).
 export const TARGETS = ['view-context__weather-scale-foot', 'cockpit-position-readout', 'hud-bottom-right', 'sl-provider-', 'chip-error', 'ovClock', 'bhote-embedded-callout', 'stories-mode', 'data-cockpit-brief-index', 'cockpit-brief-auto', 'mobile-sheet-backdrop', 'data-place-picking', 'view-switcher', 'cockpit-help', 'mission-replay-overlay-callout', 'map-view-switch', 'cockpit-orbital-details', 'data-entity-cockpit-entry', 'gev-credits', 'cctv-preview__expand', 'close-up-map__credit--imagery', '--mobile-sheet-cover', 'cesiumContainer', 'world-overlay-root', 'close-up-map', 'entity-card__head', 'entity-hero'];

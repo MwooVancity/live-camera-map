@@ -351,13 +351,9 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-news-kind*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-unverified*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ translate:"no"/*ga-live-words*/ translate:"no"/*ga-live-words*/ :not(#gev-stories,#render-failure) /*ga-air-card*/ globalThis.gaCard= /*ga-view-top*/ /*ga-ghost-accused*/ /*ga-ghost-names*/ /*ga-ghost-no-raw*/ /*ga-ghost-words*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-no-minus-zero*/ /*ga-link-place*/ /*ga-import-error*/';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-news-kind*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ translate:"no"/*ga-live-words*/ translate:"no"/*ga-live-words*/ :not(#gev-stories,#render-failure) /*ga-air-card*/ globalThis.gaCard= /*ga-view-top*/ /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-no-minus-zero*/ /*ga-link-place*/ /*ga-import-error*/';
 
-test('S2 GhostMaps: unverified said, no property owner named, no undated event under 7D, signs shrink far out', () => {
-  const lines = new Function('c', `${rebrand('function L(e,t){return t.filter(({value:t})=>t!==e).map(({label:e,value:t})=>({label:e?c(e):\`\`,value:t}))}')};return L`)((s) => s);
-  const home = lines('Site', [{ label: 'Type', value: 'Site' }, { label: 'Description', value: 'Raided' }, { label: 'Notes', value: 'Ownerwhip records indicate property is registered to: A, B' }, { label: 'Notes', value: 'Ownership records name C, D' }, { label: 'Notes', value: 'registered to: E' }, { label: 'Notes', value: 'Fire reported' }]);
-  assert.deepEqual(home.map((l) => l.value), ['Unverified S2 Underground report', 'not given', 'Raided', 'Fire reported']);
-  assert.deepEqual(lines('IED', [{ label: 'Date', value: '1/3/2026' }]).map((l) => l.value), ['Unverified S2 Underground report', '1/3/2026']);
+test('S2 GhostMaps: no undated event under 7D, signs shrink far out', () => {
   const load = new Function('d', 'e', 'out', rebrand('e.features.forEach((e,n)=>{let a=d(e.description),o=(a==null?void 0:a.atMs)??null;out.push(o)})'));
   const out = [];
   load((s) => (s ? { atMs: s } : null), { features: [{ folder: 'events', description: 5 }, { folder: 'events' }, { folder: 'airbases' }] }, out);
@@ -367,44 +363,38 @@ test('S2 GhostMaps: unverified said, no property owner named, no undated event u
   assert.equal(rebrand('undated markers are kept'), 'undated places are kept');
 });
 
-test('S2 GhostMaps: a report whose lines are all left out shows nothing, never its raw text', () => {
-  // the engine's report reader, as built in the map of 12-31
-  const built = 'function a6t(e){let t=String(e??``),n=[],r=[],i=e=>{for(let t of e.matchAll(/href="([^"]+)"/gi))r.push(t[1])};for(let{label:e,value:r,markup:a}of e6t(t))e&&!X3t.has(e.toLowerCase())&&(Y3t.has(r.toLowerCase())||(i(a),/^https?:\\/\\/\\S+$/i.test(r)||n.length<Z3t&&n.push({label:e,value:r.slice(0,Q3t)})));if(!n.length&&!r.length){let e=J3t(t);e&&n.push({label:``,value:e.slice(0,Q3t)}),i(t)}return{fields:n,links:r}}';
-  const plain = (h) => h.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-  const rows = (h) => [...h.matchAll(/<tr><td>(.*?)<\/td><td>(.*?)<\/td><\/tr>/g)].map((m) => ({ label: m[1], value: plain(m[2]), markup: m[2] }));
-  const read = (code, html) => new Function('e6t', 'J3t', 'X3t', 'Y3t', 'Z3t', 'Q3t', code + ';return a6t')(rows, plain, new Set(['fid']), new Set(['']), 24, 600)(html);
-  const ours = rebrand(built), row = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`; // made-up names
-  const only = [`<table>${row('Suspect', 'Max Muster')}</table>`, `<table>${row('CrimeType', '')}${row('Notes', 'Anna B. Example attacks a shop')}</table>`, `<table>${row('Suspect Image', '<a href="https://x.test/max">photo</a>')}</table>`];
-  for (const html of only) assert.deepEqual(read(ours, html), { fields: [], links: [] }, html);
-  const onlyNames = built.replace('of e6t(t))', 'of e6t(t).filter((x)=>!/^suspect/i.test(x.label)))');
-  assert.match(read(onlyNames, only[0]).fields[0].value, /Max Muster/); // why: leaving the line out was not enough
-  assert.deepEqual(read(ours, 'Road closed <a href="https://x.test/a">more</a>'), { fields: [{ label: '', value: 'Road closed more' }], links: ['https://x.test/a'] });
-  assert.deepEqual(read(ours, `<table>${row('Type', 'Arson')}</table>`).fields, [{ label: 'Type', value: 'Arson' }]);
+const ghosts = (list) => new Function('r', `let i={positions:0},a=!1;${rebrand('return{features:r,positions:i.positions,over:a}')}`)(list).features;
+const ghost = (name, ...cells) => ({ name, folder: 'Max Muster', style: 1, geometries: [2], description: `<table><tr><td>${name}</td></tr><tr><td><table>${cells.map(([a, b]) => `<tr bgcolor="#fff"><td>${a}</td>\r\n<td>${b}</td></tr>`).join('')}</table></td></tr></table>` });
+const shown = (f) => [f.name, ...[...f.description.matchAll(/<tr><td>(.*?)<\/td><td>(.*?)<\/td><\/tr>/g)].map((m) => `${m[1]}: ${m[2]}`)];
+const UNVERIFIED = 'Status: Unverified S2 Underground report';
+
+test('S2 GhostMaps: every report shows only type, date, counts, unverified and the source link, whatever is written in it', () => {
+  // made-up names, in every kind of line, known or new
+  const names = ['Max Muster', 'MAX MUSTER', 'max van muster', 'Muster', 'Suspect named Muster', '1/2/2026 Muster', '3 (Max Muster)', 'IED at Example Parish'];
+  for (const type of ['AttackType', 'CrimeType', 'Event Type', 'IncidentType', 'Supply Type']) for (const name of names) {
+    const lines = ['Notes', 'Description', 'AttackMotive', 'GeolocationNotes', 'IncidentName', 'Facility Name', 'FullStreetAddress', 'ReportCredit', 'Suspect Name', 'Suspect Image', 'Affiliation', 'Industry', 'Date', 'Date Of Report', 'Time Of Event', 'Civilian Killed', 'Research 1', 'A New Line', name];
+    assert.deepEqual(ghosts([ghost(name, [type, 'Arson'], ...lines.map((l) => [l, name]))]).map(shown), [['Arson', UNVERIFIED, 'Date: not given']], `${type}: ${name}`);
+    assert.deepEqual(ghosts([ghost(name, [type, name]), ghost('Arson', [type, `Killing of ${name}`])]), [], name); // a name typed in as the type
+  }
+  const all = [['Date', '1/2/2026 3:04:00 PM'], ['Date Of Report', '1/3/2026'], ['Time of Event', '1/2/2026 3:04:00 AM'], ['Enemy Killed', '1'], ['CivilianWounded', '2']];
+  const url = 'https://x.test/a?b=1&amp;c=2', [f] = ghosts([ghost('x', ['IncidentType', 'USAKineticStrike'], ...all, ['Research1', `<a href="${url}">${url}</a>`], ['Research 2', 'https://x.test/b'], ['Research', 'Max Muster'])]);
+  assert.deepEqual(shown(f), ['USA Kinetic Strike', UNVERIFIED, ...all.map((c) => c.join(': ')), `Research1: <a href="${url}">${url}</a>`, 'Research 2: <a href="https://x.test/b">https://x.test/b</a>']);
+  assert.deepEqual([f.folder, f.style, f.geometries], ['', 1, [2]]); // the list's own name is free text too; the sign and its place stay
+});
+test('S2 GhostMaps: a list that accuses places, a new list and free text are not drawn; bases and areas keep their names', () => {
+  assert.deepEqual(ghosts([
+    ghost('Example Parish', ['Support Site Type', 'Safehouse - Example'], ['Date', '1/2/2026']), ghost('x', ['Support Site Type', 'Arson']), ghost('x', ['InstallationType', 'HistoricProtestSite']), ghost('x', ['InstallationType', 'LeadershipSafehouse']),
+    ghost('x', ['IncidentType', 'CartelSafehouse']), ghost('x', ['AttackType', 'IEDFactory']), ghost('x', ['AttackType', 'ChineseBiolab']), ghost('x', ['AttackType', 'Arson 12']), ghost('x', ['A New Type', 'Arson']), ghost('x', ['AttackType', '']), ghost('x'), { name: 'Arson', folder: '', description: 'Max Muster' }, { name: 'Max Muster', folder: '', description: '' },
+  ]), []);
+  assert.deepEqual(ghosts([ghost('Example Air Base', ['InstallationType', 'Airbase'], ['Description', 'Max Muster']), ghost('NULL', ['InstallationType', 'HydroDam']), ghost('NULL', ['control', 'Houthi (Ansar Allah)'], ['area_label', 'x'])]).map(shown),
+    [['Example Air Base', UNVERIFIED], ['Hydro Dam', UNVERIFIED], ['Houthi (Ansar Allah)', UNVERIFIED]]);
+});
+test('S2 GhostMaps: the row shows no file name and no upload note of S2, in no language', () => {
+  assert.equal(rebrand('title:[e.fileTitle,n?1:0]'), 'title:[/*ga-ghost-no-file*/n?1:0]');
+  assert.equal(rebrand('"LIVE · GitHub {commit} · {message} · checked every {seconds}s":"مباشر · GitHub {commit} · {message} · فحص كل {seconds} ث"'), '"LIVE · GitHub {commit} · checked every {seconds}s":"مباشر · GitHub {commit} · فحص كل {seconds} ث"');
 });
 
-test('S2 GhostMaps: the list of accused places is not drawn, and in the lists of attacks, crimes and tips no line can name a person', () => {
-  const read = new Function('els', `let r=[],T=(x)=>x,X=(o,k)=>o[k],v=(o)=>o.folder;${rebrand('for(let o of els){if(T(X(o,`visibility`))===`0`)continue;let q=1;r.push({folder:v(o).slice(0,120)})}')}return r`);
-  assert.deepEqual(read([{ folder: 'DomesticTerroristOrganizationTracker' }, { folder: 'KineticActivityTracker' }, { folder: 'x', visibility: '0' }]), [{ folder: 'KineticActivityTracker' }]);
-  const rows = new Function('t', 'S', 'E', 'e6', `let n=[];${rebrand('for(let{label:e,value:r,markup:a}of e6(t))e&&!S.has(e.toLowerCase())&&(E.has(r.toLowerCase())||n.push(r));')}return n`);
-  const show = (kind, ...cells) => rows(kind, new Set(['fid']), new Set(['null']), () => cells.map(([label, value]) => ({ label, value, markup: '' })));
-  // made-up names. Every kind of name a pattern missed, in every list of events
-  for (const kind of ['AttackMotive', 'AttackType', 'CrimeType', 'Event Type']) for (const v of ['Anna B. Example attacks a shop', 'Shooter identified as Max van Muster', 'MAX MUSTER attacks a shop', 'Suspect named Muster', 'Shooter is J. Muster', 'Shooting near Max Muster', 'Attack on Max Muster in Example City', 'the Max Muster', 'Jean-Luc O’Muster', 'IED found in city park.'])
-    assert.deepEqual(show(`<td>${kind}</td>`, ['Notes', v], [kind, 'Arson']), ['Arson'], `${kind}: ${v}`);
-  // nor any other line that is free text, now or added later
-  for (const label of ['Notes 2', 'Victim Name', 'Suspect Name', 'Suspect Image', 'GeolocationNotes', 'AttackMotive', 'FullStreetAddress', 'ReportCredit', 'Research', 'Date', 'Civilian Killed']) assert.deepEqual(show('<td>AttackMotive</td>', [label, 'Max Muster Protests']), [], label);
-  assert.deepEqual(show('<td>InstallationType</td>', ['Suspect', 'x'], ['Victim Name', 'y']), []);
-  // what is no name stays: type, motive, date, counts, how exact the spot is, the source link
-  const kept = [['CrimeType', 'SmallArmsAttack'], ['AttackMotive', 'Unknown (Possible Mental Illness)'], ['AttackMotive', 'Disgruntled Patient/Staff'], ['Date', '1/2/2026 3:04:00 PM'], ['Date of Event', '1/2/2026'], ['Time of Event', '3:04 PM'], ['Enemy Killed', '1'], ['CivilianWounded', '2'], ['GeolocationNotes', 'Grid approximate, needs refinement.'], ['Research 3', 'https://x.test/a']];
-  assert.deepEqual(show('<td>AttackMotive</td>', ...kept), kept.map(([, v]) => v));
-  assert.deepEqual(show('<td>InstallationType</td>', ['Notes', '15th Army Aviation Brigade']), ['15th Army Aviation Brigade']); // a list of bases keeps its notes
-  // both sets of S2 rules on one card: what is left after the names are gone still says it is unverified and has no date
-  const card = new Function('c', `${rebrand('function L(e,t){return t.filter(({value:t})=>t!==e).map(({label:e,value:t})=>({label:e?c(e):\`\`,value:t}))}')};return L`)((s) => s);
-  assert.deepEqual(card('IED', show('<td>AttackMotive</td>', ['AttackType', 'Arson'], ['Notes', 'Suspect identified as Max Muster']).map((value) => ({ label: 'x', value }))).map((l) => l.value), ['Unverified S2 Underground report', 'not given', 'Arson']);
-});
-
-test('names instead of codes: S2 titles in words, an unnamed wreck or animal goes by what it is', () => {
-  const rec = new Function('n', 'c6', 'o', `return ${rebrand('[{name:n.name,folder:n.folder,...n.dateOnly?{}:{t:1}},n.folder&&o.push(c6(n.folder))][0]')}`);
-  assert.deepEqual(rec({ name: 'UkraineWarStrike', folder: 'KineticActivity', dateOnly: true }, (s) => s.replace(/([a-z])([A-Z])/g, '$1 $2'), []), { name: 'Ukraine War Strike', folder: 'Kinetic Activity' });
+test('names instead of codes: an unnamed wreck or animal goes by what it is', () => {
   const keep = new Function('n', 'named', `let a=1,x=[0];return ${rebrand('!a||n&&(!/^\\d+$/.test(n)||x.some(()=>named))')}?n:'its kind'`);
   assert.deepEqual([keep('emodnet:heritageshipwrecks.194', false), keep('inat:42', false), keep('123', false), keep('HMS B2', true), keep('news: a title', true)], ['its kind', 'its kind', 'its kind', 'HMS B2', 'news: a title']);
 });
