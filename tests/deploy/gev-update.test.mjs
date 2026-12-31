@@ -1,7 +1,8 @@
 // Run: node --test tests/deploy/gev-update.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { holdReasons } from '../../ops/deploy/gev-update-gate.mjs';
@@ -36,6 +37,27 @@ test('gev-update only reports: no write right, no secret, no push, no workflow s
   assert.match(y, /persist-credentials: false/);
   assert.doesNotMatch(y, /secrets\.|github\.token|GITHUB_TOKEN|GH_TOKEN|git (push|commit)|gh (workflow|api)|\/dispatches|\bssh\b|wrangler/);
   assert.deepEqual([...y.slice(y.indexOf('\njobs:')).matchAll(/^  ([\w-]+):$/gm)].map((m) => m[1]), ['check']);
+});
+test('the gev-update report names each fault and goes red; all well is green', () => {
+  const y = readFileSync('.github/workflows/gev-update.yml', 'utf8').replaceAll('\r\n', '\n');
+  const step = y.slice(y.indexOf('      - name: Report'));
+  for (const [v, id] of [['TERMS', 'terms'], ['TESTS', 'tests'], ['SERVER', 'server']]) assert.ok(step.includes(`${v}: \${{ steps.${id}.outcome }}`), v);
+  assert.doesNotMatch(step, /continue-on-error/);
+  const script = step.slice(step.indexOf('run: |\n') + 7).replace(/^ {10}/gm, '');
+  const report = (over = {}, days = 6, leak = '') => {
+    const temp = mkdtempSync(join(tmpdir(), 'gevr-'));
+    writeFileSync(join(temp, 'brand-leak.txt'), leak);
+    // git stands in for the age of the pinned engine
+    const r = spawnSync('bash', ['-e'], { input: `git() { echo ${Math.floor(Date.now() / 1000) - days * 86400}; }\n${script}`, encoding: 'utf8', env: { ...process.env, RUNNER_TEMP: temp.replaceAll('\\', '/'), GITHUB_STEP_SUMMARY: '/dev/null', NEW: 'abc', DAY: 'd', TERMS: 'success', TESTS: 'success', SERVER: 'success', ...over } });
+    rmSync(temp, { recursive: true });
+    return `${r.status} ${r.stdout.match(/Problems:(.*)/)?.[1]}`;
+  };
+  assert.equal(report(), '0  none');
+  for (const bad of ['failure', 'cancelled', 'skipped', '']) assert.match(report({ TERMS: bad }), /^1  terms\(/, bad);
+  assert.match(report({ TESTS: 'failure' }), /^1  tests$/);
+  assert.match(report({ SERVER: 'failure' }), /^1  server\(/);
+  assert.match(report({}, 6, 'old name on screen'), /^1  brand\(old name on screen\)/);
+  assert.match(report({}, 8), /^1  old\(/);
 });
 // the static map build is deleted (12-17): no workflow builds the engine outside the server stack
 test('no static map build is left', () => {

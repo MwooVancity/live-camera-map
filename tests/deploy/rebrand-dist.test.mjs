@@ -318,7 +318,7 @@ const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-l
 
 test('S2 GhostMaps: unverified said, no property owner named, no undated event under 7D, signs shrink far out', () => {
   const lines = new Function('c', `${rebrand('function L(e,t){return t.filter(({value:t})=>t!==e).map(({label:e,value:t})=>({label:e?c(e):\`\`,value:t}))}')};return L`)((s) => s);
-  const home = lines('Site', [{ label: 'Type', value: 'Site' }, { label: 'Description', value: 'Raided' }, { label: 'Notes', value: 'Ownerwhip records indicate property is registered to: A, B' }, { label: 'Notes', value: 'Fire reported' }]);
+  const home = lines('Site', [{ label: 'Type', value: 'Site' }, { label: 'Description', value: 'Raided' }, { label: 'Notes', value: 'Ownerwhip records indicate property is registered to: A, B' }, { label: 'Notes', value: 'Ownership records name C, D' }, { label: 'Notes', value: 'registered to: E' }, { label: 'Notes', value: 'Fire reported' }]);
   assert.deepEqual(home.map((l) => l.value), ['Unverified S2 Underground report', 'not given', 'Raided', 'Fire reported']);
   assert.deepEqual(lines('IED', [{ label: 'Date', value: '1/3/2026' }]).map((l) => l.value), ['Unverified S2 Underground report', '1/3/2026']);
   const load = new Function('d', 'e', 'out', rebrand('e.features.forEach((e,n)=>{let a=d(e.description),o=(a==null?void 0:a.atMs)??null;out.push(o)})'));
@@ -327,6 +327,7 @@ test('S2 GhostMaps: unverified said, no property owner named, no undated event u
   assert.deepEqual(out, [5, 0, null]); // 0 is older than every age button; null is a place, always kept
   assert.match(rebrand('size:y.get(i)??B,scale:Math.min(1.5,Math.max(.35,(c.iconScale??1)*.7)),'), /scaleByDistance:\{near:2414016,nearValue:1,far:16093e3,farValue:\.35\}/);
   assert.equal(rebrand('`Event age: {days}d · undated kept`'), '`Event age: {days}d · undated places kept`');
+  assert.equal(rebrand('undated markers are kept'), 'undated places are kept');
 });
 
 test('weak layers: sharp overlay tiles; the engine still has them', () => {
@@ -828,6 +829,8 @@ test('air quality from far out says zoom in, not Worldwide over a globe with one
   assert.equal(row(built, 23000), 'OpenAQ · Worldwide'); // the engine's fault
   assert.equal(row(rebrand(built), 23000), 'OpenAQ · Coverage limited — zoom in');
   assert.equal(row(rebrand(built), 300), 'OpenAQ · Worldwide');
+  assert.equal(row(rebrand(built), 2900), 'OpenAQ · Worldwide');
+  assert.equal(row(rebrand(built), 3100), 'OpenAQ · Coverage limited — zoom in');
   assert.equal(row(rebrand(built), null), 'OpenAQ · Worldwide'); // before the map is up
   assert.equal(row(rebrand(built), 23000, [{ network: 'National' }]), 'National');
 });
@@ -985,6 +988,7 @@ test('a plane first seen flies from its first moment, and a military plane is da
   assert.equal(read(rebrand(list), at, copy), copy.now);
   assert.equal(read(rebrand(list), at + 15000, copy), copy.now);
   assert.equal(read(rebrand(list), at, {}), at - 7000); // no clock in the feed: the engine's own way
+  assert.equal(read(rebrand(list), at, { now: 1798697025 }), at - 7000); // a clock in seconds is not taken for 1970
 });
 
 test('phone full-screen views: no keyboard help, the exit buttons and the credit clear of each other, the replay caption cannot widen the page', async () => {
@@ -1025,8 +1029,8 @@ test('on a phone the layer search does not count the hidden USB-radio row as a m
 
 test('GNSS Integrity says in its row what red means and where to look; translations still find their line', () => {
   const old = 'Regional sample · 250 nm radius · cells from visited views over {minutes} min';
-  const line = new Function('t', 'return ' + rebrand('t(`' + old + '`,{minutes:`30`})'))((s, v) => s.replace('{minutes}', v.minutes));
-  for (const says of [/^Red: .*poor GPS, possible jamming/, /Baltic Sea/, /open Context for its score/, /250 nautical miles .*last 30 min\.$/]) assert.match(line, says);
+  const line = new Function('t', 'return ' + rebrand('t(`' + old + '`,{minutes:`47`})'))((s, v) => s.replace('{minutes}', v.minutes));
+  for (const says of [/^Red: .*poor GPS, possible jamming/, /Baltic Sea/, /open Context for its score/, /250 nautical miles .*last 47 min\.$/]) assert.match(line, says);
   const german = new Function('return ' + rebrand('{"' + old + '":`Regionale Stichprobe {minutes}`}'))();
   assert.equal(german[rebrand(old)], 'Regionale Stichprobe {minutes}');
 });
@@ -1071,6 +1075,8 @@ test('Play on the time bar replays the last hours from live and comes back to li
   assert.deepEqual(future.log, [['seek', 0], ['play', 3600]]);
   assert.deepEqual(play(ours, { live: false, timeMs: NOW - HOUR }).world.log, [['play', 3600]]);
   assert.deepEqual(play(ours, { live: false, timeMs: NOW }).world.log, [['seek', -18], ['play', 3600]]); // the engine's own: from the top at the end
+  const noSpan = new Function('br', 's', 'e', 'l', 'sB', 'return ' + ours)({ wallNow: () => NOW }, { value: { playing: false, live: true, timeMs: NOW } }, () => null, {}, {});
+  assert.doesNotThrow(() => noSpan.togglePlay()); // the bar has no hours yet
   const picked = timeBar(ours, { live: false, timeMs: NOW - HOUR }); // a speed the visitor chose wins, Real-time too
   picked.store.setSpeed('real'); picked.store.togglePlay();
   assert.deepEqual(picked.world.log, [['play', 1]]);

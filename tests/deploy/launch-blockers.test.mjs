@@ -52,6 +52,8 @@ test('the red banner names the layer with nothing to show, and stays away from a
   assert.equal(banner(ours, 'complete', [ok]).label, 'LOAD COMPLETE');
   assert.equal(banner(ours, 'key-required', [{ ...gnss, keyRequired: true }]).label, 'KEY REQUIRED');
   assert.equal(rebrand('{"LOAD FAILED":`LOAD FAILED`}'), '{"UNAVAILABLE":`UNAVAILABLE`}'); // key and value alike, so translations still match
+  // a fault left over from a layer that was not part of this load is not named
+  assert.equal(new Function('e', 't', ours)({ visible: true, phase: 'terminal', terminal: 'error', activeIds: ['flights'] }, { active: [], records: [ok, gnss] }), null);
   // Cyclones with no storm is healthy: 0 items and no error is never named
   const storms = { id: 'cyclones', label: 'Cyclones', count: 0 };
   assert.equal(banner(ours, 'error', [storms, gnss]).detail, 'GNSS Integrity');

@@ -19,6 +19,10 @@ test('every test file runs on push in tests.yml or immutability.yml', () => {
   assert.deepEqual(missing, [], 'add these to tests.yml');
 });
 
+test('docs/ pushes skip tests.yml and immutability.yml; root .md files still run tests (verifier 12-17: tests read CLAUDE.md, SPEC.md...)', () => {
+  for (const [n, y] of [['tests.yml', t], ['immutability.yml', imm]]) assert.match(y, /\n  push:\n    paths-ignore: \['docs\/\*\*'\]/, n);
+});
+
 test('secret-scanning is the last step of tests.yml, so it can never skip the tests (verifier 12-17)', () => {
   const steps = t.split('\n      - ').slice(1);
   assert.match(steps.at(-1), /secret-scanning\.mjs/);

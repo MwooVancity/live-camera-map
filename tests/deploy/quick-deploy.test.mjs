@@ -20,6 +20,24 @@ test('production runs once a day: no rebuild-chain, no job that re-dispatches it
   assert.match(y, /cron: '\d+ \d+ \* \* \*'/, 'one daily cron');
 });
 
+test('no workflow starts production (only its own daily cron or a person); verifier caught map-freshness 12-17', async () => {
+  const { readdirSync } = await import('node:fs');
+  const dir = new URL('../../.github/workflows/', import.meta.url);
+  for (const f of readdirSync(dir)) {
+    const w = readFileSync(new URL(f, dir), 'utf8');
+    assert.doesNotMatch(w, /gh\s+workflow\s+run\s+['"]?production/, f + ': gh workflow run production');
+    assert.doesNotMatch(w, /workflows\/production\.yml\/dispatches/, f + ': dispatches API');
+    assert.doesNotMatch(w, /workflow_run:[\s\S]*?workflows:\s*\[?[^\]\n]*['"]?production['"]?/, f + ': workflow_run on production');
+    assert.doesNotMatch(w, /repository_dispatch/, f + ': repository_dispatch');
+  }
+});
+
+test('production has exactly one schedule cron and is started only by schedule or a person', () => {
+  assert.equal(y.match(/cron:/g).length, 1, 'exactly one cron');
+  const on = y.slice(y.indexOf('\non:'), y.indexOf('\npermissions:'));
+  assert.deepEqual([...on.matchAll(/^  (\w+):/gm)].map((m) => m[1]).sort(), ['schedule', 'workflow_dispatch']);
+});
+
 test('engine-update pictures start only after the new map is up, never alongside the deploy', () => {
   const read = (f) => readFileSync(new URL(`../../.github/workflows/${f}`, import.meta.url), 'utf8');
   const deploy = read('server-deploy.yml');

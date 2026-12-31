@@ -100,5 +100,6 @@ test('production.yml runs the script every day, for all feeds, also after a fail
   assert.match(yml, /^  schedule:\n(?: *#.*\n)*    - cron: /m);
   const job = yml.match(/^  feeds:\n(?:(?: {4}.*)?\n)+/m)?.[0] ?? '';
   assert.match(job, /^    if: always\(\)$/m);
+  assert.deepEqual(job.match(/^ *continue-on-error:.*/gm)?.map((l) => l.search(/\S/)), [4], 'only the job may carry on: on a step it would hide a dead feed');
   assert.match(job, /^        run: node ops\/monitoring\/live-feeds\.mjs "https:\/\/[^"\n]+"$/m); // nothing after the address: no filter, no "|| true"
 });

@@ -85,7 +85,7 @@ function configDifferences() {
   if (rebrand('category:typeof e.category=="string"&&C.test(e.category)?e.category:"other",publishedAt:i').includes('ga-news-kind')) out.push('fix:news-war-label');
   if (rebrand('((t=e.pins)==null?void 0:t.length)>0&&e.pins.every(n=>n.precision==="country")').includes('ga-news-pins')) out.push('fix:news-country-badges');
   if (/ga-radar/.test(rebrand('"alpr-cameras":W(`Mapped ALPR Cameras`), l?C(re(),{manualFloor:t}):f===`lightning`?'))) out.push('fix:rain-radar-us');
-  if (/ga-radar-past/.test(rebrand('timeCapable:p=e=>e===`satellites`,')) || BRAND.some(([, to]) => String(to).includes('ga-play'))) out.push('fix:time-bar-play');
+  if (/ga-radar-past/.test(rebrand('timeCapable:p=e=>e===`satellites`,')) || BRAND.some(([, to]) => String(to).includes('/*ga-play*/'))) out.push('fix:time-bar-play');
   if (rebrand('basin:nt("Basin"),value:nt("Index")').includes('ga-reading')) out.push('fix:reading-label');
   if (read('ops/deploy/rebrand-dist.mjs').includes('ga-alpr-empty')) out.push('fix:alpr-empty-tiles');
   if (rebrand('t("Loading Google 3D Tiles...")').includes('Loading the map')) out.push('fix:loading-text');
