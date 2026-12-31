@@ -10,6 +10,7 @@ export const MUST_MATCH = [
   /title-accent["'`]\},\s*["'`]ATLAS["'`]|\("b",null,"ATLAS"/, // header wordmark, in the script (the loading screen's copy in index.html does not count)
   /role:["'`]group["'`]/, /["'`]aria-level["'`]:["'`]2["'`]/,
   /urlTemplate,tileSize:128,/, // sharp sea marks and ski pistes
+  /gaCards\|\|=/, /gaCallouts\|\|=/, /\/\*ga-label-tap\*\//, // a tap on a name opens the thing with that name
   /\)\?2:Math\.min\(\w+,\s*Math\.max\(1,\s*Number\(/, // sharp map labels on touch screens (a 0 read as an 8)
   /&&!\/\^news:\(country\|hotspot\|developing\):\/\.test\(/, // no empty card on a news badge
   /\/\*ga-news-pins\*\//, // country-level news draws as tappable story markers

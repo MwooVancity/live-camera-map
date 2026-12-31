@@ -102,6 +102,25 @@ BRAND.push([/if\(!([\w$]+)\.value\|\|([\w$]+)\.contains\(([\w$]+)\.target\)\)ret
 // 12-30: from the start screen the wildlife row said "84,923 sightings in view" over a globe with one pin. The engine has "Zoom in for local sightings" for this, but asks for
 // no query, and far out there is always one. It now also shows in the engine's own far-out band (over 3,000 km), with the plain number.
 BRAND.push([/!([\w$]+)\.query&&([\w$]+\(\1\.viewer\)>[\w$.]+\?\()([\w$]+)(\.status=(["'`])zoom-in\5,)/g, '(!$1.query||$1.band==="global"/*ga-wild-zoom*/)&&$2$3.countLabel="",$3$4']);
+// 12-30: a tap on a painted name went to whatever was drawn behind it: the red ASA384 opened ASA745, a dam's name nothing. The engine lets a label take the tap only for bases.
+// Now the label on top opens its own thing, wherever that is drawn; when that thing cannot be found, or a card on top has its own click, the tap stays the engine's.
+export const labelTap = (at, lens, query) => { try {
+  const on = (r) => at.x >= r.x && at.x <= r.x + r.w && at.y >= r.y && at.y <= r.y + r.h;
+  const card = globalThis.gaCards?.().findLast(on), row = card || globalThis.gaCallouts?.().findLast((r) => r.paintAlpha > 0.001 && on(r));
+  if (!row || card?.entry.interactive) return null;
+  const spot = lens({ x: row.anchorX, y: row.anchorY }), id = ':' + (card ? card.entryId : row.sourceId);
+  const hit = query()?.drillPick(spot.x, spot.y, { width: 24, height: 24, limit: 32 }).find((h) => h.set && h.id && id.endsWith(':' + h.id));
+  return hit ? { spot, hit } : null;
+} catch { return null; } };
+export const LABEL_TAPS = [
+  // the labels of dams, data centres and the selected thing, then those of planes, ships and satellites, as painted in the last frame
+  [/([\w$]+)=([\w$]+)\[([\w$]+)\]\|\|\(\2\[\3\]=new [\w$]+\);(?=\3\+\+,\1\.anchorX=[^;{}]*,\1\.stamp=([\w$]+),)/g, '$&globalThis.gaCards||=()=>$2.filter(gaCard=>gaCard.stamp===$4);'],
+  [/for\(let ([\w$]+)=[\w$]+;\1<([\w$]+);\1\+\+\)\{let ([\w$]+)=([\w$]+)\[\1\];(?=[\w$]+\(\3,\3\.cardEntryId===)/g, 'globalThis.gaCallouts||=()=>$4.slice(0,$2);$&'],
+  // the engine's one click event, which every layer reads
+  [/(function [\w$]+\(([\w$]+),([\w$]+),([\w$]+),[\w$]+\)\{let ([\w$]+)=[\w$]+\(\2\),([\w$]+)=[\w$]+\(\2,\4,\5\),)([\w$]+)=\6\?\{x:\4\.x,y:\4\.y\}:([\w$]+)\(\2,\4,\5\),(\{x:[\w$]+,y:[\w$]+\}=\7,[\w$]+=new Map)(?=,)/g,
+    (_, head, viewer, query, at, canvas, masked, spot, lens, rest) => `${head}gaTap=${masked}?null:(${labelTap})(${at},gaAt=>${lens}(${viewer},gaAt,${canvas}),${query})/*ga-label-tap*/,${spot}=${masked}?{x:${at}.x,y:${at}.y}:gaTap?gaTap.spot:${lens}(${viewer},${at},${canvas}),${rest}(gaTap?[["top",gaTap.hit]]:[])`],
+];
+BRAND.push(...LABEL_TAPS);
 BRAND.push([/\(\(([\w$]+)=([\w$]+)\.pins\)==null\?void 0:\1\.length\)>0&&\2\.pins\.every\(\(?([\w$]+)\)?=>\3\.precision===(["'`])country\4\)/g, '!1/*ga-news-pins*/']);
 // Credits worded as each provider's row in data/source-permissions.json asks (inbox audit 12-24). The credit text is in backticks in the built script.
 BRAND.push(

@@ -313,7 +313,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` urlTemplate,tileSize:128, k(e)?2:Math.min(t,Math.max(1,Number( &&!/^news:(country|hotspot|developing):/.test(e) /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-animal-kept*/ /*ga-wild-zoom*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( &&!/^news:(country|hotspot|developing):/.test(e) /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-animal-kept*/ /*ga-wild-zoom*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/';
 
 test('weak layers: sharp overlay tiles, no empty news card; the engine still has each', () => {
   const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
@@ -710,4 +710,37 @@ test('wildlife from far out says zoom in, not "84,923 sightings in view" over a 
   const gev = (p) => readFileSync(new URL('../../gev/' + p, import.meta.url), 'utf8');
   assert.match(gev('src/layers/wildlifeSightings/controls.js'), /!state\.query &&\s+wildlifeEyeHeight\(state\.viewer\) > WILDLIFE_GRID_HEIGHT_METERS/);
   assert.match(gev('src/layers/wildlifeSightings/lifecycle.js'), /state\.band === 'global' \|\|/);
+});
+
+test('a tap on a name on the map opens the thing with that name, not whatever is drawn behind the name', () => {
+  // the engine's three pieces, as built: a label painted from an anchor, a plane plate, and the click every layer reads
+  const built = 'function put(e){let{record:t,placement:n}=e,r=$u[sd]||($u[sd]=new J);sd++,r.anchorX=n.anchorX,r.anchorY=n.anchorY,r.x=n.x,r.y=n.y,r.w=9,r.h=9,r.entryId=t.entry.id,r.entry=t.entry,r.key=t.key,r.stamp=Yl,ed(t.key,r)}'
+    + 'function plates(){for(let n=0;n<S9;n++){let r=x9[n];elt(r,r.cardEntryId===``?0:1)}}'
+    + 'function click(e,t,n,r){let i=yt(e),a=Q(e,n,i),o=a?{x:n.x,y:n.y}:Lo(e,n,i),{x:s,y:c}=o,l=new Map,u=(e,t)=>(l.has(e)||l.set(e,t()),l.get(e));return{position:o,top:()=>u(`top`,()=>t().pick(s,c))}}';
+  const world = (code) => new Function('icons', `delete globalThis.gaCards; delete globalThis.gaCallouts; let $u=[],sd=0,Yl=1,S9=1,x9=[{x:50,y:50,w:9,h:9,anchorX:10,anchorY:10,sourceId:'a1',cardEntryId:'',paintAlpha:1}];
+    const J=Object,ed=()=>{},elt=()=>{},yt=()=>0,Lo=(e,p)=>p,near=(x,y,d)=>icons.filter((i)=>Math.abs(i.x-x)<=d&&Math.abs(i.y-y)<=d),q=()=>({pick:(x,y)=>near(x,y,2)[0]??null,drillPick:(x,y,o)=>near(x,y,o.width/2)});let Q=()=>false;
+    ${code};return{put,plates,tap:(x,y,masked=false)=>{Q=()=>masked;return click({},q,{x,y},{}).top()?.id},invalidate:()=>{sd=0},frame:()=>{Yl++;sd=0}}`);
+  const icons = [{ set: 'air', id: 'zz', x: 54, y: 54 }, { set: 'air', id: 'b2', x: 10, y: 10 }, { set: 'air', id: 'a1', x: 11, y: 10 }, { set: 'dams', id: '7', x: 30, y: 30 }];
+  const label = (id, x, y, interactive = false) => ({ record: { key: id, entry: { id, interactive } }, placement: { anchorX: 30, anchorY: 30, x, y } });
+  const show = (code) => { const w = world(code)(icons); w.put(label('7', 80, 80)); w.put(label('card', 120, 120, true)); w.put(label('gone', 50, 200)); w.plates(); return w; };
+  const engine = show(built);
+  assert.equal(engine.tap(54, 54), 'zz'); // the engine's fault: a plane's name opens the plane behind it
+  assert.equal(engine.tap(84, 84), undefined); // and a dam's name nothing
+  const ours = show(rebrand(built));
+  assert.equal(ours.tap(54, 54), 'a1', 'its own plane, also with another one drawn on top of it');
+  assert.equal(ours.tap(84, 84), '7');
+  assert.equal(ours.tap(124, 124), undefined, 'a card with its own click keeps it');
+  assert.equal(ours.tap(54, 204), undefined, 'a name whose thing is not drawn leaves the tap to the engine');
+  assert.equal(ours.tap(10, 10), 'b2', 'a tap on an icon is the engine\'s');
+  assert.equal(ours.tap(54, 54, true), 'zz', 'where the engine masks the click (outside a night-vision tube) nothing changes');
+  ours.invalidate();
+  assert.equal(ours.tap(84, 84), '7', 'between two frames the name is still on the screen');
+  ours.frame();
+  ours.put(label('other', 0, 0));
+  assert.equal(ours.tap(84, 84), undefined, 'a name no longer painted takes no tap');
+  delete globalThis.gaCards; delete globalThis.gaCallouts;
+  const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
+  assert.match(gev('input/dispatcher.js'), /: sensorPickPosition\(viewer, at, canvas\);\s+const \{ x, y \} = position;\s+const memo = new Map\(\);/);
+  assert.match(gev('overlays/worldOverlay.js'), /rect\.anchorX = placement\.anchorX;/);
+  assert.match(gev('data/detection.js'), /row\.anchorX = candidate\.screenX;/);
 });
