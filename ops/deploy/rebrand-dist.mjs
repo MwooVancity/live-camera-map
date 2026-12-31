@@ -65,6 +65,12 @@ export const NO_PICTURE = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="
 BRAND.push([/(`\$\{[\w$]+\}\/\$\{encodeURIComponent\(([\w$]+)\.id\)\}\?\$\{[\w$]+(?:\.toString\(\))?\}`)/g, (_, url, camera) => `(/${OPEN_PICTURES}/.test(${camera}.id)?${url}:"${NO_PICTURE}")`]);
 // the docked camera counts a picture without a source header as failed; our drawing has none. "synthetic" is an engine frame kind that is never called live.
 BRAND.push([/([\w$]+)\.headers\.get\((["'`])x-cctv-source\2\)/g, '($&??($1.url.startsWith("data:")?"synthetic":null))']);
+// 12-30: a source that does not answer put a red LOAD FAILED over the map without saying what failed, also over a layer that still drew everything. It now names each layer that has
+// nothing to show, in the engine's own detail line (its CSS hides that line for errors); a layer still drawing its last data keeps only the note in its row.
+// The word is the one its row uses. On a phone the banner sits in the free strip above our Close button, short of the language button.
+BRAND.push([/if\(([\w$]+)\.phase===(["'`])terminal\2\)\{(?=[\s\S]{0,900}?LOAD FAILED[\s\S]{0,120}?let [\w$]+=([\w$]+)\.active;)/g, (rest, state, _, sum) => `if(${state}.phase==="terminal"&&${state}.terminal==="error"){/*ga-failed-names*/let x=${sum}.records.filter((r)=>!r.count&&!r.keyRequired&&((${state}.failedEventIds||[]).includes(r.id)||${state}.activeIds.includes(r.id)&&(r.error||r.unavailable)));return x.length?{state:"error",label:"LOAD FAILED",detail:x[0].label+(x.length>1?" +"+(x.length-1):"")}:null}${rest}`]);
+BRAND.push([/(["'`])LOAD FAILED\1/g, '$1UNAVAILABLE$1']);
+export const FAILED_NAMES_CSS = '#global-loading-status[data-state=error] #global-loading-detail:not(:empty){display:inline!important}@media (min-height:501px){body.mobile-shell #global-loading-status[data-state=error]{top:58px;max-width:264px}}';
 // 12-23: the map had no way to the privacy page. Top bar gap on a phone; left of the language button on a desktop; the credits stay clear.
 export const PRIVACY_CSS = '#ga-privacy{position:fixed;right:104px;bottom:14px;z-index:20;padding:4px 6px;border-radius:6px;background:#000a;color:#fff;font:12px/16px sans-serif}body.mobile-shell #ga-privacy{left:72px;top:calc(env(safe-area-inset-top) + 22px);right:auto;bottom:auto}.cockpit-mode #ga-privacy{display:none!important}';
 export const PRIVACY_LINK = '<a id="ga-privacy" href="https://godsatlas.com/privacy/" target="_blank" rel="noopener">Privacy</a>';
@@ -396,7 +402,7 @@ export function rebrandDist(dir) {
   const index = join(dir, 'index.html');
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
-    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${PHONE_HELP_CSS}${PHONE_TAP_SIZE}${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_CARD}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${READABLE_DIM}${CREDITS_PANEL}${OUR_MARK}${PRIVACY_CSS}${ABOUT_CSS}${PHONE_CUTS}${LAYER_CHECK_CSS}${EMPTY_BRIEF}${TOUR_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
+    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${PHONE_HELP_CSS}${PHONE_TAP_SIZE}${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_CARD}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${READABLE_DIM}${CREDITS_PANEL}${OUR_MARK}${PRIVACY_CSS}${ABOUT_CSS}${PHONE_CUTS}${LAYER_CHECK_CSS}${EMPTY_BRIEF}${FAILED_NAMES_CSS}${TOUR_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
     else if (!html.includes('id="ga-no-voice"')) console.warn('rebrand-dist: index.html has no </head>; the AI buttons are NOT hidden');
   }
   if (existsSync(index)) {

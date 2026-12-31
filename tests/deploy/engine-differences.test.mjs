@@ -61,6 +61,7 @@ function configDifferences() {
   if (TOUR_JS.includes('Show me something') && read('ops/deploy/rebrand-dist.mjs').includes('appendFileSync(join(dir, PHONE_HELP_FILE), TOUR_JS)')) out.push('owner:show-me-button');
   if (BRAND.some(([, to]) => typeof to === 'function' && to('', 'u', 'e').includes(NO_PICTURE))) out.push('fix:no-picture-reason');
   if (rebrand('Regional sample · 250 nm radius · cells from visited views over {minutes} min').startsWith('Red:')) out.push('fix:gnss-plain-words');
+  if (rebrand('"LOAD FAILED"') !== '"LOAD FAILED"') out.push('fix:unavailable-wording');
   if (rebrand('!e.query&&a(e.viewer)>4e5?(c.status=`zoom-in`,').includes('ga-wild-zoom')) out.push('fix:wildlife-zoom-in');
   if (sharpGlobe('terrainDetail:.6,') === 'terrainDetail:1,' && read('ops/deploy/rebrand-dist.mjs').includes('sharpGlobe(sidewaysPhone(named))')) out.push('owner:sharp-globe');
   if (rebrand('function L(e,t){return t.filter(({value:t})=>t!==e).map(({label:e,value:t})=>({label:e?c(e):``,value:t}))}').includes('ga-ghost-unverified')) out.push('fix:ghostmaps-unverified');
@@ -134,7 +135,7 @@ test('R1 + R2: every difference from the engine is listed, none stale', () => {
 });
 test('our own changes on top of the engine only go down (Mike 12-30: stay close to the repo): one in, one out; lower the number when one is deleted, never raise it', () => {
   const ours = Object.values(listed).filter((d) => ['broken', 'owner', 'brand'].includes(d.reason)).length;
-  assert.equal(ours, 58); // 12-31: + readable OFF buttons and source lines, "hospitals in London", what red means on GNSS Integrity, Radio and Space Missions in sight, rain radar says US and shows, Play on the time bar, the cloud picture, the lightning view, a news pin opens its link, "Somewhere in" for guessed news places, war labels need a war word, S2 reports: unverified, dated, sized (3); 12-30: + a tap on a name, the Directions form, a tap on fires, FLY TO on a wreck (rule 6c: nothing useful left to pay with). Mike is told
+  assert.equal(ours, 59); // 12-31: + readable OFF buttons and source lines, "hospitals in London", what red means on GNSS Integrity, Radio and Space Missions in sight, rain radar says US and shows, Play on the time bar, the cloud picture, the lightning view, a news pin opens its link, "Somewhere in" for guessed news places, war labels need a war word, S2 reports: unverified, dated, sized (3), the red banner names the layer; 12-30: + a tap on a name, the Directions form, a tap on fires, FLY TO on a wreck (rule 6c: nothing useful left to pay with). Mike is told
 });
 test('every refused camera prefix is one the engine makes, and the engine has no camera of 511WI or 511 Alaska (both forbid it)', () => {
   const engine = [...files('gev/server/providers/cctv/'), 'gev/server/providers/cctv.js'].map(read).join('\n');

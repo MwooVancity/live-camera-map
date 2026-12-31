@@ -1,4 +1,4 @@
-// The 12-23 launch blockers: privacy link, https, a reason for a refused camera picture.
+// The 12-23 launch blockers: privacy link, https, a reason for a refused camera picture, a red banner that says what failed.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
@@ -38,3 +38,20 @@ test('a refused camera gets a drawing with the reason and no request; an open on
   assert.equal(kind({ url: 'https://x/', headers: new Headers() }), null);
 });
 
+test('the red banner names the layer with nothing to show, and stays away from a layer that still draws', () => {
+  // the engine's banner, as built 12-31 (gev/src/loadingFeedback.js, presentLoadingFeedback)
+  const built = 'if(!(e!=null&&e.visible))return null;if(e.phase===`terminal`){var s;if(e.terminal===`cancelled`)return null;let t=e.operation===`disabling`&&e.terminal===`complete`?`LIVE DATA OFF`:e.terminal===`complete`&&((s=e.activeIds)==null?void 0:s.length)===1&&e.activeIds[0]===`military-installations`?`MAPPED SITES LOADED`:{complete:`LOAD COMPLETE`,cancelled:`LOAD CANCELLED`,"key-required":`KEY REQUIRED`,error:`LOAD FAILED`}[e.terminal]||`LOAD COMPLETE`;return{state:e.terminal,label:t,detail:``}}let c=t.active;return c';
+  const banner = (code, terminal, records, failedEventIds) => new Function('e', 't', code)({ visible: true, phase: 'terminal', terminal, activeIds: records.map((r) => r.id), failedEventIds }, { active: [], records });
+  const gnss = { id: 'gnss', label: 'GNSS Integrity', count: 0, error: 'HTTP 503' }, planes = { id: 'military', label: 'Military Flights', count: 21, error: 'HTTP 503' }, ok = { id: 'flights', label: 'Live Flights', count: 6000 };
+  assert.deepEqual(banner(built, 'error', [planes]), { state: 'error', label: 'LOAD FAILED', detail: '' }); // the engine's fault
+  const ours = rebrand(built);
+  assert.deepEqual(banner(ours, 'error', [ok, planes, gnss]), { state: 'error', label: 'UNAVAILABLE', detail: 'GNSS Integrity' });
+  assert.equal(banner(ours, 'error', [gnss, { ...gnss, id: 'x' }]).detail, 'GNSS Integrity +1');
+  assert.equal(banner(ours, 'error', [{ id: 'tfr', label: 'TFR', count: 0 }], ['tfr']).detail, 'TFR'); // failed without a note in its stats
+  assert.equal(banner(ours, 'error', [ok, planes]), null);
+  assert.equal(banner(ours, 'complete', [ok]).label, 'LOAD COMPLETE');
+  assert.equal(banner(ours, 'key-required', [{ ...gnss, keyRequired: true }]).label, 'KEY REQUIRED');
+  assert.equal(rebrand('{"LOAD FAILED":`LOAD FAILED`}'), '{"UNAVAILABLE":`UNAVAILABLE`}'); // key and value alike, so translations still match
+  const css = read('ops/deploy/rebrand-dist.mjs');
+  assert.match(css, /\$\{FAILED_NAMES_CSS\}/); // the engine hides the name line for errors
+});

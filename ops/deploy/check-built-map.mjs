@@ -40,12 +40,13 @@ export const MUST_MATCH = [
   /\/\*ga-ghost-unverified\*\//, // S2 reports say they are unverified and name no property owner
   /\/\*ga-ghost-undated\*\//, // an undated S2 event is not shown as this week's
   /\/\*ga-ghost-size\*\//, // S2 signs shrink with distance
+  /\/\*ga-failed-names\*\//, // a red banner names the layer that failed
   /\/\*ga-reading\*\//, // a gauge card says Reading, not Index
   /inline:!0\}\/\*ga-osm-inline\*\//, // the OpenStreetMap credit is on the map line in the Streets view
 ];
 // the old name with any apostrophe (plain, escaped, curly, HTML entity), as written or in capitals; ids such as gods-eye-view stay
 const OLD_NAME = /(?:God|GOD)(?:'|\\'|’|\\u2019|&(?:#39|#x27|#8217|#x2019|apos|rsquo);)[sS] (?:Eye|EYE)/;
-export const MUST_NOT = [OLD_NAME, 'GEV news', 'Press / to search', 'Regional sample · 250 nm radius', 'or ask the map', 'Blue Bikes', 'maximum-scale=1"', 'add TomTom key for live")', 'add TomTom key for live`)'];
+export const MUST_NOT = [OLD_NAME, 'GEV news', 'Press / to search', 'Regional sample · 250 nm radius', 'or ask the map', 'Blue Bikes', 'maximum-scale=1"', 'add TomTom key for live")', 'add TomTom key for live`)', /["'`]LOAD FAILED["'`]/];
 
 // What our style rules point at, looked for in the engine's own built files (our <style> in index.html would always match).
 export const TARGETS = ['data-cockpit-brief-index', 'cockpit-brief-auto', 'mobile-sheet-backdrop', 'data-place-picking', 'view-switcher', 'cockpit-help', 'mission-replay-overlay-callout', 'map-view-switch', 'cockpit-orbital-details', 'data-entity-cockpit-entry', 'gev-credits', 'cctv-preview__expand', 'close-up-map__credit--imagery', '--mobile-sheet-cover', 'cesiumContainer', 'world-overlay-root', 'close-up-map', 'entity-card__head', 'entity-hero'];

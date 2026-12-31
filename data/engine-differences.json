@@ -37,6 +37,7 @@
 "style:contact-link": {"reason":"safety","why":"inbox audit 12-24: the map had no way to reach us; a Contact link to /about/ that needs no panel opened"},
 "style:privacy-link":{"reason":"safety","why":"the map had no link to our privacy page"},
 "fix:no-picture-reason": {"reason":"licence","why":"cameras whose publisher forbids pictures (DriveBC and the other refused ids) say 'Picture not shown: not licensed' and request nothing"},
+"fix:unavailable-wording": {"reason":"broken","why":"12-30: when a source did not answer, a red LOAD FAILED covered the map without a name, even over a layer that worked; it now reads UNAVAILABLE and the layer's name, and stays away when the layer still shows its data (its row says so)"},
 "fix:wildlife-zoom-in": {"reason":"broken","why":"12-30: from the start screen the wildlife row said 84,923 sightings in view over a globe with one pin; the engine's own words, Zoom in for local sightings, could never show there and now do"},
 "fix:cloud-picture": {"reason":"broken","why":"12-30: Satellite clouds, Global: Clouds only showed almost no cloud and Full turned the whole Earth milky with a round hole at the pole; the cloud cut starts lower and Full draws what is not cloud at a fifth of the strength, in both regions; checked in tests/deploy/rebrand-dist.test.mjs"},
 "fix:lightning-view": {"reason":"broken","why":"12-30: the lightning button View Americas & Pacific flew to open ocean with South America out of sight; it now shows both Americas and the eastern Pacific; checked in tests/deploy/rebrand-dist.test.mjs"},
