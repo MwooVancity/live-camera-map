@@ -313,7 +313,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-no-empty-brief*/';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-news-kind*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-no-empty-brief*/';
 
 test('weak layers: sharp overlay tiles; the engine still has them', () => {
   const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
@@ -1095,4 +1095,32 @@ test('the lightning button shows both Americas, not the open ocean', () => {
   assert.equal(middle(ours), -75);
   assert.ok(ours.south <= -40 && ours.north >= 50);
   assert.match(readFileSync(new URL('../../gev/src/layers/weather/index.js', import.meta.url), 'utf8'), /\? \{ west: 110, south: -25, east: 0, north: 80 \}/);
+});
+
+test('a tapped news pin opens on the News tab, where its link is; every other tapped thing stays on Inspect', async () => {
+  const built = 'const Un=(e)=>{let o=e.id,i,a;if(w.card===e.id)i=1;else w.select({layerId:e.layerId,id:o,...a?{vesselId:String(a)}:{},label:e.label||((i=e.properties)==null?void 0:i.name),lat:e.latitude,lon:e.longitude})};return Un';
+  const seen = [], heard = [], hear = (e) => heard.push([e.detail.list, seen.length]);
+  const tap = new Function('w', rebrand(built))({ select: (x) => seen.push(x.layerId) });
+  globalThis.addEventListener ??= () => {};
+  const real = globalThis.dispatchEvent; globalThis.dispatchEvent = hear;
+  try { tap({ layerId: 'flights', id: 1 }); await new Promise((r) => setTimeout(r, 5)); assert.deepEqual(heard, []);
+    tap({ layerId: 'news', id: 2 }); await new Promise((r) => setTimeout(r, 5)); } finally { if (real) globalThis.dispatchEvent = real; else delete globalThis.dispatchEvent; }
+  assert.deepEqual(seen, ['flights', 'news']); // the card itself still opens, one tab away
+  assert.deepEqual(heard, [['news', 2]]); // after the card, or the card would take the tab back
+});
+
+test('news known only to a state or country says "Somewhere in"; a town keeps its name', () => {
+  const geo = new Function('H', 'return (e)=>({' + rebrand('place:H(e.place,80),precision:H(e.precision,16)||"city"') + '})')((v) => v || null);
+  assert.equal(geo({ place: 'Kansas, United States of America', precision: 'region' }).place, 'Somewhere in Kansas, United States of America');
+  assert.equal(geo({ place: 'Iran', precision: 'country' }).place, 'Somewhere in Iran');
+  assert.equal(geo({ place: 'Esparto, United States of America', precision: 'city' }).place, 'Esparto, United States of America');
+  assert.equal(geo({ precision: 'country' }).place, null);
+});
+
+test('GDELT war labels need a war word in the headline; other sources and other categories are left alone', () => {
+  const kind = (category, title, from = 'gdelt') => new Function('e', 'C', 'return {' + rebrand('category:typeof e.category==`string`&&C.test(e.category)?e.category:`other`,publishedAt:1') + '}')({ category, title, kind: from }, /^[a-z][a-z-]{1,31}$/).category;
+  for (const [c, t] of [['strike', 'All seven Esparto victims families have now sued over deadly fireworks blast'], ['strike', 'Woolworths: Australian supermarket giant announces losses after cyber-attack'], ['ground', 'Two women charged with assaulting police'], ['ground', 'Firefighters battle New Zealand wildfire as strong winds loom']]) assert.equal(kind(c, t), 'other', t);
+  for (const [c, t] of [['strike', 'Al Jazeera cameraman killed in drone strike on hotel in eastern Sudan'], ['ground', 'Troops kill five terrorists in borno'], ['strike', 'Yemens houthis say saudi airstrikes kill 26'], ['casualties', 'Man killed in crash'], ['political', 'Leaders meet']]) assert.equal(kind(c, t), c, t);
+  assert.equal(kind('strike', 'Вибух у місті', 'rss'), 'strike');
+  assert.equal(kind(7, 'x'), 'other');
 });

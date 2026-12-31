@@ -171,6 +171,13 @@ BRAND.push([/(\.minDt=-)60(?=,)/g, '$1300/*ga-no-standstill*/']);
 // 12-30: ours. The military list is one copy for 3 minutes (adsblol-key.mjs), and the engine dated it by when it arrived: the same spot looked new every 15 s, so a plane stood at 0 knots and then dashed.
 // Date it by the feed's own clock (now, in ms), as the engine does for civil flights.
 BRAND.push([/(\(([\w$]+),\{source:[\w$]+\([\w$]+,(["'`])Military aircraft\3\),observedAtMs:)/g, '$1$2.now>1e12?$2.now:/*ga-mil-time*/']);
+// 12-31: a tapped news pin opened a card with no link to the story, though the layer's own words promise one. The story and its link are on the News tab: a tapped pin now opens there; Fly to and Pin stay one tab away.
+BRAND.push([/(else [\w$]+\.select\(\{layerId:([\w$]+)\.layerId,id:[\w$]+,[^;]{0,200}?lon:\2\.longitude\}\))(?=\})/g, '$1,$2.layerId==="news"&&setTimeout(()=>globalThis.dispatchEvent(new CustomEvent("gev:context-show-view",{detail:{list:"news"}})))/*ga-news-link*/']);
+// 12-31: news known only to a state or country stands on a random spot near its middle (a Kansas City story near Emporia) and nothing said so. The card now does.
+BRAND.push([/place:([\w$]+\(([\w$]+)\.place,80\))(?=,precision:[\w$]+\(\2\.precision,16\))/g, 'place:(at=>at&&/^(region|country)$/.test($2.precision)?"Somewhere in "+at:at)($1)/*ga-news-place*/']);
+// 12-31: GDELT's machine sorting called a lawsuit over a fireworks accident a Strike, with a bomb star. Its three war labels now need a war word in the headline; without one the story gets the engine's own neutral dot and "Other".
+export const WAR_WORDS = '\\b(air ?strikes?|strikes?|missiles?|rockets?|drones?|shell(ing|ed)|artillery|air ?raids?|war|army|military|troops|soldiers?|forces|militants?|militias?|rebels?|insurgents?|jihad\\w*|terror\\w*|ceasefire|truce|houthis?|hezbollah|hamas|gunmen|ambush\\w*|bombing|bombard\\w*|invasion|front ?line|clash(es)?)\\b';
+BRAND.push([/category:(typeof ([\w$]+)\.category==(["'`])string\3&&[\w$]+\.test\(\2\.category\)\?\2\.category:(["'`])other\4)(?=,publishedAt:)/g, (_, was, e) => `category:${e}.kind==="gdelt"&&/^(strike|ground|air-defence)$/.test(${e}.category)&&!/${WAR_WORDS}/i.test(${e}.title)?"other":(${was})/*ga-news-kind*/`]);
 // Credits worded as each provider's row in data/source-permissions.json asks (inbox audit 12-24). The credit text is in backticks in the built script.
 BRAND.push(
   // OpenStreetMap: on the Streets view its credit sat only in the closed drawer; put it on the map line, as Esri's is

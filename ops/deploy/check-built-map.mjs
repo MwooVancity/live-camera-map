@@ -14,6 +14,9 @@ export const MUST_MATCH = [
   /urlTemplate,tileSize:128,/, // sharp sea marks and ski pistes
   /gaCards\|\|=/, /gaCallouts\|\|=/, /\/\*ga-label-tap\*\//, // a tap on a name opens the thing with that name
   /\)\?2:Math\.min\(\w+,\s*Math\.max\(1,\s*Number\(/, // sharp map labels on touch screens (a 0 read as an 8)
+  /\/\*ga-news-link\*\//, // a tapped news pin opens where its link is
+  /\/\*ga-news-place\*\//, // news known only to a state or country says so
+  /\/\*ga-news-kind\*\//, // a fireworks lawsuit is not a Strike
   /\/\*ga-news-pins\*\//, // country-level news draws as tappable story markers
   /\.news-readout__field:has\(>\.news-readout__sections\)\{display:none/,
   /ga-alpr-empty/, // an empty plate-reader tile (404) must not drop the whole view
