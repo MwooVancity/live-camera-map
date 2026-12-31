@@ -411,6 +411,9 @@ test('a transit card says one thing about its last report, keeps its lines whole
   const card = new Function('e', 't', 'n', 'r', `return ${rebrand('{id:String(e),position:t,variant:`selected`,title:n.title,details:n.details,accent:r,interactive:!1,anchorRadiusPx:9}')}`);
   assert.deepEqual(card(1, 0, { title: 'a', details: ['Bus · MBTA · Boston, MA', 'Reported 10 min ago · shown 600 s behind', 'Last report: stopped at stop 74611 · many seats available', 'Shown at street level · depth not in the feed', 'One line without any place to break it in two'] }).details,
     ['Bus · MBTA · Boston, MA', 'Reported 10 min ago · 600 s behind', 'Last report: stopped at stop 74611', 'many seats available', 'Shown at street level', 'One line without any place to break it in two']);
+  // 12-31: on a phone never more lines than the engine has, or the label flips under Close and the top buttons
+  globalThis.document = { body: { classList: { contains: (c) => c === 'mobile-shell' } } };
+  try { assert.deepEqual(card(1, 0, { title: 'a', details: ['Bus · MBTA · Boston, MA', 'Last report: stopped at stop 74611 · many seats available'] }).details, ['Bus · MBTA · Boston, MA', 'Last report: stopped at stop 74611']); } finally { delete globalThis.document; }
   const name = new Function('c', 's', `return ${rebrand('{id:c.label||c.id||s.key,label:c.label||null}')}`);
   assert.deepEqual([name({ id: '22/1200' }, {}).label, name({ id: 'y1', label: '1813' }, {}).label, name({}, { key: 'k' }).label], ['22/1200', '1813', null]);
 });
@@ -871,6 +874,7 @@ test('with a card open no label is lost: never under Close or Privacy, and on a 
   new Function('location', 'document', 'sessionStorage', 'Cesium', PHONE_HELP_JS)({ search: '' }, document, { setItem() {} }, {});
   assert.ok('worldOverlayOccluder' in made.find((e) => e.id === 'ga-close').dataset);
   assert.match(PRIVACY_LINK, / data-world-overlay-occluder /);
+  assert.match((await import('../../ops/deploy/rebrand-dist.mjs')).ABOUT_LINK, / data-world-overlay-occluder /);
   // the engine's choice of sides, as built
   const sides = new Function('t', 'c', 'r', 'l', 'p', 'a', 'document', rebrand('return (function({anchorX:e,viewportHeight:a,gap:o=12,verticalOnly:p=!1},h=[]){let g=t-c-r>=4?`above`:`below`,_=p?V:Q,v=_[l]||_[g],y=1;return v})({viewportHeight:a,verticalOnly:p})').replace('_=p?V:Q', '_=p?{above:["above","below"]}:{}'));
   const at = (height, mobileSheet) => sides(300, 10, 100, 'auto', true, height, { body: { dataset: { mobileSheet } } });

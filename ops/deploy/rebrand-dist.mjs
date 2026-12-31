@@ -74,7 +74,7 @@ export const PRIVACY_CSS = '#ga-privacy{position:fixed;right:104px;bottom:14px;z
 export const PRIVACY_LINK = '<a id="ga-privacy" data-world-overlay-occluder href="https://godsatlas.com/privacy/" target="_blank" rel="noopener">Privacy</a>';
 // Inbox audit 12-24: a provider had no way to reach us from the map. Its phone place is in PRIVACY_CSS.
 export const ABOUT_CSS = '#ga-about{position:fixed;right:170px;bottom:14px;z-index:20;padding:4px 6px;border-radius:6px;background:#000a;color:#fff;font:12px/16px sans-serif}:is(.ui-embed,.cockpit-mode,.scene-playback-mode,.recording-mode,.ui-clean-view,.stories-mode) #ga-about,body:has(#loading-screen:not(.hidden),#locale-picker.is-open,#gev-omnibar.has-results,.omnibar-has-results) #ga-about{display:none!important}';
-export const ABOUT_LINK = '<a id="ga-about" href="https://godsatlas.com/about/" target="_blank" rel="noopener">Contact</a>';
+export const ABOUT_LINK = '<a id="ga-about" href="https://godsatlas.com/about/" data-world-overlay-occluder target="_blank" rel="noopener">Contact</a>';
 // 12-23 phone finds. Sideways the layer sheet showed about one row, and the top buttons sat over the search suggestions.
 // 12-31: Close, Privacy and Stories lay across the open list. The sheet now ends below one 52px strip, credit left, Close right; the engine's buttons there,
 // dead under its sheet backdrop anyway, and Stories are away until the panel closes.
@@ -220,7 +220,8 @@ BRAND.push(
 // 12-31 transit cards (repo): "No recent fix" stood over "Reported 1 min ago" (the engine means over 90 s), long lines were cut off, and vehicles without a fleet number were all called by their city.
 BRAND.push(
   [/(===(["'`])NO FIX\2\?(?:[\w$]+\()?|"no-fix":(?:[\w$]+\(|\{icon:(["'`])location_off\3,label:\(\)=>[\w$]+\())(["'`])No recent fix\4/g, '$1$4Waiting for update$4/*ga-one-report*/'],
-  [/(id:String\([\w$]+\),position:[^{}]*?title:([\w$]+)\.title,details:\2\.details)(?=,accent:[\w$]+,interactive:!1,anchorRadiusPx:9)/g, '$1.flatMap((l)=>[...l.replace(" · shown "," · ").replace(" · depth not in the feed","").matchAll(/(.{1,36}|.+?)(?: · |$)/g)].map((m)=>m[1]))/*ga-whole-lines*/'],
+  // on a phone a long line keeps only its first whole part: one line more and the label no longer fits above the credit line, and the engine flips it under Close and the top buttons
+  [/(id:String\([\w$]+\),position:[^{}]*?title:([\w$]+)\.title,details:\2\.details)(?=,accent:[\w$]+,interactive:!1,anchorRadiusPx:9)/g, '$1.flatMap((l)=>[...l.replace(" · shown "," · ").replace(" · depth not in the feed","").matchAll(/(.{1,36}|.+?)(?: · |$)/g)].map((m)=>m[1]).slice(0,globalThis.document?.body.classList.contains("mobile-shell")?1:9))/*ga-whole-lines*/'],
   [/(id:([\w$]+)\.label\|\|\2\.id\|\|[\w$]+\.key,label:\2\.label)\|\|null/g, '$1||$2.id||null/*ga-vehicle-number*/'],
 );
 // FLY TO on a shipwreck stopped 4 km from it: nothing but blue. From 120 km (the engine's own distance for an earthquake) the coast is in the picture.
