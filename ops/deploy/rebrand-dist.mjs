@@ -52,6 +52,8 @@ export const BRAND = [
 BRAND.push([/Contains OS data (©|\\xA9|\\u00A9) Crown copyright and database rights\./gi, (_, c) => `Contains OS data ${c} Crown copyright and database rights 2016 and Geomni UK Map data ${c} and database rights 2019.`]);
 // The chat those words promise needs a paid key we do not have, so the search box must not offer it.
 BRAND.push([/,? or ask the map(?![\w-])/g, '']);
+// 12-31: on an upright phone the box is too narrow for the hint and cut it at "> for...". There it stops at the "·" every language has before "> for commands"; on a wider screen it stays whole.
+BRAND.push([/(placeholder:)([\w$]+\([\w$]+\)\((["'`])Search places, layers, flights(?:(?!\3)[^\\])*\3\))/g, '$1$2.split("·",matchMedia("(max-width:480px)").matches?1:9).join("·").trimEnd()/*ga-hint-fits*/']);
 // Bluebikes' licence allows the data in our product but not the name without written permission (asked 12-22; data/source-permissions.json gbfs-bluebikes).
 BRAND.push([/(["'`])Blue Bikes\1/g, '$1Boston bike share$1']);
 // 12-23: a camera whose pictures our proxy refuses showed nothing and was asked again and again. Its picture address becomes a
@@ -154,8 +156,8 @@ BRAND.push(
   [/(\bempty:(!\(!([\w$]+)\|\|\3\.unavailable\|\|\3\.storms\.length\)))(?=\})/g, '$1,loadingLabel:$2?"No active tropical cyclone warnings":""/*ga-no-storms*/'],
 );
 // 12-31: air quality said "Worldwide" over a globe with one green dot, or none over India: from far out the engine loads the stations nearest the middle of the map first, on a small hourly budget.
-// Above 3,000 km the row now says the engine's own "Coverage limited — zoom in" (it has it in every language); closer it is as before.
-BRAND.push([/(\.map\(([\w$]+)=>)\2\.sourceLabel\|\|\2\.network\)/g, '$1$2.worldwide&&globalThis.__godsEyeView?.viewer?.camera?.positionCartographic?.height>3e6?$2.network+" · Coverage limited — zoom in"/*ga-aq-near*/:$2.sourceLabel||$2.network)']);
+// Above 3,000 km the row now says the engine's own "Coverage limited — zoom in" (it has it in every language) while the layer is on; off or closer it is as before.
+BRAND.push([/(source:([\w$]+\(\)))(?=,lastUpdate:[\w$]+,loading:([\w$]+)&&[\w$]+\(\)&&![\w$]+\(\)\.some\()/g, '$1.replace("Worldwide",gaOff=>$3&&globalThis.__godsEyeView?.viewer?.camera?.positionCartographic?.height>3e6?"Coverage limited — zoom in":gaOff)/*ga-aq-near*/']);
 // 12-30: a tap on a painted name went to whatever was drawn behind it: the red ASA384 opened ASA745, a dam's name nothing. The engine lets a label take the tap only for bases.
 // Now the label on top opens its own thing, wherever that is drawn; when that thing cannot be found, or a card on top has its own click, the tap stays the engine's.
 export const labelTap = (at, lens, query) => { try {
@@ -181,16 +183,16 @@ BRAND.push([/(traffic:Object\.freeze\(\{costMb:[\d.]+,dwell:(["'`])short\2,const
 // Only the card: icons, counts and filters keep the engine's class. Categories 3 to 5, A3 and A4 are the feed itself saying airliner.
 BRAND.push([/=([\w$]+\.kind===(["'`])aircraft\2&&[\w$]+\(([\w$]+)==null\?void 0:\3\.aircraftClass\)\|\|null)/g, '=(gaClass=>gaClass==="airliner"&&!$3.typeCode&&!$3.type&&!/^([345]|A[34])$/i.test($3.category)?"unknown"/*ga-no-type*/:gaClass)($1)']);
 // 12-30: GNSS Integrity never said what red means, a tapped patch says nothing, and from the start screen the patches are too small to see. The row's own line now says it (the patches stay as the engine draws them).
-export const GNSS_LINE = 'Red: over 1 in 10 planes here report poor GPS, possible jamming. Green: almost none. Zoom in to see patches; try the Baltic Sea. Centre one and open Context for its score. Shows 250 nautical miles around mid-map, last {minutes} min.';
+export const GNSS_LINE = 'Red: over 1 in 10 planes here report poor GPS, possible jamming. Zoom in to see patches; try the Baltic Sea.';
 BRAND.push([/Regional sample · 250 nm radius · cells from visited views over \{minutes\} min/g, GNSS_LINE]);
 // 12-30: the rain radar covers the US only and its row did not say so: on over Europe is a bare map. "Rain radar · US" is the engine's own wording (translated in every language); this is its own table of panel names.
 BRAND.push([/((["'`])alpr-cameras\2:)([\w$]+\()?(["'`])Mapped ALPR Cameras\4(\)?)/g, '"weather-radar":$3$4Rain radar · US$4$5/*ga-radar-us*/,$&']);
 // The radar has a past (its last hour), but the engine's automatic layers let only satellites stay on there: going back or playing took the radar away, and with it the time bar itself.
 BRAND.push([/(timeCapable:[^,;]*?([\w$]+)===(["'`])satellites\3)(?=,)/g, '$1||$2===$3weather-radar$3/*ga-radar-past*/']);
 // 12-30: Play on the time bar did nothing while live, and in the past it ran at Real-time, so nothing on the map moved. From live it now replays the last 6 hours (with the radar on its last hour, all it has) and returns to live;
-// play starts at 1 h/s unless the visitor chose a speed.
+// play starts at 1 h/s unless the visitor chose a speed; back at live, by itself or with LIVE, the speed box says Real-time again.
 BRAND.push([/(if\([\w$]+\)return ([\w$]+)\.pause\(\);)if\(([\w$]+)\)return;((?:let|const) [\w$]+=([\w$]+)\(\);[^{}]*?\2\.play\(\{continuous:!0\}\)\},speed:[\w$]+,setSpeed\([\w$]+\)\{)/g,
-  '$1let gaSpeed=()=>{$2.gaPicked||$2.getRate()!==1||$2.setRate(3600)};if($3){let gaSpan=$5(),gaNow=$2.wallNow();if(!gaSpan)return;let gaFrom=Math.max(gaSpan.start,gaNow-($2.follows("weather-radar")?36e5:216e5));gaSpeed();$2.seek(gaFrom);$2.play({continuous:!0});if(gaFrom<gaNow-6e4){let gaEnd=$2.subscribe(gaAt=>{(!gaAt.playing||gaAt.timeMs>=$2.wallNow())&&(gaEnd(),gaAt.playing&&$2.goLive())})}return}gaSpeed();$4$2.gaPicked=!0;/*ga-play*/']);
+  '$1let gaSpeed=()=>{if($2.gaPicked||$2.getRate()!==1)return;$2.setRate(3600);let gaBack=$2.subscribe(gaAt=>{gaAt.live&&(gaBack(),$2.gaPicked||$2.setRate(1))})};if($3){let gaSpan=$5(),gaNow=$2.wallNow();if(!gaSpan)return;let gaFrom=Math.max(gaSpan.start,gaNow-($2.follows("weather-radar")?36e5:216e5));gaSpeed();$2.seek(gaFrom);$2.play({continuous:!0});if(gaFrom<gaNow-6e4){let gaEnd=$2.subscribe(gaAt=>{(!gaAt.playing||gaAt.timeMs>=$2.wallNow())&&(gaEnd(),gaAt.playing&&$2.goLive())})}return}gaSpeed();$4$2.gaPicked=!0;/*ga-play*/']);
 // 12-30: Satellite clouds. "Clouds only" kept just the very brightest tops, so Global looked like no clouds at all; "Full" laid a flat 70% grey over the Earth, with a round hole
 // at the pole. The cut now sits where cloud starts in NOAA's pictures (brightness 160 to 191 of 255, was 168 to 217), and at Full what is not cloud is drawn at a fifth of the cloud's strength.
 BRAND.push([/-[\w$]+\)\/0?\.29999999999999993\)/g, '-.36)/.17/*ga-cloud-cut*/)']);

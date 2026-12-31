@@ -310,6 +310,18 @@ test('the search box no longer offers the chat we do not have', async () => {
   assert.equal(rebrand('"Search places, layers and things on the map, or ask GEV"'), '"Search places, layers and things on the map"');
 });
 
+test('on an upright phone the search hint stops before "> for commands", in every language; on a wider screen it is whole', async () => {
+  const { rebrand } = await import('../../ops/deploy/rebrand-dist.mjs');
+  const hint = (words, narrow) => new Function('K', 'U', 'matchMedia', 'return {' + rebrand('placeholder:K(U)(`Search places, layers, flights… or ask GEV  ·  > for commands`)') + '}.placeholder')(() => () => words, 0, (q) => ({ matches: narrow && q === '(max-width:480px)' }));
+  const english = 'Search places, layers, flights…  ·  > for commands';
+  assert.deepEqual([hint(english, true), hint(english, false)], ['Search places, layers, flights…', english]);
+  const dir = new URL('../../gev/src/i18n/locales/', import.meta.url);
+  for (const f of readdirSync(dir).filter((n) => n.endsWith('.json'))) {
+    const words = JSON.parse(readFileSync(new URL(f, dir), 'utf8'))['Search places, layers, flights… or ask GEV  ·  > for commands'];
+    assert.doesNotMatch(hint(words, true), />|·/, f); assert.equal(hint(words, false), words, f);
+  }
+});
+
 test('no language offers the chat we do not have in the search box, and nothing else in its file changes', async () => {
   const { rebrand, rebrandTranslations } = await import('../../ops/deploy/rebrand-dist.mjs');
   const dir = new URL('../../gev/src/i18n/locales/', import.meta.url), names = readdirSync(dir).filter((f) => f.endsWith('.json'));
@@ -338,7 +350,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = '&&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
+const LANDED = '&&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
 
 // the three pieces below are the engine's own, copied from the built script of 12-31
 test('a tapped launch: the whole orbit just fits, so the Earth stays big', () => {
@@ -1079,17 +1091,17 @@ test('wildlife from far out says zoom in, not "84,923 sightings in view" over a 
   assert.match(gev('src/layers/wildlifeSightings/lifecycle.js'), /state\.band === 'global' \|\|/);
 });
 
-test('air quality from far out says zoom in, not Worldwide over a globe with one dot; closer the row is the engine\'s', () => {
-  const built = 'z.map(e=>e.sourceLabel||e.network).join(` · `)'; // as built in the map of 12-31
-  const aq = [{ network: 'OpenAQ', sourceLabel: 'OpenAQ · Worldwide', worldwide: true }];
-  const row = (code, km, z = aq) => { globalThis.__godsEyeView = km && { viewer: { camera: { positionCartographic: { height: km * 1000 } } } }; try { return new Function('z', 'return ' + code)(z); } finally { delete globalThis.__godsEyeView; } };
+test('air quality switched on from far out says zoom in, not Worldwide over a globe with one dot; off or closer the row is the engine\'s', () => {
+  const built = '{source:Ne(),lastUpdate:A,loading:j&&Le()&&!z().some(e=>ae(e).settled)}'; // as built in the map of 12-31
+  const row = (code, km, on = true, says = 'OpenAQ · Worldwide') => { globalThis.__godsEyeView = km && { viewer: { camera: { positionCartographic: { height: km * 1000 } } } }; try { return new Function('Ne', 'A', 'j', 'Le', 'z', 'ae', 'return ' + code)(() => says, 0, on, () => false, () => []).source; } finally { delete globalThis.__godsEyeView; } };
   assert.equal(row(built, 23000), 'OpenAQ · Worldwide'); // the engine's fault
   assert.equal(row(rebrand(built), 23000), 'OpenAQ · Coverage limited — zoom in');
   assert.equal(row(rebrand(built), 300), 'OpenAQ · Worldwide');
   assert.equal(row(rebrand(built), 2900), 'OpenAQ · Worldwide');
   assert.equal(row(rebrand(built), 3100), 'OpenAQ · Coverage limited — zoom in');
   assert.equal(row(rebrand(built), null), 'OpenAQ · Worldwide'); // before the map is up
-  assert.equal(row(rebrand(built), 23000, [{ network: 'National' }]), 'National');
+  assert.equal(row(rebrand(built), 23000, true, 'National'), 'National');
+  assert.equal(row(rebrand(built), 23000, false), 'OpenAQ · Worldwide'); // off: nothing to zoom in to
 });
 test('the engine still names air quality Worldwide, and has the words we show instead in every language', () => {
   const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
@@ -1328,7 +1340,8 @@ test('on a phone the layer search does not count the hidden USB-radio row as a m
 test('GNSS Integrity says in its row what red means and where to look; translations still find their line', () => {
   const old = 'Regional sample · 250 nm radius · cells from visited views over {minutes} min';
   const line = new Function('t', 'return ' + rebrand('t(`' + old + '`,{minutes:`47`})'))((s, v) => s.replace('{minutes}', v.minutes));
-  for (const says of [/^Red: .*poor GPS, possible jamming/, /Baltic Sea/, /open Context for its score/, /250 nautical miles .*last 47 min\.$/]) assert.match(line, says);
+  for (const says of [/^Red: .*poor GPS, possible jamming/, /Zoom in/, /Baltic Sea/]) assert.match(line, says);
+  assert.ok(line.length <= 110, 'two lines on a phone (about 57 letters each), not five');
   const german = new Function('return ' + rebrand('{"' + old + '":`Regionale Stichprobe {minutes}`}'))();
   assert.equal(german[rebrand(old)], 'Regionale Stichprobe {minutes}');
 });
@@ -1362,6 +1375,14 @@ test('Play on the time bar replays the last hours from live and comes back to li
   world.tell({ playing: true, timeMs: NOW });
   world.tell({ playing: true, timeMs: NOW + 1 });
   assert.deepEqual(world.log.slice(2), [['live']]); // once
+  for (const at of [{ live: true, timeMs: NOW }, { live: false, timeMs: NOW - HOUR }]) { // back at live the speed box says Real-time again
+    const { world: back } = play(ours, at);
+    back.tell({ live: false, playing: false, timeMs: NOW - HOUR }); assert.equal(back.rate, 3600, 'paused: the speed stays');
+    back.tell({ live: true, playing: false, timeMs: NOW }); assert.equal(back.rate, 1);
+    assert.equal(back.listeners.size, 0);
+  }
+  const day = play(ours, { live: true, timeMs: NOW }); day.store.setSpeed('minute'); day.world.tell({ live: true, playing: false, timeMs: NOW });
+  assert.equal(day.world.rate, 60); // the visitor's own choice stays
   assert.deepEqual(play(ours, { live: true, timeMs: NOW, radar: true }).world.log[0], ['seek', -1]); // the radar has one hour
   assert.deepEqual(play(ours, { live: true, timeMs: NOW, start: NOW - 0.5 * HOUR }).world.log[0], ['seek', -0.5]);
   const stopped = play(ours, { live: true, timeMs: NOW }).world; // the visitor pauses or drags: never pulled back to live
