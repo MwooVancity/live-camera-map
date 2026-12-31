@@ -45,9 +45,8 @@ services:
     # NO ports: only the proxy container can reach gev:4173 over the private network.
     expose:
       - "4173"
-    # read_only is NOT set (documented, not tested here): GEV runs the Vite dev server, and Vite 6 writes a temp copy
-    # of vite.config.js next to it in /app on every start; the app also writes .gev-cache and .gev-logs under /app.
-    # A read-only root would very likely stop it booting. Hardening that does not need writes instead:
+    # read_only is NOT set (not tested). The live site serves the finished build (docker-compose.preview.yml).
+    # Hardening that needs no writes instead:
     cap_drop:
       - ALL
     security_opt:

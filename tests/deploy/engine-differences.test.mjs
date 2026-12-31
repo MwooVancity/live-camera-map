@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { TOUR_JS, HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, KEYBOARD_TABS, sidewaysPhone, BRAND, PRIVACY_LINK, ABOUT_LINK, NO_PICTURE, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE, PHONE_HELP_JS, deferEngine, PHONE_CUTS, LAYER_CHECK_CSS, sharpGlobe } from '../../ops/deploy/rebrand-dist.mjs';
+import { TOUR_JS, HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, KEYBOARD_TABS, sidewaysPhone, BRAND, PRIVACY_LINK, ABOUT_LINK, NO_PICTURE, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE, PHONE_HELP_JS, deferEngine, PHONE_CUTS, LAYER_CHECK_CSS, sharpGlobe, OPEN_PICTURES } from '../../ops/deploy/rebrand-dist.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8').replace(/\r\n/g, '\n');
@@ -46,6 +46,11 @@ function configDifferences() {
   assert.match(read('ops/proxy/nginx.allowlist.conf'), /gzip_types [^;]*model\/gltf-binary/); // 3D models travel compressed
   if (read('ops/proxy/nginx.allowlist.conf').includes('https://static.cloudflareinsights.com')) out.push('owner:visit-counter');
   if (read('ops/proxy/nginx.allowlist.conf').includes('proxy_cache flights;')) out.push('owner:shared-planes');
+  const conf = read('ops/proxy/nginx.allowlist.conf').replace(/^\s*#.*$/gm, '');
+  if (conf.includes('proxy_cache $frame_cache;')) out.push('serve:camera-pictures-10s');
+  if (/\(models\|sprites\)\/" "public, max-age=/.test(conf)) out.push('serve:models-one-day');
+  if (conf.includes('add_header X-Feed-Source')) out.push('serve:ship-feed-name');
+  if (/return 301 https:|add_header (Strict-Transport-Security|X-Robots-Tag)/.test(conf)) out.push('serve:https-and-headers');
   if (read('ops/deploy/rebrand-dist.mjs').includes('shareTags(readFileSync(index')) out.push('owner:share-preview');
   if (read('ops/deploy/rebrand-dist.mjs').includes('${PHONE_TAP_SIZE}')) out.push('style:phone-tap-size');
   if (read('ops/deploy/rebrand-dist.mjs').includes('writeFileSync(join(dir, PHONE_HELP_FILE), PHONE_HELP_JS)')) out.push('owner:phone-help');
@@ -110,6 +115,14 @@ test('R1 + R2: every difference from the engine is listed, none stale', () => {
 test('our own changes on top of the engine only go down (Mike 12-30: stay close to the repo): one in, one out; lower the number when one is deleted, never raise it', () => {
   const ours = Object.values(listed).filter((d) => ['broken', 'owner', 'brand'].includes(d.reason)).length;
   assert.equal(ours, 40);
+});
+test('every refused camera prefix is one the engine makes, and the engine has no camera of 511WI or 511 Alaska (both forbid it)', () => {
+  const engine = [...files('gev/server/providers/cctv/'), 'gev/server/providers/cctv.js'].map(read).join('\n');
+  const made = new Set([...engine.matchAll(/`([a-z][a-z0-9]*(?:-[a-z]+)*-)\$\{/g)].map((m) => m[1]));
+  assert.ok(made.has('tfl-'), 'engine camera ids not found: is gev/ cloned?');
+  assert.deepEqual(OPEN_PICTURES.slice(4, -1).split('|').filter((p) => !made.has(p)), []);
+  const packs = readdirSync(new URL('gev/config/', root)).filter((f) => f.endsWith('.json')).map((f) => read('gev/config/' + f)).join('\n');
+  assert.doesNotMatch(engine + packs, /511wi\.gov|511\.alaska\.gov/i, 'a camera source that forbids this use: refuse its id prefix in OPEN_PICTURES, the proxy and data/proxy-allowlist.json');
 });
 test('FIXTURE: a new engine route fails with its name', () => {
   const v = problems([...configDifferences(), ...deniedRoutes([...server, '/api/brand-new'], client)], listed);

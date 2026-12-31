@@ -21,7 +21,7 @@
         "gev/server/providers/cctv.js:379 /media/ uses source?.url (live HLS/MJPEG only; stills refused just after, same handler)",
         "gev/server/providers/cctv.js:354-359 /stream/ returns buildStreamPayload(source) (URLs and feed type)"
       ],
-      "note": "Which cameras exist depends on the pack env flags (catalog.js:56-195). NYC, Florida, Houston, Lithuania are opt-in (default off); Austin and Caltrans always load. Only /frame/ for Iceland (is-vegagerdin-) and Hong Kong (hk-) ids is allowlisted (ops/proxy/nginx.allowlist.conf); no other camera image, and no stream or stream URL, reaches a visitor."
+      "note": "Which cameras exist depends on the pack env flags (catalog.js:56-195). NYC, Florida, Houston, Lithuania are opt-in (default off); Austin and Caltrans always load. Every camera is allowlisted except the id prefixes in deny-forbidden-cameras (owner 12-23)."
     }
   },
   "groups": [
@@ -98,11 +98,10 @@
         }
       ],
       "probePaths": [
-        "/api/cctv/frame/fl511-1",
-        "/api/cctv/media/fl511-1",
-        "/api/cctv/stream/fl511-1",
-        "/api/library/data/cctv-florida-fl511",
-        "/api/cctv/frame/fl-1"
+        "/api/cctv/frame/fl-1",
+        "/api/cctv/media/fl-1",
+        "/api/cctv/stream/fl-1",
+        "/api/library/data/cctv-florida-fl511"
       ],
       "proxyEnforced": true,
       "envEnforced": [
@@ -235,7 +234,7 @@
       "routes": [
         {
           "route": "/api/google/*, /api/tomtom/*",
-          "evidence": "gev/data/route-inventory.json"
+          "evidence": "gev/server/ (tests/deploy/engine-differences.test.mjs reads every engine route)"
         },
         {
           "route": "ECCC GeoMet air quality (browser-direct)",
@@ -796,11 +795,6 @@
     "grand-forks-nd",
     "lee-county-fl",
     "new-orleans-rpc-la"
-  ],
-  "restrictedCctvProviders": [
-    "NYC DOT Traffic Management Center",
-    "FL511",
-    "Houston TranStar"
   ],
   "knownGaps": [
     {

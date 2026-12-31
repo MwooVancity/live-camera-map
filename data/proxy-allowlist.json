@@ -1,5 +1,5 @@
 {
-  "doc": "Everything not listed is denied by ops/proxy/nginx.allowlist.conf. `pattern` is matched (JS RegExp, anchored) against the raw request path + query. Keep in sync with the nginx map; tests/security/methods.mjs and tests/exclusion/exclusion.test.mjs check both. Probe/expect are the unverified-until-CI expectations for the allowed-route check. `deny` is checked FIRST and beats every route (Session 4: restricted bundled assets that the open /src/ prefix would otherwise serve).",
+  "doc": "Everything not listed is denied by ops/proxy/nginx.allowlist.conf. `pattern` is matched (JS RegExp, anchored) against the raw request path + query. Keep in sync with the nginx map; tests/exclusion/exclusion.test.mjs checks both and tests/security/real-nginx.test.mjs sends every probe through the real nginx. `deny` is checked FIRST and beats every route (Session 4: restricted bundled assets that the open /src/ prefix would otherwise serve).",
   "defaultMethods": [
     "GET",
     "HEAD"
@@ -46,7 +46,7 @@
     },
     {
       "id": "deny-forbidden-cameras",
-      "pattern": "^/api/cctv/(frame|stream|media)/(drivebc-|nyc-|fl-|fl511-|houston-|wi-511|ak-511)",
+      "pattern": "^/api/cctv/(frame|stream|media)/(drivebc-|nyc-|fl-|houston-)",
       "probe": "/api/cctv/frame/drivebc-1",
       "reason": "publisher forbids redistribution or needs written consent / an agreement"
     },
@@ -222,7 +222,7 @@
       "methods": [
         "GET"
       ],
-      "note": "2026-11-24 (plan item 19a): military aircraft list, served by gev/server/providers/aircraft/adsb-lol.js from api.adsb.lol/v2/mil only (line 128); adsb.lol is allowed_per_doc and enabled in data/source-permissions.json. Exact pattern: /api/military/track (tracks.js also calls OpenSky) and /api/military-installations stay denied."
+      "note": "2026-11-24 (plan item 19a): military aircraft list, served by gev/server/providers/aircraft/adsb-lol.js from api.adsb.lol/v2/mil only (line 128); adsb.lol is allowed_per_doc and enabled in data/source-permissions.json. Exact pattern: track and military-installations have their own routes."
     },
     {
       "id": "view-sprites",
@@ -651,7 +651,7 @@
         "GET",
         "HEAD"
       ],
-      "note": "Session 4: /data/<id> limited to the 10 dataset entries whose permission is allowed_per_doc. Catalog route lists every entry (metadata) but GEV_LIBRARY_DISABLE makes GEV answer 403 operator-disabled for the rest"
+      "note": "Every dataset is open except the ids in deny-forbidden-library. The catalog route lists every entry (metadata) but GEV_LIBRARY_DISABLE makes GEV answer 403 operator-disabled for the rest"
     },
     {
       "id": "library-data",

@@ -88,6 +88,34 @@ test('real nginx: planes are asked for once for everyone, a refusal shows the la
     for (const h of [/^strict-transport-security:/gim, /^x-robots-tag:/gim, /^content-security-policy:/gim]) assert.equal((head.match(h) || []).length, (await raw('GET / HTTP/1.1\r\nHost: t\r\nConnection: close\r\n\r\n')).match(h)?.length ?? 0, String(h));
   } finally { planes = null; }
 });
+// Every path in data/exclusion-map.json and data/proxy-allowlist.json through the real nginx, all 7 methods, then ways to dress up a refused path.
+const data = (f) => JSON.parse(readFileSync(new URL('../../data/' + f, import.meta.url), 'utf8'));
+const refused = async (path, method = 'GET') => { const r = await get(path, method); assert.ok(['400', '403', '405'].includes(r.st) && !/x-raw-url|UPSTREAM/i.test(r.d), `${method} ${path} -> ${r.st}`); };
+const METHODS = ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS', 'HEAD'];
+test('real nginx refuses every restricted path with every method', async () => {
+  const allow = data('proxy-allowlist.json');
+  const paths = new Set([...data('exclusion-map.json').groups.flatMap((g) => g.probePaths), ...allow.deny.map((d) => d.probe), '/api/setup/status', '/api/setup/keys', '/mcp', '/mcp.json',
+    '/api/openai/chat', '/api/gemini/chat', '/api/realtime/token', '/@fs/etc/passwd', '/@fs/app/.env', '/.env', '/.git/config', '/vite.config.js', '/package.json', '/api', '/api/does-not-exist']);
+  for (const p of paths) for (const m of METHODS) await refused(p, m);
+});
+test('real nginx serves every allowed route with its listed methods only', async () => {
+  const { routes } = data('proxy-allowlist.json');
+  for (const { probe } of routes) for (const m of METHODS) {
+    if (!routes.some((r) => r.methods.includes(m) && new RegExp(r.pattern).test(probe))) { await refused(probe, m); continue; }
+    const r = await get(probe, m); assert.equal(r.st, '200', `${m} ${probe} -> ${r.st}`);
+  }
+});
+test('real nginx refuses a restricted path however it is dressed up', async () => {
+  for (const t of ['/api/setup/keys', '/mcp', '/api/library/data/cctv-florida-fl511', '/@fs/etc/passwd', '/api/regional-brief']) {
+    const s = t.slice(1), last = (x) => t.replace(/\/([^/]+)$/, x);
+    for (const p of [t.replace(/^\/(.)/, (_, c) => '/%' + c.charCodeAt(0).toString(16)), t.replace(/\//g, '%2f'), t.replace(/\/(?!$)/g, '%2F'), '/' + t, last('//$1'), last(';a=b/$1'), t + '/', t.toUpperCase(), t + ';x=1',
+      t + '%00', t + '%00.js', t + '%3f', t + '%23', t + '#/share/', t + '%e2%80%8b', '/./' + s, '/share/../' + s, '/share/%2e%2e/' + s, '/share/..%2f' + s, '/share/%2e%2e%2f' + s, '/share/.%2e/' + s, '/api/weather/../' + s,
+      '/api/weather/%2e%2e/' + s, '/api/weather;/../' + s, '/icons/%2e%2e/' + s, '/icons/%5c..%5c' + s, '/icons\\..\\' + s, t + '?/api/weather', t + '?x=/', 'http://evil.example' + t, s]) for (const m of ['GET', 'POST', 'HEAD']) await refused(p, m);
+  }
+  for (const a of ['/api/weather', '/api/cctv/sources', '/share/AQc', '/api/library'])
+    for (const p of [a.toUpperCase(), '/' + a, a + '/', a + '/x/..', a + ';x=1', a.replace(/^\/(.)/, (_, c) => '/%' + c.charCodeAt(0).toString(16))]) await refused(p);
+  assert.equal((await get('/?/../api/setup/keys')).st, '200', 'a query cannot change the route, so it is not refused');
+});
 test('real nginx denies a dot feed before an encoded trail id', async () => { assert.equal((await get('/api/transit/trail/../a%3Ab')).st, '403'); });
 test('real nginx: a raw newline cannot smuggle a second path past the allowlist', async () => {
   const d = await raw(`GET /api/gbfs/x\nGET ${enc(good)} HTTP/1.1\r\nHost: t\r\nConnection: close\r\n\r\n`);
