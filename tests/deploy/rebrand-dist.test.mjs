@@ -636,11 +636,19 @@ test('the globe is sharp on every quality setting, weak phones included, and the
 });
 
 test('on a phone a tapped thing is not hidden behind its own card: the map slides up by half of what the sheet covers, and only that lifts it', () => {
-  assert.match(LAYER_CHECK_CSS, /body\.mobile-shell\[data-mobile-sheet\] #cesiumContainer\{translate:0 calc\(var\(--mobile-sheet-cover,0px\)\/-2\)\}/);
+  const [, sheet, moved] = LAYER_CHECK_CSS.match(/body\.mobile-shell\[data-mobile-sheet="(\w+)"\] :is\(([^)]*)\)\{translate:0 calc\(var\(--mobile-sheet-cover,0px\)\/-2\)\}/);
+  assert.equal(sheet, 'context', 'opening the Layers list must not move the map');
   // the engine's own lift of a followed thing, as built, must be off for every sheet height, or it is lifted twice
-  const lift = new Function('A', 'e', rebrand('{return e>0&&e<=A?e/2:0}').slice(1, -1));
-  for (const cover of [0, 0.3, 0.55, 0.75, 0.9]) assert.equal(lift(0.75, cover), 0);
+  const lift = new Function('A', 'e', 'document', rebrand('{return e>0&&e<=A?e/2:0}').slice(1, -1));
+  const on = (mobileSheet) => ({ body: { dataset: { mobileSheet } } });
+  for (const cover of [0, 0.3, 0.55, 0.75, 0.9]) {
+    assert.equal(lift(0.75, cover, on('context')), 0);
+    assert.equal(lift(0.75, cover, on('layers')), cover > 0 && cover <= 0.75 ? cover / 2 : 0, 'the engine keeps its own lift where the map does not slide');
+  }
   const gev = (p) => readFileSync(new URL('../../gev/' + p, import.meta.url), 'utf8');
+  // the engine draws the map in one box and the labels in another beside it: both must move, or a label leaves its bus
+  const labels = gev('src/overlays/worldOverlay.js').match(/const ROOT_ID = '([\w-]+)'/)[1], map = gev('src/app/scene.js').match(/getElementById\('(\w+)'\)/)[1];
+  assert.deepEqual(moved.split(',').sort(), ['#' + map, '#' + labels].sort());
   assert.match(gev('src/ui/followAboveSheet.js'), /return cover > 0 && cover <= MAX_COVER \? cover \/ 2 : 0;/);
   assert.match(gev('src/ui/mobileShell.js'), /writeVar\('--mobile-sheet-cover', `\$\{Math\.round\(cover\)\}px`\)/);
 });
