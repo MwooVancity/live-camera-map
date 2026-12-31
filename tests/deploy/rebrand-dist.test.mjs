@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { rebrandDist, shipLicence, BRAND, sidewaysPhone, sharpGlobe, rebrand, LAYER_CHECK_CSS, PHONE_HELP_JS } from '../../ops/deploy/rebrand-dist.mjs';
+import { categorizeText } from '../../gev/server/providers/news/categorize.js';
 
 test('changed assets and every file pointing at them get new names; untouched files keep theirs', () => {
   const d = mkdtempSync(join(tmpdir(), 'rb-'));
@@ -1151,6 +1152,14 @@ test('GDELT war labels need a war word in the headline; other sources and other 
   const kind = (category, title, from = 'gdelt') => new Function('e', 'C', 'return {' + rebrand('category:typeof e.category==`string`&&C.test(e.category)?e.category:`other`,publishedAt:1') + '}')({ category, title, kind: from }, /^[a-z][a-z-]{1,31}$/).category;
   for (const [c, t] of [['strike', 'All seven Esparto victims families have now sued over deadly fireworks blast'], ['strike', 'Woolworths: Australian supermarket giant announces losses after cyber-attack'], ['ground', 'Two women charged with assaulting police'], ['ground', 'Firefighters battle New Zealand wildfire as strong winds loom']]) assert.equal(kind(c, t), 'other', t);
   for (const [c, t] of [['strike', 'Al Jazeera cameraman killed in drone strike on hotel in eastern Sudan'], ['ground', 'Troops kill five terrorists in borno'], ['strike', 'Yemens houthis say saudi airstrikes kill 26'], ['casualties', 'Man killed in crash'], ['political', 'Leaders meet']]) assert.equal(kind(c, t), c, t);
+  // 12-31: real attacks our first list turned into Other; the label is the engine's own reading of the headline
+  for (const [c, t] of [['strike', 'Suicide bomber kills 12 in Peshawar mosque'], ['strike', 'Car bomb kills five in Mogadishu'], ['strike', 'Russian attack on Odesa kills three'], ['strike', 'Kyiv bombed overnight, four dead'], ['strike', 'Israel bombs Beirut suburb'], ['strike', 'Grenade attack kills four in Goma'], ['strike', 'Explosion rocks Damascus'], ['ground', 'Fighting erupts in eastern Congo city'], ['ground', 'Battle for Pokrovsk rages'], ['ground', 'Sudan: Ukraine helped genocidal paramilitaries capture el-Fasher, report reveals'], ['ground', 'Russia opens new offensive near Kharkiv'], ['air-defence', 'Air defences shoot down targets over Moscow'], ['strike', 'Ataque ruso con misiles mata a tres en Kiev'], ['strike', 'Взрыв в Белгороде'], ['strike', 'انفجار في دمشق']]) {
+    assert.equal(categorizeText({ title: t }).category, c, t);
+    assert.equal(kind(c, t), c, t);
+  }
+  // peaceful, though the engine or GDELT may call them war
+  for (const t of ['Fireworks factory explosion kills nine', 'Explosion at fireworks warehouse', 'Ransomware attack shuts hospital', 'Swimmer survives shark attack', 'Man dies of heart attack at match', 'Crews battle blaze at warehouse', 'Bomb cyclone nears California', 'Bombshell report on mayor', 'Court battle over will ends', "New 'mog battle' advertised in Birmingham after TikTok video shows teens face off in city", "UK police issue warning as viral 'mog battles' descend on Britain's high streets"]) assert.equal(kind('strike', t), 'other', t);
+  assert.equal(kind('strike', 'Missile attack after cyber-attack on Kyiv'), 'strike'); // the peaceful phrase goes, the war word stays
   assert.equal(kind('strike', 'Вибух у місті', 'rss'), 'strike');
   assert.equal(kind(7, 'x'), 'other');
 });
