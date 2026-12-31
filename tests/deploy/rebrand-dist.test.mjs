@@ -350,7 +350,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = '&&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
+const LANDED = '&&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= Math.max(.05/*ga-air-group*/ /*ga-air-closer*/ ga-map-tap /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
 
 // the three pieces below are the engine's own, copied from the built script of 12-31
 test('a tapped launch: the whole orbit just fits, so the Earth stays big', () => {
@@ -1187,12 +1187,41 @@ test('the engine still names the More panel and still cuts off the satellite cre
   assert.match(engine('views/panels/CloseUpMap.vue'), /\.close-up-map__credit--imagery \{[^}]*white-space: nowrap;/);
 });
 
-test('Close appears a moment after a phone card opens, so the tap that opened it cannot press it', async () => {
-  const { PHONE_HELP_CSS } = await import('../../ops/deploy/rebrand-dist.mjs');
-  assert.match(PHONE_HELP_CSS, /@keyframes ga-late\{from,to\{visibility:hidden\}\}body\.mobile-shell\[data-mobile-sheet\] #ga-close\{animation:ga-late \.4s\}/);
-  // nothing later in our own styles may switch that animation off again
-  const css = readFileSync(new URL('../../ops/deploy/rebrand-dist.mjs', import.meta.url), 'utf8');
-  assert.doesNotMatch(css, /#ga-close[^{}]*\{[^{}]*animation:(?!ga-late)/);
+test('the click that ends a finger tap on the map presses nothing the tap has just brought up; every other click works', async () => {
+  const { PHONE_HELP_JS } = await import('../../ops/deploy/rebrand-dist.mjs');
+  const on = {}, within = (...sel) => ({ closest: (q) => q.split(',').some((x) => sel.includes(x)) });
+  new Function('Cesium', 'document', 'addEventListener', 'globalThis', PHONE_HELP_JS)({}, { body: { appendChild() {} }, createElement: () => ({ dataset: {}, addEventListener() {} }), addEventListener(type, act, capture) { if (capture === true) on[type] = act; } }, () => {}, {});
+  const press = ({ down, up = 20, click, after = 0, pointerType = 'touch', isTrusted = true }) => {
+    let stopped = 0; on.pointerdown({ target: down, pointerType, timeStamp: 1000 }); if (up) on.pointerup({ target: down, timeStamp: 1000 + up });
+    on.click({ target: click, isTrusted, detail: 0, timeStamp: 1000 + up + after, preventDefault() { stopped++; }, stopImmediatePropagation() { stopped++; } });
+    return stopped === 2;
+  };
+  const map = within('#cesiumContainer'), link = within('.gev-credits-expand');
+  assert.equal(press({ down: map, click: link }), true, 'Data attribution, Close or the backdrop, just come up under the finger');
+  assert.equal(press({ down: map, click: map }), false, 'the map keeps its own click');
+  assert.equal(press({ down: link, click: link }), false, 'a tap of its own on the link');
+  assert.equal(press({ down: map, click: link, after: 2000 }), false, 'a key press later on');
+  assert.equal(press({ down: map, click: link, isTrusted: false }), false, 'a click made by a script');
+  assert.equal(press({ down: map, click: link, pointerType: 'mouse' }), false, 'a mouse');
+  assert.equal(press({ down: map, up: 0, click: link }), false, 'a drag the browser took over');
+  const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
+  assert.match(gev('ui/credits/CreditsView.vue'), /if \(event\?\.detail > 0\) \{/); // gone upstream = look whether ours is still needed
+});
+
+test('a tapped group of air quality dots comes apart; when flying would not bring the map closer its highest station opens', () => {
+  // groupRect and groupTarget as built (12-31)
+  const built = 'function M(e){let{west:t,east:n,south:r,north:i}=J(e),a=Math.max(.15,(n-t)*.2),o=Math.max(.15,(i-r)*.2);return{west:t-a,south:r-o,east:n+a,north:i+o}}'
+    + 'function T(e,t){let n=J(e),i=1e4,a=M(e),o=!t||P(a)<P(t)&&a.north-a.south<t.north-t.south;if(i>100&&o)return{rect:a};return{station:1}}return T';
+  const target = (code) => new Function('J', 'P', code)((m) => m, (r) => r.east - r.west);
+  const group = { west: 0, east: 0.02, south: 51, north: 51.02 }, view = (w, h) => ({ west: 0, east: w, south: 51, north: 51 + h });
+  const engine = target(built), ours = target(rebrand(built)), phone = view(0.3201, 0.7);
+  assert.ok(engine(group, phone).rect, 'the engine flies to where the phone already is, for ever');
+  const flown = ours(group, phone).rect;
+  assert.ok(flown && flown.east - flown.west < 0.32 / 2, 'a real step closer');
+  assert.ok(flown.north - flown.south >= 0.1, 'never so low that a mountain is in the way');
+  assert.deepEqual(ours(group, view(0.1201, 0.3)), { station: 1 }, 'there already: its card, not the same flight again');
+  assert.deepEqual(ours(group, view(0.3, 0.1201)), { station: 1 }, 'the same on a wide screen');
+  assert.ok(ours(group, null).rect);
 });
 
 test('Directions from the search opens its form, and on a phone the tap on the map sets the point instead of closing the form', () => {
@@ -1202,8 +1231,8 @@ test('Directions from the search opens its form, and on a phone the tap on the m
   assert.equal(opens(built, 'user'), 0); // the engine's fault
   assert.deepEqual(['user', 'voice', 'share-restore', 'programmatic', undefined].map((origin) => opens(rebrand(built), origin)), [1, 1, 0, 0, 0]);
   assert.equal(opens(rebrand(built), 'user', {}), 0, 'a route being made must not reopen the form');
-  // only while a pick waits, only over the form's own sheet, and the cover returns late: the click that ends the last tap must not close the route
-  assert.match(LAYER_CHECK_CSS, /body\.mobile-shell #mobile-sheet-backdrop\{transition:visibility 0s \.4s\}body\.mobile-shell\[data-mobile-sheet="context"\]:has\(\[data-place-picking\]\) #mobile-sheet-backdrop\{visibility:hidden;transition:none\}/);
+  // only while a pick waits, only over the form's own sheet; the click that ends the last tap never reaches the cover (ga-map-tap)
+  assert.match(LAYER_CHECK_CSS, /^body\.mobile-shell\[data-mobile-sheet="context"\]:has\(\[data-place-picking\]\) #mobile-sheet-backdrop\{visibility:hidden\}/);
   const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
   assert.match(gev('app/directionsWorkflow.js'), /if \(change\.origin === 'voice'\) openSetup\?\.\(\);/);
   assert.match(gev('ui/views/panels/SetupPlace.vue'), /<p v-if="picking"[^>]* data-place-picking>/);
@@ -1652,7 +1681,7 @@ test('Draw on a phone: the bar tells the next step, and Undo, Finish and Cancel 
     '#ga-draw [data-do=Finish]{background:#2bff88;border-color:#2bff88;color:#000',
     '@media (min-height:501px){#ga-draw:has([data-do=Finish]:not([hidden])) p{flex-basis:100%', '',
     'body.mobile-shell.gev-drawing[data-mobile-sheet] #ga-draw{bottom:calc(var(--mobile-sheet-cover,0px) + 44px)', // above the open sheet, not under it
-    'body.mobile-shell.gev-drawing[data-mobile-sheet="context"] #mobile-sheet-backdrop{visibility:hidden;transition:none', // the map beside the sheet takes the taps
+    'body.mobile-shell.gev-drawing[data-mobile-sheet="context"] #mobile-sheet-backdrop{visibility:hidden', // the map beside the sheet takes the taps
     'body.mobile-shell #draw-hint{display:none', // the engine's hint speaks of keys a phone has not got
     'body.mobile-shell[data-mobile-sheet="context"] .gev-screen-whiteboard{translate:0 calc(var(--mobile-sheet-cover,0px)/-2)', // a shape and its name slide together
     'body.mobile-shell:is([data-mobile-sheet="layers"],[data-mobile-sheet="more"]) #ga-draw{display:none', '', // never on Close, Privacy and Contact; last, so it wins

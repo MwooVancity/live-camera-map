@@ -25,6 +25,8 @@ export const MUST_MATCH = [
   /\/\*ga-fire-spot\*\//, /\/\*ga-fire-strongest\*\//, /\/\*ga-fire-view\*\//, // a tap takes the strongest fire under the finger and keeps the height
   /\/\*ga-air-card\*\//, /globalThis\.gaCard=/, // a tap on an air quality dot opens its card
   /\/\*ga-sat-range\*\//, // with no satellite near the middle the card says Beyond 250 km, not None in view
+  /Math\.max\(\.05\/\*ga-air-group\*\//, /\/\*ga-air-closer\*\//, // a tapped group of air quality dots comes apart
+  /ga-map-tap/, // the click that ends a tap on the map does not press what the tap brought up
   /\/\*ga-ghost-safe\*\//, /\/\*ga-ghost-no-file\*\//, // S2 reports: type (called unverified in the title), date, counts and source link only; no name of a person, home or charity
   /\/\*ga-no-code-title\*\//, // names, not codes, as titles
   /===(["'`])NO FIX\1\?[^:]*\/\*ga-one-report\*\//, /\/\*ga-whole-lines\*\//, /\/\*ga-vehicle-number\*\//, // a bus card that does not contradict itself, whole lines, vehicles told apart
