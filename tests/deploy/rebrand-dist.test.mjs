@@ -382,15 +382,20 @@ test('S2 GhostMaps: a report whose lines are all left out shows nothing, never i
   assert.deepEqual(read(ours, `<table>${row('Type', 'Arson')}</table>`).fields, [{ label: 'Type', value: 'Arson' }]);
 });
 
-test('S2 GhostMaps: the list of accused places is not drawn, no note names a person, a note about a place stays', () => {
+test('S2 GhostMaps: the list of accused places is not drawn, and in the lists of attacks, crimes and tips no line can name a person', () => {
   const read = new Function('els', `let r=[],T=(x)=>x,X=(o,k)=>o[k],v=(o)=>o.folder;${rebrand('for(let o of els){if(T(X(o,`visibility`))===`0`)continue;let q=1;r.push({folder:v(o).slice(0,120)})}')}return r`);
   assert.deepEqual(read([{ folder: 'DomesticTerroristOrganizationTracker' }, { folder: 'KineticActivityTracker' }, { folder: 'x', visibility: '0' }]), [{ folder: 'KineticActivityTracker' }]);
   const rows = new Function('t', 'S', 'E', 'e6', `let n=[];${rebrand('for(let{label:e,value:r,markup:a}of e6(t))e&&!S.has(e.toLowerCase())&&(E.has(r.toLowerCase())||n.push(r));')}return n`);
   const show = (kind, ...cells) => rows(kind, new Set(['fid']), new Set(['null']), () => cells.map(([label, value]) => ({ label, value, markup: '' })));
-  // made-up names
-  for (const v of ['Anna B. Example attacks a shop', 'Suspect identified as Max Muster', 'Killed by Omar al-Example.']) assert.deepEqual(show('<td>AttackMotive</td>', ['Notes', v], ['AttackType', 'Arson']), ['Arson'], v);
-  assert.deepEqual(show('<td>CrimeType</td>', ['Suspect Name', 'x'], ['Suspect Image', 'y'], ['fid', '1'], ['Date', '1/2/2026']), ['1/2/2026']);
-  for (const v of ['IED found in city park.', 'Shooting at the Example High School', 'Riot near Example Street']) assert.deepEqual(show('<td>AttackMotive</td>', ['Notes', v]), [v]);
+  // made-up names. Every kind of name a pattern missed, in every list of events
+  for (const kind of ['AttackMotive', 'AttackType', 'CrimeType', 'Event Type']) for (const v of ['Anna B. Example attacks a shop', 'Shooter identified as Max van Muster', 'MAX MUSTER attacks a shop', 'Suspect named Muster', 'Shooter is J. Muster', 'Shooting near Max Muster', 'Attack on Max Muster in Example City', 'the Max Muster', 'Jean-Luc O’Muster', 'IED found in city park.'])
+    assert.deepEqual(show(`<td>${kind}</td>`, ['Notes', v], [kind, 'Arson']), ['Arson'], `${kind}: ${v}`);
+  // nor any other line that is free text, now or added later
+  for (const label of ['Notes 2', 'Victim Name', 'Suspect Name', 'Suspect Image', 'GeolocationNotes', 'AttackMotive', 'FullStreetAddress', 'ReportCredit', 'Research', 'Date', 'Civilian Killed']) assert.deepEqual(show('<td>AttackMotive</td>', [label, 'Max Muster Protests']), [], label);
+  assert.deepEqual(show('<td>InstallationType</td>', ['Suspect', 'x'], ['Victim Name', 'y']), []);
+  // what is no name stays: type, motive, date, counts, how exact the spot is, the source link
+  const kept = [['CrimeType', 'SmallArmsAttack'], ['AttackMotive', 'Unknown (Possible Mental Illness)'], ['AttackMotive', 'Disgruntled Patient/Staff'], ['Date', '1/2/2026 3:04:00 PM'], ['Date of Event', '1/2/2026'], ['Time of Event', '3:04 PM'], ['Enemy Killed', '1'], ['CivilianWounded', '2'], ['GeolocationNotes', 'Grid approximate, needs refinement.'], ['Research 3', 'https://x.test/a']];
+  assert.deepEqual(show('<td>AttackMotive</td>', ...kept), kept.map(([, v]) => v));
   assert.deepEqual(show('<td>InstallationType</td>', ['Notes', '15th Army Aviation Brigade']), ['15th Army Aviation Brigade']); // a list of bases keeps its notes
   // both sets of S2 rules on one card: what is left after the names are gone still says it is unverified and has no date
   const card = new Function('c', `${rebrand('function L(e,t){return t.filter(({value:t})=>t!==e).map(({label:e,value:t})=>({label:e?c(e):\`\`,value:t}))}')};return L`)((s) => s);
