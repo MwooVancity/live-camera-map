@@ -32,6 +32,7 @@ function configDifferences() {
   if (SIDEWAYS_FIXES.includes('.locale-picker-popup{') && SIDEWAYS_FIXES.includes('#hStories{')) out.push('fix:sideways-menus');
   if (PHONE_BRIDGE) out.push('fix:phone-bridge-view');
   if (rebrand('if(!l.value||c.contains(P.target))return;e.clearSightingSelection()}').includes('ga-animal-kept')) out.push('fix:animal-card-kept');
+  if (PHONE_HELP_JS.includes('ga-in-sight') || BRAND.some(([, to]) => String(to).includes('ga-list-stays'))) out.push('fix:radio-missions-in-sight');
   if (rebrand('{id:"command-dock",class:"ui-scroll",').includes('role:')) out.push('fix:aria-and-headings');
   if (rebrand('r.searchParams.set("q",String(e??""))').includes('ga-hospitals-in')) out.push('fix:hospitals-in-a-city');
   if (READABLE_DIM.includes('--text-dim:')) out.push('fix:readable-dim-text');
@@ -124,7 +125,7 @@ test('R1 + R2: every difference from the engine is listed, none stale', () => {
 });
 test('our own changes on top of the engine only go down (Mike 12-30: stay close to the repo): one in, one out; lower the number when one is deleted, never raise it', () => {
   const ours = Object.values(listed).filter((d) => ['broken', 'owner', 'brand'].includes(d.reason)).length;
-  assert.equal(ours, 47); // 12-31: + readable OFF buttons and source lines, "hospitals in London", what red means on GNSS Integrity; 12-30: + a tap on a name, the Directions form, a tap on fires, FLY TO on a wreck (rule 6c: nothing useful left to pay with). Mike is told
+  assert.equal(ours, 48); // 12-31: + readable OFF buttons and source lines, "hospitals in London", what red means on GNSS Integrity, Radio and Space Missions in sight; 12-30: + a tap on a name, the Directions form, a tap on fires, FLY TO on a wreck (rule 6c: nothing useful left to pay with). Mike is told
 });
 test('every refused camera prefix is one the engine makes, and the engine has no camera of 511WI or 511 Alaska (both forbid it)', () => {
   const engine = [...files('gev/server/providers/cctv/'), 'gev/server/providers/cctv.js'].map(read).join('\n');

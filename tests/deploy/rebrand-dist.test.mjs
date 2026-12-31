@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { rebrandDist, shipLicence, BRAND, sidewaysPhone, sharpGlobe, rebrand, LAYER_CHECK_CSS } from '../../ops/deploy/rebrand-dist.mjs';
+import { rebrandDist, shipLicence, BRAND, sidewaysPhone, sharpGlobe, rebrand, LAYER_CHECK_CSS, PHONE_HELP_JS } from '../../ops/deploy/rebrand-dist.mjs';
 
 test('changed assets and every file pointing at them get new names; untouched files keep theirs', () => {
   const d = mkdtempSync(join(tmpdir(), 'rb-'));
@@ -313,7 +313,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-animal-kept*/ /*ga-wild-zoom*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-no-empty-brief*/';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-no-empty-brief*/';
 
 test('weak layers: sharp overlay tiles; the engine still has them', () => {
   const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
@@ -398,7 +398,7 @@ test('phone layer list swipes: the inner list must not hold the swipe', async ()
 test('phone help: no welcome card, Close is our only button on the map and presses the open panel tab, history is left alone', async () => {
   const { PHONE_HELP_JS } = await import('../../ops/deploy/rebrand-dist.mjs');
   const stored = {}, made = {}, clicked = [];
-  const document = { body: { getAttribute: () => 'layers', appendChild() {} }, createElement: () => ({ addEventListener(t, f) { made[this.id] = f; } }), querySelector: (q) => ({ click: () => clicked.push(q), getAttribute: () => 'false' }) };
+  const document = { addEventListener() {}, body: { getAttribute: () => 'layers', appendChild() {} }, createElement: () => ({ addEventListener(t, f) { made[this.id] = f; } }), querySelector: (q) => ({ click: () => clicked.push(q), getAttribute: () => 'false' }) };
   new Function('location', 'document', 'sessionStorage', 'setInterval', 'Cesium', PHONE_HELP_JS)({ search: '' }, document, { setItem: (k, v) => { stored[k] = v; } }, () => {}, {});
   const gev = readFileSync(new URL('../../gev/src/firstRunExperience.js', import.meta.url), 'utf8');
   assert.ok(Object.keys(stored).length === 1 && Object.keys(stored).every((k) => gev.includes(`'${k}'`)), 'the engine still reads that key');
@@ -732,7 +732,7 @@ test('on a phone a tapped thing is not hidden behind its own card: the map slide
   assert.match(gev('src/ui/mobileShell.js'), /writeVar\('--mobile-sheet-cover', `\$\{Math\.round\(cover\)\}px`\)/);
 });
 
-test('a tapped animal keeps its card: the click that ends the tap, or one in the panel, does not close it; the X and any other click do', () => {
+test('a tapped animal keeps its card: the click that ends the tap, or one in the panel, a tab or the layer list, does not close it; the X and any other click do', () => {
   // the engine's outside-click rule, as built
   const built = '(P=>{var q;if(!l.value||c.contains(P.target))return;const B=In(n);B&&(P.target===B||(q=B.contains)!=null&&q.call(B,P.target))||e.clearSightingSelection()})';
   const run = (code, nearest) => {
@@ -744,13 +744,53 @@ test('a tapped animal keeps its card: the click that ends the tap, or one in the
   assert.equal(run(built, '#mobile-sheet-backdrop'), true); // the engine's fault
   const ours = rebrand(built);
   assert.equal(run(ours, '#mobile-sheet-backdrop'), false);
-  assert.equal(run(ours, '#right-context-rail'), false);
+  for (const kept of ['#right-context-rail', '#mobile-tab-bar', '#left-panel-stack']) { assert.equal(run(built, kept), true); assert.equal(run(ours, kept), false, kept); }
   assert.equal(run(ours, '.entity-card__close'), true);
   assert.equal(run(ours, null), true);
   const gev = (p) => readFileSync(new URL('../../gev/' + p, import.meta.url), 'utf8');
   assert.match(gev('src/ui/wildlifeSightingCard.js'), /if \(!selected\.value \|\| host\.contains\(event\.target\)\) return;/);
   assert.match(gev('src/ui/mobileShell.js'), /target\?\.id === 'mobile-sheet-backdrop'/);
+  assert.match(gev('src/ui/views/panels/PhoneTabBar.vue'), /<nav id="mobile-tab-bar"/);
+  assert.match(gev('src/ui/mobileShell.js'), /'left-panel-stack', 'right-context-rail'/);
   assert.match(gev('src/ui/views/panels/EntityCard.vue'), /class="entity-card__close"/);
+});
+
+test('on a phone Radio and Space Missions leave the Layers list open; from the search box, or on a desktop, their panel still opens', () => {
+  // the engine's two callers, as built
+  const radio = '{var o,s,c;this.actions.setPanelCollapsed(`global-context-panel`,!1,{explicit:!0}),(o=(s=this.actions).revealPanel)==null||o.call(s,`global-context-panel`),(c=globalThis.document)==null||c.dispatchEvent(new CustomEvent(`gev:radio-show-stations`))}';
+  const missions = '({showMissions:e=>{var t,n;this.setPanelCollapsed(`global-context-panel`,!1,{explicit:!0}),this.revealPanel(`global-context-panel`),(t=globalThis.document)==null||(n=t.dispatchEvent)==null||n.call(t,new CustomEvent(`gev:context-missions`,{detail:e}))}})';
+  const opens = (code, sheet, detail) => {
+    let opened = false, told = false;
+    const revealPanel = () => { opened = true; }, setPanelCollapsed = () => {}, document = { body: { dataset: { mobileSheet: sheet } }, dispatchEvent: () => { told = true; } };
+    const self = { actions: { setPanelCollapsed, revealPanel }, setPanelCollapsed, revealPanel };
+    const made = new Function('document', 'globalThis', 'CustomEvent', code[0] === '(' ? 'return ' + code : code).call(self, document, { document }, class {});
+    made?.showMissions(detail);
+    assert.ok(told, 'the panel is still told what to show');
+    return opened;
+  };
+  assert.equal(opens(radio, 'layers'), true); // the engine's fault
+  assert.equal(opens(missions, 'layers', { keepFollow: true }), true);
+  for (const code of [radio, missions]) {
+    assert.equal(opens(rebrand(code), 'layers', { keepFollow: true }), false);
+    assert.equal(opens(rebrand(code), undefined, { keepFollow: true }), true);
+  }
+  assert.equal(opens(rebrand(missions), 'layers', { keepFollow: false }), true, 'a launch tapped on the globe opens its card');
+});
+
+test('on a phone the panel opens at the playing station or the missions, not at flight counts above them', () => {
+  const heard = {}, asked = [], scrolled = [];
+  const document = { addEventListener: (type, f) => { heard[type] = f; }, body: { appendChild() {} }, createElement: () => ({ addEventListener() {} }), querySelector: (q) => { asked.push(q); return { scrollIntoView: (o) => scrolled.push(o.block) }; } };
+  new Function('location', 'document', 'sessionStorage', 'setTimeout', 'globalThis', 'Cesium', PHONE_HELP_JS)({ search: '' }, document, { setItem() {} }, (f) => f(), {}, {});
+  for (const event of ['gev:radio-selected', 'gev:radio-show-stations', 'gev:context-missions']) heard[event]();
+  assert.deepEqual(scrolled, ['start', 'start', 'start']);
+  assert.deepEqual(asked.map((q) => q.split(' ').pop()), ['.radio-stations', '.radio-stations', '.nearby-missions']);
+  assert.ok(asked.every((q) => q.startsWith('body.mobile-shell[data-mobile-sheet="context"] ')), 'never on a desktop, nor under the Layers list');
+  const gev = (p) => readFileSync(new URL('../../gev/' + p, import.meta.url), 'utf8');
+  assert.match(gev('src/layers/radio/interaction.js'), /'gev:radio-selected'/);
+  assert.match(gev('src/ui/contextLayerChanges.js'), /'gev:radio-show-stations'/);
+  assert.match(gev('src/ui/contextEvents.js'), /'gev:context-missions'/);
+  assert.match(gev('src/ui/views/panels/RadioStations.vue'), /class="radio-stations"/);
+  assert.match(gev('src/ui/views/panels/NearbyMissions.vue'), /class="nearby-missions"/);
 });
 
 test('wildlife from far out says zoom in, not "84,923 sightings in view" over a globe with one pin; closer the count stays', () => {

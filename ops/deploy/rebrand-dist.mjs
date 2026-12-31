@@ -101,10 +101,13 @@ for (const [old, now] of [['Loading Google 3D Tiles', 'Loading the map...'], ['I
 BRAND.push([/(basin:([\w$]+)\((["'`])Basin\3\),value:\2\()(["'`])Index\4\)/g, '$1"Reading"/*ga-reading*/)']);
 BRAND.push([/\b([\w$]+)>0&&\1<=([\w$.]+)\?\1\/2:0(?=\})/g, 'document.body.dataset.mobileSheet!=="context"&&$1>0&&$1<=$2?$1/2:0/*ga-map-above-sheet*/']); // with a card open LAYER_CHECK_CSS moves the whole map instead
 // 12-30: on a phone, tapping an animal opens the Context sheet under the finger; the tap's own click then lands on the sheet's backdrop, and the engine's
-// animal card took any click off the map as "close", so the panel said Nothing selected. A click on the backdrop or in the panel now keeps the animal; the card's X (no id) still closes it.
-BRAND.push([/if\(!([\w$]+)\.value\|\|([\w$]+)\.contains\(([\w$]+)\.target\)\)return;(?=[^}]{0,160}\.clearSightingSelection\(\)\})/g, 'if(!$1.value||$2.contains($3.target)||$3.target.closest?.(".entity-card__close,#mobile-sheet-backdrop,#right-context-rail")?.id/*ga-animal-kept*/)return;']);
+// animal card took any click off the map as "close", so the panel said Nothing selected. A click on the backdrop, a panel or a tab now keeps the animal; the card's X (no id) still closes it.
+BRAND.push([/if\(!([\w$]+)\.value\|\|([\w$]+)\.contains\(([\w$]+)\.target\)\)return;(?=[^}]{0,160}\.clearSightingSelection\(\)\})/g, 'if(!$1.value||$2.contains($3.target)||$3.target.closest?.(".entity-card__close,#mobile-sheet-backdrop,#right-context-rail,#mobile-tab-bar,#left-panel-stack")?.id/*ga-animal-kept*/)return;']);
 // 12-30: search offered "Directions, Turn on" first, and picking it did nothing: the engine switches the layer straight off again without a route and opened the From and To form for voice only. A person now gets the form too.
 BRAND.push([/(\.liveRun\((["'\x60])directions\2\)&&\([\w$]+\(\)\.catch\(\(\)=>\{\}\),)([\w$]+)\.origin===(["'\x60])voice\4&&/g, '$1/^(voice|user)$$/.test($3.origin)/*ga-directions-form*/&&']);
+// 12-30: on a phone, switching Radio or Space Missions on in the Layers list threw the visitor out to Context. The list stays open, as for every other layer; a launch tapped on the globe still opens its card.
+BRAND.push([/(\(([\w$]+)=\(([\w$]+)=this\.actions\)\.revealPanel\)==null)(\|\|\2\.call\(\3,(["'`])global-context-panel\5\),)(?=[^;]{0,90}gev:radio-show-stations)/g, '$1||document.body.dataset.mobileSheet==="layers"/*ga-list-stays-radio*/$4']);
+BRAND.push([/(showMissions:([\w$]+)=>\{[^}]{0,120}\}\),)(this\.revealPanel\((["'`])global-context-panel\4\),)/g, '$1$2?.keepFollow!==!1&&document.body.dataset.mobileSheet==="layers"/*ga-list-stays-missions*/||$3']);
 // 12-30: from the start screen the wildlife row said "84,923 sightings in view" over a globe with one pin. The engine has "Zoom in for local sightings" for this, but asks for
 // no query, and far out there is always one. It now also shows in the engine's own far-out band (over 3,000 km), with the plain number.
 BRAND.push([/!([\w$]+)\.query&&([\w$]+\(\1\.viewer\)>[\w$.]+\?\()([\w$]+)(\.status=(["'`])zoom-in\5,)/g, '(!$1.query||$1.band==="global"/*ga-wild-zoom*/)&&$2$3.countLabel="",$3$4']);
@@ -277,6 +280,9 @@ export const PHONE_HELP_JS = `(() => {
   };
   try { if (!/[?&]welcome=1/.test(location.search)) sessionStorage.setItem('gev:first-run-mission-session:v1', 'dismissed'); } catch {}
   const start = () => {
+    // ga-in-sight (12-30): on a phone the panel opened at its top, flight counts, with the playing station or the missions far below. Once it has drawn, bring them up.
+    for (const [event, part] of [['gev:radio-selected', '.radio-stations'], ['gev:radio-show-stations', '.radio-stations'], ['gev:context-missions', '.nearby-missions']])
+      document.addEventListener(event, () => setTimeout(() => document.querySelector('body.mobile-shell[data-mobile-sheet="context"] .view-context ' + part)?.scrollIntoView({ block: 'start' }), 400));
     const make = (id, text, act) => { const b = document.createElement('button'); b.id = id; b.type = 'button'; b.textContent = text; b.addEventListener('click', act); document.body.appendChild(b); return b; };
     make('ga-close', '\\u2715 Close', () => { document.querySelector('button[data-mobile-sheet="' + document.body.getAttribute('data-mobile-sheet') + '"]')?.click(); });
   };
