@@ -74,12 +74,12 @@ test('a refusal behind full or stale rows is still named; a military 502 is not 
 });
 
 // 12-31: the only watch on empty layers since the hourly feed-watch went. Run as production.yml runs it, against a small server of our own.
-test('the script asks all eight feeds and goes red for one empty feed', async () => {
+test('the script asks all eight feeds and goes red for one that is empty, broken, refused or silent', async () => {
   const rows = (n) => Array(n).fill({});
   const full = { flights: { time: Date.now() / 1000, states: rows(500) }, vessels: { rows: rows(500) }, military: { ac: rows(1) }, 'drone-airspace': { rows: rows(1) }, shipwrecks: { records: rows(1) }, 'radio/stations': { stations: rows(1) },
     'layer-counts': { counts: [{ layerId: 'cctv', count: 9000 }, { layerId: 'local-firms', count: 1 }], warming: [] } };
   let bodies;
-  const server = createServer((q, r) => { const b = bodies[q.url.replace('/api/', '')]; r.statusCode = b ? 200 : 404; r.end(JSON.stringify(b ?? {})); }).listen(0, '127.0.0.1');
+  const server = createServer((q, r) => { const b = bodies[q.url.replace('/api/', '')]; if (b === 'closed') return q.socket.destroy(); r.writeHead(b?.http ?? (b ? 200 : 404), b?.headers); r.end(JSON.stringify(b ?? {})); }).listen(0, '127.0.0.1');
   await once(server, 'listening');
   const run = async (over) => {
     bodies = { ...full, ...over };
@@ -88,10 +88,14 @@ test('the script asks all eight feeds and goes red for one empty feed', async ()
     const [code] = await once(child, 'close');
     return { code, lines: [...out.matchAll(/FEED (\w+) (\w+):/g)].map((m) => `${m[2]} ${m[1]}`).sort() };
   };
-  const all = (bad) => ['airspace', 'cameras', 'fires', 'flights', 'military', 'radio', 'shipwrecks', 'vessels'].map((n) => `${n} ${n === bad ? 'FAIL' : 'OK'}`);
+  const all = (bad, word = 'FAIL') => ['airspace', 'cameras', 'fires', 'flights', 'military', 'radio', 'shipwrecks', 'vessels'].map((n) => `${n} ${n === bad ? word : 'OK'}`);
   try {
     assert.deepEqual(await run({}), { code: 0, lines: all() });
     assert.deepEqual(await run({ 'radio/stations': { stations: [] } }), { code: 1, lines: all('radio') });
+    assert.deepEqual(await run({ military: { http: 502 } }), { code: 1, lines: all('military') });
+    assert.deepEqual(await run({ shipwrecks: { http: 429 } }), { code: 1, lines: all('shipwrecks') });
+    assert.deepEqual(await run({ vessels: 'closed' }), { code: 1, lines: all('vessels') });
+    assert.deepEqual(await run({ military: { ac: rows(1), headers: { 'x-ads-b-upstream-status': '429' } } }), { code: 0, lines: all('military', 'REFUSED') }, 'full rows behind a refusal: named, not red');
   } finally { server.close(); }
 });
 

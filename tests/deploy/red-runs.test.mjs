@@ -24,6 +24,15 @@ test('missing Cloudflare secrets fail production instead of skipping it', () => 
 // from gate-steps.test.mjs (12-12): licence, noindex and brand gates stand before or right after a deploy; none may be dropped or fail quietly
 test('every deploy gate is in production, and no step of the deploy job hides a failure', () => {
   const deploy = /\n  deploy:\n[\s\S]*?(?=\n  [\w-]+:\n)/.exec(read('production.yml'))[0].replace(/^\s*#.*$/gm, '');
-  for (const g of ['tests/immutability/check.mjs', 'tests/licensing/licensing.test.mjs', 'ops/lint/preflight.mjs', 'ops/harness/page-gate.mjs site/dist', 'ops/harness/deploy-noindex.mjs', 'https://www.godsatlas.com/', 'ops/deploy/live-check.mjs https://godsatlas.com']) assert.ok(deploy.includes(g), g);
+  // each gate is a step's whole command: nothing before it (echo, exit 0) and nothing after it (|| true)
+  const runs = [...deploy.matchAll(/^( *)(?:- )?run: (?:\|\n((?:\1  .*\n|\n)+)|(.*))/gm)].map((m) => (m[2] ?? m[3]).split('\n').map((l) => l.trim()).filter(Boolean).join('\n'));
+  for (const g of [
+    'node tests/immutability/check.mjs\nnode --test tests/licensing/licensing.test.mjs\nnode ops/lint/preflight.mjs',
+    'node ops/harness/page-gate.mjs site/dist',
+    'node ops/harness/deploy-noindex.mjs site/dist-deploy "$LAUNCH"',
+    'for U in https://godsatlas.com/ https://www.godsatlas.com/; do\ncurl -sSf --retry 5 --retry-delay 20 --retry-all-errors --max-time 30 -o /dev/null "$U"\necho "OK $U"\ndone',
+    'node --test tests/deploy/live-check.test.mjs && node ops/deploy/live-check.mjs https://godsatlas.com',
+  ]) assert.ok(runs.includes(g), g);
+  assert.doesNotMatch(deploy, /^ {6,}(- )?(if|shell):/m, 'no gate is switched off or run in a shell that carries on');
   assert.doesNotMatch(deploy, /continue-on-error/);
 });

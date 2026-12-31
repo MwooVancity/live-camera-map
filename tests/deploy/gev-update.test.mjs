@@ -43,6 +43,7 @@ test('the gev-update report names each fault and goes red; all well is green', (
   const step = y.slice(y.indexOf('      - name: Report'));
   for (const [v, id] of [['TERMS', 'terms'], ['TESTS', 'tests'], ['SERVER', 'server']]) assert.ok(step.includes(`${v}: \${{ steps.${id}.outcome }}`), v);
   assert.doesNotMatch(step, /continue-on-error/);
+  assert.deepEqual(step.match(/^ *if:.*$/gm), ['        if: ${{ !cancelled() && steps.pick.outputs.new }}'], 'the report runs after any failed check');
   const script = step.slice(step.indexOf('run: |\n') + 7).replace(/^ {10}/gm, '');
   const report = (over = {}, days = 6, leak = '') => {
     const temp = mkdtempSync(join(tmpdir(), 'gevr-'));
@@ -53,9 +54,8 @@ test('the gev-update report names each fault and goes red; all well is green', (
     return `${r.status} ${r.stdout.match(/Problems:(.*)/)?.[1]}`;
   };
   assert.equal(report(), '0  none');
-  for (const bad of ['failure', 'cancelled', 'skipped', '']) assert.match(report({ TERMS: bad }), /^1  terms\(/, bad);
-  assert.match(report({ TESTS: 'failure' }), /^1  tests$/);
-  assert.match(report({ SERVER: 'failure' }), /^1  server\(/);
+  for (const [v, says] of [['TERMS', /^1  terms\(/], ['TESTS', /^1  tests$/], ['SERVER', /^1  server\(/]])
+    for (const bad of ['failure', 'cancelled', 'skipped', '']) assert.match(report({ [v]: bad }), says, `${v} ${bad}`);
   assert.match(report({}, 6, 'old name on screen'), /^1  brand\(old name on screen\)/);
   assert.match(report({}, 8), /^1  old\(/);
 });
