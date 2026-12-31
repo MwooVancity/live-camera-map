@@ -25,7 +25,7 @@ layers or pages (plan.md item 7b is the one exception); only broken, legal or se
    d. After every engine update, look at each of our fixes beside the untouched engine: fixed upstream or matching nothing = deleted the same day.
    e. Found bugs are worked one by one, worst first, in a written list. Done = a picture of it right on the live site. None is skipped or dropped without a reason Mike can read. "Tested" names the layer and the picture.
    f. Audits use Anthropic's own skills only: webapp-testing, design-critique, accessibility-review, ux-copy, debug (github.com/anthropics).
-   Never block an engine update.
+   An engine update reaches visitors only after Claude has used it on the map (Mike 12-30; replaces "never block an engine update"). gev-update is switched off on GitHub until it only reports.
 7. plan.md is yours to run: add, delete, trim, edit, re-order so Next is in the order you judge smartest (deadlines, go-live blockers, the rest).
    Do it at session start and after every batch, without asking. Never drop an OWNER item or an open engine fault. Deleted text stays in git history.
 
