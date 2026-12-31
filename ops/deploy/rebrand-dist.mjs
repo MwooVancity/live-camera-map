@@ -268,6 +268,10 @@ BRAND.push(
 // The same words now also show in the engine's own notice, for 6 seconds. It is asked from outside the reading function, where the short name of the page's own controls means something else.
 BRAND.push([/\|\|([\w$]+)\(([\w$]+\(([\w$]+)\))\),\3\}(?=function [\w$]+\([\w$]+\)\{return [\w$]+\(\)\?new Promise\([\w$]+=>\{[\w$]+=\{overLimit:[^{}]*\}[^{}]*\}\):[^{}]*\}function [\w$]+\(\)\{var [\w$,]+;([\w$]+)==null\|\|\([\w$]+=\4\.setPanelCollapsed\))/g,
   '||($1($2),gaTold($3,$2)),$3}function gaTold(gaFiles,gaText){gaFiles.some(gaFile=>!gaFile.ok&&!gaFile.cancelled)&&$4?._feedback?._toast?.show(gaText,{durationMs:6e3})/*ga-import-error*/}']);
+// 12-31 (repo: gev/src/render/cesium/cameraInput.js suspend): a tool that drags on the map (a drawn box or outline, the imagery box, a camera's handles) holds the camera still, but the hold ended with the drag
+// still in Cesium's memory, so a quick drag then threw the map on as if it had been a pan. A hold that ends now forgets the movement made under it, as the engine does after its own anchored zoom.
+BRAND.push([/(\.screenSpaceCameraController,[\w$]+\)\},[\w$]+\.set\(([\w$]+),[\w$]+\)\}[\w$]+\.users\+=1;let )([\w$]+)(=[\w$]+,[\w$]+=new Set[^;]*;return\{suspend\([\s\S]{0,200}?&&\3\.holds\.delete\([\w$]+\))(?=\})/g,
+  '$1gaStill=()=>{let gaSeen=$2.screenSpaceCameraController?._aggregator;gaSeen?._lastMovement&&(gaSeen.reset(),Object.values(gaSeen._lastMovement).forEach(gaMove=>{gaMove.valid=!1}))},$3$4&&gaStill()/*ga-no-throw*/']);
 // Credits worded as each provider's row in data/source-permissions.json asks (inbox audit 12-24). The credit text is in backticks in the built script.
 BRAND.push(
   // OpenStreetMap: on the Streets view its credit sat only in the closed drawer; put it on the map line, as Esri's is
@@ -427,6 +431,42 @@ export const PHONE_HELP_JS = `(() => {
 // 12-30: a tapped name or pin at the top of a phone screen opens its card, and our Close button then appears under that same finger: the tap's own click closed the card again.
 // It appears 0.4 s after the card.
 export const PHONE_HELP_CSS = '@keyframes ga-late{from,to{visibility:hidden}}body.mobile-shell[data-mobile-sheet] #ga-close{animation:ga-late .4s}#ga-close{display:none;position:fixed;z-index:2000;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #fff6;background:#000d;color:#fff;font:600 15px/20px sans-serif}body.mobile-shell[data-mobile-sheet] #ga-close{display:block;left:12px;top:88px}@media (max-height:500px){body.mobile-shell[data-mobile-sheet] #ga-close{left:auto;right:12px;top:4px}}:is(.ui-embed,.cockpit-mode,.scene-playback-mode,.recording-mode,.ui-clean-view,.stories-mode) #ga-close{display:none!important}body:has(#loading-screen:not(.hidden),#locale-picker.is-open,#gev-omnibar.has-results,.omnibar-has-results) #ga-close{display:none!important}@media (min-height:501px){html[dir=rtl] body.mobile-shell #ga-close{left:auto;right:12px}}';
+// 12-31 Draw on a phone (repo: gev/src/annotations/drawTool.js finishes on Enter or a double click, cancels on Esc, and its hint sits in the sheet): a finger could draw but never finish, undo or cancel,
+// and the first tap beside the sheet only closed it. While Draw is on, a bar on the map says what to do and has the three buttons, and the map above the sheet takes the taps.
+// Under Layers and More the map takes no taps and the bar would lie on Close, Privacy and Contact: it waits until that panel is closed.
+// The name of a finished shape slides up with the map (ours: LAYER_CHECK_CSS moves the map and left that one label behind, 200 px from its shape).
+export const PHONE_DRAW_JS = `(() => {
+  if (typeof Cesium === 'undefined') return;
+  const NEXT = { area: ['Tap 3 points on the map', 'Tap 2 more points', 'Tap 1 more point'], line: ['Tap 2 points on the map', 'Tap 1 more point'], rect: ['Drag a box, or tap two corners', 'Tap the opposite corner'], free: ['Draw around the area with your finger'], pin: ['Tap where the point goes'] };
+  let bar, timer, said, refused = 0; // said: what we wrote, not what is on the page, so a browser translation of it stays
+  const tool = () => window.__gevDrawTool;
+  const say = () => {
+    const d = tool(), n = d?.session?.vertices.length ?? 0, next = NEXT[d?.shape]?.[n], drag = /^(rect|free)$/.test(d?.shape);
+    if (refused !== n) refused = 0;
+    const [line, undo, finish] = bar.children, text = refused ? 'No shape yet: tap a point further away' : next || (drag ? 'Lift your finger to finish' : d?.shape === 'pin' ? 'Tap Finish, or tap another spot' : 'Tap Finish, or add more points');
+    if (said !== text) line.textContent = said = text;
+    undo.hidden = drag || !n; finish.hidden = drag || !!next;
+  };
+  const DO = {
+    Undo: () => document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Backspace', bubbles: true, cancelable: true })),
+    Finish: async () => { const d = tool(), n = d.session.vertices.length; if (!(await d.finish()) && d.active) { refused = n; say(); } },
+    Cancel: () => tool().setActive(false),
+  };
+  const build = () => {
+    bar = document.createElement('div'); bar.id = 'ga-draw';
+    const line = document.createElement('p'); line.setAttribute('role', 'status'); bar.append(line);
+    for (const name of ['Undo', 'Finish', 'Cancel']) { const b = document.createElement('button'); b.type = 'button'; b.textContent = name; b.dataset.do = name; b.addEventListener('click', () => { DO[name](); say(); }); bar.append(b); }
+    document.body.append(bar);
+  };
+  const follow = () => {
+    const on = document.body.classList.contains('gev-drawing');
+    if (on && !timer) { if (!bar) build(); say(); timer = setInterval(say, 200); } else if (!on && timer) { clearInterval(timer); timer = 0; refused = 0; }
+  };
+  const start = () => new MutationObserver(follow).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  if (document.body) start(); else addEventListener('DOMContentLoaded', start);
+})();
+`;
+export const PHONE_DRAW_CSS = '#ga-draw{display:none}body.mobile-shell.gev-drawing #ga-draw{position:fixed;z-index:158;left:50%;bottom:156px;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;padding:10px 12px;border-radius:16px;background:#000d;color:#fff;font:15px/20px sans-serif}#ga-draw p{flex:1 1 auto;align-self:center;margin:0;text-align:center}#ga-draw button{min-height:44px;min-width:84px;padding:0 14px;border-radius:22px;border:1px solid #fff6;background:#222;color:#fff;font:600 15px/20px sans-serif}#ga-draw button[hidden]{display:none}#ga-draw [data-do=Finish]{background:#2bff88;border-color:#2bff88;color:#000}@media (min-height:501px){#ga-draw:has([data-do=Finish]:not([hidden])) p{flex-basis:100%}}body.mobile-shell.gev-drawing[data-mobile-sheet] #ga-draw{bottom:calc(var(--mobile-sheet-cover,0px) + 44px)}body.mobile-shell.gev-drawing[data-mobile-sheet="context"] #mobile-sheet-backdrop{visibility:hidden;transition:none}body.mobile-shell #draw-hint{display:none}body.mobile-shell[data-mobile-sheet="context"] .gev-screen-whiteboard{translate:0 calc(var(--mobile-sheet-cover,0px)/-2)}body.mobile-shell:is([data-mobile-sheet="layers"],[data-mobile-sheet="more"]) #ga-draw{display:none}';
 // owner 12-29 ("build a button for all the layers maybe"): one button on the map; each tap opens the next layer where it looks best.
 export const TOUR_JS = readFileSync(new URL('./ga-tour.js', import.meta.url), 'utf8');
 // Mike 12-30: visits also show in Google Analytics; the site's text pages carry the same file (site/src/layouts/Base.astro).
@@ -502,12 +542,13 @@ export function rebrandDist(dir) {
   const index = join(dir, 'index.html');
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
-    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${PHONE_HELP_CSS}${PHONE_TAP_SIZE}${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${STORIES_PHONE}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${READABLE_DIM}${CREDITS_PANEL}${OUR_MARK}${PRIVACY_CSS}${ABOUT_CSS}${PHONE_CUTS}${LAYER_CHECK_CSS}${EMPTY_BRIEF}${FAILED_NAMES_CSS}${RIDE_CORNER}${TOUR_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
+    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${PHONE_HELP_CSS}${PHONE_TAP_SIZE}${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${STORIES_PHONE}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${READABLE_DIM}${CREDITS_PANEL}${OUR_MARK}${PRIVACY_CSS}${ABOUT_CSS}${PHONE_CUTS}${LAYER_CHECK_CSS}${EMPTY_BRIEF}${FAILED_NAMES_CSS}${PHONE_DRAW_CSS}${RIDE_CORNER}${TOUR_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
     else if (!html.includes('id="ga-no-voice"')) console.warn('rebrand-dist: index.html has no </head>; the AI buttons are NOT hidden');
   }
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
     writeFileSync(join(dir, PHONE_HELP_FILE), PHONE_HELP_JS);
+    appendFileSync(join(dir, PHONE_HELP_FILE), PHONE_DRAW_JS);
     appendFileSync(join(dir, PHONE_HELP_FILE), TOUR_JS);
     appendFileSync(join(dir, PHONE_HELP_FILE), VISITS_JS);
     writeFileSync(join(dir, 'robots.txt'), ROBOTS_TXT);

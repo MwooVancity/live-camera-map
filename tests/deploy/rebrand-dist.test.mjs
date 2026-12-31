@@ -335,7 +335,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-air-card*/ globalThis.gaCard= /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
+const LANDED = '#ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-air-card*/ globalThis.gaCard= /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
 
 test('S2 GhostMaps: no undated event under 7D, signs shrink far out', () => {
   const load = new Function('d', 'e', 'out', rebrand('e.features.forEach((e,n)=>{let a=d(e.description),o=(a==null?void 0:a.atMs)??null;out.push(o)})'));
@@ -1465,4 +1465,49 @@ test('a file that cannot be read says so on the map; a good or cancelled one doe
   assert.deepEqual(told(ours, [{ name: 'good.kml', ok: true }]), []);
   assert.deepEqual(told(ours, [{ name: 'big.kml', ok: false, cancelled: true }]), []);
   assert.deepEqual(told(ours, [bad], true), []);
+});
+
+test('Draw on a phone: the bar tells the next step, and Undo, Finish and Cancel do it; the map beside the sheet takes the taps', async () => {
+  const { PHONE_DRAW_JS, PHONE_DRAW_CSS } = await import('../../ops/deploy/rebrand-dist.mjs');
+  let changed, tick, stopped = 0; const keys = [], classes = new Set(), made = [];
+  const element = () => { const e = { children: [], dataset: {}, on: {}, append(c) { this.children.push(c); }, setAttribute() {}, addEventListener(t, f) { this.on[t] = f; } }; made.push(e); return e; };
+  const body = { classList: { contains: (c) => classes.has(c) }, append() {}, dispatchEvent: (e) => keys.push(e.key) };
+  const tool = { active: true, shape: 'area', session: { vertices: [] }, finish: async () => null, setActive(on) { this.active = on; } };
+  new Function('Cesium', 'window', 'document', 'KeyboardEvent', 'MutationObserver', 'setInterval', 'clearInterval', PHONE_DRAW_JS)({}, { __gevDrawTool: tool }, { body, createElement: element },
+    class { constructor(type, init) { this.key = init.key; } }, class { constructor(f) { changed = f; } observe() {} }, (f) => { tick = f; return 1; }, () => { stopped++; });
+  changed(); assert.equal(made.length, 0, 'nothing on the map until Draw is on');
+  classes.add('gev-drawing'); changed();
+  const [line, undo, finish, cancel] = made[0].children;
+  const at = (shape, n) => { tool.shape = shape; tool.session.vertices = Array(n).fill(0); tick(); return [line.textContent, !undo.hidden, !finish.hidden]; };
+  assert.deepEqual(at('area', 0), ['Tap 3 points on the map', false, false]);
+  assert.deepEqual(at('area', 2), ['Tap 1 more point', true, false]);
+  assert.deepEqual(at('area', 3), ['Tap Finish, or add more points', true, true]);
+  assert.deepEqual(at('line', 2), ['Tap Finish, or add more points', true, true]);
+  assert.deepEqual(at('pin', 1), ['Tap Finish, or tap another spot', true, true]);
+  assert.deepEqual(at('rect', 1), ['Tap the opposite corner', false, false]);
+  assert.deepEqual(at('free', 9), ['Lift your finger to finish', false, false]);
+  line.textContent = 'translated'; tick(); assert.equal(line.textContent, 'translated', 'a page translated by the browser is not written over five times a second');
+  at('area', 3); undo.on.click(); assert.deepEqual(keys, ['Backspace']);
+  finish.on.click(); await new Promise((r) => setTimeout(r)); assert.match(line.textContent, /^No shape yet/, 'a shape the engine refuses is not silent');
+  assert.equal(at('area', 4)[0], 'Tap Finish, or add more points');
+  cancel.on.click(); assert.equal(tool.active, false);
+  classes.clear(); changed(); assert.equal(stopped, 1, 'no timer left running');
+  assert.ok(readFileSync(new URL('../../ops/deploy/rebrand-dist.mjs', import.meta.url), 'utf8').includes('${PHONE_DRAW_CSS}'), 'the page gets it');
+  assert.match(PHONE_DRAW_CSS, /^#ga-draw\{display:none\}body\.mobile-shell\.gev-drawing #ga-draw\{/, 'never on a desktop');
+  assert.match(PHONE_DRAW_CSS, /body\.mobile-shell\.gev-drawing\[data-mobile-sheet="context"\] #mobile-sheet-backdrop\{visibility:hidden;transition:none\}/);
+  assert.match(PHONE_DRAW_CSS, /body\.mobile-shell\[data-mobile-sheet="context"\] \.gev-screen-whiteboard\{translate:0 calc\(var\(--mobile-sheet-cover,0px\)\/-2\)\}/, 'a shape and its name slide together');
+  assert.ok(PHONE_DRAW_CSS.endsWith('body.mobile-shell:is([data-mobile-sheet="layers"],[data-mobile-sheet="more"]) #ga-draw{display:none}'), 'never on Close, Privacy and Contact; last, so it wins');
+});
+
+test('a drag on the map that held the camera (a drawn box) does not throw the map when it ends', () => {
+  // the engine's camera hold, as built
+  const built = 'function kr(e){let t=Dr.get(e);if(!t){let n=new Set;t={holds:n,users:0,restore:Or(e.screenSpaceCameraController,n)},Dr.set(e,t)}t.users+=1;let n=t,r=new Set,i=!1;return{suspend(e){if(i)return()=>{};let t={reason:String(e)};return n.holds.add(t),r.add(t),()=>{r.delete(t)&&n.holds.delete(t)}},get enabled(){return n.holds.size===0}}}';
+  const run = (code, aggregator) => { let resets = 0; if (aggregator) aggregator.reset = () => { resets++; };
+    const input = new Function('Dr', 'Or', `${code};return kr`)(new WeakMap(), () => () => {})({ screenSpaceCameraController: { _aggregator: aggregator } });
+    const release = input.suspend('draw'); assert.equal(input.enabled, false); release(); release(); assert.equal(input.enabled, true); return resets; };
+  const seen = () => ({ _lastMovement: { 0: { valid: true }, '0+1': { valid: true } } });
+  const before = seen(), after = seen();
+  assert.equal(run(built, before), 0); assert.equal(before._lastMovement[0].valid, true); // the engine's fault
+  assert.equal(run(rebrand(built), after), 1); assert.deepEqual(Object.values(after._lastMovement).map((m) => m.valid), [false, false]);
+  run(rebrand(built), undefined); // a renderer without that memory
 });

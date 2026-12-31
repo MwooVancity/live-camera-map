@@ -65,6 +65,9 @@ export const TARGETS = ['cockpit-position-readout', 'hud-bottom-right', 'sl-prov
 
 MUST.push('/*ga-camera-let-go*/', '/*ga-video-in-view*/', '/*ga-compass*/'); TARGETS.push('docked-view'); // a closed or left camera gives its video place back; the compass points north
 
+TARGETS.push('gev-drawing', '__gevDrawTool', 'gev-screen-whiteboard', 'draw-hint'); // Draw on a phone
+MUST_MATCH.push(/#ga-draw\{/, /id = 'ga-draw'/, /\/\*ga-no-throw\*\//); // a finger can finish a drawing; a quickly drawn box does not throw the map
+
 export function missingTargets(dir) {
   const engine = readdirSync(dir, { recursive: true }).map(String).filter((f) => /^assets.*\.(js|css)$/.test(f)).map((f) => readFileSync(join(dir, f), 'utf8')).join('\n');
   return TARGETS.filter((s) => !engine.includes(s)).map((s) => `style target gone from the engine: ${s}`);
