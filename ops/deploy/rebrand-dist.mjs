@@ -267,6 +267,9 @@ BRAND.push([/(\.minDt=-)60(?=,)/g, '$1300/*ga-no-standstill*/']);
 BRAND.push([/(\(([\w$]+),\{source:[\w$]+\([\w$]+,(["'`])Military aircraft\3\),observedAtMs:)/g, '$1$2.now>1e12?$2.now:/*ga-mil-time*/']);
 // 12-31: a tapped news pin opened a card with no link to the story, though the layer's own words promise one. The story and its link are on the News tab: a tapped pin now opens there; Fly to and Pin stay one tab away.
 BRAND.push([/(else [\w$]+\.select\(\{layerId:([\w$]+)\.layerId,id:[\w$]+,[^;]{0,200}?lon:\2\.longitude\}\))(?=\})/g, '$1,$2.layerId==="news"&&setTimeout(()=>globalThis.dispatchEvent(new CustomEvent("gev:context-show-view",{detail:{list:"news"}})))/*ga-news-link*/']);
+// 12-31 (repo: gev/src/layers/news/index.js:1625): a finger that lands just beside a news pin. The card reads the click with the engine's finger margin, the News layer read it without: the card opened on a pin
+// the layer never picked and showed its internal id (news:report:gdelt-1340495505~0~halo) with no story. Both now read the same click.
+BRAND.push([/(let ([\w$]+)=[\w$]+)\.topHit(?=,([\w$]+)=\2\?[\w$]+\(\2\):null;if\(typeof \3==(["'`])string\4&&\3\.startsWith\([\w$]+\)\)\{let\s?\[[\w$]+,[\w$]+\]=\3\.slice\([\w$]+\.length\)\.split\(\4~\4\))/g, '$1.hit/*ga-news-near*/']);
 // 12-31: news known only to a state or country stands on a random spot near its middle (a Kansas City story near Emporia) and nothing said so. The card now does.
 BRAND.push([/place:([\w$]+\(([\w$]+)\.place,80\))(?=,precision:[\w$]+\(\2\.precision,16\))/g, 'place:(at=>at&&/^(region|country)$/.test($2.precision)?"Somewhere in "+at:at)($1)/*ga-news-place*/']);
 // 12-31: Stories, a story picked from the list shows a PLAY button on the map, but the engine lets a map pin play only on its own second tap, so the first tap on PLAY did nothing. A tap on the picked story's pin now plays it.
