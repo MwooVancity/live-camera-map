@@ -361,6 +361,11 @@ test('a docked still picture says Snapshot, a playing video says live, footage o
 test('while a scene plays the STOP button stays in sight, alone and finger sized, never in embeds or Stories', async () => {
   const { SCENE_STOP } = await import('../../ops/deploy/rebrand-dist.mjs');
   for (const rule of SCENE_STOP.split('}').filter(Boolean)) assert.ok(rule.startsWith('body.scene-playback-mode:not(.ui-embed,.stories-mode) '), rule);
+  const rules = SCENE_STOP.replaceAll('body.scene-playback-mode:not(.ui-embed,.stories-mode) ', '').split('}');
+  assert.equal(rules[0], ':is(#left-panel-stack,#left-panel-stack>#scene-panel,#scene-panel>.scene-panel-inner,#scene-panel .scene-controls:has(#scene-stop-btn)){display:block!important;opacity:1!important;overflow:visible!important', 'every panel STOP sits in is shown again');
+  assert.equal(rules[1], ':is(#left-panel-stack>:not(#scene-panel),#scene-panel>:not(.scene-panel-inner),.scene-panel-inner>:not(:has(#scene-stop-btn)),.scene-controls>:not(#scene-stop-btn)){display:none!important', 'and nothing else in them');
+  assert.equal(rules[2], '#scene-stop-btn{visibility:visible!important;pointer-events:auto!important;position:fixed;z-index:2000;left:12px;top:calc(env(safe-area-inset-top) + 12px);min-width:88px;min-height:44px;background:#000d;color:#fff', 'on the screen, on top, readable');
+  assert.deepEqual(rules.slice(3), [''], 'no later rule takes it back');
   assert.match(SCENE_STOP, /#scene-stop-btn\{visibility:visible!important;pointer-events:auto!important;position:fixed;[^}]*min-height:44px/);
   assert.match(SCENE_STOP, /\.scene-controls>:not\(#scene-stop-btn\)\)\{display:none!important\}/);
   assert.ok(readFileSync(new URL('../../ops/deploy/rebrand-dist.mjs', import.meta.url), 'utf8').includes('${SCENE_STOP}'), 'the page gets it');
