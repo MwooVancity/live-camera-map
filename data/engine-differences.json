@@ -86,6 +86,7 @@
 "serve:models-one-day": {"reason":"safety","why":"the browser keeps 3D models and icon sheets for a day; the engine has every one (130+ files) checked again on each visit, all answered by our one small server; after an engine update an old model can show for up to a day"},
 "serve:ship-feed-name": {"reason":"licence","why":"ships come from Open Waters, which must be credited (data/source-permissions.json openwaters-ais); the engine would name its feed AISStream on the card"},
 "serve:https-and-headers": {"reason":"safety","why":"plain http is sent on to https, browsers are told to stay on https, and /api/ and every spare host are kept out of search"},
+"limit:media": {"reason":"safety","why":"camera video has no limit per visitor in the engine; ours is 300 requests a minute each, so one visitor cannot use up the server; our tighter limits on search, Overpass, Mapillary, bikes, news and air quality were removed 12-30, the engine has its own limit or stored answer for each"},
 "proxy:/api/air-quality/field": {"reason":"no-key","why":"no model field folder on the server"},
 "proxy:/api/gemini/chat": {"reason":"no-key","why":"paid AI key not set"},
 "proxy:/api/gemini/token": {"reason":"no-key","why":"paid AI key not set"},

@@ -285,18 +285,6 @@
       "basis": "static-boot",
       "reason": "public/icons and public/models (ISS and Tiangong glb, fleet): GEV project files, MIT; /events removed in session 4"
     },
-    "vite-modules": {
-      "basis": "static-boot",
-      "reason": "dev-server code the browser needs to boot; restricted data files carved out by deny; bhoteKoshiFloodPath.js is gap BK-1"
-    },
-    "src-boot": {
-      "basis": "static-boot",
-      "reason": "same route as vite-modules, boot probe"
-    },
-    "vite-virtual": {
-      "basis": "static-boot",
-      "reason": "Vite virtual helper modules (plugin-vue:export-helper) the app imports at boot; code, no data"
-    },
     "cctv-sources": {
       "basis": "enabled-source",
       "sourceIds": [
@@ -755,6 +743,10 @@
     "cctv-pictures-video": {
       "basis": "owner-open",
       "reason": "owner 2026-12-23 everything on; forbidden ids refused by the deny rules (data/proxy-allowlist.json deny)"
+    },
+    "cctv-media-close": {
+      "basis": "owner-open",
+      "reason": "gives a video place back to the engine; returns no camera data; forbidden ids refused by the deny rules"
     },
     "cctv-media-segments": {
       "basis": "owner-open",

@@ -21,24 +21,6 @@
   ],
   "deny": [
     {
-      "id": "deny-cctv-ground-heights",
-      "pattern": "^/src/data/local_data/cctv_ground_heights/",
-      "probe": "/src/data/local_data/cctv_ground_heights/cctv_ground_heights.json",
-      "reason": "CCTV ground heights, commercial status unknown = disabled (read from disk by the server, never needed over HTTP)"
-    },
-    {
-      "id": "deny-gev-test-fixtures",
-      "pattern": "^/src/data/fixtures/",
-      "probe": "/src/data/fixtures/ofm-austin-12-935-1686.pbf",
-      "reason": "GEV test fixtures (tile and feed captures, e.g. a proprietary TomTom tile); only unit tests read them, the app never fetches them (code review B15)"
-    },
-    {
-      "id": "deny-vite-id-paths",
-      "pattern": "^/@id/(?!__x00__)",
-      "probe": "/@id/src/data/local_data/telegeography_submarine_cables/cable-geo.json?import",
-      "reason": "Vite dev answers /@id/<file path> with that file, which walked around every deny rule (bug hunt 2026-11-29); only virtual modules (__x00__) are needed"
-    },
-    {
       "id": "deny-built-restricted-data",
       "pattern": "^/assets/(cctv_ground_heights)-[A-Za-z0-9_-]{8}[.](json|js)",
       "probe": "/assets/cctv_ground_heights-AAAAAAAA.json",
@@ -97,8 +79,8 @@
     },
     {
       "id": "root-assets",
-      "pattern": "^(/style\\.css|/ga-phone-help\\.js|/logo\\.svg|/location\\.svg|/mic\\.svg|/pin\\.svg|/visual-presets\\.svg|/manifest\\.webmanifest|/quebec-cameras\\.json|/LICENSE-engine\\.txt|/robots\\.txt|/favicon\\.ico)(\\?.*)?$",
-      "probe": "/style.css",
+      "pattern": "^(/ga-phone-help\\.js|/logo\\.svg|/location\\.svg|/mic\\.svg|/pin\\.svg|/visual-presets\\.svg|/manifest\\.webmanifest|/quebec-cameras\\.json|/LICENSE-engine\\.txt|/robots\\.txt)(\\?.*)?$",
+      "probe": "/logo.svg",
       "expect": [
         200
       ],
@@ -133,44 +115,6 @@
         "HEAD"
       ],
       "note": "/events/ is open for the one Bhote Koshi pack only (route bhote-koshi-events)"
-    },
-    {
-      "id": "vite-modules",
-      "pattern": "^/(@vite|@id|src|node_modules|server|build)/[A-Za-z0-9_@.+~=,/-]+(\\?.*)?$",
-      "probe": "/@vite/client",
-      "expect": [
-        200
-      ],
-      "methods": [
-        "GET",
-        "HEAD"
-      ],
-      "note": "dev-server source is public by design (session3-findings #2); no secret may be in the image. Restricted bundled DATA files under /src/data/local_data/ are carved out by `deny`; restricted bundled CODE modules (bhoteKoshiFloodPath.js) cannot be, the app imports them at boot (session4 gap BK-1)"
-    },
-    {
-      "id": "vite-virtual",
-      "pattern": "^/@id/__x00__[A-Za-z0-9_@.+~=,:/-]+(\\?.*)?$",
-      "probe": "/@id/__x00__plugin-vue:export-helper",
-      "expect": [
-        200
-      ],
-      "methods": [
-        "GET",
-        "HEAD"
-      ],
-      "note": "2026-12-06: Vite virtual modules carry a colon (plugin-vue:export-helper); without this the live map hung on its splash (403). Colon allowed only after /@id/__x00__."
-    },
-    {
-      "id": "src-boot",
-      "pattern": "^/(@vite|@id|src|node_modules|server|build)/[A-Za-z0-9_@.+~=,/-]+(\\?.*)?$",
-      "probe": "/src/main.js",
-      "expect": [
-        200
-      ],
-      "methods": [
-        "GET",
-        "HEAD"
-      ]
     },
     {
       "id": "cctv-sources",
@@ -837,6 +781,19 @@
         "GET",
         "HEAD"
       ]
+    },
+    {
+      "id": "cctv-media-close",
+      "pattern": "^/api/cctv/media/[A-Za-z0-9_.-]+(\\?.*)?$",
+      "probe": "/api/cctv/media/tfl-1?lease=0a1b2c3d-0000-4000-8000-000000000000",
+      "expect": [
+        204,
+        404
+      ],
+      "methods": [
+        "DELETE"
+      ],
+      "note": "12-30: the page closes a video with DELETE (gev/src/layers/cctv/videoPlayback.js release); the engine frees only the place whose random lease id is named"
     },
     {
       "id": "cctv-media-segments",

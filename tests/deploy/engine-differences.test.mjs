@@ -51,6 +51,7 @@ function configDifferences() {
   if (/\(models\|sprites\)\/" "public, max-age=/.test(conf)) out.push('serve:models-one-day');
   if (conf.includes('add_header X-Feed-Source')) out.push('serve:ship-feed-name');
   if (/return 301 https:|add_header (Strict-Transport-Security|X-Robots-Tag)/.test(conf)) out.push('serve:https-and-headers');
+  for (const [, zone] of read('ops/proxy/nginx.allowlist.conf').matchAll(/^\s*limit_req zone=(\w+)/gm)) out.push('limit:' + zone);
   if (read('ops/deploy/rebrand-dist.mjs').includes('shareTags(readFileSync(index')) out.push('owner:share-preview');
   if (read('ops/deploy/rebrand-dist.mjs').includes('${PHONE_TAP_SIZE}')) out.push('style:phone-tap-size');
   if (read('ops/deploy/rebrand-dist.mjs').includes('writeFileSync(join(dir, PHONE_HELP_FILE), PHONE_HELP_JS)')) out.push('owner:phone-help');

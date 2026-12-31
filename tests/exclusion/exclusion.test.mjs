@@ -51,7 +51,7 @@ function nginxAllows(m, method, uri) {
   if (m.hasDenyIf && nginxDenied(m, uri)) return false;
   return m.route.some((re) => re.test(`${method} ${uri}`));
 }
-// ---- JSON mirror (same logic as tests/security/methods.mjs) ----
+// ---- JSON mirror ----
 const nonCanonical = (p) => !p.startsWith('/') || /^[^?]*(%|\/\/|;|\\|[^ -~]|\/\.\.?(\/|\?|$))/.test(p);
 function jsonAllows(allow, method, p) {
   // routes marked percent carry % in the path (nginx exempts exactly these shapes)
@@ -138,7 +138,7 @@ export function checkExclusion({ nginxText, allow, map, perms, envText }) {
   const norm = (x) => x.replace(/\[\?\]/g, '\\?').replace(/\[\.\]/g, '\\.').replace(/\[ \]/g, ' ').replace(/\\\//g, '/'); // RegExp.source escapes /
   const jsonPats = new Set(allow.routes.map((r) => norm(r.pattern)));
   for (const re of m.route) {
-    const b = /^\^(?:\(GET\|HEAD\)|GET|POST) (.*)\$$/.exec(norm(re.source));
+    const b = /^\^(?:\(GET\|HEAD\)|GET|POST|DELETE) (.*)\$$/.exec(norm(re.source));
     if (!b || !jsonPats.has('^' + b[1] + '$')) v.push(`nginx route regex has no matching JSON pattern: ${norm(re.source).slice(0, 80)}`);
   }
 
@@ -202,8 +202,6 @@ test('session 3B regressions stay fixed: forbidden library id, other /events/ an
   assert.equal(nginxAllows(m, 'GET', '/api/cctv/frame/drivebc-1'), false);
   assert.equal(nginxAllows(m, 'GET', '/events/other-pack/pre.webp'), false);
   assert.equal(nginxAllows(m, 'GET', '/src/data/local_data/cctv_ground_heights/cctv_ground_heights.json?import'), false);
-  // the same prefix must not swallow the boot path
-  assert.equal(nginxAllows(m, 'GET', '/src/main.js'), true);
   assert.equal(nginxAllows(m, 'GET', '/api/library/data/eia-power-plants'), true);
   assert.equal(nginxAllows(m, 'GET', '/api/library/data/eia-power-plants/evil'), false, 'id match must be anchored');
 });
@@ -279,6 +277,15 @@ test('B14 FIXTURE: an nginx route regex that the JSON does not list makes the ch
   assert.ok(v.some((x) => x.includes('no matching JSON pattern') && x.includes('/api/evil')), v.join('\n'));
 });
 
+// 12-30: the server runs the finished build (vite preview); these paths are not in it and answered with the app page.
+test('addresses that only a dev server has, and files the build does not have, are closed', () => {
+  const m = nginxModel(real.nginxText);
+  for (const p of ['/src/main.js', '/@vite/client', '/@id/__x00__plugin-vue:export-helper', '/node_modules/x.js', '/server/x.js', '/build/x.js', '/style.css', '/favicon.ico']) {
+    assert.equal(nginxAllows(m, 'GET', p), false, 'nginx allows ' + p);
+    assert.equal(jsonAllows(real.allow, 'GET', p), false, 'JSON allows ' + p);
+  }
+  assert.doesNotMatch(read('ops/monitoring/healthcheck.mjs'), /'\/(src|@id|@vite)\//, 'a health check asks for a file the build does not have');
+});
 // B15: GEV's own test fixtures (a proprietary TomTom/OpenFreeMap tile capture) are not needed over HTTP and stay closed.
 test('B15 /src/data/fixtures/ is denied by nginx and by the JSON mirror', () => {
   const m = nginxModel(real.nginxText);

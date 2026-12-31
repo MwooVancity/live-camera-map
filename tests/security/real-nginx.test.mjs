@@ -55,6 +55,17 @@ test('real nginx: POST reaches overpass and nothing else new', async () => {
   assert.match(await post('/api/overpass'), /^HTTP\/1\.1 200 /);
   for (const p of ['/api/geocode', '/api/setup/keys', '/api/overpass/x']) assert.match(await post(p), /^HTTP\/1\.1 403 /, p);
 });
+// 12-30: the engine holds an abandoned video about 15 s and has two places for the whole site, so closing one must reach it.
+test('real nginx: closing a camera video reaches the engine, and DELETE reaches nothing else', async () => {
+  const close = '/api/cctv/media/tfl-1?lease=0a1b2c3d-0000-4000-8000-000000000000';
+  const r = await get(close, 'DELETE'); assert.equal(r.st, '200'); assert.ok(r.d.includes('x-raw-url: ' + close));
+  for (const p of ['/', '/api/cctv/media/', '/api/cctv/media/tfl-1/seg_1.ts', '/api/cctv/media/nyc-1', '/api/cctv/frame/tfl-1', '/api/cctv/stream/tfl-1', '/api/setup/keys', '/api/library']) assert.equal((await get(p, 'DELETE')).st, '403', p);
+});
+// 12-30: the engine has its own limits on these routes; ours were tighter and refused visitors it would have answered.
+test('real nginx: one busy visitor is not refused by us where the engine would answer', async () => {
+  for (const [p, method, n] of [['/api/overpass', 'POST', 90], ['/api/geocode?q=a', 'GET', 30], ['/api/flights/track?icao24=abc123', 'GET', 30], ['/api/mapillary/tiles/coverage/14/1/1', 'GET', 600]])
+    for (let i = 0; i < n; i += 30) for (const r of await Promise.all(Array.from({ length: 30 }, () => get(p, method)))) assert.equal(r.st, '200', p);
+});
 test('real nginx: one camera picture is fetched once for two viewers, cache-buster ignored', async () => {
   const before = hits;
   for (const t of [1, 2]) assert.equal((await get('/api/cctv/frame/hk-cache?t=' + t)).st, '200');
