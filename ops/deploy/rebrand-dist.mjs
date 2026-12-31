@@ -201,6 +201,8 @@ BRAND.push([/place:([\w$]+\(([\w$]+)\.place,80\))(?=,precision:[\w$]+\(\2\.preci
 // 12-31: GDELT's machine sorting called a lawsuit over a fireworks accident a Strike, with a bomb star. Its three war labels now need a war word in the headline; without one the story gets the engine's own neutral dot and "Other".
 export const WAR_WORDS = '\\b(air ?strikes?|strikes?|missiles?|rockets?|drones?|shell(ing|ed)|artillery|air ?raids?|war|army|military|troops|soldiers?|forces|militants?|militias?|rebels?|insurgents?|jihad\\w*|terror\\w*|ceasefire|truce|houthis?|hezbollah|hamas|gunmen|ambush\\w*|bombing|bombard\\w*|invasion|front ?line|clash(es)?)\\b';
 BRAND.push([/category:(typeof ([\w$]+)\.category==(["'`])string\3&&[\w$]+\.test\(\2\.category\)\?\2\.category:(["'`])other\4)(?=,publishedAt:)/g, (_, was, e) => `category:${e}.kind==="gdelt"&&/^(strike|ground|air-defence)$/.test(${e}.category)&&!/${WAR_WORDS}/i.test(${e}.title)?"other":(${was})/*ga-news-kind*/`]);
+// 12-31: Stories, a story picked from the list shows a PLAY button on the map, but the engine lets a map pin play only on its own second tap, so the first tap on PLAY did nothing. A tap on the picked story's pin now plays it.
+BRAND.push([/(\b[\w$]+\.value===([\w$]+))&&[\w$]+===\2(?=\?[\w$]+\(\2,[\w$]+\.currentTarget\.querySelector\((["'`])\.pin-thumb\3\)\))/g, '$1/*ga-play-first-tap*/']);
 // Credits worded as each provider's row in data/source-permissions.json asks (inbox audit 12-24). The credit text is in backticks in the built script.
 BRAND.push(
   // OpenStreetMap: on the Streets view its credit sat only in the closed drawer; put it on the map line, as Esri's is
@@ -351,6 +353,9 @@ export const sharpGlobe = (s) => s.replace(/(\bterrainDetail: ?)0?\.(?:4|6|85)(?
   .replace(/\)\?1(?=:Math\.min\(\w+,\s*Math\.max\(1,\s*Number\()/g, ')?2'); // map labels on touch screens: at 1 pixel the font's slashed 0 read as 8 (quake 6.0 as 6.8)
 // 12-22: Android lays the keyboard over the page and the engine lifts only the search box, so the bottom tabs were under the keys. Lift the tabs too.
 export const KEYBOARD_TABS = '@media (min-height:501px){body.mobile-shell.mobile-keyboard-open #mobile-tab-bar{bottom:var(--mobile-keyboard-inset)}body.mobile-shell.mobile-keyboard-open:not(#_){--omnibar-dock-raised:calc(var(--mobile-keyboard-inset) + var(--mobile-tab-space) + 8px)!important}}';
+// 12-31, Stories on a phone. The shade behind the credit line is placed from the screen's edge, but Stories shrinks that line (scale .8), so the shade hung over the middle of the map as a dark bar.
+// And the shot read-out was printed through the caption of the video card: it steps aside while a card shows (the shot number is also at the top).
+export const STORIES_PHONE = 'body.stories-mode #gev-credits::before{content:none!important}body.mobile-shell:has(.bhote-embedded-callout:not([hidden])) #ovClock{visibility:hidden}';
 export const HIDE_STORIES_POPUP = '#gev-stories #hPop{display:none!important}';
 // owner 12-24 (ponytail cuts): map choices nobody can tap; on a phone, a Privacy label where a name should be (it shows with any open panel).
 export const PHONE_CUTS = '.visual-presets__chip.unavailable{display:none!important}body.mobile-shell:not([data-mobile-sheet]) #ga-privacy{display:none!important}body.mobile-shell[data-mobile-sheet] #ga-privacy{left:150px;top:100px;z-index:160}html[dir=rtl] body.mobile-shell[data-mobile-sheet] #ga-privacy{left:auto;right:150px}@media (max-height:500px){body.mobile-shell[data-mobile-sheet] #ga-privacy{left:calc(50% + 56px);top:40px}html[dir=rtl] body.mobile-shell[data-mobile-sheet] #ga-privacy{left:auto;right:calc(50% + 56px)}}';
@@ -409,7 +414,7 @@ export function rebrandDist(dir) {
   const index = join(dir, 'index.html');
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
-    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${PHONE_HELP_CSS}${PHONE_TAP_SIZE}${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_CARD}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${READABLE_DIM}${CREDITS_PANEL}${OUR_MARK}${PRIVACY_CSS}${ABOUT_CSS}${PHONE_CUTS}${LAYER_CHECK_CSS}${EMPTY_BRIEF}${FAILED_NAMES_CSS}${TOUR_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
+    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${PHONE_HELP_CSS}${PHONE_TAP_SIZE}${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${STORIES_PHONE}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_CARD}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${READABLE_DIM}${CREDITS_PANEL}${OUR_MARK}${PRIVACY_CSS}${ABOUT_CSS}${PHONE_CUTS}${LAYER_CHECK_CSS}${EMPTY_BRIEF}${FAILED_NAMES_CSS}${TOUR_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
     else if (!html.includes('id="ga-no-voice"')) console.warn('rebrand-dist: index.html has no </head>; the AI buttons are NOT hidden');
   }
   if (existsSync(index)) {

@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { TOUR_JS, HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, KEYBOARD_TABS, sidewaysPhone, BRAND, PRIVACY_LINK, ABOUT_LINK, NO_PICTURE, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE, PHONE_HELP_JS, deferEngine, PHONE_CUTS, LAYER_CHECK_CSS, READABLE_DIM, sharpGlobe, OPEN_PICTURES, LABEL_TAPS, EMPTY_BRIEF } from '../../ops/deploy/rebrand-dist.mjs';
+import { TOUR_JS, HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, KEYBOARD_TABS, sidewaysPhone, BRAND, PRIVACY_LINK, ABOUT_LINK, NO_PICTURE, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE, PHONE_HELP_JS, deferEngine, PHONE_CUTS, LAYER_CHECK_CSS, READABLE_DIM, sharpGlobe, OPEN_PICTURES, LABEL_TAPS, EMPTY_BRIEF, STORIES_PHONE } from '../../ops/deploy/rebrand-dist.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8').replace(/\r\n/g, '\n');
@@ -96,6 +96,8 @@ function configDifferences() {
   if (LAYER_CHECK_CSS.includes('#cesiumContainer') || rebrand('{return e>0&&e<=A?e/2:0}').includes('ga-map')) out.push('fix:map-above-sheet');
   if (/ga-fire/.test(rebrand('e._standIn?null:v(t.drawHit);c?_(c):i||T(); c({kind:`fire`,id:x});'))) out.push('fix:fire-tap');
   if (rebrand('{sighting:5e3,shipwreck:4e3,}').includes('ga-wreck')) out.push('fix:wreck-fly-to');
+  if (rebrand('e.value===t&&g===t?n(t,x.currentTarget.querySelector(`.pin-thumb`)):0').includes('ga-play-first-tap')) out.push('fix:story-play-first-tap');
+  if (STORIES_PHONE) out.push('fix:stories-phone-overlaps');
   return out;
 }
 
@@ -135,7 +137,7 @@ test('R1 + R2: every difference from the engine is listed, none stale', () => {
 });
 test('our own changes on top of the engine only go down (Mike 12-30: stay close to the repo): one in, one out; lower the number when one is deleted, never raise it', () => {
   const ours = Object.values(listed).filter((d) => ['broken', 'owner', 'brand'].includes(d.reason)).length;
-  assert.equal(ours, 59); // 12-31: + readable OFF buttons and source lines, "hospitals in London", what red means on GNSS Integrity, Radio and Space Missions in sight, rain radar says US and shows, Play on the time bar, the cloud picture, the lightning view, a news pin opens its link, "Somewhere in" for guessed news places, war labels need a war word, S2 reports: unverified, dated, sized (3), the red banner names the layer; 12-30: + a tap on a name, the Directions form, a tap on fires, FLY TO on a wreck (rule 6c: nothing useful left to pay with). Mike is told
+  assert.equal(ours, 61); // 12-31: + readable OFF buttons and source lines, "hospitals in London", what red means on GNSS Integrity, Radio and Space Missions in sight, rain radar says US and shows, Play on the time bar, the cloud picture, the lightning view, a news pin opens its link, "Somewhere in" for guessed news places, war labels need a war word, S2 reports: unverified, dated, sized (3), the red banner names the layer, Stories: PLAY on the first tap, no overlaps (2); 12-30: + a tap on a name, the Directions form, a tap on fires, FLY TO on a wreck (rule 6c: nothing useful left to pay with). Mike is told
 });
 test('every refused camera prefix is one the engine makes, and the engine has no camera of 511WI or 511 Alaska (both forbid it)', () => {
   const engine = [...files('gev/server/providers/cctv/'), 'gev/server/providers/cctv.js'].map(read).join('\n');

@@ -313,7 +313,7 @@ test('the built-map check catches the old name in every written form, not ids or
   rmSync(d, { recursive: true, force: true });
 });
 
-const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-news-kind*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-unverified*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/';
+const LANDED = 'ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(1,Number( /*ga-news-link*/ /*ga-news-place*/ /*ga-news-kind*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-far*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-unverified*/ /*ga-ghost-undated*/ /*ga-ghost-size*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/';
 
 test('S2 GhostMaps: unverified said, no property owner named, no undated event under 7D, signs shrink far out', () => {
   const lines = new Function('c', `${rebrand('function L(e,t){return t.filter(({value:t})=>t!==e).map(({label:e,value:t})=>({label:e?c(e):\`\`,value:t}))}')};return L`)((s) => s);
@@ -1147,4 +1147,26 @@ test('Sea Marks, Ski Pistes and Cyclones say in their row why nothing shows, in 
   const storms = (l) => new Function('l', `return ${rebrand('{empty:!(!l||l.unavailable||l.storms.length)}')}`)(l).loadingLabel;
   assert.equal(storms({ storms: [] }), 'No active tropical cyclone warnings');
   for (const l of [null, { unavailable: true, storms: [] }, { storms: [{}] }]) assert.equal(storms(l), '');
+});
+
+test('Stories: the first tap on the PLAY button of a story picked from the list plays it; a tap on another pin still picks', () => {
+  // the engine's handler as it is built, once per quote style
+  for (const q of ['"', '`']) {
+    const built = `let G=null;function He(t,e){E.value===e&&G===e?N(e,t.currentTarget.querySelector(${q}.pin-thumb${q})):(G=e,E.value!==e&&O(e))}return He`;
+    const tap = (code, picked, id) => { const did = []; new Function('E', 'N', 'O', code)({ value: picked }, (x) => did.push('play ' + x), (x) => did.push('pick ' + x))({ currentTarget: { querySelector: () => null } }, id); return did; };
+    assert.deepEqual(tap(built, 'nepal', 'nepal'), [], 'the engine: the first tap does nothing');
+    assert.deepEqual(tap(rebrand(built), 'nepal', 'nepal'), ['play nepal']);
+    assert.deepEqual(tap(rebrand(built), 'nepal', 'radar'), ['pick radar']);
+  }
+});
+
+test('Stories on a phone: no loose credit shade over the map, and the shot read-out steps aside only while a video card shows', () => {
+  const root = mkdtempSync(join(tmpdir(), 'ga-stories-'));
+  try {
+    writeFileSync(join(root, 'index.html'), '<html><head></head><body></body></html>');
+    rebrandDist(root);
+    const html = readFileSync(join(root, 'index.html'), 'utf8');
+    assert.ok(html.includes('body.stories-mode #gev-credits::before{content:none!important}'));
+    assert.ok(html.includes('body.mobile-shell:has(.bhote-embedded-callout:not([hidden])) #ovClock{visibility:hidden}'));
+  } finally { rmSync(root, { recursive: true, force: true }); }
 });
