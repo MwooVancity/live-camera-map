@@ -779,6 +779,14 @@ test('a tap on a name on the map opens the thing with that name, not whatever is
   assert.match(gev('data/detection.js'), /row\.anchorX = candidate\.screenX;/);
 });
 
+test('Privacy and Close appear a moment after a phone card opens, so the tap that opened it cannot press them', async () => {
+  const { PHONE_HELP_CSS } = await import('../../ops/deploy/rebrand-dist.mjs');
+  assert.match(PHONE_HELP_CSS, /@keyframes ga-late\{from,to\{visibility:hidden\}\}body\.mobile-shell\[data-mobile-sheet\] :is\(#ga-close,#ga-privacy\)\{animation:ga-late \.4s\}/);
+  // nothing later in our own styles may switch that animation off again
+  const css = readFileSync(new URL('../../ops/deploy/rebrand-dist.mjs', import.meta.url), 'utf8');
+  assert.doesNotMatch(css, /#ga-(close|privacy)[^{}]*\{[^{}]*animation:(?!ga-late)/);
+});
+
 test('Directions from the search opens its form, and on a phone the tap on the map sets the point instead of closing the form', () => {
   // the engine's rule for the layer switched on with no route to hold it, as built
   const built = 'e.enabled&&!f.liveRun(`directions`)&&(h().catch(()=>{}),e.origin===`voice`&&(o==null||o()))';
