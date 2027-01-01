@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FILE, perVisitor } from '../../ops/deploy/visitor-limit.mjs';
+import { FILE, PLANE_FILE, perVisitor, planeTypesTogether } from '../../ops/deploy/visitor-limit.mjs';
 
 const root = new URL('../../', import.meta.url), read = (p) => readFileSync(new URL(p, root), 'utf8');
 const source = read('gev/' + FILE);
@@ -56,18 +56,22 @@ test('the image build does it and stops when the engine changed; nginx alone wri
   assert.match(read('ops/deploy/docker-compose.yml'), /ports:\s*\n(?:\s*#[^\n]*\n)*\s*- "127\.0\.0\.1:8080:8080"/); // no way in but the tunnel
 });
 
-test('the command of the image build really writes the line into the engine folder it is given', () => {
-  const d = mkdtempSync(join(tmpdir(), 'visitor-')), file = join(d, FILE);
+test('the command of the image build really changes both files in the engine folder it is given', () => {
+  const d = mkdtempSync(join(tmpdir(), 'visitor-')), run = () => execFileSync(process.execPath, [fileURLToPath(new URL('ops/deploy/visitor-limit.mjs', root)), d], { stdio: 'pipe' });
   try {
-    mkdirSync(dirname(file), { recursive: true }); cpSync(new URL('gev/' + FILE, root), file);
-    execFileSync(process.execPath, [fileURLToPath(new URL('ops/deploy/visitor-limit.mjs', root)), d]);
-    assert.equal(readFileSync(file, 'utf8'), perVisitor(source));
-    assert.throws(() => execFileSync(process.execPath, [fileURLToPath(new URL('ops/deploy/visitor-limit.mjs', root)), d], { stdio: 'pipe' }), 'a file it does not know stops the build');
+    for (const f of [FILE, PLANE_FILE]) { mkdirSync(dirname(join(d, f)), { recursive: true }); cpSync(new URL('gev/' + f, root), join(d, f)); }
+    run();
+    assert.equal(readFileSync(join(d, FILE), 'utf8'), perVisitor(source));
+    assert.equal(readFileSync(join(d, PLANE_FILE), 'utf8'), planeTypesTogether(read('gev/' + PLANE_FILE)));
+    assert.throws(run, 'a file it does not know stops the build');
   } finally { rmSync(d, { recursive: true, force: true }); }
 });
 
-test('all visitors together stay under the 512 a minute at which adsbdb.com refuses our whole server', () => {
-  const each = Number(/GEV_RATELIMIT_ADSBDB_PER_MIN: "(\d+)"/.exec(read('ops/deploy/docker-compose.yml'))?.[1]);
-  const times = Number(/ADSBDB_GLOBAL_MULTIPLE = (\d+);/.exec(read('gev/server/providers/aircraft/enrichment.js'))[1]);
-  assert.ok(each > 0 && each * times < 512, `${each} x ${times}`); // 0 would switch the limit off
+test('plane types: all visitors together stay under the 512 a minute at which adsbdb.com refuses our server, and one visitor alone gets the 300 his first minute needs', () => {
+  const map = read('ops/deploy/docker-compose.yml').replaceAll('\r', '').split(/\n  (?=[a-z-]+:\n)/).find((s) => s.startsWith('gev:'));
+  const each = Number(/^ {6}GEV_RATELIMIT_ADSBDB_PER_MIN: "(\d+)"$/m.exec(map)?.[1]), ours = planeTypesTogether(read('gev/' + PLANE_FILE));
+  assert.match(ours, /globalMax: perClientMax \* ADSBDB_GLOBAL_MULTIPLE,/);
+  const together = each * Number(/ADSBDB_GLOBAL_MULTIPLE = (\d+);/.exec(ours)[1]);
+  assert.ok(each >= 300 && together < 512, `${each} each, ${together} together`);
+  assert.throws(() => planeTypesTogether(ours), /not as we know it/);
 });
