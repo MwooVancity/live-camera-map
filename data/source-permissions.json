@@ -11440,6 +11440,32 @@
         "quote": "",
         "url": ""
       }
+    },
+    {
+      "id": "nzta-traffic-and-travel-api-auckland",
+      "name": "NZTA Traffic and Travel API, Auckland cameras (www.trafficnz.info)",
+      "section": "Live sources (fetched at runtime — not stored in this repo)",
+      "folder": "",
+      "licence": "API terms (https://nzta.govt.nz/about-us/our-data-and-official-information/use-our-data/terms-of-use): third-party operator registration (2(c)), unchanged image presentation (3(b)(i)). Off by default",
+      "commercialStatus": "restricted",
+      "statusReason": "Engine's DATA_SOURCES.md:99, read 2027-01-01: \"operator permission is required before enabling it; opt-in does not grant rights.\" NZTA's own page returned nothing to a script that day, so its words are not quoted here.",
+      "attribution": "\"Waka Kotahi NZ Transport Agency — Traffic and Travel API\" (when enabled)",
+      "provenance": "gev/DATA_SOURCES.md:99",
+      "reviewedAt": "2027-01-01",
+      "reviewedBy": "claude-doc-parse",
+      "needsHumanReview": true,
+      "mustNotShip": false,
+      "enabled": false,
+      "metadataPermission": {
+        "status": "restricted",
+        "quote": "",
+        "url": "gev/DATA_SOURCES.md:99"
+      },
+      "imagePermission": {
+        "status": "restricted",
+        "quote": "",
+        "url": ""
+      }
     }
   ]
 }

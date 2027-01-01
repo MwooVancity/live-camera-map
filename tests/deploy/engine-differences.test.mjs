@@ -64,7 +64,7 @@ function configDifferences() {
   if (BRAND.some(([, to]) => typeof to === 'function' && to('', 'u', 'e').includes(NO_PICTURE))) out.push('fix:no-picture-reason');
   if (rebrand('Regional sample · 250 nm radius · cells from visited views over {minutes} min').startsWith('Red:')) out.push('fix:gnss-plain-words');
   if (rebrand('"LOAD FAILED"') !== '"LOAD FAILED"') out.push('fix:unavailable-wording');
-  if (/ga-(wild-zoom|no-storms|overlay-row)/.test(rebrand('!e.query&&a(e.viewer)>4e5?(c.status=`zoom-in`, {empty:!(!l||l.unavailable||l.storms.length)} zoomHint:e.zoomHint,zoomHintAboveM:R,updateInterval:0,init(e){n=e}{count:+!!a,error:'))) out.push('fix:rows-say-why-empty');
+  if (/ga-(wild-zoom|no-storms|overlay-row)/.test(rebrand('!e.query&&a(e.viewer)>4e5?(c.status=`zoom-in`, {empty:!(!l||l.unavailable||l.storms.length)} zoomHint:e.zoomHint,zoomHintAboveM:R,updateInterval:0,init(e){n=e}{pictureOnly:!0,error:Z(a,o)'))) out.push('fix:rows-say-why-empty');
   if (rebrand('source:Ne(),lastUpdate:A,loading:j&&Le()&&!z().some(').includes('ga-aq-near')) out.push('fix:air-quality-zoom-in');
   if (rebrand('placeholder:K(U)(`Search places, layers, flights…`)').includes('ga-hint-fits')) out.push('fix:search-hint-fits');
   if (/ga-(camera-let-go|video-in-view)/.test(read('ops/deploy/rebrand-dist.mjs'))) out.push('fix:camera-video-ends');
@@ -98,7 +98,6 @@ function configDifferences() {
   if (rebrand('.liveRun(`directions`)&&(h().catch(()=>{}),e.origin===`voice`&&o())').includes('ga-directions-form') || LAYER_CHECK_CSS.includes('[data-place-picking]')) out.push('fix:directions-form');
   if (rebrand('async suggest(a,{signal:o}={}){').includes('ga-coordinates')) out.push('fix:directions-coordinates');
   if (rebrand('o=Math.max((r.north-r.south)*K,e*K*t)}else{').includes('ga-route-in-view')) out.push('fix:route-in-view');
-  if (LAYER_CHECK_CSS.includes('#gev-credits{')) out.push('fix:label-under-credit');
   if (LAYER_CHECK_CSS.includes('.cctv-preview__expand{')) out.push('fix:camera-expand-logo');
   if (LAYER_CHECK_CSS.includes('.close-up-map__credit--imagery')) out.push('fix:card-map-credit');
   if (LAYER_CHECK_CSS.includes('.entity-hero--docked')) out.push('fix:docked-bar-whole');
@@ -162,7 +161,7 @@ test('R1 + R2: every difference from the engine is listed, none stale', () => {
 });
 test('our own changes on top of the engine only go down (Mike 12-30: stay close to the repo): one in, one out; lower the number when one is deleted, never raise it', () => {
   const ours = Object.values(listed).filter((d) => ['broken', 'owner', 'brand'].includes(d.reason)).length;
-  assert.equal(ours, 85); // the reason of each one stands in data/engine-differences.json. Batch 7, 12-31: +1, a tapped group of air quality dots comes apart (nothing dead left to pay with, Mike is told). 12-31: +1, the bar of a docked camera is whole on a phone (the same). 12-31: +1, NASA's live video plays again (the same). 12-31: +2, a place picked in the search has a pin and its streets round it, a picked plane is on the screen (the same)
+  assert.equal(ours, 84); // 01-01: -1, the engine backs its credit line itself. the reason of each one stands in data/engine-differences.json. Batch 7, 12-31: +1, a tapped group of air quality dots comes apart (nothing dead left to pay with, Mike is told). 12-31: +1, the bar of a docked camera is whole on a phone (the same). 12-31: +1, NASA's live video plays again (the same). 12-31: +2, a place picked in the search has a pin and its streets round it, a picked plane is on the screen (the same)
 });
 test('every refused camera prefix is one the engine makes, and the engine has no camera of 511WI or 511 Alaska (both forbid it)', () => {
   const engine = [...files('gev/server/providers/cctv/'), 'gev/server/providers/cctv.js'].map(read).join('\n');

@@ -5,7 +5,7 @@ From 4c9cf3304 to fa1b31305. Rewritten on every pin move; open items carry over 
 - nothing
 
 ## Claude (0)
-- nothing (01-01: licence rows written for the country outlines and the far Space Station model. Auckland cameras: the engine keeps them off and says NZTA's permission is needed, so never set CCTV_AUCKLAND_ENABLED=1 without it; no row, because we neither show nor fetch them)
+- nothing (01-01: licence rows written for the country outlines and the far Space Station model. Auckland cameras: the engine keeps them off and says NZTA's permission is needed, so never set CCTV_AUCKLAND_ENABLED=1 without it; recorded as restricted)
 
 ## Engine change notes (86)
 - 1126-auckland-nzta-cctv: Add the opt-in Auckland NZTA CCTV pack (`CCTV_AUCKLAND_ENABLED=1`),

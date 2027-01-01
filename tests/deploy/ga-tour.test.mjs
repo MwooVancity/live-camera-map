@@ -128,7 +128,7 @@ test('the button stays on the top edge, never on the map middle, its pins or the
   assert.match(TOUR_CSS, /@media \(max-height:500px\)\{body\.mobile-shell #ga-tour-dock\{top:78px\}/);
   // Arabic mirrors the phone: without the first, Next lies on the Stories button (reviewer saw it 12-31; the second was not looked at on screen)
   assert.match(TOUR_CSS, /\}html\[dir=rtl\] body\.mobile-shell #ga-tour-dock\{left:auto;right:12px;flex-direction:row-reverse\}/);
-  assert.match(TOUR_CSS, /@media \(max-height:500px\)\{[^@]*\}html\[dir=rtl\] body\.mobile-shell #ga-tour-dock\{left:96px;right:auto;flex-direction:column\}/);
+  assert.match(TOUR_CSS, /@media \(max-height:500px\)\{[^@]*\}html\[dir=rtl\] body\.mobile-shell #ga-tour-dock\{left:150px;right:auto;flex-direction:column\}/);
   assert.match(TOUR_CSS, /\}#ga-tour-say\{max-width:182px;/, 'the words box stays narrow: on a phone it stands beside Next');
   assert.ok(TOUR_CSS.includes('}#ga-tour-say:empty{display:none}'), 'without words there is no empty dark box');
   assert.match(TOUR_CSS, /^#ga-tour-dock\{[^}]*;pointer-events:none;[^}]*\}#ga-tour\{pointer-events:auto;/, 'the map under the words can be tapped, and Next can be pressed');
@@ -145,6 +145,15 @@ test('Next stays in one place from stop to stop: inside a ride it sits where it 
   const moved = [...TOUR_CSS.matchAll(/([^{}]*cockpit-mode[^{}]*#ga-tour-dock[^{}]*)\{([^{}]*)\}/g)].filter(([, , r]) => /left|right|top/.test(r));
   assert.deepEqual(moved.map(([, s]) => s), ['body.cockpit-mode:not(.mobile-shell) #ga-tour-dock']);
   assert.ok(TOUR_CSS.includes('@media (max-width:1023px){body.cockpit-mode:not(.mobile-shell) #ga-tour-dock{'));
+});
+
+test('the "currently over" sign of a station ride ends where Next begins, whatever the name is (01-01: it ran under Next)', () => {
+  const next = Number(/^#ga-tour-dock\{[^}]*left:calc\(50% \+ (\d+)px\)/.exec(TOUR_CSS)[1]), end = Number(/\}body:not\(\.mobile-shell\) #cockpit-orbital-over\{left:auto;right:calc\(50% - (\d+)px\);transform:none\}/.exec(TOUR_CSS)[1]);
+  assert.ok(end < next && end > next - 20);
+  // between 1024 and 1150 px Next stands at 346 px and is 78 wide: there the sign begins after it
+  assert.match(TOUR_CSS, /max-width:1150px\)\{body:not\(\.mobile-shell\) #ga-tour-dock\{left:346px\}/);
+  assert.match(TOUR_CSS, /@media \(min-width:1024px\) and \(max-width:1150px\)\{body:not\(\.mobile-shell\) #cockpit-orbital-over\{left:440px;right:auto\}\}/);
+  assert.match(readFileSync(new URL('../../gev/src/ui/views/panels/CockpitOrbital.vue', import.meta.url), 'utf8'), /id="cockpit-orbital-over"/);
 });
 
 test('no map label lies under the button or its words: both carry the mark the engine looks for', async () => {
