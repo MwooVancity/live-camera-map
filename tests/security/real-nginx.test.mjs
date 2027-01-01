@@ -55,7 +55,7 @@ test('real nginx: POST reaches overpass and nothing else new', async () => {
   assert.match(await post('/api/overpass'), /^HTTP\/1\.1 200 /);
   for (const p of ['/api/geocode', '/api/setup/keys', '/api/overpass/x']) assert.match(await post(p), /^HTTP\/1\.1 403 /, p);
 });
-// 12-30: the engine holds an abandoned video about 15 s and has two places for the whole site, so closing one must reach it.
+// 12-30: the engine holds an abandoned video about 15 s and has few places for the whole site (two, eight since 01-01), so closing one must reach it.
 test('real nginx: closing a camera video reaches the engine, and DELETE reaches nothing else', async () => {
   const close = '/api/cctv/media/tfl-1?lease=0a1b2c3d-0000-4000-8000-000000000000';
   const r = await get(close, 'DELETE'); assert.equal(r.st, '200'); assert.ok(r.d.includes('x-raw-url: ' + close));

@@ -97,7 +97,7 @@ test('plane types: adsbdb.com is asked at most 480 times a minute for all visito
   assert.throws(() => planeTypes(read('gev/' + PLANE_FILE).replace('const inflight = new Map()', 'const waiting = new Map()')), /not as we know it/, 'without it every lookup would fail');
 });
 
-test('camera video: eight cameras play at once with sixteen viewers each, inside 256 MB', async () => {
+test('camera video: eight cameras play at once with sixteen viewers each, and hold at most 256 MB of finished pieces and downloads', async () => {
   const before = read('gev/' + VIDEO_FILE), code = moreVideo(before), never = (_, { signal }) => new Promise((_, no) => signal.addEventListener('abort', () => no(signal.reason)));
   const places = async (m) => {
     const puller = m.createHlsPuller({ fetchImpl: never }); let cameras = 0, viewers = 0;

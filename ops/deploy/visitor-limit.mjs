@@ -35,7 +35,8 @@ export function planeTypes(source) {
 }
 
 // camera video: the engine relays two cameras at once for everybody together, eight viewers each; one visitor with a docked and an open camera took both
-// and the next one saw no video. Each camera holds at most 24 MB and one 8 MB download, so eight are 256 MB at worst; the server has 1.87 GB, the map uses 242 MB (01-01)
+// and the next one saw no video. Each camera holds at most 24 MB and one 8 MB download, which exists twice for a moment: about 320 MB for eight, 300 measured
+// with a fake camera (review of 2c2a562e). nginx holds pieces for slow viewers in memory on top. The server has 1.87 GB and 2 GB swap, the map uses 242 MB (01-01)
 export const VIDEO_FILE = 'server/providers/cctv/stream.js';
 export function moreVideo(source) {
   const now = /  sessions: 2,(\r?\n)  leasesPerSession: 8,\r?\n/;

@@ -683,7 +683,7 @@ test('phone help: no welcome card, Close is our only button on the map and press
   // 12-30: a Streets pill lay on the camera pins, so a tap on a pin switched the map; More > Map source has that choice
   assert.deepEqual(Object.keys(made), ['ga-close']);
   made['ga-close']();
-  // 12-31: Close hid a camera's card but its video kept one of the two places; it now also presses that card's X, and no other card's (a followed plane stays)
+  // 12-31: Close hid a camera's card but its video kept one of the few places (two then, eight since 01-01); it now also presses that card's X, and no other card's (a followed plane stays)
   assert.deepEqual(clicked, ['button[data-mobile-sheet="layers"]', '#entity-card[data-layer="cctv"] .entity-card__close']);
   assert.doesNotMatch(PHONE_HELP_JS, /popstate|pushState|replaceState|history/);
 });
