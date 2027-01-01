@@ -147,13 +147,11 @@ test('Next stays in one place from stop to stop: inside a ride it sits where it 
   assert.ok(TOUR_CSS.includes('@media (max-width:1023px){body.cockpit-mode:not(.mobile-shell) #ga-tour-dock{'));
 });
 
-test('the "currently over" sign of a station ride ends where Next begins, whatever the name is (01-01: it ran under Next)', () => {
-  const next = Number(/^#ga-tour-dock\{[^}]*left:calc\(50% \+ (\d+)px\)/.exec(TOUR_CSS)[1]), end = Number(/\}body:not\(\.mobile-shell\) #cockpit-orbital-over\{left:auto;right:calc\(50% - (\d+)px\);transform:none\}/.exec(TOUR_CSS)[1]);
-  assert.ok(end < next && end > next - 20);
-  // between 1024 and 1150 px Next stands at 346 px and is 78 wide: there the sign begins after it
-  assert.match(TOUR_CSS, /max-width:1150px\)\{body:not\(\.mobile-shell\) #ga-tour-dock\{left:346px\}/);
-  assert.match(TOUR_CSS, /@media \(min-width:1024px\) and \(max-width:1150px\)\{body:not\(\.mobile-shell\) #cockpit-orbital-over\{left:440px;right:auto\}\}/);
-  assert.match(readFileSync(new URL('../../gev/src/ui/views/panels/CockpitOrbital.vue', import.meta.url), 'utf8'), /id="cockpit-orbital-over"/);
+test('the "currently over" sign of a station ride stands above Next, whatever its words and the window are (01-01: it ran under Next)', () => {
+  const next = Number(/^#ga-tour-dock\{[^}]*top:(\d+)px/.exec(TOUR_CSS)[1]), sign = Number(/\}body:not\(\.mobile-shell\) #cockpit-orbital-over\{top:(\d+)px\}/.exec(TOUR_CSS)[1]);
+  assert.ok(sign + 26 < next, 'the sign is one line, 26 px high'); // it stays in the middle, as the engine puts it: only its height is ours
+  assert.match(read('gev/src/ui/styles/cockpitOrbital.css'), /\.cockpit-orbital-over \{[^}]*left: 50%;[^}]*max-width: min\(720px, calc\(100% - 32px\)\);[^}]*white-space: nowrap;/);
+  assert.match(read('gev/src/ui/views/panels/CockpitOrbital.vue'), /id="cockpit-orbital-over"/);
 });
 
 test('no map label lies under the button or its words: both carry the mark the engine looks for', async () => {

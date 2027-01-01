@@ -1321,6 +1321,7 @@ test('on a phone a tap on the Source card of a story opens the article while the
   assert.equal(tap(150, 277), false); assert.deepEqual(done, ['selected-report:1']);
   assert.deepEqual([tap(40, 300), tap(330, 277), tap(150, 200), tap(150, 500), tap(150, 277, 'other'), tap(150, 277, 'mobile-sheet-backdrop', false)], [true, true, true, true, true, true], 'beside the card on any side, where it would be without the slide, another button, a script');
   tap(150, 277, 'mobile-sheet-backdrop', true, { closest: () => true }); assert.equal(done.length, 1, 'the click that ends the tap which brought the panel up opens nothing');
+  page.gaCards = () => [{ ...card('ghostmaps-card:2'), entry: { activate: null } }]; assert.equal(tap(150, 277), true, 'a strike without a source link: the tap closes the panel, as the engine does');
   page.gaCards = () => [card('ghostmaps-card:1')]; assert.equal(tap(150, 277), false, 'a strike card opens its source too'); assert.equal(done.pop(), 'ghostmaps-card:1');
   page.gaCards = () => [card('quake:1')]; assert.equal(tap(150, 277), true, 'other cards carry no link');
   delete page.gaCards; assert.equal(tap(150, 277), true);

@@ -45,7 +45,7 @@ export const MUST_MATCH = [
   /\/\*ga-list-stays-radio\*\//, /\/\*ga-list-stays-missions\*\//, // on a phone switching Radio or Space Missions on keeps the Layers list open
   /ga-in-sight/, // the panel opens at the playing station, not at flight counts
   /\/\*ga-wild-zoom\*\//, // far out the wildlife row says zoom in, not "84,923 in view" over one pin
-  /\/\*ga-overlay-row\*\//, /\/\*ga-no-storms\*\//, /\/\*ga-docked-photo\*\//, // Cyclones say why nothing shows
+  /\/\*ga-overlay-row\*\//, /\/\*ga-no-storms\*\//, /\/\*ga-docked-photo\*\//, // Sea Marks, Ski Pistes and Cyclones say why nothing shows; a docked street photo is not called live
   /\/\*ga-aq-near\*\//, // far out the air quality row says zoom in while it is on, not Worldwide over one dot
   /\/\*ga-hint-fits\*\//, // the search hint is not cut in the middle on a phone
   /\/\*ga-no-empty-brief\*\//, // a ride opens on Live Signals, not on the Local page our proxy keeps empty
@@ -64,7 +64,8 @@ export const MUST_MATCH = [
   /\/\*ga-play-first-tap\*\//, // Stories: the first tap on PLAY plays
   /\/\*ga-story-down\*\//, /\/\*ga-story-down-saved\*\//, // a story chapter shows the place it names, also in a returning visitor's saved copy
   /:not\(#gev-stories,#render-failure\)/, // Stories does not hide the engine's own Reload message
-  /Tiangong model: made by the open-source project/, /ui-icon material-symbols-outlined notranslate/, /data-toggle-btn notranslate/, /data-auto-chip notranslate/, /data-count notranslate/, // a browser that translates the page leaves icons and ON/OFF alone
+  /Tiangong model: made by the open-source project/, // not our name
+  /ui-icon material-symbols-outlined notranslate/, /data-toggle-btn notranslate/, /data-auto-chip notranslate/, /data-count notranslate/, // a browser that translates the page leaves icons and ON/OFF alone
   /\/\*ga-import-error\*\//, // a file that cannot be read says so on the map
   /\/\*ga-reading\*\//, /\/\*ga-gauge-words\*\//, // a gauge card says Latest observation, not Index, and its label Water level: 4.18 ft
   /\/\*ga-no-welcome\*\//, // nobody gets the welcome card
