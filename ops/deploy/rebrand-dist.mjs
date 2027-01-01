@@ -401,7 +401,7 @@ export const LATE_VIDEO = [
 ];
 // 2 (gev/src/ui/layerFinderFilter.js filterLayerRows): the layer list looked only at its own names, so rocket, launch and cctv found nothing and ship found Shipwrecks. It now also reads the words the big search box already knows, plus a few it did not, from their first letter on (rain is not trains).
 export const LAYER_WORDS = [
-  [/(=)(Object\.freeze\(\{)(?=plane:\[(["'`])flights\3\],)/g, '$1globalThis.gaWords=$2cctv:["cctv"],airplanes:["flights"],jamming:["gnss-integrity"],"gps jamming":["gnss-integrity"],/*ga-words*/'],
+  [/(=)(Object\.freeze\(\{)(?=plane:\[(["'`])flights\3\],)/g, '$1globalThis.gaWords=$2cctv:["cctv"],train:["rail"],airplanes:["flights"],jamming:["gnss-integrity"],"gps jamming":["gnss-integrity"],/*ga-words*/'],
   [/\[([\w$]+)\.name,\1\.englishName\]\.join\((["'`]) \2\)\.toLocaleLowerCase\(\)\.includes\(([\w$]+)\)/g, '($&||Object.keys(globalThis.gaWords??{}).some(gaWord=>gaWord.startsWith($3)&&gaWords[gaWord].includes($1.id))/*ga-list-words*/)'],
 ];
 // 12 (gev/src/layers/firms/queries.js): hundreds of red DETECT brackets over Africa or Siberia hid the fires. The engine leaves them out above 3,000 km, "without carpeting Africa"; now at every height. Glow, the cards with MW, and the bracket of a chosen or spotlit fire stay.

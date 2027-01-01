@@ -12,7 +12,7 @@ import net from 'node:net';
 
 const NGX = process.env.NGINX_BIN || 'nginx', PORT = 18480, UP = 18481;
 const dir = mkdtempSync(join(tmpdir(), 'nginx-allow-'));
-let proc, stub, hits = 0, planes = null;
+let proc, stub, hits = 0, planes = null, big = null;
 const raw = (text) => new Promise((res) => { const s = net.connect(PORT, '127.0.0.1'); let d = ''; s.on('data', (c) => (d += c)); s.on('close', () => res(d)); s.on('error', () => res(d)); s.write(text); setTimeout(() => s.destroy(), 1500); });
 const get = async (path, method = 'GET') => { const d = await raw(`${method} ${path} HTTP/1.1\r\nHost: t\r\nConnection: close\r\n\r\n`); return { st: /^HTTP\/1\.1 (\d+)/.exec(d)?.[1], d }; };
 const enc = (u) => '/api/gbfs/' + encodeURIComponent(u); // exactly what the engine's bike share layer sends
@@ -23,7 +23,7 @@ before(async () => {
   let conf = readFileSync(new URL('../../ops/proxy/nginx.allowlist.conf', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   for (const [a, b] of [['listen 8080;', `listen ${PORT};`], ['proxy_pass http://172.31.250.2:4173;', `proxy_pass http://127.0.0.1:${UP};`], ['access_log /dev/stdout;', 'access_log logs/access.log;'], ['proxy_cache_path /var/cache/nginx/frames', 'proxy_temp_path temp/proxy; proxy_cache_path temp/frames'], ['proxy_cache_path /var/cache/flights', 'proxy_cache_path temp/flights'], ['proxy_cache_valid 200 95s;', 'proxy_cache_valid 200 1s;']]) { assert.ok(conf.includes(a), 'conf line moved: ' + a); conf = conf.replaceAll(a, b); }
   writeFileSync(join(dir, 'conf/nginx.conf'), 'pid logs/nginx.pid;\nerror_log logs/error.log;\n' + conf);
-  stub = http.createServer((q, r) => { hits++; r.setHeader('x-raw-url', q.url); if (planes && q.url.startsWith('/api/flights')) return planes(q, r); r.end('UPSTREAM'); }).listen(UP);
+  stub = http.createServer((q, r) => { hits++; r.setHeader('x-raw-url', q.url); if (planes && q.url.startsWith('/api/flights')) return planes(q, r); if (big && q.url.startsWith('/api/cctv/media/')) return big(r); r.end('UPSTREAM'); }).listen(UP);
   execFileSync(NGX, ['-p', dir, '-c', 'conf/nginx.conf', '-t'], { stdio: 'pipe' }); // throws when the binary is missing or the config is bad
   proc = spawn(NGX, ['-p', dir, '-c', 'conf/nginx.conf', '-g', 'daemon off;'], { stdio: 'ignore' });
   await new Promise((r) => setTimeout(r, 1500));
@@ -60,6 +60,18 @@ test('real nginx: closing a camera video reaches the engine, and DELETE reaches 
   const close = '/api/cctv/media/tfl-1?lease=0a1b2c3d-0000-4000-8000-000000000000';
   const r = await get(close, 'DELETE'); assert.equal(r.st, '200'); assert.ok(r.d.includes('x-raw-url: ' + close));
   for (const p of ['/', '/api/cctv/media/', '/api/cctv/media/tfl-1/seg_1.ts', '/api/cctv/media/nyc-1', '/api/cctv/frame/tfl-1', '/api/cctv/stream/tfl-1', '/api/setup/keys', '/api/library']) assert.equal((await get(p, 'DELETE')).st, '403', p);
+});
+// 01-01: nginx kept what a slow viewer had not taken yet in its temp folder, which is memory on the server. Now the engine waits for him.
+test('real nginx: a viewer who does not read is not stored for', async () => {
+  const size = 40 * 1024 * 1024; let sent = false, slow;
+  big = (r) => { r.writeHead(200, { 'Content-Length': size }); r.end(Buffer.alloc(size), () => { sent = true; }); };
+  try {
+    slow = net.connect(PORT, '127.0.0.1'); slow.on('error', () => {}); slow.pause();
+    slow.write('GET /api/cctv/media/tfl-1/seg_1.ts?session=a HTTP/1.1\r\nHost: t\r\nConnection: close\r\n\r\n');
+    await new Promise((r) => setTimeout(r, 2000)); assert.equal(sent, false, 'the engine still holds the piece');
+    let got = 0; slow.on('data', (c) => { got += c.length; }); slow.resume();
+    await new Promise((r) => slow.on('close', r)); assert.ok(got > size, 'and he gets all of it once he reads');
+  } finally { big = null; slow?.destroy(); }
 });
 // 12-30: the engine has its own limits on these routes; ours were tighter and refused visitors it would have answered.
 test('real nginx: one busy visitor is not refused by us where the engine would answer', async () => {
