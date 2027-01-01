@@ -1,7 +1,11 @@
 // 01-01: one visitor must not use up the allowance of the next. Runs the engine's own module, changed as the image build changes it.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { FILE, perVisitor } from '../../ops/deploy/visitor-limit.mjs';
 
 const root = new URL('../../', import.meta.url), read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -50,4 +54,20 @@ test('the image build does it and stops when the engine changed; nginx alone wri
   assert.match(nginx, /proxy_set_header X-Forwarded-For \$visitor;/);
   assert.match(nginx, /map \$http_cf_connecting_ip \$visitor \{ "" \$remote_addr; default \$http_cf_connecting_ip; \}/);
   assert.match(read('ops/deploy/docker-compose.yml'), /ports:\s*\n(?:\s*#[^\n]*\n)*\s*- "127\.0\.0\.1:8080:8080"/); // no way in but the tunnel
+});
+
+test('the command of the image build really writes the line into the engine folder it is given', () => {
+  const d = mkdtempSync(join(tmpdir(), 'visitor-')), file = join(d, FILE);
+  try {
+    mkdirSync(dirname(file), { recursive: true }); cpSync(new URL('gev/' + FILE, root), file);
+    execFileSync(process.execPath, [fileURLToPath(new URL('ops/deploy/visitor-limit.mjs', root)), d]);
+    assert.equal(readFileSync(file, 'utf8'), perVisitor(source));
+    assert.throws(() => execFileSync(process.execPath, [fileURLToPath(new URL('ops/deploy/visitor-limit.mjs', root)), d], { stdio: 'pipe' }), 'a file it does not know stops the build');
+  } finally { rmSync(d, { recursive: true, force: true }); }
+});
+
+test('all visitors together stay under the 512 a minute at which adsbdb.com refuses our whole server', () => {
+  const each = Number(/GEV_RATELIMIT_ADSBDB_PER_MIN: "(\d+)"/.exec(read('ops/deploy/docker-compose.yml'))?.[1]);
+  const times = Number(/ADSBDB_GLOBAL_MULTIPLE = (\d+);/.exec(read('gev/server/providers/aircraft/enrichment.js'))[1]);
+  assert.ok(each > 0 && each * times < 512, `${each} x ${times}`); // 0 would switch the limit off
 });
