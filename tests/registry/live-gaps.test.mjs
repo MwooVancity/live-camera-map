@@ -17,4 +17,7 @@ assert.equal(isSurprise(429, '/api/adsbdb/other', allow), true, 'a 429 on anothe
 assert.equal(isSurprise(429, '/api/news/feed', allow), true, 'a 429 on another route is a surprise');
 assert.equal(isSurprise(502, '/api/military', allow), false, 'adsb.lol does not answer the engine');
 assert.equal(isSurprise(404, '/api/military', allow), true, 'a missing military route is a surprise');
+assert.equal(isSurprise(503, '/api/cctv/frame/deldot-ncam214', allow), false, 'a dead video camera without a still is expected');
+assert.equal(isSurprise(503, '/api/cctv/sources', allow), true, 'the camera list failing is a surprise');
+assert.equal(isSurprise(502, '/api/cctv/frame/deldot-ncam214', allow), true, 'a camera picture with another status is a surprise');
 console.log('live-gaps rules OK');

@@ -10,6 +10,7 @@ export const EXPECTED = [
   [/^\/api\/military/, 502, 'adsb.lol does not answer the engine; the local engine shows the same'],
   [/^\/api\/adsbdb\/type\//, 429, 'the engine\'s own per-visitor limit on aircraft type lookups; one browser with every layer on and many planes in view asks for many types at once (deploy run 50839147422: 10 of them, the same route answered 200 right after); a card may lack its type'],
   [/^\/api\/adsbdb\//, 503, 'aircraft type lookup: its source was briefly busy (first CI run 12-20 caught one; the same route answered 200 later)'],
+  [/^\/api\/cctv\/frame\//, 503, 'a video camera that is down and has no still picture of its own: we ask for a real picture or none (ga-no-blue-card), the card then says FRAME UNAVAILABLE'],
 ];
 export function isSurprise(status, path, allow) {
   const denied = allow.neverAllowed.some((p) => path.startsWith(p)) || allow.deny.some((d) => new RegExp(d.pattern).test(path));
