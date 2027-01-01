@@ -17,7 +17,7 @@
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const until = async (find, ms, mine) => { for (let t = 0; t < ms && mine(); t += 200) { const x = find(); if (x) return x; await wait(200); } return null; };
   const shown = (e) => e.getClientRects().length > 0;
-  let at = -1, run = 0, riding = false, ours = false, place = '';
+  let at = -1, run = 0, riding = false, ours = false, place = '', owed = ''; // place: the stop whose ride is on; owed: its address, still to be written once that ride has ended
 
   // An airline flight in daylight, low enough to see the ground. Never a private plane: an airline callsign is three letters, then a number. Faster than 90 m/s: a helicopter can have such a callsign too and just hangs there (seen live 12-29, 19 knots).
   async function plane() {
@@ -57,14 +57,16 @@
     const back = me === 1 && /[#&]l=[^&]/.test(location.hash) ? ". Your browser's Back button brings your layers back" : ''; // 12-31: a stop shows only its own layer, and the first tap switched off the ones the visitor had on (the l= of the address) without a word
     riding = !!find; say.textContent = meanwhile || words; button.textContent = 'Next \u25B6'; button.setAttribute('aria-label', 'Next');
     const left = leaveRide();
-    if (left) await wait(600);
+    if (left) owed = place;
+    if (left || owed) await wait(600); // a second quick tap finds the ride ended but its address not yet written
     let target = null;
     if (find) { try { target = await find(); } catch { /* no flights just now */ } }
     if (!mine()) return;
+    if (owed) history.replaceState(history.state, '', '#' + owed); // inside a ride the engine keeps writing where it flies into the address: Back would open that spot of empty ocean, not the stop
+    owed = '';
     if (find && !target) { next(); return; }
-    if (left && place) history.replaceState(history.state, '', '#' + place); // inside a ride the engine keeps writing where it flies into the address: Back would open that spot of empty ocean, not the stop
     ours = true; location.hash = place = hash || target.hash;
-    if (!target) return;
+    if (!target) { place = ''; return; }
     await wait(2500);
     const rode = mine() && await ride(target.name, mine);
     if (!mine()) return;
@@ -79,7 +81,7 @@
     const dock = document.createElement('div'); dock.id = 'ga-tour-dock'; dock.dir = 'ltr'; dock.lang = 'en'; dock.append(button, say); document.body.append(dock);
     // a ride can also end by itself (the flight lands): then its words are no longer true
     let inside = false;
-    new MutationObserver(() => { const now = document.body.classList.contains('cockpit-mode'); if (inside && !now && !riding && STOPS[at]?.[2]) say.textContent = ''; inside = now; }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    new MutationObserver(() => { const now = document.body.classList.contains('cockpit-mode'); if (inside && !now) { place = ''; if (!riding && STOPS[at]?.[2]) say.textContent = ''; } inside = now; }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   }
   // A visitor who touches or types anywhere else has moved on: drop the words, shrink an unused button to its icon (owner 12-30: distracting), and never take over their search or card.
   const letGo = (e) => { if (e.isTrusted && !e.target?.closest?.('#ga-tour-dock')) { if (riding) { run++; riding = false; } say.textContent = ''; if (at < 0 && shown(button)) button.textContent = '\u25B6'; } };
@@ -87,6 +89,6 @@
   // The browser's Back button brings the last place and its layers back: our words are about another one then, and no ride may start there.
   // Out of the ride first, before the engine reads the address: a ride that ends later stops the camera on its way, and it stayed over empty ocean (12-31).
   addEventListener('popstate', leaveRide, true);
-  addEventListener('hashchange', () => { if (!ours) letGo({ isTrusted: true }); ours = false; });
+  addEventListener('hashchange', () => { if (!ours) { place = owed = ''; letGo({ isTrusted: true }); } ours = false; });
   if (document.body) start(); else addEventListener('DOMContentLoaded', start);
 })();

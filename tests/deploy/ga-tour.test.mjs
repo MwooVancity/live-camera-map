@@ -129,6 +129,9 @@ test('the button stays on the top edge, never on the map middle, its pins or the
   // Arabic mirrors the phone: without the first, Next lies on the Stories button (reviewer saw it 12-31; the second was not looked at on screen)
   assert.match(TOUR_CSS, /\}html\[dir=rtl\] body\.mobile-shell #ga-tour-dock\{left:auto;right:12px;flex-direction:row-reverse\}/);
   assert.match(TOUR_CSS, /@media \(max-height:500px\)\{[^@]*\}html\[dir=rtl\] body\.mobile-shell #ga-tour-dock\{left:96px;right:auto;flex-direction:column\}/);
+  assert.match(TOUR_CSS, /\}#ga-tour-say\{max-width:182px;/, 'the words box stays narrow: on a phone it stands beside Next');
+  assert.ok(TOUR_CSS.includes('}#ga-tour-say:empty{display:none}'), 'without words there is no empty dark box');
+  assert.match(TOUR_CSS, /^#ga-tour-dock\{[^}]*;pointer-events:none;[^}]*\}#ga-tour\{pointer-events:auto;/, 'the map under the words can be tapped, and Next can be pressed');
   assert.ok(TOUR_CSS.includes('}body.cockpit-mode:not(.mobile-shell) #ga-tour-say{margin-top:20px}'), 'a phone has the words beside the button: pushed down they no longer line up with it');
   assert.doesNotMatch(TOUR_CSS, /bottom:/, 'the lower half belongs to the pins, the radio player, the search box and the messages');
   const p = page([], { hash: '#v=2&lat=51.5&lon=-0.1&alt=9000&l=c' }); await p.tick();
@@ -159,8 +162,23 @@ test('Back opens the place of the last stop, not the spot of ocean its ride flew
   assert.ok(p.waits[0] >= 600, 'the ride needs its time to end before the next place opens');
   p.made['ga-tour'].click(); await p.tick();
   assert.equal(p.steps.length, 2, 'from the map the address is the visitor\'s own: Next never rewrites it');
-  const own = page([]); await own.tick(); own.body.add('cockpit-mode'); own.made['ga-tour'].click(); await own.tick();
+  const own = page([]); await own.tick(); own.waits.length = 0; own.body.add('cockpit-mode'); own.made['ga-tour'].click(); await own.tick();
   assert.deepEqual(own.steps, ['out of the ride'], 'a ride the visitor began before the tour has no stop to go back to: its address is not wiped');
+  assert.equal(own.waits[0], 600, 'his own ride needs its time to end too');
+  // 12-31
+  const fast = await rides(); fast.location.hash = 'v=2&lat=-40&lon=-120&alt=420000&l=s'; fast.waits.length = 0;
+  fast.made['ga-tour'].click(); fast.made['ga-tour'].click(); await fast.tick();
+  assert.deepEqual(fast.steps, ['out of the ride', '#' + station], 'a second quick tap on Next: the stop still keeps its address, written once');
+  assert.ok(fast.waits[0] >= 600 && fast.waits[1] >= 600, 'and the second tap also waits until the ride has ended');
+  const hisRide = async (p) => { p.steps.length = 0; p.body.add('cockpit-mode'); p.on.classes(); p.made['ga-tour'].click(); p.on.classes(); await p.tick(); return p.steps; };
+  const ended = await rides(); ended.on.classes(); ended.body.delete('cockpit-mode'); ended.on.classes();
+  assert.deepEqual(await hisRide(ended), ['out of the ride'], 'our ride over, then one he began himself: his own address stays');
+  const map = page([]); await map.tick(); map.made['ga-tour'].click(); map.made['ga-tour'].click(); await map.tick();
+  assert.deepEqual(await hisRide(map), ['out of the ride'], 'the same from a stop without a ride');
+  const gone = page([], { rows: ['satellite_alt ISS (ZARYA) SATELLITES'] }); await gone.tick(); gone.made['ga-tour'].click(); await new Promise((r) => setImmediate(r)); gone.on.hashchange(); gone.on.hashchange(); // the second one is his Back
+  assert.deepEqual(await hisRide(gone), ['out of the ride'], 'Back to his own place, then his own ride');
+  const quick = await rides(); quick.on.hashchange(); quick.made['ga-tour'].click(); quick.on.hashchange(); await quick.tick();
+  assert.deepEqual(quick.steps, ['out of the ride'], 'Back right after Next: the place he went back to is not overwritten');
   const q = await rides(); q.on.popstate();
   assert.deepEqual(q.steps, ['out of the ride'], 'Back inside a ride ends the ride');
   assert.equal(q.on.early, true, 'before the engine reads the address: a ride that ends later stops the camera on its way');
