@@ -352,10 +352,10 @@ test('the built-map check catches the old name in every written form, not ids or
 
 test('no line of the built-map check goes away unnoticed: change a number here only together with the entry', async () => {
   const m = await import('../../ops/deploy/check-built-map.mjs');
-  assert.deepEqual([m.MUST, m.MUST_MATCH, m.MUST_NOT, m.TARGETS].map((list) => list.length), [37, 79, 10, 35]);
+  assert.deepEqual([m.MUST, m.MUST_MATCH, m.MUST_NOT, m.TARGETS].map((list) => list.length), [37, 80, 10, 35]);
 });
 
-const LANDED = '&&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-gauge-words*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= Math.max(.05/*ga-air-group*/ /*ga-air-closer*/ ga-map-tap /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
+const LANDED = '&&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ id="ga-above" /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-gauge-words*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= Math.max(.05/*ga-air-group*/ /*ga-air-closer*/ ga-map-tap /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
 
 // the three pieces below are the engine's own, copied from the built script of 12-31
 test('a tapped launch: the whole orbit just fits, so the Earth stays big', () => {
@@ -974,6 +974,7 @@ test('inbox audit 12-24: each provider credit is worded as its row asks, and the
   const d = mkdtempSync(join(tmpdir(), 'about-'));
   writeFileSync(join(d, 'index.html'), '<head></head><body></body>'); rebrandDist(d); rebrandDist(d);
   assert.equal(readFileSync(join(d, 'index.html'), 'utf8').split('<a id="ga-about" href="https://godsatlas.com/about/"').length, 2);
+  assert.equal(readFileSync(join(d, 'index.html'), 'utf8').split('<i id="ga-above" data-world-overlay-occluder></i></body>').length, 2, 'the strip that keeps labels off the hidden top of the map, once');
   rmSync(d, { recursive: true, force: true });
 });
 
@@ -1029,7 +1030,7 @@ test('on a phone a tapped thing is not hidden behind its own card: the map slide
   assert.match(gev('src/ui/mobileShell.js'), /writeVar\('--mobile-sheet-cover', `\$\{Math\.round\(cover\)\}px`\)/);
 });
 
-test('with a card open no label is lost: never under Close or Privacy, and on a sideways phone beside its thing, not off the top', async () => {
+test('with a card open no label is lost: never under Close or Privacy, and beside or under its thing, not off the top', async () => {
   const { PHONE_HELP_JS, PRIVACY_LINK } = await import('../../ops/deploy/rebrand-dist.mjs');
   const gev = (p) => readFileSync(new URL('../../gev/' + p, import.meta.url), 'utf8');
   // the engine keeps labels off anything with this mark
@@ -1044,6 +1045,11 @@ test('with a card open no label is lost: never under Close or Privacy, and on a 
   assert.deepEqual(at(390, 'context'), ['right', 'left']);
   assert.deepEqual([at(390, undefined), at(390, 'layers'), at(844, 'context')], Array(3).fill(['above', 'below']), 'everywhere else the engine decides');
   const m = await import('../../ops/deploy/rebrand-dist.mjs');
+  // upright: the strip of map that slid above the screen carries the same mark, as high as the slide (12-31: a news card without its headline)
+  const slide = /\{translate:0 calc\((var\(--mobile-sheet-cover,0px\))\/-2\)\}/.exec(LAYER_CHECK_CSS)[1];
+  assert.match(m.NO_LABELS_ABOVE, /^<i id="ga-above" data-world-overlay-occluder><\/i>$/);
+  assert.ok(LAYER_CHECK_CSS.includes(`#ga-above{display:none}@media (min-height:501px){body.mobile-shell[data-mobile-sheet="context"] #ga-above{display:block;position:fixed;inset:auto 0 100%;height:calc(${slide}/2)}}`), 'just the hidden strip, only while the map is slid, never sideways (the card would vanish); no z-index: a mark above the labels is only a preference');
+  assert.match(gev('src/overlays/worldOverlay.js'), /return elementStackLevel\(element\) > HOST_TOP_Z_INDEX;[\s\S]+!occluderStacksAboveHost\(element\),[\s\S]+overlayRectIntersectsAnyHard\(placement\.rect, _uiOcclusionRects\)/, 'the engine still refuses such a place outright');
   assert.match(m.PHONE_HELP_CSS, /@media \(max-height:500px\)\{body\.mobile-shell\[data-mobile-sheet\] #ga-close\{left:auto;right:12px;top:4px\}\}/, 'Close leaves the middle, where the tapped thing is');
   for (const [name, css] of Object.entries(m)) if (typeof css === 'string' && name.endsWith('_CSS') && name !== 'PHONE_HELP_CSS') assert.doesNotMatch(css, /#ga-close[^{}]*\{[^}]*(left|right|top):/, name + ' places Close a second time');
   assert.ok(gev('src/overlays/worldOverlayChrome.js').includes("HOST_OCCLUDER_SELECTOR = '[data-world-overlay-occluder]'"), 'the engine still knows that mark');

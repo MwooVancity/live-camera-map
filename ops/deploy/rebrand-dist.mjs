@@ -534,7 +534,10 @@ export const PHONE_CUTS = '.visual-presets__chip.unavailable{display:none!import
 // credit line gets a solid backing, so the label passes behind it instead of through it. The camera's expand button covered the
 // TfL logo (top right). On a satellite card map (earthquakes, fires) the credit is one long line, cut off in the engine's
 // small picture: only those get the full card width, at the engine's own height, and the line wraps. A docked camera's bar gets that width too: in the small picture's place it lost its words and the edge of Show here. Street maps already wrap their credit (12-31: ours made every card map a tall strip that pushed the buttons off the screen).
-export const LAYER_CHECK_CSS = 'body.mobile-shell[data-mobile-sheet="context"]:has([data-place-picking]) #mobile-sheet-backdrop{visibility:hidden}body.mobile-shell[data-mobile-sheet="context"] :is(#cesiumContainer,#world-overlay-root){translate:0 calc(var(--mobile-sheet-cover,0px)/-2)}body.mobile-shell[data-mobile-sheet] #gev-credits{background:#000e;box-shadow:0 0 0 6px #000e}.cctv-preview__expand{top:auto!important;bottom:6px!important}body.mobile-shell #entity-card:has(.close-up-map__credit--imagery,.entity-hero--docked)>:is(.entity-hero,.entity-card__head){grid-column:1/-1!important}body.mobile-shell #entity-card .close-up-map__credit--imagery{white-space:normal!important}';
+// 12-31: that slide puts the top of the map, and any label there, above the screen: the card of a tapped news pin lost its headline. #ga-above lies over just that hidden strip with the engine's own mark
+// (no label here), so the engine writes the card under the pin. Sideways ga-label-beside does the job (tried without it: the card went behind the panel).
+export const NO_LABELS_ABOVE = '<i id="ga-above" data-world-overlay-occluder></i>';
+export const LAYER_CHECK_CSS = 'body.mobile-shell[data-mobile-sheet="context"]:has([data-place-picking]) #mobile-sheet-backdrop{visibility:hidden}body.mobile-shell[data-mobile-sheet="context"] :is(#cesiumContainer,#world-overlay-root){translate:0 calc(var(--mobile-sheet-cover,0px)/-2)}#ga-above{display:none}@media (min-height:501px){body.mobile-shell[data-mobile-sheet="context"] #ga-above{display:block;position:fixed;inset:auto 0 100%;height:calc(var(--mobile-sheet-cover,0px)/2)}}body.mobile-shell[data-mobile-sheet] #gev-credits{background:#000e;box-shadow:0 0 0 6px #000e}.cctv-preview__expand{top:auto!important;bottom:6px!important}body.mobile-shell #entity-card:has(.close-up-map__credit--imagery,.entity-hero--docked)>:is(.entity-hero,.entity-card__head){grid-column:1/-1!important}body.mobile-shell #entity-card .close-up-map__credit--imagery{white-space:normal!important}';
 // What a search engine reads at go-live (invisible to visitors; noindex is set elsewhere and untouched): the map is the only page worth listing.
 export const SEARCH_META = '<meta name="description" content="Free live 3D globe: flights, ships, satellites, wildfires, earthquakes, weather and public cameras. No account."><link rel="canonical" href="https://live.godsatlas.com/">';
 
@@ -596,7 +599,7 @@ export function rebrandDist(dir) {
   }
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
-    if (!html.includes('id="ga-privacy"')) writeFileSync(index, html.replace('</body>', `${PRIVACY_LINK}${ABOUT_LINK}</body>`));
+    if (!html.includes('id="ga-privacy"')) writeFileSync(index, html.replace('</body>', `${PRIVACY_LINK}${ABOUT_LINK}${NO_LABELS_ABOVE}</body>`));
   }
   if (existsSync(index)) writeFileSync(index, deferEngine(shareTags(readFileSync(index, 'utf8'))));
   // owner 12-16: our logo, never the engine's eye (SPEC S28)
