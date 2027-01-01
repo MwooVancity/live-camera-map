@@ -20,16 +20,16 @@
   --backdrop: blur(22px) saturate(1.6);           /* :27 */
   --cta: #00d4ff; --link: #00d4ff;                /* :32 accent */
   --accent-dim: rgba(0, 212, 255, 0.15);          /* :36 */
-  --soft: #9defff;                                /* :38 */
+  --soft: #7af0ff;                                /* :38 */
   --panel: rgba(14, 16, 22, 0.72);
   --menu: #12121c;                                /* :45 */
   --ctatext: #0a0a0f;
   --ok: #4be3a0; --warn: #ffb547; --bad: #ff5c6c; /* entity-card.css:1156,1171,1181 */
-  --warn-text: #ffd488; --bad-text: #ff9b8e;      /* status.css:230,223 */
+  --warn-text: #ffd27a; --bad-text: #ff9b7e;      /* status.css:230,223 */
   --radius: 16px;                                 /* foundation.css:48 panel */
   --btn-radius: 10px;                             /* :49 */
   --btn-line: rgba(255, 255, 255, 0.14);          /* action-button.css:11 */
-  --field: #536875;                               /* input borders: 2b row (engine 0.14 white = 1.42:1, WCAG 1.4.11 needs 3:1) */
+  --field: #238ba8;                               /* input borders: 2b row (engine 0.14 white = 1.42:1, WCAG 1.4.11 needs 3:1) */
 }
 body { background: var(--bg); }
 body > header:not(#x), body > main:not(#x), body > footer:not(#x) { max-width: 84rem; }
@@ -41,7 +41,7 @@ body > header:not(#x) a.brand { display: inline-flex; align-items: center; gap: 
 body > header:not(#x) a.brand::before { content: ''; width: 46px; height: 32px; background: url(/logo.svg) center / contain no-repeat; }
 body > header:not(#x) a.brand b { color: var(--cta); font-weight: 500; }
 body > header:not(#x) .dock a.open-map { margin-left: auto; flex: none; display: inline-flex; align-items: center; padding: 0 14px; border: 1px solid var(--cta); border-radius: 12px; color: var(--cta); font-weight: 600; text-decoration: none; }
-/* search field = omnibar field: no box of its own inside the dock (search-field.css:12-16), placeholder #dde2ea (omnibar-dock.css:195) */
+/* search field = omnibar field: no box of its own inside the dock (search-field.css:12-16), placeholder #e8eaed (omnibar-dock.css:195) */
 /* solid engine menu surface (foundation.css:45): glass inside the glass bar cannot blur, the page showed through the results (12-20) */
 
 /* breadcrumb (2b): text-2 line above H1 */
