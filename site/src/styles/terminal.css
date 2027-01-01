@@ -29,7 +29,7 @@
   --radius: 16px;                                 /* foundation.css:48 panel */
   --btn-radius: 10px;                             /* :49 */
   --btn-line: rgba(255, 255, 255, 0.14);          /* action-button.css:11 */
-  --field: #238ba8;                               /* input borders: 2b row (engine 0.14 white = 1.42:1, WCAG 1.4.11 needs 3:1) */
+  --field: #9aa7b3;                               /* input borders: 2b row (engine 0.14 white = 1.42:1, WCAG 1.4.11 needs 3:1) */
 }
 body { background: var(--bg); }
 body > header:not(#x), body > main:not(#x), body > footer:not(#x) { max-width: 84rem; }
@@ -97,7 +97,7 @@ main button:focus-visible, main a:focus-visible, main select:focus-visible, main
 
 /* live and status labels = status badge (status-badge.css:4-29) with the view-context dot colours */
 /* warning text = last-known status text (status.css:230-233), box badge radius 8 (status-badge.css:25) */
-.notice:not(#x) { max-width: none; margin: 0 0 12px; padding: 8px 12px; border: 1px solid rgba(255, 212, 136, 0.55); border-radius: 8px; background: none; color: var(--warn-text); font-size: 0.9375rem; }
+.notice:not(#x) { max-width: none; margin: 0 0 12px; padding: 8px 12px; border: 1px solid rgba(255, 210, 122, 0.55); border-radius: 8px; background: none; color: var(--warn-text); font-size: 0.9375rem; }
 
 /* tables */
 main table { border: 0; background: none; padding: 0; }

@@ -36,7 +36,9 @@ test('site fonts are the GEV families, self-hosted (no third-party font request)
 
 test('WCAG AA contrast (4.5:1) for every text pair the theme uses', () => {
   const bg = v('bg'), panel = v('panel');
-  const pairs = [['fg on bg', v('fg'), bg], ['fg on panel', v('fg'), panel], ['link on bg', v('link'), bg], ['link on panel', v('link'), panel], ['muted on bg', v('mut'), bg], ['muted on panel', v('mut', panel), panel], ['button text on cta', v('ctatext'), v('cta')]];
+  const pairs = [['fg on bg', v('fg'), bg], ['fg on panel', v('fg'), panel], ['link on bg', v('link'), bg], ['link on panel', v('link'), panel], ['muted on bg', v('mut'), bg], ['muted on panel', v('mut', panel), panel], ['button text on cta', v('ctatext'), v('cta')], ['Iceland road page: its answer on a day with no good news', bg, v('field')]];
+  const road = readFileSync(resolve(root, 'site/src/pages/iceland-ring-road/index.astro'), 'utf8');
+  assert.match(road, /\[data-level="none"\] \{ --state:var\(--field\); \}/); assert.match(road, /#card \.head \{[^}]*background:var\(--state\); color:var\(--bg\);/); assert.doesNotMatch(road, /\.head\[data-level="none"\]/);
   for (const [name, a, b] of pairs) assert.ok(contrast(a, b) >= 4.5, `${name} is ${contrast(a, b).toFixed(2)}:1`);
 });
 
