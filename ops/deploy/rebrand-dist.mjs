@@ -205,6 +205,9 @@ BRAND.push([/\{west:110,south:-25,east:0,north:80\}/g, '{west:-135,south:-45,eas
 // 12-31 S2 GhostMaps (repo): an undated bomb sign showed under "7D". In a list that dates its events, one without a date now counts as old (All still shows it); lists of places, which have no dates, stay.
 BRAND.push([/(\.features\.forEach\(\(([\w$]+),([\w$]+))(\)=>\{let ([\w$]+)=)(([\w$]+)\(\2\.description\))(,[\w$]+=\(\5==null\?void 0:\5\.atMs\)\?\?null)/g,
   '$1,ga$4$6??((ga.dated??=new Set(ga.filter((f)=>$7(f.description)).map((f)=>f.folder))).has($2.folder)?{atMs:0,dateOnly:!0}:null)/*ga-ghost-undated*/$8']);
+// So a list whose events are all older than the chosen age (Border Crisis, Latest Drop) is empty under 7D, and nothing said so: the row now does, in the engine's own translated words.
+BRAND.push([/(chips:([\w$]+)\.map\(([\w$]+)=>\{(?:let|const) [\w$]+=([\w$]+)\.get\(\3\.id\)[^;]*;return\{id:\3\.id,label:([\w$]+)\(([\w$]+)\[\3\.id\]\|\|\3\.title\)[\s\S]{0,700}?legend:\[\],)(?=info:`\$\{([\w$]+)===null\?)/g,
+  '$1alert:((list)=>list&&list+": "+$5("No matches")+" · "+$5("Show markers of every age")+": "+$5("All",{context:"event age filter"}))($7===null?"":$2.filter((f)=>$4.get(f.id)?.features.size===0).map((f)=>$5($6[f.id]||f.title)).join(", "))/*ga-ghost-old*/,']);
 BRAND.push([/undated kept/g, 'undated places kept'], [/undated markers are kept/g, 'undated places are kept']);
 BRAND.push([/\(\(([\w$]+)=([\w$]+)\.pins\)==null\?void 0:\1\.length\)>0&&\2\.pins\.every\(\(?([\w$]+)\)?=>\3\.precision===(["'`])country\4\)/g, '!1/*ga-news-pins*/']);
 // 12-30: many fires lie on top of each other and a tap took whichever was drawn last (tap the 105 MW fire, read 14 MW). Now the strongest one centred under the finger (12 px), the one whose number is on the map.
@@ -218,7 +221,7 @@ BRAND.push(
 BRAND.push([/(\(\{kind:(["'`])fire\2,)(?=id:)/g, '$1keepView:!0/*ga-fire-view*/,']);
 // 12-31 S2 GhostMaps (repo, kml.js readGhostMapsKml): volunteers type these reports in, and they name private people, homes, shops, churches and charities. No pattern finds every name, so nothing is searched:
 // each list, the optional ones too, is written anew from an allow-list before the engine reads it for the card, label, title and panel. A report is drawn only when its type is made of the words below; the type is
-// its title, called unverified there (the panel folds the rest away), and it keeps its date, casualty counts and source link. Bases, dams and ports keep their names. Everything else stays out by itself: a new list, a new line, a type we do not know
+// its title, called unverified there (the panel folds the rest away), and it keeps its date, casualty counts and source link (a time alone loses the 12/30/1899 their spreadsheet puts before it). Bases, dams and ports keep their names. Everything else stays out by itself: a new list, a new line, a type we do not know
 // (so also the lists of "safehouses", biolabs and support sites, which accuse real addresses). A new S2 type: add its words, never one that accuses whoever lives there.
 export const ghostSafe = (list) => {
   const words = 'abuse accident active aircraft american animal apiaries area arms arson assault atgm attack aviation ballistic bees biological blast body building cartel chemical civilian commercial corpse crash crossing cyberattack damaged defilement demonstration deomonstration derailment disease downed drone dump election electrical engagement event false fight fire firefight first flag found fpv grave hazmat high historic home hostile human ied immolation incident incindiary industrial interdiction invasion iran iranian isolated killing kinetic looting maritime mass merchant minelaying missile mob mutilation outage outbreak personnel petroleum piracy plane point police power prison break profile projection protest ramming recon remains responder riot roadblock sabotage shooter shooting site skirmish small smarms smuggling spill stabbing staging street strike struck sunk surface swatting takeover targeting telecom to air trafficking train uas ukraine usa usausv vandalism vehicle vessel virus war warship weapons ansar allah forces houthi pro saudi'.split(' ');
@@ -226,7 +229,7 @@ export const ghostSafe = (list) => {
   const plain = (html) => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(), row = (label, value) => `<tr><td>${label}</td><td>${value}</td></tr>`;
   return list.flatMap((f) => {
     const cells = [...f.description.matchAll(/<tr\b[^>]*>((?:(?!<tr\b)[\s\S])*?)<\/tr\s*>/gi)].map((r) => [...r[1].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]\s*>/gi)].map((c) => c[1])).filter((c) => c.length === 2);
-    const rows = cells.map(([label, value]) => ({ label: plain(label), key: plain(label).replace(/[\s_]/g, '').toLowerCase(), value: plain(value), url: /https?:\/\/[^\s"'<>]+/i.exec(value)?.[0] }));
+    const rows = cells.map(([label, value]) => ({ label: plain(label), key: plain(label).replace(/[\s_]/g, '').toLowerCase(), value: plain(value).replace(/^12\/30\/1899 /, ''), url: /https?:\/\/[^\s"'<>]+/i.exec(value)?.[0] }));
     const kind = rows.find((r) => /^((attack|crime|event|incident|supply|installation)type|control)$/.test(r.key)), place = kind?.key === 'installationtype';
     const title = (kind?.value || '').replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/([A-Z])([A-Z][a-z])/g, '$1 $2');
     if (!title || !(place ? places.includes(kind.value) : title.toLowerCase().split(/[^\p{L}\p{M}]+/u).every((w) => !w || words.includes(w)) && !/\d/.test(title))) return [];

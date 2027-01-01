@@ -352,10 +352,10 @@ test('the built-map check catches the old name in every written form, not ids or
 
 test('no line of the built-map check goes away unnoticed: change a number here only together with the entry', async () => {
   const m = await import('../../ops/deploy/check-built-map.mjs');
-  assert.deepEqual([m.MUST, m.MUST_MATCH, m.MUST_NOT, m.TARGETS].map((list) => list.length), [37, 80, 10, 35]);
+  assert.deepEqual([m.MUST, m.MUST_MATCH, m.MUST_NOT, m.TARGETS].map((list) => list.length), [37, 81, 10, 35]);
 });
 
-const LANDED = '&&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ id="ga-above" /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-gauge-words*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= Math.max(.05/*ga-air-group*/ /*ga-air-closer*/ ga-map-tap /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
+const LANDED = '&&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ id="ga-above" /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-gauge-words*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-old*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= Math.max(.05/*ga-air-group*/ /*ga-air-closer*/ ga-map-tap /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
 
 // the three pieces below are the engine's own, copied from the built script of 12-31
 test('a tapped launch: the whole orbit just fits, so the Earth stays big', () => {
@@ -438,6 +438,17 @@ test('S2 GhostMaps: no undated event under 7D', () => {
   assert.equal(rebrand('`Event age: {days}d · undated kept`'), '`Event age: {days}d · undated places kept`');
   assert.equal(rebrand('undated markers are kept'), 'undated places are kept');
 });
+test('S2 GhostMaps: a list that is on but has nothing of the chosen age says so, and that All shows it', () => {
+  // as built 12-31
+  const built = 'chips:e.map(e=>{let t=C.get(e.id),n=T.get(e.id);return{id:e.id,label:U(tA[e.id]||e.title),active:M(e),busy:w.has(e.id),state:n?`error`:void 0,title:[e.fileTitle,t?1:null].filter(Boolean).join(` · `),onClick:()=>z(e.id)}}),legend:[],info:`${x===null?U(`All markers`):x}`';
+  const alert = (x, loaded) => new Function('e', 'C', 'x', `let T=new Map,w=new Set,tA={'border-crisis':'Border Crisis'},M=()=>1,z,U=(s)=>s;return {${rebrand(built)}}`)([{ id: 'cip', title: 'Intel Picture' }, { id: 'border-crisis' }, { id: 'latest-drop', title: 'Latest Drop' }], new Map(Object.entries(loaded).map(([id, size]) => [id, { features: { size } }])), x).alert;
+  assert.equal(alert(7, { cip: 3, 'border-crisis': 0 }), 'Border Crisis: No matches · Show markers of every age: All');
+  assert.equal(alert(7, { 'border-crisis': 0, 'latest-drop': 0 }), 'Border Crisis, Latest Drop: No matches · Show markers of every age: All');
+  assert.equal(alert(7, { cip: 3 }), '', 'nothing said for a list with signs, or one that is off or still loading');
+  assert.equal(alert(null, { 'border-crisis': 0 }), '', 'under All there is nothing more to show');
+  const words = JSON.parse(readFileSync(new URL('../../gev/src/i18n/locales/es.json', import.meta.url), 'utf8'));
+  for (const key of ['No matches', 'Show markers of every age', 'event age filter|All']) assert.ok(JSON.stringify(words).includes(JSON.stringify(key) + ':'), `the engine still translates: ${key}`);
+});
 test('S2 GhostMaps: a sign keeps the size the engine gives it', () => {
   const sign = 'let a={id:r,pos:t,image:i,size:y.get(i)??B6t,scale:Math.min(1.5,Math.max(.35,(c.iconScale??1)*.7)),...c.icon&&c.iconColor?{color:c.iconColor}:{},height:`clampGround`,anchor:`center`,disableDepthTest:1/0}'; // as built
   assert.equal(rebrand(sign), sign);
@@ -459,6 +470,8 @@ test('S2 GhostMaps: every report shows only type, date, counts, unverified and t
   const all = [['Date', '1/2/2026 3:04:00 PM'], ['Date Of Report', '1/3/2026'], ['Time of Event', '1/2/2026 3:04:00 AM'], ['Enemy Killed', '1'], ['CivilianWounded', '2']];
   const url = 'https://x.test/a?b=1&amp;c=2', [f] = ghosts([ghost('x', ['IncidentType', 'USAKineticStrike'], ...all, ['Research1', `<a href="${url}">${url}</a>`], ['Research 2', 'https://x.test/b'], ['Research', 'Max Muster'])]);
   assert.deepEqual(shown(f), ['Unverified: USA Kinetic Strike', UNVERIFIED, ...all.map((c) => c.join(': ')), `Research1: <a href="${url}">${url}</a>`, 'Research 2: <a href="https://x.test/b">https://x.test/b</a>']);
+  const time = (v) => shown(ghosts([ghost('x', ['IncidentType', 'Fire Event'], ['Date of Event', '4/10/2023'], ['Time of Event', v])])[0]).at(-1);
+  assert.deepEqual([time('12/30/1899 9:00:00 AM'), time('4/10/2023 9:00:00 AM')], ['Time of Event: 9:00:00 AM', 'Time of Event: 4/10/2023 9:00:00 AM']); // a time alone carries a spreadsheet's day zero
   assert.deepEqual([f.folder, f.style, f.geometries], ['', 1, [2]]); // the list's own name is free text too; the sign and its place stay
 });
 test('S2 GhostMaps: a link shows only from a Research line, as its bare address, never the words around or in it', () => {

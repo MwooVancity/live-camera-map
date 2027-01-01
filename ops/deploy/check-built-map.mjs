@@ -55,6 +55,7 @@ export const MUST_MATCH = [
   /body\.scene-playback-mode:not\([^)]*\) #scene-stop-btn\{visibility:visible/, // STOP stays in sight while a scene plays
   /\/\*ga-lightning-view\*\//, // the lightning button shows the Americas, not open ocean
   /\/\*ga-ghost-undated\*\//, // an undated S2 event is not shown as this week's
+  /\/\*ga-ghost-old\*\//, // an S2 list with nothing of the chosen age says so
   /\/\*ga-failed-names\*\//, // a red banner names the layer that failed
   /\/\*ga-play-first-tap\*\//, // Stories: the first tap on PLAY plays
   /\/\*ga-story-down\*\//, /\/\*ga-story-down-saved\*\//, // a story chapter shows the place it names, also in a returning visitor's saved copy
