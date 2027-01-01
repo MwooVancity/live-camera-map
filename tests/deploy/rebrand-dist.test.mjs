@@ -352,10 +352,10 @@ test('the built-map check catches the old name in every written form, not ids or
 
 test('no line of the built-map check goes away unnoticed: change a number here only together with the entry', async () => {
   const m = await import('../../ops/deploy/check-built-map.mjs');
-  assert.deepEqual([m.MUST, m.MUST_MATCH, m.MUST_NOT, m.TARGETS].map((list) => list.length), [37, 81, 10, 35]);
+  assert.deepEqual([m.MUST, m.MUST_MATCH, m.MUST_NOT, m.TARGETS].map((list) => list.length), [37, 82, 10, 36]);
 });
 
-const LANDED = '&&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ id="ga-above" /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-gauge-words*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-old*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= Math.max(.05/*ga-air-group*/ /*ga-air-closer*/ ga-map-tap /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
+const LANDED = '&&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ id="ga-above" /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-gauge-words*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-old*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= Math.max(.05/*ga-air-group*/ /*ga-air-closer*/ ga-news-source ga-map-tap /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
 
 // the three pieces below are the engine's own, copied from the built script of 12-31
 test('a tapped launch: the whole orbit just fits, so the Earth stays big', () => {
@@ -1264,6 +1264,27 @@ test('the click that ends a finger tap on the map presses nothing the tap has ju
   assert.match(gev('ui/credits/CreditsView.vue'), /if \(event\?\.detail > 0\) \{/); // gone upstream = look whether ours is still needed
 });
 
+test('on a phone a tap on the Source card of a story opens the article while the panel is open; a tap beside it still closes the panel', async () => {
+  const { PHONE_HELP_JS } = await import('../../ops/deploy/rebrand-dist.mjs');
+  const on = {}, done = [], card = (entryId) => ({ entryId, x: 80, y: 446, w: 236, h: 89, entry: { activate: () => done.push(entryId) } });
+  const page = { gaCards: () => [card('selected-report:1')] };
+  // the map and its cards are slid up by 231 px while the panel is open
+  const document = { body: { appendChild() {} }, getElementById: (id) => (id === 'world-overlay-root' ? { getBoundingClientRect: () => ({ top: -231 }) } : null), createElement: () => ({ dataset: {}, addEventListener() {} }), addEventListener(type, act, capture) { if (capture === true) on[type] = act; } };
+  new Function('Cesium', 'document', 'addEventListener', 'globalThis', PHONE_HELP_JS)({}, document, () => {}, page);
+  const tap = (clientX, clientY, id = 'mobile-sheet-backdrop', isTrusted = true, from) => { let kept = true; const target = { id, closest: () => null };
+    on.pointerdown({ target: from || target, pointerType: 'touch', timeStamp: 1000 }); on.pointerup({ target, timeStamp: 1020 });
+    on.click({ target, clientX, clientY, isTrusted, timeStamp: 1021, preventDefault() {}, stopImmediatePropagation() { kept = false; } }); return kept; };
+  assert.equal(tap(150, 277), false); assert.deepEqual(done, ['selected-report:1']);
+  assert.deepEqual([tap(40, 300), tap(330, 277), tap(150, 200), tap(150, 500), tap(150, 277, 'other'), tap(150, 277, 'mobile-sheet-backdrop', false)], [true, true, true, true, true, true], 'beside the card on any side, where it would be without the slide, another button, a script');
+  tap(150, 277, 'mobile-sheet-backdrop', true, { closest: () => true }); assert.equal(done.length, 1, 'the click that ends the tap which brought the panel up opens nothing');
+  page.gaCards = () => [card('quake:1')]; assert.equal(tap(150, 277), true, 'other cards carry no link');
+  delete page.gaCards; assert.equal(tap(150, 277), true);
+  assert.equal(done.length, 1);
+  const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
+  assert.match(gev('layers/news/index.js'), /id: `selected-report:\$\{report\.id\}`,[\s\S]{0,1500}activate: \(\) => \{\s*openUrl\(report\.url\);/);
+  assert.match(gev('ui/mobileShell.js'), /target\?\.id === 'mobile-sheet-backdrop'/); // gone upstream = look whether ours is still needed
+});
+
 test('a tapped group of air quality dots comes apart; when flying would not bring the map closer its highest station opens', () => {
   // groupRect and groupTarget as built (12-31)
   const built = 'function M(e){let{west:t,east:n,south:r,north:i}=J(e),a=Math.max(.15,(n-t)*.2),o=Math.max(.15,(i-r)*.2);return{west:t-a,south:r-o,east:n+a,north:i+o}}'
@@ -1543,21 +1564,24 @@ test('the lightning button shows both Americas, not the open ocean', () => {
 
 test('a tapped news pin opens on the News tab, where its link is; every other tapped thing stays on Inspect', async () => {
   const built = 'const Un=(e)=>{let o=e.id,i,a;if(w.card===e.id)i=1;else w.select({layerId:e.layerId,id:o,...a?{vesselId:String(a)}:{},label:e.label||((i=e.properties)==null?void 0:i.name),lat:e.latitude,lon:e.longitude})};return Un';
+  const shown = [], realDocument = globalThis.document; globalThis.document = { querySelector: (q) => ({ scrollIntoView: (o) => shown.push([q, o.block]) }) };
   const seen = [], tabs = [], hear = (e) => { if (e.type === 'gev:context-show-view') tabs.push(e.detail.list); }, settle = () => new Promise((r) => setTimeout(r, 5));
   const tap = new Function('w', rebrand(built))({ async select(x) { seen.push(x.layerId); for (let i = 0; i < 5; i++) await null; tabs.push('inspect'); } }); // the engine opens Inspect a few microtasks after a pick (ContextView.vue)
   globalThis.addEventListener ??= () => {};
   const real = globalThis.dispatchEvent; globalThis.dispatchEvent = hear;
   try { tap({ layerId: 'flights', id: 1 }); await settle(); assert.deepEqual(tabs, ['inspect']);
-    tap({ layerId: 'news', id: 2 }); assert.deepEqual(tabs, ['inspect'], 'nothing in the same breath as the tap'); await settle(); } finally { if (real) globalThis.dispatchEvent = real; else delete globalThis.dispatchEvent; }
+    tap({ layerId: 'news', id: 2 }); assert.deepEqual(tabs, ['inspect'], 'nothing in the same breath as the tap'); await settle(); assert.deepEqual(shown, []); await new Promise((r) => setTimeout(r, 80)); } finally { if (realDocument) globalThis.document = realDocument; else delete globalThis.document; if (real) globalThis.dispatchEvent = real; else delete globalThis.dispatchEvent; }
+  assert.deepEqual(shown, [['.news-readout__selected', 'nearest']], 'the story comes into view, also in a list that was scrolled, and only for news');
+  assert.match(readFileSync(new URL('../../gev/src/ui/news/NewsFeed.vue', import.meta.url), 'utf8'), /class="news-readout__selected"/);
   assert.deepEqual(seen, ['flights', 'news']); // the card itself still opens, one tab away
   assert.deepEqual(tabs, ['inspect', 'inspect', 'news']); // News has the last word, or Inspect would take the tab back
   assert.match(readFileSync(new URL('../../gev/src/ui/contextEvents.js', import.meta.url), 'utf8'), /CONTEXT_SHOW_VIEW_EVENT = 'gev:context-show-view'/); // the engine still listens for this name
 });
 
-test('news known only to a state or country says "Somewhere in"; a town keeps its name', () => {
+test('news known only to a state or country says so, after the name (the map card cuts the line); a town keeps its name', () => {
   const geo = new Function('H', 'return (e)=>({' + rebrand('place:H(e.place,80),precision:H(e.precision,16)||"city"') + '})')((v) => v || null);
-  assert.equal(geo({ place: 'Kansas, United States of America', precision: 'region' }).place, 'Somewhere in Kansas, United States of America');
-  assert.equal(geo({ place: 'Iran', precision: 'country' }).place, 'Somewhere in Iran');
+  assert.equal(geo({ place: 'Kansas, United States of America', precision: 'region' }).place, 'Kansas, United States of America (exact spot unknown)');
+  assert.equal(geo({ place: 'Iran', precision: 'country' }).place, 'Iran (exact spot unknown)');
   assert.equal(geo({ place: 'Esparto, United States of America', precision: 'city' }).place, 'Esparto, United States of America');
   assert.equal(geo({ precision: 'country' }).place, null);
 });

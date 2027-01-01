@@ -272,12 +272,13 @@ BRAND.push([/(\.minDt=-)60(?=,)/g, '$1300/*ga-no-standstill*/']);
 // Date it by the feed's own clock (now, in ms), as the engine does for civil flights.
 BRAND.push([/(\(([\w$]+),\{source:[\w$]+\([\w$]+,(["'`])Military aircraft\3\),observedAtMs:)/g, '$1$2.now>1e12?$2.now:/*ga-mil-time*/']);
 // 12-31: a tapped news pin opened a card with no link to the story, though the layer's own words promise one. The story and its link are on the News tab: a tapped pin now opens there; Fly to and Pin stay one tab away.
-BRAND.push([/(else [\w$]+\.select\(\{layerId:([\w$]+)\.layerId,id:[\w$]+,[^;]{0,200}?lon:\2\.longitude\}\))(?=\})/g, '$1,$2.layerId==="news"&&setTimeout(()=>globalThis.dispatchEvent(new CustomEvent("gev:context-show-view",{detail:{list:"news"}})))/*ga-news-link*/']);
+// The list keeps its place, so after a scroll the story opened above what one sees (12-31): it is brought into view.
+BRAND.push([/(else [\w$]+\.select\(\{layerId:([\w$]+)\.layerId,id:[\w$]+,[^;]{0,200}?lon:\2\.longitude\}\))(?=\})/g, '$1,$2.layerId==="news"&&setTimeout(()=>{globalThis.dispatchEvent(new CustomEvent("gev:context-show-view",{detail:{list:"news"}}));setTimeout(()=>document.querySelector(".news-readout__selected")?.scrollIntoView({block:"nearest"}),50)})/*ga-news-link*/']);
 // 12-31 (repo: gev/src/layers/news/index.js:1625): a finger that lands just beside a news pin. The card reads the click with the engine's finger margin, the News layer read it without: the card opened on a pin
 // the layer never picked and showed its internal id (news:report:gdelt-1340495505~0~halo) with no story. Both now read the same click.
 BRAND.push([/(let ([\w$]+)=[\w$]+)\.topHit(?=,([\w$]+)=\2\?[\w$]+\(\2\):null;if\(typeof \3==(["'`])string\4&&\3\.startsWith\([\w$]+\)\)\{let\s?\[[\w$]+,[\w$]+\]=\3\.slice\([\w$]+\.length\)\.split\(\4~\4\))/g, '$1.hit/*ga-news-near*/']);
-// 12-31: news known only to a state or country stands on a random spot near its middle (a Kansas City story near Emporia) and nothing said so. The card now does.
-BRAND.push([/place:([\w$]+\(([\w$]+)\.place,80\))(?=,precision:[\w$]+\(\2\.precision,16\))/g, 'place:(at=>at&&/^(region|country)$/.test($2.precision)?"Somewhere in "+at:at)($1)/*ga-news-place*/']);
+// 12-31: news known only to a state or country stands on a random spot near its middle (a Kansas City story near Emporia) and nothing said so. The place now ends in "(exact spot unknown)": at the end, because the small map card cuts this line and "Somewhere in T..." hid the state (12-31).
+BRAND.push([/place:([\w$]+\(([\w$]+)\.place,80\))(?=,precision:[\w$]+\(\2\.precision,16\))/g, 'place:(at=>at&&/^(region|country)$/.test($2.precision)?at+" (exact spot unknown)":at)($1)/*ga-news-place*/']);
 // 12-31: Stories, a story picked from the list shows a PLAY button on the map, but the engine lets a map pin play only on its own second tap, so the first tap on PLAY did nothing. A tap on the picked story's pin now plays it.
 BRAND.push([/(\b[\w$]+\.value===([\w$]+))&&[\w$]+===\2(?=\?[\w$]+\(\2,[\w$]+\.currentTarget\.querySelector\((["'`])\.pin-thumb\3\)\))/g, '$1/*ga-play-first-tap*/']);
 // 12-31: a tap on an air quality dot only drew a ring round it; its card opened from the Context list alone. The tap now opens that same card, through the engine's own openContextCard.
@@ -464,7 +465,13 @@ export const PHONE_HELP_JS = `(() => {
     let mapTap = false, ended = 0;
     document.addEventListener('pointerdown', (e) => { ended = 0; mapTap = e.pointerType === 'touch' && !!onMap(e); }, true);
     document.addEventListener('pointerup', (e) => { if (mapTap) ended = e.timeStamp; }, true);
-    document.addEventListener('click', (e) => { if (ended && e.isTrusted && e.timeStamp - ended < 400 && !onMap(e)) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+    // ga-news-source (12-31): the map card of a tapped story says "Source: site" with an arrow, but behind an open panel a tap on the map only closes the panel. A tap on that card now opens the article.
+    const story = (e) => { const y = e.clientY - (document.getElementById('world-overlay-root')?.getBoundingClientRect().top ?? 0);
+      return globalThis.gaCards?.().find((r) => r.entryId.startsWith('selected-report:') && e.clientX >= r.x && e.clientX <= r.x + r.w && y >= r.y && y <= r.y + r.h)?.entry; };
+    document.addEventListener('click', (e) => {
+      const late = ended && e.isTrusted && e.timeStamp - ended < 400 && !onMap(e), open = !late && e.isTrusted && e.target.id === 'mobile-sheet-backdrop' && story(e);
+      if (late || open) { e.preventDefault(); e.stopImmediatePropagation(); if (open) open.activate(); }
+    }, true);
     // ga-in-sight (12-30): on a phone the panel opened at its top, flight counts, with the playing station or the missions far below. Once it has drawn, bring them up.
     for (const [event, part] of [['gev:radio-selected', '.radio-stations'], ['gev:radio-show-stations', '.radio-stations'], ['gev:context-missions', '.nearby-missions']])
       document.addEventListener(event, () => setTimeout(() => document.querySelector('body.mobile-shell[data-mobile-sheet="context"] .view-context ' + part)?.scrollIntoView({ block: 'start' }), 400));

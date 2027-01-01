@@ -27,6 +27,7 @@ export const MUST_MATCH = [
   /\/\*ga-air-card\*\//, /globalThis\.gaCard=/, // a tap on an air quality dot opens its card
   /\/\*ga-sat-range\*\//, // with no satellite near the middle the card says Beyond 250 km, not None in view
   /Math\.max\(\.05\/\*ga-air-group\*\//, /\/\*ga-air-closer\*\//, // a tapped group of air quality dots comes apart
+  /ga-news-source/, // on a phone a tap on the Source card of a story opens it, also with the panel open
   /ga-map-tap/, // the click that ends a tap on the map does not press what the tap brought up
   /\/\*ga-ghost-safe\*\//, /\/\*ga-ghost-no-file\*\//, // S2 reports: type (called unverified in the title), date, counts and source link only; no name of a person, home or charity
   /\/\*ga-no-code-title\*\//, // names, not codes, as titles
@@ -74,7 +75,7 @@ export const MUST_NOT = [OLD_NAME, 'GEV news', 'Regional sample · 250 nm radius
 export const TARGETS = ['scene-stop-btn', 'scene-controls', 'scene-panel-inner', 'scene-playback-mode', 'cockpit-position-readout', 'hud-bottom-right', 'sl-provider-', 'chip-error', 'ovClock', 'bhote-embedded-callout', 'stories-mode', 'data-cockpit-brief-index', 'cockpit-brief-auto', 'mobile-sheet-backdrop', 'data-place-picking', 'view-switcher', 'cockpit-help', 'mission-replay-overlay-callout', 'map-view-switch', 'cockpit-orbital-details', 'data-entity-cockpit-entry', 'gev-credits', 'cctv-preview__expand', 'close-up-map__credit--imagery', '--mobile-sheet-cover', 'cesiumContainer', 'world-overlay-root', 'close-up-map', 'entity-card__head', 'entity-hero'];
 
 MUST.push('/*ga-launch-near*/', '/*ga-launch-sites-stay*/', '/*ga-launch-dots*/'); // a tapped launch keeps the Earth big and the other launch dots
-MUST.push('/*ga-camera-let-go*/', '/*ga-video-in-view*/', '/*ga-compass*/'); TARGETS.push('docked-view'); // a closed or left camera gives its video place back; the compass points north
+MUST.push('/*ga-camera-let-go*/', '/*ga-video-in-view*/', '/*ga-compass*/'); TARGETS.push('docked-view', 'selected-report:'); // a closed or left camera gives its video place back; the compass points north
 
 TARGETS.push('gev-drawing', '__gevDrawTool', 'gev-screen-whiteboard', 'draw-hint'); // Draw on a phone
 MUST_MATCH.push(/#ga-draw\{/, /id = 'ga-draw'/, /\/\*ga-no-throw\*\//); // a finger can finish a drawing; a quickly drawn box does not throw the map
