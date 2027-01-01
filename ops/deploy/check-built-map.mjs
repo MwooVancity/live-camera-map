@@ -24,6 +24,7 @@ export const MUST_MATCH = [
   /\.news-readout__field:has\(>\.news-readout__sections\)\{display:none/,
   /ga-alpr-empty/, // an empty plate-reader tile (404) must not drop the whole view
   /\/\*ga-label-beside\*\//, // sideways, with a card open, a label goes beside its thing: above it the screen ends
+  /\/\*ga-tapped-spot\*\//, /\/\*ga-tapped-y\*\//, // that slide knows where the tapped thing stands
   /id="ga-above"/, // upright, with a card open, no label on the part of the map that slid above the screen
   /\/\*ga-map-above-sheet\*\//, // on a phone the map slides up with the card; without this the engine lifts a followed thing twice
   /\/\*ga-fire-spot\*\//, /\/\*ga-fire-strongest\*\//, /\/\*ga-fire-view\*\//, // a tap takes the strongest fire under the finger and keeps the height

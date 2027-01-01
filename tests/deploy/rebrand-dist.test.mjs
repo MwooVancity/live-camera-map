@@ -354,10 +354,10 @@ test('the built-map check catches the old name in every written form, not ids or
 
 test('no line of the built-map check goes away unnoticed: change a number here only together with the entry', async () => {
   const m = await import('../../ops/deploy/check-built-map.mjs');
-  assert.deepEqual([m.MUST, m.MUST_MATCH, m.MUST_NOT, m.TARGETS].map((list) => list.length), [52, 93, 10, 36]);
+  assert.deepEqual([m.MUST, m.MUST_MATCH, m.MUST_NOT, m.TARGETS].map((list) => list.length), [52, 95, 10, 36]);
 });
 
-const LANDED = '/*ga-draw-sheet*/ /*ga-small-country*/ /*ga-iss*/ gaIss&&e.exact|| /*ga-overlay-row*/ /*ga-docked-photo*/ Tiangong model: made by the open-source project /*ga-simulated-stays*/ /*ga-place-range*/ ga-place-pin /*ga-plane-in-view*/ &&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ id="ga-above" /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-gauge-words*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-old*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-cloud-edge*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= Math.max(.05/*ga-air-group*/ /*ga-air-closer*/ ga-news-source ga-map-tap /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ ui-icon material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
+const LANDED = '/*ga-draw-sheet*/ /*ga-small-country*/ /*ga-iss*/ gaIss&&e.exact|| /*ga-overlay-row*/ /*ga-docked-photo*/ Tiangong model: made by the open-source project /*ga-simulated-stays*/ /*ga-place-range*/ ga-place-pin /*ga-plane-in-view*/ &&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ id="ga-above" /*ga-tapped-spot*/ /*ga-tapped-y*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-gauge-words*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-old*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-cloud-edge*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= Math.max(.05/*ga-air-group*/ /*ga-air-closer*/ ga-news-source ga-map-tap /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ ui-icon material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
 
 // the three pieces below are the engine's own, copied from the built script of 12-31
 test('a tapped launch: the whole orbit just fits, so the Earth stays big', () => {
@@ -1068,8 +1068,16 @@ test('the globe is sharp on every quality setting, weak phones included, and the
   assert.equal(ratio(() => false)({ devicePixelRatio: 3 }), 3);
 });
 
-test('on a phone a tapped thing is not hidden behind its own card: the map slides up by half of what the sheet covers, and only that lifts it', () => {
-  const [, sheet, moved] = LAYER_CHECK_CSS.match(/body\.mobile-shell\[data-mobile-sheet="(\w+)"\] :is\(([^)]*)\)\{translate:0 calc\(var\(--mobile-sheet-cover,0px\)\/-2\)\}/);
+test('on a phone a tapped thing is not hidden behind its own card: the map slides up until the thing is in the middle of what still shows, and only that lifts it', () => {
+  const [, sheet, rule, moved] = LAYER_CHECK_CSS.match(/body\.mobile-shell\[data-mobile-sheet="(\w+)"\]\{--ga-slide:([^{};]+);animation:ga-wait \.1s\}@keyframes ga-wait\{from,to\{--ga-slide:0px\}\}body\.mobile-shell\[data-mobile-sheet="\1"\] :is\(([^)]*)\)\{translate:0 calc\(-1\*var\(--ga-slide\)\)\}/);
+  // the rule itself, worked out: screen height, what the card covers, where the tapped thing stands on the map
+  const slide = (high, cover, tapped) => new Function('clamp', 'return ' + rule.replace(/var\(--ga-tapped,(\d+)dvh\)/, (_, n) => tapped ?? high * n / 100).replaceAll('var(--mobile-sheet-cover,0px)', cover).replaceAll('100dvh', high).replaceAll('0px', '0'))((a, b, c) => Math.max(a, Math.min(b, c)));
+  assert.deepEqual([slide(844, 463), slide(390, 245), slide(844, 463, 422)], [231.5, 122.5, 231.5], 'nothing tapped, or a thing the engine flew to the middle: half of what the card covers');
+  for (const [high, cover, buttons] of [[844, 463, 140], [390, 245, 48]]) for (let y = buttons; y <= high; y += 5) {
+    const up = slide(high, cover, y), at = y - up;
+    assert.ok(up >= 0 && up <= cover, 'never down, never past the lower edge of the map');
+    assert.ok(at >= Math.min(y, (high - cover) / 2) && (at <= (high - cover) / 2 || up === cover), `a thing at ${y} of ${high} ends at ${at}: pushed under the buttons, or left under the card`);
+  }
   assert.equal(sheet, 'context', 'opening the Layers list must not move the map');
   // the engine's own lift of a followed thing, as built, must be off for every sheet height, or it is lifted twice
   const lift = new Function('A', 'e', 'document', rebrand('{return e>0&&e<=A?e/2:0}').slice(1, -1));
@@ -1084,6 +1092,30 @@ test('on a phone a tapped thing is not hidden behind its own card: the map slide
   assert.deepEqual(moved.split(',').sort(), ['#' + map, '#' + labels].sort());
   assert.match(gev('src/ui/followAboveSheet.js'), /return cover > 0 && cover <= MAX_COVER \? cover \/ 2 : 0;/);
   assert.match(gev('src/ui/mobileShell.js'), /writeVar\('--mobile-sheet-cover', `\$\{Math\.round\(cover\)\}px`\)/);
+});
+
+test('the slide knows where the newest tapped thing stands, in the same frame, and nothing is left behind when it is let go', async () => {
+  // the engine's two pieces, as built: the start of every frame of labels, and the place of one of them
+  const world = new Function('document', rebrand('let tu=1,cd={};function start(){cd.candidateCount=0,cd.projectedCount=0,cd.selectedCount=0}function place(i,e){if(i.projectionStamp=tu,e.safeTopRatio>0)return null}return(...all)=>{start();for(const i of all)place(i,i.entry)}'));
+  const css = {}, writes = [], shell = new Set(['mobile-shell']);
+  const frame = world({ body: { classList: { contains: (c) => shell.has(c) }, style: { setProperty: (k, v) => { css[k] = v; writes.push(v); }, removeProperty: (k) => { delete css[k]; writes.push(null); } } } });
+  const at = async (...all) => { frame(...all); await null; return css['--ga-tapped']; };
+  const thing = (key, y, entry = { selected: true }) => ({ key, screen: { y }, entry });
+  const radio = thing('radio:1', 90.4), other = thing('dam:1', 300, {});
+  try {
+    assert.equal(await at(other), undefined, 'a label nobody tapped does not count');
+    assert.equal(await at(radio, other), '90px');
+    await at(radio, other); assert.deepEqual(writes, ['90px'], 'nothing written while nothing moves');
+    assert.equal(await at(radio, thing('tracked:plane', 422, { tracked: true })), '422px', 'the newest: a plane, with the station still selected');
+    assert.equal(await at(thing('tracked:plane', 430, { tracked: true }), radio), '430px', 'whatever the order they are drawn in');
+    assert.equal(await at(radio), undefined, 'let go: as with nothing tapped');
+    assert.equal(await at(thing('strike:1', 700), radio), '700px');
+    assert.equal(await at(), undefined);
+    shell.clear(); assert.equal(await at(radio), undefined, 'a desktop is left alone');
+  } finally { delete globalThis.gaSpots; }
+  const gev = readFileSync(new URL('../../gev/src/overlays/worldOverlay.js', import.meta.url), 'utf8');
+  assert.match(gev, /if \(!overlayHasPaintWork\(timestamp\)\) \{\s+resetFrameDiagnostics\(\);[\s\S]+resetFrameDiagnostics\(\);[\s\S]+collectFrameCandidates\(/, 'once in every frame, before the places, also in a frame without labels');
+  assert.match(gev, /record\.projectionStamp = _frameStamp;/);
 });
 
 test('with a card open no label is lost: never under Close or Privacy, and beside or under its thing, not off the top', async () => {
@@ -1103,10 +1135,10 @@ test('with a card open no label is lost: never under Close or Privacy, and besid
   assert.deepEqual([at(390, undefined), at(390, 'layers'), at(844, 'context')], Array(3).fill(['above', 'below']), 'everywhere else the engine decides');
   const m = await import('../../ops/deploy/rebrand-dist.mjs');
   // upright: the strip of map that slid above the screen carries the same mark, as high as the slide (12-31: a news card without its headline)
-  const slide = /\{translate:0 calc\((var\(--mobile-sheet-cover,0px\))\/-2\)\}/.exec(LAYER_CHECK_CSS)[1];
   assert.match(m.NO_LABELS_ABOVE, /^<i id="ga-above" data-world-overlay-occluder><\/i>$/);
-  assert.ok(LAYER_CHECK_CSS.includes(`#ga-above{display:none}@media (min-height:501px){body.mobile-shell[data-mobile-sheet="context"] #ga-above{display:block;position:fixed;inset:auto 0 100%;height:calc(${slide}/2)}}`), 'just the hidden strip, only while the map is slid, never sideways (the card would vanish); no z-index: a mark above the labels is only a preference');
+  assert.ok(LAYER_CHECK_CSS.includes(`#ga-above{display:none}body.mobile-shell[data-mobile-sheet="context"] #ga-above{display:block;position:fixed;inset:auto 0 100%;height:var(--ga-slide)}@media (max-height:500px){#ga-above{width:0}}`), 'just the hidden strip, only while the map is slid, without width sideways (the card would vanish); no z-index: a mark above the labels is only a preference');
   assert.match(gev('src/overlays/worldOverlay.js'), /return elementStackLevel\(element\) > HOST_TOP_Z_INDEX;[\s\S]+!occluderStacksAboveHost\(element\),[\s\S]+overlayRectIntersectsAnyHard\(placement\.rect, _uiOcclusionRects\)/, 'the engine still refuses such a place outright');
+  assert.match(gev('src/overlays/worldOverlay.js'), /_resizeObserver\.observe\(element\);[\s\S]+if \(!rect \|\| rect\.width <= 0/, 'it watches the size of a strip without width, and bars nothing with it');
   assert.match(m.PHONE_HELP_CSS, /^#ga-close\{[^}]*min-height:44px;width:44px;padding:0;/);
   assert.match(m.PHONE_HELP_CSS, /@media \(max-height:500px\)\{body\.mobile-shell\[data-mobile-sheet\] #ga-close\{left:auto;right:12px;top:4px\}\}/, 'Close leaves the middle, where the tapped thing is');
   for (const [name, css] of Object.entries(m)) if (typeof css === 'string' && name.endsWith('_CSS') && name !== 'PHONE_HELP_CSS') assert.doesNotMatch(css, /#ga-close[^{}]*\{[^}]*(left|right|top):/, name + ' places Close a second time');
@@ -1974,7 +2006,7 @@ test('Draw on a phone: the bar tells the next step, and Undo, Finish and Cancel 
     'body.mobile-shell.gev-drawing[data-mobile-sheet] #ga-draw{bottom:calc(var(--mobile-sheet-cover,0px) + 44px)', // above the open sheet, not under it
     'body.mobile-shell.gev-drawing[data-mobile-sheet="context"] #mobile-sheet-backdrop{visibility:hidden', // the map beside the sheet takes the taps
     'body.mobile-shell #draw-hint{display:none', // the engine's hint speaks of keys a phone has not got
-    'body.mobile-shell[data-mobile-sheet="context"] .gev-screen-whiteboard{translate:0 calc(var(--mobile-sheet-cover,0px)/-2)', // a shape and its name slide together
+    'body.mobile-shell[data-mobile-sheet="context"] .gev-screen-whiteboard{translate:0 calc(-1*var(--ga-slide))', // a shape and its name slide together
     'body.mobile-shell:is([data-mobile-sheet="layers"],[data-mobile-sheet="more"]) #ga-draw{display:none', '', // never on Close, Privacy and Contact; last, so it wins
   ]);
 });
