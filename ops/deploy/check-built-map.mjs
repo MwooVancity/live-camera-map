@@ -37,6 +37,8 @@ export const MUST_MATCH = [
   /===(["'`])NO FIX\1\?[^:]*\/\*ga-one-report\*\//, /\/\*ga-whole-lines\*\//, /\/\*ga-vehicle-number\*\//, // a bus card that does not contradict itself, whole lines, vehicles told apart
   /\/\*ga-wreck-coast\*\//, // FLY TO on a wreck keeps the coast in the picture
   /\/\*ga-animal-kept\*\//, // on a phone a tapped animal keeps its card
+  /\/\*ga-small-country\*\//, // Monaco is shown, not the sea beside it
+  /\/\*ga-iss\*\//, / gaIss&&[\w$]+\.exact\|\|/, // "ISS" and Enter goes to the Space Station
   /\/\*ga-directions-form\*\//, // picking Directions in the search opens its From and To form
   /globalThis\.gaPoint=/, /\/\*ga-coordinates\*\//, // coordinates typed in the Directions form are a point, not an address
   /\/\*ga-route-in-view\*\//, // both ends of a route lie between the panels
@@ -86,7 +88,7 @@ MUST.push('1NnJYU17ulc', '-7rurBIgjgw'); // the Space Station's live video asks 
 MUST.push(...Object.values(LINK_WORDS).map(([contact, privacy]) => `"Contact":"${contact}","Privacy":"${privacy}"`)); // all 13 languages: without the engine's 'Close' entry these two fell back to English unseen
 
 TARGETS.push('gev-drawing', '__gevDrawTool', 'gev-screen-whiteboard', 'draw-hint'); // Draw on a phone
-MUST_MATCH.push(/#ga-draw\{/, /id = 'ga-draw'/, /\/\*ga-no-throw\*\//); // a finger can finish a drawing; a quickly drawn box does not throw the map
+MUST_MATCH.push(/#ga-draw\{/, /id = 'ga-draw'/, /\/\*ga-no-throw\*\//, /\/\*ga-draw-sheet\*\//); // a finger can finish a drawing; a quickly drawn box does not throw the map
 
 export function missingTargets(dir) {
   const engine = readdirSync(dir, { recursive: true }).map(String).filter((f) => /^assets.*\.(js|css)$/.test(f)).map((f) => readFileSync(join(dir, f), 'utf8')).join('\n');

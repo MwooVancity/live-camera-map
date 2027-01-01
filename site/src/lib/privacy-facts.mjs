@@ -17,7 +17,6 @@ export const MAP_LAYER_HOSTS = [
   { host: 'earthquake.usgs.gov', what: 'the Earthquakes layer (US Geological Survey)', permId: 'usgs' },
   { host: 'api.weather.gov', what: 'the US weather alerts dataset (National Weather Service)', permId: 'nws-alerts' },
   { host: 'eonet.gsfc.nasa.gov', what: 'the open natural events dataset (NASA EONET)', permId: 'nasa-eonet-open-natural-events-nasa-eonet-events-eonet-gsfc-nasa-gov' },
-  { host: 'www.gdacs.org', what: 'the disaster alerts dataset (GDACS)', permId: 'disaster-alerts-gdacs-gdacs-disaster-alerts-www-gdacs-org' },
   ...['api.kartaview.org', 'cdn.kartaview.org', '*.openstreetcam.org'].map((host) => ({ host, what: 'KartaView street-level photos (Street Level layer)', permId: 'kartaview-api-kartaview-org-coverage-tiles-and-photo-api-cdn-kartaview-org-image' })),
   ...['api.panoramax.xyz', 'panoramax.openstreetmap.fr', 'panoramax.ign.fr'].map((host) => ({ host, what: 'Panoramax street-level photos (Street Level layer)', permId: 'panoramax-api-panoramax-xyz-meta-catalogue-vector-tiles-and-stac-search-pictures' })),
   ...['tiles.mapillary.com', 'graph.mapillary.com', '*.xx.fbcdn.net'].map((host) => ({ host, what: 'Mapillary street-level photos (Street Level layer)', permId: 'mapillary-vector-tiles-graph-api-mapillaryjs' })),

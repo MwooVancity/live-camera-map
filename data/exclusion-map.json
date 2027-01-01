@@ -784,6 +784,7 @@
     }
   },
   "libraryDisabledIds": [
+    "gdacs-disaster-alerts",
     "cctv-florida-fl511",
     "cctv-nyc-dot",
     "grand-forks-nd",

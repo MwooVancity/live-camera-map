@@ -46,6 +46,13 @@ test('field borders are at least 3:1 (WCAG 1.4.11); the old #1f2a33 fails', () =
   for (const s of [v('bg'), v('panel')]) { assert.ok(contrast(v('field'), s) >= 3); assert.ok(contrast('#1f2a33', s) < 3); }
 });
 
+test('Iceland road page: no good news is grey, in both style files (01-01: teal looked like "easily passable")', () => {
+  const both = ['site/src/layouts/Base.astro', 'site/src/styles/terminal.css'].map((f) => /--field:\s*(#[0-9a-f]{6})/i.exec(readFileSync(resolve(root, f), 'utf8'))[1].toLowerCase());
+  assert.equal(both[0], both[1], 'terminal.css wins on the page; the other tests here read Base.astro');
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(both[1].slice(i, i + 2), 16));
+  assert.ok(Math.max(r, g, b) - Math.min(r, g, b) <= 30, `${both[1]} is a colour, not a grey`);
+});
+
 test('phone header and buttons keep 44 px touch targets', () => {
   assert.match(base, /header a \{[^}]*min-height:44px/);
   assert.match(base, /:global\(button\), :global\(select\) \{[^}]*min-height: 44px/);
