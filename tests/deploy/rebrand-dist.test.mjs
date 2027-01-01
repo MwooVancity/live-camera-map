@@ -774,7 +774,7 @@ test('phone pills hide over menus, mirror in Arabic, sideways list leaves the ma
   const { readFileSync } = await import('node:fs');
   assert.match(m.PHONE_HELP_CSS, /body:has\(#loading-screen:not\(\.hidden\),#locale-picker\.is-open,/);
   assert.match(m.PHONE_HELP_CSS, /html\[dir=rtl\] body\.mobile-shell #ga-close\{left:auto;right:12px\}/);
-  assert.match(m.PRIVACY_CSS, /:is\(#ga-privacy,#ga-about\)\{inset:88px auto auto;inset-inline:112px auto;/); // mirrors by itself
+  assert.match(m.PRIVACY_CSS, /body\.mobile-shell #ga-links\{inset:88px auto auto;inset-inline:112px auto;/); // mirrors by itself
   assert.match(readFileSync(new URL('../../site/src/layouts/Base.astro', import.meta.url), 'utf8'), /class="open-map" href="\/"/);
 });
 
@@ -793,7 +793,7 @@ test('sideways, the map credit, Close and Privacy all fit above the open panel, 
   const m = await import('../../ops/deploy/rebrand-dist.mjs');
   const sheetTop = Number(/--mobile-sheet-max-height:calc\(100dvh - (\d+)px\)/.exec(m.SIDEWAYS_FIXES)[1]) - 58;
   const sideways = (css, id) => /@media \(max-height:500px\)\{(.*)/.exec(css)[1].split(id + '{')[1].split('}')[0];
-  const close = sideways(m.PHONE_HELP_CSS, '#ga-close'), privacy = sideways(m.PRIVACY_CSS, '#ga-privacy'), px = (rule, side) => Number(new RegExp(side + ':(\\d+)px').exec(rule)[1]);
+  const close = sideways(m.PHONE_HELP_CSS, '#ga-close'), privacy = sideways(m.PRIVACY_CSS, '#ga-links'), px = (rule, side) => Number(new RegExp(side + ':(\\d+)px').exec(rule)[1]);
   assert.ok(sheetTop - 22 >= 0, 'credit cut off at the top');
   assert.ok(px(close, 'top') + 44 <= sheetTop, 'Close lies on the panel');
   assert.ok(px(privacy, 'top') + 44 <= sheetTop, 'Privacy lies on the panel');
@@ -823,6 +823,23 @@ test('our own English lines take each language\'s words for the engine line besi
   assert.equal(o['SIMULATED — no live traffic data'], 'Simulado');
   assert.equal(o['Simulated (no live traffic data)'], 'Simulado (sin flujo en vivo)');
   assert.doesNotMatch(file, /TomTom|Google|fotorreal|sin clave/);
+});
+
+// 12-31: a Spanish visitor read Contact and Privacy. Through the real build step, so a lost language name or a link without the engine's mark shows here.
+test('Contact and Privacy read in the visitor\'s language: every language file gets both words, and the engine is asked to put them up', async () => {
+  const m = await import('../../ops/deploy/rebrand-dist.mjs'), d = mkdtempSync(join(tmpdir(), 'links-'));
+  const languages = /\(([^)]+)\)/.exec(m.LANGUAGE_FILE.source)[1].split('|');
+  assert.equal(languages.length, 13);
+  assert.deepEqual(Object.keys(m.LINK_WORDS).sort(), [...languages].sort());
+  try {
+    mkdirSync(join(d, 'assets'));
+    writeFileSync(join(d, 'index.html'), '<html><head></head><body></body></html>');
+    languages.forEach((l, i) => writeFileSync(join(d, 'assets', l + '-AbCdEf12.js'), i % 2 ? 'let T="x",o={Open:"y",Close:T};' : 'let o={"Close the map":"y","Close":`x`};')); // both ways the build writes it
+    rebrandDist(d);
+    for (const l of languages) { const file = readdirSync(join(d, 'assets')).find((f) => f.startsWith(l + '-')), o = new Function(readFileSync(join(d, 'assets', file), 'utf8') + 'return o')(); assert.deepEqual([o.Contact, o.Privacy, o.Close], [...m.LINK_WORDS[l], 'x'], l); }
+    const page = readFileSync(join(d, 'index.html'), 'utf8');
+    for (const word of ['Contact', 'Privacy']) assert.match(page, new RegExp(`<div id="ga-links">.*<a [^>]* data-i18n>${word}</a>.*</div>`));
+  } finally { rmSync(d, { recursive: true, force: true }); }
 });
 
 test('every engine line we borrow words from is translated in all 13 languages', async () => {
@@ -1216,9 +1233,12 @@ test('every style of ours is in the page, and Contact stands clear of Privacy up
     for (const name of ['PRIVACY_CSS', 'ABOUT_CSS', 'PHONE_HELP_CSS', 'PHONE_CUTS', 'OUR_MARK', 'TOUR_CSS']) assert.ok(ours.some(([n]) => n === name), name);
     for (const [name, css] of ours) assert.ok(style.includes(css), `${name} is not in the page`);
   } finally { rmSync(d, { recursive: true, force: true }); }
-  // Privacy is 58 px wide on a phone (measured in Chrome 12-31); Contact's own place comes after the one both share, or it would not count
-  const [, both, contact, privacySide, contactSide] = /inset-inline:(\d+)px auto;[^}]*\}body\.mobile-shell #ga-about\{inset-inline-start:(\d+)px\}@media \(max-height:500px\)\{body\.mobile-shell #ga-privacy\{top:4px;left:auto;right:(\d+)px\}body\.mobile-shell #ga-about\{top:4px;left:auto;right:(\d+)px\}\}/.exec(m.PRIVACY_CSS).map(Number);
-  assert.ok(contact - both >= 58 && contactSide - privacySide >= 58);
+  // one flowing row, so a longer word in another language pushes its neighbour on instead of lying under it, beside the language button also in Arabic (it lay on the map credit there); no place of its own for either link
+  assert.match(m.PRIVACY_CSS, /#ga-links\{position:fixed;inset-inline-end:104px;[^}]*display:flex;[^}]*gap:16px\}/);
+  assert.match(m.PRIVACY_CSS, /body\.mobile-shell #ga-links\{[^}]*flex-direction:row;gap:8px;/); // Privacy beside Close
+  assert.match(m.PRIVACY_CSS, /#ga-links a\{[^}]*white-space:nowrap\}/);
+  assert.match(m.PRIVACY_CSS, /body\.mobile-shell #ga-links a\{padding:14px 10px\}/); // 16 px of words and 28 of room: a finger's 44
+  for (const [, rule] of (m.PRIVACY_CSS + m.ABOUT_CSS).matchAll(/#ga-(?:privacy|about|links a)[^{},]*\{([^}]*)\}/g)) assert.doesNotMatch(rule, /position|inset|left|right|top:/);
 });
 
 test('the ship bridge view keeps the map credit on the bottom edge, off the ship name and details', async () => {

@@ -72,11 +72,12 @@ BRAND.push([/(["'`])LOAD FAILED\1/g, '$1UNAVAILABLE$1']);
 export const FAILED_NAMES_CSS = '#global-loading-status[data-state=error] #global-loading-detail:not(:empty){display:inline!important}@media (min-height:501px){body.mobile-shell #global-loading-status[data-state=error]{top:58px;max-width:264px}}';
 // 12-23: the map had no way to the privacy page. Left of the language button on a desktop. On a phone Privacy and Contact stand side by side, next to Close, in the More panel only (12-31: they floated
 // over pins, names and camera pictures). inset-inline mirrors them in Arabic; z-index 160 is above the engine's sheet backdrop (155), where a tap would only close the panel.
-export const PRIVACY_CSS = '#ga-privacy{position:fixed;right:104px;bottom:14px;z-index:20;padding:4px 6px;border-radius:6px;background:#000a;color:#fff;font:12px/16px sans-serif}body.mobile-shell :is(#ga-privacy,#ga-about){inset:88px auto auto;inset-inline:112px auto;padding:14px 10px;z-index:160}body.mobile-shell #ga-about{inset-inline-start:190px}@media (max-height:500px){body.mobile-shell #ga-privacy{top:4px;left:auto;right:112px}body.mobile-shell #ga-about{top:4px;left:auto;right:180px}}body.mobile-shell:not([data-mobile-sheet="more"]) :is(#ga-privacy,#ga-about){display:none!important}.cockpit-mode #ga-privacy{display:none!important}';
-export const PRIVACY_LINK = '<a id="ga-privacy" data-world-overlay-occluder href="https://godsatlas.com/privacy/" target="_blank" rel="noopener">Privacy</a>';
+// One row for both (12-31): the words have another length in every language.
+export const PRIVACY_CSS = '#ga-links{position:fixed;inset-inline-end:104px;bottom:14px;z-index:20;display:flex;flex-direction:row-reverse;gap:16px}#ga-links a{padding:4px 6px;border-radius:6px;background:#000a;color:#fff;font:12px/16px sans-serif;white-space:nowrap}body.mobile-shell #ga-links{inset:88px auto auto;inset-inline:112px auto;flex-direction:row;gap:8px;z-index:160}body.mobile-shell #ga-links a{padding:14px 10px}@media (max-height:500px){body.mobile-shell #ga-links{top:4px;left:auto;right:112px}}body.mobile-shell:not([data-mobile-sheet="more"]) :is(#ga-privacy,#ga-about){display:none!important}.cockpit-mode #ga-privacy{display:none!important}';
+export const PRIVACY_LINK = '<a id="ga-privacy" data-world-overlay-occluder href="https://godsatlas.com/privacy/" target="_blank" rel="noopener" data-i18n>Privacy</a>';
 // Inbox audit 12-24: a provider had no way to reach us from the map. Its phone place is in PRIVACY_CSS.
-export const ABOUT_CSS = '#ga-about{position:fixed;right:170px;bottom:14px;z-index:20;padding:4px 6px;border-radius:6px;background:#000a;color:#fff;font:12px/16px sans-serif}:is(.ui-embed,.cockpit-mode,.scene-playback-mode,.recording-mode,.ui-clean-view,.stories-mode) #ga-about,body:has(#loading-screen:not(.hidden),#locale-picker.is-open,#gev-omnibar.has-results,.omnibar-has-results) #ga-about{display:none!important}';
-export const ABOUT_LINK = '<a id="ga-about" href="https://godsatlas.com/about/" data-world-overlay-occluder target="_blank" rel="noopener">Contact</a>';
+export const ABOUT_CSS = ':is(.ui-embed,.cockpit-mode,.scene-playback-mode,.recording-mode,.ui-clean-view,.stories-mode) #ga-about,body:has(#loading-screen:not(.hidden),#locale-picker.is-open,#gev-omnibar.has-results,.omnibar-has-results) #ga-about{display:none!important}';
+export const ABOUT_LINK = '<a id="ga-about" href="https://godsatlas.com/about/" data-world-overlay-occluder target="_blank" rel="noopener" data-i18n>Contact</a>';
 // 12-31 (engine: src/ui/entityContextBridge.js letGo, src/layers/cctv/projection.js videoNeeded): the X on a camera card hid the card and left its video running, and so did moving away. The engine plays two
 // videos at once for all visitors together, so that blocked the next one. The X now lets the camera go, as a tap on the empty map does; with no card open a video plays only while its picture is in view. A docked camera shares that video, so the X then leaves it alone.
 // all three places or none: who needs a video, the check at every change of view, and a card opened on a camera out of view
@@ -345,7 +346,7 @@ export const RIDE_CORNER = '@media (min-width:1200px){body.cockpit-mode:has(.coc
 export function rebrand(text) { return BRAND.reduce((s, [re, to]) => s.replace(re, to), text); }
 // 12-21: translated text still said GEV. Only in the language files, and only inside a translated value ("english":"value"):
 // keys must keep matching the code, and an all-caps setting name such as GEV_PREFER_CODEX_OAUTH is not the brand.
-export const LANGUAGE_FILE = /^assets\/(?:ar|de|es|fr|he|it|ja|pt|ru|sv|uk|zh-CN|zh-Hant)-[^/]*\.js$/;
+export const LANGUAGE_FILE = /^assets\/(ar|de|es|fr|he|it|ja|pt|ru|sv|uk|zh-CN|zh-Hant)-[^/]*\.js$/;
 // The two search-box values also offer the chat we do not have; the clause as each language writes it, cut from those two values only.
 const CHAT_CLAUSE = /،? أو اسأل GEV| oder GEV fragen|,? o pregunta a GEV|,? ou interrogez GEV|, או שאל את GEV| או שאלה ל-GEV| oppure chiedi a GEV|するか、GEVに質問| またはGEVに質問| ou pergunte ao GEV| или спросите GEV| eller fråga GEV| або запитайте GEV|，或向 GEV 提问| 或问 GEV|，或向 GEV 提問| 或問 GEV/g;
 const SEARCH_VALUE = /((["'`])Search places, layers(?:(?!\2)[^\\\n])*\2\s*:\s*)(["'`])((?:\\[\s\S]|(?!\3)[^\\])*)\3/g;
@@ -354,11 +355,16 @@ const OWN_WORDS = [
   ['Live flights, ships, satellites, cameras and weather on one 3D globe. Loading...', 'LOADING LIVE DATA'], ['Loading the map...', 'LOADING LIVE DATA'],
   ['SIMULATED — no live traffic data', 'Simulated'], ['Simulated (no live traffic data)', 'Simulated (no live flow on this road)'],
 ];
+// 12-31: Contact and Privacy stayed English. The engine has neither word (its CONTACT is a radar target), so each language file gets ours; the engine then translates the two links itself (data-i18n), also when the language changes.
+export const LINK_WORDS = { ar: ['اتصل بنا', 'الخصوصية'], de: ['Kontakt', 'Datenschutz'], es: ['Contacto', 'Privacidad'], fr: ['Contact', 'Confidentialité'], he: ['צור קשר', 'פרטיות'], it: ['Contatti', 'Privacy'], ja: ['お問い合わせ', 'プライバシー'],
+  pt: ['Contato', 'Privacidade'], ru: ['Контакты', 'Приватность'], sv: ['Kontakt', 'Integritet'], uk: ['Контакти', 'Приватність'], 'zh-CN': ['联系我们', '隐私'], 'zh-Hant': ['聯絡我們', '隱私'] };
 // "key": and its value, as the build writes them: any quote, a one-word key without quotes, a value used twice as a variable
 const entry = (key) => new RegExp(`((?:(?<k>["'\`])${key.replace(/[.()]/g, '\\$&')}\\k<k>${/^\w+$/.test(key) ? `|(?<=[{,])${key}` : ''})\\s*:\\s*)((?<q>["'\`])(?:\\\\[^]|(?!\\k<q>)[^\\\\])*\\k<q>|[\\w$]+)`, 'g');
-export function rebrandTranslations(source) {
+export function rebrandTranslations(source, language) {
   let text = source.replace(SEARCH_VALUE, (m, key, _, q, value) => `${key}${q}${value.replace(CHAT_CLAUSE, '')}${q}`);
   for (const [ours, theirs] of OWN_WORDS) { const words = entry(theirs).exec(text)?.[3] ?? JSON.stringify(ours); text = text.replace(entry(ours), (_, key) => key + words); }
+  const links = LINK_WORDS[language];
+  if (links) text = text.replace(entry('Close'), (close) => `"Contact":"${links[0]}","Privacy":"${links[1]}",${close}`);
   // every string literal is consumed in turn, so a colon inside a key can never shift the pairing; only one after a colon is a value
   return text.replace(/(:\s*)?(["'`])((?:\\[\s\S]|(?!\2)[^\\])*)\2/g, (m, colon, q, value) => (colon ? `${colon}${q}${value.replace(/GEV(?![A-Z0-9_])/g, 'Atlas')}${q}` : m));
 }
@@ -569,7 +575,7 @@ export function rebrandDist(dir) {
   // hash the original plus this script, never a half-rewritten copy.
   const original = new Map(content), rules = createHash('sha256').update(readFileSync(fileURLToPath(import.meta.url))).digest('hex');
   const changed = new Set();
-  for (const [f, s] of content) { const named = LANGUAGE_FILE.test(rel(f)) ? rebrandTranslations(rebrand(s)) : rebrand(s), out = /\.(js|css)$/.test(f) ? sharpGlobe(sidewaysPhone(named)) : named; if (out !== s) { content.set(f, out); changed.add(f); } }
+  for (const [f, s] of content) { const named = LANGUAGE_FILE.test(rel(f)) ? rebrandTranslations(rebrand(s), LANGUAGE_FILE.exec(rel(f))[1]) : rebrand(s), out = /\.(js|css)$/.test(f) ? sharpGlobe(sidewaysPhone(named)) : named; if (out !== s) { content.set(f, out); changed.add(f); } }
   const renamed = new Map(); // old basename -> new basename
   let todo = [...changed].filter((f) => rel(f).startsWith('assets/'));
   while (todo.length) {
@@ -610,7 +616,7 @@ export function rebrandDist(dir) {
   }
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
-    if (!html.includes('id="ga-privacy"')) writeFileSync(index, html.replace('</body>', `${PRIVACY_LINK}${ABOUT_LINK}${NO_LABELS_ABOVE}</body>`));
+    if (!html.includes('id="ga-privacy"')) writeFileSync(index, html.replace('</body>', `<div id="ga-links">${PRIVACY_LINK}${ABOUT_LINK}</div>${NO_LABELS_ABOVE}</body>`));
   }
   if (existsSync(index)) writeFileSync(index, deferEngine(shareTags(readFileSync(index, 'utf8'))));
   // owner 12-16: our logo, never the engine's eye (SPEC S28)
