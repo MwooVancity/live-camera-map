@@ -354,10 +354,10 @@ test('the built-map check catches the old name in every written form, not ids or
 
 test('no line of the built-map check goes away unnoticed: change a number here only together with the entry', async () => {
   const m = await import('../../ops/deploy/check-built-map.mjs');
-  assert.deepEqual([m.MUST, m.MUST_MATCH, m.MUST_NOT, m.TARGETS, m.ONCE].map((list) => list.length), [52, 95, 10, 36, 17]);
+  assert.deepEqual([m.MUST, m.MUST_MATCH, m.MUST_NOT, m.TARGETS, m.ONCE].map((list) => list.length), [52, 97, 10, 36, 17]);
 });
 
-const LANDED = '/*ga-late*/ /*ga-late-badge*/ /*ga-late-words*/ /*ga-late-docked*/ /*ga-words*/ /*ga-list-words*/ /*ga-no-fire-walk*/ /*ga-no-fire-wall*/ /*ga-clouds-global*/ /*ga-clouds-links*/ /*ga-plain-line*/ /*ga-plain-rail-line*/ /*ga-plain-train*/ /*ga-plain-id*/ /*ga-no-stop-number*/ /*ga-one-heading*/ /*ga-typed-range*/ /*ga-draw-sheet*/ /*ga-small-country*/ /*ga-iss*/ gaIss&&e.exact|| /*ga-overlay-row*/ /*ga-docked-photo*/ Tiangong model: made by the open-source project /*ga-simulated-stays*/ /*ga-place-range*/ ga-place-pin /*ga-plane-in-view*/ &&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ id="ga-above" /*ga-tapped-spot*/ /*ga-tapped-y*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-gauge-words*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-old*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-cloud-edge*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= Math.max(.05/*ga-air-group*/ /*ga-air-closer*/ ga-news-source ga-map-tap /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ ui-icon material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
+const LANDED = '/*ga-late*/ /*ga-late-badge*/ /*ga-late-words*/ /*ga-late-docked*/ /*ga-words*/ /*ga-list-words*/ /*ga-no-fire-walk*/ /*ga-no-fire-wall*/ /*ga-clouds-global*/ /*ga-clouds-links*/ /*ga-plain-line*/ /*ga-plain-rail-line*/ /*ga-plain-train*/ /*ga-plain-id*/ /*ga-no-stop-number*/ /*ga-one-heading*/ /*ga-typed-range*/ /*ga-draw-sheet*/ /*ga-small-country*/ /*ga-iss*/ gaIss&&e.exact|| /*ga-overlay-row*/ /*ga-docked-photo*/ Tiangong model: made by the open-source project /*ga-simulated-stays*/ /*ga-place-range*/ ga-place-pin /*ga-plane-in-view*/ &&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ id="ga-above" /*ga-tapped-spot*/ /*ga-tapped-y*/ /*ga-station-y*/ /*ga-open-card*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-gauge-words*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-old*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-cloud-edge*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= Math.max(.05/*ga-air-group*/ /*ga-air-closer*/ ga-news-source ga-map-tap /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ ui-icon material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
 
 // the three pieces below are the engine's own, copied from the built script of 12-31
 test('a tapped launch: the whole orbit just fits, so the Earth stays big', () => {
@@ -1094,28 +1094,41 @@ test('on a phone a tapped thing is not hidden behind its own card: the map slide
   assert.match(gev('src/ui/mobileShell.js'), /writeVar\('--mobile-sheet-cover', `\$\{Math\.round\(cover\)\}px`\)/);
 });
 
-test('the slide knows where the newest tapped thing stands, in the same frame, and nothing is left behind when it is let go', async () => {
-  // the engine's two pieces, as built: the start of every frame of labels, and the place of one of them
-  const world = new Function('document', rebrand('let tu=1,cd={};function start(){cd.candidateCount=0,cd.projectedCount=0,cd.selectedCount=0}function place(i,e){if(i.projectionStamp=tu,e.safeTopRatio>0)return null}return(...all)=>{start();for(const i of all)place(i,i.entry)}'));
-  const css = {}, writes = [], shell = new Set(['mobile-shell']);
-  const frame = world({ body: { classList: { contains: (c) => shell.has(c) }, style: { setProperty: (k, v) => { css[k] = v; writes.push(v); }, removeProperty: (k) => { delete css[k]; writes.push(null); } } } });
-  const at = async (...all) => { frame(...all); await null; return css['--ga-tapped']; };
-  const thing = (key, y, entry = { selected: true }) => ({ key, screen: { y }, entry });
-  const radio = thing('radio:1', 90.4), other = thing('dam:1', 300, {});
+test('the slide follows only the thing whose card is open, in the same frame', async () => {
+  // the engine's pieces, as built: the start of every frame of labels, the place of one of them, and the store of the open card
+  const world = new Function('document', 'hh', rebrand('let tu=1,cd={},_u,yu,Dme=(e,p,s)=>s.seen;function lp(v){return{value:v}}const store=hh(`gev-entity-card`,()=>{let e=lp(null),t=lp(null);return t});function start(){cd.candidateCount=0,cd.projectedCount=0,cd.selectedCount=0}function place(i,e){if(i.projectionStamp=tu,e.safeTopRatio>0)return null;if(!Dme(e,i.position,i.screen,_u,yu))return null;}return{store,frame:(all)=>{start();for(const i of all)place(i,i.entry)}}'));
+  const css = {}, writes = [], shell = new Set(['mobile-shell']); let player = false;
+  const { frame, store } = world({ querySelector: (q) => (q === '.radio-stations__now' && player !== null ? { checkVisibility: () => player } : null), body: { classList: { contains: (c) => shell.has(c) }, style: { setProperty: (k, v) => { css[k] = v; writes.push(v); }, removeProperty: (k) => { delete css[k]; writes.push(null); } } } }, (name, setup) => setup());
+  const at = async (...all) => { frame(all); await null; return css['--ga-tapped']; };
+  const thing = (source, id, y, more = { selected: true }, seen = y >= 0 && y <= 844) => ({ key: source + '\0' + id, screen: { y, seen }, entry: { source, ...more } });
+  const open = (layerId, id) => { store.value = layerId ? { layerId, identity: { layerId, id } } : null; };
+  const centre = thing('dams', '7', 422, {}), plane = thing('tracked', 'flights:4cad12', 430, { tracked: true });
   try {
-    assert.equal(await at(other), undefined, 'a label nobody tapped does not count');
-    assert.equal(await at(radio, other), '90px');
-    await at(radio, other); assert.deepEqual(writes, ['90px'], 'nothing written while nothing moves');
-    assert.equal(await at(radio, thing('tracked:plane', 422, { tracked: true })), '422px', 'the newest: a plane, with the station still selected');
-    assert.equal(await at(thing('tracked:plane', 430, { tracked: true }), radio), '430px', 'whatever the order they are drawn in');
-    assert.equal(await at(radio), undefined, 'let go: as with nothing tapped');
-    assert.equal(await at(thing('strike:1', 700), radio), '700px');
-    assert.equal(await at(), undefined);
-    shell.clear(); assert.equal(await at(radio), undefined, 'a desktop is left alone');
-  } finally { delete globalThis.gaSpots; }
-  const gev = readFileSync(new URL('../../gev/src/overlays/worldOverlay.js', import.meta.url), 'utf8');
-  assert.match(gev, /if \(!overlayHasPaintWork\(timestamp\)\) \{\s+resetFrameDiagnostics\(\);[\s\S]+resetFrameDiagnostics\(\);[\s\S]+collectFrameCandidates\(/, 'once in every frame, before the places, also in a frame without labels');
-  assert.match(gev, /record\.projectionStamp = _frameStamp;/);
+    // a station chosen earlier, its panel closed; then a thing whose label is not marked: on the screen, far above, far below, and behind the Earth
+    for (const station of [thing('radio', 'selected:nrj', 90.4), thing('radio', 'selected:nrj', -361), thing('radio', 'selected:nrj', 12663), thing('radio', 'selected:nrj', 90, undefined, false)]) for (const p of [false, true]) {
+      player = p; open('local-datacenters', 'dataverge'); assert.equal(await at(station, centre), undefined, 'a data centre, with a station at ' + station.screen.y);
+      open('air-quality', '90'); assert.equal(await at(centre, station), undefined, 'an air quality station');
+      open('flights', '4cad12'); assert.equal(await at(station, plane), '430px', 'a plane'); assert.equal(await at(plane, station), '430px', 'in any order');
+    }
+    open(null); player = null; assert.equal(await at(thing('radio', 'selected:nrj', 90), plane), undefined, 'nothing selected, no player in the panel');
+    player = false; assert.equal(await at(thing('radio', 'selected:nrj', 90)), undefined, 'the player hidden');
+    player = true; assert.equal(await at(thing('radio', 'selected:nrj', 90.4)), '90px', 'the station playing in the open panel');
+    writes.length = 0; await at(thing('radio', 'selected:nrj', 90)); assert.deepEqual(writes, [], 'nothing written while nothing moves');
+    for (const away of [-361, 12663]) assert.equal(await at(thing('radio', 'selected:nrj', away)), undefined, 'a station far off the screen');
+    // the two names as the engine writes them, read on the built map 01-01
+    for (const [layer, id, source, label] of [['earthquakes', 'us7000u9qv', 'earthquake-card', 'earthquake-card:us7000u9qv'], ['news', 'news-report:gdelt-13', 'news', 'selected-report:gdelt-13'], ['local-firms', 'firms:10.6:20.0:17:N21', 'firms', 'selected-fire:firms:10.6:20.0:17:N21'],
+      ['ais-live-vessels', '244370000', 'ais-live-vessels', 'vessel:244370000'], ['bikeshare', 'nyc:39f7', 'bikeshare-selected', 'nyc:39f7'], ['s2-ghostmaps', 'cip:4d456218', 's2-ghostmaps', 'ghostmaps-card:cip:626']]) {
+      open(layer, id); assert.equal(await at(thing(source, label, 700), thing('radio', 'selected:nrj', 90)), '700px', layer);
+    }
+    open('flights', '4cad12'); assert.equal(await at(thing('tracked', 'flights:994cad12', 300, { tracked: true })), undefined, 'an id that only ends the same');
+    await at(plane); assert.equal(await at(), undefined, 'let go');
+    shell.clear(); assert.equal(await at(plane), undefined, 'a desktop is left alone');
+  } finally { delete globalThis.gaSpots; delete globalThis.gaOpenCard; }
+  const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
+  assert.match(gev('overlays/worldOverlay.js'), /if \(!overlayHasPaintWork\(timestamp\)\) \{\s+resetFrameDiagnostics\(\);[\s\S]+resetFrameDiagnostics\(\);[\s\S]+collectFrameCandidates\(/, 'once in every frame, before the places, also in a frame without labels');
+  assert.match(gev('overlays/worldOverlay.js'), /record\.projectionStamp = _frameStamp;/);
+  assert.match(gev('ui/stores/entityCard.js'), /const shell = shallowRef\(null\);\s+\/\*\* The card model from `describeEntity`, or null\. \*\/\s+const card = shallowRef\(null\);/);
+  assert.match(gev('ui/views/panels/RadioStations.vue'), /<div v-if="selected" class="radio-stations__now">/);
 });
 
 test('with a card open no label is lost: never under Close or Privacy, and beside or under its thing, not off the top', async () => {
@@ -2038,6 +2051,8 @@ test('a camera that sends nothing says so after 15 seconds and keeps trying; a s
   assert.deepEqual(play(ours, (t) => (t < 40e3 ? null : good(t)), 50e3), [['late', 15], ['playing', 40]], 'the Delaware camera');
   assert.deepEqual(play(ours, good, 30e3), [['playing', 0]]);
   assert.deepEqual(play(ours, (t) => (t < 5e3 ? null : good(Math.min(t, 20e3))), 60e3), [['playing', 5], ['stalled', 35]], 'a video that stops is still the engine\'s own stalled');
+  assert.deepEqual(play(ours, (t) => (t < 38e3 ? good(t) : {}), 60e3), [['playing', 0], ['waiting', 38], ['late', 53]], 'a video that played and connects again gets its 15 seconds, also at ten frames a second');
+  assert.deepEqual(play(ours, (t) => (t < 20e3 || t >= 30e3 && t < 31e3 ? {} : t < 30e3 ? good(t) : {}), 60e3).map(([s, at]) => s + at), ['late15', 'playing20', 'waiting30', 'late45'], 'and again after it was late once');
   // who reads it: "late" is not one of the two states that mean a picture is drawn
   const gev = (f) => readFileSync(new URL('../../gev/src/ui/' + f, import.meta.url), 'utf8');
   assert.match(gev('views/panels/EntityCard.vue'), /const drawn = \(\) => cctv\.liveState === 'playing' \|\| cctv\.liveState === 'stalled';/);
@@ -2059,9 +2074,9 @@ test('the camera card says what is true: no picture after 15 seconds, LIVE over 
 test('the layer list finds a layer by the word a visitor types', () => {
   const source = `=${/export const ALIASES = (Object\.freeze\(\{[^]*?)  \/\/ "Satellite imagery"/.exec(readFileSync(new URL('../../gev/src/ui/omnibarRows.js', import.meta.url), 'utf8'))[1].replace(/\n */g, '').replace(/: \[/g, ':[')}})`;
   const built = 'for(let t of e)a&&![t.name,t.englishName].join(` `).toLocaleLowerCase().includes(a)?0:o.push(t.id);return o';
-  const rows = [['flights', 'Live Flights'], ['rocket-launches', 'Space Missions'], ['cctv', 'Cameras'], ['ais-live-vessels', 'Live Vessels'], ['shipwrecks', 'Shipwrecks'], ['gnss-integrity', 'GNSS Integrity'], ['local-dams', 'Dams']].map(([id, name]) => ({ id, name }));
+  const rows = [['flights', 'Live Flights'], ['rocket-launches', 'Space Missions'], ['cctv', 'Cameras'], ['ais-live-vessels', 'Live Vessels'], ['shipwrecks', 'Shipwrecks'], ['gnss-integrity', 'GNSS Integrity'], ['local-dams', 'Dams'], ['transit', 'Transit'], ['weather-radar', 'Rain radar']].map(([id, name]) => ({ id, name }));
   const find = (code, word) => { delete globalThis.gaWords; if (code !== built) new Function(`let zB${rebrand(source)}`)(); const got = new Function('e', 'a', `const o=[];${code}`)(rows, word); delete globalThis.gaWords; return got; };
-  for (const [word, before, after] of [['rocket', [], ['rocket-launches']], ['launch', [], ['rocket-launches']], ['cctv', [], ['cctv']], ['ship', ['shipwrecks'], ['ais-live-vessels', 'shipwrecks']], ['gps jamming', [], ['gnss-integrity']], ['airplane', [], ['flights']], ['dams', ['local-dams'], ['local-dams']], ['xyz', [], []]])
+  for (const [word, before, after] of [['rocket', [], ['rocket-launches']], ['launch', [], ['rocket-launches']], ['cctv', [], ['cctv']], ['ship', ['shipwrecks'], ['ais-live-vessels', 'shipwrecks']], ['gps jamming', [], ['gnss-integrity']], ['airplane', [], ['flights']], ['dams', ['local-dams'], ['local-dams']], ['rain', ['weather-radar'], ['weather-radar']], ['train', [], ['transit']], ['jamming', [], ['gnss-integrity']], ['xyz', [], []]])
     assert.deepEqual([find(built, word), find(rebrand(built), word)], [before, after], word);
 });
 test('fires: DETECT draws no wall of brackets at any height; a chosen and a spotlit fire keep theirs', () => {

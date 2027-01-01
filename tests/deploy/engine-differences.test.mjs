@@ -100,7 +100,7 @@ function configDifferences() {
   if (read('ops/deploy/visitor-limit.mjs').includes('[VIDEO_FILE, moreVideo]')) out.push('fix:camera-video-places');
   if (/ga-iss/.test(rebrand('function u(e,t,r){if(!r||t.length<2||t.startsWith(`>`))return e;')) && / gaIss&&/.test(rebrand('.filter(e=>{var t;return((t=e.identity)==null?void 0:t.layerId)===`military-installations`&&r(e.label)})'))) out.push('fix:search-iss');
   if (rebrand(':L.value===`stalled`?`stalled`:`loading`').includes('ga-late')) out.push('fix:camera-says-no-picture');
-  if (rebrand('[t.name,t.englishName].join(` `)').includes('ga-list-words')) out.push('fix:layer-list-words');
+  if (rebrand('![t.name,t.englishName].join(` `).toLocaleLowerCase().includes(a)').includes('ga-list-words')) out.push('fix:layer-list-words');
   if (rebrand('p.skipLabel=d||C&&!o,r[i++]=p};if(C){').includes('ga-no-fire-wall')) out.push('fix:no-wall-of-fire-brackets');
   if (rebrand('.liveRun(`directions`)&&(h().catch(()=>{}),e.origin===`voice`&&o())').includes('ga-directions-form') || LAYER_CHECK_CSS.includes('[data-place-picking]')) out.push('fix:directions-form');
   if (rebrand('async suggest(a,{signal:o}={}){').includes('ga-coordinates')) out.push('fix:directions-coordinates');

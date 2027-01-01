@@ -36,7 +36,7 @@
     // Our own words must not stay in the search box: its open list hides this button. What the visitor typed is never touched.
     const tidy = () => { if (box.value === name) { type(''); if (mine()) box.blur(); } return false; };
     box.focus(); type(name);
-    const row = await until(() => [...document.querySelectorAll('#gev-omnibar [role=option]')].find((e) => shown(e) && ` ${e.innerText.toUpperCase().replace(/\s+/g, ' ')} `.includes(` ${name} `) && !/location_on/.test(e.textContent)), 6000, mine); // a place row carries this icon name in every language: never open a town instead
+    const row = await until(() => [...document.querySelectorAll('#gev-omnibar [role=option]')].find((e) => shown(e) && ` ${e.innerText.toUpperCase().replace(/\s+/g, ' ')} `.includes(` ${name} `) && !/location_on/.test(e.textContent)), 15000, mine); // a place row carries this icon name in every language: never open a town instead
     if (!row) return tidy();
     row.click(); box.blur();
     const enter = await until(() => [...document.querySelectorAll('[data-entity-cockpit-entry]')].find((e) => shown(e) && !e.disabled), 12000, mine);
@@ -71,7 +71,7 @@
     const rode = mine() && await ride(target.name, mine);
     if (!mine()) return;
     riding = false;
-    say.textContent = rode ? words + back : 'That ride is not free just now. Tap Next.';
+    say.textContent = rode ? words + back : 'That ride has not loaded yet. Tap Next.';
   }
 
   function start() {

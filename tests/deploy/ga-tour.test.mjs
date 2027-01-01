@@ -60,7 +60,7 @@ test('the ride opens the exact name, never a town or a longer flight number, and
   for (let i = 0; i < 3; i++) f.made['ga-tour'].click();
   await new Promise((r) => setTimeout(r, 1500));
   assert.deepEqual(f.clicked, []);
-  assert.match(f.made['ga-tour-say'].textContent, /not free just now/);
+  assert.match(f.made['ga-tour-say'].textContent, /has not loaded yet/);
   assert.equal(f.box.value, '', 'our words left in the search box keep its list open, which hides the button');
 });
 

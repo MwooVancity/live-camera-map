@@ -127,18 +127,22 @@ BRAND.push([/(basin:([\w$]+)\((["'`])Basin\3\),value:\2\()(["'`])Index\4\)/g, '$
 // 12-31: the same gauge's label on the map read "value: 4.18 / unit_of_measure: ft", the source's own field names (repo: gev/src/library/formats.js presentLibraryProperties). 00060 is flow; every other number these layers ask for is a level.
 BRAND.push([/([\w$]+)\.__gevDetails=([\w$]+)(?=[,;])/g, '$1.__gevDetails=$1.value&&$1.unit_of_measure?[($1.parameter_code==="00060"?"Water flow: ":"Water level: ")+$1.value+" "+$1.unit_of_measure.replace("^3","³")]:$2/*ga-gauge-words*/']);
 BRAND.push([/\b([\w$]+)>0&&\1<=([\w$.]+)\?\1\/2:0(?=\})/g, 'document.body.dataset.mobileSheet!=="context"&&$1>0&&$1<=$2?$1/2:0/*ga-map-above-sheet*/']); // with a card open LAYER_CHECK_CSS moves the whole map instead
-// 01-01: where the tapped thing stands, for that slide: the engine works out the place of every label in each frame it draws, so this costs no timer. The newest selected or followed one counts
-// (a radio station can stay selected under a tapped plane); with none the slide is half of what the card covers, as before.
+// 01-01: where the tapped thing stands, for that slide: the engine works out the place of every label in each frame it draws, so this costs no timer. Only the thing whose card is open counts: the engine keeps
+// that card in gaOpenCard (its layer and id), and a label ends in the same id, except a strike's, which has a number of its own. A station has no card but the player in the panel, and stays selected after the panel
+// closes: it counts while that player shows, no other card is open and it is on the screen. In every other case the slide is half of what the card covers, as before.
 export const tappedSpot = () => {
   const was = globalThis.gaSpots, now = globalThis.gaSpots = new Map(), { classList, style } = document.body;
   if (classList.contains('mobile-shell')) queueMicrotask(() => { // after this frame's labels, before it is on the screen
-    now.newest = [...now.keys()].findLast((key) => !was?.has(key)) ?? was?.newest;
-    now.y = now.get(now.newest);
+    const card = globalThis.gaOpenCard?.(), id = ':' + String(card?.identity?.id).replace(/^[^:]*:/, '');
+    now.y = now.get([...now.keys()].find((key) => card ? key.replace(/\0/, ':').endsWith(id) || card.layerId === 's2-ghostmaps' && key.startsWith(card.layerId)
+      : /^radio\0/.test(key) && document.querySelector('.radio-stations__now')?.checkVisibility()));
     if (now.y !== was?.y) now.y === undefined ? style.removeProperty('--ga-tapped') : style.setProperty('--ga-tapped', now.y + 'px');
   });
 };
 BRAND.push([/(function [\w$]+\(\)\{)(?=([\w$]+)\.candidateCount=0,\2\.projectedCount=0,)/g, (_, head) => `${head}(${tappedSpot})()/*ga-tapped-spot*/;`],
-  [/\b([\w$]+)\.projectionStamp=[\w$]+(?=,)/g, '$&,($1.entry.selected||$1.entry.tracked)&&globalThis.gaSpots?.set($1.key,Math.round($1.screen.y))/*ga-tapped-y*/']);
+  [/\b([\w$]+)\.projectionStamp=[\w$]+(?=,)/g, '$&,($1.entry.selected||$1.entry.tracked)&&$1.entry.source!=="radio"&&globalThis.gaSpots?.set($1.key,Math.round($1.screen.y))/*ga-tapped-y*/'],
+  [/if\(![\w$]+\([\w$]+,([\w$]+)\.position,\1\.screen,[\w$]+,[\w$]+\)\)return null;/g, '$&$1.entry.selected&&$1.entry.source==="radio"&&globalThis.gaSpots?.set($1.key,Math.round($1.screen.y))/*ga-station-y*/;'],
+  [/(["'`])gev-entity-card\1,\(\)=>\{(?:let|const|var) [\w$]+=([\w$]+)\(null\),([\w$]+)=\2\(null\);/g, '$&globalThis.gaOpenCard=()=>$3.value/*ga-open-card*/;']);
 // 12-31: sideways the map above an open card is 145 px high, and the engine writes a label only above or below its thing: the bus label ran off the top. There it now goes beside it.
 BRAND.push([/(viewportHeight:([\w$]+),gap:[^{}]*\}[^{};]*\)\{(?:let|const) [\w$]+=[^;{}]*,[\w$]+=)([\w$]+\[[\w$]+\]\|\|[\w$]+\[[\w$]+\])/g, '$1($2<500&&document.body.dataset.mobileSheet==="context"?["right","left"]/*ga-label-beside*/:$3)']);
 // 12-30: on a phone, tapping an animal opens the Context sheet under the finger; the tap's own click then lands on the sheet's backdrop, and the engine's
@@ -389,16 +393,16 @@ BRAND.push([/(\bclass:(?:[\w$]+\(\[)?(["'`])(?:[\w-]+ )*material-symbols-outline
 // And a playing video is LIVE: the server's note from the failed try before it ("FALLBACK · DEGRADED") is old by then.
 export const LATE_VIDEO = [
   [/([\w$]+)\((["'`])waiting\2\)\),([^]{0,900}?\}else )([\w$]+)===\2playing\2&&([\w$]+)-([\w$]+)>=([\w$]+)&&\1\(\2stalled\2\);/g,
-    '$4==="late"||$1("waiting")),$3$4==="playing"?($1.gaSince=0,$5-$6>=$7&&$1("stalled")):$4==="waiting"&&$5-($1.gaSince||=$5)>=$7&&$1("late")/*ga-late*/;'],
+    '$4==="late"||$4==="waiting"||($1.gaSince=0,$1("waiting"))),$3$4==="playing"?$5-$6>=$7&&$1("stalled"):$4==="waiting"&&$5-($1.gaSince||=$5)>=$7&&$1("late")/*ga-late*/;'],
   [/(if\(([\w$]+)&&)(([\w$]+)===(["'`])stalled\5)(\)return\{label:([\w$]+)\(\5VIDEO · STALLED\5\)[^]{0,400}?)(if\([\w$]+\(([\w$]+)\)\)return\{label:`\$\{([\w$]+)\(\5fallback\5\)\} · \$\{([\w$]+)\()/g,
     '$1($3||$4==="late")$6if($2&&$9.sourceKind==="fallback")return{label:$10("live")+" · "+$11("ok"),state:"ready"}/*ga-late-badge*/;$8'],
   [/(&&([\w$]+)\.value!==(["'`])playing\3&&\2\.value!==\3stalled\3\)[^]{0,6000}?:)(([\w$]+\([\w$]+\))\(\3Acquiring frame…\3\))/g, '$1$2.value==="late"?$5("{reason} — retry pending",{reason:$5("Frame unavailable")})/*ga-late-words*/:$4'],
   [/(:([\w$]+)\.value===(["'`])stalled\3\?\3stalled\3:)(?=\3loading\3)/g, '$1$2.value==="late"?"failed"/*ga-late-docked*/:'],
 ];
-// 2 (gev/src/ui/layerFinderFilter.js filterLayerRows): the layer list looked only at its own names, so rocket, launch and cctv found nothing and ship found Shipwrecks. It now also reads the words the big search box already knows, plus a few it did not.
+// 2 (gev/src/ui/layerFinderFilter.js filterLayerRows): the layer list looked only at its own names, so rocket, launch and cctv found nothing and ship found Shipwrecks. It now also reads the words the big search box already knows, plus a few it did not, from their first letter on (rain is not trains).
 export const LAYER_WORDS = [
   [/(=)(Object\.freeze\(\{)(?=plane:\[(["'`])flights\3\],)/g, '$1globalThis.gaWords=$2cctv:["cctv"],airplanes:["flights"],jamming:["gnss-integrity"],"gps jamming":["gnss-integrity"],/*ga-words*/'],
-  [/\[([\w$]+)\.name,\1\.englishName\](?=\.join\()/g, '[$1.name,$1.englishName,...Object.keys(globalThis.gaWords??{}).filter(gaWord=>gaWords[gaWord].includes($1.id))/*ga-list-words*/]'],
+  [/\[([\w$]+)\.name,\1\.englishName\]\.join\((["'`]) \2\)\.toLocaleLowerCase\(\)\.includes\(([\w$]+)\)/g, '($&||Object.keys(globalThis.gaWords??{}).some(gaWord=>gaWord.startsWith($3)&&gaWords[gaWord].includes($1.id))/*ga-list-words*/)'],
 ];
 // 12 (gev/src/layers/firms/queries.js): hundreds of red DETECT brackets over Africa or Siberia hid the fires. The engine leaves them out above 3,000 km, "without carpeting Africa"; now at every height. Glow, the cards with MW, and the bracket of a chosen or spotlit fire stay.
 export const NO_FIRE_WALL = [
