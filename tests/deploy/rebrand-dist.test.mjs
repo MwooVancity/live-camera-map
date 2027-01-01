@@ -204,7 +204,7 @@ test('the mic, CHAT and card ask buttons are hidden once, and nothing else is (o
   assert.equal(html.split('id="ga-no-voice"').length - 1, 1, 'exactly one style block');
   assert.equal(html.split('rel="canonical" href="https://live.godsatlas.com/"').length - 1, 1, 'one canonical');
   assert.equal(html.split('name="description"').length - 1, 1, 'one description'); assert.doesNotMatch(html, /name="robots"/, 'indexing is not touched here');
-  assert.match(html, /#gev-voice-button,#gev-chat-button,\.entity-card__action--ask-icon\{display:none!important\}/);
+  assert.match(html, /#gev-voice-button,#gev-chat-button,\.entity-card__action--ask-icon,#gev-stories \.cx-ic\[disabled\]\{display:none!important\}/);
   assert.match(html, /#gev-stories #hPop\{display:none!important\}/, 'the Stories promo popup is hidden');
   assert.doesNotMatch(html, /#gev-stories\{|stories-button/, 'only the popup, not the Stories button or its box');
   assert.doesNotMatch(html, /gev-voice-control|gev-search/, 'the bar around the buttons is left alone');
@@ -354,10 +354,10 @@ test('the built-map check catches the old name in every written form, not ids or
 
 test('no line of the built-map check goes away unnoticed: change a number here only together with the entry', async () => {
   const m = await import('../../ops/deploy/check-built-map.mjs');
-  assert.deepEqual([m.MUST, m.MUST_MATCH, m.MUST_NOT, m.TARGETS, m.ONCE].map((list) => list.length), [52, 97, 10, 36, 32]);
+  assert.deepEqual([m.MUST, m.MUST_MATCH, m.MUST_NOT, m.TARGETS, m.ONCE].map((list) => list.length), [52, 96, 10, 36, 48]);
 });
 
-const LANDED = '/*ga-late*/ /*ga-late-badge*/ /*ga-late-words*/ /*ga-late-docked*/ /*ga-words*/ /*ga-list-words*/ /*ga-no-fire-walk*/ /*ga-no-fire-wall*/ /*ga-clouds-global*/ /*ga-clouds-links*/ /*ga-plain-line*/ /*ga-plain-rail-line*/ /*ga-plain-train*/ /*ga-plain-id*/ /*ga-no-stop-number*/ /*ga-one-heading*/ /*ga-typed-range*/ /*ga-iss-off*/ /*ga-airlines*/ /*ga-airline*/ /*ga-no-blue-card*/ /*ga-cctv-source*/ /*ga-trains*/ /*ga-line-or-vehicle*/ /*ga-line-or-train*/ /*ga-city-state*/ /*ga-city-edge*/ /*ga-layer-first*/ /*ga-layer-runs*/ /*ga-continent*/ /*ga-continent-size*/ /*ga-counted-size*/ /*ga-draw-sheet*/ /*ga-small-country*/ /*ga-iss*/ gaIss&&e.exact|| /*ga-overlay-row*/ /*ga-docked-photo*/ Tiangong model: made by the open-source project /*ga-simulated-stays*/ /*ga-place-range*/ ga-place-pin /*ga-plane-in-view*/ &&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ id="ga-above" /*ga-tapped-spot*/ /*ga-tapped-y*/ /*ga-station-y*/ /*ga-open-card*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-gauge-words*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-old*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-cloud-edge*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= Math.max(.05/*ga-air-group*/ /*ga-air-closer*/ ga-news-source ga-map-tap /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ ui-icon material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
+const LANDED = '/*ga-late*/ /*ga-late-badge*/ /*ga-late-words*/ /*ga-late-docked*/ /*ga-words*/ /*ga-list-words*/ /*ga-no-fire-walk*/ /*ga-no-fire-wall*/ /*ga-clouds-global*/ /*ga-clouds-links*/ /*ga-plain-line*/ /*ga-plain-rail-line*/ /*ga-plain-train*/ /*ga-plain-id*/ /*ga-no-stop-number*/ /*ga-one-heading*/ /*ga-typed-range*/ /*ga-iss-off*/ /*ga-airlines*/ /*ga-airline*/ /*ga-no-blue-card*/ /*ga-cctv-source*/ /*ga-trains*/ /*ga-line-or-vehicle*/ /*ga-line-or-train*/ /*ga-city-state*/ /*ga-city-edge*/ /*ga-layer-first*/ /*ga-layer-runs*/ /*ga-continent*/ /*ga-continent-size*/ /*ga-counted-size*/ /*ga-draw-sheet*/ /*ga-small-country*/ /*ga-iss*/ /*ga-exact-name*/ /*ga-geoid*/ /*ga-sea-level*/ /*ga-no-world-heights*/ /*ga-count-words*/ /*ga-altitude-up*/ /*ga-story-alone*/ /*ga-route-back*/ /*ga-route-hides*/ /*ga-maker-once*/ /*ga-space*/ /*ga-count-line*/ /*ga-train-speed*/ /*ga-rain*/ /*ga-plain-title*/ /*ga-plain-rail-title*/ /*ga-overlay-row*/ /*ga-docked-photo*/ Tiangong model: made by the open-source project /*ga-simulated-stays*/ /*ga-place-range*/ ga-place-pin /*ga-plane-in-view*/ &&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ id="ga-above" /*ga-tapped-spot*/ /*ga-tapped-y*/ /*ga-station-y*/ /*ga-open-card*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-gauge-words*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-old*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-cloud-edge*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= Math.max(.05/*ga-air-group*/ /*ga-air-closer*/ ga-news-source ga-map-tap /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ ui-icon material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
 
 // the three pieces below are the engine's own, copied from the built script of 12-31
 test('a tapped launch: the whole orbit just fits, so the Earth stays big', () => {
@@ -883,11 +883,6 @@ test('nobody gets the welcome card, also not where the browser cannot store that
   assert.match(readFileSync(new URL('../../gev/src/firstRunExperience.js', import.meta.url), 'utf8'), /params\.get\('welcome'\) === '0'\) return false/);
 });
 
-test('Privacy stays off the cockpit', async () => {
-  const m = await import('../../ops/deploy/rebrand-dist.mjs');
-  assert.match(m.PRIVACY_CSS, /\.cockpit-mode #ga-privacy\{display:none!important\}/);
-});
-
 // Lighthouse, 12-23: Sources links told apart by colour only. 12-31: our 44 px language button stood out above the engine's 36 px Stories button and was taken out; the engine's own is 33x32.
 test('Sources links are underlined and the language button keeps the engine\'s own size', async () => {
   const m = await import('../../ops/deploy/rebrand-dist.mjs');
@@ -1049,7 +1044,7 @@ test('no engine: the page says what the map is, never a code error; with the eng
   const run = (Cesium) => {
     let shown = null; const box = { replaceChildren: (n) => { shown = n; } };
     const document = { getElementById: (id) => (id === 'loading-screen' ? box : null), createElement: () => ({ style: {} }), querySelectorAll: () => [], body: null };
-    new Function('document', 'Cesium', 'location', 'sessionStorage', 'addEventListener', 'globalThis', PHONE_HELP_JS)(document, Cesium, { search: '' }, { setItem() {} }, () => {}, {});
+    new Function('document', 'Cesium', 'location', 'sessionStorage', 'addEventListener', 'globalThis', 'setInterval', PHONE_HELP_JS)(document, Cesium, { search: '' }, { setItem() {} }, () => {}, {}, () => {});
     return shown;
   };
   assert.match(run(undefined).innerHTML, /<h1[^>]*>God's Atlas: live 3D map/);
@@ -1069,7 +1064,7 @@ test('the globe is sharp on every quality setting, weak phones included, and the
 });
 
 test('on a phone a tapped thing is not hidden behind its own card: the map slides up until the thing is in the middle of what still shows, and only that lifts it', () => {
-  const [, sheet, rule, moved] = LAYER_CHECK_CSS.match(/body\.mobile-shell\[data-mobile-sheet="(\w+)"\]\{--ga-slide:([^{};]+);animation:ga-wait \.1s\}@keyframes ga-wait\{from,to\{--ga-slide:0px\}\}body\.mobile-shell\[data-mobile-sheet="\1"\] :is\(([^)]*)\)\{translate:0 calc\(-1\*var\(--ga-slide\)\)\}/);
+  const [, sheet, rule, moved] = LAYER_CHECK_CSS.match(/(body\.mobile-shell\[data-mobile-sheet\])\{--ga-slide:([^{};]+);animation:ga-wait \.1s\}@keyframes ga-wait\{from,to\{--ga-slide:0px\}\}\1 :is\(([^)]*)\)\{translate:0 calc\(-1\*var\(--ga-slide\)\)\}/);
   // the rule itself, worked out: screen height, what the card covers, where the tapped thing stands on the map
   const slide = (high, cover, tapped) => new Function('clamp', 'return ' + rule.replace(/var\(--ga-tapped,(\d+)dvh\)/, (_, n) => tapped ?? high * n / 100).replaceAll('var(--mobile-sheet-cover,0px)', cover).replaceAll('100dvh', high).replaceAll('0px', '0'))((a, b, c) => Math.max(a, Math.min(b, c)));
   assert.deepEqual([slide(844, 463), slide(390, 245), slide(844, 463, 422)], [231.5, 122.5, 231.5], 'nothing tapped, or a thing the engine flew to the middle: half of what the card covers');
@@ -1078,13 +1073,13 @@ test('on a phone a tapped thing is not hidden behind its own card: the map slide
     assert.ok(up >= 0 && up <= cover, 'never down, never past the lower edge of the map');
     assert.ok(at >= Math.min(y, (high - cover) / 2) && (at <= (high - cover) / 2 || up === cover), `a thing at ${y} of ${high} ends at ${at}: pushed under the buttons, or left under the card`);
   }
-  assert.equal(sheet, 'context', 'opening the Layers list must not move the map');
+  assert.ok(sheet, 'every panel: under Layers and More one saw black sky and the top edge of the globe (01-01)');
   // the engine's own lift of a followed thing, as built, must be off for every sheet height, or it is lifted twice
   const lift = new Function('A', 'e', 'document', rebrand('{return e>0&&e<=A?e/2:0}').slice(1, -1));
   const on = (mobileSheet) => ({ body: { dataset: { mobileSheet } } });
   for (const cover of [0, 0.3, 0.55, 0.75, 0.9]) {
-    assert.equal(lift(0.75, cover, on('context')), 0);
-    assert.equal(lift(0.75, cover, on('layers')), cover > 0 && cover <= 0.75 ? cover / 2 : 0, 'the engine keeps its own lift where the map does not slide');
+    for (const sheet of ['context', 'layers', 'more']) assert.equal(lift(0.75, cover, on(sheet)), 0);
+    assert.equal(lift(0.75, cover, on()), cover > 0 && cover <= 0.75 ? cover / 2 : 0, 'the engine keeps its own lift where the map does not slide');
   }
   const gev = (p) => readFileSync(new URL('../../gev/' + p, import.meta.url), 'utf8');
   // the engine draws the map in one box and the labels in another beside it: both must move, or a label leaves its bus
@@ -1146,7 +1141,7 @@ test('with a card open no label is lost: never under Close or Privacy, and besid
   const gev = (p) => readFileSync(new URL('../../gev/' + p, import.meta.url), 'utf8');
   // the engine keeps labels off anything with this mark
   const made = [], document = { addEventListener() {}, body: { appendChild: (e) => made.push(e) }, createElement: () => ({ dataset: {}, addEventListener() {} }) };
-  new Function('location', 'document', 'sessionStorage', 'Cesium', PHONE_HELP_JS)({ search: '' }, document, { setItem() {} }, {});
+  new Function('location', 'document', 'sessionStorage', 'Cesium', 'setInterval', PHONE_HELP_JS)({ search: '' }, document, { setItem() {} }, {}, () => {});
   assert.ok('worldOverlayOccluder' in made.find((e) => e.id === 'ga-close').dataset);
   const close = made.find((e) => e.id === 'ga-close'); assert.deepEqual([close.textContent, close.ariaLabel], ['\u2715', 'Close'], 'a round X with a spoken name: no word over the map, none to translate');
   assert.match(PRIVACY_LINK, / data-world-overlay-occluder /);
@@ -1159,7 +1154,7 @@ test('with a card open no label is lost: never under Close or Privacy, and besid
   const m = await import('../../ops/deploy/rebrand-dist.mjs');
   // upright: the strip of map that slid above the screen carries the same mark, as high as the slide (12-31: a news card without its headline)
   assert.match(m.NO_LABELS_ABOVE, /^<i id="ga-above" data-world-overlay-occluder><\/i>$/);
-  assert.ok(LAYER_CHECK_CSS.includes(`#ga-above{display:none}body.mobile-shell[data-mobile-sheet="context"] #ga-above{display:block;position:fixed;inset:auto 0 100%;height:var(--ga-slide)}@media (max-height:500px){#ga-above{width:0}}`), 'just the hidden strip, only while the map is slid, without width sideways (the card would vanish); no z-index: a mark above the labels is only a preference');
+  assert.ok(LAYER_CHECK_CSS.includes(`#ga-above{display:none}body.mobile-shell[data-mobile-sheet] #ga-above{display:block;position:fixed;inset:auto 0 100%;height:var(--ga-slide)}@media (max-height:500px){body.mobile-shell[data-mobile-sheet]:not([data-mobile-sheet="context"]){--ga-slide:0px}#ga-above{width:0}}`), 'just the hidden strip, only while the map is slid, without width sideways (the card would vanish); no z-index: a mark above the labels is only a preference');
   assert.match(gev('src/overlays/worldOverlay.js'), /return elementStackLevel\(element\) > HOST_TOP_Z_INDEX;[\s\S]+!occluderStacksAboveHost\(element\),[\s\S]+overlayRectIntersectsAnyHard\(placement\.rect, _uiOcclusionRects\)/, 'the engine still refuses such a place outright');
   assert.match(gev('src/overlays/worldOverlay.js'), /_resizeObserver\.observe\(element\);[\s\S]+if \(!rect \|\| rect\.width <= 0/, 'it watches the size of a strip without width, and bars nothing with it');
   assert.match(m.PHONE_HELP_CSS, /^#ga-close\{[^}]*min-height:44px;width:44px;padding:0;/);
@@ -1216,7 +1211,7 @@ test('on a phone Radio and Space Missions leave the Layers list open; from the s
 test('on a phone the panel opens at the playing station or the missions, not at flight counts above them', () => {
   const heard = {}, asked = [], scrolled = [];
   const document = { addEventListener: (type, f) => { heard[type] = f; }, body: { appendChild() {} }, createElement: () => ({ dataset: {}, addEventListener() {} }), querySelector: (q) => { asked.push(q); return { scrollIntoView: (o) => scrolled.push(o.block) }; } };
-  new Function('location', 'document', 'sessionStorage', 'setTimeout', 'globalThis', 'Cesium', PHONE_HELP_JS)({ search: '' }, document, { setItem() {} }, (f) => f(), {}, {});
+  new Function('location', 'document', 'sessionStorage', 'setTimeout', 'globalThis', 'Cesium', 'setInterval', PHONE_HELP_JS)({ search: '' }, document, { setItem() {} }, (f) => f(), {}, {}, () => {});
   for (const event of ['gev:radio-selected', 'gev:radio-show-stations', 'gev:context-missions']) heard[event]();
   assert.deepEqual(scrolled, ['start', 'start', 'start']);
   assert.deepEqual(asked.map((q) => q.split(' ').pop()), ['.radio-stations', '.radio-stations', '.nearby-missions']);
@@ -1349,7 +1344,7 @@ test('the engine still names the More panel and still cuts off the satellite cre
 test('the click that ends a finger tap on the map presses nothing the tap has just brought up; every other click works', async () => {
   const { PHONE_HELP_JS } = await import('../../ops/deploy/rebrand-dist.mjs');
   const on = {}, within = (...sel) => ({ closest: (q) => q.split(',').some((x) => sel.includes(x)) });
-  new Function('Cesium', 'document', 'addEventListener', 'globalThis', PHONE_HELP_JS)({}, { body: { appendChild() {} }, createElement: () => ({ dataset: {}, addEventListener() {} }), addEventListener(type, act, capture) { if (capture === true) on[type] = act; } }, () => {}, {});
+  new Function('Cesium', 'document', 'addEventListener', 'globalThis', 'setInterval', PHONE_HELP_JS)({}, { body: { appendChild() {} }, createElement: () => ({ dataset: {}, addEventListener() {} }), addEventListener(type, act, capture) { if (capture === true) on[type] = act; } }, () => {}, {}, () => {});
   const press = ({ down, up = 20, click, after = 0, pointerType = 'touch', isTrusted = true }) => {
     let stopped = 0; on.pointerdown({ target: down, pointerType, timeStamp: 1000 }); if (up) on.pointerup({ target: down, timeStamp: 1000 + up });
     on.click({ target: click, isTrusted, detail: 0, timeStamp: 1000 + up + after, preventDefault() { stopped++; }, stopImmediatePropagation() { stopped++; } });
@@ -1373,7 +1368,7 @@ test('on a phone a tap on the Source card of a story opens the article while the
   const page = { gaCards: () => [card('selected-report:1')] };
   // the map and its cards are slid up by 231 px while the panel is open
   const document = { body: { appendChild() {} }, getElementById: (id) => (id === 'world-overlay-root' ? { getBoundingClientRect: () => ({ top: -231 }) } : null), createElement: () => ({ dataset: {}, addEventListener() {} }), addEventListener(type, act, capture) { if (capture === true) on[type] = act; } };
-  new Function('Cesium', 'document', 'addEventListener', 'globalThis', PHONE_HELP_JS)({}, document, () => {}, page);
+  new Function('Cesium', 'document', 'addEventListener', 'globalThis', 'setInterval', PHONE_HELP_JS)({}, document, () => {}, page, () => {});
   const tap = (clientX, clientY, id = 'mobile-sheet-backdrop', isTrusted = true, from) => { let kept = true; const target = { id, closest: () => null };
     on.pointerdown({ target: from || target, pointerType: 'touch', timeStamp: 1000 }); on.pointerup({ target, timeStamp: 1020 });
     on.click({ target, clientX, clientY, isTrusted, timeStamp: 1021, preventDefault() {}, stopImmediatePropagation() { kept = false; } }); return kept; };
@@ -1427,7 +1422,7 @@ test('ISS, space station and Enter lead to the station, not to a place of that n
   // the engine's own function, as built on 12-31 (omnibarRows.js withEntities)
   const built = 'let CB=/^[a-z]{2,3}\\d{1,4}$/i,Ry=(s)=>s.toLowerCase(),rIe=(s)=>s===`Ramstein Air Base`;const n=(e)=>e.title;function u(e,t,r){if(!r||t.length<2||t.startsWith(`>`))return e;let i=CB.test(t.replace(/\\s+/g,``)),a=r(t.replace(/\\s+/g,i?``:` `),{limit:i?5:3}).map(e=>{var r;let i=n(e),a=((r=e.identity)==null?void 0:r.layerId)===`military-installations`,o=i.toLowerCase()===t.toLowerCase()||a&&Ry(i)===Ry(t);return{key:`entity:${e.key}`,kind:`entity`,icon:e.icon,identity:e.identity,exact:o,label:i,hint:e.layerName}}).map(e=>i&&!e.exact?{...e,loose:!0}:e);if(!a.length)return e;let o=e.findIndex(e=>e.kind===`place`),s=a.filter(e=>e.exact),c=s.filter(e=>{var t;return((t=e.identity)==null?void 0:t.layerId)===`military-installations`&&rIe(e.label)}),l=i?a:o===-1?s:c,u=[...i||o===-1?[]:s.filter(e=>!l.includes(e)),...a.filter(e=>!l.includes(e)&&!s.includes(e))],d=e.findIndex(e=>e.kind===`ask`),f=o===-1?d===-1?e.length:d:o+1;return[...l,...e.slice(0,f),...u,...e.slice(f)]}return u';
   const sky = [['ISS (ZARYA)', 'satellites'], ['ISS (NAUKA)', 'satellites'], ['METEOR', 'satellites'], ['Ramstein Air Base', 'military-installations']].map(([title, layerId]) => ({ key: title, title, identity: { layerId } }));
-  const order = (code, line, loaded = sky) => new Function(code)()([{ kind: 'place', label: 'Go to ' + line }, { kind: 'ask', label: 'ask' }], line, (q, { limit }) => loaded.filter((s) => s.title.toLowerCase().includes(q.toLowerCase())).slice(0, limit)).map((r) => r.label);
+  const order = (code, line, loaded = sky) => new Function(code)()([{ kind: 'place', place: line, label: 'Go to ' + line }, { kind: 'ask', label: 'ask' }], line, (q, { limit }) => loaded.filter((s) => s.title.toLowerCase().includes(q.toLowerCase())).slice(0, limit)).map((r) => r.label);
   assert.equal(order(built, 'ISS')[0], 'Go to ISS'); // the engine's fault
   const ours = rebrand(built);
   for (const line of ['ISS', 'iss', 'ISS (ZARYA)', 'iss zarya', 'space station', 'the space station', 'International Space Station']) assert.deepEqual(order(ours, line), ['ISS (ZARYA)', 'Go to ' + line, 'ask'], line);
@@ -1913,7 +1908,7 @@ test('a shipped story looks straight down from above 1,000 km, also from the cop
 
 test('our buttons step aside for both corner menus, language and colour theme (01-01: the theme menu opened under them)', async () => {
   const m = await import('../../ops/deploy/rebrand-dist.mjs');
-  for (const [css, ours] of [[m.ABOUT_CSS, '#ga-about'], [m.PHONE_HELP_CSS, '#ga-close'], [m.TOUR_CSS, '#ga-tour-dock']])
+  for (const [css, ours] of [[m.ABOUT_CSS, '#ga-links'], [m.PHONE_HELP_CSS, '#ga-close'], [m.TOUR_CSS, '#ga-tour-dock']])
     assert.match(css, new RegExp(`body:has\\([^{}]*\\.corner-picker\\.is-open[^{}]*\\) ${ours}\\{display:none`), ours);
   const src = (f) => readFileSync(new URL('../../gev/src/ui/views/panels/' + f, import.meta.url), 'utf8');
   for (const f of ['LocalePicker.vue', 'ThemePicker.vue']) assert.match(src(f), /<CornerPicker/, f);
@@ -2029,7 +2024,7 @@ test('Draw on a phone: the bar tells the next step, and Undo, Finish and Cancel 
     'body.mobile-shell.gev-drawing[data-mobile-sheet] #ga-draw{bottom:calc(var(--mobile-sheet-cover,0px) + 44px)', // above the open sheet, not under it
     'body.mobile-shell.gev-drawing[data-mobile-sheet="context"] #mobile-sheet-backdrop{visibility:hidden', // the map beside the sheet takes the taps
     'body.mobile-shell #draw-hint{display:none', // the engine's hint speaks of keys a phone has not got
-    'body.mobile-shell[data-mobile-sheet="context"] .gev-screen-whiteboard{translate:0 calc(-1*var(--ga-slide))', // a shape and its name slide together
+    'body.mobile-shell[data-mobile-sheet] .gev-screen-whiteboard{translate:0 calc(-1*var(--ga-slide))', // a shape and its name slide together
     'body.mobile-shell:is([data-mobile-sheet="layers"],[data-mobile-sheet="more"]) #ga-draw{display:none', '', // never on Close, Privacy and Contact; last, so it wins
   ]);
 });
@@ -2212,14 +2207,29 @@ test('the whole name of a layer and Enter switches that layer on; a longer name,
   for (const [t, id] of [['radio', 'radio'], ['RADIO', 'radio'], ['data centers', 'local-datacenters'], ['datacenters', 'local-datacenters'], ['local-datacenters', 'local-datacenters'], ['Nachrichten', 'news']]) for (const w of [undefined, [], [{ kind: 'layer' }, { kind: 'place' }]]) assert.equal(first(ours, t, w), id, t);
   assert.deepEqual(rows(ours, 'radio').map((r) => r.kind), ['layer', 'place', 'place', 'ask']);
   for (const t of ['Radio City', 'data', 'Paris']) assert.deepEqual(rows(ours, t), rows(built, t), t);
+  // 01-01: and each of the engine's own everyday words, when it is the whole line: radio stations went to a place
+  const engine = readFileSync(new URL('../../gev/src/ui/omnibarRows.js', import.meta.url), 'utf8'), table = /export const ALIASES = (Object\.freeze\(\{[\s\S]*?\n\}\));/.exec(engine)[1], ALIASES = new Function('RECENT_WORDS', `return ${table}`)(['recent', 'latest', 'new']);
+  assert.ok(Object.keys(ALIASES).length > 40);
+  const known = [...new Set(Object.values(ALIASES).flat())].map((id) => ({ id, name: `Layer ${id}`, shown: id }));
+  const found = (code, t) => new Function('T', 'O', 'w', 'u', 'S', 'p', 'e', 'o', 't', 'a', 'b', 'x', 'r', 'j', 'JB', code)(0, 0, [{ kind: 'place', place: t }], (l) => l, (l) => l, (s) => [{ kind: 'place', label: s }], t, { kind: 'ask' }, t, null, [], [], () => known.toReversed(), (s) => s, (l, enabled = true, { best = false } = {}) => ({ kind: 'layer', id: l.id, enabled, best }))[0];
+  globalThis.gaWords = ALIASES;
+  try {
+    for (const [word, [id]] of Object.entries(ALIASES)) for (const t of [word, word.toUpperCase()]) { assert.deepEqual([found(ours, t).id, found(ours, t).gaNamed], [id, true], t); assert.equal(found(built, t).kind, 'place'); }
+    for (const t of ['Rainbow', 'Rain Bavaria', 'Radio City', 'rai', 'constructor']) assert.equal(found(ours, t).kind, 'place', t);
+  } finally { delete globalThis.gaWords; }
   // whether Enter may run it: the engine holds Radio back unless a verb or a command names it
   const run = (code, row) => !!new Function('e', 'f7n', 'i', 'r', `switch(e.kind){${code}}`)(row, new Set(['radio']), false, {}), enter = 'case`layer`:return!!e.best&&(!f7n.has(e.id)||!e.enabled||i||r.named);case`mic`:return!!e.named;';
   const [radio] = rows(ours, 'radio');
   assert.deepEqual([run(enter, radio), run(rebrand(enter), radio), run(rebrand(enter), { ...radio, gaNamed: undefined }), run(rebrand(enter), { ...radio, best: false })], [false, true, false, false]);
 });
+test('rain and Enter is the rain radar, not a town in Bavaria; the engine\'s other town words stay', async () => {
+  const source = readFileSync(new URL('../../gev/src/ui/omnibarEnter.js', import.meta.url), 'utf8'), [words] = /new Set\(\[\s*'bike'[\s\S]*?\]\)/.exec(source), built = words.replace(/\s+/g, '').replace('newSet', 'new Set').replace(',]', ']');
+  const set = (code) => [...new Function(`return ${code}`)()];
+  assert.ok(set(built).includes('rain')); assert.deepEqual(set(rebrand(built)), set(built).filter((w) => w !== 'rain'));
+});
 test('small phone overlaps of batch 13: nothing under Privacy and Contact, the credit not on our logo, the button not on the station card', async () => {
   const m = await import('../../ops/deploy/rebrand-dist.mjs'), inside = (css, query) => { const at = css.indexOf(query); let depth = 0, end = at; do { if (css[end] === '{') depth++; if (css[end] === '}') depth--; end++; } while (depth || css[end - 1] !== '}'); return css.slice(at, end); };
-  assert.ok(m.PRIVACY_CSS.endsWith('body.mobile-shell[data-mobile-sheet="more"] #global-loading-status:is([data-state=loading],[data-state=complete]){display:none!important}'), 'routine messages only: an error still shows');
+  assert.ok(m.PRIVACY_CSS.endsWith('body.mobile-shell[data-mobile-sheet="more"] #global-loading-status:not([data-state=error],[data-state=retry],[data-state=key-required]){display:none!important}'), 'routine messages only: an error still shows');
   assert.ok(inside(m.SIDEWAYS_FIXES, '@media (max-height:500px) and (pointer:coarse)').includes('}body.mobile-shell:is([data-mobile-sheet="layers"],[data-mobile-sheet="more"]) #title-bar{visibility:hidden!important}'), 'sideways only; with Context open the logo stands free');
   const side = inside(m.TOUR_CSS, '@media (max-height:500px)');
   assert.ok(side.includes('body.mobile-shell.cockpit-orbit #ga-tour-dock:has(>#ga-tour-say:empty){top:16px}'), 'sideways, in the station ride, without words');

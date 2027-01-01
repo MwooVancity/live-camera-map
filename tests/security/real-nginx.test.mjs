@@ -150,6 +150,18 @@ test('real nginx: refused and served answers each carry HSTS and X-Robots-Tag ex
     for (const h of [/^strict-transport-security:/gim, /^x-robots-tag:/gim]) assert.equal((r.d.match(h) || []).length, 1, `${method} ${path} ${h}`);
   }
 });
+test('real nginx: about, privacy and sources go to our own site, any other unknown address gets a page with a way back, and neither reaches the engine', async () => {
+  const once = (d, name) => assert.equal(d.split(new RegExp(`\\r\\n${name}:`, 'i')).length, 2, name), before = hits;
+  for (const name of ['about', 'privacy', 'sources']) for (const tail of ['', '/', '?x=1']) { const r = await get(`/${name}${tail}`); assert.equal(r.st, '302'); assert.match(r.d, new RegExp(`\\r\\nLocation: https://godsatlas\\.com/${name}/\\r\\n`)); once(r.d, 'strict-transport-security'); once(r.d, 'x-robots-tag'); }
+  for (const [path, method] of [['/nothing'], ['/privacy/x'], ['/privacyx'], ['/src/'], ['/mcp'], ['/api/privacy'], ['/privacy', 'POST'], ['/nothing', 'POST']]) { const r = await get(path, method); assert.equal(r.st, '403', path); assert.match(r.d, /PROXY_DENY not-allowlisted/); assert.match(r.d, /<a [^>]*href=\/>Open the map<\/a>/); assert.match(r.d, /\r\nContent-Type: text\/html\r\n/); once(r.d, 'strict-transport-security'); once(r.d, 'x-robots-tag'); }
+  for (const [path, said] of [['/privacy/../api', 'non-canonical-path'], ['//about', 'non-canonical-path'], ['/api/cctv/frame/drivebc-1', 'restricted-asset']]) { const r = await get(path); assert.equal(r.st, '403'); assert.match(r.d, new RegExp(`PROXY_DENY ${said}`)); assert.doesNotMatch(r.d, /Open the map/, 'the other refusals stay as they are'); }
+  assert.equal(hits, before, 'nothing of this reached the engine');
+});
+test('real nginx: a 403 of the engine stays the engine\'s own answer', async () => {
+  planes = (q, r) => { r.statusCode = 403; r.end('ENGINE SAYS NO'); };
+  try { const r = await get('/api/flights/track?icao24=abc123'); assert.equal(r.st, '403'); assert.match(r.d, /ENGINE SAYS NO/); assert.doesNotMatch(r.d, /PROXY_DENY|Open the map/); } finally { planes = null; }
+});
+
 test('real nginx: plain http through the tunnel is redirected to https; https and no header (health checks) are served', async () => {
   const ask = (proto) => raw(`GET /?a=1 HTTP/1.1\r\nHost: t\r\n${proto ? `X-Forwarded-Proto: ${proto}\r\n` : ''}Connection: close\r\n\r\n`);
   assert.match(await ask('http'), /^HTTP\/1\.1 301 [\s\S]*\r\nLocation: https:\/\/t\/\?a=1\r\n/);

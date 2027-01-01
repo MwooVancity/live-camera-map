@@ -182,7 +182,7 @@
       "routes": [
         {
           "route": "/assets/{ucs_satellites,imaging_sensors,cctv_ground_heights}-<hash>.json",
-          "evidence": "gev/src/data/ucsSatellites.js:17, imagingSensors.js:17 (runtime fetch); gev/server/providers/cctv/groundHeights.js:7 (disk read only)"
+          "evidence": "gev/src/data/ucsSatellites.js:17, imagingSensors.js:17 (runtime fetch); gev/server/providers/cctv/groundHeights.js:7 (read from disk and sent with /api/cctv/sources until 2027-01-01; ops/deploy/map.Dockerfile now deletes the file from the image, and the engine then sends no heights)"
         }
       ],
       "probePaths": [

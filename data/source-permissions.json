@@ -8089,6 +8089,7 @@
       "ownerApprovedAt": "2026-11-24",
       "mustNotShip": false,
       "enabled": false,
+      "enabledNote": "2027-01-01: off in fact only from today. The file was left out of the page, but the server still sent the heights with /api/cctv/sources; ops/deploy/map.Dockerfile now deletes it from the image.",
       "metadataPermission": {
         "status": "unverified",
         "quote": "",

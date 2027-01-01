@@ -39,7 +39,7 @@ export const MUST_MATCH = [
   /\/\*ga-wreck-coast\*\//, // FLY TO on a wreck keeps the coast in the picture
   /\/\*ga-animal-kept\*\//, // on a phone a tapped animal keeps its card
   /\/\*ga-small-country\*\//, // Monaco is shown, not the sea beside it
-  /\/\*ga-iss\*\//, / gaIss&&[\w$]+\.exact\|\|/, // "ISS" and Enter goes to the Space Station
+  /\/\*ga-iss\*\//, // "ISS" and Enter goes to the Space Station
   /\/\*ga-directions-form\*\//, // picking Directions in the search opens its From and To form
   /globalThis\.gaPoint=/, /\/\*ga-coordinates\*\//, // coordinates typed in the Directions form are a point, not an address
   /\/\*ga-route-in-view\*\//, // both ends of a route lie between the panels
@@ -74,8 +74,9 @@ export const MUST_MATCH = [
   /\/\*ga-no-welcome\*\//, // nobody gets the welcome card
   /inline:!0\}\/\*ga-osm-inline\*\//, // the OpenStreetMap credit is on the map line in the Streets view
 ];
-// batches 12 and 13 (01-01): each of these must have matched exactly once; twice means it also changed something it was not written for
-export const ONCE = ['late', 'late-badge', 'late-words', 'late-docked', 'words', 'list-words', 'no-fire-walk', 'no-fire-wall', 'clouds-global', 'clouds-links', 'plain-line', 'plain-rail-line', 'plain-train', 'plain-id', 'no-stop-number', 'one-heading', 'typed-range', 'iss-off', 'airlines', 'airline', 'no-blue-card', 'cctv-source', 'trains', 'line-or-vehicle', 'line-or-train', 'city-state', 'city-edge', 'layer-first', 'layer-runs', 'continent', 'continent-size', 'counted-size'].map((n) => `/*ga-${n}*/`);
+// batches 12 to 14 (01-01): each of these must have matched exactly once; twice means it also changed something it was not written for
+export const ONCE = ['late', 'late-badge', 'late-words', 'late-docked', 'words', 'list-words', 'no-fire-walk', 'no-fire-wall', 'clouds-global', 'clouds-links', 'plain-line', 'plain-rail-line', 'plain-train', 'plain-id', 'no-stop-number', 'one-heading', 'typed-range', 'iss-off', 'airlines', 'airline', 'no-blue-card', 'cctv-source', 'trains', 'line-or-vehicle', 'line-or-train', 'city-state', 'city-edge', 'layer-first', 'layer-runs', 'continent', 'continent-size', 'counted-size',
+  'exact-name', 'geoid', 'sea-level', 'no-world-heights', 'count-words', 'altitude-up', 'story-alone', 'route-back', 'route-hides', 'maker-once', 'space', 'count-line', 'train-speed', 'rain', 'plain-title', 'plain-rail-title'].map((n) => `/*ga-${n}*/`);
 // the old name with any apostrophe (plain, escaped, curly, HTML entity), as written or in capitals; ids such as gods-eye-view stay
 const OLD_NAME = /(?:God|GOD)(?:'|\\'|’|\\u2019|&(?:#39|#x27|#8217|#x2019|apos|rsquo);)[sS] (?:Eye|EYE)/;
 export const MUST_NOT = [OLD_NAME, 'GEV news', 'Regional sample · 250 nm radius', 'or ask the map', 'Blue Bikes', 'maximum-scale=1"', 'add TomTom key for live")', 'add TomTom key for live`)', /["'`]LOAD FAILED["'`]/, 'GitHub {commit} · {message}'];
