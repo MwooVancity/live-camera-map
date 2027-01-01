@@ -6,12 +6,13 @@ import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FILE, PLANE_FILE, perVisitor, planeTypesTogether } from '../../ops/deploy/visitor-limit.mjs';
+import { FILE, PLANE_FILE, perVisitor, planeTypes } from '../../ops/deploy/visitor-limit.mjs';
 
 const root = new URL('../../', import.meta.url), read = (p) => readFileSync(new URL(p, root), 'utf8');
 const source = read('gev/' + FILE);
 // imports made absolute, so the module runs from memory and nothing is written beside the engine
-const load = (code) => import('data:text/javascript,' + encodeURIComponent(code.replace(/from '(\.[^']+)'/g, (_, p) => `from '${new URL(p, new URL('gev/' + FILE, root))}'`)));
+const url = (code, file = FILE) => 'data:text/javascript,' + encodeURIComponent(code.replace(/from '(\.[^']+)'/g, (_, p) => `from '${new URL(p, new URL('gev/' + file, root))}'`)).replaceAll("'", '%27');
+const load = (code) => import(url(code));
 const PROXY = /GEV_TRUSTED_PROXY_IPS: (\S+)/.exec(read('ops/deploy/docker-compose.yml'))[1];
 const from = (peer, visitor) => ({ socket: { remoteAddress: peer }, headers: visitor === undefined ? {} : { 'x-forwarded-for': visitor } });
 
@@ -62,16 +63,27 @@ test('the command of the image build really changes both files in the engine fol
     for (const f of [FILE, PLANE_FILE]) { mkdirSync(dirname(join(d, f)), { recursive: true }); cpSync(new URL('gev/' + f, root), join(d, f)); }
     run();
     assert.equal(readFileSync(join(d, FILE), 'utf8'), perVisitor(source));
-    assert.equal(readFileSync(join(d, PLANE_FILE), 'utf8'), planeTypesTogether(read('gev/' + PLANE_FILE)));
+    assert.equal(readFileSync(join(d, PLANE_FILE), 'utf8'), planeTypes(read('gev/' + PLANE_FILE)));
     assert.throws(run, 'a file it does not know stops the build');
   } finally { rmSync(d, { recursive: true, force: true }); }
 });
 
-test('plane types: all visitors together stay under the 512 a minute at which adsbdb.com refuses our server, and one visitor alone gets the 300 his first minute needs', () => {
-  const map = read('ops/deploy/docker-compose.yml').replaceAll('\r', '').split(/\n  (?=[a-z-]+:\n)/).find((s) => s.startsWith('gev:'));
-  const each = Number(/^ {6}GEV_RATELIMIT_ADSBDB_PER_MIN: "(\d+)"$/m.exec(map)?.[1]), ours = planeTypesTogether(read('gev/' + PLANE_FILE));
-  assert.match(ours, /globalMax: perClientMax \* ADSBDB_GLOBAL_MULTIPLE,/);
-  const together = each * Number(/ADSBDB_GLOBAL_MULTIPLE = (\d+);/.exec(ours)[1]);
-  assert.ok(each >= 300 && together < 512, `${each} each, ${together} together`);
-  assert.throws(() => planeTypesTogether(ours), /not as we know it/);
+test('plane types: adsbdb.com is asked at most 480 times a minute for all visitors together, and a plane already known is free', async () => {
+  process.env.GEV_TRUSTED_PROXY_IPS = PROXY;
+  const code = planeTypes(read('gev/' + PLANE_FILE)), both = code.replace("'../common/rate-limit.js'", () => `'${url(perVisitor(source))}'`), { adsbdbProxy } = await import(url(both, PLANE_FILE)), real = globalThis.fetch;
+  let asked = 0, handler; const hex = (n) => n.toString(16).padStart(6, '0');
+  globalThis.fetch = async () => { asked++; return new Response(JSON.stringify({ response: { aircraft: { icao_type: 'B738', type: '737', manufacturer: 'Boeing', registration: 'X' } } })); };
+  const ask = (visitor, n) => new Promise((done) => { let status; handler({ ...from(PROXY, visitor), url: '/type/' + hex(n) }, { writeHead: (s) => { status = s; }, end: () => done(status) }); });
+  try {
+    adsbdbProxy({ cachePath: join(tmpdir(), 'visitor-limit-no-such-folder', 'none.json') }).configureServer({ middlewares: { use: (_, h) => { handler = h; } } });
+    for (let n = 0; n < 300; n++) assert.equal(await ask('203.0.113.1', n), 200, 'one visitor alone gets every type of a first minute');
+    for (const v of [2, 3, 4, 5]) for (let n = 0; n < 300; n++) assert.equal(await ask('203.0.113.' + v, n), 200, 'the same planes for the next visitors');
+    assert.equal(asked, 300, 'the provider was asked once for each plane');
+    const more = []; for (let n = 1000; n < 1400; n++) more.push(await ask('203.0.113.6', n));
+    assert.equal(asked, 480); assert.deepEqual([more.filter((s) => s === 200).length, more.filter((s) => s === 503).length], [180, 220]);
+    assert.equal(await ask('203.0.113.7', 5), 200, 'a known plane still answers when the minute is full');
+  } finally { globalThis.fetch = real; }
+  assert.throws(() => planeTypes(code), /not as we know it/, 'never twice');
+  assert.throws(() => planeTypes(read('gev/' + PLANE_FILE).replace('await fetch(url', 'await get(url')), /not as we know it/);
+  assert.throws(() => planeTypes(read('gev/' + PLANE_FILE).replace('const inflight = new Map()', 'const waiting = new Map()')), /not as we know it/, 'without it every lookup would fail');
 });

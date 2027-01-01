@@ -22,18 +22,20 @@ export function perVisitor(source) {
   return source.replace(KEY, (_, head) => head + LINE);
 }
 
-// plane types: adsbdb.com refuses our whole server at 512 a minute, so docker-compose.yml allows 480. The engine lets everybody together make 3 times
-// one visitor's number; with 1 a lone visitor may use all 480 (he needs about 300 in his first minute) and a crowd still never passes it
+// plane types: adsbdb.com refuses our whole server at 512 a minute and blocks it from 1,024 (its src/db/redis/ratelimit.rs). The engine's own limiter counts
+// what browsers ask, also what its 24-hour memory answers; this counts only what really goes out, for all visitors together. Over it: "ask again in a minute"
 export const PLANE_FILE = 'server/providers/aircraft/enrichment.js';
-export function planeTypesTogether(source) {
-  if (source.split('const ADSBDB_GLOBAL_MULTIPLE = 3;').length !== 2) throw new Error(`${PLANE_FILE}: ADSBDB_GLOBAL_MULTIPLE is not as we know it; look what the engine allows everybody together now`);
-  return source.replace('const ADSBDB_GLOBAL_MULTIPLE = 3;', 'const ADSBDB_GLOBAL_MULTIPLE = 1;');
+const STORE = '  const inflight = new Map();\n', ASK = 'const res = await fetch(url, { signal });';
+export function planeTypes(source) {
+  const text = source.replaceAll('\r\n', '\n');
+  if (text.split(STORE).length !== 2 || text.split(ASK).length !== 2 || text.includes('gaAsk')) throw new Error(`${PLANE_FILE}: the plane lookup is not as we know it; look whether the engine limits what it asks adsbdb.com itself now`);
+  return text.replace(STORE, `${STORE}  const gaAsk = makeRateLimiter({ windowMs: 60_000, max: 480, globalMax: 480 });\n`).replace(ASK, `if (!gaAsk('adsbdb.com')) throw new Error('adsbdb: our minute is full');\n            ${ASK}`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  for (const [name, change] of [[FILE, perVisitor], [PLANE_FILE, planeTypesTogether]]) {
+  for (const [name, change] of [[FILE, perVisitor], [PLANE_FILE, planeTypes]]) {
     const file = join(process.argv[2], name);
     writeFileSync(file, change(readFileSync(file, 'utf8')));
   }
-  console.log('visitor-limit: each visitor has an allowance of their own');
+  console.log('visitor-limit: each visitor has an allowance of their own; adsbdb.com is asked at most 480 times a minute');
 }

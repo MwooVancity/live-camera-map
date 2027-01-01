@@ -8,7 +8,7 @@ BUILD FREEZE: no new layers, pages or features. Only broken, legal or security f
 0. NOW, bug fixing (Mike 12-30; files in research-private/layer-audit, laptop only): batch 1 live 12-30, 9 of 11 seen gone. Batch 2 live 12-31 08:58, 23 of 25 seen gone. Batch 3 (37 repairs + cleanup) live 12-31 11:58 after five reviews: 32 of 38 seen right, 6 half (list in OPEN4.json).
    Left by batch 3: Contact and Privacy stay English in other languages; imaging satellites 500 in the list, 364 in Context.
     Batches 4 to 10 live. Engine update fa1b31305 live 01-01 05:29 (run 53137482400); 13 of 13 repairs seen, 10 more areas used live on a phone size: nothing broken by it.
-   Batch 11 on branch engine-update, NOT live: ISS search, old floods off, Monaco, small X, Draw, own allowance per visitor, plane lookups under 480 a minute. Waits for review of bd79d701, then release and a live look. Own changes: 89.
+   Batch 11 on branch engine-update, NOT live: ISS search, old floods off, Monaco, small X, Draw, own allowance per visitor, we ask for plane types at most 480 times a minute. Waits for its last review, then release and a live look. Own changes: 88.
    Then: map slide (.claude/worktrees/slide), batch 12 (layer-audit/BATCH12-CAUSES.md), the finder skill-loop/loop2.js until two dry looks.
    Safety: since batch 5 every S2 map shows only type, date, counts, Unverified and the source link; base and dam names stay S2's own text. After the batches: research-private/plan-run/APPLY-AFTER-LOOP.txt.
    Google Analytics works; not loaded in Europe since 12-31, so its totals drop. Bing: map index request accepted 12-30, look again 2027-01-02. gev-update only reports; reviewed and switched on again 12-31.
