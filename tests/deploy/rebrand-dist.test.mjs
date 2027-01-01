@@ -352,10 +352,10 @@ test('the built-map check catches the old name in every written form, not ids or
 
 test('no line of the built-map check goes away unnoticed: change a number here only together with the entry', async () => {
   const m = await import('../../ops/deploy/check-built-map.mjs');
-  assert.deepEqual([m.MUST, m.MUST_MATCH, m.MUST_NOT, m.TARGETS].map((list) => list.length), [37, 78, 10, 35]);
+  assert.deepEqual([m.MUST, m.MUST_MATCH, m.MUST_NOT, m.TARGETS].map((list) => list.length), [37, 79, 10, 35]);
 });
 
-const LANDED = '&&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= Math.max(.05/*ga-air-group*/ /*ga-air-closer*/ ga-map-tap /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
+const LANDED = '&&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-gauge-words*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= Math.max(.05/*ga-air-group*/ /*ga-air-closer*/ ga-map-tap /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
 
 // the three pieces below are the engine's own, copied from the built script of 12-31
 test('a tapped launch: the whole orbit just fits, so the Earth stays big', () => {
@@ -510,7 +510,7 @@ test('a transit card says one thing about its last report, keeps its lines whole
   assert.equal(said.split('`Waiting for update`').length, 4);
   const card = new Function('e', 't', 'n', 'r', `return ${rebrand('{id:String(e),position:t,variant:`selected`,title:n.title,details:n.details,accent:r,interactive:!1,anchorRadiusPx:9}')}`);
   assert.deepEqual(card(1, 0, { title: 'a', details: ['Bus · MBTA · Boston, MA', 'Reported 10 min ago · shown 600 s behind', 'Last report: stopped at stop 74611 · many seats available', 'Shown at street level · depth not in the feed', 'One line without any place to break it in two'] }).details,
-    ['Bus · MBTA · Boston, MA', 'Reported 10 min ago · 600 s behind', 'Last report: stopped at stop 74611', 'many seats available', 'Shown at street level', 'One line without any place to break it in two']);
+    ['Bus · MBTA · Boston, MA', 'Reported 10 min ago', 'shown 600 s behind', 'Last report: stopped at stop 74611', 'many seats available', 'Shown at street level', 'One line without any place to break it in two']);
   // 12-31: on a phone never more lines than the engine has, or the label flips under Close and the top buttons
   globalThis.document = { body: { classList: { contains: (c) => c === 'mobile-shell' } } };
   try { assert.deepEqual(card(1, 0, { title: 'a', details: ['Bus · MBTA · Boston, MA', 'Last report: stopped at stop 74611 · many seats available'] }).details, ['Bus · MBTA · Boston, MA', 'Last report: stopped at stop 74611']); } finally { delete globalThis.document; }
@@ -677,6 +677,14 @@ test('layer list controls are finger sized on phones; the engine still uses thos
   const dir = new URL('../../gev/src/', import.meta.url);
   const all = readdirSync(dir, { recursive: true }).filter((f) => /\.(js|vue)$/.test(f)).map((f) => readFileSync(new URL(String(f).replaceAll('\\', '/'), dir), 'utf8')).join('');
   for (const [, name] of PHONE_TAP_SIZE.matchAll(/\.((?:data|layer|panel)-[a-z_-]+)/g)) assert.ok(all.includes(name), name);
+});
+
+test('a gauge label on the map says Water level: 4.18 ft, not the field names of the source; other feeds keep their lines', () => {
+  const label = new Function('r', 'a', 't', `return ${rebrand('(r.__gevDetails=a,t.colorBy&&0,r.__gevDetails)')}`);
+  const lines = (r) => label(r, ['as the engine has it'], {});
+  assert.deepEqual(lines({ parameter_code: '00065', value: '4.18', unit_of_measure: 'ft' }), ['Water level: 4.18 ft']);
+  assert.deepEqual(lines({ parameter_code: '00060', value: '320', unit_of_measure: 'ft^3/s' }), ['Water flow: 320 ft³/s']);
+  for (const r of [{}, { value: 0.08, end_measure: 'x' }, { value: null, unit_of_measure: 'ft' }]) assert.deepEqual(lines(r), ['as the engine has it']);
 });
 
 test('a gauge card says Latest observation, and the News Sources heading is hidden with its switch', async () => {

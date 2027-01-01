@@ -120,6 +120,8 @@ BRAND.push([/(kind:(["'`])xyz\2,url:[\w$]+\.urlTemplate,)/g, (_, spec) => `${spe
 for (const [old, now] of [['Loading Google 3D Tiles', 'Loading the map...'], ['Loading the keyless globe', 'Loading the map...'], ['Initializing photorealistic world', 'Live flights, ships, satellites, cameras and weather on one 3D globe. Loading...']]) BRAND.push([new RegExp(`${old}\\.\\.\\.`, 'g'), now]);
 // 12-23 (finger test): the card calls every `value` "Index" (an air-quality word), so a river level read "INDEX 4.46". 12-31: "Latest observation" is a line the engine has in all 13 languages; our "Reading" stayed English.
 BRAND.push([/(basin:([\w$]+)\((["'`])Basin\3\),value:\2\()(["'`])Index\4\)/g, '$1"Latest observation"/*ga-reading*/)']);
+// 12-31: the same gauge's label on the map read "value: 4.18 / unit_of_measure: ft", the source's own field names (repo: gev/src/library/formats.js presentLibraryProperties). 00060 is flow; every other number these layers ask for is a level.
+BRAND.push([/([\w$]+)\.__gevDetails=([\w$]+)(?=[,;])/g, '$1.__gevDetails=$1.value&&$1.unit_of_measure?[($1.parameter_code==="00060"?"Water flow: ":"Water level: ")+$1.value+" "+$1.unit_of_measure.replace("^3","³")]:$2/*ga-gauge-words*/']);
 BRAND.push([/\b([\w$]+)>0&&\1<=([\w$.]+)\?\1\/2:0(?=\})/g, 'document.body.dataset.mobileSheet!=="context"&&$1>0&&$1<=$2?$1/2:0/*ga-map-above-sheet*/']); // with a card open LAYER_CHECK_CSS moves the whole map instead
 // 12-31: sideways the map above an open card is 145 px high, and the engine writes a label only above or below its thing: the bus label ran off the top. There it now goes beside it.
 BRAND.push([/(viewportHeight:([\w$]+),gap:[^{}]*\}[^{};]*\)\{(?:let|const) [\w$]+=[^;{}]*,[\w$]+=)([\w$]+\[[\w$]+\]\|\|[\w$]+\[[\w$]+\])/g, '$1($2<500&&document.body.dataset.mobileSheet==="context"?["right","left"]/*ga-label-beside*/:$3)']);
@@ -247,7 +249,7 @@ BRAND.push(
 BRAND.push(
   [/(===(["'`])NO FIX\2\?(?:[\w$]+\()?|"no-fix":(?:[\w$]+\(|\{icon:(["'`])location_off\3,label:\(\)=>[\w$]+\())(["'`])No recent fix\4/g, '$1$4Waiting for update$4/*ga-one-report*/'],
   // on a phone a long line keeps only its first whole part: one line more and the label no longer fits above the credit line, and the engine flips it under Close and the top buttons
-  [/(id:String\([\w$]+\),position:[^{}]*?title:([\w$]+)\.title,details:\2\.details)(?=,accent:[\w$]+,interactive:!1,anchorRadiusPx:9)/g, '$1.flatMap((l)=>[...l.replace(" · shown "," · ").replace(" · depth not in the feed","").matchAll(/(.{1,36}|.+?)(?: · |$)/g)].map((m)=>m[1]).slice(0,globalThis.document?.body.classList.contains("mobile-shell")?1:9))/*ga-whole-lines*/'],
+  [/(id:String\([\w$]+\),position:[^{}]*?title:([\w$]+)\.title,details:\2\.details)(?=,accent:[\w$]+,interactive:!1,anchorRadiusPx:9)/g, '$1.flatMap((l)=>[...l.replace(" · depth not in the feed","").matchAll(/(.{1,36}|.+?)(?: · |$)/g)].map((m)=>m[1]).slice(0,globalThis.document?.body.classList.contains("mobile-shell")?1:9))/*ga-whole-lines*/'],
   [/(id:([\w$]+)\.label\|\|\2\.id\|\|[\w$]+\.key,label:\2\.label)\|\|null/g, '$1||$2.id||null/*ga-vehicle-number*/'],
 );
 // FLY TO on a shipwreck stopped 4 km from it: nothing but blue. From 120 km (the engine's own distance for an earthquake) the coast is in the picture.
