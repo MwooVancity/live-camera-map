@@ -1407,8 +1407,8 @@ test('ISS, space station and Enter lead to the station, not to a place of that n
   const order = (code, line, loaded = sky) => new Function(code)()([{ kind: 'place', label: 'Go to ' + line }, { kind: 'ask', label: 'ask' }], line, (q, { limit }) => loaded.filter((s) => s.title.toLowerCase().includes(q.toLowerCase())).slice(0, limit)).map((r) => r.label);
   assert.equal(order(built, 'ISS')[0], 'Go to ISS'); // the engine's fault
   const ours = rebrand(built);
-  for (const line of ['ISS', 'iss', 'space station', 'the space station', 'International Space Station']) assert.deepEqual(order(ours, line), ['ISS (ZARYA)', 'Go to ' + line, 'ask'], line);
-  for (const line of ['meteor', 'Ramstein Air Base', 'issy', 'space stations of the world', 'Copenhagen']) assert.deepEqual(order(ours, line), order(built, line), line);
+  for (const line of ['ISS', 'iss', 'ISS (ZARYA)', 'iss zarya', 'space station', 'the space station', 'International Space Station']) assert.deepEqual(order(ours, line), ['ISS (ZARYA)', 'Go to ' + line, 'ask'], line);
+  for (const line of ['zarya', 'ISS (NAUKA)', 'meteor', 'Ramstein Air Base', 'issy', 'space stations of the world', 'Copenhagen']) assert.deepEqual(order(ours, line), order(built, line), line);
   assert.deepEqual(order(ours, 'ISS', []), ['Go to ISS', 'ask'], 'no satellites loaded: as the engine');
 });
 

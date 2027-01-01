@@ -151,7 +151,7 @@ BRAND.push([/(function [\w$]+\(([\w$]+),([\w$]+),([\w$]+),([\w$]+)=\[\]\)\{if\(A
   '$1{if($5.includes("country")&&$2?.southwest&&$2.northeast){let gaS=$3-$2.southwest.lat,gaN=$2.northeast.lat-$3,gaW=$4-$2.southwest.lng,gaE=$2.northeast.lng-$4,gaH=Math.min(gaS,gaN),gaL=Math.min(gaW,gaE);if(gaH>0&&gaL>0&&gaS+gaN<1.1&&gaW+gaE<1.1&&(Math.abs(gaS-gaN)>.3*(gaS+gaN)||Math.abs(gaW-gaE)>.3*(gaW+gaE)))return{southwest:{lat:$3-gaH,lng:$4-gaL},northeast:{lat:$3+gaH,lng:$4+gaL}}}return $2/*ga-small-country*/}']);
 // 01-01: "ISS" or "space station" and Enter flew to an institute near Copenhagen or a storage firm: in the search a place always stands before a thing on the map. These words now mean the station, and it leads, as a well-known base already does.
 BRAND.push(
-  [/(function [\w$]+\([\w$]+,([\w$]+),([\w$]+)\)\{)(?=if\(!\3\|\|\2\.length<2\|\|\2\.startsWith\((["'`])>\4\)\)return )/g, '$1let gaIss=/^(?:the )?(?:iss|(?:international )?space station)$$/i.test($2);if(gaIss)$2="ISS (ZARYA)"/*ga-iss*/;'],
+  [/(function [\w$]+\([\w$]+,([\w$]+),([\w$]+)\)\{)(?=if\(!\3\|\|\2\.length<2\|\|\2\.startsWith\((["'`])>\4\)\)return )/g, '$1let gaIss=/^(?:the )?(?:iss|iss .?zarya.?|(?:international )?space station)$$/i.test($2);if(gaIss)$2="ISS (ZARYA)"/*ga-iss*/;'],
   [/(\.filter\(([\w$]+)=>\{var [\w$]+;return)(?=\(\([\w$]+=\2\.identity\)==null\?void 0:[\w$]+\.layerId\)===(["'`])military-installations\3&&[\w$]+\(\2\.label\)\}\))/g, '$1 gaIss&&$2.exact||'],
 );
 // 12-30: search offered "Directions, Turn on" first, and picking it did nothing: the engine switches the layer straight off again without a route and opened the From and To form for voice only. A person now gets the form too.
