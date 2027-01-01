@@ -54,7 +54,7 @@ BRAND.push([/Contains OS data (©|\\xA9|\\u00A9) Crown copyright and database ri
 // The chat those words promise needs a paid key we do not have, so the search box must not offer it.
 BRAND.push([/,? or ask the map(?![\w-])/g, '']);
 // 12-31: on an upright phone the box is too narrow for the hint and cut it at "> for...". There it stops at the "·" every language has before "> for commands"; on a wider screen it stays whole.
-BRAND.push([/(placeholder:)([\w$]+\([\w$]+\)\((["'`])Search places, layers, flights(?:(?!\3)[^\\])*\3\))/g, '$1$2.split("·",matchMedia("(max-width:480px)").matches?1:9).join("·").trimEnd()/*ga-hint-fits*/']);
+BRAND.push([/(placeholder:)([\w$]+\([\w$]+\)\((["'`])Search places, layers, flights(?:(?!\3)[^\\])*\3\))/g, '$1$2.split("·",matchMedia("(max-width:480px),(max-height:500px) and (pointer:coarse)").matches?1:9).join("·").trimEnd()/*ga-hint-fits*/']);
 // Bluebikes' licence allows the data in our product but not the name without written permission (asked 12-22; data/source-permissions.json gbfs-bluebikes).
 BRAND.push([/(["'`])Blue Bikes\1/g, '$1Boston bike share$1']);
 // 12-23: a camera whose pictures our proxy refuses showed nothing and was asked again and again. Its picture address becomes a
@@ -71,10 +71,10 @@ BRAND.push([/([\w$]+)\.headers\.get\((["'`])x-cctv-source\2\)/g, '($&??($1.url.s
 BRAND.push([/if\(([\w$]+)\.phase===(["'`])terminal\2\)\{(?=[\s\S]{0,900}?LOAD FAILED[\s\S]{0,120}?let [\w$]+=([\w$]+)\.active;)/g, (rest, state, _, sum) => `if(${state}.phase==="terminal"&&${state}.terminal==="error"){/*ga-failed-names*/let x=${sum}.records.filter((r)=>!r.count&&!r.keyRequired&&((${state}.failedEventIds||[]).includes(r.id)||${state}.activeIds.includes(r.id)&&(r.error||r.unavailable)));return x.length?{state:"error",label:"LOAD FAILED",detail:x[0].label+(x.length>1?" +"+(x.length-1):"")}:null}${rest}`]);
 BRAND.push([/(["'`])LOAD FAILED\1/g, '$1UNAVAILABLE$1']);
 export const FAILED_NAMES_CSS = '#global-loading-status[data-state=error] #global-loading-detail:not(:empty){display:inline!important}@media (min-height:501px){body.mobile-shell #global-loading-status[data-state=error]{top:58px;max-width:264px}}';
-// 12-23: the map had no way to the privacy page. Left of the language button on a desktop. On a phone Privacy and Contact stand side by side, next to Close, in the More panel only (12-31: they floated
-// over pins, names and camera pictures). inset-inline mirrors them in Arabic; z-index 160 is above the engine's sheet backdrop (155), where a tap would only close the panel.
+// 12-23: the map had no way to the privacy page. Left of the language button on a desktop. On a phone Privacy and Contact stand in the More panel only (12-31: they floated
+// over pins, names and camera pictures), beside Close, one above the other (01-01: in one row they lay on a followed plane; under Close they lay on the panel of a phone under 820 high); sideways in one row. inset-inline mirrors them in Arabic; z-index 160 is above the engine's sheet backdrop (155), where a tap would only close the panel.
 // One row for both (12-31): the words have another length in every language. 01-01: the engine's LOADING, REFRESHING and LOAD COMPLETE lay under them: away while More is open; an error, a retry and a missing key stay.
-export const PRIVACY_CSS = '#ga-links{position:fixed;inset-inline-end:196px;bottom:14px;z-index:20;display:flex;flex-direction:row-reverse;gap:16px}#ga-links a{padding:4px 6px;border-radius:6px;background:#000a;color:#fff;font:12px/16px sans-serif;white-space:nowrap}body.mobile-shell #ga-links{inset:88px auto auto;inset-inline:112px auto;flex-direction:row;gap:8px;z-index:160}body.mobile-shell #ga-links a{padding:14px 10px}@media (max-height:500px){body.mobile-shell #ga-links{top:4px;left:auto;right:112px}}body.mobile-shell:not([data-mobile-sheet="more"]) :is(#ga-privacy,#ga-about){display:none!important}body.mobile-shell[data-mobile-sheet="more"] #global-loading-status:not([data-state=error],[data-state=retry],[data-state=key-required]){display:none!important}';
+export const PRIVACY_CSS = '#ga-links{position:fixed;inset-inline-end:196px;bottom:14px;z-index:20;display:flex;flex-direction:row-reverse;gap:16px}#ga-links a{padding:4px 6px;border-radius:6px;background:#000a;color:#fff;font:12px/16px sans-serif;white-space:nowrap}body.mobile-shell #ga-links{inset:65px auto auto;inset-inline:62px auto;flex-direction:column;align-items:flex-start;gap:2px;z-index:160}body.mobile-shell #ga-links a{padding:14px 10px}@media (max-height:500px){body.mobile-shell #ga-links{top:4px;left:auto;right:112px;flex-direction:row}}body.mobile-shell:not([data-mobile-sheet="more"]) :is(#ga-privacy,#ga-about){display:none!important}body.mobile-shell[data-mobile-sheet="more"] #global-loading-status:not([data-state=error],[data-state=retry],[data-state=key-required]){display:none!important}';
 export const PRIVACY_LINK = '<a id="ga-privacy" data-world-overlay-occluder href="https://godsatlas.com/privacy/" target="_blank" rel="noopener" data-i18n>Privacy</a>';
 // Inbox audit 12-24: a provider had no way to reach us from the map. Its phone place is in PRIVACY_CSS. 01-01: both links hide together; Privacy stood alone in the clean view.
 export const ABOUT_CSS = ':is(.ui-embed,.cockpit-mode,.scene-playback-mode,.recording-mode,.ui-clean-view,.stories-mode) #ga-links,body:has(#loading-screen:not(.hidden),.corner-picker.is-open,#gev-omnibar.has-results,.omnibar-has-results) #ga-links{display:none!important}';
@@ -101,8 +101,9 @@ BRAND.push([/(function [\w$]+\([\w$]+\)\{)var ([\w$]+);return ([\w$]+)\(([\w$]+)
 // dead under its sheet backdrop anyway, and Stories are away until the panel closes.
 // 01-01: the logo goes too: the credit, which must stay, was printed across it.
 // The engine puts its notices (Undo, a failed file) above the panel and its credit line, which is off the top of so short a screen: they stand in the strip, left of Close.
-// 01-01: the engine's round mask is as wide as the screen is high: sideways it left two fifths of the width black. It is off there; upright and on a computer it stays.
-export const SIDEWAYS_FIXES = '@media (max-height:500px) and (pointer:coarse){#cockpit-orbital-readout .cockpit-orbital-title{flex-wrap:wrap}body.mobile-shell #scope-mask{display:none!important}body.mobile-shell{--mobile-sheet-max-height:calc(100dvh - 110px)!important}body.mobile-shell:is([data-mobile-sheet],:has(#gev-omnibar.has-results,.omnibar-has-results)) :is(#top-center-actions,#corner-actions,#locale-picker,#gev-stories){visibility:hidden!important}body.mobile-shell:is([data-mobile-sheet="layers"],[data-mobile-sheet="more"]) #title-bar{visibility:hidden!important}body.mobile-shell[data-mobile-sheet] #toast{inset:1px 112px auto auto!important;transform:none!important;max-width:290px!important;padding-block:2px!important;background:#0a0e14!important;letter-spacing:1px;line-height:15px}@media (max-width:767.98px){.corner-picker-popup{bottom:64px!important;max-height:calc(100dvh - 72px)!important}}@media (min-width:768px){.corner-picker-popup{top:calc(100% + 4px)!important;bottom:auto!important;max-height:calc(100dvh - 168px)!important;display:flex;flex-direction:column;overflow:hidden}.corner-picker.is-open .corner-picker-list{max-height:none!important;min-height:0;flex:1 1 auto}}}body:has(.corner-picker.is-open) #hStories{visibility:hidden}';
+// 01-01: the search box was as wide as the screen and, over the time bar, in its middle: on whatever one follows. It is 300 px wide now, at the side where the credit line starts.
+// 01-01: the engine's round mask is as wide as the screen is high: sideways it left two fifths of the width black. It is off there, and so is its switch; upright and on a computer both stay.
+export const SIDEWAYS_FIXES = '@media (max-height:500px) and (pointer:coarse){#cockpit-orbital-readout .cockpit-orbital-title{flex-wrap:wrap}body.mobile-shell #scope-mask,#pp-toggles .pp-toggle-group:has(#scope-toggle){display:none!important}body.mobile-shell{--mobile-sheet-max-height:calc(100dvh - 110px)!important;--omnibar-dock-width:300px!important}body.mobile-shell :is(#command-dock,#gev-omnibar){left:calc(162px + env(safe-area-inset-left,0px))!important}html[dir=rtl] body.mobile-shell :is(#command-dock,#gev-omnibar){left:calc(100% - 162px - env(safe-area-inset-right,0px))!important}body.mobile-shell:is([data-mobile-sheet],:has(#gev-omnibar.has-results,.omnibar-has-results)) :is(#top-center-actions,#corner-actions,#locale-picker,#gev-stories){visibility:hidden!important}body.mobile-shell:is([data-mobile-sheet="layers"],[data-mobile-sheet="more"]) #title-bar{visibility:hidden!important}body.mobile-shell[data-mobile-sheet] #toast{inset:1px 112px auto auto!important;transform:none!important;max-width:290px!important;padding-block:2px!important;background:#0a0e14!important;letter-spacing:1px;line-height:15px}@media (max-width:767.98px){.corner-picker-popup{bottom:64px!important;max-height:calc(100dvh - 72px)!important}}@media (min-width:768px){.corner-picker-popup{top:calc(100% + 4px)!important;bottom:auto!important;max-height:calc(100dvh - 168px)!important;display:flex;flex-direction:column;overflow:hidden}.corner-picker.is-open .corner-picker-list{max-height:none!important;min-height:0;flex:1 1 auto}}}body:has(.corner-picker.is-open) #hStories{visibility:hidden}';
 // Ship bridge view on a phone: instruments, panels and credits printed over each other. Name, vision, speed, heading, course, radar and exit stay. The credit goes on the free bottom edge (12-31: at the top it was printed over the ship's details).
 // 12-30: the plane and Space Station views showed keyboard help on a phone, with RESET / EXIT printed over the map credit and the compass: no help, the buttons in its place, the credit on the bottom edge.
 // The launch replay's caption stuck out past the screen and made the whole page wider than the phone, also after Close: it is cut at the map's edge.
@@ -165,13 +166,13 @@ BRAND.push([/(function [\w$]+\(([\w$]+),([\w$]+),([\w$]+),([\w$]+)=\[\]\)\{if\(A
   [/(\{lat:([\w$]+),lng:([\w$]+),name:[^{}]{0,80},types:[\w$]+,[\s\S]{0,200}?viewport:[\w$]+\()([\w$]+)\.extent(?=\),osm:)/g, '$1$4.extent??($4.osm_value==="continent"?[$3-35,Math.min(85,$2+35),$3+35,Math.max(-85,$2-35)]:null)/*ga-continent-size*/'],
   // "flights in texas" ended 1 km over one field: the row with the count handed on the middle of Texas without its size.
   [/(,place:([\w$]+)\.placeName,source:\2\.place\.source)(?=\})/g, '$1,types:$2.place.types,extent:$2.place.extent/*ga-counted-size*/']);
-// 01-01: "ISS" or "space station" and Enter flew to an institute near Copenhagen or a storage firm: in the search a place always stands before a thing on the map. These words now mean the station, and it leads, as a well-known base already does.
+// 01-01: "ISS" or "space station" and Enter flew to an institute near Copenhagen or a storage firm: in the search a place always stands before a thing on the map. These words now mean the station, and it leads, as a well-known base already does. So does Tiangong, which went to a village in China: the list of satellites calls it CSS (TIANHE).
 BRAND.push(
   // And so does anything on the map with exactly the typed name, when no place has it: FAIRPLAYER, a ship in sight, went to Fair Play Creek in South Carolina. Accents do not count, ships write none.
-  [/(function [\w$]+\(([\w$]+),([\w$]+),([\w$]+)\)\{)(?=if\(!\4\|\|\3\.length<2\|\|\3\.startsWith\((["'`])>\5\)\)return )/g, '$1let gaIss=/^(?:the )?(?:iss|iss .?zarya.?|(?:international )?space station)$$/i.test($3),gaPlain=gaName=>String(gaName).normalize("NFD").replace(/\\p{M}/gu,"").toLowerCase(),gaThing=gaIss||!$2.some(gaRow=>[gaRow.place,gaRow.airport].some(gaName=>gaPlain(gaName)===gaPlain($3)));if(gaIss)$3="ISS (ZARYA)"/*ga-iss*/;'],
+  [/(function [\w$]+\(([\w$]+),([\w$]+),([\w$]+)\)\{)(?=if\(!\4\|\|\3\.length<2\|\|\3\.startsWith\((["'`])>\5\)\)return )/g, '$1let gaIss=/^(?:the )?(?:iss|iss .?zarya.?|(?:international )?space station)$$/i.test($3)?"ISS (ZARYA)":/^(?:the )?(?:tiangong(?: space station)?|chinese space station)$$/i.test($3)&&"CSS (TIANHE)"/*ga-tiangong*/,gaPlain=gaName=>String(gaName).normalize("NFD").replace(/\\p{M}/gu,"").toLowerCase(),gaThing=gaIss||!$2.some(gaRow=>[gaRow.place,gaRow.airport].some(gaName=>gaPlain(gaName)===gaPlain($3)));if(gaIss)$3=gaIss/*ga-iss*/;'],
   [/(\.filter\(([\w$]+)=>\{var [\w$]+;return)(?=\(\([\w$]+=\2\.identity\)==null\?void 0:[\w$]+\.layerId\)===(["'`])military-installations\3&&[\w$]+\(\2\.label\)\}\))/g, '$1 gaThing||/*ga-exact-name*/'],
   // with Satellites off, or its source slow, the station is in no list yet: this row switches the layer on, waits for its first load and follows the station. A source that fails gives the engine's error line and no flight. Named ISS alone: our green button waits for the real ISS (ZARYA).
-  [/(loose:!0\}:[\w$]+\);if\(![\w$]+\.length\)return )([\w$]+)(?=;let )/g, '$1gaIss?[{key:"plan:iss",kind:"plan",icon:"satellite_alt",asked:!0,label:"ISS",hint:"Satellites",steps:[{kind:"layer",layer:{id:"satellites"},enabled:!0},{kind:"follow",query:"ISS (ZARYA)"}]},...$2]/*ga-iss-off*/:$2'],
+  [/(loose:!0\}:[\w$]+\);if\(![\w$]+\.length\)return )([\w$]+)(?=;let )/g, '$1gaIss?[{key:"plan:iss",kind:"plan",icon:"satellite_alt",asked:!0,label:gaIss.slice(0,3),hint:"Satellites",steps:[{kind:"layer",layer:{id:"satellites"},enabled:!0},{kind:"follow",query:gaIss}]},...$2]/*ga-iss-off*/:$2'],
 );
 // 12-30: search offered "Directions, Turn on" first, and picking it did nothing: the engine switches the layer straight off again without a route and opened the From and To form for voice only. A person now gets the form too.
 BRAND.push([/(\|\|[\w$]+\([\w$]+\)\)&&\([\w$]+\(\)\.catch\(\(\)=>\{\}\),)([\w$]+)\.origin===(["'\x60])voice\3&&/g, '$1/^(voice|user)$$/.test($2.origin)/*ga-directions-form*/&&']);
@@ -271,7 +272,8 @@ BRAND.push(
     '$1$2$3,gaAt){let b=$4;if(b&&gaAt){const q=$1.rendering.scenePorts().query;for(const f of $5._pickIndexById.values())if(f.frp>b.frp){const s=q?.project($1.model.firePosition(f));s&&Math.hypot(s.x-gaAt.x,s.y-gaAt.y)<12&&!q.isOccluded($1.model.fireCullPosition(f))&&(b=f)}}return b/*ga-fire-strongest*/}'],
 );
 // The same tap dropped the camera to 2 km over a bare field. It now keeps its height, as the engine does for a tapped ship or train (keepView); FLY TO still goes down.
-BRAND.push([/(\(\{kind:(["'`])fire\2,)(?=id:)/g, '$1keepView:!0/*ga-fire-view*/,']);
+// 01-01: an animal too: 2.5 km from it, measured from the sea, is 7 m over the ground in Denver. Only one whose own spot is shown; a blurred one is shown from 60 km, as the engine does.
+BRAND.push([/(\(\{kind:(["'`])fire\2,)(?=id:)/g, '$1keepView:!0/*ga-fire-view*/,'], [/(\{kind:([\w$]+)\.obscured\?(["'`])sighting-area\3:\3sighting\3,)(?=id:)/g, '$1keepView:!$2.obscured/*ga-animal-view*/,']);
 // 12-31 S2 GhostMaps (repo, kml.js readGhostMapsKml): volunteers type these reports in, and they name private people, homes, shops, churches and charities. No pattern finds every name, so nothing is searched:
 // each list, the optional ones too, is written anew from an allow-list before the engine reads it for the card, label, title and panel. A report is drawn only when its type is made of the words below; the type is
 // its title, called unverified there (the panel folds the rest away), and it keeps its date, casualty counts and source link (a time alone loses the 12/30/1899 their spreadsheet puts before it). Bases, dams and ports keep their names. Everything else stays out by itself: a new list, a new line, a type we do not know
@@ -301,12 +303,23 @@ BRAND.push(
 BRAND.push(
   [/(\|\|([\w$]+)&&\(!\/\^\\d\+\$)(\/\.test\(\2\))(\|\|[\w$]+\.some\()/g, '$1|^[a-z]+:$3/*ga-no-code-title*/$4'],
 );
+// A number one can read on the vehicle: its own, without the operator's code. Helsinki 18/423 and Boston 3868-3703 (two cars) are; 3610200356, 5361562 and 254_NO1601 are not.
+export const plainNumber = (v) => [v.label, v.id].map((s) => String(s ?? '').replace(/^[a-z]{3}:\w+:/i, '')).find((s) => s && !/:|\w{7}/.test(s));
+// What it is, when it has neither: without any the card took the next field, and every such bus was called Norway. In label, which the search does not read: "bus" typed there still means the layer.
+export const modeWord = (mode) => (!mode || mode === 'unknown' ? 'Vehicle' : mode[0].toUpperCase() + mode.slice(1).replace('_', ' '));
+// The line, only where we know it is one: the engine has translated the feed's code (transitFeeds.js routeLabel; Norway: LINE_NUMBER below), or it says there that this city's code is the line itself. Not Boston's joined codes (114116117) and
+// Silver Line codes (749 is SL5). Every other city (the Netherlands, Bucharest, Cluj and Seattle send inner codes) keeps the vehicle's number.
+export const knownLine = (feed, code, line) => ((line !== code || /^(mbta|ttc-toronto|yrt-york|ets-edmonton|mpm-toulon|tbm-bordeaux|septa-philadelphia)$/.test(feed?.id) && !/\d{4}|^7[045]\d$/.test(line)) ? line : null);
+// 01-01 (gev/src/sources/live/aircraft.js): a military plane that sends no name sends eight @, and was called that. Without them the engine names it by its registration.
+BRAND.push([/(\bcallsign:[\w$]+\()([\w$]+)\.flight\)/g, '$1String($2.flight??"").replaceAll("@",""))/*ga-blank-name*/']);
 // 12-31 transit cards (repo): "No recent fix" stood over "Reported 1 min ago" (the engine means over 90 s), long lines were cut off, and vehicles without a fleet number were all called by their city.
 BRAND.push(
   [/(===(["'`])NO FIX\2\?(?:[\w$]+\()?|"no-fix":(?:[\w$]+\(|\{icon:(["'`])location_off\3,label:\(\)=>[\w$]+\())(["'`])No recent fix\4/g, '$1$4Waiting for update$4/*ga-one-report*/'],
   // on a phone a long line keeps only its first whole part: one line more and the label no longer fits above the credit line, and the engine flips it under Close and the top buttons
   [/(id:String\([\w$]+\),position:[^{}]*?title:([\w$]+)\.title,details:\2\.details)(?=,accent:[\w$]+,interactive:!1,anchorRadiusPx:9)/g, '$1.flatMap((l)=>[...l.replace(" · depth not in the feed","").matchAll(/(.{1,36}|.+?)(?: · |$)/g)].map((m)=>m[1]).slice(0,globalThis.document?.body.classList.contains("mobile-shell")?1:9))/*ga-whole-lines*/'],
-  [/(id:([\w$]+)\.label\|\|\2\.id\|\|[\w$]+\.key,label:\2\.label)\|\|null/g, '$1||String($2.id??"").replace(/^[a-z]{3}:vehicleref:/i,"")||null/*ga-vehicle-number*/'],
+  // 01-01: one rule for every city: a vehicle goes by its line (the bubble said Route Blue, its card 0733), else by a number one can read on it, else by what it is. Only what is shown: id and key stay whole, picking and following use those.
+  [/(id:([\w$]+)\.label\|\|\2\.id\|\|[\w$]+\.key,)label:\2\.label\|\|null(?=,[^{}]{0,200}?,mode:([\w$]+\.mode)\|\|null,[^{}]{0,400}?route:\2\.routeId&&([\w$]+)\?([\w$]+)\(\4,\2\.routeId\):)/g,
+    (_, head, record, mode, feed, label) => `${head}label:(${plainNumber})(${record})??(${modeWord})(${mode})/*ga-vehicle-number*/,name:(${knownLine})(${feed},${record}.routeId,${label}(${feed},${record}.routeId))/*ga-known-line*/`],
 );
 // FLY TO on a shipwreck stopped 4 km from it: nothing but blue. From 120 km (the engine's own distance for an earthquake) the coast is in the picture.
 BRAND.push([/(sighting:5e3,shipwreck:)4e3(?=,)/g, '$112e4/*ga-wreck-coast*/']);
@@ -447,16 +460,16 @@ BRAND.push([/((["'`])lightning\2:\2clouds)-regional\2(?=[,;])/g, '$1$2/*ga-cloud
 // 3 (gev/src/data/transitFeeds.js, layers/rail, data/transitPolicy.js): a Norwegian line read VYG:Line:R31, its bus VYX:VehicleRef:5309380, a train 518-2027-01-01, a bus "stopped at stop 70081". The code before the line and the date after the number go. The stop's number goes too: the card under it says "Stopped at a stop", and no city gives us names.
 // 4: the label gave the heading the vehicle reported (175), the card the way it is drawn (210). One heading, the card's.
 // 01-01: what is left is not always the number on the bus: BRA:Line:4_6200 is line 200, TEL:Line:8143 line 143, SJN:Line:79 is R75. Checked against all 4,656 lines Entur lists: for these five operators a code of up to three signs is the number,
-// but for five old ones in Oslo. Every other Norwegian code gives no line, and the card names the vehicle.
-const LINE_NUMBER = '/^(?:(?:RUT|SKY|MOR|VYG|VKT):line:(?!(?:370|75|78|80|84)$$)(\\w{1,3})|[a-z]{3}:\\w*line:.*)$$/i,"$$1")';
+// but for five old ones in Oslo. Every other Norwegian code gives no line, and the card names the vehicle. Nor does a code of five digits or more: a Dutch bus said Route 167197.
+const LINE_NUMBER = '/^(?:(?:RUT|SKY|MOR|VYG|VKT):line:(?!(?:370|75|78|80|84)$$)(\\w{1,3})|[a-z]{3}:\\w*line:.*|\\d{5,})$$/i,"$$1")';
 export const PLAIN_VEHICLES = [
   [/(if\(!([\w$]+)\|\|typeof\([^)]*\.routeLabel\)!=(["'`])function\3\)return )\2;/g, `$1$2?.replace?.(${LINE_NUMBER}??$2/*ga-plain-line*/;`],
   [/(function [\w$]+\(([\w$]+)\)\{)(?=if\(typeof \2!=(["'`])string\3\|\|!\2\.includes\(\3_\3\)\)return \2;let [\w$]+=\/\^\[A-Z\]\{2,4\}_)/g, `$1$2=$2?.replace?.(${LINE_NUMBER}??$2/*ga-plain-rail-line*/;`],
   [/(name:)(([\w$]+)\(([\w$]+)\.label\)\|\|\3\(\4\.id\)\|\|null),route:(\3\(\4\.routeId\))(?=,headsign:)/g, `$1($2)?.replace(/-\\d{4}-\\d\\d-\\d\\d$/,"")??null,route:$5?.replace(${LINE_NUMBER}||null/*ga-plain-train*/`],
-  [/(\{vehicle:)([\w$]+)\.id(\}\)\}\$\{\2\.label&&\2\.label!==\2\.id\?)/g, `$1String($2.id).replace(/^[a-z]{3}:vehicleref:|-\\d{4}-\\d\\d-\\d\\d$/gi,"")/*ga-plain-id*/$3`],
-  // 01-01: the bubble of a bus without a line we know was still titled Vehicle VYX:VehicleRef:5361562; a train's the same way. Only what is shown: the short number cannot become the record's own label where the feed is read, because the engine finds a vehicle
+  [/(\{vehicle:)([\w$]+)\.id(\}\)\}\$\{\2\.label&&\2\.label!==\2\.id\?)/g, `$1String($2.id).replace(/^[a-z]{3}:\\w+:|-\\d{4}-\\d\\d-\\d\\d$/gi,"")/*ga-plain-id*/$3`],
+  // 01-01: the bubble of a bus without a line we know was still titled Vehicle VYX:VehicleRef:5361562; a train's the same way. It now follows the rule of plainNumber, and says Bus when there is no such number. Only what is shown: the short number cannot become the record's own label where the feed is read, because the engine finds a vehicle
   // by its label only when no other has the same (transit/selection.js vehicleKeyFor), and two operators can both have a bus 100: picking and following it from the list would then do nothing. The id stays whole.
-  [/(\{vehicle:([\w$]+)\.label\|\|)\2\.id(?=\}\))/g, '$1String($2.id).replace(/^[a-z]{3}:vehicleref:/i,"")/*ga-plain-title*/'],
+  [/([\w$]+)\((["'`])Vehicle \{vehicle\}\2,\{vehicle:([\w$]+)\.label\|\|\3\.id\}\)(?=\}`,[\w$]+=\[`\$\{([\w$]+\([\w$,]+\))\} · )/g, (_, t, _q, record, mode) => `((gaNr)=>gaNr?${t}("Vehicle {vehicle}",{vehicle:gaNr}):${mode})((${plainNumber})(${record}))/*ga-plain-title*/`],
   [/(\{vehicle:[\w$]+\|\|)([\w$]+)\.id(?=\}\))/g, '$1String($2.id).replace(/-\\d{4}-\\d\\d-\\d\\d$/,"")/*ga-plain-rail-title*/'],
   [/(\$\{)[\w$]+\.routeId(\?[\w$]+\((["'`])Route \{route\}\3,\{route:([\w$]+\([\w$]+,[\w$]+\.routeId\))\}\))/g, '$1$4$2/*ga-line-or-vehicle*/'],
   [/if\([\w$]+\.routeId\)(?=\{let [\w$]+=[\w$]+\((["'`])Route \{route\}\1,\{route:([\w$]+\([\w$]+\.routeId\))\}\))/g, 'if($2)/*ga-line-or-train*/'],
@@ -491,8 +504,8 @@ BRAND.push(
   [/([\w$]+\([\w$]+\))\((["'`])\{n\} kt\2,\{n:([\w$]+\([\w$]+\))\(Math\.round\(([\w$]+\.value\[[\w$]+\.value\.length-1\])\)\)\}\)/g, '(/^(vehicle|train)$$/.test(globalThis.gaOpenCard?.()?.kind)?$1("{n} km/h",{n:$3(Math.round($4*1.852))}):$&)/*ga-train-speed*/'],
 );
 // 12-31: in a plane or ship ride on a window 1200 px or wider the engine moved its clock and position up, onto its own VIEW and ALT lines. Those now stand above them.
-// 01-01: MILITARY FEED OFF was printed through the time beside it.
-export const RIDE_CORNER = '@media (min-width:1200px){body.cockpit-mode:has(.cockpit-position-readout) #intel-hud .hud-bottom-right{bottom:max(94px,min(11vh,118px) - 20px)!important}}.cockpit-signal-list li.warning strong{padding-inline-end:56px}';
+// 01-01: MILITARY FEED OFF and TRACK ACQUIRED were printed through the time beside them.
+export const RIDE_CORNER = '@media (min-width:1200px){body.cockpit-mode:has(.cockpit-position-readout) #intel-hud .hud-bottom-right{bottom:max(94px,min(11vh,118px) - 20px)!important}}.cockpit-signal-list strong{padding-inline-end:56px}';
 export function rebrand(text) { return BRAND.reduce((s, [re, to]) => s.replace(re, to), text); }
 // 12-21: translated text still said GEV. Only in the language files, and only inside a translated value ("english":"value"):
 // keys must keep matching the code, and an all-caps setting name such as GEV_PREFER_CODEX_OAUTH is not the brand.
@@ -573,6 +586,8 @@ export const shipLicence = (dir, engineDir) => copyFileSync(join(engineDir, 'LIC
 // 12-30: the search box takes the room the two hidden buttons left (its own words were cut to "Search places, layers, fli..." on a phone).
 // 01-01: and the microphone in a story's search, which is always dead.
 export const HIDE_AI_BUTTONS = '#gev-voice-button,#gev-chat-button,.entity-card__action--ask-icon,#gev-stories .cx-ic[disabled]{display:none!important}body #gev-omnibar{width:calc(var(--omnibar-dock-width) - 12px)!important}body #gev-omnibar .omnibar-results{left:-6px!important;right:-6px!important}';
+// 01-01 (gev/src/ui/views/panels/Omnibar.vue runPlan): "fires in africa" kept its list of suggestions over Africa until every fire had loaded. 1.5 seconds after Enter the list is out of the way; when something fails the box is no longer busy and list and message are back.
+export const SEARCH_LIST_ASIDE = '#gev-omnibar:has(input[aria-busy=true]) .omnibar-results{visibility:hidden;transition:visibility 0s 1.5s}';
 // owner 12-20: the engine's first-load Stories promo (#hPop, inside #gev-stories) covers the layer panel title; on a phone about 40% of the screen. The Stories button stays.
 // the Stories screens draw the engine's eye inline (svg.eye), not from a file: hide its shapes and show our logo in its place
 // 12-23: without that key the Local news section is only a key notice; with one section left, hide the switch.
@@ -586,9 +601,6 @@ export const PHONE_LAYER_LIST = 'body.mobile-shell #left-panel-stack>.ui-panel:n
 export const PHONE_TAP_SIZE = 'body.mobile-shell :is(.data-toggle-chip,.data-auto-chip){min-height:32px;padding-left:10px;padding-right:10px}body.mobile-shell .data-toggle-btn{min-height:36px;min-width:56px}body.mobile-shell :is(.layer-finder__btn,.panel-collapse-btn){min-height:40px;min-width:40px}';
 // 12-30: OFF, unchosen options and source lines were 30% white on near black (2.4 to 1). 60% is about 6 to 1.
 export const READABLE_DIM = ':root{--text-dim:rgba(232,234,237,.6)}';
-// 12-30: the engine's own phone rule, inset 0. Its build tool rewrites the desktop left edge into a stronger :not(:lang()) rule, so only a built copy
-// opened 24px to the right with the close cross cut off; the engine run from source does not. This puts the engine's look back, so it is no difference.
-export const CREDITS_PANEL = '@media (max-width:575px){.gev-credits-panel{inset:0!important}}';
 // owner 12-22: the Layers tab at the bottom left in bold green, so a new visitor finds the layer list; not while Context or More is open, or two tabs look chosen
 export const GREEN_LAYERS_TAB = 'body.mobile-shell:not([data-mobile-sheet="context"],[data-mobile-sheet="more"]) [data-mobile-sheet="layers"],body.mobile-shell:not([data-mobile-sheet="context"],[data-mobile-sheet="more"]) [data-mobile-sheet="layers"] *{color:#2bff88!important;font-weight:800!important}body.mobile-shell:not([data-mobile-sheet="context"],[data-mobile-sheet="more"]) [data-mobile-sheet="layers"]{box-shadow:inset 0 0 0 2px #2bff88;border-radius:12px}';
 // owner 12-22 ("do what's best"): phone help. No welcome card (the map and layer list come first); a Close button that presses
@@ -639,7 +651,7 @@ export const PHONE_HELP_JS = `(() => {
     document.addEventListener('gev:place-pick', ({ detail }) => { picked = detail; });
     setInterval(() => {
       const card = globalThis.gaOpenCard?.(), { viewer, dataManager } = window.__godsEyeView ?? {};
-      const place = card?.layerId === 'shipwrecks' ? dataManager.isEnabled('shipwrecks') && { name: card.title, latitude: card.lat, longitude: card.lon }
+      const place = card?.layerId === 'shipwrecks' ? dataManager.isEnabled('shipwrecks') && !globalThis.gaCards?.().some((r) => r.entryId.startsWith('shipwreck-card:'))/* tapped: the engine's own card says the name */ && { name: card.title, latitude: card.lat, longitude: card.lon }
         : picked?.name && document.querySelector('#entity-card[data-layer="place"]')?.textContent.includes(picked.name) && viewer.camera.positionCartographic.height <= 5000 && picked;
       const label = place && (card?.layerId === 'shipwrecks' || !document.body.classList.contains('mobile-shell')) ? place.name : ''/* a wreck's ring alone is lost among the signs */, at = place && Number.isFinite(place.latitude) ? [label, place.latitude, place.longitude].join() : '';
       if (at !== pinned) { pin?.then((r) => r.ids.forEach((id) => window.__gevAnnotations.remove(id))); pin = null; pinned = at; }
@@ -705,10 +717,12 @@ export const sharpGlobe = (s) => s.replace(/(\bterrainDetail: ?)0?\.(?:4|6|85)(?
 // 12-22: Android lays the keyboard over the page and the engine lifts only the search box, so the bottom tabs were under the keys. Lift the tabs too.
 export const KEYBOARD_TABS = '@media (min-height:501px){body.mobile-shell.mobile-keyboard-open #mobile-tab-bar{bottom:var(--mobile-keyboard-inset)}body.mobile-shell.mobile-keyboard-open:not(#_){--omnibar-dock-raised:calc(var(--mobile-keyboard-inset) + var(--mobile-tab-space) + 8px)!important}}';
 // 12-31, Stories on a phone. The shade behind the credit line is placed from the screen's edge, but Stories shrinks that line (scale .8), so the shade hung over the middle of the map as a dark bar.
-// And the shot read-out was printed through the caption of the video card: it steps aside while a card shows (the shot number is also at the top).
+// And the shot read-out was printed through the caption of the video card: it steps aside while a card shows (the shot number is also at the top), and always sideways (01-01): there it lay over the chapter card and Share.
 // 01-01, every screen: the story's name, shot number and place are pale blue with a pale blue glow: over snow they could not be read. They stand on a dark ground now (a dark shadow was tried: not enough).
-export const STORIES_PHONE = 'body.stories-mode #gev-credits::before{content:none!important}body.mobile-shell:has(.bhote-embedded-callout:not([hidden])) #ovClock{visibility:hidden}#gev-stories :is(.h-tag,.st-map .ov-clock){background:#000a!important;box-shadow:0 0 0 5px #000a;text-shadow:none}';
+export const STORIES_PHONE = 'body.stories-mode #gev-credits::before{content:none!important}body.mobile-shell:has(.bhote-embedded-callout:not([hidden])) #ovClock{visibility:hidden}@media (max-height:500px){body.mobile-shell #ovClock{visibility:hidden}}#gev-stories :is(.h-tag,.st-map .ov-clock){background:#000a!important;box-shadow:0 0 0 5px #000a;text-shadow:none}';
 export const HIDE_STORIES_POPUP = '#gev-stories #hPop{display:none!important}';
+// 01-01 (gev/src/ui/styles/entity-card.css .aircraft-hero__value): white words over a white plane on its own card. They stand on a small dark plate, no wider than the word.
+export const HERO_WORDS = '.aircraft-hero__value{justify-self:start;max-width:100%;padding:0 4px;background:#0007;border-radius:3px}';
 // owner 12-24 (ponytail cuts): map choices nobody can tap.
 export const PHONE_CUTS = '.visual-presets__chip.unavailable{display:none!important}';
 // 12-30: the engine flies a tapped thing to the middle of the screen, where a phone's card then covers it. While the card sheet (Context) is open the map and its labels slide up until the tapped
@@ -772,7 +786,7 @@ export function rebrandDist(dir) {
   const index = join(dir, 'index.html');
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
-    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${PHONE_HELP_CSS}${PHONE_TAP_SIZE}${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${HIDE_STORIES_POPUP}${STORIES_PHONE}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${READABLE_DIM}${CREDITS_PANEL}${OUR_MARK}${PRIVACY_CSS}${ABOUT_CSS}${PHONE_CUTS}${LAYER_CHECK_CSS}${EMPTY_BRIEF}${SCENE_STOP}${FAILED_NAMES_CSS}${PHONE_DRAW_CSS}${RIDE_CORNER}${TOUR_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
+    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${PHONE_HELP_CSS}${PHONE_TAP_SIZE}${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${SEARCH_LIST_ASIDE}${HERO_WORDS}${HIDE_STORIES_POPUP}${STORIES_PHONE}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${READABLE_DIM}${OUR_MARK}${PRIVACY_CSS}${ABOUT_CSS}${PHONE_CUTS}${LAYER_CHECK_CSS}${EMPTY_BRIEF}${SCENE_STOP}${FAILED_NAMES_CSS}${PHONE_DRAW_CSS}${RIDE_CORNER}${TOUR_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
     else if (!html.includes('id="ga-no-voice"')) console.warn('rebrand-dist: index.html has no </head>; the AI buttons are NOT hidden');
   }
   if (existsSync(index)) {

@@ -314,7 +314,7 @@ test('the search box no longer offers the chat we do not have', async () => {
 
 test('on an upright phone the search hint stops before "> for commands", in every language; on a wider screen it is whole', async () => {
   const { rebrand } = await import('../../ops/deploy/rebrand-dist.mjs');
-  const hint = (words, narrow) => new Function('K', 'U', 'matchMedia', 'return {' + rebrand('placeholder:K(U)(`Search places, layers, flights… or ask GEV  ·  > for commands`)') + '}.placeholder')(() => () => words, 0, (q) => ({ matches: narrow && q === '(max-width:480px)' }));
+  const hint = (words, narrow) => new Function('K', 'U', 'matchMedia', 'return {' + rebrand('placeholder:K(U)(`Search places, layers, flights… or ask GEV  ·  > for commands`)') + '}.placeholder')(() => () => words, 0, (q) => ({ matches: narrow && q === '(max-width:480px),(max-height:500px) and (pointer:coarse)' }));
   const english = 'Search places, layers, flights…  ·  > for commands';
   assert.deepEqual([hint(english, true), hint(english, false)], ['Search places, layers, flights…', english]);
   const dir = new URL('../../gev/src/i18n/locales/', import.meta.url);
@@ -354,10 +354,10 @@ test('the built-map check catches the old name in every written form, not ids or
 
 test('no line of the built-map check goes away unnoticed: change a number here only together with the entry', async () => {
   const m = await import('../../ops/deploy/check-built-map.mjs');
-  assert.deepEqual([m.MUST, m.MUST_MATCH, m.MUST_NOT, m.TARGETS, m.ONCE].map((list) => list.length), [52, 96, 10, 36, 46]);
+  assert.deepEqual([m.MUST, m.MUST_MATCH, m.MUST_NOT, m.TARGETS, m.ONCE].map((list) => list.length), [52, 95, 10, 44, 51]);
 });
 
-const LANDED = '/*ga-late*/ /*ga-late-badge*/ /*ga-late-words*/ /*ga-late-docked*/ /*ga-words*/ /*ga-list-words*/ /*ga-no-fire-walk*/ /*ga-no-fire-wall*/ /*ga-clouds-global*/ /*ga-clouds-links*/ /*ga-plain-line*/ /*ga-plain-rail-line*/ /*ga-plain-train*/ /*ga-plain-id*/ /*ga-no-stop-number*/ /*ga-one-heading*/ /*ga-typed-range*/ /*ga-iss-off*/ /*ga-airlines*/ /*ga-airline*/ /*ga-no-blue-card*/ /*ga-cctv-source*/ /*ga-trains*/ /*ga-line-or-vehicle*/ /*ga-line-or-train*/ /*ga-city-state*/ /*ga-city-edge*/ /*ga-layer-first*/ /*ga-layer-runs*/ /*ga-continent*/ /*ga-continent-size*/ /*ga-counted-size*/ /*ga-draw-sheet*/ /*ga-small-country*/ /*ga-iss*/ /*ga-exact-name*/ /*ga-geoid*/ /*ga-sea-level*/ /*ga-no-world-heights*/ /*ga-count-words*/ /*ga-altitude-up*/ /*ga-maker-once*/ /*ga-space*/ /*ga-count-line*/ /*ga-train-speed*/ /*ga-rain*/ /*ga-plain-title*/ /*ga-plain-rail-title*/ /*ga-iss-ride*/ /*ga-overlay-row*/ /*ga-docked-photo*/ Tiangong model: made by the open-source project /*ga-simulated-stays*/ /*ga-place-range*/ ga-place-pin /*ga-plane-in-view*/ &&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ id="ga-above" /*ga-tapped-spot*/ /*ga-tapped-y*/ /*ga-station-y*/ /*ga-open-card*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-gauge-words*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-old*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-cloud-edge*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= Math.max(.05/*ga-air-group*/ /*ga-air-closer*/ ga-news-source ga-map-tap /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ ui-icon material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
+const LANDED = '/*ga-late*/ /*ga-late-badge*/ /*ga-late-words*/ /*ga-late-docked*/ /*ga-words*/ /*ga-list-words*/ /*ga-no-fire-walk*/ /*ga-no-fire-wall*/ /*ga-clouds-global*/ /*ga-clouds-links*/ /*ga-plain-line*/ /*ga-plain-rail-line*/ /*ga-plain-train*/ /*ga-plain-id*/ /*ga-no-stop-number*/ /*ga-one-heading*/ /*ga-typed-range*/ /*ga-iss-off*/ /*ga-airlines*/ /*ga-airline*/ /*ga-no-blue-card*/ /*ga-cctv-source*/ /*ga-trains*/ /*ga-line-or-vehicle*/ /*ga-line-or-train*/ /*ga-city-state*/ /*ga-city-edge*/ /*ga-layer-first*/ /*ga-layer-runs*/ /*ga-continent*/ /*ga-continent-size*/ /*ga-counted-size*/ /*ga-draw-sheet*/ /*ga-small-country*/ /*ga-iss*/ /*ga-exact-name*/ /*ga-geoid*/ /*ga-sea-level*/ /*ga-no-world-heights*/ /*ga-count-words*/ /*ga-altitude-up*/ /*ga-maker-once*/ /*ga-space*/ /*ga-count-line*/ /*ga-train-speed*/ /*ga-rain*/ /*ga-plain-title*/ /*ga-plain-rail-title*/ /*ga-iss-ride*/ /*ga-known-line*/ /*ga-animal-view*/ /*ga-tiangong*/ /*ga-blank-name*/ /*ga-overlay-row*/ /*ga-docked-photo*/ Tiangong model: made by the open-source project /*ga-simulated-stays*/ /*ga-place-range*/ ga-place-pin /*ga-plane-in-view*/ &&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ id="ga-above" /*ga-tapped-spot*/ /*ga-tapped-y*/ /*ga-station-y*/ /*ga-open-card*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-gauge-words*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-old*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-cloud-edge*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= Math.max(.05/*ga-air-group*/ /*ga-air-closer*/ ga-news-source ga-map-tap /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ ui-icon material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
 
 // the three pieces below are the engine's own, copied from the built script of 12-31
 test('a tapped launch: the whole orbit just fits, so the Earth stays big', () => {
@@ -527,7 +527,7 @@ test('names instead of codes: an unnamed wreck or animal goes by what it is', ()
   assert.deepEqual([keep('emodnet:heritageshipwrecks.194', false), keep('inat:42', false), keep('123', false), keep('HMS B2', true), keep('news: a title', true)], ['its kind', 'its kind', 'its kind', 'HMS B2', 'news: a title']);
 });
 
-test('a transit card says one thing about its last report, keeps its lines whole, and a vehicle has its own name', () => {
+test('a transit card says one thing about its last report, and keeps its lines whole', () => {
   const said = rebrand('n(r===`NO FIX`?`No recent fix`:r) "no-fix":H(`No recent fix`) "no-fix":{icon:`location_off`,label:()=>U(`No recent fix`)}');
   assert.equal(said.includes('No recent fix'), false);
   assert.equal(said.split('`Waiting for update`').length, 4);
@@ -537,8 +537,6 @@ test('a transit card says one thing about its last report, keeps its lines whole
   // 12-31: on a phone never more lines than the engine has, or the label flips under Close and the top buttons
   globalThis.document = { body: { classList: { contains: (c) => c === 'mobile-shell' } } };
   try { assert.deepEqual(card(1, 0, { title: 'a', details: ['Bus · MBTA · Boston, MA', 'Last report: stopped at stop 74611 · many seats available'] }).details, ['Bus · MBTA · Boston, MA', 'Last report: stopped at stop 74611']); } finally { delete globalThis.document; }
-  const name = new Function('c', 's', `return ${rebrand('{id:c.label||c.id||s.key,label:c.label||null}')}`);
-  assert.deepEqual([name({ id: '22/1200' }, {}).label, name({ id: 'y1', label: '1813' }, {}).label, name({}, { key: 'k' }).label], ['22/1200', '1813', null]);
 });
 
 test('weak layers: sharp overlay tiles; the engine still has them', () => {
@@ -800,7 +798,7 @@ test('phone pills hide over menus, mirror in Arabic, sideways list leaves the ma
   const { readFileSync } = await import('node:fs');
   assert.match(m.PHONE_HELP_CSS, /body:has\(#loading-screen:not\(\.hidden\),\.corner-picker\.is-open,/);
   assert.match(m.PHONE_HELP_CSS, /html\[dir=rtl\] body\.mobile-shell #ga-close\{left:auto;right:12px\}/);
-  assert.match(m.PRIVACY_CSS, /body\.mobile-shell #ga-links\{inset:88px auto auto;inset-inline:112px auto;/); // mirrors by itself
+  assert.match(m.PRIVACY_CSS, /body\.mobile-shell #ga-links\{inset:65px auto auto;inset-inline:62px auto;/); // mirrors by itself
   assert.match(readFileSync(new URL('../../site/src/layouts/Base.astro', import.meta.url), 'utf8'), /class="open-map" href="\/"/);
 });
 
@@ -925,10 +923,9 @@ test('search box fills the bar, one tab is chosen, OFF can be read, the source l
   const back = [11, 15, 24], lum = (c) => c.map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
   const ratio = (lum([r, g, b].map((v, i) => v * a + back[i] * (1 - a))) + 0.05) / (lum(back) + 0.05);
   assert.ok(ratio >= 4.5, String(ratio));
-  assert.match(m.CREDITS_PANEL, /\(max-width:575px\)\{\.gev-credits-panel\{inset:0!important\}\}/);
   const { readFileSync } = await import('node:fs');
   const built = readFileSync(new URL('../../ops/deploy/rebrand-dist.mjs', import.meta.url), 'utf8');
-  assert.ok(built.includes('${READABLE_DIM}${CREDITS_PANEL}'), 'both reach the page');
+  assert.ok(built.includes('${READABLE_DIM}'), 'it reaches the page');
 });
 
 test('a shared map link shows a title, a line and a picture; the picture file exists', async () => {
@@ -1313,7 +1310,7 @@ test('every style of ours is in the page, and Contact stands clear of Privacy up
   } finally { rmSync(d, { recursive: true, force: true }); }
   // one flowing row, so a longer word in another language pushes its neighbour on instead of lying under it, beside the language button also in Arabic (it lay on the map credit there); no place of its own for either link
   assert.match(m.PRIVACY_CSS, /#ga-links\{position:fixed;inset-inline-end:196px;[^}]*display:flex;[^}]*gap:16px\}/);
-  assert.match(m.PRIVACY_CSS, /body\.mobile-shell #ga-links\{[^}]*flex-direction:row;gap:8px;/); // Privacy beside Close
+  assert.match(m.PRIVACY_CSS, /body\.mobile-shell #ga-links\{[^}]*flex-direction:column;align-items:flex-start;gap:2px;/); // one above the other, beside Close
   assert.match(m.PRIVACY_CSS, /#ga-links a\{[^}]*white-space:nowrap\}/);
   assert.match(m.PRIVACY_CSS, /body\.mobile-shell #ga-links a\{padding:14px 10px\}/); // 16 px of words and 28 of room: a finger's 44
   for (const [, rule] of (m.PRIVACY_CSS + m.ABOUT_CSS).matchAll(/#ga-(?:privacy|about|links a)[^{},]*\{([^}]*)\}/g)) assert.doesNotMatch(rule, /position|inset|left|right|top:/);
@@ -2136,7 +2133,7 @@ test('buses and trains: names instead of codes, no stop number, one heading', as
   const card = (code, f) => new Function('Z2', `${code};return ${f}`)(Math.round), t = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k]);
   const idCode = 'function _an(e,t){return`${t(`Vehicle {vehicle}`,{vehicle:e.id})}${e.label&&e.label!==e.id?` · ${e.label}`:``}`}';
   assert.deepEqual(['518-2027-01-01', 42, 'VYX:VehicleRef:5309380'].map((id) => card(rebrand(idCode), '_an')({ id, label: 'IC' }, t)), ['Vehicle 518 · IC', 'Vehicle 42 · IC', 'Vehicle 5309380 · IC']);
-  assert.deepEqual([{ id: 'VYX:VehicleRef:5309380' }, { id: 7 }, {}].map((c) => new Function('c', 's', `return {${rebrand('id:c.label||c.id||s.key,label:c.label||null')}}.label`)(c, {})), ['5309380', '7', null], 'the name on the card');
+  assert.deepEqual([{ id: 'VYX:VehicleRef:5309380' }, { id: 7 }, {}].map((c) => new Function('c', 's', 'l', 'cI', `return (${rebrand('{id:c.label||c.id||s.key,label:c.label||null,routeId:c.routeId||null,mode:s.mode||null,key:s.key,route:c.routeId&&l?cI(l,c.routeId):c.routeId||null}')}).label`)(c, { mode: 'bus' }, {}, () => null)), ['Bus', '7', 'Bus'], 'the name on the card');
   const stopCode = 'function gan(e,t){return e.stopId?e.status===`STOPPED_AT`?t(`Last report: stopped at stop {stop}`,{stop:e.stopId}):t(`x`,{}):``}', at = { stopId: '70081', status: 'STOPPED_AT' };
   assert.deepEqual([card(stopCode, 'gan')(at, t), card(rebrand(stopCode), 'gan')(at, t)], ['Last report: stopped at stop 70081', '']);
   const moveCode = 'function han(e,t){let n=[];return Number.isFinite(e.speedMps)&&n.push(t(`reported {speed} km/h`,{speed:Math.round(e.speedMps*3.6)})),Number.isFinite(e.bearing)&&n.push(t(`reported hdg {heading}°`,{heading:Z2(e.bearing)})),n.join(` · `)}', going = { speedMps: 10, bearing: 175 };
@@ -2156,7 +2153,7 @@ test('on a phone no satellite name shines through the Space Station\'s data card
 // batch 13 (01-01). The pieces are the engine's own, as Vite 8 built them on 01-01.
 test('with no satellite loaded ISS and Enter switches the layer on and follows the station, and only follows: a source that fails moves nothing', async () => {
   const { mayRunOnEnter } = await import('../../gev/src/ui/omnibarEnter.js');
-  const row = new Function(`let gaIss=1,a=[],e=[],i=0,x=e=>i&&!e.exact?{...e,loose:!0}:e;return(()=>{${rebrand('a=a.map(e=>i&&!e.exact?{...e,loose:!0}:e);if(!a.length)return e;let o=1')}})()`)()[0];
+  const row = new Function(`let gaIss="ISS (ZARYA)",a=[],e=[],i=0,x=e=>i&&!e.exact?{...e,loose:!0}:e;return(()=>{${rebrand('a=a.map(e=>i&&!e.exact?{...e,loose:!0}:e);if(!a.length)return e;let o=1')}})()`)()[0];
   assert.deepEqual(row.steps, [{ kind: 'layer', layer: { id: 'satellites' }, enabled: true }, { kind: 'follow', query: 'ISS (ZARYA)' }]);
   assert.equal(mayRunOnEnter(row, 'ISS', {}, {}), true); assert.equal(mayRunOnEnter({ ...row, asked: false }, 'ISS', {}, {}), false, 'the engine runs such a row on Enter only when it is marked as asked for');
   assert.doesNotMatch(` ${row.label} `, / ISS \(ZARYA\) /, 'our green button waits for the station itself, not for this row');

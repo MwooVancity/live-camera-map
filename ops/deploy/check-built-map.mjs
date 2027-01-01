@@ -35,7 +35,7 @@ export const MUST_MATCH = [
   /ga-map-tap/, // the click that ends a tap on the map does not press what the tap brought up
   /\/\*ga-ghost-safe\*\//, /\/\*ga-ghost-no-file\*\//, // S2 reports: type (called unverified in the title), date, counts and source link only; no name of a person, home or charity
   /\/\*ga-no-code-title\*\//, // names, not codes, as titles
-  /===(["'`])NO FIX\1\?[^:]*\/\*ga-one-report\*\//, /\/\*ga-whole-lines\*\//, /\/\*ga-vehicle-number\*\//, // a bus card that does not contradict itself, whole lines, vehicles told apart
+  /===(["'`])NO FIX\1\?[^:]*\/\*ga-one-report\*\//, /\/\*ga-whole-lines\*\//, // a bus card that does not contradict itself, whole lines
   /\/\*ga-wreck-coast\*\//, // FLY TO on a wreck keeps the coast in the picture
   /\/\*ga-animal-kept\*\//, // on a phone a tapped animal keeps its card
   /\/\*ga-small-country\*\//, // Monaco is shown, not the sea beside it
@@ -74,9 +74,9 @@ export const MUST_MATCH = [
   /\/\*ga-no-welcome\*\//, // nobody gets the welcome card
   /inline:!0\}\/\*ga-osm-inline\*\//, // the OpenStreetMap credit is on the map line in the Streets view
 ];
-// batches 12 to 14 (01-01): each of these must have matched exactly once; twice means it also changed something it was not written for
+// batches 12 to 15 (01-01): each of these must have matched exactly once; twice means it also changed something it was not written for
 export const ONCE = ['late', 'late-badge', 'late-words', 'late-docked', 'words', 'list-words', 'no-fire-walk', 'no-fire-wall', 'clouds-global', 'clouds-links', 'plain-line', 'plain-rail-line', 'plain-train', 'plain-id', 'no-stop-number', 'one-heading', 'typed-range', 'iss-off', 'airlines', 'airline', 'no-blue-card', 'cctv-source', 'trains', 'line-or-vehicle', 'line-or-train', 'city-state', 'city-edge', 'layer-first', 'layer-runs', 'continent', 'continent-size', 'counted-size',
-  'exact-name', 'geoid', 'sea-level', 'no-world-heights', 'count-words', 'altitude-up', 'maker-once', 'space', 'count-line', 'train-speed', 'rain', 'plain-title', 'plain-rail-title', 'iss-ride'].map((n) => `/*ga-${n}*/`);
+  'exact-name', 'geoid', 'sea-level', 'no-world-heights', 'count-words', 'altitude-up', 'maker-once', 'space', 'count-line', 'train-speed', 'rain', 'plain-title', 'plain-rail-title', 'iss-ride', 'vehicle-number', 'known-line', 'animal-view', 'tiangong', 'blank-name'].map((n) => `/*ga-${n}*/`);
 // the old name with any apostrophe (plain, escaped, curly, HTML entity), as written or in capitals; ids such as gods-eye-view stay
 const OLD_NAME = /(?:God|GOD)(?:'|\\'|’|\\u2019|&(?:#39|#x27|#8217|#x2019|apos|rsquo);)[sS] (?:Eye|EYE)/;
 export const MUST_NOT = [OLD_NAME, 'GEV news', 'Regional sample · 250 nm radius', 'or ask the map', 'Blue Bikes', 'maximum-scale=1"', 'add TomTom key for live")', 'add TomTom key for live`)', /["'`]LOAD FAILED["'`]/, 'GitHub {commit} · {message}'];
@@ -91,6 +91,7 @@ MUST.push('1NnJYU17ulc', '-7rurBIgjgw'); // the Space Station's live video asks 
 
 MUST.push(...Object.values(LINK_WORDS).map(([contact, privacy]) => `"Contact":"${contact}","Privacy":"${privacy}"`)); // all 13 languages: without the engine's 'Close' entry these two fell back to English unseen
 
+TARGETS.push('aircraft-hero__value', 'shipwreck-card:', 'scope-toggle', 'pp-toggle-group', 'cockpit-signal-list', 'cockpit-orbit', 'omnibar-results', 'command-dock'); // batch 15
 TARGETS.push('gev-drawing', '__gevDrawTool', 'gev-screen-whiteboard', 'draw-hint'); // Draw on a phone
 MUST_MATCH.push(/#ga-draw\{/, /id = 'ga-draw'/, /\/\*ga-no-throw\*\//, /\/\*ga-draw-sheet\*\//); // a finger can finish a drawing; a quickly drawn box does not throw the map
 

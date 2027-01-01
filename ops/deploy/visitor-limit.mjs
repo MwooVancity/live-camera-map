@@ -4,7 +4,7 @@
 // the image (never to gev/): a request from the trusted proxy counts for the address that proxy names. nginx writes that header itself, from
 // Cloudflare's own, and nobody can reach the server another way. The site-wide caps of the engine (3 to 20 visitors' worth)
 // stay and can now be reached: library 600 a minute instead of 30, heights 270 instead of 90, Overpass 300 instead of 90, flight trails 90 instead of 30.
-// Below: how often we ask adsbdb.com, and how many cameras play at once.
+// Below: how often we ask adsbdb.com, how many cameras play at once, and how long a visitor waits for the fires.
 // Usage: node visitor-limit.mjs <engine folder>; stops the build when the engine no longer looks like this.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -44,10 +44,20 @@ export function moreVideo(source) {
   return source.replace(now, '  sessions: 8,$1  leasesPerSession: 16,$1');
 }
 
+// fires: NASA's list is fresh for 30 minutes (TTL_MS); the first visitor after that waited until the server had three new ones, up to 13 MB each, one after the other: 9 to 90 seconds.
+// The list we have now goes out at once, marked old, so its row says Updated 35 min ago; the new ones are fetched meanwhile and the map takes them at its next look. Never one over 40 minutes: the engine itself
+// calls a list LIVE that long, 30 on the server and 10 on the screen until it looks again (layers/firms/policy.js). Older, or none: wait as before. NASA down: as before, the age goes on rising.
+export const FIRES_FILE = 'server/providers/firms.js';
+const WAIT = 'const fresh = await pending;';
+export function firesAtOnce(source) {
+  if (source.split(WAIT).length !== 2 || !source.includes('  const TTL_MS = 30 * 60_000;') || !/\} else if \(entry\) \{\r?\n\s+await sendPayload\(entry, true\);/.test(source)) throw new Error(`${FIRES_FILE}: the fire list is not as we know it; look whether the engine sends the old list at once itself now`);
+  return source.replace(WAIT, 'const fresh = entry && Date.now() - entry.at < TTL_MS + 600_000 ? null : await pending;');
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  for (const [name, change] of [[FILE, perVisitor], [PLANE_FILE, planeTypes], [VIDEO_FILE, moreVideo]]) {
+  for (const [name, change] of [[FILE, perVisitor], [PLANE_FILE, planeTypes], [VIDEO_FILE, moreVideo], [FIRES_FILE, firesAtOnce]]) {
     const file = join(process.argv[2], name);
     writeFileSync(file, change(readFileSync(file, 'utf8')));
   }
-  console.log('visitor-limit: each visitor has an allowance of their own; adsbdb.com is asked at most 480 times a minute; eight cameras can play at once');
+  console.log('visitor-limit: each visitor has an allowance of their own; adsbdb.com is asked at most 480 times a minute; eight cameras can play at once; a fire list of up to 40 minutes goes out at once');
 }

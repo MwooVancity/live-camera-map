@@ -62,7 +62,7 @@ test('a ship with exactly the typed name leads, unless a place has that name', (
 });
 
 test('a phone on its side has the map over its whole width: no round mask there; upright and on a computer it stays', () => {
-  const css = ours.SIDEWAYS_FIXES, at = css.indexOf('body.mobile-shell #scope-mask{display:none!important}');
+  const css = ours.SIDEWAYS_FIXES, at = css.indexOf('body.mobile-shell #scope-mask,#pp-toggles .pp-toggle-group:has(#scope-toggle){display:none!important}');
   assert.ok(at > 0 && css.lastIndexOf('@media', at) === 0 && css.startsWith('@media (max-height:500px) and (pointer:coarse){'));
   assert.equal(Object.values(ours).filter((v) => typeof v === 'string').join('').split('#scope-mask').length, 2, 'nowhere else');
   assert.match(gev('scopeMask.js'), /_canvas\.id = 'scope-mask';/);
@@ -129,7 +129,7 @@ test('the altitude scale has its higher numbers higher up, like the speed scale 
 });
 
 test('a cockpit warning keeps clear of its time', () => {
-  assert.ok(ours.RIDE_CORNER.endsWith('}}.cockpit-signal-list li.warning strong{padding-inline-end:56px}'), 'on every screen');
+  assert.ok(ours.RIDE_CORNER.endsWith('}}.cockpit-signal-list strong{padding-inline-end:56px}'), 'on every screen');
   assert.match(gev('ui/styles/cockpit-panels.css'), /\.cockpit-signal-list time \{\n\s+position: absolute;\n\s+top: 6px;\n\s+inset-inline-end: 28px;/);
   assert.match(gev('ui/views/panels/CockpitSignalList.vue'), /<strong v-else>\{\{ row\.title \}\}<\/strong>/);
 });
@@ -164,18 +164,14 @@ test('a story\'s words can be read over snow, and its dead microphone is gone', 
   assert.match(gev('ui/views/stories/StoryContext.vue'), /class="cx-ic"\n\s+disabled\n\s+:aria-label="t\('Voice search \(not in this build\)'\)"/);
 });
 
-test('the bubble of a bus or train is titled with its number, like its card; what follows and looks up the trail still has the whole id', async () => {
+test('the second line of a bus and the title of a train lose the code before and the date after the number (the titles of buses: batch15.test.mjs)', async () => {
   const { buildTransitSelectionCopy } = await import('../../gev/src/layers/transit/policy.js');
   const bus = { id: 'VYX:VehicleRef:5361562' }, train = { id: '518-2027-01-01' };
   assert.match(buildTransitSelectionCopy({ name: 'Entur', region: 'Norway' }, bus, 'bus', 0).title, /Vehicle VYX:VehicleRef:5361562$/, 'the engine');
   // both titles and the second line, as built
   const t = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k]), run = (code, ...a) => new Function('e', 't', 'o', 'n', 'i', `return ${code}`)(...a);
-  const title = '`${t.routeId?1:o(`Vehicle {vehicle}`,{vehicle:t.label||t.id})}`', rail = '`${n(`Vehicle {vehicle}`,{vehicle:i||e.id})}`', line = '`${t(`Vehicle {vehicle}`,{vehicle:e.id})}${e.label&&e.label!==e.id?` · ${e.label}`:``}`';
-  for (const [id, said] of [[bus.id, '5361562'], ['22/1200', '22/1200'], [42, '42']]) { assert.equal(run(rebrand(title), 0, { id }, t), `Vehicle ${said}`); assert.equal(run(rebrand(line), { id }, t), `Vehicle ${said}`, 'the second line'); }
-  assert.equal(run(rebrand(title), 0, { ...bus, label: '1813' }, t), 'Vehicle 1813', 'its own label first');
+  const rail = '`${n(`Vehicle {vehicle}`,{vehicle:i||e.id})}`', line = '`${t(`Vehicle {vehicle}`,{vehicle:e.id})}${e.label&&e.label!==e.id?` · ${e.label}`:``}`';
+  for (const [id, said] of [[bus.id, '5361562'], ['OST:Vehicle:254_NO1601', '254_NO1601'], ['22/1200', '22/1200'], [42, '42']]) assert.equal(run(rebrand(line), { id }, t), `Vehicle ${said}`, 'the second line');
   assert.deepEqual([run(rail, train, 0, 0, t, ''), run(rebrand(rail), train, 0, 0, t, ''), run(rebrand(rail), train, 0, 0, t, 'IC 5')], ['Vehicle 518-2027-01-01', 'Vehicle 518', 'Vehicle IC 5']);
-  // the list hands on what it always did: the whole id, or a label of its own
-  const row = (c) => new Function('c', 's', `return ${rebrand('{id:c.label||c.id||s.key,label:c.label||null}')}`)(c, {});
-  assert.deepEqual(row(bus), { id: bus.id, label: '5361562' });
   assert.match(gev('layers/transit/selection.js'), /if \(record\.label !== name && String\(record\.id \?\? ''\) !== name\) continue;\n\s+if \(found !== null\) return null;/, 'why the number is not made the label');
 });

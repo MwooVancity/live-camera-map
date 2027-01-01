@@ -53,6 +53,7 @@
   async function next() {
     const me = ++run, mine = () => me === run;
     at = (at + 1) % STOPS.length;
+    if (!at && document.body.classList.contains('cockpit-orbit')) at = 1; // already in a station by himself: on to the fires
     const [words, hash, find, meanwhile] = STOPS[at];
     const back = me === 1 && /[#&]l=[^&]/.test(location.hash) ? ". Your browser's Back button brings your layers back" : ''; // 12-31: a stop shows only its own layer, and the first tap switched off the ones the visitor had on (the l= of the address) without a word
     riding = !!find; say.textContent = meanwhile || words; button.textContent = 'Next \u25B6'; button.setAttribute('aria-label', 'Next');

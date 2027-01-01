@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { TOUR_JS, HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, KEYBOARD_TABS, sidewaysPhone, BRAND, PRIVACY_LINK, PRIVACY_CSS, ABOUT_LINK, NO_PICTURE, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE, PHONE_HELP_JS, deferEngine, PHONE_CUTS, LAYER_CHECK_CSS, READABLE_DIM, sharpGlobe, OPEN_PICTURES, LABEL_TAPS, EMPTY_BRIEF, STORIES_PHONE, RIDE_CORNER, SCENE_STOP } from '../../ops/deploy/rebrand-dist.mjs';
+import { TOUR_JS, HIDE_AI_BUTTONS, HIDE_STORIES_POPUP, PHONE_LAYER_LIST, GREEN_LAYERS_TAB, KEYBOARD_TABS, sidewaysPhone, BRAND, PRIVACY_LINK, PRIVACY_CSS, ABOUT_LINK, NO_PICTURE, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE, PHONE_HELP_JS, deferEngine, PHONE_CUTS, LAYER_CHECK_CSS, READABLE_DIM, sharpGlobe, OPEN_PICTURES, LABEL_TAPS, EMPTY_BRIEF, STORIES_PHONE, RIDE_CORNER, SCENE_STOP, SEARCH_LIST_ASIDE, HERO_WORDS } from '../../ops/deploy/rebrand-dist.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8').replace(/\r\n/g, '\n');
@@ -47,7 +47,7 @@ function configDifferences() {
   if (PHONE_CUTS.includes('.visual-presets__chip.unavailable{display:none')) out.push('owner:dead-map-choices');
   if (PHONE_CUTS.includes('local-adsb') || rebrand(':r&&r!==c||i.length&&!i.includes(t.id)||').includes('ga-no-usb-row')) out.push('owner:phone-no-usb-radio');
   assert.match(PRIVACY_CSS, /body\.mobile-shell #ga-links\{[^}]*z-index:160\}/); // the engine's sheet backdrop is 155: below it a tap only closes the panel
-  assert.match(PRIVACY_CSS, /#ga-links\{top:4px;left:auto;right:112px\}/); // sideways: Privacy sits beside Close, never on the panel's title
+  assert.match(PRIVACY_CSS, /#ga-links\{top:4px;left:auto;right:112px;flex-direction:row\}/); // sideways: Privacy sits beside Close, never on the panel's title
   assert.match(read('ops/proxy/nginx.allowlist.conf'), /gzip_types [^;]*model\/gltf-binary/); // 3D models travel compressed
   if (read('ops/proxy/nginx.allowlist.conf').includes('https://static.cloudflareinsights.com')) out.push('owner:visit-counter');
   if (read('ops/proxy/nginx.allowlist.conf').includes('proxy_cache flights;')) out.push('owner:shared-planes');
@@ -117,12 +117,14 @@ function configDifferences() {
   if (/ga-air-(group|closer)/.test(rebrand('a=Math.max(.15,(n-t)*.2); o=!t||P(a)<P(t)&&a.north-a.south<t.north-t.south'))) out.push('fix:air-group-opens');
   if (rebrand('return{features:r,positions:i.positions,over:a}').includes('ga-ghost-safe')) out.push('fix:ghostmaps-allow-list');
   if (rebrand('return!a||n&&(!/^\\d+$/.test(n)||x.some(').includes('ga-no-code-title')) out.push('fix:codes-as-names');
-  if (rebrand('{id:c.label||c.id||s.key,label:c.label||null,').includes('ga-vehicle-number')) out.push('fix:transit-card');
+  if (rebrand('{id:c.label||c.id||s.key,label:c.label||null,routeId:c.routeId||null,mode:s.mode||null,key:s.key,route:c.routeId&&l?cI(l,c.routeId):c.routeId||null}').includes('ga-vehicle-number')) out.push('fix:transit-card');
   if (rebrand('{sighting:5e3,shipwreck:4e3,}').includes('ga-wreck')) out.push('fix:wreck-fly-to');
   if (/ga-launch/.test(rebrand('e.isolated=t?e.launchId===t:e.id.startsWith(`rocket-launch:`) n.overlays.missionAnchorVisible(r,s,t.launchId,e._selectedLaunchId) u=i.reduce((e,t)=>Math.max(e,B(a,t)),0);l=Math.max(u/Math.max(Math.sin(c),.1),18e6)'))) out.push('fix:launch-tap');
   if (rebrand('e.value===t&&g===t?n(t,x.currentTarget.querySelector(`.pin-thumb`)):0').includes('ga-play-first-tap')) out.push('fix:story-play-first-tap');
   if (rebrand('if(e<=2e3&&!t){let t=Math.max(0,(i-s.at)/1e3),n=j*e+M*t;c=s.h+Math.max(-n,Math.min(n,a-s.h))}').includes('ga-train-ground')) out.push('fix:train-under-ground');
   if (BRAND.some(([, to]) => String(to).includes('ga-docked-still'))) out.push('fix:docked-still-not-live');
+  if (SEARCH_LIST_ASIDE) out.push('fix:search-list-aside');
+  if (HERO_WORDS) out.push('fix:words-on-the-plane');
   if (SCENE_STOP) out.push('fix:scene-stop-in-sight');
   if (rebrand('l={nauka:i,zarya:a,poisk:o,cupola:a,kibo:a,docked:s};').includes('ga-iss-ride')) out.push('fix:iss-ride-is-the-iss');
   if (rebrand('ROboUHfPUrU M3HKLzjvKPc') !== 'ROboUHfPUrU M3HKLzjvKPc') out.push('fix:nasa-stream-ids');
@@ -171,7 +173,7 @@ test('R1 + R2: every difference from the engine is listed, none stale', () => {
 });
 test('our own changes on top of the engine only go down (Mike 12-30: stay close to the repo): one in, one out; lower the number when one is deleted, never raise it', () => {
   const ours = Object.values(listed).filter((d) => ['broken', 'owner', 'brand'].includes(d.reason)).length;
-  assert.equal(ours, 95); // 01-01: +1: a ride on the Space Station is called the Space Station, not Nauka with a Russian flag (Mike is told). 01-01, batch 14: +2: the Elevation tile counts from the sea, the altitude scale has its higher numbers higher up (Mike is told). 01-01, batch 12: +3: a camera without a picture says so, the layer list knows everyday words, no wall of brackets over the fires (each a fault of the repo a visitor meets within ten seconds; Mike is told). 01-01: +1, more than two cameras play at once for all visitors (Mike is told). 01-01: +4: ISS in the search, months-old floods called current, Monaco shown as empty sea, all visitors on one allowance (Mike is told). 01-01: -1, the engine backs its credit line itself. the reason of each one stands in data/engine-differences.json. Batch 7, 12-31: +1, a tapped group of air quality dots comes apart (nothing dead left to pay with, Mike is told). 12-31: +1, the bar of a docked camera is whole on a phone (the same). 12-31: +1, NASA's live video plays again (the same). 12-31: +2, a place picked in the search has a pin and its streets round it, a picked plane is on the screen (the same)
+  assert.equal(ours, 97); // 01-01, batch 15: +2: the list of suggestions leaves the map while a search runs, the words on a plane's card stand on a dark plate (Mike is told). 01-01: +1: a ride on the Space Station is called the Space Station, not Nauka with a Russian flag (Mike is told). 01-01, batch 14: +2: the Elevation tile counts from the sea, the altitude scale has its higher numbers higher up (Mike is told). 01-01, batch 12: +3: a camera without a picture says so, the layer list knows everyday words, no wall of brackets over the fires (each a fault of the repo a visitor meets within ten seconds; Mike is told). 01-01: +1, more than two cameras play at once for all visitors (Mike is told). 01-01: +4: ISS in the search, months-old floods called current, Monaco shown as empty sea, all visitors on one allowance (Mike is told). 01-01: -1, the engine backs its credit line itself. the reason of each one stands in data/engine-differences.json. Batch 7, 12-31: +1, a tapped group of air quality dots comes apart (nothing dead left to pay with, Mike is told). 12-31: +1, the bar of a docked camera is whole on a phone (the same). 12-31: +1, NASA's live video plays again (the same). 12-31: +2, a place picked in the search has a pin and its streets round it, a picked plane is on the screen (the same)
 });
 test('every refused camera prefix is one the engine makes, and the engine has no camera of 511WI or 511 Alaska (both forbid it)', () => {
   const engine = [...files('gev/server/providers/cctv/'), 'gev/server/providers/cctv.js'].map(read).join('\n');

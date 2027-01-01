@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FILE, PLANE_FILE, VIDEO_FILE, moreVideo, perVisitor, planeTypes } from '../../ops/deploy/visitor-limit.mjs';
+import { FILE, FIRES_FILE, PLANE_FILE, VIDEO_FILE, firesAtOnce, moreVideo, perVisitor, planeTypes } from '../../ops/deploy/visitor-limit.mjs';
 
 const root = new URL('../../', import.meta.url), read = (p) => readFileSync(new URL(p, root), 'utf8');
 const source = read('gev/' + FILE);
@@ -57,14 +57,15 @@ test('the image build does it and stops when the engine changed; nginx alone wri
   assert.match(read('ops/deploy/docker-compose.yml'), /ports:\s*\n(?:\s*#[^\n]*\n)*\s*- "127\.0\.0\.1:8080:8080"/); // no way in but the tunnel
 });
 
-test('the command of the image build really changes all three files in the engine folder it is given', () => {
+test('the command of the image build really changes all four files in the engine folder it is given', () => {
   const d = mkdtempSync(join(tmpdir(), 'visitor-')), run = () => execFileSync(process.execPath, [fileURLToPath(new URL('ops/deploy/visitor-limit.mjs', root)), d], { stdio: 'pipe' });
   try {
-    for (const f of [FILE, PLANE_FILE, VIDEO_FILE]) { mkdirSync(dirname(join(d, f)), { recursive: true }); cpSync(new URL('gev/' + f, root), join(d, f)); }
+    for (const f of [FILE, PLANE_FILE, VIDEO_FILE, FIRES_FILE]) { mkdirSync(dirname(join(d, f)), { recursive: true }); cpSync(new URL('gev/' + f, root), join(d, f)); }
     run();
     assert.equal(readFileSync(join(d, FILE), 'utf8'), perVisitor(source));
     assert.equal(readFileSync(join(d, PLANE_FILE), 'utf8'), planeTypes(read('gev/' + PLANE_FILE)));
     assert.equal(readFileSync(join(d, VIDEO_FILE), 'utf8'), moreVideo(read('gev/' + VIDEO_FILE)));
+    assert.equal(readFileSync(join(d, FIRES_FILE), 'utf8'), firesAtOnce(read('gev/' + FIRES_FILE)));
     assert.throws(run, 'a file it does not know stops the build');
   } finally { rmSync(d, { recursive: true, force: true }); }
 });
