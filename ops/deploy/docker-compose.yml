@@ -18,7 +18,7 @@ services:
       # Engine way (upstream changelog 1013, 12-15): news, OpenAQ, Mapillary answer requests from this one proxy address only.
       GEV_TRUSTED_PROXY_IPS: 172.31.250.3
       # Plane types (adsbdb.com) refuses a whole server at 512 requests a minute and blocks it 5 minutes at a time from 1,024 (its src/db/redis/ratelimit.rs,
-      # read 01-01; seen live as 503s). The engine lets all visitors together make 3 times this number: 480. Its default, 720, would be 2,160.
+      # read 01-01; most likely the 503s seen live). The engine lets all visitors together make 3 times this number: 480. Its default, 720, would be 2,160.
       GEV_RATELIMIT_ADSBDB_PER_MIN: "160"
       GEV_EMBED_FRAME_ANCESTORS: ${GEV_EMBED_FRAME_ANCESTORS:?set GEV_EMBED_FRAME_ANCESTORS in ops/deploy/.env}
       # Free keys, passed through from the server's environment by .github/workflows/server-deploy.yml (GitHub secrets).

@@ -70,6 +70,7 @@
 "library-off:lee-county-fl": {"reason":"licence","why":"the publisher forbids this use (licence audit 2026-12-23, quoted in data/source-permissions.json)"},
 "library-off:new-orleans-rpc-la": {"reason":"licence","why":"the publisher forbids this use (licence audit 2026-12-23, quoted in data/source-permissions.json)"},
 "proxy:/api/adsbdb/route": {"reason":"licence","why":"route data may not be published without David J Taylor's permission (data/source-permissions.json)"},
+"env:GEV_RATELIMIT_ADSBDB_PER_MIN": {"reason":"broken","why":"01-01: adsbdb.com refuses a whole server at 512 requests a minute and blocks it from 1,024 (its own source, src/db/redis/ratelimit.rs); the engine lets all visitors together make three times its default of 720, most likely why plane types answered 503 live on 01-01 (not proven); now 160 a visitor, 480 together"},
 "env:GEV_KEY_SETUP_TRUSTED_PEERS": {"reason":"safety","why":"nobody may set keys on the public server"},
 "env:GEV_ALLOWED_HOSTS": {"reason":"safety","why":"public server behind our proxy"},
 "env:GEV_TRUSTED_PROXY_IPS": {"reason":"safety","why":"public server behind our proxy"},
