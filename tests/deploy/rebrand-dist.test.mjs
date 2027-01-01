@@ -352,10 +352,10 @@ test('the built-map check catches the old name in every written form, not ids or
 
 test('no line of the built-map check goes away unnoticed: change a number here only together with the entry', async () => {
   const m = await import('../../ops/deploy/check-built-map.mjs');
-  assert.deepEqual([m.MUST, m.MUST_MATCH, m.MUST_NOT, m.TARGETS].map((list) => list.length), [39, 82, 10, 36]);
+  assert.deepEqual([m.MUST, m.MUST_MATCH, m.MUST_NOT, m.TARGETS].map((list) => list.length), [39, 83, 10, 36]);
 });
 
-const LANDED = '&&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ id="ga-above" /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-gauge-words*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-old*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= Math.max(.05/*ga-air-group*/ /*ga-air-closer*/ ga-news-source ga-map-tap /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
+const LANDED = '&&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ id="ga-above" /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-gauge-words*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-old*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-cloud-edge*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= Math.max(.05/*ga-air-group*/ /*ga-air-closer*/ ga-news-source ga-map-tap /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
 
 // the three pieces below are the engine's own, copied from the built script of 12-31
 test('a tapped launch: the whole orbit just fits, so the Earth stays big', () => {
@@ -1579,6 +1579,19 @@ test('satellite clouds: Clouds only shows ordinary cloud and no ground, Full let
   const key = gev('src/layers/weather/infraredAlpha.js');
   assert.match(key, /INFRARED_ALPHA_T0 = 0\.4;\s+export const INFRARED_ALPHA_T1 = 0\.7;/);
   assert.match(key, /\? Math\.max\(0, Math\.min\(100, strength\)\) \/ 100\s+: 1;/);
+});
+
+test('global satellite clouds fade out before their picture ends, so no ring stands round the pole; North America tiles stay', () => {
+  // the engine's pixel loop, as built; n says how strong one pixel is drawn, here full
+  const built = 'function f(e){let r=new Float64Array(256).fill(1);for(let t=0;t<e.length;t+=4){let n=e[t+3];if(n===0)continue;let i=r[Math.max(e[t],e[t+1],e[t+2])];i!==1&&(e[t+3]=n*i)}return e}';
+  const draw = (code, w, h) => { const out = new Function(code + 'return f')()(new Uint8ClampedArray(w * h * 4).fill(255)); return (row) => out[Math.floor(row * h) * w * 4 + 3]; };
+  assert.equal(draw(built, 2048, 1024)(0), 255); // the engine: full strength up to the cut
+  const ours = draw(rebrand(built), 2048, 1024), at = (lat) => ours((72.74 - lat) / 145.48);
+  for (const edge of [72.7, -72.6]) assert.ok(at(edge) <= 5, `${edge}: ${at(edge)}`);
+  for (const lat of [59, 0, -59]) assert.equal(at(lat), 255);
+  assert.ok(at(66) > 90 && at(66) < 170, 'a slope, not a step');
+  for (const row of [0, 0.5, 0.99]) assert.equal(draw(rebrand(built), 256, 256)(row), 255);
+  assert.match(readFileSync(new URL('../../gev/src/layers/weather/source.js', import.meta.url), 'utf8'), /\n  clouds: Object\.freeze\(\{ width: 2048, height: 1024 \}\),/); // another size upstream = ours does nothing any more
 });
 
 test('the lightning button shows both Americas, not the open ocean', () => {

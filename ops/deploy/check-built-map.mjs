@@ -50,7 +50,7 @@ export const MUST_MATCH = [
   /\.now>1e12\?[\w$]+\.now:\/\*ga-mil-time\*\//, // military planes are dated by the feed, not by when our shared copy arrived
   /\/\*ga-radar-us\*\//, // the rain radar says it is US only
   /\/\*ga-radar-past\*\//, /\/\*ga-play\*\//, // Play on the time bar moves the map, and the radar stays on in the past
-  /\/\*ga-cloud-cut\*\//, /\/\*ga-cloud-veil\*\//, // Satellite clouds: Clouds only shows clouds, Full is not a grey veil
+  /\/\*ga-cloud-cut\*\//, /\/\*ga-cloud-veil\*\//, /\/\*ga-cloud-edge\*\//, // Satellite clouds: Clouds only shows clouds, Full is not a grey veil, no ring round the pole
   /&&Math\.abs\([\w$]+-[\w$]+\.h\)<40\/\*ga-train-ground\*\//, // a train placed kilometres down is put on the ground at once, so FOLLOW never shows a black map
   /\/\*ga-docked-still\*\/[\s\S]{0,1000}\.value==="live"&&![\w$]+\.value\?"still"/, // a docked still picture is not called live
   /body\.scene-playback-mode:not\([^)]*\) #scene-stop-btn\{visibility:visible/, // STOP stays in sight while a scene plays

@@ -202,6 +202,9 @@ BRAND.push([/(if\([\w$]+\)return ([\w$]+)\.pause\(\);)if\(([\w$]+)\)return;((?:l
 // at the pole. The cut now sits where cloud starts in NOAA's pictures (brightness 160 to 191 of 255, was 168 to 217), and at Full what is not cloud is drawn at a fifth of the cloud's strength.
 BRAND.push([/-[\w$]+\)\/0?\.29999999999999993\)/g, '-.36)/.17/*ga-cloud-cut*/)']);
 BRAND.push([/(Number\.isFinite\(([\w$]+)\)\?)(Math\.max\(0,Math\.min\(100,\2\)\)\/100):1(?=[;}])/g, '$1.8+.2*$3/*ga-cloud-veil*/:1']);
+// 12-31: NOAA's global picture stops dead at 72.7 degrees and frozen ground there reads as cloud: a sharp ring that cut Greenland in two. From 60 degrees, where NOAA's own coverage ends, it now fades to nothing.
+// Only the global picture, the one of 2048 by 1024 pixels: 13 degrees of its 145 are 9% of its rows. The North America tiles are smaller and stay.
+BRAND.push([/(let [\w$]+=[\w$]+\[Math\.max\(([\w$]+)\[([\w$]+)\],\2\[\3\+1\],\2\[\3\+2\]\)\])(?=;)/g, '$1*($2.length===8388608?Math.min(1,$3/$2.length/.09,(1-$3/$2.length)/.09):1)/*ga-cloud-edge*/']);
 // 12-30: "View Americas & Pacific" aimed at the middle of the whole lightning area, which is open ocean off Mexico, with South America out of sight. It now shows both Americas.
 BRAND.push([/\{west:110,south:-25,east:0,north:80\}/g, '{west:-135,south:-45,east:-15,north:60}/*ga-lightning-view*/']);
 // 12-31 S2 GhostMaps (repo): an undated bomb sign showed under "7D". In a list that dates its events, one without a date now counts as old (All still shows it); lists of places, which have no dates, stay.
