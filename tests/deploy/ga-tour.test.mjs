@@ -7,14 +7,14 @@ import { TOUR_JS, TOUR_CSS } from '../../ops/deploy/rebrand-dist.mjs';
 const read = (p) => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
 
 function page(states, { fetchFails = false, rows = [], time, hash = '' } = {}) {
-  const made = {}, on = {}, steps = [], clicked = [], body = new Set(), location = { hash }, asked = [];
+  const made = {}, on = {}, steps = [], waits = [], clicked = [], body = new Set(), location = { hash }, asked = [];
   const el = () => ({ getClientRects: () => (body.has('loading') ? [] : [1]), classList: { contains: (c) => body.has(c) }, marks: {}, setAttribute(k, v) { this.marks[k] = v; }, append() {}, addEventListener(t, f) { this[t] = f; } });
   const document = { body: el(), createElement: () => { const e = el(); setTimeout(() => { made[e.id] = e; }); return e; }, querySelector: (s) => (rows.length && s === '#gev-omnibar input' ? box : null), querySelectorAll: (s) => (s.includes('option') ? (box.value ? rows.map(row) : []) : s.includes('cockpit-entry') && clicked.length ? [{ ...row('ENTER'), click: () => { clicked.push('ride'); body.add('cockpit-mode'); } }] : []), getElementById: (id) => (id === 'map-view-switch' ? { click: () => { steps.push('out of the ride'); body.delete('cockpit-mode'); } } : null) };
   const history = { state: null, replaceState: (s, t, url) => { steps.push(url); } };
   const box = { value: '', focus() {}, blur() {}, dispatchEvent() {} }, row = (text) => ({ innerText: text, textContent: text, disabled: false, getClientRects: () => [1], click: () => clicked.push(text) });
   const fetch = async (u, o) => { asked.push(u); if (!(o?.signal instanceof AbortSignal)) throw new Error('a flight list that never answers must not hold the visitor'); if (fetchFails) throw new Error('down'); return { json: async () => ({ states, time }) }; };
-  new Function('document', 'location', 'fetch', 'setTimeout', 'Cesium', 'addEventListener', 'Event', 'MutationObserver', 'history', TOUR_JS)(document, location, fetch, (f) => setTimeout(f), {}, (k, f, early) => { on[k] = f; if (k === 'popstate') on.early = early; }, class {}, class { constructor(f) { on.classes = f; } observe() {} }, history);
-  return { made, location, asked, on, steps, clicked, box, body, tick: () => new Promise((r) => setTimeout(r, 30)) };
+  new Function('document', 'location', 'fetch', 'setTimeout', 'Cesium', 'addEventListener', 'Event', 'MutationObserver', 'history', TOUR_JS)(document, location, fetch, (f, ms) => { waits.push(ms); return setTimeout(f); }, {}, (k, f, early) => { on[k] = f; if (k === 'popstate') on.early = early; }, class {}, class { constructor(f) { on.classes = f; } observe() {} }, history);
+  return { made, location, asked, on, steps, waits, clicked, box, body, tick: () => new Promise((r) => setTimeout(r, 30)) };
 }
 const noonLon = () => { const l = (12 - ((Date.now() / 3600000) % 24)) * 15; return ((l + 540) % 360) - 180; };
 const flight = (callsign, extra = {}) => Object.assign(['id', callsign, '', 0, Date.now() / 1000, noonLon(), 10, 2000, false, 130], extra);
@@ -126,6 +126,10 @@ test('the button stays on the top edge, never on the map middle, its pins or the
   // 12-31: on the right it lay on RADIO in the phone cockpit and on the earthquakes. Upright: under the logo, above the cockpit's DISPLAY and RADIO (186px). Sideways: under the "LIVE AIS" line of a bridge.
   assert.match(TOUR_CSS, /body\.mobile-shell #ga-tour-dock\{top:130px;left:12px;flex-direction:row\}/);
   assert.match(TOUR_CSS, /@media \(max-height:500px\)\{body\.mobile-shell #ga-tour-dock\{top:78px\}/);
+  // Arabic mirrors the phone: without the first, Next lies on the Stories button (reviewer saw it 12-31; the second was not looked at on screen)
+  assert.match(TOUR_CSS, /\}html\[dir=rtl\] body\.mobile-shell #ga-tour-dock\{left:auto;right:12px;flex-direction:row-reverse\}/);
+  assert.match(TOUR_CSS, /@media \(max-height:500px\)\{[^@]*\}html\[dir=rtl\] body\.mobile-shell #ga-tour-dock\{left:96px;right:auto;flex-direction:column\}/);
+  assert.ok(TOUR_CSS.includes('}body.cockpit-mode:not(.mobile-shell) #ga-tour-say{margin-top:20px}'), 'a phone has the words beside the button: pushed down they no longer line up with it');
   assert.doesNotMatch(TOUR_CSS, /bottom:/, 'the lower half belongs to the pins, the radio player, the search box and the messages');
   const p = page([], { hash: '#v=2&lat=51.5&lon=-0.1&alt=9000&l=c' }); await p.tick();
   assert.equal(p.made['ga-tour'].textContent, '\u25B6');
@@ -150,8 +154,13 @@ test('Back opens the place of the last stop, not the spot of ocean its ride flew
   const rides = async () => { const p = page([], { rows: ['satellite_alt ISS (ZARYA) SATELLITES'] }); await p.tick(); p.made['ga-tour'].click(); await new Promise((r) => setTimeout(r, 300)); assert.ok(p.body.has('cockpit-mode')); return p; };
   const p = await rides(), station = p.location.hash;
   p.location.hash = 'v=2&lat=-40&lon=-120&alt=420000&l=s'; // the engine writes where the ride flies
-  p.made['ga-tour'].click(); await p.tick();
+  p.waits.length = 0; p.made['ga-tour'].click(); await p.tick();
   assert.deepEqual(p.steps, ['out of the ride', '#' + station], 'the stop keeps its own address before the next one opens');
+  assert.ok(p.waits[0] >= 600, 'the ride needs its time to end before the next place opens');
+  p.made['ga-tour'].click(); await p.tick();
+  assert.equal(p.steps.length, 2, 'from the map the address is the visitor\'s own: Next never rewrites it');
+  const own = page([]); await own.tick(); own.body.add('cockpit-mode'); own.made['ga-tour'].click(); await own.tick();
+  assert.deepEqual(own.steps, ['out of the ride'], 'a ride the visitor began before the tour has no stop to go back to: its address is not wiped');
   const q = await rides(); q.on.popstate();
   assert.deepEqual(q.steps, ['out of the ride'], 'Back inside a ride ends the ride');
   assert.equal(q.on.early, true, 'before the engine reads the address: a ride that ends later stops the camera on its way');
