@@ -29,7 +29,7 @@ export const PLANE_FILE = 'server/providers/aircraft/enrichment.js';
 const STORE = '  const inflight = new Map();\n', ASK = 'const res = await fetch(url, { signal });';
 export function planeTypes(source) {
   const text = source.replaceAll('\r\n', '\n');
-  if (text.split(STORE).length !== 2 || text.split(ASK).length !== 2 || text.includes('gaAsk')) throw new Error(`${PLANE_FILE}: the plane lookup is not as we know it; look whether the engine limits what it asks adsbdb.com itself now`);
+  if (text.split(STORE).length !== 2 || text.split(ASK).length !== 2) throw new Error(`${PLANE_FILE}: the plane lookup is not as we know it; look whether the engine limits what it asks adsbdb.com itself now`);
   return text.replace(STORE, `${STORE}  const gaAsk = makeRateLimiter({ windowMs: 60_000, max: 480 });\n`).replace(ASK, ASK.replace('fetch(url, { signal })', "(gaAsk('adsbdb.com') ? fetch(url, { signal }) : Promise.reject(new Error('adsbdb: our minute is full')))"));
 }
 

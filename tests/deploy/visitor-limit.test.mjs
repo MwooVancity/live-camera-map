@@ -73,7 +73,7 @@ test('plane types: adsbdb.com is asked at most 480 times a minute for all visito
   process.env.GEV_TRUSTED_PROXY_IPS = PROXY;
   const code = planeTypes(read('gev/' + PLANE_FILE)), both = code.replace("'../common/rate-limit.js'", () => `'${url(perVisitor(source))}'`), { adsbdbProxy } = await import(url(both, PLANE_FILE)), real = globalThis.fetch;
   let asked = 0, handler; const hex = (n) => n.toString(16).padStart(6, '0');
-  globalThis.fetch = async () => { asked++; return new Response(JSON.stringify({ response: { aircraft: { icao_type: 'B738', type: '737', manufacturer: 'Boeing', registration: 'X' } } })); };
+  globalThis.fetch = async (_, { signal }) => { assert.ok(signal instanceof AbortSignal, 'a provider that never answers is given up'); asked++; return new Response(JSON.stringify({ response: { aircraft: { icao_type: 'B738', type: '737', manufacturer: 'Boeing', registration: 'X' } } })); };
   const ask = (visitor, n) => new Promise((done) => { let status; handler({ ...from(PROXY, visitor), url: '/type/' + hex(n) }, { writeHead: (s) => { status = s; }, end: () => done(status) }); });
   try {
     adsbdbProxy({ cachePath: join(tmpdir(), 'visitor-limit-no-such-folder', 'none.json') }).configureServer({ middlewares: { use: (_, h) => { handler = h; } } });
@@ -83,10 +83,13 @@ test('plane types: adsbdb.com is asked at most 480 times a minute for all visito
     const more = []; for (let n = 1000; n < 1400; n++) more.push(await ask('203.0.113.6', n));
     assert.equal(asked, 480); assert.deepEqual([more.filter((s) => s === 200).length, more.filter((s) => s === 503).length], [180, 220]);
     assert.equal(await ask('203.0.113.7', 5), 200, 'a known plane still answers when the minute is full');
-    t.mock.timers.tick(61_000);
+    t.mock.timers.tick(59_000);
+    assert.equal(await ask('203.0.113.6', 1399), 503, 'a full minute lasts a minute');
+    t.mock.timers.tick(2_000);
     for (let n = 1180; n < 1400; n++) assert.equal(await ask('203.0.113.6', n), 200, 'a plane refused in a full minute gets its type in the next one');
     assert.equal(asked, 700);
   } finally { globalThis.fetch = real; }
+  assert.equal(planeTypes(read('gev/' + PLANE_FILE).replace(/\r?\n/g, '\r\n')), code, 'Windows line ends change nothing');
   assert.throws(() => planeTypes(code), /not as we know it/, 'never twice');
   assert.throws(() => planeTypes(read('gev/' + PLANE_FILE).replace('await fetch(url', 'await get(url')), /not as we know it/);
   assert.throws(() => planeTypes(read('gev/' + PLANE_FILE).replace('const inflight = new Map()', 'const waiting = new Map()')), /not as we know it/, 'without it every lookup would fail');
