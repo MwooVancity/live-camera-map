@@ -280,6 +280,8 @@ test('sideways phone gets the phone layout and the Android keyboard lifts the ta
   const short = '(max-width: 720px), (max-height: 500px) and (pointer: coarse)';
   assert.equal(sidewaysPhone('@media (max-width: 720px) {a{}}'), `@media ${short} {a{}}`);
   assert.equal(sidewaysPhone('matchMedia(`(max-width: 720px)`)'), `matchMedia(\`${short}\`)`);
+  for (const zoom of ['@media (max-width: 720px) {\n  .cockpit-orbital-optics {', '@media (max-width:720px){.cockpit-orbital-optics{']) assert.equal(sidewaysPhone(zoom), zoom, 'the ZOOM box of a station ride stays a box sideways');
+  assert.match(readFileSync(new URL('../../gev/src/ui/styles/cockpitOrbital.css', import.meta.url), 'utf8'), /@media \(max-width: 720px\) \{\s*\.cockpit-orbital-optics \{[^}]*width: calc\(100vw - 32px\);/);
   assert.equal(sidewaysPhone('@container app (max-width: 720px) {}'), '@container app (max-width: 720px) {}', 'container rules cannot take a comma list');
   const d = mkdtempSync(join(tmpdir(), 'side-'));
   writeFileSync(join(d, 'index.html'), '<html><head><title>x</title></head><body></body></html>');
