@@ -1,0 +1,27 @@
+// 01-01: every visitor shared ONE allowance. The engine counts requests by the sender of the connection (server/providers/common/rate-limit.js
+// clientKey), and behind our nginx that is always nginx: one visitor with cameras on over London used up the 90 ground heights a minute of
+// everybody, and so for the library (30), routes, bike share, flight trails and about fifteen more. At image build this adds one line to the engine's copy inside
+// the image (never to gev/): a request from the trusted proxy counts for the address that proxy names. nginx writes that header itself, from
+// Cloudflare's own, and nobody can reach the server another way. The site-wide caps of the engine (3 to 20 visitors' worth) stay.
+// Usage: node visitor-limit.mjs <engine folder>; stops the build when the engine no longer looks like this.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const FILE = 'server/providers/common/rate-limit.js';
+const KEY = /(export function clientKey\(req\) \{\r?\n  const address = String\(req\.socket\?\.remoteAddress \|\| 'local'\);\r?\n)/;
+// an address of this machine must never come in from outside: the engine gives those a lane of their own
+const LINE = `  const gaVisitor = String(req.headers?.['x-forwarded-for'] || ''), gaProxy = address.replace(/^::ffff:/i, '');
+  if ((process.env.GEV_TRUSTED_PROXY_IPS || '').split(',').some((ip) => ip.trim() === gaProxy) && (isIPv6(gaVisitor) || /^\\d{1,3}(\\.\\d{1,3}){3}$/.test(gaVisitor)) && !isLoopbackPeer(gaVisitor))
+    return gaVisitor;
+`;
+export function perVisitor(source) {
+  if (!KEY.test(source) || !/import \{[^}]*\bisIPv6\b[^}]*\} from 'node:net';/.test(source)) throw new Error(`${FILE}: clientKey is not as we know it; look whether the engine counts visitors itself now, then delete or re-aim visitor-limit.mjs`);
+  return source.replace(KEY, (_, head) => head + LINE);
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const file = join(process.argv[2], FILE);
+  writeFileSync(file, perVisitor(readFileSync(file, 'utf8')));
+  console.log('visitor-limit: each visitor has an allowance of their own');
+}

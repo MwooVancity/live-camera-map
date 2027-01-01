@@ -59,6 +59,7 @@ jobs:
           tests/deploy/gev-update.test.mjs
           tests/deploy/headers.test.mjs
           tests/deploy/adsblol-key.test.mjs
+          tests/deploy/visitor-limit.test.mjs
           tests/deploy/launch-blockers.test.mjs
           tests/deploy/live-check.test.mjs
           tests/deploy/austin-cameras.test.mjs

@@ -1352,7 +1352,7 @@ test('a tapped group of air quality dots comes apart; when flying would not brin
   assert.ok(ours(group, null).rect);
 });
 
-test('a small country is shown round itself, not round the middle of its sea; every other country keeps the engine view', () => {
+test('a small country is shown round itself, not round the middle of its sea; a larger one keeps the engine view', () => {
   const built = 'function V(e,t,n,r=[]){if(Array.isArray(r)&&(r.includes(`country`)||r.includes(`continent`)||r.includes(`macro_region`)||r.includes(`maritime_basin`)))return e;return`gate`}return V';
   const view = (code, [lat, lng, s, w, n, e], types = ['country']) => new Function(code)()({ southwest: { lat: s, lng: w }, northeast: { lat: n, lng: e } }, lat, lng, types), ours = rebrand(built);
   const middle = (b) => [(b.southwest.lat + b.northeast.lat) / 2, (b.southwest.lng + b.northeast.lng) / 2], high = (b) => (b.northeast.lat - b.southwest.lat) * 111;
@@ -1361,7 +1361,9 @@ test('a small country is shown round itself, not round the middle of its sea; ev
   for (const c of [monaco, singapore]) { const b = view(ours, c); middle(b).forEach((v, k) => assert.ok(Math.abs(v - c[k]) < 1e-9)); assert.ok(b.southwest.lat >= c[2] - 1e-9 && b.northeast.lat <= c[4] + 1e-9 && b.southwest.lng >= c[3] - 1e-9 && b.northeast.lng <= c[5] + 1e-9, 'never beyond the old box'); }
   assert.ok(high(view(ours, monaco)) > 2 && high(view(ours, monaco)) < 6);
   const malta = [35.931, 14.395, 35.6, 13.9, 36.3, 14.9], chile = [-31.7, -71.3, -56, -110, -17, -66], fiji = [-17.8, 178, -19, 177, -16, -178];
-  for (const c of [malta, chile, fiji]) assert.deepEqual(view(ours, c), view(built, c)); // in the middle already; large; across the date line
+  // too large to cut (its capital went under the top edge, review 01-01); a little off the middle; the place outside its own box
+  const brunei = [4.9, 114.93, 4.0, 114.0, 5.2, 115.36], little = [43.732, 7.428, 43.63, 7.33, 43.80, 7.53], outside = [43.9, 7.428, 43.516, 7.409, 43.752, 7.530];
+  for (const c of [malta, chile, fiji, brunei, little, outside]) assert.deepEqual(view(ours, c), view(built, c)); // the first three: in the middle already; large; across the date line
   assert.equal(view(ours, monaco, ['locality']), 'gate'); assert.deepEqual(view(ours, monaco, ['continent']), view(built, monaco, ['continent']));
   assert.match(readFileSync(new URL('../../gev/src/locations.js', import.meta.url), 'utf8'), /export function placeFramingViewport\([\s\S]{0,120}types = \[\],\s*\) \{\s*if \(\s*Array\.isArray\(types\) &&\s*\(types\.includes\('country'\)/); // gone upstream = look whether ours is still needed
 });
