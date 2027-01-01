@@ -378,7 +378,7 @@
       "name": "adsbdb (api.adsbdb.com)",
       "section": "Live sources (fetched at runtime — not stored in this repo)",
       "folder": "",
-      "licence": "No licence or rate limit is published for the service. Its own credits: aircraft data from PlaneBase, ICAO-to-N-number conversion by Guillaume Michel, and flight route data that \"is the work of David Taylor, Edinburgh and Jim Mason, Glasgow, and may not be copied, published, or incorporated into other databases without the explicit permission of David J Taylor, Edinburgh\"",
+      "licence": "No licence is published for the service. Rate limit in its own source (github.com/mrjackwills/adsbdb src/db/redis/ratelimit.rs, read 2027-01-01): refused from 512 requests a minute, blocked 5 minutes at a time from 1,024; we ask at most 480. Its own credits: aircraft data from PlaneBase, ICAO-to-N-number conversion by Guillaume Michel, and flight route data that \"is the work of David Taylor, Edinburgh and Jim Mason, Glasgow, and may not be copied, published, or incorporated into other databases without the explicit permission of David J Taylor, Edinburgh\"",
       "commercialStatus": "allowed_per_owner",
       "statusReason": "owner approval 2026-11-24 (data/owner-approvals.json); licence was unclear in the doc; licence audit 2026-12-23: route data \"may not be copied, published, or incorporated into other databases without the explicit permission of David J Taylor, Edinburgh\" (https://github.com/mrjackwills/adsbdb README), so the route lookup is blocked",
       "attribution": "\"adsbdb — api.adsbdb.com\" (courtesy); route data credited to David Taylor, Edinburgh, and Jim Mason, Glasgow",
