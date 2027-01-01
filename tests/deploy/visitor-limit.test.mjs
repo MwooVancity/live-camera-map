@@ -68,7 +68,8 @@ test('the command of the image build really changes both files in the engine fol
   } finally { rmSync(d, { recursive: true, force: true }); }
 });
 
-test('plane types: adsbdb.com is asked at most 480 times a minute for all visitors together, and a plane already known is free', async () => {
+test('plane types: adsbdb.com is asked at most 480 times a minute for all visitors together, and a plane already known is free', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: 1_800_000_000_000 });
   process.env.GEV_TRUSTED_PROXY_IPS = PROXY;
   const code = planeTypes(read('gev/' + PLANE_FILE)), both = code.replace("'../common/rate-limit.js'", () => `'${url(perVisitor(source))}'`), { adsbdbProxy } = await import(url(both, PLANE_FILE)), real = globalThis.fetch;
   let asked = 0, handler; const hex = (n) => n.toString(16).padStart(6, '0');
@@ -82,6 +83,9 @@ test('plane types: adsbdb.com is asked at most 480 times a minute for all visito
     const more = []; for (let n = 1000; n < 1400; n++) more.push(await ask('203.0.113.6', n));
     assert.equal(asked, 480); assert.deepEqual([more.filter((s) => s === 200).length, more.filter((s) => s === 503).length], [180, 220]);
     assert.equal(await ask('203.0.113.7', 5), 200, 'a known plane still answers when the minute is full');
+    t.mock.timers.tick(61_000);
+    for (let n = 1180; n < 1400; n++) assert.equal(await ask('203.0.113.6', n), 200, 'a plane refused in a full minute gets its type in the next one');
+    assert.equal(asked, 700);
   } finally { globalThis.fetch = real; }
   assert.throws(() => planeTypes(code), /not as we know it/, 'never twice');
   assert.throws(() => planeTypes(read('gev/' + PLANE_FILE).replace('await fetch(url', 'await get(url')), /not as we know it/);
