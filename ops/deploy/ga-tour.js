@@ -17,7 +17,7 @@
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const until = async (find, ms, mine) => { for (let t = 0; t < ms && mine(); t += 200) { const x = find(); if (x) return x; await wait(200); } return null; };
   const shown = (e) => e.getClientRects().length > 0;
-  let at = -1, run = 0, riding = false, ours = false;
+  let at = -1, run = 0, riding = false, ours = false, place = '';
 
   // An airline flight in daylight, low enough to see the ground. Never a private plane: an airline callsign is three letters, then a number. Faster than 90 m/s: a helicopter can have such a callsign too and just hangs there (seen live 12-29, 19 knots).
   async function plane() {
@@ -48,6 +48,7 @@
     return true;
   }
 
+  const leaveRide = () => { const inside = document.body.classList.contains('cockpit-mode'); if (inside) document.getElementById('map-view-switch')?.click(); return inside; };
   const say = document.createElement('div'), button = document.createElement('button');
   async function next() {
     const me = ++run, mine = () => me === run;
@@ -55,12 +56,14 @@
     const [words, hash, find, meanwhile] = STOPS[at];
     const back = me === 1 && /[#&]l=[^&]/.test(location.hash) ? ". Your browser's Back button brings your layers back" : ''; // 12-31: a stop shows only its own layer, and the first tap switched off the ones the visitor had on (the l= of the address) without a word
     riding = !!find; say.textContent = meanwhile || words; button.textContent = 'Next \u25B6'; button.setAttribute('aria-label', 'Next');
-    if (document.body.classList.contains('cockpit-mode')) { document.getElementById('map-view-switch')?.click(); await wait(600); }
+    const left = leaveRide();
+    if (left) await wait(600);
     let target = null;
     if (find) { try { target = await find(); } catch { /* no flights just now */ } }
     if (!mine()) return;
     if (find && !target) { next(); return; }
-    ours = true; location.hash = hash || target.hash;
+    if (left && place) history.replaceState(history.state, '', '#' + place); // inside a ride the engine keeps writing where it flies into the address: Back would open that spot of empty ocean, not the stop
+    ours = true; location.hash = place = hash || target.hash;
     if (!target) return;
     await wait(2500);
     const rode = mine() && await ride(target.name, mine);
@@ -70,6 +73,7 @@
   }
 
   function start() {
+    for (const e of [button, say]) e.setAttribute('data-world-overlay-occluder', ''); // the engine's own mark for "no map label under this": Next lay on earthquake labels (12-31)
     say.id = 'ga-tour-say'; say.setAttribute('role', 'status');
     button.id = 'ga-tour'; button.type = 'button'; button.setAttribute('aria-label', 'Show me something'); button.textContent = location.hash ? '\u25B6' : '\u25B6 Show me something'; /* a link opened its own place: only the small dot there */ button.addEventListener('click', next);
     const dock = document.createElement('div'); dock.id = 'ga-tour-dock'; dock.dir = 'ltr'; dock.lang = 'en'; dock.append(button, say); document.body.append(dock);
@@ -81,6 +85,8 @@
   const letGo = (e) => { if (e.isTrusted && !e.target?.closest?.('#ga-tour-dock')) { if (riding) { run++; riding = false; } say.textContent = ''; if (at < 0 && shown(button)) button.textContent = '\u25B6'; } };
   for (const kind of ['pointerdown', 'keydown']) addEventListener(kind, letGo, true);
   // The browser's Back button brings the last place and its layers back: our words are about another one then, and no ride may start there.
+  // Out of the ride first, before the engine reads the address: a ride that ends later stops the camera on its way, and it stayed over empty ocean (12-31).
+  addEventListener('popstate', leaveRide, true);
   addEventListener('hashchange', () => { if (!ours) letGo({ isTrusted: true }); ours = false; });
   if (document.body) start(); else addEventListener('DOMContentLoaded', start);
 })();
