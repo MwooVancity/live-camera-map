@@ -43,7 +43,8 @@ test('nobody but our proxy can name an address, and no named address becomes thi
 test('the image build does it and stops when the engine changed; nginx alone writes the address', () => {
   assert.match(read('ops/deploy/map.Dockerfile').replaceAll('\r', ''), /^RUN node \/ga\/ops\/deploy\/visitor-limit\.mjs \/app$/m);
   assert.throws(() => perVisitor(source.replace('remoteAddress', 'peerAddress')), /clientKey is not as we know it/);
-  assert.throws(() => perVisitor(perVisitor(source).replace("import { isIPv6 } from 'node:net';", '')), /clientKey/);
+  assert.throws(() => perVisitor(source.replace("import { isIPv6 } from 'node:net';", '')), /clientKey/, 'without it every counted request would fail');
+  assert.throws(() => perVisitor(source.replaceAll('clientNetworkKey', 'homeKey')), /clientKey/);
   assert.throws(() => perVisitor(perVisitor(source)), /clientKey/, 'never twice');
   const nginx = read('ops/proxy/nginx.allowlist.conf');
   assert.match(nginx, /proxy_set_header X-Forwarded-For \$visitor;/);
