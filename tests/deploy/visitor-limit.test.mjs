@@ -31,7 +31,9 @@ test('nobody but our proxy can name an address, and no named address becomes thi
     assert.equal(ours.clientKey(from(PROXY, named)), PROXY, `named ${String(named).slice(0, 30)}`);
     assert.equal(ours.isLoopbackPeer(ours.clientKey(from(PROXY, named))), false);
   }
-  assert.equal(ours.clientKey(from(PROXY, '2001:db8:1:2:3:4:5:6')), '2001:db8:1:2:3:4:5:6');
+  for (const end of ['3:4:5:6', 'ffff::1', ':9']) assert.equal(ours.clientKey(from(PROXY, '2001:db8:1:2:' + end)), '2001:db8:1:2::/64', 'one home, one allowance, whichever of its addresses it uses');
+  assert.equal(ours.clientKey(from(PROXY, '2001:db8:1:3::1')), '2001:db8:1:3::/64', 'the neighbour has their own');
+  assert.equal(ours.clientKey(from(PROXY, '::ffff:203.0.113.10')), '203.0.113.10');
   assert.equal(ours.clientNetworkKey(from(PROXY, '2001:db8:1:2:3:4:5:6')), '2001:db8:1:2::/64', 'one house, one allowance');
   assert.equal(ours.clientKey(from('::ffff:' + PROXY, '203.0.113.10')), '203.0.113.10');
   process.env.GEV_TRUSTED_PROXY_IPS = '';
@@ -42,6 +44,7 @@ test('the image build does it and stops when the engine changed; nginx alone wri
   assert.match(read('ops/deploy/map.Dockerfile').replaceAll('\r', ''), /^RUN node \/ga\/ops\/deploy\/visitor-limit\.mjs \/app$/m);
   assert.throws(() => perVisitor(source.replace('remoteAddress', 'peerAddress')), /clientKey is not as we know it/);
   assert.throws(() => perVisitor(perVisitor(source).replace("import { isIPv6 } from 'node:net';", '')), /clientKey/);
+  assert.throws(() => perVisitor(perVisitor(source)), /clientKey/, 'never twice');
   const nginx = read('ops/proxy/nginx.allowlist.conf');
   assert.match(nginx, /proxy_set_header X-Forwarded-For \$visitor;/);
   assert.match(nginx, /map \$http_cf_connecting_ip \$visitor \{ "" \$remote_addr; default \$http_cf_connecting_ip; \}/);
