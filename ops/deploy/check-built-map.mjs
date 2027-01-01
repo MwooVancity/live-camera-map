@@ -76,7 +76,7 @@ export const MUST_MATCH = [
 ];
 // batches 12 to 14 (01-01): each of these must have matched exactly once; twice means it also changed something it was not written for
 export const ONCE = ['late', 'late-badge', 'late-words', 'late-docked', 'words', 'list-words', 'no-fire-walk', 'no-fire-wall', 'clouds-global', 'clouds-links', 'plain-line', 'plain-rail-line', 'plain-train', 'plain-id', 'no-stop-number', 'one-heading', 'typed-range', 'iss-off', 'airlines', 'airline', 'no-blue-card', 'cctv-source', 'trains', 'line-or-vehicle', 'line-or-train', 'city-state', 'city-edge', 'layer-first', 'layer-runs', 'continent', 'continent-size', 'counted-size',
-  'exact-name', 'geoid', 'sea-level', 'no-world-heights', 'count-words', 'altitude-up', 'story-alone', 'route-back', 'route-hides', 'maker-once', 'space', 'count-line', 'train-speed', 'rain', 'plain-title', 'plain-rail-title'].map((n) => `/*ga-${n}*/`);
+  'exact-name', 'geoid', 'sea-level', 'no-world-heights', 'count-words', 'altitude-up', 'maker-once', 'space', 'count-line', 'train-speed', 'rain', 'plain-title', 'plain-rail-title', 'iss-ride'].map((n) => `/*ga-${n}*/`);
 // the old name with any apostrophe (plain, escaped, curly, HTML entity), as written or in capitals; ids such as gods-eye-view stay
 const OLD_NAME = /(?:God|GOD)(?:'|\\'|’|\\u2019|&(?:#39|#x27|#8217|#x2019|apos|rsquo);)[sS] (?:Eye|EYE)/;
 export const MUST_NOT = [OLD_NAME, 'GEV news', 'Regional sample · 250 nm radius', 'or ask the map', 'Blue Bikes', 'maximum-scale=1"', 'add TomTom key for live")', 'add TomTom key for live`)', /["'`]LOAD FAILED["'`]/, 'GitHub {commit} · {message}'];

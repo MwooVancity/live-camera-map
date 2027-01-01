@@ -68,24 +68,22 @@ test('a phone on its side has the map over its whole width: no round mask there;
   assert.match(gev('scopeMask.js'), /_canvas\.id = 'scope-mask';/);
 });
 
-test('a wreck or an animal picked from a list has a pin while its card is open, never where its source hides the exact spot', async () => {
+test('a wreck picked from a list has a pin while its card is open; an animal has none, the pin stood on another one', async () => {
   let card, height = 85000, on = true, phone = false, tick; const up = new Map(), picks = [];
   const document = { addEventListener: (type, act) => type === 'gev:place-pick' && picks.push(act), querySelector: (q) => (q === '#entity-card[data-layer="place"]' && card?.layerId === 'place' ? { textContent: card.title } : null), createElement: () => ({ dataset: {}, addEventListener() {} }), body: { appendChild() {}, classList: { contains: () => phone } } };
   const window = { __godsEyeView: { dataManager: { isEnabled: () => on }, viewer: { camera: { positionCartographic: { get height() { return height; } } } } }, __gevAnnotations: { n: 0, annotate: async (spec) => { const id = ++window.__gevAnnotations.n; up.set(id, `${spec.label}@${spec.latitude},${spec.longitude}`); return { ids: [id] }; }, remove: (id) => up.delete(id) } };
   new Function('document', 'window', 'globalThis', 'Cesium', 'setInterval', ours.PHONE_HELP_JS)(document, window, { gaOpenCard: () => card }, {}, (act) => { tick = act; });
   const pins = async (next) => { card = next; for (let i = 0; i < 3; i++) { tick(); await new Promise(setImmediate); } return [...up.values()]; };
-  const wreck = { layerId: 'shipwrecks', title: 'HMS Glatton', lat: 51.1, lon: 1.3 }, animal = { layerId: 'wildlife-sightings', title: 'Fiery Skimmer', lat: -33, lon: 151, obscured: false, positionUnconfirmed: false };
+  const wreck = { layerId: 'shipwrecks', title: 'HMS Glatton', lat: 51.1, lon: 1.3 }, animal = { layerId: 'wildlife-sightings', title: 'Fiery Skimmer', lat: -33, lon: 151 };
   assert.deepEqual(await pins(null), []);
   assert.deepEqual(await pins(wreck), ['HMS Glatton@51.1,1.3'], 'from 85 km up, where FLY TO stops'); assert.equal(window.__gevAnnotations.n, 1, 'one, not one a second');
-  assert.deepEqual(await pins(animal), ['Fiery Skimmer@-33,151'], 'the next pick takes it over');
-  for (const hidden of [{ ...animal, obscured: true }, { ...animal, positionUnconfirmed: true }, { ...animal, lat: null }, { ...animal, layerId: 'flights' }]) assert.deepEqual(await pins(hidden), [], JSON.stringify(hidden));
-  on = false; assert.deepEqual(await pins(animal), [], 'its layer off'); on = true;
-  phone = true; assert.deepEqual([await pins(wreck), await pins(animal)], [['HMS Glatton@51.1,1.3'], ['@-33,151']], 'a phone: an animal has its photo card beside the pin'); phone = false;
+  for (const other of [animal, { ...wreck, lat: null }, { ...wreck, layerId: 'flights' }]) assert.deepEqual(await pins(other), [], JSON.stringify(other));
+  on = false; assert.deepEqual(await pins(wreck), [], 'its layer off'); on = true;
+  phone = true; assert.deepEqual(await pins(wreck), ['HMS Glatton@51.1,1.3'], 'with its name on a phone too'); phone = false;
   assert.deepEqual(await pins(null), [], 'the card closed');
   // the place picked in the search before is not marked again by another card
   height = 500; picks.forEach((act) => act({ detail: { name: 'Hospital', latitude: 1, longitude: 2 } }));
   assert.deepEqual(await pins({ layerId: 'place', title: 'Hospital' }), ['Hospital@1,2']); assert.deepEqual(await pins(wreck), ['HMS Glatton@51.1,1.3']);
-  assert.match(gev('data/entityContext.js'), /obscured:\n\s+wildlife && \(record\?\.obscured/); assert.match(gev('data/entityContext.js'), /positionUnconfirmed:\n\s+\(wildlife && !record\)/);
 });
 
 test('switching Cameras on asks for no ground heights ahead; a camera in view still gets its ground, the engine\'s own way', async () => {
@@ -128,30 +126,6 @@ test('the altitude scale has its higher numbers higher up, like the speed scale 
   assert.deepEqual([rises(built), rises(rebrand(built)), rises(speed)], [false, true, true]);
   assert.deepEqual([tilt(built), tilt(rebrand(built))], [-1.7, 1.7], 'each mark still lies along the ring');
   assert.equal(rebrand(speed), speed);
-});
-
-test('a story shows its own layers only; the visitor\'s come back by the engine\'s own restore, his route is hidden and shown again', () => {
-  const story = 'let s=()=>{w&&(w.ranScene=w.playedScene=!0),document.body.classList.add(`stories-scene`),C=ue(h,o,{onTick:dt}),yt(),ot(),(r||!t)&&C.seek(r,{reloadShot:!0}),t&&C.play()};s()', drop = 'function ut(){document.body.classList.remove(`stories-scene`),st(),C==null||C.destroy(),C=null}ut()';
-  const layer = 'var i=!1;const L={enable(t){i=!0,v&&(v.steps.show=!0),n.setVisible(mv,!0),n.setVisible(hv,!0),De(t),e.picking.registerPickOwner(`directions`,e=>typeof e==`string`),R()},disable(){i=!1}};return L';
-  const shown = { steps: { show: false }, markers: { show: true }, route: { show: true } }, names = {}, off = [], log = [], body = { classList: { add: () => log.push('scene'), remove: () => log.push('end') } };
-  const route = new Function('v', 'n', 'mv', 'hv', 'De', 'e', 'R', rebrand(layer))(shown, { setVisible: (k, on) => { names[k] = on; } }, 'step', 'marks', () => {}, { picking: { registerPickOwner() {} } }, () => {});
-  const visible = () => [...Object.values(shown).map((s) => s.show), ...Object.values(names)];
-  const on = (...ids) => ids.map((id) => ({ id, enabled: true }));
-  const play = (code) => new Function('document', 'w', 'h', 'o', 'dt', 'yt', 'ue', 'ot', 'r', 't', `let C;${code}`)({ body }, {}, { getScene: (id) => id === 'orbital' && { shots: [{ layers: { satellites: { enabled: true } } }, {}, { layers: { flights: { enabled: false } } }] }, dataManager: { getAll: () => [...on('satellites', 'flights', 'cctv', 'library:x', 'directions'), { id: 'radio', enabled: false }], setEnabled: (...a) => { log.push('off'); off.push(a); } } }, { sceneId: 'orbital' }, null, () => {}, () => ({ play: () => log.push('play') }), () => {}, 0, true);
-  const end = (code) => new Function('document', 'st', `let C=null;${code}`)({ body }, () => {});
-  try {
-    route.enable(); assert.deepEqual(visible(), [true, true, true, true, true]);
-    play(story); assert.deepEqual(off, [], 'the engine');
-    log.length = 0; play(rebrand(story));
-    assert.deepEqual(off, [['cctv', false, { origin: 'scene' }], ['library:x', false, { origin: 'scene' }]], 'only what is on and no shot names; never the route, which would be lost');
-    assert.deepEqual(log, ['scene', 'play', 'off', 'off'], 'once it runs: the automatic layers are waiting then, and come back after it');
-    assert.deepEqual(visible(), [false, false, false, false, false]);
-    end(rebrand(drop)); assert.deepEqual(visible(), [true, true, true, true, true]);
-    route.disable(); globalThis.gaHideRoute(true); globalThis.gaHideRoute(false); assert.deepEqual(visible(), [false, true, true, false, false], 'switched off meanwhile: as the engine has it');
-  } finally { delete globalThis.gaHideRoute; }
-  play(rebrand(story)); end(rebrand(drop)); // no route was ever drawn: no error
-  assert.match(gev('smartLayers/controller.js'), /wasPaused &&\n\s+origin !== LAYER_RESTORE_ORIGINS\.share &&\n\s+autoActiveIds\.has\(layerId\)/); assert.match(gev('app/smartLayersPause.js'), /sceneDirector\?\.running \|\|/);
-  assert.match(gev('stories/controller.js'), /if \(saved\) saved\.ranScene = saved\.playedScene = true;/); assert.match(gev('layers/directions/index.js'), /function clearAll\(\) \{[\s\S]{0,300}_a = null;/);
 });
 
 test('a cockpit warning keeps clear of its time', () => {
