@@ -112,7 +112,7 @@ jobs:
     needs: deploy
     if: always()
     runs-on: ubuntu-latest
-    timeout-minutes: 12 # worst case: 7 addresses x 2 tries x 45 s = 11 min
+    timeout-minutes: 14 # worst case: 8 addresses x 2 tries x 45 s = 12 min
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { sparse-checkout: ops/monitoring }

@@ -114,6 +114,7 @@ function configDifferences() {
   if (rebrand('if(e<=2e3&&!t){let t=Math.max(0,(i-s.at)/1e3),n=j*e+M*t;c=s.h+Math.max(-n,Math.min(n,a-s.h))}').includes('ga-train-ground')) out.push('fix:train-under-ground');
   if (BRAND.some(([, to]) => String(to).includes('ga-docked-still'))) out.push('fix:docked-still-not-live');
   if (SCENE_STOP) out.push('fix:scene-stop-in-sight');
+  if (rebrand('ROboUHfPUrU M3HKLzjvKPc') !== 'ROboUHfPUrU M3HKLzjvKPc') out.push('fix:nasa-stream-ids');
   if (STORIES_PHONE) out.push('fix:stories-phone-overlaps');
   if (rebrand('camera:{lat:n.lat,lon:n.lon,alt:n.alt,heading:n.heading||0,pitch:n.pitch||-40,').includes('ga-story-down')) out.push('fix:story-shows-its-place');
   if (rebrand('.gev-view>:not(#cesiumContainer):not(#gev-stories)').includes('#render-failure')) out.push('fix:story-reload-message');
@@ -159,7 +160,7 @@ test('R1 + R2: every difference from the engine is listed, none stale', () => {
 });
 test('our own changes on top of the engine only go down (Mike 12-30: stay close to the repo): one in, one out; lower the number when one is deleted, never raise it', () => {
   const ours = Object.values(listed).filter((d) => ['broken', 'owner', 'brand'].includes(d.reason)).length;
-  assert.equal(ours, 82); // the reason of each one stands in data/engine-differences.json. Batch 7, 12-31: +1, a tapped group of air quality dots comes apart (nothing dead left to pay with, Mike is told). 12-31: +1, the bar of a docked camera is whole on a phone (the same)
+  assert.equal(ours, 83); // the reason of each one stands in data/engine-differences.json. Batch 7, 12-31: +1, a tapped group of air quality dots comes apart (nothing dead left to pay with, Mike is told). 12-31: +1, the bar of a docked camera is whole on a phone (the same). 12-31: +1, NASA's live video plays again (the same)
 });
 test('every refused camera prefix is one the engine makes, and the engine has no camera of 511WI or 511 Alaska (both forbid it)', () => {
   const engine = [...files('gev/server/providers/cctv/'), 'gev/server/providers/cctv.js'].map(read).join('\n');

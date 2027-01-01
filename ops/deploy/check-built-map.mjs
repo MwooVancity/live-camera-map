@@ -77,6 +77,8 @@ export const TARGETS = ['scene-stop-btn', 'scene-controls', 'scene-panel-inner',
 MUST.push('/*ga-launch-near*/', '/*ga-launch-sites-stay*/', '/*ga-launch-dots*/'); // a tapped launch keeps the Earth big and the other launch dots
 MUST.push('/*ga-camera-let-go*/', '/*ga-video-in-view*/', '/*ga-compass*/'); TARGETS.push('docked-view', 'selected-report:'); // a closed or left camera gives its video place back; the compass points north
 
+MUST.push('1NnJYU17ulc', '-7rurBIgjgw'); // the Space Station's live video asks for NASA's streams of today, not the ended ones
+
 TARGETS.push('gev-drawing', '__gevDrawTool', 'gev-screen-whiteboard', 'draw-hint'); // Draw on a phone
 MUST_MATCH.push(/#ga-draw\{/, /id = 'ga-draw'/, /\/\*ga-no-throw\*\//); // a finger can finish a drawing; a quickly drawn box does not throw the map
 

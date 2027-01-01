@@ -6,7 +6,8 @@ import { once } from 'node:events';
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { fileURLToPath } from 'node:url';
-import { judge } from '../../ops/monitoring/live-feeds.mjs';
+import { judge, endedStreams, NASA_STREAMS } from '../../ops/monitoring/live-feeds.mjs';
+import { rebrand } from '../../ops/deploy/rebrand-dist.mjs';
 
 const res = (body, status = 200, upstream = null, reason = null) => ({ status, upstream, reason, body: typeof body === 'string' ? body : JSON.stringify(body) });
 const state = (name, ...a) => judge(name, res(...a)).state;
@@ -73,17 +74,31 @@ test('a refusal behind full or stale rows is still named; a military 502 is not 
   assert.equal(state('military', { error: 'ADS-B proxy error' }, 502), 'error');
 });
 
+// one item of NASA's page as YouTube writes it (read 12-31), then an old recording
+const streams = (live) => [...live.map((id) => [id, 'LIVE']), ['IhpBgLB8JUQ', 'DEFAULT']].map(([id, badge]) => `{"richItemRenderer":{"content":{"lockupViewModel":{"badgeStyle":"THUMBNAIL_OVERLAY_BADGE_STYLE_${badge}","onTap":{"videoId":"${id}"}}}}}`).join(',');
+
+test('a NASA stream that ended is named; the ids are those the map plays', () => {
+  const ended = (body, status = 200) => endedStreams({ status, body });
+  assert.deepEqual(ended(streams(NASA_STREAMS)), []);
+  assert.deepEqual(ended(streams(['PhI1EBqEcmc', NASA_STREAMS[1]])), [NASA_STREAMS[0]]);
+  assert.deepEqual(ended(streams(['PhI1EBqEcmc']) + streams([]).replace('IhpBgLB8JUQ', NASA_STREAMS[0])), NASA_STREAMS, 'its recording still on the page is not live');
+  assert.deepEqual(ended(streams([])), NASA_STREAMS, 'old recordings only: both have ended');
+  for (const none of [ended('<html>consent</html>'), ended(streams(NASA_STREAMS).replaceAll('BADGE_STYLE', 'BADGE_LOOK')), ended(streams(NASA_STREAMS), 429), endedStreams({ error: 'timeout' })]) assert.equal(none, null);
+  assert.deepEqual(rebrand('ROboUHfPUrU M3HKLzjvKPc').split(' '), NASA_STREAMS);
+});
+
 // 12-31: the only watch on empty layers since the hourly feed-watch went. Run as production.yml runs it, against a small server of our own.
 test('the script asks all eight feeds and goes red for one that is empty, broken, refused or silent', async () => {
   const rows = (n) => Array(n).fill({});
-  const full = { flights: { time: Date.now() / 1000, states: rows(500) }, vessels: { rows: rows(500) }, military: { ac: rows(1) }, 'drone-airspace': { rows: rows(1) }, shipwrecks: { records: rows(1) }, 'radio/stations': { stations: rows(1) },
+  const full = { flights: { time: Date.now() / 1000, states: rows(500) }, vessels: { rows: rows(500) }, military: { ac: rows(1) }, 'drone-airspace': { rows: rows(1) }, shipwrecks: { records: rows(1) }, 'radio/stations': { stations: rows(1) }, nasa: streams(NASA_STREAMS),
     'layer-counts': { counts: [{ layerId: 'cctv', count: 9000 }, { layerId: 'local-firms', count: 1 }], warming: [] } };
   let bodies;
-  const server = createServer((q, r) => { const b = bodies[q.url.replace('/api/', '')]; if (b === 'closed') return q.socket.destroy(); r.writeHead(b?.http ?? (b ? 200 : 404), b?.headers); r.end(JSON.stringify(b ?? {})); }).listen(0, '127.0.0.1');
+  const server = createServer((q, r) => { const b = bodies[q.url.replace('/api/', '')]; if (b === 'closed') return q.socket.destroy(); r.writeHead(b?.http ?? (b ? 200 : 404), b?.headers); r.end(typeof b === 'string' ? b : JSON.stringify(b ?? {})); }).listen(0, '127.0.0.1');
   await once(server, 'listening');
   const run = async (over) => {
     bodies = { ...full, ...over };
-    const child = spawn(process.execPath, [fileURLToPath(new URL('../../ops/monitoring/live-feeds.mjs', import.meta.url)), `http://127.0.0.1:${server.address().port}`]);
+    const at = `http://127.0.0.1:${server.address().port}`;
+    const child = spawn(process.execPath, [fileURLToPath(new URL('../../ops/monitoring/live-feeds.mjs', import.meta.url)), at], { env: { ...process.env, NASA_STREAMS_PAGE: `${at}/api/nasa` } });
     let out = ''; child.stdout.on('data', (d) => { out += d; });
     const [code] = await once(child, 'close');
     return { code, lines: [...out.matchAll(/FEED (\w+) (\w+):/g)].map((m) => `${m[2]} ${m[1]}`).sort() };
@@ -96,6 +111,9 @@ test('the script asks all eight feeds and goes red for one that is empty, broken
     assert.deepEqual(await run({ shipwrecks: { http: 429 } }), { code: 1, lines: all('shipwrecks') });
     assert.deepEqual(await run({ vessels: 'closed' }), { code: 1, lines: all('vessels') });
     assert.deepEqual(await run({ military: { ac: rows(1), headers: { 'x-ads-b-upstream-status': '429' } } }), { code: 0, lines: all('military', 'REFUSED') }, 'full rows behind a refusal: named, not red');
+    assert.deepEqual(await run({ nasa: streams(NASA_STREAMS.slice(1)) }), { code: 1, lines: all() }, 'a stream NASA ended turns the check red');
+    assert.deepEqual(await run({ nasa: 'closed' }), { code: 0, lines: all() }, 'YouTube silent: not our fault, not red');
+    assert.deepEqual(await run({ nasa: '<html>Before you continue to YouTube</html>' }), { code: 0, lines: all() }, 'a page without streams says nothing about them');
   } finally { server.close(); }
 });
 
@@ -106,4 +124,5 @@ test('production.yml runs the script every day, for all feeds, also after a fail
   assert.match(job, /^    if: always\(\)$/m);
   assert.deepEqual(job.match(/^ *continue-on-error:.*/gm)?.map((l) => l.search(/\S/)), [4], 'only the job may carry on: on a step it would hide a dead feed');
   assert.match(job, /^        run: node ops\/monitoring\/live-feeds\.mjs "https:\/\/[^"\n]+"$/m); // nothing after the address: no filter, no "|| true"
+  assert.doesNotMatch(yml, /^    needs:.*feeds/m, 'no job waits for the feeds: a dead feed or an ended stream never stops a release');
 });

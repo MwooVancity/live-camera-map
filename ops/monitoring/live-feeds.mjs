@@ -1,7 +1,8 @@
 // 12-14: say when a live feed stops answering. Kept apart from healthcheck.mjs, because that one picks which map copy visitors
 // get and a feed outage must not switch it. Usage: node live-feeds.mjs <baseUrl>
+// 12-31: also looks once at NASA's own list of streams: NASA restarts them under new ids, and a visitor then gets no video.
 // Exit 1 with one "FEED FAIL" line per empty feed. It says "refused" apart from "empty": never restart the engine on a refusal (CLAUDE.md 5).
-// RATE-OK: one request per address to our own server; a second try only when the first got no answer at all, never after a refusal.
+// RATE-OK: one request per address to our own server and one a run to YouTube's page; a second try only when the first got no answer at all, never after a refusal.
 // Not checked: satellites (CelesTrak blocks repeat fetchers, a restart refetches), launches and OpenAQ (provider quota),
 // cyclones, fire perimeters and whale sightings (empty can be true), and every layer that needs a viewport, a city or a feed id.
 import { fileURLToPath } from 'node:url';
@@ -51,6 +52,14 @@ export function judge(name, res) {
   return { state: 'empty', why };
 }
 
+// the ids our map plays; the same two stand in ops/deploy/rebrand-dist.mjs (a test holds them together)
+export const NASA_STREAMS = ['1NnJYU17ulc', '-7rurBIgjgw'];
+/** Which of our streams NASA's page no longer shows as LIVE, also when nothing at all is live. null = not the list of videos with their badges (no answer, a consent or robot page, a new layout): that says nothing about the streams. */
+export function endedStreams(res) {
+  const videos = (res.body ?? '').split('"richItemRenderer"').slice(1).filter((item) => item.includes('_BADGE_STYLE_'));
+  return res.status === 200 && videos.length ? NASA_STREAMS.filter((id) => !videos.some((item) => item.includes('BADGE_STYLE_LIVE') && item.includes(`"videoId":"${id}"`))) : null;
+}
+
 async function ask(url) {
   let error;
   for (let i = 0; i < 2; i++) {
@@ -71,5 +80,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     console.log(r.state === 'ok' || r.state === 'warming' || r.full ? `FEED ${r.state.toUpperCase()} ${name}: ${r.why}` : `::error::FEED FAIL ${name}: ${r.state}, ${r.why} (${url})`);
   }
   const bad = Object.values(results).filter((r) => r.state !== 'ok' && r.state !== 'warming' && !r.full);
-  process.exit(bad.length ? 1 : 0);
+  const page = process.env.NASA_STREAMS_PAGE || 'https://www.youtube.com/@NASA/streams', ended = endedStreams(await ask(page));
+  console.log(!ended ? `::warning::NASA STREAMS: could not tell, no list of videos on ${page}` : ended.length ? `::error::NASA STREAMS ended: ${ended.join(', ')}. Take the new ids from ${page} (here and in ops/deploy/rebrand-dist.mjs)` : 'NASA STREAMS live');
+  process.exit(bad.length || ended?.length ? 1 : 0);
 }

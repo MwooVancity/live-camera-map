@@ -352,7 +352,7 @@ test('the built-map check catches the old name in every written form, not ids or
 
 test('no line of the built-map check goes away unnoticed: change a number here only together with the entry', async () => {
   const m = await import('../../ops/deploy/check-built-map.mjs');
-  assert.deepEqual([m.MUST, m.MUST_MATCH, m.MUST_NOT, m.TARGETS].map((list) => list.length), [37, 82, 10, 36]);
+  assert.deepEqual([m.MUST, m.MUST_MATCH, m.MUST_NOT, m.TARGETS].map((list) => list.length), [39, 82, 10, 36]);
 });
 
 const LANDED = '&&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ id="ga-above" /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-gauge-words*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-old*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= Math.max(.05/*ga-air-group*/ /*ga-air-closer*/ ga-news-source ga-map-tap /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
@@ -416,6 +416,11 @@ test('a docked still picture says Snapshot, a playing video says live, footage o
   assert.equal(says(rebrand(built), 'live', true, true), 'Docked · replay');
 });
 
+test('phone sideways: Play of the Space Station live video is in sight, nothing lies over it, and only while that page is open', async () => {
+  const { PHONE_BRIDGE } = await import('../../ops/deploy/rebrand-dist.mjs'), open = '#cockpit-signal-stream[data-brief-page="live"][data-collapsed="false"]';
+  assert.ok(PHONE_BRIDGE.endsWith(`@media (max-height:500px) and (pointer:coarse){body.cockpit-mode:has(${open}) #cockpit-utility-controls{display:none!important}body.cockpit-mode ${open}{bottom:12px;max-height:calc(100dvh - 24px)}}`));
+  assert.equal(PHONE_BRIDGE.split('data-brief-page').length, 3, 'a laptop, an upright phone and every other page keep the engine\'s own');
+});
 test('while a scene plays the STOP button stays in sight, alone and finger sized, never in embeds or Stories', async () => {
   const { SCENE_STOP } = await import('../../ops/deploy/rebrand-dist.mjs');
   for (const rule of SCENE_STOP.split('}').filter(Boolean)) assert.ok(rule.startsWith('body.scene-playback-mode:not(.ui-embed,.stories-mode) '), rule);
@@ -1439,9 +1444,13 @@ test('phone full-screen views: no keyboard help, the exit buttons and the credit
 test('the engine still has the cockpit and replay faults we work around; gone upstream = delete ours the same day', () => {
   const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
   assert.match(gev('data/aircraftMotionRegime.js'), /result\.minDt = -60;/);
+  assert.match(gev('data/liveStreams.js'), /'ROboUHfPUrU'[\s\S]*'M3HKLzjvKPc'/); // the engine has newer ids = delete ours, and give ops/monitoring/live-feeds.mjs the engine's
   assert.match(gev('data/displayDelay.js'), /DISPLAY_DELAY_CAP_MS = 300_000;/); // ours equals the engine's longest delay
   assert.match(gev('sources/live/standalone.js'), /source: feedSource\(response, 'Military aircraft'\),\s+observedAtMs: now\(\) - /);
   assert.match(gev('ui/styles/layers.css'), /\.mission-replay-overlay-callout \{[^}]*white-space: nowrap;/);
+  assert.match(gev('ui/styles/cockpit.css'), /\.cockpit-signal-window \{[^}]*z-index: 3;[^}]*bottom: var\(--cockpit-bottom-rail-safe\);[^}]*max-height: min\(42vh, 410px\);/); // the live video box: under DISPLAY and RADIO, too low for Play on a sideways phone
+  assert.match(gev('ui/styles/cockpit.css'), /\.cockpit-utility-controls \{[^}]*z-index: 5;/);
+  assert.match(gev('ui/views/panels/CockpitBriefing.vue'), /'data-brief-page': brief\.value\?\.pageId/);
 });
 
 // 12-30. Both strings below are copied from the built script on the live site.
