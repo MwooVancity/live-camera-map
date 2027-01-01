@@ -445,7 +445,7 @@ export const OUR_MARK = 'svg.eye>*{visibility:hidden}svg.eye{background:url(/log
 // 12-22: the full-height box left the inner list a scroll box with nothing to scroll that still held every swipe (overscroll contain).
 export const PHONE_LAYER_LIST = 'body.mobile-shell #left-panel-stack>.ui-panel:not(.collapsed){flex:0 0 auto!important;height:auto!important;max-height:none!important}body.mobile-shell #data-toggles{overflow:visible!important;overscroll-behavior:auto!important}';
 // 12-22 lost-visitor touch test: controls 16-22px high were changed by accident. Finger size on phones, in the layer list only.
-export const PHONE_TAP_SIZE = 'body.mobile-shell :is(.data-toggle-chip,.data-auto-chip){min-height:32px;padding-left:10px;padding-right:10px}body.mobile-shell .data-toggle-btn{min-height:36px;min-width:56px}body.mobile-shell :is(.layer-finder__btn,.panel-collapse-btn){min-height:40px;min-width:40px}body.mobile-shell .locale-picker-button{min-height:44px;min-width:44px;justify-content:center}';
+export const PHONE_TAP_SIZE = 'body.mobile-shell :is(.data-toggle-chip,.data-auto-chip){min-height:32px;padding-left:10px;padding-right:10px}body.mobile-shell .data-toggle-btn{min-height:36px;min-width:56px}body.mobile-shell :is(.layer-finder__btn,.panel-collapse-btn){min-height:40px;min-width:40px}';
 // 12-30: OFF, unchosen options and source lines were 30% white on near black (2.4 to 1). 60% is about 6 to 1.
 export const READABLE_DIM = ':root{--text-dim:rgba(232,234,237,.6)}';
 // 12-30: the engine's own phone rule, inset 0. Its build tool rewrites the desktop left edge into a stronger :not(:lang()) rule, so only a built copy

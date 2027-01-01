@@ -882,12 +882,12 @@ test('Privacy stays off the cockpit', async () => {
   assert.match(m.PRIVACY_CSS, /\.cockpit-mode #ga-privacy\{display:none!important\}/);
 });
 
-// Lighthouse and the browser sweep, 12-23: Sources links told apart by colour only; the language button was 33x32 on a phone.
-test('Sources links are underlined and the language button is finger size', async () => {
+// Lighthouse, 12-23: Sources links told apart by colour only. 12-31: our 44 px language button stood out above the engine's 36 px Stories button and was taken out; the engine's own is 33x32.
+test('Sources links are underlined and the language button keeps the engine\'s own size', async () => {
   const m = await import('../../ops/deploy/rebrand-dist.mjs');
   const { readFileSync } = await import('node:fs');
   assert.match(readFileSync(new URL('../../site/src/styles/terminal.css', import.meta.url), 'utf8'), /main td a, main dd a \{ text-decoration: underline/);
-  assert.match(m.PHONE_TAP_SIZE, /\.locale-picker-button\{min-height:44px;min-width:44px;justify-content:center\}/);
+  for (const [name, css] of Object.entries(m)) if (typeof css === 'string') assert.doesNotMatch(css, /\.locale-picker-button/, name);
 });
 
 test('sideways: language menu opens downward, and the engine still has what the CSS points at', async () => {
