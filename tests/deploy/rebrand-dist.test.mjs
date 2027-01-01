@@ -591,6 +591,21 @@ test('the built-map check fails when the ATLAS wordmark, our logo or the green L
   rmSync(d, { recursive: true, force: true });
 });
 
+// 12-31: the script could always end in 0, or skip the style targets or the plain forbidden words, with every test green
+test('the built-map script itself goes red for a missing change, a missing style target and a forbidden word', async () => {
+  const { MUST, MUST_NOT, TARGETS } = await import('../../ops/deploy/check-built-map.mjs');
+  const d = mkdtempSync(join(tmpdir(), 'cbm3-'));
+  mkdirSync(join(d, 'assets'));
+  copyFileSync(new URL('../../site/public/logo.svg', import.meta.url), join(d, 'logo.svg'));
+  const exit = (must = MUST, targets = TARGETS, extra = '') => {
+    writeFileSync(join(d, 'index.html'), `${must.join('\n')}\n${LANDED}\n${extra}`);
+    writeFileSync(join(d, 'assets/a.js'), targets.join('\n'));
+    return spawnSync(process.execPath, [fileURLToPath(new URL('../../ops/deploy/check-built-map.mjs', import.meta.url)), d]).status;
+  };
+  const word = MUST_NOT.find((w) => typeof w === 'string');
+  assert.deepEqual([exit(), exit(MUST.slice(1)), exit(MUST, TARGETS.slice(1)), exit(MUST, TARGETS, word)], [0, 1, 1, 1]);
+});
+
 test('phone finds: pinch zoom allowed, sideways list and search, bridge view, ARIA role and heading level', async () => {
   const { rebrandDist, rebrand, SIDEWAYS_FIXES, PHONE_BRIDGE } = await import('../../ops/deploy/rebrand-dist.mjs');
   const gev = (p) => readFileSync(new URL('../../gev/' + p, import.meta.url), 'utf8');
@@ -1439,6 +1454,25 @@ test('phone full-screen views: no keyboard help, the exit buttons and the credit
   // the buttons end 34 px above the bottom, the one-line credit starts at 6: they cannot meet
   assert.match(PHONE_BRIDGE, /body\.cockpit-mode:not\(\.cockpit-bridge\) #view-switcher\{left:12px;bottom:34px;transform:none\}/);
   assert.match(PHONE_BRIDGE, /body\.cockpit-mode:not\(\.cockpit-bridge\) #gev-credits\{bottom:max\(6px,env\(safe-area-inset-bottom\)\)!important\}/);
+});
+
+// 12-31: with 720px changed to 1px the rules were still there, for no screen at all, and the tests above stayed green
+test('the phone full-screen rules reach a phone, upright and sideways, and never a computer', async () => {
+  const { PHONE_BRIDGE } = await import('../../ops/deploy/rebrand-dist.mjs');
+  const fits = ([w, h, touch], media) => media.split(',').some((q) => q.split(' and ').every((c) => {
+    const [, what, value] = /^\((max-width|max-height|pointer):(\w+)\)$/.exec(c);
+    return what === 'pointer' ? touch && value === 'coarse' : (what === 'max-width' ? w : h) <= parseInt(value, 10);
+  }));
+  const rules = ['body.cockpit-mode .cockpit-help{', '#view-switcher{', 'body.cockpit-mode:not(.cockpit-bridge) #gev-credits{', 'body.cockpit-bridge :is(', 'body.cockpit-bridge #gev-credits{', '.cockpit-compass{'];
+  const blocks = [...PHONE_BRIDGE.matchAll(/@media ([^{]+)\{((?:[^{}]+\{[^{}]*\})+)\}/g)];
+  const on = (...screen) => { const css = blocks.filter((m) => fits(screen, m[1])).map((m) => m[2]).join(''); return rules.filter((r) => css.includes(r)); };
+  const sideways = [rules[0], rules[3], rules[4]];
+  assert.deepEqual(on(390, 844, true), rules);
+  assert.deepEqual(on(720, 900, false), rules, 'the widest screen that gets the phone layout');
+  assert.deepEqual(on(844, 390, true), sideways);
+  assert.deepEqual(on(1000, 500, true), sideways, 'the tallest sideways phone');
+  for (const other of [[1366, 768, false], [1366, 480, false], [721, 900, true], [1000, 501, true]]) assert.deepEqual(on(...other), [], other.join());
+  for (const r of rules) assert.ok(!PHONE_BRIDGE.split('@media')[0].includes(r), `${r} only on a phone`);
 });
 
 test('the engine still has the cockpit and replay faults we work around; gone upstream = delete ours the same day', () => {
