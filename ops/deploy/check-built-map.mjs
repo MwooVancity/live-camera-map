@@ -3,6 +3,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { LINK_WORDS } from './rebrand-dist.mjs';
 
 export const MUST = ['ga-no-map', 'Show me something', '#ga-tour-dock{', 'map-view-switch', 'cockpit-orbital-details', '"@type":"WebSite"', '<script defer src="/cesium/Cesium.js">', 'Geomni UK Map data', 'Map news', 'SIMULATED — no live traffic data', '(sel-|view-)?ask', 'Open Waters AIS', 'Boston bike share', 'ga-no-voice', '(max-height: 500px) and (pointer: coarse)', 'id="ga-privacy"', 'Picture%20not%20shown', 'url.startsWith("data:")?"synthetic"', '[data-mobile-sheet="layers"]{box-shadow:inset 0 0 0 2px #2bff88', '--mobile-sheet-max-height:calc(100dvh - 110px)', ':has(#gev-omnibar.has-results', 'body.cockpit-bridge #gev-credits', 'id="ga-about"', '(Iceland): road camera list and images, accessed on ${new Date()', 'Air quality data: <a href="https://openaq.org/"', '>CC BY 4.0</a>`', 'Orbital data from CelesTrak (', 'Austin Transportation &amp; Public Works', 'Simulated (no live traffic data)', '.cctv-preview__expand{top:auto', 'Red: over 1 in 10 planes here report poor GPS, possible jamming.'];
 // rules whose built form varies with the minifier's quotes
@@ -39,7 +40,7 @@ export const MUST_MATCH = [
   /\/\*ga-directions-form\*\//, // picking Directions in the search opens its From and To form
   /globalThis\.gaPoint=/, /\/\*ga-coordinates\*\//, // coordinates typed in the Directions form are a point, not an address
   /\/\*ga-route-in-view\*\//, // both ends of a route lie between the panels
-  /\/\*ga-no-fake-cars\*\//, // simulated street traffic never switches itself on
+  /\/\*ga-no-fake-cars\*\//, /\/\*ga-simulated-stays\*\//, // simulated street traffic never switches itself on, and the map says SIMULATED while it is drawn
   /\/\*ga-no-type\*\//, // a plane of unknown type is not called an airliner
   /\/\*ga-list-stays-radio\*\//, /\/\*ga-list-stays-missions\*\//, // on a phone switching Radio or Space Missions on keeps the Layers list open
   /ga-in-sight/, // the panel opens at the playing station, not at flight counts
@@ -80,6 +81,8 @@ MUST.push('/*ga-launch-near*/', '/*ga-launch-sites-stay*/', '/*ga-launch-dots*/'
 MUST.push('/*ga-camera-let-go*/', '/*ga-video-in-view*/', '/*ga-compass*/'); TARGETS.push('docked-view', 'selected-report:'); // a closed or left camera gives its video place back; the compass points north
 
 MUST.push('1NnJYU17ulc', '-7rurBIgjgw'); // the Space Station's live video asks for NASA's streams of today, not the ended ones
+
+MUST.push(...Object.values(LINK_WORDS).map(([contact, privacy]) => `"Contact":"${contact}","Privacy":"${privacy}"`)); // all 13 languages: without the engine's 'Close' entry these two fell back to English unseen
 
 TARGETS.push('gev-drawing', '__gevDrawTool', 'gev-screen-whiteboard', 'draw-hint'); // Draw on a phone
 MUST_MATCH.push(/#ga-draw\{/, /id = 'ga-draw'/, /\/\*ga-no-throw\*\//); // a finger can finish a drawing; a quickly drawn box does not throw the map
