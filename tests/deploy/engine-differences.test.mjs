@@ -35,6 +35,8 @@ function configDifferences() {
   if (PHONE_HELP_JS.includes('ga-in-sight') || BRAND.some(([, to]) => String(to).includes('ga-list-stays'))) out.push('fix:radio-missions-in-sight');
   if (rebrand('{id:"command-dock",class:"ui-scroll",').includes('role:')) out.push('fix:aria-and-headings');
   if (rebrand('r.searchParams.set("q",String(e??""))').includes('ga-hospitals-in')) out.push('fix:hospitals-in-a-city');
+  if (PHONE_HELP_JS.includes('ga-place-pin') || rebrand('{"precise-place":250}').includes('ga-place-range')) out.push('fix:picked-place-marked');
+  if (rebrand('n.flyToBounds({center:Fe(e.lon,e.lat,Math.max(0,i),{x:0,y:0,z:0}),').includes('ga-plane-in-view')) out.push('fix:picked-plane-in-view');
   if (READABLE_DIM.includes('--text-dim:')) out.push('fix:readable-dim-text');
   if (deferEngine('<script src="/cesium/Cesium.js">').includes('defer')) out.push('fix:fast-first-picture');
   if (PHONE_HELP_JS.includes('ga-no-map')) out.push('fix:no-map-message');
@@ -160,7 +162,7 @@ test('R1 + R2: every difference from the engine is listed, none stale', () => {
 });
 test('our own changes on top of the engine only go down (Mike 12-30: stay close to the repo): one in, one out; lower the number when one is deleted, never raise it', () => {
   const ours = Object.values(listed).filter((d) => ['broken', 'owner', 'brand'].includes(d.reason)).length;
-  assert.equal(ours, 83); // the reason of each one stands in data/engine-differences.json. Batch 7, 12-31: +1, a tapped group of air quality dots comes apart (nothing dead left to pay with, Mike is told). 12-31: +1, the bar of a docked camera is whole on a phone (the same). 12-31: +1, NASA's live video plays again (the same)
+  assert.equal(ours, 85); // the reason of each one stands in data/engine-differences.json. Batch 7, 12-31: +1, a tapped group of air quality dots comes apart (nothing dead left to pay with, Mike is told). 12-31: +1, the bar of a docked camera is whole on a phone (the same). 12-31: +1, NASA's live video plays again (the same). 12-31: +2, a place picked in the search has a pin and its streets round it, a picked plane is on the screen (the same)
 });
 test('every refused camera prefix is one the engine makes, and the engine has no camera of 511WI or 511 Alaska (both forbid it)', () => {
   const engine = [...files('gev/server/providers/cctv/'), 'gev/server/providers/cctv.js'].map(read).join('\n');

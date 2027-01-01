@@ -273,6 +273,12 @@ BRAND.push(
 );
 // 12-30: a plane first seen is drawn up to 300 s behind its report, but the engine flew it back only 60 s: until the clock caught up it stood still in the cockpit under LIVE TRACK, all visit long with our shared list. Both limits are 300 now.
 BRAND.push([/(\.minDt=-)60(?=,)/g, '$1300/*ga-no-standstill*/']);
+// 12-31 (repo: gev/src/ui/entityContextBridge.js framingFlight, made worse by the 300 above): a plane picked in the search, in a list or with FLY TO was framed where it last reported, but it is drawn behind that: it was past the edge
+// of a phone and the map showed bare ground. The camera now goes to where the layer draws it, by the engine's own getTrackedDrawnPosition.
+BRAND.push([/(\.flyToBounds\(\{center:)([\w$]+\(([\w$]+)\.lon,\3\.lat,Math\.max\(0,[\w$]+\),\{x:0,y:0,z:0\}\))/g, '$1globalThis.__godsEyeView?.dataManager?.layers.get($3.layerId)?.module?.getTrackedDrawnPosition?.({},{drawnFor:$3.identity?.id})/*ga-plane-in-view*/??$2']);
+// 12-31 (repo: gev/src/locations.js PICKED_PLACE_RANGE_M): a hospital, shop or house picked in the search was shown from 180 m up: blurred roofs, the hospital itself half out of the picture. From 1 km away it and its streets are
+// in the picture, round the pin that ga-place-pin sets on it.
+BRAND.push([/((["'`]?)precise-place\2:)250(?=\})/g, '$11e3/*ga-place-range*/']);
 // 12-30: ours. The military list is one copy for 3 minutes (adsblol-key.mjs), and the engine dated it by when it arrived: the same spot looked new every 15 s, so a plane stood at 0 knots and then dashed.
 // Date it by the feed's own clock (now, in ms), as the engine does for civil flights.
 BRAND.push([/(\(([\w$]+),\{source:[\w$]+\([\w$]+,(["'`])Military aircraft\3\),observedAtMs:)/g, '$1$2.now>1e12?$2.now:/*ga-mil-time*/']);
@@ -488,6 +494,17 @@ export const PHONE_HELP_JS = `(() => {
     // ga-in-sight (12-30): on a phone the panel opened at its top, flight counts, with the playing station or the missions far below. Once it has drawn, bring them up.
     for (const [event, part] of [['gev:radio-selected', '.radio-stations'], ['gev:radio-show-stations', '.radio-stations'], ['gev:context-missions', '.nearby-missions']])
       document.addEventListener(event, () => setTimeout(() => document.querySelector('body.mobile-shell[data-mobile-sheet="context"] .view-context ' + part)?.scrollIntoView({ block: 'start' }), 400));
+    // ga-place-pin (12-31): nothing on the map said which building is the hospital one had searched. The engine's own pin stands on it while its card is open. A city is seen from higher up and gets none.
+    // On a phone the card right below says the name; beside the pin it ran under the Stories button. The owner keeps it out of the visitor's own drawings.
+    let pin, pinning;
+    const unpin = () => { pin?.then((r) => r.ids.forEach((id) => window.__gevAnnotations.remove(id))); pin = null; };
+    document.addEventListener('gev:place-pick', ({ detail: place }) => {
+      unpin(); clearInterval(pinning);
+      if (place?.name && Number.isFinite(place.latitude)) pinning = setInterval(() => {
+        if (!document.querySelector('#entity-card[data-layer="place"]')?.textContent.includes(place.name) || window.__godsEyeView.viewer.camera.positionCartographic.height > 5000) unpin();
+        else pin ||= window.__gevAnnotations?.annotate({ type: 'pin', manual: true, label: document.body.classList.contains('mobile-shell') ? '' : place.name, latitude: place.latitude, longitude: place.longitude, color: 'cyan' }, { owner: 'ga-place' });
+      }, 1000);
+    });
     const make = (id, text, act) => { const b = document.createElement('button'); b.id = id; b.type = 'button'; b.textContent = text; b.addEventListener('click', act); b.dataset.worldOverlayOccluder = ''/* the engine's own mark: no labels under it */; document.body.appendChild(b); return b; };
     make('ga-close', '\\u2715 Close', () => { document.querySelector('button[data-mobile-sheet="' + document.body.getAttribute('data-mobile-sheet') + '"]')?.click(); document.querySelector('#entity-card[data-layer="cctv"] .entity-card__close')?.click()/* a camera hidden with its panel kept its video place */; });
   };

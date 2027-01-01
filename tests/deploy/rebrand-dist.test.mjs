@@ -352,10 +352,10 @@ test('the built-map check catches the old name in every written form, not ids or
 
 test('no line of the built-map check goes away unnoticed: change a number here only together with the entry', async () => {
   const m = await import('../../ops/deploy/check-built-map.mjs');
-  assert.deepEqual([m.MUST, m.MUST_MATCH, m.MUST_NOT, m.TARGETS].map((list) => list.length), [39, 83, 10, 36]);
+  assert.deepEqual([m.MUST, m.MUST_MATCH, m.MUST_NOT, m.TARGETS].map((list) => list.length), [39, 86, 10, 36]);
 });
 
-const LANDED = '&&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ id="ga-above" /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-gauge-words*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-old*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-cloud-edge*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= Math.max(.05/*ga-air-group*/ /*ga-air-closer*/ ga-news-source ga-map-tap /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
+const LANDED = '/*ga-place-range*/ ga-place-pin /*ga-plane-in-view*/ &&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ id="ga-above" /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-gauge-words*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-old*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-cloud-edge*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= Math.max(.05/*ga-air-group*/ /*ga-air-closer*/ ga-news-source ga-map-tap /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
 
 // the three pieces below are the engine's own, copied from the built script of 12-31
 test('a tapped launch: the whole orbit just fits, so the Earth stays big', () => {
@@ -1493,6 +1493,45 @@ test('"hospitals in London" asks the place service for London\'s own; every othe
   assert.equal(asked('hospitals in London'), 'hospital London');
   assert.equal(asked('Hospitals in Paris, Texas'), 'hospital Paris, Texas');
   for (const q of ['Paris in Texas', 'hotels in Paris', 'St Martin in the Fields', 'London', 'hospitals in ', 'hospitals', 'Royal hospitals in London']) assert.equal(asked(q), q);
+});
+
+// 12-31. The two pieces are copied from the built script on the live site.
+test('a hospital picked in the search is shown from 1 km, every other kind of place as before', () => {
+  const built = 'Object.freeze({"region-overview":4e5,"city-overview":12e3,"neighborhood-close":1400,"street-corridor":900,"area-overview":1400,"precise-place":250})';
+  const ranges = (code) => new Function(`return ${code}`)();
+  assert.deepEqual(ranges(rebrand(built)), { ...ranges(built), 'precise-place': 1000 });
+});
+test('a plane picked in the search is framed where it is drawn; any other thing where it reported', () => {
+  const built = 'n.flyToBounds({center:Fe(e.lon,e.lat,Math.max(0,i),{x:0,y:0,z:0}),radius:1},{})';
+  const centre = (code, card) => { let at;
+    const flights = { getTrackedDrawnPosition: (to, { drawnFor }) => (drawnFor === 'a3c2a9' ? Object.assign(to, { x: 7, y: 8, z: 9 }) : null) };
+    new Function('n', 'Fe', 'e', 'i', 'globalThis', code)({ flyToBounds: (to) => { at = to.center; } }, () => 'reported', card, 9, { __godsEyeView: { dataManager: { layers: new Map([['flights', { module: flights }], ['news', { module: {} }]]) } } });
+    return at; };
+  const plane = { layerId: 'flights', identity: { id: 'a3c2a9' } };
+  assert.equal(centre(built, plane), 'reported'); // the engine's fault
+  assert.deepEqual(centre(rebrand(built), plane), { x: 7, y: 8, z: 9 });
+  for (const other of [{ layerId: 'flights', identity: { id: 'ffffff' } }, { layerId: 'news', identity: { id: 1 } }, { layerId: 'place' }]) assert.equal(centre(rebrand(built), other), 'reported');
+});
+test('a place picked in the search has one pin: only close up, only while its own card is open, and not for a city', async () => {
+  const on = {}, drawn = [], up = new Map(), timers = new Map(); let card = null, height = 2e7, phone = false;
+  const document = { addEventListener: (type, act) => { (on[type] ||= []).push(act); }, querySelector: (q) => (q === '#entity-card[data-layer="place"]' && card ? { textContent: card } : null), createElement: () => ({ dataset: {}, addEventListener() {} }), body: { appendChild() {}, classList: { contains: () => phone } } };
+  const window = { __godsEyeView: { viewer: { camera: { positionCartographic: { get height() { return height; } } } } }, __gevAnnotations: { annotate: async (spec, opts) => { const id = drawn.push({ ...spec, ...opts }); up.set(id, spec.label); return { ids: [id] }; }, remove: (id) => up.delete(id) } };
+  new Function('document', 'window', 'globalThis', 'Cesium', 'setInterval', 'clearInterval', PHONE_HELP_JS)(document, window, {}, {}, (act) => { timers.set(timers.size + 1, act); return timers.size; }, (id) => id && timers.set(id, () => {}));
+  const pins = async (detail) => { if (detail) on['gev:place-pick'].forEach((act) => act({ detail })); for (let i = 0; i < 3; i++) { timers.forEach((act) => act()); await new Promise(setImmediate); } return [...up.values()]; };
+  const hospital = { name: 'Royal London Hospital', latitude: 51.5, longitude: -0.06 };
+  assert.deepEqual(await pins(hospital), [], 'not before its card');
+  card = 'Place · from search Royal London Hospital 51.5, -0.06';
+  assert.deepEqual(await pins(), [], 'not from far out, where a city is shown from');
+  height = 528;
+  assert.deepEqual(await pins(), ['Royal London Hospital']);
+  const { owner, manual, latitude, longitude } = drawn[0];
+  assert.deepEqual([owner, manual, latitude, longitude], ['ga-place', true, 51.5, -0.06], 'not among the visitor\'s drawings, asks no place service');
+  phone = true; assert.deepEqual(await pins(hospital), [''], 'picked again: still one pin; on a phone the card says the name');
+  card = 'Guy\'s Hospital'; assert.deepEqual(await pins(), [], 'another place\'s card');
+  phone = false; assert.deepEqual(await pins({ name: 'Guy\'s Hospital', latitude: 51.5, longitude: -0.09 }), ['Guy\'s Hospital']);
+  assert.equal(drawn.length, 3, 'set once for each pick: the timer of the last pick is gone, or the pin blinks');
+  card = null; assert.deepEqual(await pins(), [], 'card closed');
+  card = 'typed'; assert.deepEqual(await pins({ name: 'typed' }), [], 'no position known');
 });
 
 test('on a phone the layer search does not count the hidden USB-radio row as a match; on a desktop the row stays', () => {
