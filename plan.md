@@ -10,7 +10,9 @@ BUILD FREEZE: no new layers, pages or features. Only broken, legal or security f
     Batches 4 to 10 live. Engine update fa1b31305 live 01-01 05:29 (run 53137482400); 13 of 13 repairs seen, 10 more areas used live on a phone size: nothing broken by it.
    Batch 11 live 01-01 (09a9ad67, run 53147077131): ISS search, old floods off, Monaco, small X, Draw, own allowance per visitor, plane types asked at most 480 times a minute. Live look: 5 right, 5 half (end of SECOND-PASS.txt).
    Batch 12 released 01-01 (72424619, run 53168942508): map slides to the tapped thing, eight camera videos at once, layer list knows everyday words, no wall of fire brackets,
-   clouds on the whole Earth, plain bus names, a dead camera says so. Own changes: 92. Next: a live look, then the finder skill-loop/loop2.js until two dry looks; repairs from the end of SECOND-PASS.txt.
+   clouds on the whole Earth, plain bus names, a dead camera says so. Own changes: 92. Live look: 7 right, 1 half, 1 wrong.
+   Batch 13 live 01-01 (275f4a53, run 53189505780): searches for a layer, the station or a continent, airline names, bus codes, overlaps. Live look running. Count 92.
+   Running: the finder (round 1: 30 bugs, FINDER-ROUND1.txt) until two dry looks; batch 14 in worktree batch12 (BATCH14-CAUSES.txt), FIRST in it a licence leak: camera heights from Google's map.
    Safety: since batch 5 every S2 map shows only type, date, counts, Unverified and the source link; base and dam names stay S2's own text. After the batches: research-private/plan-run/APPLY-AFTER-LOOP.txt.
    Google Analytics works; not loaded in Europe since 12-31, so its totals drop. Bing: map index request accepted 12-30, look again 2027-01-02. gev-update only reports; reviewed and switched on again 12-31.
 1. OWNER now: TikTok exists (Mike 12-28, signed up by phone number). Set name, bio, picture (ACCOUNT KIT in VIDEO-RECIPE.txt), then 15 minutes a day of watching, liking and commenting on map and "cool website" videos; no posts before 01-01.
