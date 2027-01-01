@@ -645,7 +645,8 @@ test('phone help: no welcome card, Close is our only button on the map and press
   // 12-30: a Streets pill lay on the camera pins, so a tap on a pin switched the map; More > Map source has that choice
   assert.deepEqual(Object.keys(made), ['ga-close']);
   made['ga-close']();
-  assert.deepEqual(clicked, ['button[data-mobile-sheet="layers"]']);
+  // 12-31: Close hid a camera's card but its video kept one of the two places; it now also presses that card's X, and no other card's (a followed plane stays)
+  assert.deepEqual(clicked, ['button[data-mobile-sheet="layers"]', '#entity-card[data-layer="cctv"] .entity-card__close']);
   assert.doesNotMatch(PHONE_HELP_JS, /popstate|pushState|replaceState|history/);
 });
 
@@ -1206,10 +1207,10 @@ test('the ship bridge view keeps the map credit on the bottom edge, off the ship
   assert.equal(/cockpit-bridge #gev-credits\{([^}]*)\}/.exec(PHONE_BRIDGE)[1], 'bottom:max(6px,env(safe-area-inset-bottom))!important');
 });
 
-test('a card map keeps the engine height; only a satellite one, whose credit the engine cuts off, takes the full width', () => {
+test('a card map keeps the engine height; only a satellite one, whose credit the engine cuts off, takes the full width, and so does the bar of a docked camera', () => {
   assert.doesNotMatch(LAYER_CHECK_CSS, /(entity-hero|close-up-map)[^{}]*\{[^}]*height:/);
   assert.doesNotMatch(LAYER_CHECK_CSS, /:has\([^)]*\.close-up-map\)/);
-  assert.match(LAYER_CHECK_CSS, /#entity-card:has\(\.close-up-map__credit--imagery\)>:is\(\.entity-hero,\.entity-card__head\)\{grid-column:1\/-1!important\}/);
+  assert.match(LAYER_CHECK_CSS, /#entity-card:has\(\.close-up-map__credit--imagery,\.entity-hero--docked\)>:is\(\.entity-hero,\.entity-card__head\)\{grid-column:1\/-1!important\}/);
   assert.match(LAYER_CHECK_CSS, /\.close-up-map__credit--imagery\{white-space:normal!important\}/);
 });
 
@@ -1217,6 +1218,10 @@ test('the engine still names the More panel and still cuts off the satellite cre
   const engine = (p) => readFileSync(new URL('../../gev/src/ui/' + p, import.meta.url), 'utf8');
   assert.match(engine('mobileShell.js'), /sheet: 'more', label: msg\('More'\)/);
   assert.match(engine('views/panels/CloseUpMap.vue'), /\.close-up-map__credit--imagery \{[^}]*white-space: nowrap;/);
+  // a docked camera's bar and the camera card's X that our Close presses
+  assert.match(engine('styles/mobile-shell.css'), /#entity-card > \.entity-hero \{\s*grid-column: 1;/);
+  assert.match(engine('views/panels/EntityPreview.vue'), /class="entity-hero entity-hero--docked"/);
+  assert.match(engine('views/panels/EntityCard.vue'), /id="entity-card"[^>]*:data-layer="card\.layerId"[\s\S]*class="entity-card__close"/);
 });
 
 test('the click that ends a finger tap on the map presses nothing the tap has just brought up; every other click works', async () => {
