@@ -422,7 +422,7 @@
       "sourceIds": [
         "the-space-devs-launch-library-2-v2-3"
       ],
-      "reason": "exact /api/launches; owner-approved 2026-11-24"
+      "reason": "exact /api/launches and, since 2027-01-01, /api/launches/upcoming (same provider); owner-approved 2026-11-24"
     },
     "news": {
       "basis": "enabled-source",

@@ -493,7 +493,7 @@
       "methods": [
         "GET"
       ],
-      "note": "2026-11-24 (plan item 22): rocket launch schedule. gev/server/providers/space/launch-library.js calls only The Space Devs Launch Library 2. Row owner-approved."
+      "note": "2026-11-24 (plan item 22): rocket launch schedule. gev/server/providers/space/launch-library.js calls only The Space Devs Launch Library 2. Row owner-approved. 2027-01-01: /upcoming is the same file and provider; only the assistant asks for it, which our site hides."
     },
     {
       "id": "weather",

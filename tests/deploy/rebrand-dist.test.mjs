@@ -355,7 +355,7 @@ test('no line of the built-map check goes away unnoticed: change a number here o
   assert.deepEqual([m.MUST, m.MUST_MATCH, m.MUST_NOT, m.TARGETS].map((list) => list.length), [52, 86, 10, 36]);
 });
 
-const LANDED = '/*ga-simulated-stays*/ /*ga-place-range*/ ga-place-pin /*ga-plane-in-view*/ &&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ id="ga-above" /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-gauge-words*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-old*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-cloud-edge*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= Math.max(.05/*ga-air-group*/ /*ga-air-closer*/ ga-news-source ga-map-tap /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
+const LANDED = '/*ga-simulated-stays*/ /*ga-place-range*/ ga-place-pin /*ga-plane-in-view*/ &&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ id="ga-above" /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-gauge-words*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-old*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-cloud-edge*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= Math.max(.05/*ga-air-group*/ /*ga-air-closer*/ ga-news-source ga-map-tap /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ ui-icon material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
 
 // the three pieces below are the engine's own, copied from the built script of 12-31
 test('a tapped launch: the whole orbit just fits, so the Earth stays big', () => {
@@ -793,7 +793,7 @@ test('a missing file answered with the app page is never cached', async () => {
 test('phone pills hide over menus, mirror in Arabic, sideways list leaves the map, text pages open the map', async () => {
   const m = await import('../../ops/deploy/rebrand-dist.mjs');
   const { readFileSync } = await import('node:fs');
-  assert.match(m.PHONE_HELP_CSS, /body:has\(#loading-screen:not\(\.hidden\),#locale-picker\.is-open,/);
+  assert.match(m.PHONE_HELP_CSS, /body:has\(#loading-screen:not\(\.hidden\),\.corner-picker\.is-open,/);
   assert.match(m.PHONE_HELP_CSS, /html\[dir=rtl\] body\.mobile-shell #ga-close\{left:auto;right:12px\}/);
   assert.match(m.PRIVACY_CSS, /body\.mobile-shell #ga-links\{inset:88px auto auto;inset-inline:112px auto;/); // mirrors by itself
   assert.match(readFileSync(new URL('../../site/src/layouts/Base.astro', import.meta.url), 'utf8'), /class="open-map" href="\/"/);
@@ -1807,6 +1807,15 @@ test('a shipped story looks straight down from above 1,000 km, also from the cop
   for (const own of [{ camera: europe }, { camera: city, sourcePackId: 'x' }, { camera: { ...europe, alt: 8012345.6 }, sourcePackId: 'x' }]) assert.deepEqual(look(saved(own)), [40, -52]);
 });
 
+test('our buttons step aside for both corner menus, language and colour theme (01-01: the theme menu opened under them)', async () => {
+  const m = await import('../../ops/deploy/rebrand-dist.mjs');
+  for (const [css, ours] of [[m.ABOUT_CSS, '#ga-about'], [m.PHONE_HELP_CSS, '#ga-close'], [m.TOUR_CSS, '#ga-tour-dock']])
+    assert.match(css, new RegExp(`body:has\\([^{}]*\\.corner-picker\\.is-open[^{}]*\\) ${ours}\\{display:none`), ours);
+  const src = (f) => readFileSync(new URL('../../gev/src/ui/views/panels/' + f, import.meta.url), 'utf8');
+  for (const f of ['LocalePicker.vue', 'ThemePicker.vue']) assert.match(src(f), /<CornerPicker/, f);
+  assert.match(src('CornerPicker.vue'), /corner-picker[\s\S]*is-open/);
+});
+
 test('Stories: the Reload message is not hidden', async () => {
   const { rebrand } = await import('../../ops/deploy/rebrand-dist.mjs');
   assert.equal(rebrand('body.stories-mode .gev-view>:not(#cesiumContainer):not(#gev-stories) *{}'), 'body.stories-mode .gev-view>:not(#cesiumContainer):not(#gev-stories,#render-failure) *{}');
@@ -1816,7 +1825,7 @@ test('Stories: the Reload message is not hidden', async () => {
 test('a page translated by the browser keeps its icons and the ON/OFF, AUTO and count of a layer row', () => {
   for (const [built, out] of [
     ['Y(`span`,{class:`material-symbols-outlined`,"aria-hidden":`true`},`search`)', '{class:`material-symbols-outlined notranslate`,'],
-    ['J(`span`,{class:`ui-icon material-symbols-outlined`,style:', '{class:`ui-icon material-symbols-outlined notranslate`,'],
+    ['J(`span`,{class:Ef([`ui-icon material-symbols-outlined`,{"ui-icon--directional":e.directional', 'Ef([`ui-icon material-symbols-outlined notranslate`,{'],
     ['X(wM,{class:Ef([`data-toggle-btn`,t.toggle.classes])', 'Ef([`data-toggle-btn notranslate`,t.toggle.classes])'],
     ['{key:0,class:`data-auto-chip`,title:', 'class:`data-auto-chip notranslate`,'],
     ['{key:1,class:Ef([`data-count`,{"data-count-empty":', 'Ef([`data-count notranslate`,{"data-count-empty":'],

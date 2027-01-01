@@ -64,7 +64,7 @@ export const MUST_MATCH = [
   /\/\*ga-play-first-tap\*\//, // Stories: the first tap on PLAY plays
   /\/\*ga-story-down\*\//, /\/\*ga-story-down-saved\*\//, // a story chapter shows the place it names, also in a returning visitor's saved copy
   /:not\(#gev-stories,#render-failure\)/, // Stories does not hide the engine's own Reload message
-  /material-symbols-outlined notranslate/, /data-toggle-btn notranslate/, /data-auto-chip notranslate/, /data-count notranslate/, // a browser that translates the page leaves icons and ON/OFF alone
+  /ui-icon material-symbols-outlined notranslate/, /data-toggle-btn notranslate/, /data-auto-chip notranslate/, /data-count notranslate/, // a browser that translates the page leaves icons and ON/OFF alone
   /\/\*ga-import-error\*\//, // a file that cannot be read says so on the map
   /\/\*ga-reading\*\//, /\/\*ga-gauge-words\*\//, // a gauge card says Latest observation, not Index, and its label Water level: 4.18 ft
   /\/\*ga-no-welcome\*\//, // nobody gets the welcome card

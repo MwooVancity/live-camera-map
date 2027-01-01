@@ -1,10 +1,96 @@
 # Engine changes waiting on us (auto, ops/deploy/gev-needs.mjs)
-From efff97853 to 4c9cf3304. Rewritten by gev-update on every pin move; open items carry over until our files show them done; plan.md links here.
+From 4c9cf3304 to fa1b31305. Rewritten on every pin move; open items carry over until our files show them done; plan.md links here.
 
 ## Owner (0)
 - nothing
 
-## Claude (1)
-- Claude: new engine source Natural Earth place names (country and sea names in each UI language, from `NAME_<LANG>`; [details](src/data/local_data/natural_earth/README.md#place-names-nameslocalejson)): licence row in data/source-permissions.json, then show it
+## Claude (0)
+- nothing (01-01: licence rows written for the country outlines and the far Space Station model. Auckland cameras: the engine keeps them off and says NZTA's permission is needed, so never set CCTV_AUCKLAND_ENABLED=1 without it; no row, because we neither show nor fetch them)
 
-## Engine change notes (0)
+## Engine change notes (86)
+- 1126-auckland-nzta-cctv: Add the opt-in Auckland NZTA CCTV pack (`CCTV_AUCKLAND_ENABLED=1`),
+- 1912-cctv-hls-session-grant: Require a grant from the camera catalog to open a live HLS session, so a
+- 2076-dialogs-share-one-frame: Data Library, the keys dialog, the data attribution list and the first-run
+- 2078-chips-one-look: Chips and tags share one look: small squared labels in spaced mono capitals,
+- 2081-buttons-named-sizes: Buttons in Data Layers, Visual, Tools and Authoring take four named
+- 2083-icons-not-emoji: Every icon in the interface is a line icon from one set instead of a mix of
+- 2091-forms-one-look: Search boxes, dropdowns and checkboxes look the same everywhere: one
+- 2094-one-on-off: On/off controls follow one rule. Anything you see or hear (layers, Visual,
+- 2097-three-looks: Buttons say what they are: a view's main action is filled cyan (one per
+- 2100-one-panel-header: Every side panel has the same header: one height, one button size and
+- 2103-visual-one-name: The Cockpit's look panel is called Visual, like the main one, and picks a
+- 2106-phone-taps: On a touch screen, buttons, chips, toggles and dropdowns are easier to tap:
+- 2110-colour-tokens: Every interface colour now comes from one palette of 40 named colours,
+- 2123-dialogs-follow-ups: The welcome, Keys, Data Library and data attribution dialogs share the
+- 2127-review-fixes: Visual and Authoring keep their header in place while the settings below it
+- 2650-context-overview-mission-heading: Context no longer says "Nothing selected" above the view when you go to the
+- 2651-voice-in-view-frame: A voice count "in view" counts what is on screen, each record at the place and
+- 2652-coverage-markers-until-in-range: Rail and Transit keep their coverage dots visible and clickable as you zoom
+- 2654-context-cards-stay: Context layer cards keep their places and lists keep their pages as the view
+- 2655-panel-in-view-frame: Context's "In view" count now matches voice and highlights: each record counts
+- 2668-keyless-local-place-names: Without a Google key, a place typed by its local name is found where it is:
+- 2693-area-around-a-point: Coordinates now work where an area is needed: "25.25, 56.62" is a circle of
+- 2700-less-memory-moving: Moving the map makes less garbage in the browser's own memory: the canvas's
+- 2701-directions-terrain-service: Directions' turn dots and A and B letters, and the ground under the camera,
+- 2702-traffic-pass-slices: Dragging the map over a city with Street Traffic on no longer stalls while
+- 2703-satellite-selection: Selecting a satellite no longer slows the globe down: the lists and warnings
+- 2704-traffic-loads-while-moving: Dragging the map with Street Traffic on no longer starts loading roads again
+- 2705-far-station-model: The International Space Station's 3D model takes about 25 MB of graphics
+- 2706-voice-bench-journeys: Add twenty multi-turn journeys to the voice benchmark, for the voice actions and
+- 2708-outline-names-in-other-languages: `aircraft_in_area` counts a place named in another language inside its
+- 2709-chat-outline-note: Chat and voice result cards no longer say "Tracing outlines" for good: the
+- 2710-chat-reads-pointer: "Mark this spot" in typed chat marks the spot under the cursor. Chat counts the
+- 2711-satellite-icons-horizon: Satellite icons make less garbage: the horizon is read once an update for all
+- 2713-auto-quality-large-monitors: Auto graphics quality keeps High on a large monitor of ordinary density (an
+- 2714-chat-duplicate-commands: Show "Fly to Tokyo" and "Show live flights" only once in an empty chat.
+- 2716-host-extension-seams: Added generic host extension seams for `SceneDirector` file/share formats
+- 2717-osm-query-live-layers: Let voice and typed chat ask for mapped places in relation to live layers:
+- 2718-long-runs-still-running: Say that a long analysis is still running, instead of that it timed out, when
+- 2720-weather-canvases: Hold each weather picture once instead of twice on phones and other devices
+- 2721-rtl-units-area: In Arabic and Hebrew the area card of chat and voice, a drawn area's label on
+- 2722-recent-imagery-answer: Asking the assistant for recent imagery now answers with what was found: how
+- 2723-partial-places: A workflow asked for by voice or chat no longer runs on another place when
+- 2724-large-districts: Asked to outline a large city district such as "Hamburg-Mitte", the map draws
+- 2725-place-boundaries: A workflow asked for by a place name runs on the place's boundary instead of
+- 2726-crossed-boundaries: A workflow runs on a place whose mapped boundary crosses itself, such as
+- 2727-app-font-receiver-card: The local receiver's card wears the panels' own colours, buttons and
+- 2728-follow-double-click: A fast double-click on an aircraft or vessel follows it, as two slow clicks
+- 2729-area-within: Directions can also show the area you can reach from one place within 5
+- 2730-lighter-camera-moves: Moving the camera takes less work with many contacts on: choosing labels
+- 2731-run-button-wraps: On an area's page, long translations of Run a workflow here wrap inside the
+- 2732-played-snapshot-parts: Timeline playback can take in each new set of aircraft and vessels over
+- 2733-panels-make-room: On a tablet held upright, the side panel opened last stays and the one on the
+- 2734-voice-answer-overlap: Voice: a question asked while the assistant is still replying is answered once
+- 2735-quake-days-traffic-lights: The assistant can list earthquakes of the last days (up to 30), and find
+- 2736-upcoming-launches: The assistant can list the rocket launches planned for the next days (up to 30) (#2736).
+- 2738-ship-length: The assistant can find ships by length ("the largest ship in view") and show the ones that report no type (#2738).
+- 2739-aircraft-in-view: "What is this plane?" works without selecting it: the assistant names the one nearest the middle of the view (#2739).
+- 2740-planes-and-launch-dates: "What is this plane?" no longer names an airport vehicle or a ground
+- 2741-camera-surface-reach: A renderer can tell a camera controller that no surface is near the eye, so
+- 2742-area-part-counts: What's inside now, on an area's page, marks a count as a part ("23+") when
+- 2743-run-place-name: A run at a place found by its name says that name under its title, with its
+- 2744-small-country-outlines: Monaco, Vatican City, Gibraltar, Nauru, Singapore and eight other small
+- 2745-highlight-flies-in: "Show them on the map" for a named place flies down to it when the view is far
+- 2748-counts-say-their-area: In chat and voice, the model is told to say what area a count over a named
+- 2749-paused-timeline-contacts: Pausing the timeline after a fast play shows the aircraft and vessels of
+- 2750-context-panel-drag: Dragging the map no longer redraws the Context panel every second; the panel
+- 2752-chat-beside-search: Chat opens beside the search bar and level with it, under a left panel that is
+- 2754-highlight-label-lookups: The map runs faster with many contacts highlighted: a contact's record is no
+- 2756-fast-play-loads: Playing the timeline at 60x runs smoother: it loads the map's contacts about
+- 2757-globe-cards-theme: A theme can now change the cards and labels drawn on the globe: their
+- 2758-themes: Three dark themes, opened from a link: `?theme=ember`, `?theme=orchid` and
+- 2759-theme-switch: A theme can change without a reload (`setPageTheme`), and is kept for the next
+- 2761-follow-space-station: Following a space station or a satellite runs smoother (Sameh Khamis,
+- 2762-theme-picker: Choose the color theme on the page: the palette button beside the language
+- 2763-spotlight-in-view: An application's own highlight can cover what the camera shows
+- 2765-picture-overlays-no-count: Sea Marks and Ski Pistes no longer show a count and "never" in Data Layers:
+- 2766-aircraft-type-contradicted: An airliner whose feed calls it a glider is no longer drawn and named as one.
+- 2767-playback-turns: During timeline playback, layers now load their next positions one after
+- 2768-paused-forward-jump: Moving the timeline forward a few minutes while paused now loads the
+- 2769-context-outlines: Context no longer holds the page when the camera comes to rest over a layer
+- 2776-fast-timeline-play: Playing the timeline fast is smoother in busy views, and aircraft and ships
+- 2777-theme-button-visual-icon: The Visual panel has a sliders icon. The palette icon now marks only the color
+- 2778-area-first-point-chat-count: A click on an area's first point closes the area, where it added a second
+- 2780-fires-while-playing: The page freezes for about half as long when new fires arrive while the
+- 2782-selected-fire-while-playing: The page also freezes for less time when new fires arrive while the timeline
+- 2783-fires-in-a-closer-view: The page no longer freezes as an application that draws the fires itself asks

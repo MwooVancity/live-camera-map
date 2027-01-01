@@ -545,14 +545,14 @@
     },
     {
       "id": "nasa-3d-resources-public-models-iss-glb",
-      "name": "NASA 3D Resources (public/models/iss.glb)",
+      "name": "NASA 3D Resources (public/models/iss.glb, iss-far.glb)",
       "section": "Live sources (fetched at runtime — not stored in this repo)",
       "folder": "",
       "licence": "NASA media, not subject to copyright in the United States; NASA's Images and Media Usage Guidelines (https://www.nasa.gov/nasa-brand-center/images-and-media) ask that use not imply endorsement and that the insignia not be used; the model's textures carry the NASA insignia and the ESA, Columbus, JAXA and Nanoracks marks as flown on the station, kept to show it as it is, implying no endorsement by NASA or any partner",
       "commercialStatus": "allowed_per_doc",
       "statusReason": "doc names a permissive licence",
       "attribution": "\"ISS model: NASA 3D Resources\"",
-      "provenance": "gev/DATA_SOURCES.md:37",
+      "provenance": "gev/DATA_SOURCES.md:39",
       "reviewedAt": "2026-11-22",
       "reviewedBy": "claude-doc-parse",
       "needsHumanReview": true,
@@ -561,7 +561,7 @@
       "metadataPermission": {
         "status": "allowed",
         "quote": "NASA media, not subject to copyright in the United States; NASA's Images and Media Usage Guidelines (https://www.nasa.gov/nasa-brand-center/images-and-media) ask that use not imply endorsement and that the insignia not be used; the model's textures carry the NASA insignia and the ESA, Columbus, JAXA and Nanoracks marks as flown on the station, kept to show it as it is, implying no endorsement by NASA or any partner",
-        "url": "gev/DATA_SOURCES.md:37"
+        "url": "gev/DATA_SOURCES.md:39"
       },
       "imagePermission": {
         "status": "unverified",
@@ -11422,7 +11422,7 @@
       "folder": "geoboundaries/",
       "licence": "Per outline: ODbL 1.0 (OpenStreetMap; Urban Redevelopment Authority, Singapore), CC BY 4.0 or public domain, via geoBoundaries gbOpen ADM0, commit 9469f09; simplified",
       "commercialStatus": "allowed_per_doc",
-      "statusReason": "doc names a permissive licence",
+      "statusReason": "ODbL 1.0 (share-alike, credit), CC BY 4.0 (credit) and public domain, per outline; list read 2027-01-01 in the engine's geoboundaries/README.md",
       "attribution": "geoBoundaries; © OpenStreetMap contributors (shared credit); Simple Maps",
       "provenance": "gev/DATA_SOURCES.md:494",
       "reviewedAt": "2027-01-01",
