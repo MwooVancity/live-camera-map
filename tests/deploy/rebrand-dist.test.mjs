@@ -1115,6 +1115,9 @@ test('the slide follows only the thing whose card is open, in the same frame', a
     player = true; assert.equal(await at(thing('radio', 'selected:nrj', 90.4)), '90px', 'the station playing in the open panel');
     writes.length = 0; await at(thing('radio', 'selected:nrj', 90)); assert.deepEqual(writes, [], 'nothing written while nothing moves');
     for (const away of [-361, 12663]) assert.equal(await at(thing('radio', 'selected:nrj', away)), undefined, 'a station far off the screen');
+    assert.equal(await at(plane, thing('radio', 'selected:nrj', 288)), '288px', 'the player showing: the station, not a plane followed earlier');
+    assert.equal(await at(thing('radio', 'bbc', 500, {}), thing('radio', 'selected:nrj', 288)), '288px', 'the chosen station, not one beside it');
+    open('cctv', 'tfl-1'); assert.equal(await at(thing('cctv-projection', 'tfl-1', 410), thing('radio', 'selected:nrj', 288)), '410px', 'a camera: its label has no prefix of its own'); open(null);
     // the two names as the engine writes them, read on the built map 01-01
     for (const [layer, id, source, label] of [['earthquakes', 'us7000u9qv', 'earthquake-card', 'earthquake-card:us7000u9qv'], ['news', 'news-report:gdelt-13', 'news', 'selected-report:gdelt-13'], ['local-firms', 'firms:10.6:20.0:17:N21', 'firms', 'selected-fire:firms:10.6:20.0:17:N21'],
       ['ais-live-vessels', '244370000', 'ais-live-vessels', 'vessel:244370000'], ['bikeshare', 'nyc:39f7', 'bikeshare-selected', 'nyc:39f7'], ['s2-ghostmaps', 'cip:4d456218', 's2-ghostmaps', 'ghostmaps-card:cip:626']]) {
