@@ -99,6 +99,9 @@ function configDifferences() {
   if (read('ops/deploy/map.Dockerfile').includes('visitor-limit.mjs /app')) out.push('fix:visitor-limit');
   if (read('ops/deploy/visitor-limit.mjs').includes('[VIDEO_FILE, moreVideo]')) out.push('fix:camera-video-places');
   if (/ga-iss/.test(rebrand('function u(e,t,r){if(!r||t.length<2||t.startsWith(`>`))return e;')) && / gaIss&&/.test(rebrand('.filter(e=>{var t;return((t=e.identity)==null?void 0:t.layerId)===`military-installations`&&r(e.label)})'))) out.push('fix:search-iss');
+  if (rebrand(':L.value===`stalled`?`stalled`:`loading`').includes('ga-late')) out.push('fix:camera-says-no-picture');
+  if (rebrand('[t.name,t.englishName].join(` `)').includes('ga-list-words')) out.push('fix:layer-list-words');
+  if (rebrand('p.skipLabel=d||C&&!o,r[i++]=p};if(C){').includes('ga-no-fire-wall')) out.push('fix:no-wall-of-fire-brackets');
   if (rebrand('.liveRun(`directions`)&&(h().catch(()=>{}),e.origin===`voice`&&o())').includes('ga-directions-form') || LAYER_CHECK_CSS.includes('[data-place-picking]')) out.push('fix:directions-form');
   if (rebrand('async suggest(a,{signal:o}={}){').includes('ga-coordinates')) out.push('fix:directions-coordinates');
   if (rebrand('o=Math.max((r.north-r.south)*K,e*K*t)}else{').includes('ga-route-in-view')) out.push('fix:route-in-view');
@@ -165,7 +168,7 @@ test('R1 + R2: every difference from the engine is listed, none stale', () => {
 });
 test('our own changes on top of the engine only go down (Mike 12-30: stay close to the repo): one in, one out; lower the number when one is deleted, never raise it', () => {
   const ours = Object.values(listed).filter((d) => ['broken', 'owner', 'brand'].includes(d.reason)).length;
-  assert.equal(ours, 89); // 01-01: +1, more than two cameras play at once for all visitors (Mike is told). 01-01: +4: ISS in the search, months-old floods called current, Monaco shown as empty sea, all visitors on one allowance (Mike is told). 01-01: -1, the engine backs its credit line itself. the reason of each one stands in data/engine-differences.json. Batch 7, 12-31: +1, a tapped group of air quality dots comes apart (nothing dead left to pay with, Mike is told). 12-31: +1, the bar of a docked camera is whole on a phone (the same). 12-31: +1, NASA's live video plays again (the same). 12-31: +2, a place picked in the search has a pin and its streets round it, a picked plane is on the screen (the same)
+  assert.equal(ours, 92); // 01-01, batch 12: +3: a camera without a picture says so, the layer list knows everyday words, no wall of brackets over the fires (each a fault of the repo a visitor meets within ten seconds; Mike is told). 01-01: +1, more than two cameras play at once for all visitors (Mike is told). 01-01: +4: ISS in the search, months-old floods called current, Monaco shown as empty sea, all visitors on one allowance (Mike is told). 01-01: -1, the engine backs its credit line itself. the reason of each one stands in data/engine-differences.json. Batch 7, 12-31: +1, a tapped group of air quality dots comes apart (nothing dead left to pay with, Mike is told). 12-31: +1, the bar of a docked camera is whole on a phone (the same). 12-31: +1, NASA's live video plays again (the same). 12-31: +2, a place picked in the search has a pin and its streets round it, a picked plane is on the screen (the same)
 });
 test('every refused camera prefix is one the engine makes, and the engine has no camera of 511WI or 511 Alaska (both forbid it)', () => {
   const engine = [...files('gev/server/providers/cctv/'), 'gev/server/providers/cctv.js'].map(read).join('\n');

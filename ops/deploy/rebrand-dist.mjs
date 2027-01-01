@@ -105,7 +105,8 @@ export const SIDEWAYS_FIXES = '@media (max-height:500px) and (pointer:coarse){bo
 // 12-30: the plane and Space Station views showed keyboard help on a phone, with RESET / EXIT printed over the map credit and the compass: no help, the buttons in its place, the credit on the bottom edge.
 // The launch replay's caption stuck out past the screen and made the whole page wider than the phone, also after Close: it is cut at the map's edge.
 // 12-31: sideways, DISPLAY and RADIO lay over the Space Station's LIVE VIDEO box, its Play button under them. While that page is open the box has the whole height; any other page, or folding it, brings the two back.
-export const PHONE_BRIDGE = 'body.mobile-shell #cesiumContainer{overflow:clip}@media (max-width:720px),(max-height:500px) and (pointer:coarse){body.cockpit-mode .cockpit-help{display:none!important}body.cockpit-mode:not(.cockpit-bridge) #gev-credits{bottom:max(6px,env(safe-area-inset-bottom))!important}}@media (max-width:720px){body.cockpit-mode:not(.cockpit-bridge) #view-switcher{left:12px;bottom:34px;transform:none}}@media (max-width:720px),(max-height:500px) and (pointer:coarse){body.cockpit-bridge :is(.cockpit-help,#cockpit-utility-controls,#cockpit-speed-rim,#cockpit-signal-stream,.cockpit-horizon-guide,#cockpit-compass-tape,.cockpit-compass-marker,.cockpit-position-readout,.cockpit-visor-status){display:none!important}body.cockpit-bridge #gev-credits{bottom:max(6px,env(safe-area-inset-bottom))!important;max-width:calc(100vw - 3rem)!important}}@media (max-width:720px){body.cockpit-bridge .cockpit-compass{translate:0 -40px}}@media (max-height:500px) and (pointer:coarse){body.cockpit-mode:has(#cockpit-signal-stream[data-brief-page="live"][data-collapsed="false"]) #cockpit-utility-controls{display:none!important}body.cockpit-mode #cockpit-signal-stream[data-brief-page="live"][data-collapsed="false"]{bottom:12px;max-height:calc(100dvh - 24px)}}';
+// 01-01: satellite names shone through the Space Station's data card (68% dark glass), line over line: on a phone its ground is solid.
+export const PHONE_BRIDGE = '@media (max-width:720px),(max-height:500px) and (pointer:coarse){#cockpit-orbital-readout{background:#05080c!important}}body.mobile-shell #cesiumContainer{overflow:clip}@media (max-width:720px),(max-height:500px) and (pointer:coarse){body.cockpit-mode .cockpit-help{display:none!important}body.cockpit-mode:not(.cockpit-bridge) #gev-credits{bottom:max(6px,env(safe-area-inset-bottom))!important}}@media (max-width:720px){body.cockpit-mode:not(.cockpit-bridge) #view-switcher{left:12px;bottom:34px;transform:none}}@media (max-width:720px),(max-height:500px) and (pointer:coarse){body.cockpit-bridge :is(.cockpit-help,#cockpit-utility-controls,#cockpit-speed-rim,#cockpit-signal-stream,.cockpit-horizon-guide,#cockpit-compass-tape,.cockpit-compass-marker,.cockpit-position-readout,.cockpit-visor-status){display:none!important}body.cockpit-bridge #gev-credits{bottom:max(6px,env(safe-area-inset-bottom))!important;max-width:calc(100vw - 3rem)!important}}@media (max-width:720px){body.cockpit-bridge .cockpit-compass{translate:0 -40px}}@media (max-height:500px) and (pointer:coarse){body.cockpit-mode:has(#cockpit-signal-stream[data-brief-page="live"][data-collapsed="false"]) #cockpit-utility-controls{display:none!important}body.cockpit-mode #cockpit-signal-stream[data-brief-page="live"][data-collapsed="false"]{bottom:12px;max-height:calc(100dvh - 24px)}}';
 // Screen readers: the dock had a label but no role, and the Context title skipped a heading level (attribute only, so its style stays).
 BRAND.push([/\{id:(["'`])command-dock\1,class:(["'`])ui-scroll\2,/g, '$&role:$1group$1,']);
 BRAND.push([/\{class:(["'`])view-context__title(?: view-context__title--place)?\1(?=\})/g, '$&,"aria-level":$12$1']);
@@ -284,7 +285,7 @@ BRAND.push(
   [/(===(["'`])NO FIX\2\?(?:[\w$]+\()?|"no-fix":(?:[\w$]+\(|\{icon:(["'`])location_off\3,label:\(\)=>[\w$]+\())(["'`])No recent fix\4/g, '$1$4Waiting for update$4/*ga-one-report*/'],
   // on a phone a long line keeps only its first whole part: one line more and the label no longer fits above the credit line, and the engine flips it under Close and the top buttons
   [/(id:String\([\w$]+\),position:[^{}]*?title:([\w$]+)\.title,details:\2\.details)(?=,accent:[\w$]+,interactive:!1,anchorRadiusPx:9)/g, '$1.flatMap((l)=>[...l.replace(" · depth not in the feed","").matchAll(/(.{1,36}|.+?)(?: · |$)/g)].map((m)=>m[1]).slice(0,globalThis.document?.body.classList.contains("mobile-shell")?1:9))/*ga-whole-lines*/'],
-  [/(id:([\w$]+)\.label\|\|\2\.id\|\|[\w$]+\.key,label:\2\.label)\|\|null/g, '$1||$2.id||null/*ga-vehicle-number*/'],
+  [/(id:([\w$]+)\.label\|\|\2\.id\|\|[\w$]+\.key,label:\2\.label)\|\|null/g, '$1||String($2.id??"").replace(/^[a-z]{3}:vehicleref:/i,"")||null/*ga-vehicle-number*/'],
 );
 // FLY TO on a shipwreck stopped 4 km from it: nothing but blue. From 120 km (the engine's own distance for an earthquake) the coast is in the picture.
 BRAND.push([/(sighting:5e3,shipwreck:)4e3(?=,)/g, '$112e4/*ga-wreck-coast*/']);
@@ -382,6 +383,45 @@ BRAND.push([/(\.gev-view ?> ?:not\(#cesiumContainer\):not\(#gev-stories)(?=\))/g
 // 12-31: a page translated by the browser (a visitor whose language the map does not have) also translated the icons, which are written as words: VIDEO CAMERA lay in big letters over the menu.
 // And the browser swaps the text for its own copy, so the ON/OFF, AUTO and count of a layer row stayed at what they said before the tap: a layer that was on read OFF. The browser now leaves all of these alone.
 BRAND.push([/(\bclass:(?:[\w$]+\(\[)?(["'`])(?:[\w-]+ )*material-symbols-outlined)(?=\2)/g, '$1 notranslate'], [/(\bclass:(?:[\w$]+\(\[)?(["'`])data-(?:toggle-btn|auto-chip|count))(?=\2)/g, '$1 notranslate']);
+// 01-01, batch 12: what a visitor complains about within ten seconds. Each is a fault of the repo; check-built-map.mjs stops the build unless every one of these matched exactly once.
+// 1 (gev/src/ui/cctvVideo.js paint): only a video that HAS played could be called stalled, so a camera that sends nothing said "Acquiring frame..." for a minute without a word. After the engine's own 15 seconds it now says so and keeps trying.
+// It may be the camera, or the two videos the server plays at once are both taken: the words must be true for both, so never "down" or "offline". Its own state, not "stalled": that means a picture is drawn, and a pin would save the black.
+// And a playing video is LIVE: the server's note from the failed try before it ("FALLBACK · DEGRADED") is old by then.
+export const LATE_VIDEO = [
+  [/([\w$]+)\((["'`])waiting\2\)\),([^]{0,900}?\}else )([\w$]+)===\2playing\2&&([\w$]+)-([\w$]+)>=([\w$]+)&&\1\(\2stalled\2\);/g,
+    '$4==="late"||$1("waiting")),$3$4==="playing"?($1.gaSince=0,$5-$6>=$7&&$1("stalled")):$4==="waiting"&&$5-($1.gaSince||=$5)>=$7&&$1("late")/*ga-late*/;'],
+  [/(if\(([\w$]+)&&)(([\w$]+)===(["'`])stalled\5)(\)return\{label:([\w$]+)\(\5VIDEO · STALLED\5\)[^]{0,400}?)(if\([\w$]+\(([\w$]+)\)\)return\{label:`\$\{([\w$]+)\(\5fallback\5\)\} · \$\{([\w$]+)\()/g,
+    '$1($3||$4==="late")$6if($2&&$9.sourceKind==="fallback")return{label:$10("live")+" · "+$11("ok"),state:"ready"}/*ga-late-badge*/;$8'],
+  [/(&&([\w$]+)\.value!==(["'`])playing\3&&\2\.value!==\3stalled\3\)[^]{0,6000}?:)(([\w$]+\([\w$]+\))\(\3Acquiring frame…\3\))/g, '$1$2.value==="late"?$5("{reason} — retry pending",{reason:$5("Frame unavailable")})/*ga-late-words*/:$4'],
+  [/(:([\w$]+)\.value===(["'`])stalled\3\?\3stalled\3:)(?=\3loading\3)/g, '$1$2.value==="late"?"failed"/*ga-late-docked*/:'],
+];
+// 2 (gev/src/ui/layerFinderFilter.js filterLayerRows): the layer list looked only at its own names, so rocket, launch and cctv found nothing and ship found Shipwrecks. It now also reads the words the big search box already knows, plus a few it did not.
+export const LAYER_WORDS = [
+  [/(=)(Object\.freeze\(\{)(?=plane:\[(["'`])flights\3\],)/g, '$1globalThis.gaWords=$2cctv:["cctv"],airplanes:["flights"],jamming:["gnss-integrity"],"gps jamming":["gnss-integrity"],/*ga-words*/'],
+  [/\[([\w$]+)\.name,\1\.englishName\](?=\.join\()/g, '[$1.name,$1.englishName,...Object.keys(globalThis.gaWords??{}).filter(gaWord=>gaWords[gaWord].includes($1.id))/*ga-list-words*/]'],
+];
+// 12 (gev/src/layers/firms/queries.js): hundreds of red DETECT brackets over Africa or Siberia hid the fires. The engine leaves them out above 3,000 km, "without carpeting Africa"; now at every height. Glow, the cards with MW, and the bracket of a chosen or spotlit fire stay.
+export const NO_FIRE_WALL = [
+  [/if\([\w$]+\)(?=return [\w$]+\(\),null;let [\w$]+=Number\.isFinite\([\w$]+\.maxCount\)\?[^;]{0,80},[\w$]+=Number\.isFinite\([\w$]+\.ahead\))/g, 'if(!0/*ga-no-fire-walk*/)'],
+  [/(\.skipLabel=[\w$]+\|\|([\w$]+)&&![\w$]+,[^{}]{0,40}\};)if\(\2\)(?=\{)/g, '$1if(!0/*ga-no-fire-wall*/)'],
+];
+// 8 (gev/src/layers/weather/index.js): Satellite clouds opened on North America, a rectangle with straight cut edges and nothing for the rest of the world. It opens on Global now; its own chip, heading and time still say hourly, 2 to 3 hours late.
+// The saved state starts there too, by the engine's own absentValue: a link from before, which names no region, still opens North America, and a new one says which.
+BRAND.push([/((["'`])lightning\2:\2clouds)-regional\2(?=[,;])/g, '$1$2/*ga-clouds-global*/'],
+  [/(\((["'`])product\2,\2p\2,\2clouds)-regional\2(,\[\2clouds\2,\2clouds-regional\2\],\{[^{}]*\})(?=\))/g, '$1$2$3,{absentValue:"clouds-regional"}/*ga-clouds-links*/']);
+// 3 (gev/src/data/transitFeeds.js, layers/rail, data/transitPolicy.js): a Norwegian line read VYG:Line:R31, its bus VYX:VehicleRef:5309380, a train 518-2027-01-01, a bus "stopped at stop 70081". The code before the line and the date after the number go. The stop's number goes too: the card under it says "Stopped at a stop", and no city gives us names.
+// 4: the label gave the heading the vehicle reported (175), the card the way it is drawn (210). One heading, the card's.
+export const PLAIN_VEHICLES = [
+  [/(if\(!([\w$]+)\|\|typeof\([^)]*\.routeLabel\)!=(["'`])function\3\)return )\2;/g, `$1$2?.replace?.(/^[a-z]{3}:line:/i,"")??$2/*ga-plain-line*/;`],
+  [/(if\(typeof ([\w$]+)!=(["'`])string\3\|\|!\2\.includes\(\3_\3\)\)return )\2(?=;let [\w$]+=\/\^\[A-Z\]\{2,4\}_)/g, `$1$2?.replace?.(/^[a-z]{3}:line:/i,"")??$2/*ga-plain-rail-line*/`],
+  [/(name:)(([\w$]+)\(([\w$]+)\.label\)\|\|\3\(\4\.id\)\|\|null),route:(\3\(\4\.routeId\))(?=,headsign:)/g, `$1($2)?.replace(/-\\d{4}-\\d\\d-\\d\\d$/,"")??null,route:$5?.replace(/^[a-z]{3}:line:/i,"")??null/*ga-plain-train*/`],
+  [/(\{vehicle:)([\w$]+)\.id(\}\)\}\$\{\2\.label&&\2\.label!==\2\.id\?)/g, `$1String($2.id).replace(/^[a-z]{3}:vehicleref:|-\\d{4}-\\d\\d-\\d\\d$/gi,"")/*ga-plain-id*/$3`],
+  [/return ([\w$]+)\.stopId(?=\?\1\.status===(["'`])STOPPED_AT\2\?[\w$]+\(\2Last report: stopped)/g, 'return !1/*ga-no-stop-number*/'],
+  [/Number\.isFinite\([\w$]+\.bearing\)(?=&&[\w$]+\.push\([\w$]+\((["'`])reported hdg )/g, '!1/*ga-one-heading*/'],
+];
+// 11 (gev/src/voice/gevActions.js flyToLocation): a coordinate typed in the search was shown from 170 m up, over a smeared photo. It is shown from 1 km away now, as a picked place is (ga-place-range).
+BRAND.push([/(\{range:([\w$]+)\|\|)250(,pitch:-35,heading:0,buildingHeight:0,[^]{0,300}?rangeM:Math\.round\(\2\|\|)250(?=\))/g, '$11e3$31e3/*ga-typed-range*/']);
+BRAND.push(...LATE_VIDEO, ...LAYER_WORDS, ...NO_FIRE_WALL, ...PLAIN_VEHICLES);
 // 12-31: in a plane or ship ride on a window 1200 px or wider the engine moved its clock and position up, onto its own VIEW and ALT lines. Those now stand above them.
 export const RIDE_CORNER = '@media (min-width:1200px){body.cockpit-mode:has(.cockpit-position-readout) #intel-hud .hud-bottom-right{bottom:max(94px,min(11vh,118px) - 20px)!important}}';
 export function rebrand(text) { return BRAND.reduce((s, [re, to]) => s.replace(re, to), text); }

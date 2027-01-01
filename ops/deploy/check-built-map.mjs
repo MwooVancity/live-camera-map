@@ -74,6 +74,8 @@ export const MUST_MATCH = [
   /\/\*ga-no-welcome\*\//, // nobody gets the welcome card
   /inline:!0\}\/\*ga-osm-inline\*\//, // the OpenStreetMap credit is on the map line in the Streets view
 ];
+// batch 12 (01-01): each of these must have matched exactly once; twice means it also changed something it was not written for
+export const ONCE = ['late', 'late-badge', 'late-words', 'late-docked', 'words', 'list-words', 'no-fire-walk', 'no-fire-wall', 'clouds-global', 'clouds-links', 'plain-line', 'plain-rail-line', 'plain-train', 'plain-id', 'no-stop-number', 'one-heading', 'typed-range'].map((n) => `/*ga-${n}*/`);
 // the old name with any apostrophe (plain, escaped, curly, HTML entity), as written or in capitals; ids such as gods-eye-view stay
 const OLD_NAME = /(?:God|GOD)(?:'|\\'|’|\\u2019|&(?:#39|#x27|#8217|#x2019|apos|rsquo);)[sS] (?:Eye|EYE)/;
 export const MUST_NOT = [OLD_NAME, 'GEV news', 'Regional sample · 250 nm radius', 'or ask the map', 'Blue Bikes', 'maximum-scale=1"', 'add TomTom key for live")', 'add TomTom key for live`)', /["'`]LOAD FAILED["'`]/, 'GitHub {commit} · {message}'];
@@ -100,11 +102,11 @@ export function problems(dir) {
   const all = readdirSync(dir, { recursive: true }).map(String).filter((f) => /\.(html|js|css|json|webmanifest)$/.test(f) && !/^cesium|LICENSE/i.test(f)).map((f) => readFileSync(join(dir, f), 'utf8')).join('\n');
   const logo = join(dir, 'logo.svg'), ours = new URL('../../site/public/logo.svg', import.meta.url);
   const badLogo = existsSync(logo) && readFileSync(logo).equals(readFileSync(ours)) ? [] : ['our logo.svg is not in the built map'];
-  return [...badLogo, ...MUST_MATCH.filter((r) => !r.test(all)).map((r) => `missing from the built map: ${r}`), ...MUST.filter((s) => !all.includes(s)).map((s) => `missing from the built map: ${s}`), ...MUST_NOT.filter((s) => (s.test ? s.test(all) : all.includes(s))).map((s) => `still in the built map: ${s}`)];
+  return [...badLogo, ...MUST_MATCH.filter((r) => !r.test(all)).map((r) => `missing from the built map: ${r}`), ...ONCE.filter((s) => all.split(s).length !== 2).map((s) => `in the built map ${all.split(s).length - 1} times, must be once: ${s}`), ...MUST.filter((s) => !all.includes(s)).map((s) => `missing from the built map: ${s}`), ...MUST_NOT.filter((s) => (s.test ? s.test(all) : all.includes(s))).map((s) => `still in the built map: ${s}`)];
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const bad = [...problems(process.argv[2]), ...missingTargets(process.argv[2])];
-  console.log(bad.join('\n') || `built map: all ${MUST.length + MUST_MATCH.length + MUST_NOT.length + 1} checks pass`);
+  console.log(bad.join('\n') || `built map: all ${MUST.length + MUST_MATCH.length + ONCE.length + MUST_NOT.length + 1} checks pass`);
   process.exitCode = bad.length ? 1 : 0;
 }
