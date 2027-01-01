@@ -29,7 +29,7 @@ function configDifferences() {
   if (sidewaysPhone('@media (max-width: 720px){') !== '@media (max-width: 720px){') out.push('fix:sideways-phone');
   if (SIDEWAYS_FIXES.includes('--mobile-sheet-max-height')) out.push('fix:sideways-layer-list');
   if (SIDEWAYS_FIXES.includes('has-results')) out.push('fix:sideways-search');
-  if (SIDEWAYS_FIXES.includes('.locale-picker-popup{') && SIDEWAYS_FIXES.includes('#hStories{')) out.push('fix:sideways-menus');
+  if (SIDEWAYS_FIXES.includes('.corner-picker-popup{') && SIDEWAYS_FIXES.includes('#hStories{')) out.push('fix:sideways-menus');
   if (PHONE_BRIDGE) out.push('fix:phone-bridge-view');
   if (rebrand('if(!l.value||c.contains(P.target))return;e.clearSightingSelection()}').includes('ga-animal-kept')) out.push('fix:animal-card-kept');
   if (PHONE_HELP_JS.includes('ga-in-sight') || BRAND.some(([, to]) => String(to).includes('ga-list-stays'))) out.push('fix:radio-missions-in-sight');

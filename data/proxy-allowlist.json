@@ -482,7 +482,7 @@
     },
     {
       "id": "launches",
-      "pattern": "^/api/launches(\\?.*)?$",
+      "pattern": "^/api/launches(/upcoming)?(\\?.*)?$",
       "probe": "/api/launches",
       "expect": [
         200,

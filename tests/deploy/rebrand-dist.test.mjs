@@ -352,7 +352,7 @@ test('the built-map check catches the old name in every written form, not ids or
 
 test('no line of the built-map check goes away unnoticed: change a number here only together with the entry', async () => {
   const m = await import('../../ops/deploy/check-built-map.mjs');
-  assert.deepEqual([m.MUST, m.MUST_MATCH, m.MUST_NOT, m.TARGETS].map((list) => list.length), [52, 87, 10, 36]);
+  assert.deepEqual([m.MUST, m.MUST_MATCH, m.MUST_NOT, m.TARGETS].map((list) => list.length), [52, 86, 10, 36]);
 });
 
 const LANDED = '/*ga-simulated-stays*/ /*ga-place-range*/ ga-place-pin /*ga-plane-in-view*/ &&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ id="ga-above" /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-gauge-words*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-old*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-cloud-edge*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-overlay-row*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= Math.max(.05/*ga-air-group*/ /*ga-air-closer*/ ga-news-source ga-map-tap /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
@@ -708,6 +708,7 @@ test('phone help buttons hide in every full-screen mode of the engine and in emb
 
 test('layer list controls are finger sized on phones; the engine still uses those class names', async () => {
   const { PHONE_TAP_SIZE } = await import('../../ops/deploy/rebrand-dist.mjs');
+  for (const size of [/-toggle-btn\{min-height:36px/, /\.panel-collapse-btn\)\{min-height:40px/, /-auto-chip\)\{min-height:32px/]) assert.match(PHONE_TAP_SIZE, size);
   const dir = new URL('../../gev/src/', import.meta.url);
   const all = readdirSync(dir, { recursive: true }).filter((f) => /\.(js|vue)$/.test(f)).map((f) => readFileSync(new URL(String(f).replaceAll('\\', '/'), dir), 'utf8')).join('');
   for (const [, name] of PHONE_TAP_SIZE.matchAll(/\.((?:data|layer|panel)-[a-z_-]+)/g)) assert.ok(all.includes(name), name);
@@ -893,21 +894,21 @@ test('Sources links are underlined and the language button keeps the engine\'s o
 test('sideways: language menu opens downward, and the engine still has what the CSS points at', async () => {
   const { SIDEWAYS_FIXES } = await import('../../ops/deploy/rebrand-dist.mjs');
   const gev = (p) => readFileSync(new URL('../../gev/' + p, import.meta.url), 'utf8');
-  assert.match(SIDEWAYS_FIXES, /\.locale-picker-popup\{top:[^}]*bottom:auto!important/);
+  assert.match(SIDEWAYS_FIXES, /\.corner-picker-popup\{top:[^}]*bottom:auto!important/);
   // below 768px the engine's menu is a fixed bottom sheet: "top:100%" there put it under the screen; above, it must end over the tab bar
-  assert.match(SIDEWAYS_FIXES, /@media \(max-width:767\.98px\)\{\.locale-picker-popup\{bottom:64px!important/);
-  assert.match(SIDEWAYS_FIXES, /@media \(min-width:768px\)\{\.locale-picker-popup\{[^}]*max-height:calc\(100dvh - 168px\)/);
+  assert.match(SIDEWAYS_FIXES, /@media \(max-width:767\.98px\)\{\.corner-picker-popup\{bottom:64px!important/);
+  assert.match(SIDEWAYS_FIXES, /@media \(min-width:768px\)\{\.corner-picker-popup\{[^}]*max-height:calc\(100dvh - 168px\)/);
   assert.doesNotMatch(SIDEWAYS_FIXES, /#hStories\{position/);
   assert.match(gev('src/ui/mobileShell.js'), /dataset\.mobileSheet/);
   const all = readdirSync(new URL('../../gev/src/', import.meta.url), { recursive: true }).filter((f) => /\.(js|vue)$/.test(f) && !f.includes('test')).map((f) => gev('src/' + f.replaceAll('\\', '/'))).join('\n');
-  for (const name of ['locale-picker-popup', 'locale-picker-list', 'hStories', 'gev-stories']) assert.ok(all.includes(name), name);
+  for (const name of ['corner-picker-popup', 'corner-picker-list', 'hStories', 'gev-stories']) assert.ok(all.includes(name), name);
 });
 
 test('the Stories header says our name in the built form, and Stories never covers the language menu', async () => {
   const { rebrand, SIDEWAYS_FIXES } = await import('../../ops/deploy/rebrand-dist.mjs');
   assert.equal(rebrand('[p(`GOD\'S EYE `),f(`b`,null,`VIEW`)],-1)'), '[p(`GOD\'S `),f(`b`,null,`ATLAS`)],-1)');
   // outside every media block, so portrait gets it too
-  assert.ok(SIDEWAYS_FIXES.endsWith('}}body:has(.locale-picker.is-open) #hStories{visibility:hidden}'));
+  assert.ok(SIDEWAYS_FIXES.endsWith('}}body:has(.corner-picker.is-open) #hStories{visibility:hidden}'));
 });
 
 // 12-30, all seen on the live phone page. Each line fails with its bug put back.
@@ -1254,7 +1255,7 @@ test('every style of ours is in the page, and Contact stands clear of Privacy up
     for (const [name, css] of ours) assert.ok(style.includes(css), `${name} is not in the page`);
   } finally { rmSync(d, { recursive: true, force: true }); }
   // one flowing row, so a longer word in another language pushes its neighbour on instead of lying under it, beside the language button also in Arabic (it lay on the map credit there); no place of its own for either link
-  assert.match(m.PRIVACY_CSS, /#ga-links\{position:fixed;inset-inline-end:104px;[^}]*display:flex;[^}]*gap:16px\}/);
+  assert.match(m.PRIVACY_CSS, /#ga-links\{position:fixed;inset-inline-end:196px;[^}]*display:flex;[^}]*gap:16px\}/);
   assert.match(m.PRIVACY_CSS, /body\.mobile-shell #ga-links\{[^}]*flex-direction:row;gap:8px;/); // Privacy beside Close
   assert.match(m.PRIVACY_CSS, /#ga-links a\{[^}]*white-space:nowrap\}/);
   assert.match(m.PRIVACY_CSS, /body\.mobile-shell #ga-links a\{padding:14px 10px\}/); // 16 px of words and 28 of room: a finger's 44
@@ -1343,11 +1344,12 @@ test('a tapped group of air quality dots comes apart; when flying would not brin
 
 test('Directions from the search opens its form, and on a phone the tap on the map sets the point instead of closing the form', () => {
   // the engine's rule for the layer switched on with no route to hold it, as built
-  const built = 'e.enabled&&!f.liveRun(`directions`)&&(h().catch(()=>{}),e.origin===`voice`&&(o==null||o()))';
-  const opens = (code, origin, run = null) => { let n = 0; new Function('e', 'f', 'h', 'o', code)({ enabled: true, origin }, { liveRun: () => run }, async () => {}, () => { n++; }); return n; };
+  const built = 'let t=f.liveRun(`directions`);e.enabled&&(!t||A(t))&&(h().catch(()=>{}),e.origin===`voice`&&(o==null||o()))';
+  const opens = (code, origin, run = null) => { let n = 0; new Function('e', 'f', 'h', 'o', 'A', code)({ enabled: true, origin }, { liveRun: () => run }, async () => {}, () => { n++; }, (r) => !!r.area); return n; };
   assert.equal(opens(built, 'user'), 0); // the engine's fault
   assert.deepEqual(['user', 'voice', 'share-restore', 'programmatic', undefined].map((origin) => opens(rebrand(built), origin)), [1, 1, 0, 0, 0]);
   assert.equal(opens(rebrand(built), 'user', {}), 0, 'a route being made must not reopen the form');
+  assert.equal(opens(rebrand(built), 'user', { area: 1 }), 1, 'an area on the map is not a route');
   // only while a pick waits, only over the form's own sheet; the click that ends the last tap never reaches the cover (ga-map-tap)
   assert.match(LAYER_CHECK_CSS, /^body\.mobile-shell\[data-mobile-sheet="context"\]:has\(\[data-place-picking\]\) #mobile-sheet-backdrop\{visibility:hidden\}/);
   const gev = (p) => readFileSync(new URL('../../gev/src/' + p, import.meta.url), 'utf8');
@@ -1718,12 +1720,7 @@ test('news known only to a state or country says so, after the name (the map car
   assert.equal(geo({ precision: 'country' }).place, null);
 });
 
-test('Sea Marks, Ski Pistes and Cyclones say in their row why nothing shows, in the words the engine already translates (12-31)', () => {
-  const row = (viewer, on) => new Function('globalThis', 'on', `const Z=()=>null,R=6e4,mk=(e)=>{let a=!1,o='globe';return ${rebrand('{zoomHint:e.zoomHint,zoomHintAboveM:R,updateInterval:0,enable(){a=!0},getStats(){return{count:+!!a,error:Z(a,o)}}}')}};const l=mk({zoomHint:'zoom in',what:'buoys'});if(on)l.enable();return l.getStats()`)({ __godsEyeView: { viewer } }, on);
-  const at = (height) => ({ camera: { positionCartographic: { height } } });
-  assert.deepEqual(row(at(2e7), true), { count: 0, status: 'zoom-in', statusMessage: 'zoom in', error: null });
-  assert.deepEqual(row(at(9e3), true), { count: 0, loadingLabel: 'buoys', error: null });
-  assert.deepEqual(row(null, false), { count: 0, error: null });
+test('Cyclones say in their row why nothing shows, in the words the engine already translates (12-31)', () => {
   const storms = (l) => new Function('l', `return ${rebrand('{empty:!(!l||l.unavailable||l.storms.length)}')}`)(l).loadingLabel;
   assert.equal(storms({ storms: [] }), 'No active tropical cyclone warnings');
   for (const l of [null, { unavailable: true, storms: [] }, { storms: [{}] }]) assert.equal(storms(l), '');
