@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FILE, PLANE_FILE, perVisitor, planeTypes } from '../../ops/deploy/visitor-limit.mjs';
+import { FILE, PLANE_FILE, VIDEO_FILE, moreVideo, perVisitor, planeTypes } from '../../ops/deploy/visitor-limit.mjs';
 
 const root = new URL('../../', import.meta.url), read = (p) => readFileSync(new URL(p, root), 'utf8');
 const source = read('gev/' + FILE);
@@ -57,13 +57,14 @@ test('the image build does it and stops when the engine changed; nginx alone wri
   assert.match(read('ops/deploy/docker-compose.yml'), /ports:\s*\n(?:\s*#[^\n]*\n)*\s*- "127\.0\.0\.1:8080:8080"/); // no way in but the tunnel
 });
 
-test('the command of the image build really changes both files in the engine folder it is given', () => {
+test('the command of the image build really changes all three files in the engine folder it is given', () => {
   const d = mkdtempSync(join(tmpdir(), 'visitor-')), run = () => execFileSync(process.execPath, [fileURLToPath(new URL('ops/deploy/visitor-limit.mjs', root)), d], { stdio: 'pipe' });
   try {
-    for (const f of [FILE, PLANE_FILE]) { mkdirSync(dirname(join(d, f)), { recursive: true }); cpSync(new URL('gev/' + f, root), join(d, f)); }
+    for (const f of [FILE, PLANE_FILE, VIDEO_FILE]) { mkdirSync(dirname(join(d, f)), { recursive: true }); cpSync(new URL('gev/' + f, root), join(d, f)); }
     run();
     assert.equal(readFileSync(join(d, FILE), 'utf8'), perVisitor(source));
     assert.equal(readFileSync(join(d, PLANE_FILE), 'utf8'), planeTypes(read('gev/' + PLANE_FILE)));
+    assert.equal(readFileSync(join(d, VIDEO_FILE), 'utf8'), moreVideo(read('gev/' + VIDEO_FILE)));
     assert.throws(run, 'a file it does not know stops the build');
   } finally { rmSync(d, { recursive: true, force: true }); }
 });
@@ -72,11 +73,12 @@ test('plane types: adsbdb.com is asked at most 480 times a minute for all visito
   t.mock.timers.enable({ apis: ['Date'], now: 1_800_000_000_000 });
   process.env.GEV_TRUSTED_PROXY_IPS = PROXY;
   const code = planeTypes(read('gev/' + PLANE_FILE)), both = code.replace("'../common/rate-limit.js'", () => `'${url(perVisitor(source))}'`), { adsbdbProxy } = await import(url(both, PLANE_FILE)), real = globalThis.fetch;
+  const d = mkdtempSync(join(tmpdir(), 'visitor-')); // the engine saves its memory every 15 seconds: never into a folder the next run reads
   let asked = 0, handler; const hex = (n) => n.toString(16).padStart(6, '0');
   globalThis.fetch = async (_, { signal }) => { assert.ok(signal instanceof AbortSignal, 'a provider that never answers is given up'); asked++; return new Response(JSON.stringify({ response: { aircraft: { icao_type: 'B738', type: '737', manufacturer: 'Boeing', registration: 'X' } } })); };
   const ask = (visitor, n) => new Promise((done) => { let status; handler({ ...from(PROXY, visitor), url: '/type/' + hex(n) }, { writeHead: (s) => { status = s; }, end: () => done(status) }); });
   try {
-    adsbdbProxy({ cachePath: join(tmpdir(), 'visitor-limit-no-such-folder', 'none.json') }).configureServer({ middlewares: { use: (_, h) => { handler = h; } } });
+    adsbdbProxy({ cachePath: join(d, 'planes.json') }).configureServer({ middlewares: { use: (_, h) => { handler = h; } } });
     for (let n = 0; n < 300; n++) assert.equal(await ask('203.0.113.1', n), 200, 'one visitor alone gets every type of a first minute');
     for (const v of [2, 3, 4, 5]) for (let n = 0; n < 300; n++) assert.equal(await ask('203.0.113.' + v, n), 200, 'the same planes for the next visitors');
     assert.equal(asked, 300, 'the provider was asked once for each plane');
@@ -88,9 +90,31 @@ test('plane types: adsbdb.com is asked at most 480 times a minute for all visito
     t.mock.timers.tick(2_000);
     for (let n = 1180; n < 1400; n++) assert.equal(await ask('203.0.113.6', n), 200, 'a plane refused in a full minute gets its type in the next one');
     assert.equal(asked, 700);
-  } finally { globalThis.fetch = real; }
+  } finally { globalThis.fetch = real; rmSync(d, { recursive: true, force: true }); }
   assert.equal(planeTypes(read('gev/' + PLANE_FILE).replace(/\r?\n/g, '\r\n')), code, 'Windows line ends change nothing');
   assert.throws(() => planeTypes(code), /not as we know it/, 'never twice');
   assert.throws(() => planeTypes(read('gev/' + PLANE_FILE).replace('await fetch(url', 'await get(url')), /not as we know it/);
   assert.throws(() => planeTypes(read('gev/' + PLANE_FILE).replace('const inflight = new Map()', 'const waiting = new Map()')), /not as we know it/, 'without it every lookup would fail');
+});
+
+test('camera video: eight cameras play at once with sixteen viewers each, inside 256 MB', async () => {
+  const before = read('gev/' + VIDEO_FILE), code = moreVideo(before), never = (_, { signal }) => new Promise((_, no) => signal.addEventListener('abort', () => no(signal.reason)));
+  const places = async (m) => {
+    const puller = m.createHlsPuller({ fetchImpl: never }); let cameras = 0, viewers = 0;
+    try {
+      for (; cameras < 50; cameras++) await puller.ensure('cam' + cameras, 'https://example.test/a.m3u8', 'v0');
+    } catch (e) { assert.ok(e instanceof m.HlsCapacityError, String(e)); }
+    try {
+      for (; viewers < 50; viewers++) await puller.ensure('cam0', 'https://example.test/a.m3u8', 'v' + viewers);
+    } catch (e) { assert.ok(e instanceof m.HlsCapacityError, String(e)); }
+    await puller.shutdown();
+    return [cameras, viewers];
+  };
+  const ours = await import(url(code, VIDEO_FILE));
+  assert.deepEqual(await places(await import(url(before, VIDEO_FILE))), [2, 8]);
+  assert.deepEqual(await places(ours), [8, 16]);
+  const { sessions, sessionBytes, segmentBytes } = ours.HLS_LIMITS;
+  assert.ok(sessions * (sessionBytes + segmentBytes) <= 256 * 1024 * 1024);
+  assert.throws(() => moreVideo(code), /not as we know them/);
+  for (const size of ['segmentBytes: 8', 'sessionBytes: 24']) assert.throws(() => moreVideo(before.replace(size, size + '0')), /work out the memory again/);
 });

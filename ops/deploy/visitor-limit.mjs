@@ -4,6 +4,7 @@
 // the image (never to gev/): a request from the trusted proxy counts for the address that proxy names. nginx writes that header itself, from
 // Cloudflare's own, and nobody can reach the server another way. The site-wide caps of the engine (3 to 20 visitors' worth)
 // stay and can now be reached: library 600 a minute instead of 30, heights 270 instead of 90, Overpass 300 instead of 90, flight trails 90 instead of 30.
+// Below: how often we ask adsbdb.com, and how many cameras play at once.
 // Usage: node visitor-limit.mjs <engine folder>; stops the build when the engine no longer looks like this.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -33,10 +34,19 @@ export function planeTypes(source) {
   return text.replace(STORE, `${STORE}  const gaAsk = makeRateLimiter({ windowMs: 60_000, max: 480 });\n`).replace(ASK, ASK.replace('fetch(url, { signal })', "(gaAsk('adsbdb.com') ? fetch(url, { signal }) : Promise.reject(new Error('adsbdb: our minute is full')))"));
 }
 
+// camera video: the engine relays two cameras at once for everybody together, eight viewers each; one visitor with a docked and an open camera took both
+// and the next one saw no video. Each camera holds at most 24 MB and one 8 MB download, so eight are 256 MB at worst; the server has 1.87 GB, the map uses 242 MB (01-01)
+export const VIDEO_FILE = 'server/providers/cctv/stream.js';
+export function moreVideo(source) {
+  const now = /  sessions: 2,(\r?\n)  leasesPerSession: 8,\r?\n/;
+  if (!now.test(source) || !source.includes('  segmentBytes: 8 * 1024 * 1024,') || !source.includes('  sessionBytes: 24 * 1024 * 1024,')) throw new Error(`${VIDEO_FILE}: the video limits are not as we know them; work out the memory again`);
+  return source.replace(now, '  sessions: 8,$1  leasesPerSession: 16,$1');
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  for (const [name, change] of [[FILE, perVisitor], [PLANE_FILE, planeTypes]]) {
+  for (const [name, change] of [[FILE, perVisitor], [PLANE_FILE, planeTypes], [VIDEO_FILE, moreVideo]]) {
     const file = join(process.argv[2], name);
     writeFileSync(file, change(readFileSync(file, 'utf8')));
   }
-  console.log('visitor-limit: each visitor has an allowance of their own; adsbdb.com is asked at most 480 times a minute');
+  console.log('visitor-limit: each visitor has an allowance of their own; adsbdb.com is asked at most 480 times a minute; eight cameras can play at once');
 }
