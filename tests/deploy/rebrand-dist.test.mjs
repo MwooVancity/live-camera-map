@@ -1429,10 +1429,11 @@ const TIME_BAR = '({time:s,togglePlay(){let{playing:t,live:n,timeMs:r,span:i}=s.
 const HOUR = 36e5, NOW = 1000 * HOUR;
 function timeBar(code, { live, timeMs, start = NOW - 18 * HOUR, end = NOW, radar = false }) {
   const world = { log: [], rate: 1, listeners: new Set(), wallNow: () => NOW, getRate: () => world.rate, setRate: (r) => { world.rate = r; }, follows: (id) => radar && id === 'weather-radar',
-    seek: (ms) => world.log.push(['seek', (ms - NOW) / HOUR]), play: () => world.log.push(['play', world.rate]), pause: () => world.log.push(['pause']), goLive: () => world.log.push(['live']),
+    seek: (ms) => world.log.push(['seek', (ms - NOW) / HOUR]), play: () => world.log.push(['play', world.rate]), pause: () => world.log.push(['pause']), goLive: () => { world.log.push(['live']); world.tell({ live: true, playing: false, timeMs: NOW }); }, // as the engine's clock: everyone hears it
     subscribe: (f) => { world.listeners.add(f); return () => world.listeners.delete(f); }, tell: (state) => [...world.listeners].forEach((f) => f(state)) };
-  const store = new Function('br', 's', 'e', 'l', 'sB', 'return ' + code)(world, { value: { playing: false, live, timeMs, span: { start, end } } }, () => ({ start, end }), {}, { real: 1, minute: 60, hour: 3600 });
-  return { world, store };
+  const time = { playing: false, live, timeMs, span: { start, end } };
+  const store = new Function('br', 's', 'e', 'l', 'sB', 'return ' + code)(world, { value: time }, () => ({ start, end }), {}, { real: 1, minute: 60, hour: 3600 });
+  return { world, store, time };
 }
 
 test('Play on the time bar replays the last hours from live and comes back to live; in the past it runs at a speed that shows', () => {
@@ -1442,7 +1443,7 @@ test('Play on the time bar replays the last hours from live and comes back to li
   const ours = rebrand(TIME_BAR);
   const { world } = play(ours, { live: true, timeMs: NOW });
   assert.deepEqual(world.log, [['seek', -6], ['play', 3600]]);
-  world.tell({ playing: true, timeMs: NOW - 1 });
+  world.tell({ playing: true, timeMs: NOW - 6 * HOUR }); world.tell({ playing: true, timeMs: NOW - 1 });
   assert.equal(world.log.length, 2);
   world.tell({ playing: true, timeMs: NOW });
   world.tell({ playing: true, timeMs: NOW + 1 });
@@ -1457,10 +1458,17 @@ test('Play on the time bar replays the last hours from live and comes back to li
   assert.equal(day.world.rate, 60); // the visitor's own choice stays
   assert.deepEqual(play(ours, { live: true, timeMs: NOW, radar: true }).world.log[0], ['seek', -1]); // the radar has one hour
   assert.deepEqual(play(ours, { live: true, timeMs: NOW, start: NOW - 0.5 * HOUR }).world.log[0], ['seek', -0.5]);
-  const stopped = play(ours, { live: true, timeMs: NOW }).world; // the visitor pauses or drags: never pulled back to live
-  stopped.tell({ playing: false, timeMs: NOW - HOUR });
+  const stopped = play(ours, { live: true, timeMs: NOW }).world; // the visitor pauses and drags into the future: play there is not pulled back to live
+  stopped.tell({ playing: true, timeMs: NOW - 2 * HOUR }); stopped.tell({ playing: false, timeMs: NOW - HOUR });
   stopped.tell({ playing: true, timeMs: NOW + HOUR });
   assert.equal(stopped.log.length, 2);
+  for (const at of [{ live: true, timeMs: NOW }, { live: false, timeMs: NOW - HOUR }]) { // play, pause, play again, or play after a drag into the past: it still ends at live, once, and one listener does it
+    const t = play(ours, at); t.world.tell({ playing: true, timeMs: NOW - HOUR }); t.world.tell({ playing: false, timeMs: NOW - HOUR });
+    Object.assign(t.time, { live: false, timeMs: NOW - HOUR }); t.store.togglePlay(); assert.equal(t.world.listeners.size, 1);
+    t.world.tell({ playing: true, timeMs: NOW - HOUR }); t.world.tell({ playing: true, timeMs: NOW - 1 }); assert.deepEqual(t.world.log.at(-1), ['play', 3600]);
+    t.world.tell({ playing: true, timeMs: NOW + 1 }); assert.deepEqual(t.world.log.at(-1), ['live']);
+    Object.assign(t.time, { live: true, timeMs: NOW }); t.store.togglePlay(); assert.equal(t.world.listeners.size, 1, 'the next Play from live is watched again');
+  }
   const future = play(ours, { live: true, timeMs: NOW, start: NOW, end: NOW + 9 * HOUR }).world; // only time ahead to show: play on into it
   future.tell({ playing: true, timeMs: NOW + 1 });
   assert.deepEqual(future.log, [['seek', 0], ['play', 3600]]);
@@ -1681,7 +1689,7 @@ test('Draw on a phone: the bar tells the next step, and Undo, Finish and Cancel 
   let changed, tick, every, started = 0, stopped = 0, finished = 0, shape = null, loaded; const keys = [], added = [], watched = [], classes = new Set(), made = [];
   const element = () => { const e = { children: [], dataset: {}, on: {}, append(c) { this.children.push(c); }, setAttribute() {}, addEventListener(t, f) { this.on[t] = f; } }; made.push(e); return e; };
   const body = { classList: { contains: (c) => classes.has(c) }, append: (e) => added.push(e), dispatchEvent: (e) => { keys.push([e.type, e.key, e.bubbles]); tool.session.vertices.pop(); } };
-  const tool = { active: true, shape: 'area', session: { vertices: [] }, finish: async () => { finished++; return shape; }, setActive(on) { this.active = on; } };
+  const tool = { active: true, shape: 'area', session: { vertices: [] }, finish: async () => { finished++; return shape; }, setActive(on) { this.active = on; }, down: true, diagnostics() { return { cameraHeld: this.down }; } };
   const run = (document) => new Function('Cesium', 'window', 'document', 'KeyboardEvent', 'MutationObserver', 'setInterval', 'clearInterval', 'addEventListener', PHONE_DRAW_JS)({}, { __gevDrawTool: tool }, document,
     class { constructor(type, init) { Object.assign(this, init, { type }); } }, class { constructor(f) { changed = f; } observe(...to) { watched.push(to); } }, (f, ms) => { tick = f; every = ms; return ++started; }, (id) => { stopped = id; }, (type, f) => { loaded = [type, f]; });
   const early = { body: null, createElement: element }, watch = [body, { attributes: true, attributeFilter: ['class'] }];
@@ -1702,6 +1710,7 @@ test('Draw on a phone: the bar tells the next step, and Undo, Finish and Cancel 
     ['pin', ['Tap where the point goes', false, false], ['Tap Finish, or tap another spot', true, true], ['Tap Finish, or tap another spot', true, true]],
   ]) steps.forEach((step, n) => assert.deepEqual(at(shape, n), step, `${shape} after ${n}`));
   assert.deepEqual(at('free', 9), ['Lift your finger to finish', false, false]);
+  tool.down = false; assert.deepEqual(at('free', 9), ['No shape yet: draw a loop, not a line', false, false], 'a straight stroke: the finger is already up'); assert.equal(at('free', 0)[0], 'Draw around the area with your finger');
   line.textContent = 'translated'; tick(); assert.equal(line.textContent, 'translated', 'a page translated by the browser is not written over five times a second');
   at('area', 3); undo.on.click(); assert.deepEqual(keys, [['keydown', 'Backspace', true]], 'the engine listens higher up, so the key must bubble');
   assert.equal(line.textContent, 'Tap 1 more point', 'the words follow the tap at once'); at('area', 3);

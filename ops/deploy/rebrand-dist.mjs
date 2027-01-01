@@ -193,9 +193,9 @@ BRAND.push([/((["'`])alpr-cameras\2:)([\w$]+\()?(["'`])Mapped ALPR Cameras\4(\)?
 // The radar has a past (its last hour), but the engine's automatic layers let only satellites stay on there: going back or playing took the radar away, and with it the time bar itself.
 BRAND.push([/(timeCapable:[^,;]*?([\w$]+)===(["'`])satellites\3)(?=,)/g, '$1||$2===$3weather-radar$3/*ga-radar-past*/']);
 // 12-30: Play on the time bar did nothing while live, and in the past it ran at Real-time, so nothing on the map moved. From live it now replays the last 6 hours (with the radar on its last hour, all it has) and returns to live;
-// play starts at 1 h/s unless the visitor chose a speed; back at live, by itself or with LIVE, the speed box says Real-time again.
+// play starts at 1 h/s unless the visitor chose a speed; back at live, by itself or with LIVE, the speed box says Real-time again. 12-31: every play that reaches now ends there, also after a pause or a drag into the past (it ran on into the satellites' future); only play begun in the future stays there.
 BRAND.push([/(if\([\w$]+\)return ([\w$]+)\.pause\(\);)if\(([\w$]+)\)return;((?:let|const) [\w$]+=([\w$]+)\(\);[^{}]*?\2\.play\(\{continuous:!0\}\)\},speed:[\w$]+,setSpeed\([\w$]+\)\{)/g,
-  '$1let gaSpeed=()=>{if($2.gaPicked||$2.getRate()!==1)return;$2.setRate(3600);let gaBack=$2.subscribe(gaAt=>{gaAt.live&&(gaBack(),$2.gaPicked||$2.setRate(1))})};if($3){let gaSpan=$5(),gaNow=$2.wallNow();if(!gaSpan)return;let gaFrom=Math.max(gaSpan.start,gaNow-($2.follows("weather-radar")?36e5:216e5));gaSpeed();$2.seek(gaFrom);$2.play({continuous:!0});if(gaFrom<gaNow-6e4){let gaEnd=$2.subscribe(gaAt=>{(!gaAt.playing||gaAt.timeMs>=$2.wallNow())&&(gaEnd(),gaAt.playing&&$2.goLive())})}return}gaSpeed();$4$2.gaPicked=!0;/*ga-play*/']);
+  '$1let gaRun=()=>{let gaPast;$2.gaPicked||$2.getRate()!==1||$2.setRate(3600);$2.gaEnd||=$2.subscribe(gaAt=>{gaPast=gaAt.playing&&(gaPast||gaAt.timeMs<$2.wallNow()-6e4);if(gaAt.live){$2.gaEnd();$2.gaEnd=0;$2.gaPicked||$2.setRate(1)}else gaPast&&gaAt.timeMs>=$2.wallNow()&&$2.goLive()})};if($3){let gaSpan=$5();if(!gaSpan)return;$2.seek(Math.max(gaSpan.start,$2.wallNow()-($2.follows("weather-radar")?36e5:216e5)));gaRun();$2.play({continuous:!0});return}gaRun();$4$2.gaPicked=!0;/*ga-play*/']);
 // 12-30: Satellite clouds. "Clouds only" kept just the very brightest tops, so Global looked like no clouds at all; "Full" laid a flat 70% grey over the Earth, with a round hole
 // at the pole. The cut now sits where cloud starts in NOAA's pictures (brightness 160 to 191 of 255, was 168 to 217), and at Full what is not cloud is drawn at a fifth of the cloud's strength.
 BRAND.push([/-[\w$]+\)\/0?\.29999999999999993\)/g, '-.36)/.17/*ga-cloud-cut*/)']);
@@ -484,7 +484,8 @@ export const PHONE_DRAW_JS = `(() => {
   const say = () => {
     const d = tool(), n = d?.session?.vertices.length ?? 0, next = NEXT[d?.shape]?.[n], drag = /^(rect|free)$/.test(d?.shape);
     if (refused !== n) refused = 0;
-    const [line, undo, finish] = bar.children, text = refused ? 'No shape yet: tap a point further away' : next || (drag ? 'Lift your finger to finish' : d?.shape === 'pin' ? 'Tap Finish, or tap another spot' : 'Tap Finish, or add more points');
+    const [line, undo, finish] = bar.children, text = refused ? 'No shape yet: tap a point further away' : next || (drag ? d.diagnostics().cameraHeld ? 'Lift your finger to finish' : 'No shape yet: draw a loop, not a line' : // the engine holds the map still only while the finger is down
+      d?.shape === 'pin' ? 'Tap Finish, or tap another spot' : 'Tap Finish, or add more points');
     if (said !== text) line.textContent = said = text;
     undo.hidden = drag || !n; finish.hidden = drag || !!next;
   };
