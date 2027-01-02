@@ -48,6 +48,7 @@ Rejected, do not retry: rendered globe videos, green filter, flat city close-ups
 - OWNER decision 12-23: unclear-licence sources stay on unless the provider says paid; sources that forbid use stay off (Claude advised: no price stated is not permission).
 - OWNER 12-24: Atlas Monitor stays deleted; only this map is hosted.
 - WAITING 2026-12-22 on: Lyft reply ("Bluebikes" name).
+- Search Console read 01-01: map is on Google, 5 of 5 pages indexed, no penalties. Its "161 not indexed" are removed pages of the old site (forwarded): leave them. 18 impressions, 0 clicks since 12-21; look again 01-15.
 - DATED, 01-16 to 01-18: jet swarm into Davos (WEF 01-18 to 01-22), then the Super Bowl (02-14, Los Angeles). No names or tail numbers. First count a normal day: posts/HOW.txt, number 7.
 - Kept ideas: challenge post "Find the plane over your house". Iceland: keep last good readings.
 - After every map deploy, five phone steps: globe shows and Layers opens; a layer on, tap a thing, off; search a place; sideways; back to start.

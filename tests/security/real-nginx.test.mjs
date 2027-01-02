@@ -23,7 +23,7 @@ before(async () => {
   let conf = readFileSync(new URL('../../ops/proxy/nginx.allowlist.conf', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   for (const [a, b] of [['listen 8080;', `listen ${PORT};`], ['proxy_pass http://172.31.250.2:4173;', `proxy_pass http://127.0.0.1:${UP};`], ['access_log /dev/stdout;', 'access_log logs/access.log;'], ['proxy_cache_path /var/cache/nginx/frames', 'proxy_temp_path temp/proxy; proxy_cache_path temp/frames'], ['proxy_cache_path /var/cache/flights', 'proxy_cache_path temp/flights'], ['proxy_cache_valid 200 95s;', 'proxy_cache_valid 200 1s;']]) { assert.ok(conf.includes(a), 'conf line moved: ' + a); conf = conf.replaceAll(a, b); }
   writeFileSync(join(dir, 'conf/nginx.conf'), 'pid logs/nginx.pid;\nerror_log logs/error.log;\n' + conf);
-  stub = http.createServer((q, r) => { hits++; r.setHeader('x-raw-url', q.url); if (planes && q.url.startsWith('/api/flights')) return planes(q, r); if (big && q.url.startsWith('/api/cctv/media/')) return big(r); r.end('UPSTREAM'); }).listen(UP);
+  stub = http.createServer((q, r) => { hits++; r.setHeader('x-raw-url', q.url); if (planes && q.url.startsWith('/api/flights')) return planes(q, r); if (big && q.url.startsWith('/api/cctv/media/')) return big(r); if (q.url === '/cesium/Cesium.js') { r.writeHead(200, { 'Content-Type': 'text/javascript', 'Content-Encoding': 'br', Vary: 'Accept-Encoding', ETag: 'W/"9-1"', 'Content-Length': 2000 }); return r.end('P'.repeat(2000)); } r.end('UPSTREAM'); }).listen(UP);
   execFileSync(NGX, ['-p', dir, '-c', 'conf/nginx.conf', '-t'], { stdio: 'pipe' }); // throws when the binary is missing or the config is bad
   proc = spawn(NGX, ['-p', dir, '-c', 'conf/nginx.conf', '-g', 'daemon off;'], { stdio: 'ignore' });
   await new Promise((r) => setTimeout(r, 1500));
@@ -166,4 +166,9 @@ test('real nginx: plain http through the tunnel is redirected to https; https an
   const ask = (proto) => raw(`GET /?a=1 HTTP/1.1\r\nHost: t\r\n${proto ? `X-Forwarded-Proto: ${proto}\r\n` : ''}Connection: close\r\n\r\n`);
   assert.match(await ask('http'), /^HTTP\/1\.1 301 [\s\S]*\r\nLocation: https:\/\/t\/\?a=1\r\n/);
   for (const p of ['https', '']) assert.match(await ask(p), /^HTTP\/1\.1 200 /);
+});
+// 01-01, batch 22: the engine sends files packed with brotli; nginx must hand them on as they are, never pack them a second time.
+test('real nginx: a file that comes packed goes through untouched', async () => {
+  const d = await raw('GET /cesium/Cesium.js HTTP/1.1\r\nHost: t\r\nAccept-Encoding: br, gzip\r\nConnection: close\r\n\r\n');
+  assert.match(d, /^HTTP\/1\.1 200 /); assert.deepEqual(d.match(/^content-encoding: .*$/gim), ['Content-Encoding: br']); assert.match(d, /^vary: accept-encoding\r$/im); assert.match(d, /^etag: W\/"9-1"\r$/im); assert.ok(d.endsWith('P'.repeat(2000)));
 });
