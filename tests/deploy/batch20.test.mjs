@@ -45,6 +45,13 @@ test('"shipwrecks near Dover" closes the card of the search before once it is th
   assert.equal(await withCard((t) => { t.value = null; return run(rebrand(PLAN), async () => { t.value = { key: 'shipwrecks:1' }; return { ok: true }; }); }), 'shipwrecks:1');
   await assert.rejects(run(rebrand(PLAN), null), 'without the engine\'s runner its own search runs, as before');
 });
+test('the same line with the layer already on is another row, "Show Shipwrecks in Dover": it closes the old card too; a place keeps its own way', async () => {
+  const ROW = 'if(e.kind===`count-show`||e.kind===`place`){let a=e.place;if(!Le())return;if(e.kind===`place`){Re({name:a,query:a},x,o);return}}else if(e.kind===`layer`)await At(e.id)';
+  const run = (code, kind, owns = true) => new Function('e', 'Le', 'Re', 'x', 'o', 'At', `return(async()=>{${code}})()`)({ kind, place: 'Dover' }, () => owns, () => {}, 0, 0, () => {});
+  assert.equal(await withCard(() => run(ROW, 'count-show')), 'place:Seattle', 'the engine'); assert.equal(await withCard(() => run(rebrand(ROW), 'count-show')), null);
+  for (const [kind, owns] of [['count-show', false], ['place', true], ['layer', true]]) assert.equal(await withCard(() => run(rebrand(ROW), kind, owns)), 'place:Seattle', kind);
+  assert.match(gev('ui/views/panels/Omnibar.vue'), /function ownsPlaceChoice\(current, selection\) \{\n\s+return current === generation && entityCard\.selectionGeneration\(\) === selection;/);
+});
 test('ZOOM to a library set closes the open card; refused, inside a cockpit, it does not', async () => {
   const ZOOM = 'return({zoomTo:e=>O.runImmediateNavigation(`layer`,()=>t(C,e))!==!1}).zoomTo(1)';
   const zoom = (code, answer) => new Function('O', 't', 'C', code)({ runImmediateNavigation: (_, fly) => (answer === false ? false : fly()) }, () => true, 0);
@@ -75,9 +82,10 @@ test('two fingers on the map above an open card do not enlarge the page; text in
 });
 
 // 6
-test('a stop of the green button leaves the round mask as it is everywhere else: no black box behind the logo', () => {
-  assert.doesNotMatch(ours.TOUR_JS, /[&?]sc=/); assert.match(gev('sharelink.js'), /scopeEnabled: params\.has\('sc'\) \? params\.get\('sc'\) === '1' : true,/);
+test('no black box behind the logo on a phone after the green button; its stops keep the whole map, without the round mask', () => {
+  assert.ok(ours.PHONE_CUTS.includes('body.mobile-shell #title-bar h1::before{display:none!important}')); assert.match(ours.TOUR_JS, /&sc=0`/, 'with the mask a computer shows half a map');
   assert.match(gev('ui/styles/overlays.css'), /:root\[data-scope-mask='off'\] #title-bar h1::before \{[^}]*background: rgb/);
+  assert.match(gev('ui/styles/mobile-shell.css'), /body\.mobile-shell #title-bar h1 > :not\(\.title-logo\),/, 'only the logo is left there');
 });
 
 // 8
@@ -90,7 +98,7 @@ test('the map calls a launch what its card calls it, in all three tags; without 
 });
 
 test('the build stops when one of these rules no longer fits', () => {
-  for (const mark of ['close-card', 'plan-closes', 'zoom-closes', 'wreck-box']) assert.ok(ONCE.includes(`/*ga-${mark}*/`), mark);
+  for (const mark of ['close-card', 'plan-closes', 'count-closes', 'zoom-closes', 'wreck-box']) assert.ok(ONCE.includes(`/*ga-${mark}*/`), mark);
   assert.ok(MUST.includes(ours.TIME_BAR_ROOM)); assert.ok(MUST.includes('#mobile-sheet-backdrop{touch-action:none}'));
   const tags = MUST_MATCH.find((r) => r.source.includes('ga-tag-name')); assert.ok(tags.test('/*ga-tag-name*/ '.repeat(3)) && !tags.test('/*ga-tag-name*/ '.repeat(2)));
 });

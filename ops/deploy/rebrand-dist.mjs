@@ -665,6 +665,8 @@ BRAND.push(
   // batch 20 (repo). A card of the search before stayed open over the place flown to ("shipwrecks near Dover" under a card of Seattle), and over the set a ZOOM went to. The engine's own way to close a card, once the flight has arrived or begun; not a card the visitor opened on the way.
   [/function ([\w$]+)(?=\(\{dismiss:[\w$]+=!1\}=\{\}\)\{)/g, 'globalThis.gaCloseCard=$1/*ga-close-card*/;$&'],
   [/(if\(([\w$]+)\))(([\w$]+)=await \2\(([`"'])fly_to_location\5,\{query:[\w$]+\.place,waitForArrival:!0\}\));?(?=else)/g, '$1{let gaKey=globalThis.gaOpenCard?.()?.key;$3;gaKey&&$4?.ok===!0&&globalThis.gaOpenCard()?.key===gaKey&&globalThis.gaCloseCard()/*ga-plan-closes*/}'],
+  // The same with the layer already on: the search then offers "Show Shipwrecks in Dover", which flies by another way. The engine has just made sure that no other card was opened meanwhile.
+  [/(\{name:([\w$]+),query:\2\},[\w$]+,[\w$]+\);return\})(?=\}else if\([\w$]+\.kind===([`"'])layer\3\))/g, '$1globalThis.gaCloseCard?.()/*ga-count-closes*/'],
   [/(zoomTo:([\w$]+)=>[\w$]+\.runImmediateNavigation\(([`"'])layer\3,\(\)=>[\w$]+\([\w$]+,\2\)\)!==!1)/g, '$1&&(globalThis.gaCloseCard?.(),!0)/*ga-zoom-closes*/'],
   // batch 20 (repo: layers/shipwrecks/index.js knows only a wreck tapped on the map): the box of the wreck before stayed beside the one picked from the list. Called by ga-place-pin.
   [/function ([\w$]+)(?=\(\)\{if\(![\w$]+\(\)\)return;let [\w$]+=([\w$]+)\?([\w$]+)\.get\(\2\):null;[^]{0,200}?shipwreck-card:)/g, 'globalThis.gaWreck=gaId=>{gaId!==$2&&$3.has(gaId)&&($2=gaId,$1())}/*ga-wreck-box*/;$&'],
@@ -874,7 +876,8 @@ export const HIDE_STORIES_POPUP = '#gev-stories #hPop{display:none!important}';
 // 01-01 (gev/src/ui/styles/entity-card.css .aircraft-hero__value): white words over a white plane on its own card. They stand on a small dark plate, no wider than the word.
 export const HERO_WORDS = '.aircraft-hero__value{justify-self:start;max-width:100%;padding:0 4px;background:#0007;border-radius:3px}';
 // owner 12-24 (ponytail cuts): map choices nobody can tap.
-export const PHONE_CUTS = '.visual-presets__chip.unavailable{display:none!important}';
+// 01-01, batch 20 (ours: every stop of the green button switches the round mask off, &sc=0; repo: ui/styles/overlays.css then puts a dark plate behind the title). On a phone only the logo is left of the title: a black box. Tried: the mask left on. On a computer it blacked out half of every stop.
+export const PHONE_CUTS = '.visual-presets__chip.unavailable{display:none!important}body.mobile-shell #title-bar h1::before{display:none!important}';
 // 12-30: the engine flies a tapped thing to the middle of the screen, where a phone's card then covers it. While the card sheet (Context) is open the map and its labels slide up until the tapped
 // thing is in the middle of what still shows (01-01: always half of the cover before, which pushed a thing it does not fly to off the top, or left it under the card), never down and never past the
 // map's own lower edge. With nothing tapped the middle of the map counts.
