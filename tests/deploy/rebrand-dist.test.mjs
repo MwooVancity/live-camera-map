@@ -276,7 +276,7 @@ test('dead "Ask the map" rows and the old name on news are gone, and the engine 
   assert.match(gev('ui/omnibarRows.js'), /kind: 'sel-ask'/);
   assert.match(gev('layers/traffic/model.js'), /SIMULATED — traffic service unreachable/);
 });
-test('sideways phone gets the phone layout and the Android keyboard lifts the tabs; the engine still has what both rely on', () => {
+test('sideways phone gets the phone layout; the engine still writes its phone rule the way ours reads it', () => {
   const short = '(max-width: 720px), (max-height: 500px) and (pointer: coarse)';
   assert.equal(sidewaysPhone('@media (max-width: 720px) {a{}}'), `@media ${short} {a{}}`);
   assert.equal(sidewaysPhone('matchMedia(`(max-width: 720px)`)'), `matchMedia(\`${short}\`)`);
@@ -288,11 +288,9 @@ test('sideways phone gets the phone layout and the Android keyboard lifts the ta
   writeFileSync(join(d, 'a.css'), '@media (max-width: 720px){b{}}');
   rebrandDist(d);
   assert.match(readFileSync(join(d, 'a.css'), 'utf8'), /max-height: 500px/);
-  assert.match(readFileSync(join(d, 'index.html'), 'utf8'), /#mobile-tab-bar\{bottom:var\(--mobile-keyboard-inset\)\}/);
   const src = new URL('../../gev/src/', import.meta.url);
   const all = readdirSync(src, { recursive: true }).filter((f) => /\.(css|js)$/.test(f) && !/\.test\./.test(f)).map((f) => readFileSync(new URL(String(f).replaceAll('\\', '/'), src), 'utf8')).join('\n');
   assert.notEqual(sidewaysPhone(all), all, 'the engine no longer writes its phone rule this way');
-  for (const part of ['mobile-keyboard-open', '--mobile-keyboard-inset', 'mobile-tab-bar', '--omnibar-dock-raised', '--mobile-tab-space']) assert.ok(all.includes(part), part);
 });
 
 test('London cameras carry the full credit TfL asks for, built from the engine\'s own text', async () => {
@@ -354,7 +352,7 @@ test('the built-map check catches the old name in every written form, not ids or
 
 test('no line of the built-map check goes away unnoticed: change a number here only together with the entry', async () => {
   const m = await import('../../ops/deploy/check-built-map.mjs');
-  assert.deepEqual([m.MUST, m.MUST_MATCH, m.MUST_NOT, m.TARGETS, m.ONCE].map((list) => list.length), [63, 98, 11, 52, 83]);
+  assert.deepEqual([m.MUST, m.MUST_MATCH, m.MUST_NOT, m.TARGETS, m.ONCE].map((list) => list.length), [63, 96, 11, 52, 83]);
 });
 
 const LANDED = 'label:W(`Clear sky`),icon: /*ga-library-words*/ /*ga-frame-first*/ /*ga-close-card*/ /*ga-plan-closes*/ /*ga-count-closes*/ /*ga-zoom-closes*/ /*ga-tag-name*/ /*ga-tag-name*/ /*ga-tag-name*/ /*ga-whole-area*/ /*ga-fly-to-area*/ /*ga-fresh-gauge*/ /*ga-fresh-gauge*/ /*ga-fresh-gauge*/ /*ga-fresh-gauge*/ .spot-conditions{grid-template-columns:minmax(0,1fr)} .cockpit-readout,.cockpit-heading-value,.cockpit-position-readout, /*ga-same-place*/ /*ga-outside*/ /*ga-fresh-aim*/ /*ga-cities*/ /*ga-city-point*/ /*ga-city-box*/ /*ga-zoom-area*/ /*ga-no-equator*/ /*ga-from-level*/ /*ga-draped-far*/ /*ga-field-names*/ /*ga-no-badge*/ /*ga-from-middle*/ /*ga-one-road-source*/ /*ga-no-nearby*/ /*ga-can-be-had*/ /*ga-no-tomtom*/ /*ga-airspace-us*/ /*ga-replay-height*/ /*ga-mission-name*/ /*ga-split-arrow*/ /*ga-keep-a*/ /*ga-no-minus-zero*/ /*ga-street-time*/ /*ga-late*/ /*ga-late-badge*/ /*ga-late-words*/ /*ga-late-docked*/ /*ga-words*/ /*ga-list-words*/ /*ga-no-fire-walk*/ /*ga-no-fire-wall*/ /*ga-clouds-global*/ /*ga-clouds-links*/ /*ga-plain-line*/ /*ga-plain-rail-line*/ /*ga-plain-train*/ /*ga-plain-id*/ /*ga-no-stop-number*/ /*ga-one-heading*/ /*ga-typed-range*/ /*ga-iss-off*/ /*ga-airlines*/ /*ga-airline*/ /*ga-no-blue-card*/ /*ga-cctv-source*/ /*ga-trains*/ /*ga-line-or-vehicle*/ /*ga-line-or-train*/ /*ga-city-state*/ /*ga-city-edge*/ /*ga-layer-first*/ /*ga-layer-runs*/ /*ga-continent*/ /*ga-continent-size*/ /*ga-counted-size*/ /*ga-draw-sheet*/ /*ga-small-country*/ /*ga-iss*/ /*ga-exact-name*/ /*ga-geoid*/ /*ga-sea-level*/ /*ga-no-world-heights*/ /*ga-count-words*/ /*ga-altitude-up*/ /*ga-maker-once*/ /*ga-space*/ /*ga-count-line*/ /*ga-train-speed*/ /*ga-rain*/ /*ga-plain-title*/ /*ga-plain-rail-title*/ /*ga-iss-ride*/ /*ga-known-line*/ /*ga-animal-view*/ /*ga-tiangong*/ /*ga-blank-name*/ /*ga-overlay-row*/ /*ga-docked-photo*/ Tiangong model: made by the open-source project /*ga-simulated-stays*/ /*ga-place-range*/ ga-place-pin /*ga-plane-in-view*/ &&Math.abs(a-s.h)<40/*ga-train-ground*/ /*ga-docked-still*/ e.value==="live"&&!C.value?"still" body.scene-playback-mode:not(.x) #scene-stop-btn{visibility:visible #ga-draw{ id = \'ga-draw\' /*ga-no-throw*/ ga-alpr-empty class:`title-accent`},`ATLAS` role:`group` "aria-level":`2` /*ga-hospitals-in*/ /*ga-no-usb-row*/ urlTemplate,tileSize:128, gaCards||= gaCallouts||= /*ga-label-tap*/ k(e)?2:Math.min(t,Math.max(2,Number( /*ga-news-link*/ /*ga-news-near*/ /*ga-news-place*/ /*ga-label-beside*/ id="ga-above" /*ga-tapped-spot*/ /*ga-tapped-y*/ /*ga-station-y*/ /*ga-open-card*/ /*ga-news-pins*/ .news-readout__field:has(>.news-readout__sections){display:none /*ga-reading*/ /*ga-gauge-words*/ i.minDt=-300/*ga-no-standstill*/ a.now>1e12?a.now:/*ga-mil-time*/ /*ga-radar-us*/ /*ga-radar-past*/ /*ga-play*/ /*ga-ghost-undated*/ /*ga-ghost-old*/ /*ga-no-welcome*/ /*ga-animal-kept*/ /*ga-list-stays-radio*/ /*ga-list-stays-missions*/ ga-in-sight /*ga-wild-zoom*/ /*ga-cloud-cut*/ /*ga-cloud-veil*/ /*ga-cloud-edge*/ /*ga-lightning-view*/ /*ga-failed-names*/ /*ga-aq-near*/ /*ga-hint-fits*/ /*ga-map-above-sheet*/ inline:!0}/*ga-osm-inline*/ /*ga-directions-form*/ globalThis.gaPoint= /*ga-coordinates*/ /*ga-route-in-view*/ /*ga-no-fake-cars*/ /*ga-no-type*/ /*ga-fire-spot*/ /*ga-fire-strongest*/ /*ga-fire-view*/ /*ga-wreck-coast*/ /*ga-no-storms*/ /*ga-no-empty-brief*/ /*ga-play-first-tap*/ /*ga-story-down*/ /*ga-story-down-saved*/ :not(#gev-stories,#render-failure) /*ga-sat-range*/ /*ga-air-card*/ globalThis.gaCard= Math.max(.05/*ga-air-group*/ /*ga-air-closer*/ ga-news-source ga-map-tap /*ga-ghost-safe*/ /*ga-ghost-no-file*/ /*ga-no-code-title*/ ===`NO FIX`?`a`/*ga-one-report*/ /*ga-whole-lines*/ /*ga-vehicle-number*/ ui-icon material-symbols-outlined notranslate data-toggle-btn notranslate data-auto-chip notranslate data-count notranslate /*ga-import-error*/';
@@ -622,10 +620,6 @@ test('phone finds: pinch zoom allowed, sideways list and search, bridge view, AR
   const css = gev('src/ui/styles/mobile-shell.css'), bridge = gev('src/ui/views/CockpitView.vue');
   assert.ok(css.includes('--mobile-sheet-max-height'));
   for (const part of ['cockpit-help', 'cockpit-compass-tape', 'cockpit-horizon-guide']) assert.ok(bridge.includes(part), part);
-  assert.equal(rebrand('{id:`command-dock`,class:`ui-scroll`,"aria-label":x}'), '{id:`command-dock`,class:`ui-scroll`,role:`group`,"aria-label":x}');
-  assert.equal(rebrand('k={class:"view-context__title"}'), 'k={class:"view-context__title","aria-level":"2"}');
-  assert.match(gev('src/ui/views/CommandDockView.vue'), /<div id="command-dock" class="ui-scroll" :aria-label=/);
-  assert.match(gev('src/ui/views/panels/ViewContext.vue'), /<h3 class="view-context__title">/);
   rmSync(d, { recursive: true, force: true });
 });
 

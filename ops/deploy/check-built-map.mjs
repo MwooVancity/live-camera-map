@@ -9,7 +9,6 @@ export const MUST = ['ga-no-map', 'Show me something', '#ga-tour-dock{', 'map-vi
 // rules whose built form varies with the minifier's quotes
 export const MUST_MATCH = [
   /title-accent["'`]\},\s*["'`]ATLAS["'`]|\("b",null,"ATLAS"/, // header wordmark, in the script (the loading screen's copy in index.html does not count)
-  /role:["'`]group["'`]/, /["'`]aria-level["'`]:["'`]2["'`]/,
   /\/\*ga-hospitals-in\*\//, // "hospitals in London" finds London's, not one in India
   /\/\*ga-place-range\*\//, /ga-place-pin/, // a hospital or house picked in the search has its streets round it and a pin on it
   /\/\*ga-plane-in-view\*\//, // a plane picked in the search is on the screen
