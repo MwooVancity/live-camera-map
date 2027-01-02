@@ -50,7 +50,7 @@ jobs:
           ops/harness/scale.test.mjs
           tests/registry/live-gaps.test.mjs
           tests/registry/journey.test.mjs
-          tests/deploy/identity.test.mjs tests/deploy/batch14.test.mjs tests/deploy/batch15.test.mjs tests/deploy/batch16.test.mjs tests/deploy/batch17.test.mjs tests/deploy/batch18.test.mjs tests/deploy/batch20.test.mjs tests/deploy/batch21.test.mjs tests/deploy/batch24.test.mjs tests/deploy/batch25.test.mjs tests/deploy/batch27.test.mjs tests/deploy/batch22.test.mjs
+          tests/deploy/identity.test.mjs tests/deploy/batch14.test.mjs tests/deploy/batch15.test.mjs tests/deploy/batch16.test.mjs tests/deploy/batch17.test.mjs tests/deploy/batch18.test.mjs tests/deploy/batch20.test.mjs tests/deploy/batch21.test.mjs tests/deploy/batch24.test.mjs tests/deploy/batch25.test.mjs tests/deploy/batch27.test.mjs tests/deploy/batch28.test.mjs tests/deploy/batch22.test.mjs
           tests/registry/accounts.test.mjs tests/deploy/gev-needs.test.mjs tests/deploy/noindex-copy.test.mjs tests/immutability/pin-update.test.mjs
           tests/licensing/evidence.test.mjs
           ops/harness/politeness.test.mjs

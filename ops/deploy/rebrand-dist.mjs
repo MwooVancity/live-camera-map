@@ -680,6 +680,10 @@ BRAND.push(
   [/(=[\w$]+\[([\w$]+)\.kind\]\?\?)([\w$]+)(?=,[\w$]+=\([\w$]+==null\?void 0:[\w$]+\.rangeM\)\?\?)/g, (_, head, card, near) => `${head}Math.max(${near},(${areaRange})(${card}.outline))/*ga-fly-to-area*/`],
 );
 
+// ---- batch 28 (01-02) ----
+// 152 (gev/src/layers/launches/panel.js scheduleMissionRosterPreview): on a computer a rocket's card closed and the list came back under a mouse that lay still; the engine took that for pointing at a row and flew from California to New Zealand. For 0.8 s after a card closes no row flies the map; pointing at one later does, as before.
+BRAND.push([/([\w$]+)\._selectedLaunchId=([\w$]+),(?=\1\._explicitSelection=)/g, '$&$1.gaClosedAt=$2?0:Date.now(),/*ga-card-closed*/'],
+  [/([\w$]+&&!([\w$]+)\._selectedLaunchId&&)(?=\2\._enabled&&\(\2\._missionRosterHoverTimer&&)/g, '$1Date.now()-($2.gaClosedAt??0)>800&&/*ga-still-mouse*/']);
 // ---- batch 27 (01-02) ----
 // 137 (gev/src/app/smartLayersPause.js): Smart layers waits while a story plays and woke on its last picture: an earthquake story ended under thousands of planes. It waits as long as the story is open; the engine marks that on the page (stories-scene) and already watches the mark.
 BRAND.push([/(([\w$]+)!=null&&\2\.contains\((["'`])scene-playback-mode\3\))(?=\|\|[\w$]+!=null&&\([\w$]+=[\w$]+\.cockpitView\))/g, '$1||$2!=null&&$2.contains("stories-scene")/*ga-story-alone*/']);
