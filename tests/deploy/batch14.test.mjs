@@ -158,6 +158,8 @@ test('Privacy and Contact hide together in the clean view, a ride, a recording a
 });
 
 test('a story\'s words can be read over snow, and its dead microphone is gone', () => {
+  // 118: the hint takes a second line instead of running off both edges; phones only
+  assert.match(ours.STORIES_PHONE, /body\.mobile-shell #gev-stories \.ex-hint\{white-space:normal;width:max-content;max-width:calc\(100% - 24px\);/);
   assert.match(ours.STORIES_PHONE, /\}#gev-stories :is\(\.h-tag,\.st-map \.ov-clock\)\{background:#000a!important;box-shadow:0 0 0 5px #000a;text-shadow:none\}$/);
   for (const name of ['h-tag', 'st-map .ov-clock']) assert.ok(gev('ui/styles/stories.css').includes(`.${name} {`), name);
   assert.match(ours.HIDE_AI_BUTTONS, /,#gev-stories \.cx-ic\[disabled\]\{display:none!important\}/);
