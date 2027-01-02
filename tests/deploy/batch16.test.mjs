@@ -173,7 +173,8 @@ test('a library label has words, and a unit only where the entry itself names it
   assert.deepEqual(say('bfs-gamma-dose-rate', { value: 0.139, end_measure: '2027-01-01T20:00:00Z' }), ['Gamma dose rate: 0.139 µSv/h']); assert.match(entry('bfs-gamma-dose-rate').description, /one-hour mean in µSv\/h/);
   assert.deepEqual(say('digitraffic-ais-vessels', { sog: 12.3, cog: 210 }), ['Speed: 12.3 kn', 'Course: 210°']); assert.deepEqual(say('digitraffic-ais-vessels', { sog: 102.3, cog: 360 }), []);
   assert.match(entry('digitraffic-ais-vessels').description, /speed in knots \(102\.3 means unknown\) and course \(360 means unknown\)/);
-  assert.deepEqual(say('vegagerdin-road-weather', { Hiti: -4.67, Vindhradi: 10.65 }), []); assert.deepEqual(say('vegagerdin-road-weather', { Veghiti: 1, Dags: 'x' }), []); assert.doesNotMatch(entry('vegagerdin-road-weather').description, /°|m\/s|celsius/i);
+  assert.deepEqual(say('vegagerdin-road-weather', { Hiti: -4.67, Vindhradi: 10.65 }), ['Air temperature: -4.67', 'Wind speed: 10.65']); assert.deepEqual(say('vegagerdin-road-weather', { Veghiti: 1, Dags: 'x' }), ['Road temperature: 1', 'Measured: x']); // never empty: the weather is what one came for
+  assert.deepEqual(entry('vegagerdin-road-weather').display.fields, ['Hiti', 'Vindhradi', 'Veghiti', 'Dags']); assert.match(entry('vegagerdin-road-weather').description, /air and pavement temperature, wind speed/); assert.doesNotMatch(entry('vegagerdin-road-weather').description, /°|m\/s|celsius/i, 'no unit named, none shown');
   assert.deepEqual(say('amsterdam-traffic-cameras', { typeGedetailleerd: 'ANPR', objectnummer: 'K12' }), ['ANPR']);
   assert.deepEqual(say('pegelonline-water-levels', { timeseries: [{ unit: 'cm', currentMeasurement: { value: 231 } }] }), ['value: 231', 'unit: cm'], 'no other set is touched'); assert.deepEqual(say('usgs-spring-gauges', { value: 4.18, unit_of_measure: 'ft', parameter_code: '00065' }), ['Water level: 4.18 ft']);
 });

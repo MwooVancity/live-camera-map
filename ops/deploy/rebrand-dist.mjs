@@ -555,11 +555,12 @@ export const zoomArea = (area, entry) => {
   return { ...area, west: area.west - wide / 6, east: area.east + wide / 6, south: area.south - high / 6, north: area.north + high / 6 };
 };
 // 39 (gev/src/library/formats.js): "value: 0.139 / end_measure: ..." on the map are the supplier's own column names. A line gets words only where the entry's own description in the repo gives the unit (BfS: µSv/h; Fintraffic: knots and course,
-// 102.3 and 360 mean unknown). Iceland's says none, so those two lines are left out; the camera type in Amsterdam stands alone.
+// 102.3 and 360 mean unknown). Iceland's names the things, not the unit: its words are translated, the number stays as it came. The camera type in Amsterdam stands alone.
 export const plainFields = (lines, set) => lines.flatMap((line) => {
   const [, field, value] = /^(\w+): (.*)$/.exec(line) ?? [];
-  if (/^(end_measure|objectnummer|Hiti|Vindhradi|Veghiti|Dags)$/.test(field) || field === 'sog' && +value >= 102.3 || field === 'cog' && +value >= 360) return [];
-  return [field === 'value' && set.end_measure ? `Gamma dose rate: ${value} µSv/h` : field === 'sog' ? `Speed: ${value} kn` : field === 'cog' ? `Course: ${value}°` : field === 'typeGedetailleerd' ? value : line];
+  if (/^(end_measure|objectnummer)$/.test(field) || field === 'sog' && +value >= 102.3 || field === 'cog' && +value >= 360) return [];
+  const word = { Hiti: 'Air temperature', Vindhradi: 'Wind speed', Veghiti: 'Road temperature', Dags: 'Measured' }[field];
+  return [word ? `${word}: ${value}` : field === 'value' && set.end_measure ? `Gamma dose rate: ${value} µSv/h` : field === 'sog' ? `Speed: ${value} kn` : field === 'cog' ? `Course: ${value}°` : field === 'typeGedetailleerd' ? value : line];
 });
 BRAND.push(
   // 31 (gev/node_modules/@cesium/engine ScreenSpaceCameraController.js): Cesium keeps the place on the ground the last wheel turn, pinch or tilt aimed at, and takes it again when the mouse has not moved since. After a flight that place is where
