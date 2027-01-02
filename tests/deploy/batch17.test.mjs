@@ -8,14 +8,22 @@ const { rebrand } = ours, root = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8').replaceAll('\r\n', '\n'), gev = (p) => read('gev/src/' + p);
 const U = (text, values = {}) => text.replace(/\{(\w+)\}/g, (_, k) => values[k]);
 
-test('an everyday word and Enter is its layer, not a village of that name; a word we have no layer for stays a place', () => {
-  const table = `=${/export const ALIASES = (Object\.freeze\(\{[^]*?)  \/\/ "Satellite imagery"/.exec(gev('ui/omnibarRows.js'))[1].replace(/\n */g, '').replace(/: \[/g, ':[')}})`;
-  const words = (code) => { delete globalThis.gaWords; try { return new Function(`let zB${code};return zB`)(); } finally { delete globalThis.gaWords; } }, now = words(rebrand(table)), names = gev('data/layerState.js');
-  for (const [word, id] of Object.entries({ animals: 'wildlife-sightings', birds: 'wildlife-sightings', whales: 'wildlife-sightings', wrecks: 'shipwrecks', radar: 'weather-radar', bases: 'military-installations', airspace: 'drone-airspace', pollution: 'air-quality' })) {
-    assert.equal(words(table)[word], undefined, `the engine knows ${word} itself now: take ours out`); assert.deepEqual(now[word], [id]); assert.ok(names.includes(`id: '${id}',`), id);
-  }
-  for (const word of ['volcano', 'snow', 'waves', 'smoke', 'drones']) assert.equal(now[word], undefined, word);
-  assert.match(gev('ui/omnibarRows.js'), /needle\.length >= 4 && ALIASES\[`\$\{needle\}s`\]/, 'so bird, animal and whale too');
+const ALONE = { animals: 'wildlife-sightings', animal: 'wildlife-sightings', birds: 'wildlife-sightings', bird: 'wildlife-sightings', whales: 'wildlife-sightings', whale: 'wildlife-sightings', wrecks: 'shipwrecks', wreck: 'shipwrecks', radar: 'weather-radar', bases: 'military-installations', airspace: 'drone-airspace', pollution: 'air-quality' };
+test('an everyday word alone and Enter is its layer, not a village of that name; inside a longer name nothing changes', async () => {
+  const built = 'if(T)return[o];if(O)return[o,1];if(!w.length)return u(S([...p(e),o]),t,a);let[M]=w,N=w.find(e=>e.kind===`place`);if(w.length===1&&M.kind===`place`)return b.length||x.length?u(S([...p(j(M.place)).slice(0,2),o]),t,a):u([...p(j(M.place)),...r(t).slice(0,2).map(e=>JB(e)),o],t,a);return`more`';
+  const layers = [...new Set(Object.values(ALONE)), 'flights'].map((id) => ({ id, name: `Layer ${id}`, shown: `Shown ${id}` }));
+  const rows = (code, t) => new Function('T', 'O', 'w', 'u', 'S', 'p', 'e', 'o', 't', 'a', 'b', 'x', 'r', 'j', 'JB', code)(0, 0, [{ kind: 'place', place: t }], (l) => l, (l) => l, (s) => [1, 2, 3].map((n) => ({ kind: 'place', label: s + n })), t, { kind: 'ask' }, t, null, [], [], (s) => layers.filter((l) => l.id.startsWith(s.toLowerCase())), (s) => s, (l, enabled = true, { best = false } = {}) => ({ kind: 'layer', id: l.id, enabled, best }));
+  for (const [word, id] of Object.entries(ALONE)) for (const t of [word, word.toUpperCase()]) { assert.equal(rows(built, t)[0].kind, 'place', `the engine: ${t}`); assert.deepEqual([rows(rebrand(built), t)[0].id, rows(rebrand(built), t).length], [id, 4], t); assert.ok(gev('data/layerState.js').includes(`id: '${id}',`), id); }
+  for (const t of ['Edwards Air Force Base', 'Ramstein Air Base', 'Base', 'Bird Island', 'Whale Beach', 'Radar Hill', 'volcano', 'snow', 'drones', 'constructor']) assert.deepEqual(rows(rebrand(built), t), rows(built, t), t);
+  // the words stay out of the engine's own table: there a word also counts inside a name, and "Edwards Air Force Base" no longer found its base
+  const table = /export const ALIASES = (Object\.freeze\(\{[^]*?)  \/\/ "Satellite imagery"/.exec(gev('ui/omnibarRows.js'))[1].replace(/\n */g, '').replace(/: \[/g, ':[');
+  for (const word of Object.keys(ALONE)) assert.doesNotMatch(rebrand(`=${table}})`), new RegExp(`\\b${word}:`), word);
+});
+test('the layer list finds a layer by those words too, from their first letters', () => {
+  const built = 'for(let t of e)a&&![t.name,t.englishName].join(` `).toLocaleLowerCase().includes(a)?0:o.push(t.id);return o', list = [...new Set(Object.values(ALONE)), 'flights'].map((id) => ({ id, name: id === 'flights' ? 'Live Flights' : 'x' }));
+  const find = (code, word) => new Function('e', 'a', `const o=[];${code}`)(list, word);
+  for (const [word, id] of Object.entries(ALONE)) assert.deepEqual([find(built, word), find(rebrand(built), word)], [[], [id]], word);
+  assert.deepEqual([find(rebrand(built), 'anim'), find(rebrand(built), 'flights'), find(rebrand(built), 'volcano')], [['wildlife-sightings'], ['flights'], []]);
 });
 
 test('"shipwrecks near Dover" and "nearest plane to Dover" ask for the place as the list does: by its name alone; a named city still leads', async () => {
