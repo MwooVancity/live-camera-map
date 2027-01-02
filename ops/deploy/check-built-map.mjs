@@ -95,6 +95,9 @@ MUST.push('1NnJYU17ulc', '-7rurBIgjgw'); // the Space Station's live video asks 
 MUST.push(...Object.values(LINK_WORDS).map(([contact, privacy]) => `"Contact":"${contact}","Privacy":"${privacy}"`)); // all 13 languages: without the engine's 'Close' entry these two fell back to English unseen
 
 TARGETS.push('aircraft-hero__value', 'shipwreck-card:', 'scope-toggle', 'pp-toggle-group', 'cockpit-signal-list', 'cockpit-orbit', 'omnibar-results', 'command-dock'); // batch 15
+// batch 18 (01-01): the whole warning area on a tap and on FLY TO; only fresh gauges, in all four water sets; the Context card inside its panel; a dark plate behind the cockpit's numbers
+ONCE.push('/*ga-whole-area*/', '/*ga-fly-to-area*/'); MUST_MATCH.push(/(?:ga-fresh-gauge[^]*?){4}/); MUST.push('.spot-conditions{grid-template-columns:minmax(0,1fr)}', '.cockpit-readout,.cockpit-heading-value,.cockpit-position-readout,');
+TARGETS.push('.spot-conditions{', '.cockpit-readout{', '.cockpit-heading-value{', '.cockpit-compass-tape:before{', '.cockpit-altitude-rim-scale>span b{', '--color-surface-recessed-rgb');
 TARGETS.push('gev-drawing', '__gevDrawTool', 'gev-screen-whiteboard', 'draw-hint'); // Draw on a phone
 MUST_MATCH.push(/#ga-draw\{/, /id = 'ga-draw'/, /\/\*ga-no-throw\*\//, /\/\*ga-draw-sheet\*\//); // a finger can finish a drawing; a quickly drawn box does not throw the map
 

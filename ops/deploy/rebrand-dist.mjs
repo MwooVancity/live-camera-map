@@ -127,8 +127,10 @@ BRAND.push([/(kind:(["'`])xyz\2,url:[\w$]+\.urlTemplate,)/g, (_, spec) => `${spe
 for (const [old, now] of [['Loading Google 3D Tiles', 'Loading the map...'], ['Loading the keyless globe', 'Loading the map...'], ['Initializing photorealistic world', 'Live flights, ships, satellites, cameras and weather on one 3D globe. Loading...']]) BRAND.push([new RegExp(`${old}\\.\\.\\.`, 'g'), now]);
 // 12-23 (finger test): the card calls every `value` "Index" (an air-quality word), so a river level read "INDEX 4.46". 12-31: "Latest observation" is a line the engine has in all 13 languages; our "Reading" stayed English.
 BRAND.push([/(basin:([\w$]+)\((["'`])Basin\3\),value:\2\()(["'`])Index\4\)/g, '$1"Latest observation"/*ga-reading*/)']);
+// 69, 01-01: one gauge in eight has no number now, mostly under ice, and showed the bare field names: it says so. And the source keeps the last word of gauges that fell silent years ago, shown as "newest": only readings of the last two days are asked for.
+BRAND.push([/(f:(["'`])json\2,)(?=site_type_code:)/g, '$1time:$2P2D$2/*ga-fresh-gauge*/,']);
 // 12-31: the same gauge's label on the map read "value: 4.18 / unit_of_measure: ft", the source's own field names (repo: gev/src/library/formats.js presentLibraryProperties). 00060 is flow; every other number these layers ask for is a level.
-BRAND.push([/([\w$]+)\.__gevDetails=([\w$]+)(?=[,;])/g, '$1.__gevDetails=$1.value&&$1.unit_of_measure?[($1.parameter_code==="00060"?"Water flow: ":"Water level: ")+$1.value+" "+$1.unit_of_measure.replace("^3","³")]:$2/*ga-gauge-words*/']);
+BRAND.push([/([\w$]+)\.__gevDetails=([\w$]+)(?=[,;])/g, '$1.__gevDetails=$1.parameter_code&&$1.value==null?["No reading now"+(/ICE/.test($1.qualifier)?": ice":"")]:$1.value&&$1.unit_of_measure?[($1.parameter_code==="00060"?"Water flow: ":"Water level: ")+$1.value+" "+$1.unit_of_measure.replace("^3","³")]:$2/*ga-gauge-words*/']);
 BRAND.push([/\b([\w$]+)>0&&\1<=([\w$.]+)\?\1\/2:0(?=\})/g, '!document.body.dataset.mobileSheet&&$1>0&&$1<=$2?$1/2:0/*ga-map-above-sheet*/']); // with a panel open LAYER_CHECK_CSS moves the whole map instead
 // 01-01: where the tapped thing stands, for that slide: the engine works out the place of every label in each frame it draws, so this costs no timer. Only the thing whose card is open counts: the engine keeps
 // that card in gaOpenCard (its layer and id), and a label ends in the same id, except a strike's, which has a number of its own. A station has no card but the player in the panel, and stays selected after the panel
@@ -511,6 +513,8 @@ BRAND.push(
 );
 // 12-31: in a plane or ship ride on a window 1200 px or wider the engine moved its clock and position up, onto its own VIEW and ALT lines. Those now stand above them.
 // 01-01: MILITARY FEED OFF and TRACK ACQUIRED were printed through the time beside them.
+// 74 (gev/src/ui/styles/cockpit.css): the plates behind speed, height and compass let two thirds and more of the ground through, and heading and position had none: over sand or concrete the numbers could not be read. Same plates, same colour, darker; the compass one a step back, or it cuts through its own tilted letters.
+export const RIDE_PLATES = '.cockpit-readout,.cockpit-heading-value,.cockpit-position-readout,.cockpit-altitude-rim-scale>span b{background:rgb(var(--color-surface-recessed-rgb)/.75);border-radius:4px}.cockpit-position-readout{box-shadow:0 0 0 5px rgb(var(--color-surface-recessed-rgb)/.75)}.cockpit-compass-tape:before{background:rgb(var(--color-surface-recessed-rgb)/.75);transform:translateZ(-20px)}.cockpit-compass-tape span{color:rgb(var(--color-text-tint-rgb)/.85)}';
 export const RIDE_CORNER = '@media (min-width:1200px){body.cockpit-mode:has(.cockpit-position-readout) #intel-hud .hud-bottom-right{bottom:max(94px,min(11vh,118px) - 20px)!important}}.cockpit-signal-list strong{padding-inline-end:56px}';
 export function rebrand(text) { return BRAND.reduce((s, [re, to]) => s.replace(re, to), text); }
 // 12-21: translated text still said GEV. Only in the language files, and only inside a translated value ("english":"value"):
@@ -550,16 +554,22 @@ export const cityPoint = (name, lat, lng, types, box) => { try {
 } catch { return [lat, lng, types]; } };
 // 36 (gev/src/library/extent.js): ZOOM went to the middle of everything a set holds. With Guam in it the middle of the US is open ocean, and the nautical charts say "the whole world", so Africa. An American set that reaches the mainland now
 // shows the mainland; every other area gets a sixth of room on each side, or its outermost points lie behind the panels. A set that loads only from close by keeps its own place.
+// 77: Germany's own map calls itself worldwide (so Ghana), and the box of Norway's maps has its middle in Sweden: those open on Germany, and on the coast round Bergen, where land and sea maps both have something to show.
 export const zoomArea = (area, entry) => {
   if (!area || Number.isFinite(area.maxAltitudeM)) return area;
+  if (entry?.id === 'bkg-topplus-open') return { west: 5.5, south: 47, east: 15.5, north: 55.2 };
+  if (/^kartverket-/.test(entry?.id)) return { west: 1.3, south: 57.9, east: 9.3, north: 62.9 };
   const land = entry?.coverage ?? {}, wide = area.east - area.west, high = area.north - area.south;
   if (String(land.countries) === 'US' && wide > 100 && land.bbox?.[2] > -70) return { west: -125, south: 24, east: -66, north: 50 };
   return { ...area, west: area.west - wide / 6, east: area.east + wide / 6, south: area.south - high / 6, north: area.north + high / 6 };
 };
 // 39 (gev/src/library/formats.js): "value: 0.139 / end_measure: ..." on the map are the supplier's own column names. A line gets words only where the entry's own description in the repo gives the unit (BfS: µSv/h; Fintraffic: knots and course,
 // 102.3 and 360 mean unknown). Iceland's names the things, not the unit: its words are translated, the number stays as it came. The camera type in Amsterdam stands alone.
+// 70: a port alert of 2020 read "alertlevel: RED" and nothing else, its date only under More details as 1,607,774,400,000. The list goes back to 2019, so the date stands beside the alert. The order of the list is worked out before this.
 export const plainFields = (lines, set) => lines.flatMap((line) => {
   const [, field, value] = /^(\w+): (.*)$/.exec(line) ?? [];
+  if (field === 'alertlevel' && set.fromdate > 1e11) return [`Alert of ${set.fromdate = new Date(set.fromdate).toISOString().slice(0, 10)}: ${value.toLowerCase()}`];
+  if (field === 'n_affectedports') return [`Ports affected: ${value}`];
   if (/^(end_measure|objectnummer)$/.test(field) || field === 'sog' && +value >= 102.3 || field === 'cog' && +value >= 360) return [];
   const word = { Hiti: 'Air temperature', Vindhradi: 'Wind speed', Veghiti: 'Road temperature', Dags: 'Measured' }[field];
   return [word ? `${word}: ${value}` : field === 'value' && set.end_measure ? `Gamma dose rate: ${value} µSv/h` : field === 'sog' ? `Speed: ${value} kn` : field === 'cog' ? `Course: ${value}°` : field === 'typeGedetailleerd' ? value : line];
@@ -611,10 +621,12 @@ BRAND.push(
 );
 // 46: ON and OFF in Chinese and Japanese were 9 px: a smudge. 56: a place or distance that starts with a number takes its direction from its first letter in Hebrew and Arabic, as the engine does for its other lists. 61: the date beside the slider and 62: the scale under the lightning colours go on a second line instead of over the edge.
 // 01-01 (ui/views/panels/LayerCard.vue): in Context a tap on "Shipwrecks 1,298" did nothing, only the small arrow beside it opened the card. On a phone the arrow's own finger field (tap-area.css) covers the whole line.
-export const SMALL_SLIPS = 'html:is(:lang(zh),:lang(ja)) :is(.panel-layer-toggle,.data-toggle-btn){font-size:12px!important}html[dir=rtl] :is(.nearby-lists__name,.nearby-lists__meta){unicode-bidi:plaintext}html[dir=rtl] .nearby-lists__name{text-align:right}.data-toggle-slider-value{white-space:normal}.view-context__weather-scale-foot small{white-space:normal}body.mobile-shell .layer-card .view-context__block-head{position:relative}body.mobile-shell .layer-card .layer-card__toggle{position:static}body.mobile-shell .layer-card .layer-card__toggle::after{inset:0;width:auto;height:auto;transform:none}';
+// 73 (ui/styles/spot-conditions.css): a layer with a long name pushed the lower half of the Context card out of its panel. The engine's own cure for the list next to it (entity-card.css .view-context__blocks).
+export const SMALL_SLIPS = 'html:is(:lang(zh),:lang(ja)) :is(.panel-layer-toggle,.data-toggle-btn){font-size:12px!important}html[dir=rtl] :is(.nearby-lists__name,.nearby-lists__meta){unicode-bidi:plaintext}html[dir=rtl] .nearby-lists__name{text-align:right}.data-toggle-slider-value{white-space:normal}.view-context__weather-scale-foot small{white-space:normal}body.mobile-shell .layer-card .view-context__block-head{position:relative}body.mobile-shell .layer-card .layer-card__toggle{position:static}body.mobile-shell .layer-card .layer-card__toggle::after{inset:0;width:auto;height:auto;transform:none}.spot-conditions{grid-template-columns:minmax(0,1fr)}';
 // 33, 34. Runs before the engine, in words every old browser knows (no ?. and no =>). The engine cannot start without these two (Safari before 16.4, March 2023): it stood on a black page with a line of code. Such a visitor now gets one sentence and our
 // text pages; Cesium is held back, so neither the engine nor our own buttons appear. Safari before 17.4 has no AbortSignal.any: the map starts there, but most of its requests failed.
 // The engine asks once for its icon font; a slow answer left every icon a dot for the whole visit. It is asked again once the page has loaded, and twice later.
+// 75: the loading sentence is hidden until the 7 MB main script has picked the language: 20 seconds of bare logo on a slow phone. Who gets English (address, then own choice, then browser, as in gev/src/i18n/locale.js) reads it at once; everybody else waits as before.
 export const START_FILE = 'ga-start.js';
 export const START_JS = `(function () {
   var old = typeof OffscreenCanvas === 'undefined', page = document.documentElement;
@@ -624,6 +636,7 @@ export const START_JS = `(function () {
     document.body.innerHTML = '<main id="ga-old-browser" style="max-width:34rem;padding:24px;color:#fff;font:18px/1.5 sans-serif"><p>This browser is too old for the 3D map. Update it, or open the map in another browser.</p><p><a style="color:#4fe3ff" href="https://godsatlas.com/">What the map shows, and where its data comes from</a></p></main>';
     return;
   }
+  try { if (/^en/i.test((/[?&]lang=([^&]*)/.exec(location.search) || [])[1] || localStorage.getItem('gev:locale:v1') || navigator.language)) page.removeAttribute('data-locale-pending'); } catch (e) {}
   if (!AbortSignal.any) AbortSignal.any = function (signals) {
     var all = new AbortController();
     Array.from(signals).forEach(function (one) { if (one.aborted) all.abort(one.reason); else one.addEventListener('abort', function () { all.abort(one.reason); }, { once: true, signal: all.signal }); });
@@ -638,6 +651,13 @@ export const START_JS = `(function () {
 export const startFirst = (html) => html.includes(START_FILE) ? html : html.replace('<script defer src="/cesium/Cesium.js">', `<script defer src="/${START_FILE}"></script>$&`);
 OWN_WORDS.push(['Road traffic, simulated.', 'Simulated']);
 // ---- end of batch 16 ----
+// 72 (gev/src/data/localGeojsonCore.js flyToPart): a tap on a shape flew to 5 km above its middle, whether a dam or a warning area 1,000 km wide, which then was one flat colour. The engine has the shape's size at hand: from four times
+// its radius up, all of it is in view on a phone and on a desktop. FLY TO (gev/src/ui/entityContextBridge.js framingFlight) stood 8 km off everything it has no distance of its own for; the card knows the box round its shape.
+export const areaRange = (box) => box ? Math.min(8e6, 222e3 * Math.hypot(box.north - box.south, (box.east - box.west + 360) % 360 * Math.cos((box.north + box.south) * Math.PI / 360))) : 0;
+BRAND.push(
+  [/(\?\{lon:([\w$]+)\.carrier\.record\.lon,lat:\2\.carrier\.record\.lat\}:\2\.flyTo;[^{}]{0,200}?\{lon:[\w$]+\.lon,lat:[\w$]+\.lat,height:)5e3(?=\},)/g, '$1Math.min(8e6,Math.max(5e3,4*($2.sphere?.radius??0)))/*ga-whole-area*/'],
+  [/(=[\w$]+\[([\w$]+)\.kind\]\?\?)([\w$]+)(?=,[\w$]+=\([\w$]+==null\?void 0:[\w$]+\.rangeM\)\?\?)/g, (_, head, card, near) => `${head}Math.max(${near},(${areaRange})(${card}.outline))/*ga-fly-to-area*/`],
+);
 
 // Same list as deny-built-restricted-data in data/proxy-allowlist.json. The UCS satellite and imaging sensor packs are approved (2026-11-24) and ship:
 // until 12-20 this line still deleted them, so the live globe asked for imagingSensors-*.js and got 404.
@@ -891,7 +911,7 @@ export function rebrandDist(dir) {
   const index = join(dir, 'index.html');
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
-    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${PHONE_HELP_CSS}${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${SEARCH_LIST_ASIDE}${HERO_WORDS}${HIDE_STORIES_POPUP}${STORIES_PHONE}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${READABLE_DIM}${OUR_MARK}${PRIVACY_CSS}${ABOUT_CSS}${PHONE_CUTS}${LAYER_CHECK_CSS}${EMPTY_BRIEF}${SCENE_STOP}${FAILED_NAMES_CSS}${PHONE_DRAW_CSS}${SMALL_SLIPS}${RIDE_CORNER}${TOUR_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
+    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${PHONE_HELP_CSS}${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${SEARCH_LIST_ASIDE}${HERO_WORDS}${HIDE_STORIES_POPUP}${STORIES_PHONE}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${READABLE_DIM}${OUR_MARK}${PRIVACY_CSS}${ABOUT_CSS}${PHONE_CUTS}${LAYER_CHECK_CSS}${EMPTY_BRIEF}${SCENE_STOP}${FAILED_NAMES_CSS}${PHONE_DRAW_CSS}${SMALL_SLIPS}${RIDE_PLATES}${RIDE_CORNER}${TOUR_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
     else if (!html.includes('id="ga-no-voice"')) console.warn('rebrand-dist: index.html has no </head>; the AI buttons are NOT hidden');
   }
   if (existsSync(index)) {
