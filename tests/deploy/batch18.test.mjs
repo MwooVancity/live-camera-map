@@ -102,3 +102,9 @@ test('a swipe that begins on the 3D picture of a card scrolls the card; a 360 ph
   const other = gev('ui/views/panels/StreetLevelPhotoViewer.vue'); assert.match(other, /class="sl-photo-pano"/); assert.doesNotMatch(other, /aircraft-hero/, 'a 360 photo is looked round in by dragging: it keeps its touches'); assert.match(gev('ui/styles/street-level.css'), /touch-action: none;/);
   assert.doesNotMatch(ours.SMALL_SLIPS.replace(rule, ''), /touch-action/);
 });
+test('a pull down on a 360 photo looks up and does not close the card; anywhere else it still closes', () => {
+  const source = gev('ui/mobileShell.js'), list = /target\?\.closest\?\.\(\n\s+('button, a, input, [^\n]+'),\n/.exec(source)[1], built = `t.closest(${list})`, now = rebrand(built);
+  const skips = (code, name) => { let asked; new Function('t', code)({ closest: (s) => { asked = s; } }); return asked.split(', ').includes(name); };
+  assert.deepEqual([skips(built, '.sl-photo-pano'), skips(now, '.sl-photo-pano'), skips(now, '[role="slider"]'), skips(now, 'button')], [false, true, true, true]);
+  assert.equal(now.split(', ').length, built.split(', ').length + 1);
+});
