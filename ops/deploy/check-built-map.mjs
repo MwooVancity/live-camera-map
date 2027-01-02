@@ -95,7 +95,7 @@ MUST.push(...Object.values(LINK_WORDS).map(([contact, privacy]) => `"Contact":"$
 
 TARGETS.push('aircraft-hero__value', 'shipwreck-card:', 'scope-toggle', 'pp-toggle-group', 'cockpit-signal-list', 'cockpit-orbit', 'omnibar-results', 'command-dock'); // batch 15
 MUST.push('[role="slider"], [role="button"], .sl-photo-pano');
-ONCE.push('/*ga-library-words*/'); // batch 24
+ONCE.push('/*ga-library-words*/', '/*ga-story-alone*/'); // batches 24, 27
 MUST_MATCH.push(/label:[\w$]+\((?:"|'|`)Clear sky(?:"|'|`)\),icon:/); // batch 25
 ONCE.push('/*ga-frame-first*/'); // batch 21
 // batch 18 (01-01): the whole warning area on a tap and on FLY TO; only fresh gauges, in all four water sets; the Context card inside its panel; a dark plate behind the cockpit's numbers

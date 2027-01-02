@@ -567,7 +567,7 @@ export const zoomArea = (area, entry) => {
 // 102.3 and 360 mean unknown). Iceland's names the things, not the unit: its words are translated, the number stays as it came. The camera type in Amsterdam stands alone.
 // 70: a port alert of 2020 read "alertlevel: RED" and nothing else, its date only under More details as 1,607,774,400,000. The list goes back to 2019, so the date stands beside the alert. The order of the list is worked out before this.
 export const plainFields = (lines, set) => lines.flatMap((line) => {
-  const [, field, value] = /^(\w+): (.*)$/.exec(line) ?? [];
+  const [, field, raw] = /^(\w+): (.*)$/.exec(line) ?? [], value = raw?.replace(/^(\d{4}-\d\d-\d\d)T(\d\d:\d\d)(?::[\d.]+)?(?:Z|\+00:00)$/, (_, day, time) => time === '00:00' ? day : `${day} ${time} UTC`); // 148: a date, not a computer's
   if (field === 'alertlevel' && set.fromdate > 1e11) return [`Alert of ${set.fromdate = new Date(set.fromdate).toISOString().slice(0, 10)}: ${value.toLowerCase()}`];
   if (field === 'n_affectedports') return [`Ports affected: ${value}`];
   if (/^(end_measure|objectnummer)$/.test(field) || field === 'sog' && +value >= 102.3 || field === 'cog' && +value >= 360) return [];
@@ -680,6 +680,9 @@ BRAND.push(
   [/(=[\w$]+\[([\w$]+)\.kind\]\?\?)([\w$]+)(?=,[\w$]+=\([\w$]+==null\?void 0:[\w$]+\.rangeM\)\?\?)/g, (_, head, card, near) => `${head}Math.max(${near},(${areaRange})(${card}.outline))/*ga-fly-to-area*/`],
 );
 
+// ---- batch 27 (01-02) ----
+// 137 (gev/src/app/smartLayersPause.js): Smart layers waits while a story plays and woke on its last picture: an earthquake story ended under thousands of planes. It waits as long as the story is open; the engine marks that on the page (stories-scene) and already watches the mark.
+BRAND.push([/(([\w$]+)!=null&&\2\.contains\((["'`])scene-playback-mode\3\))(?=\|\|[\w$]+!=null&&\([\w$]+=[\w$]+\.cockpitView\))/g, '$1||$2!=null&&$2.contains("stories-scene")/*ga-story-alone*/']);
 // ---- batch 25 (01-02) ----
 // 124 (gev/src/ui/spotConditions.js weatherLook): a clear sky and the button that empties something are one word in the engine, so the weather said Erase in all 13 languages (Borrar, Leeren). The sky gets its own line; its words are the engine's own for CLEAR weather, in rebrandTranslations.
 BRAND.push([/(label:[\w$]+\()(["'`])Clear\2(?=\),icon:(["'`])sunny\3)/g, '$1$2Clear sky$2']);
