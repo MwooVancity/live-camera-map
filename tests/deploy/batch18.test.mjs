@@ -87,3 +87,16 @@ test('the cockpit\'s numbers can be read over pure white ground', () => {
   for (const part of ['cockpit-readout', 'cockpit-heading-value', 'cockpit-position-readout']) assert.ok(ours.RIDE_PLATES.includes(`.${part}`) && css.includes(`\n.${part} {`), part);
   assert.match(ours.RIDE_PLATES, /\.cockpit-compass-tape:before\{[^}]*translateZ\(-20px\)/, 'on a wide screen the plate cut the tilted letters in half'); assert.match(read('ops/deploy/rebrand-dist.mjs'), /\$\{RIDE_PLATES\}\$\{RIDE_CORNER\}/, 'it is in the page');
 });
+
+// batch 19
+test('sideways a plane\'s cockpit has each number once: the two curved scales, the clock and the decoration go, the big speed and height stay', () => {
+  const css = ours.PHONE_BRIDGE, rule = 'body.cockpit-mode :is(.cockpit-altitude-rim,.cockpit-visor-status,.cockpit-position-readout){display:none!important}';
+  assert.equal(css.split(rule).length, 2); assert.ok(css.slice(0, css.indexOf(rule)).endsWith('@media (max-height:500px) and (pointer:coarse){'), 'not upright, not on a laptop');
+  const view = gev('ui/views/CockpitView.vue');
+  for (const part of ['id="cockpit-speed-rim" class="cockpit-altitude-rim cockpit-speed-rim"', 'id="cockpit-altitude-rim" class="cockpit-altitude-rim"', 'class="cockpit-visor-status ', 'class="cockpit-position-readout"']) assert.ok(view.includes(part), part);
+  assert.match(view, /class="cockpit-readout cockpit-speed"/); assert.match(view, /class="cockpit-readout cockpit-altitude"/);
+});
+test('a swipe that begins on the 3D picture of a card scrolls the card; the map keeps its own touches', () => {
+  const rule = 'body.mobile-shell .entity-card :is(.cesium-widget,canvas){touch-action:pan-y!important}'; assert.ok(ours.SMALL_SLIPS.includes(rule));
+  assert.doesNotMatch(ours.SMALL_SLIPS.replace(rule, ''), /touch-action/);
+});
