@@ -663,6 +663,13 @@ BRAND.push(
   [/(=[\w$]+\[([\w$]+)\.kind\]\?\?)([\w$]+)(?=,[\w$]+=\([\w$]+==null\?void 0:[\w$]+\.rangeM\)\?\?)/g, (_, head, card, near) => `${head}Math.max(${near},(${areaRange})(${card}.outline))/*ga-fly-to-area*/`],
 );
 
+// ---- batch 21 (01-01) ----
+// 99 (gev/src/data/localGeojsonCore.js, localGeojsonLod.js): of a big set only 200 to 420 are drawn, chosen from everything above the horizon, in the order of the supplier's file, and those already drawn stay. Over Cologne all of Germany stood in line: the
+// Rhine, late in a list sorted by river, had no dots while the list beside it named its gauges; Germany's radiation probes stopped at the Dutch border. What is on the screen now comes first, by the engine's own test for that; the rest keeps its order behind it.
+BRAND.push([/(([\w$]+)\[[\w$]+\]=\{id:([\w$]+)\.id,priority:\3\.priority)(,distanceM:[\w$]+\([\w$]+,\3\.base\),inView:[\w$]+\(\3\.base\)\}\}let [\w$]+=[\w$]+\(\2,\{cameraHeightM:([\w$]+)\.height,incumbentIds:)[\w$]+(?=\}\)[^]*?\.planes\?\?\([\w$]+\.planes=([\w$]+)\([\w$]+\)\),([\w$]+)\([\w$]+\.planes,)/g, '$1+($7($2.gaFrame??=$6($5)??[],$3,null,$3.part?.sphere?.radius??0)?0:1e4)/*ga-frame-first*/$4void 0']);
+// 100 (gev/src/ui/views/panels/CameraList.vue, gev/src/layers/cctv/navigation.js): on a phone Next camera showed two cameras in turn. It opens the card, so Layers closes; opening Layers again closed the card, which began a new round at the nearest camera. And after our X no camera was chosen: the same one again.
+BRAND.push([/(void 0&&\()([\w$]+)(!==([\w$]+)\|\|[\w$]+!==[\w$]+\);\4=\2,)/g, '$1$2&&$4&&$2$3/*ga-one-round*/'],
+  [/(let )([\w$]+)=([\w$]+)\._activeCameraId,([\w$]+)=\3\._cameraWalk;(?=if\(!\4\|\|\4\.lastId!==\2\))/g, '$1$4=$3._cameraWalk,$2=$3._activeCameraId??$4?.lastId;/*ga-round-goes-on*/']);
 // Same list as deny-built-restricted-data in data/proxy-allowlist.json. The UCS satellite and imaging sensor packs are approved (2026-11-24) and ship:
 // until 12-20 this line still deleted them, so the live globe asked for imagingSensors-*.js and got 404.
 const RESTRICTED_NAME = /(^|\/)(cctv_ground_heights)(-[A-Za-z0-9_-]{8})?\.(json|js|geojson)$|(^|\/)events\/(?!bhote-koshi-2026\/)/;
