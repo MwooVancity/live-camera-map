@@ -538,6 +538,7 @@ const entry = (key) => new RegExp(`((?:(?<k>["'\`])${key.replace(/[.()]/g, '\\$&
 export function rebrandTranslations(source, language) {
   let text = source.replace(SEARCH_VALUE, (m, key, _, q, value) => `${key}${q}${value.replace(CHAT_CLAUSE, '')}${q}`);
   for (const [ours, theirs] of OWN_WORDS) { const words = entry(theirs).exec(text)?.[3] ?? JSON.stringify(ours); text = text.replace(entry(ours), (_, key) => key + words); }
+  text = text.replace(entry('CLEAR'), (all, _, k, words) => `"Clear sky":${/^[\w$]/.test(words) ? `(gaSky=>gaSky[0]+gaSky.slice(1).toLowerCase())(${words})` : words.slice(0, 2) + words.slice(2).toLowerCase()},${all}`);
   const links = LINK_WORDS[language];
   if (links) text = text.replace(entry('Close'), (close) => `"Contact":"${links[0]}","Privacy":"${links[1]}",${close}`);
   // every string literal is consumed in turn, so a colon inside a key can never shift the pairing; only one after a colon is a value
@@ -632,7 +633,7 @@ BRAND.push(
 // 01-01 (gev/src/ui/mobileShell.js, touchstart): on a phone a pull downwards closes the open card, except on buttons and sliders. In a 360 street photo one drags down to look up, and the card closed.
 BRAND.push([/(\[contenteditable\]:not\(\[contenteditable="false"\]\), \[role="slider"\], \[role="button"\])(?=(["'`])\))/g, '$1, .sl-photo-pano']);
 // 01-01 (ui/AircraftScene and the like): the 3D plane, bus or ship on a card is a small Cesium of its own, which keeps every touch for itself and does nothing with it: a swipe begun there did not scroll the card, and sideways it fills most of it.
-export const SMALL_SLIPS = 'html:is(:lang(zh),:lang(ja)) :is(.panel-layer-toggle,.data-toggle-btn){font-size:12px!important}html[dir=rtl] :is(.nearby-lists__name,.nearby-lists__meta){unicode-bidi:plaintext}html[dir=rtl] .nearby-lists__name{text-align:right}.data-toggle-slider-value{white-space:normal}.view-context__weather-scale-foot small{white-space:normal}body.mobile-shell .layer-card .view-context__block-head{position:relative}body.mobile-shell .layer-card .layer-card__toggle{position:static}body.mobile-shell .layer-card .layer-card__toggle::after{inset:0;width:auto;height:auto;transform:none}.spot-conditions{grid-template-columns:minmax(0,1fr)}body.mobile-shell .aircraft-hero :is(.cesium-widget,canvas){touch-action:pan-y!important}';
+export const SMALL_SLIPS = 'html:is(:lang(zh),:lang(ja)) :is(.panel-layer-toggle,.data-toggle-btn){font-size:12px!important}html[dir=rtl] :is(.nearby-lists__name,.nearby-lists__meta){unicode-bidi:plaintext}html[dir=rtl] .nearby-lists__name{text-align:right}.data-toggle-slider-value{white-space:normal}.view-context__weather-scale-foot small{white-space:normal}.view-context__weather .spot-conditions__weather-facts dd{white-space:normal!important}body.mobile-shell .layer-card .view-context__block-head{position:relative}body.mobile-shell .layer-card .layer-card__toggle{position:static}body.mobile-shell .layer-card .layer-card__toggle::after{inset:0;width:auto;height:auto;transform:none}.spot-conditions{grid-template-columns:minmax(0,1fr)}body.mobile-shell .aircraft-hero :is(.cesium-widget,canvas){touch-action:pan-y!important}';
 // 33, 34. Runs before the engine, in words every old browser knows (no ?. and no =>). The engine cannot start without these two (Safari before 16.4, March 2023): it stood on a black page with a line of code. Such a visitor now gets one sentence and our
 // text pages; Cesium is held back, so neither the engine nor our own buttons appear. Safari before 17.4 has no AbortSignal.any: the map starts there, but most of its requests failed.
 // The engine asks once for its icon font; a slow answer left every icon a dot for the whole visit. It is asked again once the page has loaded, and twice later.
@@ -682,6 +683,9 @@ BRAND.push(
   [/(=[\w$]+\[([\w$]+)\.kind\]\?\?)([\w$]+)(?=,[\w$]+=\([\w$]+==null\?void 0:[\w$]+\.rangeM\)\?\?)/g, (_, head, card, near) => `${head}Math.max(${near},(${areaRange})(${card}.outline))/*ga-fly-to-area*/`],
 );
 
+// ---- batch 25 (01-02) ----
+// 124 (gev/src/ui/spotConditions.js weatherLook): a clear sky and the button that empties something are one word in the engine, so the weather said Erase in all 13 languages (Borrar, Leeren). The sky gets its own line; its words are the engine's own for CLEAR weather, in rebrandTranslations.
+BRAND.push([/(label:[\w$]+\()(["'`])Clear\2(?=\),icon:(["'`])sunny\3)/g, '$1$2Clear sky$2']);
 // ---- batch 24 (01-02) ----
 // (gev/src/ui/libraryBrowser.js libraryRowMatches): the library's search promises name, provider or country and knew countries by two letters only: sweden, netherlands and united kingdom found nothing, nor did Allemagne (116) or "norway dams".
 // The browser's own country names, in English and in the visitor's language; every typed word has to be there, in any order. The gamma probes nowhere say radiation.
