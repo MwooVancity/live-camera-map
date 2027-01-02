@@ -567,7 +567,7 @@ export const zoomArea = (area, entry) => {
 // 102.3 and 360 mean unknown). Iceland's names the things, not the unit: its words are translated, the number stays as it came. The camera type in Amsterdam stands alone.
 // 70: a port alert of 2020 read "alertlevel: RED" and nothing else, its date only under More details as 1,607,774,400,000. The list goes back to 2019, so the date stands beside the alert. The order of the list is worked out before this.
 export const plainFields = (lines, set) => lines.flatMap((line) => {
-  const [, field, raw] = /^(\w+): (.*)$/.exec(line) ?? [], value = raw?.replace(/^(\d{4}-\d\d-\d\d)T(\d\d:\d\d)(?::[\d.]+)?(?:Z|\+00:00)$/, (_, day, time) => time === '00:00' ? day : `${day} ${time} UTC`); // 148: a date, not a computer's
+  const [, field, raw] = /^(\w+): (.*)$/.exec(line) ?? [], value = raw?.replace(/^(\d{4}-\d\d-\d\d)T(\d\d:\d\d)(?::[\d.]+)?(?:Z|\+00:00)$/, (_, day, time) => field === 'date' && time === '00:00' ? day : `${day} ${time} UTC`); // 148: a date, not a computer's
   if (field === 'alertlevel' && set.fromdate > 1e11) return [`Alert of ${set.fromdate = new Date(set.fromdate).toISOString().slice(0, 10)}: ${value.toLowerCase()}`];
   if (field === 'n_affectedports') return [`Ports affected: ${value}`];
   if (/^(end_measure|objectnummer)$/.test(field) || field === 'sog' && +value >= 102.3 || field === 'cog' && +value >= 360) return [];

@@ -18,5 +18,5 @@ test('Smart layers waits while a story is open, also on its last picture, and wa
 test('a date on a library label is a date', () => {
   const say = (line) => plainFields([line], {})[0];
   assert.equal(say('date: 2026-05-08T00:00:00Z'), 'Date: 2026-05-08'); assert.equal(say('ONSET: 2027-01-02T14:30:00+00:00'), 'Onset: 2027-01-02 14:30 UTC');
-  assert.equal(say('date: 2026-05-08'), 'Date: 2026-05-08'); assert.equal(say('ONSET: 2027-01-02T14:30:00+01:00'), 'Onset: 2027-01-02T14:30:00+01:00', 'another clock is left as it came');
+  assert.equal(say('EXPIRES: 2027-01-03T00:00:00Z'), 'Expires: 2027-01-03 00:00 UTC', 'a warning that ends at midnight does not last the whole day'); assert.equal(say('date: 2026-05-08'), 'Date: 2026-05-08'); assert.equal(say('ONSET: 2027-01-02T14:30:00+01:00'), 'Onset: 2027-01-02T14:30:00+01:00', 'another clock is left as it came');
 });
