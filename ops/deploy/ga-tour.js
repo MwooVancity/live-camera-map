@@ -2,7 +2,7 @@
 // It only uses doors the engine already has: share links (#v=2...&l=<layer codes>), the search box and the card's own ride button.
 (() => {
   if (typeof Cesium === 'undefined') return;
-  const link = (lat, lon, alt, layers) => `v=2&lat=${lat}&lon=${lon}&alt=${alt}&heading=360&pitch=-90&roll=0&style=normal&map=esri-imagery&l=${layers}&sc=0`;
+  const link = (lat, lon, alt, layers) => `v=2&lat=${lat}&lon=${lon}&alt=${alt}&heading=360&pitch=-90&roll=0&style=normal&map=esri-imagery&l=${layers}`;
   // [what the visitor is told, link, what to find in the search box and ride, what is said until the ride has really begun]
   const STOPS = [
     ['You are on the Space Station', link(14, 48, 13500000, 's'), () => ({ name: 'ISS (ZARYA)' }), 'Taking you to the Space Station...'],

@@ -444,13 +444,14 @@ BRAND.push([/(frameUrl:([\w$]+)\.frames\.frameUrlFor\(([\w$]+),[\w$]+)\)(?=,fram
   [/(source:(["'`])CCTV) \+ Street View fallback\2/g, '$1$2/*ga-cctv-source*/']);
 // 2 (gev/src/ui/layerFinderFilter.js filterLayerRows): the layer list looked only at its own names, so rocket, launch and cctv found nothing and ship found Shipwrecks. It now also reads the words the big search box already knows, plus a few it did not, from their first letter on (rain is not trains).
 // 01-01: alone on the line these flew to a place of that name ("animals" to Jersey). Only alone: as words of the engine's own table they also counted inside a name, and "Edwards Air Force Base" lost its base.
-const WORD_ALONE = `{__proto__:null,${Object.entries({ 'wildlife-sightings': 'animals animal birds bird whales whale', shipwrecks: 'wrecks wreck', 'weather-radar': 'radar', 'military-installations': 'bases', 'drone-airspace': 'airspace', 'air-quality': 'pollution' }).flatMap(([id, words]) => words.split(' ').map((word) => `${word}:"${id}"`))}}`;
+// 01-01, batch 20: "space missions", "rocket launches" and "military bases" flew to a town: the list shows "Space Missions (30d)", rocket-launches is the inner name, and the repo calls bases Mapped Installations. A name now counts without what stands in brackets or after the dot, an inner name also with spaces.
+const WORD_ALONE = `{__proto__:null,${Object.entries({ 'wildlife-sightings': 'animals,animal,birds,bird,whales,whale', shipwrecks: 'wrecks,wreck', 'weather-radar': 'radar', 'military-installations': 'bases,military bases', 'drone-airspace': 'airspace', 'air-quality': 'pollution' }).flatMap(([id, words]) => words.split(',').map((word) => `"${word}":"${id}"`))}}`;
 export const LAYER_WORDS = [
   [/(=)(Object\.freeze\(\{)(?=plane:\[(["'`])flights\3\],)/g, '$1globalThis.gaWords=$2cctv:["cctv"],airplanes:["flights"],jamming:["gnss-integrity"],"gps jamming":["gnss-integrity"],/*ga-words*/'],
   [/\btrains:\[(["'`])transit\1\]/g, 'trains:["rail","transit"]/*ga-trains*/'], // "train" and "trains" find both, in the list and in the search
   // 01-01 (gev/src/ui/omnibarIntent.js, FILLER): the search box throws words such as radio and data away, so "radio" and Enter flew to a village in Russia. The whole name of a layer, as listed or as shown, or one of the engine's own everyday words for it (radio stations), now gives that layer first, in the rows the engine gives a bare layer word.
   [/if\(![\w$]+\.length\)return [\w$]+\([\w$]+\(\[\.\.\.([\w$]+)\(([\w$]+)\),([\w$]+)\]\),([\w$]+),[\w$]+\);(?=[\s\S]{0,500}?\.\.\.([\w$]+)\(\4\)\.slice\(0,2\)\.map\(([\w$]+)=>([\w$]+)\(\6\)\),\3\])/g,
-    'let gaTyped=(' + WORD_ALONE + ')[$4.toLowerCase()]??$4,gaFound=$5(gaTyped),gaLow=gaTyped.toLowerCase(),gaLayer=gaFound.find(gaL=>[gaL.id,gaL.name,gaL.shown].some(gaN=>String(gaN).toLowerCase()===gaLow))??gaFound.find(gaL=>gaL.id===globalThis.gaWords?.[gaLow]?.[0]);if(gaLayer)return[{...$7(gaLayer,!0,{best:!0}),gaNamed:!0},...$1($2).slice(0,2),$3]/*ga-layer-first*/;$&'],
+    'let gaTyped=(' + WORD_ALONE + ')[$4.toLowerCase()]??$4,gaFound=[...$5(gaTyped),...$5(gaTyped.replace(/ /g,"-"))],gaLow=gaTyped.toLowerCase(),gaLayer=gaFound.find(gaL=>[gaL.id,gaL.id.replace(/-/g," "),gaL.name,gaL.shown].some(gaN=>String(gaN).toLowerCase().replace(/ [(\u00b7].*$/,"")===gaLow))??gaFound.find(gaL=>gaL.id===globalThis.gaWords?.[gaLow]?.[0]);if(gaLayer)return[{...$7(gaLayer,!0,{best:!0}),gaNamed:!0},...$1($2).slice(0,2),$3]/*ga-layer-first*/;$&'],
   // rain and Enter went to Rain in Bavaria: the engine keeps seven words for the town of that name (omnibarEnter.js, PLACE_WORDS). Rain is the rain radar now, as weather, clouds and storms are their layers.
   [/(new Set\(\[(?:(["'`])[a-z]+\2,)*)(["'`])rain\3,(?=\3ski\3,\3street\3)/g, '$1/*ga-rain*/'],
   // the engine never runs Radio on Enter without a verb, because it can play; the whole name typed is asking for it
@@ -631,6 +632,9 @@ export const SMALL_SLIPS = 'html:is(:lang(zh),:lang(ja)) :is(.panel-layer-toggle
 // text pages; Cesium is held back, so neither the engine nor our own buttons appear. Safari before 17.4 has no AbortSignal.any: the map starts there, but most of its requests failed.
 // The engine asks once for its icon font; a slow answer left every icon a dot for the whole visit. It is asked again once the page has loaded, and twice later.
 // 75: the loading sentence is hidden until the 7 MB main script has picked the language: 20 seconds of bare logo on a slow phone. Who gets English (address, then own choice, then browser, as in gev/src/i18n/locale.js) reads it at once; everybody else waits as before.
+// 01-01, batch 20 (repo: ui/styles/world-timeline.css): the time bar comes seconds after the globe, and the search box jumped 88 px up from under the finger. On a visit that opens on the globe its room is kept from the start; on <html>, so the bar's own measured room on <body> wins the moment it is there.
+// Nobody is left with an empty strip: without a bar the room goes 20 seconds after the loading screen (the bar came 12 seconds after it at the latest).
+export const TIME_BAR_ROOM = 'html.ga-room:has(>.mobile-shell){animation:ga-room 20s}html.ga-room:has(#loading-screen:not(.hidden)){animation-play-state:paused}@keyframes ga-room{from,to{--world-timeline-lift:88px}}';
 export const START_FILE = 'ga-start.js';
 export const START_JS = `(function () {
   var old = typeof OffscreenCanvas === 'undefined', page = document.documentElement;
@@ -640,7 +644,7 @@ export const START_JS = `(function () {
     document.body.innerHTML = '<main id="ga-old-browser" style="max-width:34rem;padding:24px;color:#fff;font:18px/1.5 sans-serif"><p>This browser is too old for the 3D map. Update it, or open the map in another browser.</p><p><a style="color:#4fe3ff" href="https://godsatlas.com/">What the map shows, and where its data comes from</a></p></main>';
     return;
   }
-  try { if (/^en/i.test((/[?&]lang=([^&]*)/.exec(location.search) || [])[1] || localStorage.getItem('gev:locale:v1') || navigator.language)) page.removeAttribute('data-locale-pending'); } catch (e) {}
+  try { if (!location.hash) page.className += ' ga-room'; if (/^en/i.test((/[?&]lang=([^&]*)/.exec(location.search) || [])[1] || localStorage.getItem('gev:locale:v1') || navigator.language)) page.removeAttribute('data-locale-pending'); } catch (e) {}
   if (!AbortSignal.any) AbortSignal.any = function (signals) {
     var all = new AbortController();
     Array.from(signals).forEach(function (one) { if (one.aborted) all.abort(one.reason); else one.addEventListener('abort', function () { all.abort(one.reason); }, { once: true, signal: all.signal }); });
@@ -655,6 +659,16 @@ export const START_JS = `(function () {
 export const startFirst = (html) => html.includes(START_FILE) ? html : html.replace('<script defer src="/cesium/Cesium.js">', `<script defer src="/${START_FILE}"></script>$&`);
 OWN_WORDS.push(['Road traffic, simulated.', 'Simulated']);
 // ---- end of batch 16 ----
+BRAND.push(
+  // 01-01, batch 20 (ours): the card said ONEWEB 21 and the map beside it still FALCON 9 BLOCK 5. The same name on the map's three tags (gev/src/layers/launches: the site, the replay, the payload).
+  [/\b([\w$]+)(?:==null\?void 0:\1)?\.name(?=,2[26]\)\.toUpperCase\(\))/g, '$1?.missionName||$1?.name/*ga-tag-name*/'],
+  // batch 20 (repo). A card of the search before stayed open over the place flown to ("shipwrecks near Dover" under a card of Seattle), and over the set a ZOOM went to. The engine's own way to close a card, once the flight has arrived or begun; not a card the visitor opened on the way.
+  [/function ([\w$]+)(?=\(\{dismiss:[\w$]+=!1\}=\{\}\)\{)/g, 'globalThis.gaCloseCard=$1/*ga-close-card*/;$&'],
+  [/(if\(([\w$]+)\))(([\w$]+)=await \2\(([`"'])fly_to_location\5,\{query:[\w$]+\.place,waitForArrival:!0\}\));?(?=else)/g, '$1{let gaKey=globalThis.gaOpenCard?.()?.key;$3;gaKey&&$4?.ok===!0&&globalThis.gaOpenCard()?.key===gaKey&&globalThis.gaCloseCard()/*ga-plan-closes*/}'],
+  [/(zoomTo:([\w$]+)=>[\w$]+\.runImmediateNavigation\(([`"'])layer\3,\(\)=>[\w$]+\([\w$]+,\2\)\)!==!1)/g, '$1&&(globalThis.gaCloseCard?.(),!0)/*ga-zoom-closes*/'],
+  // batch 20 (repo: layers/shipwrecks/index.js knows only a wreck tapped on the map): the box of the wreck before stayed beside the one picked from the list. Called by ga-place-pin.
+  [/function ([\w$]+)(?=\(\)\{if\(![\w$]+\(\)\)return;let [\w$]+=([\w$]+)\?([\w$]+)\.get\(\2\):null;[^]{0,200}?shipwreck-card:)/g, 'globalThis.gaWreck=gaId=>{gaId!==$2&&$3.has(gaId)&&($2=gaId,$1())}/*ga-wreck-box*/;$&'],
+);
 // 72 (gev/src/data/localGeojsonCore.js flyToPart): a tap on a shape flew to 5 km above its middle, whether a dam or a warning area 1,000 km wide, which then was one flat colour. The engine has the shape's size at hand: from four times
 // its radius up, all of it is in view on a phone and on a desktop. FLY TO (gev/src/ui/entityContextBridge.js framingFlight) stood 8 km off everything it has no distance of its own for; the card knows the box round its shape.
 export const areaRange = (box) => box ? Math.min(8e6, 222e3 * Math.hypot(box.north - box.south, (box.east - box.west + 360) % 360 * Math.cos((box.north + box.south) * Math.PI / 360))) : 0;
@@ -790,7 +804,7 @@ export const PHONE_HELP_JS = `(() => {
       const place = card?.layerId === 'shipwrecks' ? dataManager.isEnabled('shipwrecks') && { name: card.title, latitude: card.lat, longitude: card.lon }
         : picked?.name && document.querySelector('#entity-card[data-layer="place"]')?.textContent.includes(picked.name) && viewer.camera.positionCartographic.height <= 5000 && picked;
       const label = place && (card?.layerId === 'shipwrecks' || !document.body.classList.contains('mobile-shell')) ? place.name : ''/* a wreck's ring alone is lost among the signs */, at = place && Number.isFinite(place.latitude) ? [label, place.latitude, place.longitude].join() : '';
-      if (at !== pinned) { pin?.then((r) => r.ids.forEach((id) => window.__gevAnnotations.remove(id))); pin = null; pinned = at; }
+      if (at !== pinned) { if (at && card?.layerId === 'shipwrecks') globalThis.gaWreck?.(card.identity?.id); pin?.then((r) => r.ids.forEach((id) => window.__gevAnnotations.remove(id))); pin = null; pinned = at; }
       if (at) pin ||= window.__gevAnnotations?.annotate({ type: 'pin', manual: true, label, latitude: place.latitude, longitude: place.longitude, color: 'cyan' }, { owner: 'ga-place' });
     }, 1000);
     const make = (id, text, act) => { const b = document.createElement('button'); b.id = id; b.type = 'button'; b.textContent = text; b.addEventListener('click', act); b.dataset.worldOverlayOccluder = ''/* the engine's own mark: no labels under it */; document.body.appendChild(b); return b; };
@@ -874,7 +888,8 @@ export const PHONE_CUTS = '.visual-presets__chip.unavailable{display:none!import
 // (no label here), so the engine writes the card under the pin. Sideways ga-label-beside does the job (tried without it: the card went behind the panel): there it has no width, so it bars nothing,
 // but its height still tells the engine that the map has moved.
 export const NO_LABELS_ABOVE = '<i id="ga-above" data-world-overlay-occluder></i>';
-export const LAYER_CHECK_CSS = 'body.mobile-shell[data-mobile-sheet="context"]:has([data-place-picking]) #mobile-sheet-backdrop{visibility:hidden}body.mobile-shell[data-mobile-sheet]{--ga-slide:clamp(0px,var(--ga-tapped,50dvh) - (100dvh - var(--mobile-sheet-cover,0px))/2,var(--mobile-sheet-cover,0px));animation:ga-wait .1s}@keyframes ga-wait{from,to{--ga-slide:0px}}body.mobile-shell[data-mobile-sheet] :is(#cesiumContainer,#world-overlay-root){translate:0 calc(-1*var(--ga-slide))}#ga-above{display:none}body.mobile-shell[data-mobile-sheet] #ga-above{display:block;position:fixed;inset:auto 0 100%;height:var(--ga-slide)}@media (max-height:500px){body.mobile-shell[data-mobile-sheet]:not([data-mobile-sheet="context"]){--ga-slide:0px}#ga-above{width:0}}.cctv-preview__expand{top:auto!important;bottom:6px!important}body.mobile-shell #entity-card:has(.close-up-map__credit--imagery,.entity-hero--docked)>:is(.entity-hero,.entity-card__head){grid-column:1/-1!important}body.mobile-shell #entity-card .close-up-map__credit--imagery{white-space:normal!important}';
+// 01-01, batch 20 (repo: ui/styles/mobile-shell.css): two fingers on the map above an open card enlarged the page, for good: the map forbids that, the invisible cover over it did not.
+export const LAYER_CHECK_CSS = 'body.mobile-shell[data-mobile-sheet="context"]:has([data-place-picking]) #mobile-sheet-backdrop{visibility:hidden}#mobile-sheet-backdrop{touch-action:none}body.mobile-shell[data-mobile-sheet]{--ga-slide:clamp(0px,var(--ga-tapped,50dvh) - (100dvh - var(--mobile-sheet-cover,0px))/2,var(--mobile-sheet-cover,0px));animation:ga-wait .1s}@keyframes ga-wait{from,to{--ga-slide:0px}}body.mobile-shell[data-mobile-sheet] :is(#cesiumContainer,#world-overlay-root){translate:0 calc(-1*var(--ga-slide))}#ga-above{display:none}body.mobile-shell[data-mobile-sheet] #ga-above{display:block;position:fixed;inset:auto 0 100%;height:var(--ga-slide)}@media (max-height:500px){body.mobile-shell[data-mobile-sheet]:not([data-mobile-sheet="context"]){--ga-slide:0px}#ga-above{width:0}}.cctv-preview__expand{top:auto!important;bottom:6px!important}body.mobile-shell #entity-card:has(.close-up-map__credit--imagery,.entity-hero--docked)>:is(.entity-hero,.entity-card__head){grid-column:1/-1!important}body.mobile-shell #entity-card .close-up-map__credit--imagery{white-space:normal!important}';
 // What a search engine reads at go-live (invisible to visitors; noindex is set elsewhere and untouched): the map is the only page worth listing.
 export const SEARCH_META = '<meta name="description" content="Free live 3D globe: flights, ships, satellites, wildfires, earthquakes, weather and public cameras. No account."><link rel="canonical" href="https://live.godsatlas.com/">';
 
@@ -922,7 +937,7 @@ export function rebrandDist(dir) {
   const index = join(dir, 'index.html');
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
-    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${PHONE_HELP_CSS}${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${SEARCH_LIST_ASIDE}${HERO_WORDS}${HIDE_STORIES_POPUP}${STORIES_PHONE}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${READABLE_DIM}${OUR_MARK}${PRIVACY_CSS}${ABOUT_CSS}${PHONE_CUTS}${LAYER_CHECK_CSS}${EMPTY_BRIEF}${SCENE_STOP}${FAILED_NAMES_CSS}${PHONE_DRAW_CSS}${SMALL_SLIPS}${RIDE_PLATES}${RIDE_CORNER}${TOUR_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
+    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${PHONE_HELP_CSS}${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${SEARCH_LIST_ASIDE}${HERO_WORDS}${HIDE_STORIES_POPUP}${STORIES_PHONE}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${READABLE_DIM}${OUR_MARK}${PRIVACY_CSS}${ABOUT_CSS}${PHONE_CUTS}${LAYER_CHECK_CSS}${EMPTY_BRIEF}${SCENE_STOP}${FAILED_NAMES_CSS}${PHONE_DRAW_CSS}${SMALL_SLIPS}${TIME_BAR_ROOM}${RIDE_PLATES}${RIDE_CORNER}${TOUR_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
     else if (!html.includes('id="ga-no-voice"')) console.warn('rebrand-dist: index.html has no </head>; the AI buttons are NOT hidden');
   }
   if (existsSync(index)) {

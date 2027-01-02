@@ -3,7 +3,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { LINK_WORDS } from './rebrand-dist.mjs';
+import { LINK_WORDS, TIME_BAR_ROOM } from './rebrand-dist.mjs';
 
 export const MUST = ['ga-no-map', 'Show me something', '#ga-tour-dock{', 'map-view-switch', 'cockpit-orbital-details', '"@type":"WebSite"', '<script defer src="/cesium/Cesium.js">', 'Geomni UK Map data', 'Map news', 'SIMULATED — no live traffic data', '(sel-|view-)?ask', 'Open Waters AIS', 'Boston bike share', 'ga-no-voice', '(max-height: 500px) and (pointer: coarse)', 'id="ga-privacy"', 'Picture%20not%20shown', 'url.startsWith("data:")?"synthetic"', '[data-mobile-sheet="layers"]{box-shadow:inset 0 0 0 2px #2bff88', '--mobile-sheet-max-height:calc(100dvh - 110px)', ':has(#gev-omnibar.has-results', 'body.cockpit-bridge #gev-credits', 'id="ga-about"', '(Iceland): road camera list and images, accessed on ${new Date()', 'Air quality data: <a href="https://openaq.org/"', '>CC BY 4.0</a>`', 'Orbital data from CelesTrak (', 'Austin Transportation &amp; Public Works', 'Simulated (no live traffic data)', '.cctv-preview__expand{top:auto', 'Red: over 1 in 10 planes here report poor GPS, possible jamming.'];
 // rules whose built form varies with the minifier's quotes
@@ -100,6 +100,8 @@ ONCE.push('/*ga-frame-first*/', '/*ga-one-round*/', '/*ga-round-goes-on*/'); // 
 // batch 18 (01-01): the whole warning area on a tap and on FLY TO; only fresh gauges, in all four water sets; the Context card inside its panel; a dark plate behind the cockpit's numbers
 ONCE.push('/*ga-whole-area*/', '/*ga-fly-to-area*/'); MUST_MATCH.push(/(?:ga-fresh-gauge[^]*?){4}/); MUST.push('.spot-conditions{grid-template-columns:minmax(0,1fr)}body.mobile-shell .aircraft-hero :is(.cesium-widget,canvas){touch-action:pan-y!important}', 'body.cockpit-mode :is(.cockpit-altitude-rim,.cockpit-visor-status,.cockpit-position-readout){display:none!important}', '.cockpit-readout,.cockpit-heading-value,.cockpit-position-readout,');
 TARGETS.push('.spot-conditions{', '.cockpit-readout{', '.cockpit-heading-value{', '.cockpit-compass-tape:before{', '.cockpit-altitude-rim-scale>span b{', '--color-surface-recessed-rgb');
+// batch 20 (01-01): a place flown to closes the card of the place before; the box of the picked wreck; one name for a launch on all three map tags; the time bar's room; no page zoom over an open card
+ONCE.push('/*ga-close-card*/', '/*ga-plan-closes*/', '/*ga-zoom-closes*/', '/*ga-wreck-box*/'); MUST_MATCH.push(/(?:ga-tag-name[^]*?){3}/); MUST.push(TIME_BAR_ROOM, '#mobile-sheet-backdrop{touch-action:none}'); TARGETS.push('--world-timeline-lift', 'loading-screen');
 TARGETS.push('gev-drawing', '__gevDrawTool', 'gev-screen-whiteboard', 'draw-hint'); // Draw on a phone
 MUST_MATCH.push(/#ga-draw\{/, /id = 'ga-draw'/, /\/\*ga-no-throw\*\//, /\/\*ga-draw-sheet\*\//); // a finger can finish a drawing; a quickly drawn box does not throw the map
 
