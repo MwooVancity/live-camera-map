@@ -77,7 +77,6 @@ Rejected, do not retry: rendered globe videos, green filter, flat city close-ups
 - 12-21 owner: side-by-side is judged once per engine version (pictures run after an engine update; start them by hand after a layer fix). Judge again only after an engine update or a fix to a named layer.
 - Privacy page says its outside-host list is not complete: still true, no full per-layer visit was run (harness rate guard). Caltrans pins have no licence sentence: they stay by owner decision 11-24.
 - Before any ads: read the owners' own pages for the 12-22 licence rows that rest on engine notes only; DGT Spain is non-commercial.
-- Unproven on a real Android phone: the bottom tabs stay above the search keyboard ().
 - Open engine-update work (backlog): ops/engine-needs.md.
 - Owner 12-22, many-visitors audit: NO load test. Never fire traffic at the live map or any data provider (bans). Work it out from code, proxy limits, cache times, provider terms and logs already recorded.
 - Desktop language button label mismatch (axe, 12-22), not patched.
