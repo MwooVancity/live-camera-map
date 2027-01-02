@@ -132,18 +132,6 @@ test('sideways the search box is narrow and at the side of the credit line, in A
   assert.match(rebrand('placeholder:K(U)(`Search places, layers, flights…`)'), /matchMedia\("\(max-width:480px\),\(max-height:500px\) and \(pointer:coarse\)"\)/);
 });
 
-test('a tapped wreck has the engine\'s card and no pin of ours; the pin is there when that card is gone', async () => {
-  const up = new Map(); let tick, shown = [], n = 0; const card = { layerId: 'shipwrecks', title: 'HMS Glatton', lat: 51.1, lon: 1.3 };
-  const document = { addEventListener() {}, querySelector: () => null, createElement: () => ({ dataset: {}, addEventListener() {} }), body: { appendChild() {}, classList: { contains: () => true } } };
-  const window = { __godsEyeView: { dataManager: { isEnabled: () => true }, viewer: {} }, __gevAnnotations: { annotate: async (s) => { up.set(++n, s.label); return { ids: [n] }; }, remove: (id) => up.delete(id) } };
-  const own = { gaOpenCard: () => card, gaCards: () => shown };
-  new Function('document', 'window', 'globalThis', 'Cesium', 'setInterval', ours.PHONE_HELP_JS)(document, window, own, {}, (act) => { tick = act; });
-  const pins = async (...ids) => { shown = ids.map((entryId) => ({ entryId })); for (let i = 0; i < 3; i++) { tick(); await new Promise(setImmediate); } return [...up.values()]; };
-  assert.deepEqual(await pins('selected-report:1'), ['HMS Glatton'], 'picked from a list'); assert.deepEqual(await pins('selected-report:1', 'shipwreck-card:emodnet:1'), []); assert.deepEqual(await pins(), ['HMS Glatton']);
-  delete own.gaCards; tick(); // before the map has drawn any card
-  assert.match(gev('layers/shipwrecks/index.js'), /`shipwreck-card:\$\{/);
-});
-
 test('a military plane that sends eight @ goes by its registration', async () => {
   const { normalizeReadsbAircraft } = await import('../../gev/src/sources/live/aircraft.js'), row = { hex: 'ae1234', lat: 1, lon: 2, r: '05-5140' };
   assert.equal(normalizeReadsbAircraft({ ...row, flight: '@@@@@@@@' }, 1e12).callsign, '@@@@@@@@', 'the engine');
@@ -171,4 +159,14 @@ test('the green button does not take somebody back to the station he sits in', a
   assert.deepEqual(await first('cockpit-mode', 'cockpit-orbit'), ['Fires seen from space today', 'Finding a flight...'], 'and a station boarded on the way does not start the round again');
   for (const where of [[], ['cockpit-mode']]) assert.equal((await first(...where))[0], 'Taking you to the Space Station...', where.join() || 'on the map');
   assert.match(gev('ui/cockpitTrackingController.js'), /if \(satellite\) document\.body\.classList\.add\('cockpit-orbit'\);/);
+});
+
+test('a wreck was tapped and another is picked from the list: the pin stands on the picked one', async () => {
+  const up = new Map(); let tick, n = 0, card = { layerId: 'shipwrecks', title: 'Wreck A', lat: 51.1, lon: 1.3 };
+  const document = { addEventListener() {}, querySelector: () => null, createElement: () => ({ dataset: {}, addEventListener() {} }), body: { appendChild() {}, classList: { contains: () => true } } };
+  const window = { __godsEyeView: { dataManager: { isEnabled: () => true }, viewer: {} }, __gevAnnotations: { annotate: async (s) => { up.set(++n, s.label); return { ids: [n] }; }, remove: (id) => up.delete(id) } };
+  new Function('document', 'window', 'globalThis', 'Cesium', 'setInterval', ours.PHONE_HELP_JS)(document, window, { gaOpenCard: () => card, gaCards: () => [{ entryId: 'shipwreck-card:emodnet:1' }, { entryId: 'selected-report:1' }] }, {}, (act) => { tick = act; });
+  const pins = async () => { for (let i = 0; i < 3; i++) { tick(); await new Promise(setImmediate); } return [...up.values()]; };
+  await pins(); card = { layerId: 'shipwrecks', title: 'Wreck B', lat: 51.2, lon: 1.4 };
+  assert.deepEqual(await pins(), ['Wreck B']);
 });

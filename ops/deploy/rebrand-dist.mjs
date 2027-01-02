@@ -532,6 +532,105 @@ export function rebrandTranslations(source, language) {
   return text.replace(/(:\s*)?(["'`])((?:\\[\s\S]|(?!\2)[^\\])*)\2/g, (m, colon, q, value) => (colon ? `${colon}${q}${value.replace(/GEV(?![A-Z0-9_])/g, 'Atlas')}${q}` : m));
 }
 
+// ---- batch 16 (01-01) ---- the worst finds of the blind tester's second round, all faults of the repo; check-built-map.mjs stops the build unless each rule marked ga-... matched exactly once.
+// 32 (gev/src/keylessGeocoder.js, src/locations.js placeFramingViewport): the place service answers "Cairo" and "Moscow" with the province of that name: the middle of Cairo's is 31 km out in the desert. The engine has its own list of 31,827 cities:
+// the one of that name inside the very box the service gave is the city. A province counts only when it is no bigger than such a city's own (200 km corner to corner) and holds a city of a million with its name; Delaware and Toledo stay what
+// they are. Under 10 km off nothing changes, so London and New York stay to the metre, and a village never takes the place of a big city of its name.
+export const cityPoint = (name, lat, lng, types, box) => { try {
+  const plain = (s) => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase(), [west, north, east, south] = box, flat = Math.cos(lat * Math.PI / 180), km = (a, b) => Math.hypot(a, b * flat) * 111;
+  const people = types.includes('locality') ? 0 : types.includes('administrative_area_level_1') && km(north - south, east - west) < 200 ? 1e6 : Infinity;
+  const at = globalThis.gaCities?.find((c) => c[3] >= people && c[1] < north && c[1] > south && c[2] > west && c[2] < east && plain(c[0]) === plain(name)); // the list is the largest first
+  return at && km(at[1] - lat, at[2] - lng) > 10 ? [at[1], at[2], ['locality']] : [lat, lng, types];
+} catch { return [lat, lng, types]; } };
+// 36 (gev/src/library/extent.js): ZOOM went to the middle of everything a set holds. With Guam in it the middle of the US is open ocean, and the nautical charts say "the whole world", so Africa. An American set that reaches the mainland now
+// shows the mainland; every other area gets a sixth of room on each side, or its outermost points lie behind the panels. A set that loads only from close by keeps its own place.
+export const zoomArea = (area, entry) => {
+  if (!area || Number.isFinite(area.maxAltitudeM)) return area;
+  const land = entry?.coverage ?? {}, wide = area.east - area.west, high = area.north - area.south;
+  if (String(land.countries) === 'US' && wide > 100 && land.bbox?.[2] > -70) return { west: -125, south: 24, east: -66, north: 50 };
+  return { ...area, west: area.west - wide / 6, east: area.east + wide / 6, south: area.south - high / 6, north: area.north + high / 6 };
+};
+// 39 (gev/src/library/formats.js): "value: 0.139 / end_measure: ..." on the map are the supplier's own column names. A line gets words only where the entry's own description in the repo gives the unit (BfS: µSv/h; Fintraffic: knots and course,
+// 102.3 and 360 mean unknown). Iceland's says none, so those two lines are left out; the camera type in Amsterdam stands alone.
+export const plainFields = (lines, set) => lines.flatMap((line) => {
+  const [, field, value] = /^(\w+): (.*)$/.exec(line) ?? [];
+  if (/^(end_measure|objectnummer|Hiti|Vindhradi|Veghiti|Dags)$/.test(field) || field === 'sog' && +value >= 102.3 || field === 'cog' && +value >= 360) return [];
+  return [field === 'value' && set.end_measure ? `Gamma dose rate: ${value} µSv/h` : field === 'sog' ? `Speed: ${value} kn` : field === 'cog' ? `Course: ${value}°` : field === 'typeGedetailleerd' ? value : line];
+});
+BRAND.push(
+  // 31 (gev/node_modules/@cesium/engine ScreenSpaceCameraController.js): Cesium keeps the place on the ground the last wheel turn, pinch or tilt aimed at, and takes it again when the mouse has not moved since. After a flight that place is where
+  // one was before: one notch over Oslo threw the map back to Togo. A drag was dead, or after one begun in the sky three times too fast. Every flight of the engine first says so in one place (src/render/cesium/camera.js, command); Cesium now forgets its old aim there. -1 is Cesium's own "nothing remembered".
+  // The scene and the kind of command have the same short name in the built file, one inside the other: hence gaKind.
+  [/(,[\w$]+=)([\w$]+)=>([\w$]+)\.fire\(\{kind:\2\}\)(?=,[\w$]+=[\w$]+\(\{scene:([\w$]+),widget:)/g, '$1gaKind=>{let gaCam=$4.screenSpaceCameraController;for(let gaKey of["_zoomMouseStart","_rotateMousePosition","_tiltCenterMousePosition"])gaCam?.[gaKey]&&(gaCam[gaKey].x=-1);$3.fire({kind:gaKind})}/*ga-fresh-aim*/'],
+  // 32
+  [/(\.then\(([\w$]+)=>\(\{meta:\2\.meta,rows:)(\2\.rows)(?=,cells:)/g, '$1globalThis.gaCities=$3/*ga-cities*/'],
+  [/(,([\w$]+)=[\w$]+\(([\w$]+)\);)(?=return\{lat:([\w$]+),lng:([\w$]+),name:([\w$]+),label:[\w$]+\(\3\)\|\|\6,types:\2,)/g, (_, head, types, place, lat, lng, name) => `${head}[${lat},${lng},${types}]=(${cityPoint})(${name},${lat},${lng},${types},${place}.extent)/*ga-city-point*/;`],
+  // the engine's own cure for a city far off the middle of its box (40 km round the city) began at 300 km; for a city it begins at 60. Regions and countries stay.
+  [/(if\(Array\.isArray\(([\w$]+)\)&&\(\2\.includes\((["'`])country\3\)[^]{0,900}?\.spanKm<=)300(?=\|\|)/g, '$1(Array.isArray($2)&&$2.includes("locality")?60:300)/*ga-city-box*/'],
+  // 36
+  [/(function [\w$]+\()([\w$]+)(\)\{var [\w$]+,[\w$]+;return)(\(\([\w$]+=[\w$]+\.layers\.get\([\w$]+\()\2(\)\)\)==null\|\|\([\w$]+=[\w$]+\.module\)==null\|\|\([\w$]+=[\w$]+\.getExtent\)==null\?void 0:[\w$]+\.call\([\w$]+\)\)\?\?null)(?=\}async function [^]{0,700}?\?\[\]:([\w$]+)\.filter\()/g,
+    (_, head, id, mid, get, rest, entries) => `${head}gaId${mid}(${zoomArea})(${get}gaId${rest},${entries}.find(gaSet=>gaSet.id===gaId))/*ga-zoom-area*/`],
+  // 37 (gev/docs/CURRENT-STATE.md:912 names it): the aurora forecast carries stray numbers along the equator, painted as a green band over Africa. No aurora comes within 10 degrees of it; the aurora is the only set read this way.
+  [/(!Number\.isFinite\(([\w$]+)\[2\]\)\|\|Math\.abs\(\2\[1\]\)>90)(?=\)[\w$]+\+=1;else)/g, '$1||Math.abs($2[1])<10/*ga-no-equator*/'],
+  // 38 (gev/src/library/layers.js minimumTerrainLevelFor): sea depths, land register and two more are drawn from close by only, and far out their row said just DRAPED over an unchanged map. It now says the engine's own "zoom in to load this layer". Measured on the map: for zoom 11 the first pieces come at about 90 km on a desktop and between 60 and 50 on a phone, for zoom 14 at 11.5 km.
+  [/function ([\w$]+)(?=\([\w$]+\)\{var [\w$]+,[\w$]+;let [\w$]+=\(\w+==null\|\|\([\w$]+=[\w$]+\.source\)==null\?void 0:[\w$]+\.minZoom\)\?\?0;if\()/g, 'globalThis.gaFromLevel=$1/*ga-from-level*/;$&'],
+  [/(library-tiles:\$\{([\w$]+)\.id\}`\)\},async destroy\(\)\{[^{}]{0,120}\},getStats\(\)\{return [^{}]{0,20}\?[^{}]{0,20}\?\{[^{}]{0,60}\}:[\w$]+\?)(?=\{count:1,countLabel:[\w$]+\((["'`])DRAPED\3\),(lastUpdate:[\w$]+),)/g,
+    '$1globalThis.__godsEyeView?.viewer?.camera?.positionCartographic?.height>(globalThis.document?.body.classList.contains("mobile-shell")?12e7:2e8)/2**(globalThis.gaFromLevel($2)+1)?{count:0,$4,status:"zoom-in",statusMessage:"zoom in to load this layer"}/*ga-draped-far*/:'],
+  // 39
+  [/(\b([\w$]+)\.__gevDetails=[^;]{0,300}?:)([\w$]+)(?=\/\*ga-gauge-words\*\/)/g, (_, head, set, lines) => `${head}(${plainFields})(${lines},${set})/*ga-field-names*/`],
+  // 40 (gev/src/ui/views/panels/LayerCard.vue): NEAREST stood on a plane parked at Bournemouth, 68 km off, above nearer ones in the air: the list has two parts and the first got the badge. With planes listed in the air as well, none has it.
+  [/(\(\{layerId:([\w$]+)\.layerId,layerName:\2\.name,icon:\2\.icon,count:([\w$]+)\.length,items:\3,firstIndex:[\w$]+,noBadge:![\w$]+)(?=\}\))/g, '$1||$2.overheadRows.length>0/*ga-no-badge*/'],
+  // 57 (gev/src/ui/inspectorSpatialIndex.js): a wreck in view was measured from the middle of the map, one beyond from the edge of the view: 14 km stood below 47. All from the middle now.
+  [/(\?\{edgeKm:([\w$]+),rowKm:)([\w$]+)=>\2\(\3\)\|\|([\w$]+)\(\3\)(?=\}:\{edgeKm:\4,rowKm:\4\})/g, '$1$4/*ga-from-middle*/'],
+  // 43 (owner 12-24: choices that need a key we do not have are not listed): the road sources TomTom and Hybrid, Google's "Search nearby sites", and the library entries the server says it cannot give. One already added stays, so it can be removed.
+  [/\.\.\.([\w$]+)\.length>1(?=\?\1\.map\(([\w$]+)=>\(\{id:`roads-\$\{\2\}`)/g, '...!1/*ga-one-road-source*/'],
+  [/(return )[\w$]+\.enabled(?=\?\{chips:\[\{id:(["'`])search-nearby\2)/g, '$1!1/*ga-no-nearby*/'],
+  [/(\{var ([\w$]+);return\(\(\2=[\w$]+\.get\(([\w$]+)\.id\)\)==null\?void 0:\2\.listed\)!==!1)(?=\}\)\.map\([^]{0,300}?added:([\w$]+)\.added\.includes\()/g, '$1&&($2?.available!==!1||$4.added.includes($3.id))/*ga-can-be-had*/'],
+  [/Road traffic; live congestion needs your own TomTom key\./g, 'Road traffic, simulated.'],
+  [/(about:[\w$]+\((["'`])Road traffic, simulated\.\2\),sources:\[)\[(["'`])TomTom\3,[\w$]+\((["'`])[^"'`]*\4\),(["'`])https:\/\/www\.tomtom\.com\/\5\](?=\])/g, '$1/*ga-no-tomtom*/'],
+  // 44: nobody outside America reads that in "FAA SUA". Not in the name: that is the key of the translations.
+  [/(source:(["'`]))FAA SUA\2/g, '$1FAA · US only$2/*ga-airspace-us*/'],
+  // 50 (gev/src/layers/launches/panel.js): during a replay the card showed the height of the satellite today, 551 km with the rocket still on the pad. No height and speed until the replay is over.
+  [/(,)([\w$]+=[^;]{0,120}?\.height:null,([\w$]+)=[\w$]+==null\?void 0:[\w$]+\.speedMps;)(?=([\w$]+)\._missionTelemetry=\{distance:Number\.isFinite\(([\w$]+)\))/g, '$1$2$4._replayCameraLaunchId&&($5=$3=null)/*ga-replay-height*/;'],
+  // 51: the card's title was the rocket, FALCON 9 BLOCK 5; the mission's own name is in the same record.
+  [/(\.shortMissionLabel\()([\w$]+)\.name(?=,32\)\.toUpperCase\(\),provider:)/g, '$1$2.missionName||$2.name/*ga-mission-name*/'],
+  // 58 (gev/src/ui/styles/recent-imagery.css): the rule for the A and B tags also took the arrow in the round handle and pushed it out of its circle. And picking B took the previewed A away: nothing was compared. The A one sees is then pinned.
+  [/(#recent-imagery-split-line) span(?=\{)/g, '$1>span/*ga-split-arrow*/'],
+  [/(!!\([^;]{0,60}\|\|([\w$]+)\(\)\.preview\);[^]{0,120}?,setAssignment\(([\w$]+),[\w$]+\)\{[^]{0,260}?\?\([\w$]+!==[\w$]+&&[\w$]+\(\),!1\):\()(?=([\w$]+)&&([\w$]+)\[([\w$]+)\[\3\]\]===\4&&)/g, '$1$4&&!$5.a&&($5.a=$2().a)/*ga-keep-a*/,'],
+  // 60: "feels -0": -0.3 rounded
+  [/(\(`number`,Intl\.NumberFormat,[\w$]+\)\.format\()([\w$]+)(?=\))/g, '$1$2===0?0:$2/*ga-no-minus-zero*/'],
+  // 61 (gev/src/layers/streetLevel/index.js): its row asks for lastUpdate, the layer says loadedAt: "never" beside 689 streets
+  [/(countNoun:[^{}]{0,80}?,)(loadedAt:)([\w$]+\.loadedAt)(?=,recordsRevision:)/g, '$1lastUpdate:$3/*ga-street-time*/,$2$3'],
+);
+// 46: ON and OFF in Chinese and Japanese were 9 px: a smudge. 56: a place or distance that starts with a number takes its direction from its first letter in Hebrew and Arabic, as the engine does for its other lists. 61: the date beside the slider and 62: the scale under the lightning colours go on a second line instead of over the edge.
+export const SMALL_SLIPS = 'html:is(:lang(zh),:lang(ja)) :is(.panel-layer-toggle,.data-toggle-btn){font-size:12px!important}html[dir=rtl] :is(.nearby-lists__name,.nearby-lists__meta){unicode-bidi:plaintext}html[dir=rtl] .nearby-lists__name{text-align:right}.data-toggle-slider-value{white-space:normal}.view-context__weather-scale-foot small{white-space:normal}';
+// 33, 34. Runs before the engine, in words every old browser knows (no ?. and no =>). The engine cannot start without these two (Safari before 16.4, March 2023): it stood on a black page with a line of code. Such a visitor now gets one sentence and our
+// text pages; Cesium is held back, so neither the engine nor our own buttons appear. Safari before 17.4 has no AbortSignal.any: the map starts there, but most of its requests failed.
+// The engine asks once for its icon font; a slow answer left every icon a dot for the whole visit. It is asked again once the page has loaded, and twice later.
+export const START_FILE = 'ga-start.js';
+export const START_JS = `(function () {
+  var old = typeof OffscreenCanvas === 'undefined', page = document.documentElement;
+  try { new RegExp('(?<!a)b'); } catch (e) { old = true; }
+  if (old) {
+    Object.defineProperty(window, 'Cesium', { value: undefined });
+    document.body.innerHTML = '<main id="ga-old-browser" style="max-width:34rem;padding:24px;color:#fff;font:18px/1.5 sans-serif"><p>This browser is too old for the 3D map. Update it, or open the map in another browser.</p><p><a style="color:#4fe3ff" href="https://godsatlas.com/">What the map shows, and where its data comes from</a></p></main>';
+    return;
+  }
+  if (!AbortSignal.any) AbortSignal.any = function (signals) {
+    var all = new AbortController();
+    Array.from(signals).forEach(function (one) { if (one.aborted) all.abort(one.reason); else one.addEventListener('abort', function () { all.abort(one.reason); }, { once: true, signal: all.signal }); });
+    return all.signal;
+  };
+  function icons() {
+    if (page.hasAttribute('data-icons-missing')) document.fonts.load('20px "Material Symbols Outlined"', 'close').then(function (faces) { if (faces.length) page.removeAttribute('data-icons-missing'); }, function () {});
+  }
+  addEventListener('load', icons); setTimeout(icons, 3000); setTimeout(icons, 15000);
+})();
+`;
+export const startFirst = (html) => html.includes(START_FILE) ? html : html.replace('<script defer src="/cesium/Cesium.js">', `<script defer src="/${START_FILE}"></script>$&`);
+OWN_WORDS.push(['Road traffic, simulated.', 'Simulated']);
+// ---- end of batch 16 ----
+
 // Same list as deny-built-restricted-data in data/proxy-allowlist.json. The UCS satellite and imaging sensor packs are approved (2026-11-24) and ship:
 // until 12-20 this line still deleted them, so the live globe asked for imagingSensors-*.js and got 404.
 const RESTRICTED_NAME = /(^|\/)(cctv_ground_heights)(-[A-Za-z0-9_-]{8})?\.(json|js|geojson)$|(^|\/)events\/(?!bhote-koshi-2026\/)/;
@@ -651,7 +750,7 @@ export const PHONE_HELP_JS = `(() => {
     document.addEventListener('gev:place-pick', ({ detail }) => { picked = detail; });
     setInterval(() => {
       const card = globalThis.gaOpenCard?.(), { viewer, dataManager } = window.__godsEyeView ?? {};
-      const place = card?.layerId === 'shipwrecks' ? dataManager.isEnabled('shipwrecks') && !globalThis.gaCards?.().some((r) => r.entryId.startsWith('shipwreck-card:'))/* tapped: the engine's own card says the name */ && { name: card.title, latitude: card.lat, longitude: card.lon }
+      const place = card?.layerId === 'shipwrecks' ? dataManager.isEnabled('shipwrecks') && { name: card.title, latitude: card.lat, longitude: card.lon }
         : picked?.name && document.querySelector('#entity-card[data-layer="place"]')?.textContent.includes(picked.name) && viewer.camera.positionCartographic.height <= 5000 && picked;
       const label = place && (card?.layerId === 'shipwrecks' || !document.body.classList.contains('mobile-shell')) ? place.name : ''/* a wreck's ring alone is lost among the signs */, at = place && Number.isFinite(place.latitude) ? [label, place.latitude, place.longitude].join() : '';
       if (at !== pinned) { pin?.then((r) => r.ids.forEach((id) => window.__gevAnnotations.remove(id))); pin = null; pinned = at; }
@@ -786,7 +885,7 @@ export function rebrandDist(dir) {
   const index = join(dir, 'index.html');
   if (existsSync(index)) {
     const html = readFileSync(index, 'utf8');
-    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${PHONE_HELP_CSS}${PHONE_TAP_SIZE}${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${SEARCH_LIST_ASIDE}${HERO_WORDS}${HIDE_STORIES_POPUP}${STORIES_PHONE}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${READABLE_DIM}${OUR_MARK}${PRIVACY_CSS}${ABOUT_CSS}${PHONE_CUTS}${LAYER_CHECK_CSS}${EMPTY_BRIEF}${SCENE_STOP}${FAILED_NAMES_CSS}${PHONE_DRAW_CSS}${RIDE_CORNER}${TOUR_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
+    if (html.includes('</head>') && !html.includes('id="ga-no-voice"')) writeFileSync(index, html.replace('</head>', `<style id="ga-no-voice">${PHONE_HELP_CSS}${PHONE_TAP_SIZE}${HIDE_NEWS_SECTIONS}${HIDE_AI_BUTTONS}${SEARCH_LIST_ASIDE}${HERO_WORDS}${HIDE_STORIES_POPUP}${STORIES_PHONE}${PHONE_LAYER_LIST}${KEYBOARD_TABS}${SIDEWAYS_FIXES}${PHONE_BRIDGE}${GREEN_LAYERS_TAB}${READABLE_DIM}${OUR_MARK}${PRIVACY_CSS}${ABOUT_CSS}${PHONE_CUTS}${LAYER_CHECK_CSS}${EMPTY_BRIEF}${SCENE_STOP}${FAILED_NAMES_CSS}${PHONE_DRAW_CSS}${SMALL_SLIPS}${RIDE_CORNER}${TOUR_CSS}</style>${html.includes('rel="canonical"') || html.includes('name="description"') ? '' : SEARCH_META}</head>`));
     else if (!html.includes('id="ga-no-voice"')) console.warn('rebrand-dist: index.html has no </head>; the AI buttons are NOT hidden');
   }
   if (existsSync(index)) {
@@ -803,6 +902,7 @@ export function rebrandDist(dir) {
     if (!html.includes('id="ga-privacy"')) writeFileSync(index, html.replace('</body>', `<div id="ga-links">${PRIVACY_LINK}${ABOUT_LINK}</div>${NO_LABELS_ABOVE}</body>`));
   }
   if (existsSync(index)) writeFileSync(index, deferEngine(shareTags(readFileSync(index, 'utf8'))));
+  if (existsSync(index)) { writeFileSync(index, startFirst(readFileSync(index, 'utf8'))); writeFileSync(join(dir, START_FILE), START_JS); }
   // owner 12-16: our logo, never the engine's eye (SPEC S28)
   const OUR_LOGO = new URL('../../site/public/logo.svg', import.meta.url);
   for (const f of ['logo.svg', 'favicon.svg']) if (existsSync(join(dir, f))) copyFileSync(OUR_LOGO, join(dir, f));
