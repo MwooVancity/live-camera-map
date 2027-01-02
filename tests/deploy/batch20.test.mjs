@@ -61,20 +61,6 @@ test('ZOOM to a library set closes the open card; refused, inside a cockpit, it 
   assert.match(gev('ui/stores/entityCard.js'), /function clear\(\{ dismiss = false \} = \{\}\) \{\n\s+cancelMapPick\(card\.value\);/);
 });
 
-// 4
-test('a second wreck picked from the list has the box; the first one\'s goes', async () => {
-  const LAYER = 'let v=`a`;const d=new Map([[`a`,{id:`a`}],[`b`,{id:`b`}]]),shown=[];function D(){return!0}function A(e){return!!e}function I(){v=null;shown.push(`closed`)}function F(){if(!D())return;let e=v?d.get(v):null;if(!A(e)){I();return}let{title:n,details:r,link:a}=wxt(e);b=a&&i?a:null;let o=efe({id:`shipwreck-card:${e.id}`});shown.push(o.id)}return shown';
-  const make = (code) => new Function('wxt', 'efe', 'i', 'b', code)(() => ({}), (o) => o, null, null);
-  make(LAYER); assert.equal(globalThis.gaWreck, undefined, 'the engine has no such door');
-  const shown = make(rebrand(LAYER)); try { for (const id of ['a', 'gone', undefined, 'b', 'b']) globalThis.gaWreck(id); assert.deepEqual(shown, ['shipwreck-card:b'], 'once, and only a wreck the map has'); } finally { delete globalThis.gaWreck; }
-  // asked once for each card: a box the visitor tapped away does not come back every second
-  let card = null, tick; const asked = [], document = { addEventListener() {}, querySelector: () => null, createElement: () => ({ dataset: {}, addEventListener() {} }), body: { appendChild() {}, classList: { contains: () => true } } };
-  const window = { __godsEyeView: { dataManager: { isEnabled: () => true }, viewer: {} }, __gevAnnotations: { annotate: async () => ({ ids: [1] }), remove() {} } };
-  new Function('document', 'window', 'globalThis', 'Cesium', 'setInterval', ours.PHONE_HELP_JS)(document, window, { gaOpenCard: () => card, gaWreck: (id) => asked.push(id) }, {}, (act) => { tick = act; });
-  for (const [id, lat] of [['a', 51], ['b', 52]]) { card = { layerId: 'shipwrecks', title: 'W', lat, lon: 1, identity: { id } }; for (let i = 0; i < 3; i++) { tick(); await new Promise(setImmediate); } }
-  card = { layerId: 'flights', lat: 1, lon: 1, identity: { id: 'x' } }; tick(); assert.deepEqual(asked, ['a', 'b']);
-});
-
 // 5
 test('two fingers on the map above an open card do not enlarge the page; text in the card still can be', () => {
   assert.ok(ours.LAYER_CHECK_CSS.includes('}#mobile-sheet-backdrop{touch-action:none}')); assert.equal(ours.LAYER_CHECK_CSS.split('touch-action').length, 2);
@@ -98,7 +84,7 @@ test('the map calls a launch what its card calls it, in all three tags; without 
 });
 
 test('the build stops when one of these rules no longer fits', () => {
-  for (const mark of ['close-card', 'plan-closes', 'count-closes', 'zoom-closes', 'wreck-box']) assert.ok(ONCE.includes(`/*ga-${mark}*/`), mark);
+  for (const mark of ['close-card', 'plan-closes', 'count-closes', 'zoom-closes']) assert.ok(ONCE.includes(`/*ga-${mark}*/`), mark);
   assert.ok(MUST.includes(ours.TIME_BAR_ROOM)); assert.ok(MUST.includes('#mobile-sheet-backdrop{touch-action:none}'));
   const tags = MUST_MATCH.find((r) => r.source.includes('ga-tag-name')); assert.ok(tags.test('/*ga-tag-name*/ '.repeat(3)) && !tags.test('/*ga-tag-name*/ '.repeat(2)));
 });

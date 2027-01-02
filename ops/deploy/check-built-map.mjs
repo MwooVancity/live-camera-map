@@ -96,12 +96,12 @@ MUST.push(...Object.values(LINK_WORDS).map(([contact, privacy]) => `"Contact":"$
 
 TARGETS.push('aircraft-hero__value', 'shipwreck-card:', 'scope-toggle', 'pp-toggle-group', 'cockpit-signal-list', 'cockpit-orbit', 'omnibar-results', 'command-dock'); // batch 15
 MUST.push('[role="slider"], [role="button"], .sl-photo-pano');
-ONCE.push('/*ga-frame-first*/', '/*ga-one-round*/', '/*ga-round-goes-on*/'); // batch 21
+ONCE.push('/*ga-frame-first*/'); // batch 21
 // batch 18 (01-01): the whole warning area on a tap and on FLY TO; only fresh gauges, in all four water sets; the Context card inside its panel; a dark plate behind the cockpit's numbers
 ONCE.push('/*ga-whole-area*/', '/*ga-fly-to-area*/'); MUST_MATCH.push(/(?:ga-fresh-gauge[^]*?){4}/); MUST.push('.spot-conditions{grid-template-columns:minmax(0,1fr)}body.mobile-shell .aircraft-hero :is(.cesium-widget,canvas){touch-action:pan-y!important}', 'body.cockpit-mode :is(.cockpit-altitude-rim,.cockpit-visor-status,.cockpit-position-readout){display:none!important}', '.cockpit-readout,.cockpit-heading-value,.cockpit-position-readout,');
 TARGETS.push('.spot-conditions{', '.cockpit-readout{', '.cockpit-heading-value{', '.cockpit-compass-tape:before{', '.cockpit-altitude-rim-scale>span b{', '--color-surface-recessed-rgb');
-// batch 20 (01-01): a place flown to closes the card of the place before; the box of the picked wreck; one name for a launch on all three map tags; the time bar's room; no page zoom over an open card
-ONCE.push('/*ga-close-card*/', '/*ga-plan-closes*/', '/*ga-count-closes*/', '/*ga-zoom-closes*/', '/*ga-wreck-box*/'); MUST_MATCH.push(/(?:ga-tag-name[^]*?){3}/); MUST.push(TIME_BAR_ROOM, 'body.mobile-shell #title-bar h1::before{display:none!important}', '#mobile-sheet-backdrop{touch-action:none}'); TARGETS.push('--world-timeline-lift', 'loading-screen');
+// batch 20 (01-01): a place flown to closes the card of the place before; one name for a launch on all three map tags; the time bar's room; no page zoom over an open card
+ONCE.push('/*ga-close-card*/', '/*ga-plan-closes*/', '/*ga-count-closes*/', '/*ga-zoom-closes*/'); MUST_MATCH.push(/(?:ga-tag-name[^]*?){3}/); MUST.push(TIME_BAR_ROOM, 'body.mobile-shell #title-bar h1::before{display:none!important}', '#mobile-sheet-backdrop{touch-action:none}'); TARGETS.push('--world-timeline-lift', 'loading-screen');
 TARGETS.push('gev-drawing', '__gevDrawTool', 'gev-screen-whiteboard', 'draw-hint'); // Draw on a phone
 MUST_MATCH.push(/#ga-draw\{/, /id = 'ga-draw'/, /\/\*ga-no-throw\*\//, /\/\*ga-draw-sheet\*\//); // a finger can finish a drawing; a quickly drawn box does not throw the map
 

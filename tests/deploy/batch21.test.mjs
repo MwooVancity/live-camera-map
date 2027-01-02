@@ -32,18 +32,3 @@ test('the engine still has the two functions the rule leans on', () => {
   assert.match(core, /function groundVerticalOutside\(planes, record, height, slackM\) \{/); assert.match(core, /for \(const \{ normal, w \} of planes\)/); assert.match(core, /groundVerticalOutside\([\w.]*planes, /);
   assert.match(core, /priority: record\.priority,\n\s+distanceM: distance\(cameraPos, record\.base\),\n\s+inView: inView\(record\.base\),/);
 });
-
-// 100
-test('Next camera goes on through its round when Context opens and closes, and starts anew for another list or a moved map', () => {
-  const built = 'let u=te!==void 0&&(l!==te||s!==z);te=l,z=s;', restart = (code, te, l, s = 1) => new Function('te', 'l', 's', 'z', `${code}return u`)(te, l, s, 1), now = rebrand(built);
-  assert.deepEqual([restart(built, 'list A', null), restart(built, null, 'list A')], [true, true], 'the engine: a new round each time');
-  assert.deepEqual([restart(now, 'list A', null), restart(now, null, 'list A'), restart(now, 'list A', 'list A')].map(Boolean), [false, false, false]);
-  assert.deepEqual([restart(now, 'list A', 'list B'), restart(now, 'list A', 'list A', 2), restart(now, null, 'list A', 2), restart(now, undefined, 'list A', 2)], [true, true, true, false]);
-  assert.match(gev('ui/views/panels/CameraList.vue'), /const restart = walkedFor !== undefined && \(listedFor !== walkedFor \|\| input !== walkedInput\);/);
-});
-test('after our X on a camera card Next goes on from that camera; with no round yet it starts one', () => {
-  const built = 'let i=e._activeCameraId,a=e._cameraWalk;if(!a||a.lastId!==i){a={order:m(),lastId:i},e._cameraWalk=a}let s=a.order[(a.order.indexOf(i)+1)%a.order.length];a.lastId=s;e._activeCameraId=s;return s';
-  const walk = (code) => { const e = { _activeCameraId: null, _cameraWalk: null }, seen = []; for (let k = 0; k < 4; k++) { seen.push(new Function('e', 'm', code)(e, () => ['A', 'B', 'C', 'D', 'E'])); e._activeCameraId = null; } return seen.join(''); };
-  assert.deepEqual([walk(built), walk(rebrand(built))], ['AAAA', 'ABCD']);
-  const source = gev('layers/cctv/navigation.js'); assert.match(source, /const activeId = layerState\._activeCameraId;\n\s+let walk = layerState\._cameraWalk;\n\s+if \(!walk \|\| walk\.lastId !== activeId\) \{/);
-});

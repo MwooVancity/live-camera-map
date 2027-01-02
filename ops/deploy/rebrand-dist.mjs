@@ -668,8 +668,6 @@ BRAND.push(
   // The same with the layer already on: the search then offers "Show Shipwrecks in Dover", which flies by another way. The engine has just made sure that no other card was opened meanwhile.
   [/(\{name:([\w$]+),query:\2\},[\w$]+,[\w$]+\);return\})(?=\}else if\([\w$]+\.kind===([`"'])layer\3\))/g, '$1globalThis.gaCloseCard?.()/*ga-count-closes*/'],
   [/(zoomTo:([\w$]+)=>[\w$]+\.runImmediateNavigation\(([`"'])layer\3,\(\)=>[\w$]+\([\w$]+,\2\)\)!==!1)/g, '$1&&(globalThis.gaCloseCard?.(),!0)/*ga-zoom-closes*/'],
-  // batch 20 (repo: layers/shipwrecks/index.js knows only a wreck tapped on the map): the box of the wreck before stayed beside the one picked from the list. Called by ga-place-pin.
-  [/function ([\w$]+)(?=\(\)\{if\(![\w$]+\(\)\)return;let [\w$]+=([\w$]+)\?([\w$]+)\.get\(\2\):null;[^]{0,200}?shipwreck-card:)/g, 'globalThis.gaWreck=gaId=>{gaId!==$2&&$3.has(gaId)&&($2=gaId,$1())}/*ga-wreck-box*/;$&'],
 );
 // 72 (gev/src/data/localGeojsonCore.js flyToPart): a tap on a shape flew to 5 km above its middle, whether a dam or a warning area 1,000 km wide, which then was one flat colour. The engine has the shape's size at hand: from four times
 // its radius up, all of it is in view on a phone and on a desktop. FLY TO (gev/src/ui/entityContextBridge.js framingFlight) stood 8 km off everything it has no distance of its own for; the card knows the box round its shape.
@@ -683,9 +681,6 @@ BRAND.push(
 // 99 (gev/src/data/localGeojsonCore.js, localGeojsonLod.js): of a big set only 200 to 420 are drawn, chosen from everything above the horizon, in the order of the supplier's file, and those already drawn stay. Over Cologne all of Germany stood in line: the
 // Rhine, late in a list sorted by river, had no dots while the list beside it named its gauges; Germany's radiation probes stopped at the Dutch border. What is on the screen now comes first, by the engine's own test for that; the rest keeps its order behind it.
 BRAND.push([/(([\w$]+)\[[\w$]+\]=\{id:([\w$]+)\.id,priority:\3\.priority)(,distanceM:[\w$]+\([\w$]+,\3\.base\),inView:[\w$]+\(\3\.base\)\}\}let [\w$]+=[\w$]+\(\2,\{cameraHeightM:([\w$]+)\.height,incumbentIds:)[\w$]+(?=\}\)[^]*?\.planes\?\?\([\w$]+\.planes=([\w$]+)\([\w$]+\)\),([\w$]+)\([\w$]+\.planes,)/g, '$1+($7($2.gaFrame??=$6($5)??[],$3,null,$3.part?.sphere?.radius??0)?0:1e4)/*ga-frame-first*/$4void 0']);
-// 100 (gev/src/ui/views/panels/CameraList.vue, gev/src/layers/cctv/navigation.js): on a phone Next camera showed two cameras in turn. It opens the card, so Layers closes; opening Layers again closed the card, which began a new round at the nearest camera. And after our X no camera was chosen: the same one again.
-BRAND.push([/(void 0&&\()([\w$]+)(!==([\w$]+)\|\|[\w$]+!==[\w$]+\);\4=\2,)/g, '$1$2&&$4&&$2$3/*ga-one-round*/'],
-  [/(let )([\w$]+)=([\w$]+)\._activeCameraId,([\w$]+)=\3\._cameraWalk;(?=if\(!\4\|\|\4\.lastId!==\2\))/g, '$1$4=$3._cameraWalk,$2=$3._activeCameraId??$4?.lastId;/*ga-round-goes-on*/']);
 // Same list as deny-built-restricted-data in data/proxy-allowlist.json. The UCS satellite and imaging sensor packs are approved (2026-11-24) and ship:
 // until 12-20 this line still deleted them, so the live globe asked for imagingSensors-*.js and got 404.
 const RESTRICTED_NAME = /(^|\/)(cctv_ground_heights)(-[A-Za-z0-9_-]{8})?\.(json|js|geojson)$|(^|\/)events\/(?!bhote-koshi-2026\/)/;
@@ -806,7 +801,7 @@ export const PHONE_HELP_JS = `(() => {
       const place = card?.layerId === 'shipwrecks' ? dataManager.isEnabled('shipwrecks') && { name: card.title, latitude: card.lat, longitude: card.lon }
         : picked?.name && document.querySelector('#entity-card[data-layer="place"]')?.textContent.includes(picked.name) && viewer.camera.positionCartographic.height <= 5000 && picked;
       const label = place && (card?.layerId === 'shipwrecks' || !document.body.classList.contains('mobile-shell')) ? place.name : ''/* a wreck's ring alone is lost among the signs */, at = place && Number.isFinite(place.latitude) ? [label, place.latitude, place.longitude].join() : '';
-      if (at !== pinned) { if (at && card?.layerId === 'shipwrecks') globalThis.gaWreck?.(card.identity?.id); pin?.then((r) => r.ids.forEach((id) => window.__gevAnnotations.remove(id))); pin = null; pinned = at; }
+      if (at !== pinned) { pin?.then((r) => r.ids.forEach((id) => window.__gevAnnotations.remove(id))); pin = null; pinned = at; }
       if (at) pin ||= window.__gevAnnotations?.annotate({ type: 'pin', manual: true, label, latitude: place.latitude, longitude: place.longitude, color: 'cyan' }, { owner: 'ga-place' });
     }, 1000);
     const make = (id, text, act) => { const b = document.createElement('button'); b.id = id; b.type = 'button'; b.textContent = text; b.addEventListener('click', act); b.dataset.worldOverlayOccluder = ''/* the engine's own mark: no labels under it */; document.body.appendChild(b); return b; };
