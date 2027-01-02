@@ -36,7 +36,7 @@ test('a port alert says its date, on the map and under More details; other alert
   const row = { htmlname: 'Tropical Cyclone YASA-20', alertlevel: 'RED', country: 'Fiji', fromdate: 1607774400000, n_affectedports: 4 };
   assert.deepEqual(presentLibraryProperties(row, entry('imf-portwatch-disruptions').display).__gevDetails, ['alertlevel: RED', 'n_affectedports: 4'], 'the engine');
   const now = say('imf-portwatch-disruptions', row); assert.deepEqual(now.__gevDetails, ['Alert of 2020-12-12: red', 'Ports affected: 4']); assert.equal(now.fromdate, '2020-12-12'); assert.equal(row.fromdate, 1607774400000, 'the list is ordered by the number');
-  assert.deepEqual(say('imf-portwatch-disruptions', { ...row, fromdate: null }).__gevDetails, ['alertlevel: RED', 'Ports affected: 4']);
+  assert.deepEqual(say('imf-portwatch-disruptions', { ...row, fromdate: null }).__gevDetails, ['Alert level: RED', 'Ports affected: 4']);
 });
 
 // 69

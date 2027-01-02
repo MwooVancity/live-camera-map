@@ -2,17 +2,20 @@
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
+import vm from 'node:vm';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { brotliDecompressSync, gunzipSync } from 'node:zlib';
 import { preview } from '../../gev/node_modules/vite/dist/node/index.js';
-import { packFiles, packedFilesPlugin } from '../../ops/deploy/packed-files.mjs';
+import { packFiles, packedFilesPlugin, plainWorkers, namesRenderer, sendPacked } from '../../ops/deploy/packed-files.mjs';
 
 const root = mkdtempSync(join(tmpdir(), 'packed-')), dist = join(root, 'dist');
 const put = (name, text) => { mkdirSync(dirname(join(dist, name)), { recursive: true }); writeFileSync(join(dist, name), text); };
-const JS = 'console.log("the map, é");\n'.repeat(3000), LATER = 'export const later = 1;\n'.repeat(3000);
-put('assets/index-AAAAAAAA-ga01234567.js', JS); put('assets/index-AAAAAAAA.css', 'body{color:red}\n'.repeat(3000)); put('cesium/Cesium.js', `/*c*/${JS}`);
+const WORKER = 'var w="a\\n\u00c3\u00a9\u2028";\n'.replace('\u2028', '') + 'postMessage(1);\n'.repeat(2000), RENDERER = '/assets/application-BBBBBBBB-ga01234567.js';
+const JS = 'console.log("the map, é");import("./application-BBBBBBBB-ga01234567.js");\n'.repeat(3000), LATER = 'export const later = 1;\n'.repeat(3000);
+put('assets/index-AAAAAAAA-ga01234567.js', JS); put('assets/index-AAAAAAAA.css', 'body{color:red}\n'.repeat(3000)); put('cesium/Cesium.js', `globalThis.CESIUM_WORKERS=atob("${Buffer.from(WORKER, 'latin1').toString('base64')}");/*c*/${JS}`);
+put(RENDERER.slice(1), LATER); put('assets/application-CCCCCCCC.js', LATER);
 put('assets/later-AAAAAAAA.js', LATER); put('assets/cctv_ground_heights-AAAAAAAA.json', '[1]'.repeat(9000)); put('logo.svg', '<svg/>');
 put('index.html', '<html><head><link rel="icon" href="/logo.svg"><link rel="stylesheet" crossorigin href="/assets/index-AAAAAAAA.css"><script defer src="/cesium/Cesium.js"></script><script type="module" src="/assets/index-AAAAAAAA-ga01234567.js"></script><script src="https://example.com/x.js"></script></head></html>');
 const packed = packFiles(dist);
@@ -22,8 +25,20 @@ const ask = (path, headers = {}, method = 'GET') => new Promise((ok, no) => http
 const MAIN = '/assets/index-AAAAAAAA-ga01234567.js', BR = { 'accept-encoding': 'br, gzip' };
 
 test('only what index.html asks for is packed: nothing that comes later, never a data file', () => {
-  assert.deepEqual(packed.map(([n]) => n).sort(), [MAIN, '/assets/index-AAAAAAAA.css', '/cesium/Cesium.js'].sort());
+  assert.deepEqual(packed.map(([n]) => n).sort(), [MAIN, RENDERER, '/assets/index-AAAAAAAA.css', '/cesium/Cesium.js'].sort());
   assert.ok(!existsSync(join(dist, 'assets/cctv_ground_heights-AAAAAAAA.json.br')) && !existsSync(join(dist, 'assets/later-AAAAAAAA.js.br')));
+});
+test('Cesium keeps its worker script letter for letter, as text; one renderer is named in the page, the one the main script asks for', () => {
+  const js = readFileSync(join(dist, 'cesium/Cesium.js'), 'utf8'), box = vm.createContext({}); vm.runInContext(js.split('/*c*/')[0], box);
+  assert.equal(box.CESIUM_WORKERS, WORKER); assert.doesNotMatch(js, /atob\(/); assert.match(js.split('/*c*/')[0], /^[\x20-\x7e]*$/);
+  for (const bad of ['', 'globalThis.CESIUM_WORKERS=atob("YQ==");'.repeat(2)]) assert.throws(() => plainWorkers(bad), /times, not once/);
+  const html = readFileSync(join(dist, 'index.html'), 'utf8'); assert.equal(html.split('rel="modulepreload"').length, 2); assert.ok(html.includes(`<link rel="modulepreload" crossorigin href="${RENDERER}"></head>`));
+  for (const files of [[], ['application-X.js', 'application-Y.js']]) assert.throws(() => namesRenderer('</head>', files, files.join()), /renderers, not one/);
+  packFiles(dist); assert.equal(readFileSync(join(dist, 'index.html'), 'utf8'), html, 'twice adds nothing');
+});
+test('a first file without its packed copy is sent as it is', () => {
+  const d = mkdtempSync(join(tmpdir(), 'packed-net-')), req = { url: '/a.js', headers: { 'accept-encoding': 'br' } }; writeFileSync(join(d, 'index.html'), '<script src="/a.js">'); writeFileSync(join(d, 'a.js'), '1');
+  try { sendPacked(d)(req, { setHeader() {} }, () => {}); assert.equal(req.url, '/a.js'); } finally { rmSync(d, { recursive: true, force: true }); }
 });
 test('a browser that takes br gets the packed file, with the type and headers of the plain one', async () => {
   for (const [path, type] of [[MAIN, /^text\/javascript/], [`${MAIN}?v=1`, /^text\/javascript/], ['/cesium/Cesium.js', /^text\/javascript/], ['/assets/index-AAAAAAAA.css', /^text\/css/]]) {

@@ -573,8 +573,13 @@ export const plainFields = (lines, set) => lines.flatMap((line) => {
   if (field === 'alertlevel' && set.fromdate > 1e11) return [`Alert of ${set.fromdate = new Date(set.fromdate).toISOString().slice(0, 10)}: ${value.toLowerCase()}`];
   if (field === 'n_affectedports') return [`Ports affected: ${value}`];
   if (/^(end_measure|objectnummer)$/.test(field) || field === 'sog' && +value >= 102.3 || field === 'cog' && +value >= 360) return [];
-  const word = { Hiti: 'Air temperature', Vindhradi: 'Wind speed', Veghiti: 'Road temperature', Dags: 'Measured' }[field];
-  return [word ? `${word}: ${value}` : field === 'value' && set.end_measure ? `Gamma dose rate: ${value} µSv/h` : field === 'sog' ? `Speed: ${value} kn` : field === 'cog' ? `Course: ${value}°` : field === 'typeGedetailleerd' ? value : line];
+  // batch 24 (01-02): any other column name becomes words; damkategori is a class without a key. A unit in the name or on a line of its own goes behind the number.
+  if (!field || field === 'damkategori') return field ? [] : [line];
+  if (/^units?$/.test(field) && lines[0].startsWith('value: ')) return [];
+  const unit = { mw: ' MW', kt: ' kn', c: ' °C' }[/_(mw|kt|c)$/i.exec(field)?.[1].toLowerCase()] ?? (field === 'value' ? /^units?: (.*)$/.exec(lines[1])?.[1].replace(/^/, ' ') : '') ?? '';
+  const word = { Hiti: 'Air temperature', Vindhradi: 'Wind speed', Veghiti: 'Road temperature', Dags: 'Measured', idriftsattaar: 'In use since', FATALS: 'Deaths', HARM_EVNAME: 'First hit', HOURNAME: 'Hour', WEATHERNAME: 'Weather', VALID_ISO: 'Valid from', EXPIRE_ISO: 'Expires', OCC_CLS: 'Use', PrimSource: 'Main source', n_turbines: 'Turbines', industry_top1: 'Main industry', rec_type: 'Type', raw_text: 'Report', temp_c: 'Temperature', city_name: 'City', state_code: 'State', alertlevel: 'Alert level', areaDesc: 'Area', eventAwarenessName: 'Warning', magnitudeValue: 'Magnitude', vessel_count_total: 'Ships' }[field]
+    ?? (/^(value|sog|cog|typeGedetailleerd)$/.test(field) ? null : field.replace(/_(mw|kt|c|0\d+)$/i, '').replace(/([a-z])([A-Z])/g, '$1 $2').replaceAll('_', ' ').toLowerCase().replace(/^./, (a) => a.toUpperCase()));
+  return [word ? `${word}: ${value}${unit}` : field === 'value' && set.end_measure ? `Gamma dose rate: ${value} µSv/h` : field === 'sog' ? `Speed: ${value} kn` : field === 'cog' ? `Course: ${value}°` : field === 'typeGedetailleerd' ? value : set.timeseries ? `Water level: ${value}${unit}` : `Value: ${value}${unit}`];
 });
 BRAND.push(
   // 31 (gev/node_modules/@cesium/engine ScreenSpaceCameraController.js): Cesium keeps the place on the ground the last wheel turn, pinch or tilt aimed at, and takes it again when the mouse has not moved since. After a flight that place is where
@@ -677,6 +682,14 @@ BRAND.push(
   [/(=[\w$]+\[([\w$]+)\.kind\]\?\?)([\w$]+)(?=,[\w$]+=\([\w$]+==null\?void 0:[\w$]+\.rangeM\)\?\?)/g, (_, head, card, near) => `${head}Math.max(${near},(${areaRange})(${card}.outline))/*ga-fly-to-area*/`],
 );
 
+// ---- batch 24 (01-02) ----
+// (gev/src/ui/libraryBrowser.js libraryRowMatches): the library's search promises name, provider or country and knew countries by two letters only: sweden, netherlands and united kingdom found nothing, nor did Allemagne (116) or "norway dams".
+// The browser's own country names, in English and in the visitor's language; every typed word has to be there, in any order. The gamma probes nowhere say radiation.
+export const libraryWords = (entry) => {
+  const at = globalThis.document?.documentElement.lang || 'en', names = (globalThis.gaLands ??= {})[at] ??= ['en', at].flatMap((l) => ['long', 'short'].map((style) => new Intl.DisplayNames([l, 'en'], { type: 'region', style })));
+  return (entry.coverage.countries || []).flatMap((c) => /^[A-Z]{2}$/.test(c) ? names.map((n) => n.of(c)).concat(c === 'US' ? 'USA' : []) : []).concat(entry.id === 'bfs-gamma-dose-rate' ? 'radiation' : []);
+};
+BRAND.push([/(\.\.\.([\w$]+)\.coverage\.countries\|\|\[\])(\]\.join\((["'`]) \4\)\.toLocaleLowerCase\(\))\.includes\(([\w$]+)\)/g, (_, head, entry, join, q, typed) => `${head},...(${libraryWords})(${entry})${join}.split("\\n").some(gaText=>${typed}.split(/\\s+/).every(gaWord=>gaText.includes(gaWord)))/*ga-library-words*/`]);
 // ---- batch 21 (01-01) ----
 // 99 (gev/src/data/localGeojsonCore.js, localGeojsonLod.js): of a big set only 200 to 420 are drawn, chosen from everything above the horizon, in the order of the supplier's file, and those already drawn stay. Over Cologne all of Germany stood in line: the
 // Rhine, late in a list sorted by river, had no dots while the list beside it named its gauges; Germany's radiation probes stopped at the Dutch border. What is on the screen now comes first, by the engine's own test for that; the rest keeps its order behind it.
