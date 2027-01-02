@@ -96,7 +96,9 @@ test('sideways a plane\'s cockpit has each number once: the two curved scales, t
   for (const part of ['id="cockpit-speed-rim" class="cockpit-altitude-rim cockpit-speed-rim"', 'id="cockpit-altitude-rim" class="cockpit-altitude-rim"', 'class="cockpit-visor-status ', 'class="cockpit-position-readout"']) assert.ok(view.includes(part), part);
   assert.match(view, /class="cockpit-readout cockpit-speed"/); assert.match(view, /class="cockpit-readout cockpit-altitude"/);
 });
-test('a swipe that begins on the 3D picture of a card scrolls the card; the map keeps its own touches', () => {
-  const rule = 'body.mobile-shell .entity-card :is(.cesium-widget,canvas){touch-action:pan-y!important}'; assert.ok(ours.SMALL_SLIPS.includes(rule));
+test('a swipe that begins on the 3D picture of a card scrolls the card; a 360 photo and the map keep their own touches', () => {
+  const rule = 'body.mobile-shell .aircraft-hero :is(.cesium-widget,canvas){touch-action:pan-y!important}'; assert.ok(ours.SMALL_SLIPS.includes(rule));
+  assert.match(gev('ui/views/panels/AircraftModelHero.vue'), /<div ref="host" class="aircraft-hero__scene" aria-hidden="true">/, 'a picture only: nobody can turn it');
+  const other = gev('ui/views/panels/StreetLevelPhotoViewer.vue'); assert.match(other, /class="sl-photo-pano"/); assert.doesNotMatch(other, /aircraft-hero/, 'a 360 photo is looked round in by dragging: it keeps its touches'); assert.match(gev('ui/styles/street-level.css'), /touch-action: none;/);
   assert.doesNotMatch(ours.SMALL_SLIPS.replace(rule, ''), /touch-action/);
 });
