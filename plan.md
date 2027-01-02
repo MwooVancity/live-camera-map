@@ -17,7 +17,8 @@ BUILD FREEZE: no new layers, pages or features. Only broken, legal or security f
    Batches 20-22 went live 01-02 00:28 (63a8abbe, run 53265640187; count 107; Cesium.js arrives as br); Next camera and the wreck box taken out, both open again. Live check running.
    Live 01-02 01:03 (9c0ab1fe, runs 53268865018 and 53269570899): new link preview picture, Stories hint fits a phone in every language tried. share.png changes need production.yml too. Finder: round 5 gave 12 (one repaired live, one here, ten listed), round 6 running; leftovers in SECOND-PASS.txt.
    Batch 24 live 01-02 01:59 (bbb3da11, run 53274891182; count 108): library finds countries by name, labels in words, first visit on a slow line 20.4 s (31 on 01-01). Less than that needs the engine's one big script split. 
-   Batch 25 live 01-02 04:03 (8925699c, run 53287620956; count 109): a clear sky no longer called Erase in 13 languages, wind direction shown. Finder round 6 gave 13, none high, 2 repaired, 11 left alone; round 7 running. WAITING 2027-01-02 on: round 7, and Mike's yes or no to the PCWorld mail (research-private/posts).
+   Batch 25 live 01-02 04:03 (8925699c, run 53287620956; count 109): a clear sky no longer called Erase in 13 languages, wind direction shown. Finder round 6 gave 13, none high, 2 repaired, 11 left alone; round 7 running. 
+   Batch 26 live 01-02 04:33 (de5acee7, run 53290922794): two of our own changes deleted, count 107; all 109 judged, the rest stays. WAITING 2027-01-02 on: round 7, and Mike's yes or no to the PCWorld mail (research-private/posts).
    Running: the finder skill-loop/loop2.js, round 2 (round 1: 30 bugs, FINDER-ROUND1.txt; causes BATCH14-CAUSES.txt) until two dry looks. Next repairs: end of SECOND-PASS.txt and round 2.
    Safety: since batch 5 every S2 map shows only type, date, counts, Unverified and the source link; base and dam names stay S2's own text. After the batches: research-private/plan-run/APPLY-AFTER-LOOP.txt.
    Google Analytics works; not loaded in Europe since 12-31, so its totals drop. Bing: map index request accepted 12-30, look again 2027-01-02. gev-update only reports; reviewed and switched on again 12-31.
@@ -76,7 +77,7 @@ Rejected, do not retry: rendered globe videos, green filter, flat city close-ups
 - 12-21 owner: side-by-side is judged once per engine version (pictures run after an engine update; start them by hand after a layer fix). Judge again only after an engine update or a fix to a named layer.
 - Privacy page says its outside-host list is not complete: still true, no full per-layer visit was run (harness rate guard). Caltrans pins have no licence sentence: they stay by owner decision 11-24.
 - Before any ads: read the owners' own pages for the 12-22 licence rows that rest on engine notes only; DGT Spain is non-commercial.
-- Unproven on a real Android phone: the bottom tabs stay above the search keyboard (fix:phone-keyboard-tabs).
+- Unproven on a real Android phone: the bottom tabs stay above the search keyboard ().
 - Open engine-update work (backlog): ops/engine-needs.md.
 - Owner 12-22, many-visitors audit: NO load test. Never fire traffic at the live map or any data provider (bans). Work it out from code, proxy limits, cache times, provider terms and logs already recorded.
 - Desktop language button label mismatch (axe, 12-22), not patched.
