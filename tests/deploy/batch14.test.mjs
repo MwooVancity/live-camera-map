@@ -109,8 +109,8 @@ test('the count near a searched place says what it counts', () => {
 test('a wrong address on the map\'s own host leads to our page or back to the map, and nothing new reaches the engine', () => {
   const conf = read('ops/proxy/nginx.allowlist.conf'), [, rule, to] = /\$site_page \{ default ""; "~(\S+\[ \]\S+)" "([^"]+)"; \}/.exec(conf), page = new RegExp(rule.replace('[ ]', ' '));
   const goes = (line) => { const m = page.exec(line); return m ? to.replace('$site_name', m.groups.site_name) : ''; };
-  for (const name of ['about', 'privacy', 'sources']) for (const tail of ['', '/', '?x=1', '/?x=1']) assert.equal(goes(`GET /${name}${tail}`), `https://godsatlas.com/${name}/`);
-  for (const line of ['GET /', 'GET /src/', 'GET /privacy/../api', 'GET /privacy/x', 'GET /api/privacy', 'GET /privacyx', 'POST /privacy', 'HEAD /about', 'GET //about', 'GET /https://evil.example/about']) assert.equal(goes(line), '', line);
+  for (const name of ['about', 'privacy', 'sources']) for (const tail of ['', '/', '?x=1', '/?x=1']) for (const method of ['GET', 'HEAD']) assert.equal(goes(`${method} /${name}${tail}`), `https://godsatlas.com/${name}/`); // HEAD since batch 17: it was refused
+  for (const line of ['GET /', 'GET /src/', 'GET /privacy/../api', 'GET /privacy/x', 'GET /api/privacy', 'GET /privacyx', 'POST /privacy', 'HEAD /privacyx', 'HEAD /about/x', 'DELETE /about', 'GET //about', 'GET /https://evil.example/about']) assert.equal(goes(line), '', line);
   const server = conf.slice(conf.indexOf('  server {')), order = ['return 403 "PROXY_DENY bad-uri', 'return 403 "PROXY_DENY non-canonical-path', 'return 403 "PROXY_DENY restricted-asset', 'if ($site_page) { return 302 $site_page; }', 'if ($route_ok = 0) { return 403; }', 'error_page 403 @lost;', 'location @lost {', 'location / {'].map((s) => server.indexOf(s));
   assert.ok(order.every((at, i) => at > 0 && (!i || at > order[i - 1])), order.join());
   const lost = /location @lost \{([^}]*)\}/.exec(server)[1];
