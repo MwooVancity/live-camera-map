@@ -36,6 +36,10 @@ test('Cesium keeps its worker script letter for letter, as text; one renderer is
   for (const files of [[], ['application-X.js', 'application-Y.js']]) assert.throws(() => namesRenderer('</head>', files, files.join()), /renderers, not one/);
   packFiles(dist); assert.equal(readFileSync(join(dist, 'index.html'), 'utf8'), html, 'twice adds nothing');
 });
+test('a main script under another name stops the build instead of leaving the two cuts out unseen', () => {
+  const d = mkdtempSync(join(tmpdir(), 'packed-main-')); writeFileSync(join(d, 'index.html'), '<script src="/assets/start-X.js"></script>');
+  try { assert.throws(() => packFiles(d), /names no main script/); } finally { rmSync(d, { recursive: true, force: true }); }
+});
 test('a first file without its packed copy is sent as it is', () => {
   const d = mkdtempSync(join(tmpdir(), 'packed-net-')), req = { url: '/a.js', headers: { 'accept-encoding': 'br' } }; writeFileSync(join(d, 'index.html'), '<script src="/a.js">'); writeFileSync(join(d, 'a.js'), '1');
   try { sendPacked(d)(req, { setHeader() {} }, () => {}); assert.equal(req.url, '/a.js'); } finally { rmSync(d, { recursive: true, force: true }); }

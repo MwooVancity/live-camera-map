@@ -27,7 +27,8 @@ export const namesRenderer = (html, files, main) => {
 
 export function packFiles(dir) {
   const index = join(dir, 'index.html'), cesium = join(dir, 'cesium/Cesium.js'), first = firstFiles(dir), main = first.find((f) => /^\/assets\/index-[\w-]+\.js$/.test(f));
-  if (main && !readFileSync(index, 'utf8').includes('rel="modulepreload"')) {
+  if (first.length && !main) throw new Error('index.html names no main script: the engine changed, look at packed-files.mjs');
+  if (main && !/rel="modulepreload" crossorigin href="\/assets\/application-/.test(readFileSync(index, 'utf8'))) {
     writeFileSync(index, namesRenderer(readFileSync(index, 'utf8'), readdirSync(join(dir, 'assets')), readFileSync(join(dir, main), 'utf8')));
     writeFileSync(cesium, plainWorkers(readFileSync(cesium, 'utf8')));
   }

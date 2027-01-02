@@ -28,5 +28,7 @@ test('no label of a library set shows a raw column name', () => {
   }
   const say = (...lines) => plainFields(lines, {});
   assert.deepEqual(say('damkategori: 2', 'idriftsattaar: 1962'), ['In use since: 1962']); assert.deepEqual(say('capacity_mw: 12', 'wind_speed_kt: 8'), ['Capacity: 12 MW', 'Wind speed: 8 kn']);
+  assert.deepEqual(say('vessel_count_total: 19787'), ['Ships a year: 19787']); assert.match(all.find((e) => e.id === 'imf-portwatch-chokepoints').description, /annual vessel transits/i, 'not ships there now');
+  assert.deepEqual(say('temp_c: 4', 'FATALS: 2'), ['Temperature: 4 °C', 'Deaths: 2']);
   assert.deepEqual(say('YEAR_BUILT_027: 1931', 'city_name: NEWARK'), ['Year built: 1931', 'City: NEWARK']); assert.deepEqual(say('Water level: 4.18 ft', 'No reading now: ice'), ['Water level: 4.18 ft', 'No reading now: ice'], 'words stay as they are');
 });
