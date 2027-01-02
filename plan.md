@@ -12,7 +12,8 @@ BUILD FREEZE: no new layers, pages or features. Only broken, legal or security f
    Batch 12 released 01-01 (72424619, run 53168942508): map slides to the tapped thing, eight camera videos at once, layer list knows everyday words, no wall of fire brackets,
    clouds on the whole Earth, plain bus names, a dead camera says so. Own changes: 92. Live look: 7 right, 1 half, 1 wrong.
    Batch 13 live 01-01 (275f4a53, run 53189505780): searches for a layer, the station or a continent, airline names, bus codes, overlaps. Live look: 6 of 8 right.
-   Batch 14 live 01-01 (e9cf04ae, run 53206106301): camera heights from Google's map gone from the server (seen: 0 of 7,350), 17 finds of the finder, the station ride named right. Count 95. Live look running.
+   Batch 14 live 01-01 (e9cf04ae, run 53206106301): camera heights from Google's map gone from the server (seen: 0 of 7,350), 17 finds of the finder, the station ride named right. Count 95. Live look: 8 right, rain half, cockpit scale not tested.
+   Batches 15 and 16 (0741481d, 01-01) are in ONE review, not live: 14 leftovers and six finder faults (view jumps back after a flight, old browsers, library ZOOM, NEAREST, rocket card, small slips). Count 103: Mike must be told. Next: release, live look, then finder round 3 (running) and the leftovers in SECOND-PASS.txt.
    Running: the finder skill-loop/loop2.js, round 2 (round 1: 30 bugs, FINDER-ROUND1.txt; causes BATCH14-CAUSES.txt) until two dry looks. Next repairs: end of SECOND-PASS.txt and round 2.
    Safety: since batch 5 every S2 map shows only type, date, counts, Unverified and the source link; base and dam names stay S2's own text. After the batches: research-private/plan-run/APPLY-AFTER-LOOP.txt.
    Google Analytics works; not loaded in Europe since 12-31, so its totals drop. Bing: map index request accepted 12-30, look again 2027-01-02. gev-update only reports; reviewed and switched on again 12-31.
